@@ -7,7 +7,7 @@
    goes to the landing page: two buttons for one destination is one too many.
    Signed-in admins get one admin bar on every main page instead (PortalNav.adminHtml):
    Main Portal · Blueprint · System Management · Trainee Monitoring ·
-   More (Training Decks, Referrals, Switch view) · Logout. Everything else is on the System Management page (system.html).
+   More (Training Decks, Referrals, Growth for the Master Account, Switch view) · Logout. Everything else is on the System Management page (system.html).
    Every link to the landing page carries ?stay=1 (.github/scripts/front-door.mjs checks it). The landing
    page itself is never redirected now: functions/_middleware.js sends a signed-in person on to the
    Virtual Circle Training Hub only from the two sign-in pages, and ?stay=1 is what keeps a sign-in page on
@@ -159,7 +159,12 @@ const PortalNav = {
         try { if (tv) sessionStorage.removeItem('TVC_VIEW_AS'); else sessionStorage.setItem('TVC_VIEW_AS', 'trainee'); } catch (e) {}
         if (location.pathname === '/programs.html') location.reload(); else location.href = '/programs.html';
     },
-    // The admin top bar. active: 'orient' | 'sys' | 'decks' | 'monitor' | 'attendance' | 'referrals'; opts.back as in html()
+    // 🚀 The Master Account (the Growth suite, /growth.html, is its own): read from the signed-in session this tab keeps.
+    isMasterView() {
+        try { const raw = sessionStorage.getItem('TVC_SESSION_V1') || localStorage.getItem('TVC_SESSION_V1'); const s = raw && raw !== 'null' ? JSON.parse(raw) : null; return !!s && s.username === 'MASTERLEI'; }
+        catch (e) { return false; }
+    },
+    // The admin top bar. active: 'orient' | 'sys' | 'decks' | 'monitor' | 'attendance' | 'referrals' | 'growth'; opts.back as in html()
     // It fits one line at 1440px: the everyday destinations are pills, and Training Decks, Referrals and Switch view
     // sit under More (the More pill lights up when the page is one of them; Switch view comes out as its own lit pill
     // while the trainee view is on, so the way back is never hidden).
@@ -175,11 +180,12 @@ const PortalNav = {
         // it goes on those pages, and the smoke test wants the Back button on every page.
         const tv = PortalNav.traineeView();
         const switchBtn = (cls) => `<button type="button" class="${cls}" onclick="PortalNav.switchView()" title="${tv ? 'Back to the admin view' : 'See Virtual Circle Training Hub as a trainee does'}"${tv ? ' aria-pressed="true"' : ''}>${cls ? '' : PortalNav.icon('eye')}${tv ? 'Admin view' : 'Switch view'}</button>`;
-        const moreOn = active === 'decks' || active === 'referrals';
+        const moreOn = active === 'decks' || active === 'referrals' || active === 'growth';
         const more = `<button type="button" class="pn-pill pn-more${moreOn ? ' on' : ''}" aria-haspopup="true" aria-expanded="false" onclick="PortalNav.toggleMenu(this, event)" title="Training Decks, Referrals, Switch view">More${PortalNav.icon('chevron-down', 'tvc-ico pn-caret')}</button>`
             + `<div class="pn-menu">`
             + item('decks', '/decks/', 'slides', 'Training Decks', 'Every training deck, in The Virtual Circle look')
             + item('referrals', '/referrals.html', 'user-plus', 'Referrals', 'People referred from “Got a referral?” on the home page')
+            + (PortalNav.isMasterView() || active === 'growth' ? item('growth', '/growth.html', 'trend', 'Growth', 'Funnels, SEO & AI search, the Auto Marketer and leads (Master Account)') : '')
             + (tv ? '' : switchBtn(''))
             + `</div>`;
         return back
@@ -263,7 +269,7 @@ window.addEventListener('scroll', () => PortalNav.closeMenus(), true);
 // floating one is added. The Checks workflow also fails any page without one. The sign-in
 // and registration pages have their own "← Go to Main Portal" (.back-link), so they get none.
 (function () {
-    const PARENT = { '/core.html': '/programs.html', '/progress.html': '/core.html', '/admin-login.html': '/index.html?stay=1', '/registration.html': '/index.html?stay=1', '/blueprint.html': '/index.html?stay=1', '/orientation.html': '/index.html?stay=1', '/referrals.html': '/core.html', '/attendance.html': '/core.html', '/system.html': '/programs.html' };
+    const PARENT = { '/core.html': '/programs.html', '/progress.html': '/core.html', '/admin-login.html': '/index.html?stay=1', '/registration.html': '/index.html?stay=1', '/blueprint.html': '/index.html?stay=1', '/orientation.html': '/index.html?stay=1', '/referrals.html': '/core.html', '/attendance.html': '/core.html', '/system.html': '/programs.html', '/growth.html': '/system.html' };
     function ensureBack() {
         // Cloudflare serves pages without ".html" too (/, /index, /programs): the main page never gets one.
         const path = location.pathname.replace(/\/$/, '/index.html').replace(/^(\/[^.]*[^/.])$/, '$1.html');

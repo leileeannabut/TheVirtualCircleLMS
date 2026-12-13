@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Growth — The Virtual Circle VA Bootcamp</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/simulators/sim.css">
+<!-- Admin (Master Account): the Growth suite. Four tabs: 🧲 Funnels (the Funnel Designer: block-built landing pages published at
+     /go/<slug>, with a live preview and views → leads → registered → paid), 🔎 SEO & AI search (titles, canonical URL, Search
+     Console / Bing verification, robots / sitemap / llms.txt, IndexNow), 🤖 Auto Marketer (the scheduled jobs: daily posts, nurture
+     emails, the SEO blog, promo windows; each with a switch, Run now and the log) and 📇 Leads. The page is growth-admin.js; the
+     server side is functions/api/growth*.js. Linked from the admin bar's More menu (portal-nav.js) and System Management. -->
+<script src="/portal-nav.js"></script>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/control-room.css">
+<style>
+    .gr-wrap { width: 100%; min-width: 0; max-width: 1320px; margin: 0 auto; padding: 18px clamp(12px, 2.4vw, 28px) 40px; box-sizing: border-box; }   /* (min-width: the body is a flex column) */
+    .gr-hero { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; margin-bottom: 14px; }
+    .gr-hero h1 { margin: 0 0 4px; font: 800 26px var(--font-display, Outfit, sans-serif); color: #fff; }
+    .gr-hero p { margin: 0; color: #dfe5ff; font-weight: 600; font-size: 14px; max-width: 760px; }
+    .gr-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .gr-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 800; background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.25); white-space: nowrap; }
+    .gr-chip.ok::before, .gr-chip.warn::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
+    .gr-chip.warn::before { background: #f5b915; }
+    .gr-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
+    .gr-tab { border: 1.5px solid #c9bff0; background: #fff; color: #0f1b4d; padding: 9px 16px; border-radius: 12px; font: 800 14px var(--font-body, 'Plus Jakarta Sans', sans-serif); cursor: pointer; }
+    .gr-tab[aria-selected="true"] { background: #0f1b4d; border-color: #0f1b4d; color: #fff; box-shadow: inset 0 -3px 0 #f5b915; }
+    .gr-panel { display: none; } .gr-panel.on { display: block; }
+    .gr-card { background: #fff; border: 1px solid #e2dcf7; border-radius: 16px; padding: 16px 18px; margin: 0 0 14px; box-shadow: 0 1px 2px rgba(15,27,77,.05); min-width: 0; }
+    .gr-card h2 { margin: 0 0 4px; font: 800 18px var(--font-display, Outfit, sans-serif); color: #0f1b4d; }
+    .gr-card h3 { margin: 12px 0 6px; font: 800 15px var(--font-display, Outfit, sans-serif); color: #0f1b4d; }
+    .gr-card p.d { margin: 0 0 12px; color: #434d74; font-size: 13.5px; font-weight: 600; }
+    .gr-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .gr-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px; }
+    .gr-btn { border: 0; border-radius: 10px; padding: 8px 13px; font: 800 13px var(--font-body, 'Plus Jakarta Sans', sans-serif); cursor: pointer; background: #0f1b4d; color: #fff; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .gr-btn.blue { background: #2545d3; } .gr-btn.gold { background: #f5b915; color: #0f1b4d; } .gr-btn.ghost { background: #f6f3ff; color: #0f1b4d; box-shadow: inset 0 0 0 1.5px #c9bff0; }
+    .gr-btn.red { background: #fee4e2; color: #b42318; } .gr-btn:disabled { opacity: .55; cursor: default; }
+    .gr-field { display: grid; gap: 5px; font-size: 13px; font-weight: 800; color: #0f1b4d; margin: 0 0 10px; min-width: 0; }
+    .gr-field small { font-weight: 600; color: #5b6487; }
+    .gr-field input[type=text], .gr-field input[type=url], .gr-field input[type=number], .gr-field input[type=datetime-local], .gr-field select, .gr-field textarea, .gr-in {
+        width: 100%; box-sizing: border-box; padding: 9px 11px; border: 1.5px solid #d9d5ec; border-radius: 10px; font: 600 14px var(--font-body, 'Plus Jakarta Sans', sans-serif); color: #0f1b4d; background: #fff; min-width: 0; }
+    .gr-field textarea { min-height: 72px; resize: vertical; line-height: 1.45; }
+    .gr-check { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; font-weight: 700; color: #0f1b4d; margin: 0 0 10px; }
+    .gr-check input { margin-top: 3px; }
+    .gr-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+    table.gr-t { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .gr-t th { text-align: left; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: #5b3fc4; padding: 8px; border-bottom: 2px solid #e2dcf7; white-space: nowrap; }
+    .gr-t td { padding: 8px; border-bottom: 1px solid #eef2f7; vertical-align: top; color: #16214f; }
+    .gr-t td.n { font-variant-numeric: tabular-nums; font-weight: 800; text-align: right; white-space: nowrap; }
+    .gr-pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; background: #ece6ff; color: #5b3fc4; white-space: nowrap; }
+    .gr-pill.published, .gr-pill.posted, .gr-pill.paid, .gr-pill.ok, .gr-pill.active { background: #dcfce7; color: #15803d; }
+    .gr-pill.draft, .gr-pill.scheduled, .gr-pill.skipped, .gr-pill.registered { background: #fff0bf; color: #8a5a00; }
+    .gr-pill.error, .gr-pill.unsubscribed { background: #fee4e2; color: #b42318; }
+    .gr-msg { min-height: 1.3em; font-weight: 700; font-size: 13.5px; margin: 6px 0 0; } .gr-msg.ok { color: #15803d; } .gr-msg.err { color: #b42318; }
+    /* the Funnel Designer: blocks on the left, the live preview on the right */
+    .gr-editor { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 14px; align-items: start; }
+    @media (max-width: 1000px) { .gr-editor { grid-template-columns: minmax(0, 1fr); } }
+    .gr-block { border: 1.5px solid #e2dcf7; border-radius: 14px; padding: 10px 12px; margin: 0 0 10px; background: #fcfbff; }
+    .gr-block-head { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; }
+    .gr-block-head b { flex: 1; font-size: 14px; color: #0f1b4d; min-width: 0; }
+    .gr-block-head button { border: 0; background: #ece6ff; color: #0f1b4d; border-radius: 8px; width: 30px; height: 28px; cursor: pointer; font-weight: 800; }
+    .gr-preview { position: sticky; top: 90px; border: 1px solid #e2dcf7; border-radius: 16px; overflow: hidden; background: #fff; }
+    .gr-preview-bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #f6f3ff; border-bottom: 1px solid #e2dcf7; font-size: 12.5px; font-weight: 800; color: #5b3fc4; flex-wrap: wrap; }
+    .gr-preview iframe { display: block; width: 100%; height: 78vh; border: 0; background: #fff; }
+    .gr-preview.phone iframe { width: 390px; max-width: 100%; margin: 0 auto; border-left: 1px solid #e2dcf7; border-right: 1px solid #e2dcf7; }
+    @media (max-width: 1000px) { .gr-preview { position: static; } .gr-preview iframe { height: 70vh; } }
+    .gr-funnel-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; min-width: 220px; }
+    .gr-funnel-bar span { display: block; text-align: center; padding: 4px 2px; border-radius: 8px; background: #f6f3ff; font-size: 12px; font-weight: 800; color: #0f1b4d; }
+    .gr-funnel-bar small { display: block; font-size: 10px; color: #5b6487; font-weight: 700; }
+    .gr-post { border: 1px solid #e2dcf7; border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; background: #fff; min-width: 0; }
+    .gr-post textarea { width: 100%; box-sizing: border-box; min-height: 110px; border: 1.5px solid #d9d5ec; border-radius: 10px; padding: 8px 10px; font: 500 13.5px/1.45 var(--font-body, 'Plus Jakarta Sans', sans-serif); color: #16214f; resize: vertical; }
+    .gr-job { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; border: 1px solid #e2dcf7; border-radius: 14px; padding: 12px 14px; margin: 0 0 10px; background: #fcfbff; }
+    .gr-job > div { flex: 1 1 260px; min-width: 0; }
+    .gr-job b.t { font: 800 16px var(--font-display, Outfit, sans-serif); color: #0f1b4d; }
+    .gr-job p { margin: 4px 0 0; font-size: 13px; color: #434d74; font-weight: 600; overflow-wrap: anywhere; }
+    .gr-switch { position: relative; width: 46px; height: 26px; flex: none; }
+    .gr-switch input { opacity: 0; width: 0; height: 0; }
+    .gr-switch span { position: absolute; inset: 0; border-radius: 999px; background: #cbd5e1; cursor: pointer; transition: background .15s; }
+    .gr-switch span::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .15s; }
+    .gr-switch input:checked + span { background: #15803d; } .gr-switch input:checked + span::after { transform: translateX(20px); }
+    .gr-switch input:focus-visible + span { outline: 3px solid #f5b915; outline-offset: 2px; }
+    .gr-log { max-height: 340px; overflow: auto; font-size: 12.5px; }
+    .gr-sub { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 12px; }
+    .gr-sub button { border: 1.5px solid #e2dcf7; background: #fff; border-radius: 999px; padding: 6px 12px; font: 800 12.5px var(--font-body, 'Plus Jakarta Sans', sans-serif); color: #0f1b4d; cursor: pointer; }
+    .gr-sub button.on { background: #ece6ff; border-color: #5b3fc4; color: #5b3fc4; }
+    .gr-note { background: #fff6cf; border: 1px solid #f3dc8a; border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 700; color: #0f1b4d; margin: 0 0 12px; }
+    .gr-kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 12px; font-size: 13.5px; }
+    .gr-kv b { color: #0f1b4d; } .gr-kv span, .gr-kv a { overflow-wrap: anywhere; }
+    .gr-denied { display: none; }
+    body.gr-not-master .gr-main { display: none; } body.gr-not-master .gr-denied { display: block; }
+</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0f1b4d">
+<link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png">
+<script src="/pwa.js" defer></script>
+</head>
+<body class="cr-page">
+<script>
+    // Admins only (the server sends everyone else to admin sign-in too: functions/_middleware.js); the Growth suite itself is the
+    // Master Account's (every /api/growth* call checks it).
+    (function () {
+        try {
+            const raw = sessionStorage.getItem('TVC_SESSION_V1') || localStorage.getItem('TVC_SESSION_V1');
+            const s = raw && raw !== 'null' ? JSON.parse(raw) : null;
+            if (!s || s.userType !== 'Admin') window.location.replace('/admin-login.html');
+        } catch (e) { window.location.replace('/admin-login.html'); }
+    })();
+</script>
+<div class="sim-top">
+    <a class="sim-brand" href="/programs.html"><span>The Virtual Circle VA Bootcamp<small>Growth</small></span></a>
+    <div class="sim-nav">
+        <script>document.write(PortalNav.adminHtml('growth', { back: '/system.html' }));</script>
+    </div>
+</div>
+<div class="gr-wrap">
+    <section class="sim-hero cr-hero gr-hero">
+        <div class="cr-hero-text">
+            <div class="eyebrow">Admin · Master Account</div>
+            <h1>Growth</h1>
+            <p>Landing-page funnels, search and AI-search visibility, and the Auto Marketer that writes the posts, emails and articles on a schedule.</p>
+        </div>
+        <div class="gr-chips" id="gr-chips" aria-live="polite"></div>
+    </section>
+
+    <div class="gr-card gr-denied"><h2>For the Master Account</h2><p class="d">The Growth suite is managed from the Master Account. Sign in with it to use this page.</p></div>
+
+    <div class="gr-main">
+        <div class="gr-tabs" role="tablist" aria-label="Growth">
+            <button class="gr-tab" role="tab" id="tab-funnels" aria-controls="p-funnels" aria-selected="true" data-tab="funnels">Funnels</button>
+            <button class="gr-tab" role="tab" id="tab-seo" aria-controls="p-seo" aria-selected="false" data-tab="seo">SEO &amp; AI search</button>
+            <button class="gr-tab" role="tab" id="tab-auto" aria-controls="p-auto" aria-selected="false" data-tab="auto">Auto Marketer</button>
+            <button class="gr-tab" role="tab" id="tab-leads" aria-controls="p-leads" aria-selected="false" data-tab="leads">Leads</button>
+        </div>
+
+        <!-- 🧲 FUNNELS -->
+        <section class="gr-panel on" id="p-funnels" role="tabpanel" aria-labelledby="tab-funnels">
+            <div id="gr-funnel-list">
+                <div class="gr-card">
+                    <div class="gr-row" style="justify-content:space-between"><div><h2>Funnel pages</h2><p class="d">Landing pages built from blocks, published at <b>/go/&lt;address&gt;</b>. Views, email sign-ups, registrations and payments per funnel (last <select id="gr-f-days" class="gr-in" style="width:auto;padding:3px 6px"><option value="7">7</option><option value="30" selected>30</option><option value="90">90</option><option value="366">366</option></select> days).</p></div>
+                    <button class="gr-btn gold" id="gr-f-new" type="button">+ New funnel</button></div>
+                    <div class="gr-table-wrap"><table class="gr-t"><thead><tr><th>Funnel</th><th>Status</th><th>Views → leads → registered → paid</th><th></th></tr></thead><tbody id="gr-f-rows"><tr><td colspan="4">Loading…</td></tr></tbody></table></div>
+                    <p class="gr-msg" id="gr-f-msg"></p>
+                </div>
+            </div>
+            <div id="gr-funnel-editor" hidden>
+                <div class="gr-card">
+                    <div class="gr-row" style="justify-content:space-between"><h2 id="gr-e-title">New funnel</h2>
+                        <div class="gr-row"><button class="gr-btn ghost" type="button" id="gr-e-back">← All funnels</button><button class="gr-btn blue" type="button" id="gr-e-save">Save</button><button class="gr-btn gold" type="button" id="gr-e-pub">Save &amp; publish</button></div></div>
+                    <p class="gr-msg" id="gr-e-msg"></p>
+                </div>
+                <div class="gr-editor">
+                    <div>
+                        <div class="gr-card">
+                            <label class="gr-field">Name<input type="text" id="gr-e-name" maxlength="120" placeholder="e.g. Facebook ads: Case Management"></label>
+                            <label class="gr-field">Address<small>/go/… (letters, numbers and dashes)</small><input type="text" id="gr-e-slug" maxlength="60" placeholder="case-management"></label>
+                            <label class="gr-field">Search title<small>Blank: the name and the site name</small><input type="text" id="gr-e-st" maxlength="160"></label>
+                            <label class="gr-field">Search description<small>Blank: the hero's text</small><textarea id="gr-e-sd" maxlength="300"></textarea></label>
+                        </div>
+                        <div id="gr-e-blocks"></div>
+                        <div class="gr-card gr-row"><select class="gr-in" id="gr-e-addtype" style="flex:1 1 200px" aria-label="Block type"></select><button class="gr-btn" type="button" id="gr-e-add">+ Add block</button></div>
+                    </div>
+                    <div class="gr-preview" id="gr-preview">
+                        <div class="gr-preview-bar">Live preview <span style="flex:1"></span><button class="gr-btn ghost" type="button" id="gr-pv-desk">Desktop</button><button class="gr-btn ghost" type="button" id="gr-pv-phone">Phone</button><a class="gr-btn ghost" id="gr-pv-open" href="#" target="_blank" rel="noopener" hidden>Open live ↗</a></div>
+                        <iframe id="gr-pv" title="Live preview of the funnel page" sandbox="allow-same-origin"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 🔎 SEO & AI SEARCH -->
+        <section class="gr-panel" id="p-seo" role="tabpanel" aria-labelledby="tab-seo">
+            <div class="gr-grid2">
+                <div class="gr-card">
+                    <h2>Search settings</h2>
+                    <p class="d">Used in every public page's title, description, canonical link and share card.</p>
+                    <label class="gr-field">Site name<input type="text" id="s-site_name" maxlength="120"></label>
+                    <label class="gr-field">Home page title<input type="text" id="s-default_title" maxlength="160"></label>
+                    <label class="gr-field">Default description<small>About 150 characters</small><textarea id="s-default_description" maxlength="320"></textarea></label>
+                    <label class="gr-field">Keywords<small>Comma-separated</small><textarea id="s-keywords" maxlength="400"></textarea></label>
+                    <label class="gr-field">Canonical URL<small>Set this to the custom domain once it is live (https://www.yourdomain.com). Blank: the address the page is opened on.</small><input type="url" id="s-canonical_url" placeholder="https://www.yourdomain.com"></label>
+                    <label class="gr-field">Social share image<small>A path on this site (/img/…) or an https:// address; 1200×630 is best</small><input type="text" id="s-share_image" maxlength="300"></label>
+                    <label class="gr-field">Google Search Console verification<small>Search Console → Add property → URL prefix → HTML tag: paste the tag or its content value</small><input type="text" id="s-google_verification"></label>
+                    <label class="gr-field">Bing Webmaster Tools verification<small>Bing → Add site → HTML Meta Tag (msvalidate.01): paste the tag or its content value</small><input type="text" id="s-bing_verification"></label>
+                    <label class="gr-check"><input type="checkbox" id="s-ai_crawlers"> Allow AI crawlers (ChatGPT, Claude, Gemini, Perplexity, Copilot …) to read the public pages</label>
+                    <label class="gr-check"><input type="checkbox" id="s-indexnow"> Ping IndexNow (Bing, Copilot, Yandex …) when a funnel or article is published</label>
+                    <div class="gr-row"><button class="gr-btn blue" type="button" id="s-save">Save settings</button></div>
+                    <p class="gr-msg" id="s-msg"></p>
+                </div>
+                <div>
+                    <div class="gr-card">
+                        <h2>What crawlers see</h2>
+                        <p class="d">Made from these settings, the live Suites and prices, the published funnels and articles. Member and admin pages are never listed.</p>
+                        <div class="gr-kv" id="s-links"></div>
+                        <div class="gr-row" style="margin-top:12px"><button class="gr-btn ghost" type="button" id="s-indexnow-now">Ping IndexNow now</button></div>
+                        <p class="gr-msg" id="s-ix-msg"></p>
+                    </div>
+                    <div class="gr-card">
+                        <h2>Set up once</h2>
+                        <ol style="margin:0;padding-left:20px;font-size:13.5px;font-weight:600;color:#434d74;line-height:1.6">
+                            <li>When the custom domain is live, put it in <b>Canonical URL</b> and save.</li>
+                            <li>Google Search Console: add the site (URL prefix), choose <b>HTML tag</b>, paste it above, save, then press Verify there. Submit <b>/sitemap.xml</b> under Sitemaps.</li>
+                            <li>Bing Webmaster Tools: add the site, choose <b>HTML Meta Tag</b>, paste it above, save, Verify. Submit the sitemap (Bing also feeds Copilot and ChatGPT search). Or import from Search Console.</li>
+                            <li>IndexNow needs nothing else: its key is made and kept by the platform, at /indexnow-key.txt.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 🤖 AUTO MARKETER -->
+        <section class="gr-panel" id="p-auto" role="tabpanel" aria-labelledby="tab-auto">
+            <div class="gr-card">
+                <h2>Jobs</h2>
+                <p class="d">They run by themselves (each when it is due: posts daily, the blog every few days, emails checked every run). Switch any off, or run it now. Nothing is posted to a social network for you: the posts wait below to copy.</p>
+                <div id="a-jobs"></div>
+            </div>
+            <div class="gr-card">
+                <h2>Outside cron (optional)</h2>
+                <p class="d">The jobs are checked in the background while people use the site, at most every <b id="t-min">15</b> minutes. So they also run on quiet days, a free outside cron (cron-job.org, or a tiny Worker later) can call the address below every 15 minutes with the key as the <b>X-Growth-Key</b> header (method POST).</p>
+                <div class="gr-kv"><b>Address</b><span id="t-url"></span><b>Key</b><span id="t-key">—</span></div>
+                <div class="gr-row" style="margin-top:10px"><button class="gr-btn ghost" type="button" id="t-make">Make a new key</button></div>
+                <p class="gr-msg" id="t-msg"></p>
+            </div>
+            <div class="gr-sub" role="tablist" aria-label="Auto Marketer">
+                <button type="button" class="on" data-sub="posts">Social posts</button><button type="button" data-sub="emails">Nurture emails</button><button type="button" data-sub="blog">Blog</button><button type="button" data-sub="promo">Promo windows</button><button type="button" data-sub="log">Run log</button>
+            </div>
+            <div class="gr-sub-panel" data-subp="posts">
+                <div class="gr-card">
+                    <div class="gr-row" style="justify-content:space-between"><div><h2>Content calendar</h2><p class="d">One post per network a day, with hashtags and a tracked link. Edit, copy, post it yourself, then mark it posted.</p></div>
+                    <div class="gr-row"><label class="gr-field" style="margin:0">Written at (UTC hour)<input type="number" min="0" max="23" id="a-social-hour" style="width:90px"></label><button class="gr-btn ghost" type="button" id="a-social-save">Save</button></div></div>
+                    <div id="a-posts"></div>
+                </div>
+            </div>
+            <div class="gr-sub-panel" data-subp="emails" hidden>
+                <div class="gr-card">
+                    <h2>Nurture sequence</h2>
+                    <p class="d">Sent to funnel leads who ticked the consent box, the given number of days after they signed up. It stops when they register, pay or unsubscribe. Placeholders: {{first_name}}, {{link}}, {{offer}}, {{programs}}, {{site_name}}. Every email gets a one-click unsubscribe link.</p>
+                    <div id="a-email-note"></div>
+                    <label class="gr-field" style="max-width:220px">Daily send cap<input type="number" min="1" max="5000" id="a-cap"></label>
+                    <div id="a-templates"></div>
+                    <div class="gr-row"><button class="gr-btn ghost" type="button" id="a-tpl-add">+ Add an email</button><button class="gr-btn blue" type="button" id="a-tpl-save">Save the sequence</button></div>
+                    <p class="gr-msg" id="a-tpl-msg"></p>
+                </div>
+            </div>
+            <div class="gr-sub-panel" data-subp="blog" hidden>
+                <div class="gr-card">
+                    <h2>SEO blog</h2>
+                    <p class="d">A new article about one of the Suites every few days, at /blog. Published automatically, or kept as a draft until you approve it.</p>
+                    <div class="gr-row">
+                        <label class="gr-field" style="margin:0">Every (days)<input type="number" min="1" max="60" id="a-blog-every" style="width:90px"></label>
+                        <label class="gr-field" style="margin:0">At (UTC hour)<input type="number" min="0" max="23" id="a-blog-hour" style="width:90px"></label>
+                        <label class="gr-field" style="margin:0">Mode<select id="a-blog-mode"><option value="draft">Queue for my approval</option><option value="publish">Publish automatically</option></select></label>
+                        <button class="gr-btn ghost" type="button" id="a-blog-save">Save</button><button class="gr-btn" type="button" id="a-blog-new">+ Write one myself</button>
+                    </div>
+                    <p class="gr-msg" id="a-blog-msg"></p>
+                    <div id="a-blog-edit" hidden class="gr-card" style="background:#fcfbff">
+                        <label class="gr-field">Title<input type="text" id="b-title" maxlength="140"></label>
+                        <label class="gr-field">Address<small>/blog/…</small><input type="text" id="b-slug" maxlength="60"></label>
+                        <label class="gr-field">Description<textarea id="b-desc" maxlength="300"></textarea></label>
+                        <label class="gr-field">Text<small>## heading, - list item, **bold**, [link](/start); a blank line between paragraphs</small><textarea id="b-body" style="min-height:260px"></textarea></label>
+                        <div class="gr-row"><button class="gr-btn blue" type="button" id="b-save">Save</button><button class="gr-btn ghost" type="button" id="b-preview">Preview</button><button class="gr-btn ghost" type="button" id="b-cancel">Close</button></div>
+                        <iframe id="b-pv" title="Article preview" sandbox="allow-same-origin" style="width:100%;height:60vh;border:1px solid #e2dcf7;border-radius:12px;margin-top:10px" hidden></iframe>
+                    </div>
+                    <div class="gr-table-wrap"><table class="gr-t"><thead><tr><th>Article</th><th>Status</th><th>Date</th><th></th></tr></thead><tbody id="a-blog-rows"></tbody></table></div>
+                </div>
+            </div>
+            <div class="gr-sub-panel" data-subp="promo" hidden>
+                <div class="gr-card">
+                    <h2>Promo windows</h2>
+                    <p class="d">Switch the launch promo (free VA Foundational Suite slots) on and off on a schedule, or feature a paying member's referral code (50% off a first Suite). The active offer goes into the posts, the emails and the funnels' promo banners.</p>
+                    <div class="gr-row" style="align-items:flex-end">
+                        <label class="gr-field" style="margin:0">Kind<select id="w-kind"><option value="launch">Launch promo</option><option value="referral">Referral code</option></select></label>
+                        <label class="gr-field" style="margin:0">Code<input type="text" id="w-code" maxlength="6" style="width:110px" placeholder="ABC123"></label>
+                        <label class="gr-field" style="margin:0">Slots<input type="number" id="w-slots" min="1" max="10000" style="width:100px" placeholder="50"></label>
+                        <label class="gr-field" style="margin:0">Starts<input type="datetime-local" id="w-start"></label>
+                        <label class="gr-field" style="margin:0">Ends<input type="datetime-local" id="w-end"></label>
+                        <label class="gr-field" style="margin:0;flex:1 1 220px">Banner text (optional)<input type="text" id="w-label" maxlength="200"></label>
+                        <button class="gr-btn gold" type="button" id="w-add">Add window</button>
+                    </div>
+                    <p class="gr-msg" id="w-msg"></p>
+                    <div class="gr-table-wrap"><table class="gr-t"><thead><tr><th>Window</th><th>When</th><th>State</th><th></th></tr></thead><tbody id="w-rows"></tbody></table></div>
+                </div>
+            </div>
+            <div class="gr-sub-panel" data-subp="log" hidden>
+                <div class="gr-card"><h2>Run log</h2><p class="d">What each job did, newest first.</p><div class="gr-log gr-table-wrap"><table class="gr-t"><thead><tr><th>When (UTC)</th><th>Job</th><th>Result</th><th>Note</th></tr></thead><tbody id="a-log"></tbody></table></div></div>
+            </div>
+        </section>
+
+        <!-- 📇 LEADS -->
+        <section class="gr-panel" id="p-leads" role="tabpanel" aria-labelledby="tab-leads">
+            <div class="gr-card">
+                <div class="gr-row" style="justify-content:space-between"><div><h2>Leads</h2><p class="d">People who gave their email (with consent) on a funnel's form. Registered and paid are read from their accounts and the ledger.</p></div>
+                <a class="gr-btn gold" id="l-csv" href="/api/growth-leads?format=csv">Export CSV</a></div>
+                <div class="gr-row" style="margin:0 0 10px">
+                    <input class="gr-in" type="search" id="l-q" placeholder="Search name or email" style="flex:1 1 220px;width:auto" aria-label="Search leads">
+                    <select class="gr-in" id="l-status" style="width:auto" aria-label="Status"><option value="">Every status</option><option>active</option><option>registered</option><option>paid</option><option>completed</option><option>unsubscribed</option></select>
+                    <select class="gr-in" id="l-source" style="width:auto" aria-label="Funnel"><option value="">Every funnel</option></select>
+                </div>
+                <div class="gr-row" id="l-counts" style="margin:0 0 10px"></div>
+                <div class="gr-table-wrap"><table class="gr-t"><thead><tr><th>Lead</th><th>Status</th><th>Funnel / source</th><th>Emails</th><th>Signed up</th><th></th></tr></thead><tbody id="l-rows"></tbody></table></div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<script src="/app.js"></script>
+<script src="/portal.js"></script>
+<script src="/growth-admin.js"></script>
+</body>
+</html>
