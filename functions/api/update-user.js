@@ -28,7 +28,7 @@ export async function onRequestPost({ request, env }) {
     // trainer is in no batch and is given none when their account is approved
     // (update-status.js), so there is none to set here either.
     if (body.batchId !== undefined && user.user_type === 'Admin' && String(body.batchId).trim()) {
-        return json({ success: false, error: 'A trainer has no Batch ID: a batch is a group of trainees going through the course together.' }, 400);
+        return json({ success: false, error: 'A trainer has no Batch ID: a batch is a group of learners going through the course together.' }, 400);
     }
     if (body.batchId !== undefined && user.user_type !== 'Admin') {
         // A Batch ID set here is B + the date the batch started, as MMDDYY (B100926 for 9 October 2026) —

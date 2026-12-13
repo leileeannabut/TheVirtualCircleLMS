@@ -362,9 +362,9 @@ export async function onRequestPost({ request, env }) {
     // A trainer reads a trainee's; a trainee works on their own. An admin has no drive of their own here.
     const mine = admin ? '' : s.username;
     const who = mine || (admin && typeof b.traineeId === 'string' ? b.traineeId.slice(0, 120) : '');
-    if (!who) return json({ error: 'Sign in as a trainee to use the Backup Drive.', code: 'DRIVE_NOT_A_TRAINEE' }, 403);
+    if (!who) return json({ error: 'Sign in as a learner to use the Backup Drive.', code: 'DRIVE_NOT_A_TRAINEE' }, 403);
     if (action === 'report') return json({ report: driveReport(who, await driveRead(env, who), (await namesOf(env, [who]))[who]) });
-    if (!mine && action !== 'status' && action !== 'checkFor') return json({ error: 'A trainer can read a trainee\'s Backup Drive, not change it.' }, 403);
+    if (!mine && action !== 'status' && action !== 'checkFor') return json({ error: 'A trainer can read a learner\'s Backup Drive, not change it.' }, 403);
     if (!driveConfigured(env)) return json({ drive: driveStatus(env, null) });
     let rec = await driveRead(env, who);
     try {
@@ -418,7 +418,7 @@ export async function onRequestPost({ request, env }) {
         }
         if (action === 'checkFor') {
             // A trainer refreshes the last check with the trainee's own (sealed) access: read-only, nothing is made again.
-            if (!rec.builtAt) return json({ error: 'This trainee hasn\'t built the structure yet.', report: driveReport(who, rec) }, 400);
+            if (!rec.builtAt) return json({ error: 'This learner hasn\'t built the structure yet.', report: driveReport(who, rec) }, 400);
             const out = await driveVerify(env, who, rec);
             return json({ verified: out, report: driveReport(who, rec, (await namesOf(env, [who]))[who]) });
         }

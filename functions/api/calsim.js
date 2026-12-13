@@ -72,12 +72,12 @@ export async function onRequestPost({ request, env }) {
         return json({ success: true, data: d });
     }
 
-    if (body.scorecard) return json({ success: false, error: 'Trainer scorecards were removed: give the trainee feedback in the review instead.' }, 410);
+    if (body.scorecard) return json({ success: false, error: 'Trainer scorecards were removed: give the learner feedback in the review instead.' }, 410);
 
     if (body.exclude) {
         if (!admin) return json({ success: false, error: 'Admin access required.' }, 403);
         const c = body.exclude, user = clean(c.user, 80), track = TRACKS.includes(c.track) ? c.track : '';
-        if (!user || !track || !Array.isArray(c.ids)) return json({ success: false, error: 'A trainee, a simulator and the appointments are required.' }, 400);
+        if (!user || !track || !Array.isArray(c.ids)) return json({ success: false, error: 'A learner, a simulator and the appointments are required.' }, 400);
         const ids = [...new Set(c.ids.map(x => clean(x, 120)).filter(Boolean))].slice(0, 60);
         const row = await db.prepare(`SELECT data FROM calsim_records WHERE username = ?`).bind(user).first();
         const d = (row && parse(row.data)) || { v: 2, drafts: {}, autos: [], submissions: [], reviews: {}, external: [] };

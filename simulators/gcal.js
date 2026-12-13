@@ -725,7 +725,7 @@ function renderSide() {
     const side = $('#gc-side'); side.classList.toggle('off', !S.side);
     const box = (c) => `<label><input type="checkbox" data-cal="${c.id}" ${S.hidden[c.id] ? '' : 'checked'}><span class="box" style="border-color:${calColor(c.id)};background:${S.hidden[c.id] ? '#fff' : calColor(c.id)}">${S.hidden[c.id] ? '' : `<svg viewBox="0 0 24 24"><path d="${P.check}"/></svg>`}</span>${esc(c.name)}</label>`;
     side.innerHTML = `<button class="gc-create" data-a="create">${PLUS}Create</button>${miniHtml()}
-        <div class="cals"><h4>My calendars</h4>${GCAL_CALENDARS.filter(c => !c.other).map(box).join('')}<h4>Other calendars</h4>${GCAL_CALENDARS.filter(c => c.other).map(box).join('')}${BLANK ? '' : `<button class="txt" data-a="cc-open" style="padding:0 6px;height:30px;margin:10px 0 0 2px" title="${Sim.isAdmin() && !RV ? 'Choose the colors of the calendars and of the existing schedule, for everyone' : RV ? 'The colors as this trainee sees them' : 'Choose your own colors for the calendars and the existing schedule'}">🎨 Color coding</button>`}</div>`;
+        <div class="cals"><h4>My calendars</h4>${GCAL_CALENDARS.filter(c => !c.other).map(box).join('')}<h4>Other calendars</h4>${GCAL_CALENDARS.filter(c => c.other).map(box).join('')}${BLANK ? '' : `<button class="txt" data-a="cc-open" style="padding:0 6px;height:30px;margin:10px 0 0 2px" title="${Sim.isAdmin() && !RV ? 'Choose the colors of the calendars and of the existing schedule, for everyone' : RV ? 'The colors as this learner sees them' : 'Choose your own colors for the calendars and the existing schedule'}">🎨 Color coding</button>`}</div>`;
     placeScores();   // (📊 Your scores, under Other calendars)
 }
 function layoutDay(evs) {
@@ -792,7 +792,7 @@ function agendaHtml(list, emptyText) {
 }
 function renderMain() {
     renderMainInner();
-    if (G.admin) $('#gc-main').insertAdjacentHTML('afterbegin', `<div class="adm" role="status"><b>Editing the ${WW('attorney’s')} weekly schedule for everyone.</b> Add, change, move or delete appointments on the ${WW('Attorney’s Calendar')}: every trainee gets the change.
+    if (G.admin) $('#gc-main').insertAdjacentHTML('afterbegin', `<div class="adm" role="status"><b>Editing the ${WW('attorney’s')} weekly schedule for everyone.</b> Add, change, move or delete appointments on the ${WW('Attorney’s Calendar')}: every learner gets the change.
         <span style="margin-left:auto;display:flex;gap:6px"><button class="pill" data-a="admin-reset">Restore the original</button><button class="blue" data-a="admin-edit">Done</button></span></div>`);
 }
 function renderMainInner() {
@@ -815,7 +815,7 @@ function renderRail() {
     const b = (on, attrs, icon, label, badge) => `<button class="rb ${on ? 'on' : ''}" ${attrs}>${ic(icon)}<span>${label}</span>${badge ? `<span class="badge">${badge}</span>` : ''}</button>`;
     $('#gc-rail').innerHTML = `<div class="rb-group">
             ${OPEN ? '' : b(S.panel === 'requests', 'data-a="panel" data-p="requests"', 'req', 'Calendar requests', open)}
-            ${Sim.isAdmin() ? `<a class="rb" id="gc-evals-link" href="${REVIEW_PAGE}" title="Trainee Evaluations: the submissions with their AI review, and your trainees' calendars">${ic('notes')}<span>Trainee evaluations</span></a>`   // (a trainer goes to the Trainee Evaluations page: a plain link, in this tab, like every Portal page)
+            ${Sim.isAdmin() ? `<a class="rb" id="gc-evals-link" href="${REVIEW_PAGE}" title="Learner Evaluations: the submissions with their AI review, and your learners' calendars">${ic('notes')}<span>Learner evaluations</span></a>`   // (a trainer goes to the Learner Evaluations page: a plain link, in this tab, like every Portal page)
                 : b(S.panel === 'evals', 'data-a="evals"', 'notes', 'My feedback', EV.ready)}</div>
         <div class="rb-group rb-end">${cloudHtml()}${Sim.isAdmin() || RV ? '' : '<button class="blue" data-a="submit-eval">🤖 Get AI feedback</button>'}</div>`;
 }
@@ -933,7 +933,7 @@ function reviewRows(e, notif) {
         ['Notes', e.desc ? 'Shown below' : none('None')]
     ];
     return `<div class="row gc-rvf"><span></span><div class="sub" style="background:#f1f3f4;border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.5">
-        <b style="display:block;margin-bottom:2px">👁 What the trainee entered</b>${rows.map(([k, v]) => `<div><span style="color:#5f6368">${k}:</span> ${v}</div>`).join('')}</div></div>`;
+        <b style="display:block;margin-bottom:2px">👁 What the learner entered</b>${rows.map(([k, v]) => `<div><span style="color:#5f6368">${k}:</span> ${v}</div>`).join('')}</div></div>`;
 }
 function openDetail(iid, rect) {
     closeAll();
@@ -1069,7 +1069,7 @@ function colorDialog() {
         <h4>The existing schedule, by type</h4>${SCHEDULE_TYPES.map(ty => { const n = ROWS.filter(r => r.type === ty).length; return `<div class="cc-row"><span>${esc(ty)} <em>${n} in the week</em></span>${sw('type', ty, pick.type[ty] || '', fallbackType(ty))}</div>`; }).join('')}
         <p class="cc-note">${forEveryone
             ? 'Applies to everyone on this simulator. An appointment you colored yourself keeps its own color; a person’s own events keep theirs. The first swatch is the default.'
-            : WW('Your own colors, saved to your account — other trainees keep theirs. The first swatch hands a row back to the default color. This is only how the calendar looks to you: the color of an appointment you book is set in the event itself, and that is what the attorney’s rule is checked against.')}</p>
+            : WW('Your own colors, saved to your account — other learners keep theirs. The first swatch hands a row back to the default color. This is only how the calendar looks to you: the color of an appointment you book is set in the event itself, and that is what the attorney’s rule is checked against.')}</p>
         <button type="button" class="txt" data-cc-clear style="padding:0 6px;height:28px">${forEveryone ? 'Clear all colors' : 'Back to the default colors'}</button></div>`;
     dialog('Color coding', body(), async () => {
         if (!forEveryone) {
@@ -1116,7 +1116,7 @@ function colorLegend() {
             const cs = typeColors(ty);
             return `<div class="cc-row"><span>${esc(ty)} <em>${n} in the week</em></span><span class="cc-sw">${cs.length ? cs.map(chip).join('') : dot('#9aa0a6')}</span></div>`;
         }).join('')}
-        <p class="cc-note">The colors as this trainee sees them: the program’s coding, and their own on top of it.</p></div>`;
+        <p class="cc-note">The colors as this learner sees them: the program’s coding, and their own on top of it.</p></div>`;
     dialog('Color coding', body, () => {}, 'Close');
     const x = gc().lastElementChild.querySelector('[data-x]'); if (x) x.remove();
 }
@@ -1180,7 +1180,7 @@ function settings(anchor) {
         ${Sim.isAdmin() || BLANK ? '' : '<button class="txt" data-a="cc-open" style="margin-top:2px;padding:0">🎨 Color coding</button>'}
         ${Sim.isAdmin() && !BLANK ? `<button class="txt" data-a="admin-edit" style="margin-top:2px;padding:0">${G.admin ? 'Stop editing the weekly schedule' : '✎ Edit the weekly schedule (everyone)'}</button>
         <button class="txt" data-a="cc-open" style="margin-top:2px;padding:0">🎨 Color coding (everyone)</button>
-        <a class="txt" href="${REVIEW_PAGE}" style="display:block;margin-top:2px;padding:0;line-height:36px;text-decoration:none">🖥 Trainee evaluations (live review)</a>` : ''}</div>`);
+        <a class="txt" href="${REVIEW_PAGE}" style="display:block;margin-top:2px;padding:0;line-height:36px;text-decoration:none">🖥 Learner evaluations (live review)</a>` : ''}</div>`);
 }
 
 /* ---------- moving around ---------- */
@@ -1251,7 +1251,7 @@ function reviewScoresHTML() {
         ${resRows(r)}</div>
         <div><div class="res-r"><h5><span>👤 Your feedback</span><span>${rv.score != null ? 'given' : 'to review'}</span></h5>
             <p style="margin:0 0 6px"><label>Score (0–100)<br><input type="number" min="0" max="100" id="rv-score" value="${rv.score != null ? esc(rv.score) : ''}" style="width:90px;font:inherit;padding:6px 8px;border:1px solid #dadce0;border-radius:6px"></label></p>
-            <p style="margin:0 0 6px"><label>Overall comment to the trainee<br><textarea id="rv-comment" rows="3" style="width:100%;box-sizing:border-box;font:inherit;padding:6px 8px;border:1px solid #dadce0;border-radius:6px">${esc(rv.comment || '')}</textarea></label></p>
+            <p style="margin:0 0 6px"><label>Overall comment to the learner<br><textarea id="rv-comment" rows="3" style="width:100%;box-sizing:border-box;font:inherit;padding:6px 8px;border:1px solid #dadce0;border-radius:6px">${esc(rv.comment || '')}</textarea></label></p>
             ${r.results.map((x, i) => `<p style="margin:0 0 6px"><label>${esc(x.head)}<br><input id="rv-t${i}" maxlength="400" value="${esc((rv.tasks || {})['r' + i] || '')}" placeholder="Comment on this request (optional)" style="width:100%;box-sizing:border-box;font:inherit;padding:6px 8px;border:1px solid #dadce0;border-radius:6px"></label></p>`).join('')}
             <button class="blue" data-a="rv-save">${rv.score != null ? 'Update feedback' : 'Save feedback'}</button></div></div></div>`;
 }
@@ -1290,7 +1290,7 @@ async function liveStart(again) {
         const [dr, j] = await Promise.all([
             Sim.fetchRetry(EV_API + '?draft=' + encodeURIComponent(GCAL_TRACK || 'standard') + '&user=' + encodeURIComponent(RV.user), { credentials: 'include' }).then(r => r.json()),
             recFetch(RV.user)]);
-        if (!j.me || !j.me.admin) throw new Error('Viewing a trainee’s calendar is for admins.');
+        if (!j.me || !j.me.admin) throw new Error('Viewing a learner’s calendar is for admins.');
         if (!dr || !dr.success) throw new Error((dr && dr.error) || 'Their calendar couldn’t be loaded.');
         RV.name = (dr.person && dr.person.name) || (j.person && j.person.name) || RV.user;
         RV.batch = (dr.person && dr.person.batch) || (j.person && j.person.batch) || '';   // (internal: dates the Calendaring Activity's check; never shown)
@@ -1329,14 +1329,14 @@ async function loadTrainees() {
         ((a && a.success && a.drafts) || []).filter(d => d.track === (GCAL_TRACK || 'standard')).forEach(d => add(d.username, d.name));
         TRAINEES.list = Object.values(people).sort((x, y) => x.name.localeCompare(y.name));
         TRAINEES.err = '';
-    } catch (e) { TRAINEES.err = 'Your trainees couldn’t be loaded.'; }
+    } catch (e) { TRAINEES.err = 'Your learners couldn’t be loaded.'; }
     TRAINEES.busy = false; renderScores();
 }
 function traineePickHTML(cur) {
     if (!isTrainer() || BLANK && !RV) return '';
-    if (!TRAINEES.list) { loadTrainees(); return `<p class="lead" style="margin:0 0 10px">👥 ${TRAINEES.err ? esc(TRAINEES.err) : 'Loading your trainees…'}</p>`; }
-    return `<label style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px;font-weight:600;color:#102a78">👥 Trainee <select id="tv-trainee" aria-label="Choose a trainee" style="font:inherit;font-weight:500;padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;max-width:100%">
-        <option value="">${RV ? '← Back to the simulator' : 'Choose a trainee to view…'}</option>
+    if (!TRAINEES.list) { loadTrainees(); return `<p class="lead" style="margin:0 0 10px">👥 ${TRAINEES.err ? esc(TRAINEES.err) : 'Loading your learners…'}</p>`; }
+    return `<label style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px;font-weight:600;color:#102a78">👥 Learner <select id="tv-trainee" aria-label="Choose a learner" style="font:inherit;font-weight:500;padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;max-width:100%">
+        <option value="">${RV ? '← Back to the simulator' : 'Choose a learner to view…'}</option>
         ${TRAINEES.list.map(p => `<option value="${esc(p.username)}" ${p.username === cur ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></label>`;
 }
 function openTrainee(u) {
@@ -1350,7 +1350,7 @@ function liveScoresHTML() {
             <button class="txt" data-a="tv-refresh">🔄 Refresh</button></p>${RV.empty ? '' : enteredHTML()}${S.result && !RV.empty ? checkSection(S.result, false, 'Their calendar, checked (automated): every entry against the activity') : ''}`;
     const when = cardWhen;
     return `<h2>📊 Check · ${esc(RV.name)} · ${esc(CFG.label)}</h2>${traineePickHTML(RV.user)}
-        <p class="lead" style="margin:0 0 12px">${RV.empty ? 'Nothing saved to their account on this simulator yet.' : `Their calendar as they last saved it${RV.savedAt ? ', ' + esc(when(RV.savedAt)) : ''}. It’s above, read only. Give your feedback in <a href="${esc(REVIEW_PAGE)}">📋 Trainee Evaluations</a> once they submit it.`}
+        <p class="lead" style="margin:0 0 12px">${RV.empty ? 'Nothing saved to their account on this simulator yet.' : `Their calendar as they last saved it${RV.savedAt ? ', ' + esc(when(RV.savedAt)) : ''}. It’s above, read only. Give your feedback in <a href="${esc(REVIEW_PAGE)}">📋 Learner Evaluations</a> once they submit it.`}
             <button class="txt" data-a="tv-refresh">🔄 Refresh</button></p>${RV.empty ? '' : enteredHTML()}
         <div>${S.result ? liveCheckHTML() : ''}</div>`;
 }
@@ -1416,7 +1416,7 @@ function renderScores() {
     const btn = `<div style="margin:2px 0 10px"><button class="blue" data-a="check">Check my calendar</button></div>`;
     const hint = `<p class="lead">Click <b>Check my calendar</b> to check ${OPEN ? 'your appointments' : 'what the callers asked for'} against the ${WW('attorney’s')} rules. Your score shows here.</p>`;
     const check = S.result ? checkSection(S.result) : BLANK ? '<div id="gc-check"></div>' : `<div id="gc-check">${hint}</div>`;
-    const pickT = isTrainer() && !BLANK ? `<div class="res-r" id="tv-choose"><h5><span>👁 View a trainee’s calendar</span><span></span></h5>${traineePickHTML('')}</div>` : '';
+    const pickT = isTrainer() && !BLANK ? `<div class="res-r" id="tv-choose"><h5><span>👁 View a learner’s calendar</span><span></span></h5>${traineePickHTML('')}</div>` : '';
     box.innerHTML = `${pickT}<h2>📊 Your scores</h2>${btn}<div class="sc-grid${side ? '' : ' one'}"><div>${check}</div>${side ? `<div>${side}</div>` : ''}</div>`;
 }
 async function mineStart() {   // a signed-in trainee's submissions and the trainer's feedback (a guest has none)
@@ -1449,7 +1449,7 @@ function evalPayload() {
         rules: { collectFromEveryCaller: GCAL_RULES.collect.map(WW), title: WW(GCAL_RULES.title), scheduling: GCAL_RULES.scheduling.map(WW), notes: GCAL_RULES.notes.map(WW), office: GCAL_OFFICE },
         requests: S.reqs.map(q => { const R = reqDef(q.id) || {}; return { kind: R.kind, caller: R.name, type: R.type, callerSaid: R.said, canDo: R.kind === 'cancel' ? '' : availText(q, R) }; }),
         appointments,
-        bookedFrom: OPEN ? 'the trainee\'s Calendar Management mock calls (no written requests): judge each appointment against the rules, and what the caller asked as far as the description shows it' : 'the calendar requests below',
+        bookedFrom: OPEN ? 'the learner\'s Calendar Management mock calls (no written requests): judge each appointment against the rules, and what the caller asked as far as the description shows it' : 'the calendar requests below',
         automatedCheck: { score: r.score, requestsFullyRight: `${r.right} of ${r.results.length}`, changedWithoutARequest: r.extra, attorneyAppointmentsChanged: r.changed || [],
             results: r.results.map(x => ({ request: x.head, points: `${Math.round(x.pts * 10) / 10}/${x.max}`, when: x.when || '', met: x.items.filter(i => i.ok).map(i => i.t), missed: x.items.filter(i => !i.ok).map(i => i.t) })) } } };
 }
@@ -1485,7 +1485,7 @@ function trimPayload(p) {
     return p;
 }
 async function submitEval() {
-    if (Sim.isAdmin()) { snack('Admin preview: only a trainee gets AI feedback here.'); return; }
+    if (Sim.isAdmin()) { snack('Admin preview: only a learner gets AI feedback here.'); return; }
     if (EV.busy) return;
     const p = trimPayload(evalPayload());
     if (!p.calendar.appointments.length && !p.calendar.automatedCheck.results.some(x => x.met.length) && !(p.calendar.automatedCheck.attorneyAppointmentsChanged || []).length) { snack('Book the appointments first, then get feedback on them.'); return; }

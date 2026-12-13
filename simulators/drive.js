@@ -105,7 +105,7 @@ function traineeHTML() {
     const n = D ? (D.standard || []).length : 0;
     let body;
     if (!D) body = `<p class="drv-p">Checking your Backup Drive…</p>`;
-    else if (!D.configured) body = `<p class="drv-p">The Backup Drive isn't switched on for this site yet — an admin sets it up once (README → 📂 The trainee's Backup Drive). Nothing else is blocked.</p>`;
+    else if (!D.configured) body = `<p class="drv-p">The Backup Drive isn't switched on for this site yet — an admin sets it up once (README → 📂 The learner's Backup Drive). Nothing else is blocked.</p>`;
     else if (!D.connected) {
         preloadGis();
         body = `<p class="drv-p">Connect the Google account you want to practice on — a personal Gmail address is fine. The Portal asks Google for <b>drive.file</b> only: it can see and change the folders and files it makes here, and nothing else in your Drive. Everything it makes stays yours, and you can disconnect at any time.</p>
@@ -151,17 +151,17 @@ function traineeHTML() {
 
 /* ---------- the trainer's page: every trainee's drive ---------- */
 function trainerHTML() {
-    if (!reports) return `<div class="drv-cardw"><div class="drv-body"><p class="drv-p">Loading the trainees' Backup Drives…</p>${err ? `<div class="drv-bad">${esc(err)}</div>` : ''}</div></div>`;
+    if (!reports) return `<div class="drv-cardw"><div class="drv-body"><p class="drv-p">Loading the learners' Backup Drives…</p>${err ? `<div class="drv-bad">${esc(err)}</div>` : ''}</div></div>`;
     const rows = Object.values(reports).filter((r) => !query || `${r.name} ${r.traineeId} ${r.email}`.toLowerCase().includes(query.toLowerCase()))
         .sort((a, b) => String(a.name || a.traineeId).localeCompare(String(b.name || b.traineeId)));
     const when = (t) => t ? new Date(t).toLocaleString() : '—';
     return `<div class="drv-cardw">
-      <div class="drv-head"><div><div class="drv-eyebrow">Admins · Automated scoring</div><h3>📂 Trainees' Backup Drives</h3></div>
-        <input class="drv-in drv-search" placeholder="Search name or email" value="${esc(query)}" oninput="PortalDrive.search(this.value)" aria-label="Search trainees"></div>
+      <div class="drv-head"><div><div class="drv-eyebrow">Admins · Automated scoring</div><h3>📂 Learners' Backup Drives</h3></div>
+        <input class="drv-in drv-search" placeholder="Search name or email" value="${esc(query)}" oninput="PortalDrive.search(this.value)" aria-label="Search learners"></div>
       <div class="drv-body">
-        ${reportsConfigured ? '' : `<div class="drv-bad">The Backup Drive isn't switched on yet: set <b>GOOGLE_CLIENT_ID</b> and <b>GOOGLE_CLIENT_SECRET</b> on this Pages project (README → 📂 The trainee's Backup Drive).</div>`}
-        <p class="drv-p">Every graded setup is scored against the firm's ${rows.length ? rows[0].standard : 16}-folder structure and saved as the <b>Backup Drive Setup</b> simulator result, so it shows with the trainee's other scores. <b>↻ Check now</b> asks Google, on the trainee's own access, whether their folders are still there; it changes nothing in their Drive.</p>
-        ${rows.length ? `<div class="drv-scroll"><table class="drv-table"><thead><tr><th>Trainee</th><th>Google</th><th>Score</th><th>Attempts</th><th>Built</th><th>Last check</th><th>Missing</th><th>Filed</th><th></th></tr></thead><tbody>
+        ${reportsConfigured ? '' : `<div class="drv-bad">The Backup Drive isn't switched on yet: set <b>GOOGLE_CLIENT_ID</b> and <b>GOOGLE_CLIENT_SECRET</b> on this Pages project (README → 📂 The learner's Backup Drive).</div>`}
+        <p class="drv-p">Every graded setup is scored against the firm's ${rows.length ? rows[0].standard : 16}-folder structure and saved as the <b>Backup Drive Setup</b> simulator result, so it shows with the learner's other scores. <b>↻ Check now</b> asks Google, on the learner's own access, whether their folders are still there; it changes nothing in their Drive.</p>
+        ${rows.length ? `<div class="drv-scroll"><table class="drv-table"><thead><tr><th>Learner</th><th>Google</th><th>Score</th><th>Attempts</th><th>Built</th><th>Last check</th><th>Missing</th><th>Filed</th><th></th></tr></thead><tbody>
           ${rows.map((r) => `<tr>
             <td><b>${esc(r.name || r.traineeId)}</b>${r.name ? `<div class="drv-sub">${esc(r.traineeId)}</div>` : ''}</td>
             <td>${r.connected ? `✓ ${esc(r.email || 'connected')}` : '<span class="drv-sub">not connected</span>'}</td>
@@ -173,7 +173,7 @@ function trainerHTML() {
             <td>${r.copies || 0}</td>
             <td>${r.builtAt && r.connected ? `<button type="button" class="drv-mini" onclick="PortalDrive.checkFor('${esc(r.traineeId)}')" ${busy ? 'disabled' : ''}>↻ Check now</button>` : ''}</td>
           </tr>${!r.passed && (r.problems || []).length ? `<tr class="drv-probs"><td colspan="9"><details><summary>${r.problems.length} problem${r.problems.length === 1 ? '' : 's'} on the last attempt</summary><ul>${r.problems.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></details></td></tr>` : ''}`).join('')}
-        </tbody></table></div>` : `<p class="drv-meta">No trainee has opened their Backup Drive yet.</p>`}
+        </tbody></table></div>` : `<p class="drv-meta">No learner has opened their Backup Drive yet.</p>`}
         ${err ? `<div class="drv-bad">${esc(err)}</div>` : ''}
       </div></div>`;
 }

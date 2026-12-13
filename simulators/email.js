@@ -80,12 +80,12 @@ async function wsGenerate(){
   const prog = document.getElementById('pkProgram').value, btn = document.getElementById('pkGen'), st = document.getElementById('pkStatus');
   btn.disabled = true; st.innerHTML = `<div class="sim-loading" style="margin-top:8px;">Building a ${esc(prog)} inbox… (15–30 seconds)</div>`;
   const prompt = `Create a realistic training inbox for legal support staff in this program: "${prog}".
-Pick the trainee's realistic role in that program at a US legal-support company (one sentence, second person: "You are…").
+Pick the learner's realistic role in that program at a US legal-support company (one sentence, second person: "You are…").
 Create 7 labels a real team would use for this work — always include "Security Alert".
 Write 12 realistic emails that land in that role's inbox on a Monday morning: clients, opposing parties or agencies, internal team, vendors/newsletters, and EXACTLY ONE convincing phishing email whose body contains a link written as {{LINK:button text}}.
 For each email give the correct label (one of your label names) and the correct decision:
 "do" = urgent & important (reply now or flag), "schedule" = important not urgent, "delegate" = someone else should handle it, "defer" = low value (archive/delete), "report" = phishing.
-Mark needsReply true for 3 emails where a written reply from the trainee is expected (give those senders clearly different writing styles).
+Mark needsReply true for 3 emails where a written reply from the learner is expected (give those senders clearly different writing styles).
 Return ONLY JSON: {"role":"...","labels":["..."],"emails":[{"from":"Name <email>","subject":"...","time":"h:mm AM","body":"full email with greeting and sign-off, \\n between paragraphs","label":"...","decision":"do|schedule|delegate|defer|report","needsReply":false,"phishing":false,"redFlags":["only for the phishing email"]}]}`;
   try{
     const r = await Sim.ai({ system:'You write realistic, varied training content for legal support staff. US context, plausible names, no real companies.', messages:[{role:'user', text:prompt}], json:true, maxTokens:3800 });
@@ -414,7 +414,7 @@ async function wsSubmit(){
     const replies = needs.map(e=>`--- Email from ${e.from} ---\nSubject: ${e.subject}\n${e.body}\n\nTrainee's reply:\n${W.meta[e.id].action==='reply' ? W.notes[e.id] : '(no reply sent — handled another way)'}`).join('\n\n');
     try{
       wr = await Sim.ai({ system:'You are an experienced legal-support reviewer grading written replies. Be fair, specific and encouraging; frame gaps as "not yet — here is the better way".',
-        messages:[{role:'user', text:`Context: ${W.pack.role}\n\nGrade these replies for (1) matching each sender's tone and style, (2) acknowledging, clarifying and giving a timeline, (3) accuracy and staying within the trainee's authority (no legal advice or promises), (4) professionalism. A missing reply to an email that needed one is a significant gap.\n\n${replies}\n\nReturn ONLY JSON: {"score":0-100,"strengths":["…"],"improve":["concrete next step","…"],"perEmail":[{"subject":"…","note":"one line"}]}`}], json:true, maxTokens:900 });
+        messages:[{role:'user', text:`Context: ${W.pack.role}\n\nGrade these replies for (1) matching each sender's tone and style, (2) acknowledging, clarifying and giving a timeline, (3) accuracy and staying within the learner's authority (no legal advice or promises), (4) professionalism. A missing reply to an email that needed one is a significant gap.\n\n${replies}\n\nReturn ONLY JSON: {"score":0-100,"strengths":["…"],"improve":["concrete next step","…"],"perEmail":[{"subject":"…","note":"one line"}]}`}], json:true, maxTokens:900 });
       writing = Math.max(0, Math.min(100, Math.round(+wr.score||0)));
     }catch(err){ wr = {error: err.message}; }
   }

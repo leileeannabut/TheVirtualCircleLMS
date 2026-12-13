@@ -13,7 +13,7 @@ const TraineesCalendars = (function () {
     const E = (t) => Sim.esc(t), go = (u, o) => (Sim.fetchRetry ? Sim.fetchRetry(u, o) : fetch(u, o));
     const S = { box: null, people: [], extra: null, q: '', err: '' };
     const card = (inner) => `<div class="card tc-card" style="padding:18px;background:#fff;border:1px solid #e5e7eb;border-radius:14px;box-shadow:0 4px 18px rgba(11,22,51,.12)">${inner}</div>`;
-    const head = '<h2 style="margin:0;font-size:20px;color:#102a78">👥 Your trainees’ calendars</h2>';
+    const head = '<h2 style="margin:0;font-size:20px;color:#102a78">👥 Your learners’ calendars</h2>';
     const href = (u, t) => '/simulators/gcal.html?' + (t === 'standard' ? '' : 'track=' + encodeURIComponent(t) + '&') + 'trainee=' + encodeURIComponent(u);
     const when = (t) => { const d = new Date(String(t || '').replace(' ', 'T') + (/[zZ]|[+-]\d\d:?\d\d$/.test(String(t || '')) ? '' : 'Z')); return isNaN(d) ? '' : d.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); };
     // One <tbody> per trainee: a heading row with their name, then one row per track, so each trainee's
@@ -49,12 +49,12 @@ const TraineesCalendars = (function () {
         if (!S.box) return;
         if (S.err && !S.people.length) { S.box.innerHTML = card(head + `<p class="sim-error" style="margin:6px 0 0">${E(S.err)} <button type="button" class="sim-btn ghost" data-tc="reload">Try again</button></p>`); return; }
         S.box.innerHTML = card(`${head}
-        <p style="margin:6px 0 10px;color:#475569;font-size:14px">Open a trainee’s calendar as they last saved it, read only, with the automated check. Your feedback goes in each submission’s review. <b>📝 Calendaring Activity</b> is the blank calendar for the offline activity: 👁 View shows it with the automated check of every entry.</p>
-        ${S.people.length ? `<input id="cs-tfind" type="search" aria-label="Find a trainee" placeholder="Find a trainee…" value="${E(S.q)}" style="width:min(100%,320px);font:inherit;padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:10px">
+        <p style="margin:6px 0 10px;color:#475569;font-size:14px">Open a learner’s calendar as they last saved it, read only, with the automated check. Your feedback goes in each submission’s review. <b>📝 Calendaring Activity</b> is the blank calendar for the offline activity: 👁 View shows it with the automated check of every entry.</p>
+        ${S.people.length ? `<input id="cs-tfind" type="search" aria-label="Find a learner" placeholder="Find a learner…" value="${E(S.q)}" style="width:min(100%,320px);font:inherit;padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:10px">
         <span id="cs-tcount" style="margin-left:10px;font-size:12.5px;color:#64748b"></span>
         <div style="overflow-x:auto"><table class="cs-ttable" style="width:100%;border-collapse:collapse;font-size:13.5px"><thead>${headRow()}</thead>
         ${rows()}</table></div>`
-            : '<p style="margin:0;color:#64748b">No trainee has saved a calendar yet. A trainee’s calendar is saved to their account as they work in a simulator.</p>'}`);
+            : '<p style="margin:0;color:#64748b">No learner has saved a calendar yet. A learner’s calendar is saved to their account as they work in a simulator.</p>'}`);
         filter();
     }
     async function fetchPeople() {
@@ -62,8 +62,8 @@ const TraineesCalendars = (function () {
         try {
             const a = await go('/api/gcal-reviews?drafts=1', { credentials: 'include' }).then(r => r.json());
             drafts = (a && a.success && a.drafts) || [];
-            S.err = a && a.success ? '' : ((a && a.error) || 'The trainees’ calendars could not be loaded.');
-        } catch (e) { drafts = []; S.err = 'The trainees’ calendars could not be loaded. Check your connection.'; }
+            S.err = a && a.success ? '' : ((a && a.error) || 'The learners’ calendars could not be loaded.');
+        } catch (e) { drafts = []; S.err = 'The learners’ calendars could not be loaded. Check your connection.'; }
         const people = {};
         drafts.forEach(d => { const p = people[d.username] = people[d.username] || { username: d.username, name: d.name || d.username, tracks: {}, latest: '' }; p.tracks[d.track] = { at: d.updatedAt }; if (String(d.updatedAt) > p.latest) p.latest = String(d.updatedAt); });
         S.people = Object.values(people).sort((x, y) => String(y.latest).localeCompare(String(x.latest)) || x.name.localeCompare(y.name));

@@ -179,7 +179,7 @@ const PortalNav = {
         // page, two buttons for one destination. There the named one is dropped: Back says where
         // it goes on those pages, and the smoke test wants the Back button on every page.
         const tv = PortalNav.traineeView();
-        const switchBtn = (cls) => `<button type="button" class="${cls}" onclick="PortalNav.switchView()" title="${tv ? 'Back to the admin view' : 'See Virtual Circle Training Hub as a trainee does'}"${tv ? ' aria-pressed="true"' : ''}>${cls ? '' : PortalNav.icon('eye')}${tv ? 'Admin view' : 'Switch view'}</button>`;
+        const switchBtn = (cls) => `<button type="button" class="${cls}" onclick="PortalNav.switchView()" title="${tv ? 'Back to the admin view' : 'See Virtual Circle Training Hub as a learner does'}"${tv ? ' aria-pressed="true"' : ''}>${cls ? '' : PortalNav.icon('eye')}${tv ? 'Admin view' : 'Switch view'}</button>`;
         const moreOn = active === 'decks' || active === 'referrals' || active === 'growth';
         const more = `<button type="button" class="pn-pill pn-more${moreOn ? ' on' : ''}" aria-haspopup="true" aria-expanded="false" onclick="PortalNav.toggleMenu(this, event)" title="Training Decks, Referrals, Switch view">More${PortalNav.icon('chevron-down', 'tvc-ico pn-caret')}</button>`
             + `<div class="pn-menu">`
@@ -193,7 +193,7 @@ const PortalNav = {
             + (opts.blueprintMenu ? PortalNav.blueprintMenuHtml(active, '/blueprint.html?track=admin')
                 : pill('orient', '/blueprint.html?track=admin', 'Blueprint', 'The Platform Blueprint: how the portal works, for screen sharing'))
             + pill('sys', '/system.html', 'System Management <b class="pn-reg-badge" id="idx-reg-badge"></b>', 'Master Control: access, AI usage, feedback, referrals, GitHub and Cloudflare, the Blueprint')
-            + pill('monitor', '/progress.html', 'Trainee Monitoring', "Every trainee's progress and feedback in every program")
+            + pill('monitor', '/progress.html', 'Learner Monitoring', "Every learner's progress and feedback in every program")
             // (no Attendance pill: the bootcamp is self-paced, with no live batch sessions; /attendance.html stays, by URL)
             + more
             + (tv ? switchBtn('pn-pill on') : '')

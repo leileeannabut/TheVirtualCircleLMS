@@ -58,23 +58,23 @@
         const q = ((document.getElementById('gr-search') || {}).value || '').trim().toLowerCase();
         const rows = state.people.filter(p => !q || p.name.toLowerCase().includes(q));
         const progs = state.programs;
-        const head = `<tr><th>Trainee</th>${progs.map(p => `<th title="${esc(p.label)}">${esc(SHORT[p.id] || p.label)}</th>`).join('')}<th title="REALeX simulator runs saved to the Portal">Simulators</th><th title="Activities graded on the Portal">Portal work</th><th>Overall</th></tr>`;
+        const head = `<tr><th>Learner</th>${progs.map(p => `<th title="${esc(p.label)}">${esc(SHORT[p.id] || p.label)}</th>`).join('')}<th title="REALeX simulator runs saved to the Portal">Simulators</th><th title="Activities graded on the Portal">Portal work</th><th>Overall</th></tr>`;
         const line = p => `<tr><td class="gr-name">${esc(p.name)}</td>${progs.map(x => cell(p.programs[x.id])).join('')}
             <td>${p.sims ? `<b class="gr-s ${tone(p.sims.avg)}">${pct(p.sims.avg)}</b><small>${p.sims.runs} run${p.sims.runs === 1 ? '' : 's'}</small>` : '<span class="gr-na">—</span>'}</td>
             <td>${p.work ? `<b class="gr-s ${tone(p.work.avg)}">${pct(p.work.avg)}</b><small>${p.work.graded}/${p.work.submitted} graded</small>` : '<span class="gr-na">—</span>'}</td>
             <td><b class="gr-s big ${tone(p.overall)}">${pct(p.overall)}</b></td></tr>`;
         const all = state.people, scored = all.map(p => p.overall).filter(num);
-        box.innerHTML = `<div class="gr-kpis"><div><b>${all.length}</b><span>Trainees</span></div>
+        box.innerHTML = `<div class="gr-kpis"><div><b>${all.length}</b><span>Learners</span></div>
                 <div><b>${pct(avg(scored))}</b><span>Average overall</span></div><div><b>${all.filter(p => num(p.overall) && p.overall < 70).length}</b><span>Could use more practice (under 70%)</span></div></div>
             ${state.notes.length ? `<p class="gr-note">${esc(state.notes.join(' '))}</p>` : ''}
             ${rows.length ? `<div class="gr-scroll"><table class="gr-table"><thead>${head}</thead><tbody>${rows.slice().sort((a, b) => a.name.localeCompare(b.name)).map(line).join('')}</tbody></table></div>`
-                : '<p class="gr-note">No trainee matches.</p>'}
+                : '<p class="gr-note">No learner matches.</p>'}
             <p class="gr-foot">Each program's score is the average of its graders' averages (Knowledge Checks, Practice, Surprise Tasks, Role-plays): hover a score to see them. Updated ${esc(state.at.toLocaleString())}.</p>`;
     }
     function csv() {
         if (!state) return;
         const progs = state.programs, q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-        const lines = [['Trainee'].concat(progs.flatMap(p => [p.label + ' %', p.label + ' done']), ['Simulators %', 'Portal work %', 'Overall %']).map(q).join(',')];
+        const lines = [['Learner'].concat(progs.flatMap(p => [p.label + ' %', p.label + ' done']), ['Simulators %', 'Portal work %', 'Overall %']).map(q).join(',')];
         state.people.forEach(p => lines.push([p.name].concat(progs.flatMap(x => { const c = p.programs[x.id]; return c ? [c.value, c.done + '/' + c.total] : ['', '']; }),
             [p.sims ? p.sims.avg : '', p.work ? p.work.avg : '', p.overall]).map(q).join(',')));
         const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
@@ -104,7 +104,7 @@
         wrap.querySelector('#gr-csv').addEventListener('click', csv);
         wrap.querySelector('#gr-search').addEventListener('input', render);
         const nav = document.getElementById('nav-admin-grades');
-        if (nav) { nav.innerHTML = '<span><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6.5 16.5v-5M11 16.5V7M15.5 16.5v-7M20 16.5V4"/></svg></span> Grades &amp; Progress'; nav.title = 'Every grader’s scores across every program, and each trainee’s progress and feedback'; }
+        if (nav) { nav.innerHTML = '<span><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6.5 16.5v-5M11 16.5V7M15.5 16.5v-7M20 16.5V4"/></svg></span> Grades &amp; Progress'; nav.title = 'Every grader’s scores across every program, and each learner’s progress and feedback'; }
         const st = document.createElement('style');
         st.textContent = `#gr-wrap { color: #0f1b4d; }
         .gr-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 6px; border-radius: 999px; width: fit-content; max-width: 100%; background: #fff; border: 1px solid #e2dcf7; }

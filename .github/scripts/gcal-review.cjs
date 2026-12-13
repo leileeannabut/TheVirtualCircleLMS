@@ -128,8 +128,8 @@ const server = http.createServer((req, res) => {
     await page.waitForSelector('#cs-evals', { timeout: 5000 }).catch(() => fail('the trainer\'s Calendaring Sims page did not load'));
     const tl = await page.evaluate(() => ({ table: !!document.querySelector('.cs-ttable, #cs-trainees'), heads: [...document.querySelectorAll('#cs-root h2')].map(h => h.textContent.trim()),
         note: [...document.querySelectorAll('#cs-root p a[href="/simulators/gcal-review.html"]')].map(a => a.closest('p').innerText.replace(/\s+/g, ' ').trim()) }));
-    if (tl.table || tl.heads.some(h => /trainees/i.test(h))) fail('the Calendaring Sims page still has the trainees\' calendars table: ' + JSON.stringify(tl));
-    if (tl.note.length !== 1 || !/Your trainees’ calendars, to view and give feedback on, are under 📋 Trainee Evaluations/.test(tl.note[0])) fail('the trainer\'s page doesn\'t point to Trainee Evaluations for the trainees\' calendars: ' + JSON.stringify(tl.note));
+    if (tl.table || tl.heads.some(h => /trainees|learners/i.test(h))) fail('the Calendaring Sims page still has the trainees\' calendars table: ' + JSON.stringify(tl));
+    if (tl.note.length !== 1 || !/Your learners’ calendars, to view and give feedback on, are under 📋 Learner Evaluations/.test(tl.note[0])) fail('the trainer\'s page doesn\'t point to Trainee Evaluations for the trainees\' calendars: ' + JSON.stringify(tl.note));
     await page.close();
     // the trainee's calendar, read only, with the automated check (the trainer-filled scorecards were removed: feedback goes through Trainee Evaluations)
     page = await open('/simulators/gcal.html?trainee=ci');
@@ -137,14 +137,14 @@ const server = http.createServer((req, res) => {
     t = await scoresText(page);
     const side = await panelText(page);
     if (!/Check · Ci Trainee/.test(t) || /B1/.test(t) || !/read only/.test(t) || !/Their calendar, checked \(automated\)/i.test(t) || !/Maria Santos/.test(t) || side.trim() || !(await below(page))) fail('the trainee\'s calendar is missing who it is (and no batch), the check or their appointment, the side panel is open (Standard Training has none), or the scores aren\'t below the calendar: ' + t.slice(0, 600) + ' | side: ' + side.slice(0, 300));
-    if (!/Trainee Evaluations/.test(t) || await page.$('#tv-card, .csc-form, [data-a="tv-save"], #tv-pick') || /scorecard|Passed|Failed/i.test(t)) fail('the trainer\'s view should point to Trainee Evaluations for feedback and have no scorecard or pass/fail: ' + t.slice(0, 400));
+    if (!/Learner Evaluations/.test(t) || await page.$('#tv-card, .csc-form, [data-a="tv-save"], #tv-pick') || /scorecard|Passed|Failed/i.test(t)) fail('the trainer\'s view should point to Trainee Evaluations for feedback and have no scorecard or pass/fail: ' + t.slice(0, 400));
     await page.click('[data-a="nav"][data-d="1"]').catch(() => {});
     const evs = await page.evaluate(() => [...document.querySelectorAll('.ev')].map(e => e.textContent));
     if (!evs.some(x => /Maria Santos/.test(x))) fail('the trainee\'s booking isn\'t on the calendar: ' + JSON.stringify(evs.slice(0, 5)));
     // 👁 the trainee's event, opened: every field it holds, set or not (time, time zones, color, calendar, location, guests, notifications, notes)
     await page.click('.ev:has-text("Maria Santos")').catch(() => {}); await page.waitForSelector('.gc-pop', { timeout: 3000 }).catch(() => {});
     { const pop = await page.textContent('.gc-pop').catch(() => '');
-        if (!/What the trainee entered/.test(pop) || !/Event time zone:/.test(pop) || !/Color:/.test(pop) || !/Guests:/.test(pop) || !/Notifications:/.test(pop) || !/Location:/.test(pop)) fail('the trainee\'s event card doesn\'t show everything they entered: ' + pop.slice(0, 400));
+        if (!/What the learner entered/.test(pop) || !/Event time zone:/.test(pop) || !/Color:/.test(pop) || !/Guests:/.test(pop) || !/Notifications:/.test(pop) || !/Location:/.test(pop)) fail('the trainee\'s event card doesn\'t show everything they entered: ' + pop.slice(0, 400));
         await page.click('.gc-pop [data-a="pop-x"]').catch(() => {}); }
     // 📋 everything they entered, below the calendar: every field of each of their events, and 👁 Show opens it on the calendar
     { const tx = await page.textContent('#tv-entered').catch(() => '');

@@ -69,8 +69,8 @@ async function gsList(only) {
     const E = (t) => Sim.esc(t), todo = rows.filter(x => !x.rv).length;
     box.innerHTML = `<div style="max-width:1180px;margin:0 auto;padding:10px 16px"><div class="card" style="padding:16px 18px;background:#fff;border:1px solid #e5e7eb;border-radius:14px">
         <h3 style="margin:0 0 4px;font-family:inherit">📅 Google Calendar Sim submissions${only ? ' · ' + E(NAMES[only] || only) : ''}</h3>
-        <p style="margin:0 0 10px;font-size:13.5px"><a class="sim-btn orange" style="text-decoration:none" href="/simulators/gcal-review.html${only ? '?track=' + E(only) : ''}">🖥 Trainee evaluations →</a> <span style="color:#334155">New submissions (📤 Submit for evaluation) are there: the trainee’s calendar, the automated check, the AI review, your feedback and the final report.</span></p>
-        <p style="margin:0 0 10px;color:#334155;font-size:13px">Earlier submissions: open one to see the calendar the trainee built, the automated check, and add your score and feedback. ${rows.length ? `${rows.length} submitted${todo ? `, ${todo} to review` : ', all reviewed'}.` : ''}</p>
+        <p style="margin:0 0 10px;font-size:13.5px"><a class="sim-btn orange" style="text-decoration:none" href="/simulators/gcal-review.html${only ? '?track=' + E(only) : ''}">🖥 Learner evaluations →</a> <span style="color:#334155">New submissions (📤 Submit for evaluation) are there: the learner’s calendar, the automated check, the AI review, your feedback and the final report.</span></p>
+        <p style="margin:0 0 10px;color:#334155;font-size:13px">Earlier submissions: open one to see the calendar the learner built, the automated check, and add your score and feedback. ${rows.length ? `${rows.length} submitted${todo ? `, ${todo} to review` : ', all reviewed'}.` : ''}</p>
         ${rows.length ? `<div style="display:grid;gap:6px">${rows.map(x => `<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;border:1px solid #e5e7eb;border-radius:10px;padding:8px 12px;font-size:13.5px">
             <b style="min-width:150px">${E(x.r.name)}</b><span>${E(NAMES[x.g.track] || x.g.track)}</span>
             <span style="color:#334155">${E(new Date(x.g.at).toLocaleString())}</span><span>🤖 ${E(x.g.result && x.g.result.score)}%</span>
@@ -154,7 +154,7 @@ async function gsList(only) {
             <h3 style="margin:0;color:#102a78;font-size:19px">${t.icon} ${Sim.esc(t.title)}</h3><p style="margin:0;color:#475569;font-size:14px;flex:1">${Sim.esc(t.desc)}</p>
             <div id="cs-rv-${t.id}">${reviewHTML(t.id)}</div>
             <div><a class="sim-btn orange" style="text-decoration:none" href="${Sim.esc(go(t.id))}">📅 Open →</a></div></div>`).join('')}</div>
-        ${me.admin ? '<p style="margin:14px 0 0;color:#334155;font-size:13.5px">Your trainees’ calendars, to view and give feedback on, are under <a id="cs-evals" href="/simulators/gcal-review.html" title="Trainee Evaluations: what trainees submit for evaluation, with the AI review and your feedback, and your trainees’ calendars.">📋 Trainee Evaluations</a>.</p>' : ''}</div>`;
+        ${me.admin ? '<p style="margin:14px 0 0;color:#334155;font-size:13.5px">Your learners’ calendars, to view and give feedback on, are under <a id="cs-evals" href="/simulators/gcal-review.html" title="Learner Evaluations: what learners submit for evaluation, with the AI review and your feedback, and your learners’ calendars.">📋 Learner Evaluations</a>.</p>' : ''}</div>`;
     // 🔄 The trainer's feedback saved later (a review on one of these calendars) shows on its card without reloading: the record
     // is read again every 30 seconds while the page is in view, and at once when the tab comes back.
     if (!me.admin) {

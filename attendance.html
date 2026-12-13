@@ -86,7 +86,7 @@
     <section class="sim-hero">
         <div class="eyebrow">Admin · Attendance by program</div>
         <h1><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>Attendance</h1>
-        <p>Pick a program and a day, then tag each trainee batch by batch. Their Time In fills in on its own when they open their course (marked “auto”); add the time out, their status and notes. This is the one place attendance is taken — the programs no longer have their own Attendance tab. It saves as you go, and the attendance Google Sheet stays in step both ways.</p>
+        <p>Pick a program and a day, then tag each learner batch by batch. Their Time In fills in on its own when they open their course (marked “auto”); add the time out, their status and notes. This is the one place attendance is taken — the programs no longer have their own Attendance tab. It saves as you go, and the attendance Google Sheet stays in step both ways.</p>
     </section>
     <div id="app"><div class="sim-card"><div class="sim-loading">Loading attendance…</div></div></div>
 </div>
@@ -221,7 +221,7 @@ function batchSection(b) {
     return `<section class="sim-card at-batch">
         <div class="at-bhd">
             <button type="button" class="at-toggle" onclick="At.batch(${js(key)})"><span class="at-caret">${closed ? '▸' : '▾'}</span> 📁 ${esc(label)}</button>
-            <span class="at-muted">${b.trainees.length} trainee${b.trainees.length === 1 ? '' : 's'}</span>
+            <span class="at-muted">${b.trainees.length} learner${b.trainees.length === 1 ? '' : 's'}</span>
             <span class="at-counts" id="atCount-${esc(key)}">${counts(b)}</span>
         </div>
         ${closed ? '' : `<div class="at-bbar">
@@ -236,7 +236,7 @@ function batchSection(b) {
             <thead><tr><th>#</th><th>Name</th><th>Training</th><th>Time In (EST)</th><th>Time Out (EST)</th><th>Status</th><th>Notes</th></tr></thead>
             <tbody>${b.trainees.map((p, i) => { const row = rows[p.id] || {}, auto = row.timeIn ? '' : ((b.checkins || {})[p.id] || {}).timeIn || '';
                 return `<tr><td class="at-muted">${i + 1}</td><td class="nm">${esc(p.name)}</td>
-                    <td title="${row.training ? 'Set for this trainee' : 'The batch’s training'}">${trainingField(row.training || '', `At.field(${js(key)},${js(p.id)},'training',this.value)`, trainingOf(b), row.training ? ' own' : '')}</td>
+                    <td title="${row.training ? 'Set for this learner' : 'The batch’s training'}">${trainingField(row.training || '', `At.field(${js(key)},${js(p.id)},'training',this.value)`, trainingOf(b), row.training ? ' own' : '')}</td>
                     <td class="at-time"><input type="time" class="${auto ? 'auto' : ''}" title="${auto ? 'Recorded automatically when they opened the course' : ''}" value="${esc(row.timeIn || auto)}" onchange="At.field(${js(key)},${js(p.id)},'timeIn',this.value)"><button type="button" class="at-now" title="Now (Eastern time)" onclick="At.now(${js(key)},${js(p.id)},'timeIn',this)"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></button>${auto ? '<span class="at-auto">auto</span>' : ''}</td>
                     <td class="at-time"><input type="time" value="${esc(row.timeOut || '')}" onchange="At.field(${js(key)},${js(p.id)},'timeOut',this.value)"><button type="button" class="at-now" title="Now (Eastern time)" onclick="At.now(${js(key)},${js(p.id)},'timeOut',this)"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></button></td>
                     <td>${statusSelect(key, p.id, row.status)}</td>
@@ -299,7 +299,7 @@ function paint() {
     ${A.error ? `<div class="at-note">${esc(A.error)}</div>` : ''}
     ${lessons}
     ${A.loading && !d ? '<div class="sim-card at-batch"><div class="sim-loading">Loading attendance…</div></div>'
-        : !d ? '' : d.batches.length ? d.batches.map(batchSection).join('') : '<div class="sim-card at-batch at-muted">No approved trainees in this program yet.</div>'}`;
+        : !d ? '' : d.batches.length ? d.batches.map(batchSection).join('') : '<div class="sim-card at-batch at-muted">No approved learners in this program yet.</div>'}`;
 }
 
 /* ---------- CSV (opens in Excel and Google Sheets) ---------- */
@@ -355,7 +355,7 @@ window.At = {
         paint();
     },
     csvDay() {
-        const d = A.data; if (!d || !d.batches.length) { alert('No trainees to download.'); return; }
+        const d = A.data; if (!d || !d.batches.length) { alert('No learners to download.'); return; }
         download(`Attendance_${A.program.toUpperCase()}_${A.date}.csv`, d.batches.flatMap(b => csvRows(rec(b), b.trainees, b.training, b.checkins)));
     },
     csvBatch(key) {

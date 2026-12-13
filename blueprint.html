@@ -105,7 +105,7 @@ function signedIn() { return !!tvcSession(); }
         </div>
         <div class="or-tools">
             <div class="or-tabs" role="tablist" aria-label="Blueprint track">
-                <button type="button" role="tab" data-track="trainee" onclick="setTrack('trainee')">Trainees</button>
+                <button type="button" role="tab" data-track="trainee" onclick="setTrack('trainee')">Learners</button>
                 <button type="button" role="tab" data-track="admin" onclick="setTrack('admin')">Admins</button>
             </div>
             <button type="button" class="btn pri" id="orPdf" hidden onclick="downloadTrackPdf()" title="Download this track as a PDF, made from the live site">⬇ Download PDF</button>
@@ -114,7 +114,7 @@ function signedIn() { return !!tvcSession(); }
     <p class="or-tip" style="margin:-4px 0 14px;">Share this tab in Google Meet: nothing private is shown here. In the deck, ← → move between slides and Esc closes it.</p>
 
     <section class="bp-open">
-        <h2 id="bpTitle">The Trainee blueprint</h2>
+        <h2 id="bpTitle">The Learner blueprint</h2>
         <p id="bpSub"></p>
         <button type="button" class="btn pri" onclick="openDeck()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/></svg>Open the blueprint</button>
         <ol class="bp-contents" id="bpContents"></ol>
@@ -206,66 +206,66 @@ trainee: [
 ],
 admin: [
 { icon: '🔒', title: 'Running training from the Master Portal', points: [
-    'Admins sign in to the Portal to run the course, monitor trainees, and review what they share.',
+    'Admins sign in to the Portal to run the course, monitor learners, and review what they share.',
     'Sign in with Admin in the main page header.',
-    'Every main page then has the same admin bar: Blueprint ▾ · System Management ▾ · Trainee Monitoring · Referrals · Switch view · Logout.',
+    'Every main page then has the same admin bar: Blueprint ▾ · System Management ▾ · Learner Monitoring · Referrals · Switch view · Logout.',
     'Blueprint ▾ also opens every Track’s own blueprint and the CASEVINE, RING CIRCLE and VAult blueprints.',
     "The portal signs you in to each program's admin, VAult and REALeX: one admin password everywhere."],
   where: 'Admin in the main page header (/admin-login.html).',
   tip: 'Sign in before you start screen sharing, never during it.' },
 { icon: '📚', title: 'Virtual Circle Training Hub, admin view', points: [
     'Every built program opens directly for you with Enter Program.',
-    "Pending Topic Requests: approve or deny trainees' program requests. Approved programs turn into Enter Program for the trainee without a refresh.",
-    'Mark a program completed for a trainee in System Management → Program Access when they complete a program; they can then download its certificate from Virtual Circle Training Hub.',
-    'Switch view shows Virtual Circle Training Hub exactly as a trainee sees it (this tab only); press it again to come back.'],
+    "Pending Topic Requests: approve or deny learners' program requests. Approved programs turn into Enter Program for the learner without a refresh.",
+    'Mark a program completed for a learner in System Management → Program Access when they complete a program; they can then download its certificate from Virtual Circle Training Hub.',
+    'Switch view shows Virtual Circle Training Hub exactly as a learner sees it (this tab only); press it again to come back.'],
   where: 'Virtual Circle Training Hub (/programs.html), with the admin bar across the top.',
-  tip: 'Press Switch view before a demo so you see Virtual Circle Training Hub as trainees will see it; press it again to get your admin view back.' },
+  tip: 'Press Switch view before a demo so you see Virtual Circle Training Hub as learners will see it; press it again to get your admin view back.' },
 { icon: '🛡', title: 'System Management: everything else in one menu', points: [
     "🛡 Master Control: users, program access, who's online, activity logs, Broadcast & Ping, and pausing or locking the workspace.",
-    "📝 Registrations: approve new sign-ups; approving turns the trainee's login on.",
-    '👥 Users and 🔑 Program Access: revoke access, or change which programs a trainee can open.',
+    "📝 Registrations: approve new sign-ups; approving turns the learner's login on.",
+    '👥 Users and 🔑 Program Access: revoke access, or change which programs a learner can open.',
     '🛠 REALeX, 📚 VAult and ☎️ RING CIRCLE: open each tool already signed in as an admin.',
     '🔐 Checks and 🤖 AI Usage: sign-in and admin password checks across platforms, and today’s use of the shared AI budget.'],
   where: 'System Management ▾ in the admin bar (/system.html).',
-  tip: "Approving a registration is what lets a trainee sign in — trainees enrol any time, so clear the queue every day." },
-{ icon: '📈', title: 'Trainee Monitoring: every trainee on one page', points: [
-    'A tab per program, with every trainee in one list.',
-    'For each trainee: days completed, Knowledge Check and practice averages, Admin Feedback, their own feedback, Sim scores, and when they were last active.',
-    'Click a trainee for the full record. Filter, sort by "furthest behind", search, and download a CSV.',
-    '💬 Feedback from trainees shows ratings and comments; anonymous feedback stays anonymous.'],
-  where: 'Trainee Monitoring in the admin bar (/progress.html).',
+  tip: "Approving a registration is what lets a learner sign in — learners enrol any time, so clear the queue every day." },
+{ icon: '📈', title: 'Learner Monitoring: every learner on one page', points: [
+    'A tab per program, with every learner in one list.',
+    'For each learner: days completed, Knowledge Check and practice averages, Admin Feedback, their own feedback, Sim scores, and when they were last active.',
+    'Click a learner for the full record. Filter, sort by "furthest behind", search, and download a CSV.',
+    '💬 Feedback from learners shows ratings and comments; anonymous feedback stays anonymous.'],
+  where: 'Learner Monitoring in the admin bar (/progress.html).',
   tip: 'Sort by "furthest behind" at the start of each day. It finds the people who need you faster than reading the whole table.' },
 { icon: '🖥', title: 'Program admin: running the day', points: [
     "Each program's own 🛡 Admin is where you run it day to day.",
-    "Check each program's lessons and days are open: trainees work through them at their own pace.",
-    'Run the live session in 🖥 Presenter view, and check what trainees see with 👁 Trainee view.',
-    'Review activities, and write each trainee’s Admin Feedback: strengths and areas to improve.',
-    'Credentials are never posted on the platform. Share log-in details with trainees privately.'],
+    "Check each program's lessons and days are open: learners work through them at their own pace.",
+    'Run the live session in 🖥 Presenter view, and check what learners see with 👁 Learner view.',
+    'Review activities, and write each learner’s Admin Feedback: strengths and areas to improve.',
+    'Credentials are never posted on the platform. Share log-in details with learners privately.'],
   where: 'The program’s own 🛡 Admin, reached with Enter Program.',
-  tip: 'Open only the day you are teaching. Trainees read ahead, and a day you have opened cannot be un-seen.' },
+  tip: 'Open only the day you are teaching. Learners read ahead, and a day you have opened cannot be un-seen.' },
 { icon: '🤝', title: 'VAult review, Referrals and Sim reviews', points: [
     '📚 VAult review: approve posts, comments and profile changes, or send a post back with a note. Feature, archive, mark obsolete, edit or delete articles.',
     '🤝 Referrals: people referred with "Got a referral?" on the main page — contact details and CV. Set a status, keep a note, delete when done.',
-    "📆 Trainee Evaluations: trainees' Google Calendar work, one block per trainee (a row per track) with Last saved and AI feedback status (feedback is automatic: trainees see it on My Feedback as soon as it is written).",
-    "🛠 Sim Scores: every run is saved under the trainee's name, and shows in Trainee Monitoring."],
+    "📆 Learner Evaluations: learners' Google Calendar work, one block per learner (a row per track) with Last saved and AI feedback status (feedback is automatic: learners see it on My Feedback as soon as it is written).",
+    "🛠 Sim Scores: every run is saved under the learner's name, and shows in Learner Monitoring."],
   where: 'VAult review inside VAult; Referrals in the admin bar.',
   tip: 'Send a post back with a note rather than deleting it — every post carries its contributor’s profile, so the author can fix it themselves.' },
 { icon: '🧭', title: 'Master Control Dashboard & Directory', points: [
     'Dashboard comes first: a one-line KPI strip (registrations waiting, access requests, users, submissions, who’s online).',
     'The Control Directory lists every admin feature in one table, with its live status, Open → and an ⓘ How to use pop-out with the steps.',
     'Grouped by job, the same as the menu: 1 · People & Access, 2 · Grading & Progress, 3 · Monitoring & Comms, 4 · System.',
-    '📊 Check & Release Grades: review submissions and give feedback, then release it to trainees when ready.',
+    '📊 Check & Release Grades: review submissions and give feedback, then release it to learners when ready.',
     'Every panel has the same bar on top: its name, ⓘ How to use, and 🧭 Dashboard to get back.'],
   where: 'System Management ▾ → 🛡 Master Control (/core.html), Dashboard & Directory.',
   tip: 'New to a panel? Press ⓘ How to use before you press anything else — the steps are written for that exact screen.' },
 { icon: '📋', title: 'Your daily checklist', points: [
     '1. Approve new registrations and program requests.',
     "2. Check that each program's lessons are open.",
-    '3. Post an announcement in Broadcast & Ping if trainees need it.',
-    '4. Review activities (Check & Release Grades) and Trainee Evaluations, and write Admin Feedback.',
-    '5. Check Trainee Monitoring for anyone falling behind.',
+    '3. Post an announcement in Broadcast & Ping if learners need it.',
+    '4. Review activities (Check & Release Grades) and Learner Evaluations, and write Admin Feedback.',
+    '5. Check Learner Monitoring for anyone falling behind.',
     '6. Review new VAult posts and comments, and any new referrals.'],
-  where: 'The admin bar, left to right: System Management, Trainee Monitoring, Referrals.',
+  where: 'The admin bar, left to right: System Management, Learner Monitoring, Referrals.',
   tip: 'Keep this order: approvals first, so nobody is locked out of the day you are about to open.' }
 ]
 };
@@ -299,7 +299,7 @@ window.TVC_BLUEPRINT = {
 /* The page itself: the contents of the track that's showing, and the button that opens the deck over it. */
 function renderTrack() {
     const slides = track === 'admin' ? SLIDES.admin : SLIDES.trainee;
-    $('bpTitle').textContent = track === 'admin' ? 'The Admin blueprint' : 'The Trainee blueprint';
+    $('bpTitle').textContent = track === 'admin' ? 'The Admin blueprint' : 'The Learner blueprint';
     $('bpSub').textContent = `${SUBS[track]} — ${slides.length} slides. ← → or the contents strip move through it${isAdmin() && track === 'admin' ? ', ⬇ Download PDF saves it' : ''}, Esc closes it.`;
     $('bpContents').innerHTML = slides.map((s, i) => `<li><span>${i + 1}</span>${s.title}</li>`).join('');
     document.querySelectorAll('.or-tabs button').forEach(b => { const on = b.dataset.track === track; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });

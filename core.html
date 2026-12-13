@@ -165,7 +165,7 @@
             <div id="sidebar-header" style="padding:24px 26px 22px; border-bottom:1px solid #0d1c3d; display:flex; flex-direction:column; gap:14px; align-items:center; text-align:center;">
                 <div id="agency-seal" style="width:184px; height:114px; border-radius:0; padding:0; box-sizing:border-box; overflow:hidden; display:flex; align-items:center; justify-content:center; background:transparent;"></div>
                 <div>
-                    <div class="text-violet-500 mono" style="font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; margin-top:4px;">Trainee Workspace</div>
+                    <div class="text-violet-500 mono" style="font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; margin-top:4px;">Learner Workspace</div>
                 </div>
             </div>
             <div class="p-6 flex-1 overflow-y-auto custom-scrollbar space-y-2">
@@ -194,7 +194,7 @@
                 <a class="side-nav-btn" href="/referrals.html" style="text-decoration:none" title="People referred from the home page, with their CVs"><span><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M19 8v6M16 11h6"/></svg></span> Referrals</a>
                 <div class="admin-nav-group">2 · Grading &amp; Progress</div>
                 <!-- 📊 Grades & Progress, one entry: the Grades Report (grades-report.js), with a tab across its top to 📈 Progress & Feedback (/progress.html) -->
-                <button onclick="switchView('admin-grades')" class="side-nav-btn active view-nav-btn" id="nav-admin-grades" title="Every grader’s scores across every program, and each trainee’s progress and feedback"><span><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6.5 16.5v-5M11 16.5V7M15.5 16.5v-7M20 16.5V4"/></svg></span> Grades &amp; Progress</button>
+                <button onclick="switchView('admin-grades')" class="side-nav-btn active view-nav-btn" id="nav-admin-grades" title="Every grader’s scores across every program, and each learner’s progress and feedback"><span><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6.5 16.5v-5M11 16.5V7M15.5 16.5v-7M20 16.5V4"/></svg></span> Grades &amp; Progress</button>
                 <!-- 🕘 Attendance is hidden: the bootcamp is self-paced, with no live batch sessions to take it for. /attendance.html and its API stay (reachable by URL). -->
                 <div class="admin-nav-group">3 · Monitoring &amp; Comms</div>
                 <!-- 🛰 Who's Online and Activity Logs are one job, so one entry (online-activity.js): tabs across the top move between them -->
@@ -268,7 +268,7 @@
                             <thead>
                                 <tr>
                                     <th width="60">Rank</th>
-                                    <th>Trainee Name</th>
+                                    <th>Learner Name</th>
                                     <th>Activities Completed</th>
                                     <th>Current Rating</th>
                                 </tr>
@@ -325,7 +325,7 @@
                 <!-- 6. ADMIN LESSON DECKS & ACTIVITIES -->
                 <div id="view-admin-activities" class="portal-view-section hidden">
                     <div class="admin-tile" role="note" style="text-align:left;margin-bottom:16px;border-left:4px solid #d97706;background:#fffbeb;font-size:12px;color:#78350f;">
-                        <b>Trainees don't see the activities and decks published here right now.</b> This dashboard is for administrators only, and the trainees' navigation has no link to the Portal's own activities or lectures, so nothing published here reaches a trainee. Put trainee work in the training programs (the Training Directory) instead.
+                        <b>Learners don't see the activities and decks published here right now.</b> This dashboard is for administrators only, and the learners' navigation has no link to the Portal's own activities or lectures, so nothing published here reaches a learner. Put learner work in the training programs (the Training Directory) instead.
                     </div>
                     <div class="flex justify-between items-center mb-6">
                         <h2 class="text-xl font-black uppercase tracking-wide text-navy">Manage Decks &amp; Activities</h2>
@@ -360,7 +360,7 @@
                 <!-- 7. ADMIN LECTURES -->
                 <div id="view-admin-lectures" class="portal-view-section hidden">
                     <div class="admin-tile" role="note" style="text-align:left;margin-bottom:16px;border-left:4px solid #d97706;background:#fffbeb;font-size:12px;color:#78350f;">
-                        <b>Trainees don't see the lectures added here right now.</b> This dashboard is for administrators only, and the trainees' navigation has no link to the Portal's own activities or lectures, so nothing published here reaches a trainee. Put trainee work in the training programs (the Training Directory) instead.
+                        <b>Learners don't see the lectures added here right now.</b> This dashboard is for administrators only, and the learners' navigation has no link to the Portal's own activities or lectures, so nothing published here reaches a learner. Put learner work in the training programs (the Training Directory) instead.
                     </div>
                     <div class="flex justify-between items-center mb-6">
                         <div>
@@ -385,7 +385,7 @@
                         <div class="dash-hero-copy">
                             <div class="eyebrow">Master Control</div>
                             <h2>Check &amp; release grades.</h2>
-                            <p>The course numbers, each trainee's progress, every submitted activity and the standings — checked, graded and released from this one screen.</p>
+                            <p>The course numbers, each learner's progress, every submitted activity and the standings — checked, graded and released from this one screen.</p>
                         </div>
                         <div class="dash-hero-stats">
                             <div class="dash-hero-stat"><div class="num" id="admin-landing-active-trainees-hero">—</div><div class="lbl">Active</div></div>
@@ -396,7 +396,7 @@
                     <div class="stat-cards-row mb-6">
                         <div class="stat-card-v2">
                             <div class="stat-icon-badge navy"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 9.5-10-5-10 5 10 5z"/><path d="M6 11.5V16c3.5 2.4 8.5 2.4 12 0v-4.5M22 9.5v5"/></svg></div>
-                            <div><div class="val" id="admin-landing-active-trainees">—</div><div class="lbl">Active Trainees</div></div>
+                            <div><div class="val" id="admin-landing-active-trainees">—</div><div class="lbl">Active Learners</div></div>
                         </div>
                         <div class="stat-card-v2">
                             <div class="stat-icon-badge orange"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13.5 5.6 5.4A2 2 0 0 1 7.5 4h9a2 2 0 0 1 1.9 1.4L21 13.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 13.5h5l1.5 2.5h5l1.5-2.5h5"/></svg></div>
@@ -413,18 +413,18 @@
                     </div>
 
                     <div class="dash-card mb-6">
-                        <div class="dash-card-head"><h3>Trainee Progress Tracker</h3></div>
+                        <div class="dash-card-head"><h3>Learner Progress Tracker</h3></div>
                         <table class="treat-table w-full">
                             <thead>
                                 <tr>
-                                    <th>Trainee Name</th>
+                                    <th>Learner Name</th>
                                     <th>Completion Rate</th>
                                     <th>Pending Checks</th>
                                     <th>Overall Grade</th>
                                 </tr>
                             </thead>
                             <tbody id="admin-progress-tracker-body">
-                                <tr><td colspan="4" class="text-xs text-slate-700 p-4">Loading trainee progress...</td></tr>
+                                <tr><td colspan="4" class="text-xs text-slate-700 p-4">Loading learner progress...</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -444,7 +444,7 @@
                             <thead>
                                 <tr>
                                     <th style="width:34px;"><input type="checkbox" id="grades-check-all" onclick="toggleAllSubmissions(this.checked)" aria-label="Select every submission"></th>
-                                    <th>Trainee Name</th>
+                                    <th>Learner Name</th>
                                     <th>Activity Title</th>
                                     <th>Date Submitted</th>
                                     <th>Answers</th>
@@ -459,14 +459,14 @@
 
                     <div class="dash-card">
                         <div class="dash-card-head">
-                            <h3>Live Leaderboard — All Trainees</h3>
+                            <h3>Live Leaderboard — All Learners</h3>
                             <span class="dash-live-pill"><span class="dot"></span>Live<span id="admin-leaderboard-updated" class="text-slate-700 font-normal normal-case" style="margin-left:4px;"></span></span>
                         </div>
                         <table class="treat-table w-full">
                             <thead>
                                 <tr>
                                     <th width="60">Rank</th>
-                                    <th>Trainee Name</th>
+                                    <th>Learner Name</th>
                                     <th>Activities Completed</th>
                                     <th>Current Rating</th>
                                 </tr>
@@ -521,7 +521,7 @@
             <div id="ad-lock-notice" class="hidden text-[10px] text-slate-700 mb-3" style="margin-top:-8px;">This activity is locked from editing in its current status.</div>
 
             <label>Instructions</label>
-            <textarea id="ad-instructions-input" rows="4" class="prof-input" style="width:100%; font-family:inherit; margin-bottom:12px;" placeholder="Instructions for the trainee..."></textarea>
+            <textarea id="ad-instructions-input" rows="4" class="prof-input" style="width:100%; font-family:inherit; margin-bottom:12px;" placeholder="Instructions for the learner..."></textarea>
 
             <label>Deadline</label>
             <div class="flex items-center gap-3 mb-4" style="flex-wrap:wrap;">
@@ -546,9 +546,9 @@
 
             <div id="ad-add-item-form" class="hidden admin-tile" style="text-align:left; margin-bottom:12px;">
                 <label style="font-size:10px; display:block; margin-bottom:4px;">Scenario <span style="text-transform:none; color:#334155;">(case context, optional)</span></label>
-                <textarea id="ad-item-scenario" rows="3" style="width:100%; margin-bottom:8px;" placeholder="Describe the situation the trainee is responding to..."></textarea>
+                <textarea id="ad-item-scenario" rows="3" style="width:100%; margin-bottom:8px;" placeholder="Describe the situation the learner is responding to..."></textarea>
                 <label style="font-size:10px; display:block; margin-bottom:4px;">Question</label>
-                <input type="text" id="ad-item-prompt" style="width:100%; margin-bottom:8px;" placeholder="What is the trainee being asked?">
+                <input type="text" id="ad-item-prompt" style="width:100%; margin-bottom:8px;" placeholder="What is the learner being asked?">
                 <div class="flex gap-2 mb-2">
                     <select id="ad-item-type" class="prof-input" style="margin:0;" onchange="onNewItemTypeChange()">
                         <option value="mcq">Multiple Choice</option>
@@ -610,8 +610,8 @@
     <!-- GRADE SUBMISSION MODAL (Admin) -->
     <div class="modal-overlay no-print" id="modal-grade-submission">
         <div class="modal-box wide" style="max-height:88vh; overflow-y:auto;">
-            <h2>Grade Trainee Submission</h2>
-            <div class="sub" id="grade-modal-subtitle">Trainee Name - Activity Title</div>
+            <h2>Grade Learner Submission</h2>
+            <div class="sub" id="grade-modal-subtitle">Learner Name - Activity Title</div>
             <div id="grade-modal-answers" class="mb-4"></div>
             <label>Grade / Score (0 - 100)</label>
             <input type="text" id="grade-score-input" placeholder="e.g. 95">
@@ -654,7 +654,7 @@
         </div>
         <div class="mc-tabs">
             <button class="mc-tab active" onclick="showAdminDashTab('overview')">Overview</button>
-            <a class="mc-tab" href="/progress.html" style="text-decoration:none;" title="Every trainee's progress and feedback in every program"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6.5 16.5v-5M11 16.5V7M15.5 16.5v-7M20 16.5V4"/></svg>Progress &amp; Feedback</a>
+            <a class="mc-tab" href="/progress.html" style="text-decoration:none;" title="Every learner's progress and feedback in every program"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6.5 16.5v-5M11 16.5V7M15.5 16.5v-7M20 16.5V4"/></svg>Progress &amp; Feedback</a>
             <!-- 🕘 Attendance is hidden: the bootcamp is self-paced, with no live batch sessions to take it for. /attendance.html and its API stay (reachable by URL). -->
             <a class="mc-tab" href="/api/launch?tool=kb" style="text-decoration:none;" title="Review VA posts and manage VAult"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5v-14A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M9 7.5h6"/></svg>VAult</a>
             <a class="mc-tab" href="/referrals.html" style="text-decoration:none;" title="People referred from “Got a referral?” on the home page, with their CVs"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M19 8v6M16 11h6"/></svg>Referrals</a>
@@ -672,9 +672,9 @@
                  ⓘ How to use pop-out (mc-directory.js). The ids on the KPI strip are the ones app.js fills. -->
             <div class="mc-pane active" id="admin-dash-overview">
                 <div class="ov-kpis" role="list" aria-label="Live counts">
-                    <div class="ov-kpi" role="listitem" title="Published activities trainees can see"><span>Assigned Activities</span><b class="admin-stat" id="admin-stat-total-activities">0</b></div>
-                    <div class="ov-kpi" role="listitem" title="Every trainee upload"><span>Submissions</span><b class="admin-stat" id="admin-stat-submissions">0</b></div>
-                    <div class="ov-kpi" role="listitem" title="Approved admin + trainee accounts"><span>Total Users</span><b class="admin-stat" id="admin-stat-total-users">0</b></div>
+                    <div class="ov-kpi" role="listitem" title="Published activities learners can see"><span>Assigned Activities</span><b class="admin-stat" id="admin-stat-total-activities">0</b></div>
+                    <div class="ov-kpi" role="listitem" title="Every learner upload"><span>Submissions</span><b class="admin-stat" id="admin-stat-submissions">0</b></div>
+                    <div class="ov-kpi" role="listitem" title="Approved admin + learner accounts"><span>Total Users</span><b class="admin-stat" id="admin-stat-total-users">0</b></div>
                     <div class="ov-kpi good" role="listitem" title="Active in the last 60 seconds"><span>Online</span><b class="admin-stat" id="admin-stat-online">0</b></div>
                     <div class="ov-kpi" role="listitem" title="Approved accounts not currently active"><span>Offline</span><b class="admin-stat" id="admin-stat-offline">0</b></div>
                     <div class="ov-kpi warn" role="listitem" title="Registrations awaiting review (Log-in Approvals)"><span>Pending Registration</span><b class="admin-stat" id="admin-stat-pending">0</b></div>
@@ -693,7 +693,7 @@
             <!-- REGISTRATIONS -->
             <div class="mc-pane" id="admin-dash-registrations">
                 <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;">
-                    <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin:0;">Log-in approvals: every registration waiting, 🧑‍🏫 admins on their own, then trainees (oldest registration first), whether someone signed up on the login screen or an admin set the account up here. <b>Approve</b> moves the account into the <b>Users</b> tab and turns the login on.</p>
+                    <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin:0;">Log-in approvals: every registration waiting, 🧑‍🏫 admins on their own, then learners (oldest registration first), whether someone signed up on the login screen or an admin set the account up here. <b>Approve</b> moves the account into the <b>Users</b> tab and turns the login on.</p>
                     <button class="btn-primary" style="padding:10px 18px;font-size:15px;font-weight:900;border-radius:8px;flex-shrink:0;" onclick="openCreateUser()">+ Create account</button>
                 </div>
                 <div id="registrations-list"></div>
@@ -701,10 +701,10 @@
 
             <!-- USERS -->
             <div class="mc-pane" id="admin-dash-users">
-                <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin-bottom:16px;">All approved logins: the trainees in one table by name, 🧑‍🏫 admins on their own (click a section to open or close it). <b>Edit</b> changes a login's name, email, username or password; <b>Suspend</b>, <b>Restore</b> and <b>Revoke</b> (the whole account) are on each row. For one program at a time, use <b>Program Access</b>.</p>
+                <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin-bottom:16px;">All approved logins: the learners in one table by name, 🧑‍🏫 admins on their own (click a section to open or close it). <b>Edit</b> changes a login's name, email, username or password; <b>Suspend</b>, <b>Restore</b> and <b>Revoke</b> (the whole account) are on each row. For one program at a time, use <b>Program Access</b>.</p>
                 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fffdf0;">
-                    <button class="btn-primary" id="users-revoked-sweep-btn" style="padding:10px 18px;font-size:15px;font-weight:800;border-radius:8px;" onclick="usersRevokedSweep()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m19.5 3.5-7 7"/><path d="M9.6 9.6 14.4 14.4 11 20.5c-3.5-.6-6.4-3.5-7-7z"/><path d="M6 17.5l2.5-2.5"/></svg>Wipe revoked trainees from every program</button>
-                    <span style="font-size:15px;font-weight:600;color:#0f1b4d;line-height:1.6;flex:1;min-width:240px;"><b>Revoke</b> takes a trainee out of every training program (Foundational, EA / PA, Case Management, PD Claims, Medsum &amp; Demand, Lien Negotiator), so they leave every sheet, ranking and record there. This button does the same for anyone revoked <b>before</b> that: their records are filed to the records folder (or downloaded), then deleted.</span>
+                    <button class="btn-primary" id="users-revoked-sweep-btn" style="padding:10px 18px;font-size:15px;font-weight:800;border-radius:8px;" onclick="usersRevokedSweep()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m19.5 3.5-7 7"/><path d="M9.6 9.6 14.4 14.4 11 20.5c-3.5-.6-6.4-3.5-7-7z"/><path d="M6 17.5l2.5-2.5"/></svg>Wipe revoked learners from every program</button>
+                    <span style="font-size:15px;font-weight:600;color:#0f1b4d;line-height:1.6;flex:1;min-width:240px;"><b>Revoke</b> takes a learner out of every training program (Foundational, EA / PA, Case Management, PD Claims, Medsum &amp; Demand, Lien Negotiator), so they leave every sheet, ranking and record there. This button does the same for anyone revoked <b>before</b> that: their records are filed to the records folder (or downloaded), then deleted.</span>
                 </div>
                 <div id="users-list"></div>
             </div>
@@ -712,11 +712,11 @@
             <!-- MONITORING -->
             <div class="mc-pane" id="admin-dash-monitoring">
                 <div class="mc-section-title"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg>Users Online</div>
-                <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin-bottom:16px;">Who is signed in to this page: 🧑‍🏫 admins on their own, then the trainees in one table by name (click a section to open or close it). Each row shows what they are viewing and when their page last checked in. <b>Away</b> means no check-in for over 90 seconds: the tab was closed or went to sleep without logging out. <b>↻ Refresh</b> reloads the list.</p>
+                <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin-bottom:16px;">Who is signed in to this page: 🧑‍🏫 admins on their own, then the learners in one table by name (click a section to open or close it). Each row shows what they are viewing and when their page last checked in. <b>Away</b> means no check-in for over 90 seconds: the tab was closed or went to sleep without logging out. <b>↻ Refresh</b> reloads the list.</p>
                 <div id="monitoring-online-list"></div>
 
                 <div class="mc-section-title"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="7" rx="1.5"/><rect x="3.5" y="13" width="17" height="7" rx="1.5"/><path d="M7.5 7.5h.01M7.5 16.5h.01"/></svg>Server Logs</div>
-                <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin-bottom:16px;">Timestamped log of log-ins, log-outs, and the functions used by Admins and Trainees on this page.</p>
+                <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin-bottom:16px;">Timestamped log of log-ins, log-outs, and the functions used by Admins and Learners on this page.</p>
                 <div class="admin-tile" style="cursor:pointer;" onclick="openServerLogs()" onkeydown="if(event.key==='Enter')openServerLogs()" tabindex="0" role="button">
                     <h4>Server Logs</h4>
                     <p style="font-size:15px;color:var(--navy);font-weight:800;margin:0;">Click to view the full activity record &rarr;</p>
@@ -726,7 +726,7 @@
             <!-- ACTIVITY LOGS -->
             <div class="mc-pane" id="admin-dash-activity-logs">
                 <div class="mc-section-title"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18"/></svg>Activity Logs</div>
-                <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin-bottom:16px;">Audit trail of activity and lecture uploads and gradings (by admins) and submissions (by trainees), each timestamped as it happens: 🧑‍🏫 admins on their own, then the trainees in one table (click a section to open or close it). Shows the latest 100; a search looks through all of them.</p>
+                <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin-bottom:16px;">Audit trail of activity and lecture uploads and gradings (by admins) and submissions (by learners), each timestamped as it happens: 🧑‍🏫 admins on their own, then the learners in one table (click a section to open or close it). Shows the latest 100; a search looks through all of them.</p>
                 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;">
                     <input type="text" id="activity-logs-search" oninput="activityLogsSearchSoon()" placeholder="Search name, username or activity title" autocomplete="off" style="flex:1;min-width:220px;max-width:460px;padding:12px 14px;border:1.5px solid #94a3b8;border-radius:8px;font-size:16px;font-weight:600;color:#0f1b4d;outline:none;">
                     <div class="pa-toolbar" style="margin:0;"><button class="btn-primary" onclick="renderActivityLogs()">↻ Refresh</button><button class="btn-ghost" onclick="paExpandAll(true, 'activity-logs-list')">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false, 'activity-logs-list')">Collapse all</button></div>
@@ -826,12 +826,12 @@
             <div class="mc-pane" id="admin-dash-program-access">
                 <div id="finance-panel"></div>
                 <div id="unlocks-panel"></div>
-                <div class="mc-section-sub"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Each trainee's programs, by name · 🧑‍🏫 admins on their own</div>
+                <div class="mc-section-sub"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Each learner's programs, by name · 🧑‍🏫 admins on their own</div>
                 <input type="text" id="pa-search" placeholder="Search by name or username" oninput="renderProgramAccess()" style="width:100%;max-width:460px;padding:12px 14px;border:1.5px solid #94a3b8;border-radius:8px;margin-bottom:12px;font-size:16px;font-weight:600;color:#0f1b4d;">
                 <div id="program-access-list"></div>
                 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 14px;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fffdf0;">
-                    <button class="btn-primary" id="pa-ft-sweep-btn" style="padding:10px 18px;font-size:15px;font-weight:800;border-radius:8px;" onclick="paFtSweep()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m19.5 3.5-7 7"/><path d="M9.6 9.6 14.4 14.4 11 20.5c-3.5-.6-6.4-3.5-7-7z"/><path d="M6 17.5l2.5-2.5"/></svg>Clear revoked trainees from every program's records</button>
-                    <span style="font-size:15px;font-weight:600;color:#0f1b4d;line-height:1.6;flex:1;min-width:240px;">Revoking or suspending a program here takes the trainee off <b>that program's</b> sheets and records (rankings, Trainee Audit…) at once, in every program, and granting or restoring it brings them back. This button does the same for anyone revoked <b>before</b>: a revoked account, or a program's access revoked or suspended. Nothing is deleted.</span>
+                    <button class="btn-primary" id="pa-ft-sweep-btn" style="padding:10px 18px;font-size:15px;font-weight:800;border-radius:8px;" onclick="paFtSweep()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m19.5 3.5-7 7"/><path d="M9.6 9.6 14.4 14.4 11 20.5c-3.5-.6-6.4-3.5-7-7z"/><path d="M6 17.5l2.5-2.5"/></svg>Clear revoked learners from every program's records</button>
+                    <span style="font-size:15px;font-weight:600;color:#0f1b4d;line-height:1.6;flex:1;min-width:240px;">Revoking or suspending a program here takes the learner off <b>that program's</b> sheets and records (rankings, Trainee Audit…) at once, in every program, and granting or restoring it brings them back. This button does the same for anyone revoked <b>before</b>: a revoked account, or a program's access revoked or suspended. Nothing is deleted.</span>
                 </div>
                 <div id="access-requests-list"></div>
             </div>

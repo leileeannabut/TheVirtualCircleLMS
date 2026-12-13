@@ -171,7 +171,7 @@ function attemptLogin(switched) {
         } else if (data.code === 'WRONG_PORTAL') {
             // The account is the other role. Trainees and admins sign in on separate cards, so this one never
             // switches over and signs it in: it says so and links to the right card (nothing is signed in here).
-            const other = currentPortalMode === 'Admin' ? { href: '/trainee-login.html', name: 'Trainee sign-in', who: 'a trainee account' }
+            const other = currentPortalMode === 'Admin' ? { href: '/trainee-login.html', name: 'Learner sign-in', who: 'a learner account' }
                 : { href: '/admin-login.html', name: 'Admin sign-in', who: 'an administrator account' };
             if (loginMsgDiv) {
                 loginMsgDiv.className = "auth-msg error";
@@ -266,10 +266,10 @@ function submitPasswordPanel() {
         hidePasswordPanel();
         if ((data.userType === 'Admin' || data.userType === 'Trainee') && data.userType !== currentPortalMode) {
             const href = data.userType === 'Admin' ? '/admin-login.html' : '/trainee-login.html';
-            showToast('Password saved. Sign in on the ' + data.userType + ' sign-in.', 'success', 4000, { skipSound: true });
+            showToast('Password saved. Sign in on the ' + (data.userType === 'Admin' ? 'Admin' : 'Learner') + ' sign-in.', 'success', 4000, { skipSound: true });
             const msg = document.getElementById('auth-login-msg');
-            if (msg) { msg.className = 'auth-msg info'; msg.textContent = 'Password saved. This is ' + (data.userType === 'Admin' ? 'an administrator' : 'a trainee') + ' account: ';
-                const a = document.createElement('a'); a.href = href + location.search; a.textContent = 'sign in on the ' + data.userType + ' sign-in →'; msg.appendChild(a); }
+            if (msg) { msg.className = 'auth-msg info'; msg.textContent = 'Password saved. This is ' + (data.userType === 'Admin' ? 'an administrator' : 'a learner') + ' account: ';
+                const a = document.createElement('a'); a.href = href + location.search; a.textContent = 'sign in on the ' + (data.userType === 'Admin' ? 'Admin' : 'Learner') + ' sign-in →'; msg.appendChild(a); }
             return;
         }
         if (p) p.value = newPassword;
@@ -1023,7 +1023,7 @@ const ApprovalPopup = (() => {
         el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', ID + '-t');
         el.innerHTML = `<div class="lap-card">
   <h3 id="${ID}-t"></h3>
-  <p>They can't sign in until approved. Confirm each is a real trainee, then approve or decline: this stays open until every one is done.</p>
+  <p>They can't sign in until approved. Confirm each is a real learner, then approve or decline: this stays open until every one is done.</p>
   <div class="lap-list"></div>
   <div class="lap-foot"><button type="button" class="lap-go" data-act="open">Open Registrations →</button></div>
 </div>`;

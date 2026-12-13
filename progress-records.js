@@ -119,9 +119,9 @@ function cards() {
         const sentFb = act.reduce((a, t) => a + ((t.feedback || {}).sent || 0), 0);
         const theirs = tfb.filter(f => f.program === p.id), st = starAvg(theirs);
         return `<div class="sim-card pg-card"><div class="k">${esc(TRACK_NAMES[p.id] || p.label)} · ${p.days} ${esc(p.unit || 'days')}</div><div class="v">${act.length}</div>
-            <div class="s">${act.length === 1 ? 'approved trainee' : 'approved trainees'} · ${recent} active this week${pending ? ` · <b>${pending} pending approval</b>` : ''}${nArch ? ` · ${nArch} archived group${nArch === 1 ? '' : 's'}` : ''}</div>
+            <div class="s">${act.length === 1 ? 'approved learner' : 'approved learners'} · ${recent} active this week${pending ? ` · <b>${pending} pending approval</b>` : ''}${nArch ? ` · ${nArch} archived group${nArch === 1 ? '' : 's'}` : ''}</div>
             <div class="s" style="margin-top:6px;">Avg completion ${done == null ? '—' : done + '%'} · Knowledge Checks ${avg(act.map(t => t.kcAvg)) == null ? '—' : avg(act.map(t => t.kcAvg)) + '%'}</div>
-            <div class="s" style="margin-top:6px;">Admin feedback: ${sentFb} sent${drafts ? ` · <b>${drafts} draft${drafts === 1 ? '' : 's'} to review</b>` : ''} · From trainees: ${theirs.length}${st != null ? ` (avg ${(st / 20).toFixed(1)}★)` : ''}</div>
+            <div class="s" style="margin-top:6px;">Admin feedback: ${sentFb} sent${drafts ? ` · <b>${drafts} draft${drafts === 1 ? '' : 's'} to review</b>` : ''} · From learners: ${theirs.length}${st != null ? ` (avg ${(st / 20).toFixed(1)}★)` : ''}</div>
             ${p.url ? `<div class="s" style="margin-top:6px;"><a href="${esc(p.url)}" target="_blank" rel="noopener">Open course admin ↗</a></div>` : ''}</div>`;
     }).join('');
 }
@@ -145,12 +145,12 @@ function render() {
         ${d.connected && !d.partial ? '' : `<div class="pg-note">${esc(d.note || 'Course data isn’t connected yet.')}</div>`}
         <div class="pg-cards">${cards()}</div>
         <div class="pg-tabs" role="tablist">
-            <button role="tab" class="${P.tab === 'people' ? 'on' : ''}" onclick="P.tab='people';render()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>Trainees <span class="n">${people().filter(p => !p.enrollments.every(t => t.status === 'Archived')).length}</span></button>
-            <button role="tab" class="${P.tab === 'feedback' ? 'on' : ''}" onclick="P.tab='feedback';render()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.6A8.5 8.5 0 1 1 21 11.5z"/></svg>Feedback from Trainees <span class="n">${nFb}</span></button>
+            <button role="tab" class="${P.tab === 'people' ? 'on' : ''}" onclick="P.tab='people';render()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>Learners <span class="n">${people().filter(p => !p.enrollments.every(t => t.status === 'Archived')).length}</span></button>
+            <button role="tab" class="${P.tab === 'feedback' ? 'on' : ''}" onclick="P.tab='feedback';render()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.6A8.5 8.5 0 1 1 21 11.5z"/></svg>Feedback from Learners <span class="n">${nFb}</span></button>
             <button role="tab" class="${P.tab === 'scores' ? 'on' : ''}" onclick="P.tab='scores';render()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6.5 16.5v-5M11 16.5V7M15.5 16.5v-7M20 16.5V4"/></svg>Scores by module <span class="n">${moduleCount()}</span></button>
         </div>
         <div id="pane"></div>
-        <p class="pg-muted" style="margin-top:10px;">Records are matched across programs, simulators and portal activities by the trainee’s name. Updated ${esc(d.generatedAt ? ago(d.generatedAt) : '—')}.</p>`;
+        <p class="pg-muted" style="margin-top:10px;">Records are matched across programs, simulators and portal activities by the learner’s name. Updated ${esc(d.generatedAt ? ago(d.generatedAt) : '—')}.</p>`;
     P.tab === 'feedback' ? renderFeedbackPane() : P.tab === 'scores' ? renderScoresPane() : renderPeoplePane();
 }
 
@@ -159,13 +159,13 @@ function renderPeoplePane() {
         <div class="pg-filters">
             <select onchange="P.status=this.value;render()" aria-label="Status">${[['active', 'Approved'], ['Pending', 'Pending approval'], ['all', 'All statuses']].map(([k, l]) => `<option value="${k}" ${P.status === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
             <select onchange="P.sort=this.value;render()" aria-label="Sort">${[['recent', 'Last active'], ['behind', 'Furthest behind'], ['progress', 'Most progress'], ['kc', 'Knowledge Check avg'], ['drafts', 'Feedback drafts to review'], ['name', 'Name']].map(([k, l]) => `<option value="${k}" ${P.sort === k ? 'selected' : ''}>Sort: ${l}</option>`).join('')}</select>
-            <input type="search" placeholder="Search Trainee Name" value="${esc(P.q)}" oninput="P.q=this.value;renderTable()">
+            <input type="search" placeholder="Search Learner Name" value="${esc(P.q)}" oninput="P.q=this.value;renderTable()">
             <button onclick="exportCsv()">⬇ CSV</button>
             <button onclick="load(true)">↻ Refresh</button>
         </div>
         <div id="tbl"></div>
         <div id="arch"></div>
-        <p class="pg-muted" style="margin-top:10px;">Click a trainee for everything on record: each program’s days, the admin’s feedback, the feedback they sent, simulators and portal activities.</p>`;
+        <p class="pg-muted" style="margin-top:10px;">Click a learner for everything on record: each program’s days, the admin’s feedback, the feedback they sent, simulators and portal activities.</p>`;
     renderTable();
 }
 
@@ -173,7 +173,7 @@ function renderPeoplePane() {
 const PREVIEW = /\.pages\.dev$/.test(location.hostname) && location.hostname.split('.').length > 3;
 // Self-paced: every trainee is in the one list, so the grouping key is the same for all ('') and is never shown.
 const batchOf = () => '';
-const batchName = (b) => b ? 'Archived group' : 'All trainees';
+const batchName = (b) => b ? 'Archived group' : 'All learners';
 function traineeRows(list) {
     return list.map(p => { const open = !!P.open[p.key];
         return `<tr class="row" onclick="toggle(${esc(JSON.stringify(p.key))})" aria-expanded="${open}"><td class="nm"><b>${esc(p.name)}</b></td>
@@ -187,7 +187,7 @@ function traineeRows(list) {
             <td>${esc(ago(p.lastActive))}</td></tr>
             ${open ? `<tr class="pg-detail"><td colspan="11"><div class="pg-detail-in">${detail(p)}</div></td></tr>` : ''}`; }).join('');
 }
-const TABLE_HEAD = `<thead><tr><th>Trainee</th><th>Progress</th><th>Completion</th><th>Knowledge Checks</th><th>Practice</th><th>Random tasks</th><th>Admin feedback</th><th>Their feedback</th><th>REALeX</th><th>Portal activities</th><th>Last active</th></tr></thead>`;
+const TABLE_HEAD = `<thead><tr><th>Learner</th><th>Progress</th><th>Completion</th><th>Knowledge Checks</th><th>Practice</th><th>Random tasks</th><th>Admin feedback</th><th>Their feedback</th><th>REALeX</th><th>Portal activities</th><th>Last active</th></tr></thead>`;
 function renderTable() {
     const el = document.getElementById('tbl'); if (!el) return;
     const list = rows(), groups = {};
@@ -201,10 +201,10 @@ function renderTable() {
         return `<section class="pg-batch${i === 0 ? ' latest' : ''}">
             <div class="pg-batch-hd" onclick="P.closed[${esc(JSON.stringify(b))}]=${!closed};renderTable()" aria-expanded="${!closed}">
                 <span class="pg-caret">${closed ? '▸' : '▾'}</span><b class="pg-batch-pill">${esc(batchName(b))}</b>
-                <span class="pg-muted">${ps.length} trainee${ps.length === 1 ? '' : 's'} · avg completion ${done}% · last active ${esc(ago(last))}</span>
+                <span class="pg-muted">${ps.length} learner${ps.length === 1 ? '' : 's'} · avg completion ${done}% · last active ${esc(ago(last))}</span>
             </div>
             ${closed ? '' : `<div class="sim-card" style="padding:0;"><div class="sim-table-wrap"><table class="sim-table pg-table">${TABLE_HEAD}<tbody>${traineeRows(ps)}</tbody></table></div></div>`}
-        </section>`; }).join('') : `<div class="sim-card pg-muted">No trainees match these filters.</div>`;
+        </section>`; }).join('') : `<div class="sim-card pg-muted">No learners match these filters.</div>`;
     if (PREVIEW) el.insertAdjacentHTML('afterbegin', `<div class="pg-note">Preview deployment: archiving and restoring are turned off here because previews read the live course data.</div>`);
     renderArchived();
     fitDetails();
@@ -228,7 +228,7 @@ function renderArchived() {
         <summary>📦 Archived <span class="n">${list.length}</span> <span class="pg-muted">— hidden from the lists above; their records are kept</span></summary>
         ${list.map(a => { const key = P.program + '|' + a.batch, snap = P.snaps[key];
             return `<div class="pg-arch-row">
-                <div><b>Archived group</b> <span class="pg-muted">${a.count} trainee${a.count === 1 ? '' : 's'}${a.archivedAt ? ` · archived ${esc(date(a.archivedAt))}` : ' · archived in the course'}</span></div>
+                <div><b>Archived group</b> <span class="pg-muted">${a.count} learner${a.count === 1 ? '' : 's'}${a.archivedAt ? ` · archived ${esc(date(a.archivedAt))}` : ' · archived in the course'}</span></div>
                 <div class="pg-arch-acts">
                     ${a.snapshot ? `<button onclick="openSnapshot(${esc(JSON.stringify(a.batch))})">${snap && snap.show ? 'Hide' : 'Open'}</button>` : ''}
                     ${a.driveUrl ? `<a class="pg-drive" href="${esc(a.driveUrl)}" target="_blank" rel="noopener"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7.5A2 2 0 0 1 5 5.5h4l2 2h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Google Drive ↗</a>`
@@ -267,7 +267,7 @@ async function batchAction(action, batch, confirmText) {
         if (!res.ok || !data.success) throw new Error(data.error || `That didn’t work (${res.status}).`);
         delete P.snaps[P.program + '|' + batch];
         const drive = data.drive ? (data.drive.url ? ' Saved to Google Drive.' : ` Not saved to Google Drive: ${data.drive.error} (use “Save to Drive” to retry).`) : '';
-        if (typeof showToast === 'function') showToast(`${batchName(batch)}: ${data.count} trainee${data.count === 1 ? '' : 's'} ${action === 'ARCHIVE_BATCH' ? 'archived' : 'restored'}.${drive}`, data.drive && data.drive.error ? 'error' : 'success');
+        if (typeof showToast === 'function') showToast(`${batchName(batch)}: ${data.count} learner${data.count === 1 ? '' : 's'} ${action === 'ARCHIVE_BATCH' ? 'archived' : 'restored'}.${drive}`, data.drive && data.drive.error ? 'error' : 'success');
         load(true);
     } catch (e) { alert(e.message); }
 }
@@ -281,8 +281,8 @@ async function saveToDrive(batch) {
         load(true);
     } catch (e) { alert(e.message); }
 }
-function archiveBatch(b) { batchAction('ARCHIVE_BATCH', b, `Archive ${batchName(b)} in ${progLabel(P.program)}? It moves to “Archived batches”, trainees in it are archived in the course too, and its records are kept${P.data.driveConfigured ? ' (and saved to Google Drive)' : ''}. You can open or restore it any time.`); }
-function restoreBatch(b) { batchAction('RESTORE_BATCH', b, `Restore ${batchName(b)} in ${progLabel(P.program)}? Its trainees become active again, here and in the course.`); }
+function archiveBatch(b) { batchAction('ARCHIVE_BATCH', b, `Archive ${batchName(b)} in ${progLabel(P.program)}? It moves to “Archived batches”, learners in it are archived in the course too, and its records are kept${P.data.driveConfigured ? ' (and saved to Google Drive)' : ''}. You can open or restore it any time.`); }
+function restoreBatch(b) { batchAction('RESTORE_BATCH', b, `Restore ${batchName(b)} in ${progLabel(P.program)}? Its learners become active again, here and in the course.`); }
 
 // The table scrolls sideways; keep the open trainee's detail in the visible part.
 function fitDetails() {
@@ -296,10 +296,10 @@ function dayFeedback(t) {
     if (!days.length) return '<div class="pg-muted">No admin feedback yet.</div>';
     const ul = (xs) => xs && xs.length ? `<ul>${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
     return days.map(([d, f]) => `<details class="pg-fb"><summary><b>Day ${esc(d)}</b> ${rating(f.rating)}
-            <span class="pg-muted">${f.status === 'sent' ? `Sent ${esc(date(f.sentAt))}${f.sentBy ? ' by ' + esc(f.sentBy) : ''} · ${f.readAt ? 'read ' + esc(date(f.readAt)) : 'not read yet'}` : '<b>Draft</b> — not sent to the trainee'}</span></summary>
+            <span class="pg-muted">${f.status === 'sent' ? `Sent ${esc(date(f.sentAt))}${f.sentBy ? ' by ' + esc(f.sentBy) : ''} · ${f.readAt ? 'read ' + esc(date(f.readAt)) : 'not read yet'}` : '<b>Draft</b> — not sent to the learner'}</span></summary>
         <div class="body">${f.summary ? `<p>${esc(f.summary)}</p>` : ''}
             ${f.strengths.length ? `<b>Strengths</b>${ul(f.strengths)}` : ''}${f.areasToBuild.length ? `<b>Areas to build</b>${ul(f.areasToBuild)}` : ''}${f.nextDayFocus.length ? `<b>Next focus</b>${ul(f.nextDayFocus)}` : ''}
-            ${f.trainerNote ? `<div class="private"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg><b>Admin note</b> (trainee doesn’t see this): ${esc(f.trainerNote)}</div>` : ''}</div></details>`).join('');
+            ${f.trainerNote ? `<div class="private"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg><b>Admin note</b> (learner doesn’t see this): ${esc(f.trainerNote)}</div>` : ''}</div></details>`).join('');
 }
 function tfbCard(f, withName) {
     const r = AREAS.filter(([k]) => f.ratings && f.ratings[k]);
@@ -410,12 +410,12 @@ function renderScoresPane() {
     document.getElementById('pane').innerHTML = `
         <div class="pg-filters">
             <select onchange="P.status=this.value;render()" aria-label="Status">${[['active', 'Approved'], ['Pending', 'Pending approval'], ['all', 'All statuses']].map(([k, l]) => `<option value="${k}" ${P.status === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
-            <input type="search" placeholder="Search Trainee Name" value="${esc(P.q)}" oninput="P.q=this.value;renderScoresTable()">
+            <input type="search" placeholder="Search Learner Name" value="${esc(P.q)}" oninput="P.q=this.value;renderScoresTable()">
             <button onclick="exportScoresCsv()">⬇ CSV (per module)</button>
             <button onclick="load(true)">↻ Refresh</button>
         </div>
         <div id="mxtbl"></div>
-        <p class="pg-muted" style="margin-top:10px;">One module is one training day of ${esc(progLabel(P.program))}. A cell shows that module's Knowledge Check; a random task score for the same module sits under it. <b>Average</b> is everyone's average for that module, counting only the trainees who have a score for it. The last columns are the scores that don't belong to a single module: simulators and the portal's graded activities.</p>`;
+        <p class="pg-muted" style="margin-top:10px;">One module is one training day of ${esc(progLabel(P.program))}. A cell shows that module's Knowledge Check; a random task score for the same module sits under it. <b>Average</b> is everyone's average for that module, counting only the learners who have a score for it. The last columns are the scores that don't belong to a single module: simulators and the portal's graded activities.</p>`;
     renderScoresTable();
 }
 const mxCell = (m) => m.score == null && m.task == null
@@ -426,14 +426,14 @@ function renderScoresTable() {
     const list = moduleRows(), n = moduleCount(), groups = {};
     list.forEach(r => { (groups[batchOf(r.person)] = groups[batchOf(r.person)] || []).push(r); });
     const keys = Object.keys(groups).sort((a, b) => (a === '') - (b === '') || b.localeCompare(a, undefined, { numeric: true }));
-    const head = `<thead><tr><th>Trainee</th>${Array.from({ length: n }, (_, i) => `<th title="Module ${i + 1} — day ${i + 1}">M${i + 1}</th>`).join('')}<th>Modules scored</th><th>Module avg</th><th>REALeX</th><th>Portal activities</th></tr></thead>`;
+    const head = `<thead><tr><th>Learner</th>${Array.from({ length: n }, (_, i) => `<th title="Module ${i + 1} — day ${i + 1}">M${i + 1}</th>`).join('')}<th>Modules scored</th><th>Module avg</th><th>REALeX</th><th>Portal activities</th></tr></thead>`;
     el.innerHTML = keys.length ? keys.map((b, i) => {
         const rs = groups[b], closed = P.closed['mx:' + b] !== undefined ? !!P.closed['mx:' + b] : (i > 0 && !P.q);
         const batchAvg = Array.from({ length: n }, (_, k) => avg(rs.map(r => r.mods[k].score)));
         return `<section class="pg-batch${i === 0 ? ' latest' : ''}">
             <div class="pg-batch-hd" onclick="P.closed[${esc(JSON.stringify('mx:' + b))}]=${!closed};renderScoresTable()" aria-expanded="${!closed}">
                 <span class="pg-caret">${closed ? '▸' : '▾'}</span><b class="pg-batch-pill">${esc(batchName(b))}</b>
-                <span class="pg-muted">${rs.length} trainee${rs.length === 1 ? '' : 's'} · average ${avg(batchAvg) == null ? '—' : avg(batchAvg) + '%'} across ${batchAvg.filter(v => v != null).length} of ${n} modules</span>
+                <span class="pg-muted">${rs.length} learner${rs.length === 1 ? '' : 's'} · average ${avg(batchAvg) == null ? '—' : avg(batchAvg) + '%'} across ${batchAvg.filter(v => v != null).length} of ${n} modules</span>
             </div>
             ${closed ? '' : `<div class="sim-card" style="padding:0;"><div class="sim-table-wrap"><table class="sim-table pg-table">${head}<tbody>
                 ${rs.map(r => `<tr><td class="nm"><b>${esc(r.person.name)}</b></td>
@@ -446,7 +446,7 @@ function renderScoresTable() {
                     <td>${score(avg(rs.map(r => r.person.sim && r.person.sim.avg)))}</td>
                     <td>${score(avg(rs.map(r => r.person.work && r.person.work.avgScore)))}</td></tr>
             </tbody></table></div></div>`}
-        </section>`; }).join('') : `<div class="sim-card pg-muted">No trainees match these filters.</div>`;
+        </section>`; }).join('') : `<div class="sim-card pg-muted">No learners match these filters.</div>`;
 }
 
 // ---------- CSV ----------
@@ -476,7 +476,7 @@ function exportCsv() {
 // per module; the non-module scores (simulators, portal activities) repeat on
 // each of that trainee's lines rather than getting a row of their own.
 function exportScoresCsv() {
-    const head = ['Program', 'Trainee', 'Status', 'Module', 'Knowledge Check %', 'Random task %', 'Module completed',
+    const head = ['Program', 'Learner', 'Status', 'Module', 'Knowledge Check %', 'Random task %', 'Module completed',
         'Modules scored', 'Modules completed', 'Module average %', 'Sim avg %', 'Sim runs', 'Portal activity avg %', 'Portal activities submitted'];
     const lines = [head.map(csvq).join(',')];
     moduleRows().forEach(r => {
@@ -497,7 +497,7 @@ function exportFeedbackCsv() {
 
 async function load(force) {
     const id = P.program;
-    if (!P.data || force !== true) document.getElementById('app').innerHTML = programTabs() + `<div class="sim-card"><div class="sim-loading">Loading trainees…</div></div>`;
+    if (!P.data || force !== true) document.getElementById('app').innerHTML = programTabs() + `<div class="sim-card"><div class="sim-loading">Loading learners…</div></div>`;
     try {
         const res = await fetch('/api/program-progress?program=' + encodeURIComponent(id), { credentials: 'include' });
         const data = await res.json().catch(() => ({}));

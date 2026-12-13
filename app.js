@@ -122,7 +122,7 @@ function applySessionUI() {
 
     if (gate) gate.classList.remove('open');
     startLiveDataPolling();
-    if (title) title.innerText = `THE VIRTUAL CIRCLE TRAINING AND RESOURCE CENTER - ${session.userType.toUpperCase()} PORTAL`;
+    if (title) title.innerText = `THE VIRTUAL CIRCLE TRAINING AND RESOURCE CENTER - ${userTypeLabel(session.userType).toUpperCase()} PORTAL`;
 
     // New top bar (replaces the old classification-bar text) shows who's
     // signed in instead — initials avatar + name + role, matching the
@@ -133,7 +133,7 @@ function applySessionUI() {
     const displayName = session.fullName || session.username;
     if (topAvatar) topAvatar.textContent = displayName.split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
     if (topName) topName.textContent = displayName;
-    if (topRole) topRole.textContent = session.userType;
+    if (topRole) topRole.textContent = userTypeLabel(session.userType);
 
     if (session.userType === 'Admin') {
         if (adminSidebar) adminSidebar.classList.remove('hidden');
@@ -426,6 +426,10 @@ function updateUserStats() {
     if (statTotal) statTotal.textContent = approvedCount;
 }
 
+// The account type stays 'Trainee' in the database and in every comparison;
+// people see it called a Learner.
+function userTypeLabel(t) { return t === 'Trainee' ? 'Learner' : t; }
+
 function escapeHtml(str) {
     if (str === null || str === undefined) return '';
     return String(str)
@@ -471,7 +475,7 @@ function renderRegistrations() {
                 <tbody>${users.map(row).join('')}</tbody></table></div></details>`;
     container.innerHTML = `<div class="pa-toolbar"><button class="btn-ghost" onclick="paExpandAll(true, 'registrations-list')">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false, 'registrations-list')">Collapse all</button></div>`
         + (trainers.length ? section('reg:trainers', '🧑‍🏫 Admin registrations', 'pa-trainers', trainers, '') : '')
-        + (trainees.length ? section('reg:trainees', '🎓 Trainee registrations', '', trainees, 'self-paced: starts on approval') : '');
+        + (trainees.length ? section('reg:trainees', '🎓 Learner registrations', '', trainees, 'self-paced: starts on approval') : '');
 }
 
 // The batch value is internal plumbing now (the course is self-paced; no page shows it), but these two helpers
@@ -525,7 +529,7 @@ function renderUsersList() {
             <summary><span class="pa-caret" aria-hidden="true">▶</span><span class="pa-title">${escapeHtml(title)}</span>
                 <span class="pa-chip">${users.length} ${users.length === 1 ? 'login' : 'logins'}</span>${chip(users.length - sus, 'active', 'ok')}${chip(sus, 'suspended', 'bad')}</summary>
             <div class="mc-table-wrap pa-table-wrap"><table class="mc-table pa-table">
-                <thead><tr><th style="width:26%;">${isTrainer ? 'Admin' : 'Trainee'}</th><th>Username</th><th>Email</th><th>Status</th><th style="text-align:right;">Actions</th></tr></thead>
+                <thead><tr><th style="width:26%;">${isTrainer ? 'Admin' : 'Learner'}</th><th>Username</th><th>Email</th><th>Status</th><th style="text-align:right;">Actions</th></tr></thead>
                 <tbody>${users.map(u => renderUserRow(u, isTrainer)).join('')}</tbody></table></div></details>`;
     };
 
@@ -533,7 +537,7 @@ function renderUsersList() {
     const toolbar = `<div class="pa-toolbar"><button class="btn-ghost" onclick="paExpandAll(true, 'users-list')">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false, 'users-list')">Collapse all</button></div>`;
     container.innerHTML = search
         + ((!admins.length && !trainees.length) ? '<p class="pa-empty">No accounts match.</p>' : toolbar
-            + (trainees.length ? section('users:trainees', '🎓 Trainees', '', trainees, false, true) : '')
+            + (trainees.length ? section('users:trainees', '🎓 Learners', '', trainees, false, true) : '')
             + (admins.length ? section('users:trainers', '🧑‍🏫 Admins', 'pa-trainers', admins, true, false) : ''));   // trainers below the trainees: rarely needed day to day
 }
 
@@ -668,12 +672,12 @@ function renderMonitoring(rows) {
             <summary><span class="pa-caret" aria-hidden="true">▶</span><span class="pa-title">${escapeHtml(title)}</span>
                 ${on ? `<span class="pa-chip ok">${on} online</span>` : ''}${away ? `<span class="pa-chip warn">${away} away</span>` : ''}</summary>
             <div class="mc-table-wrap pa-table-wrap"><table class="mc-table pa-table">
-                <thead><tr><th style="width:24%;">${isTrainer ? 'Admin' : 'Trainee'}</th><th>Username</th><th>Currently viewing</th><th>Status</th><th>Last seen</th></tr></thead>
+                <thead><tr><th style="width:24%;">${isTrainer ? 'Admin' : 'Learner'}</th><th>Username</th><th>Currently viewing</th><th>Status</th><th>Last seen</th></tr></thead>
                 <tbody>${list.map(r => row(r, isTrainer)).join('')}</tbody></table></div></details>`;
     };
     container.innerHTML = toolbar
         + (trainers.length ? section('mon:trainers', '🧑‍🏫 Admins', 'pa-trainers', trainers, true) : '')
-        + (trainees.length ? section('mon:trainees', '🎓 Trainees', '', trainees, false) : '');
+        + (trainees.length ? section('mon:trainees', '🎓 Learners', '', trainees, false) : '');
 }
 
 // One row of the Users tab's tables (trainees and trainers alike: name, username, email, status, actions).
@@ -774,7 +778,7 @@ async function revokeUser(id, name) {
             a.download = file;
             document.body.appendChild(a); a.click(); a.remove();
             setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-            if (!confirm(`Their records were downloaded as "${file}".\n\nKeep that file safe (the trainees' records folder) \u2014 it is the only copy once this goes ahead.\n\nDelete everything now?`)) {
+            if (!confirm(`Their records were downloaded as "${file}".\n\nKeep that file safe (the learners' records folder) \u2014 it is the only copy once this goes ahead.\n\nDelete everything now?`)) {
                 showToast('Nothing was deleted.', 'error');
                 return;
             }
@@ -936,7 +940,7 @@ function logSectionsHtml(prefix, placed, searching, counts) {
                 <tbody>${g.items.map(row).join('')}</tbody></table></div></details>`;
     };
     return (trainers ? section(prefix + 'trainers', '🧑‍🏫 Admins', 'pa-trainers', trainers, true) : '')
-        + (trainees ? section(prefix + 'trainees', '🎓 Trainees', '', trainees, true) : '')
+        + (trainees ? section(prefix + 'trainees', '🎓 Learners', '', trainees, true) : '')
         + (gone ? section(prefix + 'gone', '🗂 Accounts no longer listed', 'sl-gone', gone, false) : '');
 }
 
@@ -975,8 +979,8 @@ function serverLogEvent(row) {
         case 'update-access': return E(d.newStatus === 'Suspended' ? '⏸️' : '▶️', d.newStatus === 'Suspended' ? 'Suspended an account' : 'Restored an account', d.newStatus === 'Suspended' ? 'warn' : 'ok', target);
         case 'revoke-user': return E('⛔', 'Revoked an account', 'bad', target);
         case 'TOPIC_MARKED_PASSED': return E('🎓', 'Marked a program completed', 'ok', [d.traineeUsername, d.topicKey ? (PA_NAMES[d.topicKey] || d.topicKey) : ''].filter(Boolean).join(' · '));
-        case 'PROGRAM_REVOKED_SWEEP': return E('🧹', 'Took revoked trainees off program records', 'bad', Array.isArray(d.blocked) ? d.blocked.map(b => b.name + ' · ' + (PA_NAMES[b.program] || b.program)).join(', ') : '');
-        case 'REVOKED_SWEEP': return E('🧹', 'Wiped revoked trainees from every program', 'bad', Array.isArray(d.people) ? d.people.map(p => p.name).join(', ') : '');
+        case 'PROGRAM_REVOKED_SWEEP': return E('🧹', 'Took revoked learners off program records', 'bad', Array.isArray(d.blocked) ? d.blocked.map(b => b.name + ' · ' + (PA_NAMES[b.program] || b.program)).join(', ') : '');
+        case 'REVOKED_SWEEP': return E('🧹', 'Wiped revoked learners from every program', 'bad', Array.isArray(d.people) ? d.people.map(p => p.name).join(', ') : '');
         case 'set-first-password': return E('🔑', 'Set their first password', 'info');
         case 'forgot-password-reset': return E('🔑', 'Reset their password', 'info');
         case 'send-ping': return E('📣', 'Sent a ping', 'info', [d.mode === 'all' ? 'to everyone' : Array.isArray(d.usernames) && d.usernames.length ? 'to ' + d.usernames.join(', ') : '', d.message ? '“' + d.message + '”' : ''].filter(Boolean).join(' · '));
@@ -1169,7 +1173,7 @@ function renderSubmissionAnswersHtml(sub, activity) {
     }
 
     if (sub.notes) {
-        html += `<div class="admin-tile" style="text-align:left;margin-top:8px;"><div style="font-weight:800;font-size:11px;color:var(--navy);margin-bottom:4px;">Trainee Notes</div><div style="font-size:12px;">${escapeHtml(sub.notes)}</div></div>`;
+        html += `<div class="admin-tile" style="text-align:left;margin-top:8px;"><div style="font-weight:800;font-size:11px;color:var(--navy);margin-bottom:4px;">Learner Notes</div><div style="font-size:12px;">${escapeHtml(sub.notes)}</div></div>`;
     }
 
     return html;
@@ -1203,7 +1207,7 @@ function buildSubmissionReportLines(sub, activity) {
     }
 
     if (sub.notes) {
-        lines.push({ type: 'label', text: 'Trainee Notes' });
+        lines.push({ type: 'label', text: 'Learner Notes' });
         lines.push({ type: 'body', text: sub.notes });
     }
 
@@ -1262,7 +1266,7 @@ function renderAiReviewHtml(sub, isAdminView) {
             ${scoreBtn}
         </div>
         <div class="admin-tile" style="text-align:left;background:#f6f3ff;border-color:#ddd6fe;margin-bottom:8px;">
-            <div style="font-weight:800;font-size:11px;color:#5b3fc4;margin-bottom:6px;">🔑 Key to Correction (also shown to the trainee)</div>
+            <div style="font-weight:800;font-size:11px;color:#5b3fc4;margin-bottom:6px;">🔑 Key to Correction (also shown to the learner)</div>
             <div style="font-size:12.5px;line-height:1.6;white-space:pre-wrap;">${escapeHtml(review.keyToCorrection || '')}</div>
         </div>
         <button class="btn-ghost" style="margin-bottom:8px;padding:8px 14px;font-size:11px;border-radius:6px;" onclick="regenerateAiReview(${sub.id})">🔄 Regenerate AI Review</button>
@@ -1942,7 +1946,7 @@ function renderAdminProgress(data) {
     if (!body) return;
 
     if (!data.trainees.length) {
-        body.innerHTML = `<tr><td colspan="4" class="text-xs text-slate-400 p-4">No trainees yet.</td></tr>`;
+        body.innerHTML = `<tr><td colspan="4" class="text-xs text-slate-400 p-4">No learners yet.</td></tr>`;
         return;
     }
 
@@ -2085,7 +2089,7 @@ function renderActivityItemsList(activity, editable) {
     const questions = Array.isArray(activity.questions) ? activity.questions : [];
 
     if (questions.length === 0) {
-        list.innerHTML = `<p class="text-[10px] text-slate-400">No items yet. Use "+ Add Item" to build the question the trainee will answer.</p>`;
+        list.innerHTML = `<p class="text-[10px] text-slate-400">No items yet. Use "+ Add Item" to build the question the learner will answer.</p>`;
         return;
     }
 
@@ -2192,7 +2196,7 @@ function onNewItemTypeChange() {
             <input type="text" id="ad-item-correct" style="width:100%;" placeholder="e.g. habeas corpus">
         `;
     } else {
-        fieldsEl.innerHTML = `<p class="text-[10px] text-slate-400">Trainee gets a free-text response box. This item always requires manual grading.</p>`;
+        fieldsEl.innerHTML = `<p class="text-[10px] text-slate-400">Learner gets a free-text response box. This item always requires manual grading.</p>`;
     }
 }
 
@@ -2243,7 +2247,7 @@ async function removeActivityItem(questionId) {
 async function publishActivityAction(id) {
     try {
         await postJson('/api/activities', { action: 'PUBLISH', id });
-        showToast('Activity published — trainees can now see it.', 'success');
+        showToast('Activity published — learners can now see it.', 'success');
         await loadActivitiesData();
         const refreshed = __activitiesCache.find(a => a.id === id);
         if (refreshed) openActivityDetail(refreshed.id); else closeModals();
@@ -2266,7 +2270,7 @@ async function unpublishActivityAction(id) {
 }
 
 async function closeActivityAction(id) {
-    if (!confirm('Close this activity? Trainees will no longer be able to submit new answers.')) return;
+    if (!confirm('Close this activity? Learners will no longer be able to submit new answers.')) return;
     try {
         await postJson('/api/activities', { action: 'CLOSE', id });
         showToast('Activity closed.', 'success');
@@ -2418,7 +2422,7 @@ async function releaseGrade() {
             feedback
         });
         closeModals();
-        showToast('Grade released to trainee!', 'success');
+        showToast('Grade released to learner!', 'success');
         loadAdminSubmissions();
         loadProgressData();
         loadLeaderboardData();
@@ -2568,7 +2572,7 @@ async function downloadSubmissionReport(submissionId) {
     doc.setFontSize(10);
     doc.setTextColor(80, 80, 80);
     [
-        `Trainee: ${sub.trainee_name || sub.trainee_username}`,
+        `Learner: ${sub.trainee_name || sub.trainee_username}`,
         `Submitted: ${formatDate(sub.submitted_at)}`,
         `Status: ${sub.status}`,
         `Score: ${scoreText}`,
@@ -2909,7 +2913,7 @@ function refreshGradeTools() {
 function exportGradesCsv() {
     const subs = __submissionsCache || [];
     if (!subs.length) { showToast('There is nothing to download yet.', 'error'); return; }
-    const lines = [['Record', 'Trainee', 'Username', 'Activity', 'Submitted', 'Answers', 'Auto score', 'Status', 'Score %', 'Feedback', 'Graded at'].map(csvCell).join(',')];
+    const lines = [['Record', 'Learner', 'Username', 'Activity', 'Submitted', 'Answers', 'Auto score', 'Status', 'Score %', 'Feedback', 'Graded at'].map(csvCell).join(',')];
     subs.forEach(s => lines.push(['Submission', s.trainee_name, s.trainee_username, s.activity_title, s.submitted_at,
         Array.isArray(s.answers) ? s.answers.length : 0, s.auto_score == null ? '' : s.auto_score,
         s.status, s.score == null ? '' : s.score, s.feedback || '', s.graded_at || ''].map(csvCell).join(',')));
@@ -3062,9 +3066,9 @@ function renderAccessRequests() {
     const pending = __paAccess.filter(a => a.status === 'Pending').sort((a, b) => String(a.requested_at || '').localeCompare(String(b.requested_at || '')));
     updateAccessRequestBadge(pending.length);
     const head = `<div class="mc-section-sub">🙋 Access Requests <span class="admin-nav-badge">${pending.length || ''}</span></div>`;
-    if (!pending.length) { box.innerHTML = head + '<p style="font-size:16px;font-weight:600;color:#334155;margin:0 0 16px;">No requests waiting. A trainee asks from Virtual Circle Training Hub\'s <b>Request Access</b>; it shows up here.</p>'; return; }
+    if (!pending.length) { box.innerHTML = head + '<p style="font-size:16px;font-weight:600;color:#334155;margin:0 0 16px;">No requests waiting. A learner asks from Virtual Circle Training Hub\'s <b>Request Access</b>; it shows up here.</p>'; return; }
     box.innerHTML = head + `<div class="mc-table-wrap"><table class="mc-table">
-        <thead><tr><th>Trainee</th><th>Username</th><th>Program / tool</th><th>Requested</th><th style="text-align:right;">Decision</th></tr></thead>
+        <thead><tr><th>Learner</th><th>Username</th><th>Program / tool</th><th>Requested</th><th style="text-align:right;">Decision</th></tr></thead>
         <tbody>${pending.map(a => {
             const u = users.find(x => x.username === a.trainee_username);
             const k = escapeHtml(a.topic_key), n = escapeHtml(a.trainee_username);
@@ -3095,7 +3099,7 @@ function renderProgramAccess() {
     const trainers = active.filter(u => u.userType === 'Admin' && match(u)).sort(byName);
     const trainees = active.filter(u => u.userType === 'Trainee' && match(u));
     const batches = trainees.length ? [{ key: 'trainees', users: trainees }] : [];   // one section: every trainee, by name
-    if (!trainers.length && !batches.length) { box.innerHTML = '<p class="pa-empty">No trainees or admins match.</p>'; return; }
+    if (!trainers.length && !batches.length) { box.innerHTML = '<p class="pa-empty">No learners or admins match.</p>'; return; }
 
     const status = (u, key) => { const r = __paAccess.find(a => a.trainee_username === u.username && a.topic_key === key); return r ? r.status : ''; };
     const btn = (cls, label, u, key, action) => `<button class="${cls}" onclick="paSet('${escapeHtml(u.username)}','${escapeHtml(key)}','${action}')">${label}</button>`;
@@ -3125,14 +3129,14 @@ function renderProgramAccess() {
     const batchSection = (g, i) => {
         const rows = g.users.flatMap(u => topics.map(t => status(u, t.key)).filter(Boolean));
         const count = st => rows.filter(st).length;
-        const title = 'Trainees';
+        const title = 'Learners';
         const key = 'trainees';
         return `<details class="pa-batch" data-key="${escapeHtml(key)}" ontoggle="paToggle(this)"${isOpen(key, i === 0) ? ' open' : ''}>
             <summary><span class="pa-caret" aria-hidden="true">▶</span><span class="pa-title">🎓 ${escapeHtml(title)}</span>
-                <span class="pa-chip">${g.users.length} ${g.users.length === 1 ? 'trainee' : 'trainees'}</span>
+                <span class="pa-chip">${g.users.length} ${g.users.length === 1 ? 'learner' : 'learners'}</span>
                 ${chip(count(s => s === 'Approved'), 'in progress', 'ok')}${chip(count(s => s === 'Passed'), 'completed', 'ok')}${chip(count(s => s === 'Pending'), 'pending', 'warn')}${chip(count(paIsSuspended), 'suspended', 'sus')}${chip(count(s => s === 'Denied'), 'denied', 'bad')}</summary>
             <div class="mc-table-wrap pa-table-wrap"><table class="mc-table pa-table">
-                <thead><tr><th style="width:30%;">Trainee</th><th>Program / tool</th><th>Status</th><th style="text-align:right;">Actions</th></tr></thead>
+                <thead><tr><th style="width:30%;">Learner</th><th>Program / tool</th><th>Status</th><th style="text-align:right;">Actions</th></tr></thead>
                 <tbody>${g.users.sort(byName).map(traineeRows).join('')}</tbody></table></div></details>`;
     };
     const trainerSection = trainers.length ? `<details class="pa-batch pa-trainers" data-key="trainers" ontoggle="paToggle(this)"${isOpen('trainers', false) ? ' open' : ''}>
@@ -3147,13 +3151,13 @@ function renderProgramAccess() {
 const PA_DONE = { APPROVE: 'Access approved.', DENY: 'Access revoked.', GRANT: 'Access granted.', MARK_PASSED: 'Marked as completed.', SUSPEND: 'Access suspended.', RESTORE: 'Access restored.', CLEAR: 'Request cleared.' };
 // 🧹 Standard Foundational Training: everyone revoked here before the course was told goes on its block list (topics.js FT_SWEEP)
 async function paFtSweep() {
-    if (!confirm('Take every revoked trainee off the training programs\' sheets and records?\n\nThat is anyone whose account was revoked, or whose access to a program was revoked or suspended, who still has a record in that program. Nothing is deleted: granting or restoring the access here brings them back.')) return;
+    if (!confirm('Take every revoked learner off the training programs\' sheets and records?\n\nThat is anyone whose account was revoked, or whose access to a program was revoked or suspended, who still has a record in that program. Nothing is deleted: granting or restoring the access here brings them back.')) return;
     const btn = document.getElementById('pa-ft-sweep-btn'); if (btn) btn.disabled = true;
     try {
         const r = await postJson('/api/topics', { action: 'FT_SWEEP' });
         const list = (r.blocked || []).map(x => x.name + ': Legal VA Foundational Suite')
             .concat((r.programs || []).map(x => x.name + ': ' + (PA_NAMES[x.program] || x.program)));
-        showToast(list.length ? `Taken off the program's sheets and records: ${list.join('; ')}.` : 'Nobody to take off: every revoked trainee is already off every program\'s sheets.', 'success');
+        showToast(list.length ? `Taken off the program's sheets and records: ${list.join('; ')}.` : 'Nobody to take off: every revoked learner is already off every program\'s sheets.', 'success');
     } catch (e) { showToast(e.message, 'error'); }
     if (btn) btn.disabled = false;
 }
@@ -3161,7 +3165,7 @@ window.paFtSweep = paFtSweep;
 // 🧹 Users: everyone revoked before Revoke reached every program is wiped from all six (revoked-sweep.js). Like a revocation,
 // nothing goes until a copy is safe: filed to the Drive, or (no Drive) downloaded here first and then the second call deletes.
 async function usersRevokedSweep() {
-    if (!confirm('Wipe every revoked trainee from every training program?\n\nAnyone whose account was revoked and who still has records in the Legal VA Foundational Suite, Executive/Personal Assistant Suite, Case Management Suite, Property Damage Claims Suite, Medsum & Demand Suite or Lien Negotiator Suite is taken off every sheet and scorecard there. A copy is filed to their batch\'s folder (or downloaded) first. This cannot be undone.')) return;
+    if (!confirm('Wipe every revoked learner from every training program?\n\nAnyone whose account was revoked and who still has records in the Legal VA Foundational Suite, Executive/Personal Assistant Suite, Case Management Suite, Property Damage Claims Suite, Medsum & Demand Suite or Lien Negotiator Suite is taken off every sheet and scorecard there. A copy is filed to their batch\'s folder (or downloaded) first. This cannot be undone.')) return;
     const btn = document.getElementById('users-revoked-sweep-btn'); if (btn) btn.disabled = true;
     try {
         let r = await postJson('/api/revoked-sweep', {});
@@ -3176,7 +3180,7 @@ async function usersRevokedSweep() {
         const people = r.people || [];
         const msg = people.length
             ? `Wiped from every program: ${people.map(p => p.name + (p.programs.length ? ': ' + p.programs.join(', ') : '')).join('; ')}.`
-            : 'Nobody left to wipe: no revoked trainee has records in any program.';
+            : 'Nobody left to wipe: no revoked learner has records in any program.';
         showToast(msg + (r.more ? ' Some programs were not fully searched: press the button again.' : ''), r.failed && r.failed.length ? 'error' : 'success');
     } catch (e) { showToast(e.message, 'error'); }
     if (btn) btn.disabled = false;
@@ -3217,7 +3221,7 @@ function openEditUser(id) {
     el.id = 'edit-user-overlay'; el.className = 'modal-overlay open'; el.style.zIndex = '2500';   // above Master Control (1500)
     const f = (idn, label, val, type = 'text', hint = '') => `<label style="display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;color:#64748b;margin:10px 0 4px;">${label}</label><input id="eu-${idn}" type="${type}" value="${escapeHtml(val)}" autocomplete="off" style="width:100%;padding:9px 10px;border:1px solid #e2e8f0;border-radius:6px;font-size:13px;">${hint ? `<div style="font-size:10.5px;color:#94a3b8;margin-top:3px;">${hint}</div>` : ''}`;
     el.innerHTML = `<div class="modal-box"><h3 style="margin:0 0 4px;font-size:16px;">Edit ${escapeHtml(u.fullName)}</h3>
-        <div style="font-size:11px;color:#64748b;">${escapeHtml(u.userType)} account</div>
+        <div style="font-size:11px;color:#64748b;">${escapeHtml(userTypeLabel(u.userType))} account</div>
         ${f('first', 'First name', u.first_name || '')}${f('last', 'Last name', u.last_name || '')}${f('email', 'Email', u.email || '', 'email')}
         ${f('username', 'Username', u.username, 'text', 'Changing it moves their grades, submissions and program access to the new username, and signs them out.')}
         ${f('password', 'New password (leave blank to keep)', '', 'password', 'At least 8 characters, any of them. Signs them out.')}
@@ -3264,7 +3268,7 @@ function openCreateUser() {
         <div style="font-size:11px;color:#64748b;">It is created as a pending registration: an administrator approves it below, and that turns the login on.</div>
         <label style="display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;color:#64748b;margin:10px 0 4px;">Account type</label>
         <select id="cu-usertype" onchange="onCreateUserTypeChange()" style="width:100%;padding:9px 10px;border:1px solid #e2e8f0;border-radius:6px;font-size:13px;">
-            <option value="Trainee" selected>Trainee</option>
+            <option value="Trainee" selected>Learner</option>
             <option value="Admin">Admin</option>
         </select>
         ${f('first', 'First name')}${f('mi', 'Middle initial (optional)')}${f('last', 'Last name')}${f('suffix', 'Suffix (optional)')}
