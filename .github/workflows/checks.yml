@@ -50,6 +50,8 @@ jobs:
         run: node --no-warnings .github/scripts/promo.mjs
       - name: Sales funnel (anonymous steps once per browser, Master-only report, paid from the ledger, /start.html quiz)
         run: node --no-warnings .github/scripts/funnel.mjs
+      - name: Growth suite (Master-only admin, funnels rendered and escaped, leads with consent and no IP, signed unsubscribe, crawl files, nurture cap, promo windows, the tick and its key)
+        run: node --no-warnings .github/scripts/growth.mjs
       - name: Certificates (one per completed Suite, public code check, Master corrects the name)
         run: node --no-warnings .github/scripts/certificates.mjs
       - name: Only @example.com Google accounts (with GOOGLE_CLIENT_ID, a personal account is refused before the password and told to switch Chrome profile; every page and API needs it)
