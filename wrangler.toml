@@ -1,7 +1,7 @@
 # TVCLMS: The Virtual Circle VA Bootcamp (blue / gold / light purple / light yellow). A standalone platform:
 # its own databases and KV namespace below, used by nothing else.
-# name must match the Cloudflare Worker project's name ("tvclms"), or the Workers build fails.
-name = "tvclms"
+# name must match the Cloudflare Worker project's name ("thevirtualcirclelms"), or the Workers build fails.
+name = "thevirtualcirclelms"
 compatibility_date = "2025-06-01"
 # Deployed as a Worker with static assets (the Cloudflare project is a Worker whose deploy command is
 # `npx wrangler deploy`). The Pages Functions in functions/ are compiled into the Worker by the [build] step below,
@@ -10,7 +10,8 @@ compatibility_date = "2025-06-01"
 main = ".wrangler/pages-functions/index.js"
 
 [build]
-command = "npx wrangler pages functions build --outdir ./.wrangler/pages-functions --compatibility-date 2025-06-01"
+# In Cloudflare's build (WORKERS_CI=1) it also applies schema.sql + topics_seed.sql to both databases (safe to repeat).
+command = "npx wrangler pages functions build --outdir ./.wrangler/pages-functions --compatibility-date 2025-06-01 && node scripts/ci-schema.mjs"
 watch_dir = "functions"
 
 [assets]
@@ -20,39 +21,21 @@ run_worker_first = true
 not_found_handling = "single-page-application"
 
 
-# 1. OLD D1 DATABASE: Accounts, Logins, Registrations, Heartbeats
-[[d1_databases]]
-binding = "DB" 
-database_name = "tvclms-logins"
-database_id = "d28462cb-3d3b-4f98-998c-fa32dd4278d6"
+# The databases and the KV namespace have no IDs here on purpose: on its first deploy, wrangler creates them
+# in whichever Cloudflare account runs the build (automatic provisioning) and reuses them on every deploy after.
 
-# 2. NEW D1 DATABASE: Activities, Decks, Lectures, Submissions, Grades, Activity Logs
+# 1. D1 DATABASE: Accounts, Logins, Registrations, Heartbeats
+[[d1_databases]]
+binding = "DB"
+database_name = "thevirtualcirclelms-logins"
+
+# 2. D1 DATABASE: Activities, Decks, Lectures, Submissions, Grades, Activity Logs
 [[d1_databases]]
 binding = "TRAINING_DB"
-database_name = "tvclms-activities"
-database_id = "1f7ebde9-80e9-4795-8011-18dcccfc34f3"
+database_name = "thevirtualcirclelms-activities"
 
 # 3. COURSE DATA: the KV namespace the course Workers use for trainees and progress
-#    (EA/PA: "trainee:*", CM course: "cm:trainee:*"; every prefix in functions/_programs.js).
-#    Admin → Trainee Progress (/progress.html, /api/program-progress) reads it. The Portal also
-#    writes it: each program's access:blocked list (_ft-block.js), revoke's purge (_purge.js),
-#    attendance (_attendance.js) and graded simulator / call results (api/sim-results.js, api/call-results.js).
+#    (every prefix in functions/_programs.js). Admin → Trainee Progress (/progress.html, /api/program-progress)
+#    reads it; attendance, access blocks, revokes and graded simulator / call results write it.
 [[kv_namespaces]]
 binding = "COURSE_KV"
-id = "089de68560e34feb865c4467d2cb0ece"
-
-# PR previews (Cloudflare Workers Builds runs `wrangler preview` for every non-main branch): their own empty copies,
-# so a preview link can never read or change real trainees, payments or certificates.
-[[previews.kv_namespaces]]
-binding = "COURSE_KV"
-id = "aee2db3c2e3944e4b4691af848b8261c"   # tvclms-course-kv-preview
-
-[[previews.d1_databases]]
-binding = "DB"
-database_name = "tvclms-logins-preview"
-database_id = "607c2eb6-f184-44f2-ae45-b72594cb3a13"
-
-[[previews.d1_databases]]
-binding = "TRAINING_DB"
-database_name = "tvclms-activities-preview"
-database_id = "78742a5e-b68c-4c44-bbec-95b29a722744"
