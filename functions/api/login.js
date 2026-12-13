@@ -20,6 +20,10 @@ export async function onRequestPost({ request, env }) {
     if (portalMode !== 'Trainee' && portalMode !== 'Admin') {
         return json({ success: false, error: 'Invalid portal selection.' }, 400);
     }
+    // No signing secret: nobody can be given a session, so say what to fix instead of failing after the password check.
+    if (!env.SESSION_SECRET) {
+        return json({ success: false, code: 'SESSION_SECRET_NOT_SET', error: "Sign-in isn't set up on this site yet. In Cloudflare, add the secret SESSION_SECRET (a long random string, Settings → Variables and Secrets) and redeploy." }, 503);
+    }
     // 🔐 a @example.com Google account first (the rule is on with GOOGLE_CLIENT_ID, _utils.js), before any password is
     // looked at: someone on a personal Google account / Chrome profile is told to switch, whatever the username and password
     let gEmail = '';
