@@ -57,39 +57,19 @@ A browser window opens: sign in to your **new** Cloudflare account and click **A
 
 Find your account's free web address: Cloudflare dashboard → **Workers & Pages** → the right-hand side shows
 **Subdomain: `<something>.workers.dev`**. Write it down; this guide calls it `YOUR-SUBDOMAIN`.
-The Training Hub will live at `https://tvclms.YOUR-SUBDOMAIN.workers.dev` (or your own domain later, step 10).
+The Training Hub will live at `https://thevirtualcirclelms.YOUR-SUBDOMAIN.workers.dev` (or your own domain later, step 10).
 
 ---
 
-## 3. Create the Training Hub's databases and storage
+## 3. The Training Hub's databases and storage (automatic)
 
-Run these one at a time. **Each one prints an `id`: copy it.**
+Nothing to create by hand. `wrangler.toml` lists the two D1 databases (`thevirtualcirclelms-logins`,
+`thevirtualcirclelms-activities`) and the KV namespace without IDs, so the **first deploy creates them** in the
+Cloudflare account that runs the build. Every build after that also loads the starting tables and training tracks
+(`schema.sql`, `topics_seed.sql`) into both databases through `scripts/ci-schema.mjs`. This is safe to repeat.
 
-```bash
-npx wrangler d1 create tvclms-logins
-npx wrangler d1 create tvclms-activities
-npx wrangler kv namespace create tvclms-course-kv
-```
-
-Open `wrangler.toml` (repo root) and replace the ids:
-
-| In `wrangler.toml` | Replace with |
-|---|---|
-| `[[d1_databases]]` binding `DB` → `database_id` | the id from `tvclms-logins` |
-| `[[d1_databases]]` binding `TRAINING_DB` → `database_id` | the id from `tvclms-activities` |
-| `[[kv_namespaces]]` binding `COURSE_KV` → `id` | the id from `tvclms-course-kv` |
-
-Then **delete the whole `[[previews.…]]` blocks** at the bottom of `wrangler.toml` (they point at the old account's
-preview copies; you can add your own later). Keep the binding names (`DB`, `TRAINING_DB`, `COURSE_KV`) exactly as they are.
-
-Load the starting tables and the training tracks into **both** databases:
-
-```bash
-npx wrangler d1 execute tvclms-logins     --remote --file schema.sql
-npx wrangler d1 execute tvclms-activities --remote --file schema.sql
-npx wrangler d1 execute tvclms-logins     --remote --file topics_seed.sql
-npx wrangler d1 execute tvclms-activities --remote --file topics_seed.sql
-```
+After the very first deploy, click **Retry build** once (or push any change) so the tables are loaded. Until then
+the API answers with error 1101. Keep the binding names (`DB`, `TRAINING_DB`, `COURSE_KV`) exactly as they are.
 
 Every other table (payments, promo, referrals, funnel, simulators…) is created automatically the first time it's used.
 
@@ -105,11 +85,11 @@ git add wrangler.toml && git commit -m "Point to the new Cloudflare account" && 
 
 1. Cloudflare dashboard → **Workers & Pages → Create → Import a repository** (Workers tab).
 2. Connect GitHub if asked, and pick your new repository, branch `main`.
-3. **Project name: `tvclms`** (it must match `name = "tvclms"` in `wrangler.toml`).
+3. **Project name: `thevirtualcirclelms`** (it must match `name = "thevirtualcirclelms"` in `wrangler.toml`).
 4. **Build command:** leave empty. **Deploy command:** `npx wrangler deploy`.
 5. **Advanced → Build watch paths:** *Exclude* `apps/*` (so app changes don't rebuild the Hub).
 6. Click **Create and deploy**. The first deploy takes a few minutes. When it's done, open
-   `https://tvclms.YOUR-SUBDOMAIN.workers.dev`; you should see the landing page.
+   `https://thevirtualcirclelms.YOUR-SUBDOMAIN.workers.dev`; you should see the landing page.
 
 The databases connect by themselves (they come from `wrangler.toml`); nothing to add under *Bindings*.
 
@@ -117,7 +97,7 @@ The databases connect by themselves (they come from `wrangler.toml`); nothing to
 
 ## 5. Add the secrets and settings
 
-Cloudflare → **Workers & Pages → tvclms → Settings → Variables and Secrets → Add**. Choose **Secret** for the 🔒 ones.
+Cloudflare → **Workers & Pages → thevirtualcirclelms → Settings → Variables and Secrets → Add**. Choose **Secret** for the 🔒 ones.
 Make every secret a **new long random value** (for example from `openssl rand -base64 48`, or a password manager).
 Keep a copy of them somewhere safe (a password manager).
 
@@ -195,7 +175,7 @@ npx wrangler d1 execute tvc-casevine-db --remote --file=schema.sql
   `ADMIN_PASSPHRASE`, `PORTAL_SSO_SECRET`, `AI_GATEWAY_SECRET` and at least one `GEMINI_API_KEY…`. Create the Worker
   from the repo with **Root directory** `apps/ringcircle`.
 - **VAult** (`apps/vault/SETUP.md`): create `tvc-vault-db` (D1) and `tvc-vault-files` (R2), fill the `SET-ME` ids in
-  `apps/vault/wrangler.jsonc` (its `DB` entry is the Hub's `tvclms-logins`), add `SESSION_SECRET` and `PORTAL_URL`.
+  `apps/vault/wrangler.jsonc` (its `DB` entry is the Hub's `thevirtualcirclelms-logins`), add `SESSION_SECRET` and `PORTAL_URL`.
   Root directory `apps/vault`.
 
 For each app, set **Build watch paths → Include** to its own folder (e.g. `apps/ringcircle/*`).
@@ -204,7 +184,7 @@ For each app, set **Build watch paths → Include** to its own folder (e.g. `app
 
 ## 10. Your own domain *(optional)*
 
-Cloudflare → your domain must be on Cloudflare (Websites → Add a site). Then **Workers & Pages → tvclms → Settings →
+Cloudflare → your domain must be on Cloudflare (Websites → Add a site). Then **Workers & Pages → thevirtualcirclelms → Settings →
 Domains & Routes → Add → Custom domain** (e.g. `bootcamp.yourdomain.com`). Do the same for each app if you like, then update
 `PORTAL_URL` on the apps and `COURSE_DOMAIN` everywhere, and the PayMongo webhook address.
 
@@ -220,7 +200,7 @@ Domains & Routes → Add → Custom domain** (e.g. `bootcamp.yourdomain.com`). D
      → `UPLOAD_KEY`, commit and push.
   3. Build (from `apps/android`, with your hub's host name, no `https://`):
      ```bash
-     TVC_APP_HOST=tvclms.YOUR-SUBDOMAIN.workers.dev \
+     TVC_APP_HOST=thevirtualcirclelms.YOUR-SUBDOMAIN.workers.dev \
      TVC_KEYSTORE=/path/tvc-upload.jks TVC_KEYSTORE_PASSWORD=… TVC_KEY_ALIAS=tvc TVC_KEY_PASSWORD=… \
      gradle assembleRelease bundleRelease
      ```
@@ -262,7 +242,7 @@ Domains & Routes → Add → Custom domain** (e.g. `bootcamp.yourdomain.com`). D
 
 | You see | Do this |
 |---|---|
-| Deploy fails: "name doesn't match" | The Cloudflare project must be named `tvclms` (Hub), `tvc-casevine`, `tvc-ringcircle`, `tvc-vault`. |
+| Deploy fails: "name doesn't match" | The Cloudflare project must be named `thevirtualcirclelms` (Hub), `tvc-casevine`, `tvc-ringcircle`, `tvc-vault`. |
 | Deploy fails: database not found | An id in `wrangler.toml` is still the old one or `SET-ME` (step 3), or the `[[previews…]]` blocks are still there. |
 | Nobody can sign in | `SESSION_SECRET` missing; add it and redeploy. |
 | Master can't sign in | `MASTER_ADMIN_PASSWORD` missing, or you typed the password in the username box (username is `MASTERLEI`). |
