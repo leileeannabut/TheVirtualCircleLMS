@@ -7,7 +7,8 @@
 // POST { step, sid, src }   (no sign-in) → { success }        step: one of STEPS (below)
 // GET  ?view=offers         (no sign-in) → { suites: [{ item, key, name, php, phpWas }], full: { php, phpWas } | null }
 //                                          the Suites and their list prices, for /start.html's quiz result
-// GET  ?view=admin&days=30  Master       → { steps: [{ step, label, count, pct (of the step before) }], paid, sources, daily }
+// GET  ?view=admin&days=30  Master       → { steps: [{ step, label, count, pct (of the step before) }], paid, sources, daily, extra }
+//                                          (extra: the steps beside the chain: free_claimed, and the Growth funnels' funnel_view / lead_captured)
 //
 // "Paid" is never taken from a browser: it is the confirmed payments in the ledger (payments: status Verified, money in it)
 // over the same days.
@@ -17,9 +18,11 @@ import { json, requireSession, isMaster, originAllowed } from '../_utils.js';
 
 // the funnel in order (the admin view's bars); free_claimed is counted too but sits beside the chain (a launch slot, no payment)
 export const STEPS = ['landing', 'start', 'quiz_done', 'register_view', 'registered', 'programs_view', 'checkout_open', 'payment_submitted'];
-export const EXTRA = ['free_claimed'];
+// funnel_view / lead_captured: a Growth funnel page (/go/<slug>) was seen / its email form sent (src = funnel-<slug>, functions/go/[slug].js)
+export const EXTRA = ['free_claimed', 'funnel_view', 'lead_captured'];
 const LABEL = { landing: 'Landing page', start: 'Quiz page', quiz_done: 'Quiz finished', register_view: 'Registration opened', registered: 'Registered',
-    programs_view: 'Suites page (signed in)', checkout_open: 'Checkout opened', payment_submitted: 'Payment submitted', paid: 'Payment confirmed', free_claimed: 'Free launch Suite claimed' };
+    programs_view: 'Suites page (signed in)', checkout_open: 'Checkout opened', payment_submitted: 'Payment submitted', paid: 'Payment confirmed', free_claimed: 'Free launch Suite claimed',
+    funnel_view: 'Growth funnel page seen', lead_captured: 'Email captured on a funnel' };
 const MAX_BODY = 512;        // bytes: { step, sid, src } is far smaller
 const DAY_CAP = 50000;       // rows a day at most (a flood stops being written, the page still answers success)
 const noCache = { 'Cache-Control': 'no-store' };
@@ -66,7 +69,7 @@ export async function onRequestPost({ request, env }) {
 
 // the Suites a visitor can buy (not the free programs and resources), with their list prices
 const NOT_SUITES = ['FREE UPSKILL PROGRAMS', 'FLASH CARDS', 'HANDOUTS', 'TRAINING TOOLS AND RESOURCES', 'OTHER RESOURCES'];
-async function offers(db) {
+export async function offers(db) {
     let topics = [], prices = [];
     try { topics = (await db.prepare(`SELECT key, name, sort_order FROM topics ORDER BY sort_order, name`).all()).results || []; } catch (e) { /* no topics table */ }
     try { prices = (await db.prepare(`SELECT item, php, php_was FROM prices`).all()).results || []; } catch (e) { /* no prices yet */ }
@@ -112,7 +115,7 @@ export async function onRequestGet({ request, env }) {
         const dayList = [];
         for (let i = days - 1; i >= 0; i--) { const d = dayAgo(i); dayList.push({ day: d, ...(byDay[d] || {}) }); }
         const visitors = (vis && vis.n) || 0;
-        return json({ success: true, days, from, steps: chain, visitors, extra: { free_claimed: n.free_claimed || 0 }, paid,
+        return json({ success: true, days, from, steps: chain, visitors, extra: { free_claimed: n.free_claimed || 0, funnel_view: n.funnel_view || 0, lead_captured: n.lead_captured || 0 }, paid,
             overall: pct(paid.count, visitors), sources: (srcs.results || []).map((r) => ({ src: r.src, visitors: r.visitors || 0, registered: r.registered || 0, checkouts: r.checkouts || 0, submitted: r.submitted || 0 })),
             daily: dayList }, 200, noCache);
     } catch (e) { return json({ success: false, error: e.message }, 500, noCache); }

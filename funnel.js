@@ -1,12 +1,15 @@
 // 📈 The sales funnel, on the page (functions/api/funnel.js). Anonymous: this browser is a random id kept in localStorage,
 // plus where it first came from (utm_source, a referral link, a referring site). Nothing personal is sent.
 // window.VCFunnel = {
-//   track(step)     record a step once for this browser (landing, start, quiz_done, register_view, registered, programs_view,
-//                   checkout_open, payment_submitted, free_claimed); never throws, never blocks the page
+//   track(step, src) record a step once for this browser (landing, start, quiz_done, register_view, registered, programs_view,
+//                   checkout_open, payment_submitted, free_claimed, funnel_view, lead_captured); never throws, never blocks the page.
+//                   src (optional) tags this one step with a source other than the browser's first one (a Growth funnel's
+//                   funnel-<slug>, so each funnel's views and emails count for it)
 //   src()           this browser's first source tag ('direct' when none)
 //   carry(href)     href with this page's ?ref= and utm_* added (so a CTA keeps the ad's tags)
 // }
-// <script src="/funnel.js" data-step="landing"></script> tracks that step as soon as it loads.
+// <script src="/funnel.js" data-step="landing"></script> tracks that step as soon as it loads. data-src="funnel-<slug>" (a Growth
+// funnel page) is this browser's first source when it has none yet (no utm_source / ref), and the source of that step.
 (function () {
     if (window.VCFunnel) return;
     const SID = 'tvc_fsid', SRC = 'tvc_fsrc', SENT = 'tvc_fsent';
@@ -33,18 +36,19 @@
             if (s && q.get('utm_medium')) s = clean(s + '-' + q.get('utm_medium')).slice(0, 40);
             if (!s && q.get('ref')) s = 'referral';
             if (!s && document.referrer) { const h = new URL(document.referrer).hostname; if (h && h !== location.hostname) s = clean(h.replace(/^(www|m|l|lm)\./, '')); }
+            if (!s) { const me = document.currentScript; s = clean(me && me.dataset && me.dataset.src); }
             set(SRC, s || 'direct');
         } catch (e) { /* no URL */ }
     })();
     const src = () => get(SRC) || 'direct';
     const sentList = () => { try { return JSON.parse(get(SENT) || '{}') || {}; } catch (e) { return {}; } };
 
-    function track(step) {
+    function track(step, tag) {
         try {
             const done = Object.assign({}, mem.sent, sentList());
             if (done[step]) return;
             done[step] = 1; mem.sent = done; set(SENT, JSON.stringify(done));
-            const body = JSON.stringify({ step, sid: sid(), src: src() });
+            const body = JSON.stringify({ step, sid: sid(), src: clean(tag) || src() });
             fetch('/api/funnel', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true, credentials: 'omit' })
                 .then((r) => { if (!r.ok && r.status >= 500) { const d = sentList(); delete d[step]; delete mem.sent[step]; set(SENT, JSON.stringify(d)); } })
                 .catch(() => { const d = sentList(); delete d[step]; delete mem.sent[step]; set(SENT, JSON.stringify(d)); });   // offline: try again next time
@@ -58,5 +62,5 @@
         } catch (e) { return href; }
     }
     window.VCFunnel = { track, src, carry };
-    try { const me = document.currentScript, step = me && me.dataset && me.dataset.step; if (step) track(step); } catch (e) { /* no step */ }
+    try { const me = document.currentScript, step = me && me.dataset && me.dataset.step; if (step) track(step, me.dataset.src); } catch (e) { /* no step */ }
 })();
