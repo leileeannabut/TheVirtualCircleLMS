@@ -147,6 +147,50 @@ After adding secrets, click **Deploy** (or push any commit) so they take effect.
 - **Results:** Financials → **📈 Funnel**: visitors → quiz → registered → checkout → paid, by day and by source.
   No names or emails are stored for this; each browser is an anonymous id.
 
+### 7a. Growth (funnels, SEO, AI search, Auto Marketer, leads)
+
+Master Account → **More → Growth** (`/growth.html`). It works with no keys at all; everything AI has a plain template
+fallback.
+
+**What is automatic (nothing to set up):**
+- `robots.txt`, `sitemap.xml`, `llms.txt` / `llms-full.txt`, the public `/about` page and `/blog` are built from the live
+  Suites, prices, published funnels and articles. Search and AI crawlers are allowed (switch off under **SEO & AI search**).
+- Every public page gets its title, description, canonical link, Open Graph / Twitter tags and JSON-LD.
+- **IndexNow** (Bing, Yandex, …): the key is generated and stored on first use (KV/D1, never in the repo); publishing a
+  funnel or an article pings it. Only works on an `https://` address.
+- Funnel pages live at `/go/<name>`; their views, sign-ups, registrations and payments show on the Funnels tab and in
+  Financials → 📈 Funnel (source `funnel-<name>`).
+- **Auto Marketer jobs** (each can be switched off, and has **Run now**): social post drafts once a day, a blog article
+  every few days (saved as drafts for approval unless you choose "publish"), the nurture emails (checked on every run,
+  with a daily cap), and promo windows that switch the launch promo on and off on schedule.
+
+**How the jobs run (no Cron needed):** Cloudflare Pages Functions can't have Cron Triggers, so the site itself runs a
+"tick" in the background on normal traffic, at most once every 15 minutes (change with the plain variable
+`GROWTH_TICK_MINUTES`). Only one tick runs at a time (a lock in the database). When the site is quiet, an outside cron
+can trigger it:
+1. Growth → Auto Marketer → **Outside cron → Make a new key**. Copy the key: it is shown **once** (only its hash is kept;
+   making a new key stops the old one).
+2. At a free scheduler such as cron-job.org, add a job every 15 minutes: **POST** `https://<your site>/api/growth/tick`
+   with the header `X-Growth-Key: <the key>`. The answer is `{"success":true,"ran":…}`.
+
+**Optional secrets (Cloudflare → the project → Settings → Variables and Secrets):**
+
+| Name | What it does |
+|---|---|
+| `POSTMARK_SERVER_TOKEN` + `EMAIL_FROM` | Sends the nurture emails to leads who ticked the consent box. Without them nothing is sent and the leads wait. Every email has a one-click unsubscribe. |
+| `POSTMARK_MARKETING_STREAM` | The Postmark message stream for these emails (default `broadcast`: create a **Broadcasts** stream in Postmark). |
+| `GEMINI_API_KEY` or `ANTHROPIC_API_KEY` | Lets the Auto Marketer write the posts and articles with AI. Without them it uses the built-in templates. |
+| `GROWTH_TICK_MINUTES` | (plain variable) Minutes between background ticks, default 15. |
+
+**Once the site is live:**
+- When your custom domain works (section 10), set **SEO & AI search → Canonical URL** to it (e.g.
+  `https://www.yourdomain.com`). Until then the site's own address is used.
+- **Google Search Console** (search.google.com/search-console): add the site as a *URL prefix* property, choose the
+  **HTML tag** method, paste the code into **Google verification**, save, then press Verify. Submit `sitemap.xml`.
+- **Bing Webmaster Tools** (bing.com/webmasters): the same with **Bing verification** (or import from Google). Submit
+  `sitemap.xml`.
+- Social posts are drafts to copy and post (nothing is posted for you).
+
 ---
 
 ## 8. CASEVINE (the training CMS)
@@ -234,6 +278,8 @@ Domains & Routes → Add → Custom domain** (e.g. `bootcamp.yourdomain.com`). D
 - [ ] Prices and payment methods show at checkout; a PayMongo **test** payment unlocks the Suite by itself.
 - [ ] A simulator activity gives automatic AI feedback (needs `ANTHROPIC_API_KEY`).
 - [ ] `/start.html` quiz works; Financials → 📈 Funnel shows the visit.
+- [ ] Growth: a funnel published at `/go/<name>`; canonical URL set; Search Console and Bing verified, sitemap submitted;
+  outside cron calling `/api/growth/tick` (optional).
 - [ ] CASEVINE opens signed in from the Hub (if set up).
 - [ ] The crawler reports **0 errors** against the live address.
 - [ ] Swap PayMongo to `sk_live_…` + a live webhook, then press **Start** on the promo.

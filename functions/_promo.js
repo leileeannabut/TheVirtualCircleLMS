@@ -142,3 +142,14 @@ export function nextMilestone(n) {
     const at = Math.ceil((n + 1) / FREE_AT) * FREE_AT;
     return { at, reward: 'your next Suite free', more: at - n };
 }
+
+// 🗓 The Growth suite's promo windows (functions/_growth-jobs.js) switch the launch promo on and off on a schedule, the same
+// settings Finance → Promo's Start / Stop write (functions/api/promo.js). on: the window counts from now, for `days`.
+export async function setLaunch(db, on, { slots, days } = {}, by = 'Growth') {
+    await db.prepare(`CREATE TABLE IF NOT EXISTS payment_settings (key TEXT PRIMARY KEY, value TEXT, updated_by TEXT, updated_at TEXT)`).run();
+    const rows = [['promo_start', on ? new Date().toISOString() : '']];
+    if (on && slots >= 1 && slots <= 10000) rows.push(['promo_slots', String(Math.floor(slots))]);
+    if (on && days >= 1 && days <= 365) rows.push(['promo_days', String(Math.floor(days))]);
+    for (const [key, val] of rows) await db.prepare(`INSERT INTO payment_settings (key, value, updated_by, updated_at) VALUES (?, ?, ?, datetime('now'))
+        ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_by = excluded.updated_by, updated_at = excluded.updated_at`).bind(key, val, by).run();
+}

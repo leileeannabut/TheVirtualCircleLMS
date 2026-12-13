@@ -1,0 +1,30 @@
+// 🚫 /api/unsubscribe: the one-click unsubscribe link in every nurture email (no sign-in). The link is signed
+// (?l=<lead id>&t=<HMAC of the id and the email>, _growth.js unsubToken), so nobody can unsubscribe someone else by guessing.
+// GET  → unsubscribes and shows a short confirmation page
+// POST → the same, for mail apps' one-click button (List-Unsubscribe-Post: List-Unsubscribe=One-Click, RFC 8058)
+import { ensureGrowthTables, unsubOk, esc } from '../_growth.js';
+
+const page = (title, text, status = 200) => new Response(`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex"><title>${esc(title)}</title>
+<style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f6f3ff;color:#0f1b4d;display:grid;place-items:center;min-height:100vh;padding:16px;box-sizing:border-box}div{background:#fff;border:1px solid #e4e2f0;border-radius:18px;padding:28px;max-width:460px}h1{font-size:24px;margin:0 0 10px}a{color:#2545d3;font-weight:700}</style></head>
+<body><div><h1>${esc(title)}</h1><p>${esc(text)}</p><p><a href="/">The Virtual Circle VA Bootcamp</a></p></div></body></html>`, { status, headers: { 'Content-Type': 'text/html; charset=UTF-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
+
+async function unsubscribe(env, url) {
+    const id = parseInt(url.searchParams.get('l'), 10) || 0, token = url.searchParams.get('t') || '';
+    const db = env.TRAINING_DB;
+    await ensureGrowthTables(db);
+    const lead = id && await db.prepare(`SELECT id, email, status FROM growth_leads WHERE id = ?`).bind(id).first();
+    if (!lead || !(await unsubOk(env, lead, token))) return false;
+    await db.prepare(`UPDATE growth_leads SET status = 'unsubscribed', next_send_at = NULL, updated_at = datetime('now') WHERE id = ?`).bind(lead.id).run();
+    return true;
+}
+
+export async function onRequestGet({ request, env }) {
+    try {
+        return await unsubscribe(env, new URL(request.url)) ? page('You are unsubscribed', 'You will not get any more of these emails. Sorry to see you go, and good luck on your VA journey.')
+            : page('This link is not valid', 'The unsubscribe link is incomplete or was changed. Use the link in the email exactly as it came, or reply to the email and we will take you off the list.', 400);
+    } catch (e) { return page('Please try again', 'Something went wrong on our side. Please open the link again in a minute.', 500); }
+}
+export async function onRequestPost({ request, env }) {
+    try { return await unsubscribe(env, new URL(request.url)) ? new Response('Unsubscribed', { status: 200 }) : new Response('Invalid link', { status: 400 }); }
+    catch (e) { return new Response('Try again', { status: 500 }); }
+}

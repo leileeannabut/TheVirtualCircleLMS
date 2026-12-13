@@ -6,7 +6,7 @@ import { ticketSession } from './api/ticket-login.js';
 // any of their pages or files are sent, so a visitor without one gets a redirect to the Portal sign-in and nothing else.
 // (Their APIs check the session themselves: functions/_sim-guard.js.)
 // The admin pages: only a signed-in Admin gets them. Everyone else (a trainee, a visitor) is sent to the admin sign-in and receives none of the page.
-const ADMIN_PAGES = [/^\/(core|attendance|progress|referrals|system)(\.html)?\/?$/i,
+const ADMIN_PAGES = [/^\/(core|attendance|progress|referrals|system|growth)(\.html)?\/?$/i,   // (growth: the Growth suite, its APIs the Master Account's only)
     // Trainer material (model answers, finished examples): trainers only. Trainees get only what they work from.
     /^\/simulators\/drafting\/trainers\//i,
     // The attendance Google Sheet's Apps Script (attendance.html's 📋 Copy the sheet script): for the trainers who set the sheet up.
@@ -68,10 +68,24 @@ export function snapshotRedirect(request) {
     return new Response(null, { status: 302, headers: { Location: 'https://' + LIVE_HOST + url.pathname + url.search, 'Cache-Control': 'no-store' } });
 }
 
+// ⏱ The Growth suite's Auto Marketer has no Cron Trigger on Pages: a request starts its throttled tick in the background
+// (functions/_growth-tick.js: at most once every GROWTH_TICK_MINUTES, one run at a time, locked in D1). Each isolate asks the
+// database at most once a minute; the module is loaded only then, and nothing here waits for it.
+let growthCheckedAt = 0;
+function growthTick(context) {
+    const now = Date.now();
+    if (!context.waitUntil || !context.env || !context.env.TRAINING_DB || now - growthCheckedAt < 60000) return;
+    growthCheckedAt = now;
+    try {
+        context.waitUntil(import('./_growth-tick.js').then((m) => m.maybeTick(context.env, { by: 'site' })).catch((e) => console.error('growth tick failed', e)));
+    } catch (e) { /* never in the way of the page */ }
+}
+
 export async function onRequest(context) {
     await hardenSessionSecret(context.env);   // (🔐 a short SESSION_SECRET + the site's own random key: _utils.js)
     const away = snapshotRedirect(context.request);
     if (away) return away;
+    growthTick(context);
     const res = await gate(context);
     if (new URL(context.request.url).searchParams.get('preview') !== '1') return res;
     const out = new Response(res.body, res);
