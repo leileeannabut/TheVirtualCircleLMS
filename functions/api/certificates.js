@@ -72,7 +72,7 @@ export async function onRequestGet({ request, env }) {
     const me = auth.session;
     const who = String(url.searchParams.get('username') || '').trim();
     if (who && who !== me.username) {
-        if (me.userType !== 'Admin') return json({ success: false, error: 'Only admins can see another trainee\'s certificates.' }, 403);
+        if (me.userType !== 'Admin') return json({ success: false, error: 'Only admins can see another learner\'s certificates.' }, 403);
         return json({ success: true, certificates: await issueFor(env, who) });
     }
     if (me.username === MASTER_USERNAME) return json({ success: true, certificates: [] });

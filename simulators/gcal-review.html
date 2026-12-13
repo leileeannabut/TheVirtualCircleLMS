@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Trainee Evaluations — The Virtual Circle VA Bootcamp</title>
+<title>Learner Evaluations — The Virtual Circle VA Bootcamp</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,8 +78,8 @@
 <div class="sim-wrap rv-wide">
     <section class="sim-hero">
         <div class="eyebrow">Admins · Calendar Management</div>
-        <h1>Trainee Evaluations</h1>
-        <p>Calendars your trainees submit from the Google Calendar Sim, with the AI review written from the attorney’s rules and your own rules and notes. Open one, go through the feedback with the trainee as it comes in, add what the AI missed and your own insights, then <b>send the final report to the trainee</b>: they see it under <b>My Evaluations</b> (in the Portal and in the simulator) and can download it.</p>
+        <h1>Learner Evaluations</h1>
+        <p>Calendars your learners submit from the Google Calendar Sim, with the AI review written from the attorney’s rules and your own rules and notes. Open one, go through the feedback with the learner as it comes in, add what the AI missed and your own insights, then <b>send the final report to the learner</b>: they see it under <b>My Evaluations</b> (in the Portal and in the simulator) and can download it.</p>
     </section>
     <div id="app"><div class="sim-loading" style="padding:40px;text-align:center;">Loading…</div></div>
 </div>
@@ -170,7 +170,7 @@ function paintList() {
             <span class="rv-sub rv-blk">${esc(when(r.submittedAt))} · ${esc(TRACKS[r.track] || r.track)}${r.checkScore != null ? ' · check ' + esc(r.checkScore) + '%' : ''}</span>
             <span class="rv-blk" style="margin-top:4px">${chip(r)}</span></button>`).join('')
             : R.list.length ? `<p class="rv-none">No ${esc(TRACKS[R.track] || R.track)} submissions. <button type="button" class="btn btn-ghost" data-a="all-tracks">Show all tracks</button></p>`
-            : '<p class="rv-none">No submissions yet. They show here as soon as a trainee clicks 🤖 Get AI feedback.</p>';
+            : '<p class="rv-none">No submissions yet. They show here as soon as a learner clicks 🤖 Get AI feedback.</p>';
     }
     if (html === R.listHtml) return;   // nothing changed: leave the list (and the focus in it) alone
     R.listHtml = html; keepFocus(el, () => { el.innerHTML = html; });
@@ -233,11 +233,11 @@ function weekHtml(w) {
         const n = Math.max(1, lanes.length);
         return `<div class="wk-col" style="height:${(H1 - H0) * PH}px">${list.filter(e => (mOf(e.e) || mOf(e.s) + 30) > H0 * 60 && mOf(e.s) < H1 * 60).map(e => { const a0 = Math.max(mOf(e.s), H0 * 60), a1 = Math.min(mOf(e.e) || mOf(e.s) + 30, H1 * 60);   // clipped to the hours shown
             const top = (a0 - H0 * 60) / 60 * PH, h = Math.max(16, (a1 - a0) / 60 * PH - 2);
-            return `<div class="wk-ev ${e.mine ? 'mine' : ''}" title="${esc(e.t)} · ${esc(t12(e.s))}–${esc(t12(e.e))} · ${esc(e.cal)}${e.mine ? ' (the trainee’s)' : ''}" style="top:${top}px;height:${h}px;background:${colour(e.c)};left:calc(${e._k / n * 100}% + 2px);width:calc(${100 / n}% - 4px);right:auto">${esc(e.t)}<small>${esc(t12(e.s))}–${esc(t12(e.e))}${e.meet ? ' · Meet' : ''}</small></div>`; }).join('')}</div>`;
+            return `<div class="wk-ev ${e.mine ? 'mine' : ''}" title="${esc(e.t)} · ${esc(t12(e.s))}–${esc(t12(e.e))} · ${esc(e.cal)}${e.mine ? ' (the learner’s)' : ''}" style="top:${top}px;height:${h}px;background:${colour(e.c)};left:calc(${e._k / n * 100}% + 2px);width:calc(${100 / n}% - 4px);right:auto">${esc(e.t)}<small>${esc(t12(e.s))}–${esc(t12(e.e))}${e.meet ? ' · Meet' : ''}</small></div>`; }).join('')}</div>`;
     };
     const allDay = evs.filter(e => !e.s);
     return `<div class="wk"><div class="wk-bar"><button type="button" class="btn btn-ghost" data-a="wk" data-d="-1" ${R.wk <= 0 ? 'disabled' : ''} aria-label="Previous week">‹</button><button type="button" class="btn btn-ghost" data-a="wk" data-d="1" ${R.wk >= weeks - 1 ? 'disabled' : ''} aria-label="Next week">›</button>
-            <b>${esc(label(days[0]))} – ${esc(label(days[4]))}</b><span class="wk-key"><i style="background:#039be5"></i>the attorney’s calendar <i style="background:#fff;outline:2px solid #1f1f1f"></i>the trainee’s events</span></div>
+            <b>${esc(label(days[0]))} – ${esc(label(days[4]))}</b><span class="wk-key"><i style="background:#039be5"></i>the attorney’s calendar <i style="background:#fff;outline:2px solid #1f1f1f"></i>the learner’s events</span></div>
         <div class="wk-head"><div></div>${days.map(d => `<div class="${d === w.today ? 'today' : ''}">${DN[new Date(d + 'T00:00:00Z').getUTCDay()]}<b>${+d.slice(8)}</b></div>`).join('')}</div>
         <div class="wk-body"><div class="wk-hrs">${Array.from({ length: H1 - H0 }, (_, i) => `<div>${i ? t12(String(H0 + i).padStart(2, '0') + ':00') : ''}</div>`).join('')}</div>${days.map(col).join('')}</div>
         ${allDay.length ? `<div class="wk-all">All day: ${allDay.map(e => esc(DN[new Date(e.d + 'T00:00:00Z').getUTCDay()] + ' ' + e.t)).join(' · ')}</div>` : ''}</div>`;
@@ -247,7 +247,7 @@ function checkHtml(c) {
     const ck = Array.isArray(a.results) ? a.results : [];
     const unit = (c.requests || []).length ? 'requests' : 'appointments';
     return `<h3>🤖 Automated feedback <span class="rv-sub" style="font-weight:400">· ${esc(a.score)}% · ${esc(a.requestsFullyRight || '')} ${unit} fully right</span></h3>
-        ${!(c.requests || []).length ? '<p class="rv-sub" style="margin:0 0 6px">Booked from the trainee’s mock calls: each appointment is checked against the attorney’s rules. Whether it matches what the caller asked is yours and the AI’s to judge.</p>' : ''}
+        ${!(c.requests || []).length ? '<p class="rv-sub" style="margin:0 0 6px">Booked from the learner’s mock calls: each appointment is checked against the attorney’s rules. Whether it matches what the caller asked is yours and the AI’s to judge.</p>' : ''}
         ${ck.map(x => `<div style="margin:6px 0"><b style="font-size:13px">${esc(x.request)}</b> <span class="rv-sub">${esc(x.points)}${x.when ? ' · ' + esc(x.when) : ''}</span>
             <ul class="rv-l" style="font-size:12.5px">${(x.met || []).map(t => `<li class="rv-met">✓ ${esc(t)}</li>`).join('')}${(x.missed || []).map(t => `<li class="rv-miss">✗ ${esc(t)}</li>`).join('')}</ul></div>`).join('')}
         ${(a.changedWithoutARequest || []).length ? `<p class="rv-miss" style="font-size:12.5px">Changed without a request: ${esc(a.changedWithoutARequest.join('; '))}</p>` : ''}
@@ -264,16 +264,16 @@ const SCORE_MSG = 'The score must be a number from 0 to 100. Your notes and poin
 function trainerHtml(r) {
     const t = R.t, fin = r.status === 'final';
     return `<h3>👤 Your manual feedback</h3>
-        <p class="rv-sub" style="margin:0 0 6px">What the AI missed, what needs more explaining, your insights from the discussion. It’s saved as you type and goes in the trainee’s final report.</p>
-        <textarea id="rv-notes" aria-label="Your notes and insights for the trainee" ${fin ? 'disabled' : ''} placeholder="Your notes and insights for the trainee…">${esc(t.notes)}</textarea>
+        <p class="rv-sub" style="margin:0 0 6px">What the AI missed, what needs more explaining, your insights from the discussion. It’s saved as you type and goes in the learner’s final report.</p>
+        <textarea id="rv-notes" aria-label="Your notes and insights for the learner" ${fin ? 'disabled' : ''} placeholder="Your notes and insights for the learner…">${esc(t.notes)}</textarea>
         <h4>Additional points (what the AI missed)</h4>
         <div id="rv-points">${t.points.map((p, i) => `<div class="rv-pt"><input type="text" data-pt="${i}" aria-label="Additional point ${i + 1}" value="${esc(p)}" ${fin ? 'disabled' : ''}>${fin ? '' : `<button type="button" class="btn btn-ghost" data-a="pt-del" data-i="${i}" aria-label="Remove point ${i + 1}">✕</button>`}</div>`).join('')}</div>
         ${fin ? '' : '<button type="button" class="btn btn-ghost" data-a="pt-add">+ Add a point</button>'}
         <div style="display:flex;gap:10px;align-items:center;margin-top:10px;max-width:260px"><label for="rv-score" style="white-space:nowrap;font-weight:700;font-size:13.5px">Score (optional)</label><input id="rv-score" type="number" min="0" max="100" value="${esc(t.score)}" aria-describedby="rv-score-err" ${scoreOk(t) ? '' : 'aria-invalid="true"'} ${fin ? 'disabled' : ''}><span class="rv-sub">/100</span></div>
         <div id="rv-score-err" class="rv-err" aria-live="polite">${scoreOk(t) ? '' : SCORE_MSG}</div>
         <div class="rv-btns">${fin
-            ? `<span class="chip final">📤 Sent to ${esc(r.name || 'the trainee')} ${esc(when(r.finalizedAt))}</span><button type="button" class="btn btn-ghost" data-a="reopen" title="Take the report back from the trainee and edit it">↩ Take it back to edit</button>`
-            : `<button type="button" class="btn btn-orange" data-a="finalize" ${r.aiStatus === 'pending' ? 'disabled title="Wait for the AI review"' : ''}>📤 Send final report to ${esc(r.name || 'the trainee')}</button><span class="rv-saved" id="rv-saved" role="status">${esc(R.saved)}</span>`}</div>`;
+            ? `<span class="chip final">📤 Sent to ${esc(r.name || 'the learner')} ${esc(when(r.finalizedAt))}</span><button type="button" class="btn btn-ghost" data-a="reopen" title="Take the report back from the learner and edit it">↩ Take it back to edit</button>`
+            : `<button type="button" class="btn btn-orange" data-a="finalize" ${r.aiStatus === 'pending' ? 'disabled title="Wait for the AI review"' : ''}>📤 Send final report to ${esc(r.name || 'the learner')}</button><span class="rv-saved" id="rv-saved" role="status">${esc(R.saved)}</span>`}</div>`;
 }
 const paintTrainer = () => { const el = $('#rv-trainer'); if (el && R.row && R.t) el.innerHTML = part(trainerHtml, R.row); };
 function paintRow(prev) {
@@ -294,7 +294,7 @@ function paintRow(prev) {
     }
     el.innerHTML = `<div class="rv-card">
         <div class="rv-top"><div><h2 id="rv-title" tabindex="-1">${esc(r.name || r.username)}</h2><div class="rv-sub">${esc(TRACKS[r.track] || r.track)} · submitted ${esc(when(r.submittedAt))}${r.checkScore != null ? ` · automated check <b>${esc(r.checkScore)}%</b>` : ''}</div></div><span id="rv-chip">${chip(r)}</span></div>
-        <h3>📅 The trainee’s calendar</h3><div id="rv-wk">${part(weekHtml, r.calendar && r.calendar.week)}</div>
+        <h3>📅 The learner’s calendar</h3><div id="rv-wk">${part(weekHtml, r.calendar && r.calendar.week)}</div>
         ${part(checkHtml, r.calendar)}
         ${part(calHtml, r.calendar)}
         <h3>✨ Review and Feedback</h3><div id="rv-ai">${part(aiHtml, r)}</div>
@@ -370,7 +370,7 @@ function page() {
             <p class="rv-sub" style="margin:6px 0">Updates on its own while this page is open.</p>
             <button type="button" class="btn btn-ghost" data-a="rules" aria-expanded="false" style="width:100%;margin-bottom:6px">📘 Your rules for the AI review</button>
             <div id="rv-list" class="rv-list" role="group" aria-label="Submitted calendars"></div></div>
-        <div><div id="rv-rules"></div><div id="rv-main"><div class="rv-card"><p class="rv-none">Open a submission on the left to review it with the trainee.</p></div></div></div></div>`;
+        <div><div id="rv-rules"></div><div id="rv-main"><div class="rv-card"><p class="rv-none">Open a submission on the left to review it with the learner.</p></div></div></div></div>`;
     paintList();
     if (typeof TraineesCalendars !== 'undefined') TraineesCalendars.load('#rv-trainees', { cols: TRAINEE_COLS });
 }
@@ -401,7 +401,7 @@ document.addEventListener('click', async (ev) => {
     if (act === 'pt-add') { if (!R.t) return; syncT(); R.t.points.push(''); paintTrainer(); const inp = document.querySelector(`[data-pt="${R.t.points.length - 1}"]`); if (inp) inp.focus(); return; }
     if (act === 'pt-del') { if (!R.t) return; syncT(); R.t.points.splice(+a.dataset.i, 1); paintTrainer(); queueSave(); const n = document.querySelector(`[data-pt="${Math.min(+a.dataset.i, R.t.points.length - 1)}"]`) || $('[data-a="pt-add"]'); if (n) n.focus(); return; }
     if (act === 'finalize') {
-        if (!R.row || !confirm('Send this final report to ' + (R.row.name || 'the trainee') + '? They will see the AI review and your feedback under My Evaluations and can download it.')) return;
+        if (!R.row || !confirm('Send this final report to ' + (R.row.name || 'the learner') + '? They will see the AI review and your feedback under My Evaluations and can download it.')) return;
         if (!(await saveTrainer())) { alert('Your feedback couldn’t be saved, so the report wasn’t sent: ' + R.why + '.'); return; }
         try { await post({ action: 'finalize', id: R.row.id }); await loadRow(); loadList(); } catch (e) { alert(e.message); }
         return;
@@ -447,7 +447,7 @@ window.addEventListener('beforeunload', (ev) => { if (R.dirty || R.rulesDirty) {
 document.addEventListener('DOMContentLoaded', async () => {
     if (!Sim.isAdmin()) await Sim.restore();   // opened in a new tab (noopener): the cookie says who is signed in, this tab has no copy yet
     document.getElementById('topbar').innerHTML = Sim.topbar('gcal');
-    if (!Sim.isAdmin()) { $('#app').innerHTML = '<div class="rv-card" style="background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px">This page is for admins. Sign in to the Portal as an admin to review trainees’ calendars.</div>'; return; }
+    if (!Sim.isAdmin()) { $('#app').innerHTML = '<div class="rv-card" style="background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px">This page is for admins. Sign in to the Portal as an admin to review learners’ calendars.</div>'; return; }
     page(); loadList();
 });
 })();

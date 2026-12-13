@@ -31,7 +31,7 @@ export async function onRequestPost({ request, env }) {
 
     const userType = String(body.userType || '').trim();
     if (!['Admin', 'Trainee'].includes(userType)) {
-        return json({ success: false, error: 'Account type must be Admin / Trainer or Trainee.' }, 400);
+        return json({ success: false, error: 'Account type must be Admin / Trainer or Learner.' }, 400);
     }
 
     // Names: first and last are required, the middle initial and suffix are not.

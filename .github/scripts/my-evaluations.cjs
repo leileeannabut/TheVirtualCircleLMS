@@ -71,7 +71,7 @@ const server = http.createServer((req, res) => {
     if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2)) fail('My Feedback scrolls sideways on a phone');
     await page.close();
     role = 'admin'; page = await open(); t = await body(page);
-    if (!/Trainee Evaluations/.test(t) || /Continue my calendar/.test(t)) fail('a trainer should be pointed to Trainee Evaluations: ' + t.slice(0, 160));
+    if (!/Learner Evaluations/.test(t) || /Continue my calendar/.test(t)) fail('a trainer should be pointed to Trainee Evaluations: ' + t.slice(0, 160));
     await page.close();
     role = 'out'; page = await open(); t = await body(page);
     if (!/Sign in/.test(t)) fail('a signed-out visitor is not asked to sign in: ' + t.slice(0, 160));

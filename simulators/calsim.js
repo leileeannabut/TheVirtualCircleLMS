@@ -371,12 +371,12 @@ function renderAdminScores(){
   if(!A.rows) return `<div class="card" style="padding:24px;">Loading the calendars…</div>`;
   const groups = {"": A.rows}, keys = [""];   // (one list, by name: the course is self-paced, no batches)
   return `<div class="card cs-admin"><h3>📅 Calendar Scores${FILT ? ` · ${e(C.trackOf(FILT).title)} (${e(C.trackOf(FILT).where)})` : ""}</h3>
-    <p class="cs-hint">Each trainee’s calendars, with scores per trainee. Open a submission to see exactly what they built, the automated review against the attorney’s rules, and add your own feedback: a score out of 100, an overall comment and a comment on each task. They see your feedback on their Calendar Scheduler page. Scores from the Portal’s Calendaring Sim are saved on the Portal under program FT; any result it posts back shows here too.</p>
-    ${A.rows.length ? keys.map(b => `<section class="fp-batch"><div class="fp-batch-hd" onclick="FTCalAdmin.batch(${e(JSON.stringify(b))})">${A.closed[b] ? "▸" : "▾"} <b>📁 Trainees</b> <span class="fp-muted">${groups[b].length} trainee${groups[b].length === 1 ? "" : "s"}</span></div>
+    <p class="cs-hint">Each learner’s calendars, with scores per learner. Open a submission to see exactly what they built, the automated review against the attorney’s rules, and add your own feedback: a score out of 100, an overall comment and a comment on each task. They see your feedback on their Calendar Scheduler page. Scores from the Portal’s Calendaring Sim are saved on the Portal under program FT; any result it posts back shows here too.</p>
+    ${A.rows.length ? keys.map(b => `<section class="fp-batch"><div class="fp-batch-hd" onclick="FTCalAdmin.batch(${e(JSON.stringify(b))})">${A.closed[b] ? "▸" : "▾"} <b>📁 Learners</b> <span class="fp-muted">${groups[b].length} learner${groups[b].length === 1 ? "" : "s"}</span></div>
       ${A.closed[b] ? "" : groups[b].map(x => { const n = subsOf(x).length, u = unreviewed(x); return `<div class="fp-arow"><div class="fp-arow-hd" onclick="FTCalAdmin.row('${e(x.id)}')">${A.open[x.id] ? "▾" : "▸"} <b>${e(x.name)}</b>
         ${n ? `<span class="cs-pill ok">📤 ${n} submitted</span>` : `<span class="cs-pill">Not submitted</span>`}${scoresOf(x)}${u ? `<span class="cs-pill warn">${u} to review</span>` : n ? `<span class="cs-pill ok">All reviewed</span>` : ""}</div>
         ${A.open[x.id] ? detailHTML(x) : ""}</div>`; }).join("")}</section>`).join("")
-      : `<div class="fp-muted" style="margin:14px 0;">No trainee has used the Calendar Scheduler yet.</div>`}
+      : `<div class="fp-muted" style="margin:14px 0;">No learner has used the Calendar Scheduler yet.</div>`}
     <div style="margin-top:12px;"><button class="btn btn-ghost btn-sm" onclick="FTCalAdmin.refresh()">Refresh</button></div></div>`;
 }
 function detailHTML(x){
@@ -391,7 +391,7 @@ function detailHTML(x){
         <div class="cs-lab">🤖 Automated review (the attorney’s rules)</div>${reviewHTML(g, r && r.tasks)}
         <div class="cs-lab">👤 Manual feedback</div>
         <div class="cs-rv"><label>Score (0–100) <input type="number" min="0" max="100" id="csrs_${e(key)}" value="${r ? e(r.score) : ""}"></label>
-          <label class="cs-rv-c">Overall comment to the trainee <textarea id="csrc_${e(key)}" rows="3">${r ? e(r.comment) : ""}</textarea></label></div>
+          <label class="cs-rv-c">Overall comment to the learner <textarea id="csrc_${e(key)}" rows="3">${r ? e(r.comment) : ""}</textarea></label></div>
         <div class="cs-rv-ts">${tk}</div>
         <button class="btn btn-navy btn-sm" onclick="FTCalAdmin.review('${e(x.id)}','${e(k)}','${e(key)}')">${r ? "Update feedback" : "Save feedback"}</button>` : ""}</div>`;
   }).join("");

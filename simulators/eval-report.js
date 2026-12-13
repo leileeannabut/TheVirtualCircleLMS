@@ -33,7 +33,7 @@ const EvalReport = (function () {
         const h = (s) => { y += 8; page(30); line(s, 13, true, [11, 87, 208]); y += 2; };
         line('The Virtual Circle VA Bootcamp - Calendar Evaluation', 18, true, [20, 33, 61]);
         line(`${label || 'Standard Training'} - Google Calendar Sim`, 11, false, [68, 71, 70]); y += 6;
-        line(`Trainee: ${r.name || ''}`, 10.5);
+        line(`Learner: ${r.name || ''}`, 10.5);
         line(`Submitted: ${when(r.submittedAt)}   Automatic feedback`, 10.5);
         line(`Automated check: ${r.checkScore == null ? '-' : r.checkScore + '%'}`, 10.5);
         if (ai.summary) { h('Summary'); line(ai.summary, 10.5); }

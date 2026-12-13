@@ -600,7 +600,7 @@ function packetHtml(t) {
         ${HIPAA_FIELDS.map(f => `<label style="display:block;margin:0 0 8px;font-weight:700;color:#334155;">${esc(f.label)}
             <input class="dr-hip" data-h="${f.id}" value="${esc(hipaaVal(t, f.id))}" oninput="TVCDrafting.setHipaa('${f.id}', this.value)"
                 style="display:block;width:100%;box-sizing:border-box;margin-top:3px;padding:7px 9px;border:1px solid #cbd5e1;border-radius:7px;font:inherit;font-weight:500;"></label>`).join('')}
-        ${admin ? `<p style="margin:12px 0 0;"><b>For admins:</b> <a href="${MODEL_SRC}" download>the firm's finished packet</a> (model answer — trainees can't open it).</p>` : ''}
+        ${admin ? `<p style="margin:12px 0 0;"><b>For admins:</b> <a href="${MODEL_SRC}" download>the firm's finished packet</a> (model answer — learners can't open it).</p>` : ''}
     </div>`;
 }
 // The HIPAA as an original too, under a MedLOR's letter: the firm's own PDF, read-only, as Intake has it.
@@ -735,7 +735,7 @@ function letterLabel(id) {
 }
 function trainerHtml() {
     return Sim.isAdmin() ? `<details class="dr-note" id="dr-trainer" open style="margin-bottom:14px;">
-        <summary style="cursor:pointer;"><h3 style="display:inline;">Trainees' uploaded letters (admin)</h3></summary>
+        <summary style="cursor:pointer;"><h3 style="display:inline;">Learners' uploaded letters (admin)</h3></summary>
         <div data-list style="margin-top:10px;color:#64748b;">Loading…</div></details>` : '';
 }
 async function showTrainer() {
@@ -747,13 +747,13 @@ async function showTrainer() {
         rows = d && d.success ? d.pdfs || [] : null;
     } catch (e) { /* offline */ }
     if (!document.body.contains(box)) return;
-    if (!rows) { box.textContent = 'The trainees\' uploads could not be loaded.'; return; }
+    if (!rows) { box.textContent = 'The learners\' uploads could not be loaded.'; return; }
     box.innerHTML = rows.length ? `<table style="width:100%;border-collapse:collapse;font-size:12.5px;">
-        <tr style="text-align:left;"><th style="padding:4px;">Trainee</th><th style="padding:4px;">Document</th><th style="padding:4px;">Saved</th><th></th></tr>
+        <tr style="text-align:left;"><th style="padding:4px;">Learner</th><th style="padding:4px;">Document</th><th style="padding:4px;">Saved</th><th></th></tr>
         ${rows.map(r => `<tr style="border-top:1px solid #e2e8f0;"><td style="padding:4px;">${esc(r.name || r.username)}</td><td style="padding:4px;">${esc(letterLabel(r.letter))}</td>
             <td style="padding:4px;">${esc(new Date(r.updatedAt).toLocaleString())}</td>
             <td style="padding:4px;"><a href="${CLOUD_API}?raw=1&letter=${encodeURIComponent(r.letter)}&user=${encodeURIComponent(r.username)}" target="_blank" rel="noopener">${/:docx$/.test(r.letter) ? 'Word file' : 'Open PDF'}</a></td></tr>`).join('')}
-    </table>` : 'No trainee has uploaded a letter yet.';
+    </table>` : 'No learner has uploaded a letter yet.';
 }
 // What the trainee has uploaded for this letter, with a way to get it back.
 async function showSaved(t) {

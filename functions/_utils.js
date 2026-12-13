@@ -572,22 +572,22 @@ export async function generateAiReview(env, { submissionId, activityTitle, quest
                 const given = answerByQ.get(q.id);
                 const scenarioLine = q.scenario ? `Scenario: ${q.scenario}\n` : '';
                 const answerKeyLine = q.type !== 'essay' ? `Correct answer: ${q.correctAnswer || ''}` : '(This is an open-ended/essay question — there is no single correct answer.)';
-                return `Q${i + 1}: ${q.prompt}\n${scenarioLine}Trainee's answer: ${given !== undefined ? given : '(no response given)'}\n${answerKeyLine}`;
+                return `Q${i + 1}: ${q.prompt}\n${scenarioLine}Learner's answer: ${given !== undefined ? given : '(no response given)'}\n${answerKeyLine}`;
             }).join('\n\n');
         } else {
-            questionBlock = `This activity has no structured questions — the trainee submitted the following free-form response:\n${notes || '(no response given)'}`;
+            questionBlock = `This activity has no structured questions — the learner submitted the following free-form response:\n${notes || '(no response given)'}`;
         }
 
-        const prompt = `You are an expert reviewer for a legal case-management trainee onboarding program at a legal support company. Review this trainee's submission for the activity "${activityTitle}".
+        const prompt = `You are an expert reviewer for a legal case-management learner onboarding program at a legal support company. Review this learner's submission for the activity "${activityTitle}".
 
 ${questionBlock}
 
 Respond ONLY with a JSON object matching this exact shape, with no other text before or after it:
 {
-  "traineeCommentary": "A supportive, plain-language paragraph (3-5 sentences) written directly to the trainee about their overall performance — professional but encouraging.",
-  "keyToCorrection": "For each question the trainee got wrong or left blank, briefly explain the correct answer and the reasoning behind it so they can learn from it. If everything was correct, briefly reinforce why their answers were right.",
-  "adminCommentary": "A more technical, detailed assessment for the admin reviewer — what the trainee demonstrated, and where their understanding was weaker.",
-  "insights": "Any pattern worth flagging — a recurring misunderstanding, a notable strength, or a suggestion for what this trainee might need extra support with.",
+  "traineeCommentary": "A supportive, plain-language paragraph (3-5 sentences) written directly to the learner about their overall performance — professional but encouraging.",
+  "keyToCorrection": "For each question the learner got wrong or left blank, briefly explain the correct answer and the reasoning behind it so they can learn from it. If everything was correct, briefly reinforce why their answers were right.",
+  "adminCommentary": "A more technical, detailed assessment for the admin reviewer — what the learner demonstrated, and where their understanding was weaker.",
+  "insights": "Any pattern worth flagging — a recurring misunderstanding, a notable strength, or a suggestion for what this learner might need extra support with.",
   "gradingSuggestion": "A short rationale for what score you'd suggest and why.",
   "suggestedScore": 0
 }

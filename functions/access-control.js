@@ -98,13 +98,13 @@ const PAGE_HTML = `<!DOCTYPE html>
 
 <div class="ac-wrap">
     <h1>Site-Wide Access Control</h1>
-    <p class="sub">Pause and Lock affect every trainee currently on the portal. This page is only reachable by an authenticated administrator — checked on the server before this page is ever sent to your browser.</p>
+    <p class="sub">Pause and Lock affect every learner currently on the portal. This page is only reachable by an authenticated administrator — checked on the server before this page is ever sent to your browser.</p>
 
     <div class="mc-section-title"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>Pause Activity (this page only, no logout, resumable)</div>
     <div class="admin-tile">
         <p style="font-size:11px; color:#64748b; margin-bottom:10px;">Pausing freezes activity for every user currently connected to this page. Nobody is logged out and no progress is lost — when you Resume, everyone continues exactly where they left off.</p>
         <div style="font-size:12px;font-weight:800;margin-bottom:4px;">Current state: <span id="pause-state-label" style="color:var(--classified-red);">Active (not paused)</span></div>
-        <label class="field-label" for="pause-message-input">Pause Message (optional, shown to trainees)</label>
+        <label class="field-label" for="pause-message-input">Pause Message (optional, shown to learners)</label>
         <input type="text" id="pause-message-input" maxlength="300" placeholder="e.g. Brief maintenance in progress — back shortly.">
         <button class="btn-primary" id="pause-toggle-btn" style="border-radius:6px;padding:10px 16px;font-size:11px;margin-top:8px;" onclick="togglePause()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>Pause All Activity</button>
     </div>

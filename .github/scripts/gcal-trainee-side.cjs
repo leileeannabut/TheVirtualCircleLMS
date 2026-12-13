@@ -113,15 +113,15 @@ const server = http.createServer((req, res) => {
     who = 'admin'; serverDraft = { v: 1, events: [], savedAt: 5 };
     page = await open('/simulators/gcal.html?trainee=ci');
     const t = await page.evaluate(() => document.body.innerText);   // (the trainer's scorecard and the check are in the scores section below the calendar)
-    if (!/Trainee’s calendar|read only/i.test(t)) fail('a trainee’s calendar opened in a new tab shows no content: ' + t.slice(0, 200));
+    if (!/Learner’s calendar|read only/i.test(t)) fail('a trainee’s calendar opened in a new tab shows no content: ' + t.slice(0, 200));
     await page.close();
     // the Calendaring Sims page has one Trainee Evaluations link for a trainer, in the foot line and in the same
     // tab (no buttons row above the cards: it repeated that line)
     who = 'admin';
     page = await open('/simulators/calsim.html');
     const eb = await page.$$eval('#cs-evals', as => as.map(a => ({ href: a.getAttribute('href'), target: a.getAttribute('target'), text: a.innerText.trim() })));
-    if (eb.length !== 1 || eb[0].href !== '/simulators/gcal-review.html' || eb[0].target || !/Trainee Evaluations/.test(eb[0].text)) fail('the Calendaring Sims page has no Trainee Evaluations link for a trainer: ' + JSON.stringify(eb));
-    const pills = await page.$$eval('#cs-root .sim-btn', as => as.map(a => a.innerText.trim()).filter(x => /Trainee Evaluations|Earlier scheduler scores/.test(x)));
+    if (eb.length !== 1 || eb[0].href !== '/simulators/gcal-review.html' || eb[0].target || !/Learner Evaluations/.test(eb[0].text)) fail('the Calendaring Sims page has no Trainee Evaluations link for a trainer: ' + JSON.stringify(eb));
+    const pills = await page.$$eval('#cs-root .sim-btn', as => as.map(a => a.innerText.trim()).filter(x => /Learner Evaluations|Earlier scheduler scores/.test(x)));
     if (pills.length) fail('the buttons row above the cards is back (it repeats the foot line): ' + JSON.stringify(pills));
     await page.click('#cs-evals'); await page.waitForURL(/gcal-review\.html/, { timeout: 5000 }).catch(() => fail('the Trainee Evaluations link did not open the page: ' + page.url()));
     await page.close();
@@ -132,7 +132,7 @@ const server = http.createServer((req, res) => {
     who = 'admin';
     page = await open('/simulators/gcal.html?track=cm');
     const lk = await page.$$eval('#gc-rail a.rb', as => as.map(a => ({ href: a.getAttribute('href'), target: a.getAttribute('target'), text: a.innerText.trim() })));
-    if (lk.length !== 1 || lk[0].href !== '/simulators/gcal-review.html?track=cm' || lk[0].target || !/Trainee evaluations/.test(lk[0].text)) fail('a trainer\'s Trainee evaluations is not a plain link to the Trainee Evaluations page: ' + JSON.stringify(lk));
+    if (lk.length !== 1 || lk[0].href !== '/simulators/gcal-review.html?track=cm' || lk[0].target || !/Learner evaluations/.test(lk[0].text)) fail('a trainer\'s Trainee evaluations is not a plain link to the Trainee Evaluations page: ' + JSON.stringify(lk));
     await page.click('#gc-evals-link'); await page.waitForURL(/gcal-review\.html\?track=cm/, { timeout: 5000 }).catch(() => fail('Trainee evaluations did not go to the Trainee Evaluations page: ' + page.url()));
     await page.close();
     await browser.close(); server.close();

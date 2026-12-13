@@ -42,7 +42,7 @@
 <div id="topbar"></div>
 <div class="sim-wrap me">
     <section class="sim-hero">
-        <div class="eyebrow">Trainee · Calendar Management</div>
+        <div class="eyebrow">Learner · Calendar Management</div>
         <h1>My Feedback</h1>
         <p>Your calendars in the Google Calendar Sim: pick up where you left off (your work saves to your account as you go), and read the AI feedback on each calendar you sent. It is automatic: it shows here about a minute after you send, to read and download.</p>
     </section>
@@ -147,7 +147,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!Sim.isAdmin()) fetch('/api/me', { credentials: 'include', cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
         const w = document.querySelector('.sim-nav .who'); if (w && d && d.user) w.outerHTML = '<span class="who">' + esc(d.user.fullName || d.user.username) + '</span>';
     }).catch(() => { /* the name is a courtesy */ });
-    if (Sim.isAdmin()) { $('#app').innerHTML = '<div class="me-note">This page is the trainee\'s own section. Trainees’ AI feedback can be seen on <a href="/simulators/gcal-review.html">Trainee Evaluations</a>.</div>'; return; }
+    if (Sim.isAdmin()) { $('#app').innerHTML = '<div class="me-note">This page is the learner\'s own section. Learners’ AI feedback can be seen on <a href="/simulators/gcal-review.html">Learner Evaluations</a>.</div>'; return; }
     load();
 });
 })();

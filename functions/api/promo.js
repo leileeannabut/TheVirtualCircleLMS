@@ -64,7 +64,7 @@ export async function onRequestPost({ request, env }) {
         await ensurePromoTables(db);
 
         if (body.action === 'JOIN') {
-            if (me.userType !== 'Trainee') return json({ success: false, error: 'Only trainees join through a referral.' }, 403);
+            if (me.userType !== 'Trainee') return json({ success: false, error: 'Only learners join through a referral.' }, 403);
             const code = cleanCode(body.code);
             const owner = code && await db.prepare(`SELECT username FROM referral_codes WHERE code = ?`).bind(code).first();
             if (!owner || !(await isPaying(db, owner.username))) return json({ success: false, error: 'That referral link is not valid.' }, 404);
@@ -81,7 +81,7 @@ export async function onRequestPost({ request, env }) {
         }
 
         if (body.action === 'CLAIM') {
-            if (me.userType !== 'Trainee') return json({ success: false, error: 'Only trainees claim Suites.' }, 403);
+            if (me.userType !== 'Trainee') return json({ success: false, error: 'Only learners claim Suites.' }, 403);
             const item = String(body.item || ''), info = await itemInfo(db, item);
             if (!info) return json({ success: false, error: 'Choose a Suite.' }, 404);
             const launch = await launchState(db), offer = await offerFor(db, me.username, item, launch);

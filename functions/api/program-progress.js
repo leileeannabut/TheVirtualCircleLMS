@@ -126,7 +126,7 @@ function summarize(rec, program, fb) {
     return {
         program: program.id,
         id: String(rec.id || ''),
-        name: String(rec.name || [rec.firstName, rec.lastName].filter(Boolean).join(' ') || 'Unnamed trainee'),
+        name: String(rec.name || [rec.firstName, rec.lastName].filter(Boolean).join(' ') || 'Unnamed learner'),
         personKey: personKeyOf(rec.name || [rec.firstName, rec.lastName].filter(Boolean).join(' '), rec.batch || ''),
         batch: String(rec.batch || ''),
         status,
@@ -347,7 +347,7 @@ export async function onRequestGet({ request, env }) {
             const p = program.prefix, L = program.label;
             // 🚫 a trainee on the program's block list (access revoked or suspended: _ft-block.js) is on none of its scorecards
             const blocked = await readList(kv, p).catch(() => ({}));
-            const recs = (await ctx.getAll((await ctx.keys(p + 'trainee:', L + ' trainees')).filter(k => !blocked[k.slice((p + 'trainee:').length)]), L + ' trainees'))
+            const recs = (await ctx.getAll((await ctx.keys(p + 'trainee:', L + ' learners')).filter(k => !blocked[k.slice((p + 'trainee:').length)]), L + ' learners'))
                 .map(([, v]) => v).filter(v => v && typeof v === 'object');
             // Only fetch trainer feedback for trainees who have some.
             const fbKeys = new Set(await ctx.keys(p + 'feedback:', L + ' trainer feedback'));
@@ -356,7 +356,7 @@ export async function onRequestGet({ request, env }) {
             const fbById = {};
             (await ctx.getAll(wanted, L + ' trainer feedback')).forEach(([k, v]) => { fbById[k.slice((p + 'feedback:').length)] = v; });
             recs.forEach(rec => trainees.push(summarize(rec, program, fbById[rec.id])));
-            const tfb = await ctx.getAll(await ctx.keys(p + 'tfeedback:', L + ' trainee feedback'), L + ' trainee feedback');
+            const tfb = await ctx.getAll(await ctx.keys(p + 'tfeedback:', L + ' learner feedback'), L + ' learner feedback');
             tfb.forEach(([, v]) => { if (v && typeof v === 'object') traineeFeedback.push(traineeFeedbackItem(v, program)); });
         }
         traineeFeedback.sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')));
@@ -413,7 +413,7 @@ export async function onRequestPost({ request, env }) {
         await ensureArchiveTable(db);
         const ctx = makeKv(kv), p = program.prefix;
         const recs = (await ctx.getAll(await ctx.keys(p + 'trainee:', 'trainees'), 'trainees')).filter(([, v]) => v && typeof v === 'object');
-        if (ctx.skipped.size) return json({ success: false, error: 'Too many trainee records to update in one request.' }, 507, noStore);
+        if (ctx.skipped.size) return json({ success: false, error: 'Too many learner records to update in one request.' }, 507, noStore);
         const archiving = action === 'ARCHIVE_BATCH';
         const members = recs.filter(([, v]) => batchKey(v.batch) === batch && (archiving ? !v.archived : !!v.archived));
         if (archiving) {

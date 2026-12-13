@@ -74,7 +74,7 @@ const server = http.createServer(async (req, res) => {
     await page.clock.runFor(30000); await page.waitForTimeout(300); await page.clock.runFor(30000); await page.waitForTimeout(400);
     if (count('/api/heartbeat') !== 3) fail(`${count('/api/heartbeat')} heartbeats after 60 s on the simulators hub (expected 3: at load, then every 30 s), so the Portal would call the trainee signed out after 90 s`);
     let t = await hub(page);
-    if (!/My Feedback/.test(t) || /My Evaluations/.test(t) || /Trainee Evaluations/.test(t)) fail('a trainee on the hub should see My Feedback, not Trainee Evaluations: ' + t.slice(-300));
+    if (!/My Feedback/.test(t) || /My Evaluations/.test(t) || /Learner Evaluations/.test(t)) fail('a trainee on the hub should see My Feedback, not Trainee Evaluations: ' + t.slice(-300));
     await page.context().close();
 
     /* ---------- a new tab: the cookie, no copy in the tab ---------- */
@@ -87,10 +87,10 @@ const server = http.createServer(async (req, res) => {
         if (count('/api/heartbeat') < 1) fail(`${who.userType} in a new tab: no heartbeat after Sim.restore()`);
         t = await hub(page);
         if (who === ANN) {
-            if (!/Trainee Evaluations/.test(t) || /My Evaluations|My Feedback/.test(t)) fail('an admin in a new tab is treated as a trainee on the hub: ' + t.slice(-300));
+            if (!/Learner Evaluations/.test(t) || /My Evaluations|My Feedback/.test(t)) fail('an admin in a new tab is treated as a trainee on the hub: ' + t.slice(-300));
             if (count('/api/sim-results')) fail('the hub still asks for simulator results: the results table was removed from simulators.html');
             if (!/Log Out/.test(await page.evaluate(() => document.getElementById('topbar').innerText))) fail('an admin in a new tab has no Log Out in the top bar');
-        } else if (!/My Feedback/.test(t) || /My Evaluations/.test(t) || /Trainee Evaluations/.test(t)) fail('a trainee in a new tab should see My Feedback: ' + t.slice(-300));
+        } else if (!/My Feedback/.test(t) || /My Evaluations/.test(t) || /Learner Evaluations/.test(t)) fail('a trainee in a new tab should see My Feedback: ' + t.slice(-300));
         await page.context().close();
     }
     me = null;

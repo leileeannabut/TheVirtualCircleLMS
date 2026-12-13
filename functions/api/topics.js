@@ -120,7 +120,7 @@ export async function onRequestPost({ request, env }) {
         }
 
         if (action === 'REQUEST_ACCESS') {
-            if (auth.session.userType !== 'Trainee') return json({ success: false, error: 'Only trainees can request topic access.' }, 403);
+            if (auth.session.userType !== 'Trainee') return json({ success: false, error: 'Only learners can request topic access.' }, 403);
             if (!topicKey) return json({ success: false, error: 'topicKey is required.' }, 400);
             if (!(await topicExists(db, topicKey))) return json({ success: false, error: 'Unknown training.' }, 404);
 
@@ -140,7 +140,7 @@ export async function onRequestPost({ request, env }) {
             const { traineeUsername } = body;
             if (!topicKey || !traineeUsername) return json({ success: false, error: 'topicKey and traineeUsername are required.' }, 400);
             if (!(await topicExists(db, topicKey))) return json({ success: false, error: 'Unknown training.' }, 404);
-            if (!(await env.DB.prepare(`SELECT 1 AS ok FROM users WHERE username = ?`).bind(traineeUsername).first())) return json({ success: false, error: 'That trainee has no account.' }, 404);
+            if (!(await env.DB.prepare(`SELECT 1 AS ok FROM users WHERE username = ?`).bind(traineeUsername).first())) return json({ success: false, error: 'That learner has no account.' }, 404);
 
             const status = action === 'DENY' ? 'Denied' : 'Approved';
             await db.prepare(
@@ -196,7 +196,7 @@ export async function onRequestPost({ request, env }) {
             const { traineeUsername } = body;
             if (!topicKey || !traineeUsername) return json({ success: false, error: 'topicKey and traineeUsername are required.' }, 400);
             if (!(await topicExists(db, topicKey))) return json({ success: false, error: 'Unknown training.' }, 404);
-            if (!(await env.DB.prepare(`SELECT 1 AS ok FROM users WHERE username = ?`).bind(traineeUsername).first())) return json({ success: false, error: 'That trainee has no account.' }, 404);
+            if (!(await env.DB.prepare(`SELECT 1 AS ok FROM users WHERE username = ?`).bind(traineeUsername).first())) return json({ success: false, error: 'That learner has no account.' }, 404);
 
             await db.prepare(
                 `INSERT INTO trainee_topic_access (trainee_username, topic_key, status, requested_at, decided_at, decided_by)

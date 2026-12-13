@@ -114,7 +114,7 @@ const Sim = {
             <a class="sim-brand" href="/index.html?stay=1"><span class="sim-title">${PortalNav.icon('wrench')}REALeX</span></a>
             <div class="sim-nav">
                 ${PortalNav.html(active === 'hub' ? 'sims' : '', { back: active === 'hub' ? '/programs.html' : '/simulators.html', blueprint: false })}
-                ${active === 'hub' ? `<a href="${admin ? '/simulators/gcal-review.html' : '/simulators/my-evaluations.html'}" title="${admin ? 'Each trainee\u2019s calendars with their AI feedback' : 'My calendars and their AI feedback'}">${PortalNav.icon(admin ? 'presenter' : 'clipboard')}${admin ? 'Trainee Evaluations' : 'My Feedback'}</a>` : ''}
+                ${active === 'hub' ? `<a href="${admin ? '/simulators/gcal-review.html' : '/simulators/my-evaluations.html'}" title="${admin ? 'Each learner\u2019s calendars with their AI feedback' : 'My calendars and their AI feedback'}">${PortalNav.icon(admin ? 'presenter' : 'clipboard')}${admin ? 'Learner Evaluations' : 'My Feedback'}</a>` : ''}
                 ${me}
             </div></div>`;
     },
