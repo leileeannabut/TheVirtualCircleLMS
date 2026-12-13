@@ -12,7 +12,7 @@ const failures = []; const fail = (m) => failures.push(m);
 const DB = { prepare(sql) { const q = { bind: () => q, first: async () => /site_state/.test(sql) ? { locked: 0, paused: 0 } : /heartbeats/.test(sql) ? { ok: 1 }
     : /SELECT status FROM users/.test(sql) ? { status: 'Approved' } : /first_name, last_name, batch_id/.test(sql) ? { first_name: 'Jamie', last_name: 'Cruz', batch_id: 'B100526' } : null,
     run: async () => ({}), all: async () => ({ results: [] }) }; return q; } };
-const env = { DB, TRAINING_DB: DB, SESSION_SECRET: 'ci-secret', PORTAL_SSO_SECRET: 'sso-secret', COURSE_DOMAIN: 'courses.example' };
+const env = { DB, TRAINING_DB: DB, SESSION_SECRET: 'ci-secret', PORTAL_SSO_SECRET: 'sso-secret', COURSE_DOMAIN: 'courses.example', __sessionSecretHardened: true };   // (strengthening: session-key.mjs)
 const trainee = await createSessionToken({ username: 'jcruz', userType: 'Trainee', fullName: 'Jamie Cruz', batchId: 'B100526' }, env.SESSION_SECRET);
 const admin = await createSessionToken({ username: 'boss', userType: 'Admin', fullName: 'Trainer', batchId: 'B1' }, env.SESSION_SECRET);
 const req = (path, token) => new Request('https://portal.example' + path, { headers: token ? { cookie: `tvc_session=${token}` } : {} });

@@ -1,5 +1,5 @@
 import { lessonUnlocked, lessonSlug } from './_paywall.js';
-import { requireSession, getCookie, verifySessionToken, getSiteState, upsertSessionHeartbeat, sessionGoogleOk, renewedSessionCookie } from './_utils.js';
+import { requireSession, getCookie, verifySessionToken, hardenSessionSecret, getSiteState, upsertSessionHeartbeat, sessionGoogleOk, renewedSessionCookie } from './_utils.js';
 import { ticketSession } from './api/ticket-login.js';
 
 // The Simulators are for signed-in Virtual Circle people only (the Knowledge Base is its own site, opened through /api/launch?tool=kb). A Portal session is checked BEFORE
@@ -69,6 +69,7 @@ export function snapshotRedirect(request) {
 }
 
 export async function onRequest(context) {
+    await hardenSessionSecret(context.env);   // (🔐 a short SESSION_SECRET + the site's own random key: _utils.js)
     const away = snapshotRedirect(context.request);
     if (away) return away;
     const res = await gate(context);

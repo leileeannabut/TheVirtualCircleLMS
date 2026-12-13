@@ -50,6 +50,28 @@ export function sameSecret(a, b) {
    (or via the Cloudflare Pages dashboard -> Settings -> Environment
    variables, as an encrypted secret, NOT a plain variable).
    ===================================================================== */
+// 🔐 SESSION_SECRET can be short and personal (8-12 characters). Short alone, a signed cookie could be cracked offline,
+// so every request signs with SESSION_SECRET + a 256-bit random key the site makes for itself the first time it runs and keeps
+// in D1 (system_keys: never shown, exported or backed up). The owner only ever sets the short part. _middleware.js calls this
+// first on every request, so every env.SESSION_SECRET reader (sessions, ticket sign-in, Drive token sealing) gets the strong
+// value. Changing SESSION_SECRET in Cloudflare still signs everyone out, as before.
+let hardenedSecret = null;   // { base, value } for this isolate
+export async function hardenSessionSecret(env) {
+    const base = env && env.SESSION_SECRET;
+    if (!base || !env.DB || env.__sessionSecretHardened) return;
+    if (!hardenedSecret || hardenedSecret.base !== base) {
+        await env.DB.prepare(`CREATE TABLE IF NOT EXISTS system_keys (name TEXT PRIMARY KEY, value TEXT NOT NULL, created_at TEXT DEFAULT (datetime('now')))`).run();
+        const fresh = Array.from(crypto.getRandomValues(new Uint8Array(32)), (b) => b.toString(16).padStart(2, '0')).join('');
+        // first writer wins (D1 is one database), so every request everywhere ends up with the same key
+        await env.DB.prepare(`INSERT OR IGNORE INTO system_keys (name, value) VALUES ('session_key', ?)`).bind(fresh).run();
+        const row = await env.DB.prepare(`SELECT value FROM system_keys WHERE name = 'session_key'`).first();
+        if (!row || !row.value) throw new Error('The session key could not be created.');
+        hardenedSecret = { base, value: base + '|' + row.value };
+    }
+    env.SESSION_SECRET = hardenedSecret.value;
+    env.__sessionSecretHardened = true;
+}
+
 async function getHmacKey(secret) {
     if (!secret) throw new Error('SESSION_SECRET is not configured.');
     const enc = new TextEncoder();

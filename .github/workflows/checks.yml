@@ -54,6 +54,8 @@ jobs:
         run: node --no-warnings .github/scripts/certificates.mjs
       - name: Only @example.com Google accounts (with GOOGLE_CLIENT_ID, a personal account is refused before the password and told to switch Chrome profile; every page and API needs it)
         run: node --no-warnings .github/scripts/google-only.mjs
+      - name: Session secret (a short SESSION_SECRET is strengthened with the site's own random key)
+        run: node --no-warnings .github/scripts/session-key.mjs
       - name: Master Control (a trainer's own admin account opens it; only the site lock is the master account's)
         run: node --no-warnings .github/scripts/master-control.mjs
       - name: Program access (Suspend / Restore keep Passed, a suspended program won't launch, orphaned requests can be cleared)

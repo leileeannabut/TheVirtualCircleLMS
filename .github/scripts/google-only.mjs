@@ -38,7 +38,7 @@ sql.exec(`CREATE TABLE users (id INTEGER PRIMARY KEY AUTOINCREMENT, first_name T
 const d1 = { prepare(q) { const make = (a) => ({ bind: (...x) => make(x), async run() { const r = sql.prepare(q).run(...a); return { success: true, meta: { changes: r.changes } }; },
     async first() { const r = sql.prepare(q).get(...a); return r === undefined ? null : { ...r }; }, async all() { return { results: sql.prepare(q).all(...a).map(r => ({ ...r })) }; } }); return make([]); } };
 const CLIENT = 'ci-client.apps.googleusercontent.com';
-const ON = { DB: d1, SESSION_SECRET: 'ci-secret', MASTER_ADMIN_PASSWORD: 'ci-master-pass', PORTAL_SSO_SECRET: 'sso-secret', GOOGLE_CLIENT_ID: CLIENT };
+const ON = { DB: d1, SESSION_SECRET: 'ci-secret', MASTER_ADMIN_PASSWORD: 'ci-master-pass', PORTAL_SSO_SECRET: 'sso-secret', GOOGLE_CLIENT_ID: CLIENT, __sessionSecretHardened: true };   // (strengthening: session-key.mjs)
 const OFF = Object.assign({}, ON); delete OFF.GOOGLE_CLIENT_ID;
 const hash = await u.hashPassword('Tr@ining2026!');
 sql.prepare(`INSERT INTO users (first_name, last_name, email, user_type, batch_id, username, password, status) VALUES ('Ann','Lee','ann@example.com','Trainee','B110326','ann',?,'Approved'), ('Bo','Trainer','bo@example.com','Admin','A1','boss',?,'Approved')`).run(hash, hash);
