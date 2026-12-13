@@ -1,0 +1,101 @@
+// 📚 Growth: the platform's public facts, in one place (not a routed endpoint: the leading _ keeps Pages from mapping a URL to it).
+//
+// Everything the public pages say about The Virtual Circle VA Bootcamp comes from here or from the live database: the funnels'
+// program showcase, /about (the knowledge page), /llms.txt and /llms-full.txt, the JSON-LD on the home page, and the Auto
+// Marketer's posts, emails and blog articles when no AI key is set. Keep it true: these are quoted by search engines and AI
+// assistants. The Suites' names and prices come from the topics / prices tables (functions/api/funnel.js offers()); the notes
+// below only describe them.
+export const SITE_NAME = 'The Virtual Circle VA Bootcamp';
+export const SHORT_NAME = 'Virtual Circle VA Bootcamp';
+export const TAGLINE = 'The first multi-niche Legal VA Full Suite Bootcamp: self-paced virtual assistant training with practice simulators, instant AI feedback and a certificate for every Suite.';
+export const DEFAULT_DESCRIPTION = 'Self-paced virtual assistant (VA) training for law firms and executives: personal injury case management, medical records and demands, liens, immigration, EA / PA, calendaring and more. Practice simulators, instant AI feedback and a certificate for every Suite.';
+export const DEFAULT_KEYWORDS = 'virtual assistant training, legal VA bootcamp, VA course Philippines, legal virtual assistant course, case management VA, medical records VA, executive assistant training, online VA learning platform';
+
+// Quotable, plain facts (the knowledge page and llms.txt list them as they are)
+export const KEY_FACTS = [
+    'The Virtual Circle VA Bootcamp is an online learning platform (LMS) that trains virtual assistants (VAs) for law firms and busy executives.',
+    'It is self-paced: there are no batches or fixed schedules, so a trainee can start any day and learn from home.',
+    'Training is organised into Suites, one per niche (for example Case Management, Medsum & Demand, Immigration Law, EA / PA and Calendar Management). A trainee pays per Suite, or unlocks every Suite at once with the Full Suite.',
+    'Every activity gets instant feedback: automated checks plus an AI review that shows what to fix and how.',
+    'Trainees practise on realistic simulators: REALeX (email, calendaring, docketing, records requests, e-filing and more), RING CIRCLE (AI mock phone calls) and CASEVINE (a practice case management system with mock case files).',
+    'A certificate is issued for every completed Suite, with a public code anyone can check.',
+    'Payment is per Suite in pesos by GCash or bank transfer, or in dollars by Wise or PayPal.',
+    'Everything runs in a web browser and works on a phone; it can also be installed as an app.',
+    'Free upskill programs are open to every registered trainee.'
+];
+
+// What each Suite is about, by topic key (only the Suites the site actually lists are shown: the names come from the database)
+export const SUITE_NOTES = {
+    'VA FOUNDATIONS': { about: 'The habits, tools and client manners every VA is hired for: how a remote VA works with a firm, email, calls, tasks and deadlines.',
+        learn: ['How a remote VA works with a law firm, day to day', 'Email, calls and the tools firms expect you to know', 'Managing tasks, files and deadlines without reminders'] },
+    'STANDARD TRAINING': { about: 'The legal VA foundations: law-firm workflows, client communication, calendaring and documents.',
+        learn: ['How a law firm runs its cases', 'Client calls and emails to firm standard', 'Calendaring and document basics'] },
+    'CM TRAINING': { about: 'Personal injury case management from intake through treatment, demand and settlement.',
+        learn: ['A personal injury case from intake to settlement', 'Client updates, treatment tracking and follow-ups', 'Requesting records and bills the right way'] },
+    'MEDSUM AND DEMAND': { about: 'Reading medical records, writing medical summaries and building demand packets.',
+        learn: ['Reading medical records like a pro', 'Writing a clean, accurate medical summary', 'Building the demand packet step by step'] },
+    'REVISED EA PA TRAINING': { about: 'Executive and personal assistant work: inbox, calendar, travel and follow-ups for a busy attorney or executive.',
+        learn: ['Inbox and calendar management for a busy boss', 'Travel, scheduling and follow-ups', 'Daily and weekly routines'] },
+    'EA  PA TRAINING-OUTSOURCED MANP': { about: 'Executive and personal assistant work for outsourced teams.',
+        learn: ['Inbox and calendar management', 'Professional calls and messages', 'Routines that keep an executive moving'] },
+    'CALENDAR MANAGEMENT TRAINING': { about: 'Court dates, deadlines and docketing, kept without a miss.',
+        learn: ['Court dates, deadlines and docketing', 'Managing several attorneys\' calendars', 'Reminders and conflict checks'] },
+    'IMMIGRATION LAW': { about: 'Immigration forms, deadlines and client files.',
+        learn: ['The main immigration forms and what they need', 'Building and checking a client file', 'Deadlines, receipts and status follow-ups'] },
+    'LITIGATION': { about: 'Litigation support: pleadings, discovery, exhibits and deadlines.',
+        learn: ['How a lawsuit moves, from complaint to trial', 'Pleadings, discovery and deadlines', 'Organising exhibits and case files'] },
+    'PROPERTY DAMAGE': { about: 'Documenting property damage claims and moving them to resolution with adjusters and repair shops.',
+        learn: ['Documenting a property damage claim', 'Working with adjusters and repair shops', 'Follow-ups that get claims paid'] },
+    'LIEN NEGOTIATION': { about: 'Negotiating medical liens down before a case closes.', learn: ['How liens work in a settlement', 'Negotiation calls and letters', 'Tracking reductions'] },
+    'LIEN VERIFICATION': { about: 'Verifying the liens on a case with every provider and payer.', learn: ['Finding every lien holder', 'Verification requests and follow-ups', 'Keeping the lien log accurate'] },
+    'SETTLEMENTS CLOSING': { about: 'Closing a settled case: the statement, disbursements and the final file.', learn: ['Settlement statements', 'Disbursement checklists', 'Closing the file cleanly'] },
+    'REVISED CM TRAINING': { about: 'The updated Case Management track: personal injury files from intake to settlement, with the current workflows.',
+        learn: ['Intake and case set-up', 'Treatment tracking and client updates', 'Records, bills and the demand stage'] },
+    'BUSINESS LAW': { about: 'Supporting a business law practice: entity paperwork, contracts and compliance calendars.', learn: ['Entity and contract files', 'Compliance deadlines', 'Client correspondence'] },
+    'ESTATE PLANNING': { about: 'Supporting an estate planning practice: client intake, document preparation and signing logistics.', learn: ['Estate planning intake', 'Document checklists', 'Signing and follow-up logistics'] },
+    'FAMILY LAW': { about: 'Supporting a family law practice: sensitive client communication, filings and deadlines.', learn: ['Family law client intake', 'Filings and deadlines', 'Careful, discreet communication'] },
+    'INTELLECTUAL PROPERTY LAW': { about: 'Supporting an intellectual property practice: trademark and other IP filings, docketing and renewals.', learn: ['IP filing basics', 'Docketing and renewal deadlines', 'Organising IP files'] },
+    'MASS TORT': { about: 'Supporting mass tort cases: large client lists, intake questionnaires, records and status updates.', learn: ['High-volume client intake', 'Records and questionnaires', 'Keeping many clients updated'] },
+    'REAL ESTATE LAW': { about: 'Supporting a real estate law practice: transaction files, deadlines and closing documents.', learn: ['Transaction files', 'Contract and closing deadlines', 'Coordinating with the parties'] },
+    'CLIENT INTERVIEW PREP': { about: 'Preparing for client interviews and matching: presenting your skills and making a strong first impression.', learn: ['Presenting your VA skills', 'Interview practice', 'A strong first impression'] },
+    'SOCIAL MEDIA MANAGEMENT': { about: 'Managing social media for a business: content calendars, posting and community replies.', learn: ['Content calendars', 'Posting and scheduling', 'Community replies'] },
+    'BOOKKEEPING': { about: 'Bookkeeping support: recording transactions, reconciling accounts and keeping clean books.', learn: ['Recording transactions', 'Reconciliations', 'Clean, up-to-date books'] },
+    'LEAD GENERATION OUTREACH': { about: 'Lead generation and outreach: finding prospects, building lists and writing outreach that gets replies.', learn: ['Prospect research', 'Building clean lead lists', 'Outreach messages and follow-ups'] },
+    'AUTOMATION UPSKILL': { about: 'Automation for VAs: using no-code tools and templates to save time on repeat tasks.', learn: ['Spotting repeat work', 'No-code automation basics', 'Templates that save time'] },
+    'WEBSITE MANAGEMENT': { about: 'Website management: updating pages, keeping content fresh and handling basic site maintenance.', learn: ['Updating site content', 'Basic maintenance', 'Keeping a site tidy'] },
+    'HEALTH SUBRO': { about: 'Health insurance subrogation claims and recoveries.', learn: ['How subrogation works', 'Claim files and correspondence', 'Following a recovery through'] }
+};
+export const noteFor = (key, name) => SUITE_NOTES[key] || { about: `${name}: lessons, recorded lectures and practice activities for this niche, with feedback as you go.`, learn: [] };
+
+// Public FAQs (the funnels' FAQ block default, /about and llms.txt). Plain text answers.
+export const FAQS = [
+    { q: 'What is The Virtual Circle VA Bootcamp?', a: 'An online, self-paced bootcamp that trains virtual assistants for law firms and executives, across many niches: personal injury case management, medical records and demands, liens, immigration, executive / personal assistant work, calendaring and more.' },
+    { q: 'Who is it for?', a: 'Anyone who wants to work as a virtual assistant, especially a legal VA: beginners, people from admin, customer service or BPO work, healthcare workers moving into medical records, and law students or legal staff.' },
+    { q: 'What is a Suite, and what is the Full Suite?', a: 'Each niche is a Suite: its lessons, activities and recorded lectures. You pay per Suite and one payment opens every lesson in it. The Full Suite unlocks every Suite with one payment.' },
+    { q: 'How long does training take?', a: 'It is self-paced, so it takes as long as you need. There are no batches or fixed schedules: start any time.' },
+    { q: 'How do I pay?', a: 'In pesos by GCash or bank transfer, or in dollars by Wise or PayPal. Once the payment is verified, the Suite unlocks.' },
+    { q: 'Do I get feedback and a certificate?', a: 'Yes. Every activity gets instant feedback (automated checks plus an AI review), and every completed Suite earns a certificate with a public code anyone can check.' },
+    { q: 'Do I need special software?', a: 'No. Everything runs in a web browser, including on a phone. You only need a stable internet connection.' },
+    { q: 'Where do I practise?', a: 'On the platform\'s simulators: REALeX for job tools like email, calendaring and e-filing, RING CIRCLE for AI mock calls, and CASEVINE for mock case files.' }
+];
+
+// "a" or "an" before a word
+export const an = (w) => (/^[aeiou]/i.test(String(w || '').trim()) ? 'an ' : 'a ') + w;
+// The Suites the posts and articles feature first (the core legal VA niches), then every other Suite in the site's order
+export const FEATURED = ['CM TRAINING', 'MEDSUM AND DEMAND', 'VA FOUNDATIONS', 'REVISED EA PA TRAINING', 'CALENDAR MANAGEMENT TRAINING', 'IMMIGRATION LAW', 'LITIGATION',
+    'PROPERTY DAMAGE', 'STANDARD TRAINING', 'LIEN NEGOTIATION', 'LIEN VERIFICATION', 'SETTLEMENTS CLOSING', 'HEALTH SUBRO', 'MASS TORT', 'FAMILY LAW', 'ESTATE PLANNING'];
+export const featuredFirst = (suites) => [...(suites || [])].sort((a, b) => {
+    const i = FEATURED.indexOf(a.key), j = FEATURED.indexOf(b.key);
+    return (i < 0 ? 99 : i) - (j < 0 ? 99 : j);
+});
+
+// Article ideas for the Auto SEO blog's template mode (rotated with the Suites)
+export const BLOG_ANGLES = [
+    { id: 'role', title: (s) => `What does ${an(s)} virtual assistant do?`, kw: (s) => `${s.toLowerCase()} virtual assistant` },
+    { id: 'skills', title: (s) => `Skills you need for ${s} VA work (and how to learn them)`, kw: (s) => `${s.toLowerCase()} VA skills` },
+    { id: 'start', title: (s) => `How to start ${an(s)} VA career from home`, kw: (s) => `${s.toLowerCase()} VA career` },
+    { id: 'checklist', title: (s) => `A beginner's checklist for ${s} virtual assistants`, kw: (s) => `${s.toLowerCase()} checklist` }
+];
+
+// The niche a Suite name speaks to ("Case Management Suite" → "Case Management")
+export const nicheOf = (name) => String(name || '').replace(/\s*Suite\b.*$/i, '').replace(/\s*-\s*Outsourced Manpower$/i, '').trim() || String(name || '');
