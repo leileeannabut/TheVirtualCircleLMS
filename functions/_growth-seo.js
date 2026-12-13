@@ -55,7 +55,7 @@ export function llmsTxt(ctx, funnels, articles) {
         '## Programs', '', programsList(ctx) || '- The Suites are listed at ' + b + '/about', ctx.programs.full && ctx.programs.full.php ? `- Full Suite: every Suite with one payment, ${peso(ctx.programs.full.php)}.` : '', '',
         '## Pages', '', `- [Home](${b}/): the main page`, `- [Find your VA path](${b}/start): a 3-question quiz that recommends a Suite, with its price`,
         `- [About, programs and FAQ](${b}/about): the facts, every Suite and the common questions`, `- [Blog](${b}/blog): guides to virtual assistant work and training`,
-        `- [Register](${b}/registration.html): create a trainee account`,
+        `- [Register](${b}/registration.html): create a learner account`,
         ...(funnels.length ? ['', '## Landing pages', '', ...funnels.map((f) => `- [${f.title}](${b}/go/${f.slug})${f.seo_desc ? ': ' + f.seo_desc : ''}`)] : []),
         ...(articles.length ? ['', '## Articles', '', ...articles.slice(0, 50).map((a) => `- [${a.title}](${b}/blog/${a.slug})${a.description ? ': ' + a.description : ''}`)] : []),
         '', '## Optional', '', `- [Full text for language models](${b}/llms-full.txt): every FAQ answer and article in full`, ''].filter((l) => l !== null).join('\n');

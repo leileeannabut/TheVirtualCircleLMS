@@ -277,7 +277,7 @@ export async function activeOffer(db) {
         await db.prepare(`CREATE TABLE IF NOT EXISTS payment_settings (key TEXT PRIMARY KEY, value TEXT, updated_by TEXT, updated_at TEXT)`).run();
         await db.prepare(`CREATE TABLE IF NOT EXISTS promo_claims (username TEXT PRIMARY KEY, item TEXT NOT NULL, claimed_at TEXT DEFAULT (datetime('now')))`).run();
         const l = await launchState(db);
-        if (l.on) return { kind: 'launch', endsAt: l.endsAt, left: l.left, text: `Launch promo: the VA Foundational Suite is free for the first ${l.slots} trainees (${l.left} slot${l.left === 1 ? '' : 's'} left).` };
+        if (l.on) return { kind: 'launch', endsAt: l.endsAt, left: l.left, text: `Launch promo: the VA Foundational Suite is free for the first ${l.slots} learners (${l.left} slot${l.left === 1 ? '' : 's'} left).` };
     } catch (e) { /* no promo tables yet */ }
     try {
         await ensureGrowthTables(db);

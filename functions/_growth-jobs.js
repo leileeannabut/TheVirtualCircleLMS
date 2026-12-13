@@ -62,7 +62,7 @@ export function templatePosts({ suite, fact, faq, offer, link, angle, networks }
     if (angle === 'suite' && suite) { hook = `Want to work as ${an(niche)} virtual assistant?`; body = `The ${suite.name} teaches it step by step: ${suite.about}${suite.learn && suite.learn.length ? ` You learn: ${suite.learn.slice(0, 3).join('; ').toLowerCase()}.` : ''}`; }
     else if (angle === 'faq' && faq) { hook = faq.q; body = faq.a; }
     else if (angle === 'how') { hook = 'Real VA work, practised before your first client.'; body = 'Practise an email inbox, calendaring, docketing and e-filing in REALeX, take AI mock calls in RING CIRCLE, and get instant feedback on every activity. Self-paced, from home.'; }
-    else if (angle === 'offer' && offer) { hook = 'A limited offer for new trainees.'; body = offerLine; }
+    else if (angle === 'offer' && offer) { hook = 'A limited offer for new learners.'; body = offerLine; }
     else { hook = 'Did you know?'; body = fact || KEY_FACTS[0]; }
     const extra = offerLine && angle !== 'offer' ? `\n\n${offerLine}` : '';
     const all = {

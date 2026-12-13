@@ -14,14 +14,14 @@ export const DEFAULT_KEYWORDS = 'virtual assistant training, legal VA bootcamp, 
 // Quotable, plain facts (the knowledge page and llms.txt list them as they are)
 export const KEY_FACTS = [
     'The Virtual Circle VA Bootcamp is an online learning platform (LMS) that trains virtual assistants (VAs) for law firms and busy executives.',
-    'It is self-paced: there are no batches or fixed schedules, so a trainee can start any day and learn from home.',
-    'Training is organised into Suites, one per niche (for example Case Management, Medsum & Demand, Immigration Law, EA / PA and Calendar Management). A trainee pays per Suite, or unlocks every Suite at once with the Full Suite.',
+    'It is self-paced: there are no batches or fixed schedules, so a learner can start any day and learn from home.',
+    'Training is organised into Suites, one per niche (for example Case Management, Medsum & Demand, Immigration Law, EA / PA and Calendar Management). A learner pays per Suite, or unlocks every Suite at once with the Full Suite.',
     'Every activity gets instant feedback: automated checks plus an AI review that shows what to fix and how.',
-    'Trainees practise on realistic simulators: REALeX (email, calendaring, docketing, records requests, e-filing and more), RING CIRCLE (AI mock phone calls) and CASEVINE (a practice case management system with mock case files).',
+    'Learners practise on realistic simulators: REALeX (email, calendaring, docketing, records requests, e-filing and more), RING CIRCLE (AI mock phone calls) and CASEVINE (a practice case management system with mock case files).',
     'A certificate is issued for every completed Suite, with a public code anyone can check.',
     'Payment is per Suite in pesos by GCash or bank transfer, or in dollars by Wise or PayPal.',
     'Everything runs in a web browser and works on a phone; it can also be installed as an app.',
-    'Free upskill programs are open to every registered trainee.'
+    'Free upskill programs are open to every registered learner.'
 ];
 
 // What each Suite is about, by topic key (only the Suites the site actually lists are shown: the names come from the database)
