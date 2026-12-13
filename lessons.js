@@ -1,8 +1,9 @@
-/* 📖 The Virtual Circle lessons, written out on lesson cards.
-   Every training lesson (decks/data/<slug>.json) is read right on its card, as text: no slides, no Canva.
+/* 📖 The Virtual Circle lessons, as slide decks on lesson cards.
    VCLessons.open(trackKey, trackTitle) opens a track's lesson cards (decks/data/index.json "track"); pressing a card
-   writes its whole lesson out inside it: the parts, each point with its explanation, lists, tips and comparison
-   boxes. A PowerPoint copy (decks/pptx/<slug>.pptx) stays available on the card for trainers.
+   plays its lesson as slides inside it (the deck player, decks/deck.html?embed=1: arrows, Notes for the explanation,
+   Full screen). "Read as text" writes the same lesson out instead (the parts, each point with its explanation, lists,
+   tips and comparison boxes). Nothing is offered as a download (no PowerPoint): lessons are watched or read here only.
+   The lesson file is fetched first, so a locked lesson shows its lock message rather than an empty player.
    Lesson JSON: { title, course, slides: [ { layout: cover | section | content, kicker, title, subtitle,
    blocks: [ p | h | list | callout | cards ], notes } ] } (see decks/deck.js). */
 (function () {
@@ -70,7 +71,7 @@
             <button type="button" class="vl-card-head" aria-expanded="false" aria-controls="vl-body-${i}">
                 <span class="vl-num">${i + 1}</span>
                 <span class="vl-card-title"><b>${esc(d.title)}</b><small>${esc(d.course || '')}${d.slides ? ` · ${d.slides} points` : ''}</small></span>
-                <span class="vl-open" aria-hidden="true">Read lesson</span>
+                <span class="vl-open" aria-hidden="true">Open slides</span>
             </button>
             <div class="vl-body" id="vl-body-${i}" hidden></div>
         </article>`;
@@ -80,7 +81,7 @@
         const head = card.querySelector('.vl-card-head'), body = card.querySelector('.vl-body');
         const opening = head.getAttribute('aria-expanded') !== 'true';
         head.setAttribute('aria-expanded', String(opening));
-        head.querySelector('.vl-open').textContent = opening ? 'Close lesson' : 'Read lesson';
+        head.querySelector('.vl-open').textContent = opening ? 'Close lesson' : 'Open slides';
         card.classList.toggle('open', opening);
         body.hidden = !opening;
         if (!opening || body.dataset.done) return;
@@ -88,10 +89,12 @@
         const slug = card.dataset.slug;
         try {
             const d = await getLesson(slug);
-            const ppt = (index.find((x) => x.slug === slug) || {}).pptx;
-            body.innerHTML = lessonHtml(d) + `<div class="vl-foot">
+            body.innerHTML = `<div class="vl-deck"><iframe src="/decks/deck.html?d=${encodeURIComponent(slug)}&amp;embed=1" title="${esc(d.title || 'Lesson slides')}"
+                    allow="fullscreen" allowfullscreen loading="lazy"></iframe></div>
+                <div class="vl-text" hidden>${lessonHtml(d)}</div>
+                <div class="vl-foot">
                 <button type="button" class="vl-btn" data-act="close">Close lesson</button>
-                ${ppt ? `<a class="vl-btn ghost" href="/decks/pptx/${esc(slug)}.pptx" download>Download as PowerPoint</a>` : ''}</div>`;
+                <button type="button" class="vl-btn ghost" data-act="text" aria-pressed="false">Read as text</button></div>`;
             body.dataset.done = '1';
         } catch (e) {
             body.innerHTML = e.locked ? '<p class="vl-wait">🔒 This lesson is locked. Unlock it from the Training Hub: pay for this lesson, its whole training, or the Full Suite.</p>'
@@ -112,6 +115,14 @@
             if (t === sheet || t.closest('[data-act="exit"]')) return close();
             const c = t.closest('[data-act="close"]');
             if (c) { const card = c.closest('.vl-card'); toggle(card); card.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+            const tx = t.closest('[data-act="text"]');
+            if (tx) {   // slides ⇄ the written lesson
+                const card = tx.closest('.vl-card'), text = card.querySelector('.vl-text'), deck = card.querySelector('.vl-deck');
+                const showText = text.hidden;
+                text.hidden = !showText; deck.hidden = showText;
+                tx.textContent = showText ? 'Back to slides' : 'Read as text'; tx.setAttribute('aria-pressed', String(showText));
+                return;
+            }
             const h = t.closest('.vl-card-head'); if (h) toggle(h.closest('.vl-card'));
         });
         document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && sheet.classList.contains('open')) close(); });

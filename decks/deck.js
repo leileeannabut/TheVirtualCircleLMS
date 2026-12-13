@@ -138,12 +138,7 @@
             document.title = `${deck.title} · The Virtual Circle`;
             $('dk-name').textContent = deck.course ? `${deck.course} · ${deck.title}` : deck.title;
             show((parseInt(params.get('s'), 10) || 1) - 1);
-            // The PowerPoint copy (decks/pptx/<slug>.pptx, from decks/build-pptx.js), when there is one.
-            const pptx = `/decks/pptx/${slug}.pptx`;
-            fetch(pptx, { method: 'HEAD', credentials: 'include' }).then((r) => {
-                if (!r.ok) return;
-                const a = $('dk-dl'); a.href = pptx; a.setAttribute('download', `${slug}.pptx`); a.hidden = false;
-            }).catch(() => {});
+            // (no download: the decks are watched here only, never handed out as files)
         })
         .catch(() => { $('dk-stage').innerHTML = '<div class="dk-empty">This deck could not be loaded. Go back to All decks and try again.</div>'; $('dk-name').textContent = 'Training Decks'; });
 })();
