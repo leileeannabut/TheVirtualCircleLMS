@@ -451,3 +451,8 @@
 .lp-free-txt { display: flex; flex-direction: column; flex: 1; line-height: 1.35; font-size: 14px; }
 .lp-free-txt strong { font-size: 21px; }
 .lp-free .lp-ico { font-size: 20px; flex: none; }
+
+/* Full width with 1in (96px) side margins on desktop */
+@media (min-width: 981px) {
+    body .wrap, body .nav-inner { max-width: none; padding-left: 1in; padding-right: 1in; }
+}
