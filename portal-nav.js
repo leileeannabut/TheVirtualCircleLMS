@@ -1,6 +1,6 @@
 /* The Virtual Circle VA Bootcamp — shared navigation.
    Every portal page shows the same links (Home, Virtual Circle Training Hub, Blueprint)
-   plus a Back button. REALeX and VAult aren't in the top bar:
+   plus a Back button. Simulators and VAult aren't in the top bar:
    they open from the Home page and Virtual Circle Training Hub. Portal pages open in the
    same tab; only the training programs themselves (separate sites) open in a new tab.
    The Home / Main Portal button is left out where the page's own Back button already
@@ -91,9 +91,9 @@ const PortalNav = {
         ['directory', '/programs.html', 'Virtual Circle Training Hub'],
         ['orient', '/blueprint.html', 'Blueprint']
     ],
-    // Inside a course's frame, only the way back to the REALeX hub makes sense.
+    // Inside a course's frame, only the way back to the Simulators hub makes sense.
     EMBEDDED_LINKS: [
-        ['sims', '/simulators.html', 'REALeX']
+        ['sims', '/simulators.html', 'Simulators']
     ],
     embedded() { try { return window.self !== window.top; } catch (e) { return true; } },
     // Back to the previous portal page; a page opened fresh (new tab, bookmark) goes to its parent instead.
@@ -142,7 +142,7 @@ const PortalNav = {
         ['Health Subro Suite', '/api/launch?program=HEALTH%20SUBRO&to=blueprint'],
         ['Lien Verification Suite', '/api/launch?program=LIEN%20VERIFICATION&to=blueprint'],
         ['Immigration Law Suite', '/api/launch?program=IMMIGRATION%20LAW&to=blueprint'],   // (no Blueprint of its own yet: opens the course)
-        ['CASEVINE', '/api/launch?tool=cms&to=blueprint'],
+        ['CASE CIRCLE', '/api/launch?tool=cms&to=blueprint'],
         ['RING CIRCLE', '/api/launch?tool=ringchannel&to=blueprint'],
         ['VAult', '/api/launch?tool=kb&to=blueprint']
     ],
@@ -193,7 +193,6 @@ const PortalNav = {
             + (opts.blueprintMenu ? PortalNav.blueprintMenuHtml(active, '/blueprint.html?track=admin')
                 : pill('orient', '/blueprint.html?track=admin', 'Blueprint', 'The Platform Blueprint: how the portal works, for screen sharing'))
             + pill('sys', '/system.html', 'System Management <b class="pn-reg-badge" id="idx-reg-badge"></b>', 'Master Control: access, AI usage, feedback, referrals, GitHub and Cloudflare, the Blueprint')
-            + pill('monitor', '/progress.html', 'Trainee Monitoring', "Every trainee's progress and feedback in every program")
             // (no Attendance pill: the bootcamp is self-paced, with no live batch sessions; /attendance.html stays, by URL)
             + more
             + (tv ? switchBtn('pn-pill on') : '')
