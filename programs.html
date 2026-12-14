@@ -1147,7 +1147,9 @@
             if (!built) {
                 actionHtml = `<span class="topic-action-btn disabled">Coming Soon</span>`;
             } else if (isAdmin || status === 'approved' || status === 'passed') {   // finished: the program stays open
-                actionHtml = `<a class="topic-action-btn primary" href="${programHref(t.key)}" target="_blank" rel="noopener">Enter Program &rarr;</a>`;
+                actionHtml = (TRACK_DECKS[t.key] || []).length   // built-in lessons first; the separate course site only when there are none
+                    ? `<button type="button" class="topic-action-btn primary" onclick="openTrackDecks('${escapeHtml(t.key)}')">Enter Program &rarr;</button>`
+                    : `<a class="topic-action-btn primary" href="${programHref(t.key)}" target="_blank" rel="noopener">Enter Program &rarr;</a>`;
             } else if (status === 'pending') {
                 actionHtml = `<span class="topic-action-btn disabled">Awaiting Admin Approval</span>`;
             } else if (status.startsWith('suspended')) {   // ⏸ an admin paused it (Program Access → Suspend): no asking again until restored
@@ -1294,7 +1296,9 @@
                 ? `<button type="button" class="tp-btn gold" onclick="VCLessons.open('${k}', '${name}')">Read the lessons &rarr;</button>`
                 : mine.length ? `<button type="button" class="tp-btn gold" onclick="VCLessons.open('${k}', '${name}', window.__myLessons)">${mine.every(isFreeLesson) ? 'Read the free lesson' : `Read my ${mine.length} open lesson${mine.length > 1 ? 's' : ''}`} &rarr;</button>`
                 : `<span class="tp-btn off" aria-disabled="true">Lessons locked</span>`);
-            if (built && s.unlocked && (s.isAdmin || s.suite || s.st === 'approved' || s.st === 'passed')) actions.push(`<a class="tp-btn blue" href="${programHref(t.key)}" target="_blank" rel="noopener">Enter program &rarr;</a>`);
+            if (built && s.unlocked && (s.isAdmin || s.suite || s.st === 'approved' || s.st === 'passed')) actions.push(decks.length
+                ? `<button type="button" class="tp-btn blue" onclick="VCLessons.open('${k}', '${name}')">Enter program &rarr;</button>`
+                : `<a class="tp-btn blue" href="${programHref(t.key)}" target="_blank" rel="noopener">Enter program &rarr;</a>`);
             if (built && s.free && !s.isAdmin && s.st !== 'approved' && s.st !== 'passed' && s.st !== 'pending') actions.push(`<button type="button" class="tp-btn blue" onclick="requestTopicAccess('${k}')">Join the program (free)</button>`);
             if (!s.unlocked && !s.free) {
                 if (s.st === 'pending') actions.push(`<span class="tp-btn off">Payment being confirmed</span>`);
