@@ -1,23 +1,94 @@
-/* 🧪 Practice Lab additions for lessons.css (append to the end of lessons.css).
-   Uses the portal's --tvc-* tokens, with fallbacks so it also works if a token is missing. */
+/* 📖 Lesson cards + 🧪 Practice Lab (lessons.js). One file: nothing else needs to be linked.
+   Colours come from the portal's --tvc-* tokens (theme.css), with fallbacks so it also works on its own. */
+html.vl-lock { overflow: hidden; }
+
+/* the pop-up */
+#vl-sheet { position: fixed; inset: 0; z-index: 9000; display: none; align-items: center; justify-content: center;
+    padding: 1rem; background: rgba(15, 27, 77, .62); }
+#vl-sheet.open { display: flex; }
+.vl-panel { width: min(960px, 100%); max-height: 100%; display: flex; flex-direction: column; overflow: hidden;
+    background: var(--tvc-cream, #fffcf0); border-radius: var(--r-lg, 16px); border: 1px solid var(--tvc-line, #e2dcf7);
+    box-shadow: 0 24px 60px rgba(15, 27, 77, .35); color: var(--tvc-ink, #0f1b4d); font-family: var(--font-body, inherit); }
+.vl-top { display: flex; align-items: center; gap: .85rem; padding: .85rem 1.1rem; color: #fff;
+    background: var(--tvc-grad-chrome, linear-gradient(180deg, #0f1b4d, #182a7a)); border-bottom: 3px solid var(--tvc-gold, #f5b915); }
+.vl-top img { border-radius: 50%; flex: none; }
+.vl-top > div { flex: 1; min-width: 0; }
+.vl-top small { display: block; color: #d6dcff; font-size: .8rem; }
+.vl-top h2 { margin: 0; font: 700 1.25rem/1.25 var(--font-display, inherit); color: #fff; }
+.vl-x { flex: none; width: 2.2rem; height: 2.2rem; border: 0; border-radius: 50%; cursor: pointer; font-size: 1rem;
+    background: rgba(255, 255, 255, .14); color: #fff; }
+.vl-x:hover, .vl-x:focus-visible { background: var(--tvc-gold, #f5b915); color: var(--tvc-ink, #0f1b4d); outline: none; }
+.vl-list-wrap { padding: 1rem; overflow-y: auto; display: grid; gap: .75rem; align-content: start; }
+.vl-wait { margin: 0; padding: 1rem; color: var(--tvc-muted, #434d74); }
+
+/* a lesson card */
+.vl-card { background: #fff; border: 1px solid var(--tvc-line, #e2dcf7); border-radius: var(--r-lg, 16px); overflow: hidden;
+    box-shadow: var(--sh-1, 0 2px 8px rgba(15, 27, 77, .08)); }
+.vl-card.open { border-color: var(--tvc-blue, #2545d3); }
+.vl-card-head { width: 100%; display: flex; align-items: center; gap: .85rem; padding: .8rem 1rem; text-align: left;
+    border: 0; background: transparent; cursor: pointer; font: inherit; color: inherit; }
+.vl-card-head:hover { background: var(--tvc-lilac-50, #f4f0ff); }
+.vl-card-head:focus-visible { outline: 3px solid var(--tvc-lilac, #b8a5ff); outline-offset: -3px; }
+.vl-num { flex: none; width: 2.2rem; height: 2.2rem; display: grid; place-items: center; border-radius: 50%;
+    background: var(--tvc-navy, #182a7a); color: #fff; font: 700 .95rem var(--font-display, inherit); }
+.vl-card-title { flex: 1; min-width: 0; display: grid; gap: .1rem; }
+.vl-card-title b { font: 700 1.02rem/1.3 var(--font-display, inherit); color: var(--tvc-navy, #182a7a); }
+.vl-card-title small { color: var(--tvc-muted, #434d74); font-size: .85rem; }
+.vl-open { flex: none; padding: .35rem .8rem; border-radius: 999px; font-weight: 700; font-size: .85rem;
+    background: var(--tvc-gold, #f5b915); color: var(--tvc-ink, #0f1b4d); }
+.vl-body { padding: 0 1rem 1rem; border-top: 1px solid var(--tvc-line, #e2dcf7); }
+.vl-body[hidden], .vl-deck[hidden], .vl-text[hidden] { display: none; }
+.vl-deck { margin-top: .85rem; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
+.vl-deck iframe { width: 100%; height: 100%; border: 0; display: block; }
+.vl-foot { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .85rem; }
+
+/* buttons */
+.vl-btn { display: inline-block; padding: .5rem 1rem; border-radius: 999px; border: 1px solid var(--tvc-blue, #2545d3); cursor: pointer;
+    background: var(--tvc-blue, #2545d3); color: #fff; font: 700 .9rem var(--font-body, inherit); text-decoration: none; }
+.vl-btn:hover { filter: brightness(1.08); }
+.vl-btn:focus-visible { outline: 3px solid var(--tvc-lilac, #b8a5ff); outline-offset: 2px; }
+.vl-btn.ghost { background: #fff; color: var(--tvc-blue, #2545d3); }
+.vl-btn.gold { background: var(--tvc-gold, #f5b915); color: var(--tvc-ink, #0f1b4d); border-color: var(--tvc-gold-deep, #b98100); }
+
+/* "Read as text" */
+.vl-text { margin-top: .85rem; line-height: 1.6; max-width: 70ch; }
+.vl-intro { padding: .75rem 1rem; margin-bottom: 1rem; border-left: 4px solid var(--tvc-gold, #f5b915); background: var(--tvc-butter, #fff6cf); border-radius: 0 12px 12px 0; }
+.vl-sub { margin: .25rem 0 .6rem; color: var(--tvc-muted, #434d74); }
+.vl-part { margin: 1.5rem 0 .5rem; font: 700 1.2rem var(--font-display, inherit); color: var(--tvc-navy, #182a7a); }
+.vl-part span { display: block; font-size: .85rem; color: var(--tvc-purple, #5b3fc4); }
+.vl-point { margin: 0 0 1rem; padding-bottom: .75rem; border-bottom: 1px solid var(--tvc-line, #e2dcf7); }
+.vl-point h4 { margin: 0 0 .4rem; font: 700 1.05rem var(--font-display, inherit); color: var(--tvc-navy, #182a7a); }
+.vl-h { margin: .6rem 0 .25rem; font-size: 1rem; color: var(--tvc-navy, #182a7a); }
+.vl-p, .vl-explain { margin: .4rem 0; }
+.vl-explain { color: var(--tvc-muted, #434d74); }
+.vl-list { margin: .4rem 0; padding-left: 1.25rem; }
+.vl-tip { margin: .6rem 0; padding: .6rem .85rem; border-radius: 12px; background: var(--tvc-lilac-50, #f4f0ff); border: 1px solid var(--tvc-lilac, #b8a5ff); }
+.vl-tip-tag { margin-right: .5rem; font-weight: 800; color: var(--tvc-purple, #5b3fc4); }
+.vl-boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .5rem; margin: .5rem 0; }
+.vl-box { display: grid; gap: .2rem; padding: .6rem .8rem; border: 1px solid var(--tvc-line, #e2dcf7); border-radius: 12px; background: #fff; }
+
+/* 🧪 Practice Lab */
 .vl-lab { border-color: var(--tvc-gold, #f5b915); }
 .vl-lab .vl-num { background: var(--tvc-gold, #f5b915); color: var(--tvc-ink, #0f1b4d); font-size: 1.1rem; }
 .vl-lab.open > .vl-card-head { background: var(--tvc-butter, #fff6cf); }
-
-.vl-tools { margin: 0 0 1rem; padding: .85rem 1rem; border: 1px solid var(--tvc-line, #e2dcf7); border-radius: var(--r-lg, 16px); background: var(--tvc-lilac-50, #f4f0ff); }
+.vl-tools { margin: .85rem 0 1rem; padding: .85rem 1rem; border: 1px solid var(--tvc-line, #e2dcf7); border-radius: var(--r-lg, 16px); background: var(--tvc-lilac-50, #f4f0ff); }
 .vl-tools > b { display: block; margin-bottom: .55rem; color: var(--tvc-navy, #182a7a); font-family: var(--font-display, inherit); }
 .vl-tool-row { display: flex; flex-wrap: wrap; gap: .5rem; }
-
 .vl-labgroup { margin: 0 0 1rem; padding-left: .85rem; border-left: 3px solid var(--tvc-lilac, #b8a5ff); }
 .vl-labgroup h4 { margin: 0 0 .5rem; color: var(--tvc-navy, #182a7a); font-family: var(--font-display, inherit); }
 .vl-labgroup h4 span { display: block; font-size: .82rem; font-weight: 600; color: var(--tvc-purple, #5b3fc4); }
 .vl-labgroup.vl-here { border-left-color: var(--tvc-gold, #f5b915); background: var(--tvc-butter, #fff6cf); border-radius: 0 var(--r-lg, 16px) var(--r-lg, 16px) 0; padding-top: .5rem; }
-
 .vl-acts { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
 .vl-acts li { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .65rem .8rem; border: 1px solid var(--tvc-line, #e2dcf7); border-radius: 12px; background: #fff; }
 .vl-acts li > div { display: grid; gap: .15rem; min-width: 0; }
 .vl-acts small { color: var(--tvc-muted, #434d74); }
-.vl-acts a, .vl-tool-row a { text-decoration: none; white-space: nowrap; }
+.vl-acts a, .vl-tool-row a { white-space: nowrap; }
 
-.vl-btn.gold { background: var(--tvc-gold, #f5b915); color: var(--tvc-ink, #0f1b4d); border-color: var(--tvc-gold-deep, #b98100); }
-@media (max-width: 560px) { .vl-acts li { flex-direction: column; align-items: stretch; } .vl-acts a { text-align: center; } }
+@media (max-width: 560px) {
+    #vl-sheet { padding: 0; }
+    .vl-panel { border-radius: 0; height: 100%; }
+    .vl-open { display: none; }
+    .vl-acts li { flex-direction: column; align-items: stretch; }
+    .vl-acts a { text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .vl-btn { transition: none; } }
