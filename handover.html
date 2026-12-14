@@ -29,6 +29,8 @@ table{border-collapse:collapse;width:100%;font-size:.9rem}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--tvc-line,#e2dcf7);vertical-align:top}
 th{color:var(--tvc-navy,#182a7a)}
 </style>
+<link rel="manifest" href="/manifest.webmanifest">
+<script src="/pwa.js" defer></script>
 </head>
 <body>
 <div class="h-bar"><span>Platform handover (admins only)</span><a href="/system.html">System Management</a></div>
@@ -56,7 +58,7 @@ th{color:var(--tvc-navy,#182a7a)}
 <tr><th>Part</th><th>Folder / Worker</th><th>Address</th></tr>
 <tr><td>Portal, Training Hub, simulators, decks, admin</td><td>repo root, <code>thevirtualcirclelms</code></td><td>the site itself</td></tr>
 <tr><td>VAult</td><td><code>apps/vault</code>, <code>tvc-vault</code></td><td><code>tvc-vault.COURSE_DOMAIN</code></td></tr>
-<tr><td>CASEVINE (CMS)</td><td><code>apps/casevine</code>, Pages project <code>tvc-casevine</code></td><td><code>tvc-casevine.COURSE_DOMAIN</code></td></tr>
+<tr><td>CASE CIRCLE (CMS)</td><td><code>apps/casevine</code>, Pages project <code>tvc-casevine</code></td><td><code>tvc-casecircle.COURSE_DOMAIN</code></td></tr>
 <tr><td>RING CIRCLE</td><td><code>apps/ringcircle</code>, <code>tvc-ringcircle</code></td><td><code>tvc-ringcircle.COURSE_DOMAIN</code></td></tr>
 <tr><td>Nine training programs</td><td>separate repos (not in this repo yet)</td><td><code>&lt;program&gt;.COURSE_DOMAIN</code></td></tr>
 </table></div>
@@ -82,7 +84,7 @@ th{color:var(--tvc-navy,#182a7a)}
 <ul>
 <li>Trainees register at <code>/registration.html</code>, an admin approves, they sign in at <code>/trainee-login.html</code> (admins at <code>/admin-login.html</code>). The batch ID is internal and filled on approval.</li>
 <li>Programs open through <code>/api/launch</code>, which checks the session and approved access, then redirects with a signed ticket. Keep <code>SSO_PROGRAMS</code> in <code>programs.html</code> and in <code>functions/api/launch.js</code> identical.</li>
-<li>Admins sign in once on the portal. Only RING CIRCLE, CASEVINE and VAult accept an admin ticket; every other program asks for its own admin password.</li>
+<li>Admins sign in once on the portal. Only RING CIRCLE, CASE CIRCLE and VAult accept an admin ticket; every other program asks for its own admin password.</li>
 <li>A trainee's name and internal batch value must match their record in each program, or their progress will not carry over.</li>
 </ul></section>
 
@@ -96,7 +98,7 @@ th{color:var(--tvc-navy,#182a7a)}
 
 <section id="tools"><h2>Tools and simulators</h2>
 <ul>
-<li>REALeX hub <code>/simulators.html</code>: Docket, Medical Records, Court E-Filing, Email Replies, Drafting, Backup Drive. Call Sim opens on RING CIRCLE.</li>
+<li>Simulators hub <code>/simulators.html</code>: Docket, Medical Records, Court E-Filing, Email Replies, Drafting, Backup Drive. Call Sim opens on RING CIRCLE.</li>
 <li>Referrals at <code>/referrals.html</code> (D1 tables <code>referrals</code>, <code>referral_files</code>, <code>referral_rate</code>).</li>
 <li>Blueprint deck: edit <code>SLIDES</code> in <code>blueprint.html</code>.</li>
 <li>Page style: load <code>theme.css</code> last and use the <code>--tvc-*</code> tokens; no emoji in chrome.</li>
