@@ -1,0 +1,240 @@
+/* =========================================================
+   CASE CIRCLE: CasePeer-style case header and tabs
+   ---------------------------------------------------------
+   Loaded AFTER styles.css (index.html). CSS only: no element is moved, renamed or
+   removed, so every id, every data-keyed field and the "saved by position" order stay as
+   they were, and app.js / client-id.js / case-alerts.js / connected-cases.js / contacts.js /
+   case-library.js work unchanged. To go back to the old look, delete the <link> to this file.
+
+   It replaces the four framed tiles (and the navy band) of styles.css with one clean white
+   card on a 12-column grid, wide screens (1201px and up):
+        row 1   client's name | status | case ID | search cases
+        rows 2-4  the nine case fields, three a row | contact cards (row 2), client's ID (rows 3-5)
+        row 5   ⚠ Critical note + connected cases, a banner under the fields
+        then    the tabs as ONE flat underlined strip (wraps instead of scrolling)
+   Narrower screens: the same card, three fields a row, then two, then one.
+   Brand tokens only (--tvc-*): navy, blue, lilac fills, the cream page; gold stays on Save Case.
+
+   Every selector starts with `html body #capture-area .header-card`, which out-ranks the
+   ID-based rules (and their !important) in styles.css, whatever the load order.
+   ========================================================= */
+
+/* ---------- the card ---------- */
+html body #capture-area .pdf-card.header-card {
+    display: grid !important;
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    grid-template-rows: none !important;
+    column-gap: 16px; row-gap: 12px;
+    align-items: end;
+    padding: 20px 22px 0 !important;
+    border: 1px solid var(--tvc-line) !important;
+    border-radius: 12px;
+    background: var(--tvc-white) !important;
+    box-shadow: 0 1px 2px rgba(15,27,77,.06), 0 10px 24px -16px rgba(15,27,77,.28) !important;
+}
+html body #capture-area .header-card::before { content: none !important; display: none !important; }   /* the old frame behind the case card */
+/* anything the app adds later to the card spans the full width, under the rest */
+html body #capture-area .header-card > * { grid-column: 1 / -1; }
+
+/* flatten the wrappers so their children sit on the card's own grid */
+html body #capture-area .header-card > .flex.justify-between,
+html body #capture-area .header-card .hdr-client,
+html body #capture-area .header-card .hdr-people,
+html body #capture-area .header-card .hdr-idrow,
+html body #capture-area .header-card .text-right,
+html body #capture-area .header-card > #tvc-integrated-bar,
+html body #capture-area .header-card #tvc-integrated-bar .bar-data-container { display: contents !important; }
+
+/* ---------- labels and boxes: one look ---------- */
+html body #capture-area .header-card .hdr-f > label,
+html body #capture-area .header-card .hdr-id > label,
+html body #capture-area .header-card #tvc-integrated-bar .bar-box label,
+html body #capture-area .header-card .text-right label,
+html body #capture-area .header-card #tvc-integrated-bar > .ml-auto > span {
+    display: block !important; width: auto !important; margin: 0 0 5px !important; padding: 0 !important;
+    background: none !important; border-radius: 0 !important;
+    font-size: 11px !important; font-weight: 700 !important; font-style: normal !important;
+    letter-spacing: .06em !important; text-transform: uppercase; line-height: 1.2;
+    color: var(--tvc-muted) !important;
+}
+html body #capture-area .header-card .hdr-f > label.text-green-600 { color: var(--tvc-ok) !important; }
+
+html body #capture-area .header-card .hdr-f > [contenteditable="true"],
+html body #capture-area .header-card .hdr-input,
+html body #capture-area .header-card .target-settlement-display,
+html body #capture-area .header-card #tvc-integrated-bar .bar-box > div {
+    min-height: 38px !important; height: auto !important; width: 100%; box-sizing: border-box;
+    padding: 8px 11px !important;
+    border: 1px solid var(--tvc-line-strong) !important; border-radius: 8px !important;
+    background: var(--tvc-white) !important; box-shadow: none !important;
+    font-family: var(--font-body, 'Plus Jakarta Sans', system-ui, sans-serif) !important;
+    font-size: 13px !important; font-weight: 600 !important; line-height: 20px !important;
+    color: var(--tvc-text);
+}
+html body #capture-area .header-card .hdr-f > [contenteditable="true"]:focus,
+html body #capture-area .header-card .hdr-input:focus,
+html body #capture-area .header-card #tvc-integrated-bar .bar-box > div:focus {
+    outline: none; border-color: var(--tvc-blue) !important; box-shadow: var(--ring, 0 0 0 3px rgba(37,69,211,.22)) !important;
+}
+html body #capture-area .header-card .hdr-f,
+html body #capture-area .header-card #tvc-integrated-bar .bar-box {
+    margin: 0 !important; padding: 0 !important; width: auto !important; min-width: 0;
+    background: none !important; border: 0 !important; box-shadow: none !important; height: auto !important;
+}
+/* the client's name: the big one */
+html body #capture-area .header-card .hdr-name > [contenteditable="true"] {
+    font-family: var(--font-display, 'Outfit', sans-serif) !important;
+    font-size: 22px !important; font-weight: 700 !important; line-height: 30px !important;
+    min-height: 46px !important; color: var(--tvc-ink);
+}
+/* Type: the same white field, not the dark capsule */
+html body #capture-area .header-card #tvc-integrated-bar > .ml-auto {
+    margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important;
+    display: flex !important; flex-direction: column !important; align-items: stretch !important; justify-content: flex-start !important; gap: 0 !important;
+}
+html body #capture-area .header-card #tvc-integrated-bar > .ml-auto > div {
+    flex: none !important; background: var(--tvc-white) !important; border: 1px solid var(--tvc-line-strong) !important; border-radius: 8px !important;
+    padding: 0 6px !important; min-height: 38px; display: flex; align-items: center;
+}
+html body #capture-area .header-card #main-case-type { color: var(--tvc-blue) !important; font-weight: 800; flex: 1; min-height: 36px; padding-left: 8px !important; padding-right: 8px !important; min-width: 0 !important; }
+html body #capture-area .header-card #main-case-other { color: var(--tvc-text) !important; }
+
+/* ---------- the client's ID ---------- */
+html body #capture-area .header-card .hdr-idrow > .hdr-id {
+    margin: 0 !important; padding: 0 !important; width: auto !important; flex: none !important; min-width: 0;
+    border: 0 !important; background: none !important; box-shadow: none !important; border-radius: 0 !important;
+    display: flex; flex-direction: column; gap: 6px; align-self: start;
+}
+html body #capture-area .header-card .hdr-idrow > .hdr-id > label { color: var(--tvc-muted) !important; }
+html body #capture-area .header-card .cid-card { border-color: var(--tvc-line-strong) !important; border-radius: 10px; }
+
+/* ---------- status and case ID ---------- */
+html body #capture-area .header-card .text-right > * { width: auto !important; margin: 0 !important; z-index: auto; }
+html body #capture-area .header-card .text-right > :has(> #display-phase) { display: flex !important; align-items: center; gap: 8px; flex-wrap: nowrap !important; justify-content: flex-start !important; margin: 0 !important; width: auto !important; z-index: auto; }
+html body #capture-area .header-card #phase-selector {
+    flex: 1 1 auto !important; height: 36px; padding: 0 14px; border-radius: 999px !important; border: 0 !important;
+    background: var(--tvc-ink) !important; color: #fff !important;
+    font-size: 11px; font-weight: 800; letter-spacing: .06em; max-width: 100%; min-width: 0;
+}
+/* the big INTAKE word repeats the status, so on screen the pill is the status (print keeps it) */
+@media screen { html body #capture-area .header-card #display-phase { display: none !important; } }
+html body #capture-area .header-card .text-right > :has(> #case-id-field) { display: flex !important; align-items: center; gap: 8px; justify-content: flex-start !important; margin: 0 !important; width: auto !important; z-index: auto; }
+html body #capture-area .header-card .text-right > :has(> #case-id-field) > label { margin: 0 !important; }
+html body #capture-area .header-card #case-id-field {
+    flex: 1 1 auto; min-width: 0 !important; text-align: center !important;
+    padding: 8px 12px !important; border-radius: 8px !important;
+    background: var(--tvc-lilac-50) !important; border: 1px solid var(--tvc-line-strong) !important; box-shadow: none !important;
+    color: var(--tvc-purple) !important; font-weight: 800 !important; font-size: 12.5px !important; letter-spacing: .02em !important;
+}
+
+/* ---------- the injected bars: search cases and contact cards ---------- */
+html body #capture-area .header-card .text-right > #cl-bar { margin: 0 !important; width: auto !important; }
+html body #capture-area .header-card #cl-bar.in-header .clb-wrap { width: 100%; margin-left: 0; max-width: none; }
+html body #capture-area .header-card #cl-bar .clb-field { border: 1px solid var(--tvc-line-strong); border-radius: 8px; min-height: 38px; }
+html body #capture-area .header-card .hdr-idrow > #ct-bar { margin: 0 !important; width: auto !important; align-self: start; z-index: 2; }
+html body #capture-area .header-card .text-right > #tt-widget { margin: 0 !important; width: 100% !important; max-width: 100%; justify-self: stretch; }
+
+/* ---------- the critical note and connected cases: a banner ---------- */
+html body #capture-area .header-card .hdr-idrow > .cx-col {
+    flex-direction: row !important; gap: 12px; align-items: stretch; align-self: stretch !important;
+    width: auto !important; max-width: none !important; min-width: 0; margin: 0 !important; flex: none !important;
+}
+html body #capture-area .header-card .cx-col > #kx-critical { flex: 1 1 auto !important; }
+html body #capture-area .header-card .cx-col > #cx-card { flex: 0 0 280px; align-self: stretch; }
+html body #capture-area .header-card #kx-critical {
+    margin: 0 !important; width: auto !important; max-width: none !important; min-width: 0 !important;
+    flex-direction: row !important; align-items: center; gap: 12px;
+    padding: 9px 14px !important; border-radius: 10px !important;
+    background: var(--tvc-bad-soft) !important; border: 1px solid #f4b4ae !important; box-shadow: none !important;
+}
+html body #capture-area .header-card #kx-critical .crit-tag { align-self: center; flex: none; margin: 0; border-radius: 6px; background: var(--tvc-bad); color: #fff; letter-spacing: .06em; }
+html body #capture-area .header-card #kx-critical .crit-text { flex: 1; font-size: 13.5px; line-height: 1.4; font-weight: 500; color: #8a1c12; min-width: 0; }
+html body #capture-area .header-card #kx-critical .crit-count { margin: 0; align-self: center; }
+html body #capture-area .header-card #kx-critical .crit-text { box-shadow: none !important; outline: none; }
+html body #capture-area .header-card #cx-card { border: 1px solid var(--tvc-line-strong); border-radius: 10px; background: var(--tvc-lilac-50); box-shadow: none; }
+
+/* ---------- the tabs: one flat strip, underlined ---------- */
+html body #capture-area .header-card .case-tabs {
+    display: flex !important; flex-wrap: wrap; align-items: stretch; justify-content: flex-start !important; gap: 0 2px;
+    margin: 6px -22px 0 !important; padding: 0 16px !important;
+    border: 0 !important; border-top: 1px solid var(--tvc-line) !important; border-radius: 0 0 12px 12px !important;
+    background: var(--tvc-white) !important; box-shadow: none !important;
+}
+html body #capture-area .header-card .case-tabs .tab-break { display: none !important; }
+html body #capture-area .header-card .case-tabs .tab-btn {
+    flex: 0 0 auto !important; width: auto !important;
+    margin: 0; padding: 12px 13px 10px !important; border: 0 !important; border-bottom: 3px solid transparent !important; border-radius: 0 !important;
+    background: none !important; box-shadow: none !important; transform: none !important;
+    color: var(--tvc-muted) !important; font-size: 12.5px !important; font-weight: 700; letter-spacing: .01em !important; text-transform: none;
+}
+html body #capture-area .header-card .case-tabs .tab-btn:hover { color: var(--tvc-blue) !important; background: var(--tvc-lilac-50) !important; border-bottom-color: var(--tvc-line-strong) !important; }
+html body #capture-area .header-card .case-tabs .tab-btn.active-tab { color: var(--tvc-blue) !important; background: none !important; border-bottom-color: var(--tvc-blue) !important; }
+html body #capture-area .header-card .case-tabs .tab-btn:focus-visible { outline: 3px solid rgba(37,69,211,.35); outline-offset: -3px; }
+
+/* ---------- wide screens: where each piece sits ---------- */
+@media (min-width: 1201px) {
+    html body #capture-area .header-card .hdr-client > .hdr-name            { grid-column: 1 / span 4;  grid-row: 1; }
+    html body #capture-area .header-card .text-right > :has(> #display-phase)  { grid-column: 5 / span 2;  grid-row: 1; }   /* status */
+    html body #capture-area .header-card .text-right > :has(> #case-id-field)  { grid-column: 7 / span 3;  grid-row: 1; }   /* case ID */
+    html body #capture-area .header-card .text-right > #cl-bar              { grid-column: 10 / span 3; grid-row: 1; }   /* search cases */
+    html body #capture-area .header-card .text-right > #tt-widget           { grid-column: 10 / span 3; grid-row: 1; display: none; }
+    html body #capture-area .header-card .hdr-client > .hdr-f:nth-child(2)  { grid-column: 1 / span 3; grid-row: 2; }   /* Contact */
+    html body #capture-area .header-card .hdr-client > .hdr-f:nth-child(3)  { grid-column: 4 / span 3; grid-row: 2; }   /* SSN */
+    html body #capture-area .header-card .hdr-client > .hdr-f:nth-child(4)  { grid-column: 7 / span 3; grid-row: 2; }   /* DOB */
+    html body #capture-area .header-card .hdr-people > .hdr-f:nth-child(1)  { grid-column: 1 / span 3; grid-row: 3; }   /* Attorney */
+    html body #capture-area .header-card .hdr-people > .hdr-f:nth-child(2)  { grid-column: 4 / span 3; grid-row: 3; }   /* Case Manager */
+    html body #capture-area .header-card .hdr-people > .hdr-f:nth-child(3)  { grid-column: 7 / span 3; grid-row: 3; }   /* Target Settlement */
+    html body #capture-area .header-card #tvc-integrated-bar .bar-data-container > .bar-box:nth-child(1) { grid-column: 1 / span 3; grid-row: 4; }   /* Date of Loss */
+    html body #capture-area .header-card #tvc-integrated-bar .bar-data-container > .bar-box:nth-child(2) { grid-column: 4 / span 3; grid-row: 4; }   /* SOL */
+    html body #capture-area .header-card #tvc-integrated-bar > .ml-auto     { grid-column: 7 / span 3;  grid-row: 4; }   /* Type */
+    html body #capture-area .header-card .hdr-idrow > .hdr-id               { grid-column: 10 / span 3 !important; grid-row: 3 / span 3 !important; }
+    html body #capture-area .header-card .hdr-idrow > #ct-bar               { grid-column: 10 / span 3 !important; grid-row: 2 !important; align-self: end !important; }
+    html body #capture-area .header-card .hdr-idrow > .cx-col               { grid-column: 1 / span 9 !important; grid-row: 5 !important; display: flex !important; }
+    html body #capture-area .header-card > #case-alerts                     { grid-row: 6; margin: 0 !important; }
+    html body #capture-area .header-card > .case-tabs                       { grid-row: 7; }
+    /* the banner is always there on a wide screen, with its hint, and the connected-cases card with it (as before) */
+    html body #capture-area .header-card .cx-col > #kx-critical[hidden],
+    html body #capture-area .header-card .cx-col > #cx-card[hidden]         { display: flex !important; }
+    html body #capture-area .header-card .hdr-idrow .crit-add               { display: none !important; }
+    html body #capture-area .header-card #kx-critical:not(.has):not(.editing) .crit-text:empty::before {
+        content: 'No critical note on this case · click here to add one'; color: #8a1c12; opacity: .7; font-weight: 600; font-style: normal; visibility: visible; }
+}
+
+/* ---------- laptops and narrower: three fields a row, then two, then one ---------- */
+@media (max-width: 1200px) {
+    /* order: name, status / case ID / search, the nine fields, then the ID, contact cards and the critical banner */
+    html body #capture-area .header-card .hdr-client > .hdr-name { grid-column: 1 / -1; order: -3; }
+    html body #capture-area .header-card .text-right > * { order: -2; grid-column: span 6; }
+    html body #capture-area .header-card .text-right > #cl-bar { order: -1; grid-column: 1 / -1; }
+    html body #capture-area .header-card .hdr-f,
+    html body #capture-area .header-card #tvc-integrated-bar .bar-box,
+    html body #capture-area .header-card #tvc-integrated-bar > .ml-auto { grid-column: span 4; }
+    html body #capture-area .header-card .hdr-idrow > .hdr-id { grid-column: span 6; order: 1; }
+    html body #capture-area .header-card .hdr-idrow > #ct-bar { grid-column: span 6; order: 1; align-self: start; }
+    html body #capture-area .header-card .hdr-idrow > .cx-col,
+    html body #capture-area .header-card .hdr-idrow > .crit-pill { grid-column: 1 / -1; order: 2; }
+    html body #capture-area .header-card .cid-card { max-width: 340px; }
+    html body #capture-area .header-card > #case-alerts { order: 3; }
+    html body #capture-area .header-card > .case-tabs { order: 4; }
+}
+@media (max-width: 760px) {
+    html body #capture-area .header-card .hdr-f,
+    html body #capture-area .header-card #tvc-integrated-bar .bar-box,
+    html body #capture-area .header-card #tvc-integrated-bar > .ml-auto,
+    html body #capture-area .header-card .text-right > * { grid-column: 1 / -1; }
+    html body #capture-area .header-card .hdr-idrow > .hdr-id,
+    html body #capture-area .header-card .hdr-idrow > #ct-bar { grid-column: 1 / -1; }
+    html body #capture-area .header-card .cx-col { flex-direction: column !important; }
+    html body #capture-area .header-card .cx-col > #cx-card { flex: none; width: 100%; }
+}
+
+/* ---------- print: the case summary stays exactly as it was ---------- */
+@media print {
+    html body #capture-area .pdf-card.header-card { display: block !important; border-top-width: 1px !important; }
+    html body #capture-area .header-card > .flex.justify-between { display: flex !important; }
+    html body #capture-area .header-card .hdr-client { display: grid !important; }
+    html body #capture-area .header-card > #tvc-integrated-bar,
+    html body #capture-area .header-card #tvc-integrated-bar .bar-data-container { display: flex !important; }
+    html body #capture-area .header-card .text-right,
+    html body #capture-area .header-card .hdr-idrow { display: block !important; }
+}
