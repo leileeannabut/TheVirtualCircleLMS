@@ -442,3 +442,12 @@
 .lp-pays span { color: var(--tvc-navy); background: #fff; border-color: rgba(37, 69, 211, .2); }
 .lp-niche-dots span { color: #3b2c8f; }
 .lp-suite-strip p { color: var(--lp-soft-text); }
+
+/* Free Lessons banner (hero) */
+.lp-free { flex: 1 1 100%; max-width: 560px; display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 16px; text-decoration: none; color: var(--tvc-ink); background: linear-gradient(180deg, #ffd24d, #f0ad0c); box-shadow: 0 16px 34px -16px rgba(245, 185, 21, .9); transition: transform .2s var(--ease); }
+.lp-free:hover { transform: translateY(-2px); }
+.lp-free:focus-visible { outline: 3px solid var(--tvc-navy); outline-offset: 3px; }
+.lp-free-tag { padding: 6px 12px; border-radius: 999px; background: var(--tvc-navy); color: #fff; font-weight: 800; font-size: 13px; }
+.lp-free-txt { display: flex; flex-direction: column; flex: 1; line-height: 1.35; font-size: 14px; }
+.lp-free-txt strong { font-size: 21px; }
+.lp-free .lp-ico { font-size: 20px; flex: none; }
