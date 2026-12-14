@@ -3,6 +3,9 @@
 # name must match the Cloudflare Worker project's name ("thevirtualcirclelms"), or the Workers build fails.
 name = "thevirtualcirclelms"
 compatibility_date = "2025-06-01"
+# A deploy must not wipe the plain-text variables set in the dashboard (COURSE_DOMAIN, PORTAL_URL, ...):
+# without COURSE_DOMAIN no program or tool link opens ("Not set up yet").
+keep_vars = true
 # Deployed as a Worker with static assets (the Cloudflare project is a Worker whose deploy command is
 # `npx wrangler deploy`). The Pages Functions in functions/ are compiled into the Worker by the [build] step below,
 # and every request runs them first (as on Pages: _middleware.js guards the member pages), falling back to the
