@@ -5,7 +5,17 @@
    tips and comparison boxes). Nothing is offered as a download (no PowerPoint): lessons are watched or read here only.
    The lesson file is fetched first, so a locked lesson shows its lock message rather than an empty player.
    Lesson JSON: { title, course, slides: [ { layout: cover | section | content, kicker, title, subtitle,
-   blocks: [ p | h | list | callout | cards ], notes } ] } (see decks/deck.js). */
+   blocks: [ p | h | list | callout | cards ], notes } ] } (see decks/deck.js).
+
+   🧪 PRACTICE LAB (the Case Management course's order): every track is its lessons first, then ONE Practice Lab card
+   that holds all of the track's Skill Activities, in the order their lessons are taught, each naming the lesson it
+   practices, with the tools those activities are worked in offered ONCE at the top (each tool opens on the first
+   activity worked in it). A lesson declares its activities in decks/data/index.json:
+     { slug, title, track, ..., "practice": [ { "title": "Docket the Harlow notices", "tool": "docket",
+                                                "program": "CM", "href": "(optional: overrides the tool's page)",
+                                                "note": "(optional: one line on what to do)" } ] }
+   "tool" is a key of TOOLS below (or leave it out and give an "href" that starts with "/"). Only the lessons the person
+   may open (onlySlugs) contribute activities, so a locked lesson offers none. */
 (function () {
     'use strict';
     if (window.VCLessons) return;
@@ -13,6 +23,38 @@
     const slugOk = (s) => /^[a-z0-9-]+$/.test(String(s || ''));
     let index = null, sheet = null, lastFocus = null;
     const cache = {};
+
+    // The Portal's Practice Lab tools (simulators). Each opens signed in from the Portal's own session and saves its
+    // result to the trainee's record and, with ?program=, to that course's store (see the README's "Whose results").
+    const TOOLS = {
+        docket:  { label: 'Docket System',           href: '/simulators/docket.html' },
+        records: { label: 'Medical Records Requests', href: '/simulators/records.html' },
+        efiling: { label: 'Court E-Filing',          href: '/simulators/efiling.html' },
+        email:   { label: 'Email Replies',           href: '/simulators/email-replies.html' },
+        call:    { label: 'Call Sim',                href: '/simulators/call.html' },
+        drive:   { label: 'Backup Drive',            href: '/simulators/drive.html' },
+        hub:     { label: 'Simulators hub',          href: '/simulators.html' }
+    };
+    // Only same-site paths: a value from the JSON can never send a trainee to another site or run script.
+    const safePath = (h) => typeof h === 'string' && /^\/(?!\/)[^\s"'<>\\]*$/.test(h);
+    function practiceHref(p, fallbackProgram) {
+        const base = safePath(p.href) ? p.href : (TOOLS[p.tool] && TOOLS[p.tool].href);
+        if (!base) return '';
+        const prog = String(p.program || fallbackProgram || '').replace(/[^A-Za-z0-9_-]/g, '');
+        if (!prog || /[?&]program=/.test(base)) return base;
+        return base + (base.indexOf('?') < 0 ? '?' : '&') + 'program=' + encodeURIComponent(prog);
+    }
+    const toolLabel = (p) => (p.tool && TOOLS[p.tool] && TOOLS[p.tool].label) || p.toolLabel || 'Practice tool';
+    // [{lesson, n (the lesson's number in the track), p (the activity), href}] in teaching order, only for usable links
+    function activitiesOf(list) {
+        const out = [];
+        list.forEach((d, i) => (Array.isArray(d.practice) ? d.practice : []).forEach((p) => {
+            const href = p && practiceHref(p, d.program);
+            if (href) out.push({ lesson: d, n: i + 1, p, href });
+        }));
+        return out;
+    }
+    let shown = [];   // the lessons listed in the open sheet, in order
 
     async function getIndex() {
         if (index) return index;
@@ -70,11 +112,55 @@
         return `<article class="vl-card" data-slug="${esc(d.slug)}">
             <button type="button" class="vl-card-head" aria-expanded="false" aria-controls="vl-body-${i}">
                 <span class="vl-num">${i + 1}</span>
-                <span class="vl-card-title"><b>${esc(d.title)}</b><small>${esc(d.course || '')}${d.slides ? ` · ${d.slides} points` : ''}</small></span>
+                <span class="vl-card-title"><b>${esc(d.title)}</b><small>${esc(d.course || '')}${d.slides ? ` · ${d.slides} points` : ''}${Array.isArray(d.practice) && d.practice.length ? ` · ${d.practice.length} practice` : ''}</small></span>
                 <span class="vl-open" aria-hidden="true">Open slides</span>
             </button>
             <div class="vl-body" id="vl-body-${i}" hidden></div>
         </article>`;
+    }
+
+    // The one Practice Lab of a track: after ALL of its lessons. Tools once, then every activity under its lesson.
+    function labHtml(list, i) {
+        const acts = activitiesOf(list);
+        if (!acts.length) return '';
+        const tools = [], seen = {};
+        acts.forEach((a) => {   // each distinct tool once, opening on the first activity worked in it
+            const k = a.p.tool || a.href.split('?')[0];
+            if (!seen[k]) { seen[k] = 1; tools.push(a); }
+        });
+        const byLesson = [];
+        acts.forEach((a) => {
+            let g = byLesson[byLesson.length - 1];
+            if (!g || g.lesson.slug !== a.lesson.slug) byLesson.push(g = { lesson: a.lesson, n: a.n, items: [] });
+            g.items.push(a);
+        });
+        return `<article class="vl-card vl-lab" data-lab="1">
+            <button type="button" class="vl-card-head" aria-expanded="false" aria-controls="vl-body-${i}">
+                <span class="vl-num" aria-hidden="true">🧪</span>
+                <span class="vl-card-title"><b>Practice Lab</b><small>${acts.length} skill ${acts.length === 1 ? 'activity' : 'activities'}, after all ${list.length} ${list.length === 1 ? 'lesson' : 'lessons'}</small></span>
+                <span class="vl-open" aria-hidden="true">Open lab</span>
+            </button>
+            <div class="vl-body" id="vl-body-${i}" hidden>
+                <div class="vl-tools"><b>Tools for this session</b>
+                    <div class="vl-tool-row">${tools.map((a) =>
+                        `<a class="vl-btn" href="${esc(a.href)}" target="_blank" rel="noopener">${esc(toolLabel(a.p))}</a>`).join('')}</div></div>
+                ${byLesson.map((g) => `<section class="vl-labgroup" data-lesson="${esc(g.lesson.slug)}">
+                    <h4><span>Lesson ${g.n}</span>${esc(g.lesson.title)}</h4>
+                    <ul class="vl-acts">${g.items.map((a) => `<li>
+                        <div><b>${esc(a.p.title || 'Skill activity')}</b>${a.p.note ? `<small>${esc(a.p.note)}</small>` : ''}<small>Worked in ${esc(toolLabel(a.p))}</small></div>
+                        <a class="vl-btn ghost" href="${esc(a.href)}" target="_blank" rel="noopener">Open</a></li>`).join('')}</ul>
+                </section>`).join('')}
+            </div></article>`;
+    }
+    function toggleLab(card, forLesson) {
+        const head = card.querySelector('.vl-card-head'), body = card.querySelector('.vl-body');
+        const opening = forLesson ? true : head.getAttribute('aria-expanded') !== 'true';
+        head.setAttribute('aria-expanded', String(opening));
+        head.querySelector('.vl-open').textContent = opening ? 'Close lab' : 'Open lab';
+        card.classList.toggle('open', opening);
+        body.hidden = !opening;
+        card.querySelectorAll('.vl-labgroup').forEach((g) => g.classList.toggle('vl-here', !!forLesson && g.dataset.lesson === forLesson));
+        if (opening) card.scrollIntoView({ block: 'start', behavior: 'smooth' });
     }
 
     async function toggle(card) {
@@ -94,7 +180,9 @@
                 <div class="vl-text" hidden>${lessonHtml(d)}</div>
                 <div class="vl-foot">
                 <button type="button" class="vl-btn" data-act="close">Close lesson</button>
-                <button type="button" class="vl-btn ghost" data-act="text" aria-pressed="false">Read as text</button></div>`;
+                <button type="button" class="vl-btn ghost" data-act="text" aria-pressed="false">Read as text</button>
+                ${Array.isArray(d.practice) && d.practice.length && document.querySelector('#vl-sheet .vl-lab')
+                    ? `<button type="button" class="vl-btn gold" data-act="lab" data-for="${esc(slug)}">🧪 Practice this lesson</button>` : ''}</div>`;
             body.dataset.done = '1';
         } catch (e) {
             body.innerHTML = e.locked ? '<p class="vl-wait">🔒 This lesson is locked. Unlock it from the Training Hub: pay for this lesson, its whole training, or the Full Suite.</p>'
@@ -123,7 +211,10 @@
                 tx.textContent = showText ? 'Back to slides' : 'Read as text'; tx.setAttribute('aria-pressed', String(showText));
                 return;
             }
-            const h = t.closest('.vl-card-head'); if (h) toggle(h.closest('.vl-card'));
+            const lb = t.closest('[data-act="lab"]');
+            if (lb) { const lab = sheet.querySelector('.vl-lab'); if (lab) toggleLab(lab, lb.dataset.for); return; }
+            const h = t.closest('.vl-card-head');
+            if (h) { const card = h.closest('.vl-card'); card.dataset.lab ? toggleLab(card) : toggle(card); }
         });
         document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && sheet.classList.contains('open')) close(); });
         document.body.appendChild(sheet);
@@ -141,7 +232,9 @@
         try {
             await getIndex();
             const list = lessonsFor(trackKey).filter((d) => !Array.isArray(onlySlugs) || onlySlugs.includes(d.slug));
-            wrap.innerHTML = list.length ? list.map(cardHtml).join('') : '<p class="vl-wait">No lessons on this track yet.</p>';
+            shown = list;
+            // every lesson first, then the track's one Practice Lab (only from lessons the person can open)
+            wrap.innerHTML = list.length ? list.map(cardHtml).join('') + labHtml(list, list.length) : '<p class="vl-wait">No lessons on this track yet.</p>';
             if (list.length === 1) toggle(wrap.querySelector('.vl-card'));
         } catch (e) {
             wrap.innerHTML = '<p class="vl-wait">The lessons could not be loaded. Check your connection and sign-in, then try again.</p>';
@@ -153,5 +246,5 @@
         if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
 
-    window.VCLessons = { open, close, load: getIndex, countFor, lessonsFor: async (k) => { await getIndex(); return lessonsFor(k); } };
+    window.VCLessons = { open, close, load: getIndex, countFor, activitiesFor: async (k) => { await getIndex(); return activitiesOf(lessonsFor(k)); }, lessonsFor: async (k) => { await getIndex(); return lessonsFor(k); } };
 })();
