@@ -30,7 +30,7 @@ const METHODS = ['GCash', 'Bank transfer', 'Wise', 'PayPal', 'PayMongo', 'Cash',
 const PAY = {
     gcash: { method: 'GCash', currency: 'PHP', fields: ['name', 'number', 'qr'] },
     bank: { method: 'Bank transfer', currency: 'PHP', fields: ['bank', 'name', 'number', 'qr'] },
-    wise: { method: 'Wise', currency: 'USD', fields: ['name', 'email', 'link', 'qr'] },
+         wise: { method: 'Wise', currency: 'USD', fields: ['name', 'bank', 'number', 'routing', 'swift', 'email', 'link', 'qr'] },
     paypal: { method: 'PayPal', currency: 'USD', fields: ['name', 'email', 'link', 'qr'] }
 };
 const keyOfMethod = (m) => Object.keys(PAY).find((k) => PAY[k].method === m);
@@ -108,8 +108,10 @@ async function settingsOf(db, full) {
         const ready = !!(v.qr || v.link || v.number);
         if (full) { methods[k] = { ...v, method: def.method, currency: def.currency, ready }; continue; }
         if (!ready) continue;   // a subscriber sees only the ways set up: paid to the payee name, number masked, no email
-        methods[k] = { method: def.method, currency: def.currency, qr: v.qr, link: v.link, bank: v.bank,
-            name: payeeName, number: maskNumber(v.number) };
+                      methods[k] = { method: def.method, currency: def.currency, qr: v.qr, link: v.link, bank: v.bank,
+            name: k === 'wise' && v.name ? v.name : payeeName,
+            number: k === 'wise' ? v.number : maskNumber(v.number),
+            routing: k === 'wise' ? v.routing : '', swift: k === 'wise' ? v.swift : '' };
     }
     return { methods, payeeName, paymentsNote: m.payments_note || '' };
 }
@@ -268,8 +270,11 @@ export async function onRequestPost({ request, env }) {
                         val = val.replace(/[\s-]/g, '');
                         if (val && k === 'gcash' && !/^(\+?63|0)9\d{9}$/.test(val)) return json({ success: false, error: 'A GCash number looks like 09XX XXX XXXX.' }, 400);
                         if (val && k === 'bank' && !/^\d{6,20}$/.test(val)) return json({ success: false, error: 'A bank account number is 6 to 20 digits.' }, 400);
+                                                if (val && k === 'wise' && !/^\d{4,20}$/.test(val)) return json({ success: false, error: 'A Wise account number is 4 to 20 digits.' }, 400);
                     }
                     if (f === 'email' && val && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val)) return json({ success: false, error: 'That email address does not look right.' }, 400);
+                                        if (f === 'routing') { val = val.replace(/[\s-]/g, ''); if (val && !/^\d{9}$/.test(val)) return json({ success: false, error: 'A routing number is 9 digits.' }, 400); }
+                    if (f === 'swift') { val = val.replace(/\s+/g, '').toUpperCase(); if (val && !/^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$/.test(val)) return json({ success: false, error: 'A SWIFT / BIC code is 8 or 11 letters and digits.' }, 400); }
                     if (f === 'link') { val = cleanPaymentUrl(val); if (val === null) return json({ success: false, error: 'A payment link must be a full https:// address.' }, 400); }
                     if (f === 'qr' && val && (!/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(val) || val.length > QR_MAX)) return json({ success: false, error: 'A QR must be a PNG, JPG or WebP image under 300 KB.' }, 400);
                     rows.push([k + '_' + f, val]);
