@@ -42,7 +42,7 @@ export const SSO_PROGRAMS = {
 // a trainee's ticket opens their phone, and an administrator's opens the console as a trainer (ADMIN_TICKET_TOOLS). It checks
 // tickets at its /api/auth/portal (with PORTAL_SSO_SECRET, or here at /api/verify-ticket), and each one works only once there.
 export const SSO_TOOLS = {
-    cms: 'https://tvc-casevine.COURSE_DOMAIN/',
+    cms: 'https://tvc-casecircle.COURSE_DOMAIN/',
     kb: 'https://tvc-vault.COURSE_DOMAIN/',
     ringchannel: 'https://tvc-ringcircle.COURSE_DOMAIN/'
 };
