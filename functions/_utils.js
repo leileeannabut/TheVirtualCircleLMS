@@ -464,6 +464,25 @@ export function canonicalBatch(raw) {
     return `B${m[1]}${m[2]}${yy}`;
 }
 
+/* =====================================================================
+   AUTO-ACCEPT NEW REGISTRATIONS
+   ===================================================================== */
+// New registrations are accepted by themselves: no trainer has to approve them in Access Requests first.
+// ON unless AUTO_APPROVE_REGISTRATIONS (Cloudflare Pages -> Settings -> Variables) is set to off / false / 0 / no,
+// so the old "wait for approval" behaviour can be brought back without a code change.
+// Only the address rule below still applies: with GOOGLE_CLIENT_ID set, register.js already refuses anyone who is not
+// signed in with an @GOOGLE_ALLOWED_DOMAIN Google account, so open sign-up stays limited to that domain.
+export const autoApproveRegistrations = (env) =>
+    !/^(off|false|0|no|disabled)$/i.test(String((env && env.AUTO_APPROVE_REGISTRATIONS) ?? '').trim());
+
+// What register.js stores for a brand-new account. Returns null when auto-accept is off (keep the usual Pending
+// path), otherwise the same fields an approval sets: status 'Approved' (what requireSession checks) and the batch_id
+// that nextBatchId gives from the sign-up date, exactly as the admin Approve action fills it.
+export async function autoApprovalFor(env, db, userType, signUpDate) {
+    if (!autoApproveRegistrations(env)) return null;
+    return { status: 'Approved', batch_id: await nextBatchId(db, userType, signUpDate) };
+}
+
 export async function nextBatchId(db, userType, referenceDate) {
     const d = referenceDate ? new Date(referenceDate) : new Date();
     const when = isNaN(d) ? new Date() : d;
