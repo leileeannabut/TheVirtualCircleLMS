@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1024"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/css/tokens.css">
+<title>For Employers — The Virtual Circle</title></head><body>
+<main class="wrap page">
+  <section class="hero" style="padding-top:2.5rem"><div class="eyebrow">For employers &amp; clients</div><h1>Hire verified Filipino VAs, with no scams.</h1>
+    <p class="lead">Every VA here is ID-checked, skill-badged and scored on real work simulations. Browse, unlock a profile and talk on the platform. It's free to join. You only pay when you hire.</p>
+    <div class="row" style="gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.4rem" id="cta">
+      <a class="btn" href="/join.html?as=client">Create employer account</a>
+      <a class="btn ghost" href="/join.html?mode=login&amp;next=%2Ftalent.html">Employer sign in</a>
+    </div></section>
+
+  <section class="grid g3">
+    <div class="card"><div class="icon">🛡️</div><h3>Verified people</h3><p class="muted">Every VA passes an ID check before they appear in Talent. No fake profiles, no recycled resumes.</p></div>
+    <div class="card"><div class="icon">⭐</div><h3>Proof, not promises</h3><p class="muted">Skill badges and simulation scores show how a VA handles angry clients, tight deadlines and sensitive data before you hire.</p></div>
+    <div class="card"><div class="icon">💬</div><h3>Safe by design</h3><p class="muted">Conversations stay on the platform, so scams and off-platform pressure have nowhere to hide.</p></div>
+  </section>
+
+  <section class="split" style="margin-top:2rem">
+    <div class="card"><h2 style="font-size:1.6rem">How hiring works</h2>
+      <ol class="steps" style="margin-top:1.5rem">
+        <li><b>Create your account</b><br><span class="muted">Free, takes under a minute, no approval needed.</span></li>
+        <li><b>Get verified</b><br><span class="muted">A quick ID check (about two minutes). It keeps our VAs safe from fake clients.</span></li>
+        <li><b>Browse Talent</b><br><span class="muted">Filter by skills, region, availability and simulation scores.</span></li>
+        <li><b>Unlock and chat</b><br><span class="muted" id="unlock-line">Unlock a profile to start an on-platform chat.</span></li>
+        <li><b>Or let us run it</b><br><span class="muted">Post a job, hire a managed Squad on retainer, or ask Studio to build a custom platform.</span></li>
+      </ol></div>
+    <div class="card glow"><h3>Ready to hire?</h3><p class="muted" id="state-line">Create a free employer account, or sign in if you already have one.</p>
+      <div class="row" style="gap:.6rem;flex-wrap:wrap;margin-top:1rem" id="cta2">
+        <a class="btn" href="/join.html?as=client">Create employer account</a>
+        <a class="btn ghost" href="/join.html?mode=login&amp;next=%2Ftalent.html">Sign in</a></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:1.4rem 0">
+      <p class="small muted">More ways to work with us</p>
+      <div class="row" style="gap:.5rem;flex-wrap:wrap"><a class="btn ghost sm" href="/jobs.html">Jobs board</a><a class="btn ghost sm" href="/squads.html">Squads</a><a class="btn ghost sm" href="/studio.html">Studio</a></div></div>
+  </section>
+</main>
+<script type="module">
+import { api, $, shell } from '/js/app.js';
+const { user } = await shell();
+const cfg = await api('config').catch(() => ({}));
+const php = (n) => '\u20B1' + Number(n).toLocaleString('en-PH');
+if (cfg.unlock_fee_php) $('#unlock-line').textContent = 'Unlock a profile for ' + php(cfg.unlock_fee_php) + ' to start an on-platform chat.' + (cfg.job_post_fee_php ? ' Posting a job is ' + php(cfg.job_post_fee_php) + '.' : '');
+if (user) {
+  const staff = ['founder', 'gm', 'ea', 'admin_it', 'moderator', 'cpa'].includes(user.role);
+  const go = user.account_type === 'client' || staff;
+  $('#state-line').textContent = go ? 'You\'re signed in. Head to Talent to start hiring.' : 'You\'re signed in as a VA. To hire, create a separate employer account with a different email.';
+  $('#cta').innerHTML = $('#cta2').innerHTML = go ? '<a class="btn" href="/talent.html">Browse talent</a><a class="btn ghost" href="/jobs.html">Jobs board</a>' : '<a class="btn" href="/feed.html">Go to my feed</a>';
+}
+</script>
+</body></html>
