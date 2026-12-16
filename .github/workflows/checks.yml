@@ -52,7 +52,7 @@ jobs:
         run: node --no-warnings .github/scripts/funnel.mjs
       - name: Growth suite (Master-only admin, funnels rendered and escaped, leads with consent and no IP, signed unsubscribe, crawl files, nurture cap, promo windows, the tick and its key)
         run: node --no-warnings .github/scripts/growth.mjs
-      - name: The Circle (free community: join with consent and no IP, invites and badges, $5 job floor, the Radar shows only the admin's summary, admin-only desk)
+      - name: The Circle (free community, join with consent and no IP, invites and badges, $5 job floor, the Radar shows only the admin's summary, admin-only desk)
         run: node --no-warnings .github/scripts/community.mjs
       - name: Certificates (one per completed Suite, public code check, Master corrects the name)
         run: node --no-warnings .github/scripts/certificates.mjs
