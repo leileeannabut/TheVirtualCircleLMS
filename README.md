@@ -109,6 +109,37 @@ The **Got a referral?** button on the home page (a pill in the top navigation) o
 - Listing, downloading, updating and deleting are admin-only.
 - Data is in D1 `TRAINING_DB`, created on first use: `referrals` holds the details, `referral_files` holds the CV in 1 MB parts (the portal has no file bucket, and a D1 value is capped at 2 MB), and `referral_rate` holds the rate limit.
 
+## 🌐 The Circle (the free community)
+
+A free community for Filipino VAs, and direct hiring for founders with no placement fee. It is separate from trainee accounts: joining The Circle does not create a portal log-in.
+
+**Public pages** (no sign-in, linked from **The Circle** on the main page):
+
+- `/community.html`: what The Circle is, with live numbers (members, Founding 50 Pioneer spots left, open jobs, published alerts).
+- `/join-circle.html`: the join form (name, email, niche, where they are based, experience, biggest frustration, consent). A new member gets an invite link (`/join-circle.html?ref=CODE`). The first 50 members are **Founding 50 Pioneers**. When 3 people join with a member's link, that member becomes a **Circle Insider**.
+- `/jobs.html`: the verified job board. Only jobs an admin set to Published appear, and nothing under **$5 an hour** can be published.
+- `/red-flags.html`: the Red-Flag Radar (published scam alerts) and the report form. A report may be anonymous.
+- `/hire.html`: a founder's role brief ("Post a direct role").
+
+**Admins: 🌐 The Circle** (`/community-admin.html`, under **More** in the admin bar, and in System Management and the Directory) has four tabs:
+
+- **Members**: approve or decline, see each member's invite code, who invited them and how many joined with their link. A declined sign-up stops counting as an invite.
+- **Role briefs**: read a founder's brief and press **Make a draft job**.
+- **Jobs**: add or edit a job, then set it to Published (this records who verified it). Closed takes it off the board.
+- **Scam reports**: read the report, write an **alert title** and a **public summary** with names left out, then set it to Published. The Radar shows only those two fields: never the report text, the subject, the evidence link or who sent it.
+
+Every tab has search, a status filter, an admin note and a CSV download.
+
+How it is protected:
+
+- Endpoint: `functions/api/community.js`; the store and its rules: `functions/_community.js`.
+- The public forms accept requests from the portal's own pages only, have a hidden anti-bot field, cap the body at 8 KB, allow 6 posts per connection in 10 minutes (kept in memory only) and 1,000 a day per form.
+- No IP address is stored. Joining and sending a role brief need the consent box.
+- Joining with an email that is already in answers "success" without a code, so the form cannot be used to check who is a member. A member lookup by invite code shows the first name, badges and invite count, never the email.
+- Data is in D1 `TRAINING_DB`, created on first use: `community_members`, `community_briefs`, `community_jobs`, `community_reports`.
+- Admin changes are written to the activity log (`COMMUNITY_…`).
+- Not included yet: emails to members (the weekly Job Drop and Radar are sent by hand from the CSV for now) and the member chat.
+
 ## 🧭 Blueprint
 
 **`/blueprint.html`** is the Platform Blueprint (formerly the Platform Orientation; `/orientation.html` forwards here): a slide deck made for screen sharing in Google Meet. It shows nothing private: no passwords, access codes or trainee data.

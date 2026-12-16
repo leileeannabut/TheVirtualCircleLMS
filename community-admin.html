@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Circle — The Virtual Circle VA Bootcamp</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/simulators/sim.css">
+<!-- Admin: The Circle (the free community): members and invites, founders' role briefs, the verified job board and the
+     Red-Flag Radar (/api/community). The public pages are /community.html, /join-circle.html, /jobs.html, /red-flags.html, /hire.html. -->
+<style>
+    .ca-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .ca-tabs button, .ca-filters button { border: 1px solid #cbd5e1; background: #fff; border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 13px; font-weight: 700; color: var(--navy); cursor: pointer; }
+    .ca-tabs button[aria-selected=true], .ca-filters button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .ca-tabs .n, .ca-filters .n { font-size: 11px; opacity: .8; margin-left: 4px; }
+    .ca-filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+    .ca-filters button { padding: 7px 14px; font-size: 12.5px; }
+    .ca-filters input { font: inherit; font-size: 13px; border: 1px solid #cbd5e1; border-radius: 10px; padding: 7px 10px; background: #fff; min-width: 180px; flex: 1; }
+    .ca-list { display: grid; gap: 12px; }
+    .ca-item { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px 20px; }
+    @media (max-width: 820px) { .ca-item { grid-template-columns: 1fr; } }
+    .ca-item h3 { margin: 0 0 2px; font-size: 17px; color: var(--navy); overflow-wrap: anywhere; }
+    .ca-meta { font-size: 12.5px; color: var(--slate); margin-bottom: 8px; overflow-wrap: anywhere; }
+    .ca-meta a { color: var(--navy); font-weight: 700; }
+    .ca-row { font-size: 13px; margin: 3px 0; color: #334155; overflow-wrap: anywhere; }
+    .ca-row b { color: var(--slate); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; margin-right: 6px; }
+    .ca-note { font-size: 13px; background: #fefce8; border-radius: 10px; padding: 8px 10px; margin-top: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .ca-side { display: flex; flex-direction: column; gap: 8px; }
+    .ca-side select, .ca-side textarea, .ca-side input, .ca-form input, .ca-form select, .ca-form textarea { font: inherit; font-size: 13px; border: 1px solid #cbd5e1; border-radius: 10px; padding: 7px 10px; background: #fff; width: 100%; box-sizing: border-box; }
+    .ca-side textarea { min-height: 64px; resize: vertical; }
+    .ca-side textarea[data-pub] { min-height: 120px; }
+    .ca-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+    .ca-pill { display: inline-block; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 3px 9px; background: #eef2f7; color: var(--navy); margin-left: 6px; vertical-align: 2px; }
+    .ca-pill.new { background: var(--tvc-lilac-50, #f6f3ff); color: var(--tvc-purple, #5b3fc4); }
+    .ca-pill.good { background: #dcfce7; color: #166534; }
+    .ca-pill.gold { background: var(--tvc-gold-soft, #fff0bf); color: #6b4a00; }
+    .ca-pill.off { background: #f1f5f9; color: #334155; }
+    .ca-saved { font-size: 12px; color: #166534; min-height: 16px; }
+    .ca-saved.bad { color: #b91c1c; }
+    .ca-form { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: 14px; }
+    .ca-form label { font-size: 12px; font-weight: 700; color: var(--slate); display: block; }
+    .ca-form label.wide { grid-column: 1 / -1; }
+    .ca-form textarea { min-height: 90px; resize: vertical; }
+    .ca-form input, .ca-form select, .ca-form textarea { margin-top: 4px; font-weight: 400; color: #0f172a; }
+    .ca-links { display: flex; gap: 8px 16px; flex-wrap: wrap; font-size: 13px; margin: 0 0 16px; }
+    .ca-links a { color: var(--navy); font-weight: 700; }
+</style>
+<script src="/portal-nav.js"></script>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/control-room.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0f1b4d">
+<link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png">
+<script src="/pwa.js" defer></script>
+</head>
+<body class="cr-page">
+<script>
+    // Admins only (the API checks the session too). Anyone else goes to admin sign-in.
+    (function () {
+        try {
+            const raw = sessionStorage.getItem('TVC_SESSION_V1') || localStorage.getItem('TVC_SESSION_V1');
+            const s = raw && raw !== 'null' ? JSON.parse(raw) : null;
+            if (!s || s.userType !== 'Admin') window.location.replace('/admin-login.html');
+        } catch (e) { window.location.replace('/admin-login.html'); }
+    })();
+</script>
+<div class="sim-top">
+    <a class="sim-brand" href="/programs.html"><span>The Virtual Circle VA Bootcamp<small>The Circle</small></span></a>
+    <div class="sim-nav">
+        <script>document.write(PortalNav.adminHtml('community', { back: '/programs.html' }));</script>
+    </div>
+</div>
+<div class="sim-wrap">
+    <section class="sim-hero">
+        <div class="eyebrow">System Management · The Circle</div>
+        <h1>The Circle</h1>
+        <p>The free community for Filipino VAs. Approve members and see who invited whom, turn founders' role briefs into jobs, publish verified jobs, and check scam reports before an alert goes on the Red-Flag Radar.</p>
+    </section>
+    <section class="cr-group">
+        <div class="topic-group-head"><h2>Community desk</h2></div>
+        <div class="ca-links">Public pages:
+            <a href="/community.html" target="_blank" rel="noopener">The Circle</a><a href="/join-circle.html" target="_blank" rel="noopener">Join form</a>
+            <a href="/jobs.html" target="_blank" rel="noopener">Job board</a><a href="/red-flags.html" target="_blank" rel="noopener">Red-Flag Radar</a><a href="/hire.html" target="_blank" rel="noopener">Hire a VA</a>
+        </div>
+        <div id="app"><div class="sim-card"><div class="sim-loading">Loading The Circle…</div></div></div>
+    </section>
+</div>
+
+<script src="/app.js"></script>
+<script src="/portal.js"></script>
+<script>
+// Every value from the server goes through esc(); buttons carry data-* and one click/change listener acts on them.
+const CA = { tab: 'members', filter: 'all', q: '', data: null, editJob: null };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const when = iso => { if (!iso) return ''; const d = new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(iso) ? iso : iso.replace(' ', 'T') + 'Z'); return isNaN(d) ? iso : d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }); };
+const money = c => c == null ? '' : '$' + (c / 100).toFixed(c % 100 ? 2 : 0);
+const rate = (a, b) => a == null ? 'No rate given' : (b != null && b > a ? `${money(a)} to ${money(b)} an hour` : `${money(a)} an hour`);
+const httpUrl = u => /^https?:\/\//i.test(String(u || '')) ? u : '';
+const TABS = {
+    members: { label: 'Members', statuses: 'MEMBER_STATUSES', search: m => [m.first_name, m.last_name, m.email, m.niche, m.island, m.code, m.referred_by] },
+    briefs: { label: 'Role briefs', statuses: 'BRIEF_STATUSES', search: b => [b.name, b.email, b.company, b.role_title, b.tools] },
+    jobs: { label: 'Jobs', statuses: 'JOB_STATUSES', search: j => [j.title, j.company, j.role_type, j.source] },
+    reports: { label: 'Scam reports', statuses: 'REPORT_STATUSES', search: r => [r.subject, r.platform, r.details, r.kind, r.public_title] },
+};
+const PILL = { Pending: 'new', New: 'new', Draft: 'new', Reviewing: 'new', Approved: 'good', Published: 'good', Matched: 'good', Posted: 'gold', Declined: 'off', Closed: 'off', Dismissed: 'off' };
+const pill = s => `<span class="ca-pill ${PILL[s] || ''}">${esc(s)}</span>`;
+
+async function api(body) {
+    const res = await fetch('/api/community', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (res.status === 401) { window.location.replace('/admin-login.html'); throw new Error('Signed out.'); }
+    const data = await res.json();
+    if (!data.success) throw new Error(data.error || 'Not saved.');
+    return data;
+}
+async function load() {
+    try {
+        const res = await fetch('/api/community?view=admin', { credentials: 'include' });
+        if (res.status === 401) { window.location.replace('/admin-login.html'); return; }
+        const data = await res.json();
+        if (!data.success) throw new Error(data.error || 'Could not load The Circle.');
+        CA.data = data; render();
+    } catch (e) {
+        document.getElementById('app').innerHTML = `<div class="sim-card" style="color:#b91c1c;">${esc(e.message)}</div>`;
+    }
+}
+const rows = () => CA.data[CA.tab];
+function shown() {
+    const q = CA.q.toLowerCase(), t = TABS[CA.tab];
+    return rows().filter(r => (CA.filter === 'all' || r.status === CA.filter) && (!q || t.search(r).join(' ').toLowerCase().includes(q)));
+}
+function render() {
+    const t = TABS[CA.tab], statuses = CA.data.lists[t.statuses], count = s => rows().filter(r => s === 'all' || r.status === s).length;
+    document.getElementById('app').innerHTML = `
+        <div class="ca-tabs" role="tablist">${Object.keys(TABS).map(k => `<button type="button" role="tab" aria-selected="${k === CA.tab}" data-tab="${k}">${TABS[k].label}<span class="n">${CA.data[k].length}</span></button>`).join('')}</div>
+        <div class="ca-filters">
+            ${['all'].concat(statuses).map(s => `<button type="button" class="${CA.filter === s ? 'on' : ''}" data-filter="${esc(s)}">${s === 'all' ? 'All' : esc(s)}<span class="n">${count(s)}</span></button>`).join('')}
+            <input type="search" id="caSearch" placeholder="Search…" value="${esc(CA.q)}" aria-label="Search">
+            <button type="button" data-act="csv">⬇ CSV</button>
+            ${CA.tab === 'jobs' ? '<button type="button" data-act="job-new">+ Add a job</button>' : ''}
+        </div>
+        <div id="caForm"></div>
+        <div class="ca-list" id="caList"></div>`;
+    if (CA.tab === 'jobs' && CA.editJob) renderJobForm();
+    renderList();
+}
+const statusSelect = (r, list) => `<label class="ca-row"><b>Status</b><select data-set="status" data-id="${r.id}">${list.map(s => `<option ${s === r.status ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></label>`;
+const noteBox = r => `<label class="ca-row"><b>Admin note</b><textarea data-set="note" data-id="${r.id}" placeholder="Only admins see this">${esc(r.admin_note || '')}</textarea></label>`;
+const saved = r => `<div class="ca-saved" id="caSaved${r.id}">${r.updated_by ? `Updated by ${esc(r.updated_by)} · ${esc(when(r.updated_at))}` : ''}</div>`;
+const delBtn = r => `<button type="button" class="sim-btn ghost" style="color:#b91c1c;" data-act="delete" data-id="${r.id}">Delete</button>`;
+const field = (label, v) => v ? `<div class="ca-row"><b>${label}</b>${esc(v)}</div>` : '';
+
+const CARD = {
+    members(m, L) {
+        const goal = CA.data.rules.insiderInvites;
+        return `<div><h3>${esc([m.first_name, m.last_name].filter(Boolean).join(' '))}${pill(m.status)}${m.pioneer ? '<span class="ca-pill gold">Founding 50</span>' : ''}${m.insider ? '<span class="ca-pill gold">Circle Insider</span>' : ''}</h3>
+            <div class="ca-meta"><a href="mailto:${esc(m.email)}">${esc(m.email)}</a> · joined ${esc(when(m.created_at))}</div>
+            ${field('Niche', m.niche)}${field('Based in', m.island)}${field('Experience', m.experience)}
+            <div class="ca-row"><b>Invite code</b>${esc(m.code)} · ${m.invites} of ${goal} invites joined</div>
+            ${field('Invited by', m.referred_by)}
+            ${m.frustration ? `<div class="ca-note">${esc(m.frustration)}</div>` : ''}</div>
+            <div class="ca-side">${statusSelect(m, L.MEMBER_STATUSES)}${noteBox(m)}${saved(m)}<div class="ca-acts">${delBtn(m)}</div></div>`;
+    },
+    briefs(b, L) {
+        const low = b.rate_min_cents == null || b.rate_min_cents < CA.data.rules.minRateCents, site = httpUrl(b.website);
+        return `<div><h3>${esc(b.role_title)}${pill(b.status)}</h3>
+            <div class="ca-meta">${esc(b.name)}${b.company ? ` · ${esc(b.company)}` : ''} · <a href="mailto:${esc(b.email)}">${esc(b.email)}</a>${site ? ` · <a href="${esc(site)}" target="_blank" rel="noopener noreferrer">website ↗</a>` : ''} · ${esc(when(b.created_at))}</div>
+            <div class="ca-row"><b>Rate</b>${esc(rate(b.rate_min_cents, b.rate_max_cents))}</div>
+            ${field('Hours a week', b.hours_per_week)}${field('Time zone', b.timezone)}${field('Tools', b.tools)}
+            ${b.responsibilities ? `<div class="ca-note">${esc(b.responsibilities)}</div>` : ''}</div>
+            <div class="ca-side">${statusSelect(b, L.BRIEF_STATUSES)}${noteBox(b)}${saved(b)}
+            <div class="ca-acts"><button type="button" class="sim-btn primary" data-act="to-job" data-id="${b.id}" ${low ? 'disabled title="Under the hourly minimum"' : ''}>Make a draft job</button>${delBtn(b)}</div></div>`;
+    },
+    jobs(j, L) {
+        const link = httpUrl(j.apply_url);
+        return `<div><h3>${esc(j.title)}${pill(j.status)}${j.direct ? '<span class="ca-pill gold">Direct hire</span>' : ''}</h3>
+            <div class="ca-meta">${esc([j.company, j.role_type, j.hours].filter(Boolean).join(' · '))}${j.published_at ? ` · published ${esc(when(j.published_at))}` : ''}</div>
+            <div class="ca-row"><b>Rate</b>${esc(rate(j.rate_min_cents, j.rate_max_cents))}</div>
+            ${link ? `<div class="ca-row"><b>Apply</b><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(link)}</a></div>` : ''}
+            ${field('Source', j.source)}${field('Verified by', j.verified_by)}
+            ${j.description ? `<div class="ca-note">${esc(j.description)}</div>` : ''}</div>
+            <div class="ca-side">${statusSelect(j, L.JOB_STATUSES)}${saved(j)}
+            <div class="ca-acts"><button type="button" class="sim-btn ghost" data-act="job-edit" data-id="${j.id}">Edit</button>${delBtn(j)}</div></div>`;
+    },
+    reports(r, L) {
+        const ev = httpUrl(r.evidence_url);
+        return `<div><h3>${esc(r.subject || 'No name given')}${pill(r.status)}</h3>
+            <div class="ca-meta">${esc(r.kind || 'Other')}${r.platform ? ` · ${esc(r.platform)}` : ''} · ${esc(when(r.created_at))} · ${r.reporter_email ? `from <a href="mailto:${esc(r.reporter_email)}">${esc(r.reporter_email)}</a>` : 'anonymous'}</div>
+            <div class="ca-note">${esc(r.details)}</div>
+            ${ev ? `<div class="ca-row"><b>Evidence</b><a href="${esc(ev)}" target="_blank" rel="noopener noreferrer">${esc(ev)}</a> (an unchecked link: open with care)</div>` : ''}</div>
+            <div class="ca-side">
+            <label class="ca-row"><b>Alert title (public)</b><input data-pub="title" data-id="${r.id}" maxlength="140" value="${esc(r.public_title || '')}" placeholder="e.g. “Pay a training fee to start”"></label>
+            <label class="ca-row"><b>Public summary</b><textarea data-pub="summary" data-id="${r.id}" maxlength="1500" placeholder="The warning signs, in your words. Leave out names and anything that identifies the reporter.">${esc(r.public_summary || '')}</textarea></label>
+            ${statusSelect(r, L.REPORT_STATUSES)}${noteBox(r)}${saved(r)}
+            <div class="ca-acts"><button type="button" class="sim-btn primary" data-act="alert-save" data-id="${r.id}">Save alert text</button>${delBtn(r)}</div></div>`;
+    },
+};
+const EMPTY = { members: 'No members yet. They appear here when someone joins at /join-circle.html.', briefs: 'No role briefs yet. Founders send them from /hire.html.',
+    jobs: 'No jobs yet. Add one, or make a draft from a founder’s role brief.', reports: 'No reports yet. Members send them from /red-flags.html.' };
+function renderList() {
+    const list = shown();
+    document.getElementById('caList').innerHTML = list.length
+        ? list.map(r => `<div class="sim-card ca-item">${CARD[CA.tab](r, CA.data.lists)}</div>`).join('')
+        : `<div class="sim-card" style="color:var(--slate);">${rows().length ? 'Nothing matches.' : EMPTY[CA.tab]}</div>`;
+}
+function renderJobForm() {
+    const j = CA.editJob, d = c => c == null ? '' : (c / 100);
+    document.getElementById('caForm').innerHTML = `<form class="sim-card" id="caJob" style="margin-bottom:14px;">
+        <h3 style="margin:0 0 12px;color:var(--navy);">${j.id ? 'Edit job' : 'Add a job'}</h3>
+        <div class="ca-form">
+            <label>Title<input name="title" required maxlength="120" value="${esc(j.title || '')}"></label>
+            <label>Company<input name="company" maxlength="120" value="${esc(j.company || '')}"></label>
+            <label>Role type<select name="roleType"><option value="">Not set</option>${CA.data.lists.ROLE_TYPES.map(t => `<option ${t === j.role_type ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
+            <label>Hours<input name="hours" maxlength="80" placeholder="20 hours a week" value="${esc(j.hours || '')}"></label>
+            <label>Hourly rate from (USD, at least ${money(CA.data.rules.minRateCents)})<input name="rateMin" type="number" min="${CA.data.rules.minRateCents / 100}" max="1000" step="0.5" required value="${d(j.rate_min_cents)}"></label>
+            <label>Up to<input name="rateMax" type="number" min="${CA.data.rules.minRateCents / 100}" max="1000" step="0.5" value="${d(j.rate_max_cents)}"></label>
+            <label>Apply link<input name="applyUrl" maxlength="300" placeholder="https://" value="${esc(j.apply_url || '')}"></label>
+            <label>Source (admins only)<input name="source" maxlength="120" placeholder="Where the role came from" value="${esc(j.source || '')}"></label>
+            <label class="wide">Description<textarea name="description" maxlength="4000">${esc(j.description || '')}</textarea></label>
+            <label class="wide" style="font-weight:400;"><input type="checkbox" name="direct" style="width:auto;margin-right:8px;" ${j.direct ? 'checked' : ''}>Direct hire (the founder pays the VA directly)</label>
+        </div>
+        <div class="ca-acts"><button type="submit" class="sim-btn primary">Save as ${j.id ? 'edited' : 'a draft'}</button><button type="button" class="sim-btn ghost" data-act="job-cancel">Cancel</button><span class="ca-saved bad" id="caJobMsg"></span></div>
+    </form>`;
+}
+const SET = { members: 'MEMBER_SET', briefs: 'BRIEF_SET', jobs: 'JOB_SET', reports: 'REPORT_SET' };
+const DEL = { members: 'MEMBER_DELETE', briefs: 'BRIEF_DELETE', jobs: 'JOB_DELETE', reports: 'REPORT_DELETE' };
+const find = id => rows().find(x => x.id === id);
+function note(id, text, bad) { const el = document.getElementById('caSaved' + id); if (el) { el.className = 'ca-saved' + (bad ? ' bad' : ''); el.textContent = text; } }
+
+const app = document.getElementById('app');
+app.addEventListener('click', async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.tab) { CA.tab = b.dataset.tab; CA.filter = 'all'; CA.q = ''; CA.editJob = null; return render(); }
+    if (b.dataset.filter) { CA.filter = b.dataset.filter; return render(); }
+    const act = b.dataset.act, id = parseInt(b.dataset.id, 10);
+    try {
+        if (act === 'csv') return downloadCsv();
+        if (act === 'job-new') { CA.editJob = {}; return render(); }
+        if (act === 'job-cancel') { CA.editJob = null; return render(); }
+        if (act === 'job-edit') { CA.editJob = Object.assign({}, find(id)); render(); return document.getElementById('caJob').scrollIntoView({ block: 'start' }); }
+        if (act === 'delete') {
+            if (!confirm('Delete this for good? This can’t be undone.')) return;
+            await api({ action: DEL[CA.tab], id }); return load();
+        }
+        if (act === 'to-job') { await api({ action: 'BRIEF_TO_JOB', id }); CA.tab = 'jobs'; CA.filter = 'all'; CA.q = ''; return load(); }
+        if (act === 'alert-save') {
+            const v = k => app.querySelector(`[data-pub="${k}"][data-id="${id}"]`).value;
+            await api({ action: 'REPORT_SET', id, publicTitle: v('title'), publicSummary: v('summary') });
+            const r = find(id); r.public_title = v('title'); r.public_summary = v('summary');
+            return note(id, '✓ Saved');
+        }
+    } catch (err) { if (id) note(id, err.message, true); else alert(err.message); }
+});
+app.addEventListener('change', async e => {
+    const el = e.target, id = parseInt(el.dataset.id, 10), what = el.dataset.set;
+    if (!what || !id) return;
+    const r = find(id);
+    try {
+        const body = { action: SET[CA.tab], id };
+        if (what === 'status') {
+            body.status = el.value;
+            if (CA.tab === 'reports') {   // publishing sends the alert text along, so what is typed is what goes public
+                const v = k => app.querySelector(`[data-pub="${k}"][data-id="${id}"]`).value;
+                body.publicTitle = v('title'); body.publicSummary = v('summary');
+            }
+        } else body.note = el.value;
+        await api(body);
+        if (what === 'status') return load();
+        r.admin_note = el.value; note(id, '✓ Saved');
+    } catch (err) { if (what === 'status') el.value = r.status; note(id, err.message, true); }
+});
+app.addEventListener('input', e => { if (e.target.id === 'caSearch') { CA.q = e.target.value; renderList(); } });
+app.addEventListener('submit', async e => {
+    if (e.target.id !== 'caJob') return;
+    e.preventDefault();
+    const f = e.target, body = { action: 'JOB_SAVE', id: CA.editJob.id || undefined, direct: f.direct.checked };
+    ['title', 'company', 'roleType', 'hours', 'rateMin', 'rateMax', 'applyUrl', 'source', 'description'].forEach(k => { body[k] = f[k].value.trim(); });
+    try { await api(body); CA.editJob = null; load(); }
+    catch (err) { document.getElementById('caJobMsg').textContent = err.message; }
+});
+function downloadCsv() {
+    const COLS = {
+        members: ['created_at', 'first_name', 'last_name', 'email', 'niche', 'island', 'experience', 'frustration', 'code', 'referred_by', 'invites', 'pioneer', 'insider', 'status', 'admin_note'],
+        briefs: ['created_at', 'name', 'email', 'company', 'website', 'role_title', 'responsibilities', 'hours_per_week', 'tools', 'rate_min_cents', 'rate_max_cents', 'timezone', 'status', 'admin_note'],
+        jobs: ['created_at', 'title', 'company', 'role_type', 'description', 'rate_min_cents', 'rate_max_cents', 'hours', 'apply_url', 'source', 'direct', 'status', 'verified_by', 'published_at'],
+        reports: ['created_at', 'kind', 'subject', 'platform', 'details', 'evidence_url', 'reporter_email', 'status', 'public_title', 'public_summary', 'published_at', 'admin_note'],
+    };
+    const cols = COLS[CA.tab];
+    const cell = v => { const s = String(v == null ? '' : v); return /^[=+\-@\t\r]/.test(s) ? `"'${s.replace(/"/g, '""')}"` : `"${s.replace(/"/g, '""')}"`; };
+    const csv = [cols.join(',')].concat(shown().map(r => cols.map(c => cell(r[c])).join(','))).join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv' }));
+    a.download = `tvc-circle-${CA.tab}-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+load();
+</script>
+</body>
+</html>

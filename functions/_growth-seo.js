@@ -11,13 +11,15 @@ import { KEY_FACTS, FAQS, SITE_NAME, TAGLINE } from './_growth-facts.js';
 import { plainText, suiteAnchor } from './_growth-render.js';
 
 // the pages a crawler has no business in (member and admin pages, sign-in, the API)
-export const PRIVATE_PATHS = ['/api/', '/core', '/system', '/progress', '/attendance', '/referrals', '/growth', '/programs', '/simulators', '/flashcards', '/decks/',
+export const PRIVATE_PATHS = ['/api/', '/core', '/system', '/progress', '/attendance', '/referrals', '/growth', '/community-admin', '/programs', '/simulators', '/flashcards', '/decks/',
     '/trainee-login', '/admin-login', '/paid', '/certificate', '/attendance-sync.gs', '/offline.html'];
 // The AI and AI-search crawlers (OpenAI, Anthropic, Google's AI training, Perplexity, Microsoft, Apple, Meta, Amazon, Common Crawl, …)
 export const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'anthropic-ai', 'Google-Extended', 'GoogleOther',
     'PerplexityBot', 'Perplexity-User', 'Bingbot', 'Applebot', 'Applebot-Extended', 'meta-externalagent', 'Amazonbot', 'CCBot', 'cohere-ai', 'DuckAssistBot', 'MistralAI-User', 'YouBot'];
 // the public pages, for the sitemap (path, how often it changes, priority)
-export const PUBLIC_PAGES = [['/', 'weekly', '1.0'], ['/start', 'weekly', '0.9'], ['/about', 'weekly', '0.9'], ['/blog', 'daily', '0.7'], ['/registration.html', 'monthly', '0.5']];
+export const PUBLIC_PAGES = [['/', 'weekly', '1.0'], ['/start', 'weekly', '0.9'], ['/about', 'weekly', '0.9'], ['/blog', 'daily', '0.7'], ['/registration.html', 'monthly', '0.5'],
+    // 🌐 The Circle (the free community): its public pages
+    ['/community.html', 'weekly', '0.8'], ['/join-circle.html', 'monthly', '0.7'], ['/jobs.html', 'daily', '0.8'], ['/red-flags.html', 'weekly', '0.7'], ['/hire.html', 'monthly', '0.7']];
 
 export function robotsTxt(ctx) {
     const dis = PRIVATE_PATHS.map((p) => `Disallow: ${p}`).join('\n');

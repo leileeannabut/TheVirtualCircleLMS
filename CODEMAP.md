@@ -17,6 +17,14 @@ The landing page, sign-in, registration, claim and referral pages, and their sha
 | `admin-login.html` | 97 | Admin sign-in page; during a site-wide lock portal.js swaps the login form for the Master-Account unlock form (admin-unlock-content); loads show-password.js. |
 | `index.html` | 1052 | Public landing page: hero, team org chart, about/mission/values, FAQ, footer, the nav's 🧭 Blueprint menu (the Platform Blueprint, plus every program's and tool's own deck for a signed-in admin), plus the 'Got a referral?' modal that posts multipart form data to /api/referrals. |
 | `referrals.html` | 163 | Admin-only referrals manager over /api/referrals: list/filter/search, status + admin note (PATCH), CV download (?cv=id), CSV export with formula-injection quoting, delete. |
+| `community.html` | 80 | 🌐 The Circle's public hub (free community for Filipino VAs): the four pillars, how joining works, the job rules, live numbers from /api/community?view=stats. |
+| `join-circle.html` | 58 | The Circle's join form (JOIN); after joining, the invite link (?ref=CODE), badges and the 3-invite progress meter. |
+| `jobs.html` | 46 | The verified job board (published jobs only, $5 an hour floor), with a role filter. |
+| `red-flags.html` | 69 | The Red-Flag Radar: published alerts (an admin's summary only) and the anonymous report form (REPORT). |
+| `hire.html` | 76 | A founder's role brief, "Post a direct role" (BRIEF). |
+| `community.css` | 99 | The look shared by The Circle's public pages (theme.css tokens). |
+| `community.js` | 151 | The Circle's public pages in the browser: forms → /api/community, the invite panel, the board and the Radar; server values go through esc(). |
+| `community-admin.html` | 303 | Admin-only desk for The Circle: Members, Role briefs, Jobs and Scam reports tabs (status, note, search, CSV), brief → draft job, the job form, the public alert text. |
 | `registration.html` | 211 | New-account request form (Trainee/Admin) handled by portal.js submitRegistration() → POST /api/register; lock-aware via AUTH_PAGE_TYPE='registration'. |
 | `show-password.js` | 37 | Injects a Show/Hide toggle into every password input, including ones added later, via a MutationObserver; loaded only by admin-login.html (per its own 'admin pages' comment). |
 | `styles.css` | 512 | Shared app-shell stylesheet for core.html (sidebar, classification bar, modals, Master Control, lock/pause/alert overlays, toasts, auth gate); also loaded by the auth pages, which deliberately override its body height:100vh/overflow:hidden. |
@@ -187,6 +195,8 @@ Sim results and reviews, program progress, attendance (hidden), the AI gateway a
 | `functions/api/program-progress.js` | 401 | Admin cross-program progress: reads course KV trainee/feedback/tfeedback under a 950-op budget, merges D1 simulator/calsim/gcal-review/submission summaries; restore/Save-to-Drive of groups archived before, with D1 snapshots. |
 | `functions/api/progress.js` | 112 | Portal activity progress: per-trainee completion %, pending checks and average score; admin gets everyone sorted by name, a trainee gets self + an average. |
 | `functions/api/referrals.js` | 197 | Public referral intake (honeypot, origin check, hourly per-IP limit, magic-byte CV validation, 1 MB D1 parts) plus admin list/download/status/delete. |
+| `functions/_community.js` | 119 | The Circle's store: community_members / _briefs / _jobs / _reports (TRAINING_DB, made on first use), the $5 floor, Founding 50 and Circle Insider rules, input cleaning, what a public job / alert may show. |
+| `functions/api/community.js` | 289 | The Circle's API: public stats / jobs / radar / member lookup and JOIN / BRIEF / REPORT (origin, trap field, body cap, per-address and daily limits, no IP stored); admin list and MEMBER_ / BRIEF_ / JOB_ / REPORT_ actions. |
 | `functions/api/sim-ai.js` | 29 | AI endpoint for the Portal's own simulators: session (or guardPublicSim) then runAi with the shared budget. |
 | `functions/api/sim-results.js` | 86 | Sim results store (D1 simulator_results): POST saves a run, GET returns admin's latest 200 or the user's own 50. |
 | `functions/api/submissions.js` | 196 | Activity submissions: trainee SUBMIT with server-side objective grading (auto-finalize unless essay), waitUntil AI review, admin GRADE. |
