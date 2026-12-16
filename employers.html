@@ -1,15 +1,44 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><script src="/pwa.js" defer></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a1024"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="/theme.css">
-<title>For Employers — The Virtual Circle</title></head><body>
+<link rel="stylesheet" href="/community.css">
+<style>
+/* This page's own classes (it was written for the community site): dressed here with the portal's colours. */
+body{margin:0;background:var(--tvc-cream,#fffdf3);color:var(--tvc-ink,#0f1b4d);font:400 1rem/1.6 var(--font-body,'Plus Jakarta Sans',sans-serif)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 56px}
+.hero{text-align:center;padding:2.5rem 0 2rem}
+.eyebrow{font:700 .8rem/1 var(--font-display,'Outfit',sans-serif);letter-spacing:.09em;text-transform:uppercase;color:var(--tvc-blue,#2545d3);margin-bottom:14px}
+h1,h2,h3{font-family:var(--font-display,'Outfit',sans-serif);color:var(--tvc-ink,#0f1b4d);line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:800}
+.lead{max-width:62ch;margin:0 auto;font-size:1.08rem}
+.muted{color:#4a5380}.small{font-size:.88rem}
+.row{display:flex;align-items:center}
+.btn{display:inline-block;padding:11px 20px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--tvc-blue,#2545d3);color:#fff;border:2px solid var(--tvc-blue,#2545d3)}
+.btn:hover{background:var(--tvc-blue-hover,#1c37b4)}
+.btn.ghost{background:transparent;color:var(--tvc-blue,#2545d3)}
+.btn.ghost:hover{background:#eef1ff}
+.btn.sm{padding:7px 14px;font-size:.9rem}
+.btn:focus-visible{outline:3px solid var(--tvc-lilac,#b8a5ff);outline-offset:2px}
+.grid.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e4e2f0;border-radius:16px;padding:22px}
+.card.glow{border-color:var(--tvc-gold,#f5b915);box-shadow:0 8px 28px rgba(245,185,21,.18)}
+.card p{margin:0}.icon{font-size:1.6rem;margin-bottom:6px}
+.steps{padding-left:1.2rem;margin:0}.steps li{margin-bottom:.9rem}
+</style>
+<title>For Employers: The Virtual Circle</title></head><body>
+<header class="c-top"><div class="c-wrap">
+  <a class="c-brand" href="/community.html"><img src="/img/virtual-circle-round.png" alt="" width="34" height="34">The Virtual Circle</a>
+  <nav class="c-nav" aria-label="The Circle"><a class="back-link" href="/index.html?stay=1">&larr; VA Bootcamp</a><a href="/jobs.html">Verified jobs</a><a href="/hire.html">Post a direct role</a></nav>
+</div></header>
 <main class="wrap page">
   <section class="hero" style="padding-top:2.5rem"><div class="eyebrow">For employers &amp; clients</div><h1>Hire verified Filipino VAs, with no scams.</h1>
     <p class="lead">Every VA here is ID-checked, skill-badged and scored on real work simulations. Browse, unlock a profile and talk on the platform. It's free to join. You only pay when you hire.</p>
     <div class="row" style="gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.4rem" id="cta">
-      <a class="btn" href="/join.html?as=client">Create employer account</a>
-      <a class="btn ghost" href="/join.html?mode=login&amp;next=%2Ftalent.html">Employer sign in</a>
+      <a class="btn" href="https://thevirtualcircle.pages.dev/join.html?as=client">Create employer account</a>
+      <a class="btn ghost" href="https://thevirtualcircle.pages.dev/join.html?mode=login&amp;next=%2Ftalent.html">Employer sign in</a>
     </div></section>
 
   <section class="grid g3">
@@ -29,24 +58,12 @@
       </ol></div>
     <div class="card glow"><h3>Ready to hire?</h3><p class="muted" id="state-line">Create a free employer account, or sign in if you already have one.</p>
       <div class="row" style="gap:.6rem;flex-wrap:wrap;margin-top:1rem" id="cta2">
-        <a class="btn" href="/join.html?as=client">Create employer account</a>
-        <a class="btn ghost" href="/join.html?mode=login&amp;next=%2Ftalent.html">Sign in</a></div>
+        <a class="btn" href="https://thevirtualcircle.pages.dev/join.html?as=client">Create employer account</a>
+        <a class="btn ghost" href="https://thevirtualcircle.pages.dev/join.html?mode=login&amp;next=%2Ftalent.html">Sign in</a></div>
       <hr style="border:0;border-top:1px solid var(--line);margin:1.4rem 0">
       <p class="small muted">More ways to work with us</p>
-      <div class="row" style="gap:.5rem;flex-wrap:wrap"><a class="btn ghost sm" href="/jobs.html">Jobs board</a><a class="btn ghost sm" href="/squads.html">Squads</a><a class="btn ghost sm" href="/studio.html">Studio</a></div></div>
+      <div class="row" style="gap:.5rem;flex-wrap:wrap"><a class="btn ghost sm" href="https://thevirtualcircle.pages.dev/talent.html">Browse talent</a><a class="btn ghost sm" href="/jobs.html">Jobs board</a><a class="btn ghost sm" href="/hire.html">Post a direct role</a><a class="btn ghost sm" href="https://thevirtualcircle.pages.dev/squads.html">Squads</a><a class="btn ghost sm" href="https://thevirtualcircle.pages.dev/studio.html">Studio</a></div></div>
   </section>
 </main>
-<script type="module">
-import { api, $, shell } from '/js/app.js';
-const { user } = await shell();
-const cfg = await api('config').catch(() => ({}));
-const php = (n) => '\u20B1' + Number(n).toLocaleString('en-PH');
-if (cfg.unlock_fee_php) $('#unlock-line').textContent = 'Unlock a profile for ' + php(cfg.unlock_fee_php) + ' to start an on-platform chat.' + (cfg.job_post_fee_php ? ' Posting a job is ' + php(cfg.job_post_fee_php) + '.' : '');
-if (user) {
-  const staff = ['founder', 'gm', 'ea', 'admin_it', 'moderator', 'cpa'].includes(user.role);
-  const go = user.account_type === 'client' || staff;
-  $('#state-line').textContent = go ? 'You\'re signed in. Head to Talent to start hiring.' : 'You\'re signed in as a VA. To hire, create a separate employer account with a different email.';
-  $('#cta').innerHTML = $('#cta2').innerHTML = go ? '<a class="btn" href="/talent.html">Browse talent</a><a class="btn ghost" href="/jobs.html">Jobs board</a>' : '<a class="btn" href="/feed.html">Go to my feed</a>';
-}
-</script>
+<footer class="c-foot">&copy; The Virtual Circle &middot; Accounts, Talent, Squads and Studio are on <a href="https://thevirtualcircle.pages.dev">the VA community site</a></footer>
 </body></html>
