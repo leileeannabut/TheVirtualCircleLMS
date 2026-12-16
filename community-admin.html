@@ -142,10 +142,10 @@ function renderMail() {
         const k = m.kinds[kind], d = CA.mail[kind], none = !k.items.length && !k.underWay, off = !m.configured || !m.audience;
         return `<div class="sim-card"><h3 style="margin:0 0 4px;color:var(--navy);">${esc(k.name)}</h3>
             <div class="ca-meta">${k.underWay ? `A send is under way: ${k.underWay.recipients} sent so far${k.underWay.error ? ' · stopped on: ' + esc(k.underWay.error) : ''}. Press Send to carry on.`
-                : k.items.length ? `${k.items.length} ${kind === 'jobs' ? 'job' : 'alert'}${k.items.length === 1 ? '' : 's'} published since the last one:` : `Nothing new to send: no ${kind === 'jobs' ? 'job' : 'alert'} has been published since the last one.`}</div>
+                : k.items.length ? `${k.items.length} ${kind === 'jobs' ? 'job' : 'alert'}${k.items.length === 1 ? '' : 's'} published since the last one${k.later ? ` (an email lists ${k.items.length}; ${k.later} more will go in the next)` : ''}:` : `Nothing new to send: no ${kind === 'jobs' ? 'job' : 'alert'} has been published since the last one.`}</div>
             ${k.items.length ? `<ul class="ca-row" style="margin:0 0 10px;padding-left:18px;">${k.items.map(x => item(kind, x)).join('')}</ul>` : ''}
             ${none ? '' : `<div class="ca-form" style="grid-template-columns:1fr;">
-                <label>Subject<input data-mail="subject" data-kind="${kind}" maxlength="140" value="${esc(d.subject != null ? d.subject : (k.underWay ? k.underWay.subject : k.subject))}" ${k.underWay ? 'disabled' : ''}></label>
+                <label>Subject<input data-mail="subject" data-kind="${kind}" maxlength="140" value="${esc(k.underWay ? k.underWay.subject : (d.subject != null ? d.subject : k.subject))}" ${k.underWay ? 'disabled' : ''}></label>
                 ${k.underWay ? '' : `<label>A line from you at the top (optional)<textarea data-mail="intro" data-kind="${kind}" maxlength="800" placeholder="${kind === 'jobs' ? 'e.g. A big week: three direct-hire roles.' : 'e.g. Two of these came from members this week. Thank you for reporting.'}">${esc(d.intro || '')}</textarea></label>`}
             </div>
             <div class="ca-acts">${k.underWay ? '' : `<button type="button" class="sim-btn ghost" data-act="mail-test" data-kind="${kind}" ${m.configured ? '' : 'disabled'}>Send me a test</button>`}
@@ -186,7 +186,14 @@ async function mailSend(kind, btn) {
         CA.mail[kind] = {};
         await load();
         const o = document.getElementById('caMail-' + kind); if (o) o.textContent = '';
-    } catch (err) { btn.disabled = false; say(err.message + (total ? ` (${total} sent before that; press again to carry on)` : ''), true); }
+    } catch (err) {
+        // show where the send really is (it may be under way now, with its own subject), then the reason
+        CA.mail[kind] = {};
+        await load().catch(() => {});
+        const o = document.getElementById('caMail-' + kind);
+        if (o) { o.className = 'ca-saved bad'; o.textContent = err.message + (total ? ` (${total} sent before that)` : ''); }
+        else btn.disabled = false;
+    }
 }
 function render() {
     if (CA.tab === 'mail') return renderMail();

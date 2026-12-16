@@ -128,14 +128,14 @@ A free community for Filipino VAs, and direct hiring for founders with no placem
 - **Jobs**: add or edit a job, then set it to Published (this records who verified it). Closed takes it off the board.
 - **Scam reports**: read the report, write an **alert title** and a **public summary** with names left out, then set it to Published. The Radar shows only those two fields: never the report text, the subject, the evidence link or who sent it.
 
-- **Emails**: send the **Verified Job Drop** and the **Red-Flag Radar** email to members. Each lists what was published since the last one, so nobody gets the same job or alert twice. Write a subject and an opening line if you like, **Send me a test** first, then **Send to members**.
+- **Emails**: send the **Verified Job Drop** and the **Red-Flag Radar** email to members. Each lists what has been published and not emailed yet (20 at most, oldest first; the rest go in the next one), so nobody gets the same job or alert twice. Write a subject and an opening line if you like, **Send me a test** first, then **Send to members**.
 
 The four list tabs have search, a status filter, an admin note and a CSV download.
 
 **Emails to members** (through Postmark, the same account as the practice emails: `POSTMARK_SERVER_TOKEN` and `EMAIL_FROM`; until both are set, the Emails tab says so and nothing is sent):
 
 - **The welcome** goes out when someone joins: their invite link, the job board, the Radar and the VA community. If someone joins again with an email that is already in, the invite link is emailed to that address again (once a day at most), so a member who lost it can get it back.
-- **The Job Drop and the Radar email** go when an admin presses Send, to every member who was not declined and has not unsubscribed. The Radar email carries the alert title and public summary only.
+- **The Job Drop and the Radar email** go when an admin presses Send, to every member who was not declined and has not unsubscribed. The Radar email carries the alert title and public summary only. Only links the portal itself puts in are clickable; a web address quoted in a scam alert is written as `hxxp://` so no mail app makes it a link.
 - Every email has an unsubscribe link, and mail apps show their own one-click unsubscribe. Unsubscribing turns off the Job Drop and Radar emails for that member only (shown as **Unsubscribed** on the Members tab); they stay a member.
 - Emails go on Postmark's broadcast stream (`POSTMARK_MARKETING_STREAM`, default `broadcast`), 500 members per request. A send that stops part-way carries on from where it stopped when Send is pressed again; nobody gets a second copy.
 

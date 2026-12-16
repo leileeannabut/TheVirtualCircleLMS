@@ -251,7 +251,7 @@ check((await get('view=admin', boss)).body.mail.configured === true && (await ge
 r = await post(member(6001, { firstName: 'Lei' }));
 const m1 = one(`SELECT * FROM community_members WHERE email = 'va6001@example.com'`);
 let w = outbox[outbox.length - 1];
-check(outbox.length === 1 && w.To === 'va6001@example.com' && /Welcome to The Circle, Lei/.test(w.Subject) && w.TextBody.includes('/join-circle.html?ref=' + m1.code) && w.TextBody.includes('https://thevirtualcircle.pages.dev') && w.MessageStream === 'broadcast' && !!m1.welcome_sent_at,
+check(outbox.length === 1 && w.To === 'va6001@example.com' && w.Subject === 'Welcome to The Circle' && w.TextBody.startsWith('Hi Lei,') && w.HtmlBody.includes(`<a href="https://portal.example/join-circle.html?ref=${m1.code}">`) && !/[\u0001\u0002]/.test(w.TextBody + w.HtmlBody) && w.TextBody.includes('/join-circle.html?ref=' + m1.code) && w.TextBody.includes('https://thevirtualcircle.pages.dev') && w.MessageStream === 'broadcast' && !!m1.welcome_sent_at,
     'joining sends the welcome: the invite link, the VA community, on the marketing stream');
 const unsubLink = (w.Headers.find((h) => h.Name === 'List-Unsubscribe').Value.match(/<(.+)>/) || [])[1];
 check(/\/api\/unsubscribe\?m=\d+&t=[\w-]{32}$/.test(unsubLink) && w.TextBody.includes(unsubLink) && w.Headers.some((h) => h.Name === 'List-Unsubscribe-Post'), 'the welcome carries a signed one-click unsubscribe link');
@@ -333,15 +333,72 @@ check(r.body.done === true && srow.status === 'Sent' && srow.recipients === 1101
     'carried on to the end: every member got exactly one copy, in one recorded send');
 r = await get('view=admin', boss);
 check(r.body.mail.audience === 1102 && r.body.mail.unsubscribed === 1 && r.body.mail.sends.length === 1 && r.body.mail.kinds.jobs.items.length === 0, 'the desk shows who gets the emails, who unsubscribed, and what went out');
+// what the review found
+sql.exec(`DELETE FROM community_sends; DELETE FROM community_members; DELETE FROM community_jobs; DELETE FROM community_reports;`);
+api._resetLimits();
+// a "name" that is really a pitch is not repeated in our email, and nothing a person typed becomes a link
+await post(member(7000, { firstName: 'Claim your prize at https://evil.example/x' }));
+w = outbox[outbox.length - 1];
+check(w.To === 'va7000@example.com' && w.Subject === 'Welcome to The Circle' && w.TextBody.startsWith('Hi there,') && !/evil\.example/.test(w.TextBody + w.HtmlBody), 'a first name that is an address or a pitch is not repeated in the welcome (subject and greeting are ours)');
+await post(member(7001)); await post(member(7002));
+await post({ action: 'REPORT', kind: 'Job post', details: 'A fake payroll page.' });
+const rid4 = one(`SELECT id FROM community_reports ORDER BY id DESC`).id;
+await post({ action: 'REPORT_SET', id: rid4, status: 'Published', publicTitle: 'Fake payroll page', publicSummary: 'The post sends applicants to http://paypa1-verify.example/login and www.paypa1.example to "set up payroll".' }, boss);
+r = await post({ action: 'MAIL_SEND', kind: 'radar', intro: 'See https://typed.example/a for more.' }, boss);
+w = outbox[outbox.length - 1];
+check(r.body.done && w.TextBody.includes('hxxp://paypa1-verify.example/login') && w.TextBody.includes('www[.]paypa1.example') && !/href="[^"]*(paypa1|typed\.example)/.test(w.HtmlBody) && w.HtmlBody.includes('<a href="https://portal.example/red-flags.html">'),
+    'an address quoted in a scam alert is never clickable in the email (hxxp://), nor is one in the admin\'s line; our own pages are');
+// two presses at once on a new email: one send, one copy each
+for (let i = 0; i < 3; i++) await addJob('Role ' + i);
+let o0 = outbox.length;
+const [y1, y2] = await Promise.all([post({ action: 'MAIL_SEND', kind: 'jobs' }, boss), post({ action: 'MAIL_SEND', kind: 'jobs' }, boss)]);
+check([y1.status, y2.status].sort().join() === '200,409' && outbox.length === o0 + 3 && one(`SELECT COUNT(*) AS n FROM community_sends WHERE kind = 'jobs'`).n === 1, 'two presses at once on a new email start one send: every member gets one copy');
+// more than an email holds: the oldest go first, the rest in the next one, none lost
+sql.exec(`DELETE FROM community_jobs;`);
+for (let i = 1; i <= 25; i++) sql.prepare(`INSERT INTO community_jobs (title, rate_min_cents, status, published_at) VALUES (?, 700, 'Published', ?)`).run('Job number ' + String(i).padStart(2, '0'), `2026-01-${String(i).padStart(2, '0')}T00:00:00.000Z`);
+r = await get('view=admin', boss);
+check(r.body.mail.kinds.jobs.items.length === 20 && r.body.mail.kinds.jobs.later === 5, 'the desk says when more is waiting than one email lists');
+await post({ action: 'MAIL_SEND', kind: 'jobs' }, boss); w = outbox[outbox.length - 1];
+const first20 = w.TextBody.includes('Job number 01') && w.TextBody.includes('Job number 20') && !w.TextBody.includes('Job number 21');
+await post({ action: 'MAIL_SEND', kind: 'jobs' }, boss); w = outbox[outbox.length - 1];
+check(first20 && w.TextBody.includes('Job number 21') && w.TextBody.includes('Job number 25') && !w.TextBody.includes('Job number 20') && /5 new roles/.test(w.Subject) && (await post({ action: 'MAIL_SEND', kind: 'jobs' }, boss)).status === 400,
+    '25 jobs waiting: the oldest 20 go in one email, the other 5 in the next, then nothing is left');
+// closed and published again: already emailed, so not sent a second time; a job closed over a send and published later still goes
+const jid = one(`SELECT id FROM community_jobs WHERE title = 'Job number 03'`).id;
+await post({ action: 'JOB_SET', id: jid, status: 'Closed' }, boss); await post({ action: 'JOB_SET', id: jid, status: 'Published' }, boss);
+const late = (await post({ action: 'JOB_SAVE', title: 'Late bloomer', rateMin: '8' }, boss)).body.id;
+await post({ action: 'JOB_SET', id: late, status: 'Published' }, boss); await post({ action: 'JOB_SET', id: late, status: 'Closed' }, boss);
+await addJob('Filler'); await post({ action: 'MAIL_SEND', kind: 'jobs' }, boss);
+await post({ action: 'JOB_SET', id: late, status: 'Published' }, boss);
+r = await post({ action: 'MAIL_SEND', kind: 'jobs' }, boss); w = outbox[outbox.length - 1];
+check(r.body.done && w.TextBody.includes('Late bloomer') && !w.TextBody.includes('Job number 03') && !w.TextBody.includes('Filler'), 'a job that already went out is not emailed again when re-published; one that was closed during a send goes in the next');
+// the mail service refuses the very first step: closed as failed, and its jobs are still to send
+await addJob('After the failure'); refuse = 'down';
+r = await post({ action: 'MAIL_SEND', kind: 'jobs' }, boss);
+srow = one(`SELECT * FROM community_sends ORDER BY id DESC`);
+refuse = null;
+const retried = await post({ action: 'MAIL_SEND', kind: 'jobs' }, boss);
+check(r.status === 400 && srow.status === 'Failed' && retried.body.done && outbox[outbox.length - 1].TextBody.includes('After the failure'), 'a send that never started is closed as failed and its jobs go out with the next press');
+// every address of a step refused as a recipient (bounced before): skipped, the send still finishes; a set-up refusal stops it
+await addJob('For the bounced'); refuse = () => true; o0 = outbox.length;
+globalThis.fetch = ((f) => async (url, init) => { if (refuse && refuse.setup) return new Response(JSON.stringify(JSON.parse(init.body).map(() => ({ ErrorCode: 1235, Message: 'The stream does not exist' })))); return f(url, init); })(globalThis.fetch);
+r = await post({ action: 'MAIL_SEND', kind: 'jobs' }, boss);
+check(r.body.done === true && r.body.sent === 0 && r.body.skipped === 3 && one(`SELECT status FROM community_sends ORDER BY id DESC`).status === 'Sent', 'a step whose addresses all bounced before is skipped, not stuck: the send finishes');
+await addJob('For the wrong stream'); refuse = { setup: true };
+r = await post({ action: 'MAIL_SEND', kind: 'jobs' }, boss);
+check(r.status === 400 && /stream does not exist/.test(r.body.error) && one(`SELECT status FROM community_sends ORDER BY id DESC`).status === 'Failed' && one(`SELECT emailed_at FROM community_jobs WHERE title = 'For the wrong stream'`).emailed_at === null, 'a set-up refusal (a wrong stream) is reported as one, and nothing is marked as sent');
+refuse = null;
 globalThis.fetch = realFetch;
 // an older table (made before the emails) gets its new columns
 const old = new DatabaseSync(':memory:');
 old.exec(`CREATE TABLE community_members (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, email TEXT NOT NULL UNIQUE, first_name TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'Pending', pioneer INTEGER NOT NULL DEFAULT 0, insider INTEGER NOT NULL DEFAULT 0, referred_by TEXT, created_at TEXT DEFAULT (datetime('now')), updated_at TEXT);
-INSERT INTO community_members (code, email, first_name) VALUES ('OLDCODE1', 'old@example.com', 'Old');`);
+INSERT INTO community_members (code, email, first_name) VALUES ('OLDCODE1', 'old@example.com', 'Old');
+CREATE TABLE community_jobs (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, rate_min_cents INTEGER NOT NULL, status TEXT, published_at TEXT);
+INSERT INTO community_jobs (title, rate_min_cents, status, published_at) VALUES ('Old job', 700, 'Published', '2026-01-01T00:00:00.000Z');`);
 const oldStmt = (q) => { let a = []; const o = { bind: (...x) => { a = x; return o; }, run: async () => { const r2 = old.prepare(q).run(...a); return { meta: { changes: r2.changes } }; }, first: async () => old.prepare(q).get(...a) || null, all: async () => ({ results: old.prepare(q).all(...a) }) }; return o; };
 c._resetReady(); await c.ensureCommunityTables({ prepare: oldStmt }); c._resetReady(); await c.ensureCommunityTables({ prepare: oldStmt });
 const oldRow = old.prepare(`SELECT emails_off, welcome_sent_at FROM community_members`).get();
-check(oldRow.emails_off === 0 && oldRow.welcome_sent_at === null, 'a members table from before the emails gets its new columns, once, with its rows kept');
+check(oldRow.emails_off === 0 && oldRow.welcome_sent_at === null && old.prepare(`SELECT emailed_at FROM community_jobs`).get().emailed_at === null && old.prepare(`SELECT COUNT(*) AS n FROM community_reports WHERE emailed_at IS NULL`).get().n === 0, 'a members table from before the emails gets its new columns, once, with its rows kept');
 c._resetReady();
 
 // ---------- the pieces ----------

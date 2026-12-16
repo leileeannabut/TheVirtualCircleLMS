@@ -67,10 +67,19 @@ async function make(db) {
     ];
     for (const s of stmts) await db.prepare(s).run();
     // columns added after the first release: an existing table gets them here (a column that is already there is left alone)
-    const have = new Set((((await db.prepare(`PRAGMA table_info(community_members)`).all()).results) || []).map((c) => c.name));
-    for (const [name, type] of [['emails_off', 'INTEGER NOT NULL DEFAULT 0'], ['welcome_sent_at', 'TEXT']]) {
-        if (!have.has(name)) await db.prepare(`ALTER TABLE community_members ADD COLUMN ${name} ${type}`).run();
+    // (two Workers starting at once can both try: the one that comes second finds the column there, which is fine)
+    const added = { community_members: [['emails_off', 'INTEGER NOT NULL DEFAULT 0'], ['welcome_sent_at', 'TEXT']],
+        community_jobs: [['emailed_at', 'TEXT']], community_reports: [['emailed_at', 'TEXT']] };   // emailed_at: went out in a Job Drop / Radar email
+    for (const table of Object.keys(added)) {
+        const have = new Set((((await db.prepare(`PRAGMA table_info(${table})`).all()).results) || []).map((c) => c.name));
+        for (const [name, type] of added[table]) {
+            if (have.has(name)) continue;
+            try { await db.prepare(`ALTER TABLE ${table} ADD COLUMN ${name} ${type}`).run(); }
+            catch (e) { if (!/duplicate column/i.test(String(e && e.message))) throw e; }
+        }
     }
+    // one email of a kind under way at a time: two presses at once cannot start two
+    await db.prepare(`CREATE UNIQUE INDEX IF NOT EXISTS community_sends_one ON community_sends (kind) WHERE status = 'Sending'`).run();
 }
 
 // ---- cleaning what people type --------------------------------------------------------------------------------------

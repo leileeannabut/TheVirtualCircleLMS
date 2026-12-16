@@ -64,8 +64,10 @@ export async function sendMarketingBatch(env, messages, tag) {
         if (!res.ok || !Array.isArray(data)) return { ok: false, error: `Postmark ${res.status}: ${(data && data.Message) || 'refused'}`, sent: 0, refused: [] };
         const refused = [];
         data.forEach((d, i) => { if (d && d.ErrorCode) refused.push(i); });
-        // every message refused for the same reason is a set-up problem (a wrong stream, an unverified sender), not 500 bad addresses
-        if (refused.length === messages.length && messages.length > 1) return { ok: false, error: `Postmark refused every message: ${data[0].Message || 'error ' + data[0].ErrorCode}`, sent: 0, refused: [] };
+        // 300 (not a valid address) and 406 (bounced or unsubscribed at Postmark) are about one recipient: skipped, the rest go.
+        // Every message refused, and not all for those reasons, is a set-up problem (a wrong stream, an unverified sender).
+        const setup = data.find((d) => d && d.ErrorCode && d.ErrorCode !== 300 && d.ErrorCode !== 406);
+        if (refused.length === messages.length && setup) return { ok: false, error: `Postmark refused every message: ${setup.Message || 'error ' + setup.ErrorCode}`, sent: 0, refused: [] };
         return { ok: true, sent: messages.length - refused.length, refused };
     } catch (e) { return { ok: false, error: 'Postmark could not be reached: ' + e.message, sent: 0, refused: [] }; }
 }
