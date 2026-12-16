@@ -77,7 +77,13 @@
             + '<div class="c-link"><input id="c-invite" readonly value="' + esc(link) + '"><button type="button" class="c-btn c-gold" id="c-copy">Copy link</button></div>'
             + '<div class="c-meter" role="progressbar" aria-valuemin="0" aria-valuemax="' + goal + '" aria-valuenow="' + n + '" aria-label="Friends who joined with your link"><i style="width:' + Math.round(n / goal * 100) + '%"></i></div>'
             + '<p class="c-lead" style="margin:0 0 18px">' + esc(m.invites || 0) + ' of ' + goal + ' friends joined with your link.</p>'
-            + '<div class="c-actions"><a class="c-btn c-blue" href="/jobs.html">See verified jobs</a><a class="c-btn c-blue" href="/red-flags.html">Open the Red-Flag Radar</a></div>';
+            + '<div class="c-actions"><a class="c-btn c-blue" href="/jobs.html">See verified jobs</a><a class="c-btn c-blue" href="/red-flags.html">Open the Red-Flag Radar</a></div>'
+            + '<p class="c-lead" style="margin:18px 0 0;font-size:.92rem">Not ' + esc(m.firstName) + '? <button type="button" class="c-linkbtn" id="c-notme">Join with another email</button></p>';
+        $('c-notme').addEventListener('click', function () {   // someone else on this device: forget the saved code, show the form
+            try { localStorage.removeItem(CODE_KEY); } catch (e) { /* nothing saved */ }
+            box.hidden = true; box.innerHTML = '';
+            var w = $('c-join-wrap'); if (w) { w.hidden = false; w.scrollIntoView({ block: 'start' }); }
+        });
         $('c-copy').addEventListener('click', function () {
             var input = $('c-invite'), b = this;
             var ok = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy link'; }, 1800); };
@@ -89,7 +95,7 @@
     }
     if ($('c-join')) {
         var mine = cleanCode(q.get('code')) || store(CODE_KEY);
-        if (mine.length === 8) get('member', '&code=' + mine).then(function (j) { if (j.success) { store(CODE_KEY, j.member.code); showMember(j.member); } }).catch(function () {});
+        if (mine.length === 8) get('member', '&code=' + mine).then(function (j) { if (j.success) { store(CODE_KEY, j.member.code); showMember(j.member); } else { try { localStorage.removeItem(CODE_KEY); } catch (e) { /* nothing saved */ } } }).catch(function () {});
         if (ref.length === 8 || store(REF_KEY)) { var r = $('c-ref-note'); if (r) r.hidden = false; }
         wire('c-join', 'JOIN', function (j, form, msg) {
             if (j.already || !j.code) return say(msg, 'You\'re already in The Circle with that email. Your invite link is saved on the device you joined from.', true);
@@ -140,7 +146,7 @@
             var list = j.alerts || [];
             if (!list.length) { radarBox.innerHTML = '<div class="c-empty">No alerts published yet. If something felt off in a job post or a client message, report it: your report is how the next alert gets written.</div>'; return; }
             radarBox.innerHTML = '<ul class="c-list">' + list.map(function (a) {
-                return '<li class="c-item"><div class="c-badges"><span class="c-chip c-warn">Red flag</span><span class="c-chip">' + esc(a.kind) + '</span>' + (a.platform ? '<span class="c-chip">' + esc(a.platform) + '</span>' : '') + '</div>'
+                return '<li class="c-item"><div class="c-badges"><span class="c-chip c-warn">Red flag</span><span class="c-chip">' + esc(a.kind) + '</span></div>'
                     + '<h3>' + esc(a.title) + '</h3><p class="c-meta">' + esc(a.publishedAt ? 'Published ' + day(a.publishedAt) : '') + '</p><p class="c-body" style="margin:0">' + esc(a.summary) + '</p></li>';
             }).join('') + '</ul>';
         }).catch(function () { radarBox.innerHTML = '<div class="c-empty">The Radar could not load. Please refresh the page.</div>'; });

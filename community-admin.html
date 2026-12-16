@@ -95,7 +95,7 @@
 <script src="/portal.js"></script>
 <script>
 // Every value from the server goes through esc(); buttons carry data-* and one click/change listener acts on them.
-const CA = { tab: 'members', filter: 'all', q: '', data: null, editJob: null };
+const CA = { tab: 'members', filter: 'all', q: '', data: null, editJob: null, drafts: {}, notes: {} };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const when = iso => { if (!iso) return ''; const d = new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(iso) ? iso : iso.replace(' ', 'T') + 'Z'); return isNaN(d) ? iso : d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }); };
 const money = c => c == null ? '' : '$' + (c / 100).toFixed(c % 100 ? 2 : 0);
@@ -149,7 +149,7 @@ function render() {
     renderList();
 }
 const statusSelect = (r, list) => `<label class="ca-row"><b>Status</b><select data-set="status" data-id="${r.id}">${list.map(s => `<option ${s === r.status ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></label>`;
-const noteBox = r => `<label class="ca-row"><b>Admin note</b><textarea data-set="note" data-id="${r.id}" placeholder="Only admins see this">${esc(r.admin_note || '')}</textarea></label>`;
+const noteBox = r => `<label class="ca-row"><b>Admin note</b><textarea data-set="note" data-id="${r.id}" placeholder="Only admins see this">${esc(CA.notes[CA.tab + r.id] != null ? CA.notes[CA.tab + r.id] : (r.admin_note || ''))}</textarea></label>`;
 const saved = r => `<div class="ca-saved" id="caSaved${r.id}">${r.updated_by ? `Updated by ${esc(r.updated_by)} · ${esc(when(r.updated_at))}` : ''}</div>`;
 const delBtn = r => `<button type="button" class="sim-btn ghost" style="color:#b91c1c;" data-act="delete" data-id="${r.id}">Delete</button>`;
 const field = (label, v) => v ? `<div class="ca-row"><b>${label}</b>${esc(v)}</div>` : '';
@@ -173,7 +173,7 @@ const CARD = {
             ${field('Hours a week', b.hours_per_week)}${field('Time zone', b.timezone)}${field('Tools', b.tools)}
             ${b.responsibilities ? `<div class="ca-note">${esc(b.responsibilities)}</div>` : ''}</div>
             <div class="ca-side">${statusSelect(b, L.BRIEF_STATUSES)}${noteBox(b)}${saved(b)}
-            <div class="ca-acts"><button type="button" class="sim-btn primary" data-act="to-job" data-id="${b.id}" ${low ? 'disabled title="Under the hourly minimum"' : ''}>Make a draft job</button>${delBtn(b)}</div></div>`;
+            <div class="ca-acts"><button type="button" class="sim-btn primary" data-act="to-job" data-id="${b.id}" ${low ? 'disabled title="Under the hourly minimum"' : CA.data.jobs.some(j => j.brief_id === b.id) ? 'disabled title="This brief already has a job on the Jobs tab"' : ''}>Make a draft job</button>${delBtn(b)}</div></div>`;
     },
     jobs(j, L) {
         const link = httpUrl(j.apply_url);
@@ -187,14 +187,14 @@ const CARD = {
             <div class="ca-acts"><button type="button" class="sim-btn ghost" data-act="job-edit" data-id="${j.id}">Edit</button>${delBtn(j)}</div></div>`;
     },
     reports(r, L) {
-        const ev = httpUrl(r.evidence_url);
+        const ev = httpUrl(r.evidence_url), dr = CA.drafts[r.id] || {}, pub = k => dr[k] != null ? dr[k] : (r[k] || '');
         return `<div><h3>${esc(r.subject || 'No name given')}${pill(r.status)}</h3>
             <div class="ca-meta">${esc(r.kind || 'Other')}${r.platform ? ` · ${esc(r.platform)}` : ''} · ${esc(when(r.created_at))} · ${r.reporter_email ? `from <a href="mailto:${esc(r.reporter_email)}">${esc(r.reporter_email)}</a>` : 'anonymous'}</div>
             <div class="ca-note">${esc(r.details)}</div>
             ${ev ? `<div class="ca-row"><b>Evidence</b><a href="${esc(ev)}" target="_blank" rel="noopener noreferrer">${esc(ev)}</a> (an unchecked link: open with care)</div>` : ''}</div>
             <div class="ca-side">
-            <label class="ca-row"><b>Alert title (public)</b><input data-pub="title" data-id="${r.id}" maxlength="140" value="${esc(r.public_title || '')}" placeholder="e.g. “Pay a training fee to start”"></label>
-            <label class="ca-row"><b>Public summary</b><textarea data-pub="summary" data-id="${r.id}" maxlength="1500" placeholder="The warning signs, in your words. Leave out names and anything that identifies the reporter.">${esc(r.public_summary || '')}</textarea></label>
+            <label class="ca-row"><b>Alert title (public)</b><input data-pub="title" data-id="${r.id}" maxlength="140" value="${esc(pub('public_title'))}" placeholder="e.g. “Pay a training fee to start”"></label>
+            <label class="ca-row"><b>Public summary</b><textarea data-pub="summary" data-id="${r.id}" maxlength="1500" placeholder="The warning signs, in your words. Leave out names and anything that identifies the reporter.">${esc(pub('public_summary'))}</textarea></label>
             ${statusSelect(r, L.REPORT_STATUSES)}${noteBox(r)}${saved(r)}
             <div class="ca-acts"><button type="button" class="sim-btn primary" data-act="alert-save" data-id="${r.id}">Save alert text</button>${delBtn(r)}</div></div>`;
     },
@@ -246,11 +246,11 @@ app.addEventListener('click', async e => {
             if (!confirm('Delete this for good? This can’t be undone.')) return;
             await api({ action: DEL[CA.tab], id }); return load();
         }
-        if (act === 'to-job') { await api({ action: 'BRIEF_TO_JOB', id }); CA.tab = 'jobs'; CA.filter = 'all'; CA.q = ''; return load(); }
+        if (act === 'to-job') { b.disabled = true; try { await api({ action: 'BRIEF_TO_JOB', id }); } catch (err) { b.disabled = false; throw err; } CA.tab = 'jobs'; CA.filter = 'all'; CA.q = ''; return load(); }
         if (act === 'alert-save') {
             const v = k => app.querySelector(`[data-pub="${k}"][data-id="${id}"]`).value;
             await api({ action: 'REPORT_SET', id, publicTitle: v('title'), publicSummary: v('summary') });
-            const r = find(id); r.public_title = v('title'); r.public_summary = v('summary');
+            const r = find(id); r.public_title = v('title'); r.public_summary = v('summary'); delete CA.drafts[id];
             return note(id, '✓ Saved');
         }
     } catch (err) { if (id) note(id, err.message, true); else alert(err.message); }
@@ -269,11 +269,23 @@ app.addEventListener('change', async e => {
             }
         } else body.note = el.value;
         await api(body);
-        if (what === 'status') return load();
-        r.admin_note = el.value; note(id, '✓ Saved');
+        if (what === 'status') { if (CA.tab === 'reports') delete CA.drafts[id]; return load(); }
+        r.admin_note = el.value; delete CA.notes[CA.tab + id]; note(id, '✓ Saved');
     } catch (err) { if (what === 'status') el.value = r.status; note(id, err.message, true); }
 });
-app.addEventListener('input', e => { if (e.target.id === 'caSearch') { CA.q = e.target.value; renderList(); } });
+// What is typed but not saved yet is kept, so a search, a filter or another row's change (all redraw the list) doesn't wipe it.
+const JOB_FIELD = { title: 'title', company: 'company', roleType: 'role_type', hours: 'hours', applyUrl: 'apply_url', source: 'source', description: 'description' };
+function keepDraft(el) {
+    const id = parseInt(el.dataset.id, 10);
+    if (el.dataset.pub && id) { (CA.drafts[id] = CA.drafts[id] || {})[el.dataset.pub === 'title' ? 'public_title' : 'public_summary'] = el.value; return; }
+    if (el.dataset.set === 'note' && id) { (CA.notes[CA.tab + id] = el.value); return; }
+    if (CA.editJob && el.form && el.form.id === 'caJob') {
+        if (el.name === 'direct') CA.editJob.direct = el.checked ? 1 : 0;
+        else if (el.name === 'rateMin' || el.name === 'rateMax') CA.editJob[el.name === 'rateMin' ? 'rate_min_cents' : 'rate_max_cents'] = el.value === '' || isNaN(Number(el.value)) ? null : Math.round(Number(el.value) * 100);
+        else if (JOB_FIELD[el.name]) CA.editJob[JOB_FIELD[el.name]] = el.value;
+    }
+}
+app.addEventListener('input', e => { if (e.target.id === 'caSearch') { CA.q = e.target.value; renderList(); } else keepDraft(e.target); });
 app.addEventListener('submit', async e => {
     if (e.target.id !== 'caJob') return;
     e.preventDefault();

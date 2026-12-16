@@ -108,12 +108,16 @@ export async function refreshInsider(db, code) {
     const r = await db.prepare(`UPDATE community_members SET insider = 1, updated_at = datetime('now') WHERE code = ? AND insider = 0`).bind(code).run();
     return !!(r.meta && r.meta.changes);
 }
-export async function pioneerCount(db) {
-    const r = await db.prepare(`SELECT COUNT(*) AS n FROM community_members WHERE pioneer = 1`).first();
-    return (r && r.n) || 0;
+// Founding 50 Pioneers are the first FOUNDING_CAP people to join, by join order (the member's id): the spots used are
+// the highest id given so far, so removing a member never hands a Pioneer badge to someone who joined much later.
+export const PIONEER_SQL = `(SELECT CASE WHEN COALESCE(MAX(id), 0) < ${FOUNDING_CAP} THEN 1 ELSE 0 END FROM community_members)`;
+export async function pioneerSpotsUsed(db) {
+    const r = await db.prepare(`SELECT COALESCE(MAX(id), 0) AS n FROM community_members`).first();
+    return Math.min(FOUNDING_CAP, (r && r.n) || 0);
 }
 
-// What the public may see of a job / a Radar alert (the board and the Radar read only these).
+// What the public may see of a job / a Radar alert (the board and the Radar read only these). An alert carries the
+// admin's title and summary and the kind (one of REPORT_KINDS): nothing the reporter typed, not even where they saw it.
 export const publicJob = (j) => ({ id: j.id, title: j.title, company: j.company || '', roleType: j.role_type || '', description: j.description || '',
     rate: rateLabel(j.rate_min_cents, j.rate_max_cents), hours: j.hours || '', applyUrl: j.apply_url || '', direct: !!j.direct, publishedAt: j.published_at });
-export const publicAlert = (r) => ({ id: r.id, kind: r.kind || 'Other', platform: r.platform || '', title: r.public_title || '', summary: r.public_summary || '', publishedAt: r.published_at });
+export const publicAlert = (r) => ({ id: r.id, kind: r.kind || 'Other', title: r.public_title || '', summary: r.public_summary || '', publishedAt: r.published_at });

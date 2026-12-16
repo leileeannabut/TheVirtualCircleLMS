@@ -192,6 +192,41 @@ check((await get('view=stats')).body.alerts === 1, 'the alert is counted in the 
 r = await post({ action: 'REPORT_DELETE', id: rep.id }, boss);
 check(r.body.success && (await get('view=radar')).body.alerts.length === 0, 'an admin deletes a report, and its alert goes');
 
+// ---------- found in review ----------
+api._resetLimits();
+r = await post({ action: 'REPORT', kind: 'Client', platform: 'Upwork, client John Reyes of Acme Corp', details: 'He asked for my bank log-in before sending a contract.' });
+const rep2 = one(`SELECT id FROM community_reports ORDER BY id DESC`).id;
+await post({ action: 'REPORT_SET', id: rep2, status: 'Published', publicTitle: 'Asked for a bank log-in', publicSummary: 'A client asked for a bank log-in before any contract. Never share it.' }, boss);
+r = await get('view=radar');
+check(r.body.alerts.length === 1 && !('platform' in r.body.alerts[0]) && !/Upwork|John Reyes|Acme/.test(r.text) && r.body.alerts[0].kind === 'Client', 'the Radar shows nothing the reporter typed, not even where they saw it');
+r = await post({ action: 'REPORT_SET', id: rep2, publicSummary: '' }, boss);
+check(r.status === 400 && !!one(`SELECT public_summary FROM community_reports WHERE id = ?`, rep2).public_summary, 'the text of a live alert cannot be blanked');
+r = await post({ action: 'REPORT_SET', id: rep2, publicSummary: 'Never share a bank log-in with a client.' }, boss);
+check(r.body.success && (await get('view=radar')).body.alerts[0].summary === 'Never share a bank log-in with a client.', 'the text of a live alert can be edited');
+await post(briefBody({ email: 'two@startup.example' }));
+const brief2 = one(`SELECT id FROM community_briefs ORDER BY id DESC`).id;
+r = await post({ action: 'BRIEF_TO_JOB', id: brief2 }, boss);
+const again = await post({ action: 'BRIEF_TO_JOB', id: brief2 }, boss);
+check(r.body.success && again.status === 409 && one(`SELECT COUNT(*) AS n FROM community_jobs WHERE brief_id = ?`, brief2).n === 1, 'a brief becomes a job once: a second press is refused');
+await post({ action: 'BRIEF_SET', id: brief2, status: 'Matched' }, boss);
+sql.prepare(`DELETE FROM community_jobs WHERE brief_id = ?`).run(brief2);
+await post({ action: 'BRIEF_TO_JOB', id: brief2 }, boss);
+check(one(`SELECT status FROM community_briefs WHERE id = ?`, brief2).status === 'Matched', 'making a job from a Matched brief leaves its status alone');
+r = await post({ action: 'MEMBER_SET', id: 1 }, boss);
+const r2 = await post({ action: 'BRIEF_SET', id: brief2 }, boss);
+check(r.status === 400 && r2.status === 400, 'an admin change with nothing in it is refused, not logged as done');
+check((await get('view=member&code=' + second)).status === 404, 'a declined sign-up has no member panel');
+// the Founding 50 go by join order: no extra badges from sign-ups at the same moment, none handed out after a removal
+sql.exec(`DELETE FROM community_members; DELETE FROM sqlite_sequence WHERE name = 'community_members';`);
+for (let i = 0; i < 49; i++) { if (i % 5 === 0) api._resetLimits(); await post(member(3000 + i)); }
+api._resetLimits();
+await Promise.all([0, 1, 2, 3, 4].map((i) => post(member(4000 + i))));
+check(one(`SELECT COUNT(*) AS n FROM community_members`).n === 54 && one(`SELECT COUNT(*) AS n FROM community_members WHERE pioneer = 1`).n === 50, 'five people joining at once at 49 members: one more Pioneer, not five');
+await post({ action: 'MEMBER_DELETE', id: 3 }, boss);
+api._resetLimits();
+r = await post(member(5000));
+check(r.body.pioneer === false && (await get('view=stats')).body.pioneersLeft === 0, 'removing a Pioneer does not hand the badge to someone who joins later');
+
 // ---------- the pieces ----------
 check(c.cents('$8.50') === 850 && c.cents('abc') === null && c.cents(-1) === null && c.rateLabel(500, null) === '$5 an hour' && c.rateLabel(650, 900) === '$6.50 to $9 an hour', 'rates: dollars to cents and back');
 check(c.cleanUrl('example.com/x') === 'https://example.com/x' && c.cleanUrl('javascript:alert(1)') === '' && c.cleanUrl('https://user:pw@example.com') === '' && c.cleanUrl('http://localhost') === '', 'links: web addresses only');
