@@ -142,7 +142,7 @@ function renderMail() {
         const k = m.kinds[kind], d = CA.mail[kind], none = !k.items.length && !k.underWay, off = !m.configured || !m.audience;
         return `<div class="sim-card"><h3 style="margin:0 0 4px;color:var(--navy);">${esc(k.name)}</h3>
             <div class="ca-meta">${k.underWay ? `A send is under way: ${k.underWay.recipients} sent so far${k.underWay.error ? ' · stopped on: ' + esc(k.underWay.error) : ''}. Press Send to carry on.`
-                : k.items.length ? `${k.items.length} ${kind === 'jobs' ? 'job' : 'alert'}${k.items.length === 1 ? '' : 's'} published since the last one${k.later ? ` (an email lists ${k.items.length}; ${k.later} more will go in the next)` : ''}:` : `Nothing new to send: no ${kind === 'jobs' ? 'job' : 'alert'} has been published since the last one.`}</div>
+                : k.items.length ? `${k.items.length} ${kind === 'jobs' ? 'job' : 'alert'}${k.items.length === 1 ? '' : 's'} ${k.later ? `waiting. The oldest ${k.items.length} go in this email, the other ${k.later} in later ones` : 'published since the last one'}:` : `Nothing new to send: no ${kind === 'jobs' ? 'job' : 'alert'} has been published since the last one.`}</div>
             ${k.items.length ? `<ul class="ca-row" style="margin:0 0 10px;padding-left:18px;">${k.items.map(x => item(kind, x)).join('')}</ul>` : ''}
             ${none ? '' : `<div class="ca-form" style="grid-template-columns:1fr;">
                 <label>Subject<input data-mail="subject" data-kind="${kind}" maxlength="140" value="${esc(k.underWay ? k.underWay.subject : (d.subject != null ? d.subject : k.subject))}" ${k.underWay ? 'disabled' : ''}></label>
@@ -188,8 +188,8 @@ async function mailSend(kind, btn) {
         const o = document.getElementById('caMail-' + kind); if (o) o.textContent = '';
     } catch (err) {
         // show where the send really is (it may be under way now, with its own subject), then the reason
-        CA.mail[kind] = {};
         await load().catch(() => {});
+        if (CA.data.mail.kinds[kind].underWay) { CA.mail[kind] = {}; render(); }   // (what was typed is kept unless a send is now under way with its own)
         const o = document.getElementById('caMail-' + kind);
         if (o) { o.className = 'ca-saved bad'; o.textContent = err.message + (total ? ` (${total} sent before that)` : ''); }
         else btn.disabled = false;

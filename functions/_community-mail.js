@@ -48,9 +48,15 @@ export async function memberUnsubOk(env, m, token) {
 // so that a mail app does not make it clickable either (hxxp://).
 const L = (url) => `\u0001${url}\u0002`;
 const typed = (s) => String(s == null ? '' : s).replace(/[\u0001\u0002]/g, '');
-const defang = (s) => typed(s).replace(/https?:\/\//gi, 'hxxp://').replace(/\bwww\./gi, 'www[.]');
-// a first name that is really an address or a pitch is not repeated in our email
-const hello = (m) => { const n = typed(m.first_name).trim(); return !n || /https?:|www\.|[\/:@]|\.[a-z]{2}/i.test(n) ? 'there' : n; };
+// (a web address, a bare domain such as scam-site.com or bit.ly/x, an email address: each is broken so it stays readable but dead)
+export const defang = (s) => typed(s).replace(/\b[a-z][a-z0-9+.-]*:\/\//gi, (m) => (/^https?:/i.test(m) ? 'hxxp' : m.slice(0, -3)) + '[://]')
+    .replace(/([\p{L}\p{N}_-])\.(?=\p{Ll}{2,})/gu, '$1[.]').replace(/([\p{L}\p{N}._-])@(?=[\p{L}\p{N}])/gu, '$1[at]');
+// Greeted by first name only when it looks like one (letters, spaces, ' - .; "Ma.Theresa" is one, "evil.com" and "call 0917…" are
+// not): the welcome goes to an address nobody has confirmed, so it must not carry a stranger's message.
+export const hello = (m) => {
+    const n = typed(m.first_name).trim();
+    return n && n.length <= 40 && /^[\p{L}\p{M}][\p{L}\p{M} .'’-]*$/u.test(n) && !/[\p{L}\p{M}]{3,}\.[\p{L}\p{M}]{2,}/u.test(n) ? n : 'there';
+};
 export function mailHtml(body, unsub) {
     const paras = esc(body).split(/\n{2,}/).map((p) => `<p style="margin:0 0 14px">${p.replace(/\u0001([^\u0002]*)\u0002/g, '<a href="$1">$1</a>').replace(/\n/g, '<br>')}</p>`).join('');
     return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#16214f;max-width:560px">${paras}
@@ -105,9 +111,16 @@ export async function pendingCount(db, kind) {
     const r = await db.prepare(`SELECT COUNT(*) AS n FROM ${TABLE[kind]} WHERE ${pendingSql[kind]}`).first();
     return (r && r.n) || 0;
 }
+// at: a time marks them as gone out (only those not marked yet); null puts them back (a send that never started)
 const markEmailed = async (db, kind, items, at) => {
     const ids = items.map((x) => Number(x.id)).filter(Number.isInteger);
-    if (ids.length) await db.prepare(`UPDATE ${TABLE[kind]} SET emailed_at = ? WHERE id IN (${ids.map(() => '?').join(',')})`).bind(at, ...ids).run();
+    if (ids.length) await db.prepare(`UPDATE ${TABLE[kind]} SET emailed_at = ? WHERE id IN (${ids.map(() => '?').join(',')})${at ? ' AND emailed_at IS NULL' : ''}`).bind(at, ...ids).run();
+};
+// A send that reached nobody is closed as failed and its items go back to "still to send". The items are put back first: if the
+// second statement does not happen the send is still under way and can be pressed again, so nothing is lost.
+const fail = async (db, kind, send, items, error) => {
+    await markEmailed(db, kind, items, null);
+    await db.prepare(`UPDATE community_sends SET status = 'Failed', error = ?, lock_until = NULL, finished_at = datetime('now') WHERE id = ?`).bind(error, send.id).run();
 };
 export const defaultSubject = (kind, items) => kind === 'jobs'
     ? `Verified Job Drop: ${items.length} new role${items.length === 1 ? '' : 's'} at $${MIN_RATE_CENTS / 100} an hour or more`
@@ -117,7 +130,7 @@ export function digestBody(kind, base, m, intro, items) {
     if (intro) parts.push(typed(intro));
     if (kind === 'jobs') {
         parts.push(`This week's verified jobs. Every role was checked by our team, pays at least $${MIN_RATE_CENTS / 100} an hour and charges no fee to apply.`);
-        for (const j of items) parts.push([`${typed(j.title)}${j.company ? ', ' + typed(j.company) : ''}${j.direct ? ' (direct hire)' : ''}`, [j.rate, typed(j.hours)].filter(Boolean).join(' · '), j.applyUrl ? `How to apply: ${L(typed(j.applyUrl))}` : `Details: ${L(base + '/jobs.html')}`].join('\n'));
+        for (const j of items) parts.push([`${defang(j.title)}${j.company ? ', ' + defang(j.company) : ''}${j.direct ? ' (direct hire)' : ''}`, [j.rate, defang(j.hours)].filter(Boolean).join(' · '), j.applyUrl ? `How to apply: ${L(typed(j.applyUrl))}` : `Details: ${L(base + '/jobs.html')}`].join('\n'));
         parts.push(`The full board:\n${L(base + '/jobs.html')}`);
     } else {
         parts.push(`This week's red flags. Members reported them, our team checked them, and names are left out.`);
@@ -155,7 +168,6 @@ export async function sendStep(env, base, kind, { subject, intro, by }) {
         // (OR IGNORE: the index allows one 'Sending' row a kind, so of two presses at once only one starts it; the other joins it)
         const made = await db.prepare(`INSERT OR IGNORE INTO community_sends (kind, subject, intro, items, created_by) VALUES (?, ?, ?, ?, ?)`)
             .bind(kind, subject || defaultSubject(kind, items), intro || null, JSON.stringify(items), by || null).run();
-        if (made.meta && made.meta.changes) await markEmailed(db, kind, items, new Date().toISOString());
         send = await db.prepare(`SELECT * FROM community_sends WHERE kind = ? AND status = 'Sending' ORDER BY id DESC LIMIT 1`).bind(kind).first();
         if (!send) return { ok: false, busy: true, error: 'This email is being sent right now. Give it a moment.' };
     }
@@ -165,6 +177,7 @@ export async function sendStep(env, base, kind, { subject, intro, by }) {
     if (!(lock.meta && lock.meta.changes)) return { ok: false, busy: true, error: 'This email is being sent right now. Give it a moment.' };
     send = await db.prepare(`SELECT * FROM community_sends WHERE id = ?`).bind(send.id).first();   // read under the lock: where it really is
     const items = JSON.parse(send.items);
+    await markEmailed(db, kind, items, now.toISOString());   // (every step, so a start that was cut short is put right by the next press)
     const members = ((await db.prepare(`SELECT id, email, first_name, code FROM community_members WHERE id > ? AND ${audienceSql} ORDER BY id LIMIT ?`).bind(send.cursor_id, STEP).all()).results) || [];
     let sent = 0, skipped = 0;
     if (members.length) {
@@ -173,14 +186,19 @@ export async function sendStep(env, base, kind, { subject, intro, by }) {
         const r = await sendMarketingBatch(env, messages, 'circle-' + kind);
         if (!r.ok) {
             // nothing of this step went out: the send stays where it was and can be pressed again (or is closed as failed if it never started)
-            await db.prepare(`UPDATE community_sends SET lock_until = NULL, error = ?, status = CASE WHEN recipients = 0 AND cursor_id = 0 THEN 'Failed' ELSE status END,
-                finished_at = CASE WHEN recipients = 0 AND cursor_id = 0 THEN datetime('now') ELSE finished_at END WHERE id = ?`).bind(r.error, send.id).run();
-            if (send.recipients === 0 && send.cursor_id === 0) await markEmailed(db, kind, items, null);   // it never started: its items are still to send
+            if (send.recipients === 0 && send.cursor_id === 0) await fail(db, kind, send, items, r.error);
+            else await db.prepare(`UPDATE community_sends SET lock_until = NULL, error = ? WHERE id = ?`).bind(r.error, send.id).run();
             return { ok: false, error: r.error, id: send.id };
         }
         sent = r.sent; skipped = r.refused.length;
     }
     const cursor = members.length ? members[members.length - 1].id : send.cursor_id;
+    // the end of the list and not one email was accepted (every address refused): that is not a sent email
+    if (members.length < STEP && send.recipients + sent === 0) {
+        const error = 'The mail service accepted none of the addresses, so nothing was sent.';
+        await fail(db, kind, send, items, error);
+        return { ok: false, error, id: send.id };
+    }
     // The step has gone out, so where it got to must be written down: tried three times (every value is absolute, so a repeat
     // changes nothing). If it still cannot be saved the lock is left to run out and the desk is told not to press again blindly.
     let left = 0, saved = false;

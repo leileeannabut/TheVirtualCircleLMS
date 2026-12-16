@@ -285,13 +285,14 @@ check(r.body.success && w.To === 'boss@example.com' && w.Subject === '[Test] Loo
     'a test copy goes to one address, lists the published jobs only, and is not counted as a send');
 r = await post({ action: 'MAIL_TEST', kind: 'jobs', to: 'not-an-address' }, boss);
 check(r.status === 400, 'a test needs a real address');
+sql.exec(`UPDATE community_members SET first_name = 'Vee' WHERE email = 'va6000@example.com'`);
 const before = outbox.length;
 r = await post({ action: 'MAIL_SEND', kind: 'jobs', intro: 'A big week.' }, boss);
 const drop = outbox.slice(before);
 check(r.body.done === true && r.body.sent === 2 && drop.length === 2 && !drop.some((x) => x.To === 'va6001@example.com') && drop.every((x) => x.Tag === 'circle-jobs' && x.Headers.some((h) => h.Name === 'List-Unsubscribe')),
     'the Job Drop goes to every member but the one who unsubscribed, each with an unsubscribe link');
 const toM0 = drop.find((x) => x.To === 'va6000@example.com'), m0 = one(`SELECT * FROM community_members WHERE email = 'va6000@example.com'`);
-check(toM0.TextBody.includes('Hi VA 6000,') && toM0.TextBody.includes('?ref=' + m0.code) && toM0.TextBody.includes('How to apply: https://lawco.example/apply') && toM0.TextBody.includes('$7 an hour') && !/va6002|Secret draft/.test(toM0.TextBody),
+check(toM0.TextBody.includes('Hi Vee,') && toM0.TextBody.includes('?ref=' + m0.code) && toM0.TextBody.includes('How to apply: https://lawco.example/apply') && toM0.TextBody.includes('$7 an hour') && !/va6002|Secret draft/.test(toM0.TextBody),
     'each copy is that member\'s own (their name, their invite link) and lists the job with its rate and how to apply');
 check(toM0.HtmlBody.includes('<a href="https://lawco.example/apply">') && !/<script|onerror/i.test(toM0.HtmlBody), 'the HTML copy links the apply address and carries no script');
 let srow = one(`SELECT * FROM community_sends ORDER BY id DESC`);
@@ -346,7 +347,7 @@ const rid4 = one(`SELECT id FROM community_reports ORDER BY id DESC`).id;
 await post({ action: 'REPORT_SET', id: rid4, status: 'Published', publicTitle: 'Fake payroll page', publicSummary: 'The post sends applicants to http://paypa1-verify.example/login and www.paypa1.example to "set up payroll".' }, boss);
 r = await post({ action: 'MAIL_SEND', kind: 'radar', intro: 'See https://typed.example/a for more.' }, boss);
 w = outbox[outbox.length - 1];
-check(r.body.done && w.TextBody.includes('hxxp://paypa1-verify.example/login') && w.TextBody.includes('www[.]paypa1.example') && !/href="[^"]*(paypa1|typed\.example)/.test(w.HtmlBody) && w.HtmlBody.includes('<a href="https://portal.example/red-flags.html">'),
+check(r.body.done && w.TextBody.includes('hxxp[://]paypa1-verify[.]example/login') && w.TextBody.includes('www[.]paypa1[.]example') && !/href="[^"]*(paypa1|typed\.example)/.test(w.HtmlBody) && w.HtmlBody.includes('<a href="https://portal.example/red-flags.html">'),
     'an address quoted in a scam alert is never clickable in the email (hxxp://), nor is one in the admin\'s line; our own pages are');
 // two presses at once on a new email: one send, one copy each
 for (let i = 0; i < 3; i++) await addJob('Role ' + i);
@@ -383,7 +384,28 @@ check(r.status === 400 && srow.status === 'Failed' && retried.body.done && outbo
 await addJob('For the bounced'); refuse = () => true; o0 = outbox.length;
 globalThis.fetch = ((f) => async (url, init) => { if (refuse && refuse.setup) return new Response(JSON.stringify(JSON.parse(init.body).map(() => ({ ErrorCode: 1235, Message: 'The stream does not exist' })))); return f(url, init); })(globalThis.fetch);
 r = await post({ action: 'MAIL_SEND', kind: 'jobs' }, boss);
-check(r.body.done === true && r.body.sent === 0 && r.body.skipped === 3 && one(`SELECT status FROM community_sends ORDER BY id DESC`).status === 'Sent', 'a step whose addresses all bounced before is skipped, not stuck: the send finishes');
+check(r.status === 400 && /accepted none/.test(r.body.error) && one(`SELECT status FROM community_sends ORDER BY id DESC`).status === 'Failed' && one(`SELECT emailed_at FROM community_jobs WHERE title = 'For the bounced'`).emailed_at === null,
+    'every address refused as bounced: not stuck and not called sent; the job is still to send');
+refuse = (msg) => msg.To !== 'va7001@example.com';
+r = await post({ action: 'MAIL_SEND', kind: 'jobs' }, boss);
+check(r.body.done === true && r.body.sent === 1 && r.body.skipped === 2 && outbox[outbox.length - 1].TextBody.includes('For the bounced'), 'some addresses refused: they are skipped and the rest get it');
+refuse = () => true;
+globalThis.fetch = ((f) => async (url, init) => { if (refuse && refuse.invalid) return new Response(JSON.stringify(JSON.parse(init.body).map(() => ({ ErrorCode: 300, Message: "Invalid 'From' address" })))); return f(url, init); })(globalThis.fetch);
+await addJob('For the bad sender'); refuse = { invalid: true };
+r = await post({ action: 'MAIL_SEND', kind: 'jobs' }, boss);
+check(r.status === 400 && /Invalid 'From'/.test(r.body.error) && one(`SELECT emailed_at FROM community_jobs WHERE title = 'For the bad sender'`).emailed_at === null, 'a mistyped sender (every message refused as invalid) is a set-up failure, not a finished send');
+refuse = null; await post({ action: 'MAIL_SEND', kind: 'jobs' }, boss);
+// a start that was cut short (the send row made, its jobs not marked yet) is put right by the next press
+await addJob('Cut short');
+sql.prepare(`INSERT INTO community_sends (kind, subject, items) VALUES ('jobs', 'Cut short', ?)`).run(JSON.stringify([{ id: one(`SELECT id FROM community_jobs WHERE title = 'Cut short'`).id, title: 'Cut short', rate: '$7 an hour' }]));
+r = await post({ action: 'MAIL_SEND', kind: 'jobs' }, boss);
+check(r.body.done && !!one(`SELECT emailed_at FROM community_jobs WHERE title = 'Cut short'`).emailed_at && (await post({ action: 'MAIL_SEND', kind: 'jobs' }, boss)).status === 400, 'a start that was cut short is carried on and its jobs are not sent a second time');
+// names and quoted addresses
+const hi = (n) => mailMod.hello({ first_name: n });
+check(['Ma.Theresa', 'Ma. Cristina', 'Jr.Mark', 'José', 'Mary-Ann', "D'Angelo", 'J.R.'].every((n) => hi(n) === n) && ['evil.com', 'пример.рф', 'evil。com', 'URGENT call 0917 123 4567', 'Ann/Joy', 'a@b.co', 'x'.repeat(41), ''].every((n) => hi(n) === 'there'),
+    'the greeting uses a first name only when it looks like one');
+const dead = mailMod.defang('They use paypa1-support.com, bit.ly/abc, t.me/scamjobs, hr@scam.com, ftp://x.com and https://a.example/b. Do not pay. Ask e.g. the admins.');
+check(dead === 'They use paypa1-support[.]com, bit[.]ly/abc, t[.]me/scamjobs, hr[at]scam[.]com, ftp[://]x[.]com and hxxp[://]a[.]example/b. Do not pay. Ask e.g. the admins.', 'addresses quoted in an alert (links, bare domains, emails) are broken so no mail app links them; sentences are left alone');
 await addJob('For the wrong stream'); refuse = { setup: true };
 r = await post({ action: 'MAIL_SEND', kind: 'jobs' }, boss);
 check(r.status === 400 && /stream does not exist/.test(r.body.error) && one(`SELECT status FROM community_sends ORDER BY id DESC`).status === 'Failed' && one(`SELECT emailed_at FROM community_jobs WHERE title = 'For the wrong stream'`).emailed_at === null, 'a set-up refusal (a wrong stream) is reported as one, and nothing is marked as sent');
