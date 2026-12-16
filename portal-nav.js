@@ -164,7 +164,7 @@ const PortalNav = {
         try { const raw = sessionStorage.getItem('TVC_SESSION_V1') || localStorage.getItem('TVC_SESSION_V1'); const s = raw && raw !== 'null' ? JSON.parse(raw) : null; return !!s && s.username === 'MASTERLEI'; }
         catch (e) { return false; }
     },
-    // The admin top bar. active: 'orient' | 'sys' | 'decks' | 'monitor' | 'attendance' | 'referrals' | 'growth'; opts.back as in html()
+    // The admin top bar. active: 'orient' | 'sys' | 'decks' | 'monitor' | 'attendance' | 'referrals' | 'community' | 'growth'; opts.back as in html()
     // It fits one line at 1440px: the everyday destinations are pills, and Training Decks, Referrals and Switch view
     // sit under More (the More pill lights up when the page is one of them; Switch view comes out as its own lit pill
     // while the trainee view is on, so the way back is never hidden).
@@ -180,11 +180,12 @@ const PortalNav = {
         // it goes on those pages, and the smoke test wants the Back button on every page.
         const tv = PortalNav.traineeView();
         const switchBtn = (cls) => `<button type="button" class="${cls}" onclick="PortalNav.switchView()" title="${tv ? 'Back to the admin view' : 'See Virtual Circle Training Hub as a trainee does'}"${tv ? ' aria-pressed="true"' : ''}>${cls ? '' : PortalNav.icon('eye')}${tv ? 'Admin view' : 'Switch view'}</button>`;
-        const moreOn = active === 'decks' || active === 'referrals' || active === 'growth';
-        const more = `<button type="button" class="pn-pill pn-more${moreOn ? ' on' : ''}" aria-haspopup="true" aria-expanded="false" onclick="PortalNav.toggleMenu(this, event)" title="Training Decks, Referrals, Switch view">More${PortalNav.icon('chevron-down', 'tvc-ico pn-caret')}</button>`
+        const moreOn = active === 'decks' || active === 'referrals' || active === 'community' || active === 'growth';
+        const more = `<button type="button" class="pn-pill pn-more${moreOn ? ' on' : ''}" aria-haspopup="true" aria-expanded="false" onclick="PortalNav.toggleMenu(this, event)" title="Training Decks, Referrals, The Circle, Switch view">More${PortalNav.icon('chevron-down', 'tvc-ico pn-caret')}</button>`
             + `<div class="pn-menu">`
             + item('decks', '/decks/', 'slides', 'Training Decks', 'Every training deck, in The Virtual Circle look')
             + item('referrals', '/referrals.html', 'user-plus', 'Referrals', 'People referred from “Got a referral?” on the home page')
+            + item('community', '/community-admin.html', 'globe', 'The Circle', 'The free community: members, role briefs, verified jobs and scam reports')
             + (PortalNav.isMasterView() || active === 'growth' ? item('growth', '/growth.html', 'trend', 'Growth', 'Funnels, SEO & AI search, the Auto Marketer and leads (Master Account)') : '')
             + (tv ? '' : switchBtn(''))
             + `</div>`;
