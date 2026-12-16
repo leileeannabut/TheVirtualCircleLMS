@@ -116,7 +116,7 @@ A free community for Filipino VAs, and direct hiring for founders with no placem
 **Public pages** (no sign-in, linked from **The Circle** on the main page):
 
 - `/community.html`: what The Circle is, with live numbers (members, Founding 50 Pioneer spots left, open jobs, published alerts).
-- `/join-circle.html`: the join form (name, email, niche, where they are based, experience, biggest frustration, consent). A new member gets an invite link (`/join-circle.html?ref=CODE`). The first 50 members are **Founding 50 Pioneers**. When 3 people join with a member's link, that member becomes a **Circle Insider**.
+- `/join-circle.html`: the join form (name, email, niche, where they are based, experience, biggest frustration, consent). A new member gets an invite link (`/join-circle.html?ref=CODE`). The invite link shows on the page straight away; the emails start once they confirm their address. The first 50 members are **Founding 50 Pioneers**. When 3 people join with a member's link, that member becomes a **Circle Insider**.
 - `/jobs.html`: the verified job board. Only jobs an admin set to Published appear, and nothing under **$5 an hour** can be published.
 - `/red-flags.html`: the Red-Flag Radar (published scam alerts) and the report form. A report may be anonymous.
 - `/hire.html`: a founder's role brief ("Post a direct role").
@@ -134,8 +134,9 @@ The four list tabs have search, a status filter, an admin note and a CSV downloa
 
 **Emails to members** (through Postmark, the same account as the practice emails: `POSTMARK_SERVER_TOKEN` and `EMAIL_FROM`; until both are set, the Emails tab says so and nothing is sent):
 
-- **The welcome** goes out when someone joins: their invite link, the job board, the Radar and the VA community. If someone joins again with an email that is already in, the invite link is emailed to that address again (once a day at most), so a member who lost it can get it back.
-- **The Job Drop and the Radar email** go when an admin presses Send, to every member who was not declined and has not unsubscribed. The Radar email carries the alert title and public summary only. Only links the portal itself puts in are clickable; a web or email address quoted in a scam alert or a job is broken up (`hxxp[://]scam-site[.]com`) so no mail app makes it a link. A member is greeted by first name only when it looks like a name.
+- **The confirmation** goes out when someone joins: one link to press, and nothing typed in the form is repeated in it. Until the link is pressed, that address gets no other email from The Circle, so nobody can sign up someone else's address and have them emailed. A member who has not confirmed shows **Email not confirmed** on the Members tab, with **Send the confirmation again** (once a day at most).
+- **The welcome** goes out when the address is confirmed: their invite link, the job board, the Radar and the VA community. If someone joins again with an email that is already in, that address is emailed again (once a day at most): the confirmation if it is not confirmed yet, otherwise the invite link, so a member who lost it can get it back.
+- **The Job Drop and the Radar email** go when an admin presses Send, to every member who confirmed their email, was not declined and has not unsubscribed. The Radar email carries the alert title and public summary only. Only links the portal itself puts in are clickable; a web or email address quoted in a scam alert or a job is broken up (`hxxp[://]scam-site[.]com`) so no mail app makes it a link. A member is greeted by first name only when it looks like a name.
 - Every email has an unsubscribe link, and mail apps show their own one-click unsubscribe. Unsubscribing turns off the Job Drop and Radar emails for that member only (shown as **Unsubscribed** on the Members tab); they stay a member.
 - Emails go on Postmark's broadcast stream (`POSTMARK_MARKETING_STREAM`, default `broadcast`), 500 members per request. A send that stops part-way carries on from where it stopped when Send is pressed again; nobody gets a second copy.
 

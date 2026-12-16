@@ -61,7 +61,7 @@
     var ref = cleanCode(q.get('ref'));
     if (ref.length === 8) store(REF_KEY, ref);
 
-    function showMember(m) {
+    function showMember(m, note) {
         var box = $('c-welcome');
         if (!box) return;
         var link = location.origin + '/join-circle.html?ref=' + m.code, n = Math.min(m.invites || 0, m.goal || 3), goal = m.goal || 3;
@@ -71,6 +71,7 @@
             + (m.insider ? '<span class="c-chip c-g">Circle Insider</span>' : '')
             + (m.status === 'Approved' ? '<span class="c-chip c-ok">Member</span>' : '<span class="c-chip">Request received</span>') + '</div>'
             + '<h2>You\'re in, ' + esc(m.firstName) + '.</h2>'
+            + (note ? '<p class="c-note" role="status">' + esc(note) + '</p>' : '')
             + '<p class="c-lead">' + (m.insider
                 ? 'You brought ' + esc(m.invites) + ' VAs into The Circle and earned the Circle Insider badge. Keep sharing: every VA you bring in makes the Radar and the job board stronger.'
                 : 'Invite ' + goal + ' VA friends with your link. When ' + goal + ' of them join, you earn the Circle Insider badge.') + '</p>'
@@ -96,12 +97,17 @@
     }
     if ($('c-join')) {
         var mine = cleanCode(q.get('code')) || store(CODE_KEY);
-        if (mine.length === 8) get('member', '&code=' + mine).then(function (j) { if (j.success) { store(CODE_KEY, j.member.code); showMember(j.member); } else { try { localStorage.removeItem(CODE_KEY); } catch (e) { /* nothing saved */ } } }).catch(function () {});
+        // back from the link in the confirmation email (?confirmed=1&code=… or ?confirmed=0)
+        var conf = q.get('confirmed'), confNote = conf === '1' ? 'Your email is confirmed. Your invite link is on its way to your inbox, and the Job Drop and the Radar will follow.' : '';
+        if (conf === '0') { var bad = $('c-ref-note'); if (bad) { bad.hidden = false; bad.textContent = 'That confirmation link did not work. Join again with the same email and we will send you a new one.'; } }
+        if (conf) try { history.replaceState(null, '', location.pathname); } catch (e) { /* the address just stays as it is */ }
+        if (mine.length === 8) get('member', '&code=' + mine).then(function (j) { if (j.success) { store(CODE_KEY, j.member.code); showMember(j.member, confNote); } else { try { localStorage.removeItem(CODE_KEY); } catch (e) { /* nothing saved */ } } }).catch(function () {});
         if (ref.length === 8 || store(REF_KEY)) { var r = $('c-ref-note'); if (r) r.hidden = false; }
         wire('c-join', 'JOIN', function (j, form, msg) {
-            if (j.already || !j.code) return say(msg, 'You\'re already in The Circle with that email. Your invite link is saved on the device you joined from. If our emails are on for you, we also send it to that address again, once a day at most.', true);
+            if (j.already || !j.code) return say(msg, 'You\'re already in The Circle with that email. Your invite link is saved on the device you joined from. We have also emailed that address (once a day at most): the link to confirm it, or your invite link if it is already confirmed.', true);
             store(CODE_KEY, j.code);
-            showMember({ code: j.code, firstName: j.firstName, pioneer: j.pioneer, insider: false, invites: 0, goal: j.goal, status: 'Pending' });
+            showMember({ code: j.code, firstName: j.firstName, pioneer: j.pioneer, insider: false, invites: 0, goal: j.goal, status: 'Pending' },
+                j.confirm ? 'One more step: we sent a link to your email. Press it to confirm the address, so the Job Drop and the Radar can reach you. (Check spam if you do not see it.)' : '');
         });
     }
 

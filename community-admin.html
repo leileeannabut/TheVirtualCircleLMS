@@ -40,6 +40,8 @@
     .ca-pill.good { background: #dcfce7; color: #166534; }
     .ca-pill.gold { background: var(--tvc-gold-soft, #fff0bf); color: #6b4a00; }
     .ca-pill.off { background: #f1f5f9; color: #334155; }
+    .ca-linkbtn { background: none; border: 0; padding: 0; font: 600 .82rem/1.2 inherit; color: #1d4ed8; text-decoration: underline; cursor: pointer; }
+    .ca-linkbtn[disabled] { color: #475569; text-decoration: none; cursor: default; }
     .ca-saved { font-size: 12px; color: #166534; min-height: 16px; }
     .ca-saved.bad { color: #b91c1c; }
     .ca-form { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: 14px; }
@@ -155,7 +157,7 @@ function renderMail() {
     };
     document.getElementById('app').innerHTML = tabsHtml() + `
         ${m.configured ? '' : `<div class="sim-card" style="margin-bottom:12px;border-left:4px solid #b45309;"><b>Email is not set up yet.</b> Nothing is sent to members until it is: the welcome email, the Job Drop and the Radar all need <code>POSTMARK_SERVER_TOKEN</code> (a secret) and <code>EMAIL_FROM</code> in Cloudflare → Settings → Variables and Secrets, and a Broadcast stream in Postmark (see the README, “The Circle”).</div>`}
-        <div class="ca-meta" style="margin-bottom:12px;">${m.audience} member${m.audience === 1 ? '' : 's'} get these emails${m.unsubscribed ? ` · ${m.unsubscribed} unsubscribed` : ''}. New members get a welcome email with their invite link when they join. Every email has a one-click unsubscribe link.</div>
+        <div class="ca-meta" style="margin-bottom:12px;">${m.audience} member${m.audience === 1 ? '' : 's'} get these emails${m.unconfirmed ? ` · ${m.unconfirmed} ${m.unconfirmed === 1 ? 'has' : 'have'} not confirmed their email yet` : ''}${m.unsubscribed ? ` · ${m.unsubscribed} unsubscribed` : ''}. A new member is sent a link to confirm their email; once they press it they get the welcome with their invite link, and these emails. Every email has a one-click unsubscribe link.</div>
         <label class="ca-row" style="display:block;max-width:420px;margin-bottom:12px;"><b>Send tests to</b><input type="email" data-mail="to" value="${esc(CA.mail.to)}" placeholder="you@example.com" style="font:inherit;font-size:13px;border:1px solid #cbd5e1;border-radius:10px;padding:7px 10px;width:100%;box-sizing:border-box;"></label>
         <div class="ca-list">${card('jobs')}${card('radar')}</div>
         <div class="topic-group-head" style="margin-top:22px;"><h2>Sent</h2></div>
@@ -220,7 +222,7 @@ const field = (label, v) => v ? `<div class="ca-row"><b>${label}</b>${esc(v)}</d
 const CARD = {
     members(m, L) {
         const goal = CA.data.rules.insiderInvites;
-        return `<div><h3>${esc([m.first_name, m.last_name].filter(Boolean).join(' '))}${pill(m.status)}${m.pioneer ? '<span class="ca-pill gold">Founding 50</span>' : ''}${m.insider ? '<span class="ca-pill gold">Circle Insider</span>' : ''}${m.emails_off ? '<span class="ca-pill off">Unsubscribed</span>' : ''}</h3>
+        return `<div><h3>${esc([m.first_name, m.last_name].filter(Boolean).join(' '))}${pill(m.status)}${m.pioneer ? '<span class="ca-pill gold">Founding 50</span>' : ''}${m.insider ? '<span class="ca-pill gold">Circle Insider</span>' : ''}${m.emails_off ? '<span class="ca-pill off">Unsubscribed</span>' : ''}${!m.confirmed_at && !m.emails_off && m.status !== 'Declined' ? `<span class="ca-pill off">Email not confirmed</span>${CA.data.mail.configured ? ` <button type="button" class="ca-linkbtn" data-act="confirm-send" data-id="${m.id}">Send the confirmation again</button>` : ''}` : ''}</h3>
             <div class="ca-meta"><a href="mailto:${esc(m.email)}">${esc(m.email)}</a> · joined ${esc(when(m.created_at))}</div>
             ${field('Niche', m.niche)}${field('Based in', m.island)}${field('Experience', m.experience)}
             <div class="ca-row"><b>Invite code</b>${esc(m.code)} · ${m.invites} of ${goal} invites joined</div>
@@ -304,6 +306,11 @@ app.addEventListener('click', async e => {
         if (act === 'mail-test') return mailTest(b.dataset.kind);
         if (act === 'mail-send') return mailSend(b.dataset.kind, b);
         if (act === 'csv') return downloadCsv();
+        if (act === 'confirm-send') {
+            b.disabled = true;
+            try { await api({ action: 'MEMBER_CONFIRM_SEND', id }); b.textContent = '✓ Sent'; } catch (err) { b.disabled = false; throw err; }
+            return;
+        }
         if (act === 'job-new') { CA.editJob = {}; return render(); }
         if (act === 'job-cancel') { CA.editJob = null; return render(); }
         if (act === 'job-edit') { CA.editJob = Object.assign({}, find(id)); render(); return document.getElementById('caJob').scrollIntoView({ block: 'start' }); }
@@ -362,7 +369,7 @@ app.addEventListener('submit', async e => {
 });
 function downloadCsv() {
     const COLS = {
-        members: ['created_at', 'first_name', 'last_name', 'email', 'niche', 'island', 'experience', 'frustration', 'code', 'referred_by', 'invites', 'pioneer', 'insider', 'emails_off', 'status', 'admin_note'],
+        members: ['created_at', 'first_name', 'last_name', 'email', 'niche', 'island', 'experience', 'frustration', 'code', 'referred_by', 'invites', 'pioneer', 'insider', 'emails_off', 'confirmed_at', 'status', 'admin_note'],
         briefs: ['created_at', 'name', 'email', 'company', 'website', 'role_title', 'responsibilities', 'hours_per_week', 'tools', 'rate_min_cents', 'rate_max_cents', 'timezone', 'status', 'admin_note'],
         jobs: ['created_at', 'title', 'company', 'role_type', 'description', 'rate_min_cents', 'rate_max_cents', 'hours', 'apply_url', 'source', 'direct', 'status', 'verified_by', 'published_at'],
         reports: ['created_at', 'kind', 'subject', 'platform', 'details', 'evidence_url', 'reporter_email', 'status', 'public_title', 'public_summary', 'published_at', 'admin_note'],

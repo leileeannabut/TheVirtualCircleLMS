@@ -238,32 +238,72 @@ globalThis.fetch = async (url, init) => {
     const res = list.map((m) => (typeof refuse === 'function' && refuse(m) ? { ErrorCode: 406, Message: 'Inactive recipient' } : (outbox.push(m), { ErrorCode: 0, Message: 'OK' })));
     return new Response(JSON.stringify(Array.isArray(body) ? res : res[0]), { status: Array.isArray(body) && res[0].ErrorCode ? 200 : res[0].ErrorCode ? 422 : 200 });
 };
+// presses the link in the newest confirmation email sent to an address → the Location it sends the browser on to
+const confirmLink = (to) => { const m = [...outbox].reverse().find((x) => x.To === to && x.Tag === 'circle-confirm'); return m ? m.TextBody.match(/https:\/\/\S+view=confirm\S+/)[0] : ''; };
+const press = async (link) => { const res = await api.onRequestGet({ request: new Request(link), env }); return { status: res.status, to: res.headers.get('Location') || '' }; };
+const joinConfirmed = async (n, extra) => { const j = await post(member(n, extra)); await press(confirmLink(`va${n}@example.com`)); return j; };
 sql.exec(`DELETE FROM community_members; DELETE FROM sqlite_sequence WHERE name = 'community_members';`);
 api._resetLimits();
 // not set up: joining still works and nothing is sent
 r = await post(member(6000));
-check(r.body.success && outbox.length === 0 && one(`SELECT welcome_sent_at FROM community_members WHERE email = 'va6000@example.com'`).welcome_sent_at === null, 'email not set up: joining works, nothing is sent, the welcome stays owed');
+check(r.body.success && r.body.confirm === false && outbox.length === 0 && one(`SELECT confirm_sent_at FROM community_members WHERE email = 'va6000@example.com'`).confirm_sent_at === null, 'email not set up: joining works, nothing is sent, the confirmation stays owed');
 r = await post({ action: 'MAIL_SEND', kind: 'jobs' }, boss);
 check(r.status === 400 && /not set up/.test(r.body.error), 'email not set up: a send is refused with the reason');
 env.POSTMARK_SERVER_TOKEN = 'pm-test'; env.EMAIL_FROM = 'The Virtual Circle <circle@example.com>';
 check((await get('view=admin', boss)).body.mail.configured === true && (await get('view=stats')).text.indexOf('mail') === -1, 'the desk sees that email is set up; the public numbers say nothing about mail');
-// the welcome
-r = await post(member(6001, { firstName: 'Lei' }));
-const m1 = one(`SELECT * FROM community_members WHERE email = 'va6001@example.com'`);
+// the confirmation: the only email an address gets until its owner presses the link
+r = await post(member(6001, { firstName: 'Lei https://evil.example/x' }));
+sql.exec(`UPDATE community_members SET first_name = 'Lei' WHERE email = 'va6001@example.com'`);
+let m1 = one(`SELECT * FROM community_members WHERE email = 'va6001@example.com'`);
 let w = outbox[outbox.length - 1];
-check(outbox.length === 1 && w.To === 'va6001@example.com' && w.Subject === 'Welcome to The Circle' && w.TextBody.startsWith('Hi Lei,') && w.HtmlBody.includes(`<a href="https://portal.example/join-circle.html?ref=${m1.code}">`) && !/[\u0001\u0002]/.test(w.TextBody + w.HtmlBody) && w.TextBody.includes('/join-circle.html?ref=' + m1.code) && w.TextBody.includes('https://thevirtualcircle.pages.dev') && w.MessageStream === 'broadcast' && !!m1.welcome_sent_at,
-    'joining sends the welcome: the invite link, the VA community, on the marketing stream');
-const unsubLink = (w.Headers.find((h) => h.Name === 'List-Unsubscribe').Value.match(/<(.+)>/) || [])[1];
+check(r.body.confirm === true && outbox.length === 1 && w.To === 'va6001@example.com' && w.Subject === 'Confirm your email for The Circle' && w.Tag === 'circle-confirm' && w.MessageStream === 'broadcast'
+    && !/Lei|evil|join-circle\.html\?ref=/.test(w.TextBody + w.HtmlBody) && !m1.confirmed_at && !!m1.confirm_sent_at,
+    'joining sends one email: a link to confirm the address, with nothing from the form in it (no name, no invite link)');
+const cLink = confirmLink('va6001@example.com');
+check(/\/api\/community\?view=confirm&m=\d+&t=[\w-]{32}$/.test(cLink) && w.HtmlBody.includes(`<a href="${cLink.replace(/&/g, '&amp;')}">`), 'the confirmation link is signed and clickable');
+r = await get('view=admin', boss);
+check(r.body.mail.audience === 0 && r.body.mail.unconfirmed === 2, 'until it is confirmed the address is not in the audience of the Job Drop and Radar emails');
+let p1 = await press(cLink.replace(/t=.{4}/, 't=AAAA')), p2 = await press(cLink.replace(/m=\d+/, 'm=' + (m1.id - 1)));
+const unsubOf = (msg) => (msg.Headers.find((h) => h.Name === 'List-Unsubscribe').Value.match(/<(.+)>/) || [])[1];
+let p3 = await press(cLink.replace(/t=.*/, 't=' + unsubOf(w).split('t=')[1]));
+check([p1, p2, p3].every((x) => x.status === 303 && x.to === 'https://portal.example/join-circle.html?confirmed=0') && outbox.length === 1 && one(`SELECT COUNT(*) AS n FROM community_members WHERE confirmed_at IS NOT NULL`).n === 0,
+    'a changed link, one member\'s link on another, or an unsubscribe token confirms nothing');
+p1 = await press(cLink);
+m1 = one(`SELECT * FROM community_members WHERE email = 'va6001@example.com'`);
+w = outbox[outbox.length - 1];
+check(p1.status === 303 && p1.to === `https://portal.example/join-circle.html?confirmed=1&code=${m1.code}` && !!m1.confirmed_at && outbox.length === 2 && w.To === 'va6001@example.com' && w.Subject === 'Welcome to The Circle' && w.TextBody.startsWith('Hi Lei,') && w.HtmlBody.includes(`<a href="https://portal.example/join-circle.html?ref=${m1.code}">`) && !/[\u0001\u0002]/.test(w.TextBody + w.HtmlBody) && w.TextBody.includes('https://thevirtualcircle.pages.dev') && w.MessageStream === 'broadcast' && !!m1.welcome_sent_at,
+    'pressing the link confirms the address, sends the welcome (invite link, VA community) and goes on to the member\'s page');
+p1 = await press(cLink);
+check(p1.to.includes('confirmed=1') && outbox.length === 2 && one(`SELECT confirmed_at FROM community_members WHERE id = ?`, m1.id).confirmed_at === m1.confirmed_at, 'pressing the same link again changes nothing and sends nothing');
+const unsubLink = unsubOf(w);
 check(/\/api\/unsubscribe\?m=\d+&t=[\w-]{32}$/.test(unsubLink) && w.TextBody.includes(unsubLink) && w.Headers.some((h) => h.Name === 'List-Unsubscribe-Post'), 'the welcome carries a signed one-click unsubscribe link');
 r = await post(member(6001));
-check(r.body.already === true && outbox.length === 1, 'joining again with the same address straight away sends nothing more');
+check(r.body.already === true && outbox.length === 2, 'joining again with the same address straight away sends nothing more');
 sql.prepare(`UPDATE community_members SET welcome_sent_at = '2020-01-01T00:00:00.000Z' WHERE id = ?`).run(m1.id);
 r = await post(member(6001));
-check(r.body.already === true && !r.body.code && outbox.length === 2 && outbox[1].To === 'va6001@example.com', 'a day or more later: the owner of the address is emailed the invite link again (the form still gives no code)');
+check(r.body.already === true && !r.body.code && outbox.length === 3 && outbox[2].To === 'va6001@example.com' && outbox[2].Tag === 'circle-welcome', 'a day or more later: the owner of a confirmed address is emailed the invite link again (the form still gives no code)');
+// someone who has not confirmed: the confirmation again, a day apart at most, from the form or from the desk
+r = await post(member(6003)); let o1 = outbox.length;
+r = await post(member(6003));
+const m3 = one(`SELECT id FROM community_members WHERE email = 'va6003@example.com'`).id;
+let d1 = await post({ action: 'MEMBER_CONFIRM_SEND', id: m3 }, boss);
+check(outbox.length === o1 && d1.status === 400 && /last day/.test(d1.body.error), 'not confirmed, asked again the same day (the form, the desk): no second email');
+sql.prepare(`UPDATE community_members SET confirm_sent_at = '2020-01-01T00:00:00.000Z' WHERE id = ?`).run(m3);
+r = await post(member(6003));
+check(outbox.length === o1 + 1 && outbox[o1].Tag === 'circle-confirm' && confirmLink('va6003@example.com') !== '', 'a day or more later, joining again sends the confirmation again (never the welcome)');
+sql.prepare(`UPDATE community_members SET confirm_sent_at = '2020-01-01T00:00:00.000Z' WHERE id = ?`).run(m3);
+d1 = await post({ action: 'MEMBER_CONFIRM_SEND', id: m3 }, boss);
+const d2 = await post({ action: 'MEMBER_CONFIRM_SEND', id: m1.id }, boss), d3 = await post({ action: 'MEMBER_CONFIRM_SEND', id: m3 }, ann), d4 = await post({ action: 'MEMBER_CONFIRM_SEND', id: m3 });
+check(d1.body.success && outbox.length === o1 + 2 && d2.status === 400 && /already confirmed/.test(d2.body.error) && d3.status === 403 && d4.status === 401, 'an admin can send the confirmation again to a member who has not confirmed; nobody else can');
+await press(confirmLink('va6003@example.com'));
+sql.exec(`DELETE FROM community_members WHERE email = 'va6003@example.com'`);
+await press(confirmLink('va6000@example.com') || 'https://portal.example/api/community?view=confirm&m=1&t=x');
+sql.exec(`UPDATE community_members SET confirmed_at = '2026-01-01T00:00:00.000Z' WHERE email = 'va6000@example.com'`);   // (joined before email was set up; confirmed here for the sends below)
 refuse = 'down';
 r = await post(member(6002));
-check(r.body.success && !!r.body.code && one(`SELECT welcome_sent_at FROM community_members WHERE email = 'va6002@example.com'`).welcome_sent_at === null, 'the mail service being down does not stop anyone joining; the welcome stays owed');
+check(r.body.success && !!r.body.code && one(`SELECT confirm_sent_at FROM community_members WHERE email = 'va6002@example.com'`).confirm_sent_at === null, 'the mail service being down does not stop anyone joining; the confirmation stays owed');
 refuse = null;
+sql.exec(`UPDATE community_members SET confirmed_at = '2026-01-01T00:00:00.000Z' WHERE email = 'va6002@example.com'`);
 // unsubscribe
 const unsub = async (method, link) => { const res = await (method === 'GET' ? unsubApi.onRequestGet : unsubApi.onRequestPost)({ request: new Request(link, { method }), env }); return res.status; };
 check(await unsub('GET', unsubLink.replace(/t=.{4}/, 't=AAAA')) === 400 && await unsub('GET', unsubLink.replace(/m=\d+/, 'm=' + (m1.id - 1))) === 400 && one(`SELECT SUM(emails_off) AS n FROM community_members`).n === 0, 'a changed unsubscribe link, or one member\'s link on another member, does nothing');
@@ -275,9 +315,10 @@ check(r.status === 400 && /No jobs/.test(r.body.error), 'no published job: there
 const addJob = async (title, extra = {}) => { const j = await post({ action: 'JOB_SAVE', title, company: 'Law Co', rateMin: '7', hours: '20 hours a week', ...extra }, boss); await post({ action: 'JOB_SET', id: j.body.id, status: 'Published' }, boss); return j.body.id; };
 await addJob('Intake VA', { applyUrl: 'https://lawco.example/apply' });
 const draftOnly = (await post({ action: 'JOB_SAVE', title: 'Secret draft role', rateMin: '9' }, boss)).body.id;
+const quiet = outbox.length;
 for (const [who, name, status] of [[null, 'a visitor', 401], [ann, 'a trainee', 403]]) {
     r = await post({ action: 'MAIL_SEND', kind: 'jobs' }, who);
-    check(r.status === status && outbox.length === 2, `${name} cannot send an email to members (${status})`);
+    check(r.status === status && outbox.length === quiet, `${name} cannot send an email to members (${status})`);
 }
 r = await post({ action: 'MAIL_TEST', kind: 'jobs', to: 'boss@example.com', subject: 'Look at this', intro: 'A big week.' }, boss);
 w = outbox[outbox.length - 1];
@@ -313,7 +354,7 @@ w = outbox[outbox.length - 1];
 check(r.body.done && w.Tag === 'circle-radar' && w.TextBody.includes('Pay a training fee to start (Agency)') && !/Shady|Maria|reporter@|Facebook/.test(w.TextBody + w.HtmlBody), 'the Radar email carries the admin\'s title and summary only: nothing the reporter typed');
 // a long list goes out in steps, an address the mail service refuses is skipped, a failure can be carried on
 sql.exec(`DELETE FROM community_sends;`);
-const ins = sql.prepare(`INSERT INTO community_members (code, email, first_name, status) VALUES (?, ?, 'Bulk', 'Approved')`);
+const ins = sql.prepare(`INSERT INTO community_members (code, email, first_name, status, confirmed_at) VALUES (?, ?, 'Bulk', 'Approved', '2026-01-01T00:00:00.000Z')`);
 for (let i = 0; i < 1100; i++) ins.run('B' + String(i).padStart(7, '0'), `bulk${i}@example.com`);
 await addJob('Bulk role');
 refuse = (msg) => msg.To === 'bulk7@example.com';
@@ -338,10 +379,11 @@ check(r.body.mail.audience === 1102 && r.body.mail.unsubscribed === 1 && r.body.
 sql.exec(`DELETE FROM community_sends; DELETE FROM community_members; DELETE FROM community_jobs; DELETE FROM community_reports;`);
 api._resetLimits();
 // a "name" that is really a pitch is not repeated in our email, and nothing a person typed becomes a link
-await post(member(7000, { firstName: 'Claim your prize at https://evil.example/x' }));
+await joinConfirmed(7000, { firstName: 'Claim your prize at https://evil.example/x' });
 w = outbox[outbox.length - 1];
 check(w.To === 'va7000@example.com' && w.Subject === 'Welcome to The Circle' && w.TextBody.startsWith('Hi there,') && !/evil\.example/.test(w.TextBody + w.HtmlBody), 'a first name that is an address or a pitch is not repeated in the welcome (subject and greeting are ours)');
-await post(member(7001)); await post(member(7002));
+await joinConfirmed(7001); await joinConfirmed(7002);
+await post(member(7003));   // joined, never confirmed: gets none of the emails below
 await post({ action: 'REPORT', kind: 'Job post', details: 'A fake payroll page.' });
 const rid4 = one(`SELECT id FROM community_reports ORDER BY id DESC`).id;
 await post({ action: 'REPORT_SET', id: rid4, status: 'Published', publicTitle: 'Fake payroll page', publicSummary: 'The post sends applicants to http://paypa1-verify.example/login and www.paypa1.example to "set up payroll".' }, boss);
@@ -410,6 +452,10 @@ await addJob('For the wrong stream'); refuse = { setup: true };
 r = await post({ action: 'MAIL_SEND', kind: 'jobs' }, boss);
 check(r.status === 400 && /stream does not exist/.test(r.body.error) && one(`SELECT status FROM community_sends ORDER BY id DESC`).status === 'Failed' && one(`SELECT emailed_at FROM community_jobs WHERE title = 'For the wrong stream'`).emailed_at === null, 'a set-up refusal (a wrong stream) is reported as one, and nothing is marked as sent');
 refuse = null;
+const to7003 = outbox.filter((x) => x.To === 'va7003@example.com');
+check(to7003.length === 1 && to7003[0].Tag === 'circle-confirm' && outbox.filter((x) => x.To === 'va7001@example.com' && x.Tag === 'circle-jobs').length > 3, 'through all of those sends, the member who never confirmed got the confirmation email and nothing else');
+const pageJs = fs.readFileSync('community.js', 'utf8');
+check(/confirmed=1|q\.get\('confirmed'\)/.test(pageJs) && /j\.confirm \?/.test(pageJs) && /confirm this address/.test(fs.readFileSync('join-circle.html', 'utf8')), 'the join page says a confirmation link is coming, and greets the member who comes back from it');
 globalThis.fetch = realFetch;
 // an older table (made before the emails) gets its new columns
 const old = new DatabaseSync(':memory:');

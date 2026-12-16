@@ -23,7 +23,8 @@ import {
     JOB_STATUSES, REPORT_KINDS, REPORT_STATUSES, ROLE_TYPES, clip, line, pick, cleanCode, cleanEmail, cleanUrl, cents, newCode,
     inviteCount, refreshInsider, pioneerSpotsUsed, PIONEER_SQL, publicJob, publicAlert,
 } from '../_community.js';
-import { sendWelcome, sendTest, sendStep, mailState, cleanSubject, cleanIntro, KINDS } from '../_community-mail.js';
+import { sendWelcome, sendConfirm, sendAgain, confirmMember, sendTest, sendStep, mailState, cleanSubject, cleanIntro, KINDS } from '../_community-mail.js';
+import { marketingConfigured } from '../_email.js';
 
 const MAX_BODY = 8192, DAY_CAP = 1000, PER_ADDR = 6, WINDOW_MS = 10 * 60 * 1000;
 const noCache = { 'Cache-Control': 'no-store' };
@@ -67,6 +68,11 @@ export async function onRequestGet(context) {
             });
         }
         await ensureCommunityTables(db);
+        if (view === 'confirm') {   // the link in the confirmation email: confirm, send the welcome, and on to the join page
+            const r = await confirmMember(env, url.origin, url.searchParams.get('m'), url.searchParams.get('t')).catch(() => ({ ok: false }));
+            if (r.ok && r.first) await mail(context, sendWelcome(env, url.origin, Number(url.searchParams.get('m'))));
+            return new Response(null, { status: 303, headers: { Location: `${url.origin}/join-circle.html?confirmed=${r.ok ? '1&code=' + r.code : '0'}`, 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' } });
+        }
         if (view === 'jobs') {
             const r = await db.prepare(`SELECT * FROM community_jobs WHERE status = 'Published' AND rate_min_cents >= ? ORDER BY published_at DESC, id DESC LIMIT 200`).bind(MIN_RATE_CENTS).all();
             return ok({ jobs: (r.results || []).map(publicJob), minRate: MIN_RATE_CENTS / 100 });
@@ -95,7 +101,7 @@ export async function onRequestGet(context) {
 const PUBLIC = { JOIN: join, BRIEF: brief, REPORT: report };
 const ADMIN = { MEMBER_SET: memberSet, MEMBER_DELETE: del('community_members'), BRIEF_SET: briefSet, BRIEF_DELETE: del('community_briefs'), BRIEF_TO_JOB: briefToJob,
     JOB_SAVE: jobSave, JOB_SET: jobSet, JOB_DELETE: del('community_jobs'), REPORT_SET: reportSet, REPORT_DELETE: del('community_reports'),
-    MAIL_TEST: mailTest, MAIL_SEND: mailSend };
+    MAIL_TEST: mailTest, MAIL_SEND: mailSend, MEMBER_CONFIRM_SEND: memberConfirmSend };
 const DAY_TABLE = { JOIN: 'community_members', BRIEF: 'community_briefs', REPORT: 'community_reports' };
 
 export async function onRequestPost(context) {
@@ -137,11 +143,11 @@ export async function onRequestPost(context) {
 }
 
 // ---- public ----------------------------------------------------------------------------------------------------------
-// The welcome email goes out after the answer (waitUntil), so joining never waits for it or fails with it.
-function welcome(context, memberId, opts) {
-    const p = sendWelcome(context.env, new URL(context.request.url).origin, memberId, opts);
+// An email goes out after the answer (waitUntil), so joining never waits for it or fails with it.
+function mail(context, p) {
     if (context.waitUntil) context.waitUntil(p); else return p;
 }
+const site = (context) => new URL(context.request.url).origin;
 async function join(db, b, context) {
     if (!consented(b)) return bad('Please tick the box to agree before you join.');
     const email = cleanEmail(b.email);
@@ -154,7 +160,7 @@ async function join(db, b, context) {
     if (!experience) return bad('Please choose your experience level.');
     const niche = pick(b.niche, NICHES) || line(b.niche, 60);
     const there = await db.prepare(`SELECT id FROM community_members WHERE email = ?`).bind(email).first();
-    if (there) { await welcome(context, there.id, { again: true }); return ok({ already: true }); }   // their invite link again, by email (once a day at most)
+    if (there) { await mail(context, sendAgain(context.env, site(context), there.id)); return ok({ already: true }); }   // the confirmation, or their invite link, again by email (once a day at most)
 
     let ref = cleanCode(b.ref);
     if (ref.length !== 8 || !await db.prepare(`SELECT 1 FROM community_members WHERE code = ? AND status != 'Declined'`).bind(ref).first()) ref = '';
@@ -169,8 +175,9 @@ async function join(db, b, context) {
     if (!changed(r)) return bad('Not saved. Please try again.', 500);
     if (ref) await refreshInsider(db, ref);
     const mine = await db.prepare(`SELECT id, pioneer FROM community_members WHERE code = ?`).bind(code).first();
-    if (mine) await welcome(context, mine.id);
-    return ok({ code, firstName: first, pioneer: !!(mine && mine.pioneer), goal: INSIDER_INVITES });
+    // the address is not theirs until they press the link we send to it: only then do the welcome and the other emails go there
+    if (mine) await mail(context, sendConfirm(context.env, site(context), mine.id));
+    return ok({ code, firstName: first, pioneer: !!(mine && mine.pioneer), goal: INSIDER_INVITES, confirm: marketingConfigured(context.env) });
 }
 
 async function brief(db, b) {
@@ -222,6 +229,18 @@ async function setRow(db, table, rid, sets, who) {
     return changed(r);
 }
 
+// The confirmation email once more, for a member who has not confirmed (a day apart at most).
+async function memberConfirmSend(db, b, who, context) {
+    const rid = id(b.id);
+    if (!rid) return fail('Invalid member.');
+    const m = await db.prepare(`SELECT confirmed_at, emails_off, status FROM community_members WHERE id = ?`).bind(rid).first();
+    if (!m) return fail('Not found.', 404);
+    if (m.confirmed_at) return fail('This member has already confirmed their email.');
+    if (m.emails_off || m.status === 'Declined') return fail('This member is not sent emails (declined or unsubscribed).');
+    const r = await sendConfirm(context.env, site(context), rid, { again: true });
+    if (!r.ok) return fail(r.error === 'Nothing to send.' || r.error === 'Already sent.' ? 'The confirmation email went to this member in the last day. Try again tomorrow.' : r.error);
+    return done({}, `confirmation email again to member #${rid}`);
+}
 async function memberSet(db, b, who) {
     const rid = id(b.id), status = b.status === undefined ? undefined : pick(b.status, MEMBER_STATUSES);
     if (!rid || status === '') return fail('Invalid member or status.');

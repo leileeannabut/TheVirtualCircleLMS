@@ -68,7 +68,7 @@ async function make(db) {
     for (const s of stmts) await db.prepare(s).run();
     // columns added after the first release: an existing table gets them here (a column that is already there is left alone)
     // (two Workers starting at once can both try: the one that comes second finds the column there, which is fine)
-    const added = { community_members: [['emails_off', 'INTEGER NOT NULL DEFAULT 0'], ['welcome_sent_at', 'TEXT']],
+    const added = { community_members: [['emails_off', 'INTEGER NOT NULL DEFAULT 0'], ['welcome_sent_at', 'TEXT'], ['confirmed_at', 'TEXT'], ['confirm_sent_at', 'TEXT']],
         community_jobs: [['emailed_at', 'TEXT']], community_reports: [['emailed_at', 'TEXT']] };   // emailed_at: went out in a Job Drop / Radar email
     for (const table of Object.keys(added)) {
         const have = new Set((((await db.prepare(`PRAGMA table_info(${table})`).all()).results) || []).map((c) => c.name));
