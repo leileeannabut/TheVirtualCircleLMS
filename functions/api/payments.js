@@ -5,8 +5,9 @@ import { ensurePromoTables, personalPrices, offerFor, launchState, promoTag, app
 // 💰 /api/payments: the platform's payments and financials. Payment is per Suite (never per lesson / day): a subscriber pays
 // for one Suite or the Full Suite straight to the Master Account: GCash or bank transfer (QR) in pesos, Wise or PayPal in
 // dollars, then submits the reference / transaction ID here. The Master Account checks it and presses Verify: the Suite
-// unlocks at once and the payment counts in the financials. Subscribers never see the account holder's name or email: every
-// account is shown as paid to the payee name (default 'TVC Learning Suite'), with its number masked.
+// unlocks at once and the payment counts in the financials. Subscribers never see the account holder's email, and every
+// account is shown as paid to the payee name (default 'TVC Learning Suite'), with its number masked. The one exception is
+// Wise: it is a bank transfer, so its account name, number, routing and SWIFT are shown as they are.
 //
 // Items: 'suite' (the Full Suite: everything) and 'topic:<KEY>' (one Suite of lessons and its program).
 // Amounts are whole centavos / cents. A payment is Submitted → Verified (unlocked) | Rejected; a Verified one can be Refunded

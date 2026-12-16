@@ -18,7 +18,7 @@ import { json, originAllowed, requireSession, logActivity } from '../_utils.js';
 import {
     ensureCommunityTables, MIN_RATE_CENTS, FOUNDING_CAP, INSIDER_INVITES, ISLANDS, EXPERIENCE, NICHES, MEMBER_STATUSES, BRIEF_STATUSES,
     JOB_STATUSES, REPORT_KINDS, REPORT_STATUSES, ROLE_TYPES, clip, line, pick, cleanCode, cleanEmail, cleanUrl, cents, newCode,
-    inviteCount, refreshInsider, pioneerCount, publicJob, publicAlert,
+    inviteCount, refreshInsider, pioneerSpotsUsed, PIONEER_SQL, publicJob, publicAlert,
 } from '../_community.js';
 
 const MAX_BODY = 8192, DAY_CAP = 1000, PER_ADDR = 6, WINDOW_MS = 10 * 60 * 1000;
@@ -72,16 +72,16 @@ export async function onRequestGet(context) {
         }
         if (view === 'member') {
             const code = cleanCode(url.searchParams.get('code'));
-            const m = code.length === 8 ? await db.prepare(`SELECT first_name, code, status, pioneer, insider FROM community_members WHERE code = ?`).bind(code).first() : null;
+            const m = code.length === 8 ? await db.prepare(`SELECT first_name, code, status, pioneer, insider FROM community_members WHERE code = ? AND status != 'Declined'`).bind(code).first() : null;
             if (!m) return bad('We could not find that invite code.', 404);
             return ok({ member: { firstName: m.first_name, code: m.code, status: m.status, pioneer: !!m.pioneer, insider: !!m.insider, invites: await inviteCount(db, m.code), goal: INSIDER_INVITES } });
         }
         const one = async (sql) => { const r = await db.prepare(sql).first(); return (r && r.n) || 0; };
         return ok({
             members: await one(`SELECT COUNT(*) AS n FROM community_members WHERE status != 'Declined'`),
-            pioneersLeft: Math.max(0, FOUNDING_CAP - await pioneerCount(db)),
+            pioneersLeft: Math.max(0, FOUNDING_CAP - await pioneerSpotsUsed(db)),
             jobs: await one(`SELECT COUNT(*) AS n FROM community_jobs WHERE status = 'Published'`),
-            alerts: await one(`SELECT COUNT(*) AS n FROM community_reports WHERE status = 'Published'`),
+            alerts: await one(`SELECT COUNT(*) AS n FROM community_reports WHERE status = 'Published' AND public_summary != ''`),
         });
     } catch (e) { return bad('Not available just now. Please try again.', 500); }
 }
@@ -146,18 +146,18 @@ async function join(db, b) {
 
     let ref = cleanCode(b.ref);
     if (ref.length !== 8 || !await db.prepare(`SELECT 1 FROM community_members WHERE code = ? AND status != 'Declined'`).bind(ref).first()) ref = '';
-    const pioneer = await pioneerCount(db) < FOUNDING_CAP ? 1 : 0;
     let code = '', r = null;
     for (let i = 0; i < 5 && !changed(r); i++) {   // a taken code (very unlikely) just draws again
         code = newCode();
         r = await db.prepare(`INSERT OR IGNORE INTO community_members (code, email, first_name, last_name, niche, island, experience, frustration, referred_by, pioneer, consent_at, updated_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))`)
-            .bind(code, email, first, line(b.lastName, 60) || null, niche || null, island, experience, clip(b.frustration, 500) || null, ref || null, pioneer, new Date().toISOString()).run();
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ${PIONEER_SQL}, ?, datetime('now'))`)   // (the badge is decided in the same statement as the insert)
+            .bind(code, email, first, line(b.lastName, 60) || null, niche || null, island, experience, clip(b.frustration, 500) || null, ref || null, new Date().toISOString()).run();
         if (!changed(r) && await db.prepare(`SELECT 1 FROM community_members WHERE email = ?`).bind(email).first()) return ok({ already: true });
     }
     if (!changed(r)) return bad('Not saved. Please try again.', 500);
     if (ref) await refreshInsider(db, ref);
-    return ok({ code, firstName: first, pioneer: !!pioneer, goal: INSIDER_INVITES });
+    const mine = await db.prepare(`SELECT pioneer FROM community_members WHERE code = ?`).bind(code).first();
+    return ok({ code, firstName: first, pioneer: !!(mine && mine.pioneer), goal: INSIDER_INVITES });
 }
 
 async function brief(db, b) {
@@ -212,6 +212,7 @@ async function setRow(db, table, rid, sets, who) {
 async function memberSet(db, b, who) {
     const rid = id(b.id), status = b.status === undefined ? undefined : pick(b.status, MEMBER_STATUSES);
     if (!rid || status === '') return fail('Invalid member or status.');
+    if (status === undefined && b.note === undefined) return fail('Nothing to change.');
     const m = await db.prepare(`SELECT code, referred_by FROM community_members WHERE id = ?`).bind(rid).first();
     if (!m) return fail('Not found.', 404);
     await setRow(db, 'community_members', rid, { status, admin_note: note(b) }, who);
@@ -221,6 +222,7 @@ async function memberSet(db, b, who) {
 async function briefSet(db, b, who) {
     const rid = id(b.id), status = b.status === undefined ? undefined : pick(b.status, BRIEF_STATUSES);
     if (!rid || status === '') return fail('Invalid brief or status.');
+    if (status === undefined && b.note === undefined) return fail('Nothing to change.');
     return await setRow(db, 'community_briefs', rid, { status, admin_note: note(b) }, who) ? done({}, `brief #${rid}${status ? ' → ' + status : ''}`) : fail('Not found.', 404);
 }
 // A founder's brief becomes a draft job (an admin checks it, then publishes it).
@@ -229,11 +231,13 @@ async function briefToJob(db, b, who) {
     const br = rid && await db.prepare(`SELECT * FROM community_briefs WHERE id = ?`).bind(rid).first();
     if (!br) return fail('Not found.', 404);
     if (br.rate_min_cents == null || br.rate_min_cents < MIN_RATE_CENTS) return fail(`This brief pays under $${MIN_RATE_CENTS / 100} an hour, so it can't go on the board.`);
+    const made = await db.prepare(`SELECT id FROM community_jobs WHERE brief_id = ?`).bind(rid).first();
+    if (made) return fail('This brief already has a job on the Jobs tab.', 409);
     const r = await db.prepare(`INSERT INTO community_jobs (title, company, description, rate_min_cents, rate_max_cents, hours, source, brief_id, direct, status, updated_at, updated_by)
         VALUES (?, ?, ?, ?, ?, ?, 'Founder brief', ?, 1, 'Draft', datetime('now'), ?)`)
         .bind(br.role_title, br.company || null, [br.responsibilities, br.tools ? 'Tools: ' + br.tools : '', br.timezone ? 'Time zone: ' + br.timezone : ''].filter(Boolean).join('\n\n') || null,
             br.rate_min_cents, br.rate_max_cents, br.hours_per_week ? br.hours_per_week + ' hours a week' : null, rid, who).run();
-    await setRow(db, 'community_briefs', rid, { status: 'Posted' }, who);
+    if (br.status === 'New' || br.status === 'Reviewing') await setRow(db, 'community_briefs', rid, { status: 'Posted' }, who);
     return done({ jobId: r.meta && r.meta.last_row_id }, `brief #${rid} → draft job`);
 }
 
@@ -274,12 +278,12 @@ async function jobSet(db, b, who) {
 async function reportSet(db, b, who) {
     const rid = id(b.id), status = b.status === undefined ? undefined : pick(b.status, REPORT_STATUSES);
     if (!rid || status === '') return fail('Invalid report or status.');
-    const r = await db.prepare(`SELECT public_title, public_summary, published_at FROM community_reports WHERE id = ?`).bind(rid).first();
+    const r = await db.prepare(`SELECT status, public_title, public_summary, published_at FROM community_reports WHERE id = ?`).bind(rid).first();
     if (!r) return fail('Not found.', 404);
     const sets = { status, admin_note: note(b) };
     if (b.publicTitle !== undefined) sets.public_title = line(b.publicTitle, 140) || null;
     if (b.publicSummary !== undefined) sets.public_summary = clip(b.publicSummary, 1500) || null;
-    if (status === 'Published') {
+    if ((status || r.status) === 'Published') {   // also when only the text of a live alert is edited
         const title = sets.public_title !== undefined ? sets.public_title : r.public_title, summary = sets.public_summary !== undefined ? sets.public_summary : r.public_summary;
         if (!title || !summary) return fail('Write the alert title and the public summary first. The Radar shows only those, never the report itself.');
         if (!r.published_at) sets.published_at = new Date().toISOString();

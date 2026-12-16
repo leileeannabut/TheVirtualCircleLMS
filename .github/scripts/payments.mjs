@@ -67,9 +67,11 @@ r = await call(ann, 'GET');
 const m = r.body.settings.methods;
 check(Object.keys(m).join() === 'gcash,bank,wise,paypal', 'a subscriber sees the four ways to pay');
 check(m.gcash.number === '0917 ••• •567' && m.bank.number === '0012 ••• •890', `account numbers are masked (${m.gcash.number}, ${m.bank.number})`);
-check(Object.values(m).every((x) => x.name === 'TVC Learning Suite') && r.body.settings.payeeName === 'TVC Learning Suite', 'every account shows as paid to TVC Learning Suite');
+// (Wise is a bank transfer: the sender needs the account's own name and details, so those are shown for Wise only)
+check(Object.entries(m).every(([k, x]) => x.name === (k === 'wise' ? 'Leila Founder' : 'TVC Learning Suite')) && r.body.settings.payeeName === 'TVC Learning Suite', 'every account shows as paid to TVC Learning Suite, except Wise, which shows its account name');
 check(Object.values(m).every((x) => !('email' in x)), 'no account email reaches a subscriber');
-check(!JSON.stringify(r.body).includes('1234567') && !/leila@|Leila|L\*+ F\./.test(JSON.stringify(r.body)), 'the owner\'s name, email and full number never reach a subscriber');
+const notWise = JSON.stringify({ ...r.body, settings: { ...r.body.settings, methods: { ...m, wise: undefined } } });
+check(!notWise.includes('1234567') && !/leila@|Leila|L\*+ F\./.test(notWise) && !/leila@/.test(JSON.stringify(r.body)), 'outside the Wise transfer details, the owner\'s name and full numbers never reach a subscriber, and no email does anywhere');
 r = await call(master, 'POST', { action: 'SET_SETTINGS', payeeName: '  TVC   Learning Hub ' });
 check(r.status === 200 && r.body.settings.payeeName === 'TVC Learning Hub' && r.body.settings.methods.gcash.name === 'Leila Founder', 'the Master Account renames the payee and still sees the real account name');
 r = await call(ann, 'GET');
