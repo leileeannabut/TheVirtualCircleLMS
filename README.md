@@ -121,24 +121,35 @@ A free community for Filipino VAs, and direct hiring for founders with no placem
 - `/red-flags.html`: the Red-Flag Radar (published scam alerts) and the report form. A report may be anonymous.
 - `/hire.html`: a founder's role brief ("Post a direct role").
 
-**Admins: 🌐 The Circle** (`/community-admin.html`, under **More** in the admin bar, and in System Management and the Directory) has four tabs:
+**Admins: 🌐 The Circle** (`/community-admin.html`, under **More** in the admin bar, and in System Management and the Directory) has five tabs:
 
 - **Members**: approve or decline, see each member's invite code, who invited them and how many joined with their link. A declined sign-up stops counting as an invite.
 - **Role briefs**: read a founder's brief and press **Make a draft job**.
 - **Jobs**: add or edit a job, then set it to Published (this records who verified it). Closed takes it off the board.
 - **Scam reports**: read the report, write an **alert title** and a **public summary** with names left out, then set it to Published. The Radar shows only those two fields: never the report text, the subject, the evidence link or who sent it.
 
-Every tab has search, a status filter, an admin note and a CSV download.
+- **Emails**: send the **Verified Job Drop** and the **Red-Flag Radar** email to members. Each lists what has been published and not emailed yet (20 at most, oldest first; the rest go in the next one), so nobody gets the same job or alert twice. Write a subject and an opening line if you like, **Send me a test** first, then **Send to members**.
+
+The four list tabs have search, a status filter, an admin note and a CSV download.
+
+**Emails to members** (through Postmark, the same account as the practice emails: `POSTMARK_SERVER_TOKEN` and `EMAIL_FROM`; until both are set, the Emails tab says so and nothing is sent):
+
+- **The welcome** goes out when someone joins: their invite link, the job board, the Radar and the VA community. If someone joins again with an email that is already in, the invite link is emailed to that address again (once a day at most), so a member who lost it can get it back.
+- **The Job Drop and the Radar email** go when an admin presses Send, to every member who was not declined and has not unsubscribed. The Radar email carries the alert title and public summary only. Only links the portal itself puts in are clickable; a web or email address quoted in a scam alert or a job is broken up (`hxxp[://]scam-site[.]com`) so no mail app makes it a link. A member is greeted by first name only when it looks like a name.
+- Every email has an unsubscribe link, and mail apps show their own one-click unsubscribe. Unsubscribing turns off the Job Drop and Radar emails for that member only (shown as **Unsubscribed** on the Members tab); they stay a member.
+- Emails go on Postmark's broadcast stream (`POSTMARK_MARKETING_STREAM`, default `broadcast`), 500 members per request. A send that stops part-way carries on from where it stopped when Send is pressed again; nobody gets a second copy.
+
+**The VA community**: The Circle's pages, the welcome panel and the emails link to the community site, `https://thevirtualcircle.pages.dev` (`COMMUNITY_URL` in `functions/_community.js`, `COMMUNITY` in `community.js`).
 
 How it is protected:
 
-- Endpoint: `functions/api/community.js`; the store and its rules: `functions/_community.js`.
+- Endpoint: `functions/api/community.js`; the store and its rules: `functions/_community.js`; the emails: `functions/_community-mail.js`.
 - The public forms accept requests from the portal's own pages only, have a hidden anti-bot field, cap the body at 8 KB, allow 6 posts per connection in 10 minutes (kept in memory only) and 1,000 a day per form.
 - No IP address is stored. Joining and sending a role brief need the consent box.
 - Joining with an email that is already in answers "success" without a code, so the form cannot be used to check who is a member. A member lookup by invite code shows the first name, badges and invite count, never the email.
-- Data is in D1 `TRAINING_DB`, created on first use: `community_members`, `community_briefs`, `community_jobs`, `community_reports`.
+- Data is in D1 `TRAINING_DB`, created on first use: `community_members`, `community_briefs`, `community_jobs`, `community_reports`, `community_sends` (one row per email sent to members).
 - Admin changes are written to the activity log (`COMMUNITY_…`).
-- Not included yet: emails to members (the weekly Job Drop and Radar are sent by hand from the CSV for now) and the member chat.
+- Not included: a member chat. Members talk in the VA community site, which The Circle links to.
 
 ## 🧭 Blueprint
 

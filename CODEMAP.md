@@ -17,14 +17,14 @@ The landing page, sign-in, registration, claim and referral pages, and their sha
 | `admin-login.html` | 97 | Admin sign-in page; during a site-wide lock portal.js swaps the login form for the Master-Account unlock form (admin-unlock-content); loads show-password.js. |
 | `index.html` | 1052 | Public landing page: hero, team org chart, about/mission/values, FAQ, footer, the nav's 🧭 Blueprint menu (the Platform Blueprint, plus every program's and tool's own deck for a signed-in admin), plus the 'Got a referral?' modal that posts multipart form data to /api/referrals. |
 | `referrals.html` | 163 | Admin-only referrals manager over /api/referrals: list/filter/search, status + admin note (PATCH), CV download (?cv=id), CSV export with formula-injection quoting, delete. |
-| `community.html` | 80 | 🌐 The Circle's public hub (free community for Filipino VAs): the four pillars, how joining works, the job rules, live numbers from /api/community?view=stats. |
+| `community.html` | 80 | 🌐 The Circle's public hub (free community for Filipino VAs): the four pillars, how joining works, the job rules, live numbers from /api/community?view=stats. Links to the VA community site. |
 | `join-circle.html` | 58 | The Circle's join form (JOIN); after joining, the invite link (?ref=CODE), badges and the 3-invite progress meter. |
 | `jobs.html` | 46 | The verified job board (published jobs only, $5 an hour floor), with a role filter. |
 | `red-flags.html` | 69 | The Red-Flag Radar: published alerts (an admin's summary only) and the anonymous report form (REPORT). |
 | `hire.html` | 76 | A founder's role brief, "Post a direct role" (BRIEF). |
 | `community.css` | 99 | The look shared by The Circle's public pages (theme.css tokens). |
-| `community.js` | 151 | The Circle's public pages in the browser: forms → /api/community, the invite panel, the board and the Radar; server values go through esc(). |
-| `community-admin.html` | 303 | Admin-only desk for The Circle: Members, Role briefs, Jobs and Scam reports tabs (status, note, search, CSV), brief → draft job, the job form, the public alert text. |
+| `community.js` | 158 | The Circle's public pages in the browser: forms → /api/community, the invite panel, the board and the Radar; server values go through esc(). |
+| `community-admin.html` | 381 | Admin-only desk for The Circle: Members, Role briefs, Jobs and Scam reports tabs (status, note, search, CSV), brief → draft job, the job form, the public alert text. Emails tab: test and send the Job Drop / Radar email. |
 | `registration.html` | 211 | New-account request form (Trainee/Admin) handled by portal.js submitRegistration() → POST /api/register; lock-aware via AUTH_PAGE_TYPE='registration'. |
 | `show-password.js` | 37 | Injects a Show/Hide toggle into every password input, including ones added later, via a MutationObserver; loaded only by admin-login.html (per its own 'admin pages' comment). |
 | `styles.css` | 512 | Shared app-shell stylesheet for core.html (sidebar, classification bar, modals, Master Control, lock/pause/alert overlays, toasts, auth gate); also loaded by the auth pages, which deliberately override its body height:100vh/overflow:hidden. |
@@ -173,7 +173,7 @@ Sim results and reviews, program progress, attendance (hidden), the AI gateway a
 | `functions/_ai-gateway.js` | 368 | Shared AI gateway core: Claude first (ANTHROPIC_API_KEY, callClaude), then the Gemini key pool with per-model resting, US relay (first, or the fallback with AI_PREFER=gemini), model fallback, live-token minting, and the D1 usage ledger/budget (admit/record/usageSummary/runAi/runLiveToken). |
 | `functions/_attendance.js` | 151 | Attendance shared logic: PROGRAMS/lesson lists, batch-key slug rules matching the course Workers, budgeted KV reader (makeKv), check-in reads, field validation and saveRows merge-write. |
 | `functions/_drive.js` | 89 | Google Drive service-account client for batch archives: JWT sign-in, folder/upload helpers, batchCsv and saveBatchToDrive. |
-| `functions/_email.js` | 20 | Email Replies shared bits: deliveryConfigured(env) and the email_practice D1 table DDL. |
+| `functions/_email.js` | 73 | Email Replies shared bits: deliveryConfigured(env) and the email_practice D1 table DDL. Also sendMarketingBatch (Postmark batch, up to 500). |
 | `functions/api/activities-archive.js` | 15 | Admin-only list of archived activities. |
 | `functions/api/activities.js` | 275 | Activities CRUD/lifecycle for admins (create/update/questions/publish/unpublish/close, lazy deadline close) and the trainee view with answer keys stripped; DELETE archives to activities_archive. |
 | `functions/api/activity-logs.js` | 33 | Admin-only filtered view of activity_log (4 action kinds, optional LIKE search, latest 100). |
@@ -195,8 +195,9 @@ Sim results and reviews, program progress, attendance (hidden), the AI gateway a
 | `functions/api/program-progress.js` | 401 | Admin cross-program progress: reads course KV trainee/feedback/tfeedback under a 950-op budget, merges D1 simulator/calsim/gcal-review/submission summaries; restore/Save-to-Drive of groups archived before, with D1 snapshots. |
 | `functions/api/progress.js` | 112 | Portal activity progress: per-trainee completion %, pending checks and average score; admin gets everyone sorted by name, a trainee gets self + an average. |
 | `functions/api/referrals.js` | 197 | Public referral intake (honeypot, origin check, hourly per-IP limit, magic-byte CV validation, 1 MB D1 parts) plus admin list/download/status/delete. |
-| `functions/_community.js` | 119 | The Circle's store: community_members / _briefs / _jobs / _reports (TRAINING_DB, made on first use), the $5 floor, Founding 50 and Circle Insider rules, input cleaning, what a public job / alert may show. |
-| `functions/api/community.js` | 289 | The Circle's API: public stats / jobs / radar / member lookup and JOIN / BRIEF / REPORT (origin, trap field, body cap, per-address and daily limits, no IP stored); admin list and MEMBER_ / BRIEF_ / JOB_ / REPORT_ actions. |
+| `functions/_community.js` | 145 | The Circle's store: community_members / _briefs / _jobs / _reports (TRAINING_DB, made on first use), the $5 floor, Founding 50 and Circle Insider rules, input cleaning, what a public job / alert may show. Also community_sends, the emails_off / welcome_sent_at columns (added to an older table), COMMUNITY_URL. |
+| `functions/_community-mail.js` | 230 | The Circle's emails: the welcome (once per member), the Job Drop and Radar email (items since the last send, 500 a request, resumable, locked), signed member unsubscribe links, the desk's mail state. |
+| `functions/api/community.js` | 323 | The Circle's API: public stats / jobs / radar / member lookup and JOIN / BRIEF / REPORT (origin, trap field, body cap, per-address and daily limits, no IP stored); admin list and MEMBER_ / BRIEF_ / JOB_ / REPORT_ actions. JOIN sends the welcome; admin MAIL_TEST / MAIL_SEND. |
 | `functions/api/sim-ai.js` | 29 | AI endpoint for the Portal's own simulators: session (or guardPublicSim) then runAi with the shared budget. |
 | `functions/api/sim-results.js` | 86 | Sim results store (D1 simulator_results): POST saves a run, GET returns admin's latest 200 or the user's own 50. |
 | `functions/api/submissions.js` | 196 | Activity submissions: trainee SUBMIT with server-side objective grading (auto-finalize unless essay), waitUntil AI review, admin GRADE. |
