@@ -1,0 +1,184 @@
+// ✉️ The Circle's emails (not a routed endpoint). Three of them, all through Postmark's marketing stream (functions/_email.js),
+// each with a signed one-click unsubscribe link (/api/unsubscribe?m=<member id>&t=<token>):
+//   the welcome      sent once when someone joins (their invite link, the board, the Radar, the VA community); sent again,
+//                    a day apart at most, when someone joins with an address that is already in (a lost invite link)
+//   the Job Drop     the verified jobs published since the last Job Drop          } an admin sends these from
+//   the Radar        the scam alerts published since the last Radar email         } /community-admin.html → Emails
+// A Job Drop / Radar email goes to every member who has not been declined and has not unsubscribed. What it lists is fixed when
+// the send starts (community_sends.items), and it goes out in steps of STEP members a request (the desk repeats the request
+// until it is done), so a long list never runs into the Worker's limits and a send that stops half-way carries on where it was.
+import { marketingConfigured, sendMarketingEmail, sendMarketingBatch, BATCH_MAX } from './_email.js';
+import { unsubToken, esc } from './_growth.js';
+import { MIN_RATE_CENTS, COMMUNITY_URL, INSIDER_INVITES, rateLabel, line, clip } from './_community.js';
+
+export const SITE = 'The Virtual Circle';
+export const KINDS = { jobs: 'Verified Job Drop', radar: 'Red-Flag Radar' };
+export const STEP = BATCH_MAX;            // members a request
+export const MAX_ITEMS = 20;              // jobs / alerts in one email
+const LOCK_SECONDS = 90;
+
+// ---- the unsubscribe link: signed, so nobody can unsubscribe someone else by guessing. The key is derived once an isolate from
+// the Growth suite's own signing secret (one read), then every member's token is worked out here: a 500-member step must not
+// cost 500 reads of the secret.
+let keyOnce = null;
+export const _resetKey = () => { keyOnce = null; };   // (the checks)
+function circleKey(env) {
+    if (!keyOnce) {
+        keyOnce = unsubToken(env, { id: 'circle-key', email: 'the-circle' })
+            .then((seed) => crypto.subtle.importKey('raw', new TextEncoder().encode('circle:' + seed), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']))
+            .catch((e) => { keyOnce = null; throw e; });
+    }
+    return keyOnce;
+}
+const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+export async function memberToken(env, m) {
+    return b64u(await crypto.subtle.sign('HMAC', await circleKey(env), new TextEncoder().encode('unsub:' + m.id + ':' + String(m.email).toLowerCase()))).slice(0, 32);
+}
+export const memberUnsubUrl = async (env, base, m) => `${base}/api/unsubscribe?m=${m.id}&t=${await memberToken(env, m)}`;
+export async function memberUnsubOk(env, m, token) {
+    const want = await memberToken(env, m), got = String(token || '');
+    if (got.length !== want.length) return false;
+    let d = 0; for (let i = 0; i < want.length; i++) d |= want.charCodeAt(i) ^ got.charCodeAt(i);
+    return d === 0;
+}
+
+// ---- the look of an email: plain paragraphs, links clickable, the unsubscribe line under a rule ----------------------
+const linkify = (s) => s.replace(/(https?:\/\/[^\s<]+)/g, (u) => `<a href="${u}">${u}</a>`);
+export function mailHtml(body, unsub) {
+    const paras = esc(body).split(/\n{2,}/).map((p) => `<p style="margin:0 0 14px">${linkify(p).replace(/\n/g, '<br>')}</p>`).join('');
+    return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#16214f;max-width:560px">${paras}
+<hr style="border:0;border-top:1px solid #e4e2f0;margin:22px 0 12px"><p style="font-size:12px;color:#6b7394">You are receiving this because you joined The Circle, the free community of ${SITE}. <a href="${esc(unsub)}">Unsubscribe with one click</a>.</p></div>`;
+}
+const mailText = (body, unsub) => `${body}\n\n--\nYou are receiving this because you joined The Circle, the free community of ${SITE}. Unsubscribe: ${unsub}`;
+const message = (m, subject, body, unsub) => ({ to: m.email, subject, text: mailText(body, unsub), html: mailHtml(body, unsub), unsubscribeUrl: unsub });
+const inviteUrl = (base, m) => `${base}/join-circle.html?ref=${m.code}`;
+
+// ---- the welcome ------------------------------------------------------------------------------------------------------
+export function welcomeBody(base, m) {
+    return [`Hi ${m.first_name},`,
+        `Welcome to The Circle, the free community for Filipino VAs.${m.pioneer ? ' You are one of our Founding 50 Pioneers.' : ''}`,
+        `Your invite link:\n${inviteUrl(base, m)}\nWhen ${INSIDER_INVITES} VA friends join with it, you earn the Circle Insider badge. The same link shows your progress on the device you joined from; keep this email so you always have it.`,
+        `Verified jobs (every role pays at least $${MIN_RATE_CENTS / 100} an hour, with no fee to apply):\n${base}/jobs.html`,
+        `The Red-Flag Radar (scam alerts, and where to report one):\n${base}/red-flags.html`,
+        `Meet the other VAs in the community:\n${COMMUNITY_URL}`,
+        `We never charge VAs a fee. If anyone asks you to pay in our name, report it on the Radar.`,
+        `The Virtual Circle team`].join('\n\n');
+}
+// Sent once a member (welcome_sent_at). Never throws: joining does not depend on the email going out.
+export async function sendWelcome(env, base, memberId, { again = false } = {}) {
+    try {
+        if (!marketingConfigured(env) || !base) return { ok: false, error: 'Email is not configured.' };
+        const db = env.TRAINING_DB;
+        // again: someone joined with an address that is already in, so its owner is sent the link once more (a day apart at least)
+        const now = new Date(), before = again ? new Date(now.getTime() - 86400000).toISOString() : '';
+        const m = await db.prepare(`SELECT * FROM community_members WHERE id = ? AND status != 'Declined' AND emails_off = 0 AND (welcome_sent_at IS NULL OR welcome_sent_at < ?)`).bind(memberId, before).first();
+        if (!m) return { ok: false, error: 'Nothing to send.' };
+        // claimed first, so two requests at once cannot both send it
+        const claim = await db.prepare(`UPDATE community_members SET welcome_sent_at = ? WHERE id = ? AND (welcome_sent_at IS NULL OR welcome_sent_at < ?)`).bind(now.toISOString(), m.id, before).run();
+        if (!(claim.meta && claim.meta.changes)) return { ok: false, error: 'Already sent.' };
+        const unsub = await memberUnsubUrl(env, base, m);
+        const r = await sendMarketingEmail(env, { ...message(m, `Welcome to The Circle, ${m.first_name}`, welcomeBody(base, m), unsub), tag: 'circle-welcome' });
+        if (!r.ok) await db.prepare(`UPDATE community_members SET welcome_sent_at = ? WHERE id = ?`).bind(m.welcome_sent_at || null, m.id).run();   // not sent: as it was, so it can be sent again
+        return r;
+    } catch (e) { return { ok: false, error: String(e && e.message) }; }
+}
+
+// ---- the Job Drop and the Radar ----------------------------------------------------------------------------------------
+// What the next email of a kind would list: what was published after the last one that went out (the first one lists what is live now).
+export async function pendingItems(db, kind) {
+    const last = await db.prepare(`SELECT created_at FROM community_sends WHERE kind = ? AND status != 'Failed' ORDER BY id DESC LIMIT 1`).bind(kind).first();
+    // (created_at is SQLite's 'YYYY-MM-DD HH:MM:SS' in UTC; published_at is ISO with a T and a Z: compared as the same shape)
+    const since = last && last.created_at ? String(last.created_at).replace(' ', 'T') + 'Z' : '';
+    if (kind === 'jobs') {
+        const r = await db.prepare(`SELECT * FROM community_jobs WHERE status = 'Published' AND rate_min_cents >= ? AND published_at > ? ORDER BY published_at DESC, id DESC LIMIT ?`).bind(MIN_RATE_CENTS, since, MAX_ITEMS).all();
+        return (r.results || []).map((j) => ({ title: j.title, company: j.company || '', rate: rateLabel(j.rate_min_cents, j.rate_max_cents), hours: j.hours || '', applyUrl: /^https?:\/\//i.test(j.apply_url || '') ? j.apply_url : '', direct: !!j.direct }));
+    }
+    const r = await db.prepare(`SELECT * FROM community_reports WHERE status = 'Published' AND public_title != '' AND public_summary != '' AND published_at > ? ORDER BY published_at DESC, id DESC LIMIT ?`).bind(since, MAX_ITEMS).all();
+    return (r.results || []).map((a) => ({ title: a.public_title, summary: a.public_summary, kind: a.kind || 'Other' }));   // only what an admin wrote
+}
+export const defaultSubject = (kind, items) => kind === 'jobs'
+    ? `Verified Job Drop: ${items.length} new role${items.length === 1 ? '' : 's'} at $${MIN_RATE_CENTS / 100} an hour or more`
+    : `Red-Flag Radar: ${items.length} new scam alert${items.length === 1 ? '' : 's'}`;
+export function digestBody(kind, base, m, intro, items) {
+    const parts = [`Hi ${m.first_name},`];
+    if (intro) parts.push(intro);
+    if (kind === 'jobs') {
+        parts.push(`This week's verified jobs. Every role was checked by our team, pays at least $${MIN_RATE_CENTS / 100} an hour and charges no fee to apply.`);
+        for (const j of items) parts.push([`${j.title}${j.company ? ', ' + j.company : ''}${j.direct ? ' (direct hire)' : ''}`, [j.rate, j.hours].filter(Boolean).join(' · '), j.applyUrl ? `How to apply: ${j.applyUrl}` : `Details: ${base}/jobs.html`].join('\n'));
+        parts.push(`The full board:\n${base}/jobs.html`);
+    } else {
+        parts.push(`This week's red flags. Members reported them, our team checked them, and names are left out.`);
+        for (const a of items) parts.push(`${a.title} (${a.kind})\n${a.summary}`);
+        parts.push(`Seen something that looks wrong? Report it, anonymously if you like:\n${base}/red-flags.html`);
+    }
+    parts.push(`Know a VA who should get this? Your invite link:\n${inviteUrl(base, m)}`, `The Virtual Circle team`);
+    return parts.join('\n\n');
+}
+const audienceSql = `status != 'Declined' AND emails_off = 0`;
+export async function audience(db) {
+    const r = await db.prepare(`SELECT COUNT(*) AS n FROM community_members WHERE ${audienceSql}`).first();
+    return (r && r.n) || 0;
+}
+export const cleanSubject = (v) => line(v, 140);
+export const cleanIntro = (v) => clip(v, 800);
+
+// One email to one address, to look at before it goes to everyone (addressed as a sample member; its unsubscribe link goes nowhere).
+export async function sendTest(env, base, kind, to, subject, intro) {
+    const db = env.TRAINING_DB, items = await pendingItems(db, kind);
+    if (!items.length) return { ok: false, error: kind === 'jobs' ? 'No jobs have been published since the last Job Drop.' : 'No alerts have been published since the last Radar email.' };
+    const sample = { email: to, first_name: 'there', code: 'YOURCODE' };
+    return sendMarketingEmail(env, { ...message(sample, '[Test] ' + (subject || defaultSubject(kind, items)), digestBody(kind, base, sample, intro, items), `${base}/community.html`), unsubscribeUrl: undefined, tag: 'circle-test' });
+}
+
+// Starts a send (or carries on the one that is under way) and sends the next STEP members. → { ok, error, done, sent, skipped, left, id }
+export async function sendStep(env, base, kind, { subject, intro, by }) {
+    const db = env.TRAINING_DB;
+    if (!marketingConfigured(env)) return { ok: false, error: 'Email is not set up yet (POSTMARK_SERVER_TOKEN and EMAIL_FROM).' };
+    let send = await db.prepare(`SELECT * FROM community_sends WHERE kind = ? AND status = 'Sending' ORDER BY id DESC LIMIT 1`).bind(kind).first();
+    if (!send) {
+        const items = await pendingItems(db, kind);
+        if (!items.length) return { ok: false, error: kind === 'jobs' ? 'No jobs have been published since the last Job Drop.' : 'No alerts have been published since the last Radar email.' };
+        if (!await audience(db)) return { ok: false, error: 'There are no members to email yet.' };
+        const made = await db.prepare(`INSERT INTO community_sends (kind, subject, intro, items, created_by) VALUES (?, ?, ?, ?, ?)`)
+            .bind(kind, subject || defaultSubject(kind, items), intro || null, JSON.stringify(items), by || null).run();
+        send = await db.prepare(`SELECT * FROM community_sends WHERE id = ?`).bind(made.meta.last_row_id).first();
+    }
+    // one request at a time works on a send (a double press, two admins): the lock is taken in one statement and runs out by itself
+    const now = new Date(), until = new Date(now.getTime() + LOCK_SECONDS * 1000).toISOString();
+    const lock = await db.prepare(`UPDATE community_sends SET lock_until = ? WHERE id = ? AND status = 'Sending' AND (lock_until IS NULL OR lock_until < ?)`).bind(until, send.id, now.toISOString()).run();
+    if (!(lock.meta && lock.meta.changes)) return { ok: false, busy: true, error: 'This email is being sent right now. Give it a moment.' };
+    const items = JSON.parse(send.items);
+    const members = ((await db.prepare(`SELECT id, email, first_name, code FROM community_members WHERE id > ? AND ${audienceSql} ORDER BY id LIMIT ?`).bind(send.cursor_id, STEP).all()).results) || [];
+    let sent = 0, skipped = 0;
+    if (members.length) {
+        const messages = [];
+        for (const m of members) messages.push(message(m, send.subject, digestBody(kind, base, m, send.intro, items), await memberUnsubUrl(env, base, m)));
+        const r = await sendMarketingBatch(env, messages, 'circle-' + kind);
+        if (!r.ok) {
+            // nothing of this step went out: the send stays where it was and can be pressed again (or is closed as failed if it never started)
+            await db.prepare(`UPDATE community_sends SET lock_until = NULL, error = ?, status = CASE WHEN recipients = 0 AND cursor_id = 0 THEN 'Failed' ELSE status END,
+                finished_at = CASE WHEN recipients = 0 AND cursor_id = 0 THEN datetime('now') ELSE finished_at END WHERE id = ?`).bind(r.error, send.id).run();
+            return { ok: false, error: r.error, id: send.id };
+        }
+        sent = r.sent; skipped = r.refused.length;
+    }
+    const cursor = members.length ? members[members.length - 1].id : send.cursor_id;
+    const left = (await db.prepare(`SELECT COUNT(*) AS n FROM community_members WHERE id > ? AND ${audienceSql}`).bind(cursor).first()).n || 0;
+    await db.prepare(`UPDATE community_sends SET cursor_id = ?, recipients = recipients + ?, skipped = skipped + ?, error = NULL, lock_until = NULL,
+        status = CASE WHEN ? = 0 THEN 'Sent' ELSE status END, finished_at = CASE WHEN ? = 0 THEN datetime('now') ELSE finished_at END WHERE id = ?`).bind(cursor, sent, skipped, left, left, send.id).run();
+    return { ok: true, done: left === 0, sent, skipped, left, id: send.id };
+}
+
+// For the desk's Emails tab.
+export async function mailState(env, db) {
+    const out = { configured: marketingConfigured(env), audience: await audience(db), kinds: {} };
+    for (const kind of Object.keys(KINDS)) {
+        const items = await pendingItems(db, kind);
+        const under = await db.prepare(`SELECT id, subject, recipients, error FROM community_sends WHERE kind = ? AND status = 'Sending' ORDER BY id DESC LIMIT 1`).bind(kind).first();
+        out.kinds[kind] = { name: KINDS[kind], items, subject: defaultSubject(kind, items), underWay: under || null };
+    }
+    out.sends = ((await db.prepare(`SELECT id, kind, subject, status, recipients, skipped, error, created_by, created_at, finished_at FROM community_sends ORDER BY id DESC LIMIT 20`).all()).results) || [];
+    const off = await db.prepare(`SELECT COUNT(*) AS n FROM community_members WHERE emails_off = 1`).first();
+    out.unsubscribed = (off && off.n) || 0;
+    return out;
+}

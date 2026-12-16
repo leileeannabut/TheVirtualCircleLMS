@@ -95,7 +95,7 @@
 <script src="/portal.js"></script>
 <script>
 // Every value from the server goes through esc(); buttons carry data-* and one click/change listener acts on them.
-const CA = { tab: 'members', filter: 'all', q: '', data: null, editJob: null, drafts: {}, notes: {} };
+const CA = { tab: 'members', filter: 'all', q: '', data: null, editJob: null, drafts: {}, notes: {}, mail: { to: '', jobs: {}, radar: {} } };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const when = iso => { if (!iso) return ''; const d = new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(iso) ? iso : iso.replace(' ', 'T') + 'Z'); return isNaN(d) ? iso : d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }); };
 const money = c => c == null ? '' : '$' + (c / 100).toFixed(c % 100 ? 2 : 0);
@@ -133,10 +133,66 @@ function shown() {
     const q = CA.q.toLowerCase(), t = TABS[CA.tab];
     return rows().filter(r => (CA.filter === 'all' || r.status === CA.filter) && (!q || t.search(r).join(' ').toLowerCase().includes(q)));
 }
+const tabsHtml = () => `<div class="ca-tabs" role="tablist">${Object.keys(TABS).map(k => `<button type="button" role="tab" aria-selected="${k === CA.tab}" data-tab="${k}">${TABS[k].label}<span class="n">${CA.data[k].length}</span></button>`).join('')}<button type="button" role="tab" aria-selected="${CA.tab === 'mail'}" data-tab="mail">Emails</button></div>`;
+// ✉️ The Emails tab: the Job Drop and the Radar email (what each would list, a test copy, the send itself) and what went out.
+function renderMail() {
+    const m = CA.data.mail;
+    const item = (kind, x) => kind === 'jobs' ? `<li><b>${esc(x.title)}</b>${x.company ? ' · ' + esc(x.company) : ''} · ${esc(x.rate)}</li>` : `<li><b>${esc(x.title)}</b> · ${esc(x.kind)}</li>`;
+    const card = kind => {
+        const k = m.kinds[kind], d = CA.mail[kind], none = !k.items.length && !k.underWay, off = !m.configured || !m.audience;
+        return `<div class="sim-card"><h3 style="margin:0 0 4px;color:var(--navy);">${esc(k.name)}</h3>
+            <div class="ca-meta">${k.underWay ? `A send is under way: ${k.underWay.recipients} sent so far${k.underWay.error ? ' · stopped on: ' + esc(k.underWay.error) : ''}. Press Send to carry on.`
+                : k.items.length ? `${k.items.length} ${kind === 'jobs' ? 'job' : 'alert'}${k.items.length === 1 ? '' : 's'} published since the last one:` : `Nothing new to send: no ${kind === 'jobs' ? 'job' : 'alert'} has been published since the last one.`}</div>
+            ${k.items.length ? `<ul class="ca-row" style="margin:0 0 10px;padding-left:18px;">${k.items.map(x => item(kind, x)).join('')}</ul>` : ''}
+            ${none ? '' : `<div class="ca-form" style="grid-template-columns:1fr;">
+                <label>Subject<input data-mail="subject" data-kind="${kind}" maxlength="140" value="${esc(d.subject != null ? d.subject : (k.underWay ? k.underWay.subject : k.subject))}" ${k.underWay ? 'disabled' : ''}></label>
+                ${k.underWay ? '' : `<label>A line from you at the top (optional)<textarea data-mail="intro" data-kind="${kind}" maxlength="800" placeholder="${kind === 'jobs' ? 'e.g. A big week: three direct-hire roles.' : 'e.g. Two of these came from members this week. Thank you for reporting.'}">${esc(d.intro || '')}</textarea></label>`}
+            </div>
+            <div class="ca-acts">${k.underWay ? '' : `<button type="button" class="sim-btn ghost" data-act="mail-test" data-kind="${kind}" ${m.configured ? '' : 'disabled'}>Send me a test</button>`}
+                <button type="button" class="sim-btn primary" data-act="mail-send" data-kind="${kind}" ${off ? 'disabled' : ''}>${k.underWay ? 'Carry on sending' : `Send to ${m.audience} member${m.audience === 1 ? '' : 's'}`}</button>
+                <span class="ca-saved" id="caMail-${kind}" role="status"></span></div>`}
+        </div>`;
+    };
+    document.getElementById('app').innerHTML = tabsHtml() + `
+        ${m.configured ? '' : `<div class="sim-card" style="margin-bottom:12px;border-left:4px solid #b45309;"><b>Email is not set up yet.</b> Nothing is sent to members until it is: the welcome email, the Job Drop and the Radar all need <code>POSTMARK_SERVER_TOKEN</code> (a secret) and <code>EMAIL_FROM</code> in Cloudflare → Settings → Variables and Secrets, and a Broadcast stream in Postmark (see the README, “The Circle”).</div>`}
+        <div class="ca-meta" style="margin-bottom:12px;">${m.audience} member${m.audience === 1 ? '' : 's'} get these emails${m.unsubscribed ? ` · ${m.unsubscribed} unsubscribed` : ''}. New members get a welcome email with their invite link when they join. Every email has a one-click unsubscribe link.</div>
+        <label class="ca-row" style="display:block;max-width:420px;margin-bottom:12px;"><b>Send tests to</b><input type="email" data-mail="to" value="${esc(CA.mail.to)}" placeholder="you@example.com" style="font:inherit;font-size:13px;border:1px solid #cbd5e1;border-radius:10px;padding:7px 10px;width:100%;box-sizing:border-box;"></label>
+        <div class="ca-list">${card('jobs')}${card('radar')}</div>
+        <div class="topic-group-head" style="margin-top:22px;"><h2>Sent</h2></div>
+        <div class="ca-list">${m.sends.length ? m.sends.map(s => `<div class="sim-card"><b>${esc(m.kinds[s.kind] ? m.kinds[s.kind].name : s.kind)}</b>${pill(s.status)}
+            <div class="ca-meta" style="margin:4px 0 0;">${esc(s.subject)} · ${s.recipients} sent${s.skipped ? `, ${s.skipped} refused by the mail service` : ''} · ${esc(when(s.created_at))}${s.created_by ? ' · by ' + esc(s.created_by) : ''}${s.error ? ' · ' + esc(s.error) : ''}</div></div>`).join('')
+            : '<div class="sim-card" style="color:var(--slate);">No Job Drop or Radar email has been sent yet.</div>'}</div>`;
+}
+async function mailTest(kind) {
+    const out = document.getElementById('caMail-' + kind), say = (t, bad) => { out.className = 'ca-saved' + (bad ? ' bad' : ''); out.textContent = t; };
+    if (!CA.mail.to.trim()) return say('Type the address for tests first (above).', true);
+    say('Sending the test…');
+    try { await api({ action: 'MAIL_TEST', kind, to: CA.mail.to.trim(), subject: CA.mail[kind].subject, intro: CA.mail[kind].intro }); say('✓ Test sent to ' + CA.mail.to.trim()); }
+    catch (err) { say(err.message, true); }
+}
+async function mailSend(kind, btn) {
+    const m = CA.data.mail, k = m.kinds[kind];
+    const out = document.getElementById('caMail-' + kind), say = (t, bad) => { out.className = 'ca-saved' + (bad ? ' bad' : ''); out.textContent = t; };
+    if (!k.underWay && !confirm(`Send the ${k.name} email to ${m.audience} member${m.audience === 1 ? '' : 's'} now? This can’t be undone.`)) return;
+    btn.disabled = true;
+    let total = 0;
+    try {
+        for (;;) {   // 500 members a request, until the server says it is done
+            const r = await api({ action: 'MAIL_SEND', kind, subject: CA.mail[kind].subject, intro: CA.mail[kind].intro });
+            total += r.sent;
+            if (r.done) break;
+            say(`${total} sent, ${r.left} to go…`);
+        }
+        CA.mail[kind] = {};
+        await load();
+        const o = document.getElementById('caMail-' + kind); if (o) o.textContent = '';
+    } catch (err) { btn.disabled = false; say(err.message + (total ? ` (${total} sent before that; press again to carry on)` : ''), true); }
+}
 function render() {
+    if (CA.tab === 'mail') return renderMail();
     const t = TABS[CA.tab], statuses = CA.data.lists[t.statuses], count = s => rows().filter(r => s === 'all' || r.status === s).length;
     document.getElementById('app').innerHTML = `
-        <div class="ca-tabs" role="tablist">${Object.keys(TABS).map(k => `<button type="button" role="tab" aria-selected="${k === CA.tab}" data-tab="${k}">${TABS[k].label}<span class="n">${CA.data[k].length}</span></button>`).join('')}</div>
+        ${tabsHtml()}
         <div class="ca-filters">
             ${['all'].concat(statuses).map(s => `<button type="button" class="${CA.filter === s ? 'on' : ''}" data-filter="${esc(s)}">${s === 'all' ? 'All' : esc(s)}<span class="n">${count(s)}</span></button>`).join('')}
             <input type="search" id="caSearch" placeholder="Search…" value="${esc(CA.q)}" aria-label="Search">
@@ -157,7 +213,7 @@ const field = (label, v) => v ? `<div class="ca-row"><b>${label}</b>${esc(v)}</d
 const CARD = {
     members(m, L) {
         const goal = CA.data.rules.insiderInvites;
-        return `<div><h3>${esc([m.first_name, m.last_name].filter(Boolean).join(' '))}${pill(m.status)}${m.pioneer ? '<span class="ca-pill gold">Founding 50</span>' : ''}${m.insider ? '<span class="ca-pill gold">Circle Insider</span>' : ''}</h3>
+        return `<div><h3>${esc([m.first_name, m.last_name].filter(Boolean).join(' '))}${pill(m.status)}${m.pioneer ? '<span class="ca-pill gold">Founding 50</span>' : ''}${m.insider ? '<span class="ca-pill gold">Circle Insider</span>' : ''}${m.emails_off ? '<span class="ca-pill off">Unsubscribed</span>' : ''}</h3>
             <div class="ca-meta"><a href="mailto:${esc(m.email)}">${esc(m.email)}</a> · joined ${esc(when(m.created_at))}</div>
             ${field('Niche', m.niche)}${field('Based in', m.island)}${field('Experience', m.experience)}
             <div class="ca-row"><b>Invite code</b>${esc(m.code)} · ${m.invites} of ${goal} invites joined</div>
@@ -238,6 +294,8 @@ app.addEventListener('click', async e => {
     if (b.dataset.filter) { CA.filter = b.dataset.filter; return render(); }
     const act = b.dataset.act, id = parseInt(b.dataset.id, 10);
     try {
+        if (act === 'mail-test') return mailTest(b.dataset.kind);
+        if (act === 'mail-send') return mailSend(b.dataset.kind, b);
         if (act === 'csv') return downloadCsv();
         if (act === 'job-new') { CA.editJob = {}; return render(); }
         if (act === 'job-cancel') { CA.editJob = null; return render(); }
@@ -276,6 +334,7 @@ app.addEventListener('change', async e => {
 // What is typed but not saved yet is kept, so a search, a filter or another row's change (all redraw the list) doesn't wipe it.
 const JOB_FIELD = { title: 'title', company: 'company', roleType: 'role_type', hours: 'hours', applyUrl: 'apply_url', source: 'source', description: 'description' };
 function keepDraft(el) {
+    if (el.dataset.mail) { if (el.dataset.mail === 'to') CA.mail.to = el.value; else CA.mail[el.dataset.kind][el.dataset.mail] = el.value; return; }
     const id = parseInt(el.dataset.id, 10);
     if (el.dataset.pub && id) { (CA.drafts[id] = CA.drafts[id] || {})[el.dataset.pub === 'title' ? 'public_title' : 'public_summary'] = el.value; return; }
     if (el.dataset.set === 'note' && id) { (CA.notes[CA.tab + id] = el.value); return; }
@@ -296,7 +355,7 @@ app.addEventListener('submit', async e => {
 });
 function downloadCsv() {
     const COLS = {
-        members: ['created_at', 'first_name', 'last_name', 'email', 'niche', 'island', 'experience', 'frustration', 'code', 'referred_by', 'invites', 'pioneer', 'insider', 'status', 'admin_note'],
+        members: ['created_at', 'first_name', 'last_name', 'email', 'niche', 'island', 'experience', 'frustration', 'code', 'referred_by', 'invites', 'pioneer', 'insider', 'emails_off', 'status', 'admin_note'],
         briefs: ['created_at', 'name', 'email', 'company', 'website', 'role_title', 'responsibilities', 'hours_per_week', 'tools', 'rate_min_cents', 'rate_max_cents', 'timezone', 'status', 'admin_note'],
         jobs: ['created_at', 'title', 'company', 'role_type', 'description', 'rate_min_cents', 'rate_max_cents', 'hours', 'apply_url', 'source', 'direct', 'status', 'verified_by', 'published_at'],
         reports: ['created_at', 'kind', 'subject', 'platform', 'details', 'evidence_url', 'reporter_email', 'status', 'public_title', 'public_summary', 'published_at', 'admin_note'],

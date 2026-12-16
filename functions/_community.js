@@ -7,7 +7,11 @@
 //   community_members (id, code UNIQUE (their invite code), email UNIQUE, first_name, last_name, niche, island, experience,
 //                      frustration, referred_by (another member's code), status Pending|Approved|Declined, pioneer 0|1
 //                      (Founding 50 Pioneer), insider 0|1 (Circle Insider: 3 invites joined), consent_at, admin_note,
-//                      created_at, updated_at, updated_by)                                       no IP address, ever
+//                      created_at, updated_at, updated_by, emails_off 0|1 (unsubscribed), welcome_sent_at)   no IP address, ever
+//   community_sends   (id, kind jobs|radar, subject, intro, items (JSON: what the email lists, fixed when the send starts),
+//                      status Sending|Sent|Failed, cursor_id (the last member reached), recipients, skipped, error,
+//                      lock_until, created_by, created_at, finished_at)       one row per Job Drop / Radar email (the mail
+//                      itself is functions/_community-mail.js)
 //   community_briefs  (id, name, email, company, website, role_title, responsibilities, hours_per_week, tools,
 //                      rate_min_cents, rate_max_cents, timezone, status New|Reviewing|Posted|Matched|Closed, admin_note, …)
 //   community_jobs    (id, title, company, role_type, description, rate_min_cents, rate_max_cents, hours, apply_url,
@@ -20,6 +24,7 @@
 export const MIN_RATE_CENTS = 500;        // $5.00 an hour: nothing lower goes on the board
 export const FOUNDING_CAP = 50;           // Founding 50 Pioneers
 export const INSIDER_INVITES = 3;         // "Invite 3 VA BFFs" → Circle Insider
+export const COMMUNITY_URL = 'https://thevirtualcircle.pages.dev';   // The Virtual Circle VA community (the members' own site): The Circle opens it
 export const ISLANDS = ['Luzon', 'Visayas', 'Mindanao', 'Outside the Philippines'];
 export const EXPERIENCE = ['Just starting', 'Under 1 year', '1 to 3 years', 'Over 3 years'];
 export const NICHES = ['General admin', 'Executive assistant', 'Legal support', 'Social media', 'Bookkeeping', 'Customer support', 'E-commerce', 'Tech and automation', 'Other'];
@@ -56,8 +61,16 @@ async function make(db) {
         `CREATE TABLE IF NOT EXISTS community_reports (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT, subject TEXT, platform TEXT, details TEXT NOT NULL,
             evidence_url TEXT, reporter_email TEXT, status TEXT NOT NULL DEFAULT 'New', public_title TEXT, public_summary TEXT, published_at TEXT,
             admin_note TEXT, created_at TEXT DEFAULT (datetime('now')), updated_at TEXT, updated_by TEXT)`,
+        `CREATE TABLE IF NOT EXISTS community_sends (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, subject TEXT NOT NULL, intro TEXT, items TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'Sending', cursor_id INTEGER NOT NULL DEFAULT 0, recipients INTEGER NOT NULL DEFAULT 0, skipped INTEGER NOT NULL DEFAULT 0,
+            error TEXT, lock_until TEXT, created_by TEXT, created_at TEXT DEFAULT (datetime('now')), finished_at TEXT)`,
     ];
     for (const s of stmts) await db.prepare(s).run();
+    // columns added after the first release: an existing table gets them here (a column that is already there is left alone)
+    const have = new Set((((await db.prepare(`PRAGMA table_info(community_members)`).all()).results) || []).map((c) => c.name));
+    for (const [name, type] of [['emails_off', 'INTEGER NOT NULL DEFAULT 0'], ['welcome_sent_at', 'TEXT']]) {
+        if (!have.has(name)) await db.prepare(`ALTER TABLE community_members ADD COLUMN ${name} ${type}`).run();
+    }
 }
 
 // ---- cleaning what people type --------------------------------------------------------------------------------------

@@ -14,12 +14,16 @@
 //      (no code: the form can't be used to look anyone up).
 // POST { action: 'MEMBER_SET' | 'MEMBER_DELETE' | 'BRIEF_SET' | 'BRIEF_DELETE' | 'BRIEF_TO_JOB' | 'JOB_SAVE' | 'JOB_SET'
 //                | 'JOB_DELETE' | 'REPORT_SET' | 'REPORT_DELETE', … }                                      (admins)
+// POST { action: 'MAIL_TEST', kind: 'jobs' | 'radar', to, subject?, intro? }      one copy to look at        (admins)
+// POST { action: 'MAIL_SEND', kind, subject?, intro? } → { done, sent, skipped, left }   the next 500 members; the desk
+//      repeats it until done. Joining sends the welcome email (functions/_community-mail.js).                (admins)
 import { json, originAllowed, requireSession, logActivity } from '../_utils.js';
 import {
     ensureCommunityTables, MIN_RATE_CENTS, FOUNDING_CAP, INSIDER_INVITES, ISLANDS, EXPERIENCE, NICHES, MEMBER_STATUSES, BRIEF_STATUSES,
     JOB_STATUSES, REPORT_KINDS, REPORT_STATUSES, ROLE_TYPES, clip, line, pick, cleanCode, cleanEmail, cleanUrl, cents, newCode,
     inviteCount, refreshInsider, pioneerSpotsUsed, PIONEER_SQL, publicJob, publicAlert,
 } from '../_community.js';
+import { sendWelcome, sendTest, sendStep, mailState, cleanSubject, cleanIntro, KINDS } from '../_community-mail.js';
 
 const MAX_BODY = 8192, DAY_CAP = 1000, PER_ADDR = 6, WINDOW_MS = 10 * 60 * 1000;
 const noCache = { 'Cache-Control': 'no-store' };
@@ -59,6 +63,7 @@ export async function onRequestGet(context) {
                 reports: await all(`SELECT * FROM community_reports ORDER BY id DESC LIMIT 1000`),
                 lists: { MEMBER_STATUSES, BRIEF_STATUSES, JOB_STATUSES, REPORT_STATUSES, REPORT_KINDS, ROLE_TYPES },
                 rules: { minRateCents: MIN_RATE_CENTS, foundingCap: FOUNDING_CAP, insiderInvites: INSIDER_INVITES },
+                mail: await mailState(env, db),
             });
         }
         await ensureCommunityTables(db);
@@ -89,7 +94,8 @@ export async function onRequestGet(context) {
 // --------------------------------------------------------------------------------------------------------------- POST
 const PUBLIC = { JOIN: join, BRIEF: brief, REPORT: report };
 const ADMIN = { MEMBER_SET: memberSet, MEMBER_DELETE: del('community_members'), BRIEF_SET: briefSet, BRIEF_DELETE: del('community_briefs'), BRIEF_TO_JOB: briefToJob,
-    JOB_SAVE: jobSave, JOB_SET: jobSet, JOB_DELETE: del('community_jobs'), REPORT_SET: reportSet, REPORT_DELETE: del('community_reports') };
+    JOB_SAVE: jobSave, JOB_SET: jobSet, JOB_DELETE: del('community_jobs'), REPORT_SET: reportSet, REPORT_DELETE: del('community_reports'),
+    MAIL_TEST: mailTest, MAIL_SEND: mailSend };
 const DAY_TABLE = { JOIN: 'community_members', BRIEF: 'community_briefs', REPORT: 'community_reports' };
 
 export async function onRequestPost(context) {
@@ -113,7 +119,7 @@ export async function onRequestPost(context) {
             await ensureCommunityTables(db);
             const c = await db.prepare(`SELECT COUNT(*) AS n FROM ${DAY_TABLE[action]} WHERE substr(created_at, 1, 10) = ?`).bind(new Date().toISOString().slice(0, 10)).first();
             if (c && c.n >= DAY_CAP) return bad('This form is paused for today. Please try again tomorrow.', 429);
-            return await PUBLIC[action](db, b);
+            return await PUBLIC[action](db, b, context);
         } catch (e) { return bad('Not saved. Please try again.', 500); }
     }
     if (Object.hasOwn(ADMIN, action)) {
@@ -122,7 +128,7 @@ export async function onRequestPost(context) {
         try {
             await ensureCommunityTables(db);
             const who = auth.session.username || 'admin';
-            const res = await ADMIN[action](db, b, who);
+            const res = await ADMIN[action](db, b, who, context);
             if (res.log) { try { await logActivity(env.DB, who, auth.session.batchId || null, 'COMMUNITY_' + action, res.log); } catch (e) { /* the log never blocks the change */ } }
             return res.response;
         } catch (e) { return bad('Not saved. Please try again.', 500); }
@@ -131,7 +137,12 @@ export async function onRequestPost(context) {
 }
 
 // ---- public ----------------------------------------------------------------------------------------------------------
-async function join(db, b) {
+// The welcome email goes out after the answer (waitUntil), so joining never waits for it or fails with it.
+function welcome(context, memberId, opts) {
+    const p = sendWelcome(context.env, new URL(context.request.url).origin, memberId, opts);
+    if (context.waitUntil) context.waitUntil(p); else return p;
+}
+async function join(db, b, context) {
     if (!consented(b)) return bad('Please tick the box to agree before you join.');
     const email = cleanEmail(b.email);
     if (!email) return bad('Please enter a valid email address.');
@@ -142,7 +153,8 @@ async function join(db, b) {
     const experience = pick(b.experience, EXPERIENCE);
     if (!experience) return bad('Please choose your experience level.');
     const niche = pick(b.niche, NICHES) || line(b.niche, 60);
-    if (await db.prepare(`SELECT 1 FROM community_members WHERE email = ?`).bind(email).first()) return ok({ already: true });
+    const there = await db.prepare(`SELECT id FROM community_members WHERE email = ?`).bind(email).first();
+    if (there) { await welcome(context, there.id, { again: true }); return ok({ already: true }); }   // their invite link again, by email (once a day at most)
 
     let ref = cleanCode(b.ref);
     if (ref.length !== 8 || !await db.prepare(`SELECT 1 FROM community_members WHERE code = ? AND status != 'Declined'`).bind(ref).first()) ref = '';
@@ -156,7 +168,8 @@ async function join(db, b) {
     }
     if (!changed(r)) return bad('Not saved. Please try again.', 500);
     if (ref) await refreshInsider(db, ref);
-    const mine = await db.prepare(`SELECT pioneer FROM community_members WHERE code = ?`).bind(code).first();
+    const mine = await db.prepare(`SELECT id, pioneer FROM community_members WHERE code = ?`).bind(code).first();
+    if (mine) await welcome(context, mine.id);
     return ok({ code, firstName: first, pioneer: !!(mine && mine.pioneer), goal: INSIDER_INVITES });
 }
 
@@ -290,4 +303,21 @@ async function reportSet(db, b, who) {
     }
     await setRow(db, 'community_reports', rid, sets, who);
     return done({}, `report #${rid}${status ? ' → ' + status : ''}`);
+}
+
+// ---- the emails (admins) ----------------------------------------------------------------------------------------------
+const mailKind = (b) => (Object.hasOwn(KINDS, String(b.kind)) ? String(b.kind) : '');
+async function mailTest(db, b, who, context) {
+    const kind = mailKind(b), to = cleanEmail(b.to);
+    if (!kind) return fail('Which email?');
+    if (!to) return fail('Enter the address to send the test to.');
+    const r = await sendTest(context.env, new URL(context.request.url).origin, kind, to, cleanSubject(b.subject), cleanIntro(b.intro));
+    return r.ok ? done({}, `test ${kind} email sent`) : fail(r.error, 400);
+}
+async function mailSend(db, b, who, context) {
+    const kind = mailKind(b);
+    if (!kind) return fail('Which email?');
+    const r = await sendStep(context.env, new URL(context.request.url).origin, kind, { subject: cleanSubject(b.subject), intro: cleanIntro(b.intro), by: who });
+    if (!r.ok) return fail(r.error, r.busy ? 409 : 400);
+    return done({ done: r.done, sent: r.sent, skipped: r.skipped, left: r.left }, `${kind} email: ${r.sent} sent${r.skipped ? ', ' + r.skipped + ' refused' : ''}${r.done ? ' (finished)' : ', ' + r.left + ' to go'}`);
 }

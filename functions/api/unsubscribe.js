@@ -1,8 +1,11 @@
 // 🚫 /api/unsubscribe: the one-click unsubscribe link in every nurture email (no sign-in). The link is signed
 // (?l=<lead id>&t=<HMAC of the id and the email>, _growth.js unsubToken), so nobody can unsubscribe someone else by guessing.
+// The Circle's emails use the same endpoint with ?m=<member id>&t=<token> (their own signing: _community-mail.js).
 // GET  → unsubscribes and shows a short confirmation page
 // POST → the same, for mail apps' one-click button (List-Unsubscribe-Post: List-Unsubscribe=One-Click, RFC 8058)
 import { ensureGrowthTables, unsubOk, esc } from '../_growth.js';
+import { ensureCommunityTables } from '../_community.js';
+import { memberUnsubOk } from '../_community-mail.js';
 
 const page = (title, text, status = 200) => new Response(`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex"><title>${esc(title)}</title>
 <style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f6f3ff;color:#0f1b4d;display:grid;place-items:center;min-height:100vh;padding:16px;box-sizing:border-box}div{background:#fff;border:1px solid #e4e2f0;border-radius:18px;padding:28px;max-width:460px}h1{font-size:24px;margin:0 0 10px}a{color:#2545d3;font-weight:700}</style></head>
@@ -11,6 +14,15 @@ const page = (title, text, status = 200) => new Response(`<!DOCTYPE html><html l
 async function unsubscribe(env, url) {
     const id = parseInt(url.searchParams.get('l'), 10) || 0, token = url.searchParams.get('t') || '';
     const db = env.TRAINING_DB;
+    // ?m=<member id>: a member of The Circle (the welcome, the Job Drop, the Radar: functions/_community-mail.js)
+    const mid = parseInt(url.searchParams.get('m'), 10) || 0;
+    if (mid) {
+        await ensureCommunityTables(db);
+        const m = await db.prepare(`SELECT id, email FROM community_members WHERE id = ?`).bind(mid).first();
+        if (!m || !(await memberUnsubOk(env, m, token))) return false;
+        await db.prepare(`UPDATE community_members SET emails_off = 1, updated_at = datetime('now') WHERE id = ?`).bind(m.id).run();
+        return true;
+    }
     await ensureGrowthTables(db);
     const lead = id && await db.prepare(`SELECT id, email, status FROM growth_leads WHERE id = ?`).bind(id).first();
     if (!lead || !(await unsubOk(env, lead, token))) return false;

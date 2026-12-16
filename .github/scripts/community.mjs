@@ -227,6 +227,123 @@ api._resetLimits();
 r = await post(member(5000));
 check(r.body.pioneer === false && (await get('view=stats')).body.pioneersLeft === 0, 'removing a Pioneer does not hand the badge to someone who joins later');
 
+// ---------- ✉️ the emails ----------
+const mailMod = await load('_community-mail.js'), unsubApi = await load('api/unsubscribe.js');
+const realFetch = globalThis.fetch, outbox = [];
+let refuse = null;   // (message) => true: Postmark will not send to it; 'down': Postmark answers 500
+globalThis.fetch = async (url, init) => {
+    if (!String(url).startsWith('https://api.postmarkapp.com/')) throw new Error('unexpected request to ' + url);
+    if (refuse === 'down') return new Response(JSON.stringify({ Message: 'Server error' }), { status: 500 });
+    const body = JSON.parse(init.body), list = Array.isArray(body) ? body : [body];
+    const res = list.map((m) => (typeof refuse === 'function' && refuse(m) ? { ErrorCode: 406, Message: 'Inactive recipient' } : (outbox.push(m), { ErrorCode: 0, Message: 'OK' })));
+    return new Response(JSON.stringify(Array.isArray(body) ? res : res[0]), { status: Array.isArray(body) && res[0].ErrorCode ? 200 : res[0].ErrorCode ? 422 : 200 });
+};
+sql.exec(`DELETE FROM community_members; DELETE FROM sqlite_sequence WHERE name = 'community_members';`);
+api._resetLimits();
+// not set up: joining still works and nothing is sent
+r = await post(member(6000));
+check(r.body.success && outbox.length === 0 && one(`SELECT welcome_sent_at FROM community_members WHERE email = 'va6000@example.com'`).welcome_sent_at === null, 'email not set up: joining works, nothing is sent, the welcome stays owed');
+r = await post({ action: 'MAIL_SEND', kind: 'jobs' }, boss);
+check(r.status === 400 && /not set up/.test(r.body.error), 'email not set up: a send is refused with the reason');
+env.POSTMARK_SERVER_TOKEN = 'pm-test'; env.EMAIL_FROM = 'The Virtual Circle <circle@example.com>';
+check((await get('view=admin', boss)).body.mail.configured === true && (await get('view=stats')).text.indexOf('mail') === -1, 'the desk sees that email is set up; the public numbers say nothing about mail');
+// the welcome
+r = await post(member(6001, { firstName: 'Lei' }));
+const m1 = one(`SELECT * FROM community_members WHERE email = 'va6001@example.com'`);
+let w = outbox[outbox.length - 1];
+check(outbox.length === 1 && w.To === 'va6001@example.com' && /Welcome to The Circle, Lei/.test(w.Subject) && w.TextBody.includes('/join-circle.html?ref=' + m1.code) && w.TextBody.includes('https://thevirtualcircle.pages.dev') && w.MessageStream === 'broadcast' && !!m1.welcome_sent_at,
+    'joining sends the welcome: the invite link, the VA community, on the marketing stream');
+const unsubLink = (w.Headers.find((h) => h.Name === 'List-Unsubscribe').Value.match(/<(.+)>/) || [])[1];
+check(/\/api\/unsubscribe\?m=\d+&t=[\w-]{32}$/.test(unsubLink) && w.TextBody.includes(unsubLink) && w.Headers.some((h) => h.Name === 'List-Unsubscribe-Post'), 'the welcome carries a signed one-click unsubscribe link');
+r = await post(member(6001));
+check(r.body.already === true && outbox.length === 1, 'joining again with the same address straight away sends nothing more');
+sql.prepare(`UPDATE community_members SET welcome_sent_at = '2020-01-01T00:00:00.000Z' WHERE id = ?`).run(m1.id);
+r = await post(member(6001));
+check(r.body.already === true && !r.body.code && outbox.length === 2 && outbox[1].To === 'va6001@example.com', 'a day or more later: the owner of the address is emailed the invite link again (the form still gives no code)');
+refuse = 'down';
+r = await post(member(6002));
+check(r.body.success && !!r.body.code && one(`SELECT welcome_sent_at FROM community_members WHERE email = 'va6002@example.com'`).welcome_sent_at === null, 'the mail service being down does not stop anyone joining; the welcome stays owed');
+refuse = null;
+// unsubscribe
+const unsub = async (method, link) => { const res = await (method === 'GET' ? unsubApi.onRequestGet : unsubApi.onRequestPost)({ request: new Request(link, { method }), env }); return res.status; };
+check(await unsub('GET', unsubLink.replace(/t=.{4}/, 't=AAAA')) === 400 && await unsub('GET', unsubLink.replace(/m=\d+/, 'm=' + (m1.id - 1))) === 400 && one(`SELECT SUM(emails_off) AS n FROM community_members`).n === 0, 'a changed unsubscribe link, or one member\'s link on another member, does nothing');
+check(await unsub('POST', unsubLink) === 200 && one(`SELECT emails_off FROM community_members WHERE id = ?`, m1.id).emails_off === 1, 'the one-click unsubscribe turns that member\'s emails off');
+// the Job Drop
+sql.exec(`DELETE FROM community_jobs; DELETE FROM community_reports; DELETE FROM community_sends;`);
+r = await post({ action: 'MAIL_SEND', kind: 'jobs' }, boss);
+check(r.status === 400 && /No jobs/.test(r.body.error), 'no published job: there is no Job Drop to send');
+const addJob = async (title, extra = {}) => { const j = await post({ action: 'JOB_SAVE', title, company: 'Law Co', rateMin: '7', hours: '20 hours a week', ...extra }, boss); await post({ action: 'JOB_SET', id: j.body.id, status: 'Published' }, boss); return j.body.id; };
+await addJob('Intake VA', { applyUrl: 'https://lawco.example/apply' });
+const draftOnly = (await post({ action: 'JOB_SAVE', title: 'Secret draft role', rateMin: '9' }, boss)).body.id;
+for (const [who, name, status] of [[null, 'a visitor', 401], [ann, 'a trainee', 403]]) {
+    r = await post({ action: 'MAIL_SEND', kind: 'jobs' }, who);
+    check(r.status === status && outbox.length === 2, `${name} cannot send an email to members (${status})`);
+}
+r = await post({ action: 'MAIL_TEST', kind: 'jobs', to: 'boss@example.com', subject: 'Look at this', intro: 'A big week.' }, boss);
+w = outbox[outbox.length - 1];
+check(r.body.success && w.To === 'boss@example.com' && w.Subject === '[Test] Look at this' && w.TextBody.includes('A big week.') && w.TextBody.includes('Intake VA, Law Co') && !w.TextBody.includes('Secret draft role') && one(`SELECT COUNT(*) AS n FROM community_sends`).n === 0,
+    'a test copy goes to one address, lists the published jobs only, and is not counted as a send');
+r = await post({ action: 'MAIL_TEST', kind: 'jobs', to: 'not-an-address' }, boss);
+check(r.status === 400, 'a test needs a real address');
+const before = outbox.length;
+r = await post({ action: 'MAIL_SEND', kind: 'jobs', intro: 'A big week.' }, boss);
+const drop = outbox.slice(before);
+check(r.body.done === true && r.body.sent === 2 && drop.length === 2 && !drop.some((x) => x.To === 'va6001@example.com') && drop.every((x) => x.Tag === 'circle-jobs' && x.Headers.some((h) => h.Name === 'List-Unsubscribe')),
+    'the Job Drop goes to every member but the one who unsubscribed, each with an unsubscribe link');
+const toM0 = drop.find((x) => x.To === 'va6000@example.com'), m0 = one(`SELECT * FROM community_members WHERE email = 'va6000@example.com'`);
+check(toM0.TextBody.includes('Hi VA 6000,') && toM0.TextBody.includes('?ref=' + m0.code) && toM0.TextBody.includes('How to apply: https://lawco.example/apply') && toM0.TextBody.includes('$7 an hour') && !/va6002|Secret draft/.test(toM0.TextBody),
+    'each copy is that member\'s own (their name, their invite link) and lists the job with its rate and how to apply');
+check(toM0.HtmlBody.includes('<a href="https://lawco.example/apply">') && !/<script|onerror/i.test(toM0.HtmlBody), 'the HTML copy links the apply address and carries no script');
+let srow = one(`SELECT * FROM community_sends ORDER BY id DESC`);
+check(srow.status === 'Sent' && srow.recipients === 2 && srow.created_by === 'boss' && !!srow.finished_at && !!one(`SELECT 1 AS x FROM activity_log WHERE action = 'COMMUNITY_MAIL_SEND'`), 'the send is recorded (who, how many, finished) and logged');
+r = await post({ action: 'MAIL_SEND', kind: 'jobs' }, boss);
+check(r.status === 400 && outbox.length === before + 2, 'pressing Send again sends nothing: no job is new since the last Job Drop');
+await new Promise((res) => setTimeout(res, 1100));
+await addJob('Calendar VA');
+r = await post({ action: 'MAIL_SEND', kind: 'jobs' }, boss);
+w = outbox[outbox.length - 1];
+check(r.body.sent === 2 && w.TextBody.includes('Calendar VA') && !w.TextBody.includes('Intake VA') && /1 new role /.test(w.Subject), 'the next Job Drop lists only what was published since the last one');
+// the Radar email: only what an admin wrote
+await post({ action: 'REPORT', kind: 'Agency', subject: 'Shady Staffing Inc', platform: 'Facebook group of Maria', details: 'They asked Maria Santos for a training fee before any contract.', email: 'reporter@example.com' });
+const rid3 = one(`SELECT id FROM community_reports ORDER BY id DESC`).id;
+await post({ action: 'REPORT_SET', id: rid3, status: 'Published', publicTitle: 'Pay a training fee to start', publicSummary: 'An agency asked for a training fee before any contract.' }, boss);
+r = await post({ action: 'MAIL_SEND', kind: 'radar' }, boss);
+w = outbox[outbox.length - 1];
+check(r.body.done && w.Tag === 'circle-radar' && w.TextBody.includes('Pay a training fee to start (Agency)') && !/Shady|Maria|reporter@|Facebook/.test(w.TextBody + w.HtmlBody), 'the Radar email carries the admin\'s title and summary only: nothing the reporter typed');
+// a long list goes out in steps, an address the mail service refuses is skipped, a failure can be carried on
+sql.exec(`DELETE FROM community_sends;`);
+const ins = sql.prepare(`INSERT INTO community_members (code, email, first_name, status) VALUES (?, ?, 'Bulk', 'Approved')`);
+for (let i = 0; i < 1100; i++) ins.run('B' + String(i).padStart(7, '0'), `bulk${i}@example.com`);
+await addJob('Bulk role');
+refuse = (msg) => msg.To === 'bulk7@example.com';
+const b0 = outbox.length;
+r = await post({ action: 'MAIL_SEND', kind: 'jobs' }, boss);
+check(r.body.done === false && r.body.sent === 499 && r.body.skipped === 1 && r.body.left === 602 && outbox.length === b0 + 499, 'a long list: the first request sends 500 (one refused address is skipped, the rest still go)');
+refuse = 'down';
+r = await post({ action: 'MAIL_SEND', kind: 'jobs' }, boss);
+srow = one(`SELECT * FROM community_sends ORDER BY id DESC`);
+check(r.status === 400 && srow.status === 'Sending' && srow.recipients === 499 && /Postmark/.test(srow.error) && outbox.length === b0 + 499, 'the mail service fails mid-way: the send stops where it was, nothing is lost or repeated');
+refuse = null;
+const [x1, x2] = await Promise.all([post({ action: 'MAIL_SEND', kind: 'jobs' }, boss), post({ action: 'MAIL_SEND', kind: 'jobs' }, boss)]);
+check([x1.status, x2.status].sort().join() === '200,409' && outbox.length === b0 + 999, 'two presses at once: one sends the next 500, the other is told it is busy');
+r = await post({ action: 'MAIL_SEND', kind: 'jobs' }, boss);
+srow = one(`SELECT * FROM community_sends ORDER BY id DESC`);
+const tos = outbox.slice(b0).map((x) => x.To);
+check(r.body.done === true && srow.status === 'Sent' && srow.recipients === 1101 && srow.skipped === 1 && new Set(tos).size === tos.length && tos.length === 1101 && one(`SELECT COUNT(*) AS n FROM community_sends`).n === 1,
+    'carried on to the end: every member got exactly one copy, in one recorded send');
+r = await get('view=admin', boss);
+check(r.body.mail.audience === 1102 && r.body.mail.unsubscribed === 1 && r.body.mail.sends.length === 1 && r.body.mail.kinds.jobs.items.length === 0, 'the desk shows who gets the emails, who unsubscribed, and what went out');
+globalThis.fetch = realFetch;
+// an older table (made before the emails) gets its new columns
+const old = new DatabaseSync(':memory:');
+old.exec(`CREATE TABLE community_members (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, email TEXT NOT NULL UNIQUE, first_name TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'Pending', pioneer INTEGER NOT NULL DEFAULT 0, insider INTEGER NOT NULL DEFAULT 0, referred_by TEXT, created_at TEXT DEFAULT (datetime('now')), updated_at TEXT);
+INSERT INTO community_members (code, email, first_name) VALUES ('OLDCODE1', 'old@example.com', 'Old');`);
+const oldStmt = (q) => { let a = []; const o = { bind: (...x) => { a = x; return o; }, run: async () => { const r2 = old.prepare(q).run(...a); return { meta: { changes: r2.changes } }; }, first: async () => old.prepare(q).get(...a) || null, all: async () => ({ results: old.prepare(q).all(...a) }) }; return o; };
+c._resetReady(); await c.ensureCommunityTables({ prepare: oldStmt }); c._resetReady(); await c.ensureCommunityTables({ prepare: oldStmt });
+const oldRow = old.prepare(`SELECT emails_off, welcome_sent_at FROM community_members`).get();
+check(oldRow.emails_off === 0 && oldRow.welcome_sent_at === null, 'a members table from before the emails gets its new columns, once, with its rows kept');
+c._resetReady();
+
 // ---------- the pieces ----------
 check(c.cents('$8.50') === 850 && c.cents('abc') === null && c.cents(-1) === null && c.rateLabel(500, null) === '$5 an hour' && c.rateLabel(650, 900) === '$6.50 to $9 an hour', 'rates: dollars to cents and back');
 check(c.cleanUrl('example.com/x') === 'https://example.com/x' && c.cleanUrl('javascript:alert(1)') === '' && c.cleanUrl('https://user:pw@example.com') === '' && c.cleanUrl('http://localhost') === '', 'links: web addresses only');

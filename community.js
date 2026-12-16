@@ -4,6 +4,7 @@
 // Everything from the server is written with textContent or through esc(): nothing a person typed is ever markup.
 (function () {
     'use strict';
+    var COMMUNITY = 'https://thevirtualcircle.pages.dev';   // The Virtual Circle VA community (the members' own site)
     var API = '/api/community', CODE_KEY = 'TVC_CIRCLE_CODE', REF_KEY = 'TVC_CIRCLE_REF';
     var $ = function (id) { return document.getElementById(id); };
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -77,7 +78,7 @@
             + '<div class="c-link"><input id="c-invite" readonly value="' + esc(link) + '"><button type="button" class="c-btn c-gold" id="c-copy">Copy link</button></div>'
             + '<div class="c-meter" role="progressbar" aria-valuemin="0" aria-valuemax="' + goal + '" aria-valuenow="' + n + '" aria-label="Friends who joined with your link"><i style="width:' + Math.round(n / goal * 100) + '%"></i></div>'
             + '<p class="c-lead" style="margin:0 0 18px">' + esc(m.invites || 0) + ' of ' + goal + ' friends joined with your link.</p>'
-            + '<div class="c-actions"><a class="c-btn c-blue" href="/jobs.html">See verified jobs</a><a class="c-btn c-blue" href="/red-flags.html">Open the Red-Flag Radar</a></div>'
+            + '<div class="c-actions"><a class="c-btn c-blue" href="/jobs.html">See verified jobs</a><a class="c-btn c-blue" href="/red-flags.html">Open the Red-Flag Radar</a><a class="c-btn c-gold" href="' + COMMUNITY + '" rel="noopener">Open the VA community</a></div>'
             + '<p class="c-lead" style="margin:18px 0 0;font-size:.92rem">Not ' + esc(m.firstName) + '? <button type="button" class="c-linkbtn" id="c-notme">Join with another email</button></p>';
         $('c-notme').addEventListener('click', function () {   // someone else on this device: forget the saved code, show the form
             try { localStorage.removeItem(CODE_KEY); } catch (e) { /* nothing saved */ }
@@ -98,7 +99,7 @@
         if (mine.length === 8) get('member', '&code=' + mine).then(function (j) { if (j.success) { store(CODE_KEY, j.member.code); showMember(j.member); } else { try { localStorage.removeItem(CODE_KEY); } catch (e) { /* nothing saved */ } } }).catch(function () {});
         if (ref.length === 8 || store(REF_KEY)) { var r = $('c-ref-note'); if (r) r.hidden = false; }
         wire('c-join', 'JOIN', function (j, form, msg) {
-            if (j.already || !j.code) return say(msg, 'You\'re already in The Circle with that email. Your invite link is saved on the device you joined from.', true);
+            if (j.already || !j.code) return say(msg, 'You\'re already in The Circle with that email. Look for our welcome email: it has your invite link.', true);
             store(CODE_KEY, j.code);
             showMember({ code: j.code, firstName: j.firstName, pioneer: j.pioneer, insider: false, invites: 0, goal: j.goal, status: 'Pending' });
         });

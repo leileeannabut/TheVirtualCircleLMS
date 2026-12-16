@@ -41,3 +41,31 @@ export async function sendMarketingEmail(env, { to, subject, text, html, unsubsc
         return { ok: true };
     } catch (e) { return { ok: false, error: 'Postmark could not be reached: ' + e.message }; }
 }
+
+// 📬 Many marketing emails at once (The Circle's Job Drop and Radar, functions/_community-mail.js): Postmark's batch endpoint,
+// at most 500 messages a call. Each message: { to, subject, text, html, unsubscribeUrl }. → { ok, error, sent, refused: [index] }
+// (a refused message is one Postmark will not send to: an address that bounced or unsubscribed there; the rest still go).
+export const BATCH_MAX = 500;
+export async function sendMarketingBatch(env, messages, tag) {
+    if (!marketingConfigured(env)) return { ok: false, error: 'Email is not configured (POSTMARK_SERVER_TOKEN and EMAIL_FROM).', sent: 0, refused: [] };
+    if (!messages.length) return { ok: true, sent: 0, refused: [] };
+    if (messages.length > BATCH_MAX) return { ok: false, error: 'Too many messages for one batch.', sent: 0, refused: [] };
+    try {
+        const res = await fetch('https://api.postmarkapp.com/email/batch', {
+            method: 'POST',
+            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-Postmark-Server-Token': env.POSTMARK_SERVER_TOKEN },
+            body: JSON.stringify(messages.map((m) => ({
+                From: env.EMAIL_FROM, To: m.to, Subject: m.subject, TextBody: m.text, HtmlBody: m.html || undefined,
+                MessageStream: env.POSTMARK_MARKETING_STREAM || 'broadcast', Tag: tag || 'circle', TrackOpens: false,
+                Headers: m.unsubscribeUrl ? [{ Name: 'List-Unsubscribe', Value: `<${m.unsubscribeUrl}>` }, { Name: 'List-Unsubscribe-Post', Value: 'List-Unsubscribe=One-Click' }] : undefined
+            })))
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !Array.isArray(data)) return { ok: false, error: `Postmark ${res.status}: ${(data && data.Message) || 'refused'}`, sent: 0, refused: [] };
+        const refused = [];
+        data.forEach((d, i) => { if (d && d.ErrorCode) refused.push(i); });
+        // every message refused for the same reason is a set-up problem (a wrong stream, an unverified sender), not 500 bad addresses
+        if (refused.length === messages.length && messages.length > 1) return { ok: false, error: `Postmark refused every message: ${data[0].Message || 'error ' + data[0].ErrorCode}`, sent: 0, refused: [] };
+        return { ok: true, sent: messages.length - refused.length, refused };
+    } catch (e) { return { ok: false, error: 'Postmark could not be reached: ' + e.message, sent: 0, refused: [] }; }
+}
