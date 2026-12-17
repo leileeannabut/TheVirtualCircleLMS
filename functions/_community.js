@@ -68,14 +68,17 @@ async function make(db) {
     for (const s of stmts) await db.prepare(s).run();
     // columns added after the first release: an existing table gets them here (a column that is already there is left alone)
     // (two Workers starting at once can both try: the one that comes second finds the column there, which is fine)
-    const added = { community_members: [['emails_off', 'INTEGER NOT NULL DEFAULT 0'], ['welcome_sent_at', 'TEXT'], ['confirmed_at', 'TEXT'], ['confirm_sent_at', 'TEXT']],
+    const added = { community_members: [['emails_off', 'INTEGER NOT NULL DEFAULT 0'], ['welcome_sent_at', 'TEXT'], ['confirmed_at', 'TEXT'], ['confirm_sent_at', 'TEXT'], ['confirm_sends', 'INTEGER NOT NULL DEFAULT 0']],
         community_jobs: [['emailed_at', 'TEXT']], community_reports: [['emailed_at', 'TEXT']] };   // emailed_at: went out in a Job Drop / Radar email
     for (const table of Object.keys(added)) {
         const have = new Set((((await db.prepare(`PRAGMA table_info(${table})`).all()).results) || []).map((c) => c.name));
         for (const [name, type] of added[table]) {
             if (have.has(name)) continue;
             try { await db.prepare(`ALTER TABLE ${table} ADD COLUMN ${name} ${type}`).run(); }
-            catch (e) { if (!/duplicate column/i.test(String(e && e.message))) throw e; }
+            catch (e) { if (!/duplicate column/i.test(String(e && e.message))) throw e; continue; }
+            // Whoever was a member before the confirm-your-email step joined under the rules of that time: they count as
+            // confirmed (once, at the moment the column is added). Only people who join from now on are asked to confirm.
+            if (name === 'confirmed_at') await db.prepare(`UPDATE community_members SET confirmed_at = COALESCE(created_at, datetime('now')) WHERE confirmed_at IS NULL`).run();
         }
     }
     // one email of a kind under way at a time: two presses at once cannot start two

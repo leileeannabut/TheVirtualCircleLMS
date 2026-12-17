@@ -134,7 +134,8 @@ The four list tabs have search, a status filter, an admin note and a CSV downloa
 
 **Emails to members** (through Postmark, the same account as the practice emails: `POSTMARK_SERVER_TOKEN` and `EMAIL_FROM`; until both are set, the Emails tab says so and nothing is sent):
 
-- **The confirmation** goes out when someone joins: one link to press, and nothing typed in the form is repeated in it. Until the link is pressed, that address gets no other email from The Circle, so nobody can sign up someone else's address and have them emailed. A member who has not confirmed shows **Email not confirmed** on the Members tab, with **Send the confirmation again** (once a day at most).
+- **The confirmation** goes out when someone joins: one link, and nothing typed in the form is repeated in it. The link opens the join page, where the person presses **Confirm my email** (a mail scanner that only opens links confirms nothing). Until then that address gets no other email from The Circle, so nobody can sign up someone else's address and have them emailed. The form sends the confirmation to one address three times at most, a day apart. A member who has not confirmed shows **Email not confirmed** on the Members tab, with **Send the confirmation again**; the Emails tab offers to send it to members it was never sent to (they joined while email was not set up).
+- Members who joined before this step count as confirmed.
 - **The welcome** goes out when the address is confirmed: their invite link, the job board, the Radar and the VA community. If someone joins again with an email that is already in, that address is emailed again (once a day at most): the confirmation if it is not confirmed yet, otherwise the invite link, so a member who lost it can get it back.
 - **The Job Drop and the Radar email** go when an admin presses Send, to every member who confirmed their email, was not declined and has not unsubscribed. The Radar email carries the alert title and public summary only. Only links the portal itself puts in are clickable; a web or email address quoted in a scam alert or a job is broken up (`hxxp[://]scam-site[.]com`) so no mail app makes it a link. A member is greeted by first name only when it looks like a name.
 - Every email has an unsubscribe link, and mail apps show their own one-click unsubscribe. Unsubscribing turns off the Job Drop and Radar emails for that member only (shown as **Unsubscribed** on the Members tab); they stay a member.
@@ -384,6 +385,10 @@ own colour). `PortalNav.icon('home')` in `portal-nav.js` returns one as an
 `<svg class="tvc-ico">`, and `theme.css` sizes `.tvc-ico` to the text around it;
 static pages carry the same paths inline. Emoji inside lesson content and
 simulator messages are content, and stay.
+
+## 🔎 Previews of a branch
+
+A pull request's build runs `npx wrangler preview`, which needs the `previews` block in `wrangler.toml`. The block is empty on purpose: a Preview does not get the live databases or the KV namespace, so it serves the pages but its API calls answer "not available", and nothing on a branch can read or change live data. `scripts/ci-schema.mjs` applies the schema on `main` only.
 
 ## 📉 Server requests (every Virtual Circle site shares one monthly allowance)
 

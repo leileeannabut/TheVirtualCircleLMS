@@ -23,7 +23,7 @@ import {
     JOB_STATUSES, REPORT_KINDS, REPORT_STATUSES, ROLE_TYPES, clip, line, pick, cleanCode, cleanEmail, cleanUrl, cents, newCode,
     inviteCount, refreshInsider, pioneerSpotsUsed, PIONEER_SQL, publicJob, publicAlert,
 } from '../_community.js';
-import { sendWelcome, sendConfirm, sendAgain, confirmMember, sendTest, sendStep, mailState, cleanSubject, cleanIntro, KINDS } from '../_community-mail.js';
+import { sendWelcome, sendConfirm, sendAgain, confirmMember, sendOwed, sendTest, sendStep, mailState, cleanSubject, cleanIntro, KINDS } from '../_community-mail.js';
 import { marketingConfigured } from '../_email.js';
 
 const MAX_BODY = 8192, DAY_CAP = 1000, PER_ADDR = 6, WINDOW_MS = 10 * 60 * 1000;
@@ -68,11 +68,6 @@ export async function onRequestGet(context) {
             });
         }
         await ensureCommunityTables(db);
-        if (view === 'confirm') {   // the link in the confirmation email: confirm, send the welcome, and on to the join page
-            const r = await confirmMember(env, url.origin, url.searchParams.get('m'), url.searchParams.get('t')).catch(() => ({ ok: false }));
-            if (r.ok && r.first) await mail(context, sendWelcome(env, url.origin, Number(url.searchParams.get('m'))));
-            return new Response(null, { status: 303, headers: { Location: `${url.origin}/join-circle.html?confirmed=${r.ok ? '1&code=' + r.code : '0'}`, 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' } });
-        }
         if (view === 'jobs') {
             const r = await db.prepare(`SELECT * FROM community_jobs WHERE status = 'Published' AND rate_min_cents >= ? ORDER BY published_at DESC, id DESC LIMIT 200`).bind(MIN_RATE_CENTS).all();
             return ok({ jobs: (r.results || []).map(publicJob), minRate: MIN_RATE_CENTS / 100 });
@@ -101,7 +96,7 @@ export async function onRequestGet(context) {
 const PUBLIC = { JOIN: join, BRIEF: brief, REPORT: report };
 const ADMIN = { MEMBER_SET: memberSet, MEMBER_DELETE: del('community_members'), BRIEF_SET: briefSet, BRIEF_DELETE: del('community_briefs'), BRIEF_TO_JOB: briefToJob,
     JOB_SAVE: jobSave, JOB_SET: jobSet, JOB_DELETE: del('community_jobs'), REPORT_SET: reportSet, REPORT_DELETE: del('community_reports'),
-    MAIL_TEST: mailTest, MAIL_SEND: mailSend, MEMBER_CONFIRM_SEND: memberConfirmSend };
+    MAIL_TEST: mailTest, MAIL_SEND: mailSend, MEMBER_CONFIRM_SEND: memberConfirmSend, MAIL_CONFIRM_OWED: mailConfirmOwed };
 const DAY_TABLE = { JOIN: 'community_members', BRIEF: 'community_briefs', REPORT: 'community_reports' };
 
 export async function onRequestPost(context) {
@@ -118,6 +113,19 @@ export async function onRequestPost(context) {
     const action = String(b.action || '').toUpperCase();
     const db = env.TRAINING_DB;
 
+    if (action === 'CONFIRM') {   // the button on the join page, reached from the link in the confirmation email
+        if (limited(request)) return bad('Too many from here just now. Please try again in a few minutes.', 429);
+        try {
+            await ensureCommunityTables(db);
+            const r = await confirmMember(env, b.key);
+            if (!r.ok) return bad('This confirmation link did not work. Use the link in the newest email from us.', 400);
+            const m = r.member;
+            // (every press: the welcome goes once a member, so this sends it only if it has not gone yet)
+            await mail(context, sendWelcome(env, site(context), m.id));
+            return ok({ first: r.first, emailsOn: r.emailsOn, welcome: r.emailsOn && !m.welcome_sent_at && marketingConfigured(env),
+                member: { firstName: m.first_name, code: m.code, status: m.status, pioneer: !!m.pioneer, insider: !!m.insider, invites: await inviteCount(db, m.code), goal: INSIDER_INVITES } });
+        } catch (e) { return bad('Not saved. Please try again.', 500); }
+    }
     if (Object.hasOwn(PUBLIC, action)) {
         if (b.website) return ok(action === 'JOIN' ? { already: true } : {});   // a bot filled the trap field: say yes, keep nothing
         if (limited(request)) return bad('Too many from here just now. Please try again in a few minutes.', 429);
@@ -240,6 +248,12 @@ async function memberConfirmSend(db, b, who, context) {
     const r = await sendConfirm(context.env, site(context), rid, { again: true });
     if (!r.ok) return fail(r.error === 'Nothing to send.' || r.error === 'Already sent.' ? 'The confirmation email went to this member in the last day. Try again tomorrow.' : r.error);
     return done({}, `confirmation email again to member #${rid}`);
+}
+// The confirmation email for members it is still owed to, a few a request (the desk repeats it until none is left).
+async function mailConfirmOwed(db, b, who, context) {
+    const r = await sendOwed(context.env, site(context));
+    if (!r.ok) return fail(r.error + (r.sent ? ` (${r.sent} sent before that)` : ''));
+    return done({ sent: r.sent, left: r.left, done: r.left === 0 || r.sent === 0 }, r.sent ? `confirmation email to ${r.sent} member(s) it was owed to` : '');
 }
 async function memberSet(db, b, who) {
     const rid = id(b.id), status = b.status === undefined ? undefined : pick(b.status, MEMBER_STATUSES);

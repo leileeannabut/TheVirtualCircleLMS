@@ -157,7 +157,8 @@ function renderMail() {
     };
     document.getElementById('app').innerHTML = tabsHtml() + `
         ${m.configured ? '' : `<div class="sim-card" style="margin-bottom:12px;border-left:4px solid #b45309;"><b>Email is not set up yet.</b> Nothing is sent to members until it is: the welcome email, the Job Drop and the Radar all need <code>POSTMARK_SERVER_TOKEN</code> (a secret) and <code>EMAIL_FROM</code> in Cloudflare → Settings → Variables and Secrets, and a Broadcast stream in Postmark (see the README, “The Circle”).</div>`}
-        <div class="ca-meta" style="margin-bottom:12px;">${m.audience} member${m.audience === 1 ? '' : 's'} get these emails${m.unconfirmed ? ` · ${m.unconfirmed} ${m.unconfirmed === 1 ? 'has' : 'have'} not confirmed their email yet` : ''}${m.unsubscribed ? ` · ${m.unsubscribed} unsubscribed` : ''}. A new member is sent a link to confirm their email; once they press it they get the welcome with their invite link, and these emails. Every email has a one-click unsubscribe link.</div>
+        <div class="ca-meta" style="margin-bottom:12px;">${m.audience} member${m.audience === 1 ? '' : 's'} get these emails${m.unconfirmed ? ` · ${m.unconfirmed} ${m.unconfirmed === 1 ? 'has' : 'have'} not confirmed their email yet` : ''}${m.unsubscribed ? ` · ${m.unsubscribed} unsubscribed` : ''}. A new member is sent a link to confirm their email; once they confirm they get the welcome with their invite link, and these emails. Every email has a one-click unsubscribe link.</div>
+        ${m.owed && m.configured ? `<div class="sim-card" style="margin-bottom:12px;"><div class="ca-meta" style="margin:0 0 8px;">${m.owed} member${m.owed === 1 ? ' has' : 's have'} never been sent the confirmation email (they joined while email was not set up, or it could not be sent).</div><div class="ca-acts"><button type="button" class="sim-btn ghost" data-act="owed-send">Send ${m.owed === 1 ? 'it' : 'them'} now</button><span id="caOwed" class="ca-saved"></span></div></div>` : ''}
         <label class="ca-row" style="display:block;max-width:420px;margin-bottom:12px;"><b>Send tests to</b><input type="email" data-mail="to" value="${esc(CA.mail.to)}" placeholder="you@example.com" style="font:inherit;font-size:13px;border:1px solid #cbd5e1;border-radius:10px;padding:7px 10px;width:100%;box-sizing:border-box;"></label>
         <div class="ca-list">${card('jobs')}${card('radar')}</div>
         <div class="topic-group-head" style="margin-top:22px;"><h2>Sent</h2></div>
@@ -306,6 +307,16 @@ app.addEventListener('click', async e => {
         if (act === 'mail-test') return mailTest(b.dataset.kind);
         if (act === 'mail-send') return mailSend(b.dataset.kind, b);
         if (act === 'csv') return downloadCsv();
+        if (act === 'owed-send') {
+            const out = document.getElementById('caOwed');
+            b.disabled = true;
+            let total = 0;
+            try {
+                for (;;) { const r = await api({ action: 'MAIL_CONFIRM_OWED' }); total += r.sent; if (r.done) break; out.textContent = `${total} sent, ${r.left} to go…`; }
+                await load();
+            } catch (err) { b.disabled = false; out.className = 'ca-saved bad'; out.textContent = err.message + (total ? ` (${total} sent before that)` : ''); }
+            return;
+        }
         if (act === 'confirm-send') {
             b.disabled = true;
             try { await api({ action: 'MEMBER_CONFIRM_SEND', id }); b.textContent = '✓ Sent'; } catch (err) { b.disabled = false; throw err; }

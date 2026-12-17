@@ -1,7 +1,8 @@
 // ✉️ The Circle's emails (not a routed endpoint). Four of them, all through Postmark's marketing stream (functions/_email.js),
 // each with a signed one-click unsubscribe link (/api/unsubscribe?m=<member id>&t=<token>):
-//   the confirmation sent when someone joins: one signed link to press, and nothing typed in the form is repeated in it. Until
-//                    it is pressed (confirmed_at) the address gets nothing else from us: whoever typed it may not own it
+//   the confirmation sent when someone joins: one signed link to the join page, where a button confirms (so a mail scanner that
+//                    opens links confirms nothing), and nothing typed in the form is repeated in it. Until it is confirmed
+//                    (confirmed_at) the address gets nothing else from us: whoever typed it may not own it
 //   the welcome      sent once the address is confirmed (their invite link, the board, the Radar, the VA community); sent again,
 //                    a day apart at most, when someone joins with an address that is already in (a lost invite link)
 //   the Job Drop     the verified jobs published since the last Job Drop          } an admin sends these from
@@ -42,7 +43,7 @@ const same = (want, got) => {
 };
 export const memberToken = (env, m) => sign(env, 'unsub', m);
 // the link in the confirmation email: its own token (an unsubscribe link cannot confirm, and the other way round)
-export const confirmUrl = async (env, base, m) => `${base}/api/community?view=confirm&m=${m.id}&t=${await sign(env, 'confirm', m)}`;
+export const confirmUrl = async (env, base, m) => `${base}/join-circle.html?confirm=${m.id}.${await sign(env, 'confirm', m)}`;
 export const memberUnsubUrl = async (env, base, m) => `${base}/api/unsubscribe?m=${m.id}&t=${await memberToken(env, m)}`;
 export const memberUnsubOk = async (env, m, token) => same(await memberToken(env, m), token);
 
@@ -62,7 +63,7 @@ export const hello = (m) => {
     return n && n.length <= 40 && /^[\p{L}\p{M}][\p{L}\p{M} .'’-]*$/u.test(n) && !/[\p{L}\p{M}]{3,}\.[\p{L}\p{M}]{2,}/u.test(n) ? n : 'there';
 };
 const WHY = `You are receiving this because you joined The Circle, the free community of ${SITE}.`;
-const WHY_CONFIRM = `You are receiving this once because this address was entered in the join form of The Circle, the free community of ${SITE}.`;
+const WHY_CONFIRM = `You are receiving this because this address was entered in the join form of The Circle, the free community of ${SITE}.`;
 export function mailHtml(body, unsub, why = WHY) {
     const paras = esc(body).split(/\n{2,}/).map((p) => `<p style="margin:0 0 14px">${p.replace(/\u0001([^\u0002]*)\u0002/g, '<a href="$1">$1</a>').replace(/\n/g, '<br>')}</p>`).join('');
     return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#16214f;max-width:560px">${paras}
@@ -78,41 +79,63 @@ export function confirmBody(link) {
     return [`Hello,`,
         `Someone joined The Circle, the free community for Filipino VAs, with this email address. If that was you, confirm it here:\n${L(link)}`,
         `Once it is confirmed we send your invite link, the Verified Job Drop and the Red-Flag Radar to this address.`,
-        `If it was not you, do nothing. Without a confirmation we will not email this address again.`,
+        `If it was not you, you can ignore this email: nothing else is sent to this address unless it is confirmed. The link below stops this request from being sent again.`,
         `The Virtual Circle team`].join('\n\n');
 }
-// Sent once a member (confirm_sent_at); again: asked for once more (a second join with the address, an admin), a day apart at least.
+// Sent once a member (confirm_sent_at); again: asked for once more (a second join with the address, an admin), a day apart at
+// least; capped: and CONFIRM_MAX times in all (the public form, so nobody can have an address written to day after day).
 // Never throws: joining does not depend on the email going out.
-export async function sendConfirm(env, base, memberId, { again = false } = {}) {
+export const CONFIRM_MAX = 3;
+export async function sendConfirm(env, base, memberId, { again = false, capped = false } = {}) {
     try {
         if (!marketingConfigured(env) || !base) return { ok: false, error: 'Email is not configured.' };
         const db = env.TRAINING_DB;
         const now = new Date(), before = again ? new Date(now.getTime() - 86400000).toISOString() : '';
-        const m = await db.prepare(`SELECT * FROM community_members WHERE id = ? AND status != 'Declined' AND emails_off = 0 AND confirmed_at IS NULL AND (confirm_sent_at IS NULL OR confirm_sent_at < ?)`).bind(memberId, before).first();
+        const m = await db.prepare(`SELECT * FROM community_members WHERE id = ? AND status != 'Declined' AND emails_off = 0 AND confirmed_at IS NULL AND (confirm_sent_at IS NULL OR confirm_sent_at < ?) AND confirm_sends < ?`).bind(memberId, before, capped ? CONFIRM_MAX : 1e9).first();
         if (!m) return { ok: false, error: 'Nothing to send.' };
-        const claim = await db.prepare(`UPDATE community_members SET confirm_sent_at = ? WHERE id = ? AND confirmed_at IS NULL AND (confirm_sent_at IS NULL OR confirm_sent_at < ?)`).bind(now.toISOString(), m.id, before).run();
+        const claim = await db.prepare(`UPDATE community_members SET confirm_sent_at = ?, confirm_sends = confirm_sends + 1 WHERE id = ? AND confirmed_at IS NULL AND (confirm_sent_at IS NULL OR confirm_sent_at < ?)`).bind(now.toISOString(), m.id, before).run();
         if (!(claim.meta && claim.meta.changes)) return { ok: false, error: 'Already sent.' };
         const unsub = await memberUnsubUrl(env, base, m);
         const r = await sendMarketingEmail(env, { ...message(m, 'Confirm your email for The Circle', confirmBody(await confirmUrl(env, base, m)), unsub, WHY_CONFIRM), tag: 'circle-confirm' });
-        if (!r.ok) await db.prepare(`UPDATE community_members SET confirm_sent_at = ? WHERE id = ?`).bind(m.confirm_sent_at || null, m.id).run();   // not sent: as it was
+        if (!r.ok) await db.prepare(`UPDATE community_members SET confirm_sent_at = ?, confirm_sends = ? WHERE id = ?`).bind(m.confirm_sent_at || null, m.confirm_sends || 0, m.id).run();   // not sent: as it was
         return r;
     } catch (e) { return { ok: false, error: String(e && e.message) }; }
 }
-// The link in that email was pressed. → { ok, code } (code: the member's own, so the page can show their invite link). The first
-// press confirms and sends the welcome; a later press of the same link is still "ok" and changes nothing.
-export async function confirmMember(env, base, memberId, token) {
-    const db = env.TRAINING_DB, id = Number(memberId);
-    if (!Number.isInteger(id) || id < 1) return { ok: false };
-    const m = await db.prepare(`SELECT id, email, code, status FROM community_members WHERE id = ?`).bind(id).first();
+// The button on the join page was pressed with the link's "<member id>.<token>". → { ok, member, first, emailsOn } (member: the
+// row, so the page can show their invite link). The first press confirms; a later one is still "ok" and changes nothing.
+export async function confirmMember(env, key) {
+    const db = env.TRAINING_DB, [idPart, token] = String(key || '').split('.'), id = Number(idPart);
+    if (!Number.isInteger(id) || id < 1 || !token) return { ok: false };
+    const m = await db.prepare(`SELECT * FROM community_members WHERE id = ?`).bind(id).first();
     if (!m || m.status === 'Declined' || !same(await sign(env, 'confirm', m), token)) return { ok: false };
     const r = await db.prepare(`UPDATE community_members SET confirmed_at = ? WHERE id = ? AND confirmed_at IS NULL`).bind(new Date().toISOString(), m.id).run();
-    return { ok: true, code: m.code, first: !!(r.meta && r.meta.changes) };
+    return { ok: true, member: m, first: !!(r.meta && r.meta.changes), emailsOn: !m.emails_off };
+}
+// The confirmation for members it is still owed to (they joined while email was not set up, or the send failed): a few a
+// request, the desk repeats it. → { ok, error, sent, left }
+export const OWED_STEP = 20;
+const owedSql = `confirmed_at IS NULL AND confirm_sent_at IS NULL AND status != 'Declined' AND emails_off = 0`;
+export async function owedCount(db) {
+    const r = await db.prepare(`SELECT COUNT(*) AS n FROM community_members WHERE ${owedSql}`).first();
+    return (r && r.n) || 0;
+}
+export async function sendOwed(env, base) {
+    const db = env.TRAINING_DB;
+    if (!marketingConfigured(env)) return { ok: false, error: 'Email is not set up yet (POSTMARK_SERVER_TOKEN and EMAIL_FROM).' };
+    const rows = ((await db.prepare(`SELECT id FROM community_members WHERE ${owedSql} ORDER BY id LIMIT ?`).bind(OWED_STEP).all()).results) || [];
+    let sent = 0;
+    for (const row of rows) {
+        const r = await sendConfirm(env, base, row.id);
+        if (r.ok) sent++;
+        else if (r.error !== 'Nothing to send.' && r.error !== 'Already sent.') return { ok: false, error: r.error, sent, left: await owedCount(db) };
+    }
+    return { ok: true, sent, left: await owedCount(db) };
 }
 // Someone joined with an address that is already in: its owner gets the right email once more (a day apart at most).
 export async function sendAgain(env, base, memberId) {
     const m = await env.TRAINING_DB.prepare(`SELECT confirmed_at FROM community_members WHERE id = ?`).bind(memberId).first().catch(() => null);
     if (!m) return { ok: false, error: 'Nothing to send.' };
-    return m.confirmed_at ? sendWelcome(env, base, memberId, { again: true }) : sendConfirm(env, base, memberId, { again: true });
+    return m.confirmed_at ? sendWelcome(env, base, memberId, { again: true }) : sendConfirm(env, base, memberId, { again: true, capped: true });
 }
 
 // ---- the welcome ------------------------------------------------------------------------------------------------------
@@ -277,5 +300,6 @@ export async function mailState(env, db) {
     out.unsubscribed = (off && off.n) || 0;
     const wait = await db.prepare(`SELECT COUNT(*) AS n FROM community_members WHERE confirmed_at IS NULL AND status != 'Declined' AND emails_off = 0`).first();
     out.unconfirmed = (wait && wait.n) || 0;
+    out.owed = await owedCount(db);   // of those: never sent the confirmation (email was not set up when they joined, or it failed)
     return out;
 }
