@@ -462,7 +462,7 @@
     }
     const track = p.track;
     const ended = p.status === 'ended';
-    const tabs = [['note', '📝 Note'], ['lookup', p.cmsOpen ? '🔎 Case lookup · 🗂 CASEVINE' : '🔎 Case lookup'], ['dir', '📇 Directory'], ['rules', '📘 Rules']];
+    const tabs = [['note', '📝 Note'], ['lookup', p.cmsOpen ? '🔎 Case lookup · 🗂 CASE CIRCLE' : '🔎 Case lookup'], ['dir', '📇 Directory'], ['rules', '📘 Rules']];
     if (p.showTranscript || ended) tabs.splice(1, 0, ['tr', p.voice === 'text' ? '💬 Conversation' : '💬 Transcript']);
     // A typed call opens on the conversation; a call a trainer sent opens on the case file, as at the real front desk.
     const start = p.voice === 'text' && !ended ? 'tr' : 'note';
@@ -483,11 +483,11 @@
     const submit = ended && !p.submitted ? `<span class="spacer"></span><button type="button" class="btn btn-orange btn-sm" id="submitNote" data-act="submit" title="The AI scores the call when you submit">Submit my note</button>` : '';
 
     el.innerHTML = `${wrap}<div class="work-tabs">${tabs.map(([k, l]) => `<button data-tab="${k}" class="${k === first ? 'on' : ''}"${k === 'lookup' && p.cmsOpen ? ` title="${p.lkOpen ? 'Click to fold the search away' : 'Click to search the case files'}"` : ''}>${l}${k === 'lookup' && p.cmsOpen ? ` <span class="lk-caret">${p.lkOpen ? '▲' : '▼'}</span>` : ''}</button>`).join('')}${submit}</div>
-      <div class="pane ${first === 'note' ? 'on' : ''}" data-pane="note">${p.cmsOpen || p.status === 'ringing' ? '' : `<div class="lk-cms note-cms"><button type="button" class="btn btn-sm btn-primary" data-act="cmsnote" title="CASEVINE under your note, signed in as you: keep writing the note while you work the file">🗂 Open CASEVINE</button><span class="small muted">Your note stays here, CASEVINE opens under it.</span></div>`}${App.noteFormHTML(track, p.note, p.submitted, { bare: true })}</div>
+      <div class="pane ${first === 'note' ? 'on' : ''}" data-pane="note">${p.cmsOpen || p.status === 'ringing' ? '' : `<div class="lk-cms note-cms"><button type="button" class="btn btn-sm btn-primary" data-act="cmsnote" title="CASE CIRCLE under your note, signed in as you: keep writing the note while you work the file">🗂 Open CASE CIRCLE</button><span class="small muted">Your note stays here, CASE CIRCLE opens under it.</span></div>`}${App.noteFormHTML(track, p.note, p.submitted, { bare: true })}</div>
       ${trPane.replace('class="pane"', `class="pane ${first === 'tr' ? 'on' : ''}"`)}
       <div class="pane ${first === 'lookup' ? 'on' : ''} ${p.cmsOpen && !p.lkOpen ? 'lk-folded' : ''}" data-pane="lookup">${p.cmsOpen && !p.lkOpen
         ? ''
-        : `${p.cmsOpen ? '' : `<div class="lk-cms"><button type="button" class="btn btn-sm btn-primary" data-act="cmsopen" title="CASEVINE beside the call, signed in as you">🗂 Open CASEVINE</button></div>`}${App.lookupHTML(p)}${p.cmsOpen ? '<div class="row" style="margin-top:8px"><button type="button" class="btn btn-sm" data-act="lkopen">▲ Fold the search</button></div>' : ''}`}</div>
+        : `${p.cmsOpen ? '' : `<div class="lk-cms"><button type="button" class="btn btn-sm btn-primary" data-act="cmsopen" title="CASE CIRCLE beside the call, signed in as you">🗂 Open CASE CIRCLE</button></div>`}${App.lookupHTML(p)}${p.cmsOpen ? '<div class="row" style="margin-top:8px"><button type="button" class="btn btn-sm" data-act="lkopen">▲ Fold the search</button></div>' : ''}`}</div>
       <div class="pane" data-pane="dir">${App.directoryHTML(p.status === 'live')}</div>
       <div class="pane" data-pane="rules">${App.rulesHTML(track)}</div>`;
     App.bindLookup(el, { hide: p.hideCases, live: !ended && p.status !== 'waiting',
@@ -498,12 +498,12 @@
     syncCms();
   }
 
-  /* 🗂 CASEVINE beside the call: CASEVINE in a frame under the workspace tabs, signed in as the trainee
-     (the same Portal ticket 🔎 Case lookup's "Open in CASEVINE" uses; CASEVINE keeps its session in a frame, see its
+  /* 🗂 CASE CIRCLE beside the call: CASE CIRCLE in a frame under the workspace tabs, signed in as the trainee
+     (the same Portal ticket 🔎 Case lookup's "Open in CASE CIRCLE" uses; CASE CIRCLE keeps its session in a frame, see its
      functions/_utils.js). The frame is made once and kept: the workspace redraws often during a call, and a frame
      that's redrawn reloads, so it lives beside #work (not in it) and is only shown or hidden. */
-  // CASEVINE shows under 🔎 Case lookup and under 📝 Note once it's opened (the note and the file side by side:
-  // the trainee writes their first notes, then works the file in CASEVINE with the note still in sight).
+  // CASE CIRCLE shows under 🔎 Case lookup and under 📝 Note once it's opened (the note and the file side by side:
+  // the trainee writes their first notes, then works the file in CASE CIRCLE with the note still in sight).
   // On 📇 Directory and 📘 Rules it's kept, hidden.
   const cmsTabOn = () => { const p = shown(); return !!(p && p.status !== 'waiting' && p.cmsOpen && U.$('#work [data-pane="lookup"].on, #work [data-pane="note"].on')); };
   function syncCms() {
@@ -513,18 +513,18 @@
     if (on && !box.dataset.loaded) loadCms(p.cmsCase || p.caseId || '', true);
   }
 
-  // Open CASEVINE under Case lookup (the search folds to one bar), on a case file when one is given.
+  // Open CASE CIRCLE under Case lookup (the search folds to one bar), on a case file when one is given.
   function openCmsSplit(caseId, tab) {
     const p = shown(), box = U.$('#cmsSplit'), w = U.$('#work');
     if (!box || !w || !p) { App.openCase(caseId); return; }
     p.cmsOpen = true; p.lkOpen = false; p.tab = tab || 'lookup';
-    // 💻 A laptop: the switchboard folds away the first time CASEVINE opens, so CASEVINE has the room (« brings it back).
+    // 💻 A laptop: the switchboard folds away the first time CASE CIRCLE opens, so CASE CIRCLE has the room (« brings it back).
     if (window.innerWidth < 1500 && !T.autoFolded && !App.folded('tside')) { T.autoFolded = true; App.folded('tside', true); renderSide(); }
     if (caseId) p.cmsCase = caseId;   // the file asked for, not the one picked for the note
     const reload = box.dataset.loaded && caseId && box.dataset.case !== caseId;
     renderWork();   // syncCms loads the frame the first time (on p.cmsCase)
     if (reload) loadCms(caseId);
-    // The workspace tabs stay in sight above CASEVINE (the lookup's button can sit far down the page).
+    // The workspace tabs stay in sight above CASE CIRCLE (the lookup's button can sit far down the page).
     if (w.getBoundingClientRect().top < 70) window.scrollBy({ top: w.getBoundingClientRect().top - 84 });
   }
   let cmsSeq = 0;
@@ -532,9 +532,9 @@
     const box = U.$('#cmsSplit'); if (!box) return;
     const seq = String(++cmsSeq);   // a later open wins over an earlier one still on its way
     box.dataset.loaded = '1'; box.dataset.case = caseId || ''; box.dataset.seq = seq;
-    box.innerHTML = `<div class="cms-split-head"><b>🗂 CASEVINE</b>${caseId ? ` <span class="badge">${esc(caseId)}</span>` : ''}<span class="small muted cms-msg" style="flex:1">Opening, signed in as you…</span>${App.zoomHTML()}
-        <button class="btn btn-sm" data-cms="tab" title="Open CASEVINE in its own browser tab instead">↗ New tab</button><button class="btn btn-sm" data-cms="close" title="Close CASEVINE beside the call">✕ Close</button></div>
-      ${App.cmsFrameHTML('CASEVINE')}`;
+    box.innerHTML = `<div class="cms-split-head"><b>🗂 CASE CIRCLE</b>${caseId ? ` <span class="badge">${esc(caseId)}</span>` : ''}<span class="small muted cms-msg" style="flex:1">Opening, signed in as you…</span>${App.zoomHTML()}
+        <button class="btn btn-sm" data-cms="tab" title="Open CASE CIRCLE in its own browser tab instead">↗ New tab</button><button class="btn btn-sm" data-cms="close" title="Close CASE CIRCLE beside the call">✕ Close</button></div>
+      ${App.cmsFrameHTML('CASE CIRCLE')}`;
     App.grip(box);
     box.onclick = (e) => {
       const b = e.target.closest('[data-cms]'); if (!b) return;
@@ -547,11 +547,11 @@
       const f = U.$('.cms-frame', box), msg = U.$('.cms-msg', box);
       if (!f) return;
       f.src = r.url;
-      if (msg) msg.textContent = r.authed ? 'Signed in as you. Search the client the way you would at the front desk.' : 'CASEVINE will ask you to come in from the Virtual Circle Portal (no Portal secret is set on this site).';
+      if (msg) msg.textContent = r.authed ? 'Signed in as you. Search the client the way you would at the front desk.' : 'CASE CIRCLE will ask you to come in from the Virtual Circle Portal (no Portal secret is set on this site).';
     } catch (e) {
       if (box.dataset.seq !== seq) return;
-      const msg = U.$('.cms-msg', box); if (msg) msg.textContent = 'Couldn\'t open CASEVINE: ' + e.message;
-      if (!quiet) U.toast('Couldn\'t open CASEVINE: ' + e.message, 'error');
+      const msg = U.$('.cms-msg', box); if (msg) msg.textContent = 'Couldn\'t open CASE CIRCLE: ' + e.message;
+      if (!quiet) U.toast('Couldn\'t open CASE CIRCLE: ' + e.message, 'error');
     }
   }
 
@@ -598,7 +598,7 @@
     root.addEventListener('click', (e) => {
       const tab = e.target.closest('[data-tab]');
       if (tab) {
-        // 🔎 Case lookup clicked again with CASEVINE open: the search opens (or folds away) above CASEVINE.
+        // 🔎 Case lookup clicked again with CASE CIRCLE open: the search opens (or folds away) above CASE CIRCLE.
         if (tab.dataset.tab === 'lookup' && tab.classList.contains('on') && App.p && App.p.cmsOpen) { App.p.lkOpen = !App.p.lkOpen; renderWork(); return; }
         if (App.p) App.p.tab = tab.dataset.tab;
         const w = U.$('#work');
@@ -722,7 +722,7 @@
       const link = App.callLink;
       if (link.track || link.line) { const t = linkTrack(link); if (t) { T.track = t; } link.track = link.line = ''; }
       const track = T.track || 'reception';
-      // the program: the one the Portal link named (the course they came from), or every program; the calls are CASEVINE's
+      // the program: the one the Portal link named (the course they came from), or every program; the calls are CASE CIRCLE's
       const progs = App.cfg.programs || [];
       const prog = T.program != null ? T.program : progs.some((p) => p.k === App.callLink.program) ? App.callLink.program : '';
       const list = App.cfg.scenarios.filter((s) => s.track === track && s.ai !== false && (!prog || !s.program || s.program === prog));

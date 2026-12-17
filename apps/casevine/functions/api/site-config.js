@@ -1,5 +1,5 @@
 // GET /api/site-config → { portalUrl, courseDomain, refreshScript }
-// CASEVINE is a standalone platform: no other site's address is written into the code. Where the Training Portal and
+// CASE CIRCLE is a standalone platform: no other site's address is written into the code. Where the Training Portal and
 // the course sites live comes from this project's variables (Cloudflare → Settings → Variables), read by the page
 // through site-config.js:
 //   PORTAL_URL            the Training Portal (the "tvclms" Worker), e.g. https://tvclms.example.workers.dev

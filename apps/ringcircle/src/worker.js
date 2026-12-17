@@ -199,7 +199,7 @@ async function handle(request, env, s) {
         const parts = String(me.name || '').trim().split(/\s+/);
         const ticket = await mintTicket(env, admin ? { admin: true, name: me.name }
           : { first: parts[0] || me.name, last: parts.slice(1).join(' ') || parts[0] || me.name, batch: me.batch || '' }, 5);
-        if (!cmsUrl(env)) return json({ error: 'CASEVINE isn\'t connected to RING CIRCLE yet (set COURSE_DOMAIN in Cloudflare).', code: 'no-cms' }, 404);
+        if (!cmsUrl(env)) return json({ error: 'CASE CIRCLE isn\'t connected to RING CIRCLE yet (set COURSE_DOMAIN in Cloudflare).', code: 'no-cms' }, 404);
         const u = new URL(cmsUrl(env));
         u.searchParams.set('program', 'reception');
         if (caseId) u.searchParams.set('mock', caseId);

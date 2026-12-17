@@ -1,7 +1,7 @@
 /* =========================================================
-   CASEVINE — TRAINING LIBRARY + PROGRAM CONTEXT
+   CASE CIRCLE — TRAINING LIBRARY + PROGRAM CONTEXT
    ---------------------------------------------------------
-   1. Program context. Every Virtual Circle training program can open CASEVINE
+   1. Program context. Every Virtual Circle training program can open CASE CIRCLE
       with ?program=<id> (reception, intake, cm, md, ea, pd), and a
       trainee can choose theirs in the bar above a case file. It's
       remembered (for the tab and the next visit), shown in the header,

@@ -1,6 +1,6 @@
-# Setting up Virtual Circle CASEVINE
+# Setting up Virtual Circle CASE CIRCLE
 
-CASEVINE is a standalone Cloudflare Pages project (static files at the repository root, Pages Functions in `functions/`).
+CASE CIRCLE is a standalone Cloudflare Pages project (static files at the repository root, Pages Functions in `functions/`).
 Nothing in this repository points at any existing Cloudflare account, database, bucket, Google project or other site:
 every identifier below is created by you and filled in where shown. Names are suggestions, prefixed `tvc-casevine-`.
 
@@ -46,7 +46,7 @@ The **Migrate D1** workflow (`.github/workflows/migrate-d1.yml`) reads the accou
 |---|---|---|
 | `SESSION_SECRET` | yes | Signs the session cookie (`tvc_session`) and encrypts stored Google tokens. Any long random string. |
 | `MASTER_ADMIN_PASSWORD` | yes | The admin password (Admin Portal). Setting it also locks trainee sign-in to the Portal. |
-| `PORTAL_SSO_SECRET` | optional | The same value as the Portal's. With it, CASEVINE checks Portal tickets itself; without it, it asks `<PORTAL_URL>/api/verify-ticket`. The ticket format is unchanged (`base64url(JSON) + "." + HMAC-SHA256("portal-sso:" + secret)`). |
+| `PORTAL_SSO_SECRET` | optional | The same value as the Portal's. With it, CASE CIRCLE checks Portal tickets itself; without it, it asks `<PORTAL_URL>/api/verify-ticket`. The ticket format is unchanged (`base64url(JSON) + "." + HMAC-SHA256("portal-sso:" + secret)`). |
 | `AI_GATEWAY_SECRET` | optional | The Portal's shared AI-gateway secret: AI calls and graded-call results go through the Portal. |
 | `GEMINI_API_KEY`, `GEMINI_API_KEY2` … | optional | This site's own Gemini key pool (used when there is no gateway, or as its fallback). |
 | `ANTHROPIC_API_KEY` | optional | Claude first for the caller's lines and reviews. |

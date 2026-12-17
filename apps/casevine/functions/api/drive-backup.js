@@ -11,7 +11,7 @@ import {
 // GET                                             the connection: { configured, connected, email, … }
 // POST { action: 'connect', code }                finish Google sign-in (the one-time code from the popup)
 // POST { action: 'backup', caseKey, caseName, files: [{ key, name, folder? }] }
-//                                                 copy up to BATCH files into CASEVINE Backups / <caseName>
+//                                                 copy up to BATCH files into CASE CIRCLE Backups / <caseName>
 //                                                 (folder: 'Litigation': into the case folder's Litigation folder)
 // POST { action: 'disconnect' }                   revoke access and forget the link (the Drive copies stay)
 //

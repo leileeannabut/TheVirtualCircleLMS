@@ -2,7 +2,7 @@
 
    Connect your own Google account (a Gmail address works) once, then "Back up this case's files" copies the
    open case's uploaded files into your Drive:
-       CASEVINE Backups / <Case ID> <Client>
+       CASE CIRCLE Backups / <Case ID> <Client>
    The files: the Doc Hub attachments, the demand letters, the client's ID and the property damage photos, under the names the case shows
    (the firm's naming: caseFileName in app.js); the Litigation tab's documents (the Discovery & Filing Tracker) go in the case folder's
    own Litigation folder. Backing up again only sends what's new. The same bar is on both tabs.
@@ -124,7 +124,7 @@
         } else {
             const files = caseFiles(), n = files.length, lit = files.filter(f => f.folder === 'Litigation').length, old = oldInline(), id = caseIdentity();
             const what = !id.key ? 'Open a case (or give it a client name) to back up its files.'
-                : n ? `<b>${n} file${n === 1 ? '' : 's'}</b> on this case (Doc Hub, Litigation, demand letters, the client's ID, PD photos) → <b>CASEVINE Backups / ${esc(id.name)}</b>${lit ? `, the ${lit} litigation document${lit === 1 ? '' : 's'} in its <b>Litigation</b> folder` : ''}.`
+                : n ? `<b>${n} file${n === 1 ? '' : 's'}</b> on this case (Doc Hub, Litigation, demand letters, the client's ID, PD photos) → <b>CASE CIRCLE Backups / ${esc(id.name)}</b>${lit ? `, the ${lit} litigation document${lit === 1 ? '' : 's'} in its <b>Litigation</b> folder` : ''}.`
                 : 'No uploaded files on this case yet.';
             body = `<span class="db-s">${what}${old ? ` ${old} older file${old === 1 ? ' is' : 's are'} kept inside the case and can't be copied: upload ${old === 1 ? 'it' : 'them'} again to back ${old === 1 ? 'it' : 'them'} up.` : ''}<br>
                     <span style="color:#5b6178">Signed in as ${esc(D.email || 'your Google account')}${D.lastBackupAt ? ` · last backup ${esc(new Date(D.lastBackupAt.replace(' ', 'T') + 'Z').toLocaleString())}` : ''}${progress ? ` · ${esc(progress)}` : ''}</span></span>

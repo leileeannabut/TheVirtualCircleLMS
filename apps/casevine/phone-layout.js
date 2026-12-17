@@ -1,5 +1,5 @@
 /* =========================================================
-   CASEVINE — PHONES
+   CASE CIRCLE — PHONES
    ---------------------------------------------------------
    On a phone (760 px wide or less) the sidebar would take most of the
    screen and squeeze the case into a sliver, so it becomes a drawer:

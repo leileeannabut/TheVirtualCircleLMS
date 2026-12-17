@@ -1,24 +1,24 @@
 /* 🔗 The CMS and the course that framed it: which case is open, and filing a document into it.
 
-   A lesson in a training course (Case Management's ⧉ Side by side) frames CASEVINE beside the step, and the
+   A lesson in a training course (Case Management's ⧉ Side by side) frames CASE CIRCLE beside the step, and the
    step used to ask the trainee to copy the Case ID out of the case header and type it into "Log Your Work".
-   CASEVINE is integrated with the course, so it says which case is open instead: the course fills the box in.
+   CASE CIRCLE is integrated with the course, so it says which case is open instead: the course fills the box in.
 
-   How it works: the course posts {tvc:"cms-case?"} to this frame; CASEVINE answers that origin with
+   How it works: the course posts {tvc:"cms-case?"} to this frame; CASE CIRCLE answers that origin with
    {tvc:"cms-case", caseId, client, phase, dol, at}, and tells it again whenever the open case changes (a case
-   saved and given its ID, another file opened, the editor reset). It is the case header CASEVINE already
+   saved and given its ID, another file opened, the editor reset). It is the case header CASE CIRCLE already
    shows — #case-id-field, #client-name-field and the phase, watched for changes — so every way a case is opened
    (a new save, My cases, the Case Library, a Training Library file) is covered without hooking each one.
 
    Filing a document (the course's document-filing step): the course sends the document it is teaching with
-   the name the trainee wrote for it, and CASEVINE checks that name against the firm's convention
+   the name the trainee wrote for it, and CASE CIRCLE checks that name against the firm's convention
    (caseFileName in app.js — the one source of truth) before anything is uploaded. A name that doesn't
    follow it is refused, with what is wrong with each part, and nothing is filed; a name that does is
    uploaded into the open case under the Doc Hub category the trainee chose, exactly as an upload in the
-   CASEVINE would be, and the case is saved. The trainee types the name: CASEVINE never quietly corrects it.
+   CASE CIRCLE would be, and the case is saved. The trainee types the name: CASE CIRCLE never quietly corrects it.
 
-   Who may be on the other side: the course that frames CASEVINE beside a step, and also a page CASEVINE
-   itself opened — the Training Portal's Medical Records Requests simulator, launched from CASEVINE, files
+   Who may be on the other side: the course that frames CASE CIRCLE beside a step, and also a page CASE CIRCLE
+   itself opened — the Training Portal's Medical Records Requests simulator, launched from CASE CIRCLE, files
    the records and the itemized bill it produces straight into the open case the same way. So an answer
    goes back to whoever asked (the asking window), not to window.parent by assumption, and the file works
    framed or not. Nothing else changes: an asker still has to be an allowed origin.
@@ -134,7 +134,7 @@
         if (!name) return ['The file needs a name, in the firm\'s convention: <Case ID>_<Last-First>_<Type>_<YYYY-MM-DD>.<ext>'];
         if (/[^A-Za-z0-9._-]/.test(name)) problems.push('Only letters, digits and - _ . may be used: no spaces, commas or brackets.');
         const expected = dropDupSuffix(typeof caseFileName === 'function' ? caseFileName(category, original) : '');
-        if (!expected) return ['CASEVINE cannot work out this file\'s name: open the case first.'];
+        if (!expected) return ['CASE CIRCLE cannot work out this file\'s name: open the case first.'];
         const parts = (s) => { const dot = s.lastIndexOf('.'); const stem = dot > 0 ? s.slice(0, dot) : s; return { bits: stem.split('_'), ext: dot > 0 ? s.slice(dot + 1) : '' }; };
         const got = parts(dropDupSuffix(name)), want = parts(expected);
         const LABEL = ['the Case ID', 'the client (last name first)', 'the type (the Doc Hub category)', 'the date it was uploaded (YYYY-MM-DD)'];
@@ -153,9 +153,9 @@
 
     async function fileDocument(req) {
         const open = openCase();
-        if (!open.caseId) return { ok: false, error: 'No case with a Case ID is open in CASEVINE. Open the case (or save it, so it is given its ID) and file the document again.' };
+        if (!open.caseId) return { ok: false, error: 'No case with a Case ID is open in CASE CIRCLE. Open the case (or save it, so it is given its ID) and file the document again.' };
         if (window.mockIsViewOnly && window.mockIsViewOnly()) return { ok: false, error: 'This is a Training Library file, which is view only. Open your own case and file the document there.' };
-        if (typeof addDocument !== 'function' || typeof handleDocUpload !== 'function') return { ok: false, error: 'The case editor is not open in CASEVINE.' };
+        if (typeof addDocument !== 'function' || typeof handleDocUpload !== 'function') return { ok: false, error: 'The case editor is not open in CASE CIRCLE.' };
         const cats = categories();
         if (!cats.some(c => c.toLowerCase() === String(req.category || '').trim().toLowerCase()))
             return { ok: false, error: `"${req.category}" is not a Doc Hub category on this case. The categories are: ${cats.join(', ')}.`, categories: cats };

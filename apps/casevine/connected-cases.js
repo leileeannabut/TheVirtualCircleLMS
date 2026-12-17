@@ -1,5 +1,5 @@
 /* =========================================================
-   CASEVINE — 🔗 CONNECTED CASES
+   CASE CIRCLE — 🔗 CONNECTED CASES
    ---------------------------------------------------------
    One accident, more than one client of the firm: the driver and the passenger of the same car, the vehicle
    owner and the driver he lent it to, a parent and her minor children. Each file is its own case (its own

@@ -3,7 +3,7 @@
 // Part 1, the server: functions/api/drive-backup.js (with _google_drive.js and _file_access.js) on an in-memory
 // SQLite database that stands in for D1, a stand-in R2 bucket, and Google's token and Drive endpoints answered by
 // the test (fetch is replaced). Checks: not set up → says so; a sign-in without the Drive permission is refused
-// and given back; connecting stores the tokens sealed (never as typed); a backup makes "CASEVINE Backups" and the
+// and given back; connecting stores the tokens sealed (never as typed); a backup makes "CASE CIRCLE Backups" and the
 // case's folder once and copies the files under the names sent, with their bytes; another trainee's file, a key
 // outside the uploads and too many files at once are refused; backing up again skips what's there; a case folder
 // deleted in Drive is made again and its files copied again; an expired access token is refreshed; connections
@@ -158,9 +158,9 @@ async function serverPart() {
         ];
         r = await call('POST', { action: 'backup', caseKey: 'CV-2026-MVA-000007', caseName: 'CV-2026-MVA-000007 Maria Santos', files });
         const res = (r.data.results || []);
-        const root = [...G.folders.entries()].find(([, f]) => f.name === 'CASEVINE Backups' && !f.parents.length);
+        const root = [...G.folders.entries()].find(([, f]) => f.name === 'CASE CIRCLE Backups' && !f.parents.length);
         const folder = [...G.folders.entries()].find(([, f]) => f.name === 'CV-2026-MVA-000007 Maria Santos');
-        if (r.status !== 200 || !root || !folder || folder[1].parents[0] !== root[0]) fail(`the backup should make CASEVINE Backups / <case>: ${JSON.stringify([...G.folders])} ${JSON.stringify(r.data)}`);
+        if (r.status !== 200 || !root || !folder || folder[1].parents[0] !== root[0]) fail(`the backup should make CASE CIRCLE Backups / <case>: ${JSON.stringify([...G.folders])} ${JSON.stringify(r.data)}`);
         if (!res[0] || !res[0].ok || !res[1] || !res[1].ok) fail(`the trainee's own file and an Admin's should be copied: ${JSON.stringify(res)}`);
         if (!res[2] || res[2].ok || !/another trainee/.test(res[2].error)) fail(`another trainee's file was copied: ${JSON.stringify(res[2])}`);
         // (these exist in the bucket: only the key check keeps them out)
@@ -186,7 +186,7 @@ async function serverPart() {
         let lr = r.data.results || [];
         const litUp = G.files.filter(f => f.name === lit.name);
         if (!lr[0] || !lr[0].skipped || !lr[1] || !lr[1].ok || lr[1].skipped || litNow().length !== 1 || litUp.length !== 1 || litUp[0].parents[0] !== litNow()[0] || litUp[0].body !== '%PDF-1.4 complaint')
-            fail(`a litigation document should go in CASEVINE Backups / <case> / Litigation: ${JSON.stringify(lr)} ${JSON.stringify([...G.folders])}`);
+            fail(`a litigation document should go in CASE CIRCLE Backups / <case> / Litigation: ${JSON.stringify(lr)} ${JSON.stringify([...G.folders])}`);
         if (!lr[2] || lr[2].ok || lr[2].error !== 'Not a folder of this case.') fail(`a folder other than Litigation should be refused: ${JSON.stringify(lr[2])}`);
         r = await backupLit([lit]);
         if (!(r.data.results || [])[0] || !r.data.results[0].skipped || litNow().length !== 1 || G.files.filter(f => f.name === lit.name).length !== 1) fail(`backing up a litigation document again should skip it, in the same folder: ${JSON.stringify(r.data)}`);

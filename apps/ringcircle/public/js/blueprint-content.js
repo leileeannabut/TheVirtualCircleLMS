@@ -37,7 +37,7 @@
       { icon: '🗂', title: 'During the call', points: [
           '📝 Note: the message slip, the calendar entry or the intake note, depending on the line.',
           '🔎 Case lookup: the firm\'s case files, searched by name, phone, date of birth or case number. Mark the file the call is about: the grade checks it.',
-          '🗂 CASEVINE: its Training Library beside the call, signed in as you (Case lookup\'s "Open in CASEVINE" opens a file there).',
+          '🗂 CASE CIRCLE: its Training Library beside the call, signed in as you (Case lookup\'s "Open in CASE CIRCLE" opens a file there).',
           '📇 Directory: the firm\'s extensions, with Transfer buttons.',
           '📘 Rules: the front-desk rules and the line\'s reminders.'],
         where: '☎ Console: they come up beside the phone while you\'re on a call.',
@@ -102,7 +102,7 @@
       { icon: '📚', title: 'The Scenario Picker', points: [
           '🎭 The Scenario Picker lists every call, by program, line and level, on the firm\'s case files. 🤖 Send to trainees rings trainees with that caller; 🎧 Try it takes it yourself.',
           '⧉ Copy a built-in call to change it, or ＋ Write a new call: the caller, the case, the script, the goals.',
-          'The built-in calls are CASEVINE\'s own Call Sim calls.'],
+          'The built-in calls are CASE CIRCLE\'s own Call Sim calls.'],
         where: '🛡 Admin → 🎭 Scenario Picker.',
         tip: 'Write a call for anything the batch keeps getting wrong.' },
       { icon: '⚙️', title: 'Setup, Try practice and this Blueprint', points: [

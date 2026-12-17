@@ -2,7 +2,7 @@
    Calls with an AI caller (the only calls RING CIRCLE has)
    ---------------------------------------------------------
    Voice: Gemini Live, the same way the training CMS's Front Desk Drill
-   does it (CASEVINE's live-call.js). The Worker makes a
+   does it (CASE CIRCLE's live-call.js). The Worker makes a
    single-use token with the caller's script locked in; this page talks
    straight to Google with it. The microphone goes up as 16-bit PCM; the
    caller comes back as 24 kHz PCM and can be interrupted. Both sides are

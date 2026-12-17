@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* 🔁 Mirror the CMS's Call Simulator calls and Training Library files onto RING CIRCLE.
-   The CMS (CASEVINE) keeps every mock call in call-packs.js (the callers, their scripts, the goals and
+   The CMS (CASE CIRCLE) keeps every mock call in call-packs.js (the callers, their scripts, the goals and
    the case files they're about, for Standard Training, Case Management, Property Damage and EA / PA) and every
    Training Library file in mock-cases.js (MC-01 … : the clients the front desk looks up). RING CIRCLE plays the same
    calls (src/scenarios.js builds its Scenario Picker from them) and shows the same files in 🔎 Case lookup
@@ -15,7 +15,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
-// The CASEVINE repository on GitHub, as owner/name (e.g. CMS_REPO=your-org/casevine). Blank: use --from <dir>.
+// The CASE CIRCLE repository on GitHub, as owner/name (e.g. CMS_REPO=your-org/casevine). Blank: use --from <dir>.
 const REPO = String(process.env.CMS_REPO || '').trim();
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'src', 'cms');
 // What src/scenarios.js (and src/cms-files.js) read from each file.
@@ -32,7 +32,7 @@ if (from && /\.js$/.test(from)) from = path.dirname(from);
 
 async function source(name) {
   if (from) return readFile(path.join(from, name), 'utf8');
-  if (!REPO) throw new Error('Set CMS_REPO=<owner>/<repo> (the CASEVINE repository) or pass --from <a checkout of it>.');
+  if (!REPO) throw new Error('Set CMS_REPO=<owner>/<repo> (the CASE CIRCLE repository) or pass --from <a checkout of it>.');
   const raw = `https://raw.githubusercontent.com/${REPO}/main/${name}`;
   const res = await fetch(raw, { headers: { 'cache-control': 'no-cache' } });
   if (!res.ok) throw new Error(`GitHub answered ${res.status} for ${raw}`);
@@ -45,7 +45,7 @@ for (const f of FILES) {
   for (const need of f.need)
     if (!text.includes(need)) throw new Error(`The CMS's ${f.name} no longer has "${need}": update src/scenarios.js / src/cms-files.js before syncing.`);
   const head = `/* ⚠ MIRRORED FROM THE CMS: do not edit here.
-   Source: the CASEVINE repository (CMS_REPO), ${f.name}. Change it in the CMS; scripts/sync-cms-calls.mjs (and the
+   Source: the CASE CIRCLE repository (CMS_REPO), ${f.name}. Change it in the CMS; scripts/sync-cms-calls.mjs (and the
    Sync CMS calls workflow) copies it here, and RING CIRCLE ${f.what}. */
 `;
   const out = path.join(DIR, f.name);

@@ -294,7 +294,7 @@ const CRAFTED = `<!DOCTYPE html><html onmouseover="top.postMessage('lv-xss','*')
     await admin.click('#monitoring-online-list .reg-row[data-username="tia"] button:has-text("Watch live")');
     await admin.waitForSelector('#live-view-modal.open', { timeout: 4000 }).catch(() => fail('👁 Watch live didn\'t open the live view'));
     if (!(await admin.isVisible('#lv-pane-screen.on')) || await admin.isVisible('#lv-pane-summary')) fail('🖥 Screen isn\'t what the live view shows first');
-    if (!/CASEVINE tab only/.test(await admin.textContent('#lv-pane-screen .lv-note'))) fail('the live view doesn\'t say it mirrors their CASEVINE tab only');
+    if (!/CASE CIRCLE tab only/.test(await admin.textContent('#lv-pane-screen .lv-note'))) fail('the live view doesn\'t say it mirrors their CASE CIRCLE tab only');
     const sendingAt = trainee.waitForFunction(() => tvcLiveStats().watched, null, { timeout: 8000, polling: 50 }).then(() => Date.now(), () => null);
     await admin.waitForFunction(() => !!document.querySelector('#lv-stage iframe.lv-frame.lv-on'), null, { timeout: 8000, polling: 50 }).catch(() => {});
     M.startMs = Date.now() - watchAt; M.toldMs = (await sendingAt) ? (await sendingAt) - watchAt : null;
@@ -454,7 +454,7 @@ const CRAFTED = `<!DOCTYPE html><html onmouseover="top.postMessage('lv-xss','*')
     }
 
     // their tab in the background: once straight away to say so, then slowly (every 5 s at most), a change on it included,
-    // so a trainer still sees their CASEVINE screen (before, nothing went until the tab was back: "Waiting for their screen…")
+    // so a trainer still sees their CASE CIRCLE screen (before, nothing went until the tab was back: "Waiting for their screen…")
     await setHidden(trainee, true);
     await trainee.waitForTimeout(600);
     const hidFrom = Date.now(), hidBodies = (bodies[tia] || []).length;
@@ -594,7 +594,7 @@ const CRAFTED = `<!DOCTYPE html><html onmouseover="top.postMessage('lv-xss','*')
     if (M.unwatched.liveScreen) fail(`with nobody watching, the trainee's page sent ${M.unwatched.liveScreen} live updates`);
     if (M.unwatched.heartbeats > 2) fail(`with nobody watching, the trainee's page sent ${M.unwatched.heartbeats} heartbeats in ${M.unwatched.seconds} s (expected one every 30 s)`);
     if (!unwatchedBeats.every(x => x.hold) || M.unwatched.waitedMs < 20000) fail(`with nobody watching, the trainee's heartbeat doesn't wait at the server for the next watch (${JSON.stringify(unwatchedBeats.map(x => ({ hold: x.hold, ms: x.ms })))})`);
-    // 👁 Watch live on a trainee whose CASEVINE tab is in the background: their screen within a few seconds (before, the
+    // 👁 Watch live on a trainee whose CASE CIRCLE tab is in the background: their screen within a few seconds (before, the
     // page waited 45 s between heartbeats in the background, and sent nothing while hidden, so the trainer only ever saw
     // "Waiting for their screen…")
     // ...as Chrome treats a tab that has been in the background a while: its timers (an idle callback's timeout too)

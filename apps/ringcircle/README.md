@@ -16,14 +16,14 @@ Everything runs in the browser; there are no phone numbers and no phone bills. I
 
 ## On the Virtual Circle Portal
 
-RING CIRCLE opens from the **Virtual Circle Portal** (the **tvclms** Worker, at the address in the `PORTAL_URL` variable), like 🗂 CASEVINE and 📚 VAult: **☎ RING CIRCLE** is on 🎓 Training Hub, on the home page's 🛠 REALeX, on **🛠 REALeX**, and in the admin menu. Each opens `/api/launch?tool=ringcircle`.
+RING CIRCLE opens from the **Virtual Circle Portal** (the **tvclms** Worker, at the address in the `PORTAL_URL` variable), like 🗂 CASE CIRCLE and 📚 VAult: **☎ RING CIRCLE** is on 🎓 Training Hub, on the home page's 🛠 REALeX, on **🛠 REALeX**, and in the admin menu. Each opens `/api/launch?tool=ringcircle`.
 
 There's **no sign-in form**: everyone comes in from the Portal, signed in there.
 
 - **Trainees** land on their phone, signed in as their Portal name and batch (the same `name--batch` id as every Virtual Circle platform). The Portal sends them with a signed ticket that's good for 5 minutes (`?ticket=…`).
 - **Administrators** land on **🛡 Admin → 🤖 AI calls**, as trainers, under their Portal name. The Portal makes these admin tickets for RING CIRCLE only; the other platforms still ask admins for their password.
 - **Each ticket works once** (the Switchboard keeps the used ones until they expire), and it leaves the address bar at once, so a link from history or another browser is no use.
-- **The ticket check:** with `PORTAL_SSO_SECRET` set on this Worker (the same value as the Portal's), RING CIRCLE checks the ticket itself. Without it, it asks the Portal (`POST /api/verify-ticket`), as CASEVINE does, so it works with no secret to copy. `PORTAL_URL` is the Portal it asks (the tvclms Worker; blank = no Portal connected).
+- **The ticket check:** with `PORTAL_SSO_SECRET` set on this Worker (the same value as the Portal's), RING CIRCLE checks the ticket itself. Without it, it asks the Portal (`POST /api/verify-ticket`), as CASE CIRCLE does, so it works with no secret to copy. `PORTAL_URL` is the Portal it asks (the tvclms Worker; blank = no Portal connected).
 - **📞 The Call Sim is RING CIRCLE's.** Every Call Sim link on the Portal, in a course and in a program opens this phone, so a mock call is a real call on a real line instead of a panel in another platform: the Portal's `/simulators/call.html` and its 🛠 REALeX card go through `/api/launch?tool=ringcircle&to=calls` and land on **🎧 Practice**, signed in. The link may say which line and which course, and RING CIRCLE opens on it:
   - `?track=reception|calendar|intake` (an older `?flow=calendaring` and `?line=Reception Mock Calls` are read too) → 🎧 Practice opens on that line;
   - `?program=FT|CM|PD|EA` → the course the call counts in;
@@ -41,7 +41,7 @@ There's **no sign-in form**: everyone comes in from the Portal, signed in there.
   These leave the address bar with the ticket, like a Call Sim link (`App.msgLink` in `public/js/app.js`). A thread is scored when it is closed, on the **Client Messaging Metrics** (seven metrics: verification, policy and confidentiality, accuracy, responsiveness to the automation, tone, resolution and next step, escalation and logging — `MSG_RUBRIC`), with its own checklist, and the client's replies come from the same Gemini key pool as the AI callers. The threads are kept apart from the calls (their own `msgs` table), so a thread is never a call in the Call Logs, in 📋 Graded calls or in Trainee Monitoring.
   **On the Portal side** it has its own landing and card (in the portal): **🤖 Automated Messaging** on 🛠 REALeX opens `/api/launch?tool=ringcircle&to=automessages`, which reads `?thread=`, `?program=` and `?mode=graded` and passes on only those (`autoMessagesQuery` in `functions/api/launch.js`; `to=messages` is 💬 Client Messaging, above). A course or program link can name a thread the same way.
 - **📊 Graded threads count in the trainee's course as messaging conversations.** A graded thread goes to the Portal the way a graded call does: the same `POST <PORTAL_URL>/api/call-results` with **`kind: 'message'`**, which the Portal files as its Client Messaging simulator on the thread's own course line — **Client Messaging** for a thread a client started, **Automated Messaging** for the automation's (`lineOfThread` in `src/messaging.js`, `reportMsgThread` in `src/switchboard.js`). It needs the same `AI_GATEWAY_SECRET`; without it the score stays on RING CIRCLE, as a call's does. Practice threads are the trainee's own and are never sent.
-- **📊 Graded calls count in the trainee's course.** When the trainee has a score they can see — the AI graded their practice call, or the trainer sent the review — RING CIRCLE sends the call to the Portal, server to server: `POST <PORTAL_URL>/api/call-results`, header `X-Gateway-Key` = **`AI_GATEWAY_SECRET`** (the Portal's shared gateway secret; `src/portal.js` `reportGradedCall`, `src/switchboard.js` `reportCall`). The Portal keeps it on the trainee's Portal account and in the course's own store, so the course shows it on their progress: Standard Training counts a call by its lesson (Reception 4, Calendar Management 5, Intake 6), the other programs by CASEVINE line of the call played (`courseCall` in `src/scenarios.js`). Each call is sent once per score, never for a trainer's own practice, and if the secret isn't set here (or the Portal can't be reached) the call simply stays on RING CIRCLE — why is kept on the call record. (`/api/stats` still reports whether it's configured, as `setup.courseResults`.)
+- **📊 Graded calls count in the trainee's course.** When the trainee has a score they can see — the AI graded their practice call, or the trainer sent the review — RING CIRCLE sends the call to the Portal, server to server: `POST <PORTAL_URL>/api/call-results`, header `X-Gateway-Key` = **`AI_GATEWAY_SECRET`** (the Portal's shared gateway secret; `src/portal.js` `reportGradedCall`, `src/switchboard.js` `reportCall`). The Portal keeps it on the trainee's Portal account and in the course's own store, so the course shows it on their progress: Standard Training counts a call by its lesson (Reception 4, Calendar Management 5, Intake 6), the other programs by CASE CIRCLE line of the call played (`courseCall` in `src/scenarios.js`). Each call is sent once per score, never for a trainer's own practice, and if the secret isn't set here (or the Portal can't be reached) the call simply stays on RING CIRCLE — why is kept on the call record. (`/api/stats` still reports whether it's configured, as `setup.courseResults`.)
 - **Opening RING CIRCLE's own link**, or signing out, shows **🏠 Open RING CIRCLE from the Virtual Circle Portal** with a button there. Trainers get **🏠 Main Portal**, the last button on the top bar, back to the Portal's Training Hub.
 - **If the Portal is down**, *Trainer: is the Portal down?* (folded away on that page) opens 🛡 Admin with the trainer passphrase (`ADMIN_PASSPHRASE`). Trainees wait for the Portal.
 
@@ -106,7 +106,7 @@ Every call on RING CIRCLE is an AI call, started one of two ways:
 2. Sets **● Available** (or **◌ Away**). **✋ Ask for a call** raises a hand on the trainers' ☎ *Who's on*.
 3. When the phone rings, it shows the line (Main Line or Intake Line) and the caller ID. The trainee answers within 3 rings.
 4. During the call the panes come up beside the phone:
-   - **🔎 Case lookup**: the CASEVINE Training Library case files, searched by name, phone, DOB or MC number (nothing shows until you search, like the real front desk). A hit opens as a **preview** of the file, with **✅ This is the case file** (the grade says whether it was the right one for the call) and **🗂 Open in CASEVINE ↗**, which opens that case in the CASEVINE Training Library **signed in as them** (a fresh one-use Portal ticket; it needs `PORTAL_SSO_SECRET` here, otherwise CASEVINE asks them to come in from the Portal);
+   - **🔎 Case lookup**: the CASE CIRCLE Training Library case files, searched by name, phone, DOB or MC number (nothing shows until you search, like the real front desk). A hit opens as a **preview** of the file, with **✅ This is the case file** (the grade says whether it was the right one for the call) and **🗂 Open in CASE CIRCLE ↗**, which opens that case in the CASE CIRCLE Training Library **signed in as them** (a fresh one-use Portal ticket; it needs `PORTAL_SSO_SECRET` here, otherwise CASE CIRCLE asks them to come in from the Portal);
    - **📝 Note**: the message slip, the calendar entry or the intake note, by line;
    - **📇 Directory**: the firm's extensions, with Transfer buttons;
    - **📘 Rules**: the front-desk rules and the line's reminders.
@@ -138,9 +138,9 @@ AI calls are graded on the program's **Mock Calls Metrics** (Foundational Traini
 | Reception | Reception Mock Calls Metrics | 14: Introduction of Law Firm and Name · Authentication (Name, DOL, DOB, Claim No, Case No.) · Customer Service · Assertiveness · Listening Skills · Comprehension · Attention to Details · Resolution · Transfer Procedure · Closing Spiel · Time Management · Dead Air/Fillers · Clarity of Speech · Tone of Voice |
 | Calendar | Calendar Management Mock Calls Metrics | 7: Professional Introduction & Call Control · Client Comprehension & Flow Control · Information Verification & Accuracy · Slot Identification & Scheduling Rule Compliance · Alternative Time Offering · Calendar Creation & Attorney Reminder Setup · Notes, Recap & Call Closing (graded against the Day 6 scheduling rules) |
 | Intake | Intake Mock Calls Metrics | 16: the Reception metrics plus Setting Proper Expectations · Explaining the Process · Answering Client's Inquiries · Commitment |
-| 🛡 Claims | Claims Mock Calls Metrics | 8: CASEVINE Claims line's own rubric (Opening & Identifiers · Claim Facts & Liability · Protecting the Client · Commitments & Call Log) plus Listening Skills, Dead Air/Fillers, Clarity of Speech and Tone of Voice |
+| 🛡 Claims | Claims Mock Calls Metrics | 8: CASE CIRCLE Claims line's own rubric (Opening & Identifiers · Claim Facts & Liability · Protecting the Client · Commitments & Call Log) plus Listening Skills, Dead Air/Fillers, Clarity of Speech and Tone of Voice |
 
-**🛡 Claims Mock Calls** (Standard Training, mirrored from CASEVINE's line of that name) are calls the trainee places to an insurance carrier: opening a claim, checking liability, updating the adjuster. The trainer (or the AI) plays the carrier who answers. The trainee writes CASEVINE's **Claim call log**, and the file in 🔎 Case lookup carries its **CLAIMS** paragraph (carriers, claim numbers, adjusters, limits). A graded Claims call counts on the Portal as Standard Training, line Claims Mock Calls (it has no lesson number).
+**🛡 Claims Mock Calls** (Standard Training, mirrored from CASE CIRCLE's line of that name) are calls the trainee places to an insurance carrier: opening a claim, checking liability, updating the adjuster. The trainer (or the AI) plays the carrier who answers. The trainee writes CASE CIRCLE's **Claim call log**, and the file in 🔎 Case lookup carries its **CLAIMS** paragraph (carriers, claim numbers, adjusters, limits). A graded Claims call counts on the Portal as Standard Training, line Claims Mock Calls (it has no lesson number).
 
 The grade is the **weighted average** of the scored metrics (n/a doesn't count), shown out of 5 and as a percentage (average × 20).
 
@@ -163,21 +163,21 @@ The grade is the **weighted average** of the scored metrics (n/a doesn't count),
 
 ## The calls
 
-**The calls are CASEVINE's.** Every call on RING CIRCLE is a call of CASEVINE's 📞 Call Sim (`CASEVINE's call-packs.js`): the same caller, opening line, script, goals and case file, so an AI call on RING CIRCLE and a trainee's call in CASEVINE are the same call, on the same case. All four programs' calls are here (87 today):
+**The calls are CASE CIRCLE's.** Every call on RING CIRCLE is a call of CASE CIRCLE's 📞 Call Sim (`CASE CIRCLE's call-packs.js`): the same caller, opening line, script, goals and case file, so an AI call on RING CIRCLE and a trainee's call in CASE CIRCLE are the same call, on the same case. All four programs' calls are here (87 today):
 
-- **📘 Standard Training**: Reception, Calendar Management and Intake Mock Calls, on CASEVINE's Training Library files (MC-01 …, `CASEVINE's mock-cases.js`; the text of each file a call is about is CASEVINE's own);
-- **🗂 Case Management** (John Doe v. Apex Delivery Services, and the Nguyen case calls), **🚗 Property Damage** (Angela Carter's claim) and **🧑‍💼 EA / PA** (Elias Thorne): each on the case summary CASEVINE plays it on, which is in **🔎 Case lookup** as `CMS-CM`, `CMS-PD` and `CMS-EA`.
+- **📘 Standard Training**: Reception, Calendar Management and Intake Mock Calls, on CASE CIRCLE's Training Library files (MC-01 …, `CASE CIRCLE's mock-cases.js`; the text of each file a call is about is CASE CIRCLE's own);
+- **🗂 Case Management** (John Doe v. Apex Delivery Services, and the Nguyen case calls), **🚗 Property Damage** (Angela Carter's claim) and **🧑‍💼 EA / PA** (Elias Thorne): each on the case summary CASE CIRCLE plays it on, which is in **🔎 Case lookup** as `CMS-CM`, `CMS-PD` and `CMS-EA`.
 
 How a CMS call plays on the phone:
 
-- **The metrics:** a call on a calendaring line is graded on the Calendar Management Mock Calls Metrics, a call on an intake line on the Intake metrics, every other line on the Reception metrics (the phone skills every line shares). For the other programs the grader also gets what CASEVINE weighs on that line.
-- **📤 Calls the trainee places** (in CASEVINE, the trainee phones an adjuster, a provider, Elias…): the AI rings the trainee's phone and plays the person they phoned; when the trainee picks up they are through, and open the call as the one calling.
-- **Where a graded call counts:** Standard Training by its lesson; the other programs by the call's CMS line, as CASEVINE counts them.
+- **The metrics:** a call on a calendaring line is graded on the Calendar Management Mock Calls Metrics, a call on an intake line on the Intake metrics, every other line on the Reception metrics (the phone skills every line shares). For the other programs the grader also gets what CASE CIRCLE weighs on that line.
+- **📤 Calls the trainee places** (in CASE CIRCLE, the trainee phones an adjuster, a provider, Elias…): the AI rings the trainee's phone and plays the person they phoned; when the trainee picks up they are through, and open the call as the one calling.
+- **Where a graded call counts:** Standard Training by its lesson; the other programs by the call's CMS line, as CASE CIRCLE counts them.
 - **What only a phone has** (the caller ID, who doesn't pick up a transfer, a first caller hidden from Case lookup) is `RING` in `src/scenarios.js`, by the call's id. A call without it rings as WIRELESS CALLER (or, on a call the trainee places, the name of the person they phoned).
 
 On a first intake call nothing is on file, so the case is hidden from **Case lookup**. After the call, the review shows the finished case file to compare with the note.
 
-**🔁 Keeping them the same:** `src/cms/call-packs.js` is CASEVINE's file, copied unchanged by `scripts/sync-cms-calls.mjs`. The **Sync CMS calls** workflow (`.github/workflows/sync-cms-calls.yml`) runs it every hour (and on Run workflow), checks RING CIRCLE still builds its calls from it (`tests/cms-unit.mjs`, a Worker dry run), and commits the change to main, so a call changed or added in CASEVINE reaches the phone on its own. **Change a call in CASEVINE, never here.** To sync by hand:
+**🔁 Keeping them the same:** `src/cms/call-packs.js` is CASE CIRCLE's file, copied unchanged by `scripts/sync-cms-calls.mjs`. The **Sync CMS calls** workflow (`.github/workflows/sync-cms-calls.yml`) runs it every hour (and on Run workflow), checks RING CIRCLE still builds its calls from it (`tests/cms-unit.mjs`, a Worker dry run), and commits the change to main, so a call changed or added in CASE CIRCLE reaches the phone on its own. **Change a call in CASE CIRCLE, never here.** To sync by hand:
 
 ```bash
 node scripts/sync-cms-calls.mjs
@@ -233,7 +233,7 @@ The **No Blueprint rule:** RING CIRCLE shows no 🧭 Blueprint button. The bluep
    | `AI_GATEWAY_SECRET` | **Recommended.** The Virtual Circle Portal's shared gateway secret (the same value as the Portal's): every graded call and thread here is then sent to the Portal's `/api/call-results` and counts in the trainee's course (see *On the Virtual Circle Portal*), and when the keys here run out the Portal's own Gemini keys take over (see *AI practice callers*). Without it, graded calls stay on RING CIRCLE. |
    | `ANTHROPIC_API_KEY` | Optional. Claude plays the typed caller's lines and grades, with Gemini as the backup (`src/claude.js`; `ANTHROPIC_MODEL` overrides the model). |
 
-   **Variables** (in `wrangler.json`): `PORTAL_URL` and `COURSE_DOMAIN` (the Portal's address, the tvclms Worker, and the domain the sibling apps live under: `https://tvc-casevine.<COURSE_DOMAIN>/` for 🗂 CASEVINE; blank = not connected), `RECORDING_DAYS` (90) and `AI_MAX_MINUTES` (8). See SETUP.md.
+   **Variables** (in `wrangler.json`): `PORTAL_URL` and `COURSE_DOMAIN` (the Portal's address, the tvclms Worker, and the domain the sibling apps live under: `https://tvc-casevine.<COURSE_DOMAIN>/` for 🗂 CASE CIRCLE; blank = not connected), `RECORDING_DAYS` (90) and `AI_MAX_MINUTES` (8). See SETUP.md.
 3. **Check the setup:** open RING CIRCLE from the Portal as an administrator and go to **🛡 Admin → ⚙️ Setup**. It shows today's numbers (AI calls on now, calls today, threads), whether the AI keys and the Portal are connected, the grading settings, and an audio check.
 
 **Browsers:** Chrome or Edge on a computer, with a headset (that's what the tests run on). Pages must be served over https, which Cloudflare does; browsers only allow the microphone on https.
@@ -275,7 +275,7 @@ npm test        # or: cd tests && npm install && npx playwright install chromium
 - `e2e-msg.js`: 💬 Client Messaging and 🤖 Automated Messaging, from the Portal links (`?messages=1`, `?messaging=1`).
 - `blueprint.cjs`: the 🧭 Blueprint. No 🧭 button for anyone; `#/blueprint` opens it for a trainer only, with both decks; every slide fits on a laptop and on a phone; both PDFs have a page per slide; the numbers match everywhere (Cover, then 1 to n, never n + 1).
 - `portal-unit.mjs`: the Portal's ticket checked with the shared secret (a trainee, an administrator, the wrong secret, expired, too long, tampered).
-- `session-unit.mjs`, `msg-unit.mjs`, `cms-unit.mjs`, `gemini-unit.mjs`: sign-in sessions, the messaging threads and their scoring, the calls built from CASEVINE's, and the Portal's Gemini keys as the fallback.
+- `session-unit.mjs`, `msg-unit.mjs`, `cms-unit.mjs`, `gemini-unit.mjs`: sign-in sessions, the messaging threads and their scoring, the calls built from CASE CIRCLE's, and the Portal's Gemini keys as the fallback.
 
 **Checks on GitHub** (`.github/workflows/checks.yml`): every pull request and every push to `main` builds the Worker without deploying (`npm run check`) and runs all of the tests above (`tests/run.sh`). A red **Checks** status means something broke; the log says which step.
 
@@ -286,8 +286,8 @@ npm test        # or: cd tests && npm install && npx playwright install chromium
 | `src/worker.js` | The Worker: sign-in, the API, recordings (KV), AI calls and grading. |
 | `src/switchboard.js` | The Switchboard Durable Object: every open page's WebSocket (presence, ✋, a trainer's AI callers ringing a phone, 👂 Follow, grades landing), the AI call time limit and ring timeout (alarms), the call records, trainees, written scenarios, 💬 messaging threads and grading settings (SQLite), and when a call is ready to grade. |
 | `src/grader.js` | The Grader Durable Object: the queue of calls to grade, one at a time, with retries. |
-| `src/scenarios.js` | The firm (directory, rules), the case files, the note forms, the Mock Calls Metrics, and the calls, built from CASEVINE's (`src/cms/call-packs.js`). |
-| `src/cms/call-packs.js` | CASEVINE's Call Sim calls, mirrored unchanged (`scripts/sync-cms-calls.mjs`, the Sync CMS calls workflow). Don't edit it here. |
+| `src/scenarios.js` | The firm (directory, rules), the case files, the note forms, the Mock Calls Metrics, and the calls, built from CASE CIRCLE's (`src/cms/call-packs.js`). |
+| `src/cms/call-packs.js` | CASE CIRCLE's Call Sim calls, mirrored unchanged (`scripts/sync-cms-calls.mjs`, the Sync CMS calls workflow). Don't edit it here. |
 | `src/prompts.js` | The AI caller's instructions and the grader's (the metrics, the facilitator's voice). |
 | `src/gemini.js` | The Gemini key pool, text and audio scoring, and Gemini Live tokens. |
 | `src/claude.js` | Optional: Claude for typed calls and grading when `ANTHROPIC_API_KEY` is set. |

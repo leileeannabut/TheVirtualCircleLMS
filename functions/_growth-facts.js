@@ -17,7 +17,7 @@ export const KEY_FACTS = [
     'It is self-paced: there are no batches or fixed schedules, so a trainee can start any day and learn from home.',
     'Training is organised into Suites, one per niche (for example Case Management, Medsum & Demand, Immigration Law, EA / PA and Calendar Management). A trainee pays per Suite, or unlocks every Suite at once with the Full Suite.',
     'Every activity gets instant feedback: automated checks plus an AI review that shows what to fix and how.',
-    'Trainees practise on realistic simulators: REALeX (email, calendaring, docketing, records requests, e-filing and more), RING CIRCLE (AI mock phone calls) and CASEVINE (a practice case management system with mock case files).',
+    'Trainees practise on realistic simulators: REALeX (email, calendaring, docketing, records requests, e-filing and more), RING CIRCLE (AI mock phone calls) and CASE CIRCLE (a practice case management system with mock case files).',
     'A certificate is issued for every completed Suite, with a public code anyone can check.',
     'Payment is per Suite in pesos by GCash or bank transfer, or in dollars by Wise or PayPal.',
     'Everything runs in a web browser and works on a phone; it can also be installed as an app.',
@@ -76,7 +76,7 @@ export const FAQS = [
     { q: 'How do I pay?', a: 'In pesos by GCash or bank transfer, or in dollars by Wise or PayPal. Once the payment is verified, the Suite unlocks.' },
     { q: 'Do I get feedback and a certificate?', a: 'Yes. Every activity gets instant feedback (automated checks plus an AI review), and every completed Suite earns a certificate with a public code anyone can check.' },
     { q: 'Do I need special software?', a: 'No. Everything runs in a web browser, including on a phone. You only need a stable internet connection.' },
-    { q: 'Where do I practise?', a: 'On the platform\'s simulators: REALeX for job tools like email, calendaring and e-filing, RING CIRCLE for AI mock calls, and CASEVINE for mock case files.' }
+    { q: 'Where do I practise?', a: 'On the platform\'s simulators: REALeX for job tools like email, calendaring and e-filing, RING CIRCLE for AI mock calls, and CASE CIRCLE for mock case files.' }
 ];
 
 // "a" or "an" before a word

@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CASEVINE™ · Virtual Circle Case Management</title>
-<meta name="description" content="Virtual Circle CASEVINE: the case management system and practice CRM of The Virtual Circle VA Bootcamp.">
+<title>CASE CIRCLE™ · Virtual Circle Case Management</title>
+<meta name="description" content="Virtual Circle CASE CIRCLE: the case management system and practice CRM of The Virtual Circle VA Bootcamp.">
 <meta name="theme-color" content="#0f1b4d">
 <link rel="icon" type="image/png" href="/favicon.png">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="casepeer-layout.css"><!-- CasePeer-style case header and tabs (CSS only; delete this line to go back to the old look) -->
 <!-- where the Training Portal and the course sites live (PORTAL_URL, COURSE_DOMAIN): no address is built in -->
 <script src="site-config.js"></script>
 </head>
@@ -18,12 +19,12 @@
     <div id="app-shell">
     <aside id="sidebar" class="no-print custom-scrollbar">
         <div id="sidebar-header">
-            <!-- CASEVINE's mark (inline SVG, no image file) beside its wordmark -->
-            <div id="sidebar-logo" role="img" aria-label="Virtual Circle CASEVINE">
+            <!-- CASE CIRCLE's mark (inline SVG, no image file) beside its wordmark -->
+            <div id="sidebar-logo" role="img" aria-label="Virtual Circle CASE CIRCLE">
                 <svg class="cv-mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="cvm-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1b4d"/><stop offset="1" stop-color="#2545d3"/></linearGradient><linearGradient id="cvm-l" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f5b915"/><stop offset="1" stop-color="#ffd86b"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#cvm-g)"/><path d="M43.5 22.5A13.5 13.5 0 1 0 43.5 41.5" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/><path d="M36 33.5c2.6-7.6 8.7-11.4 16.5-11.2-.7 7.9-6.6 13.3-16.5 11.2z" fill="url(#cvm-l)"/><path d="M36.8 33c4-2.6 7.6-5.4 11.2-8.6" fill="none" stroke="#0f1b4d" stroke-width="1.2" stroke-linecap="round" opacity=".45"/><circle cx="43.5" cy="22.5" r="0" fill="#b8a5ff"/></svg>
             </div>
             <div class="ssn-wrap">
-                <div id="sidebar-system-name"><span class="ssn-tx">CASEVINE</span><sup class="tm" aria-label="trademark">™</sup></div>
+                <div id="sidebar-system-name"><span class="ssn-tx">CASE CIRCLE</span><sup class="tm" aria-label="trademark">™</sup></div>
                 <div class="ssn-sub">by Virtual Circle</div>
             </div>
         </div>
@@ -751,7 +752,7 @@
             <div class="auth-brand">
                 <div id="auth-seal" style="height:40px;box-sizing:border-box;overflow:hidden;flex-shrink:0;"></div>
                 <div>
-                    <h1>CASEVINE<sup class="tm">™</sup></h1>
+                    <h1>CASE CIRCLE<sup class="tm">™</sup></h1>
                     <span>Virtual Circle · Training Interface Access</span>
                 </div>
             </div>
@@ -774,7 +775,7 @@
 
             <!-- REGISTER VIEW -->
             <form id="auth-register-view" class="hidden" onsubmit="return false" novalidate>
-                <p class="auth-guest-lead" id="auth-register-intro">New trainee? Register once so your trainer can follow your work. After your trainer approves it, open CASEVINE from the Virtual Circle Training Portal.</p>
+                <p class="auth-guest-lead" id="auth-register-intro">New trainee? Register once so your trainer can follow your work. After your trainer approves it, open CASE CIRCLE from the Virtual Circle Training Portal.</p>
                 <div id="auth-register-msg" class="auth-msg"></div>
                 <!-- Three fields only (functions/api/register.js): no email, start date or password. Trainees sign in with
                      just their username (the Batch ID stays on the account); an Admin can change a trainee's Batch ID later (Registrations / Users tabs). -->
@@ -1015,7 +1016,7 @@
     <script src="drive-backup.js"></script>
     <!-- 🧭 the Blueprint's decks and PDFs. No button in the CMS: the Main Portal's 🧭 Blueprint page
          opens them with ?admin=1#/blueprint.
-         blueprint-content.js is CASEVINE's slides; tvc-blueprint.js is the same file on every Virtual Circle platform. -->
+         blueprint-content.js is CASE CIRCLE's slides; tvc-blueprint.js is the same file on every Virtual Circle platform. -->
     <script src="blueprint-content.js"></script>
     <script src="tvc-blueprint.js"></script>
     <script src="guest-access.js"></script>

@@ -13,7 +13,7 @@ Follow the steps in order. Steps marked *(optional)* can wait until after launch
 | Folder | What it is | Needed to launch? |
 |---|---|---|
 | `/` (root) | **The Training Hub**: landing page, sign-up, Suites, checkout, simulators, decks, admin, Financials, promo, funnel, app | **Yes** |
-| `apps/casevine` | 🗂️ **CASEVINE**, the training case-management system (CMS) trainees practise in | Recommended |
+| `apps/casevine` | 🗂️ **CASE CIRCLE**, the training case-management system (CMS) trainees practise in | Recommended |
 | `apps/ringcircle` | ☎️ **RING CIRCLE**, the AI training phone (practice calls) | Optional |
 | `apps/vault` | 📚 **VAult**, the knowledge base | Optional |
 | `apps/android` | The Android app (a wrapper that opens the Training Hub full screen) | Optional |
@@ -107,8 +107,8 @@ Keep a copy of them somewhere safe (a password manager).
 |---|---|---|
 | `SESSION_SECRET` | 🔒 Secret | A long random string. Signs everyone's sign-in. |
 | `MASTER_ADMIN_PASSWORD` | 🔒 Secret | The password for the **Master Account** (username `MASTERLEI`, set in `functions/_utils.js` → `MASTER_USERNAME`). |
-| `PORTAL_SSO_SECRET` | 🔒 Secret | A long random string. **The same value** goes on CASEVINE, RING CIRCLE and VAult. |
-| `AI_GATEWAY_SECRET` | 🔒 Secret | A long random string. **The same value** goes on CASEVINE and RING CIRCLE. |
+| `PORTAL_SSO_SECRET` | 🔒 Secret | A long random string. **The same value** goes on CASE CIRCLE, RING CIRCLE and VAult. |
+| `AI_GATEWAY_SECRET` | 🔒 Secret | A long random string. **The same value** goes on CASE CIRCLE and RING CIRCLE. |
 | `ANTHROPIC_API_KEY` | 🔒 Secret | Your Claude API key (console.anthropic.com). Powers the automatic AI feedback. |
 | `COURSE_DOMAIN` | Text | `YOUR-SUBDOMAIN.workers.dev` (or your domain): where the apps live (`tvc-casevine.COURSE_DOMAIN`, …). |
 
@@ -193,7 +193,7 @@ can trigger it:
 
 ---
 
-## 8. CASEVINE (the training CMS)
+## 8. CASE CIRCLE (the training CMS)
 
 Full details: `apps/casevine/SETUP.md`. In short:
 
@@ -210,7 +210,7 @@ npx wrangler d1 execute tvc-casevine-db --remote --file=schema.sql
 2. Its **Settings → Variables and Secrets**: `PORTAL_URL` = `https://<your hub>` (no trailing slash), `COURSE_DOMAIN`
    (same as the Hub's), 🔒 `SESSION_SECRET` (its own random value), 🔒 `MASTER_ADMIN_PASSWORD`, 🔒 `PORTAL_SSO_SECRET`
    (same as the Hub's), 🔒 `AI_GATEWAY_SECRET` (same as the Hub's).
-3. Redeploy, then open CASEVINE from the Hub as an admin to check you arrive signed in.
+3. Redeploy, then open CASE CIRCLE from the Hub as an admin to check you arrive signed in.
 
 ## 9. RING CIRCLE and VAult *(optional)*
 
@@ -280,7 +280,7 @@ Domains & Routes → Add → Custom domain** (e.g. `bootcamp.yourdomain.com`). D
 - [ ] `/start.html` quiz works; Financials → 📈 Funnel shows the visit.
 - [ ] Growth: a funnel published at `/go/<name>`; canonical URL set; Search Console and Bing verified, sitemap submitted;
   outside cron calling `/api/growth/tick` (optional).
-- [ ] CASEVINE opens signed in from the Hub (if set up).
+- [ ] CASE CIRCLE opens signed in from the Hub (if set up).
 - [ ] The crawler reports **0 errors** against the live address.
 - [ ] Swap PayMongo to `sk_live_…` + a live webhook, then press **Start** on the promo.
 
