@@ -61,7 +61,7 @@
     var ref = cleanCode(q.get('ref'));
     if (ref.length === 8) store(REF_KEY, ref);
 
-    function showMember(m) {
+    function showMember(m, note) {
         var box = $('c-welcome');
         if (!box) return;
         var link = location.origin + '/join-circle.html?ref=' + m.code, n = Math.min(m.invites || 0, m.goal || 3), goal = m.goal || 3;
@@ -71,6 +71,7 @@
             + (m.insider ? '<span class="c-chip c-g">Circle Insider</span>' : '')
             + (m.status === 'Approved' ? '<span class="c-chip c-ok">Member</span>' : '<span class="c-chip">Request received</span>') + '</div>'
             + '<h2>You\'re in, ' + esc(m.firstName) + '.</h2>'
+            + (note ? '<p class="c-note" role="status">' + esc(note) + '</p>' : '')
             + '<p class="c-lead">' + (m.insider
                 ? 'You brought ' + esc(m.invites) + ' VAs into The Circle and earned the Circle Insider badge. Keep sharing: every VA you bring in makes the Radar and the job board stronger.'
                 : 'Invite ' + goal + ' VA friends with your link. When ' + goal + ' of them join, you earn the Circle Insider badge.') + '</p>'
@@ -96,12 +97,34 @@
     }
     if ($('c-join')) {
         var mine = cleanCode(q.get('code')) || store(CODE_KEY);
+        // From the link in the confirmation email (?confirm=<member id>.<token>): a button confirms, so the address is
+        // confirmed by a person pressing it and not by a mail scanner that only opened the link.
+        var key = q.get('confirm') || '', cbox = $('c-confirm');
+        if (/^\d{1,12}\.[\w-]{16,64}$/.test(key) && cbox) {
+            cbox.hidden = false;
+            cbox.innerHTML = '<h2>Confirm your email</h2><p class="c-lead">Press the button to confirm this is your email address. Then we can send you your invite link, the Verified Job Drop and the Red-Flag Radar.</p>'
+                + '<div class="c-actions"><button type="button" class="c-btn c-gold" id="c-confirm-go">Confirm my email</button></div><p class="c-msg" role="status"></p>';
+            var cmsg = cbox.querySelector('.c-msg'), go = $('c-confirm-go'), jw = $('c-join-wrap');
+            if (jw) jw.hidden = true;
+            go.addEventListener('click', function () {
+                go.disabled = true; say(cmsg, '');
+                post({ action: 'CONFIRM', key: key }).then(function (j) {
+                    if (!j.success) { go.disabled = false; if (jw) jw.hidden = false; return say(cmsg, (j.error || 'That did not work.') + ' If the link is an old one, join again below with the same email and we will send a new one (once a day at most, three times in all).'); }
+                    try { history.replaceState(null, '', location.pathname); } catch (e) { /* the address just stays as it is */ }
+                    cbox.hidden = true; cbox.innerHTML = '';
+                    store(CODE_KEY, j.member.code);
+                    showMember(j.member, 'Your email is confirmed.' + (j.welcome ? ' Your invite link is on its way to your inbox, and the Job Drop and the Radar will follow.' : j.emailsOn ? '' : ' Our emails are turned off for this address, so we will not write to it.'));
+                }).catch(function () { go.disabled = false; say(cmsg, 'We could not reach the server. Check your connection and try again.'); });
+            });
+            mine = '';   // the card comes first: no look-up of a saved code under it
+        }
         if (mine.length === 8) get('member', '&code=' + mine).then(function (j) { if (j.success) { store(CODE_KEY, j.member.code); showMember(j.member); } else { try { localStorage.removeItem(CODE_KEY); } catch (e) { /* nothing saved */ } } }).catch(function () {});
         if (ref.length === 8 || store(REF_KEY)) { var r = $('c-ref-note'); if (r) r.hidden = false; }
         wire('c-join', 'JOIN', function (j, form, msg) {
-            if (j.already || !j.code) return say(msg, 'You\'re already in The Circle with that email. Your invite link is saved on the device you joined from. If our emails are on for you, we also send it to that address again, once a day at most.', true);
+            if (j.already || !j.code) return say(msg, 'You\'re already in The Circle with that email. Your invite link is saved on the device you joined from. If our emails are on for that address, we write to it once a day at most: the link to confirm it (three times in all), or your invite link if it is already confirmed. Check your inbox and spam for our newest email.', true);
             store(CODE_KEY, j.code);
-            showMember({ code: j.code, firstName: j.firstName, pioneer: j.pioneer, insider: false, invites: 0, goal: j.goal, status: 'Pending' });
+            showMember({ code: j.code, firstName: j.firstName, pioneer: j.pioneer, insider: false, invites: 0, goal: j.goal, status: 'Pending' },
+                j.confirm ? 'One more step: we are sending a link to your email. Open it and confirm the address, so the Job Drop and the Radar can reach you. (Check spam if you do not see it in a few minutes.)' : '');
         });
     }
 

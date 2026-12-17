@@ -2,6 +2,8 @@
 name = "tvc-casecircle"
 main = ".wrangler/pages-functions/index.js"
 keep_vars = true
+# Branch builds run `npx wrangler preview`, which needs this block. Empty on purpose: a Preview gets none of the bindings below.
+previews = { }
 compatibility_date = "2024-03-20"
 
 [build]

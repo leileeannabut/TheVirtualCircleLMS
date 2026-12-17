@@ -6,6 +6,10 @@ compatibility_date = "2025-06-01"
 # A deploy must not wipe the plain-text variables set in the dashboard (COURSE_DOMAIN, PORTAL_URL, ...):
 # without COURSE_DOMAIN no program or tool link opens ("Not set up yet").
 keep_vars = true
+# Branch builds (pull requests) run `npx wrangler preview`, which needs this block. It is empty on purpose: a Preview does not
+# inherit the databases and KV namespace below, so a branch's Preview serves the pages but cannot read or change live data
+# (its API calls answer "not available"). To give Previews test data, bind test databases under [previews], never these.
+previews = { }
 # Deployed as a Worker with static assets (the Cloudflare project is a Worker whose deploy command is
 # `npx wrangler deploy`). The Pages Functions in functions/ are compiled into the Worker by the [build] step below,
 # and every request runs them first (as on Pages: _middleware.js guards the member pages), falling back to the

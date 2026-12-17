@@ -37,7 +37,7 @@ export async function sendMarketingEmail(env, { to, subject, text, html, unsubsc
             })
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || (data.ErrorCode && data.ErrorCode !== 0)) return { ok: false, error: `Postmark ${res.status}: ${data.Message || 'refused'}` };
+        if (!res.ok || (data.ErrorCode && data.ErrorCode !== 0)) return { ok: false, error: `Postmark ${res.status}: ${data.Message || 'refused'}`, refused: data.ErrorCode === 300 || data.ErrorCode === 406 };   // refused: this address only (invalid, bounced or unsubscribed at Postmark), not the set-up
         return { ok: true };
     } catch (e) { return { ok: false, error: 'Postmark could not be reached: ' + e.message }; }
 }
