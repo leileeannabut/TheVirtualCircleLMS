@@ -314,7 +314,12 @@ app.addEventListener('click', async e => {
             try {
                 for (;;) { const r = await api({ action: 'MAIL_CONFIRM_OWED' }); total += r.sent; if (r.done) break; out.textContent = `${total} sent, ${r.left} to go…`; }
                 await load();
-            } catch (err) { b.disabled = false; out.className = 'ca-saved bad'; out.textContent = err.message + (total ? ` (${total} sent before that)` : ''); }
+            } catch (err) {
+                await load().catch(() => {});   // the figure on the card: what is still owed after the ones that did go
+                const o = document.getElementById('caOwed') || out;
+                o.className = 'ca-saved bad'; o.textContent = err.message + ' The figure here is what is still to send.';
+                b.disabled = false;
+            }
             return;
         }
         if (act === 'confirm-send') {

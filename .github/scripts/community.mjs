@@ -318,6 +318,18 @@ const od = await post({ action: 'MAIL_CONFIRM_OWED' }, boss), od2 = await post({
 check(owedBefore === 1 && od.body.sent === 1 && od.body.left === 0 && od.body.done === true && outbox.length === o1 + 1 && outbox[o1].To === 'va6000@example.com' && outbox[o1].Tag === 'circle-confirm' && od2.status === 403 && (await post({ action: 'MAIL_CONFIRM_OWED' }, boss)).body.sent === 0,
     'the desk sends the confirmation to members it was never sent to, once; only an admin can');
 await press(confirmLink('va6000@example.com'));
+// one address the mail service refuses does not hold up the others that are owed
+sql.exec(`INSERT INTO community_members (code, email, first_name) VALUES ('OWEDBAD1', 'owedbad@example.com', 'Bad'), ('OWEDGOOD', 'owedgood@example.com', 'Good')`);
+refuse = (m) => m.To === 'owedbad@example.com'; o1 = outbox.length;
+const ow = await post({ action: 'MAIL_CONFIRM_OWED' }, boss), ow2 = await post({ action: 'MAIL_CONFIRM_OWED' }, boss);
+refuse = 'down';
+sql.exec(`INSERT INTO community_members (code, email, first_name) VALUES ('OWEDDOWN', 'oweddown@example.com', 'Down')`);
+const ow3 = await post({ action: 'MAIL_CONFIRM_OWED' }, boss);
+refuse = null;
+check(ow.body.sent === 1 && ow.body.skipped === 1 && ow.body.left === 0 && outbox.length === o1 + 1 && outbox[o1].To === 'owedgood@example.com' && ow2.body.sent === 0 && ow2.body.done === true
+    && ow3.status === 400 && one(`SELECT confirm_sent_at FROM community_members WHERE code = 'OWEDDOWN'`).confirm_sent_at === null && !!one(`SELECT confirm_sent_at FROM community_members WHERE code = 'OWEDBAD1'`).confirm_sent_at,
+    'an address the mail service refuses is passed over and the rest that are owed still get the confirmation; an outage stops the run and leaves them owed');
+sql.exec(`DELETE FROM community_members WHERE code IN ('OWEDBAD1', 'OWEDGOOD', 'OWEDDOWN')`);
 refuse = 'down';
 r = await post(member(6002));
 check(r.body.success && !!r.body.code && one(`SELECT confirm_sent_at FROM community_members WHERE email = 'va6002@example.com'`).confirm_sent_at === null, 'the mail service being down does not stop anyone joining; the confirmation stays owed');
@@ -474,6 +486,7 @@ refuse = null;
 const to7003 = outbox.filter((x) => x.To === 'va7003@example.com');
 check(to7003.length === 1 && to7003[0].Tag === 'circle-confirm' && outbox.filter((x) => x.To === 'va7001@example.com' && x.Tag === 'circle-jobs').length > 3, 'through all of those sends, the member who never confirmed got the confirmation email and nothing else');
 const pageJs = fs.readFileSync('community.js', 'utf8');
+check(!/return;\s*\}\s*if \(mine\.length === 8\)/.test(pageJs) && pageJs.indexOf("wire('c-join', 'JOIN'") > pageJs.indexOf("action: 'CONFIRM'") && /three times in all/.test(pageJs), 'the join form still works under the confirm card (a link that fails sends people back to it), and the page says the confirmation goes out three times in all');
 check(/q\.get\('confirm'\)/.test(pageJs) && /action: 'CONFIRM'/.test(pageJs) && /id="c-confirm"/.test(fs.readFileSync('join-circle.html', 'utf8')) && /j\.confirm \?/.test(pageJs) && /confirm this address/.test(fs.readFileSync('join-circle.html', 'utf8')), 'the join page says a confirmation link is coming, and greets the member who comes back from it');
 globalThis.fetch = realFetch;
 // an older table (made before the emails) gets its new columns
@@ -489,6 +502,19 @@ old.prepare(`INSERT INTO community_members (code, email, first_name) VALUES ('NE
 c._resetReady(); await c.ensureCommunityTables({ prepare: oldStmt });
 check(!!oldRow.confirmed_at && oldRow.confirm_sends === 0 && old.prepare(`SELECT confirmed_at FROM community_members WHERE code = 'NEWCODE1'`).get().confirmed_at === null, 'members from before the confirm step count as confirmed (once, when the column is added); someone who joins afterwards does not');
 check(oldRow.emails_off === 0 && oldRow.welcome_sent_at === null && old.prepare(`SELECT emailed_at FROM community_jobs`).get().emailed_at === null && old.prepare(`SELECT COUNT(*) AS n FROM community_reports WHERE emailed_at IS NULL`).get().n === 0, 'a members table from before the emails gets its new columns, once, with its rows kept');
+// a welcome without a confirmation (an old copy of the site answered a join while the new one went live) counts as confirmed too
+old.prepare(`INSERT INTO community_members (code, email, first_name, welcome_sent_at) VALUES ('OLDFLOW1', 'oldflow@example.com', 'Flow', '2026-02-02T00:00:00.000Z')`).run();
+c._resetReady(); await c.ensureCommunityTables({ prepare: oldStmt });
+check(old.prepare(`SELECT confirmed_at FROM community_members WHERE code = 'OLDFLOW1'`).get().confirmed_at === '2026-02-02T00:00:00.000Z' && old.prepare(`SELECT confirmed_at FROM community_members WHERE code = 'NEWCODE1'`).get().confirmed_at === null, 'a member welcomed under the earlier rules counts as confirmed; one who was never written to does not');
+// the step that marks earlier members as confirmed fails once: the next start does it
+const old2 = new DatabaseSync(':memory:');
+old2.exec(`CREATE TABLE community_members (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, email TEXT NOT NULL UNIQUE, first_name TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'Pending', pioneer INTEGER NOT NULL DEFAULT 0, insider INTEGER NOT NULL DEFAULT 0, referred_by TEXT, created_at TEXT DEFAULT (datetime('now')), updated_at TEXT);
+INSERT INTO community_members (code, email, first_name) VALUES ('OLDCODE2', 'old2@example.com', 'Old');`);
+let failOnce = true;
+const old2Stmt = (q) => { let a = []; const o = { bind: (...x) => { a = x; return o; }, run: async () => { if (failOnce && /^UPDATE community_members SET confirmed_at/.test(q)) { failOnce = false; throw new Error('D1 is busy'); } const r2 = old2.prepare(q).run(...a); return { meta: { changes: r2.changes } }; }, first: async () => old2.prepare(q).get(...a) || null, all: async () => ({ results: old2.prepare(q).all(...a) }) }; return o; };
+c._resetReady(); const firstTry = await c.ensureCommunityTables({ prepare: old2Stmt }).then(() => 'ok', () => 'failed');
+c._resetReady(); await c.ensureCommunityTables({ prepare: old2Stmt });
+check(firstTry === 'failed' && !!old2.prepare(`SELECT confirmed_at FROM community_members WHERE code = 'OLDCODE2'`).get().confirmed_at, 'if marking the earlier members as confirmed fails, it is done at the next start (they are not left unconfirmed)');
 c._resetReady();
 
 // ---------- the pieces ----------

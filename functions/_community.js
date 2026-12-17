@@ -74,13 +74,17 @@ async function make(db) {
         const have = new Set((((await db.prepare(`PRAGMA table_info(${table})`).all()).results) || []).map((c) => c.name));
         for (const [name, type] of added[table]) {
             if (have.has(name)) continue;
+            // Whoever was a member before the confirm-your-email step joined under the rules of that time: they count as
+            // confirmed. Only people who join from now on are asked to confirm. This runs before the last of the new columns
+            // is added, so if it fails the column is still missing and the next start does it again.
+            if (name === 'confirm_sends') await db.prepare(`UPDATE community_members SET confirmed_at = COALESCE(created_at, datetime('now')) WHERE confirmed_at IS NULL AND confirm_sent_at IS NULL`).run();
             try { await db.prepare(`ALTER TABLE ${table} ADD COLUMN ${name} ${type}`).run(); }
             catch (e) { if (!/duplicate column/i.test(String(e && e.message))) throw e; continue; }
-            // Whoever was a member before the confirm-your-email step joined under the rules of that time: they count as
-            // confirmed (once, at the moment the column is added). Only people who join from now on are asked to confirm.
-            if (name === 'confirmed_at') await db.prepare(`UPDATE community_members SET confirmed_at = COALESCE(created_at, datetime('now')) WHERE confirmed_at IS NULL`).run();
         }
     }
+    // A welcome without a confirmation can only come from the earlier rules (a copy of the old version still answering while the
+    // new one goes live): that member counts as confirmed too.
+    await db.prepare(`UPDATE community_members SET confirmed_at = COALESCE(welcome_sent_at, created_at, datetime('now')) WHERE confirmed_at IS NULL AND confirm_sent_at IS NULL AND welcome_sent_at IS NOT NULL`).run();
     // one email of a kind under way at a time: two presses at once cannot start two
     await db.prepare(`CREATE UNIQUE INDEX IF NOT EXISTS community_sends_one ON community_sends (kind) WHERE status = 'Sending'`).run();
 }

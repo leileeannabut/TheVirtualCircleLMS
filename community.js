@@ -109,19 +109,19 @@
             go.addEventListener('click', function () {
                 go.disabled = true; say(cmsg, '');
                 post({ action: 'CONFIRM', key: key }).then(function (j) {
-                    if (!j.success) { go.disabled = false; if (jw) jw.hidden = false; return say(cmsg, (j.error || 'That did not work.') + ' If the link is an old one, join again below with the same email and we will send a new one (once a day at most).'); }
+                    if (!j.success) { go.disabled = false; if (jw) jw.hidden = false; return say(cmsg, (j.error || 'That did not work.') + ' If the link is an old one, join again below with the same email and we will send a new one (once a day at most, three times in all).'); }
                     try { history.replaceState(null, '', location.pathname); } catch (e) { /* the address just stays as it is */ }
                     cbox.hidden = true; cbox.innerHTML = '';
                     store(CODE_KEY, j.member.code);
                     showMember(j.member, 'Your email is confirmed.' + (j.welcome ? ' Your invite link is on its way to your inbox, and the Job Drop and the Radar will follow.' : j.emailsOn ? '' : ' Our emails are turned off for this address, so we will not write to it.'));
                 }).catch(function () { go.disabled = false; say(cmsg, 'We could not reach the server. Check your connection and try again.'); });
             });
-            return;
+            mine = '';   // the card comes first: no look-up of a saved code under it
         }
         if (mine.length === 8) get('member', '&code=' + mine).then(function (j) { if (j.success) { store(CODE_KEY, j.member.code); showMember(j.member); } else { try { localStorage.removeItem(CODE_KEY); } catch (e) { /* nothing saved */ } } }).catch(function () {});
         if (ref.length === 8 || store(REF_KEY)) { var r = $('c-ref-note'); if (r) r.hidden = false; }
         wire('c-join', 'JOIN', function (j, form, msg) {
-            if (j.already || !j.code) return say(msg, 'You\'re already in The Circle with that email. Your invite link is saved on the device you joined from. If our emails are on for that address, we write to it once a day at most: the link to confirm it, or your invite link if it is already confirmed. Check your inbox and spam for our newest email.', true);
+            if (j.already || !j.code) return say(msg, 'You\'re already in The Circle with that email. Your invite link is saved on the device you joined from. If our emails are on for that address, we write to it once a day at most: the link to confirm it (three times in all), or your invite link if it is already confirmed. Check your inbox and spam for our newest email.', true);
             store(CODE_KEY, j.code);
             showMember({ code: j.code, firstName: j.firstName, pioneer: j.pioneer, insider: false, invites: 0, goal: j.goal, status: 'Pending' },
                 j.confirm ? 'One more step: we are sending a link to your email. Open it and confirm the address, so the Job Drop and the Radar can reach you. (Check spam if you do not see it in a few minutes.)' : '');

@@ -97,7 +97,8 @@ export async function sendConfirm(env, base, memberId, { again = false, capped =
         if (!(claim.meta && claim.meta.changes)) return { ok: false, error: 'Already sent.' };
         const unsub = await memberUnsubUrl(env, base, m);
         const r = await sendMarketingEmail(env, { ...message(m, 'Confirm your email for The Circle', confirmBody(await confirmUrl(env, base, m)), unsub, WHY_CONFIRM), tag: 'circle-confirm' });
-        if (!r.ok) await db.prepare(`UPDATE community_members SET confirm_sent_at = ?, confirm_sends = ? WHERE id = ?`).bind(m.confirm_sent_at || null, m.confirm_sends || 0, m.id).run();   // not sent: as it was
+        // not sent: as it was. (An address the mail service refuses stays marked as tried, so it is not owed again and again.)
+        if (!r.ok && !r.refused) await db.prepare(`UPDATE community_members SET confirm_sent_at = ?, confirm_sends = ? WHERE id = ?`).bind(m.confirm_sent_at || null, m.confirm_sends || 0, m.id).run();
         return r;
     } catch (e) { return { ok: false, error: String(e && e.message) }; }
 }
@@ -112,7 +113,7 @@ export async function confirmMember(env, key) {
     return { ok: true, member: m, first: !!(r.meta && r.meta.changes), emailsOn: !m.emails_off };
 }
 // The confirmation for members it is still owed to (they joined while email was not set up, or the send failed): a few a
-// request, the desk repeats it. → { ok, error, sent, left }
+// request, the desk repeats it. → { ok, error, sent, skipped, left } (skipped: addresses the mail service refuses; the rest still go)
 export const OWED_STEP = 20;
 const owedSql = `confirmed_at IS NULL AND confirm_sent_at IS NULL AND status != 'Declined' AND emails_off = 0`;
 export async function owedCount(db) {
@@ -123,13 +124,14 @@ export async function sendOwed(env, base) {
     const db = env.TRAINING_DB;
     if (!marketingConfigured(env)) return { ok: false, error: 'Email is not set up yet (POSTMARK_SERVER_TOKEN and EMAIL_FROM).' };
     const rows = ((await db.prepare(`SELECT id FROM community_members WHERE ${owedSql} ORDER BY id LIMIT ?`).bind(OWED_STEP).all()).results) || [];
-    let sent = 0;
+    let sent = 0, skipped = 0;
     for (const row of rows) {
         const r = await sendConfirm(env, base, row.id);
         if (r.ok) sent++;
-        else if (r.error !== 'Nothing to send.' && r.error !== 'Already sent.') return { ok: false, error: r.error, sent, left: await owedCount(db) };
+        else if (r.refused) skipped++;
+        else if (r.error !== 'Nothing to send.' && r.error !== 'Already sent.') return { ok: false, error: r.error, sent, skipped, left: await owedCount(db) };
     }
-    return { ok: true, sent, left: await owedCount(db) };
+    return { ok: true, sent, skipped, left: await owedCount(db) };
 }
 // Someone joined with an address that is already in: its owner gets the right email once more (a day apart at most).
 export async function sendAgain(env, base, memberId) {

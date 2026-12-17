@@ -252,8 +252,8 @@ async function memberConfirmSend(db, b, who, context) {
 // The confirmation email for members it is still owed to, a few a request (the desk repeats it until none is left).
 async function mailConfirmOwed(db, b, who, context) {
     const r = await sendOwed(context.env, site(context));
-    if (!r.ok) return fail(r.error + (r.sent ? ` (${r.sent} sent before that)` : ''));
-    return done({ sent: r.sent, left: r.left, done: r.left === 0 || r.sent === 0 }, r.sent ? `confirmation email to ${r.sent} member(s) it was owed to` : '');
+    if (!r.ok) return fail(r.error);
+    return done({ sent: r.sent, skipped: r.skipped, left: r.left, done: r.left === 0 || r.sent + r.skipped === 0 }, r.sent ? `confirmation email to ${r.sent} member(s) it was owed to` : '');
 }
 async function memberSet(db, b, who) {
     const rid = id(b.id), status = b.status === undefined ? undefined : pick(b.status, MEMBER_STATUSES);
