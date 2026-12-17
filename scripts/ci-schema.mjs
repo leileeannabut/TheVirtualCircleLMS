@@ -7,6 +7,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 if (!process.env.WORKERS_CI) process.exit(0);
+// Only the production branch may touch the live databases: a branch build (a Preview) skips this.
+const branch = process.env.WORKERS_CI_BRANCH || '';
+if (branch && branch !== 'main') { console.log(`[ci-schema] skipped on branch ${branch} (only main applies the schema)`); process.exit(0); }
 const names = [...readFileSync('wrangler.toml', 'utf8').matchAll(/^database_name\s*=\s*"([^"]+)"/gm)].map((m) => m[1]);
 const dir = mkdtempSync(join(tmpdir(), 'schema-'));
 const seed = join(dir, 'seed.sql');
