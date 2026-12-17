@@ -6,10 +6,10 @@
    and the mock calls themselves.
 
    Source: the CMS. The calls are the CMS's Call Sim calls
-   (CASEVINE's call-packs.js, mirrored to src/cms/ by
+   (CASE CIRCLE's call-packs.js, mirrored to src/cms/ by
    scripts/sync-cms-calls.mjs; SCENARIOS below), for every program.
    The case files are the CMS's Training Library cases
-   (CASEVINE's mock-cases.js, MC-xx), with the text of
+   (CASE CIRCLE's mock-cases.js, MC-xx), with the text of
    the ones the calls are about taken from the CMS's own copy, and
    the Case Management, Property Damage and EA / PA case summaries
    the CMS's calls are played on.
@@ -34,8 +34,8 @@ import CMS from './cms/call-packs.js';
 import LIBRARY from './cms/mock-cases.js';
 import { cmsFile } from './cms-files.js';
 
-/* 🗂 CASEVINE (the case-management training app) lives at https://tvc-casevine.<COURSE_DOMAIN>/ when the COURSE_DOMAIN
-   variable is set (e.g. COURSE_DOMAIN=courses.example.com); blank: CASEVINE isn't connected and its buttons say so. */
+/* 🗂 CASE CIRCLE (the case-management training app) lives at https://tvc-casevine.<COURSE_DOMAIN>/ when the COURSE_DOMAIN
+   variable is set (e.g. COURSE_DOMAIN=courses.example.com); blank: CASE CIRCLE isn't connected and its buttons say so. */
 export const CMS_URL = '';
 export const courseApp = (env, name) => { const d = String((env && env.COURSE_DOMAIN) || '').trim().replace(/^https?:\/\//, '').replace(/^\.+|\/+$/g, ''); return d ? `https://${name}.${d}/` : ''; };
 export const cmsUrl = (env) => courseApp(env, 'tvc-casevine') || CMS_URL;
@@ -242,7 +242,7 @@ function noteFromTemplate(note) {
     if (/initials/i.test(label)) return { k: 'initials', label: cap(label), type: 'text', short: true };
     return { k, label: cap(label), type: long.test(label) ? 'textarea' : 'text' };
   });
-  return { title: String((note && note.title) || 'Claim call log').replace(/\s*\((?:CMS|CASEVINE) note\)\s*$/i, ''), fields };
+  return { title: String((note && note.title) || 'Claim call log').replace(/\s*\((?:CMS|CASE CIRCLE) note\)\s*$/i, ''), fields };
 }
 export const NOTE_FORMS = {
   message: { title: 'Message slip / case note', fields: [
@@ -414,7 +414,7 @@ const youIntake = 'You are the intake specialist at Harbor & Pine Injury Law (fi
 export const LEVELS = ['Starter', 'Beginner', 'Intermediate', 'Advanced'];
 
 /* ---------- The calls: the CMS's own, mirrored ----------
-   Every call on RING CIRCLE is a call of the CMS's Call Sim (CASEVINE's call-packs.js, copied to
+   Every call on RING CIRCLE is a call of the CMS's Call Sim (CASE CIRCLE's call-packs.js, copied to
    src/cms/call-packs.js by scripts/sync-cms-calls.mjs): the same callers, scripts, goals and case files, for the four
    programs (📘 Standard Training, 🗂 Case Management, 🚗 Property Damage, 🧑‍💼 EA / PA), so a trainer's manual mock call
    on the Console and a trainee's call in the CMS are the same call. Change a call in the CMS, not here.
@@ -453,8 +453,8 @@ function anyNumber(id) { let h = 0; for (const ch of String(id)) h = (h * 31 + c
 function ringBrief(c, caseId) {
   const name = caseId && CASES[caseId] ? CASES[caseId].name : '';
   let t = String(c.you || '')
-    .replace(/open (the|his|her) case in the (?:CMS|CASEVINE) Training Library \(link in your brief\) or read the case file below it/g, 'look $1 case up in 🔎 Case lookup (or open it in 🗂 CASEVINE)')
-    .replace(/Open the (?:CMS|CASEVINE) Training Library case (MC-\d+) \(link in your brief\) or read the case file below/g, 'Look up $1 in 🔎 Case lookup (or open it in 🗂 CASEVINE beside the call)')
+    .replace(/open (the|his|her) case in the (?:CMS|CASE CIRCLE) Training Library \(link in your brief\) or read the case file below it/g, 'look $1 case up in 🔎 Case lookup (or open it in 🗂 CASE CIRCLE)')
+    .replace(/Open the (?:CMS|CASE CIRCLE) Training Library case (MC-\d+) \(link in your brief\) or read the case file below/g, 'Look up $1 in 🔎 Case lookup (or open it in 🗂 CASE CIRCLE beside the call)')
     .replace(/\(open the case summary in your brief\)/g, name ? `(its case summary is in 🔎 Case lookup: search ${name})` : '(its case summary is in 🔎 Case lookup)')
     .replace(/\bis in your brief\b/g, name ? `is in 🔎 Case lookup (search ${name})` : 'is in 🔎 Case lookup');
   if (c.dir === 'out') t += ' On RING CIRCLE the call comes to your phone: when you pick up, you are through to the person you phoned, so open the call as the one calling.';
@@ -464,7 +464,7 @@ function cmsScenario(c) {
   const r = RING[c.id] || {}, p = PROGRAM_NAMES[c.program] || { label: c.program };
   const caseId = c.doc && CASES[c.doc] ? c.doc : c.case && CASES[CMS_CASE_IDS[c.case]] ? CMS_CASE_IDS[c.case] : null;
   return {
-    id: c.id, source: `CASEVINE's Call Sim · ${p.label} · ${c.line}`, program: c.program, cmsLine: c.line, dir: c.dir === 'out' ? 'out' : 'in',
+    id: c.id, source: `CASE CIRCLE's Call Sim · ${p.label} · ${c.line}`, program: c.program, cmsLine: c.line, dir: c.dir === 'out' ? 'out' : 'in',
     track: trackOfLine(c.line), level: LEVELS.includes(c.level) ? c.level : 'Intermediate', title: c.title, caseId,
     hideCases: r.hideCases || [], reference: r.reference || null, unavailable: r.unavailable || [],
     caller: Object.assign({ name: c.name, role: c.role, gender: c.gender === 'm' ? 'm' : 'f' }, r.caller || caller(c.dir === 'out' ? String(c.name).toUpperCase().slice(0, 24) : 'WIRELESS CALLER', anyNumber(c.id))),

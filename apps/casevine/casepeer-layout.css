@@ -192,12 +192,8 @@ html body #capture-area .header-card .case-tabs .tab-btn:focus-visible { outline
     html body #capture-area .header-card .hdr-idrow > .cx-col               { grid-column: 1 / span 9 !important; grid-row: 5 !important; display: flex !important; }
     html body #capture-area .header-card > #case-alerts                     { grid-row: 6; margin: 0 !important; }
     html body #capture-area .header-card > .case-tabs                       { grid-row: 7; }
-    /* the banner is always there on a wide screen, with its hint, and the connected-cases card with it (as before) */
-    html body #capture-area .header-card .cx-col > #kx-critical[hidden],
-    html body #capture-area .header-card .cx-col > #cx-card[hidden]         { display: flex !important; }
-    html body #capture-area .header-card .hdr-idrow .crit-add               { display: none !important; }
-    html body #capture-area .header-card #kx-critical:not(.has):not(.editing) .crit-text:empty::before {
-        content: 'No critical note on this case · click here to add one'; color: #8a1c12; opacity: .7; font-weight: 600; font-style: normal; visibility: visible; }
+    /* (No always-on banner here: an empty note shows the app's own ⚠ Add critical note button, and a view-only file shows
+       neither, as case-alerts.js decides. A banner drawn by CSS alone could not be typed into and showed on view-only files.) */
 }
 
 /* ---------- laptops and narrower: three fields a row, then two, then one ---------- */

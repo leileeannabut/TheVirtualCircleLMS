@@ -160,7 +160,7 @@ How it is protected:
 The deck is drawn by **`tvc-blueprint.js`**, the Blueprint engine every Virtual Circle platform shares — the same navy cover band with the numbered contents, the same points / where to find it / tip slide, and the same real-text PDF as every program's blueprint, so they all read as one deck. The page itself is the front door: the standard portal header, the track, and **🧭 Open the blueprint**, which opens the deck over the page. Nothing here opens a deck inside a program or a tool.
 
 It has two tracks, switched at the top of the page:
-- **Trainees** (9 slides): what the portal is, registering and the one log in, Virtual Circle Training Hub (Tracks, Request Access, Enter Program, certificates), what's inside a program, REALeX, daily practice (Flash Cards, CASEVINE, My Evaluations), VAult, good habits, and first steps.
+- **Trainees** (9 slides): what the portal is, registering and the one log in, Virtual Circle Training Hub (Tracks, Request Access, Enter Program, certificates), what's inside a program, REALeX, daily practice (Flash Cards, CASE CIRCLE, My Evaluations), VAult, good habits, and first steps.
 - **Trainers & Admins** (9 slides, signed-in admins only: trainees never see this track or its tab): the admin bar, Virtual Circle Training Hub's admin view (topic requests, Switch view), System Management, Trainee Monitoring, program admin, VAult review / referrals / Trainee Evaluations, the Master Control Dashboard & Directory, and a daily checklist.
 
 How to use it:

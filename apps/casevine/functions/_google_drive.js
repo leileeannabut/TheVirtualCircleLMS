@@ -2,7 +2,7 @@
 //
 // Anyone signed in can connect their own Google account (a Gmail address works) and copy the open case's
 // uploaded files (Doc Hub attachments, demand letters, the client's ID) into their Drive, under
-//   CASEVINE Backups / <case ID> <client>
+//   CASE CIRCLE Backups / <case ID> <client>
 // The app asks only for drive.file: it can see and change only the folders and files it made itself,
 // never anything else in the person's Drive.
 //
@@ -53,7 +53,7 @@ export async function ensureDriveTables(db) {
 
 export const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
 export const DRIVE_SCOPES = ['openid', 'email', DRIVE_SCOPE];
-export const ROOT_FOLDER = 'CASEVINE Backups';
+export const ROOT_FOLDER = 'CASE CIRCLE Backups';
 const DRIVE = 'https://www.googleapis.com/drive/v3';
 const UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,webViewLink';
 const FOLDER_MIME = 'application/vnd.google-apps.folder';
@@ -111,7 +111,7 @@ async function makeFolder(env, db, link, name, parent) {
     if (!res.ok || !res.data.id) throw new GoogleError(driveMessage(res));
     return res.data.id;
 }
-// "CASEVINE Backups" in the top of the person's Drive (made once, made again if they delete it)
+// "CASE CIRCLE Backups" in the top of the person's Drive (made once, made again if they delete it)
 export async function rootFolder(env, db, link) {
     if (await liveFolder(env, db, link, link.root_folder_id)) return link.root_folder_id;
     const id = await makeFolder(env, db, link, ROOT_FOLDER);
@@ -137,7 +137,7 @@ export async function caseFolder(env, db, link, caseKey, name, parent) {
 // Upload one file into a folder (multipart: the name and folder, then the bytes).
 export async function uploadFile(env, db, link, folderId, name, type, bytes) {
     const boundary = 'tvc' + crypto.randomUUID().replace(/-/g, '');
-    const meta = JSON.stringify({ name, parents: [folderId], description: 'Backed up from CASEVINE (training).' });
+    const meta = JSON.stringify({ name, parents: [folderId], description: 'Backed up from CASE CIRCLE (training).' });
     const enc = new TextEncoder();
     const head = enc.encode(`--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${boundary}\r\nContent-Type: ${type || 'application/octet-stream'}\r\n\r\n`);
     const tail = enc.encode(`\r\n--${boundary}--`);

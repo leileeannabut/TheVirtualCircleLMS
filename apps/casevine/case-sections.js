@@ -1,5 +1,5 @@
 /* =========================================================
-   CASEVINE — CASE SECTIONS (the newer parts of the case editor)
+   CASE CIRCLE — CASE SECTIONS (the newer parts of the case editor)
    ---------------------------------------------------------
      - Parties Involved (passengers, at-fault party, witnesses…)
      - Authorized Representative (Profile; was "Authorized to Access Case")

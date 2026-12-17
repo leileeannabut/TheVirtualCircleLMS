@@ -1,4 +1,4 @@
--- Virtual Circle CASEVINE: the D1 tables the code does not create by itself.
+-- Virtual Circle CASE CIRCLE: the D1 tables the code does not create by itself.
 -- Every other table (calendar, time, drills, intake, live view, Drive, versions, counters ...) is created on first use.
 -- Run once on a new database:  npx wrangler d1 execute tvc-casevine-db --remote --file=schema.sql
 CREATE TABLE IF NOT EXISTS users (

@@ -1,5 +1,5 @@
 /* =========================================================
-   CASEVINE — 🧹 PRACTICE CLEANUP (Master Control → Monitoring)
+   CASE CIRCLE — 🧹 PRACTICE CLEANUP (Master Control → Monitoring)
    ---------------------------------------------------------
    Trainers clear what trainees' practice leaves behind: their drafts, and their practice copies of the
    Training Library files (a trainee's own case for a file: content.trainingLibraryId). The list is the

@@ -1,5 +1,5 @@
 /* =========================================================
-   CASEVINE — 📋 DOCKETING CHECK (the Firm Calendar's grader)
+   CASE CIRCLE — 📋 DOCKETING CHECK (the Firm Calendar's grader)
    ---------------------------------------------------------
    On the case's 📅 Calendar tab: are the open case's deadlines on the
    calendar, on the right day? The deadlines come from the case itself:
@@ -302,7 +302,7 @@
         };
     }
 
-    /* ---------- the look: the CASEVINE design system: a hero header on a white card ---------- */
+    /* ---------- the look: the CASE CIRCLE design system: a hero header on a white card ---------- */
     const css = document.createElement('style');
     css.textContent = `
     #fc-root .fc-box{border-left:0!important;border:1px solid #e4e2f0!important;border-radius:20px!important;box-shadow:0 24px 60px -28px rgba(15,27,77,.45)!important}

@@ -1,10 +1,10 @@
-# 🔁 Keeps RING CIRCLE's calls the CMS's: copies CASEVINE's call-packs.js and mock-cases.js to src/cms/
+# 🔁 Keeps RING CIRCLE's calls the CMS's: copies CASE CIRCLE's call-packs.js and mock-cases.js to src/cms/
 # (scripts/sync-cms-calls.mjs) on Run workflow, checks RING CIRCLE still builds its calls from it,
 # and commits the change to main, so a call changed in the CMS is the call the trainers play on the Console.
 # If the CMS's file stops looking the way src/scenarios.js reads it, the run fails and nothing is committed.
 name: Sync CMS calls
 
-# Runs only when started by hand, and only once the repository variable CMS_REPO (owner/name of the CASEVINE
+# Runs only when started by hand, and only once the repository variable CMS_REPO (owner/name of the CASE CIRCLE
 # repository) is set under Settings → Secrets and variables → Actions → Variables.
 on:
   workflow_dispatch:
@@ -45,5 +45,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
           git add src/cms/
-          git commit -m "Mirror the CMS's calls and Training Library files (CASEVINE's call-packs.js, mock-cases.js)"
+          git commit -m "Mirror the CMS's calls and Training Library files (CASE CIRCLE's call-packs.js, mock-cases.js)"
           git push origin HEAD:main

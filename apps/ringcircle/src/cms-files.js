@@ -1,4 +1,4 @@
-/* 🔎 The CMS's Training Library files (CASEVINE's mock-cases.js, mirrored to src/cms/mock-cases.js by
+/* 🔎 The CMS's Training Library files (CASE CIRCLE's mock-cases.js, mirrored to src/cms/mock-cases.js by
    scripts/sync-cms-calls.mjs) as the case files of Case lookup: one file per MC-xx, said the way the front desk reads
    a file (who the client is, how to verify, who is authorized, who handles it, where it stands, the notes and tasks).
 

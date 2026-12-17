@@ -1,4 +1,4 @@
-// 🧭 What each tool is for, on a hover: the Virtual Circle Training Hub's tool banners (VAult, REALeX, RING CIRCLE, CASEVINE)
+// 🧭 What each tool is for, on a hover: the Virtual Circle Training Hub's tool banners (VAult, REALeX, RING CIRCLE, CASE CIRCLE)
 // show a small card in the banners' own elite design (navy, a gold rule, the tool's icon and name) with the overview that was
 // only in the banner's title. The banners clip what overflows them, so the card is one element on the page, placed under the
 // banner pointed at (or above it when there's no room below). A keyboard focus shows it too; the native title tooltip is
@@ -8,7 +8,7 @@
         'VAult': 'Open it to look up an SOP or a how-to before you ask.',
         'REALeX': 'Open it to practice a task in a simulator and get a scored debrief.',
         'RING CIRCLE': 'Open it for your mock calls: answer, take the note, get reviewed.',
-        'CASEVINE': 'Open it to work a mock case file in the practice CMS.'
+        'CASE CIRCLE': 'Open it to work a mock case file in the practice CMS.'
     };
     let tip = null, on = null;
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

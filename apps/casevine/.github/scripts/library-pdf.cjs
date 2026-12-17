@@ -78,7 +78,7 @@ function inspect(buf) {
     // the count the library actually holds, not a literal: a case added to mock-cases.js used to fail here
     if (!new RegExp(`Download the ${ids.length} cases listed`).test(await page.textContent('.lib-dl'))) fail(`the download bar doesn't count the ${ids.length} cases listed: ${await page.textContent('.lib-dl')}`);
     const t = await download(() => page.click('.lib-dl button:has-text("trainer copy")'));
-    if (!t.pdf || t.name !== 'CASEVINE-Training-Library-Mock-Cases-Trainer-Copy.pdf') fail(`trainer copy: not a PDF or wrong name (${t.name})`);
+    if (!t.pdf || t.name !== 'CASE-CIRCLE-Training-Library-Mock-Cases-Trainer-Copy.pdf') fail(`trainer copy: not a PDF or wrong name (${t.name})`);
     if (t.sections.join() !== ids.join()) fail(`trainer copy: the case sections aren't every case in order (${t.sections.length} of ${ids.length})`);
     const unindexed = ids.filter(id => (t.text.match(new RegExp(`\\b${id}\\b`, 'g')) || []).length < 2);
     if (unindexed.length) fail(`trainer copy: not in the index: ${unindexed.slice(0, 5).join(', ')}`);
@@ -88,13 +88,13 @@ function inspect(buf) {
     for (const must of ['Maria Santos', 'RPD-26-061902', 'KM-26-118834', 'D47', 'Featherstonhaugh = ', 'Caller scenarios', 'Treatment chronology'])
         if (!t.text.includes(must)) fail(`trainer copy: "${must}" isn't in the file`);
     if (/undefined|\[object|NaN/.test(t.text)) fail('trainer copy: undefined/NaN in the text');
-    if (!/Downloaded CASEVINE-Training-Library-Mock-Cases-Trainer-Copy\.pdf \(\d+ pages\)/.test(await page.textContent('body'))) fail('no "Downloaded … (N pages)" message after the trainer copy');
+    if (!/Downloaded CASE-CIRCLE-Training-Library-Mock-Cases-Trainer-Copy\.pdf \(\d+ pages\)/.test(await page.textContent('body'))) fail('no "Downloaded … (N pages)" message after the trainer copy');
     const j = await page.evaluate(() => window.jspdf && window.jspdf.marker);
     if (j !== 'html2pdf') fail('making the PDF replaced the page\'s own window.jspdf (html2pdf\'s)');
 
     // 2. case files only: the same cases, no answer keys
     const f = await download(() => page.click('.lib-dl button:has-text("case files only")'));
-    if (f.name !== 'CASEVINE-Training-Library-Mock-Cases-Case-Files-Only.pdf' || /TRAINER ONLY|Caller scenarios|practice calls on this file/i.test(f.text)) fail(`case files only: wrong name (${f.name}) or it has the answer keys`);
+    if (f.name !== 'CASE-CIRCLE-Training-Library-Mock-Cases-Case-Files-Only.pdf' || /TRAINER ONLY|Caller scenarios|practice calls on this file/i.test(f.text)) fail(`case files only: wrong name (${f.name}) or it has the answer keys`);
     if (f.sections.join() !== ids.join() || f.pages >= t.pages) fail(`case files only: missing cases or not shorter than the trainer copy (${f.pages} vs ${t.pages} pages)`);
 
     // 3. a program filter narrows the file to the cases listed
@@ -102,7 +102,7 @@ function inspect(buf) {
     await page.click('#lib-filters .lib-chip:has-text("Property Damage")'); await page.waitForTimeout(300);
     if (!(await page.textContent('.lib-dl')).includes(`Download the ${pd.length} case`)) fail(`with the Property Damage filter the bar doesn't count ${pd.length} cases`);
     const p = await download(() => page.click('.lib-dl button:has-text("trainer copy")'));
-    if (p.name !== 'CASEVINE-Training-Library-Mock-Cases-Property-Damage-Trainer-Copy.pdf' || p.sections.join() !== pd.join()) fail(`Property Damage PDF: ${p.name}; its cases ${p.sections.join()} (expected ${pd.join()})`);
+    if (p.name !== 'CASE-CIRCLE-Training-Library-Mock-Cases-Property-Damage-Trainer-Copy.pdf' || p.sections.join() !== pd.join()) fail(`Property Damage PDF: ${p.name}; its cases ${p.sections.join()} (expected ${pd.join()})`);
 
     // 4. one case
     await page.click('#lib-filters .lib-chip:has-text("All programs")'); await page.waitForTimeout(300);

@@ -1,5 +1,5 @@
 /* =========================================================
-   CASEVINE — THE CLIENT'S ID AND SSN IN THE CASE HEADER
+   CASE CIRCLE — THE CLIENT'S ID AND SSN IN THE CASE HEADER
    ---------------------------------------------------------
    Client's ID (#kx-client-id, in the middle of the case header):
      - A Training Library client (mock-cases.js) has a mock ID made from their

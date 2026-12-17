@@ -24,7 +24,7 @@ recordings live in KV under `voip:` (they expire after `RECORDING_DAYS`).
 | Variable | Default | What it does |
 |---|---|---|
 | `PORTAL_URL` | *(blank)* | The Virtual Circle Portal: the **tvclms** Worker's address, e.g. `https://tvclms.<subdomain>.workers.dev`. Used for the sign-in ticket check (`/api/verify-ticket`), the "Go to the Portal" button (`/programs.html`), graded-call results (`/api/call-results`), and the AI gateway (`/api/ai-gateway`). Blank: no Portal is connected. |
-| `COURSE_DOMAIN` | *(blank)* | The domain the sibling apps live under, as `https://<name>.<COURSE_DOMAIN>/`. RING CIRCLE uses `https://tvc-casevine.<COURSE_DOMAIN>/` for 🗂 CASEVINE (case files beside the call). Blank: the CASEVINE buttons say it isn't connected. |
+| `COURSE_DOMAIN` | *(blank)* | The domain the sibling apps live under, as `https://<name>.<COURSE_DOMAIN>/`. RING CIRCLE uses `https://tvc-casevine.<COURSE_DOMAIN>/` for 🗂 CASE CIRCLE (case files beside the call). Blank: the CASE CIRCLE buttons say it isn't connected. |
 | `RECORDING_DAYS` | `90` | How long an AI call's recording is kept. |
 | `AI_MAX_MINUTES` | `8` | The longest an AI call may run. |
 | `GEMINI_MODEL`, `LIVE_MODEL`, `ANTHROPIC_MODEL` | *(built in)* | Optional model overrides. |
@@ -38,7 +38,7 @@ Note: `wrangler deploy` replaces dashboard-set vars with those in `wrangler.json
 |---|---|---|
 | `ADMIN_PASSPHRASE` | **Required** | Signs sign-in tokens; the trainers' fallback sign-in when the Portal is down. |
 | `SESSION_SECRET` | Optional | Signs tokens instead of `ADMIN_PASSPHRASE`. |
-| `PORTAL_SSO_SECRET` | Recommended | The same value as the tvclms Portal's SSO secret. Tickets (`/api/auth/portal`, HMAC-SHA256 of `"portal-sso:" + secret`) are then checked here; without it they are checked by the Portal's `/api/verify-ticket`. Also lets RING CIRCLE open CASEVINE signed in. |
+| `PORTAL_SSO_SECRET` | Recommended | The same value as the tvclms Portal's SSO secret. Tickets (`/api/auth/portal`, HMAC-SHA256 of `"portal-sso:" + secret`) are then checked here; without it they are checked by the Portal's `/api/verify-ticket`. Also lets RING CIRCLE open CASE CIRCLE signed in. |
 | `AI_GATEWAY_SECRET` | Recommended | The Portal's shared gateway secret: graded calls and threads are sent to the Portal's course, and the Portal's AI keys are the fallback. |
 | `GEMINI_API_KEY5` … `GEMINI_API_KEY9` (and `GEMINI_API_KEY`, `_KEY1`, `_KEY2`) | Required for calls | The AI callers (Gemini Live voice and the typed caller) and the AI grading: without a key there are no calls. Each key ideally from its own Google Cloud project. |
 | `ANTHROPIC_API_KEY` | Optional | Claude as the text grader / fallback (`src/claude.js`). |
@@ -52,13 +52,13 @@ run in the trainee's browser against Gemini Live (or as typed text). There are n
 ## 5. Portal integration identifiers
 
 The Portal opens this app with `/api/launch?tool=ringcircle` and RING CIRCLE reports results with `via: 'ringcircle'`,
-AI-gateway calls with `module: 'ringcircle'`, and CASEVINE links with `from=ringcircle`. The tvclms Portal must accept
+AI-gateway calls with `module: 'ringcircle'`, and CASE CIRCLE links with `from=ringcircle`. The tvclms Portal must accept
 these names. The SSO ticket format and endpoints (`/api/auth/portal`, the Portal's `/api/verify-ticket`) are unchanged.
 
 ## 6. Mirrored call content (optional)
 
-`src/cms/call-packs.js` and `src/cms/mock-cases.js` are copies of CASEVINE's call library. To refresh them, set the
-repository variable **`CMS_REPO`** (`owner/name` of the CASEVINE repository) and run the *Sync CMS calls* workflow by hand,
+`src/cms/call-packs.js` and `src/cms/mock-cases.js` are copies of CASE CIRCLE's call library. To refresh them, set the
+repository variable **`CMS_REPO`** (`owner/name` of the CASE CIRCLE repository) and run the *Sync CMS calls* workflow by hand,
 or locally: `CMS_REPO=<owner>/<repo> node scripts/sync-cms-calls.mjs` (or `--from <checkout>`).
 
 ## 7. Deploy and check

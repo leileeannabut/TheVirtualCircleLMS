@@ -599,7 +599,17 @@
     .tp-digest .dd-c { font-weight: 800; font-size: 13px; padding: 6px 12px; border-radius: 999px; background: var(--tvc-ink, #0f1b4d); color: var(--tvc-gold-text, #ffd24d); }
     .tp-detail { position: relative; padding: 0; min-height: 0; overflow: auto; display: flex; flex-direction: column; }
     .tp-head { display: flex; align-items: center; gap: 18px; padding: 26px 30px; background: var(--tvc-grad-hero, #0f1b4d); border-radius: var(--r-lg, 16px) var(--r-lg, 16px) 0 0; border-bottom: 2px solid var(--tvc-gold, #f5b915); }
-    .tp-head > div { flex: 1; min-width: 0; }
+    .idx-welcome { display: flex; align-items: flex-start; gap: 14px; margin: 0 0 16px; padding: 20px 24px; border-radius: var(--r-lg, 16px); background: var(--tvc-grad-hero, #0f1b4d); border-bottom: 3px solid var(--tvc-gold, #f5b915); color: #fff; }
+    .idx-welcome[hidden] { display: none; }
+    .idx-welcome-tx { flex: 1; min-width: 0; }
+    .idx-welcome h2 { margin: 0 0 4px; font-family: var(--font-display, inherit); font-size: clamp(20px, 2.4vw, 26px); font-weight: 700; letter-spacing: -.01em; color: #fff; overflow-wrap: anywhere; }
+    .idx-welcome h2 b { color: var(--tvc-gold-text, #ffd24d); font-weight: inherit; }
+    .idx-welcome p { margin: 0; font-size: 15px; line-height: 1.5; color: #e6e9f7; }
+    .idx-welcome-x { flex: none; width: 34px; height: 34px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; font-size: 14px; cursor: pointer; }
+    .idx-welcome-x:hover, .idx-welcome-x:focus-visible { background: rgba(255,255,255,.14); }
+    @media (max-width: 480px) { .idx-welcome { padding: 16px; } }
+    .tp-head { flex-wrap: wrap; }   /* on a phone the status chip goes under the title instead of squeezing it into a one-letter column */
+    .tp-head > div { flex: 1 1 190px; min-width: 0; }
     .tp-head .tp-eyebrow { color: var(--tvc-gold-text, #ffd24d); }
     .tp-emblem { flex: none; width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; background: #fff; box-shadow: inset 0 0 0 3px var(--tk, var(--tvc-lilac, #b8a5ff)); }
     .tp-emblem img { width: 40px; height: 40px; }
@@ -719,6 +729,11 @@
 </div>
 
 <div class="idx-wrap">
+    <!-- 👋 the welcome banner: filled in once we know who is here (loadTrainingIndex); ✕ puts it away until the next sign-in -->
+    <div class="idx-welcome" id="idx-welcome" hidden>
+        <div class="idx-welcome-tx"><h2 id="idx-welcome-h"></h2><p id="idx-welcome-p"></p></div>
+        <button type="button" class="idx-welcome-x" id="idx-welcome-x" aria-label="Close the welcome">✕</button>
+    </div>
     <div class="sim-banner-row">
     <a class="sim-banner" href="/kb.html">
         <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5v-14A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M9 7.5h6"/></svg></span>
@@ -973,6 +988,22 @@
     let __topicsCache = [];
     let __accessCache = [];
 
+    // 👋 The welcome banner at the top of the course menu. Closed with ✕, it stays away for this sign-in (sessionStorage).
+    function welcomeBanner(session, asTrainee) {
+        const box = document.getElementById('idx-welcome'), h = document.getElementById('idx-welcome-h'), p = document.getElementById('idx-welcome-p');
+        if (!box || !h || !p) return;
+        const key = 'tvc_welcome_off:' + (session.username || session.userType);
+        try { if (sessionStorage.getItem(key)) return; } catch (e) { /* no storage: it just shows */ }
+        const first = String(session.fullName || session.username || '').trim().split(/\s+/)[0].slice(0, 40);
+        h.textContent = '';
+        if (session.userType === 'Public' || !first) h.textContent = 'Welcome to The Virtual Circle';
+        else { h.append('Welcome, '); const b = document.createElement('b'); b.textContent = first; h.append(b, '!'); }
+        p.textContent = session.userType === 'Public' ? 'Sign in to open your Suites. Every training program is listed below.'
+            : session.userType === 'Admin' && !asTrainee ? 'Every Suite is open to you. Pick one below to see it as your trainees do.'
+            : 'Pick a Suite below to carry on where you left off. Your practice tools are one tap away, just under this banner.';
+        box.hidden = false;
+        document.getElementById('idx-welcome-x').onclick = () => { box.hidden = true; try { sessionStorage.setItem(key, '1'); } catch (e) { /* stays closed until the page is opened again */ } };
+    }
     async function loadTrainingIndex() {
         // Trainees and admins sign in on this portal. A trainee's session opens the programs from here
         // (no second sign-in inside them); an admin's adds the approval queue and Master Control link.
@@ -1008,6 +1039,7 @@
             if (userEl) userEl.innerHTML = PortalNav.traineeHtml('', { back: '/index.html?stay=1', signedIn: true });
         }
 
+        welcomeBanner(session, asTrainee);
         // The hero bar is gone; the page's name lives in the top bar, so the admin view renames that.
         const headingEl = document.querySelector('.idx-title');
         const subheadEl = document.getElementById('idx-subhead');

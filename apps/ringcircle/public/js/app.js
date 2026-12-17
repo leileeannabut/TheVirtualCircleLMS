@@ -329,20 +329,20 @@
   // The thin rail a folded panel leaves behind: click it to bring the panel back.
   App.railHTML = (key, label, icon) => `<button type="button" class="rail" data-fold="${esc(key)}" title="Maximize ${esc(label)}" aria-label="Maximize ${esc(label)}" aria-expanded="false"><span class="rail-ic">${icon}</span><span class="rail-label">${esc(label)}</span><span class="rail-max">» Maximize</span></button>`;
 
-  /* 🗂 A CMS frame (the trainee's CASEVINE beside the call), sized for any screen:
-     − / + zoom it (CASEVINE is laid out for a wide screen: on a laptop it fits at 80–90%), and the bar under it
+  /* 🗂 A CMS frame (the trainee's CASE CIRCLE beside the call), sized for any screen:
+     − / + zoom it (CASE CIRCLE is laid out for a wide screen: on a laptop it fits at 80–90%), and the bar under it
      sets its height (double-click: back to the window's). Until someone zooms, it fits itself to the room it
      has. Both kept on this computer. */
   App.cmsFrameHTML = (title) => `<div class="cms-vp"><iframe class="cms-frame" title="${esc(title)}" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-    <div class="cms-grip" title="Drag to make CASEVINE taller or shorter (double-click: back to the window's height)" role="separator" aria-orientation="horizontal"><span></span></div>`;
-  App.zoomHTML = () => '<span class="cms-zoom" title="Zoom CASEVINE: smaller fits more of it on a laptop"><button type="button" data-z="-" aria-label="Zoom out">−</button><b class="z-val">100%</b><button type="button" data-z="+" aria-label="Zoom in">+</button></span>';
+    <div class="cms-grip" title="Drag to make CASE CIRCLE taller or shorter (double-click: back to the window's height)" role="separator" aria-orientation="horizontal"><span></span></div>`;
+  App.zoomHTML = () => '<span class="cms-zoom" title="Zoom CASE CIRCLE: smaller fits more of it on a laptop"><button type="button" data-z="-" aria-label="Zoom out">−</button><b class="z-val">100%</b><button type="button" data-z="+" aria-label="Zoom in">+</button></span>';
   App.grip = function (box, key) {
     const vp = box.querySelector('.cms-vp'), f = box.querySelector('.cms-frame'), g = box.querySelector('.cms-grip'); if (!vp || !f || !g) return;
     const K = 'mcv_cms_h_' + (key || 'trainee'), Z = 'mcv_cms_z_' + (key || 'trainee');
     const get = (k) => { try { return Number(localStorage.getItem(k)) || 0; } catch (e) { return 0; } };
     const put = (k, v) => { try { if (v) localStorage.setItem(k, String(v)); else localStorage.removeItem(k); } catch (e) {} };
     const h = get(K); if (h >= 300) vp.style.height = h + 'px';
-    // Zoom: the one chosen, else a fit (CASEVINE reads well from about 1100 px across; never under 70 %).
+    // Zoom: the one chosen, else a fit (CASE CIRCLE reads well from about 1100 px across; never under 70 %).
     const fit = () => Math.max(0.7, Math.min(1, Math.floor((vp.clientWidth || 1100) / 1100 * 20) / 20));
     const setZ = (z) => {
       z = Math.max(0.5, Math.min(1.25, Math.round(z * 20) / 20));
@@ -356,7 +356,7 @@
       z = setZ(z + (b.dataset.z === '+' ? 0.05 : -0.05)); put(Z, z);
     });
     const v = box.querySelector('.z-val');
-    if (v) { v.style.cursor = 'pointer'; v.title = 'Click: fit CASEVINE to this space'; v.onclick = () => { put(Z, 0); z = setZ(fit()); }; }
+    if (v) { v.style.cursor = 'pointer'; v.title = 'Click: fit CASE CIRCLE to this space'; v.onclick = () => { put(Z, 0); z = setZ(fit()); }; }
     if (window.ResizeObserver) new ResizeObserver(() => { if (!get(Z)) z = setZ(fit()); }).observe(vp);
     g.ondblclick = () => { vp.style.height = ''; put(K, 0); };
     g.onpointerdown = (e) => {
@@ -513,7 +513,7 @@
 
   /* 🔎 Case lookup: the front desk's search of the firm's case files. On a call it's the first
      thing on screen: the trainee searches, previews the file, marks the one the call is about (the
-     grade says whether it was the right one) and can open it in CASEVINE signed in as themselves. */
+     grade says whether it was the right one) and can open it in CASE CIRCLE signed in as themselves. */
   App.lookupHTML = function (p) {
     const picked = p && p.caseId ? App.cfg.cases[p.caseId] : null;
     return `<p class="small muted">Search the firm's case files the way the front desk does: by the caller's name, a phone number, a date of birth or a case number (MC-xx). Nothing shows until you search.</p>
@@ -522,19 +522,19 @@
   };
   const pickedHTML = (c) => `<div class="ok-box small" style="margin:10px 0">📁 Working from <b>${esc(c.id)} · ${esc(c.name)}</b> — the grade checks it's the right one. <button class="btn btn-sm" data-case-clear="1">Choose another</button></div>`;
 
-  // Opens a case file in CASEVINE, signed in (a fresh Portal ticket; see src/portal.js).
+  // Opens a case file in CASE CIRCLE, signed in (a fresh Portal ticket; see src/portal.js).
   App.openCase = async function (caseId, btn) {
     const label = btn ? btn.textContent : '';
-    if (btn) { btn.disabled = true; btn.textContent = 'Opening CASEVINE…'; }
+    if (btn) { btn.disabled = true; btn.textContent = 'Opening CASE CIRCLE…'; }
     // The tab is opened first, so the browser doesn't treat it as a pop-up once the link comes back.
     const tab = window.open('', '_blank');
     try {
       const r = await API.post('/api/cms-link', { caseId });
       if (tab) tab.location = r.url; else window.open(r.url, '_blank', 'noopener');
-      if (!r.authed) U.toast('CASEVINE will ask you to come in from the Virtual Circle Portal (no Portal secret is set on this site).');
+      if (!r.authed) U.toast('CASE CIRCLE will ask you to come in from the Virtual Circle Portal (no Portal secret is set on this site).');
     } catch (e) {
       if (tab) tab.close();
-      U.toast('Couldn\'t open the case file in CASEVINE: ' + e.message, 'error');
+      U.toast('Couldn\'t open the case file in CASE CIRCLE: ' + e.message, 'error');
     }
     if (btn) { btn.disabled = false; btn.textContent = label; }
   };
@@ -570,7 +570,7 @@
       hit.classList.add('open');
       hit.insertAdjacentHTML('beforeend', `<div class="case-body"><div class="case-head small muted">📁 Preview · case file ${esc(c.id)}</div><pre class="case">${esc(c.text)}</pre>
         <div class="row">${live ? `<button class="btn btn-sm btn-green" data-case-use="${esc(c.id)}">✅ This is the case file</button>` : ''}
-        <button class="btn btn-sm" data-case-open="${esc(c.id)}" title="Opens ${esc(c.id)} in CASEVINE, signed in as you${onOpen ? ', beside the call' : ''}">🗂 Open ${esc(c.id)} in CASEVINE${onOpen ? '' : ' ↗'}</button></div></div>`);
+        <button class="btn btn-sm" data-case-open="${esc(c.id)}" title="Opens ${esc(c.id)} in CASE CIRCLE, signed in as you${onOpen ? ', beside the call' : ''}">🗂 Open ${esc(c.id)} in CASE CIRCLE${onOpen ? '' : ' ↗'}</button></div></div>`);
     };
   };
 

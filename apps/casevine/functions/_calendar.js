@@ -214,7 +214,7 @@ const VTIMEZONE = [
 ];
 export function buildICS(events, calName, host) {
     const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The Virtual Circle//CASEVINE Firm Calendar//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The Virtual Circle//CASE CIRCLE Firm Calendar//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
         fold(`X-WR-CALNAME:${icsText(calName)}`), `X-WR-TIMEZONE:${FIRM_TZ}`, 'REFRESH-INTERVAL;VALUE=DURATION:PT15M', 'X-PUBLISHED-TTL:PT15M']
         .concat(VTIMEZONE);
     events.forEach(e => {
@@ -226,7 +226,7 @@ export function buildICS(events, calName, host) {
         }
         const who = [e.calendar].concat(e.invite || []).map(id => (CALENDARS.find(c => c.id === id) || {}).name).filter(Boolean).join(', ');
         const desc = [`${e.type}${who ? ' · ' + who : ''}`, e.caseLabel ? `Case: ${e.caseLabel}${e.caseRef ? ' (' + e.caseRef + ')' : ''}` : '',
-            e.notes || '', e.ownerName ? `Scheduled by ${e.ownerName} in CASEVINE` : 'From the attorney\'s calendar (CASEVINE training firm)'].filter(Boolean).join('\n');
+            e.notes || '', e.ownerName ? `Scheduled by ${e.ownerName} in CASE CIRCLE` : 'From the attorney\'s calendar (CASE CIRCLE training firm)'].filter(Boolean).join('\n');
         lines.push(fold(`SUMMARY:${icsText(e.title)}`), fold(`DESCRIPTION:${icsText(desc)}`));
         if (e.location) lines.push(fold(`LOCATION:${icsText(e.location)}`));
         if (e.type === 'Out of Office' || e.type === 'Blocked Time') lines.push('TRANSP:OPAQUE');
@@ -309,7 +309,7 @@ export async function undoImports(db) {
 }
 
 /* ---------- the old Training Calendar's events ----------
-   CASEVINE briefly had a second calendar (the Training Calendar) that kept each
+   CASE CIRCLE briefly had a second calendar (the Training Calendar) that kept each
    trainee's own events in training_calendar_events, as wall times in a zone
    the trainee picked. The first time a trainee opens the Firm Calendar, those
    events are copied onto the Firm / Staff calendar at the same moments in firm

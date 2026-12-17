@@ -1,4 +1,4 @@
-// Shared helpers for CASEVINE Cloudflare Pages Functions.
+// Shared helpers for CASE CIRCLE Cloudflare Pages Functions.
 
 export function json(data, status = 200, extraHeaders = {}) {
     return new Response(JSON.stringify(data), {
@@ -96,7 +96,7 @@ export const HEARTBEAT_GRACE_SECONDS = 120;
 
 /**
  * How long a sign-in lasts with nobody using it: 8 hours. Closing the tab or the browser no longer signs anyone
- * out; a session ends after 8 hours with no heartbeat from any of its pages (an open CASEVINE page beats every
+ * out; a session ends after 8 hours with no heartbeat from any of its pages (an open CASE CIRCLE page beats every
  * 30 s), on Log Out, or when the account is suspended or revoked (requireSession re-checks that every request).
  * SESSION_MAX_SECONDS is the signed token's (and the cookie's) own lifetime: long, so the 8-hour rule is the one
  * that applies.
@@ -154,7 +154,7 @@ export async function upsertSessionHeartbeat(db, { username, fullName, batchId, 
    what made 👁 Watch live show the wrong trainee, and it put one trainee's work
    in another's My cases.
 
-   So every request from a CASEVINE page says which account it believes it is:
+   So every request from a CASE CIRCLE page says which account it believes it is:
    X-TVC-As (app.js puts it on every /api/ request), or `as` in the JSON body of
    the heartbeat and the live screen, which already carry it. When that isn't the
    account the request authenticated as, nothing is read or written — 409
@@ -176,7 +176,7 @@ export function claimedAccount(request, body) {
 export const wrongAccount = (claimed, username) => !!claimed && claimed !== username;
 export const sessionChangedResponse = () => json({
     success: false, code: 'SESSION_CHANGED',
-    error: 'This browser is signed in as someone else now. Open CASEVINE again from your course to carry on.'
+    error: 'This browser is signed in as someone else now. Open CASE CIRCLE again from your course to carry on.'
 }, 409);
 
 /**

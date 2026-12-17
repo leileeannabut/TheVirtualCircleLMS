@@ -1,12 +1,12 @@
 /* =========================================================
-   CASEVINE — SIGN-IN FROM THE Virtual Circle TRAINING PORTAL ONLY
+   CASE CIRCLE — SIGN-IN FROM THE Virtual Circle TRAINING PORTAL ONLY
    Typing a name no longer signs anyone in: that door (/api/guest-login and
-   the name-only form) is gone, so CASEVINE is reached with a CASEVINE account —
+   the name-only form) is gone, so CASE CIRCLE is reached with a CASE CIRCLE account —
    a trainee through the Portal, an admin with the admin password.
    ========================================================= */
 /* =========================================================
    Virtual Circle TRAINING PORTAL SIGN-IN ONLY (see functions/_portal.js, functions/api/portal-login.js)
-   Trainees sign in once on the Portal and open CASEVINE from there; the link carries a signed, short-lived
+   Trainees sign in once on the Portal and open CASE CIRCLE from there; the link carries a signed, short-lived
    ticket (?ticket=…) that signs them in here. Nobody is signed in by a typed name or a username alone.
    Without a ticket (and without a session) the sign-in screen is replaced by a pointer to the Portal;
    trainers and admins still use the admin password ("Trainer or admin?").
@@ -39,10 +39,10 @@
     const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     function showNotice() {
         if (dismissed) return;
-        const el = card('<h1 style="font-size:22px;margin:0 0 10px">CASEVINE™</h1>'
+        const el = card('<h1 style="font-size:22px;margin:0 0 10px">CASE CIRCLE™</h1>'
             + (notice ? '<p style="color:#fca5a5;font-size:14px;margin:0 0 14px">' + esc(notice) + '</p>' : '')
-            + '<p style="color:#d3d0e6;font-size:14px;line-height:1.5;margin:0 0 22px">You sign in once, on the Virtual Circle Training Portal, and open CASEVINE from there. There is no separate sign-in here.</p>'
-            + (PORTAL_LOGIN() ? '<a href="' + esc(PORTAL_LOGIN()) + '" style="display:block;background:linear-gradient(180deg,#fff6d6 0%,#f5b915 50%,#d9a20c 100%);color:#0f1b4d;font-weight:700;text-decoration:none;padding:12px;border-radius:10px">Go to the Virtual Circle Training Portal</a>' : '<p style="color:#fff6d6;font-size:13px;margin:0">Open CASEVINE from your Training Portal.</p>')
+            + '<p style="color:#d3d0e6;font-size:14px;line-height:1.5;margin:0 0 22px">You sign in once, on the Virtual Circle Training Portal, and open CASE CIRCLE from there. There is no separate sign-in here.</p>'
+            + (PORTAL_LOGIN() ? '<a href="' + esc(PORTAL_LOGIN()) + '" style="display:block;background:linear-gradient(180deg,#fff6d6 0%,#f5b915 50%,#d9a20c 100%);color:#0f1b4d;font-weight:700;text-decoration:none;padding:12px;border-radius:10px">Go to the Virtual Circle Training Portal</a>' : '<p style="color:#fff6d6;font-size:13px;margin:0">Open CASE CIRCLE from your Training Portal.</p>')
             + '<p style="margin:22px 0 0;font-size:12px;color:#9a9fb8">Trainer or admin? <a href="#" id="portal-admin-link" style="color:#fff;font-weight:700">Sign in with the admin password</a></p>');
         const a = el.querySelector('#portal-admin-link');
         if (a) a.onclick = (e) => { e.preventDefault(); openAdminLogin(); };
@@ -80,15 +80,15 @@
     // up and the card offers ↻ Try again (the same ticket: a trainee's is good for 5 minutes) and the way back to the Portal.
     const SLOW_MS = 6000, GIVE_UP_MS = 20000;
     function timedOut() {
-        const el = card('<h1 style="font-size:20px;margin:0 0 8px">CASEVINE is taking too long</h1>'
-            + '<p style="color:#d3d0e6;font-size:14px;line-height:1.5;margin:0 0 18px">The sign-in didn\'t finish. Try again, or open CASEVINE from the Virtual Circle Training Portal once more.</p>'
+        const el = card('<h1 style="font-size:20px;margin:0 0 8px">CASE CIRCLE is taking too long</h1>'
+            + '<p style="color:#d3d0e6;font-size:14px;line-height:1.5;margin:0 0 18px">The sign-in didn\'t finish. Try again, or open CASE CIRCLE from the Virtual Circle Training Portal once more.</p>'
             + '<button type="button" id="sso-retry" style="display:block;width:100%;border:0;cursor:pointer;font:inherit;background:linear-gradient(180deg,#fff6d6 0%,#f5b915 50%,#d9a20c 100%);color:#0f1b4d;font-weight:700;padding:12px;border-radius:10px;margin:0 0 10px">↻ Try again</button>'
             + (launchUrl() ? '<a href="' + esc(launchUrl()) + '" style="display:block;color:#fff;font-weight:700;text-decoration:none;padding:11px;border-radius:10px;border:1.5px solid rgba(245,185,21,.6)">Open from the Virtual Circle Training Portal</a>' : ''));
         const b = el.querySelector('#sso-retry'); if (b) b.onclick = () => signInFromTicket();
     }
     // 🪄 The card stays up while the signed-in page draws itself (the sidebar's case-library line, the timer, the
     // trainer's tools all arrive a moment apart): it fades once the page has been still for a quarter second (never
-    // longer than 1.5 s), so the trainee sees CASEVINE arrive whole rather than the sidebar jumping as each piece lands.
+    // longer than 1.5 s), so the trainee sees CASE CIRCLE arrive whole rather than the sidebar jumping as each piece lands.
     function settleThenRemove(o, then) {
         if (!o) { if (then) then(); return; }
         let quiet = null, done = false;
@@ -104,7 +104,7 @@
     }
     async function signInFromTicket() {
         busy = true;
-        card('<h1 style="font-size:20px;margin:0 0 8px">Signing you in…</h1><p id="sso-wait" style="color:#d3d0e6;font-size:14px;margin:0">Opening CASEVINE from the Virtual Circle Training Portal.</p>');
+        card('<h1 style="font-size:20px;margin:0 0 8px">Signing you in…</h1><p id="sso-wait" style="color:#d3d0e6;font-size:14px;margin:0">Opening CASE CIRCLE from the Virtual Circle Training Portal.</p>');
         const ctl = typeof AbortController === 'function' ? new AbortController() : null;
         const slow = setTimeout(() => { const w = document.getElementById('sso-wait'); if (w) w.textContent = 'Still signing you in… this can take a few seconds.'; }, SLOW_MS);
         const giveUp = setTimeout(() => { if (ctl) ctl.abort(); }, GIVE_UP_MS);
@@ -113,7 +113,7 @@
             const res = await fetch('/api/portal-login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include', body: JSON.stringify({ ticket }), signal: ctl ? ctl.signal : undefined });
             const data = await res.json().catch(() => ({}));
             if (data.code === 'ADMIN_PASSWORD_REQUIRED') { openAdminLogin(); return; }
-            if (!res.ok || !data.success) { notice = data.error || 'We couldn’t sign you in from the Virtual Circle Training Portal. Open CASEVINE from the Portal again.'; return; }
+            if (!res.ok || !data.success) { notice = data.error || 'We couldn’t sign you in from the Virtual Circle Training Portal. Open CASE CIRCLE from the Portal again.'; return; }
             const u = data.user;
             setSession({ fullName: u.fullName, batchId: u.batchId, userType: u.userType, username: u.username });
             const o = document.getElementById('portal-only-overlay');
@@ -124,7 +124,7 @@
             settleThenRemove(o, () => { if (typeof showToast === 'function') showToast('Signed in as ' + u.fullName + '.', 'success'); });
         } catch (e) {
             if (e && e.name === 'AbortError') gaveUp = true;
-            notice = 'We couldn’t reach CASEVINE to sign you in. Check your connection and open it from the Virtual Circle Training Portal again.';
+            notice = 'We couldn’t reach CASE CIRCLE to sign you in. Check your connection and open it from the Virtual Circle Training Portal again.';
         } finally {
             clearTimeout(slow); clearTimeout(giveUp);
             busy = false;
@@ -160,7 +160,7 @@
             box.id = 'sso-trainee';
             box.className = 'sso-trainee';
             box.innerHTML = '<p class="auth-hint">Trainees are signed in with the account they use on the Virtual Circle Training Portal. There is no username to type here.</p>'
-                + (launchUrl() ? '<a class="auth-submit sso-go" href="' + esc(launchUrl()) + '">Sign in with the Virtual Circle Training Portal</a>' : '<p class="auth-hint">Open CASEVINE from your Training Portal.</p>');
+                + (launchUrl() ? '<a class="auth-submit sso-go" href="' + esc(launchUrl()) + '">Sign in with the Virtual Circle Training Portal</a>' : '<p class="auth-hint">Open CASE CIRCLE from your Training Portal.</p>');
             const msg = document.getElementById('auth-login-msg');
             if (msg && msg.nextSibling) form.insertBefore(box, msg.nextSibling); else form.appendChild(box);
         }

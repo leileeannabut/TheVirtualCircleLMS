@@ -1,9 +1,9 @@
 /* =========================================================================================================================
    🧭 Where the rest of The Virtual Circle VA Bootcamp lives (window.TVC_SITE)
-   CASEVINE is a standalone platform: no other site's address is written into the page. /api/site-config answers from
+   CASE CIRCLE is a standalone platform: no other site's address is written into the page. /api/site-config answers from
    this project's variables (functions/_site.js): PORTAL_URL (the Training Portal) and COURSE_DOMAIN (the course sites,
    each at https://<name>.<COURSE_DOMAIN>/). Until it answers, or when a variable is blank, every link that would leave
-   CASEVINE for that site is hidden, and nothing from that site is trusted.
+   CASE CIRCLE for that site is hidden, and nothing from that site is trusted.
      TVC_SITE.ready            a promise of the settings, once known
      TVC_SITE.portal(path)     the Portal's address + path, or ''
      TVC_SITE.course(name)     https://<name>.<COURSE_DOMAIN>/, or ''
