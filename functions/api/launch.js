@@ -214,7 +214,7 @@ async function launch(ctx) {
 
     const user = await env.DB.prepare(`SELECT id, first_name, last_name, batch_id, mi, suffix FROM users WHERE username = ?`).bind(auth.session.username).first();
     if (!user || !user.first_name || !user.last_name) return page(403, 'Account incomplete', 'Your account has no name on record. Please tell your trainer.');
-    if (!user.batch_id && !isTool) return page(403, 'Not approved yet', 'Your programs open once an administrator approves your registration. Please check back after that.');
+    if (!user.batch_id && !isTool) return page(403, 'Account not ready yet', 'Your account is missing a detail that only an administrator can add. Please tell your trainer so they can fix it.');
 
     // Same rule the directory shows: the trainee needs approved (or passed) access to this program.
     // Program access lives in TRAINING_DB (with the topics), not in DB (accounts and sessions).

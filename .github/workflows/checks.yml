@@ -30,8 +30,10 @@ jobs:
         run: node .github/scripts/check-site.mjs
       - name: Internal batch values (B + MMDDYY of the sign-up date, never shown)
         run: node .github/scripts/batch.mjs
-      - name: Registering (any password of 8+ characters, the registration waits for approval, the same password signs in)
+      - name: Registering (any password of 8+ characters; a trainee is let in at sign-up with no approval step and signs in at once; an Admin sign-up waits; the anti-abuse checks)
         run: node --no-warnings .github/scripts/registration.mjs
+      - name: What a brand-new account can touch (its own daily AI allowance; why a sign-up was held; declining several at once)
+        run: node --no-warnings .github/scripts/signup-guards.mjs
       - name: Choosing a password (a new trainer sets their first one; Forgot password resets with username + registered email; the account stays approved)
         run: node --no-warnings .github/scripts/set-password.mjs
       - name: Trainer names (a trainee sees a trainer by name, never by username)
@@ -66,9 +68,9 @@ jobs:
         run: node --no-warnings .github/scripts/program-access.mjs
       - name: Standard Foundational Training's block list follows the Portal (a revoked / suspended program, a revoked account; only the Portal's own entries come off)
         run: node --no-warnings .github/scripts/ft-block.mjs
-      - name: Admin registrations (a trainer sets an admin account up; any trainer or the master account approves and edits it)
+      - name: Accounts a trainer makes are live at once; a registration still waiting is approved or declined by any trainer or the master account; declined and suspended accounts are locked out
         run: node --no-warnings .github/scripts/admin-approval.mjs
-      - name: New-registration popup's list (trainers only, every pending registration; on /api/live only when asked)
+      - name: Registrations still waiting (trainers only; on /api/live only when asked; a new trainee sign-up never appears in it; no pop-up)
         run: node --no-warnings .github/scripts/pending-registrations.mjs
       - name: Revoking an account files their records to their records folder first, then leaves nothing of their work (any trainer revokes another trainer, never themselves or the master account)
         run: node --no-warnings .github/scripts/revoke-purge.mjs
@@ -136,6 +138,10 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
         run: node .github/scripts/requests.cjs
+      - name: No approval pop-up (an admin page shows only a small note for registrations still waiting; the registration page says the account is ready)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/pending-note.cjs
       - name: Email practice opens where the step needs it (?email= a scenario, ?inbox= an inbox)
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
