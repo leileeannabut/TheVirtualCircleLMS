@@ -3062,7 +3062,7 @@ function renderAccessRequests() {
     const pending = __paAccess.filter(a => a.status === 'Pending').sort((a, b) => String(a.requested_at || '').localeCompare(String(b.requested_at || '')));
     updateAccessRequestBadge(pending.length);
     const head = `<div class="mc-section-sub">🙋 Access Requests <span class="admin-nav-badge">${pending.length || ''}</span></div>`;
-    if (!pending.length) { box.innerHTML = head + '<p style="font-size:16px;font-weight:600;color:#334155;margin:0 0 16px;">No requests waiting. A trainee asks from Virtual Circle Training Hub\'s <b>Request Access</b>; it shows up here.</p>'; return; }
+    if (!pending.length) { box.innerHTML = head + '<p style="font-size:16px;font-weight:600;color:#334155;margin:0 0 16px;">No requests waiting. A Suite paid online unlocks by itself and never waits here. Only a request made by hand from Virtual Circle Training Hub shows up here.</p>'; return; }
     box.innerHTML = head + `<div class="mc-table-wrap"><table class="mc-table">
         <thead><tr><th>Trainee</th><th>Username</th><th>Program / tool</th><th>Requested</th><th style="text-align:right;">Decision</th></tr></thead>
         <tbody>${pending.map(a => {
@@ -3098,6 +3098,9 @@ function renderProgramAccess() {
     if (!trainers.length && !batches.length) { box.innerHTML = '<p class="pa-empty">No trainees or admins match.</p>'; return; }
 
     const status = (u, key) => { const r = __paAccess.find(a => a.trainee_username === u.username && a.topic_key === key); return r ? r.status : ''; };
+    // who or what set it: an admin's username, or "PayMongo (auto: pay_…)" for a Suite that unlocked by itself on a confirmed online payment
+    const paBy = (u, key) => { const r = __paAccess.find(a => a.trainee_username === u.username && a.topic_key === key); const by = r && r.decided_by ? String(r.decided_by) : '';
+        return by ? `<div class="mc-sub" style="margin-top:3px;">${/^PayMongo refund/.test(by) ? '↩ refunded online' : /^PayMongo/.test(by) ? '🌐 paid online, unlocked by itself' : /^Promo/.test(by) ? '🎁 promo' : 'by ' + escapeHtml(by)}${/^PayMongo/.test(by) ? `<br><span title="${escapeHtml(by)}">${escapeHtml(by.replace(/^PayMongo( refund)? \(auto: (.*)\)$/, '$2'))}</span>` : ''}</div>` : ''; };
     const btn = (cls, label, u, key, action) => `<button class="${cls}" onclick="paSet('${escapeHtml(u.username)}','${escapeHtml(key)}','${action}')">${label}</button>`;
     const actionsFor = (u, key, st) => st === 'Approved' || st === 'Passed'
         ? (st === 'Approved' ? btn('btn-primary', 'Mark completed', u, key, 'MARK_PASSED') : '')
@@ -3120,7 +3123,7 @@ function renderProgramAccess() {
             : '';
         const who = `<td class="pa-who" rowspan="${Math.max(owned.length, 1)}"><div class="pa-name">${escapeHtml(u.fullName)}</div><div class="pa-user">${escapeHtml(u.username)}${u.status === 'Suspended' ? ' <span class="mc-pill suspended">account suspended</span>' : ''}</div>${grant}</td>`;
         if (!owned.length) return `<tr class="pa-first">${who}<td colspan="3" class="pa-none">No program access yet.</td></tr>`;
-        return owned.map((x, i) => `<tr class="${i === 0 ? 'pa-first' : ''}">${i === 0 ? who : ''}<td class="pa-prog">${escapeHtml(paName(x.t.key))}</td><td><span class="mc-pill ${paPillClass(x.st)}">${escapeHtml(paPillText(x.st))}</span></td><td class="mc-actions">${actionsFor(u, x.t.key, x.st)}</td></tr>`).join('');
+        return owned.map((x, i) => `<tr class="${i === 0 ? 'pa-first' : ''}">${i === 0 ? who : ''}<td class="pa-prog">${escapeHtml(paName(x.t.key))}</td><td><span class="mc-pill ${paPillClass(x.st)}">${escapeHtml(paPillText(x.st))}</span>${paBy(u, x.t.key)}</td><td class="mc-actions">${actionsFor(u, x.t.key, x.st)}</td></tr>`).join('');
     };
     const batchSection = (g, i) => {
         const rows = g.users.flatMap(u => topics.map(t => status(u, t.key)).filter(Boolean));

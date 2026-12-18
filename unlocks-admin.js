@@ -96,7 +96,7 @@
                 const args = suite ? `'suite','${esc(r.username)}',''` : `'lesson','${esc(r.username)}','${esc(r.slug)}'`;
                 return `<tr><td>${nameOf(r.username)}</td><td>${suite ? '<span class="ul-pill suite">FULL SUITE</span>' : '<span class="ul-pill lesson">LESSON</span> ' + esc(titleOf(r.slug))}</td><td>${when(r.requested_at)}</td>
                   <td class="act">${can ? `<button class="ul-btn ok" onclick="ulDecide(${args},'Approved')">Approve</button> <button class="ul-btn no" onclick="ulDecide(${args},'Denied')">Deny</button>` : '<span class="ul-muted">Master Account approves</span>'}</td></tr>`;
-            }).join('')}</tbody></table></div>` : '<p class="ul-note">Nothing waiting. A subscriber pays through the link, presses <b>I\'ve paid</b>, and the request shows up here.</p>'}
+            }).join('')}</tbody></table></div>` : '<p class="ul-note">Nothing waiting. A Suite paid online unlocks by itself and never comes here. Only a subscriber who paid through an old payment link and pressed <b>I\'ve paid</b> shows up here, for you to check by hand.</p>'}
           </div>
           <div class="ul-section"><h5>Full Suite members (${members.filter((m) => m.status === 'Approved').length})</h5>
             ${members.length ? `<div class="ul-scroll"><table class="ul-table"><thead><tr><th>Subscriber</th><th>Status</th><th>Since</th><th style="text-align:right"></th></tr></thead><tbody>${members.map((m) => `<tr><td>${nameOf(m.trainee_username)}</td><td><span class="ul-pill ${esc(m.status)}">${esc(m.status)}</span></td><td>${when(m.decided_at)}</td>

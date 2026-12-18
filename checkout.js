@@ -2,7 +2,8 @@
 // Master Account: GCash or bank transfer (QR) in pesos, Wise or PayPal in dollars, then types the reference from the receipt.
 // 🌐 When PayMongo is set up (functions/api/paymongo.js), "Pay online" comes first: the subscriber pays on PayMongo's secure
 // page (GCash, Maya, card, GrabPay) and the Suite unlocks by itself, with nothing to type.
-// Account details are shown masked (the server never sends them in full). The Master Account verifies it and the Suite unlocks.
+// Account details are shown masked (the server never sends them in full). A payment made with a typed reference (GCash QR, bank,
+// Wise, PayPal) cannot be confirmed by a machine, so the Master Account verifies it by hand and then the Suite unlocks.
 // 🎁 A trainee's prices are their own (functions/_promo.js): after their best offer (a referral's 50% off, a referral reward, the
 // launch promo). A Suite that is free for them opens a "Claim it free" panel instead of the payment steps (promo.js VCPromo.claim).
 // window.VCCheckout = { load() → the payments data, priceOf(item), pendingFor(item), open(item, title, onDone) }
@@ -108,7 +109,7 @@
         const { title, cur } = current, p = priceOf(current.item) || {}, s = (data && data.settings) || {};
         sheet.innerHTML = `<div class="co-panel">${top(title)}<div class="co-body">${promoNote(p)}${curButtons(p, cur)}
             <div class="co-step"><span class="co-n">1</span><p>Pay <b>${money(p.php, 'PHP')}</b> on PayMongo's secure page with <b>GCash, Maya, a card or GrabPay</b>.</p></div>
-            <div class="co-step"><span class="co-n">2</span><p>That's it. <b>${esc(title)}</b> unlocks by itself as soon as you've paid. Nothing to type.</p></div>
+            <div class="co-step"><span class="co-n">2</span><p>That's it. <b>${esc(title)}</b> unlocks by itself as soon as your payment is confirmed, usually within seconds. Nothing to type, nothing to wait for.</p></div>
             <button type="button" class="co-go" id="co-go">Pay ${money(p.php, 'PHP')} securely &rarr;</button>
             <p class="co-msg" id="co-msg"></p>
             <span class="co-lock">🔒 Payments go to ${esc(s.payeeName || 'TVC Learning Suite')}, processed by PayMongo</span>
@@ -147,7 +148,7 @@
             <label class="co-field"><span>Name on the payment <small style="font-weight:600;color:#5b6178">(optional)</small></span><input id="co-name" autocomplete="name" maxlength="80"></label>
             <button type="button" class="co-go" id="co-go">I've paid: confirm my payment</button>
             <p class="co-msg" id="co-msg"></p>
-            <p class="co-fine">${esc(s.paymentsNote || 'We check your payment and unlock the Suite for you, usually within the day. Every reference number can be used once.')}</p>
+            <p class="co-fine">${cur === 'PHP' && s.online ? 'Want it open right away? Choose <b>Pay online</b> above: it unlocks by itself. ' : ''}${esc(s.paymentsNote || 'This way of paying is checked by hand: we match your reference and unlock the Suite, usually within the day. Every reference number can be used once.')}</p>
           </div></div>`;
         wire();
         sheet.querySelector('#co-go').onclick = submit;
@@ -166,8 +167,8 @@
             if (!r.ok || !out.success) throw new Error(out.error || 'That did not go through. Please try again.');
             track('payment_submitted');
             await load(true);
-            sheet.querySelector('.co-body').innerHTML = `<div class="co-done"><div style="font-size:40px">✓</div><b>Payment sent for confirmation</b>
-                <p class="co-fine" style="font-size:14px">We'll check your ${WAY_NAME[current.way]} payment and unlock <b>${esc(current.title)}</b> for you. You'll see it open here once it's verified.</p>
+            sheet.querySelector('.co-body').innerHTML = `<div class="co-done"><div style="font-size:40px">✓</div><b>Payment sent for checking</b>
+                <p class="co-fine" style="font-size:14px">A ${WAY_NAME[current.way]} payment is checked by hand. We match your reference and unlock <b>${esc(current.title)}</b>, usually within the day. It opens here by itself once that is done.</p>
                 <button type="button" class="co-go" style="margin-top:12px" onclick="VCCheckout.close()">Done</button></div>`;
             if (typeof current.onDone === 'function') current.onDone();
         } catch (e) { msg.className = 'co-msg bad'; msg.textContent = e.message; btn.disabled = false; }

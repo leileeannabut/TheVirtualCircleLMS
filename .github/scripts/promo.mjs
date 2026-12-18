@@ -21,7 +21,10 @@ const pwUrl = put('_paywall.mjs', fs.readFileSync('functions/_paywall.js', 'utf8
 const promoUrl = put('_promo.mjs', fs.readFileSync('functions/_promo.js', 'utf8'));
 const fix = (t) => t.replace("'../_utils.js'", `'${utilsUrl}'`).replace("'../_paywall.js'", `'${pwUrl}'`).replace("'../_promo.js'", `'${promoUrl}'`);
 const payUrl = put('payments.mjs', fix(fs.readFileSync('functions/api/payments.js', 'utf8')));
-const pmUrl = put('paymongo.mjs', fix(fs.readFileSync('functions/api/paymongo.js', 'utf8')).replace("'./payments.js'", `'${payUrl}'`));
+put('_programs.js', fs.readFileSync('functions/_programs.js', 'utf8'));   // (_ft-block.js reads the program list from beside it)
+const emailUrl = put('_email.mjs', fs.readFileSync('functions/_email.js', 'utf8'));
+const ftbUrl = put('_ft-block.mjs', fs.readFileSync('functions/_ft-block.js', 'utf8').replace("'./_utils.js'", `'${utilsUrl}'`));
+const pmUrl = put('paymongo.mjs', fix(fs.readFileSync('functions/api/paymongo.js', 'utf8')).replace("'./payments.js'", `'${payUrl}'`).replace("'../_email.js'", `'${emailUrl}'`).replace("'../_ft-block.js'", `'${ftbUrl}'`));
 const prUrl = put('promo-api.mjs', fix(fs.readFileSync('functions/api/promo.js', 'utf8')).replace("'./payments.js'", `'${payUrl}'`));
 const pay = await import(payUrl), pm = await import(pmUrl), pr = await import(prUrl), u = await import(utilsUrl);
 
@@ -152,7 +155,7 @@ globalThis.fetch = async (url, init = {}) => { created = JSON.parse(init.body); 
 r = await call(pm, 'paymongo', T.hal, 'POST', { action: 'START', item: CM });
 check(r.status === 200 && created.data.attributes.line_items[0].amount === 14950, 'hal (referred) starts an online checkout for ₱149.50');
 const ck = sql.prepare(`SELECT * FROM paymongo_checkouts WHERE id = 'cs_1'`).get();
-await pm.recordPaid(env, ck, { id: 'pay_1', attributes: { amount: 14950, status: 'paid' } });
+await pm.recordPaid(env, ck, { id: 'pay_1', attributes: { amount: 14950, currency: 'PHP', status: 'paid' } });
 r = await promo('bob');
 check(r.body.me.paidReferrals === 2 && r.body.me.rewards.length === 1 && r.body.me.rewards[0].kind === 'half', 'paid online: bob has 2 paying referrals and a 50% reward');
 p = await price('bob', CM);
@@ -190,6 +193,22 @@ r = await call(pr, 'promo', master, 'GET', null, '?view=admin');
 check(r.status === 200 && r.body.admin.claims.length === 3 && r.body.admin.referrals.length === 5 && r.body.admin.rewards.length === 2, 'the Master Account sees the claims, referrals and rewards');
 r = await call(pr, 'promo', null, 'GET');
 check(r.status === 401, 'signed out, only the public banner is available');
+
+// one discount, one payment: two online checkouts started on the same offer cannot both be honoured at the discount
+let seq = 100;
+globalThis.fetch = async (url, init = {}) => { created = JSON.parse(init.body); const id = 'cs_' + (++seq); return new Response(JSON.stringify({ data: { id, attributes: { checkout_url: 'https://pay/' + id } } }), { status: 200 }); };
+const paidSession = (id, amount) => ({ id, attributes: { payments: [{ id: 'pay_' + id, attributes: { amount, currency: 'PHP', status: 'paid' } }] } });
+check((await price('gus', CM)).php === 14950 && (await price('gus', LIT)).php === 14950, 'gus (refunded, so a first-Suite 50% again) sees it on either Suite');
+r = await call(pm, 'paymongo', T.gus, 'POST', { action: 'START', item: CM }); const gus1 = 'cs_' + seq;
+r = await call(pm, 'paymongo', T.gus, 'POST', { action: 'START', item: LIT }); const gus2 = 'cs_' + seq;
+check(sql.prepare(`SELECT COUNT(*) AS n FROM paymongo_checkouts WHERE username = 'gus' AND amount = 14950 AND promo = 'friend'`).get().n === 2, 'and can open two checkouts at the discount');
+const ckRow = (id) => sql.prepare(`SELECT * FROM paymongo_checkouts WHERE id = ?`).get(id);
+let o1 = await pm.settleCheckout(env, ckRow(gus1), paidSession(gus1, 14950));
+let o2 = await pm.settleCheckout(env, ckRow(gus2), paidSession(gus2, 14950));
+check(o1.state === 'unlocked' && access('gus', 'CM TRAINING') === 'Approved', 'the first one paid gets the discount and unlocks');
+check(o2.state === 'review' && access('gus', 'LITIGATION') !== 'Approved' && sql.prepare(`SELECT status, note FROM payments WHERE reference = ?`).get('pay_' + gus2).status === 'Submitted'
+    && /discount was already used/.test(sql.prepare(`SELECT note FROM payments WHERE reference = ?`).get('pay_' + gus2).note), 'the second is under-paid: nothing unlocks, and it waits for the Master Account with the reason');
+check((await promo('bob')).body.me.paidReferrals === 5, 'and the referral counts once');
 
 // the page side: the scripts are on the pages that need them
 const has = (f, t) => fs.readFileSync(f, 'utf8').includes(t);

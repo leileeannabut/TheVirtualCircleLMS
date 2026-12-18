@@ -114,7 +114,7 @@
           ${months.length ? `<div class="fi-h">Peso revenue by month</div><div class="fi-bars">${months.map((m) => `<div class="fi-bar"><span>${money(s.byMonth[m].PHP, 'PHP')}</span><i style="height:${Math.round(s.byMonth[m].PHP / max * 100)}%"></i></div>`).join('')}</div>
             <div class="fi-axis">${months.map((m) => `<span>${new Date(m + '-01T00:00:00').toLocaleString([], { month: 'short', year: '2-digit' })}</span>`).join('')}</div>` : ''}
           <div class="fi-h">Waiting to verify (${pend.length})</div>
-          ${pend.length ? ledgerTable(pend) : '<p class="fi-note">Nothing waiting. When a subscriber pays, check the reference in your GCash, bank, Wise or PayPal app, then Verify it here.</p>'}`;
+          ${pend.length ? ledgerTable(pend) : '<p class="fi-note">Nothing waiting. A payment made online (PayMongo) is confirmed by PayMongo and unlocks the Suite by itself: it never waits here. Only a payment sent with a typed reference (GCash QR, bank, Wise, PayPal) waits here: check the reference in that app, then Verify it. An online payment shows here only if something did not add up, with the reason in its note.</p>'}`;
     }
 
     function ledgerTable(rows) {
@@ -178,7 +178,7 @@
     function settings() {
         const m = data.settings.methods || {};
         return `<p class="fi-note">The ways subscribers pay. They never see your account name or email: every account shows as paid to the <b>payee name</b> below, with the number masked (e.g. 0917 ••• •567). Only you see the full details here.</p>
-          <p class="fi-note" style="margin:0 0 12px">${data.settings.online ? '🌐 <b>Pay online (PayMongo) is on</b>: subscribers can pay with GCash, Maya, a card or GrabPay on the website, and the Suite unlocks by itself. Those payments appear in the ledger as Verified.' : '🌐 Pay online (PayMongo) is off. Add the <code>PAYMONGO_SECRET_KEY</code> secret in Cloudflare to turn it on (SETUP.md).'}</p>
+          <p class="fi-note" style="margin:0 0 12px">${data.settings.online ? '🌐 <b>Pay online (PayMongo) is on</b>: subscribers can pay with GCash, Maya, a card or GrabPay on the website, and the Suite unlocks by itself the moment PayMongo confirms the payment. Those payments appear in the ledger as Verified, with nothing for you to do. A refund you make in PayMongo locks the Suite again by itself.' : '🌐 Pay online (PayMongo) is off. Add the <code>PAYMONGO_SECRET_KEY</code> secret in Cloudflare to turn it on (SETUP.md).'}</p>
           <div class="fi-form"><label>Payee name (what subscribers see)<input id="fi-s-payee" value="${esc(data.settings.payeeName || '')}" maxlength="80" placeholder="TVC Learning Suite"></label></div>
           <div class="fi-ways">${WAYS.map(([k, title, cur, fields]) => { const v = m[k] || {}; return `<div class="fi-way"><div class="fi-way-h"><b>${title}</b><span>${cur}</span>${v.ready ? '<i>On</i>' : '<i class="off">Off</i>'}</div>
             ${fields.filter((f) => f !== 'qr').map((f) => `<label>${FIELD[f][0]}${k === 'gcash' && f === 'number' ? ' (09XX XXX XXXX)' : ''}<input data-w="${k}" data-f="${f}" value="${esc(v[f] || '')}" placeholder="${esc(FIELD[f][1])}"${f === 'number' ? ' inputmode="numeric"' : ''}></label>`).join('')}

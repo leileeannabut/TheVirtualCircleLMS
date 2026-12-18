@@ -54,10 +54,28 @@ before (QR and reference number). Online payment is in pesos; dollar payments st
 1. Sign up at paymongo.com and finish the business verification. Test keys work right away; live keys come after approval.
 2. PayMongo dashboard → **Developers → API keys**: copy the **secret key** (`sk_test_…` to test, `sk_live_…` when live).
    Cloudflare → Workers & Pages → `tvclms` → Settings → Variables and Secrets → add the **secret** `PAYMONGO_SECRET_KEY`.
-3. PayMongo dashboard → **Developers → Webhooks → Create**: URL `https://<your portal>/api/paymongo-webhook`, event
-   `checkout_session.payment.paid`. Copy its **secret key** (`whsk_…`) into the Cloudflare secret `PAYMONGO_WEBHOOK_SECRET`.
-   (Without the webhook, a payment is still recorded when the subscriber comes back to the site after paying; the
-   webhook also covers someone who closes the tab.)
+3. PayMongo dashboard → **Developers → Webhooks → Create**: URL `https://<your portal>/api/paymongo-webhook`, events
+   `checkout_session.payment.paid`, `payment.refunded` and `payment.refund.updated`. Copy its **secret key** (`whsk_…`)
+   into the Cloudflare secret `PAYMONGO_WEBHOOK_SECRET`. (Without the webhook, a payment is still recorded when the
+   subscriber comes back to the site after paying; the webhook also covers someone who closes the tab. The two refund
+   events lock a Suite again when you refund its payment in PayMongo. Part refunds are added up: the Suite locks once
+   the whole amount has gone back, and stays open when another confirmed payment still pays for it.)
+   When you change a peso price in Financials, the online payment pages opened at the old price are closed by
+   themselves. A payment that still arrives on a closed page, or at a price that is no longer the price, unlocks
+   nothing: it waits in Financials → "Waiting to verify" with the reason.
 4. Optional variable `PAYMONGO_METHODS`: the ways to pay, default `gcash,paymaya,card,grab_pay`. Add `qrph` or `dob`
    (online banking) only once PayMongo has turned them on for your account.
 5. Test with the `sk_test_` key and PayMongo's test GCash / card, then swap in the `sk_live_` key and a live webhook.
+   Before going live, also make one full refund and one part refund in test mode and look at Activity: a full refund
+   should log `PAYMENT_REFUNDED_ONLINE` and lock the Suite, a part refund should log `PAYMENT_PART_REFUNDED_ONLINE`
+   and leave it open.
+   With a live key, test payments are ignored.
+
+How it unlocks: nothing is approved by hand. When PayMongo confirms a payment (through the webhook, or when the
+subscriber comes back to the site), the portal checks it is paid, in pesos, for exactly the price it quoted, for a
+checkout it started itself, and then opens that one Suite for that one account. The subscriber sees it on the page, and
+gets a short email when `POSTMARK_SERVER_TOKEN` and `EMAIL_FROM` are set (optional `POSTMARK_TRANSACTIONAL_STREAM`,
+default `outbound`). A payment that does not add up (wrong amount, a discount already used, a Suite already open or
+suspended) unlocks nothing and shows in Financials under **Waiting to verify** with the reason, for you to Verify or
+Reject. Payments by typed reference (GCash QR, bank transfer, Wise, PayPal) cannot be confirmed by a machine, so those
+still wait for your Verify. Grant, Revoke, Suspend, Restore and Refund keep working as before.

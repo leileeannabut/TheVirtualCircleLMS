@@ -78,6 +78,31 @@ export async function setAccess(db, info, username, status, by) {
         ON CONFLICT(trainee_username, topic_key) DO UPDATE SET status = excluded.status, decided_at = excluded.decided_at, decided_by = excluded.decided_by`).bind(username, info.key, st, by).run();
 }
 
+// Is this Suite still paid for by another confirmed payment (so refunding `row` must not lock it)? The same Suite paid
+// again, or the Full Suite, which covers every Suite.
+export async function stillPaid(db, row) {
+    const items = row.item === 'suite' ? ['suite'] : [row.item, 'suite'];
+    return !!(await db.prepare(`SELECT 1 FROM payments WHERE username = ? AND id != ? AND status = 'Verified' AND item IN (${items.map(() => '?').join(', ')})`).bind(row.username, row.id, ...items).first());
+}
+
+// 🌐 Close online payment pages (functions/api/paymongo.js) that must not be paid any more: the price changed, or a newer page
+// replaced them. The portal's own row is closed first (a payment that still lands on it is held for the Master Account,
+// never unlocked), then PayMongo is asked to expire the page. → how many were closed
+export async function closeCheckouts(env, db, rows) {
+    let n = 0;
+    for (const c of rows || []) {
+        const shut = await db.prepare(`UPDATE paymongo_checkouts SET status = 'Expired' WHERE id = ? AND status = 'Open'`).bind(c.id).run();
+        if (!(shut && shut.meta && shut.meta.changes)) continue;
+        n++;
+        if (!env.PAYMONGO_SECRET_KEY) continue;
+        try {
+            await fetch('https://api.paymongo.com/v1/checkout_sessions/' + encodeURIComponent(c.id) + '/expire',
+                { method: 'POST', headers: { Authorization: 'Basic ' + btoa(env.PAYMONGO_SECRET_KEY + ':'), Accept: 'application/json' } });
+        } catch (e) { /* PayMongo could not be reached: the row is closed here, which is what decides */ }
+    }
+    return n;
+}
+
 // '' clears; null = not a price
 function toMinor(v) {
     const t = String(v == null ? '' : v).replace(/[₱$,\s]/g, '');
@@ -214,7 +239,8 @@ export async function onRequestPost({ request, env }) {
             await db.prepare(`UPDATE payments SET status = ?, note = COALESCE(?, note), decided_at = datetime('now'), decided_by = ? WHERE id = ?`).bind(status, note, me.username, p.id).run();
             const info = await itemInfo(db, p.item);
             if (info && action === 'VERIFY') await setAccess(db, info, p.username, 'Approved', me.username);
-            if (info && action === 'REFUND') await setAccess(db, info, p.username, 'Revoked', me.username);
+            // (a refund locks the Suite again, unless another confirmed payment still pays for it)
+            if (info && action === 'REFUND' && !(await stillPaid(db, p))) await setAccess(db, info, p.username, 'Revoked', me.username);
             if (action === 'VERIFY') await onPaid(db, p);     // 🎁 its referral counts, its reward is used
             if (action === 'REFUND') await onRefund(db, p);
             await log('PAYMENT_' + status.toUpperCase(), { id: p.id, username: p.username, item: p.item, currency: p.currency, amount: p.amount });
@@ -246,14 +272,19 @@ export async function onRequestPost({ request, env }) {
         if (action === 'SET_PRICE') {
             if (!(await itemInfo(db, body.item))) return json({ success: false, error: 'Unknown item.' }, 404);
             const php = toMinor(body.php), usd = toMinor(body.usd);
-            const old = (await db.prepare(`SELECT php_was, usd_was FROM prices WHERE item = ?`).bind(body.item).first()) || {};
+            const old = (await db.prepare(`SELECT php, php_was, usd_was FROM prices WHERE item = ?`).bind(body.item).first()) || {};
             const phpWas = body.phpWas === undefined ? (old.php_was || '') : toMinor(body.phpWas), usdWas = body.usdWas === undefined ? (old.usd_was || '') : toMinor(body.usdWas);
             if (php === null || usd === null || phpWas === null || usdWas === null) return json({ success: false, error: 'A price is a number, like 1500 or 29.99.' }, 400);
             if (php === '' && usd === '') await db.prepare(`DELETE FROM prices WHERE item = ?`).bind(body.item).run();
             else await db.prepare(`INSERT INTO prices (item, php, usd, php_was, usd_was, updated_by, updated_at) VALUES (?, ?, ?, ?, ?, ?, datetime('now'))
                 ON CONFLICT(item) DO UPDATE SET php = excluded.php, usd = excluded.usd, php_was = excluded.php_was, usd_was = excluded.usd_was, updated_by = excluded.updated_by, updated_at = excluded.updated_at`)
                 .bind(body.item, php || null, usd || null, phpWas || null, usdWas || null, me.username).run();
-            await log('PRICE_SET', { item: body.item, php, usd, phpWas, usdWas });
+            // 🌐 a new peso price: the online payment pages opened at the old one are closed, so nobody pays yesterday's price
+            let closed = 0;
+            if ((old.php || null) !== (php || null)) {
+                try { closed = await closeCheckouts(env, db, (await db.prepare(`SELECT id FROM paymongo_checkouts WHERE item = ? AND status = 'Open'`).bind(body.item).all()).results); } catch (e) { /* no online payments yet */ }
+            }
+            await log('PRICE_SET', { item: body.item, php, usd, phpWas, usdWas, closedCheckouts: closed });
             const p = (await pricesOf(db))[body.item] || { php: null, usd: null, phpWas: null, usdWas: null };
             return json({ success: true, ...p });
         }
