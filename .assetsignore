@@ -15,6 +15,9 @@ wrangler.toml
 apps
 programs
 scripts
+# Internal working files: they name the administrators' sign-in address, so they are not served
+crawl-report
+*.patch
 # PowerPoint copies of the decks: never served (no downloads, so the lessons can't be copied off the site)
 decks/pptx
 decks/build-pptx.js

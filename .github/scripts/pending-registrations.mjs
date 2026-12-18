@@ -1,11 +1,11 @@
 // 📝 The list of registrations still waiting for a decision (functions/api/pending-registrations.js, read through
 // /api/live?pending=1). It feeds the small "waiting" note a trainer sees (portal.js, PendingNote): a trainee who
-// signs up is let in straight away, so the list is normally empty and holds only Admin / Trainer sign-ups, older
-// registrations and held sign-ups.
+// signs up is let in straight away, so the list is normally empty and holds only older registrations (an Admin /
+// Trainer one among them: the public form no longer takes those) and held sign-ups.
 // Checks: trainers only (a trainee and a signed-out browser get nothing); a trainer sees every waiting registration,
 // a trainee's and an Admin / Trainer's (any trainer decides either); approved and rejected accounts are never
 // listed; /api/live carries the list only when asked (?pending=1); a new trainee sign-up never appears in it, an
-// Admin sign-up does; and portal.js shows a note for it, never the pop-up that could not be closed.
+// Admin sign-up is refused and an older one still waiting is listed; and portal.js shows a note for it, never the pop-up that could not be closed.
 // Run: node --no-warnings .github/scripts/pending-registrations.mjs   (from the repository root)
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
@@ -88,11 +88,13 @@ r = await signUp({ firstName: 'Fay', lastName: 'Fresh', email: 'fay@example.com'
 check(r.status === 200 && r.body.status === 'Approved', `a new trainee sign-up is let in at once: ${r.status} ${r.body.status || r.body.error}`);
 r = await read(await live.onRequestGet({ request: get('/api/live?pings=1&pending=1', trainer), env }));
 check(r.status === 200 && Array.isArray(r.body.pending) && r.body.pending.length === 0, `and never appears in the waiting list: ${names(r.body.pending)}`);
-// An Admin / Trainer sign-up is never let in by itself: it is the kind of registration that still waits here.
+// The public form makes trainee accounts only: an Admin sign-up is refused. One left waiting from before that change
+// (seeded here as the old form stored it) is the kind of registration that still waits in this list.
 r = await signUp({ firstName: 'Ada', lastName: 'Askin', email: 'ada@example.com', userType: 'Admin', username: 'adaaskin', password: 'a-good-password!' });
-check(r.status === 200 && r.body.status === 'Pending', `an Admin sign-up waits for an administrator: ${r.status} ${r.body.status || r.body.error}`);
+check(r.status === 400 && !sql.prepare(`SELECT 1 AS x FROM users WHERE username = 'adaaskin'`).get(), `an Admin sign-up from the public form is refused: ${r.status} ${r.body.status || r.body.error}`);
+sql.exec(`UPDATE users SET status = 'Pending' WHERE username = 'pat'`);
 r = await read(await live.onRequestGet({ request: get('/api/live?pings=1&pending=1', trainer), env }));
-check(r.status === 200 && names(r.body.pending) === 'Ada Askin' && r.body.pending[0].userType === 'Admin', `and shows in the waiting list: ${names(r.body.pending)}`);
+check(r.status === 200 && names(r.body.pending) === 'Pat Lim' && r.body.pending[0].userType === 'Admin', `an older Admin registration still waiting shows in the list: ${names(r.body.pending)}`);
 
 // What the page does with the list: a small note with a count, never the pop-up that could not be closed
 // (.github/scripts/pending-note.cjs opens a real page and checks nothing blocks it).

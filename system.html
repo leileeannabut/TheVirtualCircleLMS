@@ -105,6 +105,24 @@
         </div>
     </section>
 
+    <!-- 🚪 The administrators' private door (functions/_utils.js). Shown only while ADMIN_DOOR is not set (or its value
+         cannot be used); filled in below from GET /api/admin-door. The steps are also in HANDOVER-SETUP.md. -->
+    <div id="sy-door-note" hidden role="status" style="margin:0 0 18px;padding:16px 18px;border-radius:14px;background:#fff8e1;border:1.5px solid #f5b915;color:#3b2f00;font-size:14px;line-height:1.6;">
+        <div style="display:flex;gap:12px;align-items:flex-start;justify-content:space-between;">
+            <b id="sy-door-title" style="font-size:15px;">Your administrator sign-in is hidden but not locked. Set ADMIN_DOOR to lock it.</b>
+            <button type="button" id="sy-door-close" title="Hide this reminder on this browser" style="flex:none;border:1px solid #c9a227;background:#fff;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;cursor:pointer;color:#3b2f00;">Dismiss</button>
+        </div>
+        <p id="sy-door-why" style="margin:8px 0 6px;">No public page links to the administrator sign-in any more, but anyone who knows or guesses its address can still open it and try passwords. A private door address closes that.</p>
+        <ol style="margin:0 0 6px 20px;padding:0;list-style:decimal;">
+            <li>Choose a long private word: at least <span id="sy-door-min">20</span> characters with at least <span id="sy-door-diff">8</span> different ones, using only letters, numbers and <code>- _ . ~</code> (no spaces). Several unrelated words joined with dashes work well. Treat it like a password and do not reuse one.</li>
+            <li>In Cloudflare open <b>Workers &amp; Pages</b>, this project, <b>Settings</b>, <b>Variables and Secrets</b>. Press <b>Add</b>, choose type <b>Secret</b>, name it <code>ADMIN_DOOR</code>, paste your word as the value, and save.</li>
+            <li><b>Redeploy</b> the project (Deployments, the latest one, Retry deployment). The setting takes effect only after a deploy.</li>
+            <li>Bookmark your door address: <code><span id="sy-door-host">https://your-hub</span>/door/&lt;your-private-word&gt;</code>. From then on, open that bookmark to sign in. The usual sign-in address will look like a page that does not exist to everyone else.</li>
+            <li>Give the door address to each trainer who has an administrator account.</li>
+        </ol>
+        <p style="margin:0;">Forgot the word? Change or delete <code>ADMIN_DOOR</code> in Cloudflare and redeploy. You cannot be locked out: with the setting deleted, the sign-in works at its usual address again.</p>
+    </div>
+
     <div class="cr-groups">
         <section class="cr-group">
             <div class="topic-group-head"><h2>Access &amp; People</h2></div>
@@ -181,7 +199,7 @@
 </div>
 
 <script src="/app.js"></script>
-<script src="/portal.js?v=20261217"></script>
+<script src="/portal.js?v=20261218"></script>
 <script>
     // Registrations still waiting for a decision (a trainee is let in at sign-up, so usually none), on the Registrations link.
     fetch('/api/users', { credentials: 'include' }).then(r => r.ok ? r.json() : []).then(users => {
@@ -189,6 +207,23 @@
         if (!n) return;
         ['sy-reg', 'idx-reg-badge'].forEach(id => { const b = document.getElementById(id); if (b) { b.textContent = n; b.classList.add('has'); } });
         if (typeof waiting === 'function') waiting();
+    }).catch(() => {});
+    // 🚪 The reminder to set ADMIN_DOOR: shown while the server says it is not set (or cannot be used). Dismiss hides it on
+    // this browser only (kept per state, so a value that cannot be used is still pointed out after "not set" was dismissed).
+    fetch('/api/admin-door', { credentials: 'include', cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
+        const box = document.getElementById('sy-door-note');
+        if (!box || !d || !d.success || d.state === 'set') return;
+        const key = 'TVC_DOOR_NOTE_DISMISSED_' + d.state;
+        try { if (localStorage.getItem(key) === '1') return; } catch (e) { /* show it */ }
+        document.getElementById('sy-door-min').textContent = d.minLength || 20;
+        document.getElementById('sy-door-diff').textContent = d.minDifferent || 8;
+        document.getElementById('sy-door-host').textContent = location.origin;
+        if (d.state === 'invalid') {
+            document.getElementById('sy-door-title').textContent = 'ADMIN_DOOR is set, but its value cannot be used, so your administrator sign-in is still hidden but not locked.';
+            document.getElementById('sy-door-why').textContent = 'The value must be at least ' + (d.minLength || 20) + ' characters, with at least ' + (d.minDifferent || 8) + ' different ones, and use only letters, numbers and - _ . ~ (no spaces or other symbols), so it can be typed as an address. Until it is, the sign-in stays at its usual address, so you are not locked out. Change the value in Cloudflare and redeploy:';
+        }
+        box.hidden = false;
+        document.getElementById('sy-door-close').onclick = () => { box.hidden = true; try { localStorage.setItem(key, '1'); } catch (e) { /* this visit only */ } };
     }).catch(() => {});
     // Access requests waiting, on the Access Requests link (and the System Management menu's)
     fetch('/api/topics', { credentials: 'include', cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {

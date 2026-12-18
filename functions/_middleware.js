@@ -1,12 +1,14 @@
 import { lessonUnlocked, lessonSlug } from './_paywall.js';
-import { requireSession, getCookie, verifySessionToken, hardenSessionSecret, getSiteState, upsertSessionHeartbeat, sessionGoogleOk, renewedSessionCookie } from './_utils.js';
+import { requireSession, getCookie, verifySessionToken, hardenSessionSecret, getSiteState, upsertSessionHeartbeat, sessionGoogleOk, renewedSessionCookie, doorOpen, doorKnock, isDoorPath, missingPage } from './_utils.js';
 import { ticketSession } from './api/ticket-login.js';
 
 // The Simulators are for signed-in Virtual Circle people only (the Knowledge Base is its own site, opened through /api/launch?tool=kb). A Portal session is checked BEFORE
 // any of their pages or files are sent, so a visitor without one gets a redirect to the Portal sign-in and nothing else.
 // (Their APIs check the session themselves: functions/_sim-guard.js.)
-// The admin pages: only a signed-in Admin gets them. Everyone else (a trainee, a visitor) is sent to the admin sign-in and receives none of the page.
-const ADMIN_PAGES = [/^\/(core|attendance|progress|referrals|system|growth|community-admin)(\.html)?\/?$/i,   // (growth: the Growth suite, its APIs the Master Account's only)
+// The admin pages: only a signed-in Admin gets them. Everyone else (a trainee, a visitor) receives none of the page: they are sent to
+// the admin sign-in, or, once ADMIN_DOOR is set and their browser has not come through the door, get the answer for a page that does
+// not exist (_utils.js). (handover: the internal handover notes, which name the Master Account and the admin sign-in.)
+const ADMIN_PAGES = [/^\/(core|attendance|progress|referrals|system|growth|community-admin|handover)(\.html)?\/?$/i,   // (growth: the Growth suite, its APIs the Master Account's only)
     // Trainer material (model answers, finished examples): trainers only. Trainees get only what they work from.
     /^\/simulators\/drafting\/trainers\//i,
     // The attendance Google Sheet's Apps Script (attendance.html's 📋 Copy the sheet script): for the trainers who set the sheet up.
@@ -26,7 +28,8 @@ const CALL_SIMULATOR = /^\/simulators\/call(\.html)?\/?$/i;
 // in. This looks at the signed cookie, not the heartbeat (a person coming back from a program, with the Portal tab closed, has a
 // valid cookie and a stale heartbeat), and restarts the heartbeat so the Portal treats them as signed in again. A locked site and
 // a revoked account get the sign-in page.
-const FRONT_DOORS = [/^\/trainee-login(\.html)?\/?$/i, /^\/admin-login(\.html)?\/?$/i];
+const ADMIN_SIGN_IN = /^\/admin-login(\.html)?\/?$/i;
+const FRONT_DOORS = [/^\/trainee-login(\.html)?\/?$/i, ADMIN_SIGN_IN];
 async function signedInPerson(request, env) {
     const session = await verifySessionToken(getCookie(request, 'tvc_session'), env.SESSION_SECRET);
     if (!session) return null;
@@ -101,11 +104,14 @@ async function gate(context) {
     let path = rawPath;
     try { path = decodeURIComponent(rawPath); } catch (e) { path = rawPath; }
     path = path.replace(/[\/\\]+/g, '/');
+    // 🚪 The administrators' private door (_utils.js): /door/<the word in ADMIN_DOOR> lets this browser reach the admin sign-in.
+    // A wrong word, too many tries and a site with no door set all get the answer for a page that does not exist.
+    if (isDoorPath(path)) return doorKnock(request, env, path);
     if (request.method === 'GET' && FRONT_DOORS.some((re) => re.test(path)) && !new URL(request.url).searchParams.has('stay')) {
         try {
             // A trainee who wants to sign in as an admin must see the admin sign-in, so only an admin is sent on from it.
             const person = await signedInPerson(request, env);
-            const adminDoor = /^\/admin-login(\.html)?\/?$/i.test(path);
+            const adminDoor = ADMIN_SIGN_IN.test(path);
             // back to the page that sent them here (a simulator a course opened), else Virtual Circle Training Hub
             // (only a path on this site: the browser drops tabs and line breaks from an address, so '/<TAB>/evil' would be
             // '//evil', another site; the address is resolved here as the browser will and must stay on this origin)
@@ -113,6 +119,17 @@ async function gate(context) {
             const to = sameSitePath(nxt, request.url) || '/programs.html';
             if (person && (!adminDoor || person.userType === 'Admin')) return new Response(null, { status: 302, headers: { Location: to, 'Cache-Control': 'no-store' } });
         } catch (e) { /* any trouble: show the page as usual */ }
+    }
+    // 🚪 The admin sign-in page itself, for whoever was not sent on above: never listed by a search engine, and, once ADMIN_DOOR is
+    // set, there at all only for a browser that came through the door (any method, any spelling of the address).
+    if (ADMIN_SIGN_IN.test(path)) {
+        if (!(await doorOpen(request, env))) return missingPage(request, env);
+        const res = await next();
+        const out = new Response(res.body, res);
+        out.headers.set('X-Robots-Tag', 'noindex, nofollow');
+        out.headers.set('Cache-Control', 'private, no-store');
+        out.headers.set('Referrer-Policy', 'no-referrer');
+        return out;
     }
     if (request.method === 'GET' && MEMBER_PAGES.some((re) => re.test(path))) {
         let who = null;
@@ -141,6 +158,8 @@ async function gate(context) {
             if (/\.gs$/i.test(path)) out.headers.set('Content-Type', 'text/plain; charset=UTF-8');
             return out;
         }
+        // (🚪 with the door set and no door cookie, an admin page looks like no page at all: it does not point at the sign-in)
+        if (!(await doorOpen(request, env))) return missingPage(request, env);
         return new Response(null, { status: 302, headers: { Location: '/admin-login.html', 'Cache-Control': 'no-store' } });
     }
     if (!PROTECTED.some((re) => re.test(path))) return next();
@@ -153,7 +172,7 @@ async function gate(context) {
         const cur = await verifySessionToken(getCookie(request, 'tvc_session'), env.SESSION_SECRET).catch(() => null);
         if (!(cur && cur.userType === 'Admin')) {
             try {
-                const out = await ticketSession(env, ticket);
+                const out = await ticketSession(env, ticket, request);
                 // (back to the same page on this site: a path asked for as //x must not come back as a Location to another site)
                 if (out.cookie) return new Response(null, { status: 302, headers: { Location: '/' + url.pathname.replace(/^[\/\\]+/, '') + url.search, 'Set-Cookie': out.cookie, 'Cache-Control': 'no-store' } });
             } catch (e) { /* the usual sign-in */ }

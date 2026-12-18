@@ -1,4 +1,4 @@
-import { json, requireSession, getSiteState, logActivity, MASTER_USERNAME, verifyMasterCredentials, isMaster } from '../_utils.js';
+import { json, requireSession, getSiteState, logActivity, MASTER_USERNAME, verifyMasterCredentials, isMaster, adminAttempts } from '../_utils.js';
 
 // GET is intentionally public (no requireSession) — its job is to tell any
 // client, logged in or not, whether to show the lock/pause overlay. That
@@ -43,9 +43,18 @@ export async function onRequestPost({ request, env }) {
             // Verifies against env.MASTER_ADMIN_PASSWORD directly (see
             // verifyMasterCredentials in _utils.js) — the Master Account has
             // no row in the users table, so there's nothing there to check.
-            if (!verifyMasterCredentials(env, username, password)) {
+            // Wrong tries are limited like the administrator sign-in's (they guess the same Master password), and with
+            // ADMIN_DOOR set, Unlock works only from a browser that came through the door: open your door address, and
+            // the unlock form is on the sign-in page it shows (_utils.js).
+            // (per connection only, counted before the password is checked: wrong tries from other connections never
+            // block the owner's Unlock, _utils.js adminAttempts)
+            const door = await adminAttempts(request, env, MASTER_USERNAME);
+            if (!(await door.take())) return json({ success: false, error: 'Too many tries. Wait 10 minutes and try again.', code: 'TOO_MANY_TRIES' }, 429);
+            if (!door.open || !verifyMasterCredentials(env, username, password)) {
+                await door.failed();
                 return json({ success: false, error: 'Invalid credentials.' }, 401);
             }
+            await door.giveBack();
 
             // Upsert rather than a plain UPDATE — the site_state row (id=1)
             // may not exist yet even though the table does.

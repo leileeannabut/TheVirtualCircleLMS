@@ -473,6 +473,199 @@ export async function loginFailed(db, request, username) {
 }
 
 /* =====================================================================
+   THE ADMINISTRATORS' PRIVATE DOOR  (the setting ADMIN_DOOR)
+   ---------------------------------------------------------------------
+   The administrator sign-in is linked from no public page. ADMIN_DOOR turns that from "hidden" into "locked":
+
+     ADMIN_DOOR not set  The administrator sign-in works at its usual address, as it always has. Nobody can be
+                         locked out by a deploy. System Management shows the owner a reminder to set it.
+     ADMIN_DOOR set      Every way of STARTING an administrator session answers like a page that does not exist,
+                         or like a wrong password, unless the browser came in through the door address
+                         /door/<the word>. That address sets a short cookie (below) and shows the sign-in.
+                         Someone already signed in as an administrator is not affected, and signing out needs
+                         no door.
+
+   The door word is never stored anywhere by this site, never logged, and never put in the cookie. The cookie is
+   an expiry time and a keyed hash of (the word + that time), so it cannot be made without the word, a copy
+   stops working after DOOR_COOKIE_SECONDS, and every cookie stops working the moment ADMIN_DOOR is changed.
+
+   A value that could not be typed as one part of an address (a space, / ? # % and so on) or is too short to be
+   worth anything (under DOOR_MIN_LENGTH characters, or fewer than DOOR_MIN_DIFFERENT different ones) is NOT used:
+   the door stays open (state 'invalid') and the reminder says why. A bad value must
+   never be able to lock the owner out.
+   ===================================================================== */
+export const DOOR_COOKIE = 'tvc_door';
+export const DOOR_COOKIE_SECONDS = 60 * 60;        // one hour to sign in after coming through the door
+export const DOOR_MIN_LENGTH = 20;
+export const DOOR_MIN_DIFFERENT = 8;              // at least this many different characters, so 'aaaa...' is refused
+const DOOR_RE = /^[A-Za-z0-9._~-]{20,128}$/;      // letters, numbers and . _ ~ - only: safe in an address as typed
+const ADMIN_SIGN_IN = '/admin-login.html';
+
+// 'unset' | 'invalid' | 'set'  (only 'set' locks anything)
+export function doorState(env) {
+    const v = String((env && env.ADMIN_DOOR) ?? '').trim();
+    if (!v) return 'unset';
+    return DOOR_RE.test(v) && new Set(v.toLowerCase()).size >= DOOR_MIN_DIFFERENT ? 'set' : 'invalid';
+}
+const doorWord = (env) => (doorState(env) === 'set' ? String(env.ADMIN_DOOR).trim() : '');
+
+async function doorSig(env, word, exp) {
+    const enc = new TextEncoder();
+    // keyed with the site's signing secret when there is one, so the cookie also dies with SESSION_SECRET
+    const key = await crypto.subtle.importKey('raw', enc.encode('admin-door|' + String((env && env.SESSION_SECRET) || '')), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+    const mac = new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(word + '\n' + exp)));
+    return Array.from(mac, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+export async function doorCookie(env) {
+    const exp = Math.floor(Date.now() / 1000) + DOOR_COOKIE_SECONDS;
+    // SameSite=Lax, not Strict: the door address is opened from a bookmark, an email or a chat, and a Strict cookie
+    // would not be sent on the redirect that follows.
+    return `${DOOR_COOKIE}=${exp}.${await doorSig(env, doorWord(env), exp)}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${DOOR_COOKIE_SECONDS}`;
+}
+async function hasDoorCookie(request, env) {
+    const word = doorWord(env);
+    if (!word) return false;
+    let raw = '';
+    try { raw = getCookie(request, DOOR_COOKIE) || ''; } catch (e) { raw = ''; }
+    const m = /^(\d{1,12})\.([0-9a-f]{64})$/.exec(raw);
+    if (!m || Number(m[1]) <= Math.floor(Date.now() / 1000)) return false;
+    return sameSecret(m[2], await doorSig(env, word, m[1]));
+}
+// May this browser start an administrator session? Always yes while no door is set.
+export async function doorOpen(request, env) {
+    if (doorState(env) !== 'set') return true;
+    try { return await hasDoorCookie(request, env); } catch (e) { return false; }
+}
+
+/* ---------------------------------------------------------------------
+   ATTEMPT LIMITS (they share the sign-in throttle's table, login_failures: 10-minute buckets, the current and
+   the one before are counted)
+   --------------------------------------------------------------------- */
+// Every try is counted BEFORE the word or password is looked at, in one statement that adds 1 and gives back the
+// new count (attemptTake). So tries sent all at once each get their own number, and only the first ones up to the
+// limit are ever compared. A try that turns out right is given back (attemptGiveBack), so the owner's own sign-ins
+// never use up their tries.
+const doorBucket = () => Math.floor(Date.now() / 600000);
+async function attemptTable(db) {
+    await db.prepare(`CREATE TABLE IF NOT EXISTS login_failures (k TEXT NOT NULL, bucket INTEGER NOT NULL, hits INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (k, bucket))`).run();
+}
+async function attemptTake(db, k) {
+    await attemptTable(db);
+    const b = doorBucket();
+    const row = await db.prepare(`INSERT INTO login_failures (k, bucket, hits) VALUES (?, ?, 1) ON CONFLICT(k, bucket) DO UPDATE SET hits = hits + 1 RETURNING hits`).bind(k, b).first();
+    const before = await db.prepare(`SELECT COALESCE(SUM(hits), 0) AS n FROM login_failures WHERE k = ? AND bucket = ?`).bind(k, b - 1).first();
+    return Number((row && row.hits) || 0) + Number((before && before.n) || 0);
+}
+async function attemptGiveBack(db, k) {
+    await db.prepare(`UPDATE login_failures SET hits = MAX(hits - 1, 0) WHERE k = ? AND bucket = ?`).bind(k, doorBucket()).run();
+}
+
+// Tries at an ADMINISTRATOR account (the administrator sign-in, a trainee-form try that names an administrator
+// account, and Unlock, which checks the same Master password):
+//   - per connection, whatever usernames were tried: ADMIN_CONNECTION_LIMIT, then that connection waits;
+//   - per account, whatever connections tried it: NO refusal, only an alert in the activity log at
+//     ADMIN_ACCOUNT_ALERT wrong tries. A refusal per account would let a stranger on other connections keep the
+//     owner out of their own account (the Master username is fixed), and the owner must never be locked out.
+// These are on top of the older limit of 10 per username and connection (loginBlocked above).
+// Tries from a browser that has NOT come through the door are counted on their own ('out'), apart from tries from
+// a browser that has ('in'), so once ADMIN_DOOR is set a stranger's wrong passwords never use up the tries of the
+// owner's door browser, even on the same connection.
+export const ADMIN_CONNECTION_LIMIT = 20;
+export const ADMIN_ACCOUNT_ALERT = 30;
+export async function adminAttempts(request, env, username) {
+    const db = env.DB;
+    const open = await doorOpen(request, env);
+    const side = open ? 'in' : 'out';
+    const name = String(username || '').trim().toLowerCase().slice(0, 80);
+    const conn = `admin-conn|${side}|${connectionKey(request) || 'local'}`;
+    const acct = `admin-acct|${name}`;
+    let taken = false;
+    return {
+        open,
+        // Count this try; false when this connection has used up its tries (then answer without checking anything).
+        async take() {
+            try { const n = await attemptTake(db, conn); taken = true; return n <= ADMIN_CONNECTION_LIMIT; }
+            catch (e) { return true; }   // never lock people out because the counter failed
+        },
+        // The try was right: give it back.
+        async giveBack() {
+            if (!taken) return;
+            taken = false;
+            try { await attemptGiveBack(db, conn); } catch (e) { /* best effort */ }
+        },
+        // The try was wrong: note it against the account, for the alert only.
+        async failed() {
+            try {
+                const n = await attemptTake(db, acct);
+                if (n === ADMIN_ACCOUNT_ALERT) await logActivity(db, 'SYSTEM', null, 'admin-sign-in-alert', { username: name, wrongTries: n, minutes: 20, note: 'Many wrong passwords for this administrator account from different connections. If this keeps happening, set ADMIN_DOOR (HANDOVER-SETUP.md, The private door).' });
+            } catch (e) { /* best effort */ }
+        }
+    };
+}
+
+/* ---------------------------------------------------------------------
+   "THERE IS NO SUCH PAGE"
+   --------------------------------------------------------------------- */
+// The answer this site gives for an address that does not exist, fetched from the site's own files so it is the
+// real thing (same status, same headers, same body), never a hand-written page that would give the door away.
+// Asked with the visitor's own method, so a POST or PUT gets what a POST or PUT to any unknown address gets.
+export async function missingPage(request, env) {
+    try {
+        if (env && env.ASSETS && typeof env.ASSETS.fetch === 'function') {
+            const u = new URL(request.url);
+            u.pathname = '/no-such-page'; u.search = '';
+            const headers = new Headers(request.headers);
+            headers.delete('content-length'); headers.delete('transfer-encoding');
+            return await env.ASSETS.fetch(new Request(u.toString(), { method: request.method || 'GET', headers }));
+        }
+    } catch (e) { /* the plain answer below */ }
+    return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=UTF-8' } });
+}
+
+/* ---------------------------------------------------------------------
+   THE DOOR ADDRESS  /door/<the word>
+   --------------------------------------------------------------------- */
+// Wrong words: DOOR_TRY_LIMIT per connection in the window, then even the right word is refused from that
+// connection until the window passes. Per connection only, so a stranger's wrong words never block the owner
+// somewhere else. Every refusal (wrong word, no door set, too many tries) is the same missing-page answer.
+// Across the whole site, DOOR_SITE_ALERT wrong words in the window writes one alert to the activity log (an alert
+// only, never a refusal: a site-wide refusal would let a stranger shut the owner's door).
+export const DOOR_TRY_LIMIT = 10;
+export const DOOR_SITE_ALERT = 200;
+async function sameDigest(a, b) {
+    const enc = new TextEncoder();
+    const [x, y] = await Promise.all([a, b].map(async (v) => new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(String(v || ''))))));
+    return constantTimeEqual(x, y);
+}
+export const isDoorPath = (path) => /^\/door(\/|$)/i.test(path);
+export async function doorKnock(request, env, path) {
+    const m = /^\/door\/([^\/]+)\/?$/i.exec(path);
+    const typed = m ? m[1] : '';
+    const word = doorWord(env);
+    const k = `door|${connectionKey(request) || 'local'}`;
+    // counted first (see attemptTake), so knocks sent all at once cannot all slip under the limit
+    let tries = 0;
+    try { tries = await attemptTake(env.DB, k); } catch (e) { tries = 0; }
+    // (compared in constant time: both are hashed first, so the comparison is always of two 32-byte values and does
+    // not even show the length of the word; against a stand-in when no door is set, so every branch does the same work)
+    const right = (await sameDigest(typed, word || 'no-door-is-set-on-this-site')) && !!word && !!typed;
+    if (right && tries <= DOOR_TRY_LIMIT) {
+        try { await attemptGiveBack(env.DB, k); } catch (e) { /* best effort */ }
+        // On to the plain sign-in address, so the word is not in the address of the page that loads fonts and
+        // scripts from other sites. Nothing about this is written to the activity log.
+        return new Response(null, { status: 302, headers: { Location: ADMIN_SIGN_IN, 'Set-Cookie': await doorCookie(env),
+            'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer', 'X-Robots-Tag': 'noindex' } });
+    }
+    if (!right) {
+        try {
+            const all = await attemptTake(env.DB, 'door|whole-site');
+            if (all === DOOR_SITE_ALERT) await logActivity(env.DB, 'SYSTEM', null, 'door-guessing-alert', { wrongWords: all, minutes: 20, note: 'Many wrong door addresses were tried. Your door still works. If this keeps happening, choose a new ADMIN_DOOR (HANDOVER-SETUP.md, The private door).' });
+        } catch (e) { /* best effort */ }
+    }
+    return missingPage(request, env);
+}
+
+/* =====================================================================
    BATCH ID / CREDENTIAL HELPERS
    ===================================================================== */
 // The bootcamp is self-paced: no page shows, asks for or filters by a batch any more. batch_id is kept as internal

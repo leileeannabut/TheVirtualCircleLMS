@@ -1,4 +1,4 @@
-/* 🔐 The @example.com Google step on the two sign-in pages (trainee-login.html, admin-login.html).
+/* 🔐 The @example.com Google step on the two sign-in pages (the trainees' and the administrators').
    When the rule is on (GOOGLE_CLIENT_ID on the Portal: /api/auth-config, functions/_utils.js), a "Sign in with Google" button
    goes above the username and password. Google offers the account the Chrome profile is signed in to; an account that isn't
    of the domain is refused right here with what to do (switch to the @example.com Chrome profile), and the server

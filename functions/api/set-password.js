@@ -1,4 +1,4 @@
-import { json, logActivity, hashPassword, verifyPassword, needsNewPassword, loginBlocked, loginFailed, MASTER_USERNAME, findUserByUsername, AMBIGUOUS_USERNAME_MESSAGE } from '../_utils.js';
+import { json, logActivity, hashPassword, verifyPassword, needsNewPassword, loginBlocked, loginFailed, MASTER_USERNAME, findUserByUsername, AMBIGUOUS_USERNAME_MESSAGE, doorOpen, doorState } from '../_utils.js';
 
 // POST /api/set-password: choosing a password without an administrator, for an account that is already approved.
 // The account stays Approved: nothing here sends it back to Master Control -> Registrations.
@@ -9,6 +9,7 @@ import { json, logActivity, hashPassword, verifyPassword, needsNewPassword, logi
 //   { mode: 'forgot', username, email, newPassword }
 //       Forgot password: the username and the email the account registered with, then a new password.
 //       Accounts with no email on file (the trainers') can't use it: the Master Account resets those in Master Control.
+//       An administrator account can use it only through the private door (ADMIN_DOOR set, see _utils.js).
 //
 // Wrong answers count against the same throttle as wrong passwords at sign-in (10 in 10 minutes per username and
 // connection). A new password ends the account's open sessions. The sign-in page then signs in with it.
@@ -35,10 +36,17 @@ export async function onRequestPost({ request, env }) {
     const found = await findUserByUsername(db, username);
     if (found.ambiguous) return json({ success: false, code: 'AMBIGUOUS_USERNAME', error: AMBIGUOUS_USERNAME_MESSAGE }, 409);
     const user = found.user;
+    // 🚪 ADMIN_DOOR set and this browser has not come through the door (_utils.js): an administrator's password
+    // cannot be chosen or reset from here. Forgot password for an administrator needs the door even more: a username
+    // and an email are easy to find out, so while ADMIN_DOOR is NOT set an administrator's password is never reset
+    // here at all (the Master Account resets it in Master Control). The answers are the ones for a username that
+    // matches nothing.
+    const isAdmin = !!user && user.user_type === 'Admin';
+    const shut = isAdmin && (!(await doorOpen(request, env)) || (mode === 'forgot' && doorState(env) !== 'set'));
 
     if (mode === 'first') {
         const want = body.portalMode === 'Admin' ? 'Admin' : 'Trainee';
-        if (!user || !needsNewPassword(user.password) || (user.user_type || 'Trainee') !== want || user.status !== 'Approved') {
+        if (!user || shut || !needsNewPassword(user.password) || (user.user_type || 'Trainee') !== want || user.status !== 'Approved') {
             await loginFailed(db, request, username);
             return json({ success: false, error: 'This account already has a password. Log in with it, or use Forgot password.' }, 409);
         }
@@ -46,7 +54,7 @@ export async function onRequestPost({ request, env }) {
         const email = String(body.email || '').trim().toLowerCase();
         if (!email) return json({ success: false, error: 'Please enter the email you registered with.' }, 400);
         const onFile = String((user && user.email) || '').trim().toLowerCase();
-        if (!user || !onFile || onFile !== email) {
+        if (!user || shut || !onFile || onFile !== email) {
             await loginFailed(db, request, username);
             return json({ success: false, error: "That username and email don't match an account. Check both, or ask your trainer to reset your password." }, 401);
         }

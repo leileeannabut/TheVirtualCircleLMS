@@ -49,7 +49,8 @@ function submitRegistration() {
         lastName: document.getElementById('reg-lastname').value,
         suffix: document.getElementById('reg-suffix').value,
         email: document.getElementById('reg-email').value,
-        userType: document.getElementById('reg-usertype').value,
+        // (this form makes trainee accounts only: the server refuses any other type, functions/api/register.js)
+        userType: 'Trainee',
         // No batch and no start date: the course is self-paced. The server dates the training from the sign-up day
         // and fills the account's internal batch value itself as the account is made (register.js).
         username: document.getElementById('reg-username').value,
@@ -77,10 +78,10 @@ function submitRegistration() {
         if (data.success) {
             // 📈 the sales funnel (funnel.js, on registration.html): a trainee registered
             try { if (window.VCFunnel && payload.userType === 'Trainee') VCFunnel.track('registered'); } catch (e) { /* never in the way */ }
-            // A trainee is let in straight away (status 'Approved'): there is no approval to wait for. Only an
-            // Admin / Trainer sign-up, or one the server held back, is checked by an administrator first ('Pending').
+            // A trainee is let in straight away (status 'Approved'): there is no approval to wait for. Only a sign-up
+            // the server held back is checked by an administrator first ('Pending').
             const ready = data.status !== 'Pending';
-            const loginPage = payload.userType === 'Admin' ? '/admin-login.html' : '/trainee-login.html';
+            const loginPage = '/trainee-login.html';
             if (ready) {
                 say('success', "Your account is ready. Sign in now with the username and password you just chose. Taking you to the sign-in page...");
                 showToast("Your account is ready. You can sign in now.", 'success');
@@ -88,9 +89,7 @@ function submitRegistration() {
             } else {
                 // A held sign-up cannot sign in yet, so the page stays here with the explanation (it used to move to
                 // the sign-in page after a few seconds, where signing in was refused with the reason out of sight).
-                say('success', payload.userType === 'Admin'
-                    ? "Your Admin account was created. An administrator checks every Admin account before it can sign in, so you will be able to sign in once that is done. You do not need to register again."
-                    : "Your account was created. An administrator needs to check it before you can sign in. You do not need to register again. Please ask your trainer if it takes long.",
+                say('success', "Your account was created. An administrator needs to check it before you can sign in. You do not need to register again. Please ask your trainer if it takes long.",
                     { href: loginPage, text: 'Go to the sign-in page' });
                 showToast("Account created. An administrator will check it first.", 'success');
                 const btn = document.querySelector('.auth-submit');
@@ -212,13 +211,15 @@ function attemptLogin(switched) {
         } else if (data.code === 'WRONG_PORTAL') {
             // The account is the other role. Trainees and admins sign in on separate cards, so this one never
             // switches over and signs it in: it says so and links to the right card (nothing is signed in here).
-            const other = currentPortalMode === 'Admin' ? { href: '/trainee-login.html', name: 'Trainee sign-in', who: 'a trainee account' }
-                : { href: '/admin-login.html', name: 'Admin sign-in', who: 'an administrator account' };
+            // (the trainee card names no address for administrators: their sign-in is linked from no public page)
+            const other = currentPortalMode === 'Admin' ? { href: '/trainee-login.html', name: 'Trainee sign-in', who: 'a trainee account' } : null;
             if (loginMsgDiv) {
                 loginMsgDiv.className = "auth-msg error";
-                loginMsgDiv.textContent = `This is ${other.who}. It can't sign in here: use the `;
-                const a = document.createElement('a'); a.href = other.href + location.search; a.textContent = other.name + ' →';
-                loginMsgDiv.appendChild(a);
+                if (other) {
+                    loginMsgDiv.textContent = `This is ${other.who}. It can't sign in here: use the `;
+                    const a = document.createElement('a'); a.href = other.href + location.search; a.textContent = other.name + ' →';
+                    loginMsgDiv.appendChild(a);
+                } else loginMsgDiv.textContent = "This is an administrator account. It can't sign in on the trainee sign-in. Use your administrator sign-in address.";
             }
             playSound('loginError');
         } else {
@@ -255,7 +256,7 @@ function showPasswordPanel(mode, username, note) {
     panel.dataset.mode = first ? 'first' : 'forgot';
     panel.innerHTML = `
         <div id="pw-msg" class="auth-msg ${first ? 'info' : ''}" ${first ? '' : 'style="display:none"'}>${esc(first ? (note || 'Choose a password for your account.') : '')}</div>
-        <p class="auth-pw-lead">${first ? 'Set up your account.' : 'Enter your username and the email you registered with, then choose a new password. You can sign in again straight away.'}</p>
+        <p class="auth-pw-lead">${first ? 'Set up your account.' : 'Enter your username and the email you registered with, then choose a new password. You can sign in again straight away.' + (currentPortalMode === 'Admin' ? ' If this does not work for your administrator account, ask the Master Account to reset your password in Master Control.' : '')}</p>
         <div class="field"><label>Username</label><input type="text" id="pw-username" autocomplete="username" value="${esc(user)}" ${first ? 'readonly' : ''} placeholder="Enter your username"></div>
         ${first ? '' : '<div class="field"><label>Registered email</label><input type="email" id="pw-email" autocomplete="email" placeholder="The email you registered with"></div>'}
         <div class="field"><label>${first ? 'Choose a password' : 'New password'}</label><input type="password" id="pw-new" autocomplete="new-password" placeholder="At least 8 characters"></div>
@@ -306,11 +307,12 @@ function submitPasswordPanel() {
         if (u) u.value = username;
         hidePasswordPanel();
         if ((data.userType === 'Admin' || data.userType === 'Trainee') && data.userType !== currentPortalMode) {
-            const href = data.userType === 'Admin' ? '/admin-login.html' : '/trainee-login.html';
             showToast('Password saved. Sign in on the ' + data.userType + ' sign-in.', 'success', 4000, { skipSound: true });
             const msg = document.getElementById('auth-login-msg');
-            if (msg) { msg.className = 'auth-msg info'; msg.textContent = 'Password saved. This is ' + (data.userType === 'Admin' ? 'an administrator' : 'a trainee') + ' account: ';
-                const a = document.createElement('a'); a.href = href + location.search; a.textContent = 'sign in on the ' + data.userType + ' sign-in →'; msg.appendChild(a); }
+            // (an administrator account is given no link: their sign-in is linked from no public page)
+            if (msg && data.userType === 'Admin') { msg.className = 'auth-msg info'; msg.textContent = 'Password saved. This is an administrator account: sign in with it at your administrator sign-in address.'; }
+            else if (msg) { msg.className = 'auth-msg info'; msg.textContent = 'Password saved. This is a trainee account: ';
+                const a = document.createElement('a'); a.href = '/trainee-login.html' + location.search; a.textContent = 'sign in on the Trainee sign-in →'; msg.appendChild(a); }
             return;
         }
         if (p) p.value = newPassword;
@@ -335,13 +337,8 @@ function validateRegPassword(password) {
     return null;
 }
 
-// The registration form no longer asks for a start date (the course is self-paced); this stays for any page
-// that still has a #reg-training-date-wrap, hidden for an Admin / Trainer.
-function onRegUserTypeChange() {
-    const type = document.getElementById('reg-usertype').value;
-    const wrap = document.getElementById('reg-training-date-wrap');
-    if (wrap) { wrap.classList.toggle('hidden', type === 'Admin'); wrap.style.display = type === 'Admin' ? 'none' : ''; }
-}
+// (The registration form has no "Type of User" choice any more: it makes trainee accounts only.)
+function onRegUserTypeChange() { /* kept so an old cached page that still calls it does not throw */ }
 
 const DATA_ALLOW_PATTERNS = {
     'name': /[^A-Za-z\s'-]/g,
@@ -703,7 +700,7 @@ function applySiteStateUI(state) {
 //     with a "site is locked" message, not just covered by an overlay —
 //     removing the fields themselves is the point (a locked site
 //     shouldn't invite someone to fill out a form that can't succeed).
-//   - admin-login: the ONE unrestricted portal, but only for the specific
+//   - staff: the staff sign-in, the ONE unrestricted portal, but only for the specific
 //     purpose of unlocking — the normal login form is replaced with an
 //     unlock form that only accepts the Master Account, reusing the same
 //     attemptUnlock() the full-screen lock-overlay uses everywhere else.
@@ -713,10 +710,10 @@ function applyAuthPageLockState(state) {
     const formContent = document.getElementById('auth-form-content');
     const lockedNotice = document.getElementById('auth-locked-notice');
     const unlockContent = document.getElementById('admin-unlock-content');
-    const heading = document.getElementById('admin-login-heading');
-    const sub = document.getElementById('admin-login-sub');
+    const heading = document.getElementById('auth-heading');
+    const sub = document.getElementById('auth-sub');
 
-    if (AUTH_PAGE_TYPE === 'admin-login') {
+    if (AUTH_PAGE_TYPE === 'staff') {
         if (formContent) formContent.style.display = state.locked ? 'none' : '';
         if (unlockContent) unlockContent.style.display = state.locked ? '' : 'none';
         if (heading) heading.textContent = state.locked ? 'Site Locked' : 'Admin Login';
@@ -999,8 +996,8 @@ async function pollLive() {
    sign-ups and nothing opens over the page any more. (There used to be a pop-up here that could not be closed
    until every registration was approved or declined. It is gone.)
 
-   A few registrations can still wait for a decision: ones made before that change, an Admin / Trainer sign-up
-   (never let in by itself) and a sign-up that was held back. While a trainer (any Admin account, the Master
+   A few registrations can still wait for a decision: ones made before that change, an older Admin / Trainer
+   sign-up (the public form no longer takes those) and a sign-up that was held back. While a trainer (any Admin account, the Master
    Account included) is signed in, those show as a small note in the bottom corner of Portal pages: a count and
    a link to Master Control → Registrations, where each is approved or declined. The page under it stays fully
    usable, and ✕ puts the note away until a registration that was not on it arrives. Never on the public landing page (index.html)

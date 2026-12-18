@@ -19,7 +19,7 @@
 </head>
 <!-- auth-compact-right: the shared sign-in layout (auth.css) — a small card in
      the lower right corner, over the full-bleed rings panel. Same as
-     admin-login.html, so the two sign-ins look and sit the same. -->
+     the administrators' sign-in, so the two sign-ins look and sit the same. -->
 <body class="auth-uni" data-role="trainee">
 
 <div class="auth-shell">
@@ -38,10 +38,10 @@
                 <span>The Virtual Circle</span>
             </div>
             <!-- Trainees and admins sign in on separate cards (no switch between them): this card signs in a
-                 Trainee account only. An admin account typed here is refused with a link to the Admin sign-in. -->
+                 Trainee account only. An administrator account typed here is refused; this page does not link to their sign-in. -->
             <div class="role-badge" data-role-badge>🎓 Trainee Sign-in</div>
-            <h2 id="admin-login-heading">Trainee Log In</h2>
-            <p class="sub" id="admin-login-sub">Log in once here, then open every training program from Virtual Circle Training Hub.</p>
+            <h2 id="auth-heading">Trainee Log In</h2>
+            <p class="sub" id="auth-sub">Log in once here, then open every training program from Virtual Circle Training Hub.</p>
 
             <div id="auth-form-content">
                 <div id="auth-login-msg" class="auth-msg"></div>
@@ -51,7 +51,6 @@
                 <button class="auth-submit" onclick="attemptLogin()">Log In</button>
 
                 <div class="auth-switch">New to The Virtual Circle? <a href="/registration.html">Register here</a></div>
-                <div class="role-switch">Administrator? <a href="/admin-login.html">Use the Admin sign-in &rarr;</a></div>
             </div>
 
             <div id="auth-locked-notice" style="display:none; text-align:center; padding:24px 4px;">
@@ -65,7 +64,7 @@
 <script src="/portal-nav.js"></script>
 <script src="app.js"></script>
 <script src="/google-gate.js?v=1"></script>
-<script src="portal.js?v=20261217"></script>
+<script src="portal.js?v=20261218"></script>
 <script src="/promo.js"></script>
 <script>
     // This MUST run after portal.js loads — portal.js declares

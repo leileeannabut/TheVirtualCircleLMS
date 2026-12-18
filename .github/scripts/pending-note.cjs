@@ -4,8 +4,9 @@
 //    count. The page under it stays usable, ✕ puts the note away until the number goes up, and it goes by itself
 //    when nothing is waiting. A trainee never sees it, and never asks for the list.
 // 2. The registration page tells a new trainee the account is ready and sends them to the sign-in page; it tells
-//    an Admin sign-up (which the server holds) that an administrator checks it first; it sends the hidden trap
-//    field empty; and nothing on it promises a wait for approval.
+//    a sign-up the server held back that an administrator checks it first; it offers no Admin sign-up and no link
+//    to the admin sign-in (it always sends a trainee sign-up); it sends the hidden trap field empty; and nothing on
+//    it promises a wait for approval.
 // Usage: node .github/scripts/pending-note.cjs   (from the repository root; needs `npm i playwright`)
 const { chromium } = require('playwright');
 const http = require('http'); const fs = require('fs'); const path = require('path');
@@ -137,7 +138,8 @@ const waiting = (n) => Array.from({ length: n }, (_, i) => ({ id: 100 + i, fullN
     for (const size of [{ width: 390, height: 844 }, { width: 1280, height: 800 }])
     for (const [type, answer, want, notWant, goes] of [
         ['Trainee', { success: true, status: 'Approved', canSignIn: true }, /Your account is ready/i, /administrator|approv/i, '/trainee-login.html'],
-        ['Admin', { success: true, status: 'Pending', canSignIn: false }, /administrator checks every Admin account/i, /Your account is ready/i, null]]) {
+        // (a sign-up the server held back: the form makes trainee accounts only, so this is a trainee too)
+        ['Held', { success: true, status: 'Pending', canSignIn: false }, /administrator needs to check it/i, /Your account is ready/i, null]]) {
         const state = { log: [], pending: [], register: answer };
         const page = await open('/registration.html', null, state, size);
         const words = await page.evaluate(() => document.querySelector('.auth-shell').innerText);
@@ -146,12 +148,14 @@ const waiting = (n) => Array.from({ length: n }, (_, i) => ({ id: 100 + i, fullN
         const trap = await page.evaluate(() => { const el = document.getElementById('reg-website'); if (!el) return null; const b = el.getBoundingClientRect(); return { onScreen: b.right > 0 && b.bottom > 0 && b.left < innerWidth && b.top < innerHeight, tab: el.tabIndex }; });
         if (!trap || trap.onScreen || trap.tab !== -1) fail(`the trap field should be on the page, out of sight and out of the tab order: ${JSON.stringify(trap)}`);
         await page.fill('#reg-firstname', 'Nia'); await page.fill('#reg-lastname', 'Newbie'); await page.fill('#reg-email', 'nia@example.com');
-        await page.selectOption('#reg-usertype', type);
+        // the form makes trainee accounts only: no "Type of User" choice, no way in for administrators on the page
+        const adminBits = await page.evaluate(() => ({ choice: !!document.getElementById('reg-usertype'), option: !!document.querySelector('option[value="Admin"]'), link: !!document.querySelector('a[href*="admin-login"]') }));
+        if (adminBits.choice || adminBits.option || adminBits.link) fail(`registration.html should offer no Admin sign-up and no link to the admin sign-in: ${JSON.stringify(adminBits)}`);
         await page.fill('#reg-username', 'nia_newbie'); await page.fill('#reg-password', 'Tr@ining2026!'); await page.fill('#reg-password2', 'Tr@ining2026!');
         await page.click('.auth-submit'); await page.waitForTimeout(600);
         const sent = state.log.find(x => x.path === '/api/register' && x.body);   // (the page also asks GET /api/register whether the human check is on)
         const body = sent ? JSON.parse(sent.body || '{}') : null;
-        if (!body || body.userType !== type || body.username !== 'nia_newbie') fail(`the ${type} sign-up was not sent: ${sent && sent.body}`);
+        if (!body || body.userType !== 'Trainee' || body.username !== 'nia_newbie') fail(`the ${type} sign-up was not sent: ${sent && sent.body}`);
         else if (body.website !== '') fail(`a person's sign-up should send the trap field empty: ${JSON.stringify(body.website)}`);
         const msg = await page.evaluate(() => document.getElementById('auth-register-msg').innerText);
         if (!want.test(msg) || notWant.test(msg)) fail(`after a ${type} sign-up the page said: ${JSON.stringify(msg)}`);
@@ -162,7 +166,7 @@ const waiting = (n) => Array.from({ length: n }, (_, i) => ({ id: 100 + i, fullN
             await page.waitForTimeout(1200);
             const seen = await page.evaluate(() => { const b = document.getElementById('auth-register-msg').getBoundingClientRect(); const a = document.querySelector('#auth-register-msg a'); return { onScreen: b.top >= 0 && b.bottom <= innerHeight && b.height > 0, link: a ? a.getAttribute('href') : null, button: document.querySelector('.auth-submit').disabled }; });
             if (!seen.onScreen) fail(`after a held ${type} sign-up the explanation is off the screen at ${JSON.stringify(size)}`);
-            if (seen.link !== '/admin-login.html') fail(`a held sign-up should be given a link to the sign-in page: ${seen.link}`);
+            if (seen.link !== '/trainee-login.html') fail(`a held sign-up should be given a link to the sign-in page: ${seen.link}`);
             if (!seen.button) fail('after a held sign-up the button should not invite a second registration');
             await page.waitForTimeout(7500);
             if (!/registration\.html/.test(page.url())) fail(`a held sign-up should stay on the page with its explanation, not be sent on: ${page.url()}`);

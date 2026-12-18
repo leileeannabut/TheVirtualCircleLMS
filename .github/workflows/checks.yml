@@ -30,7 +30,7 @@ jobs:
         run: node .github/scripts/check-site.mjs
       - name: Internal batch values (B + MMDDYY of the sign-up date, never shown)
         run: node .github/scripts/batch.mjs
-      - name: Registering (any password of 8+ characters; a trainee is let in at sign-up with no approval step and signs in at once; an Admin sign-up waits; the anti-abuse checks)
+      - name: Registering (any password of 8+ characters; a trainee is let in at sign-up with no approval step and signs in at once; an Admin sign-up from the public is refused; the anti-abuse checks)
         run: node --no-warnings .github/scripts/registration.mjs
       - name: What a brand-new account can touch (its own daily AI allowance; why a sign-up was held; declining several at once)
         run: node --no-warnings .github/scripts/signup-guards.mjs
@@ -40,6 +40,8 @@ jobs:
         run: node --no-warnings .github/scripts/trainer-names.mjs
       - name: Front door (signed-in trainees and admins go straight to Virtual Circle Training Hub; only a signed-out browser sees a sign-in box)
         run: node --no-warnings .github/scripts/front-door.mjs
+      - name: Administrators' private door (no public Admin sign-up or link; ADMIN_DOOR locks every way of starting an admin session; attempt limits)
+        run: node --no-warnings .github/scripts/admin-door.mjs
       - name: Installable app (manifest, service worker, Android asset links)
         run: node --no-warnings .github/scripts/app.mjs
       - name: Lesson locks (single lesson, whole training, Full Suite; only the Master Account gives the Full Suite)
