@@ -37,19 +37,24 @@ export async function onRequestGet({ request, env }) {
                 fullName: t.fullName,
                 batchId: t.batchId,
                 completedIds: new Set(),
-                gradedScores: []
+                gradedScores: [],
+                submitted: 0
             });
         }
         for (const s of submissions) {
             const st = byUsername.get(s.trainee_username);
             if (!st) continue;
+            st.submitted++;
             if (liveActivityIds.has(s.activity_id)) st.completedIds.add(s.activity_id);
             if (s.status === 'Graded' && s.score !== null && s.score !== undefined) {
                 st.gradedScores.push(Number(gradeAsPercent(s, questionsOf.get(s.activity_id))));
             }
         }
 
-        let rows = Array.from(byUsername.values()).map(st => {
+        // Only trainees who have handed something in. An account is let in the moment someone signs up (there is no
+        // approval step), so a name typed a minute ago would otherwise be shown to every trainee before the person
+        // has done anything at all.
+        let rows = Array.from(byUsername.values()).filter(st => st.submitted > 0).map(st => {
             const activitiesCompleted = st.completedIds.size;
             const rating = st.gradedScores.length
                 ? Math.round((st.gradedScores.reduce((a, b) => a + b, 0) / st.gradedScores.length) * 10) / 10

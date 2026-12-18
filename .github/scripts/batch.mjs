@@ -12,8 +12,9 @@ const { batchLabel, batchCohort } = new Function(`${grab('batchLabel')}\n${grab(
 
 const issued = { '2026-10-05': 'B100526', '2026-09-30 08:15:00': 'B093026', '2027-01-02': 'B010227' };
 for (const [d, want] of Object.entries(issued)) { const got = await nextBatchId(null, 'Trainee', d); if (got !== want) fail(`a Batch ID for ${d} is ${got} (expected ${want}: B + MMDDYY)`); }
-// A trainer is in no batch: update-status.js gives an approved Admin / Trainer no Batch ID at all
-// (admin-approval.mjs checks that end to end), so nextBatchId is only ever asked for a trainee's.
+// A trainer is in no batch: approvedAccountState (functions/_utils.js, used at sign-up, by create-user.js and by
+// update-status.js's Approve) gives an Admin / Trainer no Batch ID at all (admin-approval.mjs and registration.mjs
+// check that end to end), so nextBatchId is only ever asked for a trainee's.
 
 const shown = { 'B30092026-TVCTRAINEE-004': 'B300926', 'B05022026-TVCADMIN-001': 'B050226', 'b30092026-tvctrainee-012': 'B300926', 'B30092026': 'B300926',
     'B300926-TVCTRAINEE-004': 'B300926', 'B100526': 'B100526', 'UNASSIGNED': 'UNASSIGNED', '': '', 'MASTER-ADMIN': 'MASTER-ADMIN' };

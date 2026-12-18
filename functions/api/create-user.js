@@ -1,4 +1,4 @@
-import { json, requireSession, hashPassword, isUsernameTombstoned, logActivity, MASTER_USERNAME, buildFullName, usernameTaken } from '../_utils.js';
+import { json, requireSession, hashPassword, isUsernameTombstoned, logActivity, MASTER_USERNAME, buildFullName, usernameTaken, newAccountState } from '../_utils.js';
 
 // POST /api/create-user { firstName, mi?, lastName?, suffix?, email, userType, username, password, trainingStartDate? }
 //
@@ -7,10 +7,12 @@ import { json, requireSession, hashPassword, isUsernameTombstoned, logActivity, 
 // sharing the Master Account, and a trainer should not have to walk each person through
 // registering themselves.
 //
-// The account is made exactly as a self-registration is: status 'Pending'. It lands in Master
-// Control -> Registrations and an administrator approves it there (api/update-status.js, which
-// also fills the internal batch value nobody sees). So nothing here grants access on its own:
-// a trainer sets the account up, an approval turns it on.
+// The account is live as soon as it is made: a signed-in administrator making it IS the decision, so there is
+// no second step where an administrator approves it. It is stored exactly as an Approve would leave it
+// (newAccountState -> approvedAccountState in _utils.js, the code Approve itself runs): status 'Approved' and,
+// for a trainee, the internal batch value nobody sees; an Admin / Trainer gets no batch value.
+// (Any administrator could already approve any registration, an Admin / Trainer's included, so this gives a
+// trainer nothing they could not do before. It only removes the extra click.)
 //
 // Validation is deliberately the same as the two places that already write these fields —
 // api/register.js (registration) and api/update-user.js (editing) — so an account made here
@@ -87,23 +89,24 @@ export async function onRequestPost({ request, env }) {
     }
 
     const hashedPassword = await hashPassword(password);
+    const state = await newAccountState(env, db, { userType, trainingStartDate, selfRegistered: false });
 
     await db.prepare(
         `INSERT INTO users (
             first_name, mi, last_name, suffix,
             email, user_type, batch_id, username, password, status, training_start_date
          )
-         VALUES (?, ?, ?, ?, ?, ?, NULL, ?, ?, 'Pending', ?)`
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     ).bind(
         names.first_name, names.mi, names.last_name, names.suffix,
-        email, userType, username, hashedPassword, trainingStartDate
+        email, userType, state.batchId, username, hashedPassword, state.status, trainingStartDate
     ).run();
 
     const fresh = await db.prepare(`SELECT * FROM users WHERE username = ?`).bind(username).first();
-    await logActivity(db, session.username, session.batchId, 'create-user', { userId: fresh.id, username, userType, createdBy: session.username });
+    await logActivity(db, session.username, session.batchId, 'create-user', { userId: fresh.id, username, userType, createdBy: session.username, status: state.status, batchId: state.batchId });
 
     return json({
         success: true,
-        user: { id: fresh.id, username: fresh.username, userType, fullName: buildFullName(fresh), status: 'Pending' }
+        user: { id: fresh.id, username: fresh.username, userType, fullName: buildFullName(fresh), status: state.status }
     });
 }

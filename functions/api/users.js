@@ -22,9 +22,23 @@ export async function onRequestGet({ request, env, waitUntil }) {
             ORDER BY created_at ASC
         `).all();
 
+        // Why a sign-up that is waiting was held (register.js writes it to the activity log): shown beside it in
+        // Master Control → Registrations, so the administrator knows what to look at before approving.
+        const heldWhy = new Map();
+        if ((results || []).some(u => u.status === 'Pending')) {
+            try {
+                const log = await env.DB.prepare(`SELECT actor_username, details FROM activity_log WHERE action = 'register' AND actor_username IN (SELECT username FROM users WHERE status = 'Pending') ORDER BY id`).all();
+                for (const l of log.results || []) {
+                    let d = null; try { d = JSON.parse(l.details || 'null'); } catch (e) { d = null; }
+                    if (d && Array.isArray(d.held) && d.held.length) heldWhy.set(String(l.actor_username).toLowerCase(), d.held.map(x => String(x).slice(0, 80)).slice(0, 6));
+                }
+            } catch (e) { /* the list still loads without the reasons */ }
+        }
+
         // Format names cleanly for frontend grouping
         const formattedUsers = (results || []).map(u => ({
             ...u,
+            heldWhy: u.status === 'Pending' ? (heldWhy.get(String(u.username).toLowerCase()) || []) : undefined,
             fullName: buildFullName(u),
             userType: u.user_type || 'Trainee',
             batchId: u.batch_id || 'UNASSIGNED',

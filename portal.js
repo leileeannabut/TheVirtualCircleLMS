@@ -4,23 +4,44 @@
 
 let currentPortalMode = "Trainee";
 
+// The "I am human" box (Cloudflare Turnstile) on the registration page. Off unless the server says it is on
+// (GET /api/register gives the site key only when both Turnstile keys are set: functions/api/register.js).
+const RegHuman = { on: false, widget: null, token() { try { return (this.on && window.turnstile && this.widget !== null) ? (window.turnstile.getResponse(this.widget) || '') : ''; } catch (e) { return ''; } },
+    reset() { try { if (this.on && window.turnstile && this.widget !== null) window.turnstile.reset(this.widget); } catch (e) { /* nothing to reset */ } } };
+document.addEventListener('DOMContentLoaded', () => {
+    const slot = document.getElementById('reg-turnstile');
+    if (!slot) return;
+    fetch('/api/register', { credentials: 'include' }).then(r => r.json()).then(d => {
+        if (!d || !d.success || !d.turnstileSiteKey) return;
+        RegHuman.on = true;
+        window.__tvcTurnstileReady = () => { try { RegHuman.widget = window.turnstile.render(slot, { sitekey: d.turnstileSiteKey }); slot.style.display = ''; } catch (e) { /* the server still checks */ } };
+        const sc = document.createElement('script');
+        sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__tvcTurnstileReady';
+        sc.async = true; sc.defer = true;
+        document.head.appendChild(sc);
+    }).catch(() => { /* off */ });
+});
+
 function submitRegistration() {
     const msgDiv = document.getElementById('auth-register-msg');
     if (msgDiv) msgDiv.innerText = "";
+    // The message sits above the form, and the button is below it: bring the message into view each time, so
+    // what happened (and what to do next) is read, not missed off the top of the screen.
+    const say = (kind, text, link) => {
+        if (!msgDiv) return;
+        msgDiv.className = "auth-msg " + kind;
+        msgDiv.innerText = text;
+        if (link) { const a = document.createElement('a'); a.href = link.href; a.textContent = link.text; a.style.cssText = 'display:inline-block;margin-top:8px;font-weight:800;text-decoration:underline;'; msgDiv.appendChild(document.createElement('br')); msgDiv.appendChild(a); }
+        if (kind !== 'info') { try { msgDiv.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { try { msgDiv.scrollIntoView(); } catch (e2) { /* stays where it is */ } } }
+    };
 
     const password = document.getElementById('reg-password').value;
     const passwordRepeat = document.getElementById('reg-password2').value;
 
-    if (password !== passwordRepeat) {
-        if (msgDiv) { msgDiv.className = "auth-msg error"; msgDiv.innerText = "Passwords do not match."; }
-        return;
-    }
+    if (password !== passwordRepeat) { say('error', "Passwords do not match."); return; }
 
     const pwErr = typeof validateRegPassword === 'function' ? validateRegPassword(password) : null;
-    if (pwErr) {
-        if (msgDiv) { msgDiv.className = "auth-msg error"; msgDiv.innerText = pwErr; }
-        return;
-    }
+    if (pwErr) { say('error', pwErr); return; }
 
     const payload = {
         firstName: document.getElementById('reg-firstname').value,
@@ -30,17 +51,20 @@ function submitRegistration() {
         email: document.getElementById('reg-email').value,
         userType: document.getElementById('reg-usertype').value,
         // No batch and no start date: the course is self-paced. The server dates the training from the sign-up day
-        // and fills the account's internal batch value itself on approval (register.js, update-status.js).
+        // and fills the account's internal batch value itself as the account is made (register.js).
         username: document.getElementById('reg-username').value,
-        password: password
+        password: password,
+        // the trap field: hidden on the page, so a person leaves it empty and a script fills it in (register.js)
+        website: (document.getElementById('reg-website') || {}).value || ''
     };
 
-    if (!payload.username || !payload.password || !payload.email) {
-        if (msgDiv) { msgDiv.className = "auth-msg error"; msgDiv.innerText = "Please fill out all required fields."; }
-        return;
+    if (!payload.username || !payload.password || !payload.email) { say('error', "Please fill out all required fields."); return; }
+    if (RegHuman.on) {
+        payload.turnstileToken = RegHuman.token();
+        if (!payload.turnstileToken) { say('error', 'Please tick the "I am human" box above the button, then try again.'); return; }
     }
 
-    if (msgDiv) { msgDiv.className = "auth-msg info"; msgDiv.innerText = "Submitting registration..."; }
+    say('info', "Creating your account...");
 
     fetch('/api/register', {
         method: 'POST',
@@ -53,19 +77,36 @@ function submitRegistration() {
         if (data.success) {
             // 📈 the sales funnel (funnel.js, on registration.html): a trainee registered
             try { if (window.VCFunnel && payload.userType === 'Trainee') VCFunnel.track('registered'); } catch (e) { /* never in the way */ }
-            if (msgDiv) { msgDiv.className = "auth-msg success"; msgDiv.innerText = "Registration submitted. You can sign in once an administrator approves it."; }
-            showToast("Registration submitted successfully!", 'success');
+            // A trainee is let in straight away (status 'Approved'): there is no approval to wait for. Only an
+            // Admin / Trainer sign-up, or one the server held back, is checked by an administrator first ('Pending').
+            const ready = data.status !== 'Pending';
             const loginPage = payload.userType === 'Admin' ? '/admin-login.html' : '/trainee-login.html';
-            setTimeout(() => { window.location.href = loginPage; }, 2400);
+            if (ready) {
+                say('success', "Your account is ready. Sign in now with the username and password you just chose. Taking you to the sign-in page...");
+                showToast("Your account is ready. You can sign in now.", 'success');
+                setTimeout(() => { window.location.href = loginPage; }, 2400);
+            } else {
+                // A held sign-up cannot sign in yet, so the page stays here with the explanation (it used to move to
+                // the sign-in page after a few seconds, where signing in was refused with the reason out of sight).
+                say('success', payload.userType === 'Admin'
+                    ? "Your Admin account was created. An administrator checks every Admin account before it can sign in, so you will be able to sign in once that is done. You do not need to register again."
+                    : "Your account was created. An administrator needs to check it before you can sign in. You do not need to register again. Please ask your trainer if it takes long.",
+                    { href: loginPage, text: 'Go to the sign-in page' });
+                showToast("Account created. An administrator will check it first.", 'success');
+                const btn = document.querySelector('.auth-submit');
+                if (btn) { btn.disabled = true; btn.textContent = 'Account created'; }
+            }
         } else {
-            if (msgDiv) { msgDiv.className = "auth-msg error"; msgDiv.innerText = data.error || "Registration failed."; }
+            say('error', data.error || "Registration failed.");
             showToast(data.error || "Registration failed.", 'error');
+            RegHuman.reset();
         }
     })
     .catch(error => {
         console.error("Network error:", error);
-        if (msgDiv) { msgDiv.className = "auth-msg error"; msgDiv.innerText = "Network error. Failed to connect to server."; }
+        say('error', "Network error. Failed to connect to server.");
         showToast("Network error. Failed to connect to server.", 'error');
+        RegHuman.reset();
     });
 }
 
@@ -214,7 +255,7 @@ function showPasswordPanel(mode, username, note) {
     panel.dataset.mode = first ? 'first' : 'forgot';
     panel.innerHTML = `
         <div id="pw-msg" class="auth-msg ${first ? 'info' : ''}" ${first ? '' : 'style="display:none"'}>${esc(first ? (note || 'Choose a password for your account.') : '')}</div>
-        <p class="auth-pw-lead">${first ? 'Set up your account.' : 'Enter your username and the email you registered with, then choose a new password. No new approval needed.'}</p>
+        <p class="auth-pw-lead">${first ? 'Set up your account.' : 'Enter your username and the email you registered with, then choose a new password. You can sign in again straight away.'}</p>
         <div class="field"><label>Username</label><input type="text" id="pw-username" autocomplete="username" value="${esc(user)}" ${first ? 'readonly' : ''} placeholder="Enter your username"></div>
         ${first ? '' : '<div class="field"><label>Registered email</label><input type="email" id="pw-email" autocomplete="email" placeholder="The email you registered with"></div>'}
         <div class="field"><label>${first ? 'Choose a password' : 'New password'}</label><input type="password" id="pw-new" autocomplete="new-password" placeholder="At least 8 characters"></div>
@@ -936,9 +977,9 @@ let __liveAt = 0;
 async function pollLive() {
     __liveAt = Date.now();
     const signedIn = !!getSession();
-    const approver = ApprovalPopup.wanted();   // a signed-in trainer, not on the landing page or in Trainee view
+    const approver = PendingNote.wanted();   // a signed-in trainer, not on the landing page or in Trainee view
     const q = signedIn ? '?pings=1' + (__lastPingAt ? '&since=' + encodeURIComponent(__lastPingAt) : '') + (approver ? '&pending=1' : '') : '';
-    if (!approver) ApprovalPopup.close();
+    if (!approver) PendingNote.close();
     try {
         const res = await fetch('/api/live' + q, { credentials: 'include' });
         const d = await res.json().catch(() => null);
@@ -946,32 +987,33 @@ async function pollLive() {
         applySiteStateData(d.siteState);
         applyAlertData(d.alert);
         if (signedIn) applyPingsData(d.pings);
-        if (approver && Array.isArray(d.pending)) ApprovalPopup.sync(d.pending);
+        if (approver && Array.isArray(d.pending)) PendingNote.sync(d.pending);
     } catch (e) { /* transient network error — next poll retries */ }
 }
 
 
 /* =====================================================================
-   ⏳ NEW REGISTRATION POPUP — trainers approve from any page
+   📝 REGISTRATIONS STILL WAITING: a small note, never in the way
    ---------------------------------------------------------------------
-   While a trainer (any Admin account, the Master Account included) is signed in, every registration waiting
-   for approval opens a popup on every Portal page: Virtual Circle Training Hub, Master Control, attendance,
-   progress, the simulators and the rest. Never on the public landing page (index.html, which trainees see;
-   it doesn't load this file, and the path is checked too) and never in 👁 Trainee view (a trainer may be
-   presenting it). Each registration has ✓ Approve and ✕ Decline (POST /api/update-status, the same as
-   Master Control → Registrations); "Open Registrations →" goes to that tab with the popup still showing.
-   It can't be closed: no ✕, Esc and clicking outside do nothing, and it stays until every registration in
-   it is decided. A registration decided elsewhere (Master Control, another trainer) leaves it; someone who
-   registers meanwhile is added. The list rides on /api/live (?pending=1), so it costs no extra request.
-   An Admin / Trainer registration is the Master Account's to decide, so only the Master Account sees those.
+   A trainee who signs up is let in straight away (functions/api/register.js), so nobody has to approve new
+   sign-ups and nothing opens over the page any more. (There used to be a pop-up here that could not be closed
+   until every registration was approved or declined. It is gone.)
+
+   A few registrations can still wait for a decision: ones made before that change, an Admin / Trainer sign-up
+   (never let in by itself) and a sign-up that was held back. While a trainer (any Admin account, the Master
+   Account included) is signed in, those show as a small note in the bottom corner of Portal pages: a count and
+   a link to Master Control → Registrations, where each is approved or declined. The page under it stays fully
+   usable, and ✕ puts the note away until a registration that was not on it arrives. Never on the public landing page (index.html)
+   and never in 👁 Trainee view. The list rides on /api/live (?pending=1), so it costs no extra request.
    ===================================================================== */
-const ApprovalPopup = (() => {
-    const ID = 'tvcApprovalPopup';
-    const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const PendingNote = (() => {
+    const ID = 'tvcPendingNote', SEEN = 'TVC_PENDING_NOTE_SEEN';
     const onLanding = () => /^\/(index(\.html)?)?$/.test(location.pathname);
     const traineeView = () => { try { return sessionStorage.getItem('TVC_VIEW_AS') === 'trainee'; } catch (e) { return false; } };
-    const toast = (m, t) => { if (typeof showToast === 'function') showToast(m, t); };
-    const title = (n) => `⏳ New registration${n === 1 ? '' : 's'} waiting for approval (${n})`;
+    // The registrations that were on the note when ✕ was pressed, by id. The note stays away only while every
+    // registration waiting is one of those: a new one always brings it back, whatever the count is.
+    const seen = () => { try { const v = JSON.parse(sessionStorage.getItem(SEEN) || '[]'); return new Set(Array.isArray(v) ? v.map(String) : []); } catch (e) { return new Set(); } };
+    const setSeen = (ids) => { try { sessionStorage.setItem(SEEN, JSON.stringify(ids.map(String))); } catch (e) { /* private mode */ } };
 
     function wanted() {
         const me = typeof getSession === 'function' ? getSession() : null;
@@ -983,111 +1025,50 @@ const ApprovalPopup = (() => {
         if (document.getElementById(ID + '-css')) return;
         const st = document.createElement('style');
         st.id = ID + '-css';
-        // Above the page and its dialogs (900–2000); below the alert, pause and lock screens (2600–3000), which
-        // must stay on top, and the toasts (5000), so an approval's confirmation shows over it.
+        // A small pill in the corner. It covers nothing but itself: no backdrop, and the page behind it works as usual.
         st.textContent = `
-#${ID}{position:fixed;inset:0;z-index:2400;background:rgba(24, 42, 122,.55);display:flex;align-items:center;justify-content:center;padding:16px;font-family:inherit;}
-#${ID} .lap-card{background:#fff;color:#182a7a;border-radius:16px;box-shadow:0 24px 60px -18px rgba(0,0,0,.55);width:100%;max-width:540px;max-height:min(84vh,680px);display:flex;flex-direction:column;padding:22px 22px 18px;}
-#${ID} h3{margin:0 0 6px;font-size:18px;font-weight:800;}
-#${ID} p{margin:0 0 12px;font-size:13.5px;color:#475569;line-height:1.45;}
-#${ID} .lap-list{overflow:auto;margin:0 -4px 14px;padding:0 4px;}
-#${ID} .lap-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #e2e8f0;}
-#${ID} .lap-who{min-width:0;}
-#${ID} .lap-who b{display:block;font-size:14.5px;overflow-wrap:anywhere;}
-#${ID} .lap-who span{display:block;font-size:12px;color:#64748b;overflow-wrap:anywhere;}
-#${ID} .lap-tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#f6f3ff;color:#5b3fc4;font-size:11px;font-weight:700;vertical-align:middle;}
-#${ID} .lap-btns{display:flex;gap:8px;flex-shrink:0;}
-#${ID} button{font:inherit;font-size:13px;font-weight:700;border-radius:9px;padding:7px 13px;cursor:pointer;border:1px solid transparent;}
-#${ID} button:disabled{opacity:.55;cursor:default;}
-#${ID} .lap-ok{background:#182a7a;color:#fff;}
-#${ID} .lap-no{background:#fff;color:#b91c1c;border-color:#fecaca;}
-#${ID} .lap-go{background:#fff;color:#182a7a;border-color:#cbd5e1;}
-#${ID} .lap-foot{display:flex;justify-content:flex-end;}
-@media (max-width:520px){#${ID} .lap-row{flex-direction:column;align-items:stretch;}#${ID} .lap-btns{justify-content:flex-end;}}`;
+#${ID}{position:fixed;left:14px;bottom:14px;z-index:2400;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 28px);padding:8px 8px 8px 14px;border-radius:999px;background:#fff;color:#182a7a;border:1px solid #cbd5e1;box-shadow:0 8px 24px -12px rgba(0,0,0,.45);font-family:inherit;font-size:13px;font-weight:700;line-height:1.3;}
+/* portal-nav.js puts a floating "← Back" button in a bottom corner of some pages (left, or right in Master Control):
+   the note sits above it, so neither covers the other, on a phone as well. */
+#${ID}.above-back, body:has(.pn-back.pn-float) #${ID}{bottom:66px;}
+#${ID} a{color:#182a7a;text-decoration:underline;white-space:nowrap;}
+#${ID} button{font:inherit;font-size:13px;line-height:1;border:0;background:transparent;color:#64748b;cursor:pointer;padding:5px 8px;border-radius:999px;}
+#${ID} button:hover{background:#f1f5f9;}`;
         document.head.appendChild(st);
     }
 
-    function row(u) {
-        const when = u.createdAt ? new Date(String(u.createdAt).replace(' ', 'T') + (/[zZ]|[+-]\d\d:?\d\d$/.test(u.createdAt) ? '' : 'Z')).toLocaleString() : 'recently';
-        const tag = u.userType === 'Admin' ? '<span class="lap-tag">Admin</span>' : '';
-        return `<div class="lap-row" data-id="${esc(u.id)}" data-type="${esc(u.userType)}">
-  <div class="lap-who"><b>${esc(u.fullName || '(no name)')}${tag}</b><span>${esc(u.email)}</span><span>Registered ${esc(when)}</span></div>
-  <div class="lap-btns"><button type="button" class="lap-no" data-act="Rejected">✕ Decline</button><button type="button" class="lap-ok" data-act="Approved">✓ Approve</button></div>
-</div>`;
+    function open(e) {
+        // Master Control → Registrations (core.html's hash deep link).
+        if (location.pathname === '/core.html' && typeof openAdminDashboard === 'function' && typeof showAdminDashTab === 'function') {
+            e.preventDefault();
+            try { openAdminDashboard(); showAdminDashTab('registrations'); } catch (err) { location.href = '/core.html#registrations'; }
+        }
     }
 
-    function build() {
-        styles();
-        const el = document.createElement('div');
-        el.id = ID;
-        el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', ID + '-t');
-        el.innerHTML = `<div class="lap-card">
-  <h3 id="${ID}-t"></h3>
-  <p>They can't sign in until approved. Confirm each is a real trainee, then approve or decline: this stays open until every one is done.</p>
-  <div class="lap-list"></div>
-  <div class="lap-foot"><button type="button" class="lap-go" data-act="open">Open Registrations →</button></div>
-</div>`;
-        el.addEventListener('click', onClick);   // clicks outside the card do nothing
-        el.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); } });
-        document.body.appendChild(el);
-        return el;
-    }
-
-    function retitle(el) {
-        const n = el.querySelectorAll('.lap-row').length;
-        if (!n) { close(); return; }
-        el.querySelector('#' + ID + '-t').textContent = title(n);
-    }
-
-    // Show / update the popup so its rows are exactly `pending` (rows being saved are left alone).
+    // Show the count of registrations still waiting, or nothing when there are none.
+    let current = [];
     function sync(pending) {
-        if (!wanted() || !pending.length) { if (!pending.length) close(); return; }
+        const ids = (Array.isArray(pending) ? pending : []).map(p => String(p && p.id));
+        const n = ids.length;
+        current = ids;
+        if (!wanted() || !n) { close(); if (!n) setSeen([]); return; }
+        const put = seen();
+        if (put.size) setSeen(ids.filter(id => put.has(id)));        // forget the ones that were decided since
+        if (ids.every(id => put.has(id))) { close(); return; }       // put away with ✕, and no new one since
         let el = document.getElementById(ID);
-        const fresh = !el;
-        if (fresh) el = build();
-        else if (el !== document.body.lastElementChild) document.body.appendChild(el);   // stay above anything opened since
-        const list = el.querySelector('.lap-list');
-        const want = new Set(pending.map(u => String(u.id)));
-        list.querySelectorAll('.lap-row').forEach(r => { if (!want.has(r.dataset.id) && !r.dataset.saving) r.remove(); });
-        const have = new Set([...list.querySelectorAll('.lap-row')].map(r => r.dataset.id));
-        pending.filter(u => !have.has(String(u.id))).forEach(u => list.insertAdjacentHTML('beforeend', row(u)));
-        retitle(el);
-        if (fresh) { const b = el.querySelector('.lap-ok'); if (b) b.focus(); }
-    }
-
-    async function onClick(e) {
-        const b = e.target.closest('button[data-act]'); if (!b) return;
-        const act = b.dataset.act;
-        if (act === 'open') {
-            // Master Control → Registrations (core.html's hash deep link); the popup stays over it.
-            if (location.pathname === '/core.html' && typeof openAdminDashboard === 'function' && typeof showAdminDashTab === 'function') {
-                try { openAdminDashboard(); showAdminDashTab('registrations'); } catch (err) { /* the tab is still one click away */ }
-            } else location.href = '/core.html#registrations';
-            return;
+        if (!el) {
+            styles();
+            el = document.createElement('div');
+            el.id = ID;
+            el.setAttribute('role', 'status');
+            el.innerHTML = `<span data-n></span><a href="/core.html#registrations">Review</a><button type="button" aria-label="Hide this note" title="Hide this note">✕</button>`;
+            el.querySelector('a').addEventListener('click', open);
+            el.querySelector('button').addEventListener('click', () => { setSeen(current); close(); });
+            document.body.appendChild(el);
         }
-        const r = b.closest('.lap-row'); if (!r) return;
-        const name = r.querySelector('b') ? r.querySelector('b').firstChild.textContent : 'this person';
-        if (act === 'Rejected' && !confirm(`Decline ${name}'s registration? They will need to register again.`)) return;
-        r.dataset.saving = '1';
-        r.querySelectorAll('button').forEach(x => { x.disabled = true; });
-        try {
-            const res = await fetch('/api/update-status', {
-                method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ userId: Number(r.dataset.id) || r.dataset.id, newStatus: act })
-            });
-            const d = await res.json().catch(() => null);
-            if (!res.ok || !d || !d.success) throw new Error((d && d.error) || 'Could not save that — try again.');
-            toast(act === 'Approved' ? `✓ ${name} approved.` : `${name}'s registration declined.`, 'success');
-        } catch (err) {
-            delete r.dataset.saving;
-            r.querySelectorAll('button').forEach(x => { x.disabled = false; });
-            toast(err.message || 'Could not save that — try again.', 'error');
-            return;
-        }
-        r.remove();
-        const el = document.getElementById(ID); if (el) retitle(el);
-        // Master Control's Registrations list, when this page shows it.
-        if (document.getElementById('registrations-list') && typeof loadUsersData === 'function') { try { loadUsersData(); } catch (err) {} }
+        // (older browsers without :has(): keep clear of the floating Back button all the same)
+        el.classList.toggle('above-back', !!document.querySelector('.pn-back.pn-float'));
+        el.querySelector('[data-n]').textContent = `📝 ${n} registration${n === 1 ? '' : 's'} waiting for a decision`;
     }
 
     return { wanted, sync, close };

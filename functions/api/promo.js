@@ -8,7 +8,7 @@
 //                         owner must be a paying client)
 //   CLAIM { item }        a trainee: take a Suite that is free for them (a launch slot, or a free referral reward)
 //   START { slots, days } / STOP     Master: switch the launch promo on (the window counts from now) or off
-import { json, requireSession, logActivity, isMaster } from '../_utils.js';
+import { json, requireSession, logActivity, isMaster, connectionKey } from '../_utils.js';
 import { ensureTables, itemInfo, setAccess } from './payments.js';
 import { ensurePromoTables, launchState, isPaying, codeOf, cleanCode, offerFor, nextMilestone, LAUNCH_ITEM, HALF_AT, FREE_AT, FRIEND_PCT } from '../_promo.js';
 
@@ -87,10 +87,28 @@ export async function onRequestPost({ request, env }) {
             const launch = await launchState(db), offer = await offerFor(db, me.username, item, launch);
             if (!offer || offer.pct < 100) return json({ success: false, error: launch.started && item === LAUNCH_ITEM && !launch.on ? 'The launch promo has ended: all free slots are taken.' : 'This Suite is not free for you.' }, 409);
             if (offer.kind === 'launch') {
+                // One free launch slot per connection a day (PROMO_CLAIMS_PER_CONNECTION, default 1). Anyone can make a
+                // trainee account now with no approval step, so without this one person could sign up again and again
+                // and take a slot each time. The place is taken first, in one statement, and given back if the slot is not.
+                const from = connectionKey(request), per = Math.max(1, Number(env.PROMO_CLAIMS_PER_CONNECTION) || 1), today = new Date().toISOString().slice(0, 10);
+                if (from) {
+                    await db.prepare(`CREATE TABLE IF NOT EXISTS promo_claim_connections (ip TEXT NOT NULL, day TEXT NOT NULL, username TEXT NOT NULL, PRIMARY KEY (ip, day, username))`).run();
+                    await db.prepare(`INSERT OR IGNORE INTO promo_claim_connections (ip, day, username) SELECT ?, ?, ? WHERE (SELECT COUNT(*) FROM promo_claim_connections WHERE ip = ? AND day = ? AND username <> ?) < ?`)
+                        .bind(from, today, me.username, from, today, me.username, per).run();
+                    const held = await db.prepare(`SELECT 1 AS ok FROM promo_claim_connections WHERE ip = ? AND day = ? AND username = ?`).bind(from, today, me.username).first();
+                    if (!held) {
+                        await log('PROMO_CLAIM_REFUSED', { item, why: 'connection' });
+                        return json({ success: false, error: 'A free launch slot was already claimed from this internet connection today. Each connection gets one a day. Please try again tomorrow, or from your own connection.', code: 'ONE_PER_CONNECTION' }, 429);
+                    }
+                    if (Math.random() < 0.05) await db.prepare(`DELETE FROM promo_claim_connections WHERE day < date('now', '-7 days')`).run();
+                }
                 // one statement: a slot is taken only while slots are left (two people at the same moment can't both get the last one)
                 const r = await db.prepare(`INSERT INTO promo_claims (username, item) SELECT ?, ? WHERE (SELECT COUNT(*) FROM promo_claims WHERE item = ?) < ?
                     AND NOT EXISTS (SELECT 1 FROM promo_claims WHERE username = ?)`).bind(me.username, item, item, launch.slots, me.username).run();
-                if (!(r && r.meta && r.meta.changes)) return json({ success: false, error: 'Sorry, the last free slot was just taken.' }, 409);
+                if (!(r && r.meta && r.meta.changes)) {
+                    if (from) await db.prepare(`DELETE FROM promo_claim_connections WHERE ip = ? AND day = ? AND username = ?`).bind(from, today, me.username).run();
+                    return json({ success: false, error: 'Sorry, the last free slot was just taken.' }, 409);
+                }
             } else {
                 const r = await db.prepare(`UPDATE referral_rewards SET used_at = datetime('now'), used_item = ? WHERE id = ? AND username = ? AND used_at IS NULL`).bind(item, offer.rewardId, me.username).run();
                 if (!(r && r.meta && r.meta.changes)) return json({ success: false, error: 'That reward was already used.' }, 409);

@@ -676,7 +676,7 @@
                     <div class="ov-kpi" role="listitem" title="Approved admin + trainee accounts"><span>Total Users</span><b class="admin-stat" id="admin-stat-total-users">0</b></div>
                     <div class="ov-kpi good" role="listitem" title="Active in the last 60 seconds"><span>Online</span><b class="admin-stat" id="admin-stat-online">0</b></div>
                     <div class="ov-kpi" role="listitem" title="Approved accounts not currently active"><span>Offline</span><b class="admin-stat" id="admin-stat-offline">0</b></div>
-                    <div class="ov-kpi warn" role="listitem" title="Registrations awaiting review (Log-in Approvals)"><span>Pending Registration</span><b class="admin-stat" id="admin-stat-pending">0</b></div>
+                    <div class="ov-kpi warn" role="listitem" title="Registrations still waiting for a decision (Log-in Approvals). New trainees are let in at sign-up, so this is usually 0."><span>Pending Registration</span><b class="admin-stat" id="admin-stat-pending">0</b></div>
                     <div class="ov-kpi" role="listitem" title="Pause / Resume from Site Lock &amp; Access Control"><span>Activity State</span><b class="admin-stat" id="ov-pause-state">Active</b></div>
                     <div class="ov-kpi" role="listitem" title="Lock / Unlock from Site Lock &amp; Access Control"><span>Access State</span><b class="admin-stat" id="ov-lock-state">Unlocked</b></div>
                     <div class="ov-kpi" role="listitem" title="Manage from Broadcast &amp; Ping"><span>Current Alert</span><b class="admin-stat" id="ov-alert-state">None Active</b></div>
@@ -692,7 +692,7 @@
             <!-- REGISTRATIONS -->
             <div class="mc-pane" id="admin-dash-registrations">
                 <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;">
-                    <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin:0;">Log-in approvals: every registration waiting, 🧑‍🏫 admins on their own, then trainees (oldest registration first), whether someone signed up on the login screen or an admin set the account up here. <b>Approve</b> moves the account into the <b>Users</b> tab and turns the login on.</p>
+                    <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin:0;">New trainees are let in as soon as they sign up, and an account you make with <b>+ Create account</b> works at once, so this list is usually empty. What can still wait here: an Admin sign-up (always checked by an administrator), an older registration, or a sign-up that was held back. <b>Approve</b> turns the login on and moves the account into the <b>Users</b> tab; <b>Decline</b> keeps it out. To stop an account that is already in, use <b>Suspend</b> or <b>Revoke</b> in <b>Users</b>.</p>
                     <button class="btn-primary" style="padding:10px 18px;font-size:15px;font-weight:900;border-radius:8px;flex-shrink:0;" onclick="openCreateUser()">+ Create account</button>
                 </div>
                 <div id="registrations-list"></div>
@@ -700,7 +700,7 @@
 
             <!-- USERS -->
             <div class="mc-pane" id="admin-dash-users">
-                <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin-bottom:16px;">All approved logins: the trainees in one table by name, 🧑‍🏫 admins on their own (click a section to open or close it). <b>Edit</b> changes a login's name, email, username or password; <b>Suspend</b>, <b>Restore</b> and <b>Revoke</b> (the whole account) are on each row. For one program at a time, use <b>Program Access</b>.</p>
+                <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin-bottom:16px;">All logins that are let in: the trainees in one table by name, 🧑‍🏫 admins on their own (click a section to open or close it). <b>Edit</b> changes a login's name, email, username or password; <b>Suspend</b>, <b>Restore</b> and <b>Revoke</b> (the whole account) are on each row. For one program at a time, use <b>Program Access</b>.</p>
                 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fffdf0;">
                     <button class="btn-primary" id="users-revoked-sweep-btn" style="padding:10px 18px;font-size:15px;font-weight:800;border-radius:8px;" onclick="usersRevokedSweep()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m19.5 3.5-7 7"/><path d="M9.6 9.6 14.4 14.4 11 20.5c-3.5-.6-6.4-3.5-7-7z"/><path d="M6 17.5l2.5-2.5"/></svg>Wipe revoked trainees from every program</button>
                     <span style="font-size:15px;font-weight:600;color:#0f1b4d;line-height:1.6;flex:1;min-width:240px;"><b>Revoke</b> takes a trainee out of every training program (Foundational, EA / PA, Case Management, PD Claims, Medsum &amp; Demand, Lien Negotiator), so they leave every sheet, ranking and record there. This button does the same for anyone revoked <b>before</b> that: their records are filed to the records folder (or downloaded), then deleted.</span>
@@ -1119,7 +1119,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
     <script src="/portal-nav.js"></script>
 <script src="app.js"></script>
-    <script src="portal.js"></script>
+    <script src="portal.js?v=20261217"></script>
     <script src="/mc-directory.js"></script>
     <script src="/people-access.js"></script>
     <script src="/online-activity.js"></script>

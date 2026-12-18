@@ -764,7 +764,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
 <script src="app.js"></script>
-<script src="portal.js"></script>
+<script src="portal.js?v=20261217"></script>
 <script src="/refresh-all.js"></script>
 <script src="/name-fit.js"></script>
 <script src="/tool-tips.js"></script>
@@ -928,13 +928,13 @@
         'MASS TORT', 'PROPERTY DAMAGE', 'REAL ESTATE LAW'
     ];
 
-    // The number of registrations waiting for approval, on the 📝 Registrations link (admins only).
+    // The number of registrations still waiting for a decision (a trainee is let in at sign-up, so usually none), on the 📝 Registrations link (admins only).
     async function showPendingRegistrations() {
         try {
             const res = await fetch('/api/users', { credentials: 'include' });
             if (!res.ok) return;
             const users = await res.json();
-            const n = (Array.isArray(users) ? users : []).filter(u => u.status === 'Pending' && u.userType === 'Trainee').length;
+            const n = (Array.isArray(users) ? users : []).filter(u => u.status === 'Pending').length;
             const b = document.getElementById('idx-reg-badge');
             if (b && n > 0) { b.textContent = n; b.classList.add('has'); }
         } catch (e) { /* no badge */ }

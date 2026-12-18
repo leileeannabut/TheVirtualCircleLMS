@@ -47,7 +47,7 @@ The signed-in portal: Virtual Circle Training Hub, dashboard, progress, attendan
 | `mc-directory.js` | 150 | Master Control 🧭 Dashboard & Directory (core.html): every admin feature in one grouped table with live status, Open and ⓘ How to use pop-outs; adds the same How to use bar to every panel. |
 | `flashcards.html` | 150 | 🃏 Flash Cards Daily Digest (Beyond-Legal Skills card): one card a day from Rules, Trivia, Terminologies, Process and FAQs decks; signed-in only. |
 | `portal-nav.js` | 166 | Shared nav: PortalNav.html/adminHtml top bars, System Management menu, trainee-view switch, logout, injected styles, floating Back-button safety net. |
-| `portal.js` | 835 | Public-portal runtime: registration/login, password validation, input filters, sound engine, full-screen alert, site lock/pause UI, pings, and the consolidated /api/live poller. |
+| `portal.js` | 835 | Public-portal runtime: registration/login, password validation, input filters, sound engine, full-screen alert, site lock/pause UI, pings, the small note for registrations still waiting (PendingNote), and the consolidated /api/live poller. |
 | `programs.html` | 682 | Virtual Circle Training Hub: grouped program cards with access request/approve flow, SSO launch wake-up, admin queue, client-side certificate PDF. |
 | `progress.html` | 136 | Admin Trainee Progress & Feedback shell: admin gate, styles and hero; all rendering lives in progress-records.js. |
 | `simulators.html` | 108 | REALeX hub: card grid from the SIMULATORS array plus recent results table (admin sees all trainees). |
@@ -140,7 +140,7 @@ Login/session plumbing, user management, site lock/pause/alert, logs and monitor
 | `functions/api/admin-password-check.js` | 87 | Admin-only GET/POST page that tests the typed admin password against every platform's admin sign-in. |
 | `functions/api/alert.js` | 73 | GET active alert (public); POST set / DELETE stop an alert (admin), logged to env.DB activity_log. |
 | `functions/api/announcement.js` | 60 | GET public announcement ticker text; POST/DELETE set or clear it (admin), stored in TRAINING_DB site_settings. |
-| `functions/api/create-user.js` | 111 | POST /api/create-user (admin): a trainer makes an account for someone — same checks as registration (no batch asked), creates a Pending users row for an administrator to approve. |
+| `functions/api/create-user.js` | 112 | POST /api/create-user (admin): a trainer makes an account for someone, with the same checks as registration (no batch asked). The account is live at once, stored as an Approve would leave it (`newAccountState`). |
 | `functions/api/heartbeat.js` | 62 | GET who's-online list (admin); POST session heartbeat upsert with lighter-than-requireSession checks. |
 | `functions/api/launch.js` | 176 | GET /api/launch: opens a program or tool for the signed-in person with a short-lived signed SSO ticket (trainee/admin/system variants), plus landing/?to= routing, callsQuery and messagesQuery (the CMS's 💬 Client Messaging). |
 | `functions/api/live.js` | 22 | GET /api/live: one-request aggregation of site-state, alert and pings for every open page's 20s poll. |
@@ -148,7 +148,7 @@ Login/session plumbing, user management, site lock/pause/alert, logs and monitor
 | `functions/api/logout.js` | 25 | POST /api/logout: logs the logout, deletes the heartbeat row, clears the cookie; deliberately skips requireSession. |
 | `functions/api/me.js` | 19 | GET /api/me: who is signed in on this browser, restarts the heartbeat; special-cases the Master Account. |
 | `functions/api/pings.js` | 68 | GET new pings for the signed-in user (poll with ?since); POST send a ping to all or named users (admin). |
-| `functions/api/register.js` | 79 | POST /api/register: public self-registration (no batch or start date asked; the sign-up date is stored as training_start_date), creates a Pending users row after field/password/tombstone checks. |
+| `functions/api/register.js` | 203 | POST /api/register: public self-registration (no batch or start date asked; the sign-up date is stored as training_start_date). A trainee is let in straight away (status Approved + batch value, `newAccountState`); an Admin sign-up or a held one waits as Pending. Origin, site-lock, trap-field, field-format, one-email, per-connection and per-day checks. |
 | `functions/api/revoke-user.js` | 85 | POST /api/revoke-user (admin): permanent revocation — backup, tombstone, delete row, and wipe their records on the Portal and in all six training programs (`_purge.js` findCourseRecords), so they leave every program's records. |
 | `functions/_programs.js` | 20 | The one list of training programs in the course KV (topic, id, label, prefix): Revoke and Program Access reach every program on it. A new program: see `COURSE-PROGRAMS.md`. |
 | `functions/api/revoked-sweep.js` | 80 | POST /api/revoked-sweep (admin): Users → 🧹 Wipe revoked trainees from every program — the same wipe for accounts revoked before, backup first. |
@@ -158,7 +158,7 @@ Login/session plumbing, user management, site lock/pause/alert, logs and monitor
 | `functions/api/sso-check.js` | 52 | Admin-only GET page that signs a test ticket and tries it on every program's /api/auth/portal. |
 | `functions/api/ticket-login.js` | 45 | POST /api/ticket-login: signs a trainee in to the Portal from a course's signed ticket, so a simulator a course opens doesn't ask them to log in again — the same step _middleware.js does for a page's own ?ticket=. |
 | `functions/api/update-access.js` | 42 | POST /api/update-access (admin): Suspend / Reactivate an approved account. |
-| `functions/api/update-status.js` | 40 | POST /api/update-status (admin): Approve / Reject a pending registration, auto-filling the internal batch value (B+MMDDYY of the sign-up date) on approval; an Admin / Trainer registration is the Master Account's to decide. |
+| `functions/api/update-status.js` | 51 | POST /api/update-status (admin): Approve / Decline a registration still waiting, by any Admin or the Master Account; Approve stores `approvedAccountState` (the internal batch value for a trainee, none for an Admin). Written only if the account has not changed meanwhile. |
 | `functions/api/update-user.js` | 80 | POST /api/update-user (admin): edit batch/name/email/username/password; moves username-keyed data across TRAINING_DB tables and kills open sessions. |
 | `functions/api/users.js` | 32 | GET /api/users (admin): all accounts without passwords, with formatted names. |
 | `functions/api/verify-ticket.js` | 42 | POST /api/verify-ticket: verifies a Portal SSO ticket for sites that don't hold the shared secret (CMS, RING CIRCLE fallback). |
@@ -190,7 +190,7 @@ Sim results and reviews, program progress, attendance (hidden), the AI gateway a
 | `functions/api/drafting-drafts.js` | 140 | Drafting letters saved to the trainee's account (D1 `drafting_drafts`): GET mine / one letter (admins: a trainee's), POST a draft with `base` (409 DRAFT_NEWER: an older copy never replaces a newer one) or delete (Start over). |
 | `functions/api/gcal-reviews.js` | 314 | Google Calendar Sim submissions and drafts: submit → background AI review (waitUntil, retries, stale-run detection), trainer feedback, finalize/reopen/retry, per-track AI rules, 409-guarded draft saves. |
 | `functions/api/gcal-schedule.js` | 158 | The attorney's editable weekly schedule per track (gcal_schedule / gcal_schedule_tracks) plus the trainers' color coding (gcal_schedule_colors); GET signed-in, PUT/DELETE admin-only. |
-| `functions/api/leaderboard.js` | 66 | Ranks approved trainees by average graded score, ties broken by completed count. |
+| `functions/api/leaderboard.js` | 66 | Ranks approved trainees by average graded score, ties broken by completed count. Only trainees who have handed something in are listed. |
 | `functions/api/lectures.js` | 60 | Lectures CRUD: GET for any session, POST/DELETE admin-only. |
 | `functions/api/program-progress.js` | 401 | Admin cross-program progress: reads course KV trainee/feedback/tfeedback under a 950-op budget, merges D1 simulator/calsim/gcal-review/submission summaries; restore/Save-to-Drive of groups archived before, with D1 snapshots. |
 | `functions/api/progress.js` | 112 | Portal activity progress: per-trainee completion %, pending checks and average score; admin gets everyone sorted by name, a trainee gets self + an average. |
@@ -198,7 +198,7 @@ Sim results and reviews, program progress, attendance (hidden), the AI gateway a
 | `functions/_community.js` | 148 | The Circle's store: community_members / _briefs / _jobs / _reports (TRAINING_DB, made on first use), the $5 floor, Founding 50 and Circle Insider rules, input cleaning, what a public job / alert may show. Also community_sends, the emails_off / welcome_sent_at columns (added to an older table), COMMUNITY_URL. |
 | `functions/_community-mail.js` | 305 | The Circle's emails: the confirmation (a signed link to the join page, where a button confirms; nothing else is sent to an address until then), the welcome (once per member), the Job Drop and Radar email (items since the last send, 500 a request, resumable, locked), signed member unsubscribe links, the desk's mail state. |
 | `functions/api/community.js` | 356 | The Circle's API: public stats / jobs / radar / member lookup and JOIN / BRIEF / REPORT (origin, trap field, body cap, per-address and daily limits, no IP stored); admin list and MEMBER_ / BRIEF_ / JOB_ / REPORT_ actions. JOIN sends the welcome; admin MAIL_TEST / MAIL_SEND. |
-| `functions/api/sim-ai.js` | 29 | AI endpoint for the Portal's own simulators: session (or guardPublicSim) then runAi with the shared budget. |
+| `functions/api/sim-ai.js` | 29 | AI endpoint for the Portal's own simulators: session (or guardPublicSim) then runAi with the shared budget. A trainee with no Suite yet has a daily allowance of their own (AI_FREE_ACCOUNT_DAILY). |
 | `functions/api/sim-results.js` | 86 | Sim results store (D1 simulator_results): POST saves a run, GET returns admin's latest 200 or the user's own 50. |
 | `functions/api/submissions.js` | 196 | Activity submissions: trainee SUBMIT with server-side objective grading (auto-finalize unless essay), waitUntil AI review, admin GRADE. |
 | `functions/api/topics.js` | 134 | Topic/program access control: public topic list when signed out (unless locked), trainee REQUEST_ACCESS, admin GRANT/APPROVE/DENY/MARK_PASSED (shown as Mark completed; stored status 'Passed' = Completed) with upserts and logging. |
@@ -209,7 +209,7 @@ The Checks suite (node + Playwright) and the Uptime monitor.
 
 | File | Lines | What it is |
 |---|---|---|
-| `.github/scripts/admin-approval.mjs` | 85 | functions/api/update-status.js + api/create-user.js: a trainer may set an Admin / Trainer account up but only the Master Account approves or rejects one; a trainer still approves a trainee, and the approval fills in the internal batch value. |
+| `.github/scripts/admin-approval.mjs` | 85 | functions/api/update-status.js + api/create-user.js: an account a trainer makes is live at once (Admin with no batch value, trainee with one); any trainer or the Master Account approves or declines a registration still waiting; Decline, Suspend and Revoke lock the person out; two decisions at once cannot both win. |
 | `.github/scripts/ai-gateway.mjs` | 223 | functions/_ai-gateway.js + api/ai-gateway.js: one shared ledger across flows, minute/daily/per-user/module-share limits, key-pool failover and rest, relay fallback, AI_PREFER=gemini order, live-token cost, abort deadlines, review reserve, endpoint auth. |
 | `.github/scripts/batch.mjs` | 42 | Internal batch values: nextBatchId (functions/_utils.js) mints B+MMDDYY; app.js batchLabel/batchCohort read older IDs (no page shows a batch any more). |
 | `.github/scripts/blueprint.cjs` | 143 | Orientation decks and PDFs: trainee vs admin tracks, PDF page-per-slide with deploy stamp, consistent numbering across page counter, PDF footers/headers and the engine's own deck. |
@@ -230,7 +230,8 @@ The Checks suite (node + Playwright) and the Uptime monitor.
 | `.github/scripts/master-control.mjs` | 71 | One sign-in for admins: a trainer's own approved admin account opens Master Control's APIs and a trainee cannot; only the master account may LOCK, and UNLOCK takes the master password (and says so when the secret is missing). |
 | `.github/scripts/my-evaluations.cjs` | 66 | Trainee's My Evaluations page: drafts with a way back in, submitted statuses, final report + PDF button, New flag clears, trainer and signed-out views, phone width. |
 | `.github/scripts/requests.cjs` | 88 | Request budget from an open page: one /api/live per 20 s (none in a background tab), heartbeat per 30 s, lock/alert/ping from /api/live shown, since= cursor, signed-out asks no pings. |
-| `.github/scripts/registration.mjs` | 77 | Registering on the Portal: any password of 8+ characters, the registration lands as Pending for Master Control → Registrations, the same password signs in once approved, and the claim-account feature stays gone. |
+| `.github/scripts/pending-note.cjs` | 129 | In a browser: an admin page with registrations still waiting shows no pop-up, only a small note with the count that can be put away; a trainee never sees it; the registration page says the account is ready (or that an administrator checks an Admin account first) and sends the trap field empty. |
+| `.github/scripts/registration.mjs` | 77 | Registering on the Portal: any password of 8+ characters; a trainee is let in at once in the same state an Approve gives and signs in with no admin step; an Admin sign-up waits; the anti-abuse checks; older Pending rows still cannot sign in; and the claim-account feature stays gone. |
 | `.github/scripts/set-password.mjs` | 80 | A new trainer chooses a first password at sign-in; Forgot password resets with username + registered email; the account stays Approved; the no-password marker never signs in; the old unclaimed accounts aren't offered it. |
 | `.github/scripts/trainer-names.mjs` | 50 | A trainee never sees a trainer's username: pings show the sender's name ("Trainer" if none), lectures/activities leave out created_by for trainees; admins still see usernames. |
 | `.github/scripts/ringchannel.mjs` | 92 | /api/launch?tool=ringchannel: trainee and admin tickets verified by verify-ticket, admins get tickets nowhere else, ?to=aicall/calls/console, portal pages link to it. |

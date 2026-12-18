@@ -135,7 +135,7 @@ After adding secrets, click **Deploy** (or push any commit) so they take effect.
 3. **Financials → Payment methods:** fill in GCash / bank / Wise / PayPal details shown at checkout.
 4. **Financials → 🎁 Promo:** when you're ready to launch, set the free slots (default **50**) and days (default 5) and
    press **Start**. The banner appears on the landing page.
-5. Register a test trainee in a private window (`/registration.html`), approve them, and walk through a Suite and checkout.
+5. Register a test trainee in a private window (`/registration.html`), sign in straight away (there is no approval step), and walk through a Suite and checkout.
 
 ---
 
@@ -274,7 +274,7 @@ Domains & Routes → Add → Custom domain** (e.g. `bootcamp.yourdomain.com`). D
 
 - [ ] Landing page opens; **Log In**, **Enrol now**, **Get the app** work on a phone.
 - [ ] Master Account signs in at `/admin-login.html`.
-- [ ] A test trainee can register, be approved, open a Suite and its lessons.
+- [ ] A test trainee can register, sign in straight away, open a Suite and its lessons.
 - [ ] Prices and payment methods show at checkout; a PayMongo **test** payment unlocks the Suite by itself.
 - [ ] A simulator activity gives automatic AI feedback (needs `ANTHROPIC_API_KEY`).
 - [ ] `/start.html` quiz works; Financials → 📈 Funnel shows the visit.

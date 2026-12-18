@@ -21,7 +21,7 @@ CREATE TABLE site_state (id INTEGER PRIMARY KEY, locked INTEGER, locked_by_batch
 CREATE TABLE activities (id INTEGER PRIMARY KEY, type TEXT, status TEXT, questions TEXT);
 CREATE TABLE submissions (id INTEGER PRIMARY KEY, activity_id INTEGER, trainee_username TEXT, status TEXT, score INTEGER, auto_score INTEGER);
 INSERT INTO site_state VALUES (1, 0, NULL, 0, NULL);
-INSERT INTO users VALUES ('1','ann','Ann',NULL,'Lee',NULL,'Approved','Trainee','B1'), ('2','boss','Bo',NULL,'Trainer',NULL,'Approved','Admin','A1');
+INSERT INTO users VALUES ('1','ann','Ann',NULL,'Lee',NULL,'Approved','Trainee','B1'), ('3','newbie','Just',NULL,'Signedup',NULL,'Approved','Trainee','B1'), ('2','boss','Bo',NULL,'Trainer',NULL,'Approved','Admin','A1');
 INSERT INTO heartbeats VALUES ('ann','Ann Lee','B1','Trainee',NULL,datetime('now')), ('boss','Bo','A1','Admin',NULL,datetime('now'));
 INSERT INTO activities VALUES (1,'Activity','Published',NULL), (2,'Activity','Closed',NULL), (3,'Activity','Published','[{"id":"a","type":"mcq","points":2},{"id":"b","type":"mcq","points":2}]'), (4,'Activity','Draft',NULL), (5,'Activity','Unpublished',NULL), (6,'Lesson Deck','Published',NULL);
 INSERT INTO submissions VALUES (1,1,'ann','Graded',90,NULL), (2,2,'ann','Graded',80,NULL), (3,3,'ann','Graded',3,3), (4,99,'ann','Graded',70,NULL);`);
@@ -37,6 +37,9 @@ const n = ann && (ann.activitiesCompleted ?? Number(ann[1]));
 if (n !== 3) fail(`the leaderboard should count 3 activities completed, not the archived one: ${JSON.stringify(l).slice(0, 400)}`);
 // (data-safety review 2026-11-19) a grade stored the old way, in raw points (3 of activity 3's 4 points), reads as 75%:
 // Ann's average is (90 + 80 + 75 + 70) / 4 = 78.8
+// an account is let in the moment someone signs up (no approval step): it is not shown to everyone until it hands something in
+if ((l.leaderboard || []).some(r => /Signedup/.test(r.fullName))) fail('a trainee who has handed nothing in should not be on the leaderboard');
+if ((l.leaderboard || []).length !== 1 || l.leaderboard[0].rank !== 1) fail(`the leaderboard should list only trainees with work handed in: ${JSON.stringify(l.leaderboard)}`);
 const lb = (l.leaderboard || []).find(r => r.fullName === 'Ann Lee');
 if (!lb || lb.rating !== 78.8) fail(`an old raw-points grade reads as its percentage on the leaderboard: ${JSON.stringify(lb)}`);
 if (!/"avgScore":78.8/.test(p)) fail(`and on progress: ${p.slice(0, 300)}`);

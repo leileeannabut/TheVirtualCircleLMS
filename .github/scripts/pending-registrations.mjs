@@ -1,7 +1,11 @@
-// ⏳ The new-registration popup's list (functions/api/pending-registrations.js, read through /api/live?pending=1).
-// Checks: trainers only (a trainee and a signed-out browser get nothing); a trainer sees every pending registration,
-// a trainee's and an Admin / Trainer's (any trainer decides either); approved and
-// rejected accounts are never listed; /api/live carries the list only when asked (?pending=1).
+// 📝 The list of registrations still waiting for a decision (functions/api/pending-registrations.js, read through
+// /api/live?pending=1). It feeds the small "waiting" note a trainer sees (portal.js, PendingNote): a trainee who
+// signs up is let in straight away, so the list is normally empty and holds only Admin / Trainer sign-ups, older
+// registrations and held sign-ups.
+// Checks: trainers only (a trainee and a signed-out browser get nothing); a trainer sees every waiting registration,
+// a trainee's and an Admin / Trainer's (any trainer decides either); approved and rejected accounts are never
+// listed; /api/live carries the list only when asked (?pending=1); a new trainee sign-up never appears in it, an
+// Admin sign-up does; and portal.js shows a note for it, never the pop-up that could not be closed.
 // Run: node --no-warnings .github/scripts/pending-registrations.mjs   (from the repository root)
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
@@ -26,6 +30,8 @@ const sql = new DatabaseSync(':memory:');
 sql.exec(`CREATE TABLE users (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT, first_name TEXT, mi TEXT, last_name TEXT, suffix TEXT, email TEXT, status TEXT, user_type TEXT, batch_id TEXT, training_start_date TEXT, password TEXT, created_at TEXT DEFAULT (datetime('now')));
 CREATE TABLE heartbeats (username TEXT PRIMARY KEY, full_name TEXT, batch_id TEXT, user_type TEXT, current_case TEXT, last_seen TEXT);
 CREATE TABLE site_state (id INTEGER PRIMARY KEY, locked INTEGER, locked_by_batch TEXT, paused INTEGER, updated_at TEXT);
+CREATE TABLE deleted_users (username TEXT, user_type TEXT, batch_id TEXT, email TEXT, full_name TEXT, deleted_by TEXT, deleted_at TEXT);
+CREATE TABLE activity_log (id INTEGER PRIMARY KEY AUTOINCREMENT, actor_username TEXT, actor_batch TEXT, action TEXT, details TEXT, timestamp TEXT DEFAULT (datetime('now')));
 INSERT INTO site_state VALUES (1, 0, NULL, 0, NULL);
 INSERT INTO users (username, first_name, last_name, email, status, user_type, batch_id, training_start_date) VALUES
  ('matt','Matt','Gan','m@x','Approved','Admin',NULL,NULL),
@@ -36,8 +42,9 @@ INSERT INTO users (username, first_name, last_name, email, status, user_type, ba
 INSERT INTO heartbeats VALUES ('matt','Matt Gan',NULL,'Admin',NULL,datetime('now')),
  ('ana','Ana Cruz','B110126','Trainee',NULL,datetime('now')),
  ('MASTERLEI','System Administrator','MASTER-ADMIN','Admin',NULL,datetime('now'));`);
-const stmt = (q) => { let a = []; const o = { bind: (...x) => { a = x; return o; }, run: async () => sql.prepare(q).run(...a), first: async () => sql.prepare(q).get(...a) || null, all: async () => ({ results: sql.prepare(q).all(...a) }) }; return o; };
+const stmt = (q) => { let a = []; const o = { bind: (...x) => { a = x; return o; }, run: async () => { const r = sql.prepare(q).run(...a); return { success: true, meta: { changes: Number(r.changes) } }; }, first: async () => sql.prepare(q).get(...a) || null, all: async () => ({ results: sql.prepare(q).all(...a) }) }; return o; };
 const env = { DB: { prepare: stmt }, SESSION_SECRET: 'test-secret' };
+const register = await import(put('register.js', fix(fs.readFileSync('functions/api/register.js', 'utf8'))));
 
 const failures = [];
 const check = (ok, m) => { console.log((ok ? 'PASS ' : 'FAIL ') + m); if (!ok) failures.push(m); };
@@ -53,7 +60,7 @@ const trainee = await cookieFor('ana', 'Trainee', 'B110126');
 let r = await read(await pending.onRequestGet({ request: get('/api/pending-registrations', trainer), env }));
 check(r.status === 200 && names(r.body.pending) === 'Nia Reyes, Pat Lim', `a trainer sees the pending trainee and the pending admin: ${names(r.body.pending)}`);
 const nia = (r.body.pending || []).find(x => x.fullName === 'Nia Reyes') || {};
-check(nia.userType === 'Trainee' && nia.email === 'n@x' && nia.trainingStartDate === '2026-11-09' && nia.id, 'with what the popup shows: type, email, start date, id');
+check(nia.userType === 'Trainee' && nia.email === 'n@x' && nia.trainingStartDate === '2026-11-09' && nia.id, 'with what the list needs: type, email, start date, id');
 check(!('password' in nia) && !('username' in nia), 'and nothing it does not need (no password hash, no username)');
 
 r = await read(await pending.onRequestGet({ request: get('/api/pending-registrations', master), env }));
@@ -74,6 +81,26 @@ check(r.status === 200 && r.body.pending === null && r.body.success, `/api/live 
 sql.exec(`UPDATE users SET status = 'Approved' WHERE username IN ('nia', 'pat')`);
 r = await read(await pending.onRequestGet({ request: get('/api/pending-registrations', trainer), env }));
 check(r.status === 200 && Array.isArray(r.body.pending) && r.body.pending.length === 0, 'once approved (here or in Master Control), it leaves the list');
+
+// A trainee who signs up now is let in straight away, so nobody is asked to approve them: they never enter this list.
+const signUp = (body) => register.onRequestPost({ request: new Request('https://p/api/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }), env }).then(read);
+r = await signUp({ firstName: 'Fay', lastName: 'Fresh', email: 'fay@example.com', userType: 'Trainee', username: 'fayfresh', password: 'a-good-password!' });
+check(r.status === 200 && r.body.status === 'Approved', `a new trainee sign-up is let in at once: ${r.status} ${r.body.status || r.body.error}`);
+r = await read(await live.onRequestGet({ request: get('/api/live?pings=1&pending=1', trainer), env }));
+check(r.status === 200 && Array.isArray(r.body.pending) && r.body.pending.length === 0, `and never appears in the waiting list: ${names(r.body.pending)}`);
+// An Admin / Trainer sign-up is never let in by itself: it is the kind of registration that still waits here.
+r = await signUp({ firstName: 'Ada', lastName: 'Askin', email: 'ada@example.com', userType: 'Admin', username: 'adaaskin', password: 'a-good-password!' });
+check(r.status === 200 && r.body.status === 'Pending', `an Admin sign-up waits for an administrator: ${r.status} ${r.body.status || r.body.error}`);
+r = await read(await live.onRequestGet({ request: get('/api/live?pings=1&pending=1', trainer), env }));
+check(r.status === 200 && names(r.body.pending) === 'Ada Askin' && r.body.pending[0].userType === 'Admin', `and shows in the waiting list: ${names(r.body.pending)}`);
+
+// What the page does with the list: a small note with a count, never the pop-up that could not be closed
+// (.github/scripts/pending-note.cjs opens a real page and checks nothing blocks it).
+{
+    const portal = fs.readFileSync('portal.js', 'utf8');
+    check(/&pending=1/.test(portal) && /PendingNote\.sync\(d\.pending\)/.test(portal), 'portal.js still asks /api/live for the list and hands it to the note');
+    check(!/ApprovalPopup|tvcApprovalPopup|aria-modal|alertdialog/.test(portal), 'portal.js has no approval pop-up');
+}
 
 if (failures.length) { console.error(`\n${failures.length} check(s) failed`); process.exit(1); }
 console.log('\nAll pending-registration checks passed.');
