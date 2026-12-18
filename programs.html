@@ -630,6 +630,11 @@
     .tp-btn.ghost { background: #fff; color: var(--tvc-ink, #0f1b4d); box-shadow: inset 0 0 0 1.5px var(--tvc-ink, #0f1b4d); }
     .tp-btn.off { background: var(--tvc-lilac-50, #f6f3ff); color: var(--tvc-muted, #434d74); box-shadow: inset 0 0 0 1px var(--tvc-line, #e2dcf7); cursor: default; }
     .tp-btn:focus-visible { outline: none; box-shadow: var(--ring); }
+    a.tp-btn.tvc-contact, a.topic-action-btn.tvc-contact { cursor: pointer; text-decoration: none; }   /* "Contact us" looks as it did, and now opens an email */
+    a.tp-btn.tvc-contact:hover, a.topic-action-btn.tvc-contact:hover { text-decoration: underline; }
+    .tp-lessons button.tp-lo { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: 4px; }
+    .tp-lessons button.tp-lo:hover { color: var(--tvc-blue, #2545d3); text-decoration: underline; }
+    .tp-lessons button.tp-lo:focus-visible { outline: 2px solid var(--tvc-blue, #2545d3); outline-offset: 2px; }
     .tp-lessons { margin: 24px 30px 0; padding-top: 18px; border-top: 1px solid var(--tvc-line, #e2dcf7); }
     .tp-sub { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--tvc-navy, #182a7a); margin-bottom: 10px; }
     .tp-lessons ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px 18px; counter-reset: l; }
@@ -1185,7 +1190,7 @@
             } else if (status === 'pending') {
                 actionHtml = `<span class="topic-action-btn disabled">Awaiting Admin Approval</span>`;
             } else if (status.startsWith('suspended')) {   // ⏸ an admin paused it (Program Access → Suspend): no asking again until restored
-                actionHtml = `<span class="topic-action-btn disabled" title="Your access is paused for now">Paused: contact us</span>`;
+                actionHtml = `<a class="topic-action-btn disabled tvc-contact" href="${contactHref('My access to ' + t.name + ' is paused')}" title="Your access is paused for now. Email us about it.">Paused: contact us</a>`;
             } else {
                 // not requested yet, or denied: (re)request it
                 actionHtml = `<button class="topic-action-btn request" onclick="requestTopicAccess('${escapeHtml(t.key)}')">Request Access</button>`;
@@ -1270,7 +1275,7 @@
                 : `<button type="button" class="tp-btn gold sm" onclick="VCCheckout.open('suite', 'Full Suite: everything', afterCheckout)">Unlock everything · ${VCCheckout.labelHtml('suite')}</button>`}</div></div>`;
         return `<div class="tp-suite"><b>♛ Full Suite</b><span>Unlock every training and lesson with one payment.</span>
             <div class="tp-suite-act">${st === 'pending' ? '<span class="tp-btn off sm">Payment being confirmed</span>'
-                : `${url ? `<a class="tp-btn gold sm" href="${escapeHtml(url)}" target="_blank" rel="noopener">Pay in full &rarr;</a>` : '<span class="tp-btn off sm">Contact us</span>'}<button type="button" class="tp-btn ghost sm" onclick="requestSuiteUnlock()">I've paid</button>`}</div></div>`;
+                : `${url ? `<a class="tp-btn gold sm" href="${escapeHtml(url)}" target="_blank" rel="noopener">Pay in full &rarr;</a>` : `<a class="tp-btn off sm tvc-contact" href="${contactHref('Full Suite: how do I pay?')}">Contact us</a>`}<button type="button" class="tp-btn ghost sm" onclick="requestSuiteUnlock()">I've paid</button>`}</div></div>`;
     }
     function renderPicker(session, grid) {
         const all = orderedTopics().filter(t => !HIDDEN_TRACKS.includes(t.key) && !PORTAL_TOOLS[t.key]);
@@ -1334,12 +1339,12 @@
             if (built && s.free && !s.isAdmin && s.st !== 'approved' && s.st !== 'passed' && s.st !== 'pending') actions.push(`<button type="button" class="tp-btn blue" onclick="requestTopicAccess('${k}')">Join the program (free)</button>`);
             if (!s.unlocked && !s.free) {
                 if (s.st === 'pending') actions.push(`<span class="tp-btn off">Payment being confirmed</span>`);
-                else if (s.st.startsWith('suspended')) actions.push(`<span class="tp-btn off">Paused: contact us</span>`);
+                else if (s.st.startsWith('suspended')) actions.push(`<a class="tp-btn off tvc-contact" href="${contactHref('My access to ' + t.name + ' is paused')}">Paused: contact us</a>`);
                 else if (coPrice('topic:' + t.key)) {
                     actions.push(coPending('topic:' + t.key) ? `<span class="tp-btn off">Payment being confirmed</span>`
                         : `<button type="button" class="tp-btn gold" onclick="VCCheckout.open('topic:${k}', '${name}', afterCheckout)">Unlock the whole Suite · ${VCCheckout.labelHtml('topic:' + t.key)}</button>`);
                 } else {
-                    actions.push(pay ? `<a class="tp-btn gold" href="${escapeHtml(pay)}" target="_blank" rel="noopener">Pay for the whole training &rarr;</a>` : `<span class="tp-btn off">Contact us to subscribe</span>`);
+                    actions.push(pay ? `<a class="tp-btn gold" href="${escapeHtml(pay)}" target="_blank" rel="noopener">Pay for the whole training &rarr;</a>` : `<a class="tp-btn off tvc-contact" href="${contactHref('I would like to subscribe to ' + t.name)}">Contact us to subscribe</a>`);
                     actions.push(`<button type="button" class="tp-btn ghost" onclick="requestTopicAccess('${k}')">I've paid for the training</button>`);
                 }
             }
@@ -1351,7 +1356,7 @@
             : s.st === 'pending' ? 'Thanks! Your unlock request is with an admin, who checks the payment and opens it for you.'
             : s.st === 'denied' ? 'Your last unlock request was not approved. Pay through the link, then ask again.'
             : coPrice('topic:' + t.key) ? (decks.some(d => d.free) ? 'One lesson is free. Unlock the Suite once to read every lesson, at your own pace.' : 'Unlock the Suite once to read every lesson, at your own pace.')
-            : pay ? 'Pay through the secure link, then press “I’ve paid” and an admin unlocks it for you.' : 'This Suite is by subscription. Contact us to subscribe.';
+            : pay ? 'Pay through the secure link, then press “I’ve paid” and an admin unlocks it for you.' : 'This Suite is by subscription. Press Contact us to subscribe to email us.';
         box.innerHTML = `
             <div class="tp-head" style="${look ? `--tk:${escapeHtml(look[1])}` : ''}">
                 <span class="tp-emblem" aria-hidden="true">${look ? emblem(look[0]) : ''}</span>
@@ -1368,12 +1373,23 @@
             </form>` : ''}`;
     }
     // one lesson (day) in the detail panel: open, or locked until its Suite is paid for (payment is per Suite, never per day)
+    // A lesson the person may read is a button that opens it; a locked one (and every one for a visitor) stays plain text.
     function lessonRow(d, s) {
         const t = escapeHtml(d.title);
-        if (s.isPublic || s.isAdmin || s.unlocked) return `<li><span class="tp-lt">${t}</span></li>`;
-        if (lessonStatus(d.slug) === 'approved') return `<li class="op"><span class="tp-lt">${t}</span><span class="tp-ls ok">Free preview</span></li>`;
+        const go = `<button type="button" class="tp-lt tp-lo" data-slug="${escapeHtml(d.slug)}" onclick="openPickLesson(this.dataset.slug)">${t}</button>`;
+        if (s.isPublic) return `<li><span class="tp-lt">${t}</span></li>`;
+        if (s.isAdmin || s.unlocked) return `<li>${go}</li>`;
+        if (lessonStatus(d.slug) === 'approved') return `<li class="op">${go}<span class="tp-ls ok">Free preview</span></li>`;
         return `<li class="lk"><span class="tp-lt">${t}</span></li>`;
     }
+    function openPickLesson(slug) {
+        const t = __topicsCache.find(x => x.key === __pick);
+        if (!t || !window.VCLessons) return;
+        const mine = window.__myLessons || [];   // (set by the panel: the lessons open to someone who has not unlocked the whole Suite)
+        VCLessons.open(t.key, t.name, mine.length ? mine : undefined, slug);
+    }
+    // "Contact us" opens an email to the bootcamp, with the subject already filled in
+    function contactHref(subject) { return 'mailto:thevirtualcirclevabootcamp@gmail.com?subject=' + encodeURIComponent(subject); }
     function pickTraining(key) {
         if (!key) return;
         __pick = key;

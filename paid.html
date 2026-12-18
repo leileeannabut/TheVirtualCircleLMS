@@ -46,7 +46,7 @@
             if (d.success && !d.waiting) return show('✅', 'All set', 'Your payment is already recorded. Your Suite is open.');
         } catch (e) { /* try again */ }
         if (tries < 8) return setTimeout(check, 3000);
-        show('⏳', 'Still confirming', 'PayMongo has not confirmed the payment yet. Your Suite unlocks by itself once it does. If you were charged and it is still locked after an hour, contact us.');
+        show('⏳', 'Still confirming', 'PayMongo has not confirmed the payment yet. Your Suite unlocks by itself once it does. If you were charged and it is still locked after an hour, <a class="tvc-contact" href="mailto:thevirtualcirclevabootcamp@gmail.com?subject=My%20payment%20has%20not%20unlocked%20my%20Suite" style="color:inherit;font-weight:800;text-decoration:underline;">contact us</a>.');
     }
     check();
 })();

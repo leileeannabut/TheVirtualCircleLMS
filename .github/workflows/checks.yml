@@ -194,3 +194,11 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
         run: node .github/scripts/blueprint.cjs
+      - name: Admin portal (every Open, guide, tab and menu entry works; headings readable; no repeated downloads or stacked timers)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/admin-portal.cjs
+      - name: Training Hub links (Contact us opens an email; lessons open and show their slides)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/hub-links.cjs

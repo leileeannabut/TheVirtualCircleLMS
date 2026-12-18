@@ -14,8 +14,10 @@
     #on-btn { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border: 1px solid rgba(134,239,172,.65); border-radius: 999px; background: rgba(22,101,52,.25); color: #bbf7d0; font: inherit; font-size: 11.5px; font-weight: 800; white-space: nowrap; cursor: pointer; }
     #on-btn:hover, #on-btn[aria-expanded="true"] { background: rgba(22,101,52,.5); color: #fff; }
     #on-btn:focus-visible { outline: 2px solid #b8a5ff; outline-offset: 2px; }
-    #on-btn i { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgba(34,197,94,.6); animation: onPulse 2.2s ease-out infinite; }
-    @keyframes onPulse { 70%, 100% { box-shadow: 0 0 0 6px rgba(34,197,94,0); } }
+    #on-btn i { position: relative; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
+    /* the pulse is a second dot that grows and fades (transform and opacity only, so the browser animates it without redrawing the page 60 times a second) */
+    #on-btn i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(34,197,94,.6); animation: onPulse 2.2s ease-out infinite; will-change: transform, opacity; }
+    @keyframes onPulse { 0% { transform: scale(1); opacity: 1; } 70%, 100% { transform: scale(2.5); opacity: 0; } }
     #on-pop { position: fixed; z-index: 60; width: min(420px, calc(100vw - 24px)); max-height: min(70vh, 560px); overflow: auto; border-radius: 16px; background: #fffdf8; border: 1px solid rgba(245,196,81,.55); box-shadow: 0 30px 60px -20px rgba(11, 31, 94,.7); color: #0f1b4d; }
     #on-pop[hidden] { display: none; }
     #on-pop .on-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; background: linear-gradient(135deg, #182a7a, #2D3762); color: #fff; border-bottom: 2px solid #c9a227; }
@@ -31,7 +33,7 @@
     #on-pop li .n { font-weight: 800; color: #0f1b4d; }
     #on-pop li .w { margin-left: auto; font-size: 11.5px; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 55%; text-align: right; }
     #on-pop .on-none { padding: 4px 16px 10px; font-size: 12.5px; color: #64748b; }
-    @media (prefers-reduced-motion: reduce) { #on-btn i { animation: none; } }`;
+    @media (prefers-reduced-motion: reduce) { #on-btn i::after { animation: none; opacity: 0; } }`;
 
     const live = r => { const s = secsAgo(r.last_seen); return s !== null && s <= GRACE; };
     const item = r => `<li><span class="n">${esc(r.full_name || r.username)}</span><span class="w" title="${esc(r.current_case || '')}">${esc(r.current_case || agoText(secsAgo(r.last_seen)))}</span></li>`;
