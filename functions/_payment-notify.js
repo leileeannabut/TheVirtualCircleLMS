@@ -2,7 +2,7 @@
 // bank transfer, Wise, PayPal: functions/api/payments.js SUBMIT). Not a routed endpoint.
 //
 // It goes to PAYMENTS_NOTIFY_EMAIL (default thevirtualcirclevabootcamp@gmail.com) through Postmark's transactional stream
-// (functions/_email.js), and needs POSTMARK_SERVER_TOKEN and EMAIL_FROM. Without them nothing is sent and nothing breaks:
+// (functions/_email.js), and needs email set up (the Gmail script or Postmark: _email.js). Without it nothing is sent and nothing breaks:
 // the payment still waits in Financials → "Waiting to verify", as always.
 //
 // The email carries two buttons, "Payment received: unlock" and "Not received: reject". Each is a signed link to
@@ -12,7 +12,7 @@
 //   • good for 7 days, and only while the payment is still Submitted (so it works once: after a decision it is spent);
 //   • opening it never acts by itself (mail scanners open links): the page shows the payment and one button that POSTs.
 import { b64url, MASTER_USERNAME } from './_utils.js';
-import { sendTransactionalEmail } from './_email.js';
+import { sendTransactionalEmail, mailProvider } from './_email.js';
 
 export const DEFAULT_NOTIFY_EMAIL = 'thevirtualcirclevabootcamp@gmail.com';
 export const DECISION_TTL_SECONDS = 7 * 24 * 60 * 60;
@@ -80,7 +80,7 @@ export async function checkDecisionLink(env, link, payment, now = Math.floor(Dat
 // p: the payment row; who: { username, fullName }. Never throws, never in the way of the submission. → { ok, error, skipped }
 export async function notifyOwnerOfPayment(env, origin, p, who) {
     try {
-        if (!(env && env.POSTMARK_SERVER_TOKEN && env.EMAIL_FROM)) return { ok: false, skipped: true, error: 'Email is not configured.' };
+        if (!mailProvider(env)) return { ok: false, skipped: true, error: 'Email is not configured.' };
         const [approve, reject] = await Promise.all([decisionUrl(env, origin, p, 'approve'), decisionUrl(env, origin, p, 'reject')]);
         const name = String((who && who.fullName) || '').trim() || p.username;
         const amount = money(p.amount, p.currency) + ' (' + p.currency + ')';

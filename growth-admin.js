@@ -40,7 +40,7 @@
         try { S = await api('/api/growth'); } catch (e) { $('gr-chips').innerHTML = `<span class="gr-chip warn">${esc(e.message)}</span>`; return; }
         const st = S.status;
         $('gr-chips').innerHTML = [
-            [st.email, st.email ? 'Email on' : 'Email off (no Postmark)'], [st.ai, st.ai ? 'AI writing on' : 'Templates (no AI key)'],
+            [st.email, st.email ? 'Email on' : 'Email off (not set up)'], [st.ai, st.ai ? 'AI writing on' : 'Templates (no AI key)'],
             [st.canonicalSet, st.canonicalSet ? 'Canonical URL set' : 'Canonical URL not set'], [!!st.lastTick, st.lastTick ? 'Jobs last checked ' + when(st.lastTick) + ' UTC' : 'Jobs not checked yet']
         ].map(([ok, t]) => `<span class="gr-chip ${ok ? 'ok' : 'warn'}">${esc(t)}</span>`).join('');
         fillSeo(); renderJobs(); renderLog(); renderWindows(); fillAuto();
@@ -83,7 +83,7 @@
     // ================================================================ 🤖 Auto Marketer
     const JOB_INFO = {
         social: ['Daily social posts', 'A post for Facebook, Instagram, TikTok, LinkedIn and X each day, with hashtags and a tracked link.'],
-        nurture: ['Email nurture', 'The email sequence for funnel leads (consent given), through Postmark. Stops when they register, pay or unsubscribe.'],
+        nurture: ['Email nurture', 'The email sequence for funnel leads (consent given), through the Gmail script or Postmark. Stops when they register, pay or unsubscribe.'],
         blog: ['Auto SEO blog', 'A new article about one of the Suites every few days, at /blog (in the sitemap and llms.txt, IndexNow pinged).'],
         promo: ['Referral & promo pushes', 'Starts and ends the promo windows, and feeds the active offer into posts, emails and funnel banners.'],
         followup: ['Sign-up follow-through', 'Friendly reminder emails for people who signed up and have not started yet. Stops when they start or unsubscribe. The numbers are in the card below.'],
@@ -109,7 +109,7 @@
         try { f = (await api('/api/follow-through?view=summary')).summary; } catch (e) { $('ft-kv').innerHTML = `<b>Summary</b><span>${esc(e.message)}</span>`; return; }
         const st = f.stopped, n = (v) => esc(String(v));
         $('ft-note').innerHTML = (f.on ? '' : '<div class="gr-note">The follow-through is switched off, so no reminder email goes out. Switch it on in the Jobs list above.</div>')
-            + (f.email ? '' : `<div class="gr-note">Email is not set up yet (POSTMARK_SERVER_TOKEN and EMAIL_FROM), so no reminder email goes out. ${n(f.dueNow)} sign-up(s) are waiting and get the emails once it is.</div>`);
+            + (f.email ? '' : `<div class="gr-note">Email is not set up yet (add the Gmail script in Cloudflare: GMAIL_SCRIPT_URL and GMAIL_SCRIPT_SECRET), so no reminder email goes out. ${n(f.dueNow)} sign-up(s) are waiting and get the emails once it is.</div>`);
         $('ft-kv').innerHTML = [
             ['In the sequence now', `${n(f.active)} (${n(f.notYetEmailed)} not emailed yet, ${n(f.dueNow)} due now)`],
             ['Emails sent', f.sentByStep.map((v, i) => `email ${i + 1}: ${n(v)}`).join(' · ') + ` (today: ${n(f.sentToday)} of at most ${n(f.limits.perDay)})`
@@ -147,7 +147,7 @@
         try { f = (await api('/api/learner-mail?view=summary')).summary; } catch (e) { $('lm-kv').innerHTML = `<b>Summary</b><span>${esc(e.message)}</span>`; return; }
         const n = (v) => esc(String(v));
         $('lm-note').innerHTML = (f.on ? '' : '<div class="gr-note">Learner emails are switched off, so none go out. Switch them on with Learner emails in the Jobs list above.</div>')
-            + (f.email ? '' : '<div class="gr-note">Email is not set up yet (POSTMARK_SERVER_TOKEN and EMAIL_FROM), so no learner email goes out. Nothing else is needed: they start once it is.</div>');
+            + (f.email ? '' : '<div class="gr-note">Email is not set up yet (add the Gmail script in Cloudflare: GMAIL_SCRIPT_URL and GMAIL_SCRIPT_SECRET), so no learner email goes out. Nothing else is needed: they start once it is.</div>');
         $('lm-kinds').innerHTML = LM_KINDS.map(([k, t, d]) => { const x = f.kinds[k]; return `<div class="gr-job"><label class="gr-switch" title="Switch on or off"><input type="checkbox" data-lm="${k}" ${x.on ? 'checked' : ''} aria-label="${esc(t)} on"><span></span></label>
             <div><b class="t">${esc(t)}</b><p>${esc(d)}</p><p>Sent: ${n(x.sent)} in all, ${n(x.today)} today${k === 'announce' ? ` · ${n(x.queued)} announcement(s) still going out` : ''} · unsubscribed from this kind: ${n(f.unsubscribed[k])}</p></div></div>`; }).join('');
         $('lm-kinds').querySelectorAll('input[data-lm]').forEach((c) => c.addEventListener('change', async () => {
@@ -182,7 +182,7 @@
         const s = S.settings;
         $('a-social-hour').value = s.social_hour; $('a-blog-every').value = s.blog_every_days; $('a-blog-hour').value = s.blog_hour; $('a-blog-mode').value = s.blog_mode;
         $('a-cap').value = s.nurture.cap;
-        $('a-email-note').innerHTML = S.status.email ? '' : '<div class="gr-note">Email is not set up yet (POSTMARK_SERVER_TOKEN and EMAIL_FROM), so no email goes out. Leads are kept and get the sequence once it is.</div>';
+        $('a-email-note').innerHTML = S.status.email ? '' : '<div class="gr-note">Email is not set up yet (add the Gmail script in Cloudflare: GMAIL_SCRIPT_URL and GMAIL_SCRIPT_SECRET), so no email goes out. Leads are kept and get the sequence once it is.</div>';
         renderTemplates(s.nurture.days.map((d, i) => ({ day: d, subject: s.nurture.templates[i].subject, body: s.nurture.templates[i].body })));
     }
     async function saveSettings(settings, msgEl) {

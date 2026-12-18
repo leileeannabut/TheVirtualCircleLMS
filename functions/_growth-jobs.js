@@ -19,7 +19,7 @@ import { ensureGrowthTables, getSettings, putSetting, jobStates, logRun, program
     slugify, clip, today, nowIso, esc, peso, NETWORKS } from './_growth.js';
 import { KEY_FACTS, FAQS, BLOG_ANGLES, SITE_NAME, nicheOf, an, featuredFirst } from './_growth-facts.js';
 import { runAi, claudeOn, keyNames } from './_ai-gateway.js';
-import { marketingConfigured, sendMarketingEmail } from './_email.js';
+import { marketingConfigured, sendMarketingEmail, GMAIL_LIMIT_NOTE } from './_email.js';
 import { setLaunch } from './_promo.js';
 import { runFollowThrough } from './_follow-through.js';
 import { runLearnerMail } from './_learner-mail.js';
@@ -130,7 +130,7 @@ export async function runNurture(env, settings, base, { onlyLead } = {}) {
     if (!n || !n.templates.length) return { status: 'skipped', note: 'No email templates.' };
     if (!marketingConfigured(env)) {
         const w = await db.prepare(`SELECT COUNT(*) AS n FROM growth_leads WHERE status = 'active'`).first();
-        return { status: 'skipped', note: `Email is not configured (POSTMARK_SERVER_TOKEN and EMAIL_FROM), so nothing was sent. ${(w && w.n) || 0} lead(s) are waiting and get the sequence once it is.` };
+        return { status: 'skipped', note: `Email is not configured (add the Gmail script in Cloudflare: GMAIL_SCRIPT_URL and GMAIL_SCRIPT_SECRET; or Postmark), so nothing was sent. ${(w && w.n) || 0} lead(s) are waiting and get the sequence once it is.` };
     }
     if (!base) return { status: 'skipped', note: 'No site address yet: set the canonical URL (SEO tab) or open the Growth page once, so the emails can link back.' };
     const day = today(), sent = await db.prepare(`SELECT n FROM growth_sends WHERE day = ?`).bind(day).first();
@@ -143,7 +143,7 @@ export async function runNurture(env, settings, base, { onlyLead } = {}) {
     await syncLeadStatuses(env, due);   // registered or paid since: the sequence stops
     const progs = await programs(db), offer = await activeOffer(db);
     const list = progs.suites.slice(0, 5).map((s) => `- ${s.name}: ${s.about}`).join('\n');
-    let ok = 0, stopped = 0, failed = '';
+    let ok = 0, stopped = 0, failed = '', quotaFull = false;
     for (const l of due) {
         if (l.status !== 'active') { stopped++; continue; }
         const step = l.seq_step || 0, t = n.templates[step];
@@ -154,6 +154,7 @@ export async function runNurture(env, settings, base, { onlyLead } = {}) {
         const subject = fillTemplate(t.subject, vars).replace(/\s+/g, ' ').trim(), body = fillTemplate(t.body, vars).replace(/\n{3,}/g, '\n\n').trim();
         const text = `${body}\n\n--\nYou are receiving this because you asked ${vars.site_name} to email you. Unsubscribe: ${unsub}`;
         const r = await sendMarketingEmail(env, { to: l.email, subject, text, html: emailHtml(body, unsub, vars.site_name), unsubscribeUrl: unsub });
+        if (!r.ok && r.quota) { quotaFull = true; break; }   // (the Gmail script's day is used up: the rest wait, not an error)
         if (!r.ok) { failed = r.error; break; }
         const next = nextDue(l.created_at, n.days, step + 1);
         await db.prepare(`UPDATE growth_leads SET seq_step = ?, last_sent_at = datetime('now'), next_send_at = ?, status = CASE WHEN ? IS NULL THEN 'completed' ELSE status END,
@@ -161,7 +162,7 @@ export async function runNurture(env, settings, base, { onlyLead } = {}) {
         await db.prepare(`INSERT INTO growth_sends (day, n) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET n = n + 1`).bind(day).run();
         ok++;
     }
-    const note = `${ok} email(s) sent${stopped ? `, ${stopped} stopped (registered or paid)` : ''}${failed ? `. Stopped on an error: ${failed}` : ''}.`;
+    const note = `${ok} email(s) sent${stopped ? `, ${stopped} stopped (registered or paid)` : ''}${failed ? `. Stopped on an error: ${failed}` : ''}.${quotaFull ? ' ' + GMAIL_LIMIT_NOTE : ''}`;
     return { status: failed ? 'error' : 'ok', note };
 }
 
