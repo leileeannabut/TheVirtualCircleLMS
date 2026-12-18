@@ -4,7 +4,9 @@
 // card, so nothing seemed to happen. This checks, for the biggest track:
 // 1. every card is as tall as what is in it (nothing clipped), its whole title shows, and its number circle is inside;
 // 2. each card shows its open button (on a phone too), and the list scrolls instead of shrinking the cards;
-// 3. tapping a card opens the lesson's slides, which can be seen on the screen, and "Close lesson" closes it again.
+// 3. tapping a card opens the lesson's slides, which can be seen on the screen, and "Close lesson" closes it again;
+// 4. in the Training Hub's lesson list, a lesson's title is a button that opens THAT lesson (it used to be plain text),
+//    while a locked lesson's title, and every title for a visitor, stays plain text.
 // Usage: node .github/scripts/lessons-popup.cjs   (from the repository root; needs `npm i playwright`)
 const { chromium } = require('playwright');
 const http = require('http'); const fs = require('fs'); const path = require('path');
@@ -37,6 +39,7 @@ const TRACK = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
         await page.route(/cdn\.tailwindcss\.com|fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ contentType: 'text/css', body: '' }));
         await page.goto(base + '/programs.html', { waitUntil: 'load' });
         await page.waitForFunction(() => window.VCLessons);
+        await page.evaluate(async (t) => { window.__lessonsForTest = await window.VCLessons.lessonsFor(t); }, TRACK);
         await page.evaluate((t) => window.VCLessons.open(t, 'VA Foundational Suite'), TRACK);
         await page.waitForSelector('#vl-sheet .vl-card');
 
@@ -78,6 +81,33 @@ const TRACK = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
         }
         await second.locator('[data-act="close"]').click().catch(() => fail(`${label}: no Close lesson button`));
         if (!(await second.locator('.vl-body').isHidden())) fail(`${label}: Close lesson did not close the lesson`);
+        // 4. the Training Hub's list of lessons: a title opens its own lesson
+        if (label !== 'small phone') {
+            await page.evaluate(() => window.VCLessons.close());
+            const res = await page.evaluate((track) => {
+                __topicsCache = [{ key: track, name: 'VA Foundational Suite' }]; __pick = track;
+                const decks = window.__lessonsForTest;
+                const box = document.createElement('div'); box.className = 'tp-lessons'; box.id = 'lp-test';
+                box.innerHTML = '<ol class="tp-ll">' + decks.map((d) => lessonRow(d, { isAdmin: true, unlocked: true })).join('') + '</ol>'
+                    + '<ol id="lp-public">' + lessonRow(decks[0], { isPublic: true }) + '</ol>';
+                document.body.appendChild(box);
+                return { buttons: box.querySelectorAll('.tp-ll button.tp-lo').length, publicButtons: box.querySelectorAll('#lp-public button').length };
+            }, TRACK).catch((e) => ({ error: e.message }));
+            if (res.error) fail(`${label}: the Training Hub's lesson list could not be drawn: ${res.error}`);
+            else {
+                if (res.buttons !== counts[TRACK]) fail(`${label}: ${res.buttons} of ${counts[TRACK]} lesson titles are buttons for someone who has unlocked the Suite`);
+                if (res.publicButtons) fail(`${label}: a visitor's lesson title is a button`);
+                if (res.buttons >= 3) {
+                const third = page.locator('#lp-test .tp-ll button.tp-lo').nth(2);
+                const want = await third.getAttribute('data-slug');
+                await third.click();
+                await page.waitForSelector(`#vl-sheet.open .vl-card[data-slug="${want}"] .vl-deck iframe`, { timeout: 5000 })
+                    .catch(() => fail(`${label}: pressing a lesson's title in the Training Hub did not open that lesson`));
+                const others = await page.$$eval('#vl-sheet .vl-card .vl-card-head[aria-expanded="true"]', (h) => h.map((x) => x.closest('.vl-card').dataset.slug));
+                if (others.length !== 1 || others[0] !== want) fail(`${label}: pressing a lesson's title opened ${JSON.stringify(others)}, not ${want}`);
+                }
+            }
+        }
         await page.close();
     }
     await browser.close(); server.close();

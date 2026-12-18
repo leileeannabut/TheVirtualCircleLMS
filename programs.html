@@ -632,6 +632,9 @@
     .tp-btn:focus-visible { outline: none; box-shadow: var(--ring); }
     .tp-lessons { margin: 24px 30px 0; padding-top: 18px; border-top: 1px solid var(--tvc-line, #e2dcf7); }
     .tp-sub { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--tvc-navy, #182a7a); margin-bottom: 10px; }
+    .tp-lessons button.tp-lo { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: var(--tvc-blue, #2545d3); text-align: left; cursor: pointer; border-radius: 4px; text-decoration: underline; text-underline-offset: 3px; }
+    .tp-lessons button.tp-lo:hover { color: var(--tvc-navy, #182a7a); }
+    .tp-lessons button.tp-lo:focus-visible { outline: 2px solid var(--tvc-blue, #2545d3); outline-offset: 2px; }
     .tp-lessons ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px 18px; counter-reset: l; }
     .tp-lessons li { counter-increment: l; display: flex; gap: 10px; align-items: baseline; font-size: 15px; font-weight: 600; color: var(--tvc-text, #16214f); }
     .tp-lessons li::before { content: counter(l, decimal-leading-zero); font-family: var(--font-mono, monospace); font-size: 12px; font-weight: 600; color: var(--tvc-gold-deep, #b98100); }
@@ -1368,11 +1371,20 @@
             </form>` : ''}`;
     }
     // one lesson (day) in the detail panel: open, or locked until its Suite is paid for (payment is per Suite, never per day)
+    // A lesson the person may read is a button that opens it on its own card; a locked one (and every one for a visitor) stays plain text.
     function lessonRow(d, s) {
         const t = escapeHtml(d.title);
-        if (s.isPublic || s.isAdmin || s.unlocked) return `<li><span class="tp-lt">${t}</span></li>`;
-        if (lessonStatus(d.slug) === 'approved') return `<li class="op"><span class="tp-lt">${t}</span><span class="tp-ls ok">Free preview</span></li>`;
+        const go = `<button type="button" class="tp-lt tp-lo" data-slug="${escapeHtml(d.slug)}" onclick="openPickLesson(this.dataset.slug)" title="Open this lesson">${t}</button>`;
+        if (s.isPublic) return `<li><span class="tp-lt">${t}</span></li>`;
+        if (s.isAdmin || s.unlocked) return `<li>${go}</li>`;
+        if (lessonStatus(d.slug) === 'approved') return `<li class="op">${go}<span class="tp-ls ok">Free preview</span></li>`;
         return `<li class="lk"><span class="tp-lt">${t}</span></li>`;
+    }
+    function openPickLesson(slug) {
+        const t = __topicsCache.find(x => x.key === __pick);
+        if (!t || !window.VCLessons) return;
+        const mine = window.__myLessons || [];   // (set by the panel: the lessons open to someone who has not unlocked the whole Suite)
+        VCLessons.open(t.key, t.name, mine.length ? mine : undefined, slug);
     }
     function pickTraining(key) {
         if (!key) return;
