@@ -411,12 +411,14 @@ let smokePage = null;   // (for the failure report at the end)
     // "Autosave active" note; the Profile tab has no SSN or DOB box (the header has them).
     const frame = await page.evaluate(() => {
         const r = (el) => el ? el.getBoundingClientRect() : null;
-        const side = r(document.getElementById('sidebar')), logo = r(document.getElementById('sidebar-logo')), strip = r(document.getElementById('classification-bar'));
+        // (the shell, casepeer-shell.js: a dark bar across the top carries the brand; the sidebar starts under it; the case band, with the client's name, is the first thing in the main area)
+        const side = r(document.getElementById('sidebar')), logo = r(document.querySelector('#cp-topbar #cp-brand .cp-mark')) || { top: 999 }, strip = r(document.getElementById('classification-bar'));
+        const topbar = r(document.getElementById('cp-topbar')) || { top: -1, bottom: -1, width: 0 }, band = r(document.getElementById('cp-band')) || { top: -1, bottom: -1 };
         const tt = document.getElementById('tt-widget'), bar = document.getElementById('cl-bar'), banner = document.getElementById('mock-banner');
-        return { sideTop: side.top, logoTop: logo.top, stripLeft: strip.left, sideRight: side.right, stripTop: strip.top, stripBottom: Math.round(innerHeight - strip.bottom),
+        return { sideTop: side.top, logoTop: logo.top, barTop: topbar.top, barBottom: topbar.bottom, barWide: topbar.width >= innerWidth - 1, bandTop: band.top, bandBottom: band.bottom, oldLogo: !!document.getElementById('sidebar-logo').offsetParent, stripLeft: strip.left, sideRight: side.right, stripTop: strip.top, stripBottom: Math.round(innerHeight - strip.bottom),
             summaryInBar: !!(document.getElementById('download-summary-btn') || {}).closest && !!document.getElementById('download-summary-btn').closest('#case-actions-bar'),
             label: !!document.getElementById('portal-title') || /TRAINING INTERFACE|PORTAL/.test(document.getElementById('classification-bar').textContent),
-            bannerOnTop: !banner || !banner.offsetParent || r(banner).top <= 1,
+            bannerOnTop: !banner || !banner.offsetParent || Math.abs(r(banner).top - band.bottom) <= 1,   // right under the case band
             ttInHeader: !!(tt && tt.closest('.header-card') && tt.offsetParent), ttUnderBar: !!(tt && bar && r(tt).top >= r(bar).bottom - 1 && r(tt).top - r(bar).bottom < 20),
             ttInSidebar: !!(tt && tt.closest('#sidebar')), ttStart: !!(tt && tt.querySelector('[data-tt="start"]')),
             profileSsn: !!document.getElementById('client-ssn-field').offsetParent, profileDob: !!document.getElementById('client-dob-field').offsetParent,
@@ -450,7 +452,10 @@ let smokePage = null;   // (for the failure report at the end)
         return { inView: btns.every(b => b.left >= main.left && b.right <= innerWidth), labels: [...document.querySelectorAll('#top-actions .lbl')].filter(l => l.offsetParent).length, clock: clock.width > 0 && clock.left >= main.left && clock.right <= main.right, fits: bar.scrollWidth <= bar.clientWidth + 1 }; });
     if (!narrow.inView || narrow.labels || !narrow.clock || !narrow.fits) fail(`a narrow window: the top-right buttons and the date and time should stay in view, in the strip: ${JSON.stringify(narrow)}`);
     await page.setViewportSize({ width: 1440, height: 900 }); await page.waitForTimeout(300);
-    if (frame.sideTop !== 0 || frame.logoTop > 40 || frame.stripLeft < frame.sideRight - 1 || frame.stripBottom > 1 || frame.label || !frame.bannerOnTop) fail(`the sidebar and its logo should run to the top, the strip at the bottom of the main area (the case moves up) with no portal label: ${JSON.stringify(frame)}`);
+    // (was: the navy sidebar and its logo ran to the top of the page and the case file's banner was the first thing in the main area. Now the dark
+    // top bar runs the full width with the brand in it, the sidebar starts right under it, and the case band sits between the top bar and the banner.)
+    if (frame.barTop !== 0 || !frame.barWide || frame.barBottom > 60 || Math.abs(frame.sideTop - frame.barBottom) > 1 || frame.logoTop > 40 || frame.oldLogo || Math.abs(frame.bandTop - frame.barBottom) > 1
+        || frame.stripLeft < frame.sideRight - 1 || frame.stripBottom > 1 || frame.label || !frame.bannerOnTop) fail(`the top bar (with the brand) should run across the top, the sidebar and the case band start right under it, the case file's banner under the band, the strip at the bottom of the main area with no portal label: ${JSON.stringify(frame)}`);
     if (frame.ttInHeader || !frame.ttInSidebar || !frame.ttStart) fail(`the timer should be in the sidebar (the top of its work buttons), not the case header: ${JSON.stringify(frame)}`);
     if (frame.profileSsn || frame.profileDob || !frame.headSsn) fail(`the Profile tab shouldn't show the SSN or DOB (the header does): ${JSON.stringify(frame)}`);
 

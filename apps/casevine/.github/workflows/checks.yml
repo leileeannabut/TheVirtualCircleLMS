@@ -220,6 +220,10 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
         run: node .github/scripts/autosave.cjs
+      - name: The shell (top bar, sidebar menu, Dashboard, Cases page, case band, phone drawer)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/shell.cjs
       - name: CMS Blueprint (trainee and trainer decks, their PDFs)
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
