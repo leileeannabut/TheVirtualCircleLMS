@@ -23,9 +23,47 @@ export async function ensureEmailTable(db) {
 // EMAIL_FROM. It goes out on POSTMARK_MARKETING_STREAM (default 'broadcast': Postmark keeps marketing mail off the transactional
 // 'outbound' stream; make a Broadcast stream in Postmark, or set the variable to the stream's ID). Each message carries a
 // one-click List-Unsubscribe header (RFC 8058). → { ok, error }
-export const marketingConfigured = (env) => !!(env.POSTMARK_SERVER_TOKEN && env.EMAIL_FROM);
+// 📮 Two ways to send, both through the functions below:
+//   • the LMS Gmail, free and with no domain of its own: a Google Apps Script web app (google/send-mail.gs) that sends from the
+//     Google account it runs as. GMAIL_SCRIPT_URL (the web app's /exec address) and GMAIL_SCRIPT_SECRET (the password set in the
+//     script's properties). A free Gmail account sends about 100 emails a day: GMAIL_RESERVE of them are kept for the emails
+//     about payments, and a send past the limit comes back as { quota: true } (nothing went out: it is tried again tomorrow).
+//     Optional: EMAIL_FROM_NAME (the name shown, default "The Virtual Circle"), EMAIL_REPLY_TO.
+//   • Postmark: POSTMARK_SERVER_TOKEN and EMAIL_FROM (an address on a verified domain). Used whenever it is set.
+export const mailProvider = (env) => (env && env.POSTMARK_SERVER_TOKEN && env.EMAIL_FROM) ? 'postmark'
+    : (env && env.GMAIL_SCRIPT_URL && env.GMAIL_SCRIPT_SECRET) ? 'gmail' : null;
+export const NOT_SET_UP = 'Email is not set up yet (in Cloudflare: GMAIL_SCRIPT_URL and GMAIL_SCRIPT_SECRET for the Gmail script, or POSTMARK_SERVER_TOKEN and EMAIL_FROM for Postmark)';
+export const GMAIL_BATCH = 10;      // emails a request to the script (each takes about a second; a run must not wait long)
+export const GMAIL_RESERVE = 15;    // of the day's Gmail allowance, kept for payment emails (marketing stops this many short)
+export const GMAIL_LIMIT_NOTE = "Gmail's daily sending limit is reached; the rest go out tomorrow.";
+// → { ok, error, quota, results: [{ ok } | { refused, error } | { unsent, error? }] } (unsent: not tried, because the day's allowance
+//   ran out, or, with error, because something went wrong there; everything after the first unsent is unsent too)
+async function viaGmail(env, messages, reserve) {
+    try {
+        const res = await fetch(env.GMAIL_SCRIPT_URL, {
+            method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ secret: env.GMAIL_SCRIPT_SECRET, reserve, name: env.EMAIL_FROM_NAME || 'The Virtual Circle', replyTo: env.EMAIL_REPLY_TO || '',
+                messages: messages.map((m) => ({ to: m.to, subject: m.subject, text: m.text, html: m.html || '' })) })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data) return { ok: false, error: `The Gmail script answered ${res.status}${data ? '' : ' with no JSON (is it deployed as a Web app that "Anyone" can open, and is GMAIL_SCRIPT_URL its /exec address?)'}` };
+        if (data.error) return { ok: false, error: 'The Gmail script: ' + data.error, quota: !!data.quota };
+        return { ok: true, results: Array.isArray(data.results) ? data.results : [] };
+    } catch (e) { return { ok: false, error: 'The Gmail script could not be reached: ' + e.message }; }
+}
+async function oneViaGmail(env, msg, reserve) {
+    const r = await viaGmail(env, [msg], reserve);
+    if (!r.ok) return r.quota ? { ok: false, quota: true, error: GMAIL_LIMIT_NOTE } : r;
+    const x = r.results[0] || { unsent: true };
+    if (x.ok) return { ok: true };
+    if (x.unsent) return x.error ? { ok: false, error: 'Gmail: ' + x.error } : { ok: false, quota: true, error: GMAIL_LIMIT_NOTE };
+    return { ok: false, error: 'Gmail: ' + (x.error || 'refused'), refused: !!x.refused };
+}
+
+export const marketingConfigured = (env) => !!mailProvider(env);
 export async function sendMarketingEmail(env, { to, subject, text, html, unsubscribeUrl, tag }) {
-    if (!marketingConfigured(env)) return { ok: false, error: 'Email is not configured (POSTMARK_SERVER_TOKEN and EMAIL_FROM).' };
+    if (!marketingConfigured(env)) return { ok: false, error: NOT_SET_UP + '.' };
+    if (mailProvider(env) === 'gmail') return oneViaGmail(env, { to, subject, text, html }, GMAIL_RESERVE);
     try {
         const res = await fetch('https://api.postmarkapp.com/email', {
             method: 'POST',
@@ -47,8 +85,21 @@ export async function sendMarketingEmail(env, { to, subject, text, html, unsubsc
 // (a refused message is one Postmark will not send to: an address that bounced or unsubscribed there; the rest still go).
 export const BATCH_MAX = 500;
 export async function sendMarketingBatch(env, messages, tag) {
-    if (!marketingConfigured(env)) return { ok: false, error: 'Email is not configured (POSTMARK_SERVER_TOKEN and EMAIL_FROM).', sent: 0, refused: [] };
+    if (!marketingConfigured(env)) return { ok: false, error: NOT_SET_UP + '.', sent: 0, refused: [] };
     if (!messages.length) return { ok: true, sent: 0, refused: [] };
+    // (Gmail: the first GMAIL_BATCH only, in order; `unsent` is how many at the END did not go, this call or the day's limit,
+    //  and the caller keeps them for its next call. None sent at all because of the limit: { ok: false, quota: true }.)
+    if (mailProvider(env) === 'gmail') {
+        const part = messages.slice(0, GMAIL_BATCH);
+        const r = await viaGmail(env, part, GMAIL_RESERVE);
+        if (!r.ok) return { ok: false, error: r.quota ? GMAIL_LIMIT_NOTE : r.error, quota: !!r.quota, sent: 0, refused: [] };
+        let done = part.length;
+        for (let i = 0; i < part.length; i++) { const x = r.results[i]; if (!x || x.unsent) { done = i; break; } }
+        if (!done) { const x = r.results[0]; return x && x.error ? { ok: false, error: 'Gmail: ' + x.error, sent: 0, refused: [] } : { ok: false, quota: true, error: GMAIL_LIMIT_NOTE, sent: 0, refused: [] }; }
+        const refused = [];
+        for (let i = 0; i < done; i++) if (!r.results[i].ok) refused.push(i);   // (only { refused } come before the first unsent)
+        return { ok: true, sent: done - refused.length, refused, unsent: messages.length - done };
+    }
     if (messages.length > BATCH_MAX) return { ok: false, error: 'Too many messages for one batch.', sent: 0, refused: [] };
     try {
         const res = await fetch('https://api.postmarkapp.com/email/batch', {
@@ -78,7 +129,8 @@ export async function sendMarketingBatch(env, messages, tag) {
 // unsubscribe header: it is a receipt, not marketing. html is optional (a plain-text body always goes too). → { ok, error }
 // (Also the Master Account's "payment to check" email: functions/_payment-notify.js.)
 export async function sendTransactionalEmail(env, { to, subject, text, html, tag }) {
-    if (!(env.POSTMARK_SERVER_TOKEN && env.EMAIL_FROM)) return { ok: false, error: 'Email is not configured (POSTMARK_SERVER_TOKEN and EMAIL_FROM).' };
+    if (!mailProvider(env)) return { ok: false, error: NOT_SET_UP + '.' };
+    if (mailProvider(env) === 'gmail') return oneViaGmail(env, { to, subject, text, html }, 0);   // (no reserve: these use it)
     try {
         const res = await fetch('https://api.postmarkapp.com/email', {
             method: 'POST',

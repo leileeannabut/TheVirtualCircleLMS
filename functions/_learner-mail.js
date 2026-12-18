@@ -39,7 +39,7 @@
 //   learner_inactive       (username PK, anchor, step, cycle_at, last_sent_at)
 //   learner_announcements  (id, text, by, created_at, state queued|done|expired, sent, done_at)
 //   learner_announce_sends (announcement_id, email, username, sent_at, done)                   PK (announcement_id, email)
-import { marketingConfigured, sendMarketingEmail, sendMarketingBatch } from './_email.js';
+import { marketingConfigured, sendMarketingEmail, sendMarketingBatch, NOT_SET_UP, GMAIL_LIMIT_NOTE } from './_email.js';
 import { ensureGrowthTables, unsubToken, esc } from './_growth.js';
 import { ensureLessonOpens } from './_lesson-opens.js';
 import { accounts, allowedIn, cleanEmail, hello, PROBES, SITE } from './_follow-through.js';
@@ -338,7 +338,7 @@ export async function sendTest(env, base, to, kind) {
     const addr = cleanEmail(to), k = KINDS.includes(kind) ? kind : '';
     if (!k) return { ok: false, error: 'Choose which email to test.' };
     if (!addr) return { ok: false, error: 'Type the email address the test should go to.' };
-    if (!marketingConfigured(env)) return { ok: false, error: 'Email is not set up yet (POSTMARK_SERVER_TOKEN and EMAIL_FROM), so no test can be sent.' };
+    if (!marketingConfigured(env)) return { ok: false, error: 'Email is not set up yet (add the Gmail script in Cloudflare: GMAIL_SCRIPT_URL and GMAIL_SCRIPT_SECRET; or Postmark), so no test can be sent.' };
     if (!base) return { ok: false, error: 'No site address yet: set the canonical URL (SEO tab).' };
     let data = SAMPLE[k];
     if (k === 'announce') { try { const r = await env.TRAINING_DB.prepare(`SELECT text FROM learner_announcements ORDER BY id DESC LIMIT 1`).first(); if (r && r.text) data = { text: r.text }; } catch (e) { /* the sample */ } }
@@ -382,14 +382,14 @@ export async function runLearnerMail(env, base, { manual = false, now = new Date
     await db.prepare(`UPDATE learner_announcements SET state = 'expired', done_at = ? WHERE state = 'queued' AND created_at < ?`).bind(iso, isoOf(nowMs - ANNOUNCE_DAYS * DAY)).run();
     if (!marketingConfigured(env)) {
         const q = ((await db.prepare(`SELECT COUNT(*) AS n FROM learner_announcements WHERE state = 'queued'`).first()) || {}).n || 0;
-        return finish('skipped', `Email is not set up yet (POSTMARK_SERVER_TOKEN and EMAIL_FROM), so nothing was sent.${q ? ` ${q} announcement(s) wait and go out once it is (within ${ANNOUNCE_DAYS} days of posting).` : ''}`);
+        return finish('skipped', `Email is not set up yet (add the Gmail script in Cloudflare: GMAIL_SCRIPT_URL and GMAIL_SCRIPT_SECRET; or Postmark), so nothing was sent.${q ? ` ${q} announcement(s) wait and go out once it is (within ${ANNOUNCE_DAYS} days of posting).` : ''}`);
     }
     if (!base) return finish('skipped', 'No site address yet: set the canonical URL (SEO tab) or open the Growth page once, so the emails can link back.');
     if (!KINDS.some((k) => on[k])) return finish('ok', 'Every kind of learner email is switched off.');
 
     const P = await people(env);
     const names = await suiteNames(db);
-    const halt = { failed: '', stop: false };
+    const halt = { failed: '', stop: false, quota: false };   // (quota: the Gmail script's day is used up: the rest wait, not an error)
     const notes = [];
 
     /* ---- personal emails: milestone, weekly, inactive (one a person a day, shared with the follow-through) */
@@ -432,6 +432,7 @@ export async function runLearnerMail(env, base, { manual = false, now = new Date
             await db.prepare(`INSERT OR IGNORE INTO auto_mail_refused (email, username, at, source) VALUES (?, ?, ?, ?)`).bind(email, u.username, iso, 'learner-' + kind).run();
             return 'refused';
         }
+        if (r.quota) { await release(); halt.quota = true; halt.stop = true; return 'quota'; }   // (nothing went out: tomorrow)
         halt.failed = r.error || 'The email could not be sent.';
         if (r.timeout) return 'timeout';   // (it may have gone out: the claims stay, never sent twice)
         await release();
@@ -596,16 +597,23 @@ export async function runLearnerMail(env, base, { manual = false, now = new Date
             const r = await inTime(sendMarketingBatch(env, msgs, 'learner-announce'), sendTimeoutMs * 2);
             if (r.ok) {
                 const bad = new Set(r.refused || []);
-                for (let i = 0; i < claimed.length; i++) {
+                // (the Gmail script sends a few at a time: the ones at the end that did not go are given back for the next run)
+                const unsent = r.unsent || 0, went = claimed.length - unsent;
+                for (const [e] of claimed.slice(went)) await db.prepare(`DELETE FROM learner_announce_sends WHERE announcement_id = ? AND email = ? AND sent_at = ? AND done = 0`).bind(a.id, e, iso).run();
+                for (let i = 0; i < went; i++) {
                     const [e, u] = claimed[i];
                     await db.prepare(`UPDATE learner_announce_sends SET done = ? WHERE announcement_id = ? AND email = ?`).bind(bad.has(i) ? 2 : 1, a.id, e).run();
                     if (bad.has(i)) { refusedN++; await db.prepare(`INSERT OR IGNORE INTO auto_mail_refused (email, username, at, source) VALUES (?, ?, ?, 'learner-announce')`).bind(e, u.username, iso).run(); P.off.byEmail.set(e, new Set(['all'])); }
                 }
-                const n = claimed.length - bad.size;
-                sent.announce += n; aroom -= claimed.length;
+                const n = went - bad.size;
+                sent.announce += n; aroom -= went;
                 await db.prepare(`UPDATE learner_announcements SET sent = sent + ? WHERE id = ?`).bind(n, a.id).run();
-                if (todo.length <= claimed.length) await db.prepare(`UPDATE learner_announcements SET state = 'done', done_at = ? WHERE id = ? AND state = 'queued'`).bind(iso, a.id).run();
+                if (unsent) { annNote = ` ${todo.length - went} more announcement email(s) go out on the next runs.`; aroom = 0; }
+                else if (todo.length <= claimed.length) await db.prepare(`UPDATE learner_announcements SET state = 'done', done_at = ? WHERE id = ? AND state = 'queued'`).bind(iso, a.id).run();
                 else annNote = ` ${todo.length - claimed.length} more announcement email(s) go out on the next runs.`;
+            } else if (r.quota) {
+                await db.prepare(`DELETE FROM learner_announce_sends WHERE announcement_id = ? AND sent_at = ? AND done = 0`).bind(a.id, iso).run();
+                halt.quota = true; halt.stop = true;
             } else {
                 halt.failed = r.error || 'The announcement could not be sent.';
                 if (!r.timeout) await db.prepare(`DELETE FROM learner_announce_sends WHERE announcement_id = ? AND sent_at = ? AND done = 0`).bind(a.id, iso).run();
@@ -630,7 +638,7 @@ export async function runLearnerMail(env, base, { manual = false, now = new Date
         + (refusedN ? ` ${refusedN} address(es) refused and never written to again.` : '') + (own ? ` ${own} address(es) stopped after ${MAX_FAILS} failed tries.` : '')
         + (unsure ? ` ${unsure} earlier email(s) could not be confirmed and were not sent again.` : '')
         + (capped ? ` Today's limit is reached (${DAILY_CAP} learner emails, ${ALL_DAILY_CAP} automatic emails in all); the rest go tomorrow.` : '')
-        + (notes.length ? ' ' + notes.join('; ') + '.' : '') + annNote + (off.length ? ` Switched off: ${off.join(', ')}.` : '');
+        + (halt.quota ? ' ' + GMAIL_LIMIT_NOTE : '') + (notes.length ? ' ' + notes.join('; ') + '.' : '') + annNote + (off.length ? ` Switched off: ${off.join(', ')}.` : '');
     if (halt.failed) return finish('error', `${total} email(s) sent, then stopped on an error and will try again later: ${halt.failed}`, total);
     return finish('ok', note.trim(), total + refusedN + unsure);
 }

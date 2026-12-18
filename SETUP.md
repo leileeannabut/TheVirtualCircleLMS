@@ -74,8 +74,8 @@ before (QR and reference number). Online payment is in pesos; dollar payments st
 How it unlocks: nothing is approved by hand. When PayMongo confirms a payment (through the webhook, or when the
 subscriber comes back to the site), the portal checks it is paid, in pesos, for exactly the price it quoted, for a
 checkout it started itself, and then opens that one Suite for that one account. The subscriber sees it on the page, and
-gets a short email when `POSTMARK_SERVER_TOKEN` and `EMAIL_FROM` are set (optional `POSTMARK_TRANSACTIONAL_STREAM`,
-default `outbound`). A payment that does not add up (wrong amount, a discount already used, a Suite already open or
+gets a short email once email is set up (see **Email through the LMS Gmail** below; or Postmark, with optional
+`POSTMARK_TRANSACTIONAL_STREAM`, default `outbound`). A payment that does not add up (wrong amount, a discount already used, a Suite already open or
 suspended) unlocks nothing and shows in Financials under **Waiting to verify** with the reason, for you to Verify or
 Reject. Payments by typed reference (GCash QR, GoTyme, bank transfer, Wise, PayPal) cannot be confirmed by a machine, so those
 still wait for your Verify. Grant, Revoke, Suspend, Restore and Refund keep working as before.
@@ -85,5 +85,27 @@ Payment emails to you: each time a trainee submits a payment by typed reference,
 method, reference and time, and two buttons: **Payment received: unlock** and **Not received: reject**. Check the payment in
 your GCash or GoTyme app first. A button opens a page that shows the payment; nothing changes until you press the button on
 that page. Each link works once, only while the payment is still waiting, and expires after 7 days. It needs
-`POSTMARK_SERVER_TOKEN` and `EMAIL_FROM` (the links are signed with `SESSION_SECRET`, already set). Without them no email
+email set up (below; the links are signed with `SESSION_SECRET`, already set). Without it no email
 goes out, and the payment simply waits in Financials as before.
+
+### Email through the LMS Gmail (free, no domain)
+
+Every email the site sends (learner emails, the sign-up follow-through, The Circle, the Growth emails, payment emails)
+can go out from the LMS Gmail through a small Google Apps Script, `google/send-mail.gs` (not served on the site).
+
+1. Signed in to the LMS Gmail, open script.google.com and make a **New project**. Paste the whole of
+   `google/send-mail.gs` in place of what is there, and save.
+2. **Project Settings** (gear) > **Script properties** > **Add script property**: `SECRET`, with a long random password
+   (at least 16 letters and numbers).
+3. Back in the editor, choose `checkSetUp` and press **Run**. Allow it to send email as you. A test email arrives.
+4. **Deploy** > **New deployment** > type **Web app**. Execute as **Me**, who has access **Anyone**. Deploy and copy the
+   Web app URL (it ends in `/exec`). Opening it in a browser should say the mail sender is running.
+5. In Cloudflare (the `thevirtualcirclelms` Worker > Settings > Variables and Secrets) add two **Secrets**:
+   `GMAIL_SCRIPT_URL` (the `/exec` URL) and `GMAIL_SCRIPT_SECRET` (the same password as `SECRET`).
+   Optional: `EMAIL_FROM_NAME` (the name people see; default "The Virtual Circle") and `EMAIL_REPLY_TO`.
+
+A free Gmail account sends to about 100 people a day. The site keeps 15 of them for payment emails; when the day is
+used up the rest simply wait and go out the next day (the Growth page says so; it is not an error). If Postmark
+(`POSTMARK_SERVER_TOKEN` and `EMAIL_FROM`) is ever set, it is used instead. After editing the script, publish it again
+with **Deploy** > **Manage deployments** > edit > **New version** (the URL stays the same).
+

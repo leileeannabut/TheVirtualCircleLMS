@@ -37,7 +37,7 @@
 //                          status active|progress|already|subscribed|duplicate|unsubscribed|refused|finished|gone,
 //                          enrolled_at, next_at, last_sent_at, checked_at, stopped_at, stop_reason, returned_at, fail_count)
 //   signup_followup_sends (username, step, email, day, sent_at, done 0 claimed | 1 sent | 2 refused)
-import { marketingConfigured, sendMarketingEmail } from './_email.js';
+import { marketingConfigured, sendMarketingEmail, GMAIL_LIMIT_NOTE } from './_email.js';
 import { ensureGrowthTables, unsubToken, esc } from './_growth.js';
 import { ensureLessonOpens, LESSON_OPENS_SQL } from './_lesson-opens.js';
 import { DECK_FREE } from './_deck-tracks.js';
@@ -264,7 +264,7 @@ ${(c.after || []).map(p).join('')}${p(sign)}
 export async function sendTest(env, base, to, step) {
     const addr = cleanEmail(to), n = Math.min(STEPS, Math.max(1, parseInt(step, 10) || 1));
     if (!addr) return { ok: false, error: 'Type the email address the test should go to.' };
-    if (!marketingConfigured(env)) return { ok: false, error: 'Email is not set up yet (POSTMARK_SERVER_TOKEN and EMAIL_FROM), so no test can be sent.' };
+    if (!marketingConfigured(env)) return { ok: false, error: 'Email is not set up yet (add the Gmail script in Cloudflare: GMAIL_SCRIPT_URL and GMAIL_SCRIPT_SECRET; or Postmark), so no test can be sent.' };
     if (!base) return { ok: false, error: 'No site address yet: set the canonical URL (SEO tab).' };
     const m = emailParts(n, '', `${base}/programs.html`, '', { test: true });
     return sendMarketingEmail(env, { to: addr, subject: '[Test] ' + m.subject, text: m.text, html: m.html, unsubscribeUrl: undefined, tag: 'followup-test' });
@@ -381,7 +381,7 @@ export async function runFollowThrough(env, base, { manual = false, now = new Da
 
     // 4. the emails
     const configured = marketingConfigured(env);
-    let capNote = '';
+    let capNote = '', gmailFull = false;
     if (configured && base && ready.length) {
         // (a refused address does not use up the day's limit)
         const today = await db.prepare(`SELECT COUNT(*) AS n FROM signup_followup_sends WHERE day = ? AND done <> 2`).bind(day).first();
@@ -433,6 +433,8 @@ export async function runFollowThrough(env, base, { manual = false, now = new Da
                 await stop(db, row, 'refused', 'The mail service refuses this address', iso, false); stopped.refused++; inARow = 0;
                 continue;
             }
+            // (the Gmail script's day is used up: nothing went out, the claim goes back, and the rest wait for tomorrow; not an error)
+            if (r.quota) { await unclaim(db, row, step, iso); gmailFull = true; break; }
             failed = r.error || 'The email could not be sent.';
             if (r.timeout) { halted = true; break; }   // (it may have gone out: the claim stays, and the run ends here)
             // not sent: the claim goes back so a later run tries again. One failure may be this address's own trouble, so the
@@ -456,7 +458,7 @@ export async function runFollowThrough(env, base, { manual = false, now = new Da
     const nStopped = stopped.progress + stopped.subscribed + stopped.gone + stopped.unsubscribed + stopped.refused;
     let status = 'ok', note;
     if (failed) { status = 'error'; note = `${sent} email(s) sent, then stopped on an error and will try again later: ${failed}`; }
-    else if (!configured) { status = 'skipped'; note = `Email is not set up yet (POSTMARK_SERVER_TOKEN and EMAIL_FROM), so nothing was sent. ${waiting} sign-up(s) with no progress are waiting and get the emails once it is.`; }
+    else if (!configured) { status = 'skipped'; note = `Email is not set up yet (add the Gmail script in Cloudflare: GMAIL_SCRIPT_URL and GMAIL_SCRIPT_SECRET; or Postmark), so nothing was sent. ${waiting} sign-up(s) with no progress are waiting and get the emails once it is.`; }
     else if (!base) { status = 'skipped'; note = 'No site address yet: set the canonical URL (SEO tab) or open the Growth page once, so the emails can link back.'; }
     else {
         const bits = [`${sent} email(s) sent`];
@@ -468,7 +470,7 @@ export async function runFollowThrough(env, base, { manual = false, now = new Da
         if (stopped.gone) bits.push(`${stopped.gone} stopped (account not active)`);
         if (own) bits.push(`${own} could not be sent and will be tried again`);
         if (unsure) bits.push(`${unsure} earlier email(s) could not be confirmed and were not sent again`);
-        note = (sent || enrolled || nStopped || unsure ? bits.join(', ') + '.' : 'No emails due.') + (waiting && sent ? ` ${waiting} more are due and go out on the next runs.` : '') + capNote;
+        note = (sent || enrolled || nStopped || unsure ? bits.join(', ') + '.' : 'No emails due.') + (waiting && sent ? ` ${waiting} more are due and go out on the next runs.` : '') + capNote + (gmailFull ? ' ' + GMAIL_LIMIT_NOTE : '');
     }
     await writeState(db, { at: iso, by: manual ? 'run now' : 'schedule', status, note, lastSentAt: sent ? iso : before.lastSentAt || null, backlogDone }).catch(() => {});
     return { status, note, changed: sent + enrolled + nStopped + unsure, sent, stopped, enrolled, aside, waiting };

@@ -122,7 +122,7 @@ export async function owedCount(db) {
 }
 export async function sendOwed(env, base) {
     const db = env.TRAINING_DB;
-    if (!marketingConfigured(env)) return { ok: false, error: 'Email is not set up yet (POSTMARK_SERVER_TOKEN and EMAIL_FROM).' };
+    if (!marketingConfigured(env)) return { ok: false, error: 'Email is not set up yet (add the Gmail script in Cloudflare: GMAIL_SCRIPT_URL and GMAIL_SCRIPT_SECRET; or Postmark).' };
     const rows = ((await db.prepare(`SELECT id FROM community_members WHERE ${owedSql} ORDER BY id LIMIT ?`).bind(OWED_STEP).all()).results) || [];
     let sent = 0, skipped = 0;
     for (const row of rows) {
@@ -233,7 +233,7 @@ export async function sendTest(env, base, kind, to, subject, intro) {
 // Starts a send (or carries on the one that is under way) and sends the next STEP members. → { ok, error, done, sent, skipped, left, id }
 export async function sendStep(env, base, kind, { subject, intro, by }) {
     const db = env.TRAINING_DB;
-    if (!marketingConfigured(env)) return { ok: false, error: 'Email is not set up yet (POSTMARK_SERVER_TOKEN and EMAIL_FROM).' };
+    if (!marketingConfigured(env)) return { ok: false, error: 'Email is not set up yet (add the Gmail script in Cloudflare: GMAIL_SCRIPT_URL and GMAIL_SCRIPT_SECRET; or Postmark).' };
     let send = await db.prepare(`SELECT * FROM community_sends WHERE kind = ? AND status = 'Sending' ORDER BY id DESC LIMIT 1`).bind(kind).first();
     if (!send) {
         const items = await pendingItems(db, kind);
@@ -253,11 +253,16 @@ export async function sendStep(env, base, kind, { subject, intro, by }) {
     const items = JSON.parse(send.items);
     await markEmailed(db, kind, items, now.toISOString());   // (every step, so a start that was cut short is put right by the next press)
     const members = ((await db.prepare(`SELECT id, email, first_name, code FROM community_members WHERE id > ? AND ${audienceSql} ORDER BY id LIMIT ?`).bind(send.cursor_id, STEP).all()).results) || [];
-    let sent = 0, skipped = 0;
+    let sent = 0, skipped = 0, partial = false;
     if (members.length) {
         const messages = [];
         for (const m of members) messages.push(message(m, send.subject, digestBody(kind, base, m, send.intro, items), await memberUnsubUrl(env, base, m)));
         const r = await sendMarketingBatch(env, messages, 'circle-' + kind);
+        // (the Gmail script's day is used up before any went: the send waits where it is; press again tomorrow)
+        if (!r.ok && r.quota) {
+            await db.prepare(`UPDATE community_sends SET lock_until = NULL, error = ? WHERE id = ?`).bind(r.error, send.id).run();
+            return { ok: false, quota: true, error: r.error, id: send.id };
+        }
         if (!r.ok) {
             // nothing of this step went out: the send stays where it was and can be pressed again (or is closed as failed if it never started)
             if (send.recipients === 0 && send.cursor_id === 0) await fail(db, kind, send, items, r.error);
@@ -265,10 +270,13 @@ export async function sendStep(env, base, kind, { subject, intro, by }) {
             return { ok: false, error: r.error, id: send.id };
         }
         sent = r.sent; skipped = r.refused.length;
+        // (the Gmail script sends a few at a time: the members at the end that were not reached come in the next step)
+        if (r.unsent) members.length = members.length - r.unsent;
+        partial = !!r.unsent;
     }
     const cursor = members.length ? members[members.length - 1].id : send.cursor_id;
     // the end of the list and not one email was accepted (every address refused): that is not a sent email
-    if (members.length < STEP && send.recipients + sent === 0) {
+    if (members.length < STEP && !partial && send.recipients + sent === 0) {
         const error = 'The mail service accepted none of the addresses, so nothing was sent.';
         await fail(db, kind, send, items, error);
         return { ok: false, error, id: send.id };
