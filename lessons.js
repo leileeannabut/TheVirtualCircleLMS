@@ -185,7 +185,7 @@
                     ? `<button type="button" class="vl-btn gold" data-act="lab" data-for="${esc(slug)}">🧪 Practice this lesson</button>` : ''}</div>`;
             body.dataset.done = '1';
         } catch (e) {
-            body.innerHTML = e.locked ? '<p class="vl-wait">🔒 This lesson is locked. Unlock it from the Training Hub: pay for this lesson, its whole training, or the Full Suite.</p>'
+            body.innerHTML = e.locked ? '<p class="vl-wait">🔒 This lesson is locked. Unlock its Suite, or the Full Suite, from the Training Hub. Paid online, it opens by itself.</p>'
                 : '<p class="vl-wait">This lesson could not be loaded. Check your connection and sign-in, then try again.</p>';
         }
     }
@@ -236,12 +236,9 @@
             shown = list;
             // every lesson first, then the track's one Practice Lab (only from lessons the person can open)
             wrap.innerHTML = list.length ? list.map(cardHtml).join('') + labHtml(list, list.length) : '<p class="vl-wait">No lessons on this track yet.</p>';
-            if (list.length === 1) toggle(wrap.querySelector('.vl-card'));
             const want = slugOk(openSlug) ? wrap.querySelector('.vl-card[data-slug="' + openSlug + '"]') : null;
-            if (want) {
-                if (want.querySelector('.vl-card-head').getAttribute('aria-expanded') !== 'true') toggle(want);
-                want.scrollIntoView({ block: 'start' });
-            }
+            if (want) { toggle(want); want.scrollIntoView({ block: 'start' }); }
+            else if (list.length === 1) toggle(wrap.querySelector('.vl-card'));
         } catch (e) {
             wrap.innerHTML = '<p class="vl-wait">The lessons could not be loaded. Check your connection and sign-in, then try again.</p>';
         }

@@ -1,9 +1,10 @@
 // 🌐 PayMongo's webhook: PayMongo calls this when a checkout is paid, so the Suite unlocks even if the subscriber closed
-// the tab before coming back (functions/api/paymongo.js). No sign-in: the call is trusted only when its Paymongo-Signature
-// matches PAYMONGO_WEBHOOK_SECRET, and only for a checkout this portal started. Set it up in SETUP.md (event:
-// checkout_session.payment.paid, URL: https://<portal>/api/paymongo-webhook).
+// the tab before coming back, and when a payment is refunded, so the Suite locks again (functions/api/paymongo.js). No
+// sign-in: the call is trusted only when its Paymongo-Signature matches PAYMONGO_WEBHOOK_SECRET, and only for a checkout
+// this portal started. The unlock itself is settleCheckout, the same function the return page uses. Set it up in SETUP.md
+// (events: checkout_session.payment.paid, payment.refunded and payment.refund.updated, URL: https://<portal>/api/paymongo-webhook).
 import { json } from '../_utils.js';
-import { ensureCheckoutTable, paidPayment, recordPaid } from './paymongo.js';
+import { ensureCheckoutTable, settleCheckout, recordRefund, refundSigns, paymongo, liveOnly } from './paymongo.js';
 
 async function hmacHex(secret, text) {
     const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
@@ -26,13 +27,35 @@ export async function onRequestPost({ request, env }) {
     const want = ev.livemode ? parts.li : parts.te;
     if (!parts.t || !want || !same(await hmacHex(env.PAYMONGO_WEBHOOK_SECRET, parts.t + '.' + raw), want)) return json({ success: false, error: 'Bad signature.' }, 401);
 
-    if (ev.type !== 'checkout_session.payment.paid') return json({ success: true, ignored: ev.type || '' });
-    const session = ev.data || {};
-    await ensureCheckoutTable(env.TRAINING_DB);
-    const checkout = await env.TRAINING_DB.prepare(`SELECT * FROM paymongo_checkouts WHERE id = ?`).bind(String(session.id || '')).first();
-    if (!checkout) return json({ success: true, ignored: 'not a checkout from this portal' });
-    const payment = paidPayment(session);
-    if (!payment) return json({ success: true, ignored: 'not paid' });
-    const recorded = await recordPaid(env, checkout, payment);
-    return json({ success: true, recorded });
+    // anything that breaks below answers 500, so PayMongo calls again and the retry finishes the job
+    try {
+        // a live key takes live events only: a test payment never unlocks anything on the live site
+        if (liveOnly(env) && !ev.livemode) return json({ success: true, ignored: 'a test event on a live site' });
+        const thing = ev.data || {};
+
+        // ↩ a refund made in PayMongo locks the Suite again, once the whole amount has gone back
+        if (ev.type === 'payment.refunded') {
+            if (!thing.id) return json({ success: true, ignored: 'no payment' });
+            // how much has gone back: read from the payment in the event, else asked of PayMongo; unknown = the whole payment
+            let signs = refundSigns(thing);
+            if (!signs.total && env.PAYMONGO_SECRET_KEY) {
+                try { signs = refundSigns((await paymongo(env, 'GET', '/payments/' + encodeURIComponent(thing.id))).data); } catch (e) { /* go by the event */ }
+            }
+            return json({ success: true, refunded: await recordRefund(env, thing.id, signs.total > 0 ? { total: signs.total } : {}) });
+        }
+        if (ev.type === 'payment.refund.updated') {
+            const ta = thing.attributes || {};
+            if (ta.status !== 'succeeded' || !ta.payment_id) return json({ success: true, ignored: 'refund not finished' });
+            // one finished refund: part refunds are added up per payment, and lock the Suite when they reach what was paid
+            return json({ success: true, refunded: await recordRefund(env, ta.payment_id, { refundId: thing.id, part: ta.amount }) });
+        }
+
+        if (ev.type !== 'checkout_session.payment.paid') return json({ success: true, ignored: ev.type || '' });
+        await ensureCheckoutTable(env.TRAINING_DB);
+        const checkout = await env.TRAINING_DB.prepare(`SELECT * FROM paymongo_checkouts WHERE id = ?`).bind(String(thing.id || '')).first();
+        if (!checkout) return json({ success: true, ignored: 'not a checkout from this portal' });
+        const out = await settleCheckout(env, checkout, thing, { origin: new URL(request.url).origin });
+        if (out.state === 'unpaid') return json({ success: true, ignored: 'not paid' });
+        return json({ success: true, recorded: out.recorded, state: out.state });
+    } catch (e) { return json({ success: false, error: 'Could not record this yet. Please send it again.' }, 500); }
 }

@@ -81,6 +81,15 @@ function growthTick(context) {
     } catch (e) { /* never in the way of the page */ }
 }
 
+// 📖 A trainee was served a lesson (or the flash cards: slug 'tool:flashcards'): kept once a person and lesson, in the
+// background (functions/_lesson-opens.js). It is the only record that a lesson was read, and what stops the sign-up follow-through emails (functions/_follow-through.js).
+function lessonOpened(context, who, slug) {
+    if (!who || who.userType !== 'Trainee' || !context.waitUntil || !context.env || !context.env.TRAINING_DB) return;
+    try {
+        context.waitUntil(import('./_lesson-opens.js').then((m) => m.recordLessonOpen(context.env, who.username, slug)).catch((e) => console.error('lesson open not recorded', e)));
+    } catch (e) { /* never in the way of the lesson */ }
+}
+
 export async function onRequest(context) {
     await hardenSessionSecret(context.env);   // (🔐 a short SESSION_SECRET + the site's own random key: _utils.js)
     const away = snapshotRedirect(context.request);
@@ -124,7 +133,9 @@ async function gate(context) {
             return new Response(JSON.stringify({ success: false, code: 'LOCKED', error: 'This training is locked. Subscribe to it on the Training Hub to unlock its lessons.' }),
                 { status: 403, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
         }
+        if (!slug && /^\/flashcards(\.html)?\/?$/i.test(path)) lessonOpened(context, who, 'tool:flashcards');
         if (slug) {   // (a subscriber's own lesson: never kept in a shared cache)
+            lessonOpened(context, who, slug);
             const res = await next();
             const out = new Response(res.body, res);
             out.headers.set('Cache-Control', 'private, no-store');

@@ -2,8 +2,9 @@
 //   • the Full Suite: every training and every lesson (granted only by the Master Account, in Master Control),
 //   • a training: all of that training's lessons (trainee_topic_access Approved, or Passed once finished),
 //   • a single lesson: that one lesson (trainee_lesson_access Approved).
-// The subscriber pays through a payment link (the suite's, the training's topics.payment_url, or the lesson's own),
-// presses "I've paid", and an admin approves it. The free tier is ONE lesson (a deck with "free": true, listed in
+// A Suite paid online (PayMongo, functions/api/paymongo.js) unlocks by itself once PayMongo confirms the payment. A payment
+// by typed reference is verified by the Master Account (functions/api/payments.js), and the old payment-link path
+// ("I've paid") is approved by an admin: neither can be confirmed by a machine. The free tier is ONE lesson (a deck with "free": true, listed in
 // DECK_FREE by decks/build-index.py), open to every signed-in subscriber; everything else is paid. Admins see all.
 import { DECK_TRACKS, DECK_FREE } from './_deck-tracks.js';
 

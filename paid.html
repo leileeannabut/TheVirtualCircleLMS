@@ -29,24 +29,29 @@
 <script src="/pwa.js" defer></script>
 </head>
 <body>
-<main class="card" id="out" aria-live="polite"><div class="spin" aria-hidden="true"></div><h1>Confirming your payment…</h1><p>This takes a few seconds.</p></main>
+<main class="card" id="out" aria-live="polite"><div class="spin" aria-hidden="true"></div><h1>Confirming your payment…</h1><p>This takes a few seconds. Your Suite unlocks by itself once the payment is confirmed.</p></main>
 <script>
 (function () {
     const out = document.getElementById('out');
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const show = (icon, title, text) => { out.innerHTML = `<div class="icon">${icon}</div><h1>${title}</h1><p>${text}</p><a class="go" href="/programs.html">Go to my Suites &rarr;</a>`; };
-    let tries = 0;
+    // Asks the portal, which asks PayMongo (functions/api/paymongo.js CONFIRM). Nothing here unlocks anything: the page only
+    // reports what the server has on record, and keeps asking while PayMongo has not confirmed yet.
+    let tries = 0, slow = false;
     async function check() {
         tries++;
         try {
             const r = await fetch('/api/paymongo', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'CONFIRM' }) });
-            if (r.status === 401) return show('🔒', 'Please sign in', 'Sign in again and your paid Suite will be open.');
+            if (r.status === 401) return show('🔒', 'Please sign in', 'Sign in again. If you paid, your Suite unlocks by itself and will be open when you are back.');
             const d = await r.json().catch(() => ({}));
-            if (d.success && d.paid && d.paid.length) return show('✅', 'Payment received', `<b>${d.paid.map(esc).join(', ')}</b> is unlocked. Enjoy your training!`);
-            if (d.success && !d.waiting) return show('✅', 'All set', 'Your payment is already recorded. Your Suite is open.');
+            if (r.status === 503) return show('⚠️', 'Online payment is not set up', esc(d.error || 'Online payment is not set up yet.') + ' Nothing was unlocked here. If you were charged, contact us.');
+            if (d.success && d.paid && d.paid.length) return show('✅', 'Payment received', `<b>${d.paid.map(esc).join(', ')}</b> is unlocked. There is nothing more to do. Enjoy your training!`);
+            if (d.success && d.review && d.review.length) return show('🧾', 'Payment received', `We got your payment for <b>${d.review.map(esc).join(', ')}</b>, but something about it needs a quick check by our team before it opens. Please do not pay again. We will open it or contact you.`);
+            if (d.success && !d.waiting) return show('ℹ️', 'Nothing to confirm', 'We found no recent online payment waiting on this account. If you just paid, wait a minute and reload this page. Your Suites are on the next page.');
         } catch (e) { /* try again */ }
         if (tries < 8) return setTimeout(check, 3000);
-        show('⏳', 'Still confirming', 'PayMongo has not confirmed the payment yet. Your Suite unlocks by itself once it does. If you were charged and it is still locked after an hour, <a class="tvc-contact" href="mailto:thevirtualcirclevabootcamp@gmail.com?subject=My%20payment%20has%20not%20unlocked%20my%20Suite" style="color:inherit;font-weight:800;text-decoration:underline;">contact us</a>.');
+        if (!slow) { slow = true; show('⏳', 'Still confirming', 'PayMongo has not confirmed the payment yet. You can leave this page: your Suite unlocks by itself once it does. If you were charged and it is still locked after an hour, <a class="tvc-contact" href="mailto:thevirtualcirclevabootcamp@gmail.com?subject=My%20payment%20has%20not%20unlocked%20my%20Suite" style="color:inherit;font-weight:800;text-decoration:underline;">contact us</a>.'); }
+        if (tries < 40) setTimeout(check, 10000);   // keeps asking for about five more minutes, and updates by itself
     }
     check();
 })();

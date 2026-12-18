@@ -229,7 +229,9 @@ export async function purgeUserRecords(env, user, collected, opts = {}) {
     await run(t, 'gcalReviews', `DELETE FROM gcal_reviews WHERE username = ?`, user.username);
     await run(t, 'topicAccess', `DELETE FROM trainee_topic_access WHERE trainee_username = ?`, user.username);
     // 💳 their single-lesson and Full Suite unlocks (_paywall.js) and 🎓 certificates (api/certificates.js); tables made the first time they're used
-    for (const [label, table, col] of [['lessonAccess', 'trainee_lesson_access', 'trainee_username'], ['suiteAccess', 'suite_access', 'trainee_username'], ['certificates', 'certificates', 'username']]) {
+    // (🔔 and the lessons they opened and their place in the sign-up follow-through: _lesson-opens.js, _follow-through.js)
+    for (const [label, table, col] of [['lessonAccess', 'trainee_lesson_access', 'trainee_username'], ['suiteAccess', 'suite_access', 'trainee_username'], ['certificates', 'certificates', 'username'],
+        ['lessonOpens', 'lesson_opens', 'username'], ['signupFollowup', 'signup_followup', 'username'], ['signupFollowupSends', 'signup_followup_sends', 'username']]) {
         if (!t) break;
         try { const r = await t.prepare(`DELETE FROM ${table} WHERE ${col} = ?`).bind(user.username).run(); if (r && r.meta && r.meta.changes) gone[label] = r.meta.changes; }
         catch (e) { /* not made yet */ }
@@ -242,6 +244,8 @@ export async function purgeUserRecords(env, user, collected, opts = {}) {
         await run(t, 'emailPractice', `DELETE FROM email_practice WHERE token IN (${part.map(() => '?').join(', ')})`, ...part);
     }
     await run(d, 'heartbeats', `DELETE FROM heartbeats WHERE username = ?`, user.username);
+    // (🕒 and when they were last here: _last-active.js; made the first time it is used)
+    if (d) { try { const r = await d.prepare(`DELETE FROM last_active WHERE username = ?`).bind(user.username).run(); if (r && r.meta && r.meta.changes) gone.lastActive = r.meta.changes; } catch (e) { /* not made yet */ } }
     await run(d, 'pings', `DELETE FROM pings WHERE target = ?`, user.username);
     await run(d, 'activityLog', `DELETE FROM activity_log WHERE actor_username = ?`, user.username);
     await run(t, 'trainingActivityLog', `DELETE FROM activity_log WHERE actor_username = ?`, user.username);
@@ -273,11 +277,12 @@ export async function purgeRevokedLeftovers(env) {
     const gone = (await rows(d, `SELECT DISTINCT username FROM deleted_users WHERE username IS NOT NULL
         AND username NOT IN (SELECT username FROM users WHERE username IS NOT NULL)`)).map(r => r.username);
     const tables = [
-        [d, 'activity_log', 'actor_username'], [d, 'heartbeats', 'username'], [d, 'pings', 'target'],
+        [d, 'activity_log', 'actor_username'], [d, 'heartbeats', 'username'], [d, 'last_active', 'username'], [d, 'pings', 'target'],
         [t, 'activity_log', 'actor_username'], [t, 'submissions', 'trainee_username'], [t, 'simulator_results', 'username'],
         [t, 'calsim_records', 'username'], [t, 'gcal_drafts', 'username'], [t, 'gcal_reviews', 'username'],
         [t, 'trainee_topic_access', 'trainee_username'], [t, 'drafting_drafts', 'username'],
-        [t, 'trainee_lesson_access', 'trainee_username'], [t, 'suite_access', 'trainee_username'], [t, 'certificates', 'username']
+        [t, 'trainee_lesson_access', 'trainee_username'], [t, 'suite_access', 'trainee_username'], [t, 'certificates', 'username'],
+        [t, 'lesson_opens', 'username'], [t, 'signup_followup', 'username'], [t, 'signup_followup_sends', 'username']
     ];
     for (let i = 0; i < gone.length; i += 90) {
         const part = gone.slice(i, i + 90), marks = part.map(() => '?').join(', ');

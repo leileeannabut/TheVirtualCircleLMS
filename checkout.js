@@ -1,8 +1,10 @@
 // 💰 Checkout (functions/api/payments.js): payment is per Suite. A subscriber pays for a Suite or the Full Suite straight to the
-// Master Account: GCash or bank transfer (QR) in pesos, Wise or PayPal in dollars, then types the reference from the receipt.
+// Master Account: GCash, GoTyme or bank transfer (QR) in pesos, Wise or PayPal in dollars, then types the reference from the receipt.
 // 🌐 When PayMongo is set up (functions/api/paymongo.js), "Pay online" comes first: the subscriber pays on PayMongo's secure
 // page (GCash, Maya, card, GrabPay) and the Suite unlocks by itself, with nothing to type.
-// Account details are shown masked (the server never sends them in full). The Master Account verifies it and the Suite unlocks.
+// Account details are shown masked (the server never sends them in full). A payment made with a typed reference (GCash QR, GoTyme,
+// bank, Wise, PayPal) cannot be confirmed by a machine, so the Master Account is emailed at once, checks it by hand and confirms it;
+// the Suite then unlocks, and the Suites page (programs.html) shows it opening without a refresh.
 // 🎁 A trainee's prices are their own (functions/_promo.js): after their best offer (a referral's 50% off, a referral reward, the
 // launch promo). A Suite that is free for them opens a "Claim it free" panel instead of the payment steps (promo.js VCPromo.claim).
 // window.VCCheckout = { load() → the payments data, priceOf(item), pendingFor(item), open(item, title, onDone) }
@@ -83,8 +85,8 @@
     }
     function close() { if (sheet) sheet.classList.remove('open'); }
 
-    const WAYS = { PHP: ['online', 'gcash', 'bank'], USD: ['wise', 'paypal'] };
-    const WAY_NAME = { online: 'Pay online', gcash: 'GCash', bank: 'Bank transfer', wise: 'Wise', paypal: 'PayPal' };
+    const WAYS = { PHP: ['online', 'gcash', 'gotyme', 'bank'], USD: ['wise', 'paypal'] };
+    const WAY_NAME = { online: 'Pay online', gcash: 'GCash', gotyme: 'GoTyme', bank: 'Bank transfer', wise: 'Wise', paypal: 'PayPal' };
     const ways = (cur) => WAYS[cur].filter((k) => data && data.settings && (k === 'online' ? data.settings.online : data.settings.methods && data.settings.methods[k]));
     // a PayPal.me link can carry the amount (paypal.me/name/49USD)
     const payLink = (k, m, amount) => k === 'paypal' && /^https:\/\/(www\.)?paypal\.me\/[^/?#]+\/?$/i.test(m.link) ? m.link.replace(/\/?$/, '/') + (amount / 100).toFixed(2) + 'USD' : m.link;
@@ -94,7 +96,7 @@
     }
     function curButtons(p, cur) {
         return `<div class="co-cur" role="group" aria-label="Currency">
-              <button type="button" data-cur="PHP" aria-pressed="${cur === 'PHP'}"${p.php && ways('PHP').length ? '' : ' disabled'}><b>${p.php ? was(p.php, p.phpWas, 'PHP') : ''}${money(p.php, 'PHP') || '—'}${off(p.php, p.phpWas)}</b><span>Pesos · ${data.settings.online ? 'GCash, Maya or card' : 'GCash or bank'}</span></button>
+              <button type="button" data-cur="PHP" aria-pressed="${cur === 'PHP'}"${p.php && ways('PHP').length ? '' : ' disabled'}><b>${p.php ? was(p.php, p.phpWas, 'PHP') : ''}${money(p.php, 'PHP') || '—'}${off(p.php, p.phpWas)}</b><span>Pesos · ${data.settings.online ? 'GCash, Maya or card' : 'GCash, GoTyme or bank'}</span></button>
               <button type="button" data-cur="USD" aria-pressed="${cur === 'USD'}"${p.usd && ways('USD').length ? '' : ' disabled'}><b>${p.usd ? was(p.usd, p.usdWas, 'USD') : ''}${money(p.usd, 'USD') || '—'}${off(p.usd, p.usdWas)}</b><span>Dollars · Wise or PayPal</span></button>
             </div>
             <div class="co-ways" role="group" aria-label="Pay with">${ways(cur).map((k) => `<button type="button" data-way="${k}" aria-pressed="${k === current.way}">${WAY_NAME[k]}</button>`).join('')}</div>`;
@@ -108,7 +110,7 @@
         const { title, cur } = current, p = priceOf(current.item) || {}, s = (data && data.settings) || {};
         sheet.innerHTML = `<div class="co-panel">${top(title)}<div class="co-body">${promoNote(p)}${curButtons(p, cur)}
             <div class="co-step"><span class="co-n">1</span><p>Pay <b>${money(p.php, 'PHP')}</b> on PayMongo's secure page with <b>GCash, Maya, a card or GrabPay</b>.</p></div>
-            <div class="co-step"><span class="co-n">2</span><p>That's it. <b>${esc(title)}</b> unlocks by itself as soon as you've paid. Nothing to type.</p></div>
+            <div class="co-step"><span class="co-n">2</span><p>That's it. <b>${esc(title)}</b> unlocks by itself as soon as your payment is confirmed, usually within seconds. Nothing to type, nothing to wait for.</p></div>
             <button type="button" class="co-go" id="co-go">Pay ${money(p.php, 'PHP')} securely &rarr;</button>
             <p class="co-msg" id="co-msg"></p>
             <span class="co-lock">🔒 Payments go to ${esc(s.payeeName || 'TVC Learning Suite')}, processed by PayMongo</span>
@@ -131,23 +133,23 @@
         if (current.way === 'online') return renderOnline();
         const { item, title, cur, way } = current, p = priceOf(item) || {}, s = (data && data.settings) || {}, m = (s.methods || {})[way] || {};
         const amount = cur === 'USD' ? p.usd : p.php;
-        const rows = [m.bank ? ['Bank', esc(m.bank)] : null, ['Pay to', esc(m.name || s.payeeName || 'TVC Learning Suite')], m.number ? [way === 'gcash' ? 'GCash number' : 'Account number', esc(m.number)] : null, ['Amount', money(amount, cur)]].filter(Boolean);
+        const rows = [m.bank ? ['Bank', esc(m.bank)] : null, ['Pay to', esc(m.name || s.payeeName || 'TVC Learning Suite')], m.number ? [way === 'gcash' ? 'GCash number' : way === 'gotyme' ? 'GoTyme account number' : 'Account number', esc(m.number)] : null, ['Amount', money(amount, cur)]].filter(Boolean);
         const link = m.link ? payLink(way, m, amount) : '';
-        const how = m.qr ? `Scan the QR with your ${way === 'gcash' ? 'GCash' : way === 'bank' ? 'banking or GCash' : WAY_NAME[way]} app and send exactly <b>${money(amount, cur)}</b>.`
+        const how = m.qr ? `Scan the QR with your ${way === 'gcash' ? 'GCash' : way === 'gotyme' ? 'GoTyme or banking' : way === 'bank' ? 'banking or GCash' : WAY_NAME[way]} app and send exactly <b>${money(amount, cur)}</b>.`
             : link ? `Pay exactly <b>${money(amount, cur)}</b> through the secure ${WAY_NAME[way]} link.` : `Send exactly <b>${money(amount, cur)}</b>.`;
-        const refLabel = way === 'gcash' ? 'GCash reference number' : way === 'bank' ? 'Bank reference / transaction number' : WAY_NAME[way] + ' transaction ID';
+        const refLabel = way === 'gcash' ? 'GCash reference number' : way === 'gotyme' ? 'GoTyme reference number' : way === 'bank' ? 'Bank reference / transaction number' : WAY_NAME[way] + ' transaction ID';
         sheet.innerHTML = `<div class="co-panel">${top(title)}
           <div class="co-body">${promoNote(p)}${curButtons(p, cur)}
             <div class="co-step"><span class="co-n">1</span><p>${how}</p></div>
             <div class="co-gcash">${m.qr ? `<img src="${esc(m.qr)}" alt="${WAY_NAME[way]} QR code">` : ''}<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>
             ${link ? `<p style="margin:-4px 0 14px 38px"><a class="co-link" href="${esc(link)}" target="_blank" rel="noopener">Pay ${money(amount, cur)} with ${WAY_NAME[way]} &rarr;</a></p>` : ''}
             <span class="co-lock">🔒 Payments go to ${esc(s.payeeName || 'TVC Learning Suite')}. Account details are masked for your security</span>
-            <div class="co-step"><span class="co-n">2</span><p>Type the <b>${way === 'gcash' ? '13-digit reference number' : 'reference / transaction ID'}</b> from your receipt.</p></div>
-            <label class="co-field"><span>${refLabel}</span><input id="co-ref" ${way === 'gcash' ? 'inputmode="numeric" placeholder="e.g. 1009 876 543 210" maxlength="20"' : 'placeholder="from your receipt" maxlength="40"'} autocomplete="off"></label>
+            <div class="co-step"><span class="co-n">2</span><p>Type the <b>${way === 'gcash' ? '13-digit reference number' : way === 'gotyme' ? 'reference number' : 'reference / transaction ID'}</b> from your receipt.</p></div>
+            <label class="co-field"><span>${refLabel}</span><input id="co-ref" ${way === 'gcash' ? 'inputmode="numeric" placeholder="e.g. 1009 876 543 210" maxlength="20"' : way === 'gotyme' ? 'placeholder="from your GoTyme receipt" maxlength="40"' : 'placeholder="from your receipt" maxlength="40"'} autocomplete="off"></label>
             <label class="co-field"><span>Name on the payment <small style="font-weight:600;color:#5b6178">(optional)</small></span><input id="co-name" autocomplete="name" maxlength="80"></label>
             <button type="button" class="co-go" id="co-go">I've paid: confirm my payment</button>
             <p class="co-msg" id="co-msg"></p>
-            <p class="co-fine">${esc(s.paymentsNote || 'We check your payment and unlock the Suite for you, usually within the day. Every reference number can be used once.')}</p>
+            <p class="co-fine">${cur === 'PHP' && s.online ? 'Want it open right away? Choose <b>Pay online</b> above: it unlocks by itself. ' : ''}${esc(s.paymentsNote || 'This way of paying is checked by hand: we match your reference and unlock the Suite, usually within the day. Every reference number can be used once.')}</p>
           </div></div>`;
         wire();
         sheet.querySelector('#co-go').onclick = submit;
@@ -166,8 +168,8 @@
             if (!r.ok || !out.success) throw new Error(out.error || 'That did not go through. Please try again.');
             track('payment_submitted');
             await load(true);
-            sheet.querySelector('.co-body').innerHTML = `<div class="co-done"><div style="font-size:40px">✓</div><b>Payment sent for confirmation</b>
-                <p class="co-fine" style="font-size:14px">We'll check your ${WAY_NAME[current.way]} payment and unlock <b>${esc(current.title)}</b> for you. You'll see it open here once it's verified.</p>
+            sheet.querySelector('.co-body').innerHTML = `<div class="co-done"><div style="font-size:40px">✓</div><b>Thank you! Your payment is being checked</b>
+                <p class="co-fine" style="font-size:14px">A ${WAY_NAME[current.way]} payment is checked by hand. We have been told, and we match your reference in our ${WAY_NAME[current.way]} account. <b>${esc(current.title)}</b> opens once your payment is confirmed, usually within the day. Keep this page open if you like: you will see it unlock here.</p>
                 <button type="button" class="co-go" style="margin-top:12px" onclick="VCCheckout.close()">Done</button></div>`;
             if (typeof current.onDone === 'function') current.onDone();
         } catch (e) { msg.className = 'co-msg bad'; msg.textContent = e.message; btn.disabled = false; }
