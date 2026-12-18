@@ -44,8 +44,9 @@ const check = (ok, what) => { console.log((ok ? 'PASS ' : 'FAIL ') + what); if (
 const T = Object.fromEntries(people.map((p) => [p, { username: p, userType: 'Trainee', batchId: 'B1' }]));
 const master = { username: u.MASTER_USERNAME, userType: 'Admin', batchId: 'B1' };
 for (const s of [...Object.values(T), master]) await u.upsertSessionHeartbeat(env.DB, { username: s.username, fullName: s.username, batchId: 'B1', userType: s.userType });
-const call = async (mod, file, who, method, body, query = '') => {
+const call = async (mod, file, who, method, body, query = '', ip = '') => {
     const headers = { Origin: 'https://portal.example', 'Content-Type': 'application/json' };
+    if (ip) headers['CF-Connecting-IP'] = ip;
     if (who) headers.Cookie = 'tvc_session=' + await u.createSessionToken({ ...who, fullName: who.username }, env.SESSION_SECRET);
     const request = new Request('https://portal.example/api/' + file + query, { method, headers, body: body ? JSON.stringify(body) : undefined });
     const res = await (method === 'GET' ? mod.onRequestGet : mod.onRequestPost)({ request, env });
@@ -197,6 +198,31 @@ check(has('index.html', '/promo.js') && has('index.html', 'vp-banner'), 'the lan
 check(has('programs.html', '/promo.js') && has('programs.html', 'tp-refer') && has('programs.html', 'VCPromo.join'), 'the Suites page has Refer & earn and joins referrals');
 check(has('registration.html', '/promo.js') && has('trainee-login.html', '/promo.js'), 'sign-up and sign-in keep a ?ref= link');
 check(has('checkout.js', 'renderFree') && has('finance-admin.js', 'promoTab'), 'checkout claims free Suites; Financials has the Promo tab');
+
+// 🧍 One free launch slot per connection a day: anyone can make a trainee account now (no approval step), so one person
+// signing up again and again must not take a slot each time.
+{
+    sql.exec(`DELETE FROM promo_claims; DELETE FROM payments WHERE method = 'Promo'; DELETE FROM trainee_topic_access;`);
+    await call(pr, 'promo', master, 'POST', { action: 'START', slots: 10, days: 5 });
+    const claim = (who, ip) => call(pr, 'promo', T[who], 'POST', { action: 'CLAIM', item: LAUNCH }, '', ip);
+    const slots = () => sql.prepare(`SELECT COUNT(*) AS n FROM promo_claims`).get().n;
+    let a = await claim('eve', '198.51.100.7');
+    check(a.status === 200 && slots() === 1 && access('eve', 'VA FOUNDATIONS') === 'Approved', 'launch: the first account on a connection claims its free slot');
+    a = await claim('fay', '198.51.100.7');
+    check(a.status === 429 && a.body.code === 'ONE_PER_CONNECTION' && slots() === 1 && !access('fay', 'VA FOUNDATIONS'), 'launch: a second account from the same connection cannot claim a slot that day');
+    check(!/—/.test(a.body.error || '') && /connection/.test(a.body.error || ''), 'launch: the refusal says why, in plain words');
+    a = await claim('fay', '198.51.100.8');
+    check(a.status === 200 && slots() === 2, 'launch: the same trainee claims from their own connection');
+    a = await claim('gus', '2001:db8:1:2:aaaa::1'); const b6 = await claim('hal', '2001:db8:1:2:bbbb::9');
+    check(a.status === 200 && b6.status === 429 && slots() === 3, 'launch: addresses in one IPv6 /64 are one connection');
+    sql.exec(`UPDATE promo_claim_connections SET day = date('now', '-1 day') WHERE ip = '198.51.100.7'`);
+    a = await claim('ivy', '198.51.100.7');
+    check(a.status === 200 && slots() === 4, 'launch: the next day the connection can claim again');
+    // a claim that does not get a slot gives the connection's place back
+    await call(pr, 'promo', master, 'POST', { action: 'START', slots: 4, days: 5 });
+    a = await claim('jo', '198.51.100.9');
+    check(a.status === 409 && !sql.prepare(`SELECT 1 AS ok FROM promo_claim_connections WHERE username = 'jo'`).get(), 'launch: a claim with no slot left does not use up the connection');
+}
 
 console.log(failed ? `\n${failed} check(s) FAILED` : '\nAll promo checks passed.');
 process.exit(failed ? 1 : 0);

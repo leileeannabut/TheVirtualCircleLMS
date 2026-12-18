@@ -17,7 +17,7 @@ program's sheets and records. This file is the contract that makes that work. **
 ## A new program: the checklist
 
 1. **Keys.** Keep the trainee at `<prefix>trainee:<id>`, where `<id>` is their name and the Portal's internal batch value slugged as `name--batch`
-   (the bootcamp is self-paced: the Portal fills that value in on approval, B+MMDDYY of the sign-up date, and never shows it)
+   (the bootcamp is self-paced: the Portal fills that value in when the account is made, B+MMDDYY of the sign-up date, and never shows it)
    (`candidateIds` in every course's `worker.js`). Keep everything else of theirs at `<prefix><kind>:<id>`, so the last
    `:`-part of a key is always the trainee id. A record kept per item (an upload per activity, a backup per save) is
    **sub-keyed**: `<prefix><kind>:<id>:<suffix>` (the id right after the kind, as CM's and PD's `actup:<id>:<activity>`), or

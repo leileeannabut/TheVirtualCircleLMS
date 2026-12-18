@@ -155,7 +155,7 @@ const page = async (p, t, env = ON) => { let passed = false; const r = await mw.
 }
 // 7. the sign-in pages load the Google step before portal.js, and portal.js sends it and shows a refusal
 for (const p of ['trainee-login.html', 'admin-login.html']) {
-    const h = fs.readFileSync(p, 'utf8'), g = h.indexOf('google-gate.js'), pj = h.indexOf('<script src="portal.js"');
+    const h = fs.readFileSync(p, 'utf8'), g = h.indexOf('google-gate.js'), pj = h.indexOf('<script src="portal.js');   // (portal.js?v=...: the tag carries a version)
     if (g < 0 || pj < 0 || g > pj) fail(`${p} doesn't load google-gate.js before portal.js`);
 }
 {

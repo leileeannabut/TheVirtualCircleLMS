@@ -287,7 +287,7 @@ In the **Users** tab, trainees are grouped by Batch ID, the newest batch first.
 
 **One Batch ID format, B + MMDDYY** (since October 2026; it was B + DDMMYY). That's what trainees type, what an Admin's edit saves, and what the CMS issues itself: a trainer's account gets the day it was made, and a registration approved without one gets its start date (`nextBatchId` in `functions/_utils.js`). The batch the training platforms send is read the same way. Batch IDs saved in the old long form, with a trainee number (`B30092026-TVCADMIN-003`, `B05022026-TVCTRAINEE-001`, `B300926-TVCTRAINEE-004`, `B30092026`), are shortened to `B300926` / `B050226`, without the trainee number, the first time anyone signs in (`shortenOldBatchIds`); their dates keep the order they were given in. A Batch ID is shared by everyone in the batch, so it isn't unique.
 
-**The trade-off:** anyone who knows a trainee's username can sign in as them. An Admin approves every registration first (an Admin can suspend or revoke an account at any time). Admin access still needs the admin password.
+**The trade-off:** anyone who knows a trainee's username can sign in as them. Trainees are let in as soon as they sign up on the Portal (there is no approval step; a sign-up with the same name as an existing account is held for an Admin to check), and an Admin can suspend or revoke an account at any time. Admin access still needs the admin password.
 
 ## 👤 Name sign-in (removed)
 
@@ -306,7 +306,7 @@ What is kept, and why:
   refused instead (`NOT_REGISTERED`, "register on the CMS"), which left every newly registered trainee
   nowhere to go: registering in the CMS is refused while it is Portal-only (`api/register.js` answers
   `PORTAL_REQUIRED`), so the Portal sent them here and the CMS sent them back to a door that is shut.
-  The trainer still approves the registration — on the Portal, which is where registering happens.
+  Registering happens on the Portal, which lets a new trainee in at once (an Admin can suspend or revoke the account there afterwards).
 - **`guest_login_rate`** now counts wrong admin passwords per connection (`functions/api/login.js`); it
   kept its name rather than migrate a live table.
 

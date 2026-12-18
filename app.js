@@ -456,7 +456,7 @@ function renderRegistrations() {
         .sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
 
     if (pending.length === 0) {
-        container.innerHTML = `<p class="pa-empty">No pending registrations.</p>`;
+        container.innerHTML = `<p class="pa-empty">Nothing is waiting. New trainees are let in as soon as they sign up.</p>`;
         return;
     }
 
@@ -467,15 +467,17 @@ function renderRegistrations() {
     const isOpen = (key) => __paOpen.has(key) ? __paOpen.get(key) : true;
     const trainers = pending.filter(u => u.userType === 'Admin');
     const trainees = pending.filter(u => u.userType !== 'Admin');
+    // (why register.js held this sign-up, so the administrator knows what to look at before approving)
+    const why = (u) => Array.isArray(u.heldWhy) && u.heldWhy.length ? `<div class="mc-sub" style="margin-top:2px;">Held because: ${escapeHtml(u.heldWhy.join('; '))}</div>` : '';
     const row = (u, i) => `<tr>
-        <td class="mc-sub">${i + 1}</td>
-        <td class="pa-who"><div class="pa-name">${escapeHtml(u.fullName)}</div></td>
+        <td class="mc-sub"><label style="display:flex;align-items:center;gap:6px;"><input type="checkbox" class="reg-pick" value="${u.id}" aria-label="Select ${escapeHtml(u.fullName)}" onchange="regPickChanged()">${i + 1}</label></td>
+        <td class="pa-who"><div class="pa-name">${escapeHtml(u.fullName)}</div>${why(u)}</td>
         <td>${escapeHtml(u.username)}</td>
         <td class="mc-sub">${escapeHtml(u.email || '')}</td>
         <td class="mc-sub">${when(u.created_at)}</td>
         <td class="mc-actions">
             <button class="btn-primary" onclick="approveRegistration(${u.id})">Approve</button>
-            <button class="btn-ghost btn-danger-ghost" onclick="rejectRegistration(${u.id})">Reject</button></td>
+            <button class="btn-ghost btn-danger-ghost" onclick="rejectRegistration(${u.id})">Decline</button></td>
     </tr>`;
     const section = (key, title, cls, users, note) => `<details class="pa-batch ${cls}" data-key="${escapeHtml(key)}" ontoggle="paToggle(this)"${isOpen(key) ? ' open' : ''}>
             <summary><span class="pa-caret" aria-hidden="true">▶</span><span class="pa-title">${escapeHtml(title)}</span>
@@ -483,9 +485,9 @@ function renderRegistrations() {
             <div class="mc-table-wrap pa-table-wrap"><table class="mc-table pa-table">
                 <thead><tr><th>#</th><th style="width:22%;">Name</th><th>Username</th><th>Email</th><th>Registered</th><th style="text-align:right;">Decision</th></tr></thead>
                 <tbody>${users.map(row).join('')}</tbody></table></div></details>`;
-    container.innerHTML = `<div class="pa-toolbar"><button class="btn-ghost" onclick="paExpandAll(true, 'registrations-list')">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false, 'registrations-list')">Collapse all</button></div>`
+    container.innerHTML = `<div class="pa-toolbar"><button class="btn-ghost" onclick="paExpandAll(true, 'registrations-list')">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false, 'registrations-list')">Collapse all</button><button class="btn-ghost" onclick="regPickAll()">Select all</button><button class="btn-ghost btn-danger-ghost" id="reg-decline-picked" onclick="declinePickedRegistrations()" disabled>Decline selected</button></div>`
         + (trainers.length ? section('reg:trainers', '🧑‍🏫 Admin registrations', 'pa-trainers', trainers, '') : '')
-        + (trainees.length ? section('reg:trainees', '🎓 Trainee registrations', '', trainees, 'self-paced: starts on approval') : '');
+        + (trainees.length ? section('reg:trainees', '🎓 Trainee registrations', '', trainees, 'held for a decision') : '');
 }
 
 // The batch value is internal plumbing now (the course is self-paced; no page shows it), but these two helpers
@@ -710,7 +712,7 @@ function renderUserRow(u, isTrainer) {
 }
 
 // Three dedicated endpoints, matching the backend's split: update-status.js
-// (Approve/Reject a pending registration), update-access.js (Suspend/
+// (Approve/Decline a registration still waiting), update-access.js (Suspend/
 // Reactivate an existing account), and revoke-user.js (permanent, one-way).
 async function postJson(endpoint, payload) {
     const res = await fetch(endpoint, {
@@ -726,22 +728,52 @@ async function postJson(endpoint, payload) {
     return data;
 }
 
+// The corner note that counts registrations still waiting (portal.js, PendingNote) reads /api/live every 20 s:
+// ask now, so it does not go on showing a registration that was just decided.
+function refreshPendingNote() { try { if (typeof pollLive === 'function') pollLive(); } catch (e) { /* the next poll catches up */ } }
+
+// Decline several at once (a flood of junk sign-ups held for a decision): tick the rows, then one button.
+function regPicked() { return [...document.querySelectorAll('#registrations-list .reg-pick:checked')].map(el => Number(el.value)).filter(Boolean); }
+function regPickChanged() {
+    const btn = document.getElementById('reg-decline-picked'), n = regPicked().length;
+    if (btn) { btn.disabled = !n; btn.textContent = n ? `Decline selected (${n})` : 'Decline selected'; }
+}
+function regPickAll() {
+    const boxes = [...document.querySelectorAll('#registrations-list .reg-pick')], all = boxes.length && boxes.every(b => b.checked);
+    boxes.forEach(b => { b.checked = !all; });
+    regPickChanged();
+}
+async function declinePickedRegistrations() {
+    const ids = regPicked();
+    if (!ids.length) return;
+    if (!confirm(`Decline ${ids.length} registration${ids.length === 1 ? '' : 's'}? These people will not be able to sign in and will need to register again.`)) return;
+    let done = 0, failed = 0;
+    for (const id of ids) {
+        try { await postJson('/api/update-status', { userId: id, newStatus: 'Rejected' }); done++; } catch (e) { failed++; }
+    }
+    showToast(failed ? `${done} declined. ${failed} could not be declined: refresh and check them.` : `${done} registration${done === 1 ? '' : 's'} declined.`, failed ? 'error' : 'success');
+    loadUsersData();
+    refreshPendingNote();
+}
+
 async function approveRegistration(id) {
     try {
         const data = await postJson('/api/update-status', { userId: id, newStatus: 'Approved' });
-        showToast('Registration approved.', 'success');
+        showToast('Registration approved. They can sign in now.', 'success');
         loadUsersData();
+        refreshPendingNote();
     } catch (e) {
         showToast(e.message, 'error');
     }
 }
 
 async function rejectRegistration(id) {
-    if (!confirm('Reject this registration? The applicant will need to re-register.')) return;
+    if (!confirm('Decline this registration? The person will not be able to sign in and will need to register again.')) return;
     try {
         await postJson('/api/update-status', { userId: id, newStatus: 'Rejected' });
-        showToast('Registration rejected.', 'success');
+        showToast('Registration declined.', 'success');
         loadUsersData();
+        refreshPendingNote();
     } catch (e) {
         showToast(e.message, 'error');
     }
@@ -982,9 +1014,9 @@ function serverLogEvent(row) {
     switch (row.action) {
         case 'login': return E('🔓', 'Logged in', 'ok', by);
         case 'logout': return E('🔒', 'Logged out', 'muted', row.sessionDurationSeconds != null ? 'Session length: ' + formatDuration(row.sessionDurationSeconds) : '');
-        case 'register': return E('📝', 'Registered', 'info', d.userType === 'Admin' ? 'as Admin' : d.userType ? 'as ' + d.userType : '');
+        case 'register': return E('📝', 'Registered', 'info', [d.userType ? 'as ' + d.userType : '', d.status === 'Approved' ? 'let in straight away' : d.status === 'Pending' ? 'waiting for a decision' : ''].filter(Boolean).join(' · '));
         case 'create-user': return E('➕', 'Created an account', 'info', [target, d.userType].filter(Boolean).join(' · '));
-        case 'update-status': return E(d.newStatus === 'Approved' ? '✅' : '✖️', d.newStatus === 'Approved' ? 'Approved a registration' : 'Rejected a registration', d.newStatus === 'Approved' ? 'ok' : 'bad', target);
+        case 'update-status': return E(d.newStatus === 'Approved' ? '✅' : '✖️', d.newStatus === 'Approved' ? 'Approved a registration' : 'Declined a registration', d.newStatus === 'Approved' ? 'ok' : 'bad', target);
         case 'update-user': return E('✏️', 'Edited an account', 'info', [target, Array.isArray(d.changed) && d.changed.length ? 'changed ' + d.changed.join(', ') : ''].filter(Boolean).join(' · '));
         case 'update-access': return E(d.newStatus === 'Suspended' ? '⏸️' : '▶️', d.newStatus === 'Suspended' ? 'Suspended an account' : 'Restored an account', d.newStatus === 'Suspended' ? 'warn' : 'ok', target);
         case 'revoke-user': return E('⛔', 'Revoked an account', 'bad', target);
@@ -3302,17 +3334,17 @@ async function saveEditUser(id) {
 
 // ===== Create an account as a trainer (functions/api/create-user.js) =====
 // The team is four trainers with their own sign-ins rather than one shared Master Account, and a
-// trainer shouldn't have to walk each person through the registration page. What this makes is a
-// *pending* registration, exactly as signing up does: it appears below for an administrator to
-// approve, and the approval is what turns the login on. No start date or batch is asked: the course
-// is self-paced, and create-user.js dates the training from the day the account is made.
+// trainer shouldn't have to walk each person through the registration page. The account is live as
+// soon as it is made: an administrator making it is the decision, so nobody approves it afterwards
+// (create-user.js). No start date or batch is asked: the course is self-paced, and create-user.js
+// dates the training from the day the account is made.
 function openCreateUser() {
     const old = document.getElementById('create-user-overlay'); if (old) old.remove();
     const el = document.createElement('div');
     el.id = 'create-user-overlay'; el.className = 'modal-overlay open'; el.style.zIndex = '2500';   // above Master Control (1500)
     const f = (idn, label, type = 'text', hint = '') => `<label style="display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;color:#64748b;margin:10px 0 4px;">${label}</label><input id="cu-${idn}" type="${type}" autocomplete="off" style="width:100%;padding:9px 10px;border:1px solid #e2e8f0;border-radius:6px;font-size:13px;">${hint ? `<div style="font-size:10.5px;color:#94a3b8;margin-top:3px;">${hint}</div>` : ''}`;
     el.innerHTML = `<div class="modal-box"><h3 style="margin:0 0 4px;font-size:16px;">Create an account</h3>
-        <div style="font-size:11px;color:#64748b;">It is created as a pending registration: an administrator approves it below, and that turns the login on.</div>
+        <div style="font-size:11px;color:#64748b;">The login works as soon as you press Create. Nobody needs to approve it.</div>
         <label style="display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;color:#64748b;margin:10px 0 4px;">Account type</label>
         <select id="cu-usertype" onchange="onCreateUserTypeChange()" style="width:100%;padding:9px 10px;border:1px solid #e2e8f0;border-radius:6px;font-size:13px;">
             <option value="Trainee" selected>Trainee</option>
@@ -3350,7 +3382,7 @@ async function submitCreateUser() {
         const res = await postJson('/api/create-user', payload);
         document.getElementById('create-user-overlay').remove();
         const who = (res && res.user && res.user.fullName) || payload.username;
-        showToast(`${who} created — approve the registration to turn the login on.`, 'success');
+        showToast(res && res.user && res.user.status === 'Pending' ? `${who} created. Approve the registration to turn the login on.` : `${who} created. They can sign in now.`, 'success');
         loadUsersData();
     } catch (e) { err.textContent = e.message; err.style.display = 'block'; }
 }

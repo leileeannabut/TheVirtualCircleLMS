@@ -54,7 +54,7 @@ export async function ticketSession(env, ticket) {
         const any = t.u ? await db.prepare(`SELECT status FROM users WHERE id = ?`).bind(t.u).first().catch(() => null) : null;
         const why = !t.u ? 'This link is from an older version of your training program: open the simulator again from the program, or log in here.'
             : !any ? 'No Portal account matches this link: ask your trainer.'
-            : any.status === 'Pending' ? 'Your registration is still pending admin approval.' : 'Your access has been revoked or suspended by an administrator.';
+            : any.status === 'Pending' ? 'This account is waiting for an administrator to check it. You can sign in as soon as that is done. Please ask your trainer if it has been a while.' : 'Your access has been revoked or suspended by an administrator.';
         return { status: 403, code: 'no-account', error: why };
     }
     const approved = [acct];

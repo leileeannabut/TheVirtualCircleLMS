@@ -25,7 +25,7 @@
         <div class="visual-copy">
             <div class="badge">New Account</div>
             <h1>Join the next generation of case managers.</h1>
-            <p>Create your account once. After an administrator approves it, you sign in here and open every training program from Virtual Circle Training Hub: no separate sign-in in each program. Administrators register as <b>Admin</b>: one sign-in with their own username and password opens every program, the simulators and Master Control.</p>
+            <p>Create your account once and sign in straight away: there is no approval to wait for. One sign-in opens every training program from Virtual Circle Training Hub, with no separate sign-in in each program. Trainers and administrators register as <b>Admin</b>; an administrator checks every Admin account before it can sign in.</p>
         </div>
     </div>
 
@@ -39,7 +39,7 @@
             <div class="role-badge" data-role-badge>✨ New Account</div>
             <div id="auth-form-content">
                 <h2>Create Your Account</h2>
-                <p class="sub">Fill this in once. An administrator approves it, then you sign in on the Trainee (or Admin) sign-in.</p>
+                <p class="sub">Fill this in once. Your trainee account is ready as soon as you submit it, and you sign in right after.</p>
 
                 <div id="auth-register-msg" class="auth-msg"></div>
 
@@ -57,6 +57,12 @@
                         <option value="Trainee" selected>Trainee</option>
                         <option value="Admin">Admin</option>
                     </select>
+                    <p class="field-hint">Trainees can sign in straight away. An Admin account is checked by an administrator first.</p>
+                </div>
+                <!-- A trap for scripts: people never see or reach this box, so it stays empty (functions/api/register.js refuses a sign-up that fills it). -->
+                <div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+                    <label for="reg-website">Leave this box empty</label>
+                    <input type="text" id="reg-website" name="website" tabindex="-1" autocomplete="off" value="">
                 </div>
                 <div class="field"><label>Username</label><input type="text" id="reg-username" autocomplete="off" data-allow="alnum-underscore" placeholder="Choose a username"></div>
                 <div class="field">
@@ -66,7 +72,9 @@
                 </div>
                 <div class="field"><label>Retype Password</label><input type="password" id="reg-password2" autocomplete="new-password" placeholder="Retype your password" minlength="8"></div>
 
-                <button class="auth-submit" onclick="submitRegistration()">Submit Registration</button>
+                <!-- Cloudflare's "I am human" box. Empty and hidden unless it is switched on (portal.js asks GET /api/register). -->
+                <div id="reg-turnstile" style="display:none;margin:4px 0 14px;"></div>
+                <button class="auth-submit" onclick="submitRegistration()">Create My Account</button>
                 <div class="auth-switch">Already have an account? <a href="/trainee-login.html">Log in</a> &middot; <a href="/admin-login.html">Admin log in</a></div>
             </div>
 
@@ -88,16 +96,16 @@
 </script>
 <script src="/portal-nav.js"></script>
 <script src="app.js"></script>
-<script src="portal.js"></script>
+<script src="portal.js?v=20261217"></script>
 <script src="/promo.js"></script>
-<!-- 📈 the sales funnel (funnel.js): "register_view" here; "registered" once a trainee's registration goes through (portal.js) -->
+<!-- 📈 the sales funnel (funnel.js): "register_view" here; "registered" once a trainee's account is made (portal.js) -->
 <script src="/funnel.js" data-step="register_view"></script>
 <script>
 // 🎁 promo.js: a referral link's 50% off, and the launch promo, said where they sign up
 (async function () {
     const el = document.getElementById('vp-reg'); if (!el || !window.VCPromo) return;
     const lines = [];
-    if (VCPromo.ref()) lines.push('🎉 You were invited by a friend: your first Suite is <b>50% off</b> once your account is approved.');
+    if (VCPromo.ref()) lines.push('🎉 You were invited by a friend: your first Suite is <b>50% off</b>. Sign in after you register to use it.');
     try { const d = await (await fetch('/api/promo?public=1', { cache: 'no-store' })).json(); const l = d && d.launch;
         if (l && l.on) lines.push(`🚀 Launch promo: the <b>VA Foundational Suite is free</b> for the first ${l.slots} members (${l.left} left). Claim it on the Suites page after you sign in.`); } catch (e) { /* no promo */ }
     if (lines.length) { el.hidden = false; el.innerHTML = lines.map(t => `<p style="margin:0 0 6px">${t}</p>`).join(''); }
