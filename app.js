@@ -188,7 +188,7 @@ let __liveDataAt = 0, __liveDataVisibilityHandler = null;
 function startLiveDataPolling() {
     stopLiveDataPolling(); // idempotent
     const shown = () => ['trainee-progress-bar', 'leaderboard-body', 'admin-leaderboard-body', 'admin-progress-tracker-body']
-        .some(id => document.getElementById(id));
+        .some(id => { const el = document.getElementById(id); return !!el && !el.closest('[hidden]'); });   // (a table kept in the page but hidden, like the old grading tools, needs no refresh)
     const tick = () => {
         if (document.hidden || !shown() || Date.now() - __liveDataAt < LIVE_DATA_INTERVAL_MS - 1000) return;   // (a second start right after the first doesn't ask again)
         __liveDataAt = Date.now();
@@ -290,10 +290,24 @@ function openAdminDashboard() {
     if (!session || session.userType !== 'Admin') return;
     document.getElementById('master-control-page').classList.add('open');
     __currentViewLabel = MC_TAB_LABELS.overview;
-    loadUsersData();
-    loadOverviewStats();
-    refreshAccessRequestBadge();
+    loadUsersDataOnce();
+    loadOverviewStatsOnce();
+    mcShared('badge', refreshAccessRequestBadge);
 }
+// Opening Master Control and showing a tab both ask for the same lists, and the #hash opener (core.html) does so several
+// times in a row. A navigation shares the request already on its way, and one that finished a moment ago, instead of
+// sending it again. Anything that changes data still calls loadUsersData() itself, which always asks the server.
+const MC_FRESH_MS = 4000;
+const __mcShared = {};
+function mcShared(name, fn) {
+    const s = __mcShared[name] || (__mcShared[name] = { at: 0, p: null });
+    if (s.p && (s.busy || Date.now() - s.at < MC_FRESH_MS)) return s.p;
+    s.busy = true;
+    s.p = Promise.resolve().then(fn).finally(() => { s.busy = false; s.at = Date.now(); });
+    return s.p;
+}
+function loadUsersDataOnce() { return mcShared('users', loadUsersData); }
+function loadOverviewStatsOnce() { return mcShared('overview', loadOverviewStats); }
 
 // Locking is restricted to the Master Account, which now logs in normally
 // again (see login.js) — this hides the Lock button from every other
@@ -336,8 +350,8 @@ function showAdminDashTab(tab) {
     const pane = document.getElementById('admin-dash-' + tab);
     if (pane) pane.classList.add('active');
     if (tab === 'program-access') loadProgramAccess();
-    if (tab === 'overview') loadOverviewStats();
-    if (tab === 'registrations' || tab === 'users') loadUsersData();
+    if (tab === 'overview') { loadUsersDataOnce(); loadOverviewStatsOnce(); mcShared('badge', refreshAccessRequestBadge); }   // the Dashboard's counts: accounts, log-ins waiting, access requests waiting
+    if (tab === 'registrations' || tab === 'users') loadUsersDataOnce();
     if (tab === 'activity-logs') renderActivityLogs();
     if (tab === 'monitoring') loadMonitoringData();
 }
@@ -359,12 +373,12 @@ async function loadOverviewStats() {
         }
     } catch (e) { /* leave whatever was last shown */ }
 
-    try {
-        const res = await fetch('/api/submissions', { credentials: 'include' });
+    try {   // the count only: /api/progress already carries it for an admin (the whole submissions list, answers included, is not needed for one number)
+        const res = await fetch('/api/progress', { credentials: 'include' });
         const data = await res.json().catch(() => null);
-        if (data && data.success) {
+        if (data && data.success && data.summary && typeof data.summary.totalSubmissions === 'number') {
             const el = document.getElementById('admin-stat-submissions');
-            if (el) el.textContent = data.submissions.length;
+            if (el) el.textContent = data.summary.totalSubmissions;
         }
     } catch (e) { /* leave whatever was last shown */ }
 
@@ -389,7 +403,7 @@ async function loadOverviewStats() {
 // =========================================================
 // 3b. REGISTRATIONS & USERS (Master Control: fetch, render, actions)
 // =========================================================
-let __usersCache = [];
+let __usersCache = [], __revokesChecked = false;
 
 async function loadUsersData() {
     try {
@@ -403,7 +417,7 @@ async function loadUsersData() {
         renderRegistrations();
         renderUsersList();
         updateUserStats();
-        resumeRevokes();   // (⏯ a revoke that stopped partway is finished now)
+        if (!__revokesChecked) { __revokesChecked = true; resumeRevokes(); }   // (⏯ a revoke that stopped partway is finished now: asked once per page load, not on every list refresh)
     } catch (e) {
         console.error('loadUsersData failed', e);
         showToast('Network error while loading users.', 'error');
@@ -531,7 +545,7 @@ function renderUsersList() {
                 <tbody>${users.map(u => renderUserRow(u, isTrainer)).join('')}</tbody></table></div></details>`;
     };
 
-    const search = `<input type="text" id="users-search" placeholder="Search name, username or email" value="${escapeHtml(q)}" oninput="renderUsersList(); const i=document.getElementById('users-search'); i.focus(); i.setSelectionRange(i.value.length,i.value.length);" style="width:100%;max-width:460px;padding:12px 14px;border:1.5px solid #94a3b8;border-radius:8px;margin-bottom:12px;font-size:16px;font-weight:600;color:#0f1b4d;">`;
+    const search = `<input type="text" id="users-search" placeholder="Search name, username or email" value="${escapeHtml(q)}" oninput="usersSearchSoon()" style="width:100%;max-width:460px;padding:12px 14px;border:1.5px solid #94a3b8;border-radius:8px;margin-bottom:12px;font-size:16px;font-weight:600;color:#0f1b4d;">`;
     const toolbar = `<div class="pa-toolbar"><button class="btn-ghost" onclick="paExpandAll(true, 'users-list')">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false, 'users-list')">Collapse all</button></div>`;
     container.innerHTML = search
         + ((!admins.length && !trainees.length) ? '<p class="pa-empty">No accounts match.</p>' : toolbar
@@ -2872,6 +2886,7 @@ function playRockAuldLangSyne() {
 async function loadAdminSubmissions() {
     const body = document.getElementById('admin-submissions-body');
     if (!body) return;
+    if (body.closest('[hidden]')) return;   // the old grading tools are kept in the page but hidden (grades-report.js): no download, no rows nobody can see
 
     try {
         const res = await fetch('/api/submissions', { credentials: 'include' });
@@ -2983,11 +2998,16 @@ function refreshClock() {
     if (!tzSelect || !clockEl) return; // this page has no clock widget — nothing to do
     const tz = tzSelect.value;
     const now = new Date();
-    clockEl.innerText = new Intl.DateTimeFormat('en-US', {
+    const text = new Intl.DateTimeFormat('en-US', {
         year: 'numeric', month: 'short', day: '2-digit',
         hour: '2-digit', minute: '2-digit', second: '2-digit',
         timeZone: tz, hour12: true
     }).format(now);
+    // Change the text in place: replacing the text node every second counts as a page change, which makes the
+    // Tailwind browser compiler look over the whole page again each time.
+    const node = clockEl.firstChild;
+    if (node && node.nodeType === 3 && !node.nextSibling) { if (node.nodeValue !== text) node.nodeValue = text; }
+    else clockEl.textContent = text;
 }
 setInterval(refreshClock, 1000);
 
@@ -3038,7 +3058,8 @@ window.addEventListener('DOMContentLoaded', () => {
 
 // ===== One admin screen: the menu opens Master Control's panels beside it =====
 function mcGo(tab) {
-    openAdminDashboard();
+    const mc = document.getElementById('master-control-page');
+    if (!(mc && mc.classList.contains('open'))) openAdminDashboard();   // already open: the tab loads what it shows, nothing else is asked for again
     showAdminDashTab(tab);
 }
 
@@ -3058,7 +3079,7 @@ async function loadProgramAccess() {
         const [tRes, usage, lessons] = await Promise.all([fetch('/api/topics', { credentials: 'include', cache: 'no-store' }),
             fetch('/api/trainee-usage', { credentials: 'include', cache: 'no-store' }).then(r => r.json()).then(d => d && d.success ? d : null).catch(() => null),
             __paLessons ? Promise.resolve(null) : fetch('/decks/data/index.json', { credentials: 'include' }).then(r => r.json()).catch(() => null),
-            loadUsersData()]);
+            loadUsersDataOnce()]);
         const data = await tRes.json();
         if (!data.success) throw new Error(data.error || 'Could not load program access.');
         __paTopics = data.topics || []; __paAccess = data.access || [];
@@ -3174,6 +3195,10 @@ const __paOpen = new Map();
 function paToggle(el) { __paOpen.set(el.dataset.key, el.open); }
 function paExpandAll(open, listId) { document.querySelectorAll('#' + (listId || 'program-access-list') + ' details.pa-batch').forEach(d => { d.open = open; __paOpen.set(d.dataset.key, open); }); }
 window.paToggle = paToggle; window.paExpandAll = paExpandAll;
+const PA_PAGE = 50;
+let __paShowAll = false;
+function paShowAll() { __paShowAll = true; renderProgramAccess(); }
+window.paShowAll = paShowAll;
 function renderProgramAccess() {
     renderAccessRequests();
     const box = document.getElementById('program-access-list');
@@ -3195,9 +3220,11 @@ function renderProgramAccess() {
     const order = __paSort === 'recent' ? (a, b) => paIdleMs(a) - paIdleMs(b) || byName(a, b)
         : __paSort === 'idle' ? (a, b) => paIdleMs(b) - paIdleMs(a) || byName(a, b) : byName;
 
-    const status = (u, key) => { const r = __paAccess.find(a => a.trainee_username === u.username && a.topic_key === key); return r ? r.status : ''; };
+    const statusOf = new Map(), rowOf = new Map();   // one look-up table per draw (a search through every access row for each trainee and program was most of the wait)
+    for (const a of __paAccess) { const k = a.trainee_username + '|' + a.topic_key; if (!statusOf.has(k)) { statusOf.set(k, a.status); rowOf.set(k, a); } }
+    const status = (u, key) => statusOf.get(u.username + '|' + key) || '';
     // who or what set it: an admin's username, or "PayMongo (auto: pay_…)" for a Suite that unlocked by itself on a confirmed online payment
-    const paBy = (u, key) => { const r = __paAccess.find(a => a.trainee_username === u.username && a.topic_key === key); const by = r && r.decided_by ? String(r.decided_by) : '';
+    const paBy = (u, key) => { const r = rowOf.get(u.username + '|' + key); const by = r && r.decided_by ? String(r.decided_by) : '';
         return by ? `<div class="mc-sub" style="margin-top:3px;">${/^PayMongo refund/.test(by) ? '↩ refunded online' : /^PayMongo/.test(by) ? '🌐 paid online, unlocked by itself' : /^Promo/.test(by) ? '🎁 promo' : 'by ' + escapeHtml(by)}${/^PayMongo/.test(by) ? `<br><span title="${escapeHtml(by)}">${escapeHtml(by.replace(/^PayMongo( refund)? \(auto: (.*)\)$/, '$2'))}</span>` : ''}</div>` : ''; };
     const btn = (cls, label, u, key, action) => `<button class="${cls}" onclick="paSet('${escapeHtml(u.username)}','${escapeHtml(key)}','${action}')">${label}</button>`;
     const actionsFor = (u, key, st) => st === 'Approved' || st === 'Passed'
@@ -3225,13 +3252,17 @@ function renderProgramAccess() {
         const count = st => rows.filter(st).length;
         const title = 'Trainees';
         const key = 'trainees';
+        g.users.sort(order);
+        // a long list is drawn a page at first (hundreds of rows at once made this tab slow to open); "Show all" draws the rest
+        const first = __paShowAll ? g.users : g.users.slice(0, PA_PAGE);
         return `<details class="pa-batch" data-key="${escapeHtml(key)}" ontoggle="paToggle(this)"${isOpen(key, i === 0) ? ' open' : ''}>
             <summary><span class="pa-caret" aria-hidden="true">▶</span><span class="pa-title">🎓 ${escapeHtml(title)}</span>
                 <span class="pa-chip">${g.users.length} ${g.users.length === 1 ? 'trainee' : 'trainees'}</span>
                 ${chip(g.users.filter(u => paIdleMs(u) === 0).length, 'online now', 'ok')}${chip(g.users.filter(idle7).length, 'not active in 7+ days', 'warn')}${chip(count(s => s === 'Approved'), 'in progress', 'ok')}${chip(count(s => s === 'Passed'), 'completed', 'ok')}${chip(count(s => s === 'Pending'), 'pending', 'warn')}${chip(count(paIsSuspended), 'suspended', 'sus')}${chip(count(s => s === 'Denied'), 'denied', 'bad')}</summary>
             <div class="mc-table-wrap pa-table-wrap"><table class="mc-table pa-table">
                 <thead><tr><th style="width:30%;">Trainee</th><th>Program / tool</th><th>Status</th><th style="text-align:right;">Actions</th></tr></thead>
-                <tbody>${g.users.sort(order).map(traineeRows).join('')}</tbody></table></div></details>`;
+                <tbody>${first.map(traineeRows).join('')}</tbody></table></div>
+            ${first.length < g.users.length ? `<p class="pa-more" style="margin:10px 12px 12px;font-size:14px;font-weight:600;color:#334155;"><button type="button" class="btn-ghost" id="pa-show-all" onclick="paShowAll()">Show all ${g.users.length} trainees</button> Showing the first ${first.length}. The search above finds anyone.</p>` : ''}</details>`;
     };
     const trainerSection = trainers.length ? `<details class="pa-batch pa-trainers" data-key="trainers" ontoggle="paToggle(this)"${isOpen('trainers', false) ? ' open' : ''}>
             <summary><span class="pa-caret" aria-hidden="true">▶</span><span class="pa-title">🧑‍🏫 Admins</span>
@@ -3241,6 +3272,15 @@ function renderProgramAccess() {
                 <tbody>${trainers.map(u => `<tr><td class="pa-who"><div class="pa-name">${escapeHtml(u.fullName)}</div></td><td>${escapeHtml(u.username)}</td><td class="mc-sub">${escapeHtml(u.email || '')}</td><td>${u.status === 'Suspended' ? '<span class="mc-pill suspended">account suspended</span>' : '<span class="mc-pill approved">All programs</span>'}</td></tr>`).join('')}</tbody></table></div></details>` : '';
     box.innerHTML = toolbar + batches.map(batchSection).join('');   // no Trainers section here: trainers need no grants, and they are listed once, under 👥 Accounts (the Users list)
 }
+// typing in a search box waits a moment before the list is drawn again (it used to redraw on every letter)
+let __paSearchTimer = null, __usersSearchTimer = null;
+function paSearchSoon() { clearTimeout(__paSearchTimer); __paSearchTimer = setTimeout(renderProgramAccess, 200); }
+function usersSearchSoon() { clearTimeout(__usersSearchTimer); __usersSearchTimer = setTimeout(() => {
+    const had = document.activeElement && document.activeElement.id === 'users-search';
+    renderUsersList();
+    const i = document.getElementById('users-search'); if (had && i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+}, 200); }
+window.paSearchSoon = paSearchSoon; window.usersSearchSoon = usersSearchSoon;
 const PA_DONE = { APPROVE: 'Access approved.', DENY: 'Access revoked.', GRANT: 'Access granted.', MARK_PASSED: 'Marked as completed.', SUSPEND: 'Access suspended.', RESTORE: 'Access restored.', CLEAR: 'Request cleared.' };
 // 🧹 Standard Foundational Training: everyone revoked here before the course was told goes on its block list (topics.js FT_SWEEP)
 async function paFtSweep() {

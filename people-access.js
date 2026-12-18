@@ -49,7 +49,13 @@
     }
     function openPeople() {
         if (n('access-req-badge-side') && typeof window.openAccessRequests === 'function') return window.openAccessRequests();
-        if (typeof window.mcGo === 'function') window.mcGo(n('reg-pending-badge-side') ? 'registrations' : 'overview');   // nothing waiting: the Dashboard
+        if (typeof window.mcGo !== 'function') return;
+        if (n('reg-pending-badge-side')) return window.mcGo('registrations');
+        // nothing waiting: the Dashboard. Pressed from the Dashboard itself (its own Open → row, or the menu entry), that
+        // would change nothing and look like a dead button, so it goes on to the next tab, Log-in Approvals.
+        const mc = document.getElementById('master-control-page'), dash = document.getElementById('admin-dash-overview');
+        const onDash = !!(mc && mc.classList.contains('open') && dash && dash.classList.contains('active'));
+        window.mcGo(onDash ? 'registrations' : 'overview');
     }
 
     // follow every pane change (the menu, the Control Directory, a #hash link) so the strip and the entry stay in step
@@ -64,7 +70,10 @@
     // a panel already open when this loads (a #hash link opened it first): mark it now
     const markOpen = () => { const a = document.querySelector('.mc-pane.active'); if (a) decorate(a.id.replace('admin-dash-', '')); };
     wrap(); markOpen(); document.addEventListener('DOMContentLoaded', () => { wrap(); markOpen(); });
-    document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-pa-tab]'); if (b && typeof window.mcGo === 'function') window.mcGo(b.getAttribute('data-pa-tab')); });
+    document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-pa-tab]'); if (!b || typeof window.mcGo !== 'function') return;
+        const pane = b.closest('.mc-pane');
+        if (b.classList.contains('on') && pane && pane.classList.contains('active')) return;   // the tab already on show: nothing to load again
+        window.mcGo(b.getAttribute('data-pa-tab')); });
 
     const st = document.createElement('style');
     st.textContent = `.pa-subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 6px; border-radius: 14px; background: rgba(24, 42, 122,.06); border: 1px solid rgba(24, 42, 122,.1); }

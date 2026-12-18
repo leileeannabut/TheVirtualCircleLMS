@@ -171,9 +171,10 @@ body.cr-page .pg-batch.latest { box-shadow: 0 0 0 1px rgba(184, 165, 255,.45), 0
 #master-control-page .mc-pane-bar h3 { color: #fff; font-size: 20px; }
 #master-control-page .mc-pane-bar .mc-howto, #master-control-page .mc-pane-bar .mc-home { background: rgba(255,255,255,.08); color: #fff; border-color: rgba(255,255,255,.35); }
 #master-control-page .mc-pane-bar .mc-howto:hover, #master-control-page .mc-pane-bar .mc-home:hover { border-color: var(--cr-gold); color: var(--tvc-lilac, #b8a5ff); }
-/* section titles become the dark section pills */
+/* section titles: theme.css draws them as navy text with a gold ring and takes this pill's background away, so no
+   white text is set here (it won over theme.css's navy and left the headings white on the pale page) */
 #master-control-page .mc-section-title { display: flex; width: fit-content; max-width: 100%; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 999px;
-    color: rgba(255,255,255,.95) !important; font-size: 13.5px !important; letter-spacing: .08em; line-height: 1.25;
+    font-size: 13.5px !important; letter-spacing: .08em; line-height: 1.25;
     background: linear-gradient(135deg, var(--navy-deep, var(--tvc-ink, #0f1b4d)) 0%, var(--navy, var(--tvc-navy, #182a7a)) 55%, var(--navy-mid, #13295a) 100%); border: 1px solid rgba(184, 165, 255,.5);
     box-shadow: 0 8px 18px -12px rgba(11, 31, 94,.65), inset 0 1px 0 rgba(255,255,255,.08); }
 /* tiles, tables and directory in the blue-gold frame */

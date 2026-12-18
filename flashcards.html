@@ -126,7 +126,7 @@
         if (ev.target.closest('#fc-got')) { document.querySelectorAll('.fc-card').forEach(x => { got[x.dataset.key] = DAY; x.classList.add('got'); }); store.set('TVC_FC_GOT', got); }
     });
     const h = location.hash.slice(1); if (DECKS.some(d => d.id === h)) deck = h;
-    try { paint(); } catch (e) { console.error('flashcards', e); document.getElementById('fc-grid').innerHTML = '<p style="grid-column:1/-1;color:#fff;text-align:center">The cards couldn’t be shown. Reload the page; if it stays empty, contact us.</p>'; }
+    try { paint(); } catch (e) { console.error('flashcards', e); document.getElementById('fc-grid').innerHTML = '<p style="grid-column:1/-1;color:#fff;text-align:center">The cards couldn’t be shown. Reload the page; if it stays empty, <a class="tvc-contact" href="mailto:thevirtualcirclevabootcamp@gmail.com?subject=The%20flash%20cards%20do%20not%20show" style="color:inherit;font-weight:800;text-decoration:underline;">contact us</a>.</p>'; }
 })();
 </script>
 </body>

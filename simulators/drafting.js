@@ -458,7 +458,7 @@ function caseHtml() {
     // a trainee works only the case their trainer assigned (📄 Assign LORs in the course): no list of every case
     if (S.assigned == null && !Sim.isAdmin()) return `<div class="dr-note" data-nocase>
         <h3>Case notes · ${S.tab === 'lor3p' ? '3P' : '1P'}</h3>
-        <p style="margin:0;color:#64748b;">Your case hasn't been assigned yet. Once it is, your case and its notes show here — contact us if you are ready to draft.</p>
+        <p style="margin:0;color:#64748b;">Your case hasn't been assigned yet. Once it is, your case and its notes show here — <a class="tvc-contact" href="mailto:thevirtualcirclevabootcamp@gmail.com?subject=I%20am%20ready%20to%20draft:%20please%20assign%20my%20case" style="color:inherit;font-weight:800;text-decoration:underline;">contact us</a> if you are ready to draft.</p>
     </div>`;
     const c = CASES[S.caseNo] || CASES[0], side = S.tab === 'lor3p' ? c.p3 : c.p1;
     const rows = Object.keys(side || {}).map(k => `<dt>${esc(k)}</dt><dd>${esc(side[k])}</dd>`).join('');

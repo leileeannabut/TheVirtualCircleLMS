@@ -50,7 +50,7 @@
             if (d.success && !d.waiting) return show('ℹ️', 'Nothing to confirm', 'We found no recent online payment waiting on this account. If you just paid, wait a minute and reload this page. Your Suites are on the next page.');
         } catch (e) { /* try again */ }
         if (tries < 8) return setTimeout(check, 3000);
-        if (!slow) { slow = true; show('⏳', 'Still confirming', 'PayMongo has not confirmed the payment yet. You can leave this page: your Suite unlocks by itself once it does. If you were charged and it is still locked after an hour, contact us.'); }
+        if (!slow) { slow = true; show('⏳', 'Still confirming', 'PayMongo has not confirmed the payment yet. You can leave this page: your Suite unlocks by itself once it does. If you were charged and it is still locked after an hour, <a class="tvc-contact" href="mailto:thevirtualcirclevabootcamp@gmail.com?subject=My%20payment%20has%20not%20unlocked%20my%20Suite" style="color:inherit;font-weight:800;text-decoration:underline;">contact us</a>.'); }
         if (tries < 40) setTimeout(check, 10000);   // keeps asking for about five more minutes, and updates by itself
     }
     check();

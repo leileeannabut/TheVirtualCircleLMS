@@ -196,15 +196,19 @@
         };
     }
 
+    // Nothing to pay with yet: offer to email the bootcamp instead of a message that only says "contact us"
+    function askByEmail(why, title) {
+        if (confirm(why + ' Press OK to email us about it.')) location.href = 'mailto:thevirtualcirclevabootcamp@gmail.com?subject=' + encodeURIComponent('How do I pay for ' + (title || 'a Suite') + '?');
+    }
     async function open(item, title, onDone) {
         track('checkout_open');
         if (!sheet) build();
         await load();
         const p = priceOf(item);
-        if (!p) { alert('This Suite has no price yet. Please contact us.'); return; }
+        if (!p) { askByEmail('This Suite has no price yet.', title); return; }
         if (p.free) { current = { item, title, onDone }; renderFree(); sheet.classList.add('open'); return; }
         const cur = p.php && ways('PHP').length ? 'PHP' : p.usd && ways('USD').length ? 'USD' : '';
-        if (!cur) { alert('Payments are not set up yet. Please contact us.'); return; }
+        if (!cur) { askByEmail('Payments are not set up yet.', title); return; }
         current = { item, title, onDone, cur, way: ways(cur)[0] };
         render(); sheet.classList.add('open');
     }
