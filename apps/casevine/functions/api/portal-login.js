@@ -122,8 +122,8 @@ export async function onRequestPost({ request, env }) {
         } else if (matches.length > 1) {
             return json({ success: false, code: 'NEED_BATCH', error: 'More than one CASE CIRCLE account has your name, so CASE CIRCLE can\'t tell which one is yours. Please tell your trainer: in Master Control → Users they can remove the extra account, or give each one its own Batch ID.' }, 409);
         } else {
-            // No registered account under that name. The trainee registered on the Portal and a trainer
-            // approved them there, and the CMS's own registration is closed while it is Portal-only
+            // No registered account under that name. The trainee registered on the Portal, which let them in
+            // (there is no approval step there any more), and the CMS's own registration is closed while it is Portal-only
             // (api/register.js answers PORTAL_REQUIRED), so refusing here left a new trainee nowhere to go:
             // the Portal sent them to the CMS, and the CMS sent them back to register where they cannot.
             // A ticket makes the account instead, already approved — the same name and batch always give the
@@ -138,7 +138,9 @@ export async function onRequestPost({ request, env }) {
             }
             guest = true;
         }
-        // The Portal's approval is the approval: a CMS registration still waiting is approved by it, and one a
+        // Being let in on the Portal is the approval (a trainee is let in there at sign-up; the Portal holds a
+        // sign-up whose name matches an existing account for an administrator, because the account here is found
+        // by name): a CMS registration still waiting is approved by it, and one a
         // trainer declined here is reinstated — declining was a ruling on registering in the CMS, and registering
         // happens on the Portal now. Revoked and Suspended are left alone: BLOCKED below still turns them away.
         if (user && (user.status === 'Pending' || user.status === 'Rejected')) {

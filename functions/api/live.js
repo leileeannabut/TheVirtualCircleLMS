@@ -8,7 +8,7 @@ import { onRequestGet as pendingRegs } from './pending-registrations.js';
 //   siteState  the lock and pause (GET /api/site-state)
 //   alert      the active alert, if any (GET /api/alert)
 //   pings      new pings for the signed-in user (GET /api/pings; only with ?pings=1, null when not signed in)
-//   pending    registrations waiting for approval, for the ⏳ approval popup (GET /api/pending-registrations;
+//   pending    registrations still waiting for a decision, for the small "waiting" note (GET /api/pending-registrations;
 //              only with ?pending=1, which portal.js sends for a signed-in trainer; null for anyone else)
 // portal.js asks every 20 s (every 60 s in a background tab). Every request that runs a Function counts
 // toward the Cloudflare account's monthly requests (shared by every Virtual Circle site), and this used to be three

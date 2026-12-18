@@ -23,15 +23,15 @@
           stat: () => { const a = Number((document.getElementById('admin-stat-pending') || {}).textContent) || 0, b = Number((document.getElementById('access-req-badge-side') || {}).textContent) || 0;
               return a + b ? `<b style="color:#5b3fc4">${a + b} waiting</b>` : count('admin-stat-total-users', 'accounts'); },
           what: 'The dashboard, log-in approvals, who can open which program (with access requests) and every account, and the site lock and admin password check: one place, four tabs.',
-          steps: ['📝 Log-in Approvals: new sign-ups. Check the name and email, then Approve (the login turns on) or Deny. + Create account is at the top right.',
+          steps: ['📝 Log-in Approvals: new trainees are let in as soon as they sign up, so this is usually empty. An Admin sign-up or an older registration waits here: check the name and email, then Approve (the login turns on) or Decline. + Create account is at the top right.',
                   '🔑 Program Access & Accounts: 🙋 Access Requests are trainees waiting for a program or tool: Approve or Deny.',
                   'Search a trainee, then Grant, ⏸ Suspend (nothing removed), ▶ Restore or Revoke one program.',
                   '👥 Accounts (at the foot of the same tab): Edit, Suspend, Restore or Revoke a whole account; Revoke takes them out of every program.',
                   '🔒 Site Lock & Admin Password (the fourth tab): pause or lock the whole site (🔒 Open Access Control), and check that every platform accepts the admin password.'] },
         // (hidden: the three panels People & Access opens. Not rows of their own any more; they name each panel's bar and its ⓘ How to use)
         { g: 'people', id: 'registrations', hidden: true, icon: '📝', name: 'Log-in Approvals', go: { mc: 'registrations' }, stat: () => count('admin-stat-pending', 'waiting', true),
-          what: 'New sign-ups waiting. Approving turns the login on and moves the account to Users.',
-          steps: ['Open Log-in Approvals: admins are listed first, then trainees (oldest first).', 'Check the name and email.', 'Press Approve (the login turns on) or Deny.', 'Need an account for someone? Use + Create account at the top right.'] },
+          what: 'New trainees are let in as soon as they sign up. Only an Admin sign-up, an older registration or a held sign-up waits here. Approving turns the login on and moves the account to Users.',
+          steps: ['Open Log-in Approvals: admins are listed first, then trainees (oldest first). It is usually empty.', 'Check the name and email.', 'Press Approve (the login turns on) or Decline.', 'Need an account for someone? Use + Create account at the top right: it works at once.', 'To stop an account that is already in, use Suspend or Revoke under Accounts.'] },
         { g: 'people', id: 'program-access', hidden: true, icon: '🔑', name: 'Program Access & Accounts', go: { fn: 'openAccessRequests' }, stat: () => count('access-req-badge-side', 'waiting', true),
           what: 'Trainees asking to open a program or tool (Approve or Deny), and one program for one trainee: Grant, ⏸ Suspend, ▶ Restore, Revoke.',
           steps: ['Waiting requests are listed under 🙋 Access Requests: each row names the trainee and program; press Approve or Deny (their Virtual Circle Training Hub updates within seconds).',
