@@ -50,7 +50,7 @@ export async function onRequestPost({ request, env }) {
             await loginFailed(db, request, username);
             return json({ success: false, error: "That username and email don't match an account. Check both, or ask your trainer to reset your password." }, 401);
         }
-        if (user.status === 'Pending') return json({ success: false, error: 'Your registration is still pending admin approval.' }, 403);
+        if (user.status === 'Pending') return json({ success: false, error: 'This account is waiting for an administrator to check it. You can sign in as soon as that is done. Please ask your trainer if it has been a while.' }, 403);
         if (user.status !== 'Approved') return json({ success: false, error: 'Your access has been revoked or suspended. Please contact an administrator.' }, 403);
         if (await verifyPassword(newPassword, user.password)) {
             return json({ success: false, error: "That's already your password: go back and log in with it." }, 409);

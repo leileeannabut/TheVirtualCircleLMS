@@ -146,6 +146,40 @@ export function originAllowed(request) {
     try { return origin === new URL(request.url).origin; } catch (e) { return false; }
 }
 
+/* =====================================================================
+   WHO IS THIS, ROUGHLY: helpers for the checks that stand in for the approval step
+   ===================================================================== */
+// The connection a request comes from, as a key for per-connection limits (register.js, promo.js). An IPv4 address
+// is used whole. An IPv6 address is cut to its first four groups (the /64): one home or phone is handed a whole
+// /64, so counting single addresses would let one person rotate through millions of them.
+export function connectionKey(request) {
+    const ip = String(request.headers.get('CF-Connecting-IP') || '').trim().toLowerCase();
+    if (!ip) return '';
+    if (!ip.includes(':')) return ip;
+    const [head, tail] = ip.split('::');
+    const a = head ? head.split(':') : [], b = tail ? tail.split(':') : [];
+    const groups = ip.includes('::') ? a.concat(Array(Math.max(0, 8 - a.length - b.length)).fill('0'), b) : a;
+    return groups.slice(0, 4).map(g => g.replace(/^0+(?=.)/, '')).join(':') + '::/64';
+}
+
+// A name with the capitals, accents, spaces and punctuation taken out, so "José Dela-Cruz" and "jose delacruz"
+// compare as the same person.
+export function nameKey(...parts) {
+    return parts.map(v => String(v == null ? '' : v)).join(' ').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+}
+
+// An email address as its mailbox: lower case, a "+tag" dropped, and for Gmail the dots dropped too (Gmail ignores
+// them), so name+1@gmail.com and n.a.m.e@gmail.com compare as name@gmail.com.
+export function emailKey(email) {
+    const e = String(email == null ? '' : email).trim().toLowerCase();
+    const at = e.lastIndexOf('@');
+    if (at < 1) return e;
+    let local = e.slice(0, at).split('+')[0], domain = e.slice(at + 1);
+    if (domain === 'googlemail.com') domain = 'gmail.com';
+    if (domain === 'gmail.com') local = local.replace(/\./g, '');
+    return local + '@' + domain;
+}
+
 /**
  * The client beats every 30 s (app.js HEARTBEAT_INTERVAL_MS) and once more when a tab comes back into view. The window
  * must outlast realistic browser behaviour, not just the nominal interval: a backgrounded tab's timers are throttled to
@@ -442,8 +476,9 @@ export async function loginFailed(db, request, username) {
    BATCH ID / CREDENTIAL HELPERS
    ===================================================================== */
 // The bootcamp is self-paced: no page shows, asks for or filters by a batch any more. batch_id is kept as internal
-// plumbing (the SSO ticket's b, the programs' records, the drive folders), filled on approval by nextBatchId from
-// the trainee's sign-up date (register.js stores it as training_start_date), so it is stable and nobody types it.
+// plumbing (the SSO ticket's b, the programs' records, the drive folders), filled when the account is let in
+// (approvedAccountState below: at sign-up, or on Approve for an older registration) by nextBatchId from the
+// trainee's sign-up date (stored as training_start_date), so it is stable and nobody types it.
 // History: a new account's Batch ID: B + MMDDYY of the batch's start date (an Admin's: the day the account was made), e.g.
 // B100526 for 5 October 2026. It's the batch's, shared by everyone in it: there's no trainee number any more (Batch
 // IDs given out before as B<DDMMYYYY>-TVC<TYPE>-<NNN> keep it in storage, since the programs know those trainees by
@@ -465,22 +500,36 @@ export function canonicalBatch(raw) {
 }
 
 /* =====================================================================
-   AUTO-ACCEPT NEW REGISTRATIONS
+   NEW ACCOUNTS ARE LET IN STRAIGHT AWAY (no approval step)
    ===================================================================== */
-// New registrations are accepted by themselves: no trainer has to approve them in Access Requests first.
+// A trainee who signs up is let in at once: no administrator has to approve the account first.
 // ON unless AUTO_APPROVE_REGISTRATIONS (Cloudflare Pages -> Settings -> Variables) is set to off / false / 0 / no,
 // so the old "wait for approval" behaviour can be brought back without a code change.
-// Only the address rule below still applies: with GOOGLE_CLIENT_ID set, register.js already refuses anyone who is not
-// signed in with an @GOOGLE_ALLOWED_DOMAIN Google account, so open sign-up stays limited to that domain.
 export const autoApproveRegistrations = (env) =>
     !/^(off|false|0|no|disabled)$/i.test(String((env && env.AUTO_APPROVE_REGISTRATIONS) ?? '').trim());
 
-// What register.js stores for a brand-new account. Returns null when auto-accept is off (keep the usual Pending
-// path), otherwise the same fields an approval sets: status 'Approved' (what requireSession checks) and the batch_id
-// that nextBatchId gives from the sign-up date, exactly as the admin Approve action fills it.
-export async function autoApprovalFor(env, db, userType, signUpDate) {
-    if (!autoApproveRegistrations(env)) return null;
-    return { status: 'Approved', batch_id: await nextBatchId(db, userType, signUpDate) };
+// THE ONE PLACE that says what an approved account holds, so a sign-up that is let in at once (register.js), an
+// account a trainer makes (create-user.js) and an administrator pressing Approve on an older registration
+// (update-status.js) can never drift apart: status 'Approved' (what requireSession checks) and, for a trainee, the
+// internal batch value B + MMDDYY of their start of training. A batch value the account already has is kept. An
+// Admin / Trainer is in no batch and gets none.
+export async function approvedAccountState(db, { userType, trainingStartDate, batchId } = {}) {
+    let batch = batchId || null;
+    if (!batch && userType !== 'Admin') batch = await nextBatchId(db, userType, trainingStartDate);
+    return { status: 'Approved', batchId: batch };
+}
+
+// What a brand-new account is stored with.
+//   selfRegistered: true  -> the public registration page. Only a Trainee is let in at once (and only while the
+//                            switch above is on). Anyone can type "Admin" into a public form, so an Admin / Trainer
+//                            sign-up is NEVER let in by itself: it waits as 'Pending' for an administrator.
+//   selfRegistered: false -> a signed-in administrator made the account in Master Control, which is already an
+//                            administrator's decision, so it is live at once.
+//   hold: true            -> keep it 'Pending' whatever the rest says (register.js, when sign-ups look like a flood).
+export async function newAccountState(env, db, { userType, trainingStartDate, selfRegistered = true, hold = false } = {}) {
+    const letIn = !hold && (selfRegistered ? (userType === 'Trainee' && autoApproveRegistrations(env)) : true);
+    if (!letIn) return { status: 'Pending', batchId: null };
+    return approvedAccountState(db, { userType, trainingStartDate, batchId: null });
 }
 
 export async function nextBatchId(db, userType, referenceDate) {
