@@ -110,6 +110,8 @@ jobs:
         run: node --no-warnings .github/scripts/drive-backup.mjs
       - name: Email Replies gives a practice score on five fixed metrics
         run: node --no-warnings .github/scripts/email-scorecard.mjs
+      - name: Sign-up follow-through (who gets the reminder emails and who never does, the four emails at their gaps and once each, stops on progress / unsubscribe / a closed account, limits a run and a day, no mail set up is a quiet no-op, the switch, the test email)
+        run: node --no-warnings .github/scripts/follow-through.mjs
       - name: Build the Pages Functions without deploying
         run: npx --yes wrangler@3.114.17 pages functions build --outdir "$RUNNER_TEMP/dist"
 
@@ -194,3 +196,7 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
         run: node .github/scripts/blueprint.cjs
+      - name: Course menu "start here" strip (only for a trainee with no progress, under the welcome banner, opens the free lesson, closes)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/follow-through-banner.cjs

@@ -26,3 +26,9 @@ CREATE INDEX IF NOT EXISTS payments_ref ON payments (reference);
 CREATE TABLE IF NOT EXISTS certificates (code TEXT PRIMARY KEY, username TEXT, full_name TEXT, topic_key TEXT, suite_name TEXT, issued_at TEXT, UNIQUE (username, topic_key));
 CREATE TABLE IF NOT EXISTS prices (item TEXT PRIMARY KEY, php INTEGER, usd INTEGER, php_was INTEGER, usd_was INTEGER, updated_by TEXT, updated_at TEXT);
 CREATE TABLE IF NOT EXISTS payment_settings (key TEXT PRIMARY KEY, value TEXT, updated_by TEXT, updated_at TEXT);
+-- Sign-up follow-through (functions/_follow-through.js, functions/_lesson-opens.js): used in TRAINING_DB; also made by the code on first use.
+CREATE TABLE IF NOT EXISTS lesson_opens (username TEXT NOT NULL, slug TEXT NOT NULL, first_at TEXT NOT NULL, PRIMARY KEY (username, slug));
+CREATE TABLE IF NOT EXISTS signup_followup (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL UNIQUE, email TEXT NOT NULL, step INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'active', enrolled_at TEXT, next_at TEXT, last_sent_at TEXT, checked_at TEXT, stopped_at TEXT, stop_reason TEXT, returned_at TEXT, fail_count INTEGER NOT NULL DEFAULT 0);
+CREATE INDEX IF NOT EXISTS signup_followup_due ON signup_followup (status, next_at);
+CREATE TABLE IF NOT EXISTS signup_followup_sends (username TEXT NOT NULL, step INTEGER NOT NULL, email TEXT NOT NULL, day TEXT NOT NULL, sent_at TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (username, step), UNIQUE (email, day));
+CREATE INDEX IF NOT EXISTS signup_followup_sends_email ON signup_followup_sends (email);
