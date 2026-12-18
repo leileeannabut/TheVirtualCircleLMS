@@ -185,7 +185,7 @@
                     ? `<button type="button" class="vl-btn gold" data-act="lab" data-for="${esc(slug)}">🧪 Practice this lesson</button>` : ''}</div>`;
             body.dataset.done = '1';
         } catch (e) {
-            body.innerHTML = e.locked ? '<p class="vl-wait">🔒 This lesson is locked. Unlock it from the Training Hub: pay for this lesson, its whole training, or the Full Suite.</p>'
+            body.innerHTML = e.locked ? '<p class="vl-wait">🔒 This lesson is locked. Unlock its Suite, or the Full Suite, from the Training Hub. Paid online, it opens by itself.</p>'
                 : '<p class="vl-wait">This lesson could not be loaded. Check your connection and sign-in, then try again.</p>';
         }
     }

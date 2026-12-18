@@ -44,9 +44,9 @@ jobs:
         run: node --no-warnings .github/scripts/app.mjs
       - name: Lesson locks (single lesson, whole training, Full Suite; only the Master Account gives the Full Suite)
         run: node --no-warnings .github/scripts/unlocks.mjs
-      - name: Payments and financials (GCash checkout, Master verification, refunds, ledger)
+      - name: Payments and financials (GCash and GoTyme checkout, the payment email and its one-click links, Master verification, refunds, ledger)
         run: node --no-warnings .github/scripts/payments.mjs
-      - name: PayMongo (pay on the website)
+      - name: PayMongo (pay on the website; a confirmed payment unlocks the Suite by itself under the money rules; refunds; overrides)
         run: node --no-warnings .github/scripts/paymongo.mjs
       - name: Launch promo and referrals (free slots, 50% off, rewards)
         run: node --no-warnings .github/scripts/promo.mjs

@@ -19,7 +19,7 @@ export const KEY_FACTS = [
     'Every activity gets instant feedback: automated checks plus an AI review that shows what to fix and how.',
     'Trainees practise on realistic simulators: REALeX (email, calendaring, docketing, records requests, e-filing and more), RING CIRCLE (AI mock phone calls) and CASE CIRCLE (a practice case management system with mock case files).',
     'A certificate is issued for every completed Suite, with a public code anyone can check.',
-    'Payment is per Suite in pesos by GCash or bank transfer, or in dollars by Wise or PayPal.',
+    'Payment is per Suite in pesos by GCash, GoTyme or bank transfer, or in dollars by Wise or PayPal.',
     'Everything runs in a web browser and works on a phone; it can also be installed as an app.',
     'Free upskill programs are open to every registered trainee.'
 ];
@@ -73,7 +73,7 @@ export const FAQS = [
     { q: 'Who is it for?', a: 'Anyone who wants to work as a virtual assistant, especially a legal VA: beginners, people from admin, customer service or BPO work, healthcare workers moving into medical records, and law students or legal staff.' },
     { q: 'What is a Suite, and what is the Full Suite?', a: 'Each niche is a Suite: its lessons, activities and recorded lectures. You pay per Suite and one payment opens every lesson in it. The Full Suite unlocks every Suite with one payment.' },
     { q: 'How long does training take?', a: 'It is self-paced, so it takes as long as you need. There are no batches or fixed schedules: start any time.' },
-    { q: 'How do I pay?', a: 'In pesos by GCash or bank transfer, or in dollars by Wise or PayPal. Once the payment is verified, the Suite unlocks.' },
+    { q: 'How do I pay?', a: 'In pesos by GCash, GoTyme or bank transfer, or in dollars by Wise or PayPal. Once the payment is verified, the Suite unlocks.' },
     { q: 'Do I get feedback and a certificate?', a: 'Yes. Every activity gets instant feedback (automated checks plus an AI review), and every completed Suite earns a certificate with a public code anyone can check.' },
     { q: 'Do I need special software?', a: 'No. Everything runs in a web browser, including on a phone. You only need a stable internet connection.' },
     { q: 'Where do I practise?', a: 'On the platform\'s simulators: REALeX for job tools like email, calendaring and e-filing, RING CIRCLE for AI mock calls, and CASE CIRCLE for mock case files.' }

@@ -222,7 +222,7 @@ async function launch({ request, env }) {
         return page(403, 'Access suspended', 'An administrator has suspended your access to this program for now. Please talk to your trainer.');
     }
     if ((!access || (access.status !== 'Approved' && access.status !== 'Passed')) && !(await suiteUnlocked(env, auth.session).catch(() => false))) {
-        return page(403, 'Access not approved', 'Request access to this program in Virtual Circle Training Hub first, and wait for an administrator to approve it.');
+        return page(403, 'Access not approved', 'This program is not unlocked for you yet. Unlock it in Virtual Circle Training Hub: a Suite paid online opens by itself.');
     }
 
     const ticket = await makeTicket(secret, { first: user.first_name.trim(), last: user.last_name.trim(), batch: String(user.batch_id || '').trim(),

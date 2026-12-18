@@ -151,7 +151,7 @@ check(r.status === 200 && /^.*email/i.test(r.text.split('\n')[0]) && r.text.incl
 // ---------- unsubscribe ----------
 const mia = leads().find((x) => x.email === 'mia@example.com');
 const link = await g.unsubUrl(env, ORIGIN, mia), t = new URL(link).searchParams.get('t');
-r = await call(apiUnsub, null, 'GET', `/api/unsubscribe?l=${mia.id}&t=${t.slice(0, -1)}x`);
+r = await call(apiUnsub, null, 'GET', `/api/unsubscribe?l=${mia.id}&t=${t.slice(0, -1)}${t.endsWith('x') ? 'y' : 'x'}`);
 check(r.status === 400 && leads().find((x) => x.id === mia.id).status === 'active', 'a changed unsubscribe link does nothing');
 const other = leads().find((x) => x.email === 'form@example.com');
 r = await call(apiUnsub, null, 'GET', `/api/unsubscribe?l=${other.id}&t=${t}`);

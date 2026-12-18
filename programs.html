@@ -1211,8 +1211,8 @@
         renderPicker(session, grid);
     }
     // 💳 The Training Picker: every training and playbook in a dropdown (one per group), and the chosen one in a single panel beside
-    // it, so the whole Training Hub is one screen. A training is unlocked for a subscriber once an admin approves it (after they paid
-    // through its payment link, topics.payment_url); free ones are open. Its lessons are written out on lesson cards (lessons.js), and
+    // it, so the whole Training Hub is one screen. A Suite paid online (PayMongo) unlocks by itself as soon as the payment is
+    // confirmed (functions/api/paymongo.js); a payment by typed reference or by the old payment link is checked by hand; free ones are open. Its lessons are written out on lesson cards (lessons.js), and
     // the server keeps a locked training's lessons closed too (functions/_paywall.js).
     const FREE_TRACKS = [];   // no whole training is free: the free tier is one lesson (index.json "free", functions/_paywall.js)
     let __pick = null;
@@ -1248,8 +1248,28 @@
                 session.userType === 'Trainee' ? fetch('/api/certificates', { credentials: 'include', cache: 'no-store' }).then(x => x.json())
                     .then(c => { __certs = {}; ((c && c.certificates) || []).forEach(x => { __certs[x.suiteKey] = x.code; }); }).catch(() => {}) : null]);
             if (r && r.success) { __ul = r; const g = document.getElementById('idx-topics'); if (g && g.classList.contains('tp')) renderPicker(session, g); }
+            if (session.userType === 'Trainee' && window.VCCheckout) { const d = await VCCheckout.load(); announcePaid(d); __payWaiting = waitingPayments(d); startLiveAccess(session); }
         } catch (e) { /* unlocks unknown: trainings show as before */ }
         __ulLoading = false;
+    }
+    // 🌐 A Suite paid online unlocks by itself (functions/api/paymongo.js); one paid by typed reference (GCash, GoTyme, bank,
+    // Wise, PayPal) unlocks once the Master Account confirms it (Financials or the payment email). Say so once on this page too,
+    // so someone whose payment was confirmed after they closed the tab still hears about it. (Only tells; the server did the unlocking.)
+    let __payWaiting = [];
+    const waitingPayments = (d) => ((d && d.mine) || []).filter(p => p.status === 'Submitted').map(p => p.id);
+    // (payments this page has already spoken about, so one payment gets one notice)
+    function paidSeen(ids) {
+        try { localStorage.setItem('tvc_paid_seen', JSON.stringify(JSON.parse(localStorage.getItem('tvc_paid_seen') || '[]').concat(ids).slice(-50))); } catch (e) { /* no storage */ }
+    }
+    function announcePaid(d) {
+        try {
+            const seen = JSON.parse(localStorage.getItem('tvc_paid_seen') || '[]');
+            const fresh = ((d && d.mine) || []).filter(p => p.status === 'Verified' && p.method && p.method !== 'Promo' && !seen.includes(p.id)
+                && Date.now() - Date.parse(String(p.decided_at || '').replace(' ', 'T') + 'Z') < 7 * 86400000);
+            if (!fresh.length) return;
+            localStorage.setItem('tvc_paid_seen', JSON.stringify(seen.concat(fresh.map(p => p.id)).slice(-50)));
+            showToast('Payment received: ' + fresh.map(p => p.item_label || 'your Suite').join(', ') + ' is unlocked.', 'success', 8000);
+        } catch (e) { /* no storage: nothing to say twice */ }
     }
     async function ulAsk(body, done) {
         try {
@@ -1263,7 +1283,7 @@
     window.afterCheckout = () => { __ul = null; loadUnlocks(__liveSession || window.__pickSession); };
     const coPrice = (item) => window.VCCheckout && VCCheckout.priceOf(item);
     const coPending = (item) => window.VCCheckout && VCCheckout.pendingFor(item);
-    window.requestSuiteUnlock = () => ulAsk({ action: 'REQUEST_SUITE' }, 'Thanks! The Master Account checks your payment and unlocks the Full Suite.');
+    window.requestSuiteUnlock = () => ulAsk({ action: 'REQUEST_SUITE' }, 'Thanks! This payment is checked by hand. We unlock the Full Suite once we have matched it.');
     function suiteCard(session) {
         if (!session || session.userType !== 'Trainee') return '';
         const st = suiteStatus(), url = String((__ul && __ul.suite && __ul.suite.paymentUrl) || '');
@@ -1349,12 +1369,12 @@
             if (!decks.length && !built) actions.push(`<span class="tp-btn off">Coming soon</span>`);
         }
         const note = s.isPublic ? 'Sign in to see what is unlocked for you.'
-            : s.isAdmin ? 'You see every training open. Subscribers see it locked until you approve their unlock request in Access Requests.'
+            : s.isAdmin ? 'You see every training open. Subscribers see it locked until they pay online (it then unlocks by itself), or you verify their payment in Financials, or you grant it in Program Access.'
             : s.unlocked ? (s.free ? 'Free for every subscriber.' : 'Unlocked for you.')
-            : s.st === 'pending' ? 'Thanks! Your unlock request is with an admin, who checks the payment and opens it for you.'
-            : s.st === 'denied' ? 'Your last unlock request was not approved. Pay through the link, then ask again.'
+            : s.st === 'pending' ? 'Thanks! This payment is checked by hand. An admin matches it and opens the Suite for you.'
+            : s.st === 'denied' ? (coPrice('topic:' + t.key) ? 'This Suite is locked for you right now. Unlock it below: paid online, it opens by itself.' : 'Your last unlock request was not approved. If you have paid, contact us and we will check it.')
             : coPrice('topic:' + t.key) ? (decks.some(d => d.free) ? 'One lesson is free. Unlock the Suite once to read every lesson, at your own pace.' : 'Unlock the Suite once to read every lesson, at your own pace.')
-            : pay ? 'Pay through the secure link, then press “I’ve paid” and an admin unlocks it for you.' : 'This Suite is by subscription. Contact us to subscribe.';
+            : pay ? 'Pay through the secure link, then press “I’ve paid”. This way of paying is checked by hand, so an admin opens it after matching your payment.' : 'This Suite is by subscription. Contact us to subscribe.';
         box.innerHTML = `
             <div class="tp-head" style="${look ? `--tk:${escapeHtml(look[1])}` : ''}">
                 <span class="tp-emblem" aria-hidden="true">${look ? emblem(look[0]) : ''}</span>
@@ -1456,20 +1476,31 @@
             + `<div class="topic-grid${columnsFor(sec.cards.length) === 3 ? ' cols-3' : ''}" style="--cols:${columnsFor(sec.cards.length)}">${sec.cards.map(cardFor).join('')}</div></section>`).join('');
     }
 
-    // Live access: while a trainee has a request waiting for approval, the page asks for the latest every 12 seconds (only while the tab is
-    // in view, and again the moment they come back to it), so an approved program turns into "Enter Program" without a refresh.
+    // Live access: while a trainee has a request or a payment being checked, the page asks for the latest every 12 seconds (only while the
+    // tab is in view, and again the moment they come back to it), so an unlocked program turns into "Enter Program" without a refresh.
     let __liveTimer = null, __liveSession = null;
     const sameAccess = (a, b) => JSON.stringify((a || []).map(x => x.topic_key + ':' + x.status).sort()) === JSON.stringify((b || []).map(x => x.topic_key + ':' + x.status).sort());
     function startLiveAccess(session) {
         if (__liveTimer) { clearInterval(__liveTimer); __liveTimer = null; }
         __liveSession = session;
         if (!session || session.userType !== 'Trainee') return;
-        if (!__accessCache.some(a => String(a.status).toLowerCase() === 'pending')) return;
+        if (!__accessCache.some(a => String(a.status).toLowerCase() === 'pending') && !__payWaiting.length) return;
         __liveTimer = setInterval(checkAccessNow, 12000);
     }
     async function checkAccessNow() {
         if (document.hidden || !__liveSession) return;
         try {
+            // a payment that was being checked: confirmed (or not) since the last look?
+            if (__payWaiting.length && window.VCCheckout) {
+                const d = await VCCheckout.load(true), was = __payWaiting;
+                if (d) {
+                    __payWaiting = waitingPayments(d);
+                    const done = (d.mine || []).filter(p => was.includes(p.id) && p.status !== 'Submitted');
+                    done.forEach(p => showToast(p.status === 'Verified' ? 'Payment confirmed: ' + (p.item_label || 'your Suite') + ' is unlocked.' : 'Your payment for ' + (p.item_label || 'the Suite') + ' could not be confirmed. Please contact us.', p.status === 'Verified' ? 'success' : 'error', 8000));
+                    paidSeen(done.filter(p => p.status === 'Verified').map(p => p.id));   // told just now: announcePaid stays quiet about these
+                    if (done.length) { __ul = null; loadUnlocks(__liveSession); }
+                }
+            }
             const res = await fetch('/api/topics', { credentials: 'include', cache: 'no-store' });
             if (!res.ok) return;
             const data = await res.json();
@@ -1480,7 +1511,7 @@
             next.forEach(n => {
                 const was = __accessCache.find(a => a.topic_key === n.topic_key);
                 const now = String(n.status).toLowerCase(), before = was ? String(was.status).toLowerCase() : '';
-                if (before === 'pending' && (now === 'approved' || now === 'passed')) showToast('Approved: you can now open ' + nameOf(n.topic_key) + '.', 'success');
+                if (before === 'pending' && (now === 'approved' || now === 'passed')) showToast('Unlocked: you can now open ' + nameOf(n.topic_key) + '.', 'success');
                 else if (before === 'pending' && now === 'denied') showToast('Your request for ' + nameOf(n.topic_key) + ' was not approved.', 'error');
             });
             __accessCache = next;
@@ -1493,7 +1524,7 @@
     async function requestTopicAccess(topicKey) {
         try {
             await postJson('/api/topics', { action: 'REQUEST_ACCESS', topicKey });
-            showToast('Access requested — an admin will review it.', 'success');
+            showToast('Request sent. An admin will review it.', 'success');
             loadTrainingIndex();
         } catch (e) {
             showToast(e.message, 'error');

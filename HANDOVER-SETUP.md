@@ -117,7 +117,7 @@ Keep a copy of them somewhere safe (a password manager).
 | Name | Type | Value |
 |---|---|---|
 | `PAYMONGO_SECRET_KEY` | 🔒 Secret | From PayMongo → Developers → API keys (`sk_test_…` first, `sk_live_…` when approved). |
-| `PAYMONGO_WEBHOOK_SECRET` | 🔒 Secret | PayMongo → Developers → Webhooks → create one for `https://<your hub>/api/paymongo-webhook`, event `checkout_session.payment.paid`; copy its `whsk_…`. |
+| `PAYMONGO_WEBHOOK_SECRET` | 🔒 Secret | PayMongo → Developers → Webhooks → create one for `https://<your hub>/api/paymongo-webhook`, events `checkout_session.payment.paid`, `payment.refunded` and `payment.refund.updated`; copy its `whsk_…`. |
 
 **Optional** (add when you need them; full list with defaults in `README.md` → *⚙ Settings*):
 `GEMINI_API_KEY`, `GEMINI_API_KEY1`… (backup AI), `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` / `GOOGLE_ALLOWED_DOMAIN`
