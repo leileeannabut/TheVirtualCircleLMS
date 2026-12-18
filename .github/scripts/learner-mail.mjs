@@ -98,6 +98,9 @@ await lm.ensureLearnerTables(env.TRAINING_DB);
 await ft.ensureFollowUpTables(env.TRAINING_DB);
 
 // learners on the inactive clock (opened a lesson 8 days before T0)
+// no progress: the sign-up follow-through's (sam shares tia's address, sib shares tib's; the follow-through takes in the
+// first account made on an address, so these two are made before tia and tib)
+add('newbie'); add('sam', { email: 'shared1@example.com' }); add('sib', { email: 'shared2@example.com', created: at(0) });
 const IDLE = ['ina', 'ivy', 'una', 'ula', 'tia', 'tib'];
 for (const x of IDLE) add(x, { first: x === 'ina' ? 'Ina' : 'Lina' });
 add('rex', { email: 'refuse@example.com' }); refuse.add('refuse@example.com');
@@ -107,8 +110,6 @@ acc.prepare(`UPDATE users SET email = 'shared2@example.com' WHERE username = 'ti
 const NEVER = ['boss', 'tom', 'sus', 'pen', 'unset', 'nomail'];
 add('boss', { type: 'Admin' }); add('tom', { type: 'Trainer' }); add('sus', { status: 'Suspended' }); add('pen', { status: 'Pending' });
 add('unset', { password: 'set-password:abc' }); add('nomail', { email: '' });
-// no progress: the sign-up follow-through's (sam shares tia's address, sib shares tib's)
-add('newbie'); add('sam', { email: 'shared1@example.com' }); add('sib', { email: 'shared2@example.com', created: at(0) });
 add('fresh'); add('gone');
 for (const x of [...IDLE, 'rex', ...NEVER]) opened(x, DAY2, at(-8));
 opened('fresh', DAY2, at(-2)); opened('gone', DAY2, at(-100));
@@ -155,7 +156,7 @@ const ina1 = got(to('ina'), 'learner-inactive');
 check(r.status === 'ok' && ina1.length === 1 && n('ivy', 'learner-inactive') === 1 && got('shared2@example.com', 'learner-inactive').length === 1, 'a learner with no activity for 7 days gets "pick up where you left off"');
 check(/^Ina, pick up where you left off$/.test(ina1[0].Subject) && /Case Management Training Day 2/.test(ina1[0].TextBody) && /Case Management Suite/.test(ina1[0].TextBody) && /programs\.html/.test(ina1[0].TextBody),
     'it names their last lesson and its Suite, with a button to the course menu');
-check(/api\/unsubscribe\?u=ina&k=inactive&t=/.test(ina1[0].HtmlBody) && /k=all/.test(ina1[0].HtmlBody) && ina1[0].Headers && /k=all/.test(ina1[0].Headers[0].Value), 'it carries an unsubscribe link for the kind and for all, and the one-click header');
+check(/api\/unsubscribe\?u=ina&(amp;)?k=inactive&(amp;)?t=/.test(ina1[0].HtmlBody) && /k=all/.test(ina1[0].HtmlBody) && ina1[0].Headers && /k=all/.test(ina1[0].Headers[0].Value), 'it carries an unsubscribe link for the kind and for all, and the one-click header');
 check(NEVER.every((x) => outbox.filter((m) => m.To === to(x) && /^learner/.test(m.Tag)).length === 0), 'never to an admin, a trainer, a suspended or pending account, one with no password of its own or no address');
 check(n('newbie', 'learner-inactive') === 0 && n('fresh') === 0 && n('gone') === 0, 'not to someone in the sign-up follow-through, someone active 2 days ago, or someone away more than 90 days');
 check(n('una') === 0 && n('ula') === 0, 'not to someone who turned the reminder off, or everything off');
@@ -213,7 +214,7 @@ trn.prepare(`DELETE FROM learner_mail_sends WHERE username LIKE 'filler%'`).run(
 
 r = await run(at(40));
 check(n('ina', 'learner-inactive') === 3 && n('ivy', 'learner-inactive') === 1, 'after 30 days it stops; and the 45-day wait still holds');
-r = await run(at(46));
+r = await run(at(46)); r = await run(at(46, 40));   // (two runs: the cap01..cap14 reminders fill the first run's limit of 10)
 check(n('ivy', 'learner-inactive') === 2 && /we saved your place/.test(got(to('ivy')).pop().Subject), 'once 45 days have passed a new cycle starts, at the step their time away has reached');
 active('ina', at(47));
 r = await run(at(55));

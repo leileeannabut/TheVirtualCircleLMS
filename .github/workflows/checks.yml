@@ -118,6 +118,8 @@ jobs:
         run: node --no-warnings .github/scripts/email-scorecard.mjs
       - name: Sign-up follow-through (who gets the reminder emails and who never does, the four emails at their gaps and once each, stops on progress / unsubscribe / a closed account, limits a run and a day, no mail set up is a quiet no-op, the switch, the test email)
         run: node --no-warnings .github/scripts/follow-through.mjs
+      - name: Learner emails (the away reminder at 7, 14 and 30 days, the weekly summary, milestones, announcements to everyone; one automatic email an address a day with the follow-through, unsubscribe by kind and for all, limits, outages, no mail set up is a quiet no-op)
+        run: node --no-warnings .github/scripts/learner-mail.mjs
       - name: Build the Pages Functions without deploying
         run: npx --yes wrangler@3.114.17 pages functions build --outdir "$RUNNER_TEMP/dist"
 

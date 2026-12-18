@@ -561,7 +561,8 @@ export async function runLearnerMail(env, base, { manual = false, now = new Date
             const mine = await db.prepare(`SELECT sent_at, done FROM learner_mail_sends WHERE username = ? AND kind = 'inactive' AND key = ?`).bind(u.username, key).first();
             if (mine) { if (mine.done === 1 || mine.done === 2 || mine.sent_at < stale) { await save(want, mine.sent_at); if (mine.done === 0) unsure++; } continue; }
             const res = await deliver(u, 'inactive', [key], async () => ({ step: want, last: (await lastLesson(env, base, u.username, names)).last }));
-            if (res === 'sent' || res === 'refused' || res === 'timeout') await save(want, iso);
+            // (a send with no answer keeps its claim and is never sent again; once the claim is old it is taken as sent, above)
+            if (res === 'sent' || res === 'refused') await save(want, iso);
             outcome(u, 'inactive', res);
         }
     }
