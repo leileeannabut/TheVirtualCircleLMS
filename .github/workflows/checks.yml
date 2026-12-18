@@ -122,7 +122,7 @@ jobs:
         run: node --no-warnings .github/scripts/follow-through.mjs
       - name: Learner emails (the away reminder at 7, 14 and 30 days, the weekly summary, milestones, announcements to everyone; one automatic email an address a day with the follow-through, unsubscribe by kind and for all, limits, outages, no mail set up is a quiet no-op)
         run: node --no-warnings .github/scripts/learner-mail.mjs
-      - name: Email through the LMS Gmail (the Apps Script and the site's mail helper: which service, the password, the daily limit and its reserve for payment emails, batches given back, refused vs failed)
+      - name: Email through the LMS Gmail (the Apps Script and the site's mail helper; which service, the password, the daily limit and its reserve for payment emails, batches given back, refused vs failed)
         run: node --no-warnings .github/scripts/gmail-mail.mjs
       - name: Build the Pages Functions without deploying
         run: npx --yes wrangler@3.114.17 pages functions build --outdir "$RUNNER_TEMP/dist"
