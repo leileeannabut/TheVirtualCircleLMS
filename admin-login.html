@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin Login — The Virtual Circle VA Bootcamp</title>
+<!-- Linked from no public page and never listed by a search engine. With ADMIN_DOOR set it is served only to a
+     browser that came through the private door address (functions/_utils.js, HANDOVER-SETUP.md). -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,8 +45,8 @@
             <!-- Admins and trainees sign in on separate cards (no switch between them): this card signs in an
                  Admin account only. A trainee account typed here is refused with a link to the Trainee sign-in. -->
             <div class="role-badge" data-role-badge>🛡 Admin &middot; Authorized staff only</div>
-            <h2 id="admin-login-heading">Admin Login</h2>
-            <p class="sub" id="admin-login-sub">Sign in with your own administrator username and password: one sign-in for every program, the simulators and Master Control.</p>
+            <h2 id="auth-heading">Admin Login</h2>
+            <p class="sub" id="auth-sub">Sign in with your own administrator username and password: one sign-in for every program, the simulators and Master Control.</p>
 
             <!-- A real <form> with name + autocomplete="username"/"current-password", so the browser
                  recognises a login and offers only the credentials saved in its password manager,
@@ -55,7 +59,7 @@
                 <div class="auth-forgot"><a href="#" onclick="showPasswordPanel('forgot'); return false;">Forgot password?</a></div>
                 <button class="auth-submit" type="submit">Log In</button>
 
-                <div class="auth-switch">No account yet? <a href="/registration.html">Register here</a></div>
+                <div class="auth-switch">Administrator accounts are created by an administrator in Master Control. There is no sign-up for them.</div>
                 <div class="role-switch">Are you a trainee? <a href="/trainee-login.html">Use the Trainee sign-in &rarr;</a></div>
             </form>
 
@@ -79,7 +83,7 @@
 <script src="/portal-nav.js"></script>
 <script src="app.js"></script>
 <script src="/google-gate.js?v=1"></script>
-<script src="portal.js?v=20261217"></script>
+<script src="portal.js?v=20261218"></script>
 <script>
     // This MUST run after portal.js loads — portal.js declares
     // `let currentPortalMode = "Trainee";` at its own top level, and that
@@ -93,7 +97,7 @@
     // Tells applyAuthPageLockState() (portal.js) how this page should react
     // when the site is locked — see its definition for the full behavior
     // per page type.
-    const AUTH_PAGE_TYPE = 'admin-login';
+    const AUTH_PAGE_TYPE = 'staff';
 </script>
 <script src="/show-password.js?v=1"></script>
 </body>

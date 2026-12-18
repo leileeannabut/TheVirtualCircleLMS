@@ -1,7 +1,7 @@
 // Registering on the Portal. There is no approval step: a trainee who signs up is let in straight away, in exactly
 // the state an administrator's Approve gives (status, internal batch value, start date), and signs in at once with
-// the password just chosen. What stands in for the approval check is tested here too: an "Admin" sign-up is never
-// let in by itself, the trap field, one account per email (however the mailbox is spelled), the field rules, the
+// the password just chosen. What stands in for the approval check is tested here too: an "Admin" sign-up is
+// refused (the form makes trainee accounts only), the trap field, one account per email (however the mailbox is spelled), the field rules, the
 // per-connection limits (IPv6 by /64), the daily cap, the site lock, the optional "I am human" box, and a sign-up
 // with the name of an existing, revoked, declined or suspended account waiting for an administrator. A registration left waiting
 // from before still cannot sign in until it is approved by hand, and a declined, suspended or revoked account
@@ -112,13 +112,16 @@ if (r.status !== 403 || r.cookie) fail(`a declined account signed in: ${r.status
 r = await post(register, signUp({ username: 'nia' }));
 if (r.status !== 409) fail(`a declined account's username should stay taken: ${r.status}`);
 
-// 2c. an "Admin" sign-up is NEVER let in by itself: anyone can pick it on a public form
+// 2c. the public form makes trainee accounts only: an "Admin" sign-up is refused and nothing is written
 r = await post(register, signUp({ userType: 'Admin', username: 'sneaky', email: 'sneaky@example.com', firstName: 'Sly', lastName: 'Stranger' }));
-if (r.status !== 200 || r.data.status !== 'Pending' || r.data.canSignIn !== false) fail(`an Admin sign-up should be taken but held for an administrator: ${r.status} ${JSON.stringify(r.data)}`);
-if (!rowOf('sneaky') || rowOf('sneaky').status !== 'Pending' || rowOf('sneaky').batch_id) fail(`an Admin sign-up must be stored Pending with no batch value: ${JSON.stringify(rowOf('sneaky'))}`);
+if (r.status !== 400 || r.data.success || rowOf('sneaky')) fail(`an Admin sign-up from the public form should be refused, with nothing written: ${r.status} ${JSON.stringify(r.data)} ${JSON.stringify(rowOf('sneaky') || null)}`);
+if (!/trainee accounts only/i.test(r.data.error || '')) fail(`a refused Admin sign-up should say the form is for trainees: ${r.data.error}`);
+// An Admin registration left waiting from before that change (seeded here as the old form stored it) is still
+// managed by hand: it cannot sign in while it waits, and an administrator approves or declines it.
+sql.prepare(`INSERT INTO users (first_name, last_name, email, user_type, username, password, status) VALUES ('Sly', 'Stranger', 'sneaky@example.com', 'Admin', 'sneaky', ?, 'Pending')`).run(await utils.hashPassword(signUp().password));
 for (const mode of ['Admin', 'Trainee']) {
     r = await signIn('sneaky', signUp().password, mode);
-    if (r.status === 200 || r.cookie) fail(`a stranger who signed up as Admin signed in through the ${mode} sign-in`);
+    if (r.status === 200 || r.cookie) fail(`an Admin registration that is still waiting signed in through the ${mode} sign-in`);
 }
 r = await asAdmin(updateStatus, { userId: rowOf('sneaky').id, newStatus: 'Approved' });
 if (r.status !== 200 || rowOf('sneaky').status !== 'Approved' || rowOf('sneaky').batch_id) fail(`an administrator approves an Admin sign-up by hand, with no batch value: ${r.status} ${JSON.stringify(rowOf('sneaky'))}`);
@@ -356,4 +359,4 @@ for (const f of ['trainee-login.html', 'functions/api/login.js', 'app.js', 'port
 }
 
 if (failures.length) { console.log(`${failures.length} failure(s):`); failures.forEach((f, i) => console.log(`${i + 1}. ${f}`)); process.exit(1); }
-console.log('Registration test passed (any password of 8+ characters; a trainee is let in at sign-up in the same state an Approve gives and signs in at once; an Admin sign-up waits; the anti-abuse checks hold; older, declined, suspended and revoked accounts stay out; no page promises a wait for approval; and the claim-account feature is gone).');
+console.log('Registration test passed (any password of 8+ characters; a trainee is let in at sign-up in the same state an Approve gives and signs in at once; an Admin sign-up is refused; the anti-abuse checks hold; older, declined, suspended and revoked accounts stay out; no page promises a wait for approval; and the claim-account feature is gone).');

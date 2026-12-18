@@ -82,7 +82,7 @@ th{color:var(--tvc-navy,#182a7a)}
 
 <section id="signin"><h2>Sign-in and tickets</h2>
 <ul>
-<li>Trainees register at <code>/registration.html</code>, are let in straight away (no approval step) and sign in at <code>/trainee-login.html</code> (admins at <code>/admin-login.html</code>). The batch ID is internal and filled as the account is made.</li>
+<li>Trainees register at <code>/registration.html</code>, are let in straight away (no approval step) and sign in at <code>/trainee-login.html</code> (admins at <code>/admin-login.html</code>, linked from no public page; once <code>ADMIN_DOOR</code> is set, only through the private door address <code>/door/&lt;your-private-word&gt;</code>: HANDOVER-SETUP.md, <i>The private door</i>). The batch ID is internal and filled as the account is made.</li>
 <li>Programs open through <code>/api/launch</code>, which checks the session and approved access, then redirects with a signed ticket. Keep <code>SSO_PROGRAMS</code> in <code>programs.html</code> and in <code>functions/api/launch.js</code> identical.</li>
 <li>Admins sign in once on the portal. Only RING CIRCLE, CASE CIRCLE and VAult accept an admin ticket; every other program asks for its own admin password.</li>
 <li>A trainee's name and internal batch value must match their record in each program, or their progress will not carry over.</li>
@@ -90,9 +90,9 @@ th{color:var(--tvc-navy,#182a7a)}
 
 <section id="admin"><h2>Admin and access</h2>
 <ul>
-<li>A trainer registers as Admin / Trainer and an administrator approves it (an Admin sign-up is never let in by itself), or a signed-in trainer makes the account in Master Control (live at once). They get no batch ID.</li>
+<li>A signed-in administrator makes a trainer's account in Master Control (live at once). The public sign-up form makes trainee accounts only. Trainers get no batch ID.</li>
 <li>Program Access: Grant, Revoke, Suspend, Restore. Users, Revoke wipes a trainee everywhere after saving a backup to Drive; if Drive is not configured, nothing is deleted until the admin's browser downloads the record.</li>
-<li>Registrations still waiting (Admin sign-ups, older ones): a small note with a count in the corner of admin pages. Nothing blocks the page.</li>
+<li>Registrations still waiting (held sign-ups, older ones): a small note with a count in the corner of admin pages. Nothing blocks the page.</li>
 <li>Admin bar: Main Portal, Blueprint, System Management, Trainee Monitoring, Attendance (hidden while self-paced), More, Logout.</li>
 </ul></section>
 

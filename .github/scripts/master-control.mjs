@@ -1,4 +1,4 @@
-// One sign-in for admins: a trainer's own admin account (registered as Admin / Trainer and approved) opens everything,
+// One sign-in for admins: a trainer's own admin account (made by an administrator in Master Control) opens everything,
 // Master Control included — no second password anywhere. Only the site-wide Lock stays with the master account
 // (MASTERLEI, whose password is the MASTER_ADMIN_PASSWORD secret; it has no row in the users table).
 // Checks: a trainer admin opens Master Control's APIs; a trainee cannot; only the master account may LOCK; UNLOCK takes the

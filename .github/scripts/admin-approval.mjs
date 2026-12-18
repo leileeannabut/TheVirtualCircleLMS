@@ -2,7 +2,7 @@
 //
 // Four trainers each have their own admin sign-in. An account any of them makes (functions/api/create-user.js) is
 // live at once: making it is the decision, so nobody approves it afterwards. A registration that is still waiting
-// (an Admin / Trainer sign-up, which is never let in by itself, or one from before sign-ups were let in at once) is
+// (an older Admin registration from before the public form made trainee accounts only, or one from before sign-ups were let in at once) is
 // approved or declined by any trainer or the Master Account (functions/api/update-status.js).
 // Checks: a trainer-made Admin is Approved with no Batch ID and a trainer-made trainee is Approved with one; a
 // trainer approves a waiting Admin, as does the Master Account, with no Batch ID; a trainer approves a waiting
@@ -73,15 +73,15 @@ r = await read(await create.onRequestPost({
 check(r.status === 200 && rowOf('tomr') && rowOf('tomr').status === 'Approved', `a trainer-made trainee works at once: ${r.status} ${rowOf('tomr') && rowOf('tomr').status}`);
 check(rowOf('tomr') && rowOf('tomr').batch_id === 'B100526' && rowOf('tomr').batch_id === await u.nextBatchId(null, 'Trainee', '2026-10-05'), `with the Batch ID an Approve gives: ${rowOf('tomr') && rowOf('tomr').batch_id}`);
 
-// A registration still waiting (an Admin / Trainer sign-up is never let in by itself): any trainer may decide it.
+// A registration still waiting (an older Admin registration from the old public form): any trainer may decide it.
 r = await read(await status.onRequestPost({ request: req(trainer, { userId: idOf('waitingadmin'), newStatus: 'Approved' }), env }));
-check(r.status === 200 && r.body.success, `a trainer approves an Admin / Trainer registration: ${r.status} ${r.body.error || ''}`);
+check(r.status === 200 && r.body.success, `a trainer approves an older Admin registration: ${r.status} ${r.body.error || ''}`);
 check(rowOf('waitingadmin').status === 'Approved', 'the account is Approved');
 check(!rowOf('waitingadmin').batch_id, `and is given no Batch ID: ${rowOf('waitingadmin').batch_id}`);
 
 // The Master Account may too.
 r = await read(await status.onRequestPost({ request: req(master, { userId: idOf('pendingadmin'), newStatus: 'Approved' }), env }));
-check(r.status === 200 && r.body.success, `the Master Account approves an Admin / Trainer registration: ${r.status} ${r.body.error || ''}`);
+check(r.status === 200 && r.body.success, `the Master Account approves an older Admin registration: ${r.status} ${r.body.error || ''}`);
 check(rowOf('pendingadmin').status === 'Approved', 'the admin account is Approved');
 // A Batch ID is a batch of trainees going through the course together; a trainer is in no batch.
 check(!rowOf('pendingadmin').batch_id, `and is given no Batch ID: ${rowOf('pendingadmin').batch_id}`);

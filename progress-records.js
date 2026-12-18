@@ -501,7 +501,7 @@ async function load(force) {
     try {
         const res = await fetch('/api/program-progress?program=' + encodeURIComponent(id), { credentials: 'include' });
         const data = await res.json().catch(() => ({}));
-        if (res.status === 401 || res.status === 403) { window.location.replace('/admin-login.html'); return; }
+        if (res.status === 401 || res.status === 403) { window.location.replace('/system.html'); return; }   // (an admin page: the server sends a signed-out visitor on from it)
         if (!res.ok || !data.success) throw new Error(data.error || `Couldn’t load the records (${res.status}).`);
         if (!(data.programs || []).some(p => p.id === id)) {   // the requested program is gone: switch to the first live one and fetch it
             const first = data.programs && data.programs[0] && data.programs[0].id;

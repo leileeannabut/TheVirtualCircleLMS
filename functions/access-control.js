@@ -51,8 +51,8 @@ const DENIED_HTML = `<!DOCTYPE html>
     <div class="box">
         <div style="font-size:32px;margin-bottom:10px;"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></div>
         <h1>Access Denied</h1>
-        <p>This page is restricted to administrators. If you believe this is a mistake, log in with an administrator account first.</p>
-        <a href="/admin-login.html">Go to Admin Login</a>
+        <p>This page is restricted to administrators. If you believe this is a mistake, sign in with an administrator account first.</p>
+        <a href="/">Go to the main page</a>
     </div>
 </body>
 </html>`;

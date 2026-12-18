@@ -1,4 +1,4 @@
-import { json, logActivity, createSessionToken, sessionCookie, upsertSessionHeartbeat, buildFullName, googleRequired, googleNeededMessage, SESSION_MAX_SECONDS } from '../_utils.js';
+import { json, logActivity, createSessionToken, sessionCookie, upsertSessionHeartbeat, buildFullName, googleRequired, googleNeededMessage, SESSION_MAX_SECONDS, doorOpen } from '../_utils.js';
 import { verifyTicket, TOOL_AUDIENCES, traineeAccount } from './verify-ticket.js';
 
 // POST /api/ticket-login { ticket }  → signs a trainee in to the Portal from a course's signed ticket, so a simulator a course
@@ -17,7 +17,7 @@ import { verifyTicket, TOOL_AUDIENCES, traineeAccount } from './verify-ticket.js
 // The session is the same as /api/login's (it lasts until 8 hours without activity: SESSION_IDLE_SECONDS; the heartbeat seeded).
 // The Portal session for a course's ticket: { user, cookie } or { status, code, error }. functions/_middleware.js uses it for a
 // simulator page opened with ?ticket= (it signs the trainee in before the page is sent, then drops the ticket from the address).
-export async function ticketSession(env, ticket) {
+export async function ticketSession(env, ticket, request) {
     const db = env.DB;
     // 🔐 with the @example.com Google rule on, a course's ticket doesn't sign anyone in to the Portal (it carries no
     // Google account): they sign in on the Portal with Google, once, and keep that session
@@ -28,6 +28,9 @@ export async function ticketSession(env, ticket) {
         : t.code === 'audience' ? 'This sign-in link was made for a training program, not for the Portal. Open the simulator again from your training program.' : 'This sign-in link isn\'t valid.' };
     if (t.system) return { status: 403, code: 'admin-password', error: 'Administrators sign in with their password.' };
     if (t.admin) {
+        // 🚪 ADMIN_DOOR set: an administrator's ticket starts a session only in a browser that came through the door
+        // (_utils.js). Anywhere else it gets the same answer as a ticket that matches no administrator.
+        if (!(await doorOpen(request, env))) return { status: 403, code: 'admin-password', error: 'Administrators sign in with their password.' };
         const name = String(t.name || '').replace(/\s+/g, ' ').trim().toLowerCase();
         if (!name) return { status: 403, code: 'admin-password', error: 'Administrators sign in with their password.' };
         const { results } = await db.prepare(`SELECT * FROM users WHERE user_type = 'Admin' AND status = 'Approved'`).all();
@@ -71,7 +74,7 @@ export async function ticketSession(env, ticket) {
 export async function onRequestPost({ request, env }) {
     let body;
     try { body = await request.json(); } catch (e) { return json({ success: false, error: 'Invalid request body.' }, 400); }
-    const out = await ticketSession(env, body && body.ticket);
+    const out = await ticketSession(env, body && body.ticket, request);
     if (!out.cookie) return json({ success: false, code: out.code, error: out.error }, out.status);
     return json({ success: true, user: out.user }, 200, { 'Set-Cookie': out.cookie });
 }

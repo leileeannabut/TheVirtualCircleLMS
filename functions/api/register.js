@@ -35,7 +35,8 @@ const MAX_BODY = 4096;
        connection is counted by its /64 (connectionKey in _utils.js);
      - past REGISTER_DAY_CAP new trainees in a day (default 200) sign-ups are no longer let in by themselves:
        they wait as 'Pending' for an administrator, and past five times that they are refused for the day;
-     - an "Admin" sign-up is never let in by itself (anyone can pick it on a public form): it waits as 'Pending';
+     - trainee accounts only: a sign-up that asks for any other type (an old copy of the page offered "Admin") is
+       refused and nothing is written. Administrator accounts are made by a signed-in administrator (create-user.js);
      - a sign-up whose first and last name match an account that already exists, or one that was revoked, waits
        as 'Pending'. The training tools find a trainee by name (apps/casevine portal-login.js), so a second
        "Maria Santos" must be looked at by a person before it can open anything, and a person who was revoked,
@@ -112,17 +113,21 @@ export async function onRequestPost({ request, env }) {
     // (a phone types a curly apostrophe by default: O’Brien is O'Brien)
     const text = (v) => (typeof v === 'string' ? v.replace(/[\u2018\u2019\u02BC\u2032\u00B4`]/g, "'").trim().replace(/\s+/g, ' ') : '');
     const firstName = text(body.firstName), lastName = text(body.lastName), mi = text(body.mi), suffix = text(body.suffix);
-    const email = text(body.email), userType = text(body.userType), username = text(body.username);
+    const email = text(body.email), sentType = text(body.userType), username = text(body.username);
     const password = typeof body.password === 'string' ? body.password : '';
 
-    if (!firstName || !lastName || !email || !userType || !username || !password) {
+    // The public form makes trainee accounts only. An administrator account is made by an administrator who is already
+    // signed in (Master Control -> Users, functions/api/create-user.js), never from here, whatever the page sends:
+    // an old copy of the page that still offers "Admin" is refused, and nothing is written.
+    if (sentType && sentType !== 'Trainee') {
+        return json({ success: false, code: 'TRAINEE_ONLY', error: 'This form creates trainee accounts only. Administrator accounts are created by an administrator. Reload the page and try again.' }, 400);
+    }
+    const userType = 'Trainee';
+    if (!firstName || !lastName || !email || !sentType || !username || !password) {
         return json({ success: false, error: 'Please fill out all required fields.' }, 400);
     }
     if (email.length > 254 || !EMAIL_RE.test(email)) {
         return json({ success: false, error: 'Please enter a valid email address.' }, 400);
-    }
-    if (!['Admin', 'Trainee'].includes(userType)) {
-        return json({ success: false, error: 'Invalid user type.' }, 400);
     }
     for (const [value, label, re] of [[firstName, 'First name', NAME_RE], [lastName, 'Last name', NAME_RE], [mi, 'Middle initial', SHORT_RE], [suffix, 'Suffix', SHORT_RE]]) {
         if (value && !re.test(value)) return json({ success: false, error: `${label}: letters, spaces, hyphens, apostrophes or periods only.` }, 400);
@@ -268,7 +273,6 @@ export async function onRequestPost({ request, env }) {
     if (use) { try { await db.prepare(`UPDATE register_rate SET made = made + 1 WHERE ip = ? AND bucket = ?`).bind(use.ip, use.bucket).run(); } catch (e) { /* the next sign-up counts again */ } }
 
     const letIn = state.status === 'Approved';
-    if (!letIn && userType === 'Admin') why.unshift('an Admin account is always checked');
     await logActivity(db, username, state.batchId, 'register', { userType, status: state.status, batchId: state.batchId, letIn, held: letIn ? undefined : why });
     // status tells the page what to say next: 'Approved' = sign in now; 'Pending' = an administrator checks it first.
     return json({ success: true, status: state.status, canSignIn: letIn });

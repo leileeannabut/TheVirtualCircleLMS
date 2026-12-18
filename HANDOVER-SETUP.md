@@ -124,13 +124,93 @@ Keep a copy of them somewhere safe (a password manager).
 (Google sign-in), `POSTMARK_SERVER_TOKEN` / `EMAIL_FROM` / `EMAIL_INBOUND_*` (practice email), `GDRIVE_*` (Drive
 archives), `APP_SHA256` (Android app on Google Play, step 11).
 
+**Recommended: the private door for administrators (`ADMIN_DOOR`)**
+
+| Name | Type | Value |
+|---|---|---|
+| `ADMIN_DOOR` | 🔒 Secret | A long private word that only you and your trainers know, for example `<your-private-word>`. At least 20 characters with at least 8 different ones; letters, numbers and `- _ . ~` only (no spaces). Locks the administrator sign-in: see *The private door* below. |
+
 After adding secrets, click **Deploy** (or push any commit) so they take effect.
+
+### The private door for administrators (`ADMIN_DOOR`)
+
+No public page links to the administrator sign-in, and the public sign-up form can only make trainee accounts.
+Administrator accounts are made by an administrator who is already signed in (Master Control → Users → **+ Create account**).
+
+Without `ADMIN_DOOR` the administrator sign-in is **hidden but not locked**: it still opens at
+`https://<your hub>/admin-login.html` for anyone who knows or guesses that address. This is the state right after
+a deploy, so you can never be locked out by deploying. System Management shows a reminder until you set the door.
+
+**To lock it**
+
+1. Choose a long private word. Treat it like a password: at least 20 characters with at least 8 different ones,
+   only letters, numbers and `- _ . ~`, no spaces, and not a word you use anywhere else. Several unrelated words
+   joined with dashes work well. Write it as `<your-private-word>` below.
+2. Cloudflare → **Workers & Pages → thevirtualcirclelms → Settings → Variables and Secrets → Add**. Type **Secret**,
+   name `ADMIN_DOOR`, value: your word. Save.
+3. **Redeploy** (Deployments → the latest one → **Retry deployment**, or push any commit). Nothing changes until then.
+4. Open `https://<your hub>/door/<your-private-word>` and **bookmark that address**. It shows the administrator sign-in.
+   From now on always start from this bookmark, not from `/admin-login.html`.
+5. Give the same door address to each trainer who has an administrator account.
+
+**What changes once it is set**
+
+- For a browser that has not come through the door address, the administrator sign-in page, the admin pages
+  (`/core.html`, `/system.html` and the rest) and the door address with a wrong word all show the same thing as any
+  address that does not exist (the home page). The sign-in, first password, forgot password, a trainer's ticket and
+  Unlock all answer "wrong password" for administrator accounts, even when the password is right. The trainee
+  sign-in no longer says whether an administrator's password was right.
+- Opening the door address lets that browser sign in for **one hour**. After that, open the bookmark again. You stay
+  signed in as usual once you are in; the hour is only for starting a sign-in. Signing out needs no door.
+- If you are signed out (8 hours without activity) and an admin page shows the home page, that is the door working:
+  open your bookmark.
+- If the site is **locked** (Master Control → Lock), open your door bookmark: the page it shows has the unlock form.
+  The unlock box on other pages only works in a browser that came through the door in the last hour.
+- Wrong door words are limited to 10 per connection in about 10 minutes, and tries at administrator passwords to 20
+  per connection (on top of 10 per username and connection). Every try is counted before it is checked, so tries sent
+  all at once cannot slip past the limit. There is deliberately no limit per account: it would let a stranger on other
+  connections keep you out of your own account. Instead, 30 wrong passwords for one administrator account, or 200
+  wrong door words across the whole site, in about 20 minutes write an alert to the activity log. With the door set,
+  tries from outside the door are counted apart, so a stranger can never use up your tries.
+- **Forgot password on an administrator account** works only through the door. While `ADMIN_DOOR` is not set it
+  is turned off for administrator accounts (a username and an email are easy to find out): the Master Account
+  resets a trainer's password in Master Control. Trainees can always use Forgot password.
+- **Trainers opening a simulator from inside a program:** the program's sign-in ticket signs a trainer in to the Hub
+  only in a browser that came through the door in the last hour, and never inside a side-by-side frame. If a
+  simulator shows the trainee sign-in, open the door address first, sign in, then open the simulator from the
+  Training Hub. Trainees are not affected.
+- **VAult:** signing in to VAult by typing the Master password there stops working (VAult asks the Hub to check that
+  password, and the Hub now refuses a check that did not come through the door). Open VAult from the Training Hub
+  instead (you are signed in by the Hub), or sign in to VAult with your own administrator username and password.
+  Master Control → *Admin password check* will show VAult as INCORRECT for the same reason; that is expected.
+- The door protects the Training Hub's own sign-in. CASE CIRCLE, RING CIRCLE, VAult and each program have their own
+  administrator sign-in on their own addresses, which accept the same `MASTER_ADMIN_PASSWORD`. Keep that password long
+  and private as well.
+
+**Old versions of the site:** Cloudflare can keep a separate address for each uploaded version of a Worker
+(*Preview URLs*, `<version>-thevirtualcirclelms.<your-subdomain>.workers.dev`). Versions uploaded before the door
+existed have no door but use the live data. After setting `ADMIN_DOOR`, open Cloudflare → **Workers & Pages →
+thevirtualcirclelms → Settings → Domains & Routes** and make sure **Preview URLs** is **Disabled**. If pull
+request Previews stop opening after that, you may turn it back on: then keep those version addresses private, since
+anyone who has one can reach an old version without the door.
+
+**To change the word:** edit `ADMIN_DOOR` in Cloudflare, redeploy, bookmark the new address and tell your trainers.
+The old address and every old door cookie stop working at once. Anyone already signed in stays signed in.
+
+**If you forget the word:** you cannot read a Secret back in Cloudflare, but you can replace it. Edit `ADMIN_DOOR`
+to a new word (or delete it) and redeploy. With it deleted, the sign-in opens at `/admin-login.html` again, hidden
+but not locked. Access to your Cloudflare account is the master key, so protect it with two-step sign-in.
+
+**If the word cannot be used** (under 20 characters, fewer than 8 different characters, or it has a space or a
+symbol such as `/ ? # %`), the door stays open
+rather than locking you out, and System Management says so. Fix the value and redeploy.
 
 ---
 
 ## 6. First sign-in and the money settings
 
-1. Open `https://<your hub>/admin-login.html`, sign in with username **`MASTERLEI`** and your `MASTER_ADMIN_PASSWORD`.
+1. Open `https://<your hub>/admin-login.html` (or, once `ADMIN_DOOR` is set, your door address `https://<your hub>/door/<your-private-word>`), sign in with username **`MASTERLEI`** and your `MASTER_ADMIN_PASSWORD`.
+   This address is not linked from any public page: keep it bookmarked.
 2. **Financials → Suite prices:** set each Suite's price and its "was" price (today: ₱299 was ₱499; Full Suite ₱2,999 was ₱4,999).
 3. **Financials → Payment methods:** fill in GCash / bank / Wise / PayPal details shown at checkout.
 4. **Financials → 🎁 Promo:** when you're ready to launch, set the free slots (default **50**) and days (default 5) and
@@ -282,6 +362,7 @@ Domains & Routes → Add → Custom domain** (e.g. `bootcamp.yourdomain.com`). D
 
 - [ ] Landing page opens; **Log In**, **Enrol now**, **Get the app** work on a phone.
 - [ ] Master Account signs in at `/admin-login.html`.
+- [ ] `ADMIN_DOOR` is set and redeployed; `/door/<your-private-word>` is bookmarked and opens the sign-in; in a private window `/admin-login.html` shows the home page, not a sign-in box (step 5, *The private door*).
 - [ ] A test trainee can register, sign in straight away, open a Suite and its lessons.
 - [ ] Prices and payment methods show at checkout; a PayMongo **test** payment unlocks the Suite by itself.
 - [ ] A simulator activity gives automatic AI feedback (needs `ANTHROPIC_API_KEY`).
@@ -299,7 +380,10 @@ Domains & Routes → Add → Custom domain** (e.g. `bootcamp.yourdomain.com`). D
 | Deploy fails: "name doesn't match" | The Cloudflare project must be named `thevirtualcirclelms` (Hub), `tvc-casevine`, `tvc-ringcircle`, `tvc-vault`. |
 | Deploy fails: database not found | An id in `wrangler.toml` is still the old one or `SET-ME` (step 3), or the `[[previews…]]` blocks are still there. |
 | Nobody can sign in | `SESSION_SECRET` missing; add it and redeploy. |
-| Master can't sign in | `MASTER_ADMIN_PASSWORD` missing, or you typed the password in the username box (username is `MASTERLEI`). |
+| Master can't sign in | `MASTER_ADMIN_PASSWORD` missing, or you typed the password in the username box (username is `MASTERLEI`). If `ADMIN_DOOR` is set, start from your door address, not `/admin-login.html`. |
+| The admin sign-in or an admin page shows the home page | `ADMIN_DOOR` is set and this browser has not come through the door in the last hour. Open `https://<your hub>/door/<your-private-word>`. |
+| The door address shows the home page | The word is wrong (capitals matter), `ADMIN_DOOR` was not redeployed, or there were 10 wrong tries from your connection: wait 10 minutes. Forgotten word: set a new `ADMIN_DOOR` in Cloudflare (or delete it) and redeploy. |
+| "Too many wrong passwords" on the admin sign-in and it was not you | Someone on your own connection (the same home, office or phone network) is guessing: the limit is per connection, so a stranger elsewhere cannot cause it. Sign in from another connection (for example your phone's data) or wait 10 minutes, then set `ADMIN_DOOR`: tries from outside the door can then never block you. |
 | Apps say "Not available yet" / not signed in | `PORTAL_SSO_SECRET` differs between the Hub and the app, or `COURSE_DOMAIN` / `PORTAL_URL` isn't set. |
 | AI feedback says it's unavailable | `ANTHROPIC_API_KEY` (or a `GEMINI_API_KEY`) missing on the Hub. |
 | Online payment button missing | `PAYMONGO_SECRET_KEY` not set; checkout falls back to QR + reference number. |

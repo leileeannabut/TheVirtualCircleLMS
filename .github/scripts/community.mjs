@@ -531,7 +531,7 @@ for (const p of ['community', 'join-circle', 'jobs', 'red-flags', 'hire']) {
 for (const [f, id] of [['join-circle.html', 'c-join'], ['red-flags.html', 'c-report'], ['hire.html', 'c-brief']]) check(has(f, `id="${id}"`) && has(f, 'name="website"'), `${f} has its form and the trap field`);
 check(has('join-circle.html', 'name="consent"') && has('hire.html', 'name="consent"'), 'the join form and the role brief ask for consent');
 check(!/innerHTML\s*=[^;]*\+\s*(j|m|a)\.[a-zA-Z]+\s*[+;]/.test(fs.readFileSync('community.js', 'utf8').replace(/esc\([^)]*\)/g, 'E')), 'community.js writes server values through esc()');
-check(/\|community-admin\)\(\\\.html\)\?/.test(mw), '/community-admin.html is an admin page in the middleware');
+check(/\|community-admin(\|[a-z-]+)*\)\(\\\.html\)\?/.test(mw), '/community-admin.html is an admin page in the middleware');
 check(has('functions/_growth-seo.js', "'/community-admin'") && has('community-admin.html', "PortalNav.adminHtml('community'") && has('portal-nav.js', "/community-admin.html") && has('system.html', '/community-admin.html') && has('mc-directory.js', '/community-admin.html'),
     'the desk is kept from crawlers and linked from the admin bar, System Management and the Directory');
 

@@ -2,7 +2,7 @@ import { json, approvedAccountState, logActivity, requireSession } from '../_uti
 // Approve or Decline, by hand, for a registration that is waiting ('Pending').
 //
 // A trainee who signs up is now let in straight away (register.js), so nothing normally waits here. What still
-// does: registrations made before that change, an Admin / Trainer sign-up (never let in by itself), and a sign-up
+// does: registrations made before that change, an older Admin / Trainer sign-up (the public form no longer takes those), and a sign-up
 // that register.js held back (a flood of sign-ups, or an email an administrator already turned away).
 // Approve stores exactly what a sign-up that is let in at once gets: approvedAccountState (_utils.js) is the one
 // piece of code both use, so the two can never differ.

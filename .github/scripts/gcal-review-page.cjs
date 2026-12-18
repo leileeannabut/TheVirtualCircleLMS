@@ -162,7 +162,7 @@ const server = http.createServer((req, res) => {
         S.fail.list = { status: 401, body: { success: false, error: 'Not signed in.', code: 'NOT_AUTHENTICATED' } };
         await tick(page, 9000); await sleep(400);
         let b = await txt(page, '#rv-banner') || '';
-        ok(/session has ended/.test(b) && await page.$('#rv-banner a[href="/admin-login.html"]'), 'a 401 on the list shows no sign-in banner: ' + b);
+        ok(/session has ended/.test(b) && await page.$('#rv-banner a[href="/system.html"]') && !(await page.$('#rv-banner a[href*="admin-login"]')), 'a 401 on the list shows no sign-in banner: ' + b);
         ok(await page.$('.rv-row[data-id="5"]'), 'the list was emptied by a failed refresh');
         S.fail.list = { status: 423, body: { success: false, error: 'This page has been locked by an administrator.', code: 'SITE_LOCKED' } };
         await tick(page, 9000); await sleep(400);
@@ -170,7 +170,7 @@ const server = http.createServer((req, res) => {
         ok(/locked by an administrator/.test(b) && await page.$('#rv-banner [data-a="reload"]'), 'a 423 shows no "locked" banner with a Reload: ' + b);
         S.fail.list = { status: 403, body: { success: false, error: 'Admin access required.' } };
         await tick(page, 9000); await sleep(400);
-        ok(/for admins/.test(await txt(page, '#rv-banner') || '') && await page.$('#rv-banner a[href="/admin-login.html"]'), 'a 403 shows no "for admins" banner with a sign-in: ' + await txt(page, '#rv-banner'));
+        ok(/for admins/.test(await txt(page, '#rv-banner') || '') && await page.$('#rv-banner a[href="/system.html"]'), 'a 403 shows no "for admins" banner with a sign-in: ' + await txt(page, '#rv-banner'));
         S.fail.list = { status: 500 }; await tick(page, 9000); await sleep(400);
         ok(/Not updating/.test(await txt(page, '#rv-banner') || '') && await page.$('.rv-row[data-id="5"]'), 'a failing refresh should say the list is not updating and keep the rows: ' + await txt(page, '#rv-banner'));
         S.fail.list = null; await page.click('#rv-banner [data-a="refresh"]'); await sleep(500);

@@ -1,4 +1,4 @@
-import { googleRequired, verifyGoogleCredential, json, logActivity, verifyPassword, isLegacyPlaintext, upgradePasswordHash, createSessionToken, sessionCookie, upsertSessionHeartbeat, buildFullName, MASTER_USERNAME, verifyMasterCredentials, normalizePassword, loginBlocked, loginFailed, needsNewPassword, findUserByUsername, AMBIGUOUS_USERNAME_MESSAGE, SESSION_MAX_SECONDS } from '../_utils.js';
+import { googleRequired, verifyGoogleCredential, json, logActivity, verifyPassword, isLegacyPlaintext, upgradePasswordHash, createSessionToken, sessionCookie, upsertSessionHeartbeat, buildFullName, MASTER_USERNAME, verifyMasterCredentials, normalizePassword, loginBlocked, loginFailed, needsNewPassword, findUserByUsername, AMBIGUOUS_USERNAME_MESSAGE, SESSION_MAX_SECONDS, adminAttempts } from '../_utils.js';
 
 // An approved account made without a password (the trainers' accounts): whatever was typed in the password box,
 // the sign-in page asks them to choose their password (portal.js -> POST /api/set-password).
@@ -26,8 +26,13 @@ export async function onRequestPost({ request, env }) {
     }
     // 🔐 a @example.com Google account first (the rule is on with GOOGLE_CLIENT_ID, _utils.js), before any password is
     // looked at: someone on a personal Google account / Chrome profile is told to switch, whatever the username and password
+    // 🚪 The administrators' door (_utils.js). `door.open` is false only when ADMIN_DOOR is set and this browser has not
+    // come through the door address. Then nothing here can start an administrator session, and nothing here says whether
+    // an administrator's username or password was right: the answer is the plain wrong-password one, from either form.
+    const attempted = String(body.username || '');
+    const door = await adminAttempts(request, env, attempted);
     let gEmail = '';
-    if (googleRequired(env)) {
+    if (googleRequired(env) && !(portalMode === 'Admin' && !door.open)) {
         const g = await verifyGoogleCredential(env, body.googleCredential);
         if (!g.ok) return json({ success: false, code: g.code, error: g.error, email: g.email || '' }, 403);
         gEmail = g.email;
@@ -36,11 +41,20 @@ export async function onRequestPost({ request, env }) {
     let user;
     let dbUserType;
     // Wrong passwords are counted per username and connection (see _utils.js): after 10 in 10 minutes, wait.
-    const attempted = String(body.username || '');
-    if (await loginBlocked(db, request, attempted)) {
-        return json({ success: false, error: 'Too many wrong passwords. Wait 10 minutes and try again, or ask your trainer.', code: 'TOO_MANY_TRIES' }, 429);
-    }
-    const wrong = async () => { await loginFailed(db, request, attempted); return json({ success: false, error: 'Incorrect username or password.' }, 401); };
+    // Tries at an administrator account are also limited per connection, whatever usernames are tried, and counted
+    // BEFORE the password is checked (_utils.js adminAttempts: door.take). There is no refusal per account (a stranger
+    // elsewhere could then keep the owner out), only an alert. A browser outside the door is counted apart from one
+    // inside it, so a stranger's wrong passwords never use up the tries of the owner's own browser.
+    const tooMany = () => json({ success: false, error: 'Too many wrong passwords. Wait 10 minutes and try again, or ask your trainer.', code: 'TOO_MANY_TRIES' }, 429);
+    const plainWrong = () => json({ success: false, error: 'Incorrect username or password.' }, 401);
+    if (portalMode === 'Admin' ? (!(await door.take()) || (door.open && await loginBlocked(db, request, attempted))) : await loginBlocked(db, request, attempted)) return tooMany();
+    // (adminTarget: a try at an administrator account. That is every try on the administrator sign-in, and a try on the
+    // trainee form that names an administrator account, so the trainee form is not a way around the limits above.)
+    const wrong = async (adminTarget = portalMode === 'Admin') => {
+        if (adminTarget) await door.failed();
+        if (!adminTarget || door.open) await loginFailed(db, request, attempted);
+        return json({ success: false, error: 'Incorrect username or password.' }, 401);
+    };
 
     if (portalMode === 'Trainee') {
         // Trainees sign in here once, with their username and password, and open each
@@ -53,24 +67,33 @@ export async function onRequestPost({ request, env }) {
         }
         // The master account is an administrator: with the right password, say where to sign in instead of "incorrect".
         if (username === MASTER_USERNAME) {
-            if (verifyMasterCredentials(env, username, password)) {
+            // (a connection that has used up its administrator tries gets the plain wrong-password answer here, the same
+            // as any trainee username, so the trainee form never shows which usernames are administrators)
+            if (!(await door.take())) return plainWrong();
+            // (🚪 outside the door: no hint that the password was right)
+            if (verifyMasterCredentials(env, username, password) && door.open) {
+                await door.giveBack();
                 return json({ success: false, error: 'This is an administrator account. Please use the Admin Login.', code: 'WRONG_PORTAL' }, 403);
             }
-            return await wrong();
+            return await wrong(true);
         }
         const found = await findUserByUsername(db, username);
         if (found.ambiguous) { await loginFailed(db, request, attempted); return json({ success: false, code: 'AMBIGUOUS_USERNAME', error: AMBIGUOUS_USERNAME_MESSAGE }, 409); }
         user = found.user;
         if (user && needsNewPassword(user.password) && (user.user_type || 'Trainee') === 'Trainee') return choosePassword(user);
         if (!password) return json({ success: false, error: 'Please enter both username and password.' }, 400);
+        const adminAccount = !!user && (user.user_type || user.userType || 'Trainee') !== 'Trainee';
+        if (adminAccount && !(await door.take())) return plainWrong();   // (see the Master Account above)
         if (!user || !(await verifyPassword(password, user.password))) {
-            return await wrong();
+            return await wrong(adminAccount);
         }
         if (isLegacyPlaintext(user.password)) {
             await upgradePasswordHash(db, user.id, password);
         }
         dbUserType = user.user_type || user.userType || 'Trainee';
         if (dbUserType !== 'Trainee') {
+            if (!door.open) return await wrong(true);   // 🚪 an administrator's right password typed on the trainee form, outside the door
+            await door.giveBack();
             return json({
                 success: false,
                 error: 'This is an administrator account. Please use the Admin Login.',
@@ -84,6 +107,8 @@ export async function onRequestPost({ request, env }) {
         if (!username) {
             return json({ success: false, error: 'Please enter both username and password.' }, 400);
         }
+        // 🚪 outside the door: the same answer whoever was named and whatever was typed
+        if (!door.open) return await wrong();
 
         if (username === MASTER_USERNAME) {
             // No secret on this site: say so, instead of "incorrect" (no password could ever work until it is set).
@@ -118,6 +143,8 @@ export async function onRequestPost({ request, env }) {
             }
         }
     }
+
+    await door.giveBack();   // the password was right: this try does not count against the connection
 
     // Enforce account status restrictions (master account is always Approved)
     if (user.status === 'Pending') {

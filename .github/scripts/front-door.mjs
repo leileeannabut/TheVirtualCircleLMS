@@ -5,6 +5,8 @@
 // is restarted); no cookie, a revoked account, a locked site and ?stay=1 all get the page; a tampered cookie gets the page.
 // A simulator page opened with a course's ticket (?ticket=) signs the trainee in first, and a named trainer's their own admin account
 // (a bad, expired or revoked ticket, a nameless admin's or the system's, doesn't).
+// (All of this is with ADMIN_DOOR not set. With it set, the admin sign-in and the admin pages answer like a missing page to a
+// browser that has not come through the door: .github/scripts/admin-door.mjs.)
 // Run: node --no-warnings .github/scripts/front-door.mjs   (from the repository root)
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
