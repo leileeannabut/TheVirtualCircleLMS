@@ -68,6 +68,8 @@ jobs:
         run: node --no-warnings .github/scripts/master-control.mjs
       - name: Program access (Suspend / Restore keep Passed, a suspended program won't launch, orphaned requests can be cleared)
         run: node --no-warnings .github/scripts/program-access.mjs
+      - name: Trainee usage on Program Access (admins only, last active survives sign-out, online only on a fresh heartbeat, last lesson and counts, throttled writes, no Grant access picker)
+        run: node --no-warnings .github/scripts/trainee-usage.mjs
       - name: Standard Foundational Training's block list follows the Portal (a revoked / suspended program, a revoked account; only the Portal's own entries come off)
         run: node --no-warnings .github/scripts/ft-block.mjs
       - name: Accounts a trainer makes are live at once; a registration still waiting is approved or declined by any trainer or the master account; declined and suspended accounts are locked out
@@ -114,6 +116,8 @@ jobs:
         run: node --no-warnings .github/scripts/drive-backup.mjs
       - name: Email Replies gives a practice score on five fixed metrics
         run: node --no-warnings .github/scripts/email-scorecard.mjs
+      - name: Sign-up follow-through (who gets the reminder emails and who never does, the four emails at their gaps and once each, stops on progress / unsubscribe / a closed account, limits a run and a day, no mail set up is a quiet no-op, the switch, the test email)
+        run: node --no-warnings .github/scripts/follow-through.mjs
       - name: Build the Pages Functions without deploying
         run: npx --yes wrangler@3.114.17 pages functions build --outdir "$RUNNER_TEMP/dist"
 
@@ -206,3 +210,7 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
         run: node .github/scripts/blueprint.cjs
+      - name: Course menu "start here" strip (only for a trainee with no progress, under the welcome banner, opens the free lesson, closes)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/follow-through-banner.cjs

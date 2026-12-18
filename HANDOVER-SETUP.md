@@ -164,6 +164,14 @@ fallback.
   every few days (saved as drafts for approval unless you choose "publish"), the nurture emails (checked on every run,
   with a daily cap), and promo windows that switch the launch promo on and off on schedule.
 
+- **Sign-up follow-through** (one more Auto Marketer job, on by default): people who signed up, are allowed in and have
+  not started yet (no lesson or practice tool opened, no activity, no simulator result, not a subscriber) get up to 4 reminder emails by themselves, about
+  2, 5, 10 and 21 days after signing up, and a small "start here" strip on the course menu. It stops when they start,
+  subscribe, unsubscribe, or the account is no longer active. One email address is in it once, however many accounts
+  use it. At most 10 emails a run and 100 a day, so a backlog goes out over a few days. Growth → Auto Marketer shows the numbers and has **Send me a test**; the job's switch turns the emails off.
+  It needs the same email settings as the nurture emails (`POSTMARK_SERVER_TOKEN`, `EMAIL_FROM`) and a site address
+  (the Canonical URL, or the Growth page opened once). Without them it sends nothing and says so.
+
 **How the jobs run (no Cron needed):** Cloudflare Pages Functions can't have Cron Triggers, so the site itself runs a
 "tick" in the background on normal traffic, at most once every 15 minutes (change with the plain variable
 `GROWTH_TICK_MINUTES`). Only one tick runs at a time (a lock in the database). When the site is quiet, an outside cron

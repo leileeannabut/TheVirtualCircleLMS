@@ -555,7 +555,7 @@
 #admin-dash-program-access .btn-ghost, #admin-dash-users .btn-ghost, #admin-dash-registrations .btn-ghost, #admin-dash-monitoring .btn-ghost, #admin-dash-server-logs .btn-ghost, #admin-dash-activity-logs .btn-ghost { color:var(--tvc-ink, #0f1b4d); background:#e2e8f0; border:1px solid #94a3b8; }
 #admin-dash-program-access .btn-ghost.btn-danger-ghost, #admin-dash-users .btn-ghost.btn-danger-ghost, #admin-dash-registrations .btn-ghost.btn-danger-ghost, #admin-dash-monitoring .btn-ghost.btn-danger-ghost, #admin-dash-server-logs .btn-ghost.btn-danger-ghost, #admin-dash-activity-logs .btn-ghost.btn-danger-ghost { color:#991b1b; background:#fff; border:1.5px solid #b91c1c; }
 #admin-dash-program-access .mc-section-sub, #admin-dash-users .mc-section-sub, #admin-dash-registrations .mc-section-sub, #admin-dash-monitoring .mc-section-sub, #admin-dash-server-logs .mc-section-sub, #admin-dash-activity-logs .mc-section-sub { font-size:13px; color:var(--tvc-ink, #0f1b4d); }
-.pa-toolbar { display:flex; gap:8px; margin:0 0 10px; }
+.pa-toolbar { display:flex; gap:8px 14px; margin:0 0 10px; flex-wrap:wrap; align-items:center; }
 #admin-dash-program-access .mc-section-sub { font-size:16px; font-weight:900; }
 #admin-dash-program-access .mc-section-title { font-size:17px; font-weight:900; }
 #admin-dash-program-access .pa-toolbar button { padding:9px 18px; font-size:15px; font-weight:900; }
@@ -585,9 +585,21 @@
 .pa-user { font-size:13px; font-weight:600; color:#334155; margin-top:2px; }
 .pa-prog { font-weight:700; }
 .pa-none { color:#475569; font-style:italic; }
-.pa-grant { display:flex; gap:6px; margin-top:10px; flex-wrap:wrap; }
-.pa-grant select { flex:1; min-width:150px; padding:7px 8px; border:1.5px solid #94a3b8; border-radius:8px; font-size:13px; color:var(--tvc-ink, #0f1b4d); background:#fff; }
-.pa-grant button { padding:7px 12px; font-size:12.5px; font-weight:800; border-radius:8px; }
+/* 📊 usage at a glance in each trainee's cell (app.js paUsageHtml): green active in the last 3 days, amber 3 to 14, grey older or never */
+.pa-usage { margin-top:10px; font-size:13px; color:#334155; line-height:1.4; }
+.pa-act { display:flex; align-items:center; gap:6px; font-weight:800; }
+.pa-dot { width:9px; height:9px; border-radius:50%; background:#94a3b8; flex:none; }
+.pa-act.on, .pa-act.ok { color:#166534; } .pa-act.on .pa-dot, .pa-act.ok .pa-dot { background:#16a34a; }
+.pa-act.on .pa-dot { box-shadow:0 0 0 3px #bbf7d0; }
+.pa-act.warn { color:#92400e; } .pa-act.warn .pa-dot { background:#f59e0b; }
+.pa-act.old { color:#991b1b; } .pa-act.old .pa-dot { background:#dc2626; }
+.pa-act.none { color:#64748b; font-weight:600; }
+.pa-on { margin-top:4px; font-weight:600; } .pa-on b { color:var(--navy); } .pa-on.none { color:#64748b; font-style:italic; }
+.pa-when { color:#64748b; font-weight:600; white-space:nowrap; }
+.pa-counts { display:flex; flex-wrap:wrap; gap:4px 10px; margin-top:4px; color:#475569; font-size:12.5px; font-weight:600; }
+.pa-view { display:inline-flex; align-items:center; gap:6px; font-weight:700; color:#334155; font-size:14px; }
+.pa-view select { padding:7px 8px; border:1.5px solid #94a3b8; border-radius:8px; font-size:14px; font-weight:600; color:var(--tvc-ink, #0f1b4d); background:#fff; }
+#admin-dash-program-access .pa-usage { font-size:14.5px; } #admin-dash-program-access .pa-counts { font-size:13.5px; }
 /* Program Access, Users, Registrations, Monitoring, Activity Logs, Server Logs: bigger, bolder rows */
 #admin-dash-program-access .pa-table, #admin-dash-users .pa-table, #admin-dash-registrations .pa-table, #admin-dash-monitoring .pa-table, #admin-dash-activity-logs .pa-table, #admin-dash-server-logs .pa-table { font-size:16px; }
 #admin-dash-program-access .pa-table th, #admin-dash-users .pa-table th, #admin-dash-registrations .pa-table th, #admin-dash-monitoring .pa-table th, #admin-dash-activity-logs .pa-table th, #admin-dash-server-logs .pa-table th { font-size:14px; font-weight:900; padding:13px 16px; }
@@ -599,8 +611,6 @@
 #admin-dash-program-access .pa-none, #admin-dash-users .pa-none, #admin-dash-registrations .pa-none, #admin-dash-monitoring .pa-none, #admin-dash-activity-logs .pa-none, #admin-dash-server-logs .pa-none { font-size:16px; }
 #admin-dash-program-access .pa-table .mc-pill, #admin-dash-users .pa-table .mc-pill, #admin-dash-registrations .pa-table .mc-pill, #admin-dash-monitoring .pa-table .mc-pill, #admin-dash-activity-logs .pa-table .mc-pill, #admin-dash-server-logs .pa-table .mc-pill { font-size:14px; font-weight:800; padding:5px 12px; }
 #admin-dash-program-access .pa-table .mc-actions button, #admin-dash-users .pa-table .mc-actions button, #admin-dash-registrations .pa-table .mc-actions button, #admin-dash-monitoring .pa-table .mc-actions button, #admin-dash-activity-logs .pa-table .mc-actions button, #admin-dash-server-logs .pa-table .mc-actions button { font-size:15px; font-weight:900; padding:9px 16px; }
-#admin-dash-program-access .pa-grant select, #admin-dash-users .pa-grant select, #admin-dash-registrations .pa-grant select, #admin-dash-monitoring .pa-grant select, #admin-dash-activity-logs .pa-grant select, #admin-dash-server-logs .pa-grant select { font-size:15px; font-weight:600; padding:9px 10px; }
-#admin-dash-program-access .pa-grant button, #admin-dash-users .pa-grant button, #admin-dash-registrations .pa-grant button, #admin-dash-monitoring .pa-grant button, #admin-dash-activity-logs .pa-grant button, #admin-dash-server-logs .pa-grant button { font-size:15px; font-weight:900; padding:9px 16px; }
 #admin-dash-program-access .pa-title, #admin-dash-users .pa-title, #admin-dash-registrations .pa-title, #admin-dash-monitoring .pa-title, #admin-dash-activity-logs .pa-title, #admin-dash-server-logs .pa-title { font-size:19px; }
 #admin-dash-program-access .pa-chip, #admin-dash-users .pa-chip, #admin-dash-registrations .pa-chip, #admin-dash-monitoring .pa-chip, #admin-dash-activity-logs .pa-chip, #admin-dash-server-logs .pa-chip { font-size:14px; padding:4px 12px; }
 #admin-dash-program-access .pa-caret, #admin-dash-users .pa-caret, #admin-dash-registrations .pa-caret, #admin-dash-monitoring .pa-caret, #admin-dash-activity-logs .pa-caret, #admin-dash-server-logs .pa-caret { font-size:14px; }

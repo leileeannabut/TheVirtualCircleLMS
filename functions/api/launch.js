@@ -166,7 +166,8 @@ export async function onRequestGet(ctx) {
     }
 }
 
-async function launch({ request, env }) {
+async function launch(ctx) {
+    const { request, env } = ctx;
     const params = new URL(request.url).searchParams;
     // RING CIRCLE's own links say tool=ringcircle: the same tool as ringchannel here.
     const tool = (params.get('tool') || '') === 'ringcircle' ? 'ringchannel' : (params.get('tool') || '');
@@ -228,5 +229,10 @@ async function launch({ request, env }) {
     const ticket = await makeTicket(secret, { first: user.first_name.trim(), last: user.last_name.trim(), batch: String(user.batch_id || '').trim(),
         uid: user.id != null ? String(user.id) : '', full: buildFullName(user), aud: isTool ? tool : program });
     const to = landing(params.get('to') || '', isTool, params, tool);
+    // 📖 the first time a trainee opens a tool or a program is kept, in the background (functions/_lesson-opens.js): it is
+    // what tells the sign-up follow-through that this person has started
+    try {
+        if (ctx.waitUntil && env.TRAINING_DB) ctx.waitUntil(import('../_lesson-opens.js').then((m) => m.recordLessonOpen(env, auth.session.username, isTool ? 'tool:' + tool : 'program:' + program)).catch((e) => console.error('open not recorded', e)));
+    } catch (e) { /* never in the way of the tool */ }
     return Response.redirect(`${targetUrl}?ticket=${ticket}${to.query}${to.hash}`, 302);
 }

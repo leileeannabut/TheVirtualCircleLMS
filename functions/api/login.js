@@ -131,6 +131,8 @@ export async function onRequestPost({ request, env }) {
     }
 
     await logActivity(db, user.username, user.batch_id, 'login', gEmail ? 'google ' + gEmail : null);
+    // 🕒 when they were last here, kept past sign-out (functions/_last-active.js; never in the way of the sign-in)
+    try { await (await import('../_last-active.js')).touchLastActive(db, user.username, { force: true }); } catch (e) { /* not kept */ }
     const fullNameOut = user.id === 'MASTER' ? 'System Administrator' : buildFullName(user);
 
     // Seed heartbeat so immediate subsequent requests pass the grace window
