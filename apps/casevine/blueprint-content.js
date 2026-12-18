@@ -125,8 +125,8 @@
             { icon: '🗓', title: 'Before a batch starts', points: [
                 'Set the Batch ID: B and the batch\'s start date (MMDDYY), e.g. B100626 for 6 October 2026. Trainees type it when they register.',
                 'Send the class the CASE CIRCLE link with their program on it (next slide).',
-                'Approve the registrations in Master Control → Registrations, and check each Batch ID.',
-                'Once approved, trainees sign in with just their username.',
+                'Trainees are let in as soon as they sign up on the Portal. Master Control → Registrations only lists a sign-up that was held for you to check.',
+                'Trainees sign in with just their username.',
                 '👁 Trainee view shows CASE CIRCLE the way they\'ll see it.'],
               where: 'Master Control → Registrations · sidebar footer → 👁 Trainee view.',
               tip: 'Approve the class before the first session, so nobody waits at the sign-in screen.',
@@ -274,7 +274,7 @@
             { icon: '👥', title: 'Accounts and batches', points: [
                 'Trainees register: full name, Batch ID (B + the start date, MMDDYY) and a username. They start as Pending.',
                 'Approve in Master Control → Registrations; ✎ Batch ID corrects a batch.',
-                'Once approved, a trainee signs in with just their username. From a course platform they can type their name.',
+                'A trainee signs in with just their username. From a course platform they can type their name.',
                 'Users: Temporary Revocation (Lift Revocation undoes it) or Permanent Revocation (deletes the account and blocks the name; their cases stay).',
                 'Every approval, suspension and revocation is in Server Logs.'],
               where: 'Master Control → Registrations · Users · Monitoring → Server Logs.',

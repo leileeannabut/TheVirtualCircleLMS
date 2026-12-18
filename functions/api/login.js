@@ -121,10 +121,10 @@ export async function onRequestPost({ request, env }) {
 
     // Enforce account status restrictions (master account is always Approved)
     if (user.status === 'Pending') {
-        return json({ success: false, error: 'Your registration is still pending admin approval.' }, 403);
+        return json({ success: false, error: 'This account is waiting for an administrator to check it. You can sign in as soon as that is done. Please ask your trainer if it has been a while.', code: 'ACCOUNT_WAITING' }, 403);
     }
     if (user.status === 'Rejected') {
-        return json({ success: false, error: 'This registration was rejected. Please contact an administrator.' }, 403);
+        return json({ success: false, error: 'This registration was declined. Please contact an administrator.' }, 403);
     }
     if (user.status === 'Revoked' || user.status === 'Suspended') {
         return json({ success: false, error: 'Your access has been revoked or suspended by an administrator.' }, 403);
