@@ -221,7 +221,8 @@
     }
 
     // onlySlugs: the lessons to show when only some of a training's lessons are unlocked (each paid for on its own)
-    async function open(trackKey, trackTitle, onlySlugs) {
+    // openSlug: a lesson to open straight away (a lesson's own title pressed in the Training Hub's list)
+    async function open(trackKey, trackTitle, onlySlugs, openSlug) {
         lastFocus = document.activeElement;
         if (!sheet) build();
         sheet.querySelector('#vl-title').textContent = trackTitle || 'Lessons';
@@ -235,7 +236,9 @@
             shown = list;
             // every lesson first, then the track's one Practice Lab (only from lessons the person can open)
             wrap.innerHTML = list.length ? list.map(cardHtml).join('') + labHtml(list, list.length) : '<p class="vl-wait">No lessons on this track yet.</p>';
-            if (list.length === 1) toggle(wrap.querySelector('.vl-card'));
+            const want = slugOk(openSlug) ? wrap.querySelector('.vl-card[data-slug="' + openSlug + '"]') : null;
+            if (want) { toggle(want); want.scrollIntoView({ block: 'start' }); }
+            else if (list.length === 1) toggle(wrap.querySelector('.vl-card'));
         } catch (e) {
             wrap.innerHTML = '<p class="vl-wait">The lessons could not be loaded. Check your connection and sign-in, then try again.</p>';
         }
