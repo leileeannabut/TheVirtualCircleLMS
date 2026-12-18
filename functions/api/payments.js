@@ -1,11 +1,14 @@
-import { json, requireSession, logActivity, isMaster } from '../_utils.js';
+import { json, requireSession, logActivity, isMaster, buildFullName } from '../_utils.js';
 import { ensurePaywallTables, cleanPaymentUrl } from '../_paywall.js';
 import { ensurePromoTables, personalPrices, offerFor, launchState, promoTag, applyPct, onPaid, onRefund } from '../_promo.js';
+import { notifyOwnerOfPayment } from '../_payment-notify.js';
 
 // 💰 /api/payments: the platform's payments and financials. Payment is per Suite (never per lesson / day): a subscriber pays
-// for one Suite or the Full Suite straight to the Master Account: GCash or bank transfer (QR) in pesos, Wise or PayPal in
-// dollars, then submits the reference / transaction ID here. The Master Account checks it and presses Verify: the Suite
-// unlocks at once and the payment counts in the financials. Subscribers never see the account holder's email, and every
+// for one Suite or the Full Suite straight to the Master Account: GCash, GoTyme or bank transfer (QR) in pesos, Wise or PayPal
+// in dollars, then submits the reference / transaction ID here. The Master Account gets an email at once (functions/_payment-notify.js:
+// PAYMENTS_NOTIFY_EMAIL, when Postmark is set up) with "Payment received: unlock" and "Not received: reject" links
+// (functions/api/payment-decision.js), or checks it in Financials and presses Verify: the Suite unlocks at once and the
+// payment counts in the financials. Both run decidePayment below. Subscribers never see the account holder's email, and every
 // account is shown as paid to the payee name (default 'TVC Learning Suite'), with its number masked. The one exception is
 // Wise: it is a bank transfer, so its account name, number, routing and SWIFT are shown as they are.
 //
@@ -17,19 +20,20 @@ import { ensurePromoTables, personalPrices, offerFor, launchState, promoTag, app
 //                              (a trainee's prices are their own: after their best 🎁 promo offer, functions/_promo.js; listPrices = before it)
 // GET ?view=ledger  (Master) → + every payment and the summary (revenue by currency, today / this month / all time, by kind)
 // POST { action }:
-//   SUBMIT {item, method: GCash|Bank transfer|Wise|PayPal, reference, payerName}   a subscriber
+//   SUBMIT {item, method: GCash|GoTyme|Bank transfer|Wise|PayPal, reference, payerName}   a subscriber
 //   VERIFY {id} | REJECT {id, note} | REFUND {id, note}          Master
 //   RECORD {username, item, currency, amount, method, reference, note}   Master (an offline payment, Verified)
 //   SET_PRICE {item, php, usd, phpWas, usdWas}  (pesos / dollars; '' clears; *Was = the original price, shown struck
 //             through next to a discounted one; left out = unchanged)  Master
-//   SET_SETTINGS {gcash: {name, number, qr}, bank: {bank, name, number, qr}, wise: {name, email, link, qr},
+//   SET_SETTINGS {gcash: {name, number, qr}, gotyme: {name, number, qr}, bank: {bank, name, number, qr}, wise: {name, email, link, qr},
 //                 paypal: {name, email, link, qr}, payeeName, paymentsNote}     Master
 export const DEFAULT_PAYEE = 'TVC Learning Suite';
 const CURRENCIES = ['PHP', 'USD'];
-const METHODS = ['GCash', 'Bank transfer', 'Wise', 'PayPal', 'PayMongo', 'Cash', 'Promo', 'Other'];
+const METHODS = ['GCash', 'GoTyme', 'Bank transfer', 'Wise', 'PayPal', 'PayMongo', 'Cash', 'Promo', 'Other'];
 // the ways a subscriber pays at checkout: the currency each takes and the fields it keeps
 const PAY = {
     gcash: { method: 'GCash', currency: 'PHP', fields: ['name', 'number', 'qr'] },
+    gotyme: { method: 'GoTyme', currency: 'PHP', fields: ['name', 'number', 'qr'] },
     bank: { method: 'Bank transfer', currency: 'PHP', fields: ['bank', 'name', 'number', 'qr'] },
          wise: { method: 'Wise', currency: 'USD', fields: ['name', 'bank', 'number', 'routing', 'swift', 'email', 'link', 'qr'] },
     paypal: { method: 'PayPal', currency: 'USD', fields: ['name', 'email', 'link', 'qr'] }
@@ -78,6 +82,56 @@ export async function setAccess(db, info, username, status, by) {
         ON CONFLICT(trainee_username, topic_key) DO UPDATE SET status = excluded.status, decided_at = excluded.decided_at, decided_by = excluded.decided_by`).bind(username, info.key, st, by).run();
 }
 
+// Is this Suite still paid for by another confirmed payment (so refunding `row` must not lock it)? The same Suite paid
+// again, or the Full Suite, which covers every Suite.
+export async function stillPaid(db, row) {
+    const items = row.item === 'suite' ? ['suite'] : [row.item, 'suite'];
+    return !!(await db.prepare(`SELECT 1 FROM payments WHERE username = ? AND id != ? AND status = 'Verified' AND item IN (${items.map(() => '?').join(', ')})`).bind(row.username, row.id, ...items).first());
+}
+
+// 🌐 Close online payment pages (functions/api/paymongo.js) that must not be paid any more: the price changed, or a newer page
+// replaced them. The portal's own row is closed first (a payment that still lands on it is held for the Master Account,
+// never unlocked), then PayMongo is asked to expire the page. → how many were closed
+export async function closeCheckouts(env, db, rows) {
+    let n = 0;
+    for (const c of rows || []) {
+        const shut = await db.prepare(`UPDATE paymongo_checkouts SET status = 'Expired' WHERE id = ? AND status = 'Open'`).bind(c.id).run();
+        if (!(shut && shut.meta && shut.meta.changes)) continue;
+        n++;
+        if (!env.PAYMONGO_SECRET_KEY) continue;
+        try {
+            await fetch('https://api.paymongo.com/v1/checkout_sessions/' + encodeURIComponent(c.id) + '/expire',
+                { method: 'POST', headers: { Authorization: 'Basic ' + btoa(env.PAYMONGO_SECRET_KEY + ':'), Accept: 'application/json' } });
+        } catch (e) { /* PayMongo could not be reached: the row is closed here, which is what decides */ }
+    }
+    return n;
+}
+
+// ✅ THE one way a payment is verified, rejected or refunded: the Master Account's buttons in Financials (VERIFY / REJECT /
+// REFUND below) and the email links (functions/api/payment-decision.js, decided by 'MASTERLEI (email link)') both come here.
+// Verify unlocks what it paid for and counts its referral; a refund locks it again unless another confirmed payment still pays
+// for it. The status changes only if it is still what it was read as, so two decisions at once can never both run.
+// → { ok, status } | { ok: false, error }
+export async function decidePayment(env, p, action, { by, actor, batch, note, via } = {}) {
+    const db = env.TRAINING_DB;
+    const want = { VERIFY: ['Submitted', 'Rejected'], REJECT: ['Submitted'], REFUND: ['Verified'] }[action];
+    if (!want) return { ok: false, error: 'Unknown action.' };
+    const verb = action === 'VERIFY' ? 'verified' : action === 'REJECT' ? 'rejected' : 'refunded';
+    if (!want.includes(p.status)) return { ok: false, error: `A ${p.status} payment can't be ${verb}.` };
+    const status = { VERIFY: 'Verified', REJECT: 'Rejected', REFUND: 'Refunded' }[action];
+    const clean = String(note || '').trim().slice(0, 300) || null;
+    const won = await db.prepare(`UPDATE payments SET status = ?, note = COALESCE(?, note), decided_at = datetime('now'), decided_by = ? WHERE id = ? AND status = ?`).bind(status, clean, by, p.id, p.status).run();
+    if (won && won.meta && won.meta.changes === 0) return { ok: false, error: `This payment was already decided. It can't be ${verb} now.` };
+    const info = await itemInfo(db, p.item);
+    if (info && action === 'VERIFY') await setAccess(db, info, p.username, 'Approved', by);
+    // (a refund locks the Suite again, unless another confirmed payment still pays for it)
+    if (info && action === 'REFUND' && !(await stillPaid(db, p))) await setAccess(db, info, p.username, 'Revoked', by);
+    if (action === 'VERIFY') await onPaid(db, p);     // 🎁 its referral counts, its reward is used
+    if (action === 'REFUND') await onRefund(db, p);
+    await logActivity(db, actor, batch, 'PAYMENT_' + status.toUpperCase(), { id: p.id, username: p.username, item: p.item, currency: p.currency, amount: p.amount, ...(via ? { via, decidedBy: by } : {}) });
+    return { ok: true, status };
+}
+
 // '' clears; null = not a price
 function toMinor(v) {
     const t = String(v == null ? '' : v).replace(/[₱$,\s]/g, '');
@@ -85,10 +139,12 @@ function toMinor(v) {
     if (!/^\d{1,7}(\.\d{1,2})?$/.test(t)) return null;
     return Math.round(parseFloat(t) * 100);
 }
-// a GCash reference is 13 digits (spaces allowed when typed); a bank, Wise or PayPal reference is 6–40 letters, digits and dashes
-function cleanReference(method, v) {
+// a GCash reference is 13 digits (spaces allowed when typed); a GoTyme reference is 8–30 letters and digits with at least
+// 6 digits (spaces and dashes allowed when typed, dropped); a bank, Wise or PayPal reference is 6–40 letters, digits and dashes
+export function cleanReference(method, v) {
     const t = String(v || '').trim();
     if (method === 'GCash') { const d = t.replace(/\s+/g, ''); return /^\d{13}$/.test(d) ? d : null; }
+    if (method === 'GoTyme') { const g = t.replace(/[\s-]+/g, ''); return /^[A-Za-z0-9]{8,30}$/.test(g) && (g.match(/\d/g) || []).length >= 6 ? g.toUpperCase() : null; }
     const c = t.replace(/\s+/g, '');
     return /^[A-Za-z0-9#-]{6,40}$/.test(c) ? c.toUpperCase() : null;
 }
@@ -165,7 +221,8 @@ export async function onRequestGet({ request, env }) {
     } catch (e) { return json({ success: false, error: e.message }, 500, noCache); }
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(context) {
+    const { request, env } = context;
     const auth = await requireSession(request, env);
     if (!auth.ok) return auth.response;
     const db = env.TRAINING_DB, me = auth.session;
@@ -190,7 +247,8 @@ export async function onRequestPost({ request, env }) {
             if (offer && offer.pct >= 100) return json({ success: false, error: 'This Suite is free for you: claim it instead of paying.' }, 409);
             const amount = applyPct(list, offer ? offer.pct : 0), promo = promoTag(offer);
             const reference = cleanReference(PAY[mk].method, body.reference);
-            if (!reference) return json({ success: false, error: mk === 'gcash' ? 'Type the 13-digit GCash reference number from your receipt.' : 'Type the reference or transaction ID from your receipt.' }, 400);
+            if (!reference) return json({ success: false, error: mk === 'gcash' ? 'Type the 13-digit GCash reference number from your receipt.'
+                : mk === 'gotyme' ? 'Type the GoTyme reference number from your receipt (8 to 30 letters and digits).' : 'Type the reference or transaction ID from your receipt.' }, 400);
             const dup = await db.prepare(`SELECT id FROM payments WHERE reference = ? AND status != 'Rejected'`).bind(reference).first();
             if (dup) return json({ success: false, error: 'That reference number was already used. Check your receipt, or contact us.' }, 409);
             const open = await db.prepare(`SELECT id FROM payments WHERE username = ? AND item = ? AND status = 'Submitted'`).bind(me.username, body.item).first();
@@ -198,8 +256,16 @@ export async function onRequestPost({ request, env }) {
             const payer = String(body.payerName || '').trim().slice(0, 80);
             const r = await db.prepare(`INSERT INTO payments (username, item, item_label, currency, amount, method, reference, payer_name, status, promo) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'Submitted', ?)`)
                 .bind(me.username, body.item, info.label, currency, amount, PAY[mk].method, reference, payer, promo).run();
+            const id = r && r.meta && r.meta.last_row_id;
             await log('PAYMENT_SUBMITTED', { item: body.item, method: PAY[mk].method, currency, amount, reference, promo });
-            return json({ success: true, id: r && r.meta && r.meta.last_row_id, status: 'Submitted' });
+            // 📧 tell the Master Account at once (functions/_payment-notify.js); never in the way of the submission
+            const tell = (async () => {
+                const row = await db.prepare(`SELECT * FROM payments WHERE id = ?`).bind(id).first();
+                const user = env.DB ? await env.DB.prepare(`SELECT first_name, mi, last_name, suffix FROM users WHERE username = ?`).bind(me.username).first().catch(() => null) : null;
+                if (row) await notifyOwnerOfPayment(env, new URL(request.url).origin, row, { username: me.username, fullName: buildFullName(user) || me.fullName });
+            })().catch(() => {});
+            if (typeof context.waitUntil === 'function') context.waitUntil(tell); else await tell;
+            return json({ success: true, id, status: 'Submitted', checking: true });
         }
 
         if (!isMaster(me)) return json({ success: false, error: 'Only the Master Account manages payments.' }, 403);
@@ -207,18 +273,9 @@ export async function onRequestPost({ request, env }) {
         if (action === 'VERIFY' || action === 'REJECT' || action === 'REFUND') {
             const p = await db.prepare(`SELECT * FROM payments WHERE id = ?`).bind(Number(body.id) || 0).first();
             if (!p) return json({ success: false, error: 'No such payment.' }, 404);
-            const want = { VERIFY: ['Submitted', 'Rejected'], REJECT: ['Submitted'], REFUND: ['Verified'] }[action];
-            if (!want.includes(p.status)) return json({ success: false, error: `A ${p.status} payment can't be ${action === 'VERIFY' ? 'verified' : action === 'REJECT' ? 'rejected' : 'refunded'}.` }, 409);
-            const status = { VERIFY: 'Verified', REJECT: 'Rejected', REFUND: 'Refunded' }[action];
-            const note = String(body.note || '').trim().slice(0, 300) || null;
-            await db.prepare(`UPDATE payments SET status = ?, note = COALESCE(?, note), decided_at = datetime('now'), decided_by = ? WHERE id = ?`).bind(status, note, me.username, p.id).run();
-            const info = await itemInfo(db, p.item);
-            if (info && action === 'VERIFY') await setAccess(db, info, p.username, 'Approved', me.username);
-            if (info && action === 'REFUND') await setAccess(db, info, p.username, 'Revoked', me.username);
-            if (action === 'VERIFY') await onPaid(db, p);     // 🎁 its referral counts, its reward is used
-            if (action === 'REFUND') await onRefund(db, p);
-            await log('PAYMENT_' + status.toUpperCase(), { id: p.id, username: p.username, item: p.item, currency: p.currency, amount: p.amount });
-            return json({ success: true, status });
+            const out = await decidePayment(env, p, action, { by: me.username, actor: me.username, batch: me.batchId, note: body.note });
+            if (!out.ok) return json({ success: false, error: out.error }, 409);
+            return json({ success: true, status: out.status });
         }
 
         if (action === 'RECORD') {
@@ -246,14 +303,19 @@ export async function onRequestPost({ request, env }) {
         if (action === 'SET_PRICE') {
             if (!(await itemInfo(db, body.item))) return json({ success: false, error: 'Unknown item.' }, 404);
             const php = toMinor(body.php), usd = toMinor(body.usd);
-            const old = (await db.prepare(`SELECT php_was, usd_was FROM prices WHERE item = ?`).bind(body.item).first()) || {};
+            const old = (await db.prepare(`SELECT php, php_was, usd_was FROM prices WHERE item = ?`).bind(body.item).first()) || {};
             const phpWas = body.phpWas === undefined ? (old.php_was || '') : toMinor(body.phpWas), usdWas = body.usdWas === undefined ? (old.usd_was || '') : toMinor(body.usdWas);
             if (php === null || usd === null || phpWas === null || usdWas === null) return json({ success: false, error: 'A price is a number, like 1500 or 29.99.' }, 400);
             if (php === '' && usd === '') await db.prepare(`DELETE FROM prices WHERE item = ?`).bind(body.item).run();
             else await db.prepare(`INSERT INTO prices (item, php, usd, php_was, usd_was, updated_by, updated_at) VALUES (?, ?, ?, ?, ?, ?, datetime('now'))
                 ON CONFLICT(item) DO UPDATE SET php = excluded.php, usd = excluded.usd, php_was = excluded.php_was, usd_was = excluded.usd_was, updated_by = excluded.updated_by, updated_at = excluded.updated_at`)
                 .bind(body.item, php || null, usd || null, phpWas || null, usdWas || null, me.username).run();
-            await log('PRICE_SET', { item: body.item, php, usd, phpWas, usdWas });
+            // 🌐 a new peso price: the online payment pages opened at the old one are closed, so nobody pays yesterday's price
+            let closed = 0;
+            if ((old.php || null) !== (php || null)) {
+                try { closed = await closeCheckouts(env, db, (await db.prepare(`SELECT id FROM paymongo_checkouts WHERE item = ? AND status = 'Open'`).bind(body.item).all()).results); } catch (e) { /* no online payments yet */ }
+            }
+            await log('PRICE_SET', { item: body.item, php, usd, phpWas, usdWas, closedCheckouts: closed });
             const p = (await pricesOf(db))[body.item] || { php: null, usd: null, phpWas: null, usdWas: null };
             return json({ success: true, ...p });
         }
@@ -270,6 +332,7 @@ export async function onRequestPost({ request, env }) {
                     if (f === 'number') {
                         val = val.replace(/[\s-]/g, '');
                         if (val && k === 'gcash' && !/^(\+?63|0)9\d{9}$/.test(val)) return json({ success: false, error: 'A GCash number looks like 09XX XXX XXXX.' }, 400);
+                        if (val && k === 'gotyme' && !/^\d{10,16}$/.test(val)) return json({ success: false, error: 'A GoTyme account number is 10 to 16 digits.' }, 400);
                         if (val && k === 'bank' && !/^\d{6,20}$/.test(val)) return json({ success: false, error: 'A bank account number is 6 to 20 digits.' }, 400);
                                                 if (val && k === 'wise' && !/^\d{4,20}$/.test(val)) return json({ success: false, error: 'A Wise account number is 4 to 20 digits.' }, 400);
                     }

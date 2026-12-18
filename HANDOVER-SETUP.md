@@ -117,7 +117,7 @@ Keep a copy of them somewhere safe (a password manager).
 | Name | Type | Value |
 |---|---|---|
 | `PAYMONGO_SECRET_KEY` | 🔒 Secret | From PayMongo → Developers → API keys (`sk_test_…` first, `sk_live_…` when approved). |
-| `PAYMONGO_WEBHOOK_SECRET` | 🔒 Secret | PayMongo → Developers → Webhooks → create one for `https://<your hub>/api/paymongo-webhook`, event `checkout_session.payment.paid`; copy its `whsk_…`. |
+| `PAYMONGO_WEBHOOK_SECRET` | 🔒 Secret | PayMongo → Developers → Webhooks → create one for `https://<your hub>/api/paymongo-webhook`, events `checkout_session.payment.paid`, `payment.refunded` and `payment.refund.updated`; copy its `whsk_…`. |
 
 **Optional** (add when you need them; full list with defaults in `README.md` → *⚙ Settings*):
 `GEMINI_API_KEY`, `GEMINI_API_KEY1`… (backup AI), `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` / `GOOGLE_ALLOWED_DOMAIN`
@@ -243,6 +243,14 @@ fallback.
 - **Auto Marketer jobs** (each can be switched off, and has **Run now**): social post drafts once a day, a blog article
   every few days (saved as drafts for approval unless you choose "publish"), the nurture emails (checked on every run,
   with a daily cap), and promo windows that switch the launch promo on and off on schedule.
+
+- **Sign-up follow-through** (one more Auto Marketer job, on by default): people who signed up, are allowed in and have
+  not started yet (no lesson or practice tool opened, no activity, no simulator result, not a subscriber) get up to 4 reminder emails by themselves, about
+  2, 5, 10 and 21 days after signing up, and a small "start here" strip on the course menu. It stops when they start,
+  subscribe, unsubscribe, or the account is no longer active. One email address is in it once, however many accounts
+  use it. At most 10 emails a run and 100 a day, so a backlog goes out over a few days. Growth → Auto Marketer shows the numbers and has **Send me a test**; the job's switch turns the emails off.
+  It needs the same email settings as the nurture emails (`POSTMARK_SERVER_TOKEN`, `EMAIL_FROM`) and a site address
+  (the Canonical URL, or the Growth page opened once). Without them it sends nothing and says so.
 
 **How the jobs run (no Cron needed):** Cloudflare Pages Functions can't have Cron Triggers, so the site itself runs a
 "tick" in the background on normal traffic, at most once every 15 minutes (change with the plain variable

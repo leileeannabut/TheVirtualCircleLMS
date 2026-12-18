@@ -45,6 +45,7 @@ export async function ticketSession(env, ticket, request) {
         await db.prepare(`INSERT INTO sso_used_tickets (sig, exp) VALUES (?, ?)`).bind(sig, Date.now() + 10 * 60 * 1000).run();
         const user = admins[0], fullName = buildFullName(user);
         await logActivity(db, user.username, user.batch_id, 'login', 'ticket (trainer)');
+        try { await (await import('../_last-active.js')).touchLastActive(db, user.username, { force: true }); } catch (e) { /* not kept (functions/_last-active.js) */ }
         await upsertSessionHeartbeat(db, { username: user.username, fullName, batchId: user.batch_id, userType: 'Admin' });
         const token = await createSessionToken({ sub: user.id, username: user.username, batchId: user.batch_id, userType: 'Admin', fullName }, env.SESSION_SECRET);
         const { password: _pw, ...safeUser } = user;
@@ -63,6 +64,7 @@ export async function ticketSession(env, ticket, request) {
     const approved = [acct];
     const user = approved[0], fullName = buildFullName(user);
     await logActivity(db, user.username, user.batch_id, 'login', 'ticket');
+    try { await (await import('../_last-active.js')).touchLastActive(db, user.username, { force: true }); } catch (e) { /* not kept (functions/_last-active.js) */ }
     await upsertSessionHeartbeat(db, { username: user.username, fullName, batchId: user.batch_id, userType: 'Trainee' });
     const token = await createSessionToken({ sub: user.id, username: user.username, batchId: user.batch_id, userType: 'Trainee', fullName }, env.SESSION_SECRET);
     const { password: _pw, ...safeUser } = user;

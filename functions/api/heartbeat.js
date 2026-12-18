@@ -66,6 +66,8 @@ export async function onRequestPost({ request, env }) {
         userType: session.userType,
         currentCase: currentCase || null
     });
+    // 🕒 the heartbeats row goes at sign-out, so "last here" is kept apart, moved at most every 10 minutes (functions/_last-active.js)
+    try { await (await import('../_last-active.js')).touchLastActive(db, session.username); } catch (e) { /* not kept */ }
 
     // 🔁 the cookie renewed while the session is in use (renewedSessionCookie): an old 12-hour one no longer runs out mid-work
     const renewed = await renewedSessionCookie(env, session);

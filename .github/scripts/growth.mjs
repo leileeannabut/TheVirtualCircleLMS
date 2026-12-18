@@ -76,7 +76,7 @@ for (const [name, mod, url] of [['/api/growth', apiGrowth, '/api/growth'], ['/ap
 let r = await call(apiGrowth, master, 'GET', '/api/growth');
 check(r.status === 200 && r.body.success && r.body.status.email === false && r.body.status.base === ORIGIN && r.body.status.tick.url === ORIGIN + '/api/growth/tick',
     'the Master Account sees the overview: email not set up, the site address from the request (no host written in the code)');
-check(r.body.jobs.map((j) => j.job).join() === 'social,nurture,blog,promo' && r.body.jobs.every((j) => j.enabled), 'four jobs, each switched on by default');
+check(r.body.jobs.map((j) => j.job).join() === 'social,nurture,blog,promo,followup' && r.body.jobs.every((j) => j.enabled), 'five jobs (the fifth: the sign-up follow-through), each switched on by default');
 
 // ---------- settings ----------
 r = await call(apiGrowth, master, 'POST', '/api/growth', { action: 'SAVE_SETTINGS', settings: { canonical_url: 'http://insecure.example' } });
@@ -151,7 +151,7 @@ check(r.status === 200 && /^.*email/i.test(r.text.split('\n')[0]) && r.text.incl
 // ---------- unsubscribe ----------
 const mia = leads().find((x) => x.email === 'mia@example.com');
 const link = await g.unsubUrl(env, ORIGIN, mia), t = new URL(link).searchParams.get('t');
-r = await call(apiUnsub, null, 'GET', `/api/unsubscribe?l=${mia.id}&t=${t.slice(0, -1)}x`);
+r = await call(apiUnsub, null, 'GET', `/api/unsubscribe?l=${mia.id}&t=${t.slice(0, -1)}${t.endsWith('x') ? 'y' : 'x'}`);
 check(r.status === 400 && leads().find((x) => x.id === mia.id).status === 'active', 'a changed unsubscribe link does nothing');
 const other = leads().find((x) => x.email === 'form@example.com');
 r = await call(apiUnsub, null, 'GET', `/api/unsubscribe?l=${other.id}&t=${t}`);
