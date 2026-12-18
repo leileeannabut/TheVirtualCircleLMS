@@ -422,9 +422,9 @@ const SESSION = (userType) => ({ username: 'ci', fullName: 'CI Person', batchId:
             return { label: seen(email && email.previousElementSibling), value: seen(email), hdrLabel: seen(phone && phone.previousElementSibling), hdrValue: seen(phone),
                 tab: seen(document.getElementById('tab-parties')), head: seen(document.querySelector('#pane-profile .section-head')), zoom: document.body.style.getPropertyValue('--case-zoom') || '1' }; });
         const zoom = Number(look.zoom);   // (when the window is too narrow for the case, case-fit.js draws all of it smaller: the sizes asked for are before that)
-        const want = [['label', look.label, 12, 700], ['value', look.value, 14.5, 600], ['hdrLabel', look.hdrLabel, 12, 700], ['hdrValue', look.hdrValue, 14.5, 600], ['tab', look.tab, 13.5, 700], ['head', look.head, 15.5, 800]];
+        const want = [['label', look.label, 13, 800], ['value', look.value, 16, 700], ['hdrLabel', look.hdrLabel, 13, 800], ['hdrValue', look.hdrValue, 16, 700], ['tab', look.tab, 14.5, 800], ['head', look.head, 17.5, 800]];
         const small = want.filter(([, s, px, wt]) => !s || s.px < px * zoom - 0.05 || s.weight < wt).map(([k, s]) => `${k} ${JSON.stringify(s)}`);
-        if (small.length) fail(`${w}px: a case's labels should be at least 12px and bold (700+), its values 14.5px and 600, the tabs 13.5px 700, a card's heading 15.5px 800: ${small.join('; ')}`);
+        if (small.length) fail(`${w}px: a case's labels should be at least 13px and 800, its values 16px and 700, the tabs 14.5px 800, a card's heading 17.5px 800: ${small.join('; ')}`);
         const faint = [['label', look.label], ['hdrLabel', look.hdrLabel]].filter(([, s]) => s && s.contrast < 4.5).map(([k, s]) => `${k} ${s.contrast}:1`);
         if (faint.length) fail(`${w}px: a case's labels should be dark enough to read (4.5:1 on white at least): ${faint.join(', ')}`);
         if (w > 760) {
