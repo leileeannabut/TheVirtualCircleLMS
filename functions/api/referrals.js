@@ -1,7 +1,9 @@
 import { json, requireSession, getSiteState } from '../_utils.js';
 
 // "Got a referral?" on the portal home page: someone refers a person to The Virtual Circle
-// with that person's contact details and CV. Tables are created on first use.
+// with that person's contact details and CV. Tables are created on first use. They are named candidate_referrals and
+// candidate_referral_files because the friend-referral promo (functions/_promo.js) already owns a table called referrals
+// in the same database: sharing the name broke this page with "no such column: id".
 //   POST   multipart/form-data → save a referral (public: no sign-in on the portal).
 //          Guarded like the simulators: site Lock, same-origin only, and a per-IP
 //          limit (REFERRAL_RATE_LIMIT per hour, default 5). CV: PDF, DOC or DOCX, up to 10 MB.
@@ -9,7 +11,7 @@ import { json, requireSession, getSiteState } from '../_utils.js';
 //   GET    ?cv=<id> admins: download that referral's CV.
 //   PATCH  { id, status, note } admins: update the status or the admin note.
 //   DELETE ?id=<id> admins: delete the referral and its CV.
-// The CV is stored in D1 in 1 MB parts (referral_files), since the portal has no
+// The CV is stored in D1 in 1 MB parts (candidate_referral_files), since the portal has no
 // file storage bucket and a D1 value is capped at 2 MB.
 
 const MAX_FILE = 10 * 1024 * 1024;
@@ -22,7 +24,7 @@ const TYPES = {
 };
 
 async function ensureTables(db) {
-    await db.prepare(`CREATE TABLE IF NOT EXISTS referrals (
+    await db.prepare(`CREATE TABLE IF NOT EXISTS candidate_referrals (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         created_at TEXT NOT NULL,
         name TEXT NOT NULL,
@@ -42,7 +44,7 @@ async function ensureTables(db) {
         updated_at TEXT,
         updated_by TEXT
     )`).run();
-    await db.prepare(`CREATE TABLE IF NOT EXISTS referral_files (
+    await db.prepare(`CREATE TABLE IF NOT EXISTS candidate_referral_files (
         referral_id INTEGER NOT NULL,
         part INTEGER NOT NULL,
         data BLOB NOT NULL,
@@ -110,19 +112,19 @@ export async function onRequestPost({ request, env }) {
         const db = env.TRAINING_DB;
         await ensureTables(db);
         const now = new Date().toISOString();
-        const ins = await db.prepare(`INSERT INTO referrals (created_at, name, email, phone, location, role, linkedin, note, referrer_name, referrer_contact, file_name, file_type, file_size, status)
+        const ins = await db.prepare(`INSERT INTO candidate_referrals (created_at, name, email, phone, location, role, linkedin, note, referrer_name, referrer_contact, file_name, file_type, file_size, status)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'New')`)
             .bind(now, r.name, r.email, r.phone, r.location, r.role, r.linkedin, r.note, r.referrer_name, r.referrer_contact, fileName, type.mime, bytes.length).run();
         const id = ins.meta && ins.meta.last_row_id;
         try {
             const parts = [];
             for (let off = 0, p = 0; off < bytes.length; off += PART, p++) {
-                parts.push(db.prepare(`INSERT INTO referral_files (referral_id, part, data) VALUES (?, ?, ?)`).bind(id, p, bytes.slice(off, off + PART)));
+                parts.push(db.prepare(`INSERT INTO candidate_referral_files (referral_id, part, data) VALUES (?, ?, ?)`).bind(id, p, bytes.slice(off, off + PART)));
             }
             await db.batch(parts);
         } catch (e) {
-            await db.prepare(`DELETE FROM referral_files WHERE referral_id = ?`).bind(id).run();
-            await db.prepare(`DELETE FROM referrals WHERE id = ?`).bind(id).run();
+            await db.prepare(`DELETE FROM candidate_referral_files WHERE referral_id = ?`).bind(id).run();
+            await db.prepare(`DELETE FROM candidate_referrals WHERE id = ?`).bind(id).run();
             throw e;
         }
         return json({ success: true });
@@ -139,9 +141,9 @@ export async function onRequestGet({ request, env }) {
         await ensureTables(db);
         const cv = Number(new URL(request.url).searchParams.get('cv'));
         if (cv) {
-            const ref = await db.prepare(`SELECT file_name, file_type FROM referrals WHERE id = ?`).bind(cv).first();
+            const ref = await db.prepare(`SELECT file_name, file_type FROM candidate_referrals WHERE id = ?`).bind(cv).first();
             if (!ref) return json({ success: false, error: 'Not found.' }, 404);
-            const { results } = await db.prepare(`SELECT data FROM referral_files WHERE referral_id = ? ORDER BY part`).bind(cv).all();
+            const { results } = await db.prepare(`SELECT data FROM candidate_referral_files WHERE referral_id = ? ORDER BY part`).bind(cv).all();
             const chunks = (results || []).map(x => new Uint8Array(x.data));
             const out = new Uint8Array(chunks.reduce((n, c) => n + c.length, 0));
             let off = 0; chunks.forEach(c => { out.set(c, off); off += c.length; });
@@ -152,7 +154,7 @@ export async function onRequestGet({ request, env }) {
             } });
         }
         const { results } = await db.prepare(`SELECT id, created_at, name, email, phone, location, role, linkedin, note, referrer_name, referrer_contact, file_name, file_size, status, admin_note, updated_at, updated_by
-            FROM referrals ORDER BY id DESC LIMIT 1000`).all();
+            FROM candidate_referrals ORDER BY id DESC LIMIT 1000`).all();
         return json({ success: true, statuses: STATUSES, referrals: results || [] });
     } catch (err) {
         return json({ success: false, error: err.message }, 500);
@@ -171,7 +173,7 @@ export async function onRequestPatch({ request, env }) {
     const note = body.note == null ? null : clean(body.note, 2000);
     try {
         await ensureTables(env.TRAINING_DB);
-        await env.TRAINING_DB.prepare(`UPDATE referrals SET status = COALESCE(?, status), admin_note = COALESCE(?, admin_note), updated_at = ?, updated_by = ? WHERE id = ?`)
+        await env.TRAINING_DB.prepare(`UPDATE candidate_referrals SET status = COALESCE(?, status), admin_note = COALESCE(?, admin_note), updated_at = ?, updated_by = ? WHERE id = ?`)
             .bind(status, note, new Date().toISOString(), auth.session.fullName || auth.session.username, id).run();
         return json({ success: true });
     } catch (err) {
@@ -187,8 +189,8 @@ export async function onRequestDelete({ request, env }) {
     try {
         await ensureTables(env.TRAINING_DB);
         await env.TRAINING_DB.batch([
-            env.TRAINING_DB.prepare(`DELETE FROM referral_files WHERE referral_id = ?`).bind(id),
-            env.TRAINING_DB.prepare(`DELETE FROM referrals WHERE id = ?`).bind(id)
+            env.TRAINING_DB.prepare(`DELETE FROM candidate_referral_files WHERE referral_id = ?`).bind(id),
+            env.TRAINING_DB.prepare(`DELETE FROM candidate_referrals WHERE id = ?`).bind(id)
         ]);
         return json({ success: true });
     } catch (err) {
