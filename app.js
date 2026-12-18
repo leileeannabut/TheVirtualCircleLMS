@@ -3272,17 +3272,6 @@ function renderProgramAccess() {
                 <tbody>${trainers.map(u => `<tr><td class="pa-who"><div class="pa-name">${escapeHtml(u.fullName)}</div></td><td>${escapeHtml(u.username)}</td><td class="mc-sub">${escapeHtml(u.email || '')}</td><td>${u.status === 'Suspended' ? '<span class="mc-pill suspended">account suspended</span>' : '<span class="mc-pill approved">All programs</span>'}</td></tr>`).join('')}</tbody></table></div></details>` : '';
     box.innerHTML = toolbar + batches.map(batchSection).join('');   // no Trainers section here: trainers need no grants, and they are listed once, under 👥 Accounts (the Users list)
 }
-// The Grant list beside each trainee is drawn with its first program only; the rest are added the moment the list is
-// touched or focused. Hundreds of full lists were most of the page's size and made the tab slow to open.
-function paFillGrant(sel) {
-    if (!sel || !sel.dataset || sel.dataset.paFill == null) return;
-    const username = sel.dataset.paFill; delete sel.dataset.paFill;
-    const has = new Set(__paAccess.filter(a => a.trainee_username === username && ['Approved', 'Passed'].includes(a.status)).map(a => a.topic_key));
-    const keep = sel.value;
-    sel.innerHTML = __paTopics.filter(t => !PA_HIDDEN.includes(t.key) && !has.has(t.key)).map(t => `<option value="${escapeHtml(t.key)}">${escapeHtml(paName(t.key))}</option>`).join('');
-    if (keep) sel.value = keep;
-}
-['pointerdown', 'mousedown', 'touchstart', 'focusin', 'keydown'].forEach(type => document.addEventListener(type, e => { const t = e.target; if (t && t.matches && t.matches('select[data-pa-fill]')) paFillGrant(t); }, true));
 // typing in a search box waits a moment before the list is drawn again (it used to redraw on every letter)
 let __paSearchTimer = null, __usersSearchTimer = null;
 function paSearchSoon() { clearTimeout(__paSearchTimer); __paSearchTimer = setTimeout(renderProgramAccess, 200); }

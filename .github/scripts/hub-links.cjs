@@ -21,7 +21,9 @@ let links = 0;
 for (const f of files) {
     const rel = path.relative(ROOT, f), text = fs.readFileSync(f, 'utf8');
     let i = -1;
-    while ((i = text.indexOf(ADDRESS, i + 1)) !== -1) { links++; check(text.slice(i - 7, i) === 'mailto:', `${rel}: the contact address appears outside a mailto link`); }
+    // (only what a visitor sees: the server's own code, which emails the address or uses it as a setting's default, and the setup notes are not pages)
+    const shown = !/^functions[\\/]/.test(rel) && !/\.md$/.test(rel);
+    while (shown && (i = text.indexOf(ADDRESS, i + 1)) !== -1) { links++; check(text.slice(i - 7, i) === 'mailto:', `${rel}: the contact address appears outside a mailto link`); }
     // a button-shaped label that says "contact us" must be a link (<a ... href>), never a <span>, <button> or <div>
     const dead = text.match(/<(span|button|div)\b[^>]*class="[^"]*\b(tp-btn|topic-action-btn|btn-[a-z]+)\b[^"]*"[^>]*>[^<]*contact us[^<]*<\/\1>/gi) || [];
     // a pop-up message that only says "contact us" gives no way to do it

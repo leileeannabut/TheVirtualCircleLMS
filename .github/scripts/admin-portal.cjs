@@ -5,7 +5,7 @@
 //   3. the floating Back button never sits on the last row's buttons
 //   4. a click does not download everything again, and timers do not pile up
 //   5. the clock does not rebuild its text every second, and hidden tables are not drawn
-//   6. Program Access draws a page of trainees, fills a Grant list when it is used, and waits while you type
+//   6. Program Access draws a page of trainees, shows no Grant list, and waits while you type
 // Usage: node .github/scripts/admin-portal.cjs   (from the repository root; needs `npm i playwright`)
 const { chromium } = require('playwright');
 const http = require('http'); const fs = require('fs'); const path = require('path');
@@ -170,15 +170,8 @@ const server = http.createServer((req, res) => {
         await page.waitForSelector('#program-access-list .pa-first', { timeout: 10000 });
         const drawn = await page.locator('#program-access-list .pa-first').count();
         check(drawn > 0 && drawn <= 50, `Program Access draws a page of trainees first (${drawn} of ${TRAINEES})`);
-        const sel = page.locator('#program-access-list .pa-grant select').first();
-        const before = await sel.locator('option').count();
-        await sel.focus(); const after = await sel.locator('option').count();
-        check(before === 1 && after === topics.length - 2, `a Grant list holds one program until it is used, then every program left to grant (${before}, then ${after} of ${topics.length - 2})`);
-        const posted = page.waitForRequest(r => r.method() === 'POST' && new URL(r.url()).pathname === '/api/topics');
-        await sel.selectOption('LIEN NEGOTIATION'); await sel.locator('xpath=following-sibling::button').click();
-        const body = JSON.parse((await posted).postData() || '{}');
-        check(body.action === 'GRANT' && body.topicKey === 'LIEN NEGOTIATION' && body.traineeUsername === 'T00', `Grant access sends the program picked (${JSON.stringify(body)})`);
-        await page.waitForTimeout(600);
+        // (no Grant list beside a trainee any more: a paid Suite unlocks by itself; the row shows their use of the platform instead)
+        check(await page.locator('#program-access-list .pa-grant, #program-access-list select[data-pa-fill]').count() === 0, 'no Grant list is drawn beside the trainees')
         if (await page.locator('#pa-show-all').count()) { await page.locator('#pa-show-all').click(); await page.waitForTimeout(300); }
         check(await page.locator('#program-access-list .pa-first').count() === TRAINEES, 'Show all draws every trainee');
         await page.evaluate(() => { window.__draws = 0; new MutationObserver(() => window.__draws++).observe(document.getElementById('program-access-list'), { childList: true }); });
