@@ -1249,8 +1249,9 @@
         } catch (e) { /* unlocks unknown: trainings show as before */ }
         __ulLoading = false;
     }
-    // 🌐 A Suite paid online unlocks by itself (functions/api/paymongo.js). Say so once on this page too, so someone whose
-    // payment was confirmed after they closed the tab still hears about it. (Only tells; the server did the unlocking.)
+    // 🌐 A Suite paid online unlocks by itself (functions/api/paymongo.js); one paid by typed reference (GCash, GoTyme, bank,
+    // Wise, PayPal) unlocks once the Master Account confirms it (Financials or the payment email). Say so once on this page too,
+    // so someone whose payment was confirmed after they closed the tab still hears about it. (Only tells; the server did the unlocking.)
     let __payWaiting = [];
     const waitingPayments = (d) => ((d && d.mine) || []).filter(p => p.status === 'Submitted').map(p => p.id);
     // (payments this page has already spoken about, so one payment gets one notice)
@@ -1260,7 +1261,7 @@
     function announcePaid(d) {
         try {
             const seen = JSON.parse(localStorage.getItem('tvc_paid_seen') || '[]');
-            const fresh = ((d && d.mine) || []).filter(p => p.status === 'Verified' && /^PayMongo/.test(p.method || '') && !seen.includes(p.id)
+            const fresh = ((d && d.mine) || []).filter(p => p.status === 'Verified' && p.method && p.method !== 'Promo' && !seen.includes(p.id)
                 && Date.now() - Date.parse(String(p.decided_at || '').replace(' ', 'T') + 'Z') < 7 * 86400000);
             if (!fresh.length) return;
             localStorage.setItem('tvc_paid_seen', JSON.stringify(seen.concat(fresh.map(p => p.id)).slice(-50)));

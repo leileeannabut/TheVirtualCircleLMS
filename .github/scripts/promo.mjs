@@ -20,7 +20,8 @@ const dtUrl = put('_deck-tracks.mjs', fs.readFileSync('functions/_deck-tracks.js
 const pwUrl = put('_paywall.mjs', fs.readFileSync('functions/_paywall.js', 'utf8').replace("'./_deck-tracks.js'", `'${dtUrl}'`));
 const promoUrl = put('_promo.mjs', fs.readFileSync('functions/_promo.js', 'utf8'));
 const fix = (t) => t.replace("'../_utils.js'", `'${utilsUrl}'`).replace("'../_paywall.js'", `'${pwUrl}'`).replace("'../_promo.js'", `'${promoUrl}'`);
-const payUrl = put('payments.mjs', fix(fs.readFileSync('functions/api/payments.js', 'utf8')));
+const notifyUrl = put('_payment-notify.mjs', fs.readFileSync('functions/_payment-notify.js', 'utf8').replace("'./_utils.js'", `'${utilsUrl}'`).replace("'./_email.js'", `'${put('_email-n.mjs', fs.readFileSync('functions/_email.js', 'utf8'))}'`));
+const payUrl = put('payments.mjs', fix(fs.readFileSync('functions/api/payments.js', 'utf8')).replace("'../_payment-notify.js'", `'${notifyUrl}'`));
 put('_programs.js', fs.readFileSync('functions/_programs.js', 'utf8'));   // (_ft-block.js reads the program list from beside it)
 const emailUrl = put('_email.mjs', fs.readFileSync('functions/_email.js', 'utf8'));
 const ftbUrl = put('_ft-block.mjs', fs.readFileSync('functions/_ft-block.js', 'utf8').replace("'./_utils.js'", `'${utilsUrl}'`));

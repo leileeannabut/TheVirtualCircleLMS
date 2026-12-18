@@ -77,5 +77,13 @@ checkout it started itself, and then opens that one Suite for that one account. 
 gets a short email when `POSTMARK_SERVER_TOKEN` and `EMAIL_FROM` are set (optional `POSTMARK_TRANSACTIONAL_STREAM`,
 default `outbound`). A payment that does not add up (wrong amount, a discount already used, a Suite already open or
 suspended) unlocks nothing and shows in Financials under **Waiting to verify** with the reason, for you to Verify or
-Reject. Payments by typed reference (GCash QR, bank transfer, Wise, PayPal) cannot be confirmed by a machine, so those
+Reject. Payments by typed reference (GCash QR, GoTyme, bank transfer, Wise, PayPal) cannot be confirmed by a machine, so those
 still wait for your Verify. Grant, Revoke, Suspend, Restore and Refund keep working as before.
+
+Payment emails to you: each time a trainee submits a payment by typed reference, an email goes at once to
+`PAYMENTS_NOTIFY_EMAIL` (optional variable; default thevirtualcirclevabootcamp@gmail.com) with the trainee, Suite, amount,
+method, reference and time, and two buttons: **Payment received: unlock** and **Not received: reject**. Check the payment in
+your GCash or GoTyme app first. A button opens a page that shows the payment; nothing changes until you press the button on
+that page. Each link works once, only while the payment is still waiting, and expires after 7 days. It needs
+`POSTMARK_SERVER_TOKEN` and `EMAIL_FROM` (the links are signed with `SESSION_SECRET`, already set). Without them no email
+goes out, and the payment simply waits in Financials as before.

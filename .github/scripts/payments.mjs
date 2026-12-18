@@ -2,6 +2,9 @@
 // bank transfer, Wise or PayPal and sees the accounts masked only; then submits the reference for a priced Suite; the Master
 // Account verifies it (the item unlocks), rejects it, or refunds it (locked again); offline payments are recorded as Verified;
 // prices and the GCash details are the Master Account's to set; the ledger and summary are the Master Account's only.
+// 📧 GoTyme, and the Master Account's "payment to check" email (functions/_payment-notify.js) with its two signed one-click
+// links (functions/api/payment-decision.js): opening one changes nothing; its button approves exactly as Verify does, or rejects;
+// a reused, expired, changed or wrong link, or a payment already decided, changes nothing; no mail set up = no email, nothing breaks.
 // Run: node --no-warnings .github/scripts/payments.mjs   (from the repository root)
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
@@ -16,7 +19,18 @@ const dtUrl = put('_deck-tracks.mjs', fs.readFileSync('functions/_deck-tracks.js
 const pwUrl = put('_paywall.mjs', fs.readFileSync('functions/_paywall.js', 'utf8').replace("'./_deck-tracks.js'", `'${dtUrl}'`));
 const promoUrl = put('_promo.mjs', fs.readFileSync('functions/_promo.js', 'utf8'));
 const pw = await import(pwUrl);
-const api = await import(put('payments.mjs', fs.readFileSync('functions/api/payments.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`).replace("'../_paywall.js'", `'${pwUrl}'`).replace("'../_promo.js'", `'${promoUrl}'`)));
+const emailUrl = put('_email.mjs', fs.readFileSync('functions/_email.js', 'utf8'));
+const notifyUrl = put('_payment-notify.mjs', fs.readFileSync('functions/_payment-notify.js', 'utf8').replace("'./_utils.js'", `'${utilsUrl}'`).replace("'./_email.js'", `'${emailUrl}'`));
+const payUrl = put('payments.mjs', fs.readFileSync('functions/api/payments.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`).replace("'../_paywall.js'", `'${pwUrl}'`).replace("'../_promo.js'", `'${promoUrl}'`).replace("'../_payment-notify.js'", `'${notifyUrl}'`));
+const api = await import(payUrl);
+const decision = await import(put('payment-decision.mjs', fs.readFileSync('functions/api/payment-decision.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`).replace("'./payments.js'", `'${payUrl}'`).replace("'../_payment-notify.js'", `'${notifyUrl}'`)));
+const notify = await import(notifyUrl);
+// 📧 Postmark, stubbed: every message the portal sends is kept here (nothing leaves the machine)
+const mail = [];
+globalThis.fetch = async (url, init = {}) => {
+    if (String(url).startsWith('https://api.postmarkapp.com/')) { mail.push(JSON.parse(init.body)); return new Response(JSON.stringify({ ErrorCode: 0, MessageID: 'm' + mail.length }), { status: 200 }); }
+    throw new Error('no network in this check: ' + url);
+};
 const u = await import(utilsUrl);
 const { DECK_TRACKS } = await import(dtUrl);
 
@@ -140,6 +154,7 @@ check(r.status === 200, 'the Master Account records a cash payment');
 // the ledger and summary
 r = await call(master, 'GET', null, '?view=ledger');
 const s = r.body.summary;
+check(mail.length === 0, 'with no mail set up (no POSTMARK_SERVER_TOKEN / EMAIL_FROM), submitting sends nothing and still works');
 check(r.status === 200 && r.body.ledger.length === 4, 'the ledger lists every payment, the rejected one too (4)');
 check(s.all.PHP === 150000 && s.all.USD === 19950, `revenue: ₱${s.all.PHP / 100} and $${s.all.USD / 100} verified`);
 check(s.refunded.PHP === 250000, 'refunds are counted apart (₱2,500)');
@@ -149,5 +164,172 @@ check(s.pending === 0, 'nothing pending');
 r = await call(ann, 'GET');
 check(r.body.mine.length === 1 && r.body.mine[0].status === 'Refunded', 'a subscriber sees their own payments');
 
-console.log(failed ? `\n${failed} failed` : '\nPayments test passed (GCash checkout, Master verification, refunds, offline payments, ledger and summary).');
+
+// ---------- 📧 GoTyme, the payment email and its one-click links ----------
+for (const c of ['first_name', 'mi', 'last_name', 'suffix', 'email']) sql.exec(`ALTER TABLE users ADD COLUMN ${c} TEXT`);
+sql.exec(`UPDATE users SET first_name = 'Ann', last_name = 'Cruz' WHERE username = 'ann';
+INSERT INTO users (id, username, status, user_type, first_name, last_name) VALUES ('5','carl','Approved','Trainee','Carl','Reyes'), ('6','dina','Approved','Trainee','Dina','Santos');`);
+const carl = S('carl', 'Trainee'), dina = S('dina', 'Trainee');
+for (const x of [carl, dina]) await u.upsertSessionHeartbeat(env.DB, { username: x.username, fullName: x.username, batchId: 'B1', userType: 'Trainee' });
+r = await call(master, 'POST', { action: 'SET_SETTINGS', gotyme: { number: '12' } });
+check(r.status === 400, 'a wrong GoTyme account number is refused');
+r = await call(master, 'POST', { action: 'SET_SETTINGS', gotyme: { name: 'Leila Founder', number: '0123 4567 8901', qr: QR } });
+check(r.status === 200 && r.body.settings.methods.gotyme.number === '012345678901' && r.body.settings.methods.gotyme.method === 'GoTyme', 'the Master Account sets up GoTyme (and sees it in full)');
+r = await call(ann, 'GET');
+check(r.body.settings.methods.gotyme && r.body.settings.methods.gotyme.number === '0123 ••• •901' && r.body.settings.methods.gotyme.currency === 'PHP' && !JSON.stringify(r.body.settings.methods.gotyme).includes('Leila'),
+    'a subscriber sees GoTyme in pesos, masked and paid to the payee name');
+
+const payRow = (id) => sql.prepare(`SELECT * FROM payments WHERE id = ?`).get(id);
+const accessRow = (who, key) => sql.prepare(`SELECT * FROM trainee_topic_access WHERE trainee_username = ? AND topic_key = ?`).get(who, key);
+const logCount = () => sql.prepare(`SELECT COUNT(*) AS n FROM activity_log`).get().n;
+const snapshot = () => JSON.stringify([sql.prepare(`SELECT * FROM payments ORDER BY id`).all(), sql.prepare(`SELECT * FROM trainee_topic_access ORDER BY trainee_username, topic_key`).all(),
+    sql.prepare(`SELECT * FROM suite_access ORDER BY trainee_username`).all(), sql.prepare(`SELECT * FROM referrals ORDER BY referred`).all(), logCount()]);
+let ipN = 0;
+const dcall = async (method, link, { origin = 'https://portal.example', who = null, ip } = {}) => {
+    const headers = { 'CF-Connecting-IP': ip || '10.1.0.' + (++ipN % 250) };
+    if (method === 'POST' && origin) headers.Origin = origin;
+    if (who) headers.Cookie = 'tvc_session=' + await u.createSessionToken({ ...who, fullName: who.username }, env.SESSION_SECRET);
+    if (method === 'POST') headers['Content-Type'] = 'application/x-www-form-urlencoded';
+    const request = new Request(link, { method, headers, body: method === 'POST' ? '' : undefined });
+    const res = await (method === 'GET' ? decision.onRequestGet : decision.onRequestPost)({ request, env });
+    return { status: res.status, text: await res.text(), headers: res.headers };
+};
+
+// mail is set up from here on
+env.POSTMARK_SERVER_TOKEN = 'pm-token'; env.EMAIL_FROM = 'portal@example.test';
+r = await call(carl, 'POST', { action: 'SUBMIT', item: 'topic:CM TRAINING', method: 'GoTyme', reference: '12345' });
+check(r.status === 400 && /GoTyme reference/.test(r.body.error), 'a GoTyme reference that is too short is refused');
+r = await call(carl, 'POST', { action: 'SUBMIT', item: 'topic:CM TRAINING', method: 'GoTyme', reference: 'ABCDEFGHJK' });
+check(r.status === 400, 'a GoTyme reference with no digits is refused');
+r = await call(carl, 'POST', { action: 'SUBMIT', item: 'topic:CM TRAINING', method: 'GoTyme', reference: 'GT12<script>34567' });
+check(r.status === 400 && mail.length === 0, 'a GoTyme reference with odd characters is refused, and a refused payment sends no email');
+// carl was referred by bob (a paying client): his paid Suite counts as bob's paying referral (onPaid), the same either way it is verified
+sql.exec(`INSERT INTO referrals (referred, referrer) VALUES ('carl', 'bob'), ('dina', 'bob')`);
+r = await call(carl, 'POST', { action: 'SUBMIT', item: 'topic:CM TRAINING', method: 'GoTyme', reference: 'gt 2026-1218 7788', payerName: 'Carl R.' });
+check(r.status === 200 && r.body.status === 'Submitted', 'a subscriber submits a GoTyme payment for a Suite');
+const carlPay = payRow(r.body.id);
+check(carlPay.method === 'GoTyme' && carlPay.reference === 'GT202612187788' && carlPay.currency === 'PHP', `the GoTyme payment is kept in pesos with its reference cleaned (${carlPay.reference})`);
+check(!(await pw.trackUnlocked(env, carl, 'CM TRAINING')), 'a submitted GoTyme payment unlocks nothing yet');
+check(mail.length === 1, `submitting sends exactly one email (${mail.length})`);
+const m1 = mail[0] || {};
+const linkOf = (txt, a) => (String(txt).match(new RegExp('https://portal\\.example/api/payment-decision\\?[^\\s"<]*a=' + a + '[^\\s"<]*')) || [])[0];
+const approveCarl = linkOf(m1.TextBody, 'approve'), rejectCarl = linkOf(m1.TextBody, 'reject');
+check(m1.To === 'thevirtualcirclevabootcamp@gmail.com' && m1.From === 'portal@example.test' && m1.MessageStream === 'outbound', 'it goes to the LMS email by default, on the transactional stream');
+const wantFields = ['Carl Reyes', 'Username: carl', 'Case Management Suite', notify.money(carlPay.amount, 'PHP') + ' (PHP)', 'Method: GoTyme', 'Reference: GT202612187788', 'Name on the payment: Carl R.', '(Manila time)'];
+check(wantFields.every((f) => String(m1.TextBody).includes(f)), 'it carries the trainee\'s name and username, the Suite, the server\'s amount and currency, the method, the reference, the payer name and the time in Manila');
+check(/Payment to check/.test(m1.Subject) && m1.Subject.includes(notify.money(carlPay.amount, 'PHP')) && m1.Subject.includes('GoTyme'), `its subject says what to check (${m1.Subject})`);
+check(!!approveCarl && !!rejectCarl && approveCarl !== rejectCarl && /Payment received: unlock/.test(m1.TextBody) && /Not received: reject/.test(m1.TextBody), 'it has two links: "Payment received: unlock" and "Not received: reject"');
+check(/Payment received: unlock<\/a>/.test(m1.HtmlBody) && /Not received: reject<\/a>/.test(m1.HtmlBody) && m1.HtmlBody.includes(approveCarl.replace(/&/g, '&amp;')), 'the HTML version has the two buttons');
+check(new URL(approveCarl).searchParams.get('p') === String(carlPay.id), 'each link names this payment');
+env.PAYMENTS_NOTIFY_EMAIL = 'owner@example.test';
+r = await call(dina, 'POST', { action: 'SUBMIT', item: 'topic:CM TRAINING', method: 'GCash', reference: '2009876543210' });
+check(r.status === 200 && mail.length === 2 && mail[1].To === 'owner@example.test' && /Method: GCash/.test(mail[1].TextBody), 'PAYMENTS_NOTIFY_EMAIL sends it elsewhere; a GCash payment is told the same way');
+const dinaPay = payRow(r.body.id);
+delete env.PAYMENTS_NOTIFY_EMAIL;
+
+// opening a link (a mail scanner, or the Master Account) changes nothing
+let before = snapshot();
+r = await dcall('GET', approveCarl);
+check(r.status === 200 && /Payment received: unlock<\/button>/.test(r.text) && /<form method="POST"/.test(r.text) && r.text.includes('GT202612187788') && r.text.includes('Carl Reyes'), 'opening the unlock link shows the payment and one button that POSTs');
+check(r.headers.get('X-Frame-Options') === 'DENY' && /no-store/.test(r.headers.get('Cache-Control')), 'the page cannot be framed or cached');
+await dcall('GET', approveCarl); await dcall('GET', rejectCarl);
+check(snapshot() === before && payRow(carlPay.id).status === 'Submitted' && !(await pw.trackUnlocked(env, carl, 'CM TRAINING')), 'opening the links (even several times) changes nothing at all');
+
+// links that must not work
+const withParam = (link, k, v) => { const x = new URL(link); x.searchParams.set(k, v); return x.href; };
+const t0 = new URL(approveCarl).searchParams.get('t');
+const tampered = withParam(approveCarl, 't', t0.slice(0, -2) + (t0.endsWith('AA') ? 'BB' : 'AA'));
+const expired = await notify.decisionUrl(env, 'https://portal.example', carlPay, 'approve', Math.floor(Date.now() / 1000) - 8 * 86400);
+const longer = withParam(approveCarl, 'e', String(Number(new URL(approveCarl).searchParams.get('e')) + 86400));
+const wrongAction = withParam(approveCarl, 'a', 'reject');
+const otherPayment = withParam(approveCarl, 'p', String(dinaPay.id));
+const otherSecret = await notify.decisionUrl({ ...env, SESSION_SECRET: 'not-the-site-secret' }, 'https://portal.example', carlPay, 'approve');
+const noToken = withParam(approveCarl, 't', '');
+const sessionAsToken = withParam(approveCarl, 't', (await u.createSessionToken({ ...master, fullName: 'x' }, env.SESSION_SECRET)).split('.').pop());
+before = snapshot();
+const tries = [['a changed (tampered) link', tampered, 400], ['an expired link', expired, 410], ['a link with its expiry pushed back', longer, 400], ['an unlock link turned into a reject link', wrongAction, 400],
+    ['a link moved to another payment', otherPayment, 400], ['a link signed with another secret', otherSecret, 400], ['a link with no token', noToken, 400], ['a session signature used as a token', sessionAsToken, 400]];
+for (const [what, link, code] of tries) {
+    const g = await dcall('GET', link), p = await dcall('POST', link);
+    check(g.status === code && p.status === code && snapshot() === before, `${what} is refused (${g.status}/${p.status}) and changes nothing`);
+}
+check(/expired/i.test((await dcall('POST', expired)).text), 'an expired link says it expired');
+// the trainee cannot approve their own payment: not with their session, not with a made-up token, not through /api/payments
+r = await dcall('POST', withParam(approveCarl, 't', 'made-up-token'), { who: carl });
+const r2 = await dcall('POST', 'https://portal.example/api/payment-decision?p=' + carlPay.id + '&a=approve', { who: carl });
+const r3 = await call(carl, 'POST', { action: 'VERIFY', id: carlPay.id });
+check(r.status === 400 && r2.status === 400 && r3.status === 403 && snapshot() === before && !(await pw.trackUnlocked(env, carl, 'CM TRAINING')), 'a trainee signed in cannot approve their own payment without the real link');
+r = await dcall('POST', approveCarl, { origin: 'https://evil.example' });
+check(r.status === 403 && snapshot() === before, 'the button only works from this site\'s own page (another site cannot post it)');
+
+// approve from the email: exactly what Verify does
+r = await dcall('POST', approveCarl);
+const cp = payRow(carlPay.id), ca = accessRow('carl', 'CM TRAINING');
+check(r.status === 200 && /Unlocked/.test(r.text) && cp.status === 'Verified' && !!cp.decided_at, 'pressing "Payment received: unlock" verifies the payment');
+check((await Promise.all(cm.map((x) => pw.lessonUnlocked(env, carl, x)))).every(Boolean) && !(await pw.trackUnlocked(env, carl, 'EA  PA TRAINING-OUTSOURCED MANP')), 'and opens that whole Suite at once (only that Suite)');
+check(cp.decided_by === 'MASTERLEI (email link)' && ca.decided_by === 'MASTERLEI (email link)' && ca.status === 'Approved', 'the ledger and the program access say it was decided from the email link');
+const carlRef = sql.prepare(`SELECT * FROM referrals WHERE referred = 'carl'`).get();
+check(!!carlRef.paid_at && carlRef.payment_id === carlPay.id, 'the referral counts as paid, as with Verify');
+const carlLog = sql.prepare(`SELECT * FROM activity_log WHERE action = 'PAYMENT_VERIFIED' ORDER BY rowid DESC LIMIT 1`).get();
+const carlLogD = JSON.parse(carlLog.details);
+check(carlLog.actor_username === 'MASTERLEI' && carlLogD.id === carlPay.id && carlLogD.via === 'email link' && carlLogD.decidedBy === 'MASTERLEI (email link)', 'the activity log records it, from the email link');
+// the same payment verified by the Master Account in Financials ends the same way (dina)
+r = await call(master, 'POST', { action: 'VERIFY', id: dinaPay.id });
+const dp = payRow(dinaPay.id), da = accessRow('dina', 'CM TRAINING'), dinaRef = sql.prepare(`SELECT * FROM referrals WHERE referred = 'dina'`).get();
+const dinaLogD = JSON.parse(sql.prepare(`SELECT details FROM activity_log WHERE action = 'PAYMENT_VERIFIED' ORDER BY rowid DESC LIMIT 1`).get().details);
+const same = (a, b, keys) => keys.every((k) => a[k] === b[k]);
+check(r.status === 200 && same(cp, dp, ['status', 'item', 'item_label', 'currency']) && ca.status === da.status && !!dinaRef.paid_at && dp.decided_by === u.MASTER_USERNAME
+    && Object.keys(dinaLogD).sort().join() === Object.keys(carlLogD).filter((k) => k !== 'via' && k !== 'decidedBy').sort().join(), 'approving from the email ends exactly as Verify in Financials does (payment, access, referral, log)');
+const rewards = sql.prepare(`SELECT COUNT(*) AS n FROM referral_rewards WHERE username = 'bob'`).get().n;
+check(rewards >= 1, `the referrer (bob) earns a reward for two paying referrals (${rewards})`);
+
+// used once: the same link, the other link, and opening either again change nothing
+before = snapshot();
+for (const [what, link] of [['the unlock link used a second time', approveCarl], ['the reject link after the payment was approved', rejectCarl]]) {
+    const g = await dcall('GET', link), p = await dcall('POST', link);
+    check(g.status === 409 && p.status === 409 && /already decided/.test(p.text) && snapshot() === before, `${what} is refused and changes nothing`);
+}
+r = await call(master, 'POST', { action: 'VERIFY', id: carlPay.id });
+check(r.status === 409, 'Financials cannot verify it again either');
+
+// reject from the email: exactly what Reject does
+r = await call(ann, 'POST', { action: 'SUBMIT', item: 'suite', method: 'GoTyme', reference: 'GT55667788' });
+check(r.status === 200, 'a GoTyme payment for the Full Suite');
+const annPay = payRow(r.body.id), mAnn = mail[mail.length - 1];
+check(/Ann Cruz/.test(mAnn.TextBody) && mAnn.TextBody.includes(notify.money(annPay.amount, 'PHP')), 'its email names Ann Cruz and the server\'s amount');
+const rejectAnn = linkOf(mAnn.TextBody, 'reject'), approveAnn = linkOf(mAnn.TextBody, 'approve');
+r = await dcall('GET', rejectAnn);
+check(r.status === 200 && /Not received: reject<\/button>/.test(r.text) && payRow(annPay.id).status === 'Submitted', 'opening the reject link shows the payment and changes nothing');
+r = await dcall('POST', rejectAnn);
+const ap = payRow(annPay.id);
+check(r.status === 200 && /Rejected/.test(r.text) && ap.status === 'Rejected' && ap.decided_by === 'MASTERLEI (email link)' && /email/.test(ap.note || '') && !(await pw.suiteUnlocked(env, ann)), 'pressing "Not received: reject" rejects it and unlocks nothing');
+check(JSON.parse(sql.prepare(`SELECT details FROM activity_log WHERE action = 'PAYMENT_REJECTED' ORDER BY rowid DESC LIMIT 1`).get().details).via === 'email link', 'the rejection is in the activity log, from the email link');
+before = snapshot();
+r = await dcall('POST', approveAnn);
+const rAgain = await dcall('POST', rejectAnn);
+check(r.status === 409 && rAgain.status === 409 && snapshot() === before && !(await pw.suiteUnlocked(env, ann)), 'after a rejection, neither link does anything any more');
+r = await call(master, 'POST', { action: 'VERIFY', id: annPay.id });
+check(r.status === 200 && await pw.suiteUnlocked(env, ann), 'Financials can still "Verify anyway" a rejected payment, as before');
+
+// the link page is rate limited per connection
+let last = null;
+for (let i = 0; i <= decision.DECISION_LIMIT; i++) last = await dcall('GET', rejectCarl, { ip: '203.0.113.9' });
+const other = await dcall('GET', rejectCarl, { ip: '203.0.113.10' });
+check(last.status === 429 && other.status === 409, `more than ${decision.DECISION_LIMIT} tries in 10 minutes from one connection are turned away (${last.status}); others are not`);
+
+// mail set up but Postmark down: the submission still goes through and waits in Financials
+const realFetch = globalThis.fetch;
+globalThis.fetch = async () => { throw new Error('Postmark is down'); };
+r = await call(bob, 'POST', { action: 'SUBMIT', item: 'topic:CM TRAINING', method: 'GoTyme', reference: 'GT99887766' });
+globalThis.fetch = realFetch;
+check(r.status === 200 && payRow(r.body.id).status === 'Submitted', 'if the email cannot go out, the payment is still taken');
+// no mail set up: no email, and the payment waits under "Waiting to verify" as before
+delete env.POSTMARK_SERVER_TOKEN; delete env.EMAIL_FROM;
+const sent = mail.length;
+r = await call(dina, 'POST', { action: 'SUBMIT', item: 'suite', method: 'GoTyme', reference: 'GT11223344' });
+check(r.status === 200 && mail.length === sent, 'with no mail set up, a GoTyme payment is taken and nothing is sent');
+r = await call(master, 'GET', null, '?view=ledger');
+check(r.body.summary.pending === 2 && r.body.ledger.filter((p) => p.status === 'Submitted').every((p) => p.method === 'GoTyme'), 'both wait in Financials → Waiting to verify, with Verify and Reject as before');
+
+console.log(failed ? `\n${failed} failed` : '\nPayments test passed (GCash and GoTyme checkout, the payment email and its one-click links, Master verification, refunds, offline payments, ledger and summary).');
 process.exit(failed ? 1 : 0);

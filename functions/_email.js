@@ -75,14 +75,15 @@ export async function sendMarketingBatch(env, messages, tag) {
 // 🧾 One email to one person about something they just did (a payment received and a Suite unlocked, functions/api/paymongo.js).
 // Needs only POSTMARK_SERVER_TOKEN and EMAIL_FROM; without them nothing is sent. It goes out on Postmark's transactional
 // stream (POSTMARK_TRANSACTIONAL_STREAM, default 'outbound', the one every Postmark server starts with), with no
-// unsubscribe header: it is a receipt, not marketing. → { ok, error }
-export async function sendTransactionalEmail(env, { to, subject, text, tag }) {
+// unsubscribe header: it is a receipt, not marketing. html is optional (a plain-text body always goes too). → { ok, error }
+// (Also the Master Account's "payment to check" email: functions/_payment-notify.js.)
+export async function sendTransactionalEmail(env, { to, subject, text, html, tag }) {
     if (!(env.POSTMARK_SERVER_TOKEN && env.EMAIL_FROM)) return { ok: false, error: 'Email is not configured (POSTMARK_SERVER_TOKEN and EMAIL_FROM).' };
     try {
         const res = await fetch('https://api.postmarkapp.com/email', {
             method: 'POST',
             headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-Postmark-Server-Token': env.POSTMARK_SERVER_TOKEN },
-            body: JSON.stringify({ From: env.EMAIL_FROM, To: to, Subject: subject, TextBody: text, MessageStream: env.POSTMARK_TRANSACTIONAL_STREAM || 'outbound', Tag: tag || 'portal', TrackOpens: false })
+            body: JSON.stringify({ From: env.EMAIL_FROM, To: to, Subject: subject, TextBody: text, HtmlBody: html || undefined, MessageStream: env.POSTMARK_TRANSACTIONAL_STREAM || 'outbound', Tag: tag || 'portal', TrackOpens: false })
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || (data.ErrorCode && data.ErrorCode !== 0)) return { ok: false, error: `Postmark ${res.status}: ${data.Message || 'refused'}` };
