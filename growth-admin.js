@@ -44,7 +44,7 @@
             [st.canonicalSet, st.canonicalSet ? 'Canonical URL set' : 'Canonical URL not set'], [!!st.lastTick, st.lastTick ? 'Jobs last checked ' + when(st.lastTick) + ' UTC' : 'Jobs not checked yet']
         ].map(([ok, t]) => `<span class="gr-chip ${ok ? 'ok' : 'warn'}">${esc(t)}</span>`).join('');
         fillSeo(); renderJobs(); renderLog(); renderWindows(); fillAuto();
-        loadFollow();
+        loadFollow(); loadLearner();
         $('t-min').textContent = st.tick.minutes; $('t-url').textContent = st.tick.url;
         if ($('t-key').dataset.shown !== '1') $('t-key').textContent = st.tick.keySet ? 'Set (hidden: make a new one if you lost it)' : 'Not made yet';
     }
@@ -86,7 +86,8 @@
         nurture: ['Email nurture', 'The email sequence for funnel leads (consent given), through Postmark. Stops when they register, pay or unsubscribe.'],
         blog: ['Auto SEO blog', 'A new article about one of the Suites every few days, at /blog (in the sitemap and llms.txt, IndexNow pinged).'],
         promo: ['Referral & promo pushes', 'Starts and ends the promo windows, and feeds the active offer into posts, emails and funnel banners.'],
-        followup: ['Sign-up follow-through', 'Friendly reminder emails for people who signed up and have not started yet. Stops when they start or unsubscribe. The numbers are in the card below.']
+        followup: ['Sign-up follow-through', 'Friendly reminder emails for people who signed up and have not started yet. Stops when they start or unsubscribe. The numbers are in the card below.'],
+        learner_mail: ['Learner emails', 'Automatic emails for trainees who have started: inactive reminders, a weekly summary, milestones and announcements. One switch a kind in the Learner emails card below.']
     };
     function renderJobs() {
         $('a-jobs').innerHTML = S.jobs.map((j) => `<div class="gr-job"><label class="gr-switch" title="Switch on or off"><input type="checkbox" data-job="${esc(j.job)}" ${j.enabled ? 'checked' : ''} aria-label="${esc(JOB_INFO[j.job][0])} on"><span></span></label>
@@ -133,6 +134,44 @@
                 say($('ft-msg'), 'Sent to ' + to + '. It goes to that address only.', true);
             } catch (e) { say($('ft-msg'), e.message); }
             $('ft-test').disabled = false;
+        });
+    }
+    // ---- 📬 the learner emails: a switch a kind, the numbers, and a test email of each kind (/api/learner-mail)
+    const LM_KINDS = [['inactive', 'Inactive reminder', 'After 7, 14 and 30 days with no activity, naming their last lesson. Then it stops until they are back.'],
+        ['weekly', 'Weekly progress summary', 'Mondays from 9 AM Manila time: lessons opened, work handed in, scores, certificates and the next lesson. Skipped when there is nothing to report.'],
+        ['milestone', 'Milestones', 'A Suite completed, a certificate earned, work graded. One email an event, grades released together go in one email.'],
+        ['announce', 'Announcements', 'Broadcast announcements with "Also email to learners" ticked, to every approved trainee, in batches.']];
+    async function loadLearner() {
+        if (!$('lm-kv')) return;
+        let f;
+        try { f = (await api('/api/learner-mail?view=summary')).summary; } catch (e) { $('lm-kv').innerHTML = `<b>Summary</b><span>${esc(e.message)}</span>`; return; }
+        const n = (v) => esc(String(v));
+        $('lm-note').innerHTML = (f.on ? '' : '<div class="gr-note">Learner emails are switched off, so none go out. Switch them on with Learner emails in the Jobs list above.</div>')
+            + (f.email ? '' : '<div class="gr-note">Email is not set up yet (POSTMARK_SERVER_TOKEN and EMAIL_FROM), so no learner email goes out. Nothing else is needed: they start once it is.</div>');
+        $('lm-kinds').innerHTML = LM_KINDS.map(([k, t, d]) => { const x = f.kinds[k]; return `<div class="gr-job"><label class="gr-switch" title="Switch on or off"><input type="checkbox" data-lm="${k}" ${x.on ? 'checked' : ''} aria-label="${esc(t)} on"><span></span></label>
+            <div><b class="t">${esc(t)}</b><p>${esc(d)}</p><p>Sent: ${n(x.sent)} in all, ${n(x.today)} today${k === 'announce' ? ` · ${n(x.queued)} announcement(s) still going out` : ''} · unsubscribed from this kind: ${n(f.unsubscribed[k])}</p></div></div>`; }).join('');
+        $('lm-kinds').querySelectorAll('input[data-lm]').forEach((c) => c.addEventListener('change', async () => {
+            try { await api('/api/learner-mail', { action: 'KIND', kind: c.dataset.lm, on: c.checked }); loadLearner(); } catch (e) { alert(e.message); c.checked = !c.checked; }
+        }));
+        $('lm-kv').innerHTML = [
+            ['Today', `${n(f.sentToday)} automatic email(s) so far (sign-up follow-through and learner emails together; at most ${n(f.limits.allPerDay)} a day, ${n(f.limits.perDay)} of them learner emails, one an address)`],
+            ['Stopped', `unsubscribed from all: ${n(f.unsubscribed.all)} · address refused by the mail service: ${n(f.refused)}` + (f.unconfirmed ? ` · not confirmed by the mail service and not sent again: ${n(f.unconfirmed)}` : '')],
+            ['Last run', f.last.at ? `${esc(when(f.last.at))} UTC (${esc(f.last.by || 'schedule')}): ${esc(f.last.note || '')}` : 'Not yet. It runs by itself within the hour.'],
+            ['Last email sent', f.last.lastSentAt ? esc(when(f.last.lastSentAt)) + ' UTC' : 'None yet']
+        ].map(([k, v]) => `<b>${esc(k)}</b><span>${v}</span>`).join('');
+    }
+    if ($('lm-test')) {
+        try { $('lm-to').value = localStorage.getItem('tvc_learner_test_to') || localStorage.getItem('tvc_followup_test_to') || ''; } catch (e) { /* typed again */ }
+        $('lm-test').addEventListener('click', async () => {
+            const to = $('lm-to').value.trim();
+            if (!to) { say($('lm-msg'), 'Type the email address the test should go to.'); return; }
+            $('lm-test').disabled = true;
+            try {
+                await api('/api/learner-mail', { action: 'TEST', to, kind: $('lm-kind').value });
+                try { localStorage.setItem('tvc_learner_test_to', to); } catch (e) { /* not kept */ }
+                say($('lm-msg'), 'Sent to ' + to + '. It goes to that address only, with sample details.', true);
+            } catch (e) { say($('lm-msg'), e.message); }
+            $('lm-test').disabled = false;
         });
     }
     function renderLog() {

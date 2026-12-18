@@ -22,6 +22,7 @@ import { runAi, claudeOn, keyNames } from './_ai-gateway.js';
 import { marketingConfigured, sendMarketingEmail } from './_email.js';
 import { setLaunch } from './_promo.js';
 import { runFollowThrough } from './_follow-through.js';
+import { runLearnerMail } from './_learner-mail.js';
 
 export const aiAvailable = (env) => claudeOn(env) || keyNames(env).length > 0 || !!env.AI_RELAY_SECRET;
 const dayNo = (iso) => Math.floor(Date.parse(iso || today()) / 86400000);
@@ -263,14 +264,15 @@ export async function runJob(env, job, { manual = false, request } = {}) {
         else if (job === 'blog') out = await runBlog(env, settings, base);
         else if (job === 'promo') out = await runPromo(env);
         else if (job === 'followup') out = await runFollowThrough(env, base, { manual });   // 🔔 sign-ups with no progress yet (_follow-through.js)
+        else if (job === 'learner_mail') out = await runLearnerMail(env, base, { manual });   // 📬 current learners (_learner-mail.js)
         else return { status: 'error', note: 'Unknown job.' };
     } catch (e) { out = { status: 'error', note: e.message }; }
     // (a scheduled promo or nurture run that did nothing is not logged: the log keeps what happened)
     // (and a skip that says the same as the last run today, e.g. "Email is not configured", is logged once a day, not every hour)
     let quiet = !manual && ((job === 'promo' && !out.changed) || (job === 'nurture' && /^No emails due|^Today's cap/.test(out.note))
-        || (job === 'followup' && out.status === 'ok' && !out.changed));
+        || ((job === 'followup' || job === 'learner_mail') && out.status === 'ok' && !out.changed));
     // (the same for the follow-through's errors: a mail service that stays down is one line a day, not one every half hour)
-    if (!manual && !quiet && (out.status === 'skipped' || (job === 'followup' && out.status === 'error'))) {
+    if (!manual && !quiet && (out.status === 'skipped' || ((job === 'followup' || job === 'learner_mail') && out.status === 'error'))) {
         const last = (await jobStates(db)).find((j) => j.job === job);
         quiet = !!last && String(last.lastRun || '').slice(0, 10) === today() && String(last.lastNote || '').replace(/^\[Run now\] /, '') === out.note;
     }
@@ -286,12 +288,12 @@ export async function runScheduled(env, now = new Date()) {
     const settings = await getSettings(db), states = await jobStates(db), hour = now.getUTCHours(), d = now.toISOString().slice(0, 10);
     await putSetting(db, 'last_tick', now.toISOString()).catch(() => {});
     const out = [];
-    // (the sign-up follow-through goes first: it is short and sends email, so it must not wait behind the AI jobs in a tick
-    // that the host may cut off: _follow-through.js)
-    const first = (s) => (s.job === 'followup' ? 0 : 1);
+    // (the sign-up follow-through goes first and the learner emails second: they are short and send email, so they must not
+    // wait behind the AI jobs in a tick that the host may cut off: _follow-through.js, _learner-mail.js)
+    const first = (s) => (s.job === 'followup' ? 0 : s.job === 'learner_mail' ? 1 : 2);
     for (const s of [...states].sort((a, b) => first(a) - first(b))) {
         if (!s.enabled) continue;
-        let due = s.job === 'promo' || s.job === 'nurture' || s.job === 'followup';   // (followup spaces its own runs)
+        let due = s.job === 'promo' || s.job === 'nurture' || s.job === 'followup' || s.job === 'learner_mail';   // (followup and learner_mail space their own runs)
         if (s.job === 'social') due = hour >= settings.social_hour && dayOf(s.lastRun) !== d;
         if (s.job === 'blog') {
             const last = await db.prepare(`SELECT MAX(created_at) AS t FROM growth_blog`).first();

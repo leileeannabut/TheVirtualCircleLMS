@@ -233,6 +233,20 @@
                 </div>
                 <p class="gr-msg" id="ft-msg"></p>
             </div>
+            <!-- 📬 emails for current learners (functions/_learner-mail.js). The job above switches all four; each kind has its own switch here. -->
+            <div class="gr-card" id="lm-card">
+                <h2>Learner emails</h2>
+                <p class="d">Trainees who have started get these by themselves: a reminder when they have been away (7, 14 and 30 days, naming their last lesson), a weekly summary on Mondays (Manila time, only when there is something to report), an email when they complete a Suite, earn a certificate or have work graded, and your Broadcast announcements when "Also email to learners" is ticked. Never more than one a day (announcements excepted), and every email has an unsubscribe link. Switch all of them with <b>Learner emails</b> in the Jobs list above, or one kind here.</p>
+                <div id="lm-note"></div>
+                <div id="lm-kinds"></div>
+                <div class="gr-kv" id="lm-kv" style="margin-top:12px"><b>Loading</b><span>…</span></div>
+                <div class="gr-row" style="margin-top:12px">
+                    <input class="gr-in" type="email" id="lm-to" placeholder="Your email address" autocomplete="email" aria-label="Where to send the test" style="flex:1 1 220px;max-width:320px">
+                    <select class="gr-in" id="lm-kind" aria-label="Which email" style="width:auto"><option value="inactive">Inactive reminder</option><option value="weekly">Weekly summary</option><option value="milestone">Milestone</option><option value="announce">Announcement</option></select>
+                    <button class="gr-btn ghost" type="button" id="lm-test">Send me a test</button>
+                </div>
+                <p class="gr-msg" id="lm-msg"></p>
+            </div>
             <div class="gr-card">
                 <h2>Outside cron (optional)</h2>
                 <p class="d">The jobs are checked in the background while people use the site, at most every <b id="t-min">15</b> minutes. So they also run on quiet days, a free outside cron (cron-job.org, or a tiny Worker later) can call the address below every 15 minutes with the key as the <b>X-Growth-Key</b> header (method POST).</p>

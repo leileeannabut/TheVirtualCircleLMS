@@ -1,4 +1,5 @@
 import { json, requireSession, logActivity } from '../_utils.js';
+import { queueAnnouncement } from '../_learner-mail.js';
 
 // Bug fix: GET previously queried env.TRAINING_TRAINING_DB (a typo — no such
 // binding exists), so it always threw, was caught by the try/catch below,
@@ -28,7 +29,7 @@ export async function onRequestPost({ request, env }) {
     if (!auth.ok) return auth.response;
 
     try {
-        const { text } = await request.json();
+        const { text, email } = await request.json();
         const clean = String(text || '').trim().slice(0, 500);
         if (!clean) return json({ success: false, error: 'Announcement text is required.' }, 400);
 
@@ -38,9 +39,17 @@ export async function onRequestPost({ request, env }) {
              ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_by = excluded.updated_by, updated_at = excluded.updated_at`
         ).bind(clean, auth.session.username).run();
 
-        await logActivity(env.DB, auth.session.username, auth.session.batchId, 'ANNOUNCEMENT_SET', { text: clean });
+        // 📬 "Also email to learners" (ticked unless the admin unticks it): queued here, sent in batches by the Auto Marketer's
+        // learner_mail job (functions/_learner-mail.js) to every approved trainee who has not turned it off. Never twice.
+        let emailed = { queued: false };
+        if (email !== false) {
+            try { emailed = await queueAnnouncement(env, clean, auth.session.username); }
+            catch (e) { emailed = { queued: false, error: 'The announcement is up, but it could not be queued for email: ' + e.message }; }
+        }
 
-        return json({ success: true, text: clean });
+        await logActivity(env.DB, auth.session.username, auth.session.batchId, 'ANNOUNCEMENT_SET', { text: clean, email: !!emailed.queued });
+
+        return json({ success: true, text: clean, email: emailed });
     } catch (err) {
         return json({ success: false, error: err.message }, 500);
     }

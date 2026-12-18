@@ -35,3 +35,12 @@ CREATE TABLE IF NOT EXISTS signup_followup (id INTEGER PRIMARY KEY AUTOINCREMENT
 CREATE INDEX IF NOT EXISTS signup_followup_due ON signup_followup (status, next_at);
 CREATE TABLE IF NOT EXISTS signup_followup_sends (username TEXT NOT NULL, step INTEGER NOT NULL, email TEXT NOT NULL, day TEXT NOT NULL, sent_at TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (username, step), UNIQUE (email, day));
 CREATE INDEX IF NOT EXISTS signup_followup_sends_email ON signup_followup_sends (email);
+-- Learner emails (functions/_learner-mail.js): used in TRAINING_DB; also made by the code on first use.
+CREATE TABLE IF NOT EXISTS learner_mail_sends (username TEXT NOT NULL, kind TEXT NOT NULL, key TEXT NOT NULL, email TEXT NOT NULL, day TEXT NOT NULL, sent_at TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (username, kind, key));
+CREATE INDEX IF NOT EXISTS learner_mail_sends_day ON learner_mail_sends (day, kind);
+CREATE TABLE IF NOT EXISTS auto_mail_day (email TEXT NOT NULL, day TEXT NOT NULL, username TEXT, kind TEXT, at TEXT, PRIMARY KEY (email, day));
+CREATE TABLE IF NOT EXISTS auto_mail_refused (email TEXT PRIMARY KEY, username TEXT, at TEXT, source TEXT);
+CREATE TABLE IF NOT EXISTS learner_mail_prefs (username TEXT PRIMARY KEY, email TEXT, off_all INTEGER NOT NULL DEFAULT 0, off_inactive INTEGER NOT NULL DEFAULT 0, off_weekly INTEGER NOT NULL DEFAULT 0, off_milestone INTEGER NOT NULL DEFAULT 0, off_announce INTEGER NOT NULL DEFAULT 0, updated_at TEXT);
+CREATE TABLE IF NOT EXISTS learner_inactive (username TEXT PRIMARY KEY, anchor TEXT, step INTEGER NOT NULL DEFAULT 0, cycle_at TEXT, last_sent_at TEXT);
+CREATE TABLE IF NOT EXISTS learner_announcements (id INTEGER PRIMARY KEY AUTOINCREMENT, text TEXT NOT NULL, by TEXT, created_at TEXT NOT NULL, state TEXT NOT NULL DEFAULT 'queued', sent INTEGER NOT NULL DEFAULT 0, done_at TEXT);
+CREATE TABLE IF NOT EXISTS learner_announce_sends (announcement_id INTEGER NOT NULL, email TEXT NOT NULL, username TEXT, sent_at TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (announcement_id, email));

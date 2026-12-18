@@ -231,7 +231,10 @@ export async function purgeUserRecords(env, user, collected, opts = {}) {
     // 💳 their single-lesson and Full Suite unlocks (_paywall.js) and 🎓 certificates (api/certificates.js); tables made the first time they're used
     // (🔔 and the lessons they opened and their place in the sign-up follow-through: _lesson-opens.js, _follow-through.js)
     for (const [label, table, col] of [['lessonAccess', 'trainee_lesson_access', 'trainee_username'], ['suiteAccess', 'suite_access', 'trainee_username'], ['certificates', 'certificates', 'username'],
-        ['lessonOpens', 'lesson_opens', 'username'], ['signupFollowup', 'signup_followup', 'username'], ['signupFollowupSends', 'signup_followup_sends', 'username']]) {
+        ['lessonOpens', 'lesson_opens', 'username'], ['signupFollowup', 'signup_followup', 'username'], ['signupFollowupSends', 'signup_followup_sends', 'username'],
+        // (📬 the learner emails: what was sent to them, their email switches, their reminder clock: _learner-mail.js)
+        ['learnerMailSends', 'learner_mail_sends', 'username'], ['learnerMailPrefs', 'learner_mail_prefs', 'username'], ['learnerInactive', 'learner_inactive', 'username'],
+        ['learnerAnnounceSends', 'learner_announce_sends', 'username'], ['autoMailDay', 'auto_mail_day', 'username'], ['autoMailRefused', 'auto_mail_refused', 'username']]) {
         if (!t) break;
         try { const r = await t.prepare(`DELETE FROM ${table} WHERE ${col} = ?`).bind(user.username).run(); if (r && r.meta && r.meta.changes) gone[label] = r.meta.changes; }
         catch (e) { /* not made yet */ }
@@ -282,7 +285,9 @@ export async function purgeRevokedLeftovers(env) {
         [t, 'calsim_records', 'username'], [t, 'gcal_drafts', 'username'], [t, 'gcal_reviews', 'username'],
         [t, 'trainee_topic_access', 'trainee_username'], [t, 'drafting_drafts', 'username'],
         [t, 'trainee_lesson_access', 'trainee_username'], [t, 'suite_access', 'trainee_username'], [t, 'certificates', 'username'],
-        [t, 'lesson_opens', 'username'], [t, 'signup_followup', 'username'], [t, 'signup_followup_sends', 'username']
+        [t, 'lesson_opens', 'username'], [t, 'signup_followup', 'username'], [t, 'signup_followup_sends', 'username'],
+        [t, 'learner_mail_sends', 'username'], [t, 'learner_mail_prefs', 'username'], [t, 'learner_inactive', 'username'],
+        [t, 'learner_announce_sends', 'username'], [t, 'auto_mail_day', 'username'], [t, 'auto_mail_refused', 'username']
     ];
     for (let i = 0; i < gone.length; i += 90) {
         const part = gone.slice(i, i + 90), marks = part.map(() => '?').join(', ');
