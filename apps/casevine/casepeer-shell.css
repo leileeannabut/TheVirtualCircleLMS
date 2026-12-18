@@ -583,4 +583,157 @@ html body .cv-mark path[stroke="#0f1b4d"] { stroke: var(--cp-green-d); }
     .cp-tile-l { font-size: 11.5px; } .cp-tile-n { font-size: 26px; } .cp-tile { min-height: 72px; padding: 10px 12px; }
 }
 
+/* =========================================================
+   THE VIRTUAL CIRCLE'S MARK in the top bar, beside CASE CIRCLE's (a thin rule between them).
+   Not a link, as "by Virtual Circle" under the old sidebar wordmark wasn't. Its name shows beside it on a
+   wide bar; on a phone only the round mark stays, smaller; under 340px it steps aside so the bar never overflows.
+   ========================================================= */
+#cp-brand { width: auto; min-width: 0; padding-right: 10px; }
+#cp-tvc { flex: 0 0 auto; display: flex; align-items: center; gap: 9px; height: 100%; padding: 0 14px 0 0; color: #f2d27a; }   /* (the globe's gold: 9.4:1 on the bar) */
+#cp-tvc .cp-tvc-sep { width: 1px; height: 24px; background: rgba(255,255,255,.35); margin-right: 3px; }
+#cp-tvc img { display: block; width: 28px; height: 28px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(242,210,122,.55); }
+#cp-tvc .cp-tvc-tx { font: 600 13px/1.15 var(--font-display); letter-spacing: .02em; white-space: nowrap; }
+@media (max-width: 1199px) { #cp-tvc .cp-tvc-tx { display: none; } }
+@media (max-width: 900px) { #cp-brand { padding-right: 6px; } #cp-tvc { padding-right: 6px; } }
+@media (max-width: 760px) { #cp-brand { padding-right: 6px; } #cp-tvc { gap: 0; padding-right: 4px; } #cp-tvc .cp-tvc-sep { height: 20px; margin-right: 6px; } #cp-tvc img { width: 24px; height: 24px; } }
+@media (max-width: 339px) { #cp-tvc { display: none; } }
+
+/* =========================================================
+   READABLE CASE: bigger, bolder labels, values, tabs and headings (the owner: "I need the fonts here bigger and Bold")
+   ---------------------------------------------------------
+   Sizes are what is SEEN: main is drawn at --main-scale (.88, styles.css), so a size inside it is written as
+   calc(N / var(--main-scale)) to come out N px on screen. (When the window is too narrow for the case,
+   case-fit.js draws the whole case smaller still; that is unchanged.)
+        field labels      12.5px, 800, #34373c (11.9:1 on white)
+        field values      15px, 600 (each field keeps its own colour: the red dates, the green settlement)
+        the section tabs  14px, 700        card headings 16px, 800
+        the sidebar       headings 12px 800, rows 14 to 15px 600 to 700
+   styles.css and casepeer-layout.css reach labels and fields with up to three ids and !important, so every rule
+   here starts with html body #app-shell #capture-area#capture-area (the id twice: three ids, and the header's rules four). Fonts only, and the
+   boxes' heights and padding that must grow with them: no element is moved, and print is untouched (@media screen).
+   ========================================================= */
+:root { --cp-rd: var(--main-scale, 1); --cp-label: #34373c; }
+/* ----- labels ----- */
+html body #app-shell #capture-area#capture-area label:not(.hub-btn):not(.add-btn):not(.kx-dl-btn):not(.btn-ghost),
+html body #app-shell #capture-area#capture-area .header-card .hdr-client .hdr-f > label, html body #app-shell #capture-area#capture-area .header-card .hdr-client .hdr-name > label,
+html body #app-shell #capture-area#capture-area .header-card #tvc-integrated-bar .bar-box label, html body #app-shell #capture-area#capture-area .header-card .hdr-idrow .hdr-id > label,
+html body #app-shell #capture-area#capture-area .header-card #tvc-integrated-bar > .ml-auto > span {
+    font-size: calc(12.5px / var(--cp-rd)) !important; font-weight: 800 !important; line-height: 1.15 !important; letter-spacing: .04em !important; color: var(--cp-label) !important; -webkit-text-fill-color: currentColor; }
+html body #app-shell #capture-area#capture-area .header-card .hdr-client .hdr-f > label.text-green-600 { color: var(--cp-green-dd) !important; }   /* TARGET SETTLEMENT keeps its green */
+html body #app-shell #capture-area#capture-area .header-card .text-right > :has(> #case-id-field) > label { font-size: calc(15px / var(--cp-rd)) !important; font-weight: 900 !important; color: var(--cp-text) !important; }
+/* ----- what is typed: the boxes grow with the text (a box that had a fixed height takes its content's) ----- */
+html body #app-shell #capture-area#capture-area [contenteditable="true"]:not(.cid-card *),
+html body #app-shell #capture-area#capture-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not(.cid-card *),
+html body #app-shell #capture-area#capture-area select:not(.cid-card *), html body #app-shell #capture-area#capture-area textarea:not(.cid-card *) {
+    font-size: calc(15px / var(--cp-rd)) !important; font-weight: 600 !important; line-height: 1.4 !important; }
+html body #app-shell #capture-area#capture-area .multiline-field { line-height: 1.5 !important; }
+html body #app-shell #capture-area#capture-area [contenteditable="true"]:not(.cid-card *) { height: auto !important; }
+html body #app-shell #capture-area#capture-area select:not(.cid-card *) { height: auto !important; min-height: calc(36px / var(--cp-rd)); padding-top: 5px !important; padding-bottom: 5px !important; }
+html body #app-shell #capture-area#capture-area .header-card .hdr-client .hdr-f > [contenteditable="true"], html body #app-shell #capture-area#capture-area .header-card .hdr-client .hdr-input,
+html body #app-shell #capture-area#capture-area .header-card .hdr-client .target-settlement-display, html body #app-shell #capture-area#capture-area .header-card #tvc-integrated-bar .bar-box > div {
+    min-height: calc(34px / var(--cp-rd)) !important; height: auto !important; font-size: calc(15px / var(--cp-rd)) !important; font-weight: 600 !important; line-height: 1.35 !important; padding: 5px 10px !important; }
+html body #app-shell #capture-area#capture-area .header-card #main-case-type, html body #app-shell #capture-area#capture-area .header-card #phase-selector { font-weight: 800 !important; }
+html body #app-shell #capture-area#capture-area .header-card #phase-selector { height: auto !important; min-height: calc(36px / var(--cp-rd)) !important; }
+html body #app-shell #capture-area#capture-area .header-card #tvc-integrated-bar > .ml-auto > div { min-height: calc(36px / var(--cp-rd)) !important; }
+html body #app-shell #capture-area#capture-area .header-card .hdr-name > #client-name-field { font-size: calc(21px / var(--cp-rd)) !important; line-height: 1.3 !important; font-weight: 700 !important; min-height: calc(40px / var(--cp-rd)) !important; }
+html body #app-shell #capture-area#capture-area .header-card #case-id-field { font-size: calc(15px / var(--cp-rd)) !important; font-weight: 800 !important; }
+html body #app-shell #capture-area#capture-area [contenteditable="true"]:empty::before { font-weight: 500; }   /* a hint stays lighter than what is typed */
+/* ----- the section tabs ----- */
+html body #app-shell #capture-area#capture-area .header-card .case-tabs .tab-btn { font-size: calc(14px / var(--cp-rd)) !important; font-weight: 700 !important; color: #44474c !important; padding: 7px 11px 5px !important; letter-spacing: 0 !important; }
+html body #app-shell #capture-area#capture-area .header-card .case-tabs .tab-btn.active-tab { color: var(--cp-green-dd) !important; font-weight: 800 !important; border-bottom-width: 3px !important; }
+html body #app-shell #capture-area#capture-area .header-card .case-tabs .tab-btn:hover { color: var(--cp-green-dd) !important; }
+/* ----- card headings (and the case header's own) ----- */
+html body #app-shell #capture-area#capture-area .section-head { font-size: calc(16px / var(--cp-rd)) !important; font-weight: 800 !important; letter-spacing: .01em !important; text-transform: none !important; color: var(--cp-text) !important; padding: 8px 12px !important; }
+html body #app-shell #capture-area#capture-area .section-head * { font-weight: 800 !important; }
+html body #app-shell #capture-area#capture-area .section-head button, html body #app-shell #capture-area#capture-area .section-head .add-btn { font-size: calc(13px / var(--cp-rd)) !important; font-weight: 700 !important; }
+html body #app-shell #capture-area#capture-area .pdf-card.header-card { padding-top: 44px !important; }
+html body #app-shell #capture-area#capture-area .pdf-card.header-card::before { height: 34px !important; font: 800 calc(16px / var(--cp-rd))/34px var(--font-body) !important; letter-spacing: .01em; text-transform: none; color: var(--cp-text) !important; }
+html body #app-shell #capture-area#capture-area .header-card #case-close-x { top: 4px !important; }
+/* ----- tables: their head row, and the case's other small print ----- */
+html body #app-shell #capture-area#capture-area table th { font-size: calc(12.5px / var(--cp-rd)) !important; font-weight: 800 !important; color: var(--cp-label) !important; letter-spacing: .04em !important; }
+html body #app-shell #capture-area#capture-area table td { font-size: calc(14px / var(--cp-rd)); }
+html body #app-shell #capture-area#capture-area .add-btn, html body #app-shell #capture-area#capture-area .hub-btn { font-size: calc(13px / var(--cp-rd)) !important; font-weight: 700 !important; }
+html body #app-shell #capture-area#capture-area .header-card #kx-critical .crit-text { font-size: calc(14px / var(--cp-rd)); font-weight: 700 !important; }
+/* ----- everything else in the case reads semi-bold (styles.css set every element to 500), its small print a step up ----- */
+html body #app-shell #capture-area#capture-area *:where(:not(svg):not(path):not(.cid-card *)) { font-weight: 600 !important; }   /* (the client's ID card is a picture of a licence: as it was) */
+html body #app-shell #capture-area#capture-area :is(h1, h2, h3, h4, th, b, strong, button, .tab-btn) { font-weight: 700 !important; }
+html body #app-shell #capture-area#capture-area :is(.ssn-dots, .ssn-mask) { font-size: calc(15px / var(--cp-rd)) !important; }
+html body #app-shell #capture-area#capture-area :is(.crit-tag, .ctb-key, .cx-h, .cx-h b) { font-size: calc(12px / var(--cp-rd)) !important; font-weight: 800 !important; }
+/* (the contact-card search shares a narrow column with its two keys: they grow only a little, so the box keeps its room) */
+html body #app-shell #capture-area#capture-area .ctb-field > .ctb-key { font-size: calc(10.5px / var(--cp-rd)) !important; letter-spacing: .02em; padding: 0 7px; }
+html body #app-shell #capture-area#capture-area .ctb-new { font-size: calc(12px / var(--cp-rd)) !important; padding: 3px 6px; }
+/* the two search boxes in the case header look things up: they are not the case's fields, and keep their room */
+html body #app-shell #capture-area#capture-area .header-card :is(#cl-bar-input, #ct-bar-input) { font-size: calc(13.5px / var(--cp-rd)) !important; }
+html body #app-shell #capture-area#capture-area :is(.kx-pill, .revert-btn) { font-size: calc(12.5px / var(--cp-rd)) !important; }
+html body #app-shell #capture-area#capture-area :is(.cx-g, .kx-hint, .gap-head, .gap-box li, .doc-drop, figcaption) { font-size: calc(13px / var(--cp-rd)) !important; }
+html body #app-shell #capture-area#capture-area :is(span.font-black, label.font-black) { font-size: calc(13px / var(--cp-rd)) !important; font-weight: 800 !important; }
+/* the case's Calendar and Time tabs (the app's own calendar and timesheet, drawn inside the case) */
+html body #app-shell #capture-area#capture-area :is(.fc-btn, .tt-btn, .bill button) { font-size: calc(13px / var(--cp-rd)) !important; font-weight: 700 !important; }
+html body #app-shell #capture-area#capture-area :is(.fc-rail h4) { font-size: calc(12px / var(--cp-rd)) !important; font-weight: 800 !important; color: var(--cp-label) !important; }
+html body #app-shell #capture-area#capture-area :is(.fc-sub, .fc-live, .fc-rail .note, .fc-rail span, .pill, .sub, .note) { font-size: calc(12.5px / var(--cp-rd)) !important; }
+html body #app-shell #capture-area#capture-area :is([class*="text-[8px]"], [class*="text-[9px]"], [class*="text-[10px]"], [class*="text-[11px]"], .text-xs):not(.cid-card *):not([contenteditable="true"]):not(input):not(select):not(textarea) { font-size: calc(12px / var(--cp-rd)) !important; }   /* the page's tiny print */
+html body #app-shell #capture-area#capture-area .fc-rail b { font-size: calc(13px / var(--cp-rd)) !important; }
+html body #app-shell #capture-area#capture-area :is(.wk-h) { font-size: calc(13px / var(--cp-rd)) !important; font-weight: 700 !important; }
+html body #app-shell #capture-area#capture-area :is(.wk-t > div) { font-size: calc(11.5px / var(--cp-rd)) !important; }
+html body #app-shell #capture-area#capture-area .tot > div > span { font-size: calc(12px / var(--cp-rd)) !important; font-weight: 800 !important; }
+@media (max-width: 760px) {
+    html body #app-shell #capture-area#capture-area .pdf-card.header-card { padding-top: 44px !important; }
+    html body #app-shell #capture-area#capture-area .header-card .case-tabs .tab-btn { padding: 9px 10px 7px !important; }
+}
+
+/* ----- the case band and the tab's actions (in main too: the same seen sizes) ----- */
+#cp-band-title { font-size: calc(20px / var(--cp-rd)); font-weight: 700; line-height: 1.15; }
+#cp-band-facts { font-size: calc(13.5px / var(--cp-rd)); font-weight: 600; line-height: 1.3; }
+#cp-band .cp-status-lbl { font-size: calc(12px / var(--cp-rd)); font-weight: 800; }
+#cp-status-btn { font-size: calc(14px / var(--cp-rd)); font-weight: 800; }
+.cp-obtn { font-size: calc(12.5px / var(--cp-rd)); font-weight: 800; }
+#cp-openbar, .cp-page .cp-obtn { font-size: 14px; }
+#cp-openbar { font-weight: 600; }
+body.cp-compact #cp-band-title { font-size: calc(17px / var(--cp-rd)); }
+@media (max-width: 760px) { #cp-band-title { font-size: 18px; } }
+
+/* ----- the sidebar ----- */
+html body #sidebar .cp-cap, html body #sidebar .lib-prog-label { font: 800 12px var(--font-body) !important; letter-spacing: .1em !important; color: #44474c !important; }
+html body #sidebar .cp-row { font: 700 14.5px var(--font-body); min-height: 40px; }
+html body #sidebar .cp-row.on { font-weight: 800; }
+html body #sidebar .cp-sec { min-height: 32px; font-size: 14px; font-weight: 600; }
+html body #sidebar .cp-sec.on { font-weight: 800; }
+html body #sidebar .side-card, html body #sidebar .fdd-btn, html body #sidebar .lib-btn, html body #sidebar .if-open-btn, html body #sidebar #sb-trainer button,
+html body #sidebar #cl-open-btn, html body #sidebar #cl-updates-btn, html body #sidebar .cp-subrow { min-height: 34px; font: 600 14px var(--font-body) !important; color: #2d2d2d !important; }
+html body #sidebar .cp-subrow.on { font-weight: 800 !important; }
+html body #sidebar .sb-count { font-size: 12px !important; font-weight: 800 !important; }
+html body #sidebar select { font: 700 14px var(--font-body) !important; min-height: 36px; }
+html body #sidebar .cl-mine-row .open b, html body #sidebar .cp-recent-row b { font-size: 14px; font-weight: 700; }
+html body #sidebar .cl-mine-row .open span, html body #sidebar .cp-recent-row span { font: 600 12px var(--font-body) !important; color: #55595f !important; }
+html body #sidebar .cl-side-hint, html body #sidebar #repo-count-note { font-size: 13px !important; font-weight: 600 !important; color: #4a4d52 !important; line-height: 1.45; }
+#cp-user-name { font-size: 14.5px; font-weight: 800; }
+#cp-user-role { font-size: 12.5px; font-weight: 600; }
+html body #sidebar #tt-widget .tt-w:not(.run):not(.paused) > button, html body #sidebar #tt-widget .tt-w:not(.run):not(.paused) > .tt-dd > button { font-size: 12px !important; font-weight: 700 !important; }
+html body #session-footer .session-btn { font-size: 13px !important; font-weight: 700 !important; }
+
+/* ----- the top bar, its popovers, the Dashboard and the Cases page ----- */
+#cp-search-input { font-weight: 600; font-size: 14px; }
+.cp-pop-head { font-size: 12px; font-weight: 800; }
+.cp-hit, .cp-opt { font-size: 14px; font-weight: 600; }
+.cp-hit span, .cp-pop-task span { font-size: 12.5px; }
+.cp-pop-note, .cp-pop-task { font-size: 13.5px; font-weight: 600; }
+.cp-tile-l { font-weight: 800; }
+.cp-cal-head h2 { font-size: 14px; font-weight: 800; }
+.cp-cal-dow { font-size: 13px; }
+.cp-day { font-size: 15px; font-weight: 600; }
+.cp-cal-key { font-size: 13px; font-weight: 600; }
+.cp-h { font-size: 14px; font-weight: 800; }
+.cp-empty { font-size: 14.5px; font-weight: 600; }
+.cp-evlist button { font-size: 14.5px; font-weight: 600; }
+.cp-evlist .k { font-size: 12px; font-weight: 800; }
+.cp-title { font-size: 22px; font-weight: 700; }
+.cp-sumtab span { font-size: 13px; font-weight: 800; }
+.cp-sumtab b { font-size: 15px; font-weight: 700; }
+.cp-find input { font-size: 14.5px; font-weight: 600; }
+#cp-cases-count { font-size: 13.5px; font-weight: 600; }
+.cp-table { font-size: 14.5px; font-weight: 600; }
+.cp-table th { font-size: 13.5px; font-weight: 800; }
+.cp-chip { font-size: 12px; font-weight: 800; }
+@media (max-width: 760px) { .cp-table { font-size: 13.5px; } .cp-table th { font-size: 12.5px; } }
+
 }   /* @media screen */

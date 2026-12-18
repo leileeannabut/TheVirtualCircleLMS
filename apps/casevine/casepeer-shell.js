@@ -2,7 +2,7 @@
    CASE CIRCLE: the shell (casepeer-shell.css is its look)
    ---------------------------------------------------------
    Adds, around the case editor and without touching it:
-   - #cp-topbar: the dark bar across the top (brand, ☰, search, the icon buttons)
+   - #cp-topbar: the dark bar across the top (brand, The Virtual Circle's mark, ☰, search, the icon buttons)
    - in #sidebar: the signed-in block with four icon tabs, the open case's sections as a
      vertical menu (each row presses the case's own tab), MAIN MENU rows that open and
      close the sidebar's existing groups, RECENT CASES
@@ -120,6 +120,7 @@
         const icon = (act, label, svg, extra) => `<button type="button" class="cp-tb-btn" data-cp="${act}" aria-label="${esc(label)}" title="${esc(label)}"${extra || ''}>${svg}</button>`;
         top.innerHTML = `
             <button type="button" id="cp-brand" data-cp="home" aria-label="CASE CIRCLE: go to the Dashboard" title="CASE CIRCLE: Dashboard">${MARK}<span class="cp-brand-tx">CASE CIRCLE<sup aria-hidden="true">™</sup></span></button>
+            <span id="cp-tvc" title="The Virtual Circle"><span class="cp-tvc-sep" aria-hidden="true"></span><img src="img/tvc-mark.png" alt="The Virtual Circle" width="26" height="26" decoding="async"><span class="cp-tvc-tx" aria-hidden="true">The Virtual Circle</span></span>
             <button type="button" id="cp-burger" class="cp-tb-btn" aria-label="Show or hide the menu" title="Show or hide the menu" aria-controls="sidebar" aria-expanded="true">${IC.menu}</button>
             <form id="cp-search" role="search" autocomplete="off">
                 <input type="search" id="cp-search-input" name="cp-q" placeholder="Search" aria-label="Search cases" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-controls="cp-search-results" aria-expanded="false">

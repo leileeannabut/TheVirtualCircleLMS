@@ -13,6 +13,8 @@
 //   - the top bar: every icon has a name and does something, stays in reach beside the Call Simulator, its popovers open
 //     over the strip under it on a tablet and a phone, and nothing runs wider than the screen at 360 to 1366 px
 //   - the menu on a phone is a drawer that takes and keeps the keyboard; the sidebar's rows show where the keyboard is
+//   - The Virtual Circle's mark is in the top bar beside CASE CIRCLE's (1876, 1366 and 390 px); a case's labels, values,
+//     tabs and card headings, and the sidebar's headings and rows, are at least the sizes and weights the owner asked for
 // Fails on any page error.
 // Usage: node .github/scripts/shell.cjs   (from the app's folder; needs `npm i playwright`)
 const { chromium } = require('playwright');
@@ -402,8 +404,38 @@ const SESSION = (userType) => ({ username: 'ci', fullName: 'CI Person', batchId:
         await page.context().close();
     }
 
+    /* ---------- 8. The Virtual Circle's mark in the top bar; a case read at a glance (big, bold labels and values) ---------- */
+    for (const [w, h, role] of [[1876, 883, 'Admin'], [1366, 768, 'Trainee'], [390, 844, 'Admin']]) {
+        const page = await open({ role, w, h, q: '?mock=MC-01' });
+        await go(page, 'case');
+        const tvc = await page.evaluate(() => { const bar = document.getElementById('cp-topbar'), img = bar && bar.querySelector('img[alt="The Virtual Circle"]'); if (!img) return { img: false };
+            const r = img.getBoundingClientRect(), b = bar.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+            return { img: true, loaded: img.complete && img.naturalWidth > 0, w: Math.round(r.width), inBar: r.top >= b.top && r.bottom <= b.bottom && r.left >= 0 && r.right <= innerWidth, onTop: !!hit && (hit === img || img.contains(hit) || hit.closest('#cp-tvc') === img.closest('#cp-tvc')),
+                afterBrand: !!(document.getElementById('cp-brand').compareDocumentPosition(img) & Node.DOCUMENT_POSITION_FOLLOWING) && r.left >= document.getElementById('cp-brand').getBoundingClientRect().right - 1 }; });
+        if (!tvc.img || !tvc.loaded || tvc.w < 20 || !tvc.inBar || !tvc.onTop || !tvc.afterBrand) fail(`${w}px: The Virtual Circle's mark should show in the top bar beside CASE CIRCLE's: ${JSON.stringify(tvc)}`);
+        // what is seen: the font size times every zoom on the way up (main is drawn at --main-scale, the case perhaps smaller)
+        const look = await page.evaluate(() => {
+            const seen = (e) => { if (!e) return null; let z = 1; for (let n = e; n && n.nodeType === 1; n = n.parentElement) z *= parseFloat(getComputedStyle(n).zoom) || 1; const cs = getComputedStyle(e);
+                const lum = (c) => { const v = c.match(/[\d.]+/g).slice(0, 3).map(x => { x = x / 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+                return { text: (e.innerText || '').trim().slice(0, 24), px: Math.round(parseFloat(cs.fontSize) * z * 10) / 10, weight: Number(cs.fontWeight), contrast: Math.round((1.05) / (lum(cs.color) + 0.05) * 10) / 10 }; };
+            const email = document.getElementById('client-email-field'), phone = document.querySelector('#capture-area .header-card .hdr-client .hdr-f > label + [contenteditable="true"]');
+            return { label: seen(email && email.previousElementSibling), value: seen(email), hdrLabel: seen(phone && phone.previousElementSibling), hdrValue: seen(phone),
+                tab: seen(document.getElementById('tab-parties')), head: seen(document.querySelector('#pane-profile .section-head')), zoom: document.body.style.getPropertyValue('--case-zoom') || '1' }; });
+        const zoom = Number(look.zoom);   // (when the window is too narrow for the case, case-fit.js draws all of it smaller: the sizes asked for are before that)
+        const want = [['label', look.label, 12, 700], ['value', look.value, 14.5, 600], ['hdrLabel', look.hdrLabel, 12, 700], ['hdrValue', look.hdrValue, 14.5, 600], ['tab', look.tab, 13.5, 700], ['head', look.head, 15.5, 800]];
+        const small = want.filter(([, s, px, wt]) => !s || s.px < px * zoom - 0.05 || s.weight < wt).map(([k, s]) => `${k} ${JSON.stringify(s)}`);
+        if (small.length) fail(`${w}px: a case's labels should be at least 12px and bold (700+), its values 14.5px and 600, the tabs 13.5px 700, a card's heading 15.5px 800: ${small.join('; ')}`);
+        const faint = [['label', look.label], ['hdrLabel', look.hdrLabel]].filter(([, s]) => s && s.contrast < 4.5).map(([k, s]) => `${k} ${s.contrast}:1`);
+        if (faint.length) fail(`${w}px: a case's labels should be dark enough to read (4.5:1 on white at least): ${faint.join(', ')}`);
+        if (w > 760) {
+            const side = await page.evaluate(() => { const f = (e) => e && { px: parseFloat(getComputedStyle(e).fontSize), weight: Number(getComputedStyle(e).fontWeight) }; return { cap: f(document.querySelector('#sidebar .lib-prog-label')), sec: f(document.querySelector('#cp-sections .cp-sec:not(.on)')) }; });
+            if (!side.cap || side.cap.px < 12 || side.cap.weight < 800 || !side.sec || side.sec.px < 14 || side.sec.weight < 600) fail(`${w}px: the sidebar's headings should be 12px 800 and its rows 14px 600 at least: ${JSON.stringify(side)}`);
+        }
+        await page.context().close();
+    }
+
     await browser.close(); server.close();
     if (calls.length === 0) failures.push('the Dashboard never asked the calendar for its events');
     if (failures.length) { console.error(`\n${failures.length} failure(s):`); failures.forEach((f, i) => console.error(`${i + 1}. ${f}`)); process.exit(1); }
-    console.log('Shell test passed (nothing added to what a case is saved from; sign-in lands on the Dashboard and a reload returns where you were; tiles, days, Cases rows and search matches click through; the status menu, the sections, the one-row tabs and the actions row follow the case; the open section keeps its room at 1366x768; the top bar, its popovers and the phone\'s menu work by mouse and keyboard; nothing is wider than the screen from 360 to 1366px).');
+    console.log('Shell test passed (nothing added to what a case is saved from; sign-in lands on the Dashboard and a reload returns where you were; tiles, days, Cases rows and search matches click through; the status menu, the sections, the one-row tabs and the actions row follow the case; the open section keeps its room at 1366x768; the top bar, its popovers and the phone\'s menu work by mouse and keyboard; nothing is wider than the screen from 360 to 1366px; The Virtual Circle\'s mark is in the top bar; a case\'s labels and values are big and bold).');
 })().catch(e => { console.error(e); process.exit(1); });
