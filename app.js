@@ -3048,14 +3048,22 @@ function mcGo(tab) {
 // one: Grant (open it), Revoke (close it: the trainee can ask again), ⏸ Suspend (pause it: no opening it, no asking again)
 // and ▶ Restore (give back what they had, Completed included).
 let __paTopics = [], __paAccess = [];
+// 📊 how each trainee is using the platform (functions/api/trainee-usage.js), and the lesson titles to name what they opened
+// (decks/data/index.json, read once a page load): both in the same load as the access list, never one request a person
+let __paUsage = null, __paLessons = null;
 async function loadProgramAccess() {
     const box = document.getElementById('program-access-list');
     if (box && !__paTopics.length) box.innerHTML = '<p style="font-size:12px;color:#94a3b8;">Loading…</p>';
     try {
-        const [tRes] = await Promise.all([fetch('/api/topics', { credentials: 'include', cache: 'no-store' }), loadUsersData()]);
+        const [tRes, usage, lessons] = await Promise.all([fetch('/api/topics', { credentials: 'include', cache: 'no-store' }),
+            fetch('/api/trainee-usage', { credentials: 'include', cache: 'no-store' }).then(r => r.json()).then(d => d && d.success ? d : null).catch(() => null),
+            __paLessons ? Promise.resolve(null) : fetch('/decks/data/index.json', { credentials: 'include' }).then(r => r.json()).catch(() => null),
+            loadUsersData()]);
         const data = await tRes.json();
         if (!data.success) throw new Error(data.error || 'Could not load program access.');
         __paTopics = data.topics || []; __paAccess = data.access || [];
+        __paUsage = usage;
+        if (Array.isArray(lessons)) __paLessons = new Map(lessons.map(l => [l.slug, l]));
         renderProgramAccess();
     } catch (e) {
         if (box) box.innerHTML = '<p style="font-size:12px;color:#b91c1c;">' + escapeHtml(e.message) + '</p>';
@@ -3087,6 +3095,57 @@ function paWhen(v) {
     const d = new Date(String(v).replace(' ', 'T') + (/[zZ]|[+-]\d\d:?\d\d$/.test(String(v)) ? '' : 'Z'));
     return isNaN(d) ? escapeHtml(v) : d.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 }
+// ---- 📊 usage at a glance, in each trainee's cell
+const PA_TOOL_NAMES = { cms: 'Case Circle', kb: 'The Vault', ringchannel: 'Ring Circle phone', flashcards: 'Flash Cards' };
+const PA_DAY = 24 * 3600 * 1000;
+function paAgo(iso, now) {
+    const v = String(iso || ''), t = Date.parse(/^\d{4}-\d\d-\d\d \d\d:\d\d(:\d\d)?$/.test(v) ? v.replace(' ', 'T') + 'Z' : v);   // (D1's datetime('now') is UTC with no zone)
+    if (isNaN(t)) return '';
+    const m = Math.max(0, Math.round((now - t) / 60000));
+    if (m < 2) return 'just now';
+    if (m < 60) return m + ' minutes ago';
+    const h = Math.round(m / 60); if (h < 24) return h === 1 ? '1 hour ago' : h + ' hours ago';
+    const d = Math.round(h / 24); if (d < 2) return 'yesterday';
+    if (d < 14) return d + ' days ago';
+    if (d < 60) return Math.round(d / 7) + ' weeks ago';
+    const mo = Math.round(d / 30); return mo < 24 ? mo + ' months ago' : Math.round(d / 365) + ' years ago';
+}
+// what a lesson_opens slug is, in words: a lesson's title and its Suite, a tool, or a program
+function paOpenName(slug) {
+    const s = String(slug || '');
+    if (s.startsWith('tool:')) { const id = s.slice(5); return (PA_TOOL_NAMES[id] || id) + ' (practice tool)'; }
+    if (s.startsWith('program:')) return paName(s.slice(8)) + ' (program)';
+    const l = __paLessons && __paLessons.get(s);
+    if (!l) return s;
+    const suite = PA_NAMES[l.track] || ((__paTopics.find(t => t.key === l.track) || {}).name) || l.course || l.track || '';
+    return (l.title || s) + (suite ? ' (' + suite + ')' : '');
+}
+const paUse = (u) => (__paUsage && __paUsage.usage && __paUsage.usage[u.username]) || null;
+const paNow = () => Date.parse((__paUsage && __paUsage.now) || '') || Date.now();
+// ms since they were last here (Infinity: never); online now is 0
+function paIdleMs(u) {
+    const x = paUse(u); if (!x) return Infinity;
+    if (x.online) return 0;
+    const t = Date.parse(x.last_active || ''); return isNaN(t) ? Infinity : Math.max(0, paNow() - t);
+}
+function paUsageHtml(u) {
+    if (!__paUsage) return '<div class="pa-usage"><div class="pa-act none">Usage could not be loaded.</div></div>';
+    const x = paUse(u) || {}, now = paNow(), idle = paIdleMs(u);
+    const cls = idle === 0 ? 'on' : idle < 3 * PA_DAY ? 'ok' : idle < 14 * PA_DAY ? 'warn' : 'old';
+    const joined = u.created_at ? paAgo(u.created_at, now) : '';
+    const act = x.online ? 'Online now'
+        : idle === Infinity ? (joined ? 'Signed up ' + joined + ', never active' : 'Never active')
+        : 'Active ' + paAgo(x.last_active, now);
+    const on = x.last_open && x.last_open.slug
+        ? `<div class="pa-on">Now training on: <b>${escapeHtml(paOpenName(x.last_open.slug))}</b>${x.last_open.at ? ' <span class="pa-when">' + escapeHtml(paAgo(x.last_open.at, now)) + '</span>' : ''}</div>`
+        : '<div class="pa-on none">Has not opened a lesson yet.</div>';
+    const n = (v, one, many) => `<span>${Number(v) || 0} ${(Number(v) || 0) === 1 ? one : many}</span>`;
+    return `<div class="pa-usage"><div class="pa-act ${cls}"><span class="pa-dot" aria-hidden="true"></span>${escapeHtml(act)}</div>${on}`
+        + `<div class="pa-counts">${n(x.lessons_opened, 'lesson opened', 'lessons opened')}${n(x.submissions, 'piece of work handed in', 'pieces of work handed in')}${n(x.sim_runs, 'simulator run', 'simulator runs')}${x.tools_opened ? n(x.tools_opened, 'tool opened', 'tools opened') : ''}</div></div>`;
+}
+let __paShow = 'all', __paSort = 'name';
+function paSetView(which, v) { if (which === 'show') __paShow = v; else __paSort = v; renderProgramAccess(); }
+window.paSetView = paSetView;
 function renderAccessRequests() {
     const box = document.getElementById('access-requests-list');
     if (!box) return;
@@ -3125,9 +3184,16 @@ function renderProgramAccess() {
     const topics = __paTopics.filter(t => !PA_HIDDEN.includes(t.key));
     const active = (__usersCache || []).filter(u => (u.status === 'Approved' || u.status === 'Suspended') && u.username !== 'MASTERLEI');
     const trainers = active.filter(u => u.userType === 'Admin' && match(u)).sort(byName);
-    const trainees = active.filter(u => u.userType === 'Trainee' && match(u));
+    const idle7 = u => paIdleMs(u) >= 7 * PA_DAY;
+    const allTrainees = active.filter(u => u.userType === 'Trainee' && match(u));
+    const trainees = __paShow === 'idle7' ? allTrainees.filter(idle7) : allTrainees;
     const batches = trainees.length ? [{ key: 'trainees', users: trainees }] : [];   // one section: every trainee, by name
-    if (!trainers.length && !batches.length) { box.innerHTML = '<p class="pa-empty">No trainees or admins match.</p>'; return; }
+    const toolbar = `<div class="pa-toolbar"><button class="btn-ghost" onclick="paExpandAll(true)">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false)">Collapse all</button>
+        <label class="pa-view">Show <select id="pa-show" onchange="paSetView('show', this.value)"><option value="all"${__paShow === 'all' ? ' selected' : ''}>All trainees</option><option value="idle7"${__paShow === 'idle7' ? ' selected' : ''}>Not active in 7+ days (${allTrainees.filter(idle7).length})</option></select></label>
+        <label class="pa-view">Sort by <select id="pa-sort" onchange="paSetView('sort', this.value)"><option value="name"${__paSort === 'name' ? ' selected' : ''}>Name</option><option value="recent"${__paSort === 'recent' ? ' selected' : ''}>Most recently active</option><option value="idle"${__paSort === 'idle' ? ' selected' : ''}>Longest not active</option></select></label></div>`;
+    if (!trainers.length && !batches.length) { box.innerHTML = toolbar + `<p class="pa-empty">${__paShow === 'idle7' && allTrainees.length ? 'Every trainee was active in the last 7 days.' : 'No trainees or admins match.'}</p>`; return; }
+    const order = __paSort === 'recent' ? (a, b) => paIdleMs(a) - paIdleMs(b) || byName(a, b)
+        : __paSort === 'idle' ? (a, b) => paIdleMs(b) - paIdleMs(a) || byName(a, b) : byName;
 
     const status = (u, key) => { const r = __paAccess.find(a => a.trainee_username === u.username && a.topic_key === key); return r ? r.status : ''; };
     const btn = (cls, label, u, key, action) => `<button class="${cls}" onclick="paSet('${escapeHtml(u.username)}','${escapeHtml(key)}','${action}')">${label}</button>`;
@@ -3146,11 +3212,8 @@ function renderProgramAccess() {
 
     const traineeRows = (u) => {
         const owned = topics.map(t => ({ t, st: status(u, t.key) })).filter(x => x.st);
-        const grantable = topics.filter(t => !['Approved', 'Passed'].includes(status(u, t.key)));
-        const grant = grantable.length
-            ? `<div class="pa-grant"><select id="pa-add-${u.id}" aria-label="Program to grant ${escapeHtml(u.fullName)}">${grantable.map(t => `<option value="${escapeHtml(t.key)}">${escapeHtml(paName(t.key))}</option>`).join('')}</select><button class="btn-primary" onclick="paSet('${escapeHtml(u.username)}', document.getElementById('pa-add-${u.id}').value, 'GRANT')">Grant access</button></div>`
-            : '';
-        const who = `<td class="pa-who" rowspan="${Math.max(owned.length, 1)}"><div class="pa-name">${escapeHtml(u.fullName)}</div><div class="pa-user">${escapeHtml(u.username)}${u.status === 'Suspended' ? ' <span class="mc-pill suspended">account suspended</span>' : ''}</div>${grant}</td>`;
+        // (no Grant picker here: a paid Suite unlocks by itself. In its place, whether they are using the platform and what they are on.)
+        const who = `<td class="pa-who" rowspan="${Math.max(owned.length, 1)}"><div class="pa-name">${escapeHtml(u.fullName)}</div><div class="pa-user">${escapeHtml(u.username)}${u.status === 'Suspended' ? ' <span class="mc-pill suspended">account suspended</span>' : ''}</div>${paUsageHtml(u)}</td>`;
         if (!owned.length) return `<tr class="pa-first">${who}<td colspan="3" class="pa-none">No program access yet.</td></tr>`;
         return owned.map((x, i) => `<tr class="${i === 0 ? 'pa-first' : ''}">${i === 0 ? who : ''}<td class="pa-prog">${escapeHtml(paName(x.t.key))}</td><td><span class="mc-pill ${paPillClass(x.st)}">${escapeHtml(paPillText(x.st))}</span></td><td class="mc-actions">${actionsFor(u, x.t.key, x.st)}</td></tr>`).join('');
     };
@@ -3162,10 +3225,10 @@ function renderProgramAccess() {
         return `<details class="pa-batch" data-key="${escapeHtml(key)}" ontoggle="paToggle(this)"${isOpen(key, i === 0) ? ' open' : ''}>
             <summary><span class="pa-caret" aria-hidden="true">▶</span><span class="pa-title">🎓 ${escapeHtml(title)}</span>
                 <span class="pa-chip">${g.users.length} ${g.users.length === 1 ? 'trainee' : 'trainees'}</span>
-                ${chip(count(s => s === 'Approved'), 'in progress', 'ok')}${chip(count(s => s === 'Passed'), 'completed', 'ok')}${chip(count(s => s === 'Pending'), 'pending', 'warn')}${chip(count(paIsSuspended), 'suspended', 'sus')}${chip(count(s => s === 'Denied'), 'denied', 'bad')}</summary>
+                ${chip(g.users.filter(u => paIdleMs(u) === 0).length, 'online now', 'ok')}${chip(g.users.filter(idle7).length, 'not active in 7+ days', 'warn')}${chip(count(s => s === 'Approved'), 'in progress', 'ok')}${chip(count(s => s === 'Passed'), 'completed', 'ok')}${chip(count(s => s === 'Pending'), 'pending', 'warn')}${chip(count(paIsSuspended), 'suspended', 'sus')}${chip(count(s => s === 'Denied'), 'denied', 'bad')}</summary>
             <div class="mc-table-wrap pa-table-wrap"><table class="mc-table pa-table">
                 <thead><tr><th style="width:30%;">Trainee</th><th>Program / tool</th><th>Status</th><th style="text-align:right;">Actions</th></tr></thead>
-                <tbody>${g.users.sort(byName).map(traineeRows).join('')}</tbody></table></div></details>`;
+                <tbody>${g.users.sort(order).map(traineeRows).join('')}</tbody></table></div></details>`;
     };
     const trainerSection = trainers.length ? `<details class="pa-batch pa-trainers" data-key="trainers" ontoggle="paToggle(this)"${isOpen('trainers', false) ? ' open' : ''}>
             <summary><span class="pa-caret" aria-hidden="true">▶</span><span class="pa-title">🧑‍🏫 Admins</span>
@@ -3173,8 +3236,7 @@ function renderProgramAccess() {
             <div class="mc-table-wrap pa-table-wrap"><table class="mc-table pa-table">
                 <thead><tr><th style="width:30%;">Admin</th><th>Username</th><th>Email</th><th>Program access</th></tr></thead>
                 <tbody>${trainers.map(u => `<tr><td class="pa-who"><div class="pa-name">${escapeHtml(u.fullName)}</div></td><td>${escapeHtml(u.username)}</td><td class="mc-sub">${escapeHtml(u.email || '')}</td><td>${u.status === 'Suspended' ? '<span class="mc-pill suspended">account suspended</span>' : '<span class="mc-pill approved">All programs</span>'}</td></tr>`).join('')}</tbody></table></div></details>` : '';
-    box.innerHTML = `<div class="pa-toolbar"><button class="btn-ghost" onclick="paExpandAll(true)">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false)">Collapse all</button></div>`
-        + batches.map(batchSection).join('');   // no Trainers section here: trainers need no grants, and they are listed once, under 👥 Accounts (the Users list)
+    box.innerHTML = toolbar + batches.map(batchSection).join('');   // no Trainers section here: trainers need no grants, and they are listed once, under 👥 Accounts (the Users list)
 }
 const PA_DONE = { APPROVE: 'Access approved.', DENY: 'Access revoked.', GRANT: 'Access granted.', MARK_PASSED: 'Marked as completed.', SUSPEND: 'Access suspended.', RESTORE: 'Access restored.', CLEAR: 'Request cleared.' };
 // 🧹 Standard Foundational Training: everyone revoked here before the course was told goes on its block list (topics.js FT_SWEEP)

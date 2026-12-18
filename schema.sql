@@ -23,11 +23,14 @@ CREATE TABLE IF NOT EXISTS trainee_lesson_access (trainee_username TEXT, lesson_
 CREATE TABLE IF NOT EXISTS paywall_links (item TEXT PRIMARY KEY, payment_url TEXT, updated_by TEXT, updated_at TEXT);
 CREATE TABLE IF NOT EXISTS payments (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL, item TEXT NOT NULL, item_label TEXT, currency TEXT NOT NULL, amount INTEGER NOT NULL, method TEXT, reference TEXT, payer_name TEXT, status TEXT NOT NULL DEFAULT 'Submitted', note TEXT, submitted_at TEXT DEFAULT (datetime('now')), decided_at TEXT, decided_by TEXT);
 CREATE INDEX IF NOT EXISTS payments_ref ON payments (reference);
+-- When each person was last here, kept past sign-out (functions/_last-active.js): used in DB; also made by the code on first use.
+CREATE TABLE IF NOT EXISTS last_active (username TEXT PRIMARY KEY, last_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS certificates (code TEXT PRIMARY KEY, username TEXT, full_name TEXT, topic_key TEXT, suite_name TEXT, issued_at TEXT, UNIQUE (username, topic_key));
 CREATE TABLE IF NOT EXISTS prices (item TEXT PRIMARY KEY, php INTEGER, usd INTEGER, php_was INTEGER, usd_was INTEGER, updated_by TEXT, updated_at TEXT);
 CREATE TABLE IF NOT EXISTS payment_settings (key TEXT PRIMARY KEY, value TEXT, updated_by TEXT, updated_at TEXT);
 -- Sign-up follow-through (functions/_follow-through.js, functions/_lesson-opens.js): used in TRAINING_DB; also made by the code on first use.
-CREATE TABLE IF NOT EXISTS lesson_opens (username TEXT NOT NULL, slug TEXT NOT NULL, first_at TEXT NOT NULL, PRIMARY KEY (username, slug));
+CREATE TABLE IF NOT EXISTS lesson_opens (username TEXT NOT NULL, slug TEXT NOT NULL, first_at TEXT NOT NULL, last_at TEXT, PRIMARY KEY (username, slug));
+-- (a lesson_opens made before last_at existed is given it by functions/_lesson-opens.js the first time it is used)
 CREATE TABLE IF NOT EXISTS signup_followup (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL UNIQUE, email TEXT NOT NULL, step INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'active', enrolled_at TEXT, next_at TEXT, last_sent_at TEXT, checked_at TEXT, stopped_at TEXT, stop_reason TEXT, returned_at TEXT, fail_count INTEGER NOT NULL DEFAULT 0);
 CREATE INDEX IF NOT EXISTS signup_followup_due ON signup_followup (status, next_at);
 CREATE TABLE IF NOT EXISTS signup_followup_sends (username TEXT NOT NULL, step INTEGER NOT NULL, email TEXT NOT NULL, day TEXT NOT NULL, sent_at TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (username, step), UNIQUE (email, day));

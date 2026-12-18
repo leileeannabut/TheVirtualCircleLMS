@@ -105,7 +105,7 @@ CREATE TABLE calsim_records (username TEXT, data TEXT);
 CREATE TABLE gcal_reviews (username TEXT); CREATE TABLE gcal_drafts (username TEXT); CREATE TABLE gcal_activity_checks (username TEXT);
 CREATE TABLE drafting_drafts (username TEXT); CREATE TABLE certificates (code TEXT PRIMARY KEY, username TEXT);
 CREATE TABLE community_members (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT, emails_off INTEGER DEFAULT 0);
-INSERT INTO lesson_opens VALUES ('p_lesson', 'some-lesson', '2026-01-01T00:00:00.000Z');
+INSERT INTO lesson_opens (username, slug, first_at) VALUES ('p_lesson', 'some-lesson', '2026-01-01T00:00:00.000Z');
 INSERT INTO submissions (trainee_username) VALUES ('p_submit');
 INSERT INTO simulator_results (username) VALUES ('p_sim');
 INSERT INTO calsim_records (username) VALUES ('p_calsim');
