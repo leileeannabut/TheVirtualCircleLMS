@@ -740,6 +740,8 @@
                 <div class="admin-tile">
                     <p id="announce-current-preview" style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:14px;">Welcome to The Virtual Circle VA Bootcamp.</p>
                     <textarea id="announce-text-input" placeholder="Type the message to broadcast in the ticker..." style="width:100%;min-height:70px;padding:10px;border:1px solid #e2e8f0;border-radius:6px;font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:13px;margin-bottom:12px;"></textarea>
+                    <!-- 📬 also emailed to every approved trainee who has not turned these emails off (functions/_learner-mail.js), in batches -->
+                    <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px;cursor:pointer;"><input type="checkbox" id="announce-email" checked style="width:18px;height:18px;"> Also email to learners</label>
                     <div style="display:flex; gap:8px; flex-wrap:wrap;">
                         <button class="btn-primary" style="border-radius:6px;padding:10px 16px;font-size:11px;" onclick="makeAnnouncement()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 10v4a1 1 0 0 0 1 1H7l6.5 4.5v-15L7 9H4.5a1 1 0 0 0-1 1z"/><path d="M17 9a4.5 4.5 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg>Broadcast Announcement</button>
                         <button class="btn-ghost" style="border-radius:6px;padding:10px 16px;" onclick="clearAnnouncement()">Clear Ticker</button>

@@ -76,7 +76,7 @@ for (const [name, mod, url] of [['/api/growth', apiGrowth, '/api/growth'], ['/ap
 let r = await call(apiGrowth, master, 'GET', '/api/growth');
 check(r.status === 200 && r.body.success && r.body.status.email === false && r.body.status.base === ORIGIN && r.body.status.tick.url === ORIGIN + '/api/growth/tick',
     'the Master Account sees the overview: email not set up, the site address from the request (no host written in the code)');
-check(r.body.jobs.map((j) => j.job).join() === 'social,nurture,blog,promo,followup' && r.body.jobs.every((j) => j.enabled), 'five jobs (the fifth: the sign-up follow-through), each switched on by default');
+check(r.body.jobs.map((j) => j.job).join() === 'social,nurture,blog,promo,followup,learner_mail' && r.body.jobs.every((j) => j.enabled), 'six jobs (the fifth: the sign-up follow-through; the sixth: the learner emails), each switched on by default');
 
 // ---------- settings ----------
 r = await call(apiGrowth, master, 'POST', '/api/growth', { action: 'SAVE_SETTINGS', settings: { canonical_url: 'http://insecure.example' } });

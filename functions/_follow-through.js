@@ -81,6 +81,7 @@ export async function ensureFollowUpTables(db) {
         catch (e) { try { await db.prepare(`ALTER TABLE ${table} ADD COLUMN ${col} ${type}`).run(); } catch (e2) { /* added meanwhile */ } }
     }
     await db.prepare(FOLLOWUP_TABLES[3]).run();
+    await db.prepare(AUTO_DAY_SQL).run();
     await ensureLessonOpens(db);
     made = true;
 }
@@ -122,7 +123,7 @@ export function signedUpAt(u) {
 
 /* ------------------------------------------------------------------ progress, and who is a subscriber */
 // (the cheapest and most likely first: nudgeFor asks for it alone before the rest)
-const PROBES = [
+export const PROBES = [
     ['lesson_opens', 'username', ''], ['submissions', 'trainee_username', ''], ['simulator_results', 'username', ''], ['calsim_records', 'username', ''],
     ['gcal_reviews', 'username', ''], ['gcal_drafts', 'username', ''], ['gcal_activity_checks', 'username', ''], ['drafting_drafts', 'username', ''],
     ['certificates', 'username', ''], ['trainee_topic_access', 'trainee_username', ` AND lower(status) IN ('passed', 'suspended-passed')`]
@@ -186,6 +187,9 @@ async function addressesOff(db, emails) {
     for (const part of chunks([...new Set(emails.filter(Boolean))], 90)) {
         for (const r of await rows(db.prepare(`SELECT lower(email) AS e FROM growth_leads WHERE status = 'unsubscribed' AND lower(email) IN (${marks(part)})`).bind(...part))) put(r.e, { username: null, status: 'unsubscribed', reason: 'Unsubscribed from our other emails' });
         for (const r of await rows(db.prepare(`SELECT lower(email) AS e FROM community_members WHERE emails_off = 1 AND lower(email) IN (${marks(part)})`).bind(...part))) put(r.e, { username: null, status: 'unsubscribed', reason: 'Unsubscribed from our other emails' });
+        // (📬 the learner emails: "stop all emails from us", and an address the mail service refused there: _learner-mail.js)
+        for (const r of await rows(db.prepare(`SELECT lower(email) AS e FROM learner_mail_prefs WHERE off_all = 1 AND lower(email) IN (${marks(part)})`).bind(...part))) put(r.e, { username: null, status: 'unsubscribed', reason: 'Unsubscribed from our other emails' });
+        for (const r of await rows(db.prepare(`SELECT lower(email) AS e FROM auto_mail_refused WHERE lower(email) IN (${marks(part)})`).bind(...part))) put(r.e, { username: null, status: 'refused', reason: 'The mail service refuses this address (seen on another email)' });
         for (const r of await rows(db.prepare(`SELECT lower(email) AS e, username, status FROM signup_followup WHERE status IN ('unsubscribed', 'refused') AND lower(email) IN (${marks(part)})`).bind(...part))) {
             put(r.e, { username: r.username, status: r.status, reason: r.status === 'refused' ? 'The mail service refuses this address (seen on another account)' : 'Unsubscribed on another account with this email address' });
         }
@@ -282,7 +286,17 @@ const afterSend = (db, row, step, at, nowMs) => {
         stopped_at = CASE WHEN ? = 1 THEN ? ELSE stopped_at END, stop_reason = CASE WHEN ? = 1 THEN 'All ${STEPS} emails sent' ELSE stop_reason END WHERE id = ? AND step < ?`)
         .bind(step, at, next, last ? 1 : 0, last ? 1 : 0, at, last ? 1 : 0, row.id, step).run();
 };
-const unclaim = (db, row, step, iso) => db.prepare(`DELETE FROM signup_followup_sends WHERE username = ? AND step = ? AND sent_at = ? AND done = 0`).bind(row.username, step, iso).run();
+const unclaim = async (db, row, step, iso) => {
+    await db.prepare(`DELETE FROM signup_followup_sends WHERE username = ? AND step = ? AND sent_at = ? AND done = 0`).bind(row.username, step, iso).run();
+    await db.prepare(`DELETE FROM auto_mail_day WHERE username = ? AND at = ? AND kind = ?`).bind(row.username, iso, 'followup-' + step).run();
+};
+// 📬 One automatic email an address a day, shared with the learner emails (_learner-mail.js): the day is claimed in
+// auto_mail_day (PRIMARY KEY (email, day)) too. → false when that address already had one today (this one waits).
+export const AUTO_DAY_SQL = `CREATE TABLE IF NOT EXISTS auto_mail_day (email TEXT NOT NULL, day TEXT NOT NULL, username TEXT, kind TEXT, at TEXT, PRIMARY KEY (email, day))`;
+const claimDay = async (db, row, step, email, day, iso) => {
+    const r = await db.prepare(`INSERT OR IGNORE INTO auto_mail_day (email, day, username, kind, at) VALUES (?, ?, ?, ?, ?)`).bind(email, day, row.username, 'followup-' + step, iso).run();
+    return !!(r.meta && r.meta.changes);
+};
 // The shared mail helper has no time limit of its own. A send that got no answer in time may still have gone out, so it is
 // never treated as "not sent": its claim stays (see SAFETY above).
 const inTime = (promise, ms) => {
@@ -400,6 +414,8 @@ export async function runFollowThrough(env, base, { manual = false, now = new Da
             // the claim: one row a (username, step), one a (email, day). Nobody else can send this one now.
             const claim = await db.prepare(`INSERT OR IGNORE INTO signup_followup_sends (username, step, email, day, sent_at, done) VALUES (?, ?, ?, ?, ?, 0)`).bind(row.username, step, email, day, iso).run();
             if (!(claim.meta && claim.meta.changes)) continue;   // (another run has it, or this address had one today)
+            // (a learner email went to this address today: this one goes on a later day)
+            if (!(await claimDay(db, row, step, email, day, iso))) { await unclaim(db, row, step, iso); continue; }
             // (the row as it is now: another run may have stopped or moved it since it was read)
             const cur = await db.prepare(`SELECT step, status FROM signup_followup WHERE id = ?`).bind(row.id).first();
             if (!cur || cur.status !== 'active' || cur.step !== row.step) { await unclaim(db, row, step, iso); continue; }

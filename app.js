@@ -1061,11 +1061,17 @@ async function makeAnnouncement() {
     const input = document.getElementById('announce-text-input');
     const text = input ? input.value.trim() : '';
     if (!text) { showToast('Please enter an announcement message.', 'error'); return; }
+    // 📬 "Also email to learners" (ticked by default): the emails go out in batches in the background (functions/_learner-mail.js)
+    const box = document.getElementById('announce-email');
+    const email = box ? !!box.checked : true;
     try {
-        await postJson('/api/announcement', { text });
+        const d = await postJson('/api/announcement', { text, email });
         if (input) input.value = '';
+        if (box) box.checked = true;
         playSound('announcement');
-        showToast('Announcement broadcast.', 'success', 3500, { skipSound: true });
+        const e = (d && d.email) || {};
+        showToast(e.queued ? 'Announcement broadcast. It is also being emailed to learners, in batches.' : e.duplicate ? 'Announcement broadcast. The same words were emailed a few minutes ago, so they are not emailed again.'
+            : e.error ? 'Announcement broadcast. ' + e.error : 'Announcement broadcast.', e.error ? 'error' : 'success', 4500, { skipSound: true });
         loadAnnouncement();
     } catch (e) {
         showToast(e.message, 'error');
