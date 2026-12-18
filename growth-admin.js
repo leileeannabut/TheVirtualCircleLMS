@@ -44,6 +44,7 @@
             [st.canonicalSet, st.canonicalSet ? 'Canonical URL set' : 'Canonical URL not set'], [!!st.lastTick, st.lastTick ? 'Jobs last checked ' + when(st.lastTick) + ' UTC' : 'Jobs not checked yet']
         ].map(([ok, t]) => `<span class="gr-chip ${ok ? 'ok' : 'warn'}">${esc(t)}</span>`).join('');
         fillSeo(); renderJobs(); renderLog(); renderWindows(); fillAuto();
+        loadFollow();
         $('t-min').textContent = st.tick.minutes; $('t-url').textContent = st.tick.url;
         if ($('t-key').dataset.shown !== '1') $('t-key').textContent = st.tick.keySet ? 'Set (hidden: make a new one if you lost it)' : 'Not made yet';
     }
@@ -84,7 +85,8 @@
         social: ['Daily social posts', 'A post for Facebook, Instagram, TikTok, LinkedIn and X each day, with hashtags and a tracked link.'],
         nurture: ['Email nurture', 'The email sequence for funnel leads (consent given), through Postmark. Stops when they register, pay or unsubscribe.'],
         blog: ['Auto SEO blog', 'A new article about one of the Suites every few days, at /blog (in the sitemap and llms.txt, IndexNow pinged).'],
-        promo: ['Referral & promo pushes', 'Starts and ends the promo windows, and feeds the active offer into posts, emails and funnel banners.']
+        promo: ['Referral & promo pushes', 'Starts and ends the promo windows, and feeds the active offer into posts, emails and funnel banners.'],
+        followup: ['Sign-up follow-through', 'Friendly reminder emails for people who signed up and have not started yet. Stops when they start or unsubscribe. The numbers are in the card below.']
     };
     function renderJobs() {
         $('a-jobs').innerHTML = S.jobs.map((j) => `<div class="gr-job"><label class="gr-switch" title="Switch on or off"><input type="checkbox" data-job="${esc(j.job)}" ${j.enabled ? 'checked' : ''} aria-label="${esc(JOB_INFO[j.job][0])} on"><span></span></label>
@@ -98,6 +100,40 @@
             try { const d = await api('/api/growth', { action: 'RUN', job: b.dataset.run }); alert(d.result.note); } catch (e) { alert(e.message); }
             await loadOverview(); loadPosts(); loadBlog();
         }));
+    }
+    // ---- 🔔 the sign-up follow-through: a read-only summary and a test email (/api/follow-through)
+    async function loadFollow() {
+        if (!$('ft-kv')) return;
+        let f;
+        try { f = (await api('/api/follow-through?view=summary')).summary; } catch (e) { $('ft-kv').innerHTML = `<b>Summary</b><span>${esc(e.message)}</span>`; return; }
+        const st = f.stopped, n = (v) => esc(String(v));
+        $('ft-note').innerHTML = (f.on ? '' : '<div class="gr-note">The follow-through is switched off, so no reminder email goes out. Switch it on in the Jobs list above.</div>')
+            + (f.email ? '' : `<div class="gr-note">Email is not set up yet (POSTMARK_SERVER_TOKEN and EMAIL_FROM), so no reminder email goes out. ${n(f.dueNow)} sign-up(s) are waiting and get the emails once it is.</div>`);
+        $('ft-kv').innerHTML = [
+            ['In the sequence now', `${n(f.active)} (${n(f.notYetEmailed)} not emailed yet, ${n(f.dueNow)} due now)`],
+            ['Emails sent', f.sentByStep.map((v, i) => `email ${i + 1}: ${n(v)}`).join(' · ') + ` (today: ${n(f.sentToday)} of at most ${n(f.limits.perDay)})`
+                + (f.unconfirmed ? `. Not confirmed by the mail service and not sent again: ${n(f.unconfirmed)}` : '')],
+            ['Came back after an email', `${n(f.cameBack)} of ${n(f.emailed)} emailed (${n(f.startedAfter)} of them started the training)`],
+            ['Stopped', `started the training: ${n(st.progress)} · subscribed: ${n(st.subscribed)} · all emails sent: ${n(st.finished)} · unsubscribed: ${n(st.unsubscribed)} · address refused: ${n(st.refused)} · account not active: ${n(st.gone)}`],
+            ['Never in the sequence', `had already started: ${n(f.never.already)} · already a subscriber: ${n(f.never.subscribed)} · second account on one email address: ${n(f.never.duplicate)}`],
+            ['Last checked', f.last.at ? `${esc(when(f.last.at))} UTC (${esc(f.last.by || 'schedule')}): ${esc(f.last.note || '')}` : 'Not yet. It runs by itself within the hour.'],
+            ['Last email sent', f.last.lastSentAt ? esc(when(f.last.lastSentAt)) + ' UTC' : 'None yet'],
+            ['The site\'s clock', f.clock.at ? `last ran ${esc(when(f.clock.at))} UTC, started by ${f.clock.by === 'cron' ? 'the outside cron' : 'a visit to the site'}` : 'Has not run yet']
+        ].map(([k, v]) => `<b>${esc(k)}</b><span>${v}</span>`).join('');
+    }
+    if ($('ft-test')) {
+        try { $('ft-to').value = localStorage.getItem('tvc_followup_test_to') || ''; } catch (e) { /* typed again */ }
+        $('ft-test').addEventListener('click', async () => {
+            const to = $('ft-to').value.trim();
+            if (!to) { say($('ft-msg'), 'Type the email address the test should go to.'); return; }
+            $('ft-test').disabled = true;
+            try {
+                await api('/api/follow-through', { action: 'TEST', to, step: $('ft-step').value });
+                try { localStorage.setItem('tvc_followup_test_to', to); } catch (e) { /* not kept */ }
+                say($('ft-msg'), 'Sent to ' + to + '. It goes to that address only.', true);
+            } catch (e) { say($('ft-msg'), e.message); }
+            $('ft-test').disabled = false;
+        });
     }
     function renderLog() {
         $('a-log').innerHTML = S.log.length ? S.log.map((l) => `<tr><td style="white-space:nowrap">${esc(when(l.at))}</td><td>${esc(l.job)}</td><td><span class="gr-pill ${esc(l.status)}">${esc(l.status)}</span></td><td>${esc(l.note)}</td></tr>`).join('')

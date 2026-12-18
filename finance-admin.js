@@ -1,7 +1,7 @@
 // 💰 Master Control → Program Access: Financials (functions/api/payments.js). The Master Account's only: revenue in pesos and
 // dollars, payments waiting to be verified, the full ledger (verify, reject, refund, CSV export), a payment taken another way,
 // the price of every Suite and the Full Suite (payment is per Suite, never per day), and the four ways subscribers pay:
-// GCash, bank transfer, Wise and PayPal (subscribers only ever see these masked).
+// GCash, GoTyme, bank transfer, Wise and PayPal (subscribers only ever see these masked).
 (function () {
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const money = (minor, cur) => (cur === 'USD' ? '$' : '₱') + ((minor || 0) / 100).toLocaleString('en-US', { minimumFractionDigits: (minor || 0) % 100 ? 2 : 0, maximumFractionDigits: 2 });
@@ -114,7 +114,7 @@
           ${months.length ? `<div class="fi-h">Peso revenue by month</div><div class="fi-bars">${months.map((m) => `<div class="fi-bar"><span>${money(s.byMonth[m].PHP, 'PHP')}</span><i style="height:${Math.round(s.byMonth[m].PHP / max * 100)}%"></i></div>`).join('')}</div>
             <div class="fi-axis">${months.map((m) => `<span>${new Date(m + '-01T00:00:00').toLocaleString([], { month: 'short', year: '2-digit' })}</span>`).join('')}</div>` : ''}
           <div class="fi-h">Waiting to verify (${pend.length})</div>
-          ${pend.length ? ledgerTable(pend) : '<p class="fi-note">Nothing waiting. When a subscriber pays, check the reference in your GCash, bank, Wise or PayPal app, then Verify it here.</p>'}`;
+          ${pend.length ? ledgerTable(pend) : '<p class="fi-note">Nothing waiting. A payment made online (PayMongo) is confirmed by PayMongo and unlocks the Suite by itself: it never waits here. Only a payment sent with a typed reference (GCash QR, GoTyme, bank, Wise, PayPal) waits here: you also get an email for each one, with buttons to unlock or reject it. Check the reference in that app, then Verify it here or from the email. An online payment shows here only if something did not add up, with the reason in its note.</p>'}`;
     }
 
     function ledgerTable(rows) {
@@ -142,7 +142,7 @@
             <label>For<select id="fi-r-item">${itemOptions()}</select></label>
             <label>Currency<select id="fi-r-cur"><option>PHP</option><option>USD</option></select></label>
             <label>Amount<input id="fi-r-amt" inputmode="decimal" placeholder="1500"></label>
-            <label>Method<select id="fi-r-method"><option>GCash</option><option>Bank transfer</option><option>Wise</option><option>PayPal</option><option>Cash</option><option>Other</option></select></label>
+            <label>Method<select id="fi-r-method"><option>GCash</option><option>GoTyme</option><option>Bank transfer</option><option>Wise</option><option>PayPal</option><option>Cash</option><option>Other</option></select></label>
             <label>Reference <span class="fi-muted">(optional)</span><input id="fi-r-ref"></label>
             <label>Note <span class="fi-muted">(optional)</span><input id="fi-r-note"></label>
             <button class="fi-btn" onclick="fiRecord()">Record payment</button>
@@ -166,25 +166,25 @@
     function prices() {
         const head = '<thead><tr><th>Item</th><th>Pesos (₱)</th><th>Original ₱</th><th>Dollars ($)</th><th>Original $</th><th></th></tr></thead>';
         const nLessons = (key) => lessons.filter((l) => l.track === key).length;
-        return `<p class="fi-note">Payment is per Suite: one price opens every lesson (day) in it and its program. Leave a price blank to not sell it in that currency. Fill in an <b>original</b> price to show a discount: subscribers see it struck through (<s>₱499</s> ₱299). Pesos are paid by GCash or bank transfer, dollars by Wise or PayPal.</p>
+        return `<p class="fi-note">Payment is per Suite: one price opens every lesson (day) in it and its program. Leave a price blank to not sell it in that currency. Fill in an <b>original</b> price to show a discount: subscribers see it struck through (<s>₱499</s> ₱299). Pesos are paid by GCash, GoTyme or bank transfer, dollars by Wise or PayPal.</p>
           <div class="fi-scroll"><table class="fi-table">${head}<tbody>${priceRow('suite', '♛ Full Suite (everything)')}</tbody></table></div>
           <div class="fi-h">Suites</div><div class="fi-scroll"><table class="fi-table">${head}<tbody>${topics.map((t) => priceRow('topic:' + t.key, t.name + (nLessons(t.key) ? ` · ${nLessons(t.key)} lessons` : ''))).join('')}</tbody></table></div>
           <div class="fi-msg" id="fi-p-msg"></div>`;
     }
 
-    const WAYS = [['gcash', 'GCash', '₱ pesos', ['name', 'number', 'qr']], ['bank', 'Bank account', '₱ pesos', ['bank', 'name', 'number', 'qr']],
+    const WAYS = [['gcash', 'GCash', '₱ pesos', ['name', 'number', 'qr']], ['gotyme', 'GoTyme', '₱ pesos', ['name', 'number', 'qr']], ['bank', 'Bank account', '₱ pesos', ['bank', 'name', 'number', 'qr']],
         ['wise', 'Wise', '$ dollars', ['name', 'email', 'link', 'qr']], ['paypal', 'PayPal', '$ dollars', ['name', 'email', 'link', 'qr']]];
     const FIELD = { bank: ['Bank', 'BDO, BPI, UnionBank…'], name: ['Account name (private: never shown)', ''], number: ['Account number', ''], email: ['Email', ''], link: ['Payment link', 'https://…'] };
     function settings() {
         const m = data.settings.methods || {};
         return `<p class="fi-note">The ways subscribers pay. They never see your account name or email: every account shows as paid to the <b>payee name</b> below, with the number masked (e.g. 0917 ••• •567). Only you see the full details here.</p>
-          <p class="fi-note" style="margin:0 0 12px">${data.settings.online ? '🌐 <b>Pay online (PayMongo) is on</b>: subscribers can pay with GCash, Maya, a card or GrabPay on the website, and the Suite unlocks by itself. Those payments appear in the ledger as Verified.' : '🌐 Pay online (PayMongo) is off. Add the <code>PAYMONGO_SECRET_KEY</code> secret in Cloudflare to turn it on (SETUP.md).'}</p>
+          <p class="fi-note" style="margin:0 0 12px">${data.settings.online ? '🌐 <b>Pay online (PayMongo) is on</b>: subscribers can pay with GCash, Maya, a card or GrabPay on the website, and the Suite unlocks by itself the moment PayMongo confirms the payment. Those payments appear in the ledger as Verified, with nothing for you to do. A refund you make in PayMongo locks the Suite again by itself.' : '🌐 Pay online (PayMongo) is off. Add the <code>PAYMONGO_SECRET_KEY</code> secret in Cloudflare to turn it on (SETUP.md).'}</p>
           <div class="fi-form"><label>Payee name (what subscribers see)<input id="fi-s-payee" value="${esc(data.settings.payeeName || '')}" maxlength="80" placeholder="TVC Learning Suite"></label></div>
           <div class="fi-ways">${WAYS.map(([k, title, cur, fields]) => { const v = m[k] || {}; return `<div class="fi-way"><div class="fi-way-h"><b>${title}</b><span>${cur}</span>${v.ready ? '<i>On</i>' : '<i class="off">Off</i>'}</div>
-            ${fields.filter((f) => f !== 'qr').map((f) => `<label>${FIELD[f][0]}${k === 'gcash' && f === 'number' ? ' (09XX XXX XXXX)' : ''}<input data-w="${k}" data-f="${f}" value="${esc(v[f] || '')}" placeholder="${esc(FIELD[f][1])}"${f === 'number' ? ' inputmode="numeric"' : ''}></label>`).join('')}
+            ${fields.filter((f) => f !== 'qr').map((f) => `<label>${FIELD[f][0]}${k === 'gcash' && f === 'number' ? ' (09XX XXX XXXX)' : k === 'gotyme' && f === 'number' ? ' (GoTyme account number)' : ''}<input data-w="${k}" data-f="${f}" value="${esc(v[f] || '')}" placeholder="${esc(FIELD[f][1])}"${f === 'number' ? ' inputmode="numeric"' : ''}></label>`).join('')}
             <div class="fi-qr">${v.qr ? `<img id="fi-qr-${k}" src="${esc(v.qr)}" alt="${title} QR">` : `<img id="fi-qr-${k}" alt="" style="display:none">`}
               <div><label class="fi-file">QR code<input type="file" data-qr="${k}" accept="image/png,image/jpeg,image/webp"></label>${v.qr ? `<button type="button" class="fi-btn ghost" onclick="fiClearQr('${k}')">Remove QR</button>` : ''}</div></div></div>`; }).join('')}</div>
-          <p class="fi-note" style="margin-top:12px">GCash QR: Profile → My QR Codes → Download. Bank: your app's QR Ph / InstaPay receive QR. PayPal: a paypal.me link fills in the amount by itself.</p>
+          <p class="fi-note" style="margin-top:12px">GCash QR: Profile → My QR Codes → Download. GoTyme: your app's QR Ph receive QR. Bank: your app's QR Ph / InstaPay receive QR. PayPal: a paypal.me link fills in the amount by itself.</p>
           <div class="fi-form"><label>Note shown at checkout<input id="fi-s-note" value="${esc(data.settings.paymentsNote)}" maxlength="300" placeholder="We verify payments within the day."></label></div>
           <p style="margin-top:16px"><button class="fi-btn gold" onclick="fiSettings()">Save payment details</button></p><div class="fi-msg" id="fi-s-msg"></div>`;
     }
@@ -274,7 +274,7 @@
         if (!box) return;
         if (!data) { box.innerHTML = ''; return; }
         const tabs = [['overview', 'Overview'], ['ledger', 'Ledger'], ['prices', 'Suite prices'], ['settings', 'Payment methods'], ['promo', '🎁 Promo'], ['funnel', '📈 Funnel']];
-        box.innerHTML = `<div class="fi-wrap"><div class="fi-head"><div><h3>Financials</h3><p>GCash, bank, Wise and PayPal payments, verified by you. Master Account only.</p></div>
+        box.innerHTML = `<div class="fi-wrap"><div class="fi-head"><div><h3>Financials</h3><p>GCash, GoTyme, bank, Wise and PayPal payments, verified by you. Master Account only.</p></div>
             <div class="fi-tabs">${tabs.map(([k, n]) => `<button type="button" aria-pressed="${k === tab}" onclick="fiTab('${k}')">${n}${k === 'overview' && data.summary.pending ? ` (${data.summary.pending})` : ''}</button>`).join('')}</div></div>
           <div class="fi-body">${{ overview, ledger, prices, settings, promo: promoTab, funnel: funnelTab }[tab]()}</div></div>`;
         document.querySelectorAll('#finance-panel input[data-qr]').forEach((f) => f.onchange = () => readQr(f.dataset.qr, f.files[0]));
@@ -319,7 +319,7 @@
         const p = data.ledger.find((x) => x.id === id) || {};
         const what = `${money(p.amount, p.currency)} from ${p.username} (${p.reference || 'no reference'})`;
         let note = '';
-        if (action === 'VERIFY' && !confirm(`Verify ${what}?\n\nCheck the reference in your GCash, bank, Wise or PayPal app first. This unlocks ${itemName(p.item)} for them.`)) return;
+        if (action === 'VERIFY' && !confirm(`Verify ${what}?\n\nCheck the reference in your GCash, GoTyme, bank, Wise or PayPal app first. This unlocks ${itemName(p.item)} for them.`)) return;
         if (action === 'REJECT') { note = prompt(`Reject ${what}? Why (shown in the ledger)`, 'No matching payment found'); if (note === null) return; }
         if (action === 'REFUND') { note = prompt(`Refund ${what}? This locks ${itemName(p.item)} again. Note:`, 'Refunded'); if (note === null) return; }
         try { await api({ action, id, note }); await load(); if (typeof window.loadUnlocks === 'function') window.loadUnlocks(); }
