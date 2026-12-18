@@ -128,7 +128,7 @@ const SHOTS = {
     'trainer-program-link': { who: TRAINEE, q: '?program=reception', go: caseTab('MC-01', 'profile') },
     'trainer-monitoring': { who: ADMIN, go: mc('monitoring') },
     'trainer-library': { who: ADMIN, go: async (p) => { await p.evaluate(() => openTrainingLibrary()); } },
-    'trainer-case-header': { who: ADMIN, go: caseTab('MC-01', 'profile'), clip: { x: 280, y: 0, width: 1000, height: 560 } },
+    'trainer-case-header': { who: ADMIN, go: caseTab('MC-01', 'profile'), clip: mainTop(560) },
     'trainer-caller-scenarios': { who: ADMIN, go: async (p) => { await caseTab('MC-01', 'profile')(p); await p.evaluate(() => openCallsPanel()); } },
     'trainer-reception': { who: ADMIN, go: async (p) => { await p.evaluate(() => { openFrontDeskDrill(); fddResults(); }); await p.waitForTimeout(600);
         await p.evaluate(() => { const h = [...document.querySelectorAll('#fdd-panel h4')].find(e => /Team results/.test(e.textContent)); if (h) h.scrollIntoView({ block: 'start' }); }); } },
@@ -138,6 +138,12 @@ const SHOTS = {
     'trainer-firm-calendar': { who: ADMIN, go: async (p) => { await p.evaluate(() => openFirmCalendar()); } }
 };
 
+// A crop of the main area from its top: everything right of the sidebar and under the top bar, wherever those end
+// (measured on the page, so the crop follows the layout instead of assuming the sidebar's width).
+function mainTop(height) {
+    return async (p) => p.evaluate((h) => { const m = document.querySelector('#app-shell > main').getBoundingClientRect();
+        const x = Math.max(0, Math.round(m.left)), y = Math.max(0, Math.round(m.top)); return { x, y, width: Math.round(innerWidth - x), height: Math.min(h, innerHeight - y) }; }, height);
+}
 let base, CAL;
 (async () => {
     CAL = await import(require('url').pathToFileURL(path.join(ROOT, 'functions/_calendar.js')).href);
@@ -151,7 +157,7 @@ let base, CAL;
         const page = await open(browser, s.who, s.q);
         await s.go(page); await page.waitForTimeout(900);
         const file = path.join(OUT, name + '.jpg');
-        await page.screenshot({ path: file, type: 'jpeg', quality: 80, clip: s.clip });
+        await page.screenshot({ path: file, type: 'jpeg', quality: 80, clip: typeof s.clip === 'function' ? await s.clip(page) : s.clip });
         console.log(`${name}.jpg  ${Math.round(fs.statSync(file).size / 1024)} KB`);
         await page.context().close();
     }

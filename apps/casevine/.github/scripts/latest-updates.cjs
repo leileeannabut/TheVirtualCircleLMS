@@ -46,7 +46,7 @@ const noteRow = (date, text) => `<tr><td><div contenteditable="true" class="text
     sql.exec(`CREATE TABLE users (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT UNIQUE, user_type TEXT, status TEXT);
         CREATE TABLE heartbeats (username TEXT PRIMARY KEY, full_name TEXT, batch_id TEXT, user_type TEXT, current_case TEXT, last_seen TEXT);
         CREATE TABLE case_repository (id INTEGER PRIMARY KEY, case_id TEXT, client_name TEXT, phase TEXT, is_draft INTEGER, owner_username TEXT, owner_batch_id TEXT,
-            submitted_by TEXT, submitted_by_batch TEXT, submitted_at TEXT, med_total TEXT, date_of_loss TEXT, content TEXT, created_at TEXT, updated_at TEXT);
+            submitted_by TEXT, submitted_by_batch TEXT, submitted_at TEXT, med_total TEXT, date_of_loss TEXT, sol_bar TEXT, content TEXT, created_at TEXT, updated_at TEXT);   -- (sol_bar: as schema.sql; the case list now returns it as solBar)
         INSERT INTO users (username, user_type, status) VALUES ('tia', 'Trainee', 'Approved'), ('ben', 'Trainee', 'Approved'), ('trainer-ci', 'Admin', 'Approved');
         INSERT INTO heartbeats (username, last_seen) VALUES ('tia', datetime('now')), ('ben', datetime('now')), ('trainer-ci', datetime('now'));`);
     const add = sql.prepare(`INSERT INTO case_repository (id, case_id, client_name, phase, is_draft, owner_username, submitted_by, date_of_loss, content, created_at, updated_at)
