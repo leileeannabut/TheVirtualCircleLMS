@@ -161,16 +161,18 @@ sql.exec('UPDATE site_state SET locked = 0');
     for (let i = 0; i < 21; i++) last = await post(register, signUp({ username: 'burst' + i, email: `burst${i}@example.com` }), from);
     if (last.status !== 429 || rowOf('burst20')) fail(`the 21st sign-up in an hour from one connection should be refused: ${last.status}`);
     if (!rowOf('burst4') || rowOf('burst4').status !== 'Approved') fail('the 5th sign-up from one connection should still be let in');
-    if (!rowOf('burst5') || rowOf('burst5').status !== 'Pending' || rowOf('burst5').batch_id) fail(`the 6th sign-up in an hour from one connection should wait for an administrator: ${JSON.stringify(rowOf('burst5'))}`);
-    if (!rowOf('burst19') || rowOf('burst19').status !== 'Pending') fail('the 20th sign-up from one connection should be taken, and wait');
-    const madeHere = sql.prepare("SELECT COUNT(*) AS n FROM users WHERE username LIKE 'burst%' AND status = 'Approved'").get().n;
-    if (madeHere !== 5) fail(`one connection was let in ${madeHere} times in an hour: the limit is 5`);
+    // (no sign-up waits for an administrator: up to the refusal, every one is let in, and only noted in the log)
+    if (!rowOf('burst5') || rowOf('burst5').status !== 'Approved') fail(`the 6th sign-up in an hour from one connection should be let in (nothing waits): ${JSON.stringify(rowOf('burst5'))}`);
+    if (!rowOf('burst19') || rowOf('burst19').status !== 'Approved') fail('the 20th sign-up from one connection should be let in (nothing waits)');
+    if (sql.prepare("SELECT COUNT(*) AS n FROM users WHERE username LIKE 'burst%' AND status = 'Pending'").get().n) fail('a sign-up from a busy connection was left waiting');
     r = await post(register, signUp({ username: 'elsewhere', email: 'elsewhere@example.com' }));
     if (r.status !== 200 || r.data.status !== 'Approved') fail(`another connection was held up by the first one's limit: ${r.status}`);
     const tight = { headers: { 'CF-Connecting-IP': '203.0.113.78' }, env: { ...env, REGISTER_RATE_LIMIT: '1' } };
     r = await post(register, signUp({ username: 'tight1', email: 'tight1@example.com' }), tight);
     const r2 = await post(register, signUp({ username: 'tight2', email: 'tight2@example.com' }), tight);
-    if (r.data.status !== 'Approved' || r2.data.status !== 'Pending') fail(`REGISTER_RATE_LIMIT should set how many one connection is let in an hour: ${r.data.status} ${r2.data.status}`);
+    let refusedAt = 0;
+    for (let i = 3; i <= 6 && !refusedAt; i++) if ((await post(register, signUp({ username: 'tight' + i, email: `tight${i}@example.com` }), tight)).status === 429) refusedAt = i;
+    if (r.data.status !== 'Approved' || r2.data.status !== 'Approved' || refusedAt !== 5) fail(`REGISTER_RATE_LIMIT should set when one connection is refused (4 times the limit): ${r.data.status} ${r2.data.status} refused at ${refusedAt}`);
     // an attempt that makes no account (the username is taken) does not use up the connection's let-ins
     const fumble = { headers: { 'CF-Connecting-IP': '203.0.113.79' }, env: { ...env, REGISTER_RATE_LIMIT: '2' } };
     for (let i = 0; i < 3; i++) await post(register, signUp({ username: 'tess', email: `fumble${i}@example.com` }), fumble);
@@ -180,7 +182,7 @@ sql.exec('UPDATE site_state SET locked = 0');
     const dayKey = '203.0.113.80', hourNow = Math.floor(Date.now() / 3600000);
     sql.prepare('INSERT INTO register_rate (ip, bucket, hits, made) VALUES (?, ?, 10, 10)').run(dayKey, hourNow - 5);
     r = await post(register, signUp({ username: 'dayfull', email: 'dayfull@example.com' }), { headers: { 'CF-Connecting-IP': dayKey } });
-    if (r.status !== 200 || r.data.status !== 'Pending') fail(`the 11th sign-up in a day from one connection should wait for an administrator: ${r.status} ${JSON.stringify(r.data)}`);
+    if (r.status !== 200 || r.data.status !== 'Approved') fail(`the 11th sign-up in a day from one connection should be let in (nothing waits): ${r.status} ${JSON.stringify(r.data)}`);
     sql.prepare('INSERT INTO register_rate (ip, bucket, hits, made) VALUES (?, ?, 10, 10)').run('203.0.113.81', hourNow - 30);
     r = await post(register, signUp({ username: 'dayold', email: 'dayold@example.com' }), { headers: { 'CF-Connecting-IP': '203.0.113.81' } });
     if (r.data.status !== 'Approved') fail(`sign-ups from more than a day ago should not count against a connection: ${JSON.stringify(r.data)}`);
@@ -188,7 +190,8 @@ sql.exec('UPDATE site_state SET locked = 0');
     const v6 = (tail) => ({ headers: { 'CF-Connecting-IP': '2001:db8:aa:bb:' + tail }, env: { ...env, REGISTER_RATE_LIMIT: '2' } });
     const six = [];
     for (const [i, tail] of ['1:2:3:4', 'ffff::1', '0:0:0:9'].entries()) six.push((await post(register, signUp({ username: 'six' + i, email: `six${i}@example.com` }), v6(tail))).data.status);
-    if (six.join() !== 'Approved,Approved,Pending') fail(`addresses in one IPv6 /64 should share one limit: ${six}`);
+    for (let i = 3; i < 9; i++) six.push((await post(register, signUp({ username: 'six' + i, email: `six${i}@example.com` }), v6('0:0:0:' + (i + 10)))).status);
+    if (six.slice(0, 3).join() !== 'Approved,Approved,Approved' || six[8] !== 429 || six.slice(3, 8).some(x => x !== 200)) fail(`addresses in one IPv6 /64 should share one limit (refused past 4 times it): ${six}`);
     r = await post(register, signUp({ username: 'six_other', email: 'six_other@example.com' }), { headers: { 'CF-Connecting-IP': '2001:db8:aa:cc::1' }, env: { ...env, REGISTER_RATE_LIMIT: '2' } });
     if (r.data.status !== 'Approved') fail(`another IPv6 /64 is another connection: ${JSON.stringify(r.data)}`);
     if (utils.connectionKey(new Request('http://x', { headers: { 'CF-Connecting-IP': '2001:DB8::1' } })) !== utils.connectionKey(new Request('http://x', { headers: { 'CF-Connecting-IP': '2001:db8:0:0:ffff::2' } }))) fail('connectionKey should give one key for a whole IPv6 /64, however the address is written');
@@ -197,7 +200,7 @@ sql.exec('UPDATE site_state SET locked = 0');
 {
     const count = sql.prepare("SELECT COUNT(*) AS n FROM users WHERE user_type = 'Trainee'").get().n;
     r = await post(register, signUp({ username: 'overcap', email: 'overcap@example.com' }), { env: { ...env, REGISTER_DAY_CAP: String(count) } });
-    if (r.status !== 200 || r.data.status !== 'Pending' || rowOf('overcap').status !== 'Pending') fail(`past the daily cap a sign-up should wait for an administrator: ${r.status} ${JSON.stringify(r.data)}`);
+    if (r.status !== 200 || r.data.status !== 'Approved') fail(`past the daily cap a sign-up should still be let in (nothing waits): ${r.status} ${JSON.stringify(r.data)}`);
     r = await post(register, signUp({ username: 'wayover', email: 'wayover@example.com' }), { env: { ...env, REGISTER_DAY_CAP: '1' } });
     if (r.status !== 429 || rowOf('wayover')) fail(`far past the daily cap sign-ups should be refused for the day: ${r.status}`);
 }
@@ -206,25 +209,24 @@ sql.prepare("INSERT INTO deleted_users (username, user_type, email, full_name, d
 r = await post(register, signUp({ username: 'gone' }));
 if (r.status !== 409) fail(`a revoked account's username should stay retired: ${r.status}`);
 r = await post(register, signUp({ username: 'gone_again', email: 'gone@example.com' }));
-if (r.status !== 200 || rowOf('gone_again').status !== 'Pending') fail(`a revoked person signing up again should wait for an administrator, not be let in: ${r.status} ${JSON.stringify(r.data)}`);
+if (r.status !== 403 || rowOf('gone_again')) fail(`a revoked person signing up again should be refused, not let in: ${r.status} ${JSON.stringify(r.data)}`);
 r = await signIn('gone_again', signUp().password);
 if (r.status === 200 || r.cookie) fail('a revoked person signed up again and signed in');
 r = await post(register, signUp({ username: 'nia_again' }));   // nia@example.com was declined above
-if (r.status !== 200 || rowOf('nia_again').status !== 'Pending') fail(`a declined person signing up again should wait for an administrator: ${r.status} ${JSON.stringify(r.data)}`);
+if (r.status !== 403 || rowOf('nia_again')) fail(`a declined person signing up again should be refused: ${r.status} ${JSON.stringify(r.data)}`);
 // ...nor under a new username AND a new email address: emails are not confirmed, so the name is what is compared
 {
     const held = (username) => { const l = sql.prepare("SELECT details FROM activity_log WHERE action = 'register' AND actor_username = ?").get(username); return l ? (JSON.parse(l.details).held || []).join('; ') : ''; };
     r = await post(register, signUp({ username: 'gone_newmail', email: 'fresh1@example.com', firstName: 'Gone', lastName: 'Person' }));
-    if (r.status !== 200 || rowOf('gone_newmail').status !== 'Pending') fail(`a revoked person back with a new username and a new email should wait for an administrator: ${r.status} ${JSON.stringify(r.data)}`);
-    if (!/same name/.test(held('gone_newmail'))) fail(`the activity log should say why a sign-up was held: ${held('gone_newmail')}`);
+    if (r.status !== 409 || r.data.code !== 'NAME_IN_USE' || rowOf('gone_newmail')) fail(`a revoked person back with a new username and a new email should be refused: ${r.status} ${JSON.stringify(r.data)}`);
     sql.prepare("INSERT INTO deleted_users (username, user_type, email, full_name, deleted_by, deleted_at) VALUES ('gone2', 'Trainee', 'gone2@example.com', 'María Q. Dela Cruz Jr.', 'tess', datetime('now'))").run();
     r = await post(register, signUp({ username: 'maria_back', email: 'fresh2@example.com', firstName: 'maria', lastName: 'DELA-CRUZ' }));
-    if (rowOf('maria_back').status !== 'Pending') fail('a revoked name written with other capitals, accents and punctuation (and a middle initial on file) should still be held');
+    if (rowOf('maria_back')) fail('a revoked name written with other capitals, accents and punctuation (and a middle initial on file) should still be refused');
     // a suspended account's person, and a declined one
     sql.prepare("INSERT INTO users (first_name, last_name, email, user_type, username, status, batch_id) VALUES ('Sam', 'Suspended', 'sam@example.com', 'Trainee', 'sam', 'Suspended', 'B010126'), ('Dee', 'Declined', 'dee@example.com', 'Trainee', 'dee', 'Rejected', 'B010126')").run();
     for (const [first, last, name] of [['Sam', 'Suspended', 'sam_two'], ['Dee', 'Declined', 'dee_two']]) {
         r = await post(register, signUp({ username: name, email: name + '@example.com', firstName: first, lastName: last }));
-        if (r.status !== 200 || rowOf(name).status !== 'Pending') fail(`${first} ${last} signing up again with a new username and email should wait for an administrator: ${r.status} ${JSON.stringify(r.data)}`);
+        if (r.status !== 409 || rowOf(name)) fail(`${first} ${last} signing up again with a new username and email should be refused: ${r.status} ${JSON.stringify(r.data)}`);
         r = await signIn(name, signUp().password);
         if (r.status === 200 || r.cookie) fail(`${first} ${last} walked back in under a new username and email`);
     }
@@ -233,22 +235,22 @@ if (r.status !== 200 || rowOf('nia_again').status !== 'Pending') fail(`a decline
     r = await post(register, signUp({ username: 'real_one', email: 'real_one@example.com', firstName: 'Rhea', lastName: 'Real' }));
     if (r.data.status !== 'Approved') fail(`the first Rhea Real should be let in: ${JSON.stringify(r.data)}`);
     r = await post(register, signUp({ username: 'copycat', email: 'copycat@example.com', firstName: ' rhea ', lastName: 'REAL', mi: 'X' }));
-    if (r.status !== 200 || r.data.status !== 'Pending' || r.data.canSignIn !== false || rowOf('copycat').status !== 'Pending' || rowOf('copycat').batch_id) fail(`a sign-up with the name of an existing account should wait for an administrator: ${r.status} ${JSON.stringify(r.data)}`);
+    if (r.status !== 409 || r.data.code !== 'NAME_IN_USE' || rowOf('copycat')) fail(`a sign-up with the name of an existing account should be refused: ${r.status} ${JSON.stringify(r.data)}`);
     r = await signIn('copycat', signUp().password);
     if (r.status === 200 || r.cookie) fail('a sign-up that took an existing trainee\'s name signed in');
     // ...however the middle initial and suffix on file are folded into the two boxes (Case Circle reads them both ways)
     sql.prepare("INSERT INTO users (first_name, mi, last_name, suffix, email, user_type, username, status, batch_id) VALUES ('Ivo', 'Q', 'Initial', 'Jr.', 'ivo@example.com', 'Trainee', 'ivo', 'Approved', 'B010126')").run();
     for (const [i, [first, last]] of [['Ivo Q', 'Initial'], ['Ivo', 'Initial Jr'], ['Ivo Q.', 'Initial Jr.'], ['ivo', 'initial']].entries()) {
         r = await post(register, signUp({ username: 'ivo_copy' + i, email: `ivo_copy${i}@example.com`, firstName: first, lastName: last }));
-        if (r.status !== 200 || r.data.status !== 'Pending') fail(`"${first}" + "${last}" is Ivo Q. Initial Jr. to the training tools and should wait for an administrator: ${r.status} ${JSON.stringify(r.data)}`);
+        if (r.status !== 409) fail(`"${first}" + "${last}" is Ivo Q. Initial Jr. to the training tools and should be refused: ${r.status} ${JSON.stringify(r.data)}`);
     }
     r = await post(register, signUp({ username: 'rhea_cousin', email: 'cousin@example.com', firstName: 'Rhea', lastName: 'Realm' }));
     if (r.data.status !== 'Approved') fail(`a different name should not be held: ${JSON.stringify(r.data)}`);
     r = await post(register, signUp({ username: 'trainer_twin', email: 'twin@example.com', firstName: 'Tess', lastName: 'Trainer' }));
-    if (r.data.status !== 'Pending') fail('a trainee sign-up with a trainer\'s name should wait for an administrator');
-    // an administrator still decides it by hand
-    r = await asAdmin(updateStatus, { userId: rowOf('copycat').id, newStatus: 'Approved' });
-    if (r.status !== 200 || rowOf('copycat').status !== 'Approved') fail(`an administrator could not approve a held sign-up: ${r.status}`);
+    if (r.status !== 409 || rowOf('trainer_twin')) fail('a trainee sign-up with a trainer\'s name should be refused');
+    // an older sign-up left waiting is still decided by an administrator by hand
+    r = await asAdmin(updateStatus, { userId: rowOf('waiter').id, newStatus: 'Approved' });
+    if (r.status !== 200 || rowOf('waiter').status !== 'Approved') fail(`an administrator could not approve a waiting sign-up: ${r.status}`);
 
     // the same mailbox spelled another way: Gmail ignores dots and +tags
     r = await post(register, signUp({ username: 'gm_first', email: 'Jane.Doe@gmail.com' }));
@@ -263,7 +265,7 @@ if (r.status !== 200 || rowOf('nia_again').status !== 'Pending') fail(`a decline
     r = await post(register, signUp({ username: 'dots_matter', email: 'o.ld@example.com' }));
     if (r.status !== 200 || r.data.status !== 'Approved') fail(`dots only fold on Gmail: o.ld@example.com is its own mailbox: ${r.status} ${JSON.stringify(r.data)}`);
     r = await post(register, signUp({ username: 'gone_plus', email: 'gone2+new@example.com' }));
-    if (r.status !== 200 || rowOf('gone_plus').status !== 'Pending') fail(`a revoked email with a +tag added should wait for an administrator: ${r.status} ${JSON.stringify(r.data)}`);
+    if (r.status !== 403 || rowOf('gone_plus')) fail(`a revoked email with a +tag added should be refused: ${r.status} ${JSON.stringify(r.data)}`);
 }
 // a phone types a curly apostrophe: O’Brien is a name, and is stored with the plain one
 r = await post(register, signUp({ username: 'obrien', email: 'obrien@example.com', firstName: 'D\u2019Angelo', lastName: 'O\u2019Brien' }));
@@ -290,7 +292,7 @@ if (r.status !== 200 || !rowOf('obrien') || rowOf('obrien').last_name !== "O'Bri
         if (r.status !== 200 || r.data.status !== 'Approved') fail(`a passed human check should let the trainee in: ${r.status} ${JSON.stringify(r.data)}`);
         answer = () => { throw new Error('network down'); };
         r = await post(register, signUp({ username: 'nocloud', email: 'nocloud@example.com', turnstileToken: 'right' }), { env: on });
-        if (r.status !== 200 || r.data.status !== 'Pending') fail(`when Cloudflare cannot be asked, the sign-up should be taken and wait for a person: ${r.status} ${JSON.stringify(r.data)}`);
+        if (r.status !== 200 || r.data.status !== 'Approved') fail(`when Cloudflare cannot be asked, the sign-up should still be let in (nothing waits): ${r.status} ${JSON.stringify(r.data)}`);
     } finally { globalThis.fetch = realFetch; }
 }
 // two sign-ups for one username (different capitals) or one email at the same instant: only one is written
