@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "seed:local": "wrangler d1 execute tvclms-portal-db --local --file tests/seed-accounts.sql && wrangler d1 execute tvc-vault-db --local --file tests/seed-old-kb.sql",
+    "seed:local": "wrangler d1 execute thevirtualcirclelms-logins --local --file tests/seed-accounts.sql && wrangler d1 execute tvc-vault-db --local --file tests/seed-old-kb.sql",
     "test": "python3 tests/e2e.py",
     "test:blueprint": "node tests/blueprint.cjs",
     "test:paste-format": "node tests/paste-format.cjs",

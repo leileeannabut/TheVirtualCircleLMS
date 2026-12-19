@@ -14,7 +14,7 @@ Virtual Circle portal (`tvclms`), then deploy.
 Then fill in `wrangler.jsonc`:
 
 - `TRAINING_DB` → `database_id`: the id `d1 create` printed (replace `SET-ME`).
-- `DB` → `database_name` and `database_id`: the portal's D1 name and id (replace `tvclms-portal-db` and `SET-ME`).
+- `DB` → `database_name` and `database_id`: the portal's D1 name and id (replace `thevirtualcirclelms-logins` and `SET-ME`).
   VAult only reads it: `users` (admin sign-in, revoked or suspended accounts), `deleted_users` and `site_state` (the site lock).
   It's optional. Without it, delete that entry: tickets alone sign people in, and the site lock and revocation checks are off.
 - The R2 bucket is bound by name (`tvc-vault-files`), so there's no id to fill in.
