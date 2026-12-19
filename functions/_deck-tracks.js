@@ -71,7 +71,6 @@ export const DECK_TRACKS = {
  "personal-injury-workflow-and-reception-training": "STANDARD TRAINING",
  "personal-injury-workflow": "STANDARD TRAINING",
  "settlement-negotiation-day-4": "SETTLEMENTS CLOSING",
- "shadowing-etiquette": "STANDARD TRAINING",
  "the-claims-specialist-role": "STANDARD TRAINING",
  "the-intake-specialist-role": "STANDARD TRAINING",
  "the-receptionist-role": "STANDARD TRAINING",
@@ -94,4 +93,4 @@ export const DECK_TRACKS = {
  "yocierge": "FREE UPSKILL PROGRAMS"
 };
 // The free tier: lessons every signed-in subscriber may open (a deck with "free": true).
-export const DECK_FREE = ["career-upskill-01-articulation-training"];
+export const DECK_FREE = ["career-upskill-01-articulation-training", "keyboard-shortcuts"];
