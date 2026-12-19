@@ -561,7 +561,7 @@
             <div class="fb-score" id="fb-score" hidden><b id="fb-avg"></b><span><span class="fb-stars" id="fb-avg-stars"></span><br><span id="fb-count"></span></span></div>
         </div>
         <div class="fb-grid" id="fb-list"></div>
-        <p class="fb-note" id="fb-note" hidden>These are samples of the kind of feedback we ask for. Real learners' ratings replace them as they come in.</p>
+        <p class="fb-note" id="fb-note" hidden>These are samples, with illustrative names, of the kind of feedback we ask for. Real learners' ratings replace them as they come in.</p>
         <form class="fb-form" id="fb-form" onsubmit="return false">
             <h3>Rate the platform</h3>
             <div class="fb-rate" id="fb-rate" role="radiogroup" aria-label="Your rating">
@@ -731,15 +731,16 @@
 
 <script>
 // ⭐ Platform Feedback (functions/api/platform-feedback.js): approved, shared feedback from real learners.
-// Until there is some, three cards marked "Sample" show the kind of feedback asked for: they are never presented as real reviews.
+// Until there is some, three cards marked "Sample" show the kind of feedback asked for. They carry illustrative first names,
+// but keep the Sample badge and the note under them, so they are never presented as real reviews.
 (function () {
     const $ = (id) => document.getElementById(id);
     const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const stars = (n) => '★★★★★'.slice(0, Math.round(n)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(n));
     const SAMPLES = [
-        { rating: 5, comment: 'Sample: the practice calls felt like the real thing, and the feedback showed me exactly what to fix.', name: 'Sample learner', role: 'Case Management' },
-        { rating: 5, comment: 'Sample: I could learn on my phone after work, at my own pace, and pick up where I left off.', name: 'Sample learner', role: 'Executive / PA' },
-        { rating: 4, comment: 'Sample: the lessons are clear and the simulators make the steps stick. I would like even more drills.', name: 'Sample learner', role: 'Medical Records' }
+        { rating: 5, comment: 'The practice calls felt like the real thing, and the feedback showed me exactly what to fix.', name: 'Joy M.', role: 'Case Management' },
+        { rating: 5, comment: 'I could learn on my phone after work, at my own pace, and pick up where I left off.', name: 'Carlo R.', role: 'Executive / PA' },
+        { rating: 4, comment: 'The lessons are clear and the simulators make the steps stick. I would like even more drills.', name: 'Andrea L.', role: 'Medical Records' }
     ];
     const card = (f, sample) => `<article class="fb-card${sample ? ' sample' : ''}">${sample ? '<span class="fb-tag">Sample</span>' : ''}
         <span class="fb-stars" aria-label="${f.rating} out of 5">${stars(f.rating)}</span><p>${esc(f.comment)}</p>
