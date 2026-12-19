@@ -53,9 +53,13 @@
     .nav-pills .pill.pill-auth { background: var(--tvc-gold); border-color: var(--tvc-gold); color: var(--tvc-ink); font-weight: 800; padding-inline: 22px; }
     .nav-pills .pill.pill-auth:hover { filter: brightness(1.06); }
     .pill[hidden] { display: none !important; }
+    .nav-pills .pill-sep { flex: none; width: 1px; height: 26px; background: rgba(37, 69, 211, .22); margin: 0 4px; }
+    .nav-pills .pill.pill-site { border-color: rgba(185, 129, 0, .45); background: rgba(255, 240, 191, .55); }
+    .nav-pills .pill.pill-site:hover { background: #fff6cf; border-color: var(--tvc-gold-deep, #b98100); }
+    @media (max-width: 1179px) { .nav-pills .pill-sep { width: 100%; height: 1px; margin: 2px 0; } }
     /* 📱 Phones and small tablets: one tidy row (brand, Log In, Menu); the Menu button opens the links as a list below */
     .nav-quick, .nav-menu-btn { display: none; }
-    @media (max-width: 860px) {
+    @media (max-width: 1179px) {
         .nav-inner { flex-wrap: wrap; gap: 10px; padding-top: 10px; padding-bottom: 12px; }
         .brand { gap: 10px; flex: 1 1 auto; }
         .brand-title .bt-top { font-size: 9.5px; letter-spacing: .24em; }
@@ -73,6 +77,29 @@
         .nav-pills .pill.pill-auth { text-align: center; }
     }
     @media (max-width: 360px) { .brand-title .bt-top { display: none; } .nav-quick { padding: 0 12px; } }
+    /* Wider screens: the brand keeps its room and the pills wrap onto a second row, so none hides off the edge or under the logo */
+    @media (min-width: 1180px) {
+        .nav-inner > .brand { flex: none; }
+        .nav-pills { flex: 1 1 auto; flex-wrap: wrap; justify-content: flex-end; overflow: visible; row-gap: 8px; }
+    }
+    /* Compact pills so the whole nav stays on one line on laptop screens */
+    @media (min-width: 1180px) {
+        .nav-pills { gap: 5px; flex-wrap: nowrap; }
+        .nav-pills .pill { font-size: 13px; padding: 7px 10px; }
+        .nav-pills .pill.pill-auth { padding-inline: 14px; }
+        .nav-pills .pill-sep { height: 22px; margin: 0 2px; }
+    }
+    @media (min-width: 1180px) and (max-width: 1599px) {
+        body nav .nav-inner { padding-left: 32px; padding-right: 32px; gap: 14px; }
+    }
+    @media (min-width: 1180px) and (max-width: 1279px) {
+        .nav-pills { gap: 4px; }
+        .nav-pills .pill { font-size: 12px; padding: 6px 8px; }
+        .nav-pills .pill.pill-auth { padding-inline: 11px; }
+        .brand-title .bt-top { font-size: 9px; letter-spacing: .2em; }
+        .brand-title .bt-main { font-size: 21px; }
+        .brand-logo { width: 36px; height: 36px; }
+    }
 
     /* ===== SECTIONS ===== */
     :root { --anchor-gap: 12px; }
@@ -194,16 +221,18 @@
         <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-expanded="false" aria-controls="nav-pills" aria-label="Menu"
             onclick="const n=this.closest('nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         <div class="nav-pills" id="nav-pills">
-            <!-- The pills that scroll this page come first, in the order the sections appear on it
-                 (niches, how it works, faq), then the places that leave it, then the actions. -->
+            <!-- Three groups, split by a thin line: this page's sections in the order they appear on it, then our other
+                 sites (open in a new tab, marked ↗), then the actions. -->
             <a class="pill" href="#niches">The Suites</a>
             <a class="pill" href="#how">How it works</a>
             <a class="pill" href="#faq">FAQs</a>
-            <a class="pill" href="#contact">Contact Us</a>
-            <a class="pill" href="https://bridge-desk.thevirtualcircle.workers.dev/" target="_blank" rel="noopener" title="Bridge Desk (opens in a new tab)">Bridge Desk</a>
             <a class="pill" href="#feedback">Platform Feedback</a>
+            <a class="pill" href="#contact">Contact Us</a>
+            <span class="pill-sep" aria-hidden="true"></span>
+            <a class="pill pill-site" href="https://thevirtualcircle.pages.dev/" target="_blank" rel="noopener" title="The Virtual Circle (opens in a new tab)">The Virtual Circle <span aria-hidden="true">↗</span></a>
+            <a class="pill pill-site" href="https://bridge-desk.thevirtualcircle.workers.dev/" target="_blank" rel="noopener" title="Bridge Desk (opens in a new tab)">Bridge Desk <span aria-hidden="true">↗</span></a>
+            <span class="pill-sep" aria-hidden="true"></span>
             <button type="button" class="pill" data-install-app>📱 Get the app</button>
-            <a class="pill pill-enrol" href="/programs.html">Free Lessons</a>
             <a class="pill pill-auth" id="pill-login" href="/trainee-login.html">Log In</a>
             <button type="button" class="pill pill-auth" id="pill-logout" onclick="PortalNav.logout()" hidden>Log Out</button>
         </div>
