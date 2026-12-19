@@ -3,37 +3,37 @@
    ---------------------------------------------------------
    Loaded AFTER styles.css and casepeer-layout.css. It re-points the palette tokens of
    styles.css (so every screen follows) and lays the page out as:
-        a charcoal bar across the top (brand, ☰, search, icon buttons)
-        a white sidebar: the signed-in block (green), icon tabs, the case's sections,
+        a navy bar across the top (brand, ☰, search, icon buttons)
+        a white sidebar: the signed-in block (navy), icon tabs, the case's sections,
             MAIN MENU rows, RECENT CASES, the account keys at the foot
-        the main area on a light grey page: the case band (green), the tab's actions,
+        the main area on a light grey page: the case band (navy), the tab's actions,
             the case in flat white cards; or the Dashboard; or the Cases list
         the dock along the bottom (the case's keys, the clock, Training Hub, My Dashboard)
    No element is moved in the page: the order of the case's fields (a case is saved by it)
    is untouched. Everything is inside `@media screen`, so print and the PDF are as before.
 
-   Green: #3cb371 is the accent (borders, marks; text on it is charcoal).
-   White text is only ever on the darker green #1f7a45 (5.4:1) or on charcoal.
+   The Virtual Circle's colours: gold #f5b915 is the accent (borders, marks; text on it is near-black).
+   White text is only ever on navy #182a7a or the ink #0f1b4d. (The --cp-green* names are kept from the first layout; they hold navy and gold now.)
    ========================================================= */
 @media screen {
 
 :root {
-    --cp-bar: #2d2d2d; --cp-green: #3cb371; --cp-green-d: #1f7a45; --cp-green-dd: #17603a; --cp-green-soft: #e7f5ec;
-    --cp-green-b: #2b9957;   /* borders that must stand out from the grey page on their own (3.2:1 on #f0f0f0) */
+    --cp-bar: #0f1b4d; --cp-green: #f5b915; --cp-green-d: #182a7a; --cp-green-dd: #13226a; --cp-green-soft: #e8edff;
+    --cp-green-b: #2545d3;   /* borders that must stand out from the grey page on their own (3.2:1 on #f0f0f0) */
     --cp-page: #f0f0f0; --cp-line: #dcdcdc; --cp-line-soft: #e8e8e8; --cp-text: #2d2d2d; --cp-muted: #5f6368; --cp-top-h: 44px;
-    /* the app's palette, re-pointed: charcoal for navy, green for blue and gold, greys for lilac and cream */
-    --tvc-ink: #2d2d2d; --tvc-navy: #3a3a3a; --tvc-blue: #1f7a45; --tvc-blue-hover: #17603a; --tvc-sky: #e7f5ec;
-    --tvc-gold: #3cb371; --tvc-gold-hover: #55c487; --tvc-gold-deep: #1f7a45; --tvc-gold-text: #a6e9c3; --tvc-gold-soft: #e7f5ec;
-    --tvc-lilac: #b9b9b9; --tvc-lilac-soft: #e9e9e9; --tvc-lilac-50: #f6f6f6; --tvc-purple: #1f7a45;
+    /* the app's palette, re-pointed to the TVC navy and gold, greys for lilac and cream */
+    --tvc-ink: #0f1b4d; --tvc-navy: #182a7a; --tvc-blue: #182a7a; --tvc-blue-hover: #13226a; --tvc-sky: #e8edff;
+    --tvc-gold: #f5b915; --tvc-gold-hover: #ffc93a; --tvc-gold-deep: #b98100; --tvc-gold-text: #ffd24d; --tvc-gold-soft: #e8edff;
+    --tvc-lilac: #b9b9b9; --tvc-lilac-soft: #e9e9e9; --tvc-lilac-50: #f6f6f6; --tvc-purple: #182a7a;
     --tvc-butter: #f3f3f3; --tvc-cream: #f0f0f0;
     --tvc-text: #2d2d2d; --tvc-muted: #5f6368; --tvc-line: #e2e2e2; --tvc-line-strong: #c9c9c9;
-    --tvc-grad-chrome: linear-gradient(180deg, #2d2d2d 0%, #2d2d2d 100%);
-    --tvc-grad-hero: linear-gradient(160deg, #2d2d2d 0%, #353535 58%, #3d3d3d 100%);
-    --tvc-grad-gold: linear-gradient(180deg, #3cb371 0%, #3cb371 100%);
-    --gold-btn-hover: linear-gradient(180deg, #55c487 0%, #55c487 100%);
+    --tvc-grad-chrome: linear-gradient(180deg, #0f1b4d 0%, #111f57 100%);
+    --tvc-grad-hero: linear-gradient(160deg, #0f1b4d 0%, #142469 58%, #1a2e84 100%);
+    --tvc-grad-gold: linear-gradient(180deg, #f5b915 0%, #f5b915 100%);
+    --gold-btn-hover: linear-gradient(180deg, #ffc93a 0%, #ffc93a 100%);
     --sh-1: 0 1px 2px rgba(0, 0, 0, .05);
     --sh-2: 0 2px 4px rgba(0, 0, 0, .08), 0 18px 40px -24px rgba(0, 0, 0, .4);
-    --ring: 0 0 0 3px rgba(60, 179, 113, .3);
+    --ring: 0 0 0 3px rgba(245, 185, 21, .3);
     --r-sm: 4px; --r-md: 6px; --r-lg: 6px;
     --app-chrome: #ffffff;
 }
@@ -51,7 +51,7 @@
 .cp-tb-btn { flex: 0 0 auto; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; border-radius: 4px; color: #fff; padding: 0; }
 .cp-tb-btn:hover, #cp-brand:hover { background: rgba(255,255,255,.12); }
 .cp-tb-btn[aria-expanded="true"]:not(#cp-burger) { background: rgba(255,255,255,.2); }
-#cp-topbar :focus-visible { outline: 2px solid #a6e9c3; outline-offset: -2px; }
+#cp-topbar :focus-visible { outline: 2px solid #ffd24d; outline-offset: -2px; }
 .cp-tb-btn[hidden], .cp-badge[hidden], .cp-pop[hidden] { display: none !important; }
 #cp-search { position: relative; flex: 0 1 240px; min-width: 96px; margin: 0 8px 0 6px; display: flex; align-items: center; background: #fff; border-radius: 3px; height: 28px; }
 #cp-search-input { flex: 1; min-width: 0; height: 28px; border: 0; background: none; padding: 0 4px 0 10px; font: 500 13px var(--font-body); color: var(--cp-text); outline: none; border-radius: 3px; -webkit-appearance: none; appearance: none; }
@@ -236,7 +236,7 @@ body.intake-mode #cp-band, body.intake-mode #cp-actionrow { display: none !impor
 
 /* ----- a case is in the editor while another page is on screen ----- */
 html body #app-shell > main > #cp-openbar { grid-column: 1 / -1; grid-row: 1; }
-#cp-openbar { zoom: calc(1 / var(--main-scale, 1)); display: flex; align-items: center; gap: 12px; padding: 6px 24px; background: var(--cp-green-soft); border-bottom: 1px solid #bfe0cc; color: var(--cp-text); font: 500 13px var(--font-body); min-width: 0; }
+#cp-openbar { zoom: calc(1 / var(--main-scale, 1)); display: flex; align-items: center; gap: 12px; padding: 6px 24px; background: var(--cp-green-soft); border-bottom: 1px solid #c9d3f5; color: var(--cp-text); font: 500 13px var(--font-body); min-width: 0; }
 #cp-openbar[hidden] { display: none; }
 #cp-openbar-tx { flex: 1 1 auto; min-width: 0; }
 #cp-openbar .cp-obtn { flex: 0 0 auto; min-height: 28px; }
@@ -270,7 +270,7 @@ html body #app-shell > main > #cp-openbar { grid-column: 1 / -1; grid-row: 1; }
 
 /* ----- the case on the grey page: flat white cards with a grey title bar ----- */
 html body:not(.bg-photo-active) #capture-area { background-color: var(--cp-page) !important; }
-/* what is typed in a case reads in the shell's charcoal, not the old navy ink: the same selectors as the app's own two
+/* what is typed in a case reads in the shell's text colour, not the old navy ink: the same selectors as the app's own two
    rules (styles.css), at the same weight, so every rule that already wins over them (the red dates, the status colours,
    a critical note) still does */
 #capture-area input, #capture-area textarea, #capture-area select, #capture-area [contenteditable="true"] { color: var(--cp-text); }
@@ -352,7 +352,7 @@ html body #case-actions-bar .cab-save:hover, html body #case-actions-bar .cab-up
 html body #case-actions-bar .cab-btn:hover:not(.cab-save):not(.cab-update):not(.cab-discard) { border-color: var(--cp-green-d) !important; background: var(--cp-green-soft) !important; }
 html body #classification-bar .cls-btn:hover { border-color: var(--cp-green-d) !important; background: var(--cp-green-soft) !important; }
 html body #classification-bar #sb-drawer-btn { display: none !important; }   /* ☰ is in the top bar (it presses this one on a phone) */
-html body #app-shell #mock-banner { background: #3a3a3a !important; }
+html body #app-shell #mock-banner { background: #182a7a !important; }
 
 /* =============== the Dashboard =============== */
 #cp-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
@@ -373,7 +373,7 @@ html body #app-shell #mock-banner { background: #3a3a3a !important; }
 .cp-day.out { background: #e2e2e2; cursor: default; }
 button.cp-day:hover { background: #dff1e6; }
 .cp-day.today { background: var(--cp-green); color: #1d1d1d; font-weight: 800; }
-button.cp-day.today:hover { background: #55c487; }
+button.cp-day.today:hover { background: #ffc93a; }
 .cp-marks { position: absolute; top: 7px; left: 50%; transform: translateX(-50%); display: flex; gap: 3px; }
 .cp-marks i, .cp-cal-key i { display: inline-block; width: 14px; height: 3px; border-radius: 1px; background: var(--cp-green-dd); }
 .cp-marks i.dl, .cp-cal-key i.dl { background: #b42318; }
@@ -421,17 +421,17 @@ button.cp-day.today:hover { background: #55c487; }
 .cp-chip { display: inline-block; padding: 1px 8px; border: 1px solid var(--tvc-line-strong); border-radius: 9px; font-size: 11px; font-weight: 700; color: var(--cp-muted); background: #f5f5f5; }
 
 #task-inbox.cp-flash .task-card { animation: cp-flash 1s ease-out 1; }
-@keyframes cp-flash { 0% { box-shadow: 0 0 0 4px rgba(60,179,113,.9); } 100% { box-shadow: 0 0 0 4px rgba(60,179,113,0); } }
+@keyframes cp-flash { 0% { box-shadow: 0 0 0 4px rgba(245, 185, 21,.9); } 100% { box-shadow: 0 0 0 4px rgba(245, 185, 21,0); } }
 @media (prefers-reduced-motion: reduce) { #task-inbox.cp-flash .task-card { animation: none; } html body #sidebar .cp-toggle .cp-chev { transition: none; } }
 
 /* =============== the app's windows and panels follow the palette ===============
    Their own style sheets (written by each module when it starts) name navy, gold and lilac outright, so the tokens at the
-   top of this file don't reach them. Here: their title bars are charcoal, the chosen item and the main button green,
-   "today" a soft green. Layout, sizes and every status colour (red, amber, the greens of "billable" and "done") are theirs. */
+   top of this file don't reach them. Here: their title bars are navy, the chosen item and the main button navy,
+   "today" a soft blue. Layout, sizes and every status colour (red, amber, the greens of "billable" and "done") are theirs. */
 /* the Call Simulator: under the top bar, so its icons stay in reach while the panel is open */
 html body #fdd-panel { top: var(--cp-top-h) !important; background: #f6f6f6 !important; color: var(--cp-text) !important; }
-html body .fdd-h { background: var(--cp-bar) !important; border-top: 1px solid #444; }
-html body .fdd-h .t { color: #a6e9c3 !important; }
+html body .fdd-h { background: var(--cp-bar) !important; border-top: 1px solid #25356f; }
+html body .fdd-h .t { color: #ffd24d !important; }
 html body .fdd-h button { border-color: rgba(255,255,255,.4) !important; }
 html body .fdd-go, html body .fdd-line button.g, html body .fdd-seg button.on, html body .fdd-comp button.send, html body .fdd-scripts-bar button { background: var(--cp-green-d) !important; border-color: var(--cp-green-d) !important; color: #fff !important; box-shadow: none !important; }
 html body .fdd-go:hover, html body .fdd-line button.g:hover, html body .fdd-comp button.send:hover { background: var(--cp-green-dd) !important; }
@@ -441,7 +441,7 @@ html body #fdd-panel :focus-visible { outline: 2px solid var(--cp-green-d); outl
 /* the calendars (Firm Calendar, Attorney's Calendar, the case's Calendar tab) */
 html body #fc-root .fc-head { background: var(--cp-bar) !important; border-color: var(--cp-bar) !important; }
 html body #fc-root .fc-head .fc-btn { background: transparent !important; color: #fff !important; border-color: rgba(255,255,255,.4) !important; border-radius: 3px !important; }
-html body #fc-root .fc-head .fc-btn:hover { border-color: #a6e9c3 !important; color: #a6e9c3 !important; }
+html body #fc-root .fc-head .fc-btn:hover { border-color: #ffd24d !important; color: #ffd24d !important; }
 html body #fc-root .fc-head .fc-btn.on { background: #fff !important; color: var(--cp-green-dd) !important; border-color: #fff !important; }
 html body #fc-root .fc-btn { border-radius: 3px !important; }
 html body #fc-root .fc-btn:hover { border-color: var(--cp-green-d) !important; color: var(--cp-green-dd) !important; }
@@ -487,8 +487,8 @@ html body .lib-row button.pdf:hover { border-color: var(--cp-green-d) !important
 html body .lib-row .id { color: var(--cp-green-dd) !important; }
 html body #fc-root .fc-rail h4 { background: #ececec !important; color: var(--cp-muted) !important; border-radius: 3px !important; }
 html body #fc-root .fc-head .fc-sub { color: #cfcfcf !important; }
-html body #nm-modal .nm-kicker { color: #a6e9c3 !important; }
-html body #nm-modal .nm-resume, html body #nm-modal .nm-created.warn { background: var(--cp-green-soft) !important; border-color: #bfe0cc !important; }
+html body #nm-modal .nm-kicker { color: #ffd24d !important; }
+html body #nm-modal .nm-resume, html body #nm-modal .nm-created.warn { background: var(--cp-green-soft) !important; border-color: #c9d3f5 !important; }
 html body .mon-clean { background: #fff !important; color: var(--cp-green-dd) !important; border: 1px solid var(--cp-green-d) !important; box-shadow: none !important; }
 html body .mon-clean:hover { background: var(--cp-green-d) !important; color: #fff !important; }
 /* Master Control's Monitoring: the search boxes, the stat cards and a person's card had a blue-to-gold line round them; the Training Library's program tags were lilac */
@@ -501,7 +501,7 @@ html body .mon-av { background: var(--cp-green-d) !important; box-shadow: none !
 html body .mon-chips button:hover { border-color: var(--cp-green-d) !important; }
 html body .lib-row .pills span { background: var(--cp-green-soft) !important; color: var(--cp-green-dd) !important; }
 html body .modal-overlay { background: rgba(20, 20, 20, .55) !important; }
-/* the Case Library's and the Intake folder's own keys, a contact card's frame and keys, Watch live: green for the main key, a plain line for the frame (a contact card's left edge keeps its colour: it says what kind of contact it is) */
+/* the Case Library's and the Intake folder's own keys, a contact card's frame and keys, Watch live: navy for the main key, a plain line for the frame (a contact card's left edge keeps its colour: it says what kind of contact it is) */
 html body .cl-row .act button:not(.del), html body .if-top button:not(.alt), html body .if-head .act button:not(.del), html body .if-head .act a.btn, html body .mini-btn.live-watch, html body .ct-edit, html body .ct-btn:not(.ct-ghost) { background: var(--cp-green-d) !important; border-color: var(--cp-green-d) !important; color: #fff !important; box-shadow: none !important; }
 html body .cl-row .act button:not(.del):hover, html body .if-top button:not(.alt):hover, html body .if-head .act button:not(.del):hover, html body .if-head .act a.btn:hover, html body .mini-btn.live-watch:hover, html body .ct-edit:hover, html body .ct-btn:not(.ct-ghost):hover { background: var(--cp-green-dd) !important; color: #fff !important; }
 html body .if-top button.alt { color: var(--cp-text) !important; border-color: var(--tvc-line-strong) !important; }
@@ -511,18 +511,18 @@ html body #ct-pop .ct-card { border-top: 1px solid var(--tvc-line-strong) !impor
 html body #ct-pop .ct-pop-kicker { color: var(--cp-muted) !important; }
 html body .cid-up { background: var(--cp-green-d) !important; border-radius: 3px !important; }
 html body .cid-up:hover { background: var(--cp-green-dd) !important; }
-/* tasks a trainer assigned: charcoal cards over the page, above the bar at the bottom (they sat on its buttons) */
+/* tasks a trainer assigned: navy cards over the page, above the bar at the bottom (they sat on its buttons) */
 html body #task-inbox { bottom: 72px; max-height: calc(100vh - 72px - var(--cp-top-h) - 16px); overflow-y: auto; }
 html body .task-card { background: var(--cp-bar) !important; border-left-color: var(--cp-green) !important; border-radius: 4px !important; }
-html body .task-card-head { color: #a6e9c3 !important; }
+html body .task-card-head { color: #ffd24d !important; }
 html body .task-card-by { color: #cfcfcf !important; }
 html body .task-card-actions button { border-color: #8a8a8a !important; color: #fff !important; border-radius: 3px !important; }
 html body .task-card-actions button.accept { background: var(--cp-green-d) !important; border-color: var(--cp-green-d) !important; }
 /* messages (toasts): bottom centre, clear of the case band's status and of the keys at the bottom */
 html body #toast-container { top: auto; right: auto; left: 50%; bottom: 76px; transform: translateX(-50%); align-items: center; }
-/* CASE CIRCLE's mark wherever the page's own copy of it is drawn (the sign-in card): the top bar's green */
+/* CASE CIRCLE's mark wherever the page's own copy of it is drawn (the sign-in card): the shell's navy */
 html body #auth-seal { background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%231b6239%22/%3E%3Cstop offset=%221%22 stop-color=%22%233cb371%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22url%28%23g%29%22/%3E%3Cpath d=%22M43.5 22.5A13.5 13.5 0 1 0 43.5 41.5%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%226.5%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M36 33.5c2.6-7.6 8.7-11.4 16.5-11.2-.7 7.9-6.6 13.3-16.5 11.2z%22 fill=%22%23fff%22/%3E%3C/svg%3E") center / contain no-repeat; }
-html body #auth-seal img { opacity: 0; }   /* (the navy and gold picture keeps its place and its alt text; the mark drawn is the green one) */
+html body #auth-seal img { opacity: 0; }   /* (the navy and gold picture keeps its place and its alt text; the mark drawn is the shell's navy one) */
 html body .cv-mark rect { fill: var(--cp-green-d); }
 html body .cv-mark path[fill^="url"] { fill: #fff; }
 html body .cv-mark path[stroke="#0f1b4d"] { stroke: var(--cp-green-d); }
