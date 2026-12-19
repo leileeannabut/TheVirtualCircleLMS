@@ -73,6 +73,17 @@
         .nav-pills .pill.pill-auth { text-align: center; }
     }
     @media (max-width: 360px) { .brand-title .bt-top { display: none; } .nav-quick { padding: 0 12px; } }
+    /* Wider screens: the brand keeps its room and the pills wrap onto a second row, so none hides off the edge or under the logo */
+    @media (min-width: 861px) {
+        .nav-inner > .brand { flex: none; }
+        .nav-pills { flex: 1 1 auto; flex-wrap: wrap; justify-content: flex-end; overflow: visible; row-gap: 8px; }
+    }
+    @media (min-width: 861px) and (max-width: 1499px) {
+        .nav-pills { gap: 6px; }
+        .nav-pills .pill { font-size: 13.5px; padding: 7px 11px; }
+        .nav-pills .pill.pill-auth { padding-inline: 16px; }
+    }
+    @media (min-width: 861px) and (max-width: 1199px) { body .nav-inner { padding-left: 24px; padding-right: 24px; } }
 
     /* ===== SECTIONS ===== */
     :root { --anchor-gap: 12px; }
@@ -200,6 +211,7 @@
             <a class="pill" href="#how">How it works</a>
             <a class="pill" href="#faq">FAQs</a>
             <a class="pill" href="#contact">Contact Us</a>
+            <a class="pill pill-tvc" href="https://thevirtualcircle.pages.dev/" target="_blank" rel="noopener" title="The Virtual Circle (opens in a new tab)">The Virtual Circle</a>
             <a class="pill" href="https://bridge-desk.thevirtualcircle.workers.dev/" target="_blank" rel="noopener" title="Bridge Desk (opens in a new tab)">Bridge Desk</a>
             <a class="pill" href="#feedback">Platform Feedback</a>
             <button type="button" class="pill" data-install-app>📱 Get the app</button>
