@@ -108,24 +108,32 @@ const server = http.createServer((req, res) => {
         await page.evaluate((k) => pickTraining(k), key); await page.waitForTimeout(500);
         const rows = page.locator('#tp-detail .tp-lessons button.tp-lo');
         check(await rows.count() === want, `${vp.width}px: each of the ${want} lessons in the Hub's list is a button (${await rows.count()} are)`);
-        const deckShown = () => page.evaluate(() => { const c = document.querySelector('#vl-sheet .vl-card.open'), d = c && c.querySelector('.vl-deck'); if (!d) return { open: !!c };
-            d.scrollIntoView({ block: 'center' }); const r = d.getBoundingClientRect(), t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-            return { open: true, slug: c.dataset.slug, height: Math.round(r.height), card: Math.round(c.getBoundingClientRect().height), onTop: !!t && d.contains(t) }; });
+        // a lesson opens as its own page, with "Back to Training Hub" at the top, which goes back to the Hub
+        const lessonPage = async (slug) => {
+            const ok = await page.waitForURL((u) => u.pathname === '/decks/deck.html' && (!slug || u.searchParams.get('d') === slug) && u.searchParams.get('from') === 'hub', { timeout: 8000 }).then(() => true, () => false);
+            if (!ok) return { page: false, url: page.url() };
+            await page.waitForSelector('#dk-stage *', { timeout: 8000 }).catch(() => {});
+            const r = await page.evaluate(() => { const a = document.querySelector('.dk-back'); return { page: true, slides: !!document.querySelector('#dk-stage *'), back: a && a.textContent.trim(), href: a && a.getAttribute('href') }; });
+            await page.click('.dk-back'); await page.waitForURL((u) => u.pathname === '/programs.html', { timeout: 8000 }).catch(() => {});
+            r.backHome = new URL(page.url()).pathname === '/programs.html';
+            return r;
+        };
+        const good = (d) => d.page && d.slides && /Back to Training Hub/.test(d.back || '') && d.href === '/programs.html' && d.backHome;
         if (await rows.count() > 1) {
             const slug = await rows.nth(1).getAttribute('data-slug');
-            await rows.nth(1).click(); await page.waitForSelector('#vl-sheet .vl-card.open .vl-deck', { timeout: 8000 }).catch(() => {});
-            const d = await deckShown();
-            check(d.open && d.slug === slug && d.height > 100 && d.onTop, `${vp.width}px: pressing a lesson's title opens that lesson with its slides in view (${JSON.stringify(d)})`);
-            await page.evaluate(() => VCLessons.close());
+            await rows.nth(1).click();
+            const d = await lessonPage(slug);
+            check(good(d), `${vp.width}px: pressing a lesson's title opens that lesson's page, with Back to Training Hub (${JSON.stringify(d)})`);
+            await page.waitForFunction(() => window.VCLessons && typeof pickTraining === 'function');
+            await page.evaluate((k) => pickTraining(k), key); await page.waitForTimeout(500);
         }
         await page.locator('#tp-detail .tp-actions .tp-btn.gold').first().click();   // Read the lessons
         await page.waitForSelector('#vl-sheet .vl-card', { timeout: 8000 });
         const closed = await page.evaluate(() => [...document.querySelectorAll('#vl-sheet .vl-card')].map(c => Math.round(c.getBoundingClientRect().height)));
         check(Math.min(...closed) >= 50, `${vp.width}px: the lesson rows keep their height in a long list (${closed.slice(0, 6).join(', ')})`);
         await page.locator('#vl-sheet .vl-card-head').first().click();
-        await page.waitForSelector('#vl-sheet .vl-card.open .vl-deck', { timeout: 8000 }).catch(() => {});
-        const d = await deckShown();
-        check(d.open && d.height > 100 && d.card > d.height && d.onTop, `${vp.width}px: "Open slides" shows the slides (${JSON.stringify(d)})`);
+        const d = await lessonPage();
+        check(good(d), `${vp.width}px: "Open slides" opens the lesson's page, with Back to Training Hub (${JSON.stringify(d)})`);
         await ctx.close();
     }
 
