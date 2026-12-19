@@ -237,6 +237,20 @@ export async function onRequestPost({ request, env }) {
         } catch (e) { hold = true; why.push('the daily count could not be read'); }
     }
 
+    // No sign-up waits for an administrator (the owner's decision): each one is let in at once or refused at once.
+    //   Refused: the name or email of someone an administrator removed (revoked, declined, suspended), or the same
+    //   name as an account that already exists. Case Circle and the training tools find a person by name, so a
+    //   second account under a name already in use could open that person's work, or a trainer's.
+    //   Let in, only noted in the activity log: many sign-ups from one connection or in one day (both are still
+    //   refused far past their limits, above), and a human check or a count that could not be read.
+    if (why.some(w => /revoked or declined|could not be compared|revoked list could not be read/.test(w))) {
+        return json({ success: false, error: 'This sign-up cannot be completed. Please contact us and we will sort it out.', code: 'SIGNUP_REFUSED' }, 403);
+    }
+    if (why.includes('another account has the same name')) {
+        return json({ success: false, error: 'An account with this name already exists. Sign in with that account (Forgot password helps if you need it), or contact us if this is a different person.', code: 'NAME_IN_USE' }, 409);
+    }
+    hold = false;
+
     const hashedPassword = await hashPassword(password);
     const state = await newAccountState(env, db, { userType, trainingStartDate: normalizedTrainingStartDate, selfRegistered: true, hold });
 
@@ -273,7 +287,7 @@ export async function onRequestPost({ request, env }) {
     if (use) { try { await db.prepare(`UPDATE register_rate SET made = made + 1 WHERE ip = ? AND bucket = ?`).bind(use.ip, use.bucket).run(); } catch (e) { /* the next sign-up counts again */ } }
 
     const letIn = state.status === 'Approved';
-    await logActivity(db, username, state.batchId, 'register', { userType, status: state.status, batchId: state.batchId, letIn, held: letIn ? undefined : why });
+    await logActivity(db, username, state.batchId, 'register', { userType, status: state.status, batchId: state.batchId, letIn, held: letIn ? undefined : why, flags: why.length ? why : undefined });
     // status tells the page what to say next: 'Approved' = sign in now; 'Pending' = an administrator checks it first.
     return json({ success: true, status: state.status, canSignIn: letIn });
 }

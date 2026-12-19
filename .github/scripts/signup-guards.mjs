@@ -75,17 +75,17 @@ try {
     if (any || !(await ask('nia', 'Trainee', { ...env, AI_FREE_ACCOUNT_DAILY: undefined })).stopped) fail('the default allowance should be 80 requests a day');
 } finally { globalThis.fetch = realFetch; }
 
-// 2. why a sign-up waits, in Master Control's list
+// 2. no sign-up waits (the owner's decision), in Master Control's list
 {
     const post = (body, ip) => register.onRequestPost({ request: new Request('http://x/api/register', { method: 'POST', headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': ip }, body: JSON.stringify(body) }), env });
     const base = { email: 'copy@example.com', userType: 'Trainee', username: 'copycat', password: 'Tr@ining2026!' };
-    await post({ ...base, firstName: 'Nia', lastName: 'New' }, '198.51.100.1');                                                   // the name of an existing trainee
+    const copyTry = await post({ ...base, firstName: 'Nia', lastName: 'New' }, '198.51.100.1');                                   // the name of an existing trainee: refused
     const adminTry = await post({ ...base, firstName: 'Ada', lastName: 'Admin', userType: 'Admin', username: 'ada', email: 'ada@example.com' }, '198.51.100.2');   // refused: the form makes trainee accounts only
     await post({ ...base, firstName: 'Fay', lastName: 'Fine', username: 'fay', email: 'fay@example.com' }, '198.51.100.3');      // nothing wrong: let in
     const r = await users.onRequestGet({ request: new Request('http://x/api/users', { headers: { cookie: await cookieOf('tess', 'Admin') } }), env, waitUntil: () => {} });
     const list = await r.json();
     const of = (name) => (Array.isArray(list) ? list : []).find(u => u.username === name) || {};
-    if (of('copycat').status !== 'Pending' || !(of('copycat').heldWhy || []).some(w => /same name/.test(w))) fail(`the list should say a sign-up waits because of its name: ${JSON.stringify(of('copycat'))}`);
+    if (copyTry.status !== 409 || of('copycat').username) fail(`a sign-up with an existing trainee's name is refused at once, never left waiting: ${copyTry.status} ${JSON.stringify(of('copycat'))}`);
     if (adminTry.status !== 400 || of('ada').username) fail(`an Admin sign-up from the public form should be refused and never reach the list: ${adminTry.status} ${JSON.stringify(of('ada'))}`);
     if (of('fay').status !== 'Approved' || of('fay').heldWhy !== undefined) fail(`an account that is in has no "held because": ${JSON.stringify(of('fay'))}`);
     if (JSON.stringify(list).includes('pbkdf2:')) fail('the users list must never carry a password');
