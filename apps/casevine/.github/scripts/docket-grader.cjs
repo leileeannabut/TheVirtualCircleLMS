@@ -127,8 +127,8 @@ const addDays = (s, n) => { const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d
     await page.click('#tab-calendar');
     await page.waitForSelector('#fc-head [data-dk="open"]');
     const headBg = await page.evaluate(() => getComputedStyle(document.getElementById('fc-head')).backgroundColor);
-    // (the shell's palette, casepeer-shell.css: the calendar's head is the top bar's charcoal, #2d2d2d; it was navy, rgb(15, 27, 77))
-    if (headBg !== 'rgb(45, 45, 45)') fail(`the Firm Calendar's head isn't the shell's charcoal (${headBg})`);
+    // (the shell's palette, casepeer-shell.css: the calendar's head is the top bar's TVC navy, #0f1b4d)
+    if (headBg !== 'rgb(15, 27, 77)') fail(`the Firm Calendar's head isn't the shell's navy (${headBg})`);
     await page.click('#fc-head [data-dk="open"]');
     await page.waitForSelector('#dk-panel .dk-row');
     const first = await page.evaluate(() => [...document.querySelectorAll('#dk-panel .dk-row')].map(r => r.querySelector('b').textContent + ' ' + r.querySelector('.dk-n').textContent).join(' | '));

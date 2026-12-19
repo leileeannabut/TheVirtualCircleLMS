@@ -59,7 +59,7 @@
         refresh: I('<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>')
     };
     // CASE CIRCLE's own mark (the sidebar's, with ids of its own)
-    const MARK = '<svg class="cp-mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="cpm-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b6239"/><stop offset="1" stop-color="#3cb371"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#cpm-g)"/><path d="M43.5 22.5A13.5 13.5 0 1 0 43.5 41.5" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/><path d="M36 33.5c2.6-7.6 8.7-11.4 16.5-11.2-.7 7.9-6.6 13.3-16.5 11.2z" fill="#fff"/></svg>';
+    const MARK = '<svg class="cp-mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="cpm-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1b4d"/><stop offset="1" stop-color="#f5b915"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#cpm-g)"/><path d="M43.5 22.5A13.5 13.5 0 1 0 43.5 41.5" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/><path d="M36 33.5c2.6-7.6 8.7-11.4 16.5-11.2-.7 7.9-6.6 13.3-16.5 11.2z" fill="#fff"/></svg>';
 
     /* ---------- dates ---------- */
     const pad = (n) => String(n).padStart(2, '0');
