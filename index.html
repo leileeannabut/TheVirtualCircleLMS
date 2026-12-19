@@ -102,6 +102,9 @@
     .fb-form label.ck { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; color: var(--tvc-muted); }
     .fb-form .go { justify-self: start; background: #f5b915; color: var(--tvc-ink); border: 0; border-radius: 12px; padding: 13px 24px; font: 800 16px var(--font-body); cursor: pointer; }
     .fb-msg { font-size: 14.5px; font-weight: 600; }
+    .lp-admin-row { display: flex; justify-content: center; padding: 14px 16px 18px; background: var(--tvc-ink, #0f1b4d); }
+    .lp-admin { color: #c9d2f5; font-size: 13.5px; font-weight: 700; text-decoration: none; padding: 6px 14px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; }
+    .lp-admin:hover { color: #fff; border-color: #f5b915; }
     /* ===== Contact Us ===== */
     #contact { background: #fff; border-top: 1px solid var(--tvc-line); }
     .ct-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 22px; }
@@ -596,6 +599,7 @@
         </div>
     </div>
 </section>
+<div class="lp-admin-row"><a class="lp-admin" href="/admin-login.html" rel="nofollow">Admin</a></div>
 
 
 <!-- Got a referral? — the pop-up card. Sends to /api/referrals; admins see referrals in /referrals.html. -->

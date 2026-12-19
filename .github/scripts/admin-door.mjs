@@ -112,11 +112,11 @@ const WRONG = JSON.stringify({ success: false, error: 'Incorrect username or pas
     check(r.status === 401 && !rowOf('nat'), 'and nobody else can');
 }
 
-/* ---------- B. nothing public links to or names the administrator sign-in ---------- */
+/* ---------- B. nothing public links to or names the administrator sign-in, except the home page's one "Admin" link at the bottom (the owner's choice) ---------- */
 {
     const root = new URL('.', ROOT).pathname;
     // served only to a signed-in administrator (functions/_middleware.js ADMIN_PAGES), and the sign-in page itself
-    const ADMIN_ONLY = new Set(['admin-login.html', 'core.html', 'attendance.html', 'progress.html', 'referrals.html', 'system.html', 'growth.html', 'community-admin.html', 'handover.html']);
+    const ADMIN_ONLY = new Set(['admin-login.html', 'core.html', 'attendance.html', 'progress.html', 'referrals.html', 'feedback-admin.html', 'system.html', 'growth.html', 'community-admin.html', 'handover.html']);
     const SKIP_DIRS = new Set(['.git', '.github', '.claude', '.wrangler', 'functions', 'apps', 'scripts', 'programs', 'node_modules', 'crawl-report']);   // not served (.assetsignore)
     const TEXT = /\.(html?|js|mjs|css|json|webmanifest|txt|xml|svg)$/i;
     const hits = [];
@@ -125,7 +125,10 @@ const WRONG = JSON.stringify({ success: false, error: 'Incorrect username or pas
             const full = path.join(dir, e.name), rel = path.relative(root, full);
             if (e.isDirectory()) { if (!SKIP_DIRS.has(rel) && !/^simulators\/drafting\/trainers$/.test(rel) && rel !== 'decks/pptx') walk(full); continue; }
             if (!TEXT.test(e.name) || ADMIN_ONLY.has(rel) || e.name === '_redirects') continue;
-            if (/\/admin-login|admin-login\.html/i.test(fs.readFileSync(full, 'utf8'))) hits.push(rel);
+            let text = fs.readFileSync(full, 'utf8');
+            // the one link the owner asked for: a small "Admin" link at the bottom of the home page (behind ADMIN_DOOR when that is set)
+            if (rel === 'index.html') text = text.replace('<a class="lp-admin" href="/admin-login.html" rel="nofollow">Admin</a>', '');
+            if (/\/admin-login|admin-login\.html/i.test(text)) hits.push(rel);
         }
     };
     walk(root);
@@ -133,7 +136,8 @@ const WRONG = JSON.stringify({ success: false, error: 'Incorrect username or pas
     check(!/admin-login/i.test(fs.readFileSync(new URL('_redirects', ROOT), 'utf8')), '_redirects does not name it');
     for (const f of ['index.html', 'programs.html', 'registration.html', 'trainee-login.html', 'start.html', 'bootcamp.html', 'employers.html', 'community.html']) {
         const h = fs.readFileSync(new URL(f, ROOT), 'utf8');
-        check(!/>\s*Admin(?: log in| sign-in)?\s*<\/a>/i.test(h) && !/Use the Admin sign-in/i.test(h), `${f} has no "Admin" button or link`);
+        const own = f === 'index.html' ? h.replace('<a class="lp-admin" href="/admin-login.html" rel="nofollow">Admin</a>', '') : h;
+        check(!/>\s*Admin(?: log in| sign-in)?\s*<\/a>/i.test(own) && !/Use the Admin sign-in/i.test(own), `${f} has no "Admin" button or link (besides the home page's one at the bottom)`);
     }
     check(/href="\/trainee-login\.html"/.test(fs.readFileSync(new URL('index.html', ROOT), 'utf8')) || /trainee-login/.test(fs.readFileSync(new URL('index.html', ROOT), 'utf8')), 'the trainee sign-in is still linked from the home page');
     const man = JSON.parse(fs.readFileSync(new URL('manifest.webmanifest', ROOT), 'utf8'));
