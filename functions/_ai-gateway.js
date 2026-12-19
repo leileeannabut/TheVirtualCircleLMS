@@ -6,7 +6,8 @@
 //             → functions/api/ai-gateway.js    (the CMS and the programs' Workers, with AI_GATEWAY_SECRET)
 //   this file → keys + models + relay, the usage ledger (D1 TRAINING_DB), and the guardrails
 //
-// The primary provider is Claude (ANTHROPIC_API_KEY, see callClaude below); Gemini is the fallback and the live voice calls.
+// The primary provider is Claude (ANTHROPIC_API_KEY, see callClaude below); Gemini is the fallback and the live voice calls;
+// Cloudflare Workers AI (the AI binding, free daily allowance, no key) is the last backup for text (see callWorkersAi).
 //
 // Guardrails (every number can be changed with a Pages variable; the defaults suit the free Gemini tier):
 //   AI_MINUTE_CALLS   60      requests per minute across ALL flows (the keys' combined per-minute room)
@@ -114,7 +115,7 @@ export async function usageSummary(db, env) {
     const today = (await db.prepare(`SELECT module, calls, tokens, errors, refused FROM ai_usage_day WHERE day = ? ORDER BY calls DESC`).bind(d).all()).results || [];
     const week = (await db.prepare(`SELECT day, SUM(calls) AS calls, SUM(tokens) AS tokens FROM ai_usage_day WHERE day >= date(?, '-6 days') GROUP BY day ORDER BY day DESC`).bind(d).all()).results || [];
     const total = today.reduce((a, r) => ({ calls: a.calls + r.calls, tokens: a.tokens + r.tokens }), { calls: 0, tokens: 0 });
-    return { day: d, limits: L, total, today, week, keys: keyNames(env).length, primary: claudeOn(env) ? 'claude' : 'gemini' };
+    return { day: d, limits: L, total, today, week, keys: keyNames(env).length, primary: claudeOn(env) ? 'claude' : keyNames(env).length || env.AI_RELAY_SECRET || !workersAiOn(env) ? 'gemini' : 'workers-ai', backup: workersAiOn(env) ? workersAiModel(env) : '' };
 }
 
 /* ---------------------------------------------------------------- the keys */
@@ -230,7 +231,59 @@ const noThinking = new Set();   // models that refused a thinking setting: not s
 // out of credits or a region Gemini refuses). Unset (or "relay"), the relay goes first and the keys are the fallback, as before.
 // (Either way Claude, when ANTHROPIC_API_KEY is set, answers before both.)
 export const prefersKeys = (env) => /^gemini$/i.test(String((env && env.AI_PREFER) || '').trim());
-export async function generate(env, { system, messages, json, maxTokens, signal, fast, grading }) {
+// Cloudflare Workers AI (the AI binding in wrangler.toml): the last backup, free up to the account's daily allowance and
+// needing no key. It answers text requests (practice chats, reviews, grading) only when Claude, the relay and every Gemini key
+// have failed, or when none of them is set up. Live voice calls stay on Gemini Live. No binding (a branch Preview): skipped.
+//   WORKERS_AI_MODEL   @cf/meta/llama-3.1-8b-instruct-fast   the model it uses
+//   WORKERS_AI         off                                   switches the backup off
+export const workersAiOn = (env) => !!(env && env.AI && typeof env.AI.run === 'function') && !/^(off|false|0|no)$/i.test(String(env.WORKERS_AI || '').trim());
+export const workersAiModel = (env) => String((env && env.WORKERS_AI_MODEL) || '').trim() || '@cf/meta/llama-3.1-8b-instruct-fast';
+export async function callWorkersAi(env, { system, messages, json, maxTokens, signal }) {
+    if (!workersAiOn(env)) return { ok: false, status: 500, error: 'Workers AI is not bound (the AI binding).' };
+    const sys = String(system || '') + (json ? '\n\nReply with only the JSON object: no code fences and no text before or after it.' : '');
+    const msgs = [];
+    if (sys.trim()) msgs.push({ role: 'system', content: sys.trim() });
+    for (const m of messages || []) {
+        const text = String(m.text || '').trim();
+        if (text) msgs.push({ role: m.role === 'model' || m.role === 'assistant' ? 'assistant' : 'user', content: text });
+    }
+    if (!msgs.some(m => m.role !== 'system')) msgs.push({ role: 'user', content: '(Begin.)' });
+    const model = workersAiModel(env);
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), json ? 45000 : 25000);
+    const run = env.AI.run(model, { messages: msgs, max_tokens: Math.min(Math.max(Number(maxTokens) || 800, 128), 4096), temperature: json ? 0.3 : 0.8 });
+    const stop = new Promise((_, no) => {
+        ctl.signal.addEventListener('abort', () => no(new Error('timeout')), { once: true });
+        if (signal) { if (signal.aborted) ctl.abort(); else signal.addEventListener('abort', () => ctl.abort(), { once: true }); }
+    });
+    try {
+        const out = await Promise.race([run, stop]);
+        let text = out == null ? '' : typeof out === 'string' ? out : typeof out.response === 'string' ? out.response : out.response != null ? JSON.stringify(out.response) : '';
+        if (json) text = text.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+        if (!text.trim()) return { ok: false, status: 502, error: 'Workers AI returned no text.' };
+        const u = (out && out.usage) || {};
+        const chars = msgs.reduce((a, m) => a + m.content.length, 0);
+        return { ok: true, text, model, tokens: u.total_tokens || ((u.prompt_tokens || 0) + (u.completion_tokens || 0)) || Math.ceil((chars + text.length) / 4), via: 'workers-ai' };
+    } catch (e) {
+        const msg = String(e && e.message || e);
+        if (signal && signal.aborted) return { ok: false, status: 504, aborted: true, error: 'The AI took too long to answer.' };
+        if (msg === 'timeout') return { ok: false, status: 504, error: 'Workers AI took too long to answer.' };
+        // the day's free allowance used up (or the account's limit): a 429 with a plain reason
+        if (/limit|quota|neuron|exceed|429|capacity/i.test(msg)) return { ok: false, status: 429, error: 'Workers AI: ' + msg.slice(0, 200) };
+        return { ok: false, status: 502, error: 'Workers AI: ' + msg.slice(0, 200) };
+    } finally { clearTimeout(timer); }
+}
+
+// One text request through every provider in order: Claude, the relay and the Gemini keys (generateMain), then Workers AI.
+export async function generate(env, opts) {
+    const r = await generateMain(env, opts);
+    if (r.ok || r.status === 504 || (opts.signal && opts.signal.aborted) || !workersAiOn(env)) return r;
+    const w = await callWorkersAi(env, opts);
+    if (w.ok || w.status === 504) return w;
+    console.error('ai-gateway: Workers AI failed too:', w.error);
+    return r;   // (the main providers' reason says what to fix)
+}
+
+async function generateMain(env, { system, messages, json, maxTokens, signal, fast, grading }) {
     const chars = String(system || '').length + messages.reduce((a, m) => a + String(m.text || '').length, 0);
     const names = keyNames(env);
     const slow = () => ({ ok: false, status: 504, error: 'The AI took too long to answer.', tokens: 0 });
