@@ -79,6 +79,16 @@
     section[id] { scroll-margin-top: calc(var(--nav-h, 96px) + var(--anchor-gap)); }
     .section { padding: clamp(56px, 7vw, 96px) 0; }
 
+    /* ===== Contact Us ===== */
+    #contact { background: #fff; border-top: 1px solid var(--tvc-line); }
+    .ct-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 22px; }
+    .ct-item { display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; border: 1px solid var(--tvc-line); border-radius: 14px; background: #f7f9ff; color: var(--tvc-ink); text-decoration: none; }
+    a.ct-item:hover { border-color: var(--tvc-gold); box-shadow: var(--sh-1); }
+    .ct-item small { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--tvc-navy); }
+    .ct-item b { font-size: 18px; word-break: break-word; }
+    .ct-item span { font-size: 14.5px; color: var(--tvc-muted); }
+    .ct-item.soon { opacity: .7; }
+    .ct-item b.ct-mail { font-size: 15px; overflow-wrap: anywhere; word-break: normal; }
     /* ===== FAQ: the heading and a way in on the left, the questions on the right ===== */
     #faq { background: linear-gradient(180deg, #eaf4ff, #d6eaff); border-top: 1px solid var(--tvc-line); }
     .faq-layout { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
@@ -163,6 +173,7 @@
             <a class="pill" href="#niches">The Suites</a>
             <a class="pill" href="#how">How it works</a>
             <a class="pill" href="#faq">FAQs</a>
+            <a class="pill" href="#contact">Contact Us</a>
             <a class="pill" href="/community.html" title="The free community for Filipino VAs: verified jobs, scam alerts, peer support">The Circle</a>
             <button type="button" class="pill" onclick="openReferral()">Got a referral?</button>
             <button type="button" class="pill" data-install-app>📱 Get the app</button>
@@ -514,6 +525,19 @@
 </section>
 
 <!-- ============================ FINAL CALL -->
+<section class="section" id="contact">
+    <div class="wrap">
+        <div class="band"><div class="eyebrow">Contact Us</div><h2>Get in touch</h2></div>
+        <div class="ct-grid">
+            <a class="ct-item tvc-contact" href="mailto:thevirtualcirclevabootcamp@gmail.com?subject=Question%20about%20the%20bootcamp"><small>Email</small><b>Send us an email</b><span>Opens your email app, addressed to us.</span></a>
+            <a class="ct-item" href="sms:+639953074868"><small>Text us</small><b>+63 995 307 4868</b><span>Text messages only, no calls please.</span></a>
+            <a class="ct-item" href="https://thevirtualcircle.pages.dev/" target="_blank" rel="noopener"><small>The Virtual Circle</small><b>thevirtualcircle.pages.dev</b><span>Our community home for VAs.</span></a>
+            <div class="ct-item soon" id="ct-linkedin"><small>LinkedIn</small><b>Coming soon</b><span>The link will be added here.</span></div>
+            <div class="ct-item soon" id="ct-facebook"><small>Facebook</small><b>Coming soon</b><span>The link will be added here.</span></div>
+        </div>
+    </div>
+</section>
+
 <section class="lp-dark lp-final lp-sec" id="enrol" data-loop>
     <div class="lp-bg" aria-hidden="true"><div class="lp-mesh"></div><div class="lp-orb o2"></div><div class="lp-grid"></div><div class="lp-noise"></div></div>
     <div class="wrap" data-reveal>
