@@ -72,7 +72,7 @@
 @keyframes lp-sheen { 0%, 55% { transform: translateX(-110%); } 85%, 100% { transform: translateX(110%); } }
 
 /* ===================================================================== HERO */
-.lp-hero { min-height: min(920px, calc(100svh - var(--nav-h, 96px))); display: flex; flex-direction: column; }
+.lp-hero { display: flex; flex-direction: column; }   /* no forced height: the moving lessons strip follows the hero closely */
 .lp-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .lp-mesh { position: absolute; inset: 0;
     background:
@@ -100,7 +100,7 @@
 @keyframes lp-rot { to { transform: rotate(360deg); } }
 @media (max-width: 980px) { .lp-rings { right: -360px; top: 0; margin-top: 0; width: 640px; height: 640px; opacity: .45; } }
 
-.lp-hero-main { flex: 1; display: flex; align-items: flex-start; padding: clamp(28px, 3.2vw, 52px) 0 clamp(40px, 5vw, 64px); }   /* the headline sits near the top (owner asked for it higher) */
+.lp-hero-main { flex: 1; display: flex; align-items: flex-start; padding: clamp(28px, 3.2vw, 52px) 0 clamp(20px, 2.4vw, 32px); }   /* the headline sits near the top (owner asked for it higher) */
 .lp-hero-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(36px, 5vw, 72px); align-items: center; }
 @media (max-width: 980px) { .lp-hero-grid { grid-template-columns: minmax(0, 1fr); } }
 
