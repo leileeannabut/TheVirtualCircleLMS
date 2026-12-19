@@ -4,7 +4,7 @@
 //   • a single lesson: that one lesson (trainee_lesson_access Approved).
 // A Suite paid online (PayMongo, functions/api/paymongo.js) unlocks by itself once PayMongo confirms the payment. A payment
 // by typed reference is verified by the Master Account (functions/api/payments.js), and the old payment-link path
-// ("I've paid") is approved by an admin: neither can be confirmed by a machine. The free tier is ONE lesson (a deck with "free": true, listed in
+// ("I've paid") is approved by an admin: neither can be confirmed by a machine. The free tier is a few lessons (a deck with "free": true, listed in
 // DECK_FREE by decks/build-index.py), open to every signed-in subscriber; everything else is paid. Admins see all.
 import { DECK_TRACKS, DECK_FREE } from './_deck-tracks.js';
 

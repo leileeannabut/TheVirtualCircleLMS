@@ -52,13 +52,11 @@ const FREE = 'career-upskill-01-articulation-training';
     if (/welcome/i.test(s.text)) fail('the strip repeats the welcome');
     if (!/Articulation Training/.test(s.text) || s.buttons !== 2) fail(`the strip should name the free lesson and have one button and a close: "${s.text}"`);
     if (/[\u2014]/.test(s.text)) fail('a long dash in the strip');
-    await t.page.click('#idx-nudge-go'); await t.page.waitForTimeout(900);
-    const sheet = await t.page.evaluate((slug) => {
-        const el = document.querySelector('.vl-sheet.open, #vl-sheet.open') || [...document.querySelectorAll('.open')].find((e) => e.querySelector('#vl-title'));
-        return { open: !!el, cards: el ? el.querySelectorAll('.vl-card').length : 0, html: el ? el.innerHTML.includes(slug) || /Articulation/i.test(el.textContent) : false };
-    }, FREE);
-    if (!sheet.open || sheet.cards !== 1 || !sheet.html) fail(`the button does not open the free lesson (${JSON.stringify(sheet)})`);
-    await t.page.keyboard.press('Escape');
+    // the button opens the free lesson: its card in the lessons list, which (the only one) opens the lesson's own page
+    await t.page.click('#idx-nudge-go');
+    const reached = await t.page.waitForURL((u) => u.pathname === '/decks/deck.html' && u.searchParams.get('d') === FREE, { timeout: 8000 }).then(() => true, () => false);
+    if (!reached) fail(`the button does not open the free lesson (${t.page.url()})`);
+    else { await t.page.goBack({ waitUntil: 'load' }); await t.page.waitForTimeout(1200); }
     await t.page.click('#idx-nudge-x');
     if ((await state()).shown) fail('✕ does not close the strip');
     if (!(await state()).welcomeShown) fail('closing the strip also closed the welcome');

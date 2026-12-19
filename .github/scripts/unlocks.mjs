@@ -45,11 +45,11 @@ const call = async (who, method, body) => {
 
 const slugsOf = (track) => Object.keys(DECK_TRACKS).filter(s => DECK_TRACKS[s] === track);
 const cm = slugsOf('CM TRAINING'), ea = slugsOf('EA  PA TRAINING-OUTSOURCED MANP'), free = pw.FREE_LESSONS;
-check(cm.length > 1 && ea.length > 0 && free.length === 1, 'the lesson list has paid trainings and exactly one free lesson to test with');
-check(!(await pw.lessonUnlocked(env, ann, slugsOf('FREE UPSKILL PROGRAMS').find(s => !free.includes(s)))), 'the free tier is one lesson: the rest of its Suite is paid');
+check(cm.length > 1 && ea.length > 0 && free.length >= 1 && free.includes('keyboard-shortcuts') && !free.includes('shadowing-etiquette') && !DECK_TRACKS['shadowing-etiquette'], 'the lesson list has paid trainings and the free lessons (Keyboard Shortcuts among them; Shadowing Etiquette is gone)');
+check(!(await pw.lessonUnlocked(env, ann, slugsOf('FREE UPSKILL PROGRAMS').find(s => !free.includes(s)))), 'the free tier is a few lessons: the rest of their Suite is paid');
 
 check(!(await pw.lessonUnlocked(env, ann, cm[0])), 'with nothing paid a lesson is locked');
-check(await pw.lessonUnlocked(env, ann, free[0]), 'the free lesson is open');
+for (const f of free) check(await pw.lessonUnlocked(env, ann, f), `the free lesson ${f} is open`);
 check(await pw.lessonUnlocked(env, boss, cm[0]), 'an admin reads every lesson');
 
 // a single lesson: never bought (payment is per Suite), only given by an admin as a free preview

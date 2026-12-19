@@ -40,7 +40,7 @@
 import { marketingConfigured, sendMarketingEmail, GMAIL_LIMIT_NOTE } from './_email.js';
 import { ensureGrowthTables, unsubToken, esc } from './_growth.js';
 import { ensureLessonOpens, LESSON_OPENS_SQL } from './_lesson-opens.js';
-import { DECK_FREE } from './_deck-tracks.js';
+import { DECK_FREE, DECK_TRACKS } from './_deck-tracks.js';
 
 export const SITE = 'The Virtual Circle';
 export const GAP_DAYS = [2, 3, 5, 11];      // email 1: days after sign-up; emails 2 to 4: days after the email before
@@ -209,7 +209,7 @@ export function emailCopy(step, firstName) {
     if (step === 1) return {
         subject: name ? `${name}, your free lesson is waiting` : 'Your free lesson is waiting',
         paras: [hi,
-            `Thank you for signing up with ${SITE}. Your account is ready, and one full lesson is open to you at no cost: ${FREE_LESSON} (Speak Clearly, Be Understood).`,
+            `Thank you for signing up with ${SITE}. Your account is ready, and two full lessons are open to you at no cost: ${FREE_LESSON} (Speak Clearly, Be Understood) and Keyboard Shortcuts.`,
             `There is nothing to pay and nobody to ask. Sign in, open the course menu, and press "Read the free lesson".`],
         button: 'Open my free lesson',
         after: [`If you have already started, well done, and you can ignore this note.`]
@@ -495,7 +495,7 @@ export async function nudgeFor(env, session) {
         if (!u || u.status !== 'Approved' || (u.user_type || 'Trainee') !== 'Trainee') return no;
         if ((await matching(db, PROBES.slice(1), [u])).size) return halt('progress', 'Started the training');
         if ((await subscribers(env, [u])).size) return halt('subscribed', 'Subscribed');
-        return { show: true, track: FREE_TRACK, lesson: FREE_LESSON, slugs: DECK_FREE || [], key: u.username };
+        return { show: true, track: FREE_TRACK, lesson: FREE_LESSON, slugs: (DECK_FREE || []).filter(x => DECK_TRACKS[x] === FREE_TRACK), key: u.username };
     } catch (e) { return { show: false, unsure: true }; }   // (unsure: the page asks again next time)
 }
 

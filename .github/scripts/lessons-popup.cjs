@@ -4,7 +4,7 @@
 // card, so nothing seemed to happen. This checks, for the biggest track:
 // 1. every card is as tall as what is in it (nothing clipped), its whole title shows, and its number circle is inside;
 // 2. each card shows its open button (on a phone too), and the list scrolls instead of shrinking the cards;
-// 3. tapping a card opens the lesson's slides, which can be seen on the screen, and "Close lesson" closes it again;
+// 3. tapping a card opens the lesson as its own page, whose "Back to Training Hub" link goes back to the Training Hub;
 // 4. in the Training Hub's lesson list, a lesson's title is a button that opens THAT lesson (it used to be plain text),
 //    while a locked lesson's title, and every title for a visitor, stays plain text.
 // Usage: node .github/scripts/lessons-popup.cjs   (from the repository root; needs `npm i playwright`)
@@ -62,25 +62,19 @@ const TRACK = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
         const scrolls = await page.$eval('#vl-sheet .vl-list-wrap', (w) => w.scrollHeight > w.clientHeight);
         if (!scrolls) fail(`${label}: the ${counts[TRACK]}-lesson list does not scroll (the cards are being shrunk to fit)`);
 
-        // open the second lesson by tapping it, and see its slides
+        // open the second lesson by tapping it: it opens as its own page, with "Back to Training Hub" at the top
         const second = page.locator('#vl-sheet .vl-card').nth(1);
+        const wantSecond = await second.getAttribute('data-slug');
         await second.locator('.vl-card-head')[opts.hasTouch ? 'tap' : 'click']();
-        await page.waitForSelector('#vl-sheet .vl-card:nth-child(2) .vl-deck iframe', { timeout: 5000 }).catch(() => fail(`${label}: tapping a lesson did not load its slides`));
-        await page.waitForTimeout(700);   // the smooth scroll
-        const seen = await second.evaluate((c) => {
-            const d = c.querySelector('.vl-deck'); if (!d) return null;
-            const r = d.getBoundingClientRect(), card = c.getBoundingClientRect();
-            return { h: r.height, inCard: r.bottom <= card.bottom + 0.5, onScreen: r.top < innerHeight && r.bottom > 0,
-                expanded: c.querySelector('.vl-card-head').getAttribute('aria-expanded'), btn: c.querySelector('.vl-open').textContent };
-        });
-        if (seen) {
-            if (seen.h < 150) fail(`${label}: the opened slides are only ${Math.round(seen.h)}px tall`);
-            if (!seen.inCard) fail(`${label}: the opened slides are cut off by the card`);
-            if (!seen.onScreen) fail(`${label}: the opened slides are off the screen`);
-            if (seen.expanded !== 'true' || seen.btn !== 'Close lesson') fail(`${label}: the opened card does not say it is open`);
-        }
-        await second.locator('[data-act="close"]').click().catch(() => fail(`${label}: no Close lesson button`));
-        if (!(await second.locator('.vl-body').isHidden())) fail(`${label}: Close lesson did not close the lesson`);
+        await page.waitForURL((u) => u.pathname === '/decks/deck.html' && u.searchParams.get('d') === wantSecond && u.searchParams.get('from') === 'hub', { timeout: 8000 })
+            .catch(() => fail(`${label}: tapping a lesson did not open its page`));
+        const back = await page.waitForSelector('.dk-back', { timeout: 5000 }).then(() => page.$eval('.dk-back', (a) => ({ text: a.textContent.trim(), href: a.getAttribute('href'), shown: a.getBoundingClientRect().height > 0 }))).catch(() => null);
+        if (!back || !/Back to Training Hub/.test(back.text) || back.href !== '/programs.html' || !back.shown) fail(`${label}: the lesson page has no "Back to Training Hub" link (${JSON.stringify(back)})`);
+        await page.waitForSelector('#dk-stage *', { timeout: 8000 }).catch(() => fail(`${label}: the lesson page shows no slides`));
+        await page.click('.dk-back');
+        await page.waitForURL((u) => u.pathname === '/programs.html', { timeout: 8000 }).catch(() => fail(`${label}: "Back to Training Hub" did not go back to the Training Hub`));
+        await page.waitForFunction(() => window.VCLessons);
+        await page.evaluate(async (t) => { window.__lessonsForTest = await window.VCLessons.lessonsFor(t); }, TRACK);
         // 4. the Training Hub's list of lessons: a title opens its own lesson
         if (label !== 'small phone') {
             await page.evaluate(() => window.VCLessons.close());
@@ -101,10 +95,8 @@ const TRACK = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
                 const third = page.locator('#lp-test .tp-ll button.tp-lo').nth(2);
                 const want = await third.getAttribute('data-slug');
                 await third.click();
-                await page.waitForSelector(`#vl-sheet.open .vl-card[data-slug="${want}"] .vl-deck iframe`, { timeout: 5000 })
-                    .catch(() => fail(`${label}: pressing a lesson's title in the Training Hub did not open that lesson`));
-                const others = await page.$$eval('#vl-sheet .vl-card .vl-card-head[aria-expanded="true"]', (h) => h.map((x) => x.closest('.vl-card').dataset.slug));
-                if (others.length !== 1 || others[0] !== want) fail(`${label}: pressing a lesson's title opened ${JSON.stringify(others)}, not ${want}`);
+                await page.waitForURL((u) => u.pathname === '/decks/deck.html' && u.searchParams.get('d') === want, { timeout: 8000 })
+                    .catch(() => fail(`${label}: pressing a lesson's title in the Training Hub did not open that lesson's page`));
                 }
             }
         }

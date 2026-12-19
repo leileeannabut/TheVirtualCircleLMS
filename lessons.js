@@ -175,6 +175,8 @@
         const slug = card.dataset.slug;
         try {
             const d = await getLesson(slug);
+            // the lesson opens as its own page, with "Back to Training Hub" at the top (decks/deck.html?from=hub)
+            if (!window.VC_LESSONS_INLINE) { location.href = '/decks/deck.html?d=' + encodeURIComponent(slug) + '&from=hub'; return; }
             body.innerHTML = `<div class="vl-deck"><iframe src="/decks/deck.html?d=${encodeURIComponent(slug)}&amp;embed=1" title="${esc(d.title || 'Lesson slides')}"
                     allow="fullscreen" allowfullscreen loading="lazy"></iframe></div>
                 <div class="vl-text" hidden>${lessonHtml(d)}</div>

@@ -15,7 +15,11 @@
     const params = new URLSearchParams(location.search);
     const slug = (params.get('d') || '').replace(/[^a-z0-9-]/gi, '');
     let deck = null, idx = 0;
-    if (params.get('embed') === '1') document.body.classList.add('embed');   // inside a Training Directory card's slide window
+    if (params.get('embed') === '1') document.body.classList.add('embed');
+    if (params.get('from') === 'hub') {   // opened from a lesson card: the way back is the Training Hub
+        const back = document.querySelector('.dk-back');
+        if (back) { back.href = '/programs.html'; back.textContent = '\u2190 Back to Training Hub'; }
+    }   // inside a Training Directory card's slide window
 
     function block(b) {
         switch (b.type) {
