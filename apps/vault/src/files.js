@@ -50,7 +50,7 @@ async function ownFile(ctx, id) {
 }
 
 export async function startUpload({ request, env, db, reader }, body) {
-    if (!env.FILES) return fail('File storage isn’t connected: the R2 bucket (FILES) is not bound to this Worker.', 500);
+    if (!env.FILES) return fail('File uploads are off for now: VAult has no file storage yet (the R2 bucket FILES). Text pages still save.', 503);
     if (!reader.staff && await overLimit(request, db, 'upload', 40)) return fail('You’ve started a lot of uploads in a short time. Wait a few minutes and try again.', 429);
     const name = safeName(body.name), e = ext(name), size = Number(body.size) || 0;
     if (!e) return fail('The file needs an extension, like .pdf or .mp4.');
@@ -75,6 +75,7 @@ export async function putPart(ctx, id, n) {
     if (!Number.isInteger(n) || n < 1 || n > 10000) return fail('Bad part number.');
     const bytes = await ctx.request.arrayBuffer();
     if (!bytes.byteLength || bytes.byteLength > PART_SIZE) return fail('Each part must be at most 10 MB.');
+    if (!ctx.env.FILES) return fail('File uploads are off for now: VAult has no file storage yet.', 503);
     const part = await ctx.env.FILES.resumeMultipartUpload(f.r2_key, f.upload_id).uploadPart(n, bytes);
     return json({ success: true, partNumber: part.partNumber, etag: part.etag });
 }
@@ -86,6 +87,7 @@ export async function finishUpload(ctx, body) {
     const parts = (Array.isArray(body.parts) ? body.parts : []).map(p => ({ partNumber: Number(p.partNumber), etag: String(p.etag) }))
         .sort((a, b) => a.partNumber - b.partNumber);
     if (!parts.length) return fail('No parts were uploaded.');
+    if (!ctx.env.FILES) return fail('File uploads are off for now: VAult has no file storage yet.', 503);
     const obj = await ctx.env.FILES.resumeMultipartUpload(f.r2_key, f.upload_id).complete(parts);
     await ctx.db.prepare(`UPDATE lib_files SET status = 'ready', size = ?, upload_id = NULL, completed_at = ? WHERE id = ?`).bind(obj.size, nowIso(), f.id).run();
     return json({ success: true, file: shapeFile({ ...f, size: obj.size, status: 'ready' }) });
@@ -150,6 +152,7 @@ export async function serveFile({ request, env, db, url, reader }, id) {
     }
     headers.set('Content-Length', String(range ? range.length : total));
     if (request.method === 'HEAD') return new Response(null, { status: range ? 206 : 200, headers });
+    if (!env.FILES) return fail('Files are off for now: VAult has no file storage yet.', 503);
     const obj = await env.FILES.get(f.r2_key, range ? { range } : undefined);
     if (!obj) return fail('That file is missing from storage.', 404);
     headers.set('ETag', obj.httpEtag);

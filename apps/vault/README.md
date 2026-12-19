@@ -161,7 +161,7 @@ An ALL-CAPS title or heading is shown in sentence case ("WRITE A WINNING DEMAND 
 | Binding | What | Shared with |
 |---|---|---|
 | `TRAINING_DB` (D1 `tvc-vault-db`) | `lib_*` tables (collections, entries, versions, files, reviewers, search) plus the old `kb_*` tables for the code, replies, votes and views | (VAult only) |
-| `DB` (D1 `tvclms-portal-db`) | Read-only: admin sign-in (`users`) and the site lock (`site_state`) | Virtual Circle Portal |
+| `DB` (D1 `thevirtualcirclelms-logins`) | Read-only: admin sign-in (`users`) and the site lock (`site_state`) | Virtual Circle Portal |
 | `FILES` (R2 `tvc-vault-files`) | Uploaded files, under `kb/files/<year>/<month>/<id>/<name>` | (VAult only) |
 
 The tables are created automatically on the first request.

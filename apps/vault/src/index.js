@@ -544,7 +544,7 @@ async function entryAction({ request, db, reader, env }, id) {
             const used = await db.prepare(`SELECT 1 AS u FROM lib_revisions WHERE data LIKE ? LIMIT 1`).bind(`%"id":"${fid}"%`).first();
             if (used) continue;
             const f = await db.prepare(`SELECT r2_key FROM lib_files WHERE id = ?`).bind(fid).first();
-            if (f) { await env.FILES.delete(f.r2_key); await db.prepare(`DELETE FROM lib_files WHERE id = ?`).bind(fid).run(); }
+            if (f) { if (env.FILES) await env.FILES.delete(f.r2_key); await db.prepare(`DELETE FROM lib_files WHERE id = ?`).bind(fid).run(); }
         }
         return json({ success: true });
     }
@@ -921,7 +921,7 @@ async function serveImage({ env, db }, hash, attachment) {
 
 // Copies the imported images into R2 ahead of time, 15 per call, so they survive Tettra being closed.
 async function copyImages(env, db) {
-    if (!env.FILES) return fail('File storage isn’t connected: the R2 bucket (FILES) is not bound to this Worker.', 500);
+    if (!env.FILES) return fail('File storage is off for now: VAult has no R2 bucket (FILES) yet.', 503);
     const { results } = await db.prepare(`SELECT hash FROM lib_images WHERE status = 'pending' LIMIT 15`).all();
     let copied = 0;
     for (const r of results || []) if (await storeImage(env, db, r.hash)) copied++;

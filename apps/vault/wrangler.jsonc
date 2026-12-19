@@ -13,17 +13,18 @@
   // "placement": { "region": "aws:ap-southeast-1" },
   "d1_databases": [
     // VAult's own database (the library, versions, comments, glossary). The schema is created on first request (src/db.js).
-    { "binding": "TRAINING_DB", "database_name": "tvc-vault-db", "database_id": "SET-ME" },
+    { "binding": "TRAINING_DB", "database_name": "tvc-vault-db", "database_id": "d5fe984b-6609-4bee-ba59-3854a2638383" },
     // The Virtual Circle portal's ("tvclms") accounts database, read-only here: admin sign-in, the site lock, revoked accounts.
-    // Use the portal's existing D1 database name and id. Optional: without it, VAult trusts tickets alone.
-    { "binding": "DB", "database_name": "tvclms-portal-db", "database_id": "SET-ME" }
+    // The portal's own accounts database, found by its name, as the portal's wrangler.toml does.
+    { "binding": "DB", "database_name": "thevirtualcirclelms-logins" }
   ],
   // Hourly: course handouts kept in step with their source (src/sync.js, off unless COURSE_HANDOUTS_BASE is set).
   // Every 10 minutes: bundled pages kept in step (src/bundled.js).
-  "triggers": { "crons": ["23 * * * *", "*/10 * * * *"] },
-  "r2_buckets": [
-    { "binding": "FILES", "bucket_name": "tvc-vault-files" }
-  ]
+  "triggers": { "crons": ["23 * * * *", "*/10 * * * *"] }
+  // File storage (R2) is off for now: R2 needs a payment card on the Cloudflare account, even inside its free allowance.
+  // Without it VAult runs with text pages, search and everything else; uploads, file downloads and imported pictures are off.
+  // To turn it on: create the bucket tvc-vault-files, then add after the line above (with a comma there):
+  //   "r2_buckets": [ { "binding": "FILES", "bucket_name": "tvc-vault-files" } ]
   // Plain-text vars are set in the dashboard (Settings → Variables), never here, so a deploy never blanks them (keep_vars):
   //   PORTAL_URL              the Virtual Circle portal's address, e.g. https://tvclms.<your-subdomain>.workers.dev
   //                           (blank: single sign-on is off and the portal links are hidden)
