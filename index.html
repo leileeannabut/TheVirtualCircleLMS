@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Virtual Circle VA Bootcamp</title>
-<meta name="description" content="The first multi-niche Legal VA Full Suite Bootcamp: personal injury, medical records, property damage, liens, immigration, executive support and more. Enrol per Suite, or unlock the Full Suite.">
+<meta name="description" content="The first Multi-Niche Virtual Assistant Full Suite Bootcamp: personal injury, medical records, property damage, liens, immigration, executive support and more. Enrol per Suite, or unlock the Full Suite.">
 <meta name="theme-color" content="#0a1442">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -79,6 +79,32 @@
     section[id] { scroll-margin-top: calc(var(--nav-h, 96px) + var(--anchor-gap)); }
     .section { padding: clamp(56px, 7vw, 96px) 0; }
 
+    /* ===== Platform Feedback ===== */
+    #feedback { background: linear-gradient(180deg, #f7f9ff, #fff); border-top: 1px solid var(--tvc-line); }
+    .fb-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; }
+    .fb-score { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--tvc-muted); }
+    .fb-score b { font-family: var(--font-display); font-size: 40px; color: var(--tvc-ink); line-height: 1; }
+    .fb-stars { color: #f5b915; letter-spacing: 2px; font-size: 18px; }
+    .fb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 24px; }
+    .fb-card { position: relative; background: #fff; border: 1px solid var(--tvc-line); border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; }
+    .fb-card p { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--tvc-ink); }
+    .fb-card .who { font-size: 14px; color: var(--tvc-muted); } .fb-card .who b { color: var(--tvc-ink); }
+    .fb-card.sample { border-style: dashed; }
+    .fb-tag { position: absolute; top: 14px; right: 14px; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #7a5600; background: #fff7dc; border: 1px solid #f3d27a; border-radius: 999px; padding: 3px 9px; }
+    .fb-note { margin: 14px 0 0; font-size: 13.5px; color: var(--tvc-muted); }
+    .fb-form { margin-top: 28px; background: #fff; border: 1px solid var(--tvc-line); border-radius: 16px; padding: 22px; display: grid; gap: 14px; max-width: 720px; }
+    .fb-form h3 { margin: 0; font-family: var(--font-display); font-size: 22px; color: var(--tvc-ink); }
+    .fb-rate { display: flex; gap: 4px; } .fb-rate button { font-size: 30px; line-height: 1; background: none; border: 0; cursor: pointer; color: #cfd4e4; padding: 2px; }
+    .fb-rate button.on { color: #f5b915; } .fb-rate button:focus-visible { outline: 2px solid var(--tvc-navy); border-radius: 6px; }
+    .fb-form textarea, .fb-form input[type=text] { width: 100%; border: 1.5px solid var(--tvc-line); border-radius: 12px; padding: 12px 14px; font: 500 15.5px var(--font-body); background: #f6f7fb; color: var(--tvc-ink); }
+    .fb-form textarea { min-height: 110px; resize: vertical; }
+    .fb-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } @media (max-width: 560px) { .fb-row { grid-template-columns: 1fr; } }
+    .fb-form label.ck { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; color: var(--tvc-muted); }
+    .fb-form .go { justify-self: start; background: #f5b915; color: var(--tvc-ink); border: 0; border-radius: 12px; padding: 13px 24px; font: 800 16px var(--font-body); cursor: pointer; }
+    .fb-msg { font-size: 14.5px; font-weight: 600; }
+    .lp-admin-row { display: flex; justify-content: center; padding: 14px 16px 18px; background: var(--tvc-ink, #0f1b4d); }
+    .lp-admin { color: #c9d2f5; font-size: 13.5px; font-weight: 700; text-decoration: none; padding: 6px 14px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; }
+    .lp-admin:hover { color: #fff; border-color: #f5b915; }
     /* ===== Contact Us ===== */
     #contact { background: #fff; border-top: 1px solid var(--tvc-line); }
     .ct-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 22px; }
@@ -163,7 +189,7 @@
 <div id="vp-banner" hidden></div>
 <nav>
     <div class="nav-inner">
-        <div class="brand"><img class="brand-logo" src="/img/virtual-circle-round.png" alt="" width="46" height="46"><span class="brand-title"><span class="bt-top">The Virtual Circle</span><span class="bt-rule" aria-hidden="true"></span><span class="bt-main">VA Bootcamp</span></span></div>
+        <a class="brand" href="https://thevirtualcircle.pages.dev/" target="_blank" rel="noopener" title="The Virtual Circle (opens in a new tab)" style="color:inherit;text-decoration:none"><img class="brand-logo" src="/img/virtual-circle-round.png" alt="" width="46" height="46"><span class="brand-title"><span class="bt-top">The Virtual Circle</span><span class="bt-rule" aria-hidden="true"></span><span class="bt-main">VA Bootcamp</span></span></a>
         <a class="nav-quick" id="nav-quick" href="/trainee-login.html">Log In</a>
         <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-expanded="false" aria-controls="nav-pills" aria-label="Menu"
             onclick="const n=this.closest('nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -174,8 +200,8 @@
             <a class="pill" href="#how">How it works</a>
             <a class="pill" href="#faq">FAQs</a>
             <a class="pill" href="#contact">Contact Us</a>
-            <a class="pill" href="/community.html" title="The free community for Filipino VAs: verified jobs, scam alerts, peer support">The Circle</a>
-            <button type="button" class="pill" onclick="openReferral()">Got a referral?</button>
+            <a class="pill" href="https://bridge-desk.thevirtualcircle.workers.dev/" target="_blank" rel="noopener" title="Bridge Desk (opens in a new tab)">Bridge Desk</a>
+            <a class="pill" href="#feedback">Platform Feedback</a>
             <button type="button" class="pill" data-install-app>📱 Get the app</button>
             <a class="pill pill-enrol" href="/programs.html">Free Lessons</a>
             <a class="pill pill-auth" id="pill-login" href="/trainee-login.html">Log In</a>
@@ -199,7 +225,7 @@
 })();
 </script>
 
-<!-- ============================ HERO: the first multi-niche Legal VA Full Suite Bootcamp -->
+<!-- ============================ HERO: the first Multi-Niche Virtual Assistant Full Suite Bootcamp -->
 <header class="first-screen lp-dark lp-hero" id="top" data-loop>
     <div class="lp-bg" aria-hidden="true">
         <div class="lp-mesh"></div>
@@ -221,11 +247,11 @@
                     <span class="lp-badge first">First of its kind</span>
                     <span class="lp-chip">Multi-niche <i>&bull;</i> Paid <i>&bull;</i> Self-paced</span>
                 </div>
-                <h1 class="lp-h1 lp-rise d2">The <span class="lp-first">first</span> <span class="lp-grad lp-nw">multi-niche</span> Legal VA <span class="lp-gold">Full&nbsp;Suite</span> Bootcamp.</h1>
-                <p class="lp-sub lp-rise d3">Not one niche. <b>Every niche, one bootcamp.</b> Train as a legal virtual assistant across personal injury, medical records, liens, immigration, executive support and more. Enrol per Suite, or unlock the <b>Full Suite</b> and get every niche in one pass.</p>
+                <h1 class="lp-h1 lp-rise d2">The <span class="lp-first">first</span> <span class="lp-grad lp-nw">Multi-Niche</span> Virtual Assistant <span class="lp-gold">Full&nbsp;Suite</span> Bootcamp.</h1>
+                <p class="lp-sub lp-rise d3">Not one niche. <b>Every niche, one bootcamp.</b> Train as a virtual assistant across legal, medical and executive work: personal injury, medical records, liens, immigration, executive and personal support, and more. Enrol per Suite, or unlock the <b>Full Suite</b> and get every niche in one pass.</p>
                 <div class="lp-ticker lp-rise d3">
                     <span class="lab">Train in</span>
-                    <span class="win"><span class="word" id="lp-word" aria-live="off" data-words="Personal Injury / Case Management|Medical Records &amp; Medsum/Demand|Property Damage Claims|Lien Negotiation &amp; Verification|Immigration Law|Executive / Personal Assistant|Reception &amp; Intake|Calendaring|Legal Drafting &amp; Letters">Personal Injury / Case Management</span></span>
+                    <span class="win"><span class="word" id="lp-word" aria-live="off" data-words="Personal Injury / Case Management|Medical Records Specialist|Medical Summary and Demand|Property Damage Claims|Lien Negotiation &amp; Verification|Immigration Law|Executive / Personal Assistant|Reception &amp; Intake|Calendaring|Legal Drafting &amp; Letters">Personal Injury / Case Management</span></span>
                 </div>
                 <div class="lp-ctas lp-rise d4">
                     <a href="/programs.html" class="lp-free">
@@ -260,7 +286,8 @@
                         <p class="eq">= every niche, one pass.</p>
                         <ul>
                             <li><svg class="lp-ico" aria-hidden="true"><use href="#i-check"/></svg>Personal Injury / CM</li>
-                            <li><svg class="lp-ico" aria-hidden="true"><use href="#i-check"/></svg>Medsum &amp; Demand</li>
+                            <li><svg class="lp-ico" aria-hidden="true"><use href="#i-check"/></svg>Medical Records</li>
+                            <li><svg class="lp-ico" aria-hidden="true"><use href="#i-check"/></svg>Medical Summary &amp; Demand</li>
                             <li><svg class="lp-ico" aria-hidden="true"><use href="#i-check"/></svg>Property Damage</li>
                             <li><svg class="lp-ico" aria-hidden="true"><use href="#i-check"/></svg>Liens</li>
                             <li><svg class="lp-ico" aria-hidden="true"><use href="#i-check"/></svg>Immigration Law</li>
@@ -286,7 +313,8 @@
             <ul class="lp-track">
                 <li class="lp-tag hl"><svg class="lp-ico" aria-hidden="true"><use href="#i-crown"/></svg>Full Suite = every niche, one pass</li>
                 <li class="lp-tag"><svg class="lp-ico" aria-hidden="true"><use href="#i-briefcase"/></svg>Personal Injury / Case Management</li>
-                <li class="lp-tag"><svg class="lp-ico" aria-hidden="true"><use href="#i-med"/></svg>Medical Records &amp; Medsum/Demand</li>
+                <li class="lp-tag"><svg class="lp-ico" aria-hidden="true"><use href="#i-med"/></svg>Medical Records Specialist</li>
+                <li class="lp-tag"><svg class="lp-ico" aria-hidden="true"><use href="#i-pen"/></svg>Medical Summary and Demand</li>
                 <li class="lp-tag"><svg class="lp-ico" aria-hidden="true"><use href="#i-house"/></svg>Property Damage Claims</li>
                 <li class="lp-tag"><svg class="lp-ico" aria-hidden="true"><use href="#i-scale"/></svg>Lien Negotiation &amp; Verification</li>
                 <li class="lp-tag"><svg class="lp-ico" aria-hidden="true"><use href="#i-globe"/></svg>Immigration Law</li>
@@ -299,7 +327,7 @@
         </div>
         <div class="lp-marquee rev" aria-label="What the bootcamp gives you">
             <ul class="lp-track">
-                <li class="lp-tag sl"><svg class="lp-ico" aria-hidden="true"><use href="#i-spark"/></svg>First of its kind: a multi-niche Legal VA bootcamp</li>
+                <li class="lp-tag sl"><svg class="lp-ico" aria-hidden="true"><use href="#i-spark"/></svg>First of its kind: a multi-niche Virtual Assistant Full Suite bootcamp</li>
                 <li class="lp-tag sl"><svg class="lp-ico" aria-hidden="true"><use href="#i-spark"/></svg>AI practice calls with RING CIRCLE</li>
                 <li class="lp-tag sl"><svg class="lp-ico" aria-hidden="true"><use href="#i-spark"/></svg>True-to-life case files in CASE CIRCLE (training CMS)</li>
                 <li class="lp-tag sl"><svg class="lp-ico" aria-hidden="true"><use href="#i-spark"/></svg>VAult knowledge base</li>
@@ -327,7 +355,7 @@
                     <h3>Full Suite <span class="eq">= every niche, one pass.</span></h3>
                     <p>One payment unlocks <b>every Suite and every lesson</b>. Go from personal injury to immigration, from intake calls to demand letters, without enrolling again.</p>
                     <div class="lp-niche-dots" aria-label="Some of the niches in the Full Suite">
-                        <span>PI / Case Management</span><span>Medsum &amp; Demand</span><span>Property Damage</span><span>Liens</span><span>Immigration</span><span>Executive / PA</span><span>Reception &amp; Intake</span><span>Calendaring</span><span>Drafting</span>
+                        <span>PI / Case Management</span><span>Medical Records</span><span>Medical Summary &amp; Demand</span><span>Property Damage</span><span>Liens</span><span>Immigration</span><span>Executive / PA</span><span>Reception &amp; Intake</span><span>Calendaring</span><span>Drafting</span>
                     </div>
                     <a class="go" href="/programs.html">Unlock the Full Suite <svg class="lp-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
                 </div>
@@ -336,7 +364,7 @@
                 <div class="lp-in">
                     <div class="lp-card-top"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="lp-badge first">First of its kind</span></div>
                     <h3>Multi-niche, by design</h3>
-                    <p>The first Legal VA bootcamp built across many practice areas, so you are hireable in more than one.</p>
+                    <p>The first virtual assistant bootcamp built across legal, medical and executive work, so you are hireable in more than one niche.</p>
                 </div>
             </article>
             <article class="lp-glow lp-card c-new" data-reveal>
@@ -391,14 +419,15 @@
         </div>
         <div class="lp-niche-grid">
             <article class="lp-niche" data-reveal><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span><span class="num">01</span></div><h3>Personal Injury / Case Management</h3><p>Run PI case files from intake through treatment, demand and settlement.</p></article>
-            <article class="lp-niche n-rose" data-reveal style="--rd:.05s"><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-med"/></svg></span><span class="num">02</span></div><h3>Medical Records &amp; Medsum/Demand</h3><p>Request records, summarise them and build the demand packet.</p></article>
-            <article class="lp-niche n-purple" data-reveal style="--rd:.1s"><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-house"/></svg></span><span class="num">03</span></div><h3>Property Damage Claims</h3><p>Document, follow up and move property damage claims to resolution.</p></article>
-            <article class="lp-niche n-gold" data-reveal style="--rd:.15s"><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">04</span></div><h3>Lien Negotiation &amp; Verification</h3><p>Verify liens and negotiate them down before the case closes.</p></article>
-            <article class="lp-niche n-teal" data-reveal><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-globe"/></svg></span><span class="num">05</span></div><h3>Immigration Law</h3><p>Forms, deadlines and client files for immigration matters.</p></article>
-            <article class="lp-niche n-gold" data-reveal style="--rd:.05s"><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-user"/></svg></span><span class="num">06</span></div><h3>Executive / Personal Assistant</h3><p>Inbox, scheduling, travel and the details that keep an executive moving.</p></article>
-            <article class="lp-niche n-purple" data-reveal style="--rd:.1s"><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-phone"/></svg></span><span class="num">07</span></div><h3>Reception &amp; Intake</h3><p>Answer, screen and log new callers, practised on mock calls in RING CIRCLE.</p></article>
-            <article class="lp-niche" data-reveal style="--rd:.15s"><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-cal"/></svg></span><span class="num">08</span></div><h3>Calendaring</h3><p>Court dates, deadlines and docketing, kept without a miss.</p></article>
-            <article class="lp-niche n-rose" data-reveal><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-pen"/></svg></span><span class="num">09</span></div><h3>Legal Drafting &amp; Letters</h3><p>Letters, requests and correspondence drafted to firm standard.</p></article>
+            <article class="lp-niche n-rose" data-reveal style="--rd:.05s"><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-med"/></svg></span><span class="num">02</span></div><h3>Medical Records Specialist</h3><p>Request, track and organise medical records and bills from every provider.</p></article>
+            <article class="lp-niche n-purple" data-reveal style="--rd:.08s"><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-pen"/></svg></span><span class="num">03</span></div><h3>Medical Summary and Demand</h3><p>Summarise the medical records and build the demand packet.</p></article>
+            <article class="lp-niche n-purple" data-reveal style="--rd:.1s"><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-house"/></svg></span><span class="num">04</span></div><h3>Property Damage Claims</h3><p>Document, follow up and move property damage claims to resolution.</p></article>
+            <article class="lp-niche n-gold" data-reveal style="--rd:.15s"><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">05</span></div><h3>Lien Negotiation &amp; Verification</h3><p>Verify liens and negotiate them down before the case closes.</p></article>
+            <article class="lp-niche n-teal" data-reveal><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-globe"/></svg></span><span class="num">06</span></div><h3>Immigration Law</h3><p>Forms, deadlines and client files for immigration matters.</p></article>
+            <article class="lp-niche n-gold" data-reveal style="--rd:.05s"><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-user"/></svg></span><span class="num">07</span></div><h3>Executive / Personal Assistant</h3><p>Inbox, scheduling, travel and the details that keep an executive moving.</p></article>
+            <article class="lp-niche n-purple" data-reveal style="--rd:.1s"><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-phone"/></svg></span><span class="num">08</span></div><h3>Reception &amp; Intake</h3><p>Answer, screen and log new callers, practised on mock calls in RING CIRCLE.</p></article>
+            <article class="lp-niche" data-reveal style="--rd:.15s"><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-cal"/></svg></span><span class="num">09</span></div><h3>Calendaring</h3><p>Court dates, deadlines and docketing, kept without a miss.</p></article>
+            <article class="lp-niche n-rose" data-reveal><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-pen"/></svg></span><span class="num">10</span></div><h3>Legal Drafting &amp; Letters</h3><p>Letters, requests and correspondence drafted to firm standard.</p></article>
             <article class="lp-niche free" data-reveal style="--rd:.05s"><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-rocket"/></svg></span><span class="lp-badge free">Free</span></div><h3>Free upskill programs</h3><p>Extra skills on the house, open to every trainee.</p></article>
         </div>
         <div class="lp-glow lp-suite-strip" data-reveal>
@@ -454,7 +483,7 @@
     <div id="faq-list">
         <div class="faq-item">
             <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">What is The Virtual Circle VA Bootcamp? <span class="chev">&#9660;</span></button>
-            <div class="faq-answer"><p>The first multi-niche Legal VA Full Suite Bootcamp: a paid, premium training platform where trainees learn across niches — Personal Injury / Case Management, Medical Records &amp; Medsum/Demand, Property Damage, Liens, Immigration Law, Executive/Personal Assistant, Reception &amp; Intake, Calendaring, Legal Drafting and more. You complete structured activities, watch recorded lectures, practice in Simulators, RING CIRCLE and CASE CIRCLE, look things up in VAult and track your progress — and admins manage trainees, grading and announcements.</p></div>
+            <div class="faq-answer"><p>The first Multi-Niche Virtual Assistant Full Suite Bootcamp: a paid, premium training platform where trainees learn across niches — Personal Injury / Case Management, Medical Records Specialist, Medical Summary and Demand, Property Damage, Liens, Immigration Law, Executive/Personal Assistant, Reception &amp; Intake, Calendaring, Legal Drafting and more. You complete structured activities, watch recorded lectures, practice in Simulators, RING CIRCLE and CASE CIRCLE, look things up in VAult and track your progress — and admins manage trainees, grading and announcements.</p></div>
         </div>
         <div class="faq-item">
             <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">What is a Suite, and what is the Full Suite? <span class="chev">&#9660;</span></button>
@@ -525,13 +554,36 @@
 </section>
 
 <!-- ============================ FINAL CALL -->
+<section class="section" id="feedback">
+    <div class="wrap">
+        <div class="fb-head">
+            <div class="band"><div class="eyebrow">Platform Feedback</div><h2>What learners say</h2></div>
+            <div class="fb-score" id="fb-score" hidden><b id="fb-avg"></b><span><span class="fb-stars" id="fb-avg-stars"></span><br><span id="fb-count"></span></span></div>
+        </div>
+        <div class="fb-grid" id="fb-list"></div>
+        <p class="fb-note" id="fb-note" hidden>These are samples of the kind of feedback we ask for. Real learners' ratings replace them as they come in.</p>
+        <form class="fb-form" id="fb-form" onsubmit="return false">
+            <h3>Rate the platform</h3>
+            <div class="fb-rate" id="fb-rate" role="radiogroup" aria-label="Your rating">
+                <button type="button" data-v="1" aria-label="1 star">★</button><button type="button" data-v="2" aria-label="2 stars">★</button><button type="button" data-v="3" aria-label="3 stars">★</button><button type="button" data-v="4" aria-label="4 stars">★</button><button type="button" data-v="5" aria-label="5 stars">★</button>
+            </div>
+            <textarea id="fb-comment" maxlength="600" placeholder="What has the platform helped you with? What could be better?"></textarea>
+            <div class="fb-row"><input type="text" id="fb-name" maxlength="60" placeholder="Name to show (e.g. Ana R.)"><input type="text" id="fb-role" maxlength="60" placeholder="Your track (e.g. Case Management)"></div>
+            <label class="ck"><input type="checkbox" id="fb-share"> The Virtual Circle may show this feedback, with the name above, on this website.</label>
+            <button type="button" class="go" id="fb-send">Send feedback</button>
+            <div class="fb-msg" id="fb-msg" aria-live="polite"></div>
+        </form>
+    </div>
+</section>
+
 <section class="section" id="contact">
     <div class="wrap">
         <div class="band"><div class="eyebrow">Contact Us</div><h2>Get in touch</h2></div>
         <div class="ct-grid">
             <a class="ct-item tvc-contact" href="mailto:thevirtualcirclevabootcamp@gmail.com?subject=Question%20about%20the%20bootcamp"><small>Email</small><b>Send us an email</b><span>Opens your email app, addressed to us.</span></a>
             <a class="ct-item" href="sms:+639953074868"><small>Text us</small><b>+63 995 307 4868</b><span>Text messages only, no calls please.</span></a>
-            <a class="ct-item" href="https://thevirtualcircle.pages.dev/" target="_blank" rel="noopener"><small>The Virtual Circle</small><b>thevirtualcircle.pages.dev</b><span>Our community home for VAs.</span></a>
+            <a class="ct-item" href="https://thevirtualcircle.pages.dev/" target="_blank" rel="noopener"><small>The Virtual Circle</small><b>Visit our website</b><span>Our community home for VAs. Opens in a new tab.</span></a>
+            <a class="ct-item" href="https://bridge-desk.thevirtualcircle.workers.dev/" target="_blank" rel="noopener"><small>Bridge Desk</small><b>Open Bridge Desk</b><span>Opens in a new tab.</span></a>
             <div class="ct-item soon" id="ct-linkedin"><small>LinkedIn</small><b>Coming soon</b><span>The link will be added here.</span></div>
             <div class="ct-item soon" id="ct-facebook"><small>Facebook</small><b>Coming soon</b><span>The link will be added here.</span></div>
         </div>
@@ -542,7 +594,7 @@
     <div class="lp-bg" aria-hidden="true"><div class="lp-mesh"></div><div class="lp-orb o2"></div><div class="lp-grid"></div><div class="lp-noise"></div></div>
     <div class="wrap" data-reveal>
         <div class="lp-badges"><span class="lp-badge first">First of its kind</span><span class="lp-badge hot">Self-paced</span></div>
-        <h2 class="lp-h2">Be among the first in the <span class="lp-grad">first <span class="lp-nw">multi-niche</span></span> Legal VA bootcamp.</h2>
+        <h2 class="lp-h2">Be among the first in the <span class="lp-grad">first <span class="lp-nw">Multi-Niche</span></span> Virtual Assistant <span class="lp-nw">Full Suite</span> Bootcamp.</h2>
         <p class="lp-lede">Enrol per Suite, or unlock the Full Suite and train in every niche in one pass.</p>
         <div class="lp-ctas">
             <a href="/programs.html" class="lp-btn gold">Enrol now <svg class="lp-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -551,6 +603,7 @@
         </div>
     </div>
 </section>
+<div class="lp-admin-row"><a class="lp-admin" href="/admin-login.html" rel="nofollow">Admin</a></div>
 
 
 <!-- Got a referral? — the pop-up card. Sends to /api/referrals; admins see referrals in /referrals.html. -->
@@ -676,6 +729,50 @@
 })();
 </script>
 
+<script>
+// ⭐ Platform Feedback (functions/api/platform-feedback.js): approved, shared feedback from real learners.
+// Until there is some, three cards marked "Sample" show the kind of feedback asked for: they are never presented as real reviews.
+(function () {
+    const $ = (id) => document.getElementById(id);
+    const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const stars = (n) => '★★★★★'.slice(0, Math.round(n)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(n));
+    const SAMPLES = [
+        { rating: 5, comment: 'Sample: the practice calls felt like the real thing, and the feedback showed me exactly what to fix.', name: 'Sample learner', role: 'Case Management' },
+        { rating: 5, comment: 'Sample: I could learn on my phone after work, at my own pace, and pick up where I left off.', name: 'Sample learner', role: 'Executive / PA' },
+        { rating: 4, comment: 'Sample: the lessons are clear and the simulators make the steps stick. I would like even more drills.', name: 'Sample learner', role: 'Medical Records' }
+    ];
+    const card = (f, sample) => `<article class="fb-card${sample ? ' sample' : ''}">${sample ? '<span class="fb-tag">Sample</span>' : ''}
+        <span class="fb-stars" aria-label="${f.rating} out of 5">${stars(f.rating)}</span><p>${esc(f.comment)}</p>
+        <span class="who"><b>${esc(f.name || 'A Virtual Circle learner')}</b>${f.role ? ' · ' + esc(f.role) : ''}</span></article>`;
+    function show(d) {
+        const items = (d && d.items) || [];
+        if (items.length) {
+            $('fb-list').innerHTML = items.map((f) => card(f, false)).join('');
+            $('fb-avg').textContent = d.average; $('fb-avg-stars').textContent = stars(d.average);
+            $('fb-count').textContent = d.count + (d.count === 1 ? ' rating' : ' ratings'); $('fb-score').hidden = false; $('fb-note').hidden = true;
+        } else { $('fb-list').innerHTML = SAMPLES.map((f) => card(f, true)).join(''); $('fb-note').hidden = false; }
+    }
+    fetch('/api/platform-feedback').then((r) => r.json()).then(show).catch(() => show(null));
+    let rating = 0;
+    const paint = () => document.querySelectorAll('#fb-rate button').forEach((b) => { const on = Number(b.dataset.v) <= rating; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    document.querySelectorAll('#fb-rate button').forEach((b) => b.addEventListener('click', () => { rating = Number(b.dataset.v); paint(); }));
+    const say = (t, ok) => { const m = $('fb-msg'); m.textContent = t; m.style.color = ok ? '#0f5132' : '#b42318'; };
+    $('fb-send').addEventListener('click', async () => {
+        if (!rating) return say('Please choose 1 to 5 stars.');
+        const comment = $('fb-comment').value.trim();
+        if (comment.length < 10) return say('Please write a few words (at least 10 characters).');
+        try {
+            const r = await fetch('/api/platform-feedback', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ rating, comment, showName: $('fb-name').value, role: $('fb-role').value, share: $('fb-share').checked }) });
+            const d = await r.json().catch(() => ({}));
+            if (r.status === 401) return say('Please log in first, then send your feedback. Only learners can rate the platform.');
+            if (!r.ok || !d.success) return say(d.error || 'Your feedback could not be sent. Please try again.');
+            say('Thank you! Your feedback was sent' + ($('fb-share').checked ? ', and may appear here once it is reviewed.' : '.'), true);
+            $('fb-send').disabled = true;
+        } catch (e) { say('Your feedback could not be sent. Check your connection and try again.'); }
+    });
+})();
+</script>
 <script src="/portal-nav.js"></script>
 <script src="/landing.js" defer></script>
 <script src="/promo.js"></script>

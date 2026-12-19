@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Platform Feedback — The Virtual Circle VA Bootcamp</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/simulators/sim.css">
+<!-- Admin: learners' Platform Feedback (/api/platform-feedback). Approve what may show on the home page, hide the rest. -->
+<style>
+    .pf-list { display: grid; gap: 12px; }
+    .pf-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 20px; align-items: start; }
+    .pf-item p { margin: 6px 0; font-size: 15px; line-height: 1.55; color: #1e293b; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .pf-meta { font-size: 13px; color: var(--slate); }
+    .pf-stars { color: #f5b915; font-size: 17px; letter-spacing: 1px; }
+    .pf-st { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; border-radius: 999px; padding: 3px 9px; background: #eef1ff; color: #182a7a; }
+    .pf-st.approved { background: #e7f8ee; color: #0f5132; } .pf-st.hidden { background: #f1f5f9; color: #475569; }
+    .pf-side { display: flex; flex-direction: column; gap: 8px; min-width: 150px; }
+    .pf-side button { font: inherit; font-size: 13.5px; font-weight: 700; border-radius: 10px; padding: 8px 12px; cursor: pointer; border: 1px solid #cbd5e1; background: #fff; color: #182a7a; }
+    .pf-side button.ok { background: #182a7a; color: #fff; border-color: #182a7a; }
+    .pf-side button:disabled { opacity: .5; cursor: default; }
+    @media (max-width: 720px) { .pf-item { grid-template-columns: 1fr; } .pf-side { flex-direction: row; } }
+</style>
+<script src="/portal-nav.js"></script>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/control-room.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0f1b4d">
+<link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png">
+<script src="/pwa.js" defer></script>
+</head>
+<body class="cr-page">
+<script>
+    // Admins only (the API checks the session too). Anyone else goes to admin sign-in.
+    (function () {
+        try {
+            const raw = sessionStorage.getItem('TVC_SESSION_V1') || localStorage.getItem('TVC_SESSION_V1');
+            const s = raw && raw !== 'null' ? JSON.parse(raw) : null;
+            if (!s || s.userType !== 'Admin') window.location.replace('/admin-login.html');
+        } catch (e) { window.location.replace('/admin-login.html'); }
+    })();
+</script>
+<div class="sim-top">
+    <a class="sim-brand" href="/programs.html"><span>The Virtual Circle VA Bootcamp<small>Platform Feedback</small></span></a>
+    <div class="sim-nav">
+        <script>document.write(PortalNav.adminHtml('feedback', { back: '/programs.html' }));</script>
+    </div>
+</div>
+<div class="sim-wrap">
+    <section class="sim-hero">
+        <div class="eyebrow">System Management</div>
+        <h1>Platform Feedback</h1>
+        <p>Ratings and comments from signed-in learners. Only feedback whose writer agreed to share it can be approved, and only approved feedback shows on the home page.</p>
+    </section>
+    <section class="cr-group">
+        <div id="app"><div class="sim-card"><div class="sim-loading">Loading feedback…</div></div></div>
+    </section>
+</div>
+
+<script src="/app.js"></script>
+<script src="/portal.js?v=20261218"></script>
+<script>
+const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let PF = [];
+function render() {
+    const app = document.getElementById('app');
+    if (!PF.length) { app.innerHTML = '<div class="sim-card" style="color:var(--slate);">No feedback yet. It appears here when learners rate the platform from the home page.</div>'; return; }
+    app.innerHTML = '<div class="pf-list">' + PF.map((f) => `<div class="sim-card pf-item"><div>
+        <span class="pf-stars">${'★'.repeat(f.rating)}${'☆'.repeat(5 - f.rating)}</span> <span class="pf-st ${esc(f.status)}">${esc(f.status)}</span>
+        <p>${esc(f.comment)}</p>
+        <div class="pf-meta"><b>${esc(f.name)}</b>${f.role ? ' · ' + esc(f.role) : ''} · account ${esc(f.username)} · ${esc(String(f.at || '').slice(0, 10))} · ${f.share ? 'agreed to be shown' : 'private: not to be shown'}</div></div>
+        <div class="pf-side"><button class="ok" ${f.share && f.status !== 'approved' ? '' : 'disabled'} onclick="setStatus(${f.id}, 'approved')">Show on home page</button>
+        <button ${f.status !== 'hidden' ? '' : 'disabled'} onclick="setStatus(${f.id}, 'hidden')">Hide</button></div></div>`).join('') + '</div>';
+}
+async function load() {
+    try {
+        const r = await fetch('/api/platform-feedback?all=1', { credentials: 'include' });
+        const d = await r.json();
+        if (!d.success) throw new Error(d.error || 'Feedback could not be loaded.');
+        PF = d.items; render();
+    } catch (e) { document.getElementById('app').innerHTML = '<div class="sim-card">' + esc(e.message) + '</div>'; }
+}
+async function setStatus(id, status) {
+    try {
+        const r = await fetch('/api/platform-feedback', { method: 'PATCH', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, status }) });
+        const d = await r.json();
+        if (!d.success) throw new Error(d.error || 'Not saved.');
+        const f = PF.find((x) => x.id === id); if (f) f.status = status; render();
+    } catch (e) { alert(e.message); }
+}
+load();
+</script>
+</body>
+</html>
