@@ -170,7 +170,7 @@ Sim results and reviews, program progress, attendance (hidden), the AI gateway a
 | File | Lines | What it is |
 |---|---|---|
 | `functions/_control-room.js` | 20 | The page shell (admin bar, hero band, control-room.css) of the System Management pages the server draws: /api/ai-usage and /api/admin-password-check. |
-| `functions/_ai-gateway.js` | 368 | Shared AI gateway core: Claude first (ANTHROPIC_API_KEY, callClaude), then the Gemini key pool with per-model resting, US relay (first, or the fallback with AI_PREFER=gemini), model fallback, live-token minting, and the D1 usage ledger/budget (admit/record/usageSummary/runAi/runLiveToken). |
+| `functions/_ai-gateway.js` | 368 | Shared AI gateway core: Claude first (ANTHROPIC_API_KEY, callClaude), then the Gemini key pool with per-model resting, US relay (first, or the fallback with AI_PREFER=gemini), model fallback, Cloudflare Workers AI as the last free backup (callWorkersAi, the AI binding), live-token minting, and the D1 usage ledger/budget (admit/record/usageSummary/runAi/runLiveToken). |
 | `functions/_attendance.js` | 151 | Attendance shared logic: PROGRAMS/lesson lists, batch-key slug rules matching the course Workers, budgeted KV reader (makeKv), check-in reads, field validation and saveRows merge-write. |
 | `functions/_drive.js` | 89 | Google Drive service-account client for batch archives: JWT sign-in, folder/upload helpers, batchCsv and saveBatchToDrive. |
 | `functions/_email.js` | 73 | Email Replies shared bits: deliveryConfigured(env) and the email_practice D1 table DDL. Also sendMarketingBatch (Postmark batch, up to 500). |

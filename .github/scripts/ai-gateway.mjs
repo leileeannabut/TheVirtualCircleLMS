@@ -4,7 +4,8 @@
 // one answers; a key out of credits, with billing off, rejected or busy hands over to the next key, and only when every key
 // has failed does a request fail; the relay at its limit hands over to the keys; the reviews keep a share of the day;
 // tokens are the ones Gemini reports; the endpoint refuses a wrong gateway key and works with the right one; with ANTHROPIC_API_KEY
-// set Claude answers first (Haiku for chat, Sonnet for json and tier 'grading') and Gemini takes over when it can't.
+// set Claude answers first (Haiku for chat, Sonnet for json and tier 'grading') and Gemini takes over when it can't;
+// Cloudflare Workers AI (the AI binding) is the last backup.
 // Run: node --no-warnings .github/scripts/ai-gateway.mjs   (from the repository root)
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
@@ -281,6 +282,46 @@ check(noSecret.status === 501, 'with no gateway secret set the gateway says so')
     const u = await gw.usageSummary(db, cenv);
     check(u.primary === 'claude' && (await gw.usageSummary(db, env)).primary === 'gemini', 'the usage summary says which provider is primary');
     gw._resetClaude();
+    globalThis.fetch = realFetch;
+}
+
+// Cloudflare Workers AI (the AI binding) is the last backup: it answers only when Claude and every Gemini key have failed, or when
+// nothing else is set up; a branch Preview without the binding skips it; WORKERS_AI=off switches it off.
+{
+    const realFetch = globalThis.fetch;
+    let gemOk = false, gemCalls = 0;
+    globalThis.fetch = async () => { gemCalls++; return gemOk
+        ? new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: 'Gemini here.' }] } }] }), { status: 200 })
+        : new Response(JSON.stringify({ error: { message: 'Resource exhausted: per minute' } }), { status: 429 }); };
+    let runs = [], answer = { response: 'Workers AI here.', usage: { total_tokens: 77 } }, fail = null;
+    const AI = { run: async (model, input) => { runs.push({ model, input }); if (fail) throw new Error(fail); return answer; } };
+    gw._resetKeys(); gw._resetClaude();
+    let x = await gw.generate({ GEMINI_API_KEY: 'W1', AI }, { system: 'Be a caller.', messages: [{ role: 'model', text: 'Hello?' }, { role: 'user', text: 'Hi' }] });
+    check(x.ok && x.text === 'Workers AI here.' && x.via === 'workers-ai' && x.tokens === 77 && gemCalls > 0, 'every Gemini key at its limit: Workers AI answers');
+    const sent = runs[0] && runs[0].input;
+    check(runs[0] && runs[0].model === '@cf/meta/llama-3.1-8b-instruct-fast' && sent.messages[0].role === 'system' && sent.messages[1].role === 'assistant' && sent.messages[2].content === 'Hi', 'Workers AI gets the system line and the turns in order');
+    gw._resetKeys(); gemOk = true; runs = [];
+    x = await gw.generate({ GEMINI_API_KEY: 'W2', AI }, { system: 's', messages: [{ role: 'user', text: 'x' }] });
+    check(x.ok && x.text === 'Gemini here.' && runs.length === 0, 'while Gemini answers, Workers AI is not used');
+    runs = [];
+    x = await gw.generate({ AI, WORKERS_AI_MODEL: '@cf/test/model' }, { system: 's', messages: [{ role: 'user', text: 'x' }] });
+    check(x.ok && x.via === 'workers-ai' && runs[0].model === '@cf/test/model', 'with no key set at all, Workers AI answers (and WORKERS_AI_MODEL picks the model)');
+    answer = { response: '```json\n{"score": 90}\n```' };
+    x = await gw.generate({ AI }, { system: 'Grade.', messages: [{ role: 'user', text: 'answer' }], json: true });
+    check(x.ok && JSON.parse(x.text).score === 90 && /only the JSON/.test(runs[runs.length - 1].input.messages[0].content), 'a json request asks Workers AI for bare JSON and strips code fences');
+    runs = []; fail = '4006: you have used up your daily free allocation of 10,000 neurons';
+    x = await gw.generate({ AI }, { system: 's', messages: [{ role: 'user', text: 'x' }] });
+    check(!x.ok && runs.length === 1 && /GEMINI_API_KEY/.test(x.error), 'Workers AI out of its daily allowance: the request fails with the main reason');
+    x = await gw.callWorkersAi({ AI }, { messages: [{ role: 'user', text: 'x' }] });
+    check(!x.ok && x.status === 429, 'Workers AI out of its allowance is a 429');
+    fail = null; runs = [];
+    x = await gw.generate({ AI, WORKERS_AI: 'off' }, { system: 's', messages: [{ role: 'user', text: 'x' }] });
+    check(!x.ok && runs.length === 0, 'WORKERS_AI=off switches the backup off');
+    x = await gw.generate({}, { system: 's', messages: [{ role: 'user', text: 'x' }] });
+    check(!x.ok && /GEMINI_API_KEY/.test(x.error), 'no AI binding (a branch Preview): nothing changes');
+    const u = await gw.usageSummary(db, { AI });
+    check(u.primary === 'workers-ai' && u.backup === '@cf/meta/llama-3.1-8b-instruct-fast', 'the usage summary names Workers AI when it is the only provider');
+    gw._resetKeys(); gw._resetClaude();
     globalThis.fetch = realFetch;
 }
 

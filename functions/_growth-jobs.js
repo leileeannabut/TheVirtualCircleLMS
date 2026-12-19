@@ -18,13 +18,13 @@
 import { ensureGrowthTables, getSettings, putSetting, jobStates, logRun, programs, activeOffer, syncLeadStatuses, pingIndexNow, unsubUrl,
     slugify, clip, today, nowIso, esc, peso, NETWORKS } from './_growth.js';
 import { KEY_FACTS, FAQS, BLOG_ANGLES, SITE_NAME, nicheOf, an, featuredFirst } from './_growth-facts.js';
-import { runAi, claudeOn, keyNames } from './_ai-gateway.js';
+import { runAi, claudeOn, keyNames, workersAiOn } from './_ai-gateway.js';
 import { marketingConfigured, sendMarketingEmail, GMAIL_LIMIT_NOTE } from './_email.js';
 import { setLaunch } from './_promo.js';
 import { runFollowThrough } from './_follow-through.js';
 import { runLearnerMail } from './_learner-mail.js';
 
-export const aiAvailable = (env) => claudeOn(env) || keyNames(env).length > 0 || !!env.AI_RELAY_SECRET;
+export const aiAvailable = (env) => claudeOn(env) || keyNames(env).length > 0 || !!env.AI_RELAY_SECRET || workersAiOn(env);
 const dayNo = (iso) => Math.floor(Date.parse(iso || today()) / 86400000);
 
 // One AI answer as JSON, or null (no key, the budget says wait, an error, or not JSON): the caller then uses its template.
