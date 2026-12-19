@@ -128,6 +128,8 @@ const WRONG = JSON.stringify({ success: false, error: 'Incorrect username or pas
             let text = fs.readFileSync(full, 'utf8');
             // the one link the owner asked for: a small "Admin" link at the bottom of the home page (behind ADMIN_DOOR when that is set)
             if (rel === 'index.html') text = text.replace('<a class="lp-admin" href="/admin-login.html" rel="nofollow">Admin</a>', '');
+            // and the owner's second one: an "Admin login" button under "Need help?" on the trainee sign-in page
+            if (rel === 'trainee-login.html') text = text.replace('<a class="a-admin" href="/admin-login.html" rel="nofollow">🔒 Admin login</a>', '');
             if (/\/admin-login|admin-login\.html/i.test(text)) hits.push(rel);
         }
     };
@@ -136,8 +138,9 @@ const WRONG = JSON.stringify({ success: false, error: 'Incorrect username or pas
     check(!/admin-login/i.test(fs.readFileSync(new URL('_redirects', ROOT), 'utf8')), '_redirects does not name it');
     for (const f of ['index.html', 'programs.html', 'registration.html', 'trainee-login.html', 'start.html', 'bootcamp.html', 'employers.html', 'community.html']) {
         const h = fs.readFileSync(new URL(f, ROOT), 'utf8');
-        const own = f === 'index.html' ? h.replace('<a class="lp-admin" href="/admin-login.html" rel="nofollow">Admin</a>', '') : h;
-        check(!/>\s*Admin(?: log in| sign-in)?\s*<\/a>/i.test(own) && !/Use the Admin sign-in/i.test(own), `${f} has no "Admin" button or link (besides the home page's one at the bottom)`);
+        const own = f === 'index.html' ? h.replace('<a class="lp-admin" href="/admin-login.html" rel="nofollow">Admin</a>', '')
+            : f === 'trainee-login.html' ? h.replace('<a class="a-admin" href="/admin-login.html" rel="nofollow">🔒 Admin login</a>', '') : h;
+        check(!/>\s*Admin(?: log in| sign-in)?\s*<\/a>/i.test(own) && !/Use the Admin sign-in/i.test(own), `${f} has no "Admin" button or link (besides the two the owner asked for: the home page's at the bottom, the trainee sign-in's under Need help?)`);
     }
     check(/href="\/trainee-login\.html"/.test(fs.readFileSync(new URL('index.html', ROOT), 'utf8')) || /trainee-login/.test(fs.readFileSync(new URL('index.html', ROOT), 'utf8')), 'the trainee sign-in is still linked from the home page');
     const man = JSON.parse(fs.readFileSync(new URL('manifest.webmanifest', ROOT), 'utf8'));

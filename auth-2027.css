@@ -57,6 +57,11 @@ html body.auth-uni .a-points li::before {
 }
 html body.auth-uni .a-help { font-size: 14px; color: #c9d2f5; }
 html body.auth-uni .a-help a { color: var(--a-gold-t); font-weight: 700; }
+html body.auth-uni .a-help-block { display: flex; flex-direction: column; align-items: flex-start; }
+html body.auth-uni .a-admin { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin-top: 12px; padding: 8px 16px; border-radius: 999px;
+    border: 1px solid rgba(255, 210, 77, .55); color: #ffd24d; background: rgba(255, 255, 255, .06); font-size: 13.5px; font-weight: 700; text-decoration: none; }
+html body.auth-uni .a-admin:hover { background: rgba(255, 210, 77, .14); border-color: #ffd24d; color: #fff; }
+html body.auth-uni .a-admin:focus-visible { outline: 2px solid #ffd24d; outline-offset: 2px; }
 
 /* ---- the form side ---- */
 html body.auth-uni .auth-form-side {
@@ -149,7 +154,7 @@ html body.auth-uni .tvc-footer { position: relative; z-index: 2; }
     html body.auth-uni .a-logo { margin-bottom: 14px; }
     html body.auth-uni .a-logo img { width: 46px; height: 46px; }
     html body.auth-uni .a-logo b { font-size: 20px; }
-    html body.auth-uni .visual-copy .badge, html body.auth-uni .visual-copy p, html body.auth-uni .a-points, html body.auth-uni .a-help { display: none; }
+    html body.auth-uni .visual-copy .badge, html body.auth-uni .visual-copy p, html body.auth-uni .a-points, html body.auth-uni .a-help, html body.auth-uni .a-admin { display: none; }
     html body.auth-uni .visual-copy h1 { font-size: 26px; margin: 0; }
     html body.auth-uni .auth-form-side { min-height: 0; align-items: flex-start; padding: 28px 18px 48px; }
     html body.auth-uni .auth-card h2 { font-size: 28px; }
