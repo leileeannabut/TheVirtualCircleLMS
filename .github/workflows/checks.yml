@@ -50,6 +50,8 @@ jobs:
         run: node --no-warnings .github/scripts/payments.mjs
       - name: Fake-payment guard and payment monitor (exact amount + code per attempt, receipts, flags and blocks, attempt and decision emails, email log, monitor, Manila days)
         run: node --no-warnings .github/scripts/payment-guard.mjs
+      - name: Mock ledger (a busy week of made-up payments, with double-clicks and decisions at once, checked against the table)
+        run: node --no-warnings .github/scripts/ledger-mock.mjs
       - name: VAult finds the portal by itself (PORTAL_URL blank on workers.dev)
         run: node apps/vault/tests/portal-address.cjs
       - name: Help Chat (bot with the learner's own record and lessons, payment hand-offs to a person, take over and hand back, privacy)

@@ -88,6 +88,11 @@ export async function ensureTables(db) {
     for (const c of ['intent_code TEXT', 'sender_account TEXT', 'receipt_sha TEXT']) { try { await db.prepare(`ALTER TABLE payments ADD COLUMN ${c}`).run(); } catch (e) { /* already there */ } }
     // (a prices table from before the original-price columns)
     for (const c of ['php_was', 'usd_was']) { try { await db.prepare(`ALTER TABLE prices ADD COLUMN ${c} INTEGER`).run(); } catch (e) { /* already there */ } }
+    // 🔒 one payment per checkout code, and one live payment per reference: a double-click on Submit, or two people typing the same
+    // reference at the same moment, can never make two rows (an old database that already has a duplicate keeps working without
+    // the second index, and the ledger lists the duplicate for the Master Account to sort out)
+    for (const q of [`CREATE UNIQUE INDEX IF NOT EXISTS payments_intent_once ON payments (intent_code) WHERE intent_code IS NOT NULL`,
+        `CREATE UNIQUE INDEX IF NOT EXISTS payments_ref_live ON payments (reference) WHERE reference IS NOT NULL AND status != 'Rejected'`]) { try { await db.prepare(q).run(); } catch (e) { /* duplicates from before: see ledgerDuplicates */ } }
     await ensurePromoTables(db);
     tablesOk = true;
 }
@@ -220,7 +225,9 @@ export async function decidePayment(env, p, action, { by, actor, batch, note, vi
     if (!want.includes(p.status)) return { ok: false, error: `A ${p.status} payment can't be ${verb}.` };
     const status = { VERIFY: 'Verified', REJECT: 'Rejected', REFUND: 'Refunded' }[action];
     const clean = String(note || '').trim().slice(0, 300) || null;
-    const won = await db.prepare(`UPDATE payments SET status = ?, note = COALESCE(?, note), decided_at = datetime('now'), decided_by = ? WHERE id = ? AND status = ?`).bind(status, clean, by, p.id, p.status).run();
+    let won;
+    try { won = await db.prepare(`UPDATE payments SET status = ?, note = COALESCE(?, note), decided_at = datetime('now'), decided_by = ? WHERE id = ? AND status = ?`).bind(status, clean, by, p.id, p.status).run(); }
+    catch (e) { if (/UNIQUE/i.test(String(e && e.message))) return { ok: false, error: 'Another payment already uses this reference number, so this one stays rejected.' }; throw e; }
     if (won && won.meta && won.meta.changes === 0) return { ok: false, error: `This payment was already decided. It can't be ${verb} now.` };
     const info = await itemInfo(db, p.item);
     if (info && action === 'VERIFY') await setAccess(db, info, p.username, 'Approved', by);
@@ -291,12 +298,26 @@ export function manilaDay(stored) {
     const d = stored ? new Date(String(stored).replace(' ', 'T') + (/[zZ]|[+-]\d\d:?\d\d$/.test(String(stored)) ? '' : 'Z')) : new Date();
     return isNaN(d) ? '' : new Date(d.getTime() + 8 * 3600 * 1000).toISOString().slice(0, 10);
 }
+// 🔁 payments that look like the same money twice: one reference on more than one live row, or one person paying for the same
+// Suite more than once within a day (a double-click from before the one-code-one-payment lock). → [{ why, ids: [..] }]
+export function ledgerDuplicates(rows) {
+    const out = [], live = rows.filter((p) => p.status !== 'Rejected');
+    const group = (key) => { const g = {}; for (const p of live) { const k = key(p); if (k) (g[k] = g[k] || []).push(p); } return Object.values(g).filter((x) => x.length > 1); };
+    for (const g of group((p) => p.reference && String(p.reference).toUpperCase())) out.push({ why: `Reference ${g[0].reference} is on ${g.length} payments`, ids: g.map((p) => p.id) });
+    const seen = new Set(out.flatMap((d) => d.ids));
+    for (const g of group((p) => (Number(p.amount) > 0 ? `${p.username}|${p.item}|${manilaDay(p.submitted_at)}` : ''))) {
+        if (g.every((p) => seen.has(p.id))) continue;
+        out.push({ why: `${g[0].username} paid for ${g[0].item_label || g[0].item} ${g.length} times on ${manilaDay(g[0].submitted_at)} (Manila)`, ids: g.map((p) => p.id) });
+    }
+    return out;
+}
 export function summarize(rows, now = new Date()) {
     const today = manilaDay(now.toISOString()), month = today.slice(0, 7);
     const zero = () => ({ PHP: 0, USD: 0 });
     const s = { all: zero(), month: zero(), today: zero(), refunded: zero(), rejected: zero(), pending: 0, pendingAmount: zero(), verifiedCount: 0, freeCount: 0, rejectedCount: 0, byKind: { suite: zero(), topic: zero() }, byMethod: {}, byMonth: {} };
     for (const p of rows) {
-        const c = CURRENCIES.includes(p.currency) ? p.currency : 'PHP', amt = Number(p.amount) || 0;
+        const c = CURRENCIES.includes(p.currency) ? p.currency : 'PHP';
+        let amt = Number(p.amount) || 0;
         if (p.status === 'Submitted') { s.pending++; s.pendingAmount[c] += amt; continue; }
         if (p.status === 'Refunded') { s.refunded[c] += amt; continue; }
         if (p.status === 'Rejected') { s.rejectedCount++; s.rejected[c] += amt; continue; }
@@ -304,6 +325,8 @@ export function summarize(rows, now = new Date()) {
         // a free (🎁 Promo, ₱0) unlock is not a sale: it is counted apart, never as a paid unlock
         if (!amt) { s.freeCount++; continue; }
         const day = manilaDay(p.decided_at || p.submitted_at);
+        const back = Math.min(Number(p.refunded_part) || 0, amt);
+        if (back) { s.refunded[c] += back; amt -= back; }
         s.verifiedCount++; s.all[c] += amt;
         if (day.slice(0, 7) === month) s.month[c] += amt;
         if (day === today) s.today[c] += amt;
@@ -341,7 +364,15 @@ export async function onRequestGet({ request, env }) {
             if (!isMaster(me)) return json({ success: false, error: 'The financials are for the Master Account only.' }, 403, noCache);
             const { results } = await db.prepare(`SELECT * FROM payments ORDER BY id DESC LIMIT 5000`).all();
             out.ledger = results || [];
+            // ↩ money that went back on an online payment that is still Verified (a part refund in PayMongo): shown on its row and
+            // taken off the revenue, so the totals are what was really kept
+            try {
+                const back = await db.prepare(`SELECT payment_id, refunded FROM paymongo_refunds WHERE refunded > 0`).all();
+                const by = Object.fromEntries((back.results || []).map((x) => [String(x.payment_id), Number(x.refunded) || 0]));
+                for (const p of out.ledger) if (p.reference && (p.checkout || /^PayMongo/.test(p.method || '')) && by[p.reference]) p.refunded_part = Math.min(by[p.reference], Number(p.amount) || 0);
+            } catch (e) { /* PayMongo never used: no refunds table */ }
             out.summary = summarize(out.ledger);
+            out.duplicates = ledgerDuplicates(out.ledger);
             const rc = await db.prepare(`SELECT payment_id FROM payment_receipts`).all();
             out.receipts = (rc.results || []).map((r) => r.payment_id);
             const fl = await db.prepare(`SELECT * FROM payment_flags WHERE rejections > 0 OR blocked = 1`).all();
@@ -448,11 +479,22 @@ export async function onRequestPost(context) {
             const sent = await db.prepare(`SELECT COUNT(*) AS n FROM payments WHERE username = ? AND intent_code IS NOT NULL AND submitted_at > datetime('now', '-1 day')`).bind(me.username).first();
             if (sent && sent.n >= SUBMITS_PER_DAY) return json({ success: false, error: 'Too many payments submitted today. Please contact us if you need help.' }, 429);
             const payer = String(body.payerName || '').trim().slice(0, 80);
-            const r = await db.prepare(`INSERT INTO payments (username, item, item_label, currency, amount, method, reference, payer_name, status, promo, intent_code, sender_account, receipt_sha) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'Submitted', ?, ?, ?, ?)`)
-                .bind(me.username, body.item, info.label, it.currency, it.amount, method, reference, payer, it.promo, it.code, sender, receipt.sha).run();
+            // 🔒 the code is claimed first, in one step: of two Submits at once (a double-click), only one gets past this line
+            const claim = await db.prepare(`UPDATE payment_intents SET status = 'Used' WHERE code = ? AND status = 'Open'`).bind(it.code).run();
+            if (!(claim && claim.meta && claim.meta.changes)) return json({ success: false, error: 'This payment was already sent. Check My payments: it is being confirmed.' }, 409);
+            let r;
+            try {
+                r = await db.prepare(`INSERT INTO payments (username, item, item_label, currency, amount, method, reference, payer_name, status, promo, intent_code, sender_account, receipt_sha) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'Submitted', ?, ?, ?, ?)`)
+                    .bind(me.username, body.item, info.label, it.currency, it.amount, method, reference, payer, it.promo, it.code, sender, receipt.sha).run();
+            } catch (e) {
+                // (someone else's payment took this reference a moment ago: the code is given back so this one can be corrected)
+                await db.prepare(`UPDATE payment_intents SET status = 'Open' WHERE code = ? AND status = 'Used' AND payment_id IS NULL`).bind(it.code).run();
+                if (/UNIQUE/i.test(String(e && e.message))) return json({ success: false, error: 'That reference number was already used. Check your receipt, or contact us.' }, 409);
+                throw e;
+            }
             const id = r && r.meta && r.meta.last_row_id;
             await db.prepare(`INSERT OR REPLACE INTO payment_receipts (payment_id, data, sha) VALUES (?, ?, ?)`).bind(id, receipt.data, receipt.sha).run();
-            await db.prepare(`UPDATE payment_intents SET status = 'Used', payment_id = ? WHERE code = ?`).bind(id, it.code).run();
+            await db.prepare(`UPDATE payment_intents SET payment_id = ? WHERE code = ?`).bind(id, it.code).run();
             // (the other open attempts for this Suite are spent: one payment at a time)
             await db.prepare(`UPDATE payment_intents SET status = 'Expired' WHERE username = ? AND item = ? AND status = 'Open'`).bind(me.username, body.item).run();
             await log('PAYMENT_SUBMITTED', { item: body.item, method, currency: it.currency, amount: it.amount, reference, code: it.code, promo: it.promo });
@@ -508,8 +550,11 @@ export async function onRequestPost(context) {
             const reference = typed ? (cleanReference(method, typed) || typed.replace(/\s+/g, '').toUpperCase()) : null;
             if (reference && await db.prepare(`SELECT id FROM payments WHERE reference = ? AND status != 'Rejected'`).bind(reference).first())
                 return json({ success: false, error: 'That reference number was already used.' }, 409);
-            const ins = await db.prepare(`INSERT INTO payments (username, item, item_label, currency, amount, method, reference, status, note, decided_at, decided_by) VALUES (?, ?, ?, ?, ?, ?, ?, 'Verified', ?, datetime('now'), ?)`)
-                .bind(username, body.item, info.label, currency, amount, method, reference, String(body.note || '').trim().slice(0, 300) || null, me.username).run();
+            let ins;
+            try {
+                ins = await db.prepare(`INSERT INTO payments (username, item, item_label, currency, amount, method, reference, status, note, decided_at, decided_by) VALUES (?, ?, ?, ?, ?, ?, ?, 'Verified', ?, datetime('now'), ?)`)
+                    .bind(username, body.item, info.label, currency, amount, method, reference, String(body.note || '').trim().slice(0, 300) || null, me.username).run();
+            } catch (e) { if (/UNIQUE/i.test(String(e && e.message))) return json({ success: false, error: 'That reference number was already used.' }, 409); throw e; }
             await setAccess(db, info, username, 'Approved', me.username);
             await onPaid(db, { id: ins && ins.meta && ins.meta.last_row_id, username, item: body.item, amount, promo: null });   // a referred client paying offline counts too
             await log('PAYMENT_RECORDED', { username, item: body.item, currency, amount, method });

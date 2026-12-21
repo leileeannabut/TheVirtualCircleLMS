@@ -110,6 +110,9 @@
             <div class="fi-kpi"><span>Rejected (${s.rejectedCount || 0})</span><b>${both(s.rejected || { PHP: 0, USD: 0 })}</b></div>
           </div>
           ${Object.keys(s.byMethod || {}).length ? `<div class="fi-kpis">${Object.entries(s.byMethod).map(([m, v]) => `<div class="fi-kpi"><span>${esc(m)} · ${v.count}</span><b>${both(v)}</b></div>`).join('')}</div>` : ''}
+          ${(data.duplicates || []).length ? `<div class="fi-h">🔁 Possible duplicates (${data.duplicates.length})</div>
+            <p class="fi-note">These look like the same money recorded twice. Open each payment number in the Ledger, check it against your GCash, GoTyme, bank or Wise history, and Reject or Refund the extra one. New payments can no longer be doubled.</p>
+            <ul class="fi-note">${data.duplicates.map((d) => `<li>${esc(d.why)}: payments ${d.ids.map((i) => '#' + i).join(', ')}</li>`).join('')}</ul>` : ''}
           <p class="fi-note">Today and this month are Manila days. Free (🎁 promo) unlocks are counted apart, never as sales.</p>
           <div class="fi-kpis">
             <div class="fi-kpi"><span>Full Suite sales</span><b>${both(s.byKind.suite)}</b></div>
@@ -126,7 +129,7 @@
     function ledgerTable(rows) {
         return `<div class="fi-scroll"><table class="fi-table"><thead><tr><th>#</th><th>Submitted</th><th>Subscriber</th><th>For</th><th style="text-align:right">Amount</th><th>Method</th><th>Code · reference</th><th>Sent from</th><th>Receipt</th><th>Status</th><th></th></tr></thead><tbody>
           ${rows.map((p) => `<tr><td class="fi-muted">${p.id}</td><td>${when(p.submitted_at)}</td><td>${nameOf(p.username)}${flagBadge(p.username)}${p.payer_name ? `<br><span class="fi-muted">paid as ${esc(p.payer_name)}</span>` : ''}</td>
-            <td>${esc(itemName(p.item))}${p.promo ? `<br><span class="fi-muted">🎁 ${esc(p.promo)}</span>` : ''}</td><td class="n">${money(p.amount, p.currency)}</td><td>${esc(p.method || '')}</td>
+            <td>${esc(itemName(p.item))}${p.promo ? `<br><span class="fi-muted">🎁 ${esc(p.promo)}</span>` : ''}</td><td class="n">${money(p.amount, p.currency)}${p.refunded_part ? `<br><span class="fi-muted">↩ ${money(p.refunded_part, p.currency)} refunded</span>` : ''}</td><td>${esc(p.method || '')}</td>
             <td class="fi-ref">${p.intent_code ? `<b>${esc(p.intent_code)}</b><br>` : ''}${esc(p.reference || '')}</td><td class="fi-ref">${esc(p.sender_account || '')}</td>
             <td>${hasReceipt(p.id) ? `<a class="fi-btn ghost" href="/api/payments?receipt=${p.id}" target="_blank" rel="noopener">View</a>` : '<span class="fi-muted">—</span>'}</td>
             <td><span class="fi-pill ${esc(p.status)}">${esc(p.status)}</span>${p.decided_at ? `<br><span class="fi-muted">${when(p.decided_at)}${p.decided_by ? ' · ' + esc(p.decided_by) : ''}</span>` : ''}${p.note ? `<br><span class="fi-muted">${esc(p.note)}</span>` : ''}</td>
@@ -476,9 +479,9 @@
     };
     window.fiClearQr = (k) => { pendingQr[k] = ''; const pv = document.getElementById('fi-qr-' + k); if (pv) pv.style.display = 'none'; say('fi-s-msg', 'QR removed: press Save payment details.', true); };
     window.fiCsv = () => {
-        const cols = ['id', 'submitted_at', 'decided_at', 'decided_by', 'username', 'payer_name', 'sender_account', 'item', 'item_label', 'currency', 'amount', 'method', 'intent_code', 'reference', 'promo', 'status', 'note'];
+        const cols = ['id', 'submitted_at', 'decided_at', 'decided_by', 'username', 'payer_name', 'sender_account', 'item', 'item_label', 'currency', 'amount', 'method', 'intent_code', 'reference', 'promo', 'status', 'refunded_part', 'note'];
         const cell = (v) => { const t = String(v == null ? '' : v); return /[",\n]/.test(t) || /^[=+\-@]/.test(t) ? '"' + (/^[=+\-@]/.test(t) ? "'" : '') + t.replace(/"/g, '""') + '"' : t; };
-        const lines = [cols.join(',')].concat(data.ledger.map((p) => cols.map((c) => cell(c === 'amount' ? (p.amount / 100).toFixed(2) : p[c])).join(',')));
+        const lines = [cols.join(',')].concat(data.ledger.map((p) => cols.map((c) => cell(c === 'amount' || c === 'refunded_part' ? (p[c] ? (p[c] / 100).toFixed(2) : (c === 'amount' ? '0.00' : '')) : p[c])).join(',')));
         const a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
         a.download = 'virtual-circle-payments-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click();
