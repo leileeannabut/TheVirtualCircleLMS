@@ -1,0 +1,271 @@
+{
+ "title": "Summarize the Records",
+ "skill": "Relatedness, EOBs, extraction, chronologies and computations",
+ "minutes": 25,
+ "brief": "You're a medical summary writer. Client: Jane Rivera, DOB 04/12/1988, rear-ended on 09/03/2026 with neck and low back pain.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Related or not?",
+   "prompt": "Sort each record.",
+   "points": 14,
+   "buckets": [
+    "Related",
+    "Not related",
+    "Flag for the attorney"
+   ],
+   "items": [
+    {
+     "text": "09/03/2026 ER visit for neck pain after the crash",
+     "bucket": 0,
+     "why": "Same day, claimed injury."
+    },
+    {
+     "text": "08/12/2026 annual physical",
+     "bucket": 1,
+     "why": "Before the DOL; routine."
+    },
+    {
+     "text": "10/20/2026 lumbar MRI for back pain",
+     "bucket": 0,
+     "why": "Claimed body part, after the DOL."
+    },
+    {
+     "text": "06/2025 chiropractic care for low back pain",
+     "bucket": 2,
+     "why": "Prior injury to the same body part."
+    },
+    {
+     "text": "10/28/2026 dermatology visit for a rash",
+     "bucket": 1,
+     "why": "Unrelated condition."
+    },
+    {
+     "text": "12/15/2026 ER visit after a fall at home",
+     "bucket": 2,
+     "why": "A new incident; the attorney decides."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Read the EOB",
+   "prompt": "Answer from the EOB.",
+   "points": 14,
+   "source": {
+    "title": "EOB · Lumbar MRI 10/20/2026",
+    "text": "Billed: $1,200 · Allowed: $640 · Plan paid: $512 · Patient responsibility: $128"
+   },
+   "fields": [
+    {
+     "label": "Adjustment (billed minus allowed) ($)",
+     "kind": "money",
+     "accept": [
+      "560"
+     ],
+     "why": "$1,200 − $640."
+    },
+    {
+     "label": "Amount the insurer may seek back as a lien ($)",
+     "kind": "money",
+     "accept": [
+      "512"
+     ],
+     "why": "What the plan paid."
+    },
+    {
+     "label": "Billed amount for the itemization ($)",
+     "kind": "money",
+     "accept": [
+      "1200"
+     ],
+     "why": "Unless the firm uses paid amounts."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "What to extract",
+   "prompt": "From an orthopedic visit, what goes in the summary?",
+   "points": 12,
+   "buckets": [
+    "Extract",
+    "Skip"
+   ],
+   "items": [
+    {
+     "text": "Date of service and provider",
+     "bucket": 0,
+     "why": "Always."
+    },
+    {
+     "text": "Chief complaints and pain scale",
+     "bucket": 0,
+     "why": "Shows the injury's effect."
+    },
+    {
+     "text": "Diagnoses",
+     "bucket": 0,
+     "why": "Core of the summary."
+    },
+    {
+     "text": "Treatment plan and recommendations",
+     "bucket": 0,
+     "why": "Shows future care."
+    },
+    {
+     "text": "The clinic's fax cover sheet",
+     "bucket": 1,
+     "why": "Administrative."
+    },
+    {
+     "text": "Insurance card copy",
+     "bucket": 1,
+     "why": "Not medical content."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the chronology",
+   "prompt": "Mark every mistake.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "09/03/2026 · Metro ER · c/o neck and low back pain 7/10 · p. 4",
+     "bad": false,
+     "why": "Complete."
+    },
+    {
+     "text": "10/20/2026 · MRI · \"looks pretty bad\"",
+     "bad": true,
+     "why": "Use the impression's own words and a page."
+    },
+    {
+     "text": "09/08/2026 · Core PT · initial evaluation · p. 20",
+     "bad": true,
+     "why": "Out of date order."
+    },
+    {
+     "text": "11/12/2026 · Dr. Patel · recommends L4-L5 ESI · p. 27",
+     "bad": false,
+     "why": "Complete."
+    },
+    {
+     "text": "PT visits 09/10 to 11/24 · \"various\"",
+     "bad": true,
+     "why": "Include every date of service, even for PT."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Age and mileage",
+   "prompt": "Work them out.",
+   "points": 14,
+   "source": {
+    "title": "Facts",
+    "text": "DOB 04/12/1988 · DOL 09/03/2026\nHome to PT: 11.4 miles each way · 24 visits\nExample mileage rate: $0.21/mile"
+   },
+   "fields": [
+    {
+     "label": "Age at the date of loss",
+     "kind": "number",
+     "accept": [
+      "38"
+     ],
+     "why": "Her birthday had passed in 2026."
+    },
+    {
+     "label": "Total miles",
+     "kind": "number",
+     "accept": [
+      "547.2"
+     ],
+     "why": "24 × 22.8."
+    },
+    {
+     "label": "Mileage amount ($)",
+     "kind": "money",
+     "accept": [
+      "114.91"
+     ],
+     "why": "547.2 × $0.21."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "PIP or MedPay?",
+   "prompt": "Match each feature.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Required in no-fault states",
+     "right": "PIP"
+    },
+    {
+     "left": "Optional add-on in many states",
+     "right": "MedPay"
+    },
+    {
+     "left": "Can include lost wages",
+     "right": "PIP"
+    },
+    {
+     "left": "Usually medical bills only",
+     "right": "MedPay"
+    }
+   ],
+   "why": "Both pay regardless of fault; details vary by state and policy."
+  },
+  {
+   "type": "write",
+   "title": "Summarize one visit",
+   "prompt": "Write the summary entry for this visit.",
+   "points": 20,
+   "minWords": 35,
+   "context": "11/12/2026, Dr. Raj Patel, Orthopedics, p. 27-30. Chief complaint: low back pain radiating to the left leg, 6/10. Exam: positive straight-leg raise on the left. Dx: L4-L5 disc herniation with left radiculopathy. Plan: L4-L5 epidural steroid injection; follow up in 4 weeks.",
+   "model": "11/12/2026 · Dr. Raj Patel, Orthopedics (p. 27-30). Chief complaint: low back pain radiating to the left leg, 6/10. Exam: positive straight-leg raise on the left. Diagnosis: L4-L5 disc herniation with left radiculopathy. Plan: L4-L5 epidural steroid injection; follow-up in 4 weeks.",
+   "rubric": [
+    {
+     "criterion": "Date, provider and pages",
+     "points": 5,
+     "keywords": [
+      "11/12",
+      "patel",
+      "27"
+     ]
+    },
+    {
+     "criterion": "Chief complaint with pain scale",
+     "points": 5,
+     "keywords": [
+      "radiating",
+      "6/10"
+     ]
+    },
+    {
+     "criterion": "Diagnosis in the record's words",
+     "points": 5,
+     "keywords": [
+      "l4-l5",
+      "herniation",
+      "radiculopathy"
+     ]
+    },
+    {
+     "criterion": "Plan and follow-up",
+     "points": 5,
+     "keywords": [
+      "injection",
+      "4 weeks",
+      "follow"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "day-1-medical-summary-training",
+ "pass": 80
+}
