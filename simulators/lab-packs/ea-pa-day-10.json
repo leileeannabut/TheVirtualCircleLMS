@@ -1,0 +1,245 @@
+{
+ "title": "Manage the Executive's Brand",
+ "skill": "Social media management, metrics, brand voice and writing",
+ "minutes": 20,
+ "brief": "You manage the LinkedIn presence of Maria Chen, CEO of Brightline Health. Pillars: patient access, leadership lessons, team wins. Brand voice: warm, clear, practical; never political, never about competitors. Every post needs her approval.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Management or marketing?",
+   "prompt": "Sort each task.",
+   "points": 12,
+   "buckets": [
+    "Management (admin)",
+    "Marketing (growth)"
+   ],
+   "items": [
+    {
+     "text": "Updating Maria's headline and profile photo",
+     "bucket": 0,
+     "why": "Profile hygiene."
+    },
+    {
+     "text": "Planning a campaign to grow followers among clinic owners",
+     "bucket": 1,
+     "why": "Growth strategy."
+    },
+    {
+     "text": "Removing spam comments",
+     "bucket": 0,
+     "why": "Moderation."
+    },
+    {
+     "text": "Writing a lead magnet for a webinar sign-up",
+     "bucket": 1,
+     "why": "Marketing funnel."
+    },
+    {
+     "text": "Checking privacy and security settings",
+     "bucket": 0,
+     "why": "Account admin."
+    },
+    {
+     "text": "A/B testing two post hooks",
+     "bucket": 1,
+     "why": "Growth optimization."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Which pillar?",
+   "prompt": "Match each post idea to its content pillar.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "How a new telehealth rule helps rural patients",
+     "right": "Patient access"
+    },
+    {
+     "left": "What Maria learned from a failed product launch",
+     "right": "Leadership lessons"
+    },
+    {
+     "left": "The billing team cut claim errors by 30%",
+     "right": "Team wins"
+    }
+   ],
+   "why": "Pillars keep content consistent."
+  },
+  {
+   "type": "choose",
+   "title": "Read the metrics",
+   "prompt": "Post A: 9,800 impressions, 3 comments, 2 saves. Post B: 4,100 impressions, 41 comments, 37 saves. Which performed better for Maria's reputation?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Post B: fewer people, but far more comments and saves",
+     "best": true,
+     "feedback": "Deeper engagement signals trust and interest."
+    },
+    {
+     "text": "Post A: more impressions",
+     "best": false,
+     "feedback": "Reach alone is a vanity metric."
+    },
+    {
+     "text": "They're equal",
+     "best": false,
+     "feedback": "Engagement differs a lot."
+    },
+    {
+     "text": "Neither; only followers matter",
+     "best": false,
+     "feedback": "Followers lag behind engagement."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Brand-guide check",
+   "prompt": "Mark every line that breaks Maria's brand guide.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "\"Our billing team cut claim errors by 30% this quarter.\"",
+     "bad": false,
+     "why": "Team win, specific."
+    },
+    {
+     "text": "\"Unlike HealthCo, we actually care about patients.\"",
+     "bad": true,
+     "why": "Never about competitors."
+    },
+    {
+     "text": "\"Here's one thing clinic owners can do today: …\"",
+     "bad": false,
+     "why": "Practical, on-voice."
+    },
+    {
+     "text": "\"Vote no on Measure 12!\"",
+     "bad": true,
+     "why": "Never political."
+    },
+    {
+     "text": "\"LEVERAGE SYNERGIES TO DISRUPT HEALTHCARE!!!\"",
+     "bad": true,
+     "why": "Not warm or clear; avoid all caps and jargon."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "A sensitive comment",
+   "prompt": "A commenter on Maria's post claims Brightline mishandled their mother's records.",
+   "points": 14,
+   "options": [
+    {
+     "text": "Don't argue publicly; flag it to Maria and compliance with a screenshot, and follow their reply plan",
+     "best": true,
+     "feedback": "Health and complaint matters need approved, private handling."
+    },
+    {
+     "text": "Reply with the patient's file details to prove them wrong",
+     "best": false,
+     "feedback": "A serious privacy violation."
+    },
+    {
+     "text": "Delete the comment and block them",
+     "best": false,
+     "feedback": "Can escalate the issue; follow the plan."
+    },
+    {
+     "text": "Ignore it",
+     "best": false,
+     "feedback": "Flag it; it's a reputation and compliance risk."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Copy or blog?",
+   "prompt": "Sort each line.",
+   "points": 12,
+   "buckets": [
+    "Copywriting (sell)",
+    "Blog (tell)"
+   ],
+   "items": [
+    {
+     "text": "\"Book by March 31 and get the windows free.\"",
+     "bucket": 0,
+     "why": "Offer, urgency, CTA."
+    },
+    {
+     "text": "\"Start with the room you use most: here's why.\"",
+     "bucket": 1,
+     "why": "Value first."
+    },
+    {
+     "text": "\"Only 12 spots left this month.\"",
+     "bucket": 0,
+     "why": "Scarcity to drive action."
+    },
+    {
+     "text": "\"A room-by-room checklist you can print.\"",
+     "bucket": 1,
+     "why": "Useful content."
+    },
+    {
+     "text": "\"Book now.\"",
+     "bucket": 0,
+     "why": "A direct call to action."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Draft a LinkedIn post",
+   "prompt": "Draft a team-win post for Maria's approval.",
+   "points": 24,
+   "minWords": 40,
+   "context": "The billing team (Ana, Raj and Lina) cut claim errors by 30% this quarter by adding a two-step check before submission. They agreed to be named. End with a question to invite comments. Warm, clear, practical; no hashtags overload (two at most).",
+   "model": "Proud moment: our billing team, Ana, Raj and Lina, cut claim errors by 30% this quarter. Their fix was simple: a two-step check before every submission. Fewer errors mean faster answers for patients and less rework for everyone. What's one small habit that made a big difference for your team? #healthcare #teamwork",
+   "rubric": [
+    {
+     "criterion": "Names the team and the result",
+     "points": 6,
+     "keywords": [
+      "ana",
+      "raj",
+      "lina",
+      "30%"
+     ]
+    },
+    {
+     "criterion": "Explains how they did it",
+     "points": 6,
+     "keywords": [
+      "two-step",
+      "check"
+     ]
+    },
+    {
+     "criterion": "Ends with a question",
+     "points": 6,
+     "keywords": [
+      "?"
+     ]
+    },
+    {
+     "criterion": "Warm, clear voice",
+     "points": 6,
+     "keywords": [
+      "proud",
+      "thank",
+      "simple",
+      "patients"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "ea-pa-training-day-10",
+ "pass": 80
+}
