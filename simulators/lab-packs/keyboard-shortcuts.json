@@ -1,0 +1,213 @@
+{
+ "title": "Keyboard Speed Run",
+ "skill": "Windows, browser and Google shortcuts",
+ "minutes": 15,
+ "brief": "You're a VA working on a Windows laptop in Chrome, handling a client's Google Docs, Sheets and Gmail. Answer with the Windows shortcut unless a task says otherwise.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "What does it do?",
+   "prompt": "Match each shortcut to its action.",
+   "points": 14,
+   "pairs": [
+    {
+     "left": "Ctrl + Z",
+     "right": "Undo"
+    },
+    {
+     "left": "Windows + L",
+     "right": "Lock your computer"
+    },
+    {
+     "left": "Windows + Shift + S",
+     "right": "Snip part of the screen"
+    },
+    {
+     "left": "Alt + Tab",
+     "right": "Switch between open apps"
+    },
+    {
+     "left": "F2",
+     "right": "Rename the selected file"
+    },
+    {
+     "left": "Ctrl + Shift + Esc",
+     "right": "Open Task Manager"
+    }
+   ],
+   "why": "These six cover most of a VA's day."
+  },
+  {
+   "type": "fields",
+   "title": "Type the shortcut",
+   "prompt": "Type the shortcut for each task, like Ctrl + C.",
+   "points": 18,
+   "fields": [
+    {
+     "label": "Reopen the browser tab you just closed",
+     "accept": [
+      "Ctrl + Shift + T",
+      "Shift + Ctrl + T"
+     ],
+     "why": "Ctrl + Shift + T."
+    },
+    {
+     "label": "Paste into a Google Doc without the original formatting",
+     "accept": [
+      "Ctrl + Shift + V",
+      "Shift + Ctrl + V"
+     ],
+     "why": "Ctrl + Shift + V keeps the client's formatting clean."
+    },
+    {
+     "label": "Find a word on a web page",
+     "accept": [
+      "Ctrl + F"
+     ],
+     "why": "Ctrl + F."
+    },
+    {
+     "label": "Show and hide the desktop",
+     "accept": [
+      "Windows + D",
+      "Win + D",
+      "Windows key + D"
+     ],
+     "why": "Windows + D."
+    },
+    {
+     "label": "Open File Explorer",
+     "accept": [
+      "Windows + E",
+      "Win + E",
+      "Windows key + E"
+     ],
+     "why": "Windows + E."
+    },
+    {
+     "label": "Jump to the browser's address bar",
+     "accept": [
+      "Ctrl + L",
+      "Alt + D",
+      "F6"
+     ],
+     "why": "Ctrl + L (Alt + D and F6 work too)."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Stepping away",
+   "prompt": "You're on a client's patient list and someone knocks at your door. What do you press?",
+   "points": 10,
+   "options": [
+    {
+     "text": "Windows + L",
+     "best": true,
+     "feedback": "Lock the screen every time you step away."
+    },
+    {
+     "text": "Windows + D",
+     "best": false,
+     "feedback": "This only hides the windows; anyone can bring them back."
+    },
+    {
+     "text": "Alt + F4",
+     "best": false,
+     "feedback": "Closing the window doesn't protect the rest of your screen."
+    },
+    {
+     "text": "Nothing; you'll be quick",
+     "best": false,
+     "feedback": "Client data stays private even for a minute."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Safe or permanent?",
+   "prompt": "Sort each action.",
+   "points": 12,
+   "buckets": [
+    "Can be undone easily",
+    "Permanent or risky"
+   ],
+   "items": [
+    {
+     "text": "Delete (or Ctrl + D) on a file in File Explorer",
+     "bucket": 0,
+     "why": "It goes to the Recycle Bin."
+    },
+    {
+     "text": "Shift + Delete on a file",
+     "bucket": 1,
+     "why": "Skips the Recycle Bin: the file is gone."
+    },
+    {
+     "text": "Ctrl + Z right after deleting text",
+     "bucket": 0,
+     "why": "Undo brings it back."
+    },
+    {
+     "text": "Ctrl + W on a tab",
+     "bucket": 0,
+     "why": "Ctrl + Shift + T reopens it."
+    },
+    {
+     "text": "Alt + F4 on an unsaved desktop document, then clicking Don't Save",
+     "bucket": 1,
+     "why": "Unsaved work is lost."
+    },
+    {
+     "text": "Ctrl + A then Delete in a client's shared document",
+     "bucket": 1,
+     "why": "Everyone loses the content; undo quickly or restore from version history."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Copy a name into the tracker",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Double-click the client's name in the email to select it",
+    "Ctrl + C to copy it",
+    "Alt + Tab to the tracker",
+    "Click the right cell",
+    "Ctrl + Shift + V to paste it without formatting"
+   ],
+   "why": "Select, copy, switch, place, paste clean."
+  },
+  {
+   "type": "choose",
+   "title": "Oops!",
+   "prompt": "You pressed Ctrl + A, then Backspace, in a client's Google Doc. What do you press first?",
+   "points": 14,
+   "options": [
+    {
+     "text": "Ctrl + Z",
+     "best": true,
+     "feedback": "Undo straight away. If that fails, use File › Version history."
+    },
+    {
+     "text": "Ctrl + Y",
+     "best": false,
+     "feedback": "Redo repeats the last action you undid."
+    },
+    {
+     "text": "Close the tab",
+     "best": false,
+     "feedback": "Closing doesn't bring the text back."
+    },
+    {
+     "text": "Ctrl + Shift + T",
+     "best": false,
+     "feedback": "That reopens closed tabs, not deleted text."
+    }
+   ]
+  }
+ ],
+ "lesson": "keyboard-shortcuts",
+ "pass": 80
+}
