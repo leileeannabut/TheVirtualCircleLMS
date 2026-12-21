@@ -1,0 +1,196 @@
+{
+ "title": "Injuries in the Records",
+ "skill": "Common MVA injuries, tests and treatment paths",
+ "minutes": 15,
+ "brief": "You're a medical summary writer reviewing records for a rear-end collision client.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "Injury and region",
+   "prompt": "Match each injury to where it happens.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Whiplash",
+     "right": "Neck (cervical spine)"
+    },
+    {
+     "left": "L5-S1 herniation",
+     "right": "Low back"
+    },
+    {
+     "left": "Coup-contrecoup injury",
+     "right": "Brain"
+    },
+    {
+     "left": "ACL tear",
+     "right": "Knee"
+    },
+    {
+     "left": "Boxer's fracture",
+     "right": "Hand"
+    }
+   ],
+   "why": "Knowing the region helps you organize the summary."
+  },
+  {
+   "type": "match",
+   "title": "Which test?",
+   "prompt": "Match each test to what it shows best.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "X-ray",
+     "right": "Bones and fractures"
+    },
+    {
+     "left": "MRI",
+     "right": "Discs, ligaments and soft tissue"
+    },
+    {
+     "left": "CT scan",
+     "right": "Detailed bone and bleeding, fast in the ER"
+    },
+    {
+     "left": "EMG / NCS",
+     "right": "Nerve and muscle function"
+    }
+   ],
+   "why": "Different tests answer different questions."
+  },
+  {
+   "type": "fields",
+   "title": "Decode the impression",
+   "prompt": "Answer from the MRI impression.",
+   "points": 14,
+   "source": {
+    "title": "MRI, lumbar spine, 10/20/2026",
+    "text": "IMPRESSION: 1. L4-L5 broad-based disc herniation with moderate central canal stenosis. 2. No acute fracture."
+   },
+   "fields": [
+    {
+     "label": "Which spinal level is affected?",
+     "accept": [
+      "L4-L5",
+      "L4 L5",
+      "L4/L5"
+     ],
+     "why": "Between the 4th and 5th lumbar vertebrae."
+    },
+    {
+     "label": "Is there a new fracture? (yes/no)",
+     "accept": [
+      "no"
+     ],
+     "why": "No acute fracture."
+    },
+    {
+     "label": "Which region of the spine?",
+     "accept": [
+      "lumbar",
+      "low back",
+      "lower back"
+     ],
+     "why": "L = lumbar."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "A typical treatment path",
+   "prompt": "Put this common path in order.",
+   "points": 12,
+   "steps": [
+    "EMS and emergency room",
+    "Primary care or chiropractic evaluation",
+    "Physical therapy",
+    "MRI after symptoms persist",
+    "Orthopedic or pain management referral",
+    "Injections or surgical consultation if needed"
+   ],
+   "why": "Conservative care first, then escalation."
+  },
+  {
+   "type": "sort",
+   "title": "Capture it?",
+   "prompt": "Which concussion details belong in the summary?",
+   "points": 12,
+   "buckets": [
+    "Capture it",
+    "Not needed"
+   ],
+   "items": [
+    {
+     "text": "\"Denies LOC\" in the ER note",
+     "bucket": 0,
+     "why": "Key for brain-injury claims."
+    },
+    {
+     "text": "GCS 15",
+     "bucket": 0,
+     "why": "Initial neurological status."
+    },
+    {
+     "text": "Headache and nausea reported on day 3",
+     "bucket": 0,
+     "why": "Post-concussion symptoms."
+    },
+    {
+     "text": "The ER's parking instructions",
+     "bucket": 1,
+     "why": "Not medical."
+    },
+    {
+     "text": "Referral to neurology",
+     "bucket": 0,
+     "why": "Shows escalation of care."
+    },
+    {
+     "text": "The patient's favorite TV show",
+     "bucket": 1,
+     "why": "Irrelevant."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Spine levels",
+   "prompt": "Sort each level.",
+   "points": 12,
+   "buckets": [
+    "Cervical",
+    "Thoracic",
+    "Lumbar"
+   ],
+   "items": [
+    {
+     "text": "C6-C7",
+     "bucket": 0,
+     "why": "Neck."
+    },
+    {
+     "text": "T12",
+     "bucket": 1,
+     "why": "Mid back."
+    },
+    {
+     "text": "L3-L4",
+     "bucket": 2,
+     "why": "Low back."
+    },
+    {
+     "text": "C2",
+     "bucket": 0,
+     "why": "Neck."
+    },
+    {
+     "text": "L5-S1",
+     "bucket": 2,
+     "why": "Lumbosacral junction."
+    }
+   ]
+  }
+ ],
+ "lesson": "day-1-1-common-body-parts-injured-in-an-mva",
+ "pass": 80
+}
