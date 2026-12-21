@@ -117,6 +117,10 @@ Every lesson ends the same way: its parts, then a **Practical** (hands-on, in a 
 - **Knowledge Check** (`"layout": "kc"` slide): the button opens it over the deck. Questions **and answers** live in `decks/kc/<slug>.json`, kept off the web (`_redirects`, `.assetsignore`) and compiled into `functions/_kc-bank.js`. `/api/kc` (`functions/api/kc.js`) sends the questions in a new order with no answers, grades on the server, and returns the review with each correct answer and why. Only someone who may open the lesson can take it. A trainee's attempt is saved: `kc_attempts` (every attempt, best score), `simulator_results` (simulator "Knowledge Check", with their other scores) and, for FT, CM, EA and PD lessons, that course's own store. An admin's preview is graded, never saved. 20 attempts a lesson a day.
 - **Building:** after changing a lesson, its Knowledge Check or a pack, run `python3 decks/build-index.py` (it refreshes `decks/data/index.json`, `functions/_kc-bank.js` and `simulators/lab-packs/index.json`). `.github/scripts/lessons-practice.mjs` fails if a Practical isn't right before its Knowledge Check, names an unknown tool or pack, or the bank is out of date; `.github/scripts/kc.mjs` checks the server.
 
+## Client management simulators
+
+Five practice systems on the Simulators page, under **Manage the clients**: Lead Circle (reception and intake), Petition Circle (immigration), Matter Circle (litigation and calendaring), Lien Circle (liens and medical records) and Client Circle (EA / PA). Each has 8 graded tasks scored out of 100, with what was missed, and a sandbox. Scores go to the trainee's account; unfinished work stays in their browser. How they are built: `SIMULATORS.md`.
+
 ## 🤝 Got a referral?
 
 The **Got a referral?** button on the home page (a pill in the top navigation) opens a pop-up card. Anyone can use it to refer someone to The Virtual Circle.

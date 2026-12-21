@@ -127,6 +127,26 @@ Docket, e-filing, records, email simulators and their data.
 | `simulators/records.js` | 487 | Medical Records Requests simulator: a clock that tracks the system date (catching up when a collection is reopened later) and same-day receipt on by default (everything the provider's side and the client send arrives the same day, by the same rules; the firm's own deadlines stay real business days and scoring reads the order of the authorization rather than its date); HIPAA authorization review/e-signature, provider request engine with a business-day clock (LR.add/closed), acknowledgments/rejections/invoices vs the state fee cap, follow-ups, delivered records to review/flag/log, 100-point scoring; state in localStorage (TVC_RECORDS_V1). Each delivery is a real document (records-docs.js): open it on paper, download the PDF, or file it into the case file on the platform the trainee came from; the Case File tab names that destination, takes the Case ID and lists every document produced. |
 | `simulators/reply-packs/emails.json` | 247 | Email Replies scenarios: 10 emails (8 CM on the John Doe file + 2 all-program, incl. a wire-instructions phish), each with role, facts, grading goals and optional caseFile flag. |
 
+## Client management simulators
+
+One system per niche on one engine; see SIMULATORS.md.
+
+| File | Lines | What it is |
+|---|---|---|
+| `simulators/cms/cms-core.js` | 138 | The client management simulators' core: dates, a workspace (Store), merging, grading. Node-loadable. |
+| `simulators/cms/cms-ui.js` | 270 | Their screens: start page, dashboard, lists, boards, calendar, records, forms, the task panel. |
+| `simulators/cms/cms.css` | 78 | Their styles (cc-). |
+| `simulators/cms/petition.js` | 247 | Petition Circle (immigration): objects, sample clients, 8 tasks. |
+| `simulators/cms/lead.js` | 178 | Lead Circle (intake): the same, and the conflict check. |
+| `simulators/cms/matter.js` | 204 | Matter Circle (practice management): the same, with bills and trust money. |
+| `simulators/cms/lien.js` | 164 | Lien Circle (liens and records): the same, with the settlement breakdown. |
+| `simulators/cms/client.js` | 152 | Client Circle (EA / PA): the same, with deals and tickets. |
+| `simulators/petition-circle.html` | 31 | Shell page for that system. |
+| `simulators/lead-circle.html` | 31 | Shell page for that system. |
+| `simulators/matter-circle.html` | 31 | Shell page for that system. |
+| `simulators/lien-circle.html` | 31 | Shell page for that system. |
+| `simulators/client-circle.html` | 31 | Shell page for that system. |
+
 ## API: sessions, users and site state
 
 Login/session plumbing, user management, site lock/pause/alert, logs and monitoring.

@@ -20,6 +20,11 @@
         call:      { label: 'Phone Room',               href: '/simulators/call.html' },
         messaging: { label: 'Text Thread Lab',          href: '/api/launch?tool=ringchannel&to=messages' },
         followup:  { label: 'Follow-Up Takeover',       href: '/api/launch?tool=ringchannel&to=automessages' },
+        petition: { label: 'Petition Circle', href: '/simulators/petition-circle.html' },
+        lead:     { label: 'Lead Circle', href: '/simulators/lead-circle.html' },
+        matter:   { label: 'Matter Circle', href: '/simulators/matter-circle.html' },
+        lien:     { label: 'Lien Circle', href: '/simulators/lien-circle.html' },
+        client:   { label: 'Client Circle', href: '/simulators/client-circle.html' },
         hub:       { label: 'Simulators hub',           href: '/simulators.html' }
     };
     // the course whose store a practice result also reaches (sim-results.js COURSES), by the lesson's track
