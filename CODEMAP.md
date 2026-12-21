@@ -141,6 +141,18 @@ One system per niche on one engine; see SIMULATORS.md.
 | `simulators/cms/matter.js` | 204 | Matter Circle (practice management): the same, with bills and trust money. |
 | `simulators/cms/lien.js` | 164 | Lien Circle (liens and records): the same, with the settlement breakdown. |
 | `simulators/cms/client.js` | 152 | Client Circle (EA / PA): the same, with deals and tickets. |
+| `simulators/cms/campaign.js` | 147 | Campaign Circle (Social Media Management): the same, with posts and an inbox. |
+| `simulators/campaign-circle.html` | 31 | Shell page for that system. |
+| `simulators/cms/ledger.js` | 141 | Ledger Circle (Bookkeeping): the same, with payments and a bank register. |
+| `simulators/ledger-circle.html` | 31 | Shell page for that system. |
+| `simulators/cms/realty.js` | 130 | Realty Circle (Real Estate): the same, with listings and deals. |
+| `simulators/realty-circle.html` | 31 | Shell page for that system. |
+| `simulators/cms/order.js` | 132 | Order Circle (E-commerce): the same, with fulfillment and refunds. |
+| `simulators/order-circle.html` | 31 | Shell page for that system. |
+| `simulators/cms/support.js` | 126 | Support Circle (Customer Support): the same, with a help center. |
+| `simulators/support-circle.html` | 31 | Shell page for that system. |
+| `simulators/cms/care.js` | 124 | Care Circle (Medical VA): the same, with paperwork, claims and invoices. |
+| `simulators/care-circle.html` | 31 | Shell page for that system. |
 | `simulators/petition-circle.html` | 31 | Shell page for that system. |
 | `simulators/lead-circle.html` | 31 | Shell page for that system. |
 | `simulators/matter-circle.html` | 31 | Shell page for that system. |

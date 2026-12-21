@@ -25,6 +25,12 @@
         matter:   { label: 'Matter Circle', href: '/simulators/matter-circle.html' },
         lien:     { label: 'Lien Circle', href: '/simulators/lien-circle.html' },
         client:   { label: 'Client Circle', href: '/simulators/client-circle.html' },
+        campaign: { label: 'Campaign Circle', href: '/simulators/campaign-circle.html' },
+        ledger:   { label: 'Ledger Circle', href: '/simulators/ledger-circle.html' },
+        realty:   { label: 'Realty Circle', href: '/simulators/realty-circle.html' },
+        order:    { label: 'Order Circle', href: '/simulators/order-circle.html' },
+        support:  { label: 'Support Circle', href: '/simulators/support-circle.html' },
+        care:     { label: 'Care Circle', href: '/simulators/care-circle.html' },
         hub:       { label: 'Simulators hub',           href: '/simulators.html' }
     };
     // the course whose store a practice result also reaches (sim-results.js COURSES), by the lesson's track

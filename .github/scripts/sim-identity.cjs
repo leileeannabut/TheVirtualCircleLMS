@@ -63,6 +63,12 @@ const PAGES = [
     ['Matter Circle', '/simulators/matter-circle.html'],
     ['Lien Circle', '/simulators/lien-circle.html'],
     ['Client Circle', '/simulators/client-circle.html'],
+    ['Campaign Circle', '/simulators/campaign-circle.html'],
+    ['Ledger Circle', '/simulators/ledger-circle.html'],
+    ['Realty Circle', '/simulators/realty-circle.html'],
+    ['Order Circle', '/simulators/order-circle.html'],
+    ['Support Circle', '/simulators/support-circle.html'],
+    ['Care Circle', '/simulators/care-circle.html'],
     ['REALeX hub', '/simulators.html']
 ];
 (async () => {
