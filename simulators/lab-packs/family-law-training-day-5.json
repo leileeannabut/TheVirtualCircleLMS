@@ -1,0 +1,171 @@
+{
+ "title": "Family Law Case Support",
+ "skill": "Ethics, roles, disclosures and court forms",
+ "minutes": 15,
+ "brief": "You support a family law attorney. Client: Ana Lee, filing for divorce with two children.",
+ "tasks": [
+  {
+   "type": "choose",
+   "title": "The other spouse",
+   "prompt": "David Lee, Ana's husband, calls asking the firm to help them both.",
+   "points": 20,
+   "options": [
+    {
+     "text": "\"Our firm represents Ana, so we can't advise you. You may want your own attorney.\"",
+     "best": true,
+     "feedback": "No dual representation, no information shared."
+    },
+    {
+     "text": "Book him a consultation",
+     "best": false,
+     "feedback": "A conflict of interest."
+    },
+    {
+     "text": "Tell him what Ana wants",
+     "best": false,
+     "feedback": "Confidential."
+    },
+    {
+     "text": "Hang up without a word",
+     "best": false,
+     "feedback": "Be polite and clear."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Legal assistant or paralegal?",
+   "prompt": "Sort each task (typical split; firms vary).",
+   "points": 18,
+   "buckets": [
+    "Legal assistant",
+    "Paralegal"
+   ],
+   "items": [
+    {
+     "text": "Scheduling and client communication",
+     "bucket": 0,
+     "why": "Admin support."
+    },
+    {
+     "text": "Legal research and statutory review",
+     "bucket": 1,
+     "why": "Substantive work under the attorney."
+    },
+    {
+     "text": "Organizing documents in the case file",
+     "bucket": 0,
+     "why": "Admin support."
+    },
+    {
+     "text": "Drafting discovery requests for attorney review",
+     "bucket": 1,
+     "why": "Substantive drafting."
+    },
+    {
+     "text": "Preparing support calculation worksheets for review",
+     "bucket": 1,
+     "why": "Substantive work."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Financial disclosure",
+   "prompt": "Sort each document.",
+   "points": 20,
+   "buckets": [
+    "Income",
+    "Assets",
+    "Debts"
+   ],
+   "items": [
+    {
+     "text": "Pay stubs",
+     "bucket": 0,
+     "why": "Income."
+    },
+    {
+     "text": "401(k) statement",
+     "bucket": 1,
+     "why": "Asset."
+    },
+    {
+     "text": "Mortgage statement",
+     "bucket": 2,
+     "why": "Debt."
+    },
+    {
+     "text": "Tax returns",
+     "bucket": 0,
+     "why": "Income."
+    },
+    {
+     "text": "Vehicle title",
+     "bucket": 1,
+     "why": "Asset."
+    },
+    {
+     "text": "Credit card statements",
+     "bucket": 2,
+     "why": "Debt."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Court forms",
+   "prompt": "Match each form.",
+   "points": 20,
+   "pairs": [
+    {
+     "left": "Family court cover sheet",
+     "right": "Tells the court the case type"
+    },
+    {
+     "left": "Complaint for divorce",
+     "right": "Starts the divorce case"
+    },
+    {
+     "left": "Answer and counterclaim",
+     "right": "The other spouse's response and own requests"
+    },
+    {
+     "left": "Custody order",
+     "right": "The court's decision on custody and parenting time"
+    }
+   ],
+   "why": "Know the paperwork."
+  },
+  {
+   "type": "choose",
+   "title": "Confidentiality",
+   "prompt": "A friend asks you at dinner whether the Lees are getting divorced; you recognize them as clients.",
+   "points": 22,
+   "options": [
+    {
+     "text": "Say you can't discuss any work matters and change the subject",
+     "best": true,
+     "feedback": "Confidentiality applies everywhere."
+    },
+    {
+     "text": "Confirm it quietly",
+     "best": false,
+     "feedback": "A breach."
+    },
+    {
+     "text": "Say \"no comment\" meaningfully",
+     "best": false,
+     "feedback": "That hints."
+    },
+    {
+     "text": "Share a few details",
+     "best": false,
+     "feedback": "Never."
+    }
+   ]
+  }
+ ],
+ "lesson": "family-law-training-day-5",
+ "pass": 80
+}
