@@ -1,0 +1,272 @@
+{
+ "title": "Write Like a Pro",
+ "skill": "Subject lines, BLUF, friendly-professional tone and U.S. conventions",
+ "minutes": 25,
+ "brief": "You're the VA for Karen Wells, a business coach in Chicago (Central time). She reads email on her phone between sessions. Every message you send should be clear in the first two lines.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Subject lines",
+   "prompt": "Strong or weak?",
+   "points": 12,
+   "buckets": [
+    "Strong",
+    "Weak"
+   ],
+   "items": [
+    {
+     "text": "Update",
+     "bucket": 1,
+     "why": "Says nothing about the topic or action."
+    },
+    {
+     "text": "Approval needed: Jan newsletter draft by Thu 3 PM CT",
+     "bucket": 0,
+     "why": "Action, topic and deadline."
+    },
+    {
+     "text": "Question po",
+     "bucket": 1,
+     "why": "Vague, and \"po\" means nothing to a U.S. reader."
+    },
+    {
+     "text": "Done: 3 consultations booked for next week",
+     "bucket": 0,
+     "why": "Status and content at a glance."
+    },
+    {
+     "text": "URGENT!!!",
+     "bucket": 1,
+     "why": "Alarming and vague. Say what and by when."
+    },
+    {
+     "text": "Following up: Smith invoice sent Dec 2",
+     "bucket": 0,
+     "why": "Clear follow-up with the reference."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Fix these lines",
+   "prompt": "Mark every line that needs fixing for a U.S. client.",
+   "points": 15,
+   "segments": [
+    {
+     "text": "Hi Karen, the client intake summary is attached.",
+     "bad": false,
+     "why": "Clear and friendly."
+    },
+    {
+     "text": "Kindly be informed that the file was duly accomplished.",
+     "bad": true,
+     "why": "Stiff. Say: \"The file is done.\""
+    },
+    {
+     "text": "Did you received my email yesterday?",
+     "bad": true,
+     "why": "After \"did\", use the base verb: \"Did you receive...\""
+    },
+    {
+     "text": "Please revert at your earliest convenience.",
+     "bad": true,
+     "why": "\"Revert\" means go back. Say \"Please reply when you can.\""
+    },
+    {
+     "text": "Could you send me the signed contract by Friday?",
+     "bad": false,
+     "why": "Natural and specific."
+    },
+    {
+     "text": "The report is still on process po.",
+     "bad": true,
+     "why": "\"It's in progress.\" Drop \"po\"."
+    },
+    {
+     "text": "Its due on Thursday.",
+     "bad": true,
+     "why": "\"It's\" (it is) due."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Say it naturally",
+   "prompt": "Match each phrase to the natural U.S. version.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Please advise",
+     "right": "What would you like me to do?"
+    },
+    {
+     "left": "As of the moment",
+     "right": "Right now"
+    },
+    {
+     "left": "I will be the one to send it",
+     "right": "I'll send it"
+    },
+    {
+     "left": "Noted with thanks",
+     "right": "Got it, thanks!"
+    },
+    {
+     "left": "For your perusal",
+     "right": "Attached for your review"
+    },
+    {
+     "left": "Can I ask for the file?",
+     "right": "Could you send me the file?"
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Dates and times, the U.S. way",
+   "prompt": "Write each one the U.S. way.",
+   "points": 14,
+   "fields": [
+    {
+     "label": "Write 3/12/2027 (March 12) as weekday + short month + day, e.g. Fri, Mar 12",
+     "accept": [
+      "Fri, Mar 12",
+      "Friday, Mar 12",
+      "Fri, March 12",
+      "Friday, March 12",
+      "Fri Mar 12"
+     ],
+     "hint": "March 12, 2027 is a Friday",
+     "why": "Weekday plus \"Mar 12\" can't be misread."
+    },
+    {
+     "label": "The U.S. date 04/03 means…",
+     "accept": [
+      "April 3",
+      "Apr 3",
+      "April 3rd"
+     ],
+     "why": "Month first in the U.S."
+    },
+    {
+     "label": "Write two in the afternoon, Central time",
+     "accept": [
+      "2:00 PM CT",
+      "2 PM CT",
+      "2:00 PM Central",
+      "2:00 PM CST",
+      "2:00 PM CDT",
+      "2 PM Central"
+     ],
+     "why": "Time plus time zone."
+    },
+    {
+     "label": "Write one thousand two hundred fifty dollars",
+     "kind": "text",
+     "accept": [
+      "$1,250.00",
+      "$1,250"
+     ],
+     "why": "Dollar sign first, comma for thousands."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Build the email",
+   "prompt": "Put the parts of a good email in order.",
+   "points": 10,
+   "steps": [
+    "Specific subject line",
+    "Greeting: \"Hi Karen,\"",
+    "Bottom line: the main point or request",
+    "Details: short paragraphs or bullets",
+    "Next step or deadline",
+    "Sign-off and your name"
+   ],
+   "why": "Subject, greeting, bottom line, details, next step, sign-off."
+  },
+  {
+   "type": "choose",
+   "title": "Chat or email?",
+   "prompt": "Karen is in a session for the next hour. A new client cancelled the 3 PM call that starts in 40 minutes. How do you tell her?",
+   "points": 12,
+   "options": [
+    {
+     "text": "A short chat message she'll see right away: \"3 PM with Ana cancelled; I've freed the slot. Want me to offer it to the waitlist?\"",
+     "best": true,
+     "feedback": "Time-sensitive and short: chat, with the bottom line first."
+    },
+    {
+     "text": "A detailed email for her to read later",
+     "best": false,
+     "feedback": "Too slow for something happening in 40 minutes."
+    },
+    {
+     "text": "A chat message that just says \"Hi Karen\", then wait for her reply",
+     "best": false,
+     "feedback": "Never send a bare \"Hi\" and wait. Write the full message in one go."
+    },
+    {
+     "text": "Nothing; she'll notice the empty slot",
+     "best": false,
+     "feedback": "Keep her informed, especially about her schedule."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Rewrite with BLUF",
+   "prompt": "Rewrite this email so the bottom line comes first. Keep it friendly-professional, under 80 words, with a clear question and deadline.",
+   "points": 25,
+   "minWords": 30,
+   "context": "Original: \"Good day po Ma'am Karen! I hope you are doing well. I would like to inform you that I was preparing the January newsletter as per your instruction and I noticed that we do not have the photo for the client spotlight yet. As of the moment I have already finished the other parts. Kindly advise if you want me to use a stock photo instead or if you will send the photo. Thank you po!\" The newsletter goes out Thursday at 9 AM CT.",
+   "rubric": [
+    {
+     "criterion": "Bottom line first: the newsletter is ready except the spotlight photo",
+     "points": 7,
+     "keywords": [
+      "photo",
+      "spotlight",
+      "ready",
+      "done",
+      "except"
+     ]
+    },
+    {
+     "criterion": "A clear question with options (her photo or a stock photo)",
+     "points": 6,
+     "keywords": [
+      "stock",
+      "send",
+      "?",
+      "or"
+     ]
+    },
+    {
+     "criterion": "A deadline with day, time and time zone (before Thursday 9 AM CT)",
+     "points": 6,
+     "keywords": [
+      "thursday",
+      "wed",
+      "ct",
+      "central",
+      "pm",
+      "am"
+     ]
+    },
+    {
+     "criterion": "Friendly-professional: no \"po\", \"kindly\" or \"as of the moment\"; under 80 words",
+     "points": 6,
+     "keywords": [
+      "hi karen",
+      "thanks"
+     ]
+    }
+   ],
+   "model": "Subject: Need the spotlight photo for the Jan newsletter by Wed 5 PM CT\n\nHi Karen,\n\nThe January newsletter is ready except for the client spotlight photo. Would you like to send the photo, or should I use a stock image? If I don't have a photo by Wednesday at 5 PM CT, I'll use a stock one so it still goes out Thursday at 9 AM CT.\n\nThanks!\nMaria"
+  }
+ ],
+ "lesson": "va-foundations-07-business-email-writing",
+ "pass": 80
+}
