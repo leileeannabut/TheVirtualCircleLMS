@@ -153,6 +153,18 @@ One system per niche on one engine; see SIMULATORS.md.
 | `simulators/support-circle.html` | 31 | Shell page for that system. |
 | `simulators/cms/care.js` | 124 | Care Circle (Medical VA): the same, with paperwork, claims and invoices. |
 | `simulators/care-circle.html` | 31 | Shell page for that system. |
+| `simulators/cms/claimant.js` | 125 | Claimant Circle (Mass Tort): the same, with campaigns and records. |
+| `simulators/claimant-circle.html` | 31 | Shell page for that system. |
+| `simulators/cms/estate.js` | 130 | Estate Circle (Estate Planning): the same, with roles and property. |
+| `simulators/estate-circle.html` | 31 | Shell page for that system. |
+| `simulators/cms/decree.js` | 126 | Decree Circle (Family Law): the same, with shared expenses. |
+| `simulators/decree-circle.html` | 31 | Shell page for that system. |
+| `simulators/cms/mark.js` | 119 | Mark Circle (Intellectual Property): the same, with a deadline docket. |
+| `simulators/mark-circle.html` | 31 | Shell page for that system. |
+| `simulators/cms/closing.js` | 122 | Closing Circle (Real Estate Law): the same, with title items and settlement lines. |
+| `simulators/closing-circle.html` | 31 | Shell page for that system. |
+| `simulators/cms/site.js` | 119 | Site Circle (Website Management): the same, with plugins and a page check. |
+| `simulators/site-circle.html` | 31 | Shell page for that system. |
 | `simulators/petition-circle.html` | 31 | Shell page for that system. |
 | `simulators/lead-circle.html` | 31 | Shell page for that system. |
 | `simulators/matter-circle.html` | 31 | Shell page for that system. |

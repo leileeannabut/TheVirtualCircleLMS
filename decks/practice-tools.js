@@ -31,6 +31,12 @@
         order:    { label: 'Order Circle', href: '/simulators/order-circle.html' },
         support:  { label: 'Support Circle', href: '/simulators/support-circle.html' },
         care:     { label: 'Care Circle', href: '/simulators/care-circle.html' },
+        claimant: { label: 'Claimant Circle', href: '/simulators/claimant-circle.html' },
+        estate:   { label: 'Estate Circle', href: '/simulators/estate-circle.html' },
+        decree:   { label: 'Decree Circle', href: '/simulators/decree-circle.html' },
+        mark:     { label: 'Mark Circle', href: '/simulators/mark-circle.html' },
+        closing:  { label: 'Closing Circle', href: '/simulators/closing-circle.html' },
+        site:     { label: 'Site Circle', href: '/simulators/site-circle.html' },
         hub:       { label: 'Simulators hub',           href: '/simulators.html' }
     };
     // the course whose store a practice result also reaches (sim-results.js COURSES), by the lesson's track

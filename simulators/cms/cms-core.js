@@ -28,6 +28,7 @@ function dates(today) {
         // the nth business day after today (or `from`); wd(0) is today, or the next business day when today isn't one; wd(-n) looks back
         wd(n, from) { let s = from || today; const step = n < 0 ? -1 : 1; if (!n) { while (!business(s)) s = add(1, s); return s; } for (let i = 0; i < Math.abs(n);) { s = add(step, s); if (business(s)) i++; } return s; },
         diff: (a, b) => Math.round((parse(a) - parse(b)) / 864e5),
+        months(n, from) { const d = parse(from || today), day = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + n); d.setDate(Math.min(day, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); return iso(d); },
         years(n, from) { const d = parse(from || today); d.setFullYear(d.getFullYear() + n); return iso(d); },
         long: (s) => okDate(s) ? parse(s).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) : '',
         short: (s) => okDate(s) ? parse(s).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '',

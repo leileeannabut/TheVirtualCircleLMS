@@ -4,9 +4,10 @@
 // Usage: node .github/scripts/cms-sims.mjs
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm';
 import keys2 from './cms-keys-2.mjs';
+import keys3 from './cms-keys-3.mjs';
 const dir = path.join(process.cwd(), 'simulators', 'cms');
 const ctx = vm.createContext({ console }); ctx.window = ctx;
-for (const f of ['cms-core.js', 'petition.js', 'lead.js', 'matter.js', 'lien.js', 'client.js', 'campaign.js', 'ledger.js', 'realty.js', 'order.js', 'support.js', 'care.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f });
+for (const f of ['cms-core.js', 'petition.js', 'lead.js', 'matter.js', 'lien.js', 'client.js', 'campaign.js', 'ledger.js', 'realty.js', 'order.js', 'support.js', 'care.js', 'claimant.js', 'estate.js', 'decree.js', 'mark.js', 'closing.js', 'site.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f });
 const { SYSTEMS, Store, grade } = ctx.CMSCore;
 let bad = 0; const fail = (m) => { bad++; console.log('  FAIL ' + m); };
 const act = (sys, o, r, label) => { const a = sys.objects[o].actions.find((x) => x.label === label); if (!a) throw new Error('no action ' + label); if (a.when && !a.when(r.s.get(o, r.id))) throw new Error('action not offered: ' + label); let form = null; a.run({ store: r.s, D: r.s.D, toast() {}, open() {}, form: (f) => { form = f; } }, r.s.get(o, r.id)); return form; };
@@ -65,7 +66,7 @@ client: {
     8: (s, D) => { s.update('meeting', 'e5', { agenda: 'Ingrid Solberg, COO. Open deal: annual report, $14,250, Contract sent, closes soon. Fix first: wrong logo on the March invoice.' }); s.add('task', { title: 'Fix the logo on the invoice', assignee: EA, priority: 'High', due: D.today }); note(s, 'contact', 'c8', 'Contract sent, all clients: $61,550.'); }
 } };
 
-const MORE = [keys2].map((k) => k({ note, fail, act: (id, ...a) => act(SYSTEMS[id], ...a) })); MORE.forEach((m) => Object.assign(SOLVE, m.SOLVE));
+const MORE = [keys2, keys3].map((k) => k({ note, fail, act: (id, ...a) => act(SYSTEMS[id], ...a) })); MORE.forEach((m) => Object.assign(SOLVE, m.SOLVE));
 const DATES = ['2026-12-21', '2026-12-24', '2027-01-02', '2027-02-28', '2027-03-13', '2027-05-31', '2027-07-02', '2027-10-31', '2028-02-29'];
 let n = 0;
 for (const sys of Object.values(SYSTEMS)) {
