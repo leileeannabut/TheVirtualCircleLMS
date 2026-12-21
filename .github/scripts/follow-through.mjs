@@ -175,6 +175,20 @@ check(one(`SELECT done FROM signup_followup_sends WHERE username = 'refused'`).d
     'a refused address keeps its claim but is not counted as an email sent');
 check(row('late').status === 'active' && row('late').next_at === at(2, 30).toISOString() && row('latepw').next_at === at(2, 30).toISOString() && sentTo('late@example.com') === 0 && sentTo('latepw@example.com') === 0,
     'an account let in long after it signed up waits 2 days from the day it was let in, not from the sign-up date');
+// 📬 each email is in the email log (Financials → 🛡 Monitor), sent or refused, with the person and which email it was
+{
+    const log = trn.prepare(`SELECT * FROM email_log WHERE kind LIKE 'followup-%' ORDER BY id`).all();
+    check(log.filter((x) => x.ok).length === outbox.length && log.filter((x) => x.ok).every((x) => x.kind === 'followup-1' && x.username && x.ref === 'email 1 of 4' && outbox.some((m) => m.To === x.to_addr)),
+        `every follow-up email that went out is in the email log with its person and "email 1 of 4" (${log.filter((x) => x.ok).length} of ${outbox.length})`);
+    check(log.some((x) => !x.ok && x.username === 'refused' && x.to_addr === 'refuse@example.com' && x.error), 'the refused address is in the email log as not sent, with the reason');
+    const ppl = await ft.people(env);
+    const ann = ppl.find((x) => x.username === 'ann');
+    check(ann && ann.status === 'active' && ann.sends.length === 1 && ann.sends[0].step === 1 && ann.sends[0].state === 'sent' && ann.nextAt, 'person by person: someone emailed once shows email 1 sent and when the next is due');
+    const ref = ppl.find((x) => x.username === 'refused');
+    check(ref && ref.status === 'refused' && ref.sends[0].state === 'refused' && ref.stopReason && !ref.nextAt, 'and a refused address shows ✕ refused, why it stopped, and no next email');
+    check((await ft.people(env, { q: 'ANN@EXAMPLE' })).every((x) => /ann@example/.test(x.email)) && (await ft.people(env, { status: 'duplicate' })).every((x) => x.status === 'duplicate')
+        && (await ft.people(env, { status: 'duplicate' })).length === 1, 'it can be searched by email and filtered by where people are');
+}
 
 // what an email looks like
 const m1 = outbox.find((m) => m.To === 'ann@example.com');

@@ -44,7 +44,7 @@
             [st.canonicalSet, st.canonicalSet ? 'Canonical URL set' : 'Canonical URL not set'], [!!st.lastTick, st.lastTick ? 'Jobs last checked ' + when(st.lastTick) + ' UTC' : 'Jobs not checked yet']
         ].map(([ok, t]) => `<span class="gr-chip ${ok ? 'ok' : 'warn'}">${esc(t)}</span>`).join('');
         fillSeo(); renderJobs(); renderLog(); renderWindows(); fillAuto();
-        loadFollow(); loadLearner();
+        loadFollow(); loadPeople(); loadLearner();
         $('t-min').textContent = st.tick.minutes; $('t-url').textContent = st.tick.url;
         if ($('t-key').dataset.shown !== '1') $('t-key').textContent = st.tick.keySet ? 'Set (hidden: make a new one if you lost it)' : 'Not made yet';
     }
@@ -121,6 +121,29 @@
             ['Last email sent', f.last.lastSentAt ? esc(when(f.last.lastSentAt)) + ' UTC' : 'None yet'],
             ['The site\'s clock', f.clock.at ? `last ran ${esc(when(f.clock.at))} UTC, started by ${f.clock.by === 'cron' ? 'the outside cron' : 'a visit to the site'}` : 'Has not run yet']
         ].map(([k, v]) => `<b>${esc(k)}</b><span>${v}</span>`).join('');
+    }
+    // ---- 👤 the follow-through person by person (/api/follow-through?view=people)
+    const FT_STATUS = { active: 'In the sequence', progress: 'Started the training', finished: 'All emails sent', unsubscribed: 'Unsubscribed', refused: 'Address refused',
+        subscribed: 'Subscribed', gone: 'Account not active', already: 'Had already started', duplicate: 'Second account on this address' };
+    const FT_MARK = { sent: '✓', refused: '✕', unconfirmed: '?', sending: '…' };
+    let ftTimer = null;
+    async function loadPeople() {
+        const box = $('ft-rows');
+        if (!box) return;
+        let list;
+        try { list = (await api('/api/follow-through?view=people&q=' + encodeURIComponent($('ft-q').value.trim()) + '&status=' + encodeURIComponent($('ft-st').value))).people || []; }
+        catch (e) { box.innerHTML = `<tr><td colspan="4">${esc(e.message)}</td></tr>`; return; }
+        if (!list.length) { box.innerHTML = '<tr><td colspan="4">Nobody here.</td></tr>'; return; }
+        box.innerHTML = list.map((p) => {
+            const mails = p.sends.length ? p.sends.map((x) => `<span title="${esc(x.state)} ${esc(when(x.at))} UTC">${FT_MARK[x.state] || ''} Email ${x.step} <small>${esc(when(x.at))}</small></span>`).join('<br>') : '<small>None yet</small>';
+            const where = `${esc(FT_STATUS[p.status] || p.status)}${p.returnedAt ? '<br><small>came back ' + esc(when(p.returnedAt)) + '</small>' : ''}${p.failCount ? `<br><small>${p.failCount} failed tr${p.failCount === 1 ? 'y' : 'ies'}</small>` : ''}`;
+            const next = p.status === 'active' ? (p.nextAt ? 'Email ' + (p.step + 1) + ' due ' + esc(when(p.nextAt)) + ' UTC' : '—') : `${esc(p.stopReason || '')}${p.stoppedAt ? '<br><small>' + esc(when(p.stoppedAt)) + ' UTC</small>' : ''}`;
+            return `<tr><td><b>${esc(p.username)}</b><br><small>${esc(p.email)}</small></td><td>${mails}</td><td>${where}</td><td>${next}</td></tr>`;
+        }).join('');
+    }
+    if ($('ft-rows')) {
+        $('ft-q').addEventListener('input', () => { clearTimeout(ftTimer); ftTimer = setTimeout(loadPeople, 300); });
+        $('ft-st').addEventListener('change', loadPeople);
     }
     if ($('ft-test')) {
         try { $('ft-to').value = localStorage.getItem('tvc_followup_test_to') || ''; } catch (e) { /* typed again */ }

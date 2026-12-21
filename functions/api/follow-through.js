@@ -4,12 +4,13 @@
 //                             allowed in and has not started yet. The course menu (follow-through.js on programs.html) shows its
 //                             small "start here" strip from it. An admin, a visitor and anyone who has started get show: false.
 // GET ?view=summary           (Master Account) → { summary }: read only. How many are in the sequence, sent per email, came back,
-//                             stopped and why, whether email is set up, when it last ran. No names, no per-person list.
+//                             stopped and why, whether email is set up, when it last ran.
+// GET ?view=people&q=&status= (Master Account) → { people }: one row a person, where they are in it and each email (see people()).
 // POST { action: 'TEST', to, step }   (Master Account) one test email (1 to 4) to the address typed. Nothing is recorded.
 // The on / off switch is the job's own switch on the Growth page (POST /api/growth { action: 'JOB', job: 'followup' }).
 import { json, requireSession, isMaster, logActivity } from '../_utils.js';
 import { getSettings, baseUrl } from '../_growth.js';
-import { nudgeFor, summary, sendTest } from '../_follow-through.js';
+import { nudgeFor, summary, sendTest, people } from '../_follow-through.js';
 
 const noCache = { 'Cache-Control': 'no-store' };
 
@@ -20,6 +21,11 @@ export async function onRequestGet({ request, env }) {
         if (new URL(request.url).searchParams.get('view') === 'summary') {
             if (!isMaster(auth.session)) return json({ success: false, error: 'For the Master Account only.' }, 403, noCache);
             return json({ success: true, summary: await summary(env) }, 200, noCache);
+        }
+        if (new URL(request.url).searchParams.get('view') === 'people') {
+            if (!isMaster(auth.session)) return json({ success: false, error: 'For the Master Account only.' }, 403, noCache);
+            const sp = new URL(request.url).searchParams;
+            return json({ success: true, people: await people(env, { q: sp.get('q') || '', status: sp.get('status') || '' }) }, 200, noCache);
         }
         return json({ success: true, ...(await nudgeFor(env, auth.session)) }, 200, noCache);
     } catch (e) { return json({ success: false, show: false, error: e.message }, 500, noCache); }
