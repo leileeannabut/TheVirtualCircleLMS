@@ -10,7 +10,7 @@
 // A changed, expired or wrong link, or a payment already decided, shows a clear message and changes nothing.
 // Every request counts toward a per-connection limit (DECISION_LIMIT in 10 minutes).
 import { connectionKey, originAllowed, buildFullName } from '../_utils.js';
-import { ensureTables, decidePayment } from './payments.js';
+import { ensureTables, decidePayment, flagOf } from './payments.js';
 import { readDecisionLink, checkDecisionLink, DECISION_ACTIONS, EMAIL_DECIDER, money, manilaTime } from '../_payment-notify.js';
 
 export const DECISION_LIMIT = 30;           // requests per connection per 10 minutes
@@ -60,8 +60,16 @@ async function details(env, p) {
     let name = '';
     try { name = buildFullName(env.DB ? await env.DB.prepare(`SELECT first_name, mi, last_name, suffix FROM users WHERE username = ?`).bind(p.username).first() : null); } catch (e) { /* the name is a courtesy */ }
     const rows = [['Trainee', name || p.username], ['Username', p.username], ['Suite', p.item_label || p.item], ['Amount', money(p.amount, p.currency) + ' (' + p.currency + ')'],
-        ['Method', p.method], ['Reference', p.reference], ['Name on the payment', p.payer_name || '(not given)'], ['Submitted', manilaTime(p.submitted_at)]];
-    return { name: name || p.username, table: `<table>${rows.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table>` };
+        ['Method', p.method], ...(p.intent_code ? [['Payment code', p.intent_code]] : []), ['Reference', p.reference], ...(p.sender_account ? [['Sent from', p.sender_account]] : []),
+        ['Name on the payment', p.payer_name || '(not given)'], ['Submitted', manilaTime(p.submitted_at)]];
+    // 🛡 the account's flag and the receipt screenshot (evidence only: the money must be in the Master Account's own history)
+    let flag = null, receipt = '';
+    try { flag = await flagOf(env.TRAINING_DB, p.username); } catch (e) { /* courtesy */ }
+    try { const r = await env.TRAINING_DB.prepare(`SELECT data FROM payment_receipts WHERE payment_id = ?`).bind(p.id).first(); if (r && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(r.data)) receipt = r.data; } catch (e) { /* none */ }
+    const warn = flag && flag.rejections ? `<p style="padding:10px 12px;border-radius:10px;background:#fde4e1;color:#b42318;font-weight:800">⚠ Flagged account: ${flag.rejections} earlier payment${flag.rejections === 1 ? ' was' : 's were'} rejected${flag.lastReason ? ' (last: ' + esc(flag.lastReason) + ')' : ''}.</p>` : '';
+    const check = `<p style="font-size:13px;padding:10px 12px;border-radius:10px;background:#fff6cf">Check in <b>your own ${esc(p.method)} app's history</b>, never the screenshot alone: an incoming <b>${esc(money(p.amount, p.currency))}</b> (this exact amount)${p.intent_code ? ` with <b>${esc(p.intent_code)}</b> in the message` : ''}${p.sender_account ? ` from <b>${esc(p.sender_account)}</b>` : ''}.</p>`;
+    const img = receipt ? `<p><small>Receipt screenshot they sent:</small><br><img src="${receipt}" alt="Receipt screenshot" style="max-width:100%;border:1px solid #e4e2f0;border-radius:12px;margin-top:6px"></p>` : '<p><small>No receipt screenshot.</small></p>';
+    return { name: name || p.username, table: `${warn}<table>${rows.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table>${check}${img}` };
 }
 
 export async function onRequestGet({ request, env }) {
@@ -72,7 +80,7 @@ export async function onRequestGet({ request, env }) {
         const approve = link.action === 'approve';
         return page(approve ? 'Payment received?' : 'Payment not received?', `<p>${approve
             ? `Check that this payment is in your ${esc(p.method)} account. Pressing the button unlocks <b>${esc(p.item_label || p.item)}</b> for ${esc(d.name)} at once.`
-            : `Pressing the button marks this payment as not received. Nothing is unlocked, and ${esc(d.name)} sees that it could not be confirmed.`}</p>${d.table}
+            : `Pressing the button marks this payment as not received. Nothing is unlocked, ${esc(d.name)} sees that it could not be confirmed, and the account is flagged (a second rejection stops it paying).`}</p>${d.table}
             <form method="POST" action="${esc(u.pathname + u.search)}"><button type="submit" class="${approve ? 'ok' : 'no'}">${approve ? 'Payment received: unlock' : 'Not received: reject'}</button></form>
             <p><small>Nothing has changed yet. This link works once and expires in 7 days.</small></p>`);
     } catch (e) { return msg('Please try again', 'Something went wrong on our side. Please open the link again in a minute. Nothing was changed.', 500); }
