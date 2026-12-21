@@ -1,0 +1,166 @@
+{
+ "title": "Immigration Basics",
+ "skill": "Agencies, visa types, family and employment categories",
+ "minutes": 15,
+ "brief": "You're a legal assistant at a U.S. immigration firm.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "Agencies",
+   "prompt": "Match each agency.",
+   "points": 20,
+   "pairs": [
+    {
+     "left": "USCIS",
+     "right": "Processes immigration benefits like green cards and naturalization"
+    },
+    {
+     "left": "Department of State (consulates)",
+     "right": "Issues visas abroad"
+    },
+    {
+     "left": "CBP",
+     "right": "Inspects travelers at ports of entry"
+    },
+    {
+     "left": "ICE",
+     "right": "Interior immigration enforcement"
+    },
+    {
+     "left": "Immigration courts (EOIR)",
+     "right": "Hear removal proceedings"
+    }
+   ],
+   "why": "Know who does what."
+  },
+  {
+   "type": "sort",
+   "title": "Immigrant or nonimmigrant?",
+   "prompt": "Sort each visa.",
+   "points": 20,
+   "buckets": [
+    "Nonimmigrant (temporary)",
+    "Immigrant (permanent)"
+   ],
+   "items": [
+    {
+     "text": "B-1/B-2 visitor",
+     "bucket": 0,
+     "why": "Temporary visit."
+    },
+    {
+     "text": "H-1B specialty worker",
+     "bucket": 0,
+     "why": "Temporary work."
+    },
+    {
+     "text": "CR-1/IR-1 spouse visa",
+     "bucket": 1,
+     "why": "Leads to permanent residence."
+    },
+    {
+     "text": "F-1 student",
+     "bucket": 0,
+     "why": "Temporary study."
+    },
+    {
+     "text": "Diversity visa",
+     "bucket": 1,
+     "why": "Permanent."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Family preference",
+   "prompt": "Match each category.",
+   "points": 20,
+   "pairs": [
+    {
+     "left": "F1",
+     "right": "Unmarried adult sons and daughters of U.S. citizens"
+    },
+    {
+     "left": "F2A",
+     "right": "Spouses and minor children of permanent residents"
+    },
+    {
+     "left": "F3",
+     "right": "Married sons and daughters of U.S. citizens"
+    },
+    {
+     "left": "F4",
+     "right": "Brothers and sisters of adult U.S. citizens"
+    }
+   ],
+   "why": "Preference categories have annual limits and waits."
+  },
+  {
+   "type": "sort",
+   "title": "Immediate relative?",
+   "prompt": "Sort each relative of a U.S. citizen.",
+   "points": 20,
+   "buckets": [
+    "Immediate relative",
+    "Preference category"
+   ],
+   "items": [
+    {
+     "text": "Spouse of a U.S. citizen",
+     "bucket": 0,
+     "why": "Immediate relative."
+    },
+    {
+     "text": "Unmarried child under 21 of a U.S. citizen",
+     "bucket": 0,
+     "why": "Immediate relative."
+    },
+    {
+     "text": "Parent of a U.S. citizen who is 21+",
+     "bucket": 0,
+     "why": "Immediate relative."
+    },
+    {
+     "text": "Sibling of a U.S. citizen",
+     "bucket": 1,
+     "why": "F4."
+    },
+    {
+     "text": "Married adult child of a U.S. citizen",
+     "bucket": 1,
+     "why": "F3."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Stay in scope",
+   "prompt": "A caller asks: \"Which visa should I apply for?\"",
+   "points": 20,
+   "options": [
+    {
+     "text": "\"Our attorney will review your situation. Let me get your details and book a consultation.\"",
+     "best": true,
+     "feedback": "Advice on eligibility is the attorney's."
+    },
+    {
+     "text": "\"Apply for an H-1B.\"",
+     "best": false,
+     "feedback": "Unauthorized legal advice."
+    },
+    {
+     "text": "\"Try the diversity lottery.\"",
+     "best": false,
+     "feedback": "Still advice."
+    },
+    {
+     "text": "\"Ask a notario.\"",
+     "best": false,
+     "feedback": "Notarios aren't authorized to give immigration advice in the U.S."
+    }
+   ]
+  }
+ ],
+ "lesson": "us-immigration-law-day-1",
+ "pass": 80
+}
