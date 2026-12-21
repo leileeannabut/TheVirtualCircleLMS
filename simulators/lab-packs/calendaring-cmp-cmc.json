@@ -1,0 +1,151 @@
+{
+ "title": "Calendar the Case",
+ "skill": "Scheduling orders, CMPs and CMCs",
+ "minutes": 15,
+ "brief": "You calendar for Davies v. Northline Freight. Trial is set for 09/14/2026. Rules here are examples; the attorney confirms the real ones.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Calendar it?",
+   "prompt": "Sort each event.",
+   "points": 16,
+   "buckets": [
+    "Calendar it",
+    "Not a case event"
+   ],
+   "items": [
+    {
+     "text": "Hearing on a motion to compel",
+     "bucket": 0,
+     "why": "Court date."
+    },
+    {
+     "text": "Expert disclosure deadline",
+     "bucket": 0,
+     "why": "Scheduling order deadline."
+    },
+    {
+     "text": "Mediation session",
+     "bucket": 0,
+     "why": "ADR event."
+    },
+    {
+     "text": "Deposition of the defendant's driver",
+     "bucket": 0,
+     "why": "Discovery event."
+    },
+    {
+     "text": "The attorney's gym class",
+     "bucket": 1,
+     "why": "Personal, not a case date."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Count back from trial",
+   "prompt": "Trial: 09/14/2026. Enter each date (YYYY-MM-DD).",
+   "points": 24,
+   "fields": [
+    {
+     "label": "Expert disclosures: 90 days before trial",
+     "kind": "date",
+     "accept": [
+      "2026-06-16"
+     ],
+     "why": "Counting back 90 days."
+    },
+    {
+     "label": "Discovery cut-off: 60 days before trial",
+     "kind": "date",
+     "accept": [
+      "2026-07-16"
+     ],
+     "why": "Counting back 60 days."
+    },
+    {
+     "label": "Final pretrial conference: 14 days before trial",
+     "kind": "date",
+     "accept": [
+      "2026-08-31"
+     ],
+     "why": "Counting back 14 days."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "CMC prep",
+   "prompt": "Put the steps in order.",
+   "points": 16,
+   "steps": [
+    "Calendar the CMC and the statement deadline",
+    "Gather case status: service, discovery, motions, ADR",
+    "Draft the CMC statement for attorney review",
+    "File the statement after approval",
+    "Confirm how the attorney will appear",
+    "Calendar every new date from the minute order"
+   ],
+   "why": "Prepare, file, appear, calendar."
+  },
+  {
+   "type": "match",
+   "title": "CMP sections",
+   "prompt": "Match each section.",
+   "points": 16,
+   "pairs": [
+    {
+     "left": "Case overview",
+     "right": "Case title, number, parties and counsel"
+    },
+    {
+     "left": "Discovery plan",
+     "right": "Start and cut-off dates, tools and expert deadlines"
+    },
+    {
+     "left": "Motion schedule",
+     "right": "Deadlines for dismissal and pretrial motions"
+    },
+    {
+     "left": "Trial plan",
+     "right": "Estimated length and witnesses"
+    },
+    {
+     "left": "Contingency plan",
+     "right": "How delays and changes will be handled"
+    }
+   ],
+   "why": "A CMP organizes the whole case."
+  },
+  {
+   "type": "choose",
+   "title": "After the CMC",
+   "prompt": "The CMC ended and the court issued a minute order with new dates.",
+   "points": 28,
+   "options": [
+    {
+     "text": "Get the minute order and calendar every new date the same day, with reminders",
+     "best": true,
+     "feedback": "New deadlines start running immediately."
+    },
+    {
+     "text": "Wait for the attorney to remind you",
+     "best": false,
+     "feedback": "Calendaring is your job."
+    },
+    {
+     "text": "Calendar only the trial date",
+     "best": false,
+     "feedback": "Every date matters."
+    },
+    {
+     "text": "Calendar them next week",
+     "best": false,
+     "feedback": "Same day."
+    }
+   ]
+  }
+ ],
+ "lesson": "day-8-calendaring-cmp-and-cmc",
+ "pass": 80
+}
