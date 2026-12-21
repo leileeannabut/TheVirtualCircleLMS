@@ -90,7 +90,7 @@
                 // 🧪 the Practical: what to do, and the tool it is worked in
                 const href = s.practice ? practiceHref(s.practice, d.track) : '';
                 out.push(`<section class="vl-point vl-practical"><h4>🧪 ${esc(s.title || 'Practical')}</h4>${body}${notes}${href
-                    ? `<p><a class="vl-btn gold" href="${esc(href)}" target="_blank" rel="noopener">Open ${esc(toolLabel(s.practice))} &rarr;</a></p>` : ''}</section>`);
+                    ? `<p><a class="vl-btn gold" href="${esc(href)}">Open ${esc(toolLabel(s.practice))} &rarr;</a></p>` : ''}</section>`);
             } else if (layout === 'kc') {
                 out.push(`<section class="vl-point vl-practical"><h4>✅ ${esc(s.title || 'Knowledge Check')}</h4>${body}<p class="vl-p">Take it from the slides: <b>Back to slides</b>, then <b>Start the Knowledge Check</b>. Your score is saved to your record.</p></section>`);
             } else {
@@ -136,12 +136,12 @@
             <div class="vl-body" id="vl-body-${i}" hidden>
                 <div class="vl-tools"><b>Tools for this session</b>
                     <div class="vl-tool-row">${tools.map((a) =>
-                        `<a class="vl-btn" href="${esc(a.href)}" target="_blank" rel="noopener">${esc(toolLabel(a.p))}</a>`).join('')}</div></div>
+                        `<a class="vl-btn" href="${esc(a.href)}">${esc(toolLabel(a.p))}</a>`).join('')}</div></div>
                 ${byLesson.map((g) => `<section class="vl-labgroup" data-lesson="${esc(g.lesson.slug)}">
                     <h4><span>Lesson ${g.n}</span>${esc(g.lesson.title)}</h4>
                     <ul class="vl-acts">${g.items.map((a) => `<li>
                         <div><b>${esc(a.p.title || 'Skill activity')}</b>${a.p.note ? `<small>${esc(a.p.note)}</small>` : ''}<small>Worked in ${esc(toolLabel(a.p))}</small></div>
-                        <a class="vl-btn ghost" href="${esc(a.href)}" target="_blank" rel="noopener">Open</a></li>`).join('')}</ul>
+                        <a class="vl-btn ghost" href="${esc(a.href)}">Open</a></li>`).join('')}</ul>
                 </section>`).join('')}
             </div></article>`;
     }
