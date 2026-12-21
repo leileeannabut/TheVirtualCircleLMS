@@ -1,0 +1,279 @@
+{
+ "title": "The Executive Communicator",
+ "skill": "BLUF, minutes, time entries, video calls and influence",
+ "minutes": 20,
+ "brief": "You're the EA to Maria Chen, CEO of Brightline Health in Boston (Eastern time). You also do part-time billing entries for the company's outside law firm, Hale & Ortiz.",
+ "tasks": [
+  {
+   "type": "choose",
+   "title": "Which email is BLUF?",
+   "prompt": "Which opening is best for Maria?",
+   "points": 12,
+   "options": [
+    {
+     "text": "\"Decision by 3 PM: approve the $1,850 catering quote for Thursday? I recommend yes.\"",
+     "best": true,
+     "feedback": "Bottom line, deadline and recommendation first."
+    },
+    {
+     "text": "\"Hope your week is going well! I wanted to give you some background on Thursday…\"",
+     "best": false,
+     "feedback": "The ask is buried."
+    },
+    {
+     "text": "\"Catering.\"",
+     "best": false,
+     "feedback": "Too short to act on."
+    },
+    {
+     "text": "\"Let me know your thoughts on everything below.\"",
+     "best": false,
+     "feedback": "No clear ask."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Minutes: in or out?",
+   "prompt": "Sort each item.",
+   "points": 12,
+   "buckets": [
+    "Goes in the minutes",
+    "Leave out"
+   ],
+   "items": [
+    {
+     "text": "\"Decision: offsite moved to May 14 to 15\"",
+     "bucket": 0,
+     "why": "A decision."
+    },
+    {
+     "text": "\"R. Patel to post both roles by March 7\"",
+     "bucket": 0,
+     "why": "An action with owner and date."
+    },
+    {
+     "text": "\"Raj seemed annoyed about the budget\"",
+     "bucket": 1,
+     "why": "Opinions and emotions stay out."
+    },
+    {
+     "text": "Attendees and who was absent",
+     "bucket": 0,
+     "why": "Part of the header."
+    },
+    {
+     "text": "A side joke about the coffee machine",
+     "bucket": 1,
+     "why": "Not a decision or action."
+    },
+    {
+     "text": "Date and time of the next meeting",
+     "bucket": 0,
+     "why": "Standard closing item."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Time in tenths",
+   "prompt": "Convert each task to tenths of an hour (6-minute rule, rounding up).",
+   "points": 16,
+   "fields": [
+    {
+     "label": "Phone call, 5 minutes",
+     "kind": "number",
+     "accept": [
+      "0.1",
+      ".1"
+     ],
+     "why": "Up to 6 minutes is 0.1."
+    },
+    {
+     "label": "Drafting a letter, 14 minutes",
+     "kind": "number",
+     "accept": [
+      "0.3",
+      ".3"
+     ],
+     "why": "13 to 18 minutes is 0.3."
+    },
+    {
+     "label": "Reviewing documents, 31 minutes",
+     "kind": "number",
+     "accept": [
+      "0.6",
+      ".6"
+     ],
+     "why": "31 to 36 minutes is 0.6."
+    },
+    {
+     "label": "Calendaring, 12 minutes",
+     "kind": "number",
+     "accept": [
+      "0.2",
+      ".2"
+     ],
+     "why": "7 to 12 minutes is 0.2."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Billable or not?",
+   "prompt": "Sort each task for the law firm.",
+   "points": 12,
+   "buckets": [
+    "Billable to a client",
+    "Non-billable"
+   ],
+   "items": [
+    {
+     "text": "Drafting a records request for a client's case",
+     "bucket": 0,
+     "why": "Directly for the client's matter."
+    },
+    {
+     "text": "Team training session",
+     "bucket": 1,
+     "why": "Internal."
+    },
+    {
+     "text": "Calendaring a client's hearing",
+     "bucket": 0,
+     "why": "Client matter work."
+    },
+    {
+     "text": "Fixing your own computer",
+     "bucket": 1,
+     "why": "Internal admin."
+    },
+    {
+     "text": "Summarizing a client's medical records",
+     "bucket": 0,
+     "why": "Client matter work."
+    },
+    {
+     "text": "Organizing the firm's general shared drive",
+     "bucket": 1,
+     "why": "Not tied to a client matter."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Video-call mistakes",
+   "prompt": "Mark every mistake you made before Maria's investor call.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Joined 5 minutes early to check the link",
+     "bad": false,
+     "why": "Best practice."
+    },
+    {
+     "text": "Window behind you, so your face is dark",
+     "bad": true,
+     "why": "Light should be in front of you."
+    },
+    {
+     "text": "Microphone unmuted while typing notes",
+     "bad": true,
+     "why": "Mute when not speaking."
+    },
+    {
+     "text": "Camera at eye level",
+     "bad": false,
+     "why": "Correct framing."
+    },
+    {
+     "text": "Shared your whole screen with your inbox visible",
+     "bad": true,
+     "why": "Share one window; protect confidential email."
+    },
+    {
+     "text": "Sent the summary with action items within the hour",
+     "bad": false,
+     "why": "Good post-call practice."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Influence principles",
+   "prompt": "Match each example to the principle.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "You helped Finance last week; they prioritize your request today",
+     "right": "Reciprocity"
+    },
+    {
+     "left": "\"Our general counsel recommends we sign by Friday.\"",
+     "right": "Authority"
+    },
+    {
+     "left": "\"The other two directors have already confirmed.\"",
+     "right": "Social proof"
+    },
+    {
+     "left": "\"The venue holds the date only until Friday.\"",
+     "right": "Scarcity"
+    }
+   ],
+   "why": "Use them ethically: never to mislead or pressure."
+  },
+  {
+   "type": "write",
+   "title": "Write the minutes",
+   "prompt": "Turn these notes into clean minutes.",
+   "points": 22,
+   "minWords": 40,
+   "context": "Leadership meeting, March 3, 2026, 10:00 to 10:45 AM ET on video. Present: M. Chen (chair), R. Patel, L. Gomez. Absent: J. Kim. Decided: lift the hiring freeze for two engineering roles; move the offsite to May 14 to 15. Actions: R. Patel posts both roles by March 7; L. Gomez confirms the venue by March 10. Next meeting March 17 at 10 AM ET.",
+   "model": "Leadership Meeting, March 3, 2026, 10:00 to 10:45 AM ET (video). Present: M. Chen (chair), R. Patel, L. Gomez. Absent: J. Kim. Decisions: 1. Hiring freeze lifted for two engineering roles. 2. Offsite moved to May 14 to 15. Actions: R. Patel to post both roles by March 7. L. Gomez to confirm the venue by March 10. Next meeting: March 17, 10:00 AM ET.",
+   "rubric": [
+    {
+     "criterion": "Header: meeting, date, time with zone, attendees and absent",
+     "points": 6,
+     "keywords": [
+      "march 3",
+      "10:00",
+      "et",
+      "present",
+      "absent"
+     ]
+    },
+    {
+     "criterion": "Both decisions recorded",
+     "points": 6,
+     "keywords": [
+      "hiring",
+      "freeze",
+      "offsite",
+      "may 14"
+     ]
+    },
+    {
+     "criterion": "Actions with owners and dates",
+     "points": 6,
+     "keywords": [
+      "patel",
+      "march 7",
+      "gomez",
+      "march 10"
+     ]
+    },
+    {
+     "criterion": "Next meeting",
+     "points": 4,
+     "keywords": [
+      "next meeting",
+      "march 17"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "ea-pa-training-day-3",
+ "pass": 80
+}
