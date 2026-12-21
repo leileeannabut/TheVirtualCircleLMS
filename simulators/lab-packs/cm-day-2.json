@@ -1,0 +1,244 @@
+{
+ "title": "Audit, Negotiate, Settle",
+ "skill": "Pre-demand audits, PIP set-offs, bracketing and settlement math",
+ "minutes": 25,
+ "brief": "You're the case manager on John Doe v. Apex Delivery. An Apex truck ran a red light on 09/03/2026. John treated for 5 months. The attorney is Ms. Hale.",
+ "tasks": [
+  {
+   "type": "spot",
+   "title": "Defense-eye audit",
+   "prompt": "Mark every red flag an adjuster would use.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "ER visit on 09/03/2026, the day of the crash",
+     "bad": false,
+     "why": "Prompt treatment helps."
+    },
+    {
+     "text": "No treatment from 10/01 to 10/15",
+     "bad": true,
+     "why": "A 14-day gap: explain it."
+    },
+    {
+     "text": "2018 records show a lower back strain",
+     "bad": true,
+     "why": "Pre-existing condition argument; get the doctor's aggravation opinion."
+    },
+    {
+     "text": "MRI on 10/20 shows an L4-L5 herniation",
+     "bad": false,
+     "why": "Objective finding."
+    },
+    {
+     "text": "Police report lists the date of loss as 09/30",
+     "bad": true,
+     "why": "Date mismatch: get it amended or explained."
+    },
+    {
+     "text": "Orthopedist recommends injections",
+     "bad": false,
+     "why": "Supports future care."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Demand packet",
+   "prompt": "What goes in the demand packet?",
+   "points": 12,
+   "buckets": [
+    "Include",
+    "Leave out"
+   ],
+   "items": [
+    {
+     "text": "Police report",
+     "bucket": 0,
+     "why": "Liability proof."
+    },
+    {
+     "text": "Itemized bills from every provider",
+     "bucket": 0,
+     "why": "Proves damages."
+    },
+    {
+     "text": "Medical records for every date of service",
+     "bucket": 0,
+     "why": "Proves treatment."
+    },
+    {
+     "text": "Internal case notes about the client's attitude",
+     "bucket": 1,
+     "why": "Internal and privileged."
+    },
+    {
+     "text": "Wage loss letter from the employer",
+     "bucket": 0,
+     "why": "Lost income proof."
+    },
+    {
+     "text": "The attorney's settlement authority range",
+     "bucket": 1,
+     "why": "Never shared with the other side."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "PIP set-off",
+   "prompt": "Example only. Work it out.",
+   "points": 12,
+   "source": {
+    "title": "Numbers",
+    "text": "Gross settlement value: $80,000\nPIP already paid: $10,000\nThe defendant's carrier gets a set-off for PIP paid."
+   },
+   "fields": [
+    {
+     "label": "Defendant's remaining liability ($)",
+     "kind": "money",
+     "accept": [
+      "70000"
+     ],
+     "why": "$80,000 − $10,000."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "The bracket",
+   "prompt": "Work out the numbers.",
+   "points": 12,
+   "source": {
+    "title": "Negotiation",
+    "text": "Demand: $100,000 · Offer: $30,000\nNew bracket: plaintiff in the $80,000s, defense in the $50,000s (use $80,000 and $50,000)"
+   },
+   "fields": [
+    {
+     "label": "Original gap ($)",
+     "kind": "money",
+     "accept": [
+      "70000"
+     ],
+     "why": "$100,000 − $30,000."
+    },
+    {
+     "label": "Midpoint of the new bracket ($)",
+     "kind": "money",
+     "accept": [
+      "65000"
+     ],
+     "why": "($50,000 + $80,000) ÷ 2."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Stall tactics",
+   "prompt": "Match each adjuster line to the tactic.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "\"I'm still waiting on my manager.\" (three weeks running)",
+     "right": "Authority stall"
+    },
+    {
+     "left": "\"We need all records from the last 10 years.\"",
+     "right": "Over-requesting documents"
+    },
+    {
+     "left": "\"Take $55,000 today or it's off the table.\"",
+     "right": "Exploding offer"
+    },
+    {
+     "left": "\"That gap tells me he wasn't really hurt.\"",
+     "right": "Attacking the treatment"
+    }
+   ],
+   "why": "Naming the tactic helps you respond calmly and set deadlines."
+  },
+  {
+   "type": "fields",
+   "title": "Gross to net",
+   "prompt": "Example only: a one-third fee. Work it out to the cent.",
+   "points": 14,
+   "source": {
+    "title": "Settlement",
+    "text": "Gross: $62,500\nAttorney fee: one third\nCase costs: $1,250\nLiens after reductions: $14,200"
+   },
+   "fields": [
+    {
+     "label": "Attorney fee ($)",
+     "kind": "money",
+     "accept": [
+      "20833.33"
+     ],
+     "why": "$62,500 ÷ 3."
+    },
+    {
+     "label": "Net to client ($)",
+     "kind": "money",
+     "accept": [
+      "26216.67"
+     ],
+     "why": "$62,500 − $20,833.33 − $1,250 − $14,200."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Explain the gap",
+   "prompt": "Write the short paragraph for the demand explaining John's treatment gap.",
+   "points": 24,
+   "minWords": 35,
+   "context": "From 10/01 to 10/15, John's car was in the repair shop after the crash and he had no other way to get to PT. The therapist's 10/16 note records ongoing pain. He resumed PT on 10/16 and treated consistently through 01/31/2027. Facts only.",
+   "model": "Mr. Doe's physical therapy paused from October 1 to October 15, 2026, because his only vehicle was in the repair shop for crash damage and he had no other transportation. He resumed therapy on October 16; his therapist's note that day documents ongoing pain. He then treated consistently through January 31, 2027.",
+   "rubric": [
+    {
+     "criterion": "States the gap dates",
+     "points": 6,
+     "keywords": [
+      "october 1",
+      "10/01",
+      "october 15",
+      "10/15"
+     ]
+    },
+    {
+     "criterion": "Gives the reason (car in repair, no transport)",
+     "points": 6,
+     "keywords": [
+      "repair",
+      "vehicle",
+      "car",
+      "transportation",
+      "ride"
+     ]
+    },
+    {
+     "criterion": "Cites the therapist's note of ongoing pain",
+     "points": 6,
+     "keywords": [
+      "therapist",
+      "note",
+      "ongoing pain",
+      "10/16",
+      "october 16"
+     ]
+    },
+    {
+     "criterion": "Shows consistent treatment after",
+     "points": 6,
+     "keywords": [
+      "consistently",
+      "resumed",
+      "january 31",
+      "01/31"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "case-management-training-day-2",
+ "pass": 80
+}
