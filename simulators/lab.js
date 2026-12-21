@@ -104,7 +104,7 @@
                 try {
                     const out = await Sim.ai({ json: true, maxTokens: 900, module: 'portal',
                         system: 'You grade a virtual assistant trainee\'s written work for a training exercise. Be fair, specific and kind. Grade only against the rubric. Reply with JSON only: {"marks":[{"criterion":"...","score":<integer 0..max>,"comment":"one short sentence"}]} with one entry per criterion, in order.',
-                        messages: [{ role: 'user', content: `Task: ${t.prompt}\n${t.context ? 'Context:\n' + t.context + '\n' : ''}Rubric:\n${t.rubric.map((c, i) => `${i + 1}. ${c.criterion} (max ${Number(c.points) || 1})`).join('\n')}\n\nTrainee's answer:\n"""${s.text.slice(0, 6000)}"""` }] });
+                        messages: [{ role: 'user', text: `Task: ${t.prompt}\n${t.context ? 'Context:\n' + t.context + '\n' : ''}Rubric:\n${t.rubric.map((c, i) => `${i + 1}. ${c.criterion} (max ${Number(c.points) || 1})`).join('\n')}\n\nTrainee's answer:\n"""${s.text.slice(0, 6000)}"""` }] });
                     if (out && Array.isArray(out.marks) && out.marks.length === t.rubric.length) {
                         marks = t.rubric.map((c, i) => { const m = Number(c.points) || 1; return { criterion: c.criterion, max: m, score: Math.max(0, Math.min(m, Math.round(Number(out.marks[i].score) || 0))), comment: String(out.marks[i].comment || '').slice(0, 300) }; });
                         ai = true;
