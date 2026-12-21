@@ -1,0 +1,244 @@
+{
+ "title": "EA or PA?",
+ "skill": "Role boundaries, confidentiality, authority and gatekeeping",
+ "minutes": 20,
+ "brief": "You support Maria Chen, CEO of Brightline Health in Boston (Eastern time), in a hybrid EA/PA role. Your written scope covers her business calendar, travel and inbox, plus family scheduling. You can approve spending up to $500.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "EA, PA or hybrid?",
+   "prompt": "Sort each task.",
+   "points": 14,
+   "buckets": [
+    "EA (business)",
+    "PA (personal)",
+    "Hybrid"
+   ],
+   "items": [
+    {
+     "text": "Coordinating an investor call",
+     "bucket": 0,
+     "why": "Business operations."
+    },
+    {
+     "text": "Scheduling her child's orthodontist appointment",
+     "bucket": 1,
+     "why": "Personal and family."
+    },
+    {
+     "text": "Booking a business trip that includes a weekend with family",
+     "bucket": 2,
+     "why": "Business and personal combined."
+    },
+    {
+     "text": "Preparing the board meeting packet",
+     "bucket": 0,
+     "why": "Corporate governance."
+    },
+    {
+     "text": "Planning her anniversary dinner",
+     "bucket": 1,
+     "why": "Personal."
+    },
+    {
+     "text": "Keeping one calendar with business and family events",
+     "bucket": 2,
+     "why": "Hybrid: keep the systems clearly separated."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Classify the information",
+   "prompt": "Sort each item.",
+   "points": 14,
+   "buckets": [
+    "Strictly confidential",
+    "Sensitive: need-to-know",
+    "Public"
+   ],
+   "items": [
+    {
+     "text": "Draft merger agreement",
+     "bucket": 0,
+     "why": "Market-moving and confidential."
+    },
+    {
+     "text": "Public press release",
+     "bucket": 2,
+     "why": "Already public."
+    },
+    {
+     "text": "Vendor pricing sheet",
+     "bucket": 1,
+     "why": "Share only with people who need it."
+    },
+    {
+     "text": "Salary adjustment spreadsheet",
+     "bucket": 0,
+     "why": "Personal and confidential."
+    },
+    {
+     "text": "CEO's medical appointment",
+     "bucket": 0,
+     "why": "Private health information."
+    },
+    {
+     "text": "Team meeting schedule",
+     "bucket": 1,
+     "why": "Internal; not for outsiders."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Outside your authority",
+   "prompt": "A vendor needs approval today for a $2,400 rush order. Maria is in meetings until 3 PM.",
+   "points": 14,
+   "options": [
+    {
+     "text": "Get the facts and deadline, and send Maria a one-line decision request",
+     "best": true,
+     "feedback": "Your limit is $500; escalate with what she needs to decide fast."
+    },
+    {
+     "text": "Approve it; it's urgent",
+     "best": false,
+     "feedback": "Above your authority, no matter how urgent."
+    },
+    {
+     "text": "Tell the vendor no",
+     "best": false,
+     "feedback": "Not your decision either."
+    },
+    {
+     "text": "Ignore it until tomorrow",
+     "best": false,
+     "feedback": "Escalate today; the deadline matters."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Prioritize the morning",
+   "prompt": "Sort each item.",
+   "points": 14,
+   "buckets": [
+    "Do now",
+    "Schedule",
+    "Delegate",
+    "Drop"
+   ],
+   "items": [
+    {
+     "text": "Legal needs a signed document by noon",
+     "bucket": 0,
+     "why": "Urgent and important."
+    },
+    {
+     "text": "Prepare next month's strategy offsite",
+     "bucket": 1,
+     "why": "Important, not urgent."
+    },
+    {
+     "text": "Order office supplies",
+     "bucket": 2,
+     "why": "Office manager can handle it."
+    },
+    {
+     "text": "Reply-all chain about the holiday party theme",
+     "bucket": 3,
+     "why": "Neither urgent nor important for Maria."
+    },
+    {
+     "text": "Maria wants an update before 1 PM",
+     "bucket": 0,
+     "why": "Time-sensitive request from your executive."
+    },
+    {
+     "text": "Research a new expense tool",
+     "bucket": 1,
+     "why": "Useful; schedule time for it."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Gatekeeping",
+   "prompt": "Match each situation to the best response.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Vendor keeps calling to reach the CEO",
+     "right": "Ask for a written summary and say you'll share it"
+    },
+    {
+     "left": "Reporter wants comment during a crisis",
+     "right": "No comment; send them to communications, then alert your executive"
+    },
+    {
+     "left": "Board member wants confidential financials now",
+     "right": "Confirm with the CEO and CFO which version to share"
+    },
+    {
+     "left": "An employee wants 5 minutes \"right now\"",
+     "right": "Offer the next open slot, or ask what it's about to judge urgency"
+    }
+   ],
+   "why": "Be warm, be firm, offer a path."
+  },
+  {
+   "type": "write",
+   "title": "The persistent vendor",
+   "prompt": "Jordan from CloudSoft has emailed Maria directly three times asking for a meeting. Write your reply.",
+   "points": 22,
+   "minWords": 30,
+   "context": "Maria isn't interested right now but might be in Q2. Keep the relationship positive.",
+   "model": "Hi Jordan, thanks for reaching out. I manage Maria's schedule, so I'm the best person to contact. She isn't able to take on new vendor meetings this quarter, but I'd be glad to keep your summary on file and revisit in Q2. Feel free to send a one-page overview to me directly.",
+   "rubric": [
+    {
+     "criterion": "Polite and appreciative",
+     "points": 5,
+     "keywords": [
+      "thank",
+      "appreciate",
+      "glad"
+     ]
+    },
+    {
+     "criterion": "Establishes you as the contact",
+     "points": 6,
+     "keywords": [
+      "i manage",
+      "schedule",
+      "contact me",
+      "directly",
+      "best person"
+     ]
+    },
+    {
+     "criterion": "Declines for now without closing the door",
+     "points": 6,
+     "keywords": [
+      "q2",
+      "later",
+      "revisit",
+      "this quarter",
+      "not able"
+     ]
+    },
+    {
+     "criterion": "Offers a path (summary or overview)",
+     "points": 5,
+     "keywords": [
+      "summary",
+      "overview",
+      "send"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "ea-pa-training-day-1",
+ "pass": 80
+}
