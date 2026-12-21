@@ -20,12 +20,10 @@
         try { return JSON.parse(sessionStorage.getItem('TVC_SESSION_V1') || localStorage.getItem('TVC_SESSION_V1') || 'null'); } catch (e) { return null; }
     }
     async function who() {
-        const s = session();
+        let s = session();
         if (s && s.userType) return s;
-        // The Simulators page and every simulator (they load simulators/sim.js) already ask /api/me once when the tab has no copy of
-        // the person: use that answer. This file can run before sim.js has, so let the page finish loading its scripts first.
-        if (document.readyState === 'loading') await new Promise((ok) => document.addEventListener('DOMContentLoaded', ok, { once: true }));
-        if (typeof Sim !== 'undefined' && Sim.ready) { const p = await Sim.ready; return p && p.userType ? p : { userType: '' }; }
+        // a simulator page already asks /api/me once (Sim.ready): wait for that answer instead of asking again
+        try { if (typeof Sim !== "undefined" && Sim && Sim.ready) { const r = await Sim.ready; s = (r && r.userType) ? r : session(); return s && s.userType ? s : { userType: '' }; } } catch (e) { /* ask below */ }
         try { const c = sessionStorage.getItem('TVC_CHAT_ME'); if (c) return JSON.parse(c); } catch (e) { /* none */ }
         try {
             const r = await fetch('/api/me', { credentials: 'include', cache: 'no-store' });

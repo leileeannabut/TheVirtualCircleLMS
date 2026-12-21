@@ -1,0 +1,143 @@
+{
+ "title": "Draft the Filing Set",
+ "skill": "Complaints, summonses, cover sheets and pre-filing checks",
+ "minutes": 15,
+ "brief": "You're preparing the filing set for Davies v. Northline Freight, Inc. in Los Angeles Superior Court. The attorney reviews and signs everything.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "Complaint parts",
+   "prompt": "Put the parts of a complaint in order.",
+   "points": 16,
+   "steps": [
+    "Caption",
+    "Parties",
+    "Jurisdiction and venue",
+    "Statement of facts",
+    "Causes of action",
+    "Prayer for relief (wherefore clause)",
+    "Signature block",
+    "Verification (if required)"
+   ],
+   "why": "The standard complaint structure."
+  },
+  {
+   "type": "match",
+   "title": "Which document?",
+   "prompt": "Match each document to its purpose.",
+   "points": 16,
+   "pairs": [
+    {
+     "left": "Complaint",
+     "right": "Starts a civil lawsuit and states the claims"
+    },
+    {
+     "left": "Summons",
+     "right": "Notifies the defendant of the lawsuit and the deadline to respond"
+    },
+    {
+     "left": "Civil case cover sheet",
+     "right": "Tells the court the type of case for administration"
+    },
+    {
+     "left": "Petition",
+     "right": "Asks the court for specific relief, common in probate and family matters"
+    }
+   ],
+   "why": "A filing set has several parts."
+  },
+  {
+   "type": "spot",
+   "title": "Summons vs. complaint",
+   "prompt": "The complaint names \"Northline Freight, Inc.\" in Los Angeles Superior Court. Mark every mismatch on the summons.",
+   "points": 20,
+   "segments": [
+    {
+     "text": "Court: Superior Court of California, County of Los Angeles",
+     "bad": false,
+     "why": "Matches."
+    },
+    {
+     "text": "Notice to defendant: Northline Freight",
+     "bad": true,
+     "why": "Use the full legal name: Northline Freight, Inc."
+    },
+    {
+     "text": "Plaintiff: Jordan Davis",
+     "bad": true,
+     "why": "Misspelled: Davies."
+    },
+    {
+     "text": "Plaintiff's attorney: name, address, phone as on the complaint",
+     "bad": false,
+     "why": "Matches."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Who approves?",
+   "prompt": "Sort each item.",
+   "points": 20,
+   "buckets": [
+    "You can prepare and check",
+    "The attorney must decide or approve"
+   ],
+   "items": [
+    {
+     "text": "Formatting and page numbers",
+     "bucket": 0,
+     "why": "Preparation."
+    },
+    {
+     "text": "Which causes of action to include",
+     "bucket": 1,
+     "why": "Legal judgment."
+    },
+    {
+     "text": "Filling the caption from the case file",
+     "bucket": 0,
+     "why": "Preparation, then review."
+    },
+    {
+     "text": "Choosing the venue",
+     "bucket": 1,
+     "why": "Legal judgment."
+    },
+    {
+     "text": "Signing the complaint",
+     "bucket": 1,
+     "why": "Only the attorney signs."
+    },
+    {
+     "text": "Converting to PDF per portal rules",
+     "bucket": 0,
+     "why": "Preparation."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Wherefore clauses",
+   "prompt": "Match each relief type.",
+   "points": 28,
+   "pairs": [
+    {
+     "left": "Damages",
+     "right": "Money for the harm suffered"
+    },
+    {
+     "left": "Injunctive relief",
+     "right": "An order to do or stop doing something"
+    },
+    {
+     "left": "Declaratory relief",
+     "right": "A court statement of the parties' rights"
+    }
+   ],
+   "why": "The prayer for relief says what the plaintiff asks the court for."
+  }
+ ],
+ "lesson": "day-3-drafting-pleadings",
+ "pass": 80
+}

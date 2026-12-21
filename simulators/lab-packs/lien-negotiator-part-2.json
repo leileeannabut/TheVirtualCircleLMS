@@ -1,0 +1,177 @@
+{
+ "title": "ERISA and Government Liens",
+ "skill": "Identifying ERISA plans, government liens and escalation",
+ "minutes": 20,
+ "brief": "You negotiate liens at a PI firm. The attorney confirms which laws and plan terms apply.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "ERISA clues",
+   "prompt": "Sort each clue.",
+   "points": 14,
+   "buckets": [
+    "Points to self-funded ERISA",
+    "Points away from ERISA"
+   ],
+   "items": [
+    {
+     "text": "Card says \"Administered by UMR\" with an employer's plan name",
+     "bucket": 0,
+     "why": "TPA/ASO administration."
+    },
+    {
+     "text": "Client works for the city government",
+     "bucket": 1,
+     "why": "Government plans aren't ERISA."
+    },
+    {
+     "text": "Lien letter from a recovery vendor for a private employer's plan",
+     "bucket": 0,
+     "why": "Common with ERISA plans."
+    },
+    {
+     "text": "Client bought her plan on Healthcare.gov",
+     "bucket": 1,
+     "why": "Individual plans aren't employer ERISA plans."
+    },
+    {
+     "text": "Plan document says \"This Plan is self-funded\"",
+     "bucket": 0,
+     "why": "Direct evidence."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Government plans",
+   "prompt": "Match each plan.",
+   "points": 14,
+   "pairs": [
+    {
+     "left": "Medicare",
+     "right": "Federal program, mainly 65+ or disabled"
+    },
+    {
+     "left": "Medicaid",
+     "right": "State-federal program; payer of last resort"
+    },
+    {
+     "left": "TRICARE",
+     "right": "Military members and families"
+    },
+    {
+     "left": "CHAMPVA",
+     "right": "Certain families of veterans"
+    },
+    {
+     "left": "VA care",
+     "right": "Care for veterans at VA facilities"
+    }
+   ],
+   "why": "Each has its own recovery process."
+  },
+  {
+   "type": "order",
+   "title": "Medicare steps",
+   "prompt": "Put the steps in order.",
+   "points": 14,
+   "steps": [
+    "Identify Medicare involvement",
+    "Report the claim to the BCRC",
+    "Get the conditional payment letter",
+    "Review and dispute unrelated charges",
+    "Report the settlement and get the final demand",
+    "Pay and save proof"
+   ],
+   "why": "The Medicare recovery process."
+  },
+  {
+   "type": "order",
+   "title": "ERISA escalation",
+   "prompt": "The adjuster refuses any reduction. Put the escalation steps in order.",
+   "points": 14,
+   "steps": [
+    "Ask for the plan language relied on",
+    "Present the settlement and hardship facts in writing",
+    "Request a supervisor review",
+    "Escalate to the attorney, who sends a formal letter"
+   ],
+   "why": "Facts, then supervisor, then attorney."
+  },
+  {
+   "type": "spot",
+   "title": "VA charges",
+   "prompt": "Injury: right knee from a 05/10/2026 crash. Mark every charge to dispute.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "05/10/2026 · VA ER · right knee X-ray · $640",
+     "bad": false,
+     "why": "Related."
+    },
+    {
+     "text": "03/15/2026 · VA dental cleaning · $120",
+     "bad": true,
+     "why": "Before the crash and unrelated."
+    },
+    {
+     "text": "06/02/2026 · VA orthopedics · knee MRI · $1,100",
+     "bad": false,
+     "why": "Related."
+    },
+    {
+     "text": "06/20/2026 · VA cardiology check-up · $300",
+     "bad": true,
+     "why": "Unrelated condition."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Lien summary line",
+   "prompt": "Write the lien summary line for the Medicare lien.",
+   "points": 30,
+   "minWords": 25,
+   "context": "Medicare conditional payments: $8,400. Two unrelated lines ($2,410 total) disputed on 03/04. Final demand requested; not yet received. Proof: conditional payment letter dated 02/20.",
+   "model": "Medicare: conditional payments $8,400; two unrelated lines totaling $2,410 disputed 03/04; final demand requested, not yet received. Source: conditional payment letter dated 02/20. Hold funds until the final demand is paid.",
+   "rubric": [
+    {
+     "criterion": "Lienholder and amount",
+     "points": 8,
+     "keywords": [
+      "medicare",
+      "8,400"
+     ]
+    },
+    {
+     "criterion": "Dispute status",
+     "points": 8,
+     "keywords": [
+      "2,410",
+      "disputed",
+      "unrelated"
+     ]
+    },
+    {
+     "criterion": "Final demand status",
+     "points": 8,
+     "keywords": [
+      "final demand",
+      "not yet",
+      "requested"
+     ]
+    },
+    {
+     "criterion": "Source document",
+     "points": 6,
+     "keywords": [
+      "letter",
+      "02/20"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "lien-negotiator-role-part-2",
+ "pass": 80
+}

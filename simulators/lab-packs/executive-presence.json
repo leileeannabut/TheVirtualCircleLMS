@@ -1,0 +1,200 @@
+{
+ "title": "Show Up Like a Pro",
+ "skill": "On-camera presence, confident language and composure",
+ "minutes": 15,
+ "brief": "You're a VA supporting attorney Maria Chen at a U.S. law firm. You meet on video twice a week.",
+ "tasks": [
+  {
+   "type": "spot",
+   "title": "Camera check",
+   "prompt": "Mark every problem in your setup.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Laptop flat on the desk, camera looking up at your chin",
+     "bad": true,
+     "why": "Camera at eye level."
+    },
+    {
+     "text": "Window behind you",
+     "bad": true,
+     "why": "Face the light instead."
+    },
+    {
+     "text": "Plain wall behind you",
+     "bad": false,
+     "why": "Clean background."
+    },
+    {
+     "text": "Headset with a boom mic",
+     "bad": false,
+     "why": "Clear audio."
+    },
+    {
+     "text": "Phone notifications sounding during the call",
+     "bad": true,
+     "why": "Silence them."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Confident or shrinking?",
+   "prompt": "Sort each phrase.",
+   "points": 14,
+   "buckets": [
+    "Confident",
+    "Shrinks you"
+   ],
+   "items": [
+    {
+     "text": "\"Quick question on the Smith file:\"",
+     "bucket": 0,
+     "why": "Direct."
+    },
+    {
+     "text": "\"Sorry to bother you, but…\"",
+     "bucket": 1,
+     "why": "Unneeded apology."
+    },
+    {
+     "text": "\"I recommend we send it Friday.\"",
+     "bucket": 0,
+     "why": "Owns a recommendation."
+    },
+    {
+     "text": "\"I think maybe we could possibly…\"",
+     "bucket": 1,
+     "why": "Too many hedges."
+    },
+    {
+     "text": "\"I don't have that yet; I'll confirm by 3 PM.\"",
+     "bucket": 0,
+     "why": "Honest with a commitment."
+    },
+    {
+     "text": "\"Sorry, this is probably a dumb question.\"",
+     "bucket": 1,
+     "why": "Undermines you."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The upset client",
+   "prompt": "\"Why wasn't this done yesterday?\" You missed the agreed deadline.",
+   "points": 14,
+   "options": [
+    {
+     "text": "\"You're right, I missed it. It'll be done by 11 AM, and I'll confirm each one as it's done from now on.\"",
+     "best": true,
+     "feedback": "Own it, fix it, prevent it."
+    },
+    {
+     "text": "\"The portal was slow, it wasn't really my fault.\"",
+     "best": false,
+     "feedback": "Blaming hurts trust."
+    },
+    {
+     "text": "\"I'm so, so sorry, I'm terrible at this.\"",
+     "best": false,
+     "feedback": "Over-apologizing doesn't help them."
+    },
+    {
+     "text": "Say nothing and hope it passes",
+     "best": false,
+     "feedback": "Silence reads as avoidance."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Bring a solution",
+   "prompt": "Put the parts of a solution-focused update in order.",
+   "points": 12,
+   "steps": [
+    "The problem, in one sentence",
+    "Two or three options",
+    "Your recommendation and why",
+    "What you need from them and by when"
+   ],
+   "why": "Problem, options, recommendation, ask."
+  },
+  {
+   "type": "choose",
+   "title": "Best headline",
+   "prompt": "Which LinkedIn headline is strongest?",
+   "points": 12,
+   "options": [
+    {
+     "text": "\"Legal Virtual Assistant | Helping U.S. PI firms with intake, records and case management\"",
+     "best": true,
+     "feedback": "Role plus who you help and how."
+    },
+    {
+     "text": "\"Hardworking | Open to work\"",
+     "best": false,
+     "feedback": "Too vague."
+    },
+    {
+     "text": "\"VA\"",
+     "best": false,
+     "feedback": "Says almost nothing."
+    },
+    {
+     "text": "\"Dreamer, believer, achiever\"",
+     "best": false,
+     "feedback": "Not about what you do."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Rewrite the email",
+   "prompt": "Rewrite this email to be clear and confident.",
+   "points": 34,
+   "minWords": 25,
+   "context": "\"Hi! Sorry to bother you again, I know you're super busy. I was just wondering if maybe you could look at the Smith letter draft? No worries if not! Sorry!\" The draft is in the case folder; you need approval by 3 PM ET to send it today.",
+   "model": "Hi Maria, the Smith letter draft is ready for your review in the case folder. Could you approve it or send changes by 3 PM ET? That lets me send it today.",
+   "rubric": [
+    {
+     "criterion": "No apologies or hedges",
+     "points": 8,
+     "keywords": [
+      "ready",
+      "could you",
+      "please"
+     ]
+    },
+    {
+     "criterion": "Names the item and where it is",
+     "points": 8,
+     "keywords": [
+      "smith",
+      "draft",
+      "folder"
+     ]
+    },
+    {
+     "criterion": "Clear ask with a deadline and time zone",
+     "points": 10,
+     "keywords": [
+      "3 pm",
+      "et",
+      "approve"
+     ]
+    },
+    {
+     "criterion": "Gives the reason for the deadline",
+     "points": 8,
+     "keywords": [
+      "today",
+      "send"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "career-upskill-02-executive-presence",
+ "pass": 80
+}

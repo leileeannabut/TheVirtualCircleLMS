@@ -1,0 +1,235 @@
+{
+ "title": "UM, Liens and the Net",
+ "skill": "UM/UIM claims, liens, reductions and net sheets",
+ "minutes": 25,
+ "brief": "You're the case manager on John Doe v. Apex Delivery. All figures are examples; the attorney confirms which rules apply.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "UIM room",
+   "prompt": "Work out the UIM numbers.",
+   "points": 14,
+   "source": {
+    "title": "Numbers",
+    "text": "Total damages: $120,000\nBI paid: $25,000\nUIM limit: $100,000"
+   },
+   "fields": [
+    {
+     "label": "UIM room if the policy offsets the BI payment ($)",
+     "kind": "money",
+     "accept": [
+      "75000"
+     ],
+     "why": "$100,000 − $25,000."
+    },
+    {
+     "label": "Damages still unpaid after BI ($)",
+     "kind": "money",
+     "accept": [
+      "95000"
+     ],
+     "why": "$120,000 − $25,000."
+    },
+    {
+     "label": "Most UIM can pay with no offset ($)",
+     "kind": "money",
+     "accept": [
+      "95000"
+     ],
+     "why": "The unpaid damages, below the $100,000 limit."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Dual settlement",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Secure the BI policy-limits tender in writing",
+    "Notify the UIM carrier and request consent to settle",
+    "Receive written consent (or the carrier's substitute payment)",
+    "Accept the BI settlement",
+    "Send the UIM demand",
+    "Negotiate and settle the UIM claim"
+   ],
+   "why": "Protect the UIM claim before accepting the BI money."
+  },
+  {
+   "type": "match",
+   "title": "Lien types",
+   "prompt": "Match each lien to a key note.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Medicare",
+     "right": "Federal rules; must be resolved, with a final demand letter"
+    },
+    {
+     "left": "Medicaid",
+     "right": "State program; state rules on recovery and reductions"
+    },
+    {
+     "left": "ERISA self-funded health plan",
+     "right": "Plan language often controls; reductions can be harder"
+    },
+    {
+     "left": "Hospital lien",
+     "right": "Often set by state statute; check notice and filing"
+    },
+    {
+     "left": "Prior attorney lien",
+     "right": "Quantum meruit: paid for the value of work done"
+    }
+   ],
+   "why": "Different liens follow different rules; the attorney confirms them."
+  },
+  {
+   "type": "fields",
+   "title": "Procurement-cost reduction",
+   "prompt": "Work out the numbers.",
+   "points": 12,
+   "source": {
+    "title": "Lien",
+    "text": "BlueCross lien: $12,000\nFees and costs: 35% of the settlement"
+   },
+   "fields": [
+    {
+     "label": "Reduction ($)",
+     "kind": "money",
+     "accept": [
+      "4200"
+     ],
+     "why": "35% of $12,000."
+    },
+    {
+     "label": "Lien after the reduction ($)",
+     "kind": "money",
+     "accept": [
+      "7800"
+     ],
+     "why": "$12,000 − $4,200."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Audit the bill",
+   "prompt": "Before asking for a discount, mark every problem in this hospital bill.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "09/03/2026 · ER visit, level 4 · $2,900",
+     "bad": false,
+     "why": "Matches the records."
+    },
+    {
+     "text": "09/03/2026 · CT scan, head · $1,950",
+     "bad": false,
+     "why": "In the records."
+    },
+    {
+     "text": "09/03/2026 · CT scan, head · $1,950",
+     "bad": true,
+     "why": "Duplicate charge."
+    },
+    {
+     "text": "08/20/2026 · Office visit · $240",
+     "bad": true,
+     "why": "Before the accident; not related."
+    },
+    {
+     "text": "09/04/2026 · Pharmacy, muscle relaxant · $85",
+     "bad": false,
+     "why": "Prescribed in the ER."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Combined net sheet",
+   "prompt": "Example only, one-third fee. Work it out to the cent.",
+   "points": 14,
+   "source": {
+    "title": "Settlements",
+    "text": "BI: $25,000 · UM: $60,000\nAttorney fee: one third of the total\nCase costs: $1,450\nLiens after reductions: $9,800"
+   },
+   "fields": [
+    {
+     "label": "Gross total ($)",
+     "kind": "money",
+     "accept": [
+      "85000"
+     ],
+     "why": "$25,000 + $60,000."
+    },
+    {
+     "label": "Attorney fee ($)",
+     "kind": "money",
+     "accept": [
+      "28333.33"
+     ],
+     "why": "$85,000 ÷ 3."
+    },
+    {
+     "label": "Net to client ($)",
+     "kind": "money",
+     "accept": [
+      "45416.67"
+     ],
+     "why": "$85,000 − $28,333.33 − $1,450 − $9,800."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Lien reduction request",
+   "prompt": "Write the core paragraph of a reduction request to BlueCross.",
+   "points": 22,
+   "minWords": 40,
+   "context": "Member John Doe, claim BC-44812. Settlement $50,000; fees and costs $17,500 (35%). BlueCross lien $12,000. Ask for a procurement-cost reduction to $7,800, and a reply within 14 days. The attorney approved this argument.",
+   "model": "Re: Member John Doe, Claim BC-44812. Our client's case settled for $50,000, with attorney fees and costs of $17,500 (35%). BlueCross asserts a lien of $12,000. Because BlueCross benefits from the recovery our office secured, we request that it share proportionately in the procurement costs, reducing the lien by 35% ($4,200) to $7,800. Please confirm the reduced amount in writing within 14 days.",
+   "rubric": [
+    {
+     "criterion": "Identifies the member and claim",
+     "points": 4,
+     "keywords": [
+      "john doe",
+      "bc-44812"
+     ]
+    },
+    {
+     "criterion": "States settlement, fees and lien",
+     "points": 6,
+     "keywords": [
+      "50,000",
+      "17,500",
+      "12,000"
+     ]
+    },
+    {
+     "criterion": "States the reduction and its basis",
+     "points": 6,
+     "keywords": [
+      "7,800",
+      "4,200",
+      "procurement",
+      "proportion",
+      "share"
+     ]
+    },
+    {
+     "criterion": "Asks for written confirmation with a deadline",
+     "points": 6,
+     "keywords": [
+      "writing",
+      "14 days",
+      "confirm"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "case-management-training-day-3",
+ "pass": 80
+}

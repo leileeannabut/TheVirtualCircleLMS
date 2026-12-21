@@ -1,0 +1,142 @@
+{
+ "title": "Trade Secret Desk",
+ "skill": "Trade secret criteria, reasonable measures and misappropriation intake",
+ "minutes": 15,
+ "brief": "You're an IP legal VA. Client: Lumina Home, whose cleaning-solution formula and supplier pricing are confidential.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Trade secret or not?",
+   "prompt": "Sort each item.",
+   "points": 22,
+   "buckets": [
+    "Could be a trade secret",
+    "Not a trade secret"
+   ],
+   "items": [
+    {
+     "text": "Lumina's cleaning-solution formula, kept confidential",
+     "bucket": 0,
+     "why": "Valuable and secret."
+    },
+    {
+     "text": "Its negotiated supplier pricing",
+     "bucket": 0,
+     "why": "Business information with value."
+    },
+    {
+     "text": "The product's ingredient list printed on the label",
+     "bucket": 1,
+     "why": "Publicly known."
+    },
+    {
+     "text": "A customer list, shared freely online",
+     "bucket": 1,
+     "why": "Not kept secret."
+    },
+    {
+     "text": "Internal manufacturing process steps",
+     "bucket": 0,
+     "why": "Process know-how."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "The three criteria",
+   "prompt": "Match each criterion.",
+   "points": 18,
+   "pairs": [
+    {
+     "left": "Economic value",
+     "right": "It's valuable because it's secret"
+    },
+    {
+     "left": "Not generally known",
+     "right": "Not easily found or figured out by others"
+    },
+    {
+     "left": "Reasonable measures",
+     "right": "The owner takes steps to keep it secret"
+    }
+   ],
+   "why": "All three must be met."
+  },
+  {
+   "type": "sort",
+   "title": "Reasonable measures",
+   "prompt": "Sort each practice.",
+   "points": 20,
+   "buckets": [
+    "Reasonable measure",
+    "Weakens protection"
+   ],
+   "items": [
+    {
+     "text": "NDAs before access",
+     "bucket": 0,
+     "why": "Contractual protection."
+    },
+    {
+     "text": "Formula emailed to all staff",
+     "bucket": 1,
+     "why": "Too broad."
+    },
+    {
+     "text": "Access limited by role with MFA",
+     "bucket": 0,
+     "why": "Controls access."
+    },
+    {
+     "text": "No exit process for departing staff",
+     "bucket": 1,
+     "why": "A common leak point."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Misappropriation intake",
+   "prompt": "A former employee may have taken the formula. Put the steps in order.",
+   "points": 20,
+   "steps": [
+    "Preserve evidence: access logs, emails, devices",
+    "List what was taken and when it was last accessed",
+    "Collect the NDA and other protection measures",
+    "Summarize the facts for the attorney",
+    "The attorney decides on remedies (for example, a demand letter or court action)"
+   ],
+   "why": "Preserve, document, report."
+  },
+  {
+   "type": "choose",
+   "title": "Reverse engineering",
+   "prompt": "A competitor bought Lumina's product and analyzed it to work out the formula independently.",
+   "points": 20,
+   "options": [
+    {
+     "text": "Note the facts for the attorney; independent discovery and reverse engineering are generally not misappropriation",
+     "best": true,
+     "feedback": "The attorney evaluates the facts."
+    },
+    {
+     "text": "Tell the client they'll win a lawsuit",
+     "best": false,
+     "feedback": "Never predict."
+    },
+    {
+     "text": "Contact the competitor",
+     "best": false,
+     "feedback": "Never."
+    },
+    {
+     "text": "Ignore it",
+     "best": false,
+     "feedback": "Report it."
+    }
+   ]
+  }
+ ],
+ "lesson": "intellectual-property-law-day-5",
+ "pass": 80
+}

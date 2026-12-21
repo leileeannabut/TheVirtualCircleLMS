@@ -1248,6 +1248,31 @@
   },
   {
    "layout": "content",
+   "kicker": "Workflow Integration & Operational Excellence",
+   "title": "Worked Example: Onboarding and Offboarding Access",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "New hire, Lina (marketing coordinator)",
+       "text": "Written request from her manager · Roles: Google Workspace user, Canva editor, Asana member, no finance or HR folders · Credentials issued through the password manager · MFA set up on day one · Logged in the access register"
+      },
+      {
+       "title": "Contractor leaves on Friday",
+       "text": "Remove Asana, Canva and shared Drive access at end of day · Transfer file ownership to the manager · Change any shared passwords · Note the date and who removed access in the register"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Least privilege on day one, full removal on the last day, and a log of both."
+    }
+   ],
+   "notes": "Here's access management in practice. A new marketing coordinator, Lina, starts. You get a written request from her manager, then give her only the roles she needs: a Workspace account, Canva editor and Asana member, with no finance or HR folders. Credentials go through the password manager, MFA is set up on day one, and everything is logged in the access register. When a contractor leaves on Friday, remove their access at the end of the day, transfer their files to the manager, change any shared passwords, and log the date and who removed it. Least privilege on day one, full removal on the last day, and a log of both."
+  },
+  {
+   "layout": "content",
    "kicker": "Crisis Management & Confidentiality",
    "title": "What Is Crisis Management?",
    "blocks": [
@@ -1526,6 +1551,47 @@
     }
    ],
    "notes": "In this section, we are continuing with the Crisis Response Framework specifically tailored for Executive Assistants and Personal Assistants. Let's dive into Steps 4 and 5, which are crucial for managing information and supporting recovery during a crisis.\n\n[Pause for emphasis]\n\nStep 4: \"Control Information Flow\" is all about maintaining tight control over who gets access to information. This means limiting communication to a need-to-know basis. Remember, it's important not to share sensitive details in group chats, avoid casual hallway discussions, and definitely refrain from social media commentary. \n\nConfidentiality is absolutely crucial during a crisis. It’s not just about speed—it's about making sure every reaction is correct, legal, and strategic. Think of it like a control system, where each step helps minimize legal, financial, reputational, and operational risks.\n\n[Brief pause]\n\nStep 5: \"Support Recovery\" involves updating logs, assisting with regulatory reporting, coordinating communications, and tracking follow-up tasks. These actions ensure a smooth transition from crisis to normal operations.\n\nBy maintaining these protocols, we ensure that our crisis management efforts are not only efficient but effective, with long-term benefits for the organization.\n\n[Conclude with a confident tone]"
+  },
+  {
+   "layout": "content",
+   "kicker": "Workflow Integration & Operational Excellence",
+   "title": "Scenario: The CEO's Account Is Sending Strange Emails",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At 7:40 AM, three clients reply to emails they say came from Maria asking them to \"review an invoice\" through a link. Maria is on a flight until 11 AM."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "1. Pause and verify",
+       "text": "Check Maria's Sent folder and recent sign-in activity; screenshot what you find"
+      },
+      {
+       "title": "2. Contain",
+       "text": "Alert IT right away; they reset the password, sign out all sessions and check forwarding rules"
+      },
+      {
+       "title": "3. Escalate",
+       "text": "Message Maria by text for when she lands, and tell the person your crisis plan names (COO or IT lead)"
+      },
+      {
+       "title": "4. Control information",
+       "text": "One holding message to affected clients, approved by the COO: \"Please don't click the link; we're looking into it\""
+      },
+      {
+       "title": "5. Document",
+       "text": "Times, actions, who was told"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Don't delete evidence, don't reply from the compromised account, and don't speculate in writing."
+    }
+   ],
+   "notes": "Let's apply the crisis framework. At seven forty AM, three clients reply to emails that seem to come from Maria, asking them to review an invoice through a link. Maria is on a flight. First, pause and verify: check her Sent folder and sign-in activity, and screenshot what you find. Second, contain: alert IT right away so they can reset the password, sign out all sessions and check for forwarding rules. Third, escalate: text Maria for when she lands, and tell the person your crisis plan names. Fourth, control information: one approved holding message to the affected clients telling them not to click the link. Fifth, document everything with times. And don't delete evidence, don't reply from the compromised account, and don't speculate in writing."
   },
   {
    "layout": "content",
@@ -2435,6 +2501,32 @@
     }
    ],
    "notes": "In this slide, we're diving into an example of an integrated workflow specifically within the procurement request process. Let's begin by contrasting the old process with the integrated approach.\n\n[Pause for a moment to engage your audience.]\n\nThe old process relied heavily on spreadsheet tracking and manual approvals. This often resulted in lost receipts and delayed payments – a common pain point many of us have experienced.\n\n[Emphasize the drawbacks of the old process.]\n\nNow, let's shift to the integrated process. Imagine a system where each step is automated and seamlessly connected. This integration reduces human error, ensures efficiency, and accelerates the entire procurement process. By incorporating controls, such as automated compliance checks and real-time tracking, we significantly enhance operational excellence.\n\n[Conclude with a positive note about the benefits of integration.]\n\nThis transformation not only improves accuracy and speed but also frees up valuable time for team members to focus on more strategic tasks."
+  },
+  {
+   "layout": "content",
+   "kicker": "Workflow Integration & Operational Excellence",
+   "title": "Worked Example: Automating an Intake Bottleneck",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Problem: the team retypes 50 client forms a week from emailed PDFs into the CRM. About 4 hours a week, and roughly 1 in 20 entries has an error."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Map it: email arrives → PDF opened → fields retyped → CRM record → confirmation email",
+      "Fix the input: replace the PDF with an online form (Google Forms, Jotform) feeding a sheet",
+      "Automate the handoff: a Zapier or Make step creates the CRM record and sends the confirmation",
+      "Keep a human check: a daily 10-minute review of new records for anything flagged",
+      "Measure: time per week and error rate before and after"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Automate the repeatable steps; keep human judgment where mistakes are costly."
+    }
+   ],
+   "notes": "Here's how to fix a workflow bottleneck. The team retypes fifty client forms a week from emailed PDFs into the CRM, which takes about four hours and produces an error in roughly one entry in twenty. First, map the steps. Then fix the input: replace the PDF with an online form that feeds a sheet. Automate the handoff, so a Zapier or Make step creates the CRM record and sends the confirmation. Keep a human check: a daily ten-minute review of new records. And measure time and error rates before and after, so you can show the improvement. Automate the repeatable steps, and keep human judgment where mistakes are costly."
   },
   {
    "layout": "content",
@@ -3362,6 +3454,52 @@
     }
    ],
    "notes": "Today, we're diving into the practical aspect of managing our growing backlog by focusing on our manual review process. [Pause for a moment to let the context settle.]\n\nYour team currently reviews 50 client forms each day, a task that’s becoming increasingly challenging due to the backlog expansion. Our goal is to streamline this process to enhance efficiency and maintain our performance standards.\n\nThe task at hand is a competency evaluation where I need you to map out the current workflow for processing these client forms. This involves identifying the process bottlenecks that are slowing us down. [Pause to emphasize the importance of identifying bottlenecks.]\n\nOnce we've pinpointed these pain points, we'll propose step-by-step improvements. Remember, these should be practical solutions that don't rely on new software, emphasizing resourcefulness and creativity in process optimization.\n\nThe deliverable will be a printed workflow diagram along with comprehensive notes. This will serve as a tangible guide to help us track our improvements and ensure every team member is on the same page. [Conclude with a confident tone, encouraging teamwork and clear communication.]"
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "ea-pa-day-8",
+    "title": "Access, Crisis and Workflow",
+    "note": "7 tasks · about 20 minutes"
+   },
+   "title": "Practical: Access, Crisis and Workflow",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In the Skills Lab you'll handle access, a crisis and a broken workflow:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Give the right roles to a new hire",
+      "Put the offboarding steps in order",
+      "Put the crisis response in order",
+      "Spot what's missing from a donations log",
+      "Choose the first move in a crisis",
+      "Match the operational maturity level",
+      "Write the holding message to clients"
+     ]
+    }
+   ],
+   "notes": "Open the Skills Lab for this lesson's Practical. You'll give a new hire the right roles, order the offboarding steps, run a crisis response, check a donations log, choose your first move in a crisis, match maturity levels, and write a holding message that our AI coach scores. Aim for eighty percent, then come back for the Knowledge Check."
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for EA / PA Training Day 8. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
    "layout": "content",

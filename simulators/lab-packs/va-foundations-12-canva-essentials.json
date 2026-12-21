@@ -1,0 +1,247 @@
+{
+ "title": "Design for a Client",
+ "skill": "Sizes, design basics, formats, licensing, delivery and feedback",
+ "minutes": 20,
+ "brief": "You're the VA for Dana Cole, a real estate agent in Phoenix, Arizona. She has an open house this Saturday, 1 to 4 PM, and needs a printed flyer and social posts in her brand colours.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "Pick the size",
+   "prompt": "Match each design to its usual size.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Instagram portrait post",
+     "right": "1080 x 1350 px"
+    },
+    {
+     "left": "Instagram or Facebook Story",
+     "right": "1080 x 1920 px"
+    },
+    {
+     "left": "Square Instagram post",
+     "right": "1080 x 1080 px"
+    },
+    {
+     "left": "Presentation slide",
+     "right": "1920 x 1080 px (16:9)"
+    },
+    {
+     "left": "Flyer printed in the U.S.",
+     "right": "US Letter, 8.5 x 11 in"
+    }
+   ],
+   "why": "Confirm the platform and size before you start designing."
+  },
+  {
+   "type": "spot",
+   "title": "What's wrong with this flyer?",
+   "prompt": "Mark every design problem.",
+   "points": 16,
+   "segments": [
+    {
+     "text": "Size: A4, for a client printing in Phoenix",
+     "bad": true,
+     "why": "U.S. printing usually means US Letter."
+    },
+    {
+     "text": "Headline: \"OPEN HOUSE\" in large bold text at the top",
+     "bad": false,
+     "why": "Clear hierarchy: the main message is biggest."
+    },
+    {
+     "text": "Fonts: five different decorative fonts",
+     "bad": true,
+     "why": "Use one or two fonts."
+    },
+    {
+     "text": "Details: date, time and address grouped together under the photo",
+     "bad": false,
+     "why": "Related details belong together."
+    },
+    {
+     "text": "Phone number touching the bottom edge",
+     "bad": true,
+     "why": "Keep a safe margin; it may be trimmed in printing."
+    },
+    {
+     "text": "Logo: a screenshot of the website logo, slightly blurry",
+     "bad": true,
+     "why": "Use the original logo file from the brand kit."
+    },
+    {
+     "text": "Colours: Dana's navy and gold plus white",
+     "bad": false,
+     "why": "Brand colours, limited palette."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Which format?",
+   "prompt": "Dana's print shop asks for the flyer file. Which download do you send?",
+   "points": 10,
+   "options": [
+    {
+     "text": "PDF Print",
+     "best": true,
+     "feedback": "High quality for printing."
+    },
+    {
+     "text": "JPG",
+     "best": false,
+     "feedback": "Fine for photos online, but compressed for print."
+    },
+    {
+     "text": "PNG at screen size",
+     "best": false,
+     "feedback": "Good for social posts, not for a print shop."
+    },
+    {
+     "text": "A screenshot of the Canva editor",
+     "best": false,
+     "feedback": "Never deliver screenshots."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Safe to use?",
+   "prompt": "Sort each image source.",
+   "points": 12,
+   "buckets": [
+    "Safe to use",
+    "Risky"
+   ],
+   "items": [
+    {
+     "text": "Photos Dana took of the house herself",
+     "bucket": 0,
+     "why": "Her own photos."
+    },
+    {
+     "text": "A photo from Canva's library, used within its license",
+     "bucket": 0,
+     "why": "Licensed for this use."
+    },
+    {
+     "text": "An image found on Google Images",
+     "bucket": 1,
+     "why": "Someone else probably owns it."
+    },
+    {
+     "text": "A competitor agent's listing photo",
+     "bucket": 1,
+     "why": "Not Dana's to use."
+    },
+    {
+     "text": "Paid-plan elements after the client's subscription ended",
+     "bucket": 1,
+     "why": "Paid content needs an active plan or license."
+    },
+    {
+     "text": "Dana's logo from her brand kit",
+     "bucket": 0,
+     "why": "Her own brand asset."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "The design workflow",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Confirm the brief: purpose, size, details and deadline",
+    "Start from a template at the right size",
+    "Apply the brand: logo, colours and fonts",
+    "Check the design checklist: hierarchy, alignment, spacing, spelling",
+    "Share for comments and make the changes",
+    "Download the right formats, name the files and deliver to the agreed folder"
+   ],
+   "why": "Brief, template, brand, check, feedback, deliver."
+  },
+  {
+   "type": "fields",
+   "title": "Name the files",
+   "prompt": "Use the pattern Client_Item_Size_Date (YYYY-MM-DD). Type each name without the file extension.",
+   "points": 14,
+   "source": {
+    "title": "Delivery details",
+    "text": "Client item: OpenHouse\nDate: December 5, 2026\n1. The printed flyer in US Letter\n2. The Instagram portrait post"
+   },
+   "fields": [
+    {
+     "label": "Flyer",
+     "accept": [
+      "OpenHouse_Flyer_Letter_2026-12-05"
+     ],
+     "why": "Item, size, date."
+    },
+    {
+     "label": "Instagram post",
+     "accept": [
+      "OpenHouse_Post_1080x1350_2026-12-05"
+     ],
+     "why": "The size tells everyone which version it is."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "\"Make it pop\"",
+   "prompt": "Dana comments on the flyer: \"I like it, but can you make it pop more?\" Write your reply.",
+   "points": 24,
+   "minWords": 25,
+   "context": "You want to keep what she likes and give her clear options to choose from. You can turn changes around today.",
+   "model": "Thanks, Dana, glad you like it! To make it pop, would you prefer a bolder, bigger headline, a brighter gold background behind the details, or a larger photo of the house? Let me know which one (or two) and I'll have the update ready this afternoon.",
+   "rubric": [
+    {
+     "criterion": "Thanks the client and keeps a positive tone",
+     "points": 6,
+     "keywords": [
+      "thanks",
+      "thank",
+      "glad",
+      "happy"
+     ]
+    },
+    {
+     "criterion": "Asks a clarifying question",
+     "points": 6,
+     "keywords": [
+      "would you",
+      "prefer",
+      "which",
+      "?"
+     ]
+    },
+    {
+     "criterion": "Offers concrete options (headline, colour, photo)",
+     "points": 6,
+     "keywords": [
+      "headline",
+      "bolder",
+      "background",
+      "colour",
+      "color",
+      "photo",
+      "bigger"
+     ]
+    },
+    {
+     "criterion": "Gives a turnaround time",
+     "points": 6,
+     "keywords": [
+      "today",
+      "afternoon",
+      "by",
+      "ready"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "va-foundations-12-canva-essentials",
+ "pass": 80
+}

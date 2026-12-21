@@ -1,0 +1,240 @@
+{
+ "title": "Run a Client Week",
+ "skill": "Onboarding, reporting, questions, mistakes and scope",
+ "minutes": 20,
+ "brief": "You just started as the VA for Kim Ramos, owner of Brightline Coaching in Austin, Texas (Central time). You handle her inbox, calendar and client invoices, Monday to Friday, 9 AM to 1 PM her time.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Onboarding: smart or risky?",
+   "prompt": "Sort each first-week move.",
+   "points": 12,
+   "buckets": [
+    "Smart",
+    "Risky"
+   ],
+   "items": [
+    {
+     "text": "Asking Kim which tasks matter most in your first two weeks",
+     "bucket": 0,
+     "why": "Priorities first, so you focus where it counts."
+    },
+    {
+     "text": "Asking Kim to send you her Gmail password by text",
+     "bucket": 1,
+     "why": "Ask for delegated access or a password manager share instead."
+    },
+    {
+     "text": "Writing down how Kim does each task as she shows you",
+     "bucket": 0,
+     "why": "Your notes become the first SOP."
+    },
+    {
+     "text": "Reorganizing all of Kim's Drive folders on day one, without asking",
+     "bucket": 1,
+     "why": "Learn the existing process before changing it."
+    },
+    {
+     "text": "Agreeing on response times and your working hours in writing",
+     "bucket": 0,
+     "why": "A written working agreement avoids misunderstandings."
+    },
+    {
+     "text": "Staying quiet when you don't understand a task so you look capable",
+     "bucket": 1,
+     "why": "Ask early; guessing costs more."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Which report?",
+   "prompt": "Match each message to what it's for.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Start-of-day message",
+     "right": "\"I'm online. Today: invoices, then Tuesday's call prep.\""
+    },
+    {
+     "left": "End-of-day report",
+     "right": "Done, in progress, need from you, next shift"
+    },
+    {
+     "left": "Weekly summary",
+     "right": "Wins, numbers and next week's priorities"
+    },
+    {
+     "left": "Working agreement",
+     "right": "Hours, response times, channels and scope, in writing"
+    },
+    {
+     "left": "SOP",
+     "right": "Step-by-step instructions for one recurring task"
+    }
+   ],
+   "why": "Each message has one job; together they keep your client informed without meetings."
+  },
+  {
+   "type": "spot",
+   "title": "What's wrong with this EOD?",
+   "prompt": "Mark every weak part of this end-of-day report.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Hi Kim! Busy day today.",
+     "bad": true,
+     "why": "Says nothing about what got done."
+    },
+    {
+     "text": "Done: sent 6 invoice reminders; 2 clients already paid.",
+     "bad": false,
+     "why": "Specific and measurable."
+    },
+    {
+     "text": "Worked on the calendar stuff.",
+     "bad": true,
+     "why": "Vague: what changed?"
+    },
+    {
+     "text": "In progress: the new client welcome packet, ready Thursday.",
+     "bad": false,
+     "why": "Status plus a date."
+    },
+    {
+     "text": "Still waiting on something from you, not sure what.",
+     "bad": true,
+     "why": "Name exactly what you need."
+    },
+    {
+     "text": "Will figure out tomorrow when I log in.",
+     "bad": true,
+     "why": "Say what you'll work on next."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Ask a strong question",
+   "prompt": "You're scheduling a call for Kim and two times both look free. Which question is best?",
+   "points": 12,
+   "options": [
+    {
+     "text": "\"For the Lopez call, Tuesday 10 AM and Thursday 2 PM are both open. Lopez prefers mornings, so I'd suggest Tuesday 10 AM. OK to book?\"",
+     "best": true,
+     "feedback": "Context, options and a suggestion: Kim can just reply yes."
+    },
+    {
+     "text": "\"When do you want the Lopez call?\"",
+     "best": false,
+     "feedback": "Puts all the work back on Kim."
+    },
+    {
+     "text": "\"Hi, quick question\" and wait for her to reply before asking",
+     "best": false,
+     "feedback": "Ask the full question in one message."
+    },
+    {
+     "text": "Book Thursday without asking since both are free",
+     "best": false,
+     "feedback": "Fine for routine bookings if agreed, but a client preference was in play."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "You made a mistake",
+   "prompt": "You sent an invoice to the wrong client. Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Tell Kim quickly, before she hears it from someone else",
+    "State the facts: which invoice, who received it, when",
+    "Fix it: send the correct invoice and ask the wrong recipient to delete the first one",
+    "Prevent it: double-check names and email addresses against the client list before sending"
+   ],
+   "why": "Tell, state the facts, fix, prevent."
+  },
+  {
+   "type": "choose",
+   "title": "Scope creep",
+   "prompt": "Kim asks: \"Could you also run my Facebook ads? I'll show you on Monday.\" Ads aren't in your agreement. What do you reply?",
+   "points": 14,
+   "options": [
+    {
+     "text": "\"I'd love to help. Ads are outside our current scope, so I can quote them as extra hours, or swap them for another task. Which do you prefer?\"",
+     "best": true,
+     "feedback": "Warm, clear about scope, and gives Kim options."
+    },
+    {
+     "text": "\"Sure!\" and quietly fit it into your current hours",
+     "best": false,
+     "feedback": "Your other work slips and it becomes the new normal."
+    },
+    {
+     "text": "\"That's not my job.\"",
+     "best": false,
+     "feedback": "True, but it damages the relationship."
+    },
+    {
+     "text": "Ignore the message and hope she forgets",
+     "best": false,
+     "feedback": "Unanswered requests erode trust."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Your end-of-day report",
+   "prompt": "Write today's EOD report to Kim using the four parts.",
+   "points": 24,
+   "minWords": 40,
+   "context": "Today you sent 6 invoice reminders (2 clients paid), booked the Lopez call for Tuesday 10 AM, and started the client welcome packet (half done, ready Thursday). You need Kim to approve the new invoice template. Tomorrow: finish the packet, then clean up the calendar for January.",
+   "rubric": [
+    {
+     "criterion": "Done: names completed work specifically",
+     "points": 6,
+     "keywords": [
+      "done",
+      "completed",
+      "sent",
+      "booked",
+      "reminders"
+     ]
+    },
+    {
+     "criterion": "In progress: the packet with a date",
+     "points": 6,
+     "keywords": [
+      "in progress",
+      "packet",
+      "thursday",
+      "half"
+     ]
+    },
+    {
+     "criterion": "Need from you: the template approval",
+     "points": 6,
+     "keywords": [
+      "need",
+      "approve",
+      "approval",
+      "template"
+     ]
+    },
+    {
+     "criterion": "Next shift: tomorrow's plan",
+     "points": 6,
+     "keywords": [
+      "tomorrow",
+      "next",
+      "january",
+      "calendar"
+     ]
+    }
+   ],
+   "model": "Hi Kim, here's today's EOD.\nDone: sent 6 invoice reminders (2 clients have already paid) and booked the Lopez call for Tuesday at 10 AM.\nIn progress: the client welcome packet is half done and will be ready Thursday.\nNeed from you: your approval on the new invoice template, so I can use it for next week's invoices.\nNext shift: finish the welcome packet, then clean up the calendar for January."
+  }
+ ],
+ "lesson": "va-foundations-10-working-with-clients",
+ "pass": 80
+}

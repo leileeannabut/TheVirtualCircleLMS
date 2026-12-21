@@ -24,37 +24,17 @@
     let index = null, sheet = null, lastFocus = null;
     const cache = {};
 
-    // The Portal's Practice Lab tools (simulators). Each opens signed in from the Portal's own session and saves its
-    // result to the trainee's record and, with ?program=, to that course's store (see the README's "Whose results").
-    const TOOLS = {
-        docket:  { label: 'Docket System',           href: '/simulators/docket.html' },
-        records: { label: 'Medical Records Requests', href: '/simulators/records.html' },
-        efiling: { label: 'Court E-Filing',          href: '/simulators/efiling.html' },
-        email:   { label: 'Email Replies',           href: '/simulators/email-replies.html' },
-        call:    { label: 'Call Sim',                href: '/simulators/call.html' },
-        drive:   { label: 'Backup Drive',            href: '/simulators/drive.html' },
-        petition: { label: 'Petition Circle',        href: '/simulators/petition-circle.html' },
-        lead:    { label: 'Lead Circle',             href: '/simulators/lead-circle.html' },
-        matter:  { label: 'Matter Circle',           href: '/simulators/matter-circle.html' },
-        lien:    { label: 'Lien Circle',             href: '/simulators/lien-circle.html' },
-        client:  { label: 'Client Circle',           href: '/simulators/client-circle.html' },
-        hub:     { label: 'Simulators hub',          href: '/simulators.html' }
-    };
-    // Only same-site paths: a value from the JSON can never send a trainee to another site or run script.
-    const safePath = (h) => typeof h === 'string' && /^\/(?!\/)[^\s"'<>\\]*$/.test(h);
-    function practiceHref(p, fallbackProgram) {
-        const base = safePath(p.href) ? p.href : (TOOLS[p.tool] && TOOLS[p.tool].href);
-        if (!base) return '';
-        const prog = String(p.program || fallbackProgram || '').replace(/[^A-Za-z0-9_-]/g, '');
-        if (!prog || /[?&]program=/.test(base)) return base;
-        return base + (base.indexOf('?') < 0 ? '?' : '&') + 'program=' + encodeURIComponent(prog);
-    }
-    const toolLabel = (p) => (p.tool && TOOLS[p.tool] && TOOLS[p.tool].label) || p.toolLabel || 'Practice tool';
+    // The Portal's Practice Lab tools (simulators): one list, decks/practice-tools.js (window.VC_PRACTICE_TOOLS), shared with
+    // the lesson player. Each opens signed in from the Portal's own session and saves its result to the trainee's record and,
+    // with ?program=, to that course's store (see the README's "Whose results").
+    const PT = window.VC_PRACTICE_TOOLS || { TOOLS: {}, hrefOf: () => '', labelOf: () => 'Practice tool' };
+    const practiceHref = (p, track) => PT.hrefOf(p, track);
+    const toolLabel = (p) => PT.labelOf(p);
     // [{lesson, n (the lesson's number in the track), p (the activity), href}] in teaching order, only for usable links
     function activitiesOf(list) {
         const out = [];
         list.forEach((d, i) => (Array.isArray(d.practice) ? d.practice : []).forEach((p) => {
-            const href = p && practiceHref(p, d.program);
+            const href = p && practiceHref(p, d.track);
             if (href) out.push({ lesson: d, n: i + 1, p, href });
         }));
         return out;
@@ -106,6 +86,13 @@
             } else if (layout === 'section') {
                 part += 1;
                 out.push(`<h3 class="vl-part"><span>Part ${part}</span>${esc(s.title)}</h3>${s.subtitle ? `<p class="vl-sub">${esc(s.subtitle)}</p>` : ''}${body}${notes}`);
+            } else if (layout === 'practice') {
+                // 🧪 the Practical: what to do, and the tool it is worked in
+                const href = s.practice ? practiceHref(s.practice, d.track) : '';
+                out.push(`<section class="vl-point vl-practical"><h4>🧪 ${esc(s.title || 'Practical')}</h4>${body}${notes}${href
+                    ? `<p><a class="vl-btn gold" href="${esc(href)}">Open ${esc(toolLabel(s.practice))} &rarr;</a></p>` : ''}</section>`);
+            } else if (layout === 'kc') {
+                out.push(`<section class="vl-point vl-practical"><h4>✅ ${esc(s.title || 'Knowledge Check')}</h4>${body}<p class="vl-p">Take it from the slides: <b>Back to slides</b>, then <b>Start the Knowledge Check</b>. Your score is saved to your record.</p></section>`);
             } else {
                 out.push(`<section class="vl-point"><h4>${esc(s.title || '')}</h4>${body}${notes}</section>`);
             }
@@ -120,6 +107,7 @@
                 <span class="vl-card-title"><b>${esc(d.title)}${d.free ? ' <span class="vl-free">Free</span>' : ''}</b><small>${esc(d.course || '')}${d.slides ? ` · ${d.slides} points` : ''}${Array.isArray(d.practice) && d.practice.length ? ` · ${d.practice.length} practice` : ''}</small></span>
                 <span class="vl-open" aria-hidden="true">Open slides</span>
             </button>
+            <a class="vl-watch" href="/decks/deck.html?d=${encodeURIComponent(d.slug)}&amp;from=hub&amp;play=1" title="Watch this lesson as a narrated video with captions">▶ Video lesson</a>
             <div class="vl-body" id="vl-body-${i}" hidden></div>
         </article>`;
     }
@@ -148,12 +136,12 @@
             <div class="vl-body" id="vl-body-${i}" hidden>
                 <div class="vl-tools"><b>Tools for this session</b>
                     <div class="vl-tool-row">${tools.map((a) =>
-                        `<a class="vl-btn" href="${esc(a.href)}" target="_blank" rel="noopener">${esc(toolLabel(a.p))}</a>`).join('')}</div></div>
+                        `<a class="vl-btn" href="${esc(a.href)}">${esc(toolLabel(a.p))}</a>`).join('')}</div></div>
                 ${byLesson.map((g) => `<section class="vl-labgroup" data-lesson="${esc(g.lesson.slug)}">
                     <h4><span>Lesson ${g.n}</span>${esc(g.lesson.title)}</h4>
                     <ul class="vl-acts">${g.items.map((a) => `<li>
                         <div><b>${esc(a.p.title || 'Skill activity')}</b>${a.p.note ? `<small>${esc(a.p.note)}</small>` : ''}<small>Worked in ${esc(toolLabel(a.p))}</small></div>
-                        <a class="vl-btn ghost" href="${esc(a.href)}" target="_blank" rel="noopener">Open</a></li>`).join('')}</ul>
+                        <a class="vl-btn ghost" href="${esc(a.href)}">Open</a></li>`).join('')}</ul>
                 </section>`).join('')}
             </div></article>`;
     }

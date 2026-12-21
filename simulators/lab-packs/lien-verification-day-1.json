@@ -1,0 +1,165 @@
+{
+ "title": "Verify the Balances",
+ "skill": "Lien types, verification requests and settlement math",
+ "minutes": 15,
+ "brief": "You verify lien balances at a PI firm. Client: Jane Rivera (DOB 04/12/1988, DOL 09/03/2026). Figures are examples.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Lien types",
+   "prompt": "Sort each lien.",
+   "points": 12,
+   "buckets": [
+    "Medical lien",
+    "Pre-settlement lien",
+    "Miscellaneous lien"
+   ],
+   "items": [
+    {
+     "text": "A chiropractor treating under a letter of protection",
+     "bucket": 0,
+     "why": "Medical provider."
+    },
+    {
+     "text": "A funding company that advanced the client $3,000",
+     "bucket": 1,
+     "why": "Pre-settlement funding."
+    },
+    {
+     "text": "A child support lien",
+     "bucket": 2,
+     "why": "Other legal claim."
+    },
+    {
+     "text": "A hospital lien for ER care",
+     "bucket": 0,
+     "why": "Medical."
+    },
+    {
+     "text": "A prior attorney's fee lien",
+     "bucket": 2,
+     "why": "Other claim on the settlement."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Payment order",
+   "prompt": "Put the settlement payment steps in order.",
+   "points": 12,
+   "steps": [
+    "Settlement funds received",
+    "Attorney fees and case costs deducted",
+    "Verified liens paid",
+    "Client receives the remaining net"
+   ],
+   "why": "Fees and costs, then liens, then the client."
+  },
+  {
+   "type": "fields",
+   "title": "Net with verified balances",
+   "prompt": "Work out the client's net.",
+   "points": 16,
+   "source": {
+    "title": "Settlement",
+    "text": "Gross: $50,000.00\nAttorney fee: $16,666.67\nCosts: $850.00\nVerified liens: Metro ER $0 · Core PT $3,100 · Advanced Imaging $2,400"
+   },
+   "fields": [
+    {
+     "label": "Total verified liens ($)",
+     "kind": "money",
+     "accept": [
+      "5500"
+     ],
+     "why": "$0 + $3,100 + $2,400."
+    },
+    {
+     "label": "Client's net ($)",
+     "kind": "money",
+     "accept": [
+      "26983.33"
+     ],
+     "why": "$50,000 − $16,666.67 − $850 − $5,500."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the request",
+   "prompt": "Mark every problem.",
+   "points": 16,
+   "segments": [
+    {
+     "text": "Re: Patient Jane Rivera, DOB 04/12/1988",
+     "bad": false,
+     "why": "Identifies the patient."
+    },
+    {
+     "text": "Dates of service: \"all\"",
+     "bad": true,
+     "why": "List the specific dates of service."
+    },
+    {
+     "text": "Please confirm the current balance, payments and adjustments in writing.",
+     "bad": false,
+     "why": "The core request."
+    },
+    {
+     "text": "Enclosed: nothing",
+     "bad": true,
+     "why": "Enclose the signed ROI."
+    },
+    {
+     "text": "Sent to the general appointment line",
+     "bad": true,
+     "why": "Send to billing or the lien department."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Verification steps",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Collect coverage and provider data",
+    "Get the signed ROI",
+    "Send the balance verification request",
+    "Follow up until answered",
+    "Get written confirmation and save it",
+    "Update the lien tracker"
+   ],
+   "why": "Data, authorization, request, follow-up, proof, tracker."
+  },
+  {
+   "type": "choose",
+   "title": "Confirmation",
+   "prompt": "Which counts as a confirmed lien balance?",
+   "points": 32,
+   "options": [
+    {
+     "text": "A written, dated statement from the provider showing the current balance",
+     "best": true,
+     "feedback": "Written and current."
+    },
+    {
+     "text": "The original bill from six months ago",
+     "best": false,
+     "feedback": "Out of date; payments may have been made."
+    },
+    {
+     "text": "The client's memory of what they owe",
+     "best": false,
+     "feedback": "Not reliable."
+    },
+    {
+     "text": "A phone call with no notes",
+     "best": false,
+     "feedback": "Get it in writing."
+    }
+   ]
+  }
+ ],
+ "lesson": "lien-balance-verification-day-1",
+ "pass": 80
+}

@@ -1,0 +1,128 @@
+{
+ "title": "Track and Confirm",
+ "skill": "ROIs, the verification process, trackers and final ledgers",
+ "minutes": 15,
+ "brief": "You verify lien balances for Jane Rivera (DOB 04/12/1988). Today is 03/18/2026.",
+ "tasks": [
+  {
+   "type": "spot",
+   "title": "Check the ROI",
+   "prompt": "Mark every problem.",
+   "points": 20,
+   "segments": [
+    {
+     "text": "Patient: Jane M. Rivera · DOB 04/12/1988",
+     "bad": false,
+     "why": "Matches."
+    },
+    {
+     "text": "Provider: \"the PT place\"",
+     "bad": true,
+     "why": "Name the provider correctly: Core PT."
+    },
+    {
+     "text": "Information: balance, itemized statement, payments and adjustments",
+     "bad": false,
+     "why": "Complete."
+    },
+    {
+     "text": "Signature: blank",
+     "bad": true,
+     "why": "Must be signed by the client."
+    },
+    {
+     "text": "Recipient: Lone Star Injury Law, fax 214-555-0136",
+     "bad": false,
+     "why": "Correct."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Process flow",
+   "prompt": "Put the steps in order.",
+   "points": 20,
+   "steps": [
+    "Pull the provider's contact details from the CMS",
+    "Generate the verification letter from the template and update it",
+    "Attach the signed ROI and send",
+    "Follow up and get written confirmation",
+    "Upload the confirmation to Processing Documents",
+    "Update the Balance Verification Tracker and the case notes"
+   ],
+   "why": "Generate, send, confirm, upload, track."
+  },
+  {
+   "type": "fields",
+   "title": "Read the tracker",
+   "prompt": "Answer from the tracker.",
+   "points": 20,
+   "source": {
+    "title": "Tracker",
+    "text": "Metro EMS · confirmed $0.00 on 03/10\nCore PT · confirmed $3,100.00 on 03/17\nAdvanced Imaging · requested 03/02, followed up 03/09 · pending\nPain Center · confirmed $1,450.00 on 03/12"
+   },
+   "fields": [
+    {
+     "label": "Which provider is still pending?",
+     "accept": [
+      "Advanced Imaging"
+     ],
+     "why": "No confirmation yet."
+    },
+    {
+     "label": "Total confirmed so far ($)",
+     "kind": "money",
+     "accept": [
+      "4550"
+     ],
+     "why": "$0 + $3,100 + $1,450."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Name the file",
+   "prompt": "Use Client_Provider_BalanceVerification_YYYY-MM-DD.",
+   "points": 15,
+   "fields": [
+    {
+     "label": "Core PT confirmation received 2026-03-17",
+     "accept": [
+      "Rivera_CorePT_BalanceVerification_2026-03-17"
+     ],
+     "why": "Client, provider, type, date."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "A $0 balance",
+   "prompt": "Metro EMS tells you on the phone that Jane's balance is $0.",
+   "points": 25,
+   "options": [
+    {
+     "text": "Note the call, then ask for a written confirmation of the $0 balance and save it",
+     "best": true,
+     "feedback": "Phone confirmations still need written proof."
+    },
+    {
+     "text": "Mark it done; it's zero",
+     "best": false,
+     "feedback": "Without proof, a bill can reappear later."
+    },
+    {
+     "text": "Remove the provider from the tracker",
+     "best": false,
+     "feedback": "Keep the record of the confirmation."
+    },
+    {
+     "text": "Ask the client",
+     "best": false,
+     "feedback": "The provider confirms balances."
+    }
+   ]
+  }
+ ],
+ "lesson": "medical-lien-balance-verification-day-2",
+ "pass": 80
+}

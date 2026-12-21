@@ -1,0 +1,248 @@
+{
+ "title": "Organize and Share a Client's Drive",
+ "skill": "Drive structure, naming, permissions and Docs collaboration",
+ "minutes": 20,
+ "brief": "You support Rivera Realty, a two-agent real estate team in Florida. Their files are a mess and some are shared too widely. Get them organized and safe.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Rename the files",
+   "prompt": "Use the pattern YYYY-MM-DD - Client - Document type - Status. Type each new file name exactly (no file extension needed).",
+   "points": 15,
+   "source": {
+    "title": "File details",
+    "text": "1. Signed purchase agreement for client Rivera, signed on December 9, 2026\n2. Third draft of a proposal for client Patel, December 10, 2026\n4. Final inspection report for client Nguyen, November 28, 2026"
+   },
+   "fields": [
+    {
+     "label": "File 1",
+     "accept": [
+      "2026-12-09 - Rivera - Purchase Agreement - SIGNED",
+      "2026-12-09 - Rivera - Purchase Agreement - Signed"
+     ],
+     "why": "Date, client, type, status."
+    },
+    {
+     "label": "File 2",
+     "accept": [
+      "2026-12-10 - Patel - Proposal - v3 DRAFT",
+      "2026-12-10 - Patel - Proposal - v3 Draft",
+      "2026-12-10 - Patel - Proposal - DRAFT v3",
+      "2026-12-10 - Patel - Proposal - Draft v3"
+     ],
+     "why": "Version and status at the end."
+    },
+    {
+     "label": "File 3",
+     "accept": [
+      "2026-11-28 - Nguyen - Inspection Report - FINAL",
+      "2026-11-28 - Nguyen - Inspection Report - Final"
+     ],
+     "why": "YYYY-MM-DD so it sorts by date."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "What can each role do?",
+   "prompt": "Match each role to what it allows.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Viewer",
+     "right": "Open and read only"
+    },
+    {
+     "left": "Commenter",
+     "right": "Read, comment and suggest, but not change the text directly"
+    },
+    {
+     "left": "Editor",
+     "right": "Change the file and, by default, share it"
+    },
+    {
+     "left": "Shared drive Manager",
+     "right": "Manage members, settings and all content of the shared drive"
+    },
+    {
+     "left": "Shared drive Contributor",
+     "right": "Add and edit files, but not move or delete them"
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Pick the right role",
+   "prompt": "Each person needs the file for a reason. Choose the lowest role that works.",
+   "points": 15,
+   "buckets": [
+    "Viewer",
+    "Commenter",
+    "Editor"
+   ],
+   "items": [
+    {
+     "text": "The buyer's lender needs to read the signed purchase agreement",
+     "bucket": 0,
+     "why": "Reading only: Viewer."
+    },
+    {
+     "text": "The client wants to review your draft listing description and suggest changes",
+     "bucket": 1,
+     "why": "Suggestions without direct edits: Commenter."
+    },
+    {
+     "text": "The other agent on the team updates the showing schedule every day",
+     "bucket": 2,
+     "why": "They change it daily: Editor."
+    },
+    {
+     "text": "A photographer needs to see the property address list",
+     "bucket": 0,
+     "why": "Just reading: Viewer."
+    },
+    {
+     "text": "The client's bookkeeper corrects figures in the commission sheet",
+     "bucket": 2,
+     "why": "They change the numbers: Editor."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Unsafe sharing?",
+   "prompt": "Mark each setting that is unsafe for these files.",
+   "points": 15,
+   "segments": [
+    {
+     "text": "Client contracts folder: General access set to \"Anyone with the link can view\"",
+     "bad": true,
+     "why": "Contracts should be Restricted, shared by name."
+    },
+    {
+     "text": "Listing photos folder shared with the photographer as Editor",
+     "bad": false,
+     "why": "They upload the photos, so Editor makes sense."
+    },
+    {
+     "text": "Commission sheet: \"Editors can change permissions and share\" left ticked, shared with 6 people",
+     "bad": true,
+     "why": "For sensitive files, untick it so editors can't reshare."
+    },
+    {
+     "text": "The team's business files stored in the VA's personal My Drive",
+     "bad": true,
+     "why": "If the VA leaves, the files leave too. Use the client's Shared drive."
+    },
+    {
+     "text": "Open-house flyer PDF shared as \"Anyone with the link can view\"",
+     "bad": false,
+     "why": "A public flyer is meant to be shared widely."
+    },
+    {
+     "text": "Client's ID scans shared as an email attachment with a vendor",
+     "bad": true,
+     "why": "IDs are sensitive: share by name with Restricted access only if truly needed."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Hand a file over to the client",
+   "prompt": "You created a Google Doc in your personal account for the client. Put the ownership transfer in order.",
+   "points": 10,
+   "steps": [
+    "Open Share on the file",
+    "Make sure the client is already an Editor",
+    "Open the client's role dropdown and choose Transfer ownership",
+    "Send the invitation",
+    "The client accepts the ownership request",
+    "Check the file now shows the client as owner"
+   ],
+   "why": "In personal accounts the new owner must accept before ownership moves."
+  },
+  {
+   "type": "choose",
+   "title": "Editing the client's proposal",
+   "prompt": "The client asks you to \"look over\" their proposal in Google Docs. The price on page 2 looks wrong to you. What do you do?",
+   "points": 13,
+   "options": [
+    {
+     "text": "Switch to Suggesting mode, fix typos as suggestions, and add a comment assigned to the client asking about the price",
+     "best": true,
+     "feedback": "Suggest and comment; never guess numbers. Assigning the comment puts it on their task list."
+    },
+    {
+     "text": "Change the price to what you think is right",
+     "best": false,
+     "feedback": "Prices are the client's decision. Ask, don't guess."
+    },
+    {
+     "text": "Download it as Word, fix it, and email it back",
+     "best": false,
+     "feedback": "That splits the versions. Work in the shared Doc."
+    },
+    {
+     "text": "Leave it; you were only asked to look",
+     "best": false,
+     "feedback": "Flagging a likely error is exactly what a good VA does."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Report a sharing mistake",
+   "prompt": "You shared the client contracts folder with a vendor using \"Anyone with the link\" by mistake 20 minutes ago. You've already fixed it. Write the short Slack message to your client, Ana Rivera.",
+   "points": 20,
+   "minWords": 40,
+   "context": "Fixed: General access is now Restricted, the vendor was removed, and the activity panel shows nobody opened the contracts. The vendor now has view access to just the one file they needed (the listing sheet).",
+   "rubric": [
+    {
+     "criterion": "States the mistake honestly and plainly",
+     "points": 5,
+     "keywords": [
+      "mistake",
+      "shared",
+      "link",
+      "by mistake",
+      "accident"
+     ]
+    },
+    {
+     "criterion": "Says what was fixed (Restricted access, vendor removed, one file shared)",
+     "points": 5,
+     "keywords": [
+      "restricted",
+      "removed",
+      "fixed",
+      "only"
+     ]
+    },
+    {
+     "criterion": "Says whether anyone opened the files (nobody, per the activity log)",
+     "points": 5,
+     "keywords": [
+      "activity",
+      "nobody",
+      "no one",
+      "opened"
+     ]
+    },
+    {
+     "criterion": "Short, calm, professional; one apology; says how it won't happen again",
+     "points": 5,
+     "keywords": [
+      "sorry",
+      "apolog",
+      "from now on",
+      "check",
+      "going forward"
+     ]
+    }
+   ],
+   "model": "Hi Ana, a quick heads-up: 20 minutes ago I shared the Contracts folder with the vendor using \"anyone with the link\" by mistake. I've fixed it: the folder is back to Restricted, the vendor has been removed, and the activity log shows nobody opened any contracts. The vendor now has view access to only the listing sheet they needed. I'm sorry about that. From now on I'll share single files by name and check General access before sending any link."
+  }
+ ],
+ "lesson": "va-foundations-03-google-workspace-drive-docs",
+ "pass": 80
+}

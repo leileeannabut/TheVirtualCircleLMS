@@ -1,0 +1,202 @@
+{
+ "title": "Calls That Protect the Client",
+ "skill": "Verification, privilege, de-escalation and documentation",
+ "minutes": 15,
+ "brief": "You handle phones at Lone Star Injury Law (Dallas, Central time). Client on file: Marco Ruiz, DOB 06/22/1981, DOL 08/14/2026, address 112 Oak St.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "Verify the caller",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Greet and get the caller's name",
+    "Ask for a first identifier (date of birth)",
+    "Ask for a second identifier (date of loss or address)",
+    "Check both against the CRM",
+    "If they match, help; if not, offer a callback to the number on file"
+   ],
+   "why": "Two identifiers before sharing anything."
+  },
+  {
+   "type": "sort",
+   "title": "What can you share?",
+   "prompt": "Sort each request.",
+   "points": 14,
+   "buckets": [
+    "OK to share",
+    "Don't share"
+   ],
+   "items": [
+    {
+     "text": "Verified client asks when his next PT appointment is",
+     "bucket": 0,
+     "why": "Verified client, scheduling info."
+    },
+    {
+     "text": "Adjuster asks about the client's treatment",
+     "bucket": 1,
+     "why": "Requests go in writing to the case manager."
+    },
+    {
+     "text": "Client's cousin asks for a case update (not on the authorized list)",
+     "bucket": 1,
+     "why": "Not authorized."
+    },
+    {
+     "text": "Verified client asks if the demand was sent",
+     "bucket": 0,
+     "why": "A status update to the client."
+    },
+    {
+     "text": "Defense counsel asks about settlement strategy",
+     "bucket": 1,
+     "why": "Never discuss strategy."
+    },
+    {
+     "text": "Verified client asks what his case is worth",
+     "bucket": 1,
+     "why": "Valuation is the attorney's."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "De-escalate",
+   "prompt": "\"It's been eight months! Nobody tells me anything!\"",
+   "points": 14,
+   "options": [
+    {
+     "text": "\"Eight months is a long time while you're recovering. Your demand went out March 2; I'll have your case manager call you by 4 PM tomorrow.\"",
+     "best": true,
+     "feedback": "Validate, share what you can, commit to an action."
+    },
+    {
+     "text": "\"These things take time. Please be patient.\"",
+     "best": false,
+     "feedback": "Dismissive with no action."
+    },
+    {
+     "text": "\"Your case should settle next month.\"",
+     "best": false,
+     "feedback": "Never promise timelines."
+    },
+    {
+     "text": "\"I'll transfer you\" and send him to voicemail",
+     "best": false,
+     "feedback": "Leaves him more frustrated."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Outbound rules",
+   "prompt": "Match each outbound call to its key rule.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Medical provider records department",
+     "right": "Confirm the request was received and the turnaround"
+    },
+    {
+     "left": "Insurance adjuster",
+     "right": "Identify yourself and the firm; share only what's approved"
+    },
+    {
+     "left": "Court clerk",
+     "right": "Reach the right division and have the case number ready"
+    },
+    {
+     "left": "Defense counsel's office",
+     "right": "Zero strategy disclosure"
+    }
+   ],
+   "why": "Each caller type has its own boundary."
+  },
+  {
+   "type": "spot",
+   "title": "Fix the call note",
+   "prompt": "Mark every weak part.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "12/21/2026 2:15 PM CT · Inbound · Marco Ruiz (verified: DOB, DOL)",
+     "bad": false,
+     "why": "Time, direction, verification."
+    },
+    {
+     "text": "Client was super rude and annoying.",
+     "bad": true,
+     "why": "Opinions don't belong; record facts."
+    },
+    {
+     "text": "Concern: no update in 8 months; financial stress.",
+     "bad": false,
+     "why": "Objective."
+    },
+    {
+     "text": "Told him it'll settle soon.",
+     "bad": true,
+     "why": "Never promise outcomes."
+    },
+    {
+     "text": "Priority message to CM L. Gomez; callback promised by 12/22 4 PM CT.",
+     "bad": false,
+     "why": "Action and follow-up."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write the call note",
+   "prompt": "Write the CMS note for this call.",
+   "points": 34,
+   "minWords": 35,
+   "context": "12/21/2026 at 2:15 PM CT, inbound from client Marco Ruiz, verified by DOB and date of loss. He's frustrated: no update in 8 months and he's struggling with bills. You told him the demand went out 03/02 and the firm awaits the adjuster's response. You sent a priority message to case manager L. Gomez; callback promised by 12/22 at 4 PM CT.",
+   "model": "12/21/2026 2:15 PM CT · Inbound · Client Marco Ruiz (verified: DOB, DOL). Concern: no update in 8 months; financial stress. Advised the demand was sent 03/02 and we are awaiting the adjuster's response. Sent priority message to CM L. Gomez; callback promised by 12/22, 4 PM CT.",
+   "rubric": [
+    {
+     "criterion": "Date, time, direction and verification",
+     "points": 8,
+     "keywords": [
+      "12/21",
+      "2:15",
+      "inbound",
+      "verified"
+     ]
+    },
+    {
+     "criterion": "Client's concern stated objectively",
+     "points": 8,
+     "keywords": [
+      "8 months",
+      "update",
+      "financial",
+      "bills"
+     ]
+    },
+    {
+     "criterion": "What you told him",
+     "points": 8,
+     "keywords": [
+      "demand",
+      "03/02",
+      "adjuster"
+     ]
+    },
+    {
+     "criterion": "Action and follow-up commitment",
+     "points": 10,
+     "keywords": [
+      "gomez",
+      "callback",
+      "12/22",
+      "4 pm"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "law-firm-communications-mastery",
+ "pass": 80
+}

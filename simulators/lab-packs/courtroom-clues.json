@@ -1,0 +1,170 @@
+{
+ "title": "Courtroom Clues on the Job",
+ "skill": "Courts, removal and remand, dockets and e-filing",
+ "minutes": 15,
+ "brief": "You're a litigation VA at a firm in Dallas, Texas. You support attorneys on cases in Texas state courts and in federal court.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "Which court?",
+   "prompt": "Match each court to what it does.",
+   "points": 14,
+   "pairs": [
+    {
+     "left": "Trial court",
+     "right": "Hears evidence and witnesses and decides the facts"
+    },
+    {
+     "left": "Appellate court",
+     "right": "Reviews legal rulings, with no new witnesses"
+    },
+    {
+     "left": "Family court",
+     "right": "Divorce, custody and support"
+    },
+    {
+     "left": "Criminal court",
+     "right": "Charges brought by the prosecutor"
+    },
+    {
+     "left": "Highest court",
+     "right": "Hears only some appeals; its rulings bind lower courts"
+    }
+   ],
+   "why": "Knowing the court tells you the rules and deadlines that apply."
+  },
+  {
+   "type": "sort",
+   "title": "Removal, remand or forum?",
+   "prompt": "Sort each situation.",
+   "points": 12,
+   "buckets": [
+    "Removal",
+    "Remand",
+    "Forum non conveniens"
+   ],
+   "items": [
+    {
+     "text": "The defendant moves the state court case to federal court",
+     "bucket": 0,
+     "why": "State to federal is removal."
+    },
+    {
+     "text": "The federal judge sends the case back to state court",
+     "bucket": 1,
+     "why": "Back to state court is remand."
+    },
+    {
+     "text": "The court dismisses because witnesses and evidence are all in another country",
+     "bucket": 2,
+     "why": "A more convenient forum exists."
+    },
+    {
+     "text": "Your firm drafts a motion asking the federal court to return the case",
+     "bucket": 1,
+     "why": "A motion to remand."
+    },
+    {
+     "text": "The defendant files a notice within 30 days of service to go to federal court",
+     "bucket": 0,
+     "why": "A notice of removal."
+    },
+    {
+     "text": "The court says the case belongs in another state where the accident and witnesses are",
+     "bucket": 2,
+     "why": "Inconvenient forum."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Read the docket",
+   "prompt": "Answer from the docket report.",
+   "points": 16,
+   "source": {
+    "title": "Docket: Garcia v. Northline Freight, No. 3:26-cv-0418",
+    "text": "1 · 10/02/2026 · Notice of Removal, filed by Defendant\n2 · 10/09/2026 · Answer, filed by Defendant\n3 · 10/30/2026 · Motion to Remand, filed by Plaintiff\n4 · 11/13/2026 · Response to Motion to Remand, filed by Defendant\n5 · 11/20/2026 · Order setting hearing on Motion to Remand for 12/10/2026"
+   },
+   "fields": [
+    {
+     "label": "Who filed the Motion to Remand?",
+     "accept": [
+      "Plaintiff",
+      "the plaintiff",
+      "Garcia"
+     ],
+     "why": "Entry 3."
+    },
+    {
+     "label": "Date the case was removed (YYYY-MM-DD)",
+     "kind": "date",
+     "accept": [
+      "2026-10-02"
+     ],
+     "why": "Entry 1."
+    },
+    {
+     "label": "Hearing date on the Motion to Remand (YYYY-MM-DD)",
+     "kind": "date",
+     "accept": [
+      "2026-12-10"
+     ],
+     "why": "Entry 5. Make sure it's calendared."
+    },
+    {
+     "label": "How many entries were filed by the Defendant?",
+     "kind": "number",
+     "accept": [
+      "3"
+     ],
+     "why": "Entries 1, 2 and 4."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The e-filing receipt",
+   "prompt": "You e-filed a motion at 4:55 PM and got a confirmation receipt. What do you do next?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Save the receipt and the filed-stamped copy to the case file, and tell the attorney it's filed",
+     "best": true,
+     "feedback": "The receipt proves when it was filed."
+    },
+    {
+     "text": "Delete the email; the court has it",
+     "best": false,
+     "feedback": "Keep proof of every filing."
+    },
+    {
+     "text": "Wait until next week to save it",
+     "best": false,
+     "feedback": "Save it the same day."
+    },
+    {
+     "text": "Refile it to be safe",
+     "best": false,
+     "feedback": "A duplicate filing causes confusion."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "E-filing steps",
+   "prompt": "Put the e-filing steps in order.",
+   "points": 12,
+   "steps": [
+    "Confirm the court, case number and document type",
+    "Check the formatting: margins, headings, signature block",
+    "Convert to PDF and upload to the portal",
+    "Pay any filing fee and submit",
+    "Save the receipt and stamped copy to the case file",
+    "Calendar any new dates from the docket"
+   ],
+   "why": "Check, upload, pay, save, calendar."
+  }
+ ],
+ "lesson": "day-3-courtroom-clues-what-am-i",
+ "pass": 80
+}

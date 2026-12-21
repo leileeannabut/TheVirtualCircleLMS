@@ -447,6 +447,39 @@
   {
    "layout": "content",
    "kicker": "Receptionist Role",
+   "title": "Call Triage: What's Urgent?",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Urgent: warm transfer now",
+       "text": "Court staff, a client reporting a new injury or emergency, opposing counsel about a hearing today, anything with a same-day deadline"
+      },
+      {
+       "title": "Important: transfer or same-day message",
+       "text": "Adjusters with a claim number, medical providers, existing clients asking for updates, new leads"
+      },
+      {
+       "title": "Routine: message or email",
+       "text": "Vendors, general questions, records follow-ups"
+      },
+      {
+       "title": "Decline politely",
+       "text": "Sales calls, social engineering, robocalls"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "When unsure, treat it as urgent and ask your supervisor."
+    }
+   ],
+   "notes": "Not every call is equally urgent. Court staff, a client reporting a new injury or emergency, opposing counsel about a hearing today, and anything with a same-day deadline are urgent: attempt a warm transfer right away. Adjusters with a claim number, medical providers, existing clients asking for updates and new leads are important: transfer them or get a message out the same day. Vendors, general questions and records follow-ups are routine: a message or email is fine. And sales calls, social engineering and robocalls get a polite decline. When you're unsure, treat it as urgent and ask your supervisor."
+  },
+  {
+   "layout": "content",
+   "kicker": "Receptionist Role",
    "title": "Handling Mass Tort & Long-Duration Case Calls",
    "blocks": [
     {
@@ -614,6 +647,31 @@
   },
   {
    "layout": "content",
+   "kicker": "Receptionist Role",
+   "title": "Sample Call Flow",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Open: \"Thank you for calling Lone Star Injury Law, this is Ana. How may I help you?\"",
+      "Identify: name, callback number, and who they are (client, adjuster, provider, court…)",
+      "For insurance: claim number and date of loss",
+      "Verify: is the caller in the CRM, and authorized?",
+      "Route: warm transfer, or take a detailed message",
+      "Confirm: read the message back, set expectations",
+      "Close: \"Thank you, Mr. Reyes. Have a great day.\"",
+      "Log: note the call in the CRM and tag the right person"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Use the caller's name at least twice: once when you confirm it, once when you close."
+    }
+   ],
+   "notes": "Here's a complete call flow you can use on every call. Open with the firm's name and your name. Identify the caller: their name, callback number and who they are. For insurance callers, always get the claim number and date of loss. Verify whether they're in the CRM and authorized. Route the call with a warm transfer or a detailed message. Confirm by reading the message back and setting expectations. Close warmly, using their name. And log the call in the CRM, tagging the right person. Try to use the caller's name at least twice: once when you confirm it, and once when you close."
+  },
+  {
+   "layout": "content",
    "kicker": "Receptionist Best Practices",
    "title": "Sound Like an Expert",
    "blocks": [
@@ -671,6 +729,31 @@
     }
    ],
    "notes": "One of the most effective ways to assure someone that you're truly listening is by repeating their message back to them, either in your own words or word-for-word. This confirms accuracy, avoids miscommunication, reassures the caller, and builds trust. Repeat the message clearly, then ask: \"Did I get that right?\" or \"Just to make sure I understood you correctly, you said...\""
+  },
+  {
+   "layout": "content",
+   "kicker": "Receptionist Role",
+   "title": "Worked Example: A Complete Message",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Weak",
+       "text": "\"Someone called about a case. Call back.\""
+      },
+      {
+       "title": "Strong",
+       "text": "\"12/21, 10:42 AM CT. Linda Park, adjuster, Statewide Insurance, (214) 555-0136, lpark@statewide.com. Claim 77-401-2219, DOL 08/14/2026, client Marco Ruiz. Has a settlement offer and wants to discuss today before 4 PM. Asked for attorney Chen. Read back and confirmed.\""
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "A strong message lets the attorney act without calling you to ask what it meant."
+    }
+   ],
+   "notes": "Compare these two messages. The weak one says someone called about a case, call back. The attorney has no idea who, about what, or how urgent. The strong one has the date and time with the time zone, the caller's name, role and company, phone and email, the claim number, the date of loss, the client, what they want and by when, who they asked for, and a note that you read it back. A strong message lets the attorney act without having to ask you what it meant."
   },
   {
    "layout": "content",
@@ -865,6 +948,69 @@
     }
    ],
    "notes": "Conference calls begin like warm transfers, but you stay on the line and actively participate. This is useful when a caller requires a translator or when multiple parties need to communicate with your assistance. For example, if a caller needs language support, you bring the translator into the call and help facilitate clear communication."
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "receptionist-role",
+    "title": "The Front Desk Shift",
+    "note": "7 tasks · about 20 minutes"
+   },
+   "title": "Practical: The Front Desk Shift",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In the Skills Lab you'll run a front desk shift at a PI firm:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Triage calls by urgency",
+      "Route each caller to the right person",
+      "Follow the authorization decision tree",
+      "Spot the problems in a phone message",
+      "Choose the right transfer type",
+      "Handle a sales caller",
+      "Write a complete message for an attorney"
+     ]
+    }
+   ],
+   "notes": "Open the Skills Lab for this lesson's first Practical. You'll triage calls, route callers, follow the authorization decision tree, spot the problems in a phone message, choose transfer types, handle a sales caller, and write a complete message that our AI coach scores. Aim for eighty percent."
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "call",
+    "title": "Phone Room",
+    "note": "Simulator · live call practice"
+   },
+   "title": "Practical: Take the Calls",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Now take live calls in the Phone Room. Follow the call flow: open, identify, verify, route, confirm, close, log."
+    }
+   ],
+   "notes": "Next, open the Phone Room and take a few calls. Follow the call flow: open, identify, verify, route, confirm, close and log. Then come back for the Knowledge Check."
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for The Receptionist Role. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
    "layout": "content",

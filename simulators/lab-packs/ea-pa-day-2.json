@@ -1,0 +1,222 @@
+{
+ "title": "Manage Up",
+ "skill": "Clarity, communication, credibility and decision compression",
+ "minutes": 20,
+ "brief": "You're the hybrid EA/PA to Maria Chen, CEO of Brightline Health in Boston (Eastern time). You can approve spending under $1,000 on your own; $1,000 to $5,000 needs a quick check with Maria; anything above goes to Maria and the CFO.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Who decides?",
+   "prompt": "Sort each decision by authority level.",
+   "points": 14,
+   "buckets": [
+    "You decide",
+    "Consult Maria",
+    "Escalate to Maria and CFO"
+   ],
+   "items": [
+    {
+     "text": "Reorder printer toner ($180)",
+     "bucket": 0,
+     "why": "Under $1,000: autonomous."
+    },
+    {
+     "text": "Book a $2,300 offsite catering package",
+     "bucket": 1,
+     "why": "$1,000 to $5,000: consult."
+    },
+    {
+     "text": "Sign a $12,000 software contract",
+     "bucket": 2,
+     "why": "Above $5,000: escalate."
+    },
+    {
+     "text": "Move an internal 1:1 to fit a client call",
+     "bucket": 0,
+     "why": "Routine scheduling within your scope."
+    },
+    {
+     "text": "Accept a media interview request",
+     "bucket": 1,
+     "why": "Reputation-sensitive: consult."
+    },
+    {
+     "text": "Approve a change to a client's contract terms",
+     "bucket": 2,
+     "why": "High-level: escalate."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Reactive or proactive?",
+   "prompt": "Maria's 3 PM investor call conflicts with her daughter's recital. Which update is best?",
+   "points": 12,
+   "options": [
+    {
+     "text": "\"Your 3 PM investor call overlaps the recital. The investor can also do 11 AM tomorrow; shall I move it?\"",
+     "best": true,
+     "feedback": "Proactive: names the problem and offers a solution."
+    },
+    {
+     "text": "\"There's a scheduling conflict.\"",
+     "best": false,
+     "feedback": "Reactive: leaves Maria to solve it."
+    },
+    {
+     "text": "\"I moved the recital.\"",
+     "best": false,
+     "feedback": "Personal commitments come first unless she says otherwise."
+    },
+    {
+     "text": "Say nothing and hope she notices",
+     "best": false,
+     "feedback": "The no-surprises rule."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Fix the update",
+   "prompt": "Mark every weak part of this end-of-day update to Maria.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Hi Maria, long day today! So many emails.",
+     "bad": true,
+     "why": "Lead with the bottom line, not the effort."
+    },
+    {
+     "text": "Board packet sent to all directors at 4 PM.",
+     "bad": false,
+     "why": "Clear and done."
+    },
+    {
+     "text": "There's an issue with the venue.",
+     "bad": true,
+     "why": "What issue, and what do you propose?"
+    },
+    {
+     "text": "Decision needed by 10 AM: approve the $1,850 catering quote? I recommend yes.",
+     "bad": false,
+     "why": "Decision, deadline and recommendation."
+    },
+    {
+     "text": "Also, a few people called; let me know if you want details.",
+     "bad": true,
+     "why": "Summarize who and why, or leave it out."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Which tone?",
+   "prompt": "Match each message to its mode.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Email to the board chair moving a meeting",
+     "right": "Corporate: formal and documented"
+    },
+    {
+     "left": "Text to Maria's husband about school pickup",
+     "right": "Personal: warm and discreet"
+    },
+    {
+     "left": "Letter to opposing counsel asking to reschedule",
+     "right": "Legal: formal, precise, in writing"
+    },
+    {
+     "left": "Note to the team about the office closing early",
+     "right": "Corporate: clear and concise"
+    }
+   ],
+   "why": "Same skills, different relationships."
+  },
+  {
+   "type": "choose",
+   "title": "Judgment under pressure",
+   "prompt": "At 6 PM a director emails asking you to send him the confidential acquisition memo \"since Maria's offline\".",
+   "points": 12,
+   "options": [
+    {
+     "text": "Reply that you'll get Maria's approval first, and flag it to her now",
+     "best": true,
+     "feedback": "Even senior people go through approval for confidential material."
+    },
+    {
+     "text": "Send it; he's a director",
+     "best": false,
+     "feedback": "Confidential documents need the executive's approval."
+    },
+    {
+     "text": "Ignore the email",
+     "best": false,
+     "feedback": "Acknowledge it and act."
+    },
+    {
+     "text": "Forward it to the whole board to be fair",
+     "best": false,
+     "feedback": "That multiplies the risk."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write a decision brief",
+   "prompt": "Write a decision brief for Maria about the summit venue.",
+   "points": 26,
+   "minWords": 45,
+   "context": "Option A: Harbor Hotel, $18,400, holds 200, walkable from the office. Option B: Lakeside Center, $14,900, holds 150, 25-minute drive. Registrations: 162 and growing. Harbor holds the date until Friday. Walking saves about $1,200 in shuttles. You recommend A. You need a yes or no by Friday noon.",
+   "model": "Decision: which venue for the March client summit? A: Harbor Hotel, $18,400, holds 200, walkable. B: Lakeside Center, $14,900, holds 150, 25-minute drive. We already have 162 registrations, so B is too small. I recommend A; walking also saves about $1,200 in shuttles. Harbor holds the date until Friday, so I need a yes or no by Friday noon.",
+   "rubric": [
+    {
+     "criterion": "States the decision clearly",
+     "points": 5,
+     "keywords": [
+      "decision",
+      "venue",
+      "which"
+     ]
+    },
+    {
+     "criterion": "Gives both options with cost and capacity",
+     "points": 7,
+     "keywords": [
+      "18,400",
+      "14,900",
+      "200",
+      "150"
+     ]
+    },
+    {
+     "criterion": "Includes the key fact (registrations)",
+     "points": 5,
+     "keywords": [
+      "162",
+      "registrations"
+     ]
+    },
+    {
+     "criterion": "Makes a recommendation with a reason",
+     "points": 5,
+     "keywords": [
+      "recommend",
+      "suggest",
+      "too small"
+     ]
+    },
+    {
+     "criterion": "Gives the deadline",
+     "points": 4,
+     "keywords": [
+      "friday",
+      "noon"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "ea-pa-training-day-2",
+ "pass": 80
+}

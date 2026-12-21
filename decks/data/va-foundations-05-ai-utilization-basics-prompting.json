@@ -250,6 +250,43 @@
   {
    "layout": "content",
    "kicker": "AI Utilization Mastery",
+   "title": "Worked Example: Spot the Hallucination",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You asked an AI to draft a client update. It wrote:"
+    },
+    {
+     "type": "callout",
+     "text": "\"Your property tax appeal was filed on March 3. Under Florida Statute 194.011(9), the county must respond within 15 days. You can track it at www.flcountyappeals-portal.com.\""
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The date",
+       "text": "Did anyone tell the AI March 3? Check the file."
+      },
+      {
+       "title": "The statute and the 15 days",
+       "text": "AI invents law that sounds real. Never send legal rules you didn't verify from the official source."
+      },
+      {
+       "title": "The website",
+       "text": "Links are a classic invention. Open it; if it doesn't exist, it goes."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Fluent is not the same as correct. Every name, number, date, law and link gets checked at the source."
+    }
+   ],
+   "notes": "Let's practise catching a hallucination. You asked an AI to draft an update to a client about a property tax appeal, and it wrote three confident sentences. Look at each fact. The filing date: did you give the AI that date? If not, it may have invented it. Check the file. The statute number and the fifteen-day rule: this is exactly the kind of thing AI makes up, a real-sounding law with a real-looking number. You never send a legal rule that you didn't verify from the official source, and in a law firm, that's the attorney's call. The website: invented links are very common. Open it; if it doesn't exist or isn't official, it comes out. The lesson: the more confident and specific a sentence sounds, the more carefully you check it."
+  },
+  {
+   "layout": "content",
+   "kicker": "AI Utilization Mastery",
    "title": "Why This Matters in a Law Firm",
    "blocks": [
     {
@@ -300,6 +337,44 @@
     }
    ],
    "notes": "Here is the mindset that separates a professional from a careless user. AI drafts. You decide. You own it.\n\nThe tool gives you a fast starting point. Then you read it carefully, check the facts, adjust the tone, remove anything that does not fit, and make sure it matches what the client actually wants. Once you hit send, it is your work. If there is a wrong date or an awkward sentence, the client will hold you responsible, not the software.\n\nImagine telling an e-commerce client: sorry, the AI promised your customer a full refund. That conversation will not go well. So build the habit now: nothing AI writes goes to a client, a customer, or the public until you have read every line. This habit is what makes clients trust you with more responsibility over time."
+  },
+  {
+   "layout": "content",
+   "kicker": "AI Utilization Mastery",
+   "title": "Privacy: What Never Goes Into an AI Tool",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Client names with case, medical, financial or legal details",
+      "Social Security, bank, card or ID numbers",
+      "Passwords, logins, one-time codes",
+      "Anything the client hasn't approved for AI use"
+     ]
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Instead",
+       "text": "Use made-up or removed details: \"Client A\", \"[date]\", \"[amount]\""
+      },
+      {
+       "title": "Ask first",
+       "text": "Which AI tools does the client allow, and on which account?"
+      },
+      {
+       "title": "Use the client's tool",
+       "text": "If they provide a business AI account, use that, not your personal one"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If you wouldn't post it publicly, don't paste it into an AI tool without the client's approval."
+    }
+   ],
+   "notes": "Before you paste anything into an AI tool, think about where it goes. Never paste client names together with case, medical, financial or legal details; Social Security, bank, card or ID numbers; passwords, logins or one-time codes; or anything the client hasn't approved for AI use. Many free AI accounts may use what you type to improve their products, and law firms and healthcare businesses have strict confidentiality rules. Instead, remove or replace details: write Client A, or put brackets where a date or amount goes, and fill them in yourself afterwards. Ask your client which AI tools they allow and on which account; if they give you a business AI account, use that one. A simple test: if you wouldn't post it publicly, don't paste it into an AI tool without the client's approval."
   },
   {
    "layout": "section",
@@ -465,6 +540,35 @@
     }
    ],
    "notes": "Prompting is a conversation, not a single shot. Your first result will often be about seventy percent right. Instead of starting over, give short, specific follow-ups. Make it shorter. More warm, less formal. Remove the last paragraph. Give me three other openings. You missed the Friday deadline, add it.\n\nBe specific about what is wrong. Saying make it better gives the AI nothing to work with. Saying the second paragraph sounds pushy, soften it gets you a real improvement.\n\nHere is a smart habit: if you notice you keep asking for the same fix, such as remove the exclamation points, put that rule into your original prompt or saved template. Next time, you will get it right on the first try. That is how experienced VAs become fast: they improve their prompts over time, not just their drafts."
+  },
+  {
+   "layout": "content",
+   "kicker": "AI Utilization Mastery",
+   "title": "Worked Example: Three Rounds to a Good Draft",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Round 1",
+       "text": "\"Write a post about our open house.\" → generic, no date, wrong tone"
+      },
+      {
+       "title": "Round 2",
+       "text": "Add context: \"3-bed home in Tampa, Saturday Dec 20, 1 to 4 PM, family-friendly, for Facebook, under 80 words.\" → much better, but too many emojis"
+      },
+      {
+       "title": "Round 3",
+       "text": "\"Keep it, use at most 2 emojis, end with a question to invite comments.\" → ready for your review"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Each follow-up fixes one thing. Then you check the facts and the client approves."
+    }
+   ],
+   "notes": "Here's iteration in action. Round one: write a post about our open house. You get something generic, with no date and the wrong tone, because the AI knows nothing about the house. Round two adds the context and format: a three-bedroom home in Tampa, Saturday December 20, one to four PM, family-friendly, for Facebook, under eighty words. Much better, but it's full of emojis. Round three: keep it, use at most two emojis, and end with a question to invite comments. Now it's close. Notice each follow-up fixes one thing. And the last step is always yours: check that the date, time and address are right, then send it to the client for approval."
   },
   {
    "layout": "content",
@@ -648,6 +752,28 @@
    "notes": "The checklist pattern turns a goal or a process into clear, numbered steps. It is perfect for things you do repeatedly, like weekly calendar prep, onboarding a new customer, preparing for a client's travel, or end-of-day reporting.\n\nIn the example, the prompt asks for groups and short steps, which makes the checklist easy to follow. The AI will give you a solid generic starting point.\n\nThen comes the important part: adjust it to how your client actually works. Maybe your attorney wants court dates confirmed with the paralegal, or your e-commerce client wants inventory checked every Monday. Add those real steps and delete steps that do not apply.\n\nA polished checklist like this can later become a standard operating procedure, or SOP. In VA Foundations 6 you will see a complete workflow for writing SOPs with AI."
   },
   {
+   "layout": "content",
+   "kicker": "AI Utilization Mastery",
+   "title": "Common Prompting Mistakes",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "One-line prompts with no context, then blaming the tool",
+      "Asking for facts the AI wasn't given (prices, laws, phone numbers)",
+      "Pasting confidential client details",
+      "Sending the output without reading it line by line",
+      "Keeping one endless chat for every task, so old details mix in"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Give context, give the facts, protect the client, and read every word before it leaves your hands."
+    }
+   ],
+   "notes": "To wrap up the patterns, here are the mistakes to avoid. One-line prompts with no context, then blaming the tool for a generic answer. Asking the AI for facts it wasn't given, like prices, laws or phone numbers, and trusting what it invents. Pasting confidential client details. Sending the output without reading it line by line. And keeping one long chat for every task, so details from an old task leak into a new one; start a fresh chat for each task. Give context, give it the facts, protect the client, and read every word before it leaves your hands."
+  },
+  {
    "layout": "section",
    "kicker": "AI Utilization Mastery",
    "title": "Part 5: Prompt Templates and Verifying Output",
@@ -792,23 +918,50 @@
    "notes": "Now it is your turn. Use any AI chat assistant on your own personal account, and use only made-up practice details, never real client information.\n\nFirst, pick a scenario, such as a U.S. dental office customer asking to reschedule. Write a weak one-line prompt and a full six-ingredient prompt. Compare the two results side by side.\n\nSecond, try each of the six patterns once: rewrite, summarize, draft, extract into a table, brainstorm and checklist.\n\nThird, take one result and improve it with at least three specific follow-ups.\n\nFourth, save your three best prompts as templates with square-bracket placeholders.\n\nFifth, run one output through the verification checklist and write down what you fixed.\n\nYou are done when you have a My Prompt Library document with at least three templates, your before and after comparison, and a short list of the errors you caught."
   },
   {
-   "layout": "content",
-   "kicker": "Practice",
-   "title": "Self-Check",
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "va-foundations-05-prompting",
+    "title": "Prompt Like a Professional",
+    "note": "7 tasks · about 20 minutes"
+   },
+   "title": "Practical: Prompt Like a Professional",
    "blocks": [
+    {
+     "type": "p",
+     "text": "In the Skills Lab you'll use AI the way a careful VA does:"
+    },
     {
      "type": "list",
      "items": [
-      "1. What does 'generative' mean in generative AI?",
-      "2. What is a hallucination, and why is it hard to spot?",
-      "3. Name the six ingredients of a good prompt.",
-      "4. What two lines reduce invented details in a summary or extraction?",
-      "5. Why should you use [placeholders] in drafts?",
-      "6. Is asking the AI 'are you sure?' a good way to fact-check? Why?"
+      "Sort tasks AI is good and bad at",
+      "Match the six prompt ingredients",
+      "Spot the hallucinations in an AI draft",
+      "Spot what must not go into an AI tool",
+      "Match daily tasks to prompt patterns",
+      "Choose what to do with a citation AI gave you",
+      "Write a full six-ingredient prompt"
      ]
     }
    ],
-   "notes": "Answer these on your own first, then check. One: generative means the tool creates new content, such as a draft or summary, based on your prompt. Two: a hallucination is a confident but false statement, like an invented fact, link or case citation; it is hard to spot because it looks just as polished as correct text. Three: role, task, context, format, examples and constraints. Four: use only the information provided, and write not stated when a detail is missing. Five: placeholders keep real private details out of the AI tool and stop the AI from inventing names or numbers; you fill in the real details yourself. Six: no. The AI may change its answer or insist it is right, and neither proves anything. Check the original source instead. If you missed two or more, review Parts 2 and 3."
+   "notes": "Open the Skills Lab for this lesson's Practical. You'll sort tasks that AI is good and bad at, identify the six ingredients in a prompt, spot hallucinations in an AI draft, spot what must never be pasted into an AI tool, match daily tasks to prompt patterns, decide what to do with a legal citation an AI gave you, and write a complete prompt that our AI coach scores. Aim for eighty percent, then come back for the Knowledge Check."
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for VA Foundations 5: AI Utilization Mastery: AI Basics & Prompting. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
    "layout": "content",

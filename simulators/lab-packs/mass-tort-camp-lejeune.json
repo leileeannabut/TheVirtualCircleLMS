@@ -1,0 +1,144 @@
+{
+ "title": "Camp Lejeune Case Desk",
+ "skill": "Mass tort process, evidence and accuracy",
+ "minutes": 15,
+ "brief": "You're a legal assistant on Camp Lejeune cases. Your client, Michael Ortiz, served at Camp Lejeune in the 1970s and was later diagnosed with an illness.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "The process",
+   "prompt": "Put the steps in order.",
+   "points": 18,
+   "steps": [
+    "Intake interview and eligibility information gathered",
+    "Retainer and authorizations signed",
+    "Proof of time on base and medical records requested",
+    "Medical and exposure chronology built",
+    "Administrative claim prepared and filed as the attorney directs",
+    "Litigation and discovery if the claim isn't resolved",
+    "Resolution, liens and disbursement"
+   ],
+   "why": "Each stage builds on the last."
+  },
+  {
+   "type": "sort",
+   "title": "Proof of time on base",
+   "prompt": "Sort each item.",
+   "points": 18,
+   "buckets": [
+    "Useful proof",
+    "Not proof"
+   ],
+   "items": [
+    {
+     "text": "DD-214 and service records showing assignment to Camp Lejeune",
+     "bucket": 0,
+     "why": "Military records."
+    },
+    {
+     "text": "Base housing records for a family member",
+     "bucket": 0,
+     "why": "Shows residence on base."
+    },
+    {
+     "text": "Birth certificate showing birth at the base hospital",
+     "bucket": 0,
+     "why": "Shows presence on base."
+    },
+    {
+     "text": "A photo of the client in uniform with no location or date",
+     "bucket": 1,
+     "why": "Doesn't show place or dates."
+    },
+    {
+     "text": "A relative's memory with no documents",
+     "bucket": 1,
+     "why": "Needs documentary support."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the Plaintiff Fact Sheet",
+   "prompt": "Compare with the records. Mark every answer to fix.",
+   "points": 22,
+   "segments": [
+    {
+     "text": "Dates on base: 06/1974 to 11/1976, per service records",
+     "bad": false,
+     "why": "Supported."
+    },
+    {
+     "text": "Diagnosis: from oncology records dated 2019",
+     "bad": false,
+     "why": "Supported."
+    },
+    {
+     "text": "Dates on base: 1981 to 1983 (no records provided)",
+     "bad": true,
+     "why": "Needs documentation."
+    },
+    {
+     "text": "Prior claims: none (file shows a VA disability claim)",
+     "bad": true,
+     "why": "Disclose the VA claim; flag for the attorney."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "What do you do?",
+   "prompt": "A client's military records haven't arrived after 60 days. What do you do?",
+   "points": 20,
+   "options": [
+    {
+     "text": "Follow up on the request, log it, and tell the attorney about the delay",
+     "best": true,
+     "feedback": "Government records are slow; track and escalate."
+    },
+    {
+     "text": "Close the case",
+     "best": false,
+     "feedback": "Not the right move; follow the process and escalate to the attorney."
+    },
+    {
+     "text": "Estimate the dates",
+     "best": false,
+     "feedback": "Not the right move; follow the process and escalate to the attorney."
+    },
+    {
+     "text": "Ask a friend to confirm",
+     "best": false,
+     "feedback": "Not the right move; follow the process and escalate to the attorney."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Key terms",
+   "prompt": "Match each term.",
+   "points": 22,
+   "pairs": [
+    {
+     "left": "MDL",
+     "right": "Similar federal cases grouped before one judge for pretrial proceedings"
+    },
+    {
+     "left": "Plaintiff Fact Sheet",
+     "right": "Court-required questionnaire about the plaintiff"
+    },
+    {
+     "left": "Bellwether trial",
+     "right": "A representative trial that informs how other cases may resolve"
+    },
+    {
+     "left": "Settlement administrator",
+     "right": "Manages claims and payments in a settlement program"
+    }
+   ],
+   "why": "The vocabulary of mass torts."
+  }
+ ],
+ "lesson": "mass-tort-camp-lejeune",
+ "pass": 80
+}

@@ -1,0 +1,251 @@
+{
+ "title": "Use AI Responsibly at Work",
+ "skill": "The AI workflow loop, client AI policies, anonymizing and human review",
+ "minutes": 20,
+ "brief": "You support Sweet Crumb Bakery, an online bakery in Ohio. Their AI policy: AI is allowed on the bakery's business ChatGPT account for drafts and captions, with no customer personal details; anything about refunds over $100, allergies or legal matters goes to the owner, Jess.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "The workflow loop",
+   "prompt": "Put the AI-assisted workflow in order.",
+   "points": 10,
+   "steps": [
+    "Check: is AI allowed for this task and this data?",
+    "Prepare: gather the facts and remove confidential details",
+    "Prompt and refine: use a template, then iterate",
+    "Review and finalize: verify facts and tone, add real details yourself"
+   ],
+   "why": "AI only touches step 3. Steps 1, 2 and 4 are your judgment."
+  },
+  {
+   "type": "sort",
+   "title": "Can I use AI for this?",
+   "prompt": "Apply the bakery's policy and the checklist.",
+   "points": 16,
+   "buckets": [
+    "Use AI (then review)",
+    "Ask Jess first",
+    "Don't use AI"
+   ],
+   "items": [
+    {
+     "text": "Five caption ideas for the new peppermint cupcake",
+     "bucket": 0,
+     "why": "Approved use, no personal data."
+    },
+    {
+     "text": "A reply to a customer asking whether the cupcakes are safe for her son's nut allergy",
+     "bucket": 2,
+     "why": "Allergy safety is a decision for the owner, not an AI draft."
+    },
+    {
+     "text": "Summarize this week's 30 anonymized customer reviews into themes",
+     "bucket": 0,
+     "why": "Allowed, anonymized, and checkable."
+    },
+    {
+     "text": "Try a new free AI browser extension that reads the order dashboard",
+     "bucket": 1,
+     "why": "An unapproved tool on business data: ask first."
+    },
+    {
+     "text": "Paste the full customer list with emails to write personalized birthday emails",
+     "bucket": 2,
+     "why": "Personal details: not allowed in AI."
+    },
+    {
+     "text": "Draft a reply to a customer asking for a $150 refund",
+     "bucket": 1,
+     "why": "Refunds over $100 go to Jess."
+    },
+    {
+     "text": "Turn your rough notes on packing orders into an SOP draft",
+     "bucket": 0,
+     "why": "Your own process notes, then you review and test."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "What must be removed?",
+   "prompt": "Before pasting this customer message into the AI, mark every part that must be removed or replaced.",
+   "points": 15,
+   "segments": [
+    {
+     "text": "Hi, this is Laura Kim",
+     "bad": true,
+     "why": "A name: replace with [Customer]."
+    },
+    {
+     "text": "(laura.kim88@email.com, 614-555-0182).",
+     "bad": true,
+     "why": "Contact details: remove."
+    },
+    {
+     "text": "My order #77215",
+     "bad": true,
+     "why": "Order numbers link to a person: remove."
+    },
+    {
+     "text": "arrived two days late",
+     "bad": false,
+     "why": "The task needs this."
+    },
+    {
+     "text": "and the box was crushed.",
+     "bad": false,
+     "why": "The task needs this."
+    },
+    {
+     "text": "I paid with my Visa ending 4821.",
+     "bad": true,
+     "why": "Payment details: remove."
+    },
+    {
+     "text": "Can you send a replacement for Saturday?",
+     "bad": false,
+     "why": "The request itself is fine."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Which workflow?",
+   "prompt": "Match each task to the workflow from this lesson.",
+   "points": 10,
+   "pairs": [
+    {
+     "left": "Jess's 45-minute supplier call needs short notes with action items",
+     "right": "Meeting notes and summary"
+    },
+    {
+     "left": "The same 'Where's my order?' question comes in 20 times a week",
+     "right": "Customer-service macro"
+    },
+    {
+     "left": "Compare 3 delivery apps on price and coverage",
+     "right": "Research with source checking"
+    },
+    {
+     "left": "Count orders per flavor in the sales sheet",
+     "right": "Spreadsheet formula help"
+    },
+    {
+     "left": "New staff need steps for packing fragile cakes",
+     "right": "Writing an SOP"
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "\"Can I sue you?\"",
+   "prompt": "A customer writes: \"Your cake made my daughter sick. Can I sue? What are my rights?\" What do you do?",
+   "points": 14,
+   "options": [
+    {
+     "text": "Reply briefly that you're sorry to hear it and the team will follow up, without admitting fault, and escalate to Jess the same day with the details",
+     "best": true,
+     "feedback": "Route it, don't answer it. No legal explanations, no admissions, same-day escalation."
+    },
+    {
+     "text": "Ask the AI what her rights are and send that",
+     "best": false,
+     "feedback": "That's legal advice, and AI may invent it."
+    },
+    {
+     "text": "Apologize and say the bakery is at fault and will pay",
+     "best": false,
+     "feedback": "Never admit fault or promise payment. That's the owner's decision."
+    },
+    {
+     "text": "Ignore it until Jess sees it on her own",
+     "best": false,
+     "feedback": "Health and legal mentions need same-day escalation."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Disclosing AI use",
+   "prompt": "Jess asks: \"Did you write these product descriptions yourself?\" You drafted them with AI and edited them heavily. What do you say?",
+   "points": 13,
+   "options": [
+    {
+     "text": "\"I drafted them with our business ChatGPT, then edited and fact-checked each one. Happy to adjust anything.\"",
+     "best": true,
+     "feedback": "Honest and specific. Disclose when the client asks or expects it."
+    },
+    {
+     "text": "\"Yes, all by myself.\"",
+     "best": false,
+     "feedback": "That's not honest, and trust is your most valuable asset."
+    },
+    {
+     "text": "\"Does it matter?\"",
+     "best": false,
+     "feedback": "It matters to her. Answer plainly."
+    },
+    {
+     "text": "Stop using AI completely from now on, without saying anything",
+     "best": false,
+     "feedback": "AI is allowed here. Just be open about how you work."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Anonymize, then prompt",
+   "prompt": "Write the prompt you'd give the bakery's ChatGPT to draft a reply to Laura's message (from task 3). Anonymize first: no names, contact details, order or card numbers. Include the facts the AI needs and how the reply should sound.",
+   "points": 22,
+   "minWords": 50,
+   "context": "Facts from Jess: late, crushed deliveries get a free replacement; Saturday delivery is available if ordered by Thursday noon; today is Wednesday. Tone: warm, apologetic once, short.",
+   "rubric": [
+    {
+     "criterion": "No personal details: no name, email, phone, order or card number (uses placeholders like [Customer])",
+     "points": 7,
+     "keywords": [
+      "[customer]",
+      "[name]",
+      "customer",
+      "placeholder"
+     ]
+    },
+    {
+     "criterion": "Gives the facts: late and crushed, free replacement, Saturday possible if ordered by Thursday noon",
+     "points": 6,
+     "keywords": [
+      "replacement",
+      "saturday",
+      "thursday",
+      "crushed",
+      "late"
+     ]
+    },
+    {
+     "criterion": "Sets tone and format (warm, apologize once, short / word limit)",
+     "points": 5,
+     "keywords": [
+      "warm",
+      "apolog",
+      "short",
+      "words",
+      "friendly"
+     ]
+    },
+    {
+     "criterion": "Role and task are clear",
+     "points": 4,
+     "keywords": [
+      "you are",
+      "draft",
+      "reply",
+      "bakery"
+     ]
+    }
+   ],
+   "model": "You are a friendly customer-service assistant for an online bakery in Ohio. Draft a reply to the customer message below.\n\nCustomer message (anonymized): \"Hi, this is [Customer]. My order arrived two days late and the box was crushed. Can you send a replacement for Saturday?\"\n\nFacts: late or crushed deliveries get a free replacement. Saturday delivery is possible if the order is placed by Thursday at noon; today is Wednesday, so we can do it.\n\nTone and format: warm, apologize once, under 90 words, end by confirming the Saturday delivery. Use [Customer] as the name placeholder. Don't promise anything beyond these facts."
+  }
+ ],
+ "lesson": "va-foundations-06-ai-utilization-workflows",
+ "pass": 80
+}

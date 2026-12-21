@@ -1,0 +1,186 @@
+{
+ "title": "Find and Negotiate Liens",
+ "skill": "Lien discovery, negotiation steps and provider reductions",
+ "minutes": 20,
+ "brief": "You're the lien negotiator on Jane Rivera's case. Settlement: $40,000 (policy limits). Figures are examples; the attorney approves every agreement.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "Who recovers what?",
+   "prompt": "Match each lienholder.",
+   "points": 14,
+   "pairs": [
+    {
+     "left": "Health insurer",
+     "right": "Accident-related medical payments it made"
+    },
+    {
+     "left": "VA facility",
+     "right": "Cost of care provided to a veteran"
+    },
+    {
+     "left": "Child support agency",
+     "right": "Unpaid support from the settlement"
+    },
+    {
+     "left": "Pre-settlement funding company",
+     "right": "Advance plus agreed fees"
+    },
+    {
+     "left": "Prior attorney",
+     "right": "Fees and costs for work done before the switch"
+    }
+   ],
+   "why": "Each lien has its own basis."
+  },
+  {
+   "type": "sort",
+   "title": "Audit findings",
+   "prompt": "Sort each finding.",
+   "points": 14,
+   "buckets": [
+    "Possible lien: add to tracker",
+    "Not a lien"
+   ],
+   "items": [
+    {
+     "text": "EOB shows BlueCross paid the ER bill",
+     "bucket": 0,
+     "why": "Health insurer may assert a lien."
+    },
+    {
+     "text": "Client says she got a $2,000 advance from a funding company",
+     "bucket": 0,
+     "why": "Pre-settlement lien."
+    },
+    {
+     "text": "Client had a prior attorney for two months",
+     "bucket": 0,
+     "why": "Possible fee lien."
+    },
+    {
+     "text": "Client paid her own $30 copay",
+     "bucket": 1,
+     "why": "Already paid; it's her expense, not a lien."
+    },
+    {
+     "text": "Client is a veteran treated at a VA hospital",
+     "bucket": 0,
+     "why": "VA may assert a claim."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Negotiation steps",
+   "prompt": "Put the steps in order.",
+   "points": 14,
+   "steps": [
+    "Identify every third-party payor and lienholder",
+    "Get verified, itemized balances",
+    "Prepare the settlement facts and net sheet",
+    "Send reduction requests with the reasons",
+    "Bring counteroffers to the attorney",
+    "Get final agreed amounts in writing",
+    "Reflect reductions in the net sheet and disburse"
+   ],
+   "why": "Identify, verify, prepare, request, approve, confirm, disburse."
+  },
+  {
+   "type": "fields",
+   "title": "The offer",
+   "prompt": "Work out an offer at 60% of the balance.",
+   "points": 14,
+   "source": {
+    "title": "Core PT",
+    "text": "LOP balance: $6,720"
+   },
+   "fields": [
+    {
+     "label": "Offer ($)",
+     "kind": "money",
+     "accept": [
+      "4032"
+     ],
+     "why": "$6,720 × 60%."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The counteroffer",
+   "prompt": "Core PT replies: \"We'll accept $5,000.\"",
+   "points": 14,
+   "options": [
+    {
+     "text": "Thank them and say you'll confirm with the attorney, then bring it to the attorney",
+     "best": true,
+     "feedback": "The attorney approves agreements."
+    },
+    {
+     "text": "Accept on the spot",
+     "best": false,
+     "feedback": "Not your authority."
+    },
+    {
+     "text": "Reject it rudely",
+     "best": false,
+     "feedback": "Keep the relationship respectful."
+    },
+    {
+     "text": "Ignore it",
+     "best": false,
+     "feedback": "Respond promptly."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Request a reduction",
+   "prompt": "Write the core of the reduction request to Core PT.",
+   "points": 30,
+   "minWords": 40,
+   "context": "Patient Jane Rivera. LOP balance $6,720. Case settled for $40,000 policy limits; fees and costs $14,000; other liens $9,200. Ask them to accept $4,032 in full satisfaction, paid within 10 days of agreement. Thank them for treating Jane.",
+   "model": "Thank you for the care you provided to our client, Jane Rivera. Her case has resolved for the $40,000 policy limits, with $14,000 in fees and costs and $9,200 in other liens. Given the limited recovery, would you accept $4,032 in full satisfaction of the $6,720 balance? We can pay within 10 days of your written agreement.",
+   "rubric": [
+    {
+     "criterion": "Thanks the provider",
+     "points": 6,
+     "keywords": [
+      "thank"
+     ]
+    },
+    {
+     "criterion": "States the settlement facts",
+     "points": 8,
+     "keywords": [
+      "40,000",
+      "limits",
+      "14,000",
+      "9,200"
+     ]
+    },
+    {
+     "criterion": "Makes a specific offer",
+     "points": 8,
+     "keywords": [
+      "4,032",
+      "full satisfaction",
+      "6,720"
+     ]
+    },
+    {
+     "criterion": "Prompt payment and written agreement",
+     "points": 8,
+     "keywords": [
+      "10 days",
+      "writing",
+      "written"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "lien-negotiator-role-part-1",
+ "pass": 80
+}

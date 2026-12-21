@@ -1,0 +1,211 @@
+{
+ "title": "The Side Processes",
+ "skill": "Property damage, medical chronologies, subrogation and lost wages",
+ "minutes": 20,
+ "brief": "You're the case manager for Rosa Diaz, rear-ended on 09/03/2026 in Dallas. All figures are examples.",
+ "tasks": [
+  {
+   "type": "choose",
+   "title": "Repair or total loss?",
+   "prompt": "The appraiser's estimate is $7,900. The car's actual cash value (ACV) is $11,500. The carrier's total-loss threshold is 75% of ACV.",
+   "points": 12,
+   "options": [
+    {
+     "text": "Repairable: $7,900 is about 69% of ACV, below the 75% threshold",
+     "best": true,
+     "feedback": "75% of $11,500 is $8,625; the estimate is under it."
+    },
+    {
+     "text": "Total loss",
+     "best": false,
+     "feedback": "It would need to reach $8,625 or more."
+    },
+    {
+     "text": "Can't tell",
+     "best": false,
+     "feedback": "Compare the estimate to 75% of ACV."
+    },
+    {
+     "text": "Always a total loss after a crash",
+     "best": false,
+     "feedback": "Many cars are repaired."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "The PD claim",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Photos of the vehicles, plates and scene",
+    "Open the PD claim and request a rental and inspection",
+    "Move the car out of paid storage once approved",
+    "Appraisal: repair estimate or total-loss valuation",
+    "Repairs (or total-loss payout) and rental through completion",
+    "Close the PD claim in writing"
+   ],
+   "why": "Document, open, protect, appraise, resolve, close."
+  },
+  {
+   "type": "order",
+   "title": "Build the chronology",
+   "prompt": "Put Rosa's entries in date order.",
+   "points": 12,
+   "steps": [
+    "09/03 · Metro EMS · transported from scene",
+    "09/03 · Metro ER · CT negative; cervical and lumbar strain",
+    "09/08 · Core PT · initial evaluation",
+    "10/20 · Advanced Imaging · lumbar MRI: L4-L5 herniation",
+    "11/12 · Dr. Patel · recommends epidural injection"
+   ],
+   "why": "Date order shows how the injury progressed."
+  },
+  {
+   "type": "spot",
+   "title": "Verify the subrogation claim",
+   "prompt": "Rosa's health insurer sends a $6,400 subrogation claim. Mark every item that doesn't belong.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "09/03 · Metro ER · $2,900",
+     "bad": false,
+     "why": "Accident-related."
+    },
+    {
+     "text": "09/08 to 10/15 · Core PT (12 visits) · $1,800",
+     "bad": false,
+     "why": "Accident-related."
+    },
+    {
+     "text": "08/12 · Annual physical · $350",
+     "bad": true,
+     "why": "Before the accident and routine."
+    },
+    {
+     "text": "10/20 · Lumbar MRI · $1,200",
+     "bad": false,
+     "why": "Accident-related."
+    },
+    {
+     "text": "10/28 · Dermatology visit · $150",
+     "bad": true,
+     "why": "Unrelated to the injuries."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Lost wages",
+   "prompt": "Rosa earns $18.50/hour, normally 32 hours/week. Work it out.",
+   "points": 14,
+   "fields": [
+    {
+     "label": "3.5 weeks fully off work ($)",
+     "kind": "money",
+     "accept": [
+      "2072"
+     ],
+     "why": "3.5 × 32 × $18.50."
+    },
+    {
+     "label": "4 weeks of light duty at 20 hours/week ($ lost)",
+     "kind": "money",
+     "accept": [
+      "888"
+     ],
+     "why": "4 × 12 × $18.50."
+    },
+    {
+     "label": "Total lost wages ($)",
+     "kind": "money",
+     "accept": [
+      "2960"
+     ],
+     "why": "$2,072 + $888."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Where lost wages come from",
+   "prompt": "Match each situation to the usual source.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Hurt while driving for work",
+     "right": "Workers' compensation"
+    },
+    {
+     "left": "Rear-ended in a PIP state",
+     "right": "PIP wage benefits first"
+    },
+    {
+     "left": "At-fault driver's insurance",
+     "right": "Bodily injury claim (part of damages)"
+    },
+    {
+     "left": "Employer offers paid time off",
+     "right": "Still claimable as a loss in many cases; the attorney confirms"
+    }
+   ],
+   "why": "The source affects the paperwork and the timing."
+  },
+  {
+   "type": "write",
+   "title": "Wage verification request",
+   "prompt": "Write the email to Rosa's employer's HR asking for wage verification.",
+   "points": 24,
+   "minWords": 35,
+   "context": "Rosa Diaz signed an authorization (attach it). Ask for her hourly rate, usual weekly hours, dates missed from 09/04/2026, light-duty hours, and any paid time off used, on company letterhead, within 10 business days.",
+   "model": "Hello, our office represents Rosa Diaz, and her signed authorization is attached. Could you please provide, on company letterhead, her hourly rate, usual weekly hours, the dates she missed work from September 4, 2026, her light-duty hours, and any paid time off used? We'd appreciate it within 10 business days. Thank you for your help.",
+   "rubric": [
+    {
+     "criterion": "Mentions the signed authorization",
+     "points": 5,
+     "keywords": [
+      "authorization",
+      "attached",
+      "signed"
+     ]
+    },
+    {
+     "criterion": "Asks for rate and usual hours",
+     "points": 5,
+     "keywords": [
+      "rate",
+      "hours"
+     ]
+    },
+    {
+     "criterion": "Asks for dates missed, light duty and PTO",
+     "points": 6,
+     "keywords": [
+      "dates",
+      "light",
+      "paid time off",
+      "pto"
+     ]
+    },
+    {
+     "criterion": "Letterhead and a deadline",
+     "points": 5,
+     "keywords": [
+      "letterhead",
+      "10 business days"
+     ]
+    },
+    {
+     "criterion": "Professional tone",
+     "points": 3,
+     "keywords": [
+      "thank",
+      "please"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "case-management-training-day-4",
+ "pass": 80
+}

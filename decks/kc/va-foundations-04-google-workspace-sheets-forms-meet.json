@@ -1,0 +1,149 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "id": "q1",
+   "q": "What's the basic rule of a good tracker?",
+   "options": [
+    "One row per item, one column per fact",
+    "One sheet per lead",
+    "Merge cells for headers",
+    "Put totals in the middle"
+   ],
+   "answer": 0,
+   "why": "One row per item and one fact per column make sorting, filtering and counting work."
+  },
+  {
+   "id": "q2",
+   "q": "Why use a dropdown for the Status column?",
+   "options": [
+    "It looks nicer",
+    "So values are always typed the same way, and COUNTIF counts them correctly",
+    "Dropdowns are required by Sheets",
+    "To hide the column"
+   ],
+   "answer": 1,
+   "why": "\"Won\", \"won\" and \"Won \" are different values. A dropdown keeps them identical."
+  },
+  {
+   "id": "q3",
+   "q": "You and the client both filter the same sheet. What should you use so you don't hide rows for each other?",
+   "options": [
+    "A filter",
+    "A filter view",
+    "Hide rows",
+    "A new copy of the sheet"
+   ],
+   "answer": 1,
+   "why": "A filter view is yours alone; a normal filter changes what everyone sees."
+  },
+  {
+   "id": "q4",
+   "q": "What does =COUNTIF(F2:F,\"Referral\") return?",
+   "options": [
+    "The total of column F",
+    "How many cells in F2:F say Referral",
+    "The first referral",
+    "TRUE or FALSE"
+   ],
+   "answer": 1,
+   "why": "COUNTIF counts the cells in the range that match the value."
+  },
+  {
+   "id": "q5",
+   "q": "Which formula flags a follow-up date in H2 that has passed, for a lead not yet Won?",
+   "options": [
+    "=IF(H2>TODAY(),\"OVERDUE\",\"\")",
+    "=IF(AND(H2<TODAY(),G2<>\"Won\"),\"OVERDUE\",\"\")",
+    "=TODAY(H2)",
+    "=COUNTIF(H2,\"OVERDUE\")"
+   ],
+   "answer": 1,
+   "why": "AND checks both: the date is before today and the status isn't Won."
+  },
+  {
+   "id": "q6",
+   "q": "Why is XLOOKUP often easier than VLOOKUP?",
+   "options": [
+    "It's faster to type",
+    "It doesn't need a column number and can look in either direction",
+    "It only works on numbers",
+    "It changes the source data"
+   ],
+   "answer": 1,
+   "why": "XLOOKUP takes the lookup and return ranges directly."
+  },
+  {
+   "id": "q7",
+   "q": "How do you stop teammates from accidentally changing formulas and headers?",
+   "options": [
+    "Delete the formulas",
+    "Protect those sheets and ranges (Data, Protect sheets and ranges)",
+    "Make the text white",
+    "Share as Viewer with everyone"
+   ],
+   "answer": 1,
+   "why": "Protected ranges let you warn or limit who can edit them."
+  },
+  {
+   "id": "q8",
+   "q": "Which question type is best for \"Which services interest you? Pick all that apply\"?",
+   "options": [
+    "Multiple choice",
+    "Checkboxes",
+    "Short answer",
+    "Linear scale"
+   ],
+   "answer": 1,
+   "why": "Checkboxes allow several answers; multiple choice allows one."
+  },
+  {
+   "id": "q9",
+   "q": "Where do Google Form responses go so you can work with them?",
+   "options": [
+    "Only the Responses tab",
+    "A linked Google Sheet that fills in automatically",
+    "Your Gmail",
+    "Google Keep"
+   ],
+   "answer": 1,
+   "why": "Link the form to Sheets and every response becomes a new row."
+  },
+  {
+   "id": "q10",
+   "q": "In a client Meet call, what should you share on screen?",
+   "options": [
+    "Your entire screen",
+    "A single tab or window showing only what they should see",
+    "Your email inbox",
+    "Nothing, ever"
+   ],
+   "answer": 1,
+   "why": "Sharing one tab or window avoids showing other clients' information and notifications."
+  },
+  {
+   "id": "q11",
+   "q": "Which belongs at the top of a meeting recap?",
+   "options": [
+    "The weather",
+    "The decisions made",
+    "Every word said",
+    "Your hours"
+   ],
+   "answer": 1,
+   "why": "Decisions first, then action items with owners and dates, then the next meeting and notes link."
+  },
+  {
+   "id": "q12",
+   "q": "Why should every action item in a recap have one owner and one due date?",
+   "options": [
+    "It's a Google requirement",
+    "So nobody leaves thinking someone else will do it",
+    "To make the email longer",
+    "So the client pays faster"
+   ],
+   "answer": 1,
+   "why": "One owner and one date make the task clear and trackable."
+  }
+ ]
+}

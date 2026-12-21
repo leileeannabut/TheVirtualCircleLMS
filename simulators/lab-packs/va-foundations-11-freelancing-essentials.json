@@ -1,0 +1,274 @@
+{
+ "title": "Set Up Your Freelance Business",
+ "skill": "Pricing, agreements, invoices, late payments, scams and records",
+ "minutes": 20,
+ "brief": "You're starting out as a freelance VA. Your first prospect is Dana Cole, a real estate agent in Phoenix, Arizona. You'll price, agree terms, invoice and stay safe.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "Which pricing model?",
+   "prompt": "Match each job to the pricing model that fits best.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Varied admin tasks that change week to week",
+     "right": "Hourly: paid for each tracked hour"
+    },
+    {
+     "left": "Set up one CRM with 300 contacts imported",
+     "right": "Fixed price: one price for a defined result"
+    },
+    {
+     "left": "Inbox and calendar support, about 20 hours every month",
+     "right": "Retainer: a set monthly fee with an hours limit"
+    },
+    {
+     "left": "A client who wants to test you with a few small tasks first",
+     "right": "Hourly trial: a few paid hours before committing"
+    }
+   ],
+   "why": "Hourly for unpredictable work, fixed price for a defined result, retainer for steady monthly support."
+  },
+  {
+   "type": "spot",
+   "title": "Weak spots in the agreement",
+   "prompt": "Mark every part of this draft agreement that's too vague or risky.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Scope: general help as needed.",
+     "bad": true,
+     "why": "Vague scope invites scope creep. List the tasks."
+    },
+    {
+     "text": "Hours: up to 20 hours per week, Monday to Friday, 9 AM to 1 PM Arizona time.",
+     "bad": false,
+     "why": "Clear hours and schedule."
+    },
+    {
+     "text": "Rate: to be discussed later.",
+     "bad": true,
+     "why": "Agree on the rate before work starts."
+    },
+    {
+     "text": "Payment: invoiced every two weeks, due within 7 days, by Wise.",
+     "bad": false,
+     "why": "Clear schedule, terms and method."
+    },
+    {
+     "text": "Termination: either side can end this agreement at any time, and unpaid work is forfeited.",
+     "bad": true,
+     "why": "Work already done should always be paid."
+    },
+    {
+     "text": "Confidentiality: the VA keeps client and customer data private.",
+     "bad": false,
+     "why": "A clear confidentiality term."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Finish the invoice",
+   "prompt": "Work out the invoice figures.",
+   "points": 15,
+   "source": {
+    "title": "Invoice 2026-015 for Dana Cole · Dec 1 to Dec 14, 2026",
+    "text": "Admin support: 18 hours at $8.00/hour\nListing flyers (fixed price): $60.00\nPayment terms: due within 7 days of the invoice date\nInvoice date: December 15, 2026"
+   },
+   "fields": [
+    {
+     "label": "Admin support subtotal ($)",
+     "kind": "number",
+     "accept": [
+      "144",
+      "144.00"
+     ],
+     "why": "18 × $8 = $144."
+    },
+    {
+     "label": "Invoice total ($)",
+     "kind": "number",
+     "accept": [
+      "204",
+      "204.00"
+     ],
+     "why": "$144 + $60 = $204."
+    },
+    {
+     "label": "Due date (YYYY-MM-DD)",
+     "accept": [
+      "2026-12-22"
+     ],
+     "why": "7 days after December 15."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The late payment",
+   "prompt": "Dana's $204 invoice was due yesterday and hasn't been paid. What do you do first?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Send a friendly reminder with the invoice number, amount, due date and payment link",
+     "best": true,
+     "feedback": "Most late payments are simply forgotten. Friendly and specific first."
+    },
+    {
+     "text": "Stop all work immediately without telling her",
+     "best": false,
+     "feedback": "Pausing comes later, and always with notice."
+    },
+    {
+     "text": "Post about it on social media",
+     "best": false,
+     "feedback": "Unprofessional and damages your reputation."
+    },
+    {
+     "text": "Wait a month and see",
+     "best": false,
+     "feedback": "Follow up promptly and on a schedule."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Real offer or scam?",
+   "prompt": "Sort each message.",
+   "points": 14,
+   "buckets": [
+    "Likely real",
+    "Likely scam"
+   ],
+   "items": [
+    {
+     "text": "A client on a known marketplace invites you to a video interview and shares their company website",
+     "bucket": 0,
+     "why": "Video, a real company and a known platform."
+    },
+    {
+     "text": "\"You're hired, no interview. We'll send a check for your equipment; send the rest back.\"",
+     "bucket": 1,
+     "why": "The fake-check scam."
+    },
+    {
+     "text": "\"Pay a 1,500 PHP training fee to secure this job.\"",
+     "bucket": 1,
+     "why": "You should never pay to get hired."
+    },
+    {
+     "text": "\"Please send your bank login and OTP so we can set up payroll.\"",
+     "bucket": 1,
+     "why": "No real employer needs your login or OTP."
+    },
+    {
+     "text": "A referral from a past client, who introduces you both by email",
+     "bucket": 0,
+     "why": "Referrals from people you know are the safest leads."
+    },
+    {
+     "text": "$50/hour for liking social media posts, chat only",
+     "bucket": 1,
+     "why": "Too good to be true, with no real work."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "What goes in your records?",
+   "prompt": "Sort each item.",
+   "points": 12,
+   "buckets": [
+    "Keep it",
+    "Not needed"
+   ],
+   "items": [
+    {
+     "text": "Every invoice you send",
+     "bucket": 0,
+     "why": "Proof of income."
+    },
+    {
+     "text": "Wise and PayPal statements",
+     "bucket": 0,
+     "why": "Shows what you received and the fees."
+    },
+    {
+     "text": "Receipts for your internet and headset",
+     "bucket": 0,
+     "why": "Business expenses."
+    },
+    {
+     "text": "Signed service agreements",
+     "bucket": 0,
+     "why": "Your terms, if there's ever a dispute."
+    },
+    {
+     "text": "Your client's passwords in a spreadsheet",
+     "bucket": 1,
+     "why": "Never store passwords in a spreadsheet; use a password manager."
+    },
+    {
+     "text": "Screenshots of memes from the group chat",
+     "bucket": 1,
+     "why": "Not a business record."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Quote your rate",
+   "prompt": "Dana asks for your rate for inbox, calendar and CRM updates, about 15 hours a week. Write your reply.",
+   "points": 21,
+   "minWords": 35,
+   "context": "Your rate is $8/hour with a minimum of 10 hours per week, invoiced every two weeks by Wise, due within 7 days. You'd like to start with a short call to confirm the tasks.",
+   "model": "Hi Dana, thanks for reaching out! My rate for inbox, calendar and CRM support is $8 per hour, with a minimum of 10 hours per week, so about 15 hours a week would come to around $120. I invoice every two weeks by Wise, with payment due within 7 days. I'd love to start with a short call to confirm the tasks and your preferred hours. Would Tuesday or Wednesday work for you?",
+   "rubric": [
+    {
+     "criterion": "States the rate and currency",
+     "points": 6,
+     "keywords": [
+      "$8",
+      "8 usd",
+      "per hour",
+      "/hour",
+      "hourly"
+     ]
+    },
+    {
+     "criterion": "Mentions the minimum hours",
+     "points": 5,
+     "keywords": [
+      "minimum",
+      "10 hours"
+     ]
+    },
+    {
+     "criterion": "Explains invoicing and payment terms",
+     "points": 5,
+     "keywords": [
+      "invoice",
+      "wise",
+      "two weeks",
+      "7 days",
+      "due"
+     ]
+    },
+    {
+     "criterion": "Professional, warm tone with a next step",
+     "points": 5,
+     "keywords": [
+      "call",
+      "thank",
+      "happy",
+      "would",
+      "next"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "va-foundations-11-freelancing-essentials",
+ "pass": 80
+}

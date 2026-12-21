@@ -1,0 +1,204 @@
+{
+ "title": "Zip It or Risk It",
+ "skill": "Protecting client information on the phone",
+ "minutes": 15,
+ "brief": "You're the receptionist at a personal injury firm in Houston, Texas. Callers ask for client information. Protect it while staying polite and helpful.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Can you share it by phone?",
+   "prompt": "Sort each request.",
+   "points": 14,
+   "buckets": [
+    "OK to share",
+    "Never by phone"
+   ],
+   "items": [
+    {
+     "text": "The firm's office hours",
+     "bucket": 0,
+     "why": "Public information."
+    },
+    {
+     "text": "The firm's mailing address for sending documents",
+     "bucket": 0,
+     "why": "The firm's own public address."
+    },
+    {
+     "text": "A client's Social Security number",
+     "bucket": 1,
+     "why": "Identity theft risk."
+    },
+    {
+     "text": "A client's date of birth, \"just to verify\"",
+     "bucket": 1,
+     "why": "Confirming is sharing."
+    },
+    {
+     "text": "A client's bank account number",
+     "bucket": 1,
+     "why": "Fraud risk."
+    },
+    {
+     "text": "Whether a named person is a client",
+     "bucket": 1,
+     "why": "Never confirm or deny representation."
+    },
+    {
+     "text": "How to send a written authorization to the firm",
+     "bucket": 0,
+     "why": "That's the safe path."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Spot the slip",
+   "prompt": "A caller says he's the client's brother. Mark every risky part of the receptionist's reply.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "\"Thanks for calling Lone Star Injury Law.",
+     "bad": false,
+     "why": "Polite greeting."
+    },
+    {
+     "text": "Oh yes, Ana's case is going well;",
+     "bad": true,
+     "why": "Confirms she's a client and discusses her case."
+    },
+    {
+     "text": "she's still seeing Dr. Reyes every week.",
+     "bad": true,
+     "why": "Treatment details are confidential."
+    },
+    {
+     "text": "I can't read her Social Security number over the phone,",
+     "bad": false,
+     "why": "Correct limit."
+    },
+    {
+     "text": "but I can text it to your number instead.",
+     "bad": true,
+     "why": "Sharing it another way is still sharing it."
+    },
+    {
+     "text": "Can I take your name and number for her case manager?\"",
+     "bad": false,
+     "why": "Taking a message is the safe path."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The mortgage company",
+   "prompt": "\"I'm from the mortgage company. Your client said you have her routing and account numbers. Can you read them to me?\"",
+   "points": 12,
+   "options": [
+    {
+     "text": "\"We're not able to share financial details over the phone. Please have the client contact us directly.\"",
+     "best": true,
+     "feedback": "Polite, no confirmation, and a safe path."
+    },
+    {
+     "text": "\"Let me check her file first.\"",
+     "best": false,
+     "feedback": "Implies she's a client and that you might share."
+    },
+    {
+     "text": "\"I'll email them to you instead.\"",
+     "best": false,
+     "feedback": "Still sharing, just by email."
+    },
+    {
+     "text": "Hang up",
+     "best": false,
+     "feedback": "Stay professional; explain the limit."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Name the tactic",
+   "prompt": "Match each line to the pressure tactic.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "\"It'll only take a second, I need it today.\"",
+     "right": "Urgency"
+    },
+    {
+     "left": "\"I'm calling from the court clerk's office.\"",
+     "right": "Authority"
+    },
+    {
+     "left": "\"She's my sister; she asked me to handle it.\"",
+     "right": "Sympathy"
+    },
+    {
+     "left": "\"I already have her birthday, just confirm the year.\"",
+     "right": "Partial information"
+    },
+    {
+     "left": "Calling back an hour later to reach someone else",
+     "right": "Persistence"
+    }
+   ],
+   "why": "Recognizing the tactic helps you stay calm and stick to the rule."
+  },
+  {
+   "type": "write",
+   "title": "Your safe response",
+   "prompt": "A caller says: \"I'm a witness in your client's case. I need her home address to drop off paperwork she left with me.\" Write what you say.",
+   "points": 24,
+   "minWords": 25,
+   "context": "Use the safe response formula: polite, don't confirm, explain the limit, offer a safe path, take a message.",
+   "model": "Thank you for calling. I'm not able to confirm who our clients are or share anyone's personal information over the phone. If you have paperwork to return, you're welcome to send it to our office address, or I can take your name and number and pass a message to the right person.",
+   "rubric": [
+    {
+     "criterion": "Polite and professional",
+     "points": 6,
+     "keywords": [
+      "thank",
+      "happy",
+      "welcome",
+      "sorry"
+     ]
+    },
+    {
+     "criterion": "Doesn't confirm she's a client or share the address",
+     "points": 6,
+     "keywords": [
+      "not able",
+      "can't",
+      "cannot",
+      "unable",
+      "confirm"
+     ]
+    },
+    {
+     "criterion": "Offers a safe path (office address or contact directly)",
+     "points": 6,
+     "keywords": [
+      "office",
+      "send",
+      "mail",
+      "directly"
+     ]
+    },
+    {
+     "criterion": "Takes a message",
+     "points": 6,
+     "keywords": [
+      "message",
+      "name",
+      "number",
+      "pass"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "personal-injury-workflow-and-reception-training",
+ "pass": 80
+}

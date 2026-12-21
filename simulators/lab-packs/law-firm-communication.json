@@ -1,0 +1,184 @@
+{
+ "title": "Communicate Like a Pro",
+ "skill": "Empathy, tone, bad news, caller profiles and voicemails",
+ "minutes": 15,
+ "brief": "You handle client calls at Lone Star Injury Law in Dallas. Your number is 214-555-0136.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Empathy or sympathy?",
+   "prompt": "Sort each statement.",
+   "points": 12,
+   "buckets": [
+    "Empathy",
+    "Sympathy"
+   ],
+   "items": [
+    {
+     "text": "\"I can hear how stressful this has been while you're recovering.\"",
+     "bucket": 0,
+     "why": "Shows understanding of their experience."
+    },
+    {
+     "text": "\"Oh, I'm so sorry, that's awful.\"",
+     "bucket": 1,
+     "why": "Feels for them, but stays on the surface."
+    },
+    {
+     "text": "\"It sounds like the waiting is the hardest part.\"",
+     "bucket": 0,
+     "why": "Reflects their feelings."
+    },
+    {
+     "text": "\"Poor you.\"",
+     "bucket": 1,
+     "why": "Pity, not understanding."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "The sandwich",
+   "prompt": "Put the parts in order.",
+   "points": 12,
+   "steps": [
+    "\"I understand things are tight, and I'm glad you called us first.\"",
+    "\"Our firm isn't able to give advances on settlements.\"",
+    "\"I can ask your case manager to update you on timing this week.\""
+   ],
+   "why": "Positive, honest news, next step."
+  },
+  {
+   "type": "match",
+   "title": "Caller profiles",
+   "prompt": "Match each caller to the best approach.",
+   "points": 14,
+   "pairs": [
+    {
+     "left": "Analytical: wants facts and details",
+     "right": "Give specifics, dates and documents"
+    },
+    {
+     "left": "Passive or uncertain",
+     "right": "Guide gently with simple choices"
+    },
+    {
+     "left": "Angry or frustrated",
+     "right": "Stay calm, validate, then act"
+    },
+    {
+     "left": "Talkative",
+     "right": "Set a short agenda and summarize to steer"
+    }
+   ],
+   "why": "Tailor your approach to the caller."
+  },
+  {
+   "type": "spot",
+   "title": "Fix the voicemail",
+   "prompt": "Mark every problem.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "\"Hi, this is Ana Cruz from Lone Star Injury Law.\"",
+     "bad": false,
+     "why": "Name and firm first."
+    },
+    {
+     "text": "\"Calling about Jane's herniated disc and her $85,000 demand.\"",
+     "bad": true,
+     "why": "Never leave medical or settlement details."
+    },
+    {
+     "text": "\"Call me at 2145550136\" (said fast, once)",
+     "bad": true,
+     "why": "Say it slowly, in groups, twice."
+    },
+    {
+     "text": "\"Thank you.\"",
+     "bad": false,
+     "why": "Polite close."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The 3C answer",
+   "prompt": "A client asks: \"Did you get my new doctor's records?\" Which answer is clear, concise and correct?",
+   "points": 14,
+   "options": [
+    {
+     "text": "\"Yes, we received them on Tuesday and added them to your file.\"",
+     "best": true,
+     "feedback": "Clear, concise and specific."
+    },
+    {
+     "text": "\"Um, I think maybe, let me see, possibly…\"",
+     "best": false,
+     "feedback": "Unclear."
+    },
+    {
+     "text": "\"Our records process involves several departments and many steps…\"",
+     "best": false,
+     "feedback": "Not concise."
+    },
+    {
+     "text": "\"Probably.\"",
+     "best": false,
+     "feedback": "Not confirmed: check first."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Deliver bad news",
+   "prompt": "Write your reply to a client asking for a $2,000 settlement advance.",
+   "points": 34,
+   "minWords": 35,
+   "context": "The firm doesn't give advances. Use the sandwich method: a supportive opening, the honest news, and a next step (case manager update this week; a list of local assistance programs).",
+   "model": "I understand things are tight right now, and I'm really glad you called us. Our firm isn't able to give advances on settlements. What I can do is ask your case manager to update you on timing this week, and send you a list of local assistance programs. Would that help?",
+   "rubric": [
+    {
+     "criterion": "Supportive opening",
+     "points": 8,
+     "keywords": [
+      "understand",
+      "glad",
+      "hear"
+     ]
+    },
+    {
+     "criterion": "Honest, clear news",
+     "points": 10,
+     "keywords": [
+      "not able",
+      "unable",
+      "can't",
+      "isn't able",
+      "advance"
+     ]
+    },
+    {
+     "criterion": "Concrete next step",
+     "points": 10,
+     "keywords": [
+      "case manager",
+      "this week",
+      "assistance",
+      "programs"
+     ]
+    },
+    {
+     "criterion": "Warm close",
+     "points": 6,
+     "keywords": [
+      "help",
+      "?"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "law-firm-communication",
+ "pass": 80
+}

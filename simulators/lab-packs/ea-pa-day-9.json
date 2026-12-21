@@ -1,0 +1,247 @@
+{
+ "title": "Events, CLE and Reputation",
+ "skill": "Event registration, CLE tracking, HR discretion and brand stewardship",
+ "minutes": 20,
+ "brief": "You're the EA to attorney James Hale, managing partner at Hale & Ortiz in Los Angeles (Pacific time). You run the firm's webinars, his CLE tracking and some HR support.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "Registration workflow",
+   "prompt": "Put the phases in order.",
+   "points": 12,
+   "steps": [
+    "Planning and intake",
+    "Registration system setup",
+    "Promotion and outreach",
+    "Monitoring and payment reconciliation",
+    "Pre-event confirmations and logistics",
+    "Day-of operations",
+    "Post-event processing and compliance"
+   ],
+   "why": "The 7-phase registration workflow."
+  },
+  {
+   "type": "fields",
+   "title": "Reconcile",
+   "prompt": "Answer from the numbers.",
+   "points": 14,
+   "source": {
+    "title": "Webinar",
+    "text": "Seats: 120 · Price: $49\nRegistrations: 126\nPayments received: 118"
+   },
+   "fields": [
+    {
+     "label": "How many registrations are over capacity?",
+     "kind": "number",
+     "accept": [
+      "6"
+     ],
+     "why": "126 − 120."
+    },
+    {
+     "label": "How many registrations are unpaid?",
+     "kind": "number",
+     "accept": [
+      "8"
+     ],
+     "why": "126 − 118."
+    },
+    {
+     "label": "Revenue received so far ($)",
+     "kind": "money",
+     "accept": [
+      "5782"
+     ],
+     "why": "118 × $49 = $5,782."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Read the CLE tracker",
+   "prompt": "Answer from James's tracker.",
+   "points": 14,
+   "source": {
+    "title": "CLE tracker · James Hale",
+    "text": "Requirement this period: 25 hours total, including 4 ethics hours\nCompleted: Ethics in Client Funds, 1.0 ethics · Trial Tech Update, 3.0 general · Settlement Strategy, 6.5 general · AI and Confidentiality, 2.0 ethics"
+   },
+   "fields": [
+    {
+     "label": "Total hours completed",
+     "kind": "number",
+     "accept": [
+      "12.5"
+     ],
+     "why": "1 + 3 + 6.5 + 2."
+    },
+    {
+     "label": "Ethics hours still needed",
+     "kind": "number",
+     "accept": [
+      "1"
+     ],
+     "why": "4 required − 3 completed."
+    },
+    {
+     "label": "Total hours still needed",
+     "kind": "number",
+     "accept": [
+      "12.5"
+     ],
+     "why": "25 − 12.5."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "HR: yours or not?",
+   "prompt": "Sort each request.",
+   "points": 12,
+   "buckets": [
+    "You can do it",
+    "Not your role"
+   ],
+   "items": [
+    {
+     "text": "Schedule three interviews for the paralegal role",
+     "bucket": 0,
+     "why": "Scheduling support."
+    },
+    {
+     "text": "Tell a colleague what the new associate earns",
+     "bucket": 1,
+     "why": "Salary is confidential."
+    },
+    {
+     "text": "Collect onboarding documents from a new hire",
+     "bucket": 0,
+     "why": "Documentation support."
+    },
+    {
+     "text": "Decide whether a complaint is valid",
+     "bucket": 1,
+     "why": "HR's decision."
+    },
+    {
+     "text": "Book the team's harassment-prevention training",
+     "bucket": 0,
+     "why": "Training logistics."
+    },
+    {
+     "text": "Open a performance file you don't need, out of curiosity",
+     "bucket": 1,
+     "why": "Need-to-know only."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The salary sleuth",
+   "prompt": "A coworker asks: \"You do the payroll emails. Did Mark get a bigger raise than me?\"",
+   "points": 12,
+   "options": [
+    {
+     "text": "\"I'm not able to discuss anyone's pay. HR can walk you through how raises are decided.\"",
+     "best": true,
+     "feedback": "Kind, firm, and points to the right place."
+    },
+    {
+     "text": "\"Yes, a bit more.\"",
+     "best": false,
+     "feedback": "A serious confidentiality breach."
+    },
+    {
+     "text": "\"I can't say, but you should ask for more.\"",
+     "best": false,
+     "feedback": "Hints are still disclosures."
+    },
+    {
+     "text": "Ignore the question",
+     "best": false,
+     "feedback": "Answer politely and redirect."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Reputation check",
+   "prompt": "Mark every problem in this invite before it goes out under James's name.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Subject: Your Invited to Our Spring Client Breakfast",
+     "bad": true,
+     "why": "\"You're\", not \"Your\". One typo can create a \"horns\" effect."
+    },
+    {
+     "text": "Thursday, April 9, 8:00 AM PT, at the Biltmore",
+     "bad": false,
+     "why": "Clear date, time and zone."
+    },
+    {
+     "text": "Hosted by James Hale, Managing Partner",
+     "bad": false,
+     "why": "Correct title."
+    },
+    {
+     "text": "RSVP to james.hale.personal@gmail.com",
+     "bad": true,
+     "why": "Use the firm's address, not a personal one."
+    },
+    {
+     "text": "We'll be discussing our big win in the Ortega case!",
+     "bad": true,
+     "why": "Client matters need approval before they're publicized."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "No, without burning bridges",
+   "prompt": "James can't speak at the Bar Association's May panel. Write a reply on his behalf.",
+   "points": 22,
+   "minWords": 30,
+   "context": "Thank them, decline for May, suggest a colleague (Partner Lisa Ortiz) or a future date in the fall, and sign \"on behalf of\".",
+   "model": "Dear Ms. Patel, thank you for inviting James to speak on the May panel. Unfortunately, he's committed elsewhere that week. His partner, Lisa Ortiz, would be glad to be considered, and James would welcome an invitation for a fall panel. Best regards, Ana Cruz, on behalf of James Hale.",
+   "rubric": [
+    {
+     "criterion": "Thanks them for the invitation",
+     "points": 5,
+     "keywords": [
+      "thank"
+     ]
+    },
+    {
+     "criterion": "Declines clearly but kindly",
+     "points": 5,
+     "keywords": [
+      "unfortunately",
+      "unable",
+      "not able",
+      "can't",
+      "committed"
+     ]
+    },
+    {
+     "criterion": "Offers an alternative",
+     "points": 7,
+     "keywords": [
+      "lisa",
+      "ortiz",
+      "fall",
+      "future"
+     ]
+    },
+    {
+     "criterion": "Signs on his behalf",
+     "points": 5,
+     "keywords": [
+      "on behalf"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "ea-pa-training-day-9",
+ "pass": 80
+}

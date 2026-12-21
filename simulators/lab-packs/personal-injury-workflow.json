@@ -1,0 +1,186 @@
+{
+ "title": "Move a Case Through the Firm",
+ "skill": "PI case stages, roles, policy limits and settlement",
+ "minutes": 15,
+ "brief": "You're a VA at a personal injury firm in Los Angeles. Your client, Maria Lopez, was rear-ended at a red light. Follow her case from the first call to the closing statement.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "The case stages",
+   "prompt": "Put the stages of a personal injury case in order.",
+   "points": 14,
+   "steps": [
+    "Legal intake and consultation",
+    "Claims set-up and liability",
+    "Treatment",
+    "Collecting medical bills and records",
+    "Demand",
+    "Settlement and negotiation",
+    "Disbursement"
+   ],
+   "why": "Litigation only comes in if negotiation fails."
+  },
+  {
+   "type": "match",
+   "title": "Which stage?",
+   "prompt": "Match each task to its stage.",
+   "points": 14,
+   "pairs": [
+    {
+     "left": "Booking Maria's consultation with the attorney",
+     "right": "Intake"
+    },
+    {
+     "left": "Sending a letter of representation to the at-fault insurer",
+     "right": "Claims set-up"
+    },
+    {
+     "left": "Checking Maria is still going to physical therapy",
+     "right": "Treatment"
+    },
+    {
+     "left": "Requesting the hospital's itemized bill",
+     "right": "Records and bills"
+    },
+    {
+     "left": "Summarizing injuries and damages for the adjuster",
+     "right": "Demand"
+    },
+    {
+     "left": "Preparing the closing statement",
+     "right": "Disbursement"
+    }
+   ],
+   "why": "Knowing the stage tells you what comes next."
+  },
+  {
+   "type": "sort",
+   "title": "Route the caller",
+   "prompt": "Who should each caller reach?",
+   "points": 14,
+   "buckets": [
+    "Intake",
+    "Case manager",
+    "Records team"
+   ],
+   "items": [
+    {
+     "text": "A new caller who was injured in a crash yesterday",
+     "bucket": 0,
+     "why": "New potential clients go to intake."
+    },
+    {
+     "text": "Maria asking how her case is going",
+     "bucket": 1,
+     "why": "Existing clients reach their case manager."
+    },
+    {
+     "text": "A clinic asking where to send the records the firm requested",
+     "bucket": 2,
+     "why": "Records questions go to the records team."
+    },
+    {
+     "text": "An adjuster calling about Maria's claim",
+     "bucket": 1,
+     "why": "Adjusters on open claims reach the case manager."
+    },
+    {
+     "text": "A hospital billing office with an updated balance",
+     "bucket": 2,
+     "why": "Bills go to the records team."
+    },
+    {
+     "text": "Someone asking whether the firm takes dog bite cases",
+     "bucket": 0,
+     "why": "Potential new cases go to intake."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Near the limit",
+   "prompt": "You're updating Maria's bills. The at-fault driver's bodily injury limit is $25,000 and her bills just reached $27,500. What do you do?",
+   "points": 14,
+   "options": [
+    {
+     "text": "Flag it to the attorney right away",
+     "best": true,
+     "feedback": "The attorney may look for other coverage, like Maria's own UIM."
+    },
+    {
+     "text": "Nothing; the insurer will pay all the bills",
+     "best": false,
+     "feedback": "Insurers usually pay only up to the policy limit."
+    },
+    {
+     "text": "Tell Maria to stop treatment",
+     "best": false,
+     "feedback": "Never give medical or legal advice; flag it to the attorney."
+    },
+    {
+     "text": "Wait until the demand is sent",
+     "best": false,
+     "feedback": "Flag it early so the attorney can plan."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "The closing statement",
+   "prompt": "Work out the figures. (Example only; real fees come from the client's fee agreement.)",
+   "points": 14,
+   "source": {
+    "title": "Maria Lopez · settlement",
+    "text": "Settlement: $45,000\nAttorney fee: one third (33⅓%)\nCase costs: $600\nMedical bills after reductions: $11,400"
+   },
+   "fields": [
+    {
+     "label": "Attorney fee ($)",
+     "kind": "money",
+     "accept": [
+      "15000"
+     ],
+     "why": "$45,000 ÷ 3 = $15,000."
+    },
+    {
+     "label": "Net to client ($)",
+     "kind": "money",
+     "accept": [
+      "18000"
+     ],
+     "why": "$45,000 − $15,000 − $600 − $11,400 = $18,000."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Whose decision?",
+   "prompt": "The adjuster makes an offer on Maria's case. Who decides whether to accept it?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Maria, after the attorney explains her options",
+     "best": true,
+     "feedback": "It's the client's case. The firm advises; the client decides."
+    },
+    {
+     "text": "The case manager",
+     "best": false,
+     "feedback": "Staff never accept offers for a client."
+    },
+    {
+     "text": "The adjuster",
+     "best": false,
+     "feedback": "The adjuster makes the offer, not the decision."
+    },
+    {
+     "text": "You, if the offer looks fair",
+     "best": false,
+     "feedback": "Never. Pass every offer to the attorney."
+    }
+   ]
+  }
+ ],
+ "lesson": "personal-injury-workflow",
+ "pass": 80
+}

@@ -1,0 +1,181 @@
+{
+ "title": "Close the Settlement",
+ "skill": "Closing steps, liens, releases, net sheets and ethics",
+ "minutes": 20,
+ "brief": "You're the closing specialist on John Doe's case: $40,000 settlement, one-third fee. Figures are examples; you work under attorney supervision.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "Settled to disbursed",
+   "prompt": "Put the steps in order.",
+   "points": 14,
+   "steps": [
+    "Acceptance confirmed in writing",
+    "Release reviewed with the client and signed",
+    "Settlement check deposited; funds clear in trust",
+    "Liens verified, reduced and confirmed in writing",
+    "Client reviews and signs the closing statement",
+    "Disburse: fees, costs, liens, then the client"
+   ],
+   "why": "Nothing is disbursed before funds clear and the client signs."
+  },
+  {
+   "type": "sort",
+   "title": "Lien types",
+   "prompt": "Sort each lien.",
+   "points": 12,
+   "buckets": [
+    "Statutory",
+    "Contractual",
+    "Medical provider (LOP)"
+   ],
+   "items": [
+    {
+     "text": "Medicare conditional payments",
+     "bucket": 0,
+     "why": "Set by law."
+    },
+    {
+     "text": "Past-due child support",
+     "bucket": 0,
+     "why": "Statutory."
+    },
+    {
+     "text": "Health plan reimbursement clause",
+     "bucket": 1,
+     "why": "Created by the plan contract."
+    },
+    {
+     "text": "Chiropractor treating under a letter of protection",
+     "bucket": 2,
+     "why": "LOP."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Pro-rata reduction",
+   "prompt": "Work it out.",
+   "points": 16,
+   "source": {
+    "title": "Example",
+    "text": "Gross settlement: $25,000\nFees and costs: $8,750 (35%)\nLien: $6,000"
+   },
+   "fields": [
+    {
+     "label": "Reduction (35% of the lien) ($)",
+     "kind": "money",
+     "accept": [
+      "2100"
+     ],
+     "why": "$6,000 × 35%."
+    },
+    {
+     "label": "Reduced lien ($)",
+     "kind": "money",
+     "accept": [
+      "3900"
+     ],
+     "why": "$6,000 − $2,100."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Release review",
+   "prompt": "Mark every point to flag for the attorney.",
+   "points": 16,
+   "segments": [
+    {
+     "text": "Releases Kevin Tran and Atlas Mutual",
+     "bad": false,
+     "why": "The agreed parties."
+    },
+    {
+     "text": "\"…and all other persons and insurers, including Releasor's UM/UIM carrier\"",
+     "bad": true,
+     "why": "Could wipe out a UIM claim."
+    },
+    {
+     "text": "Releasor will indemnify Releasees against all liens",
+     "bad": true,
+     "why": "Indemnity clause: flag and explain."
+    },
+    {
+     "text": "Settlement amount: $40,000",
+     "bad": false,
+     "why": "Matches."
+    },
+    {
+     "text": "Confidentiality with a $10,000 penalty for any disclosure",
+     "bad": true,
+     "why": "Unusual penalty: flag it."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Reconcile",
+   "prompt": "Work out the final net.",
+   "points": 16,
+   "source": {
+    "title": "Closing statement",
+    "text": "Gross: $40,000.00 · Fee: $13,333.33 · Costs: $726.67\nLiens after written reductions: $7,300.00"
+   },
+   "fields": [
+    {
+     "label": "Net to client ($)",
+     "kind": "money",
+     "accept": [
+      "18640"
+     ],
+     "why": "$40,000 − $13,333.33 − $726.67 − $7,300."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "The ethical line",
+   "prompt": "Sort each action.",
+   "points": 26,
+   "buckets": [
+    "Fine",
+    "Crosses the line"
+   ],
+   "items": [
+    {
+     "text": "Explaining the numbers and how liens work",
+     "bucket": 0,
+     "why": "Your job."
+    },
+    {
+     "text": "Telling the client \"You should take this offer\"",
+     "bucket": 1,
+     "why": "The attorney advises; the client decides."
+    },
+    {
+     "text": "Disbursing before funds clear in trust",
+     "bucket": 1,
+     "why": "Never."
+    },
+    {
+     "text": "Itemizing every deduction on the closing statement",
+     "bucket": 0,
+     "why": "Transparency."
+    },
+    {
+     "text": "Agreeing to a lien reduction without attorney approval",
+     "bucket": 1,
+     "why": "Outside your authority."
+    },
+    {
+     "text": "Answering the client's questions about the release in plain language",
+     "bucket": 0,
+     "why": "Helpful, with the attorney explaining legal effects."
+    }
+   ]
+  }
+ ],
+ "lesson": "settlement-negotiation-day-4",
+ "pass": 80
+}

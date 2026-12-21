@@ -1,0 +1,135 @@
+{
+ "title": "Copyright Desk",
+ "skill": "Copyright scope, registration and infringement intake",
+ "minutes": 15,
+ "brief": "You support an IP attorney. Client: Lumina Home, a home-goods company with a blog, product photos and a training video series.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Protected by copyright?",
+   "prompt": "Sort each item.",
+   "points": 22,
+   "buckets": [
+    "Copyright can protect it",
+    "Not by copyright"
+   ],
+   "items": [
+    {
+     "text": "Lumina's product photos",
+     "bucket": 0,
+     "why": "Original creative works."
+    },
+    {
+     "text": "Its training video series",
+     "bucket": 0,
+     "why": "Audiovisual work."
+    },
+    {
+     "text": "The idea of a cleaning checklist",
+     "bucket": 1,
+     "why": "Ideas aren't protected."
+    },
+    {
+     "text": "The slogan \"Shine Bright\"",
+     "bucket": 1,
+     "why": "Short slogans may be trademarks instead."
+    },
+    {
+     "text": "The written checklist text",
+     "bucket": 0,
+     "why": "Original expression."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Exclusive rights",
+   "prompt": "Match each right.",
+   "points": 20,
+   "pairs": [
+    {
+     "left": "Reproduce",
+     "right": "Make copies"
+    },
+    {
+     "left": "Distribute",
+     "right": "Sell or share copies to the public"
+    },
+    {
+     "left": "Prepare derivative works",
+     "right": "Adapt, like turning a blog post into a video"
+    },
+    {
+     "left": "Display publicly",
+     "right": "Show the work, like a photo on a website"
+    }
+   ],
+   "why": "The owner controls these rights."
+  },
+  {
+   "type": "order",
+   "title": "Infringement intake",
+   "prompt": "A competitor copied Lumina's photos. Put the steps in order.",
+   "points": 20,
+   "steps": [
+    "Screenshot the copies with URLs and dates",
+    "Gather the originals with creation dates and creator info",
+    "Check whether the photos are registered",
+    "Summarize the facts for the attorney",
+    "The attorney decides next steps (for example, a takedown notice or demand letter)"
+   ],
+   "why": "Preserve evidence, document ownership, let the attorney decide."
+  },
+  {
+   "type": "choose",
+   "title": "Registration",
+   "prompt": "Lumina wants to sue over copied photos that aren't registered.",
+   "points": 18,
+   "options": [
+    {
+     "text": "Flag to the attorney that registration is generally required before suing for U.S. works",
+     "best": true,
+     "feedback": "The attorney decides on registering first."
+    },
+    {
+     "text": "Tell the client they can't do anything",
+     "best": false,
+     "feedback": "Registration can still be pursued."
+    },
+    {
+     "text": "File the lawsuit yourself",
+     "best": false,
+     "feedback": "Never."
+    },
+    {
+     "text": "Ignore it",
+     "best": false,
+     "feedback": "Flag it."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Treaties",
+   "prompt": "Match each agreement.",
+   "points": 20,
+   "pairs": [
+    {
+     "left": "Berne Convention",
+     "right": "International copyright protection without formalities among member countries"
+    },
+    {
+     "left": "TRIPS",
+     "right": "WTO agreement setting minimum IP standards"
+    },
+    {
+     "left": "WIPO treaties",
+     "right": "Address copyright in the digital environment"
+    }
+   ],
+   "why": "Copyright crosses borders."
+  }
+ ],
+ "lesson": "intellectual-property-law-day-2",
+ "pass": 80
+}

@@ -1,0 +1,149 @@
+{
+ "title": "Follow the Lawsuit",
+ "skill": "Litigation stages, responses, ADR and deadlines",
+ "minutes": 15,
+ "brief": "You're a litigation VA on Davies v. Northline Freight. Deadline rules here are examples; the attorney confirms the real ones.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "Stages",
+   "prompt": "Put the stages in order.",
+   "points": 14,
+   "steps": [
+    "Initiatory pleadings filed",
+    "Service of summons and complaint",
+    "Answer or responsive motion",
+    "Discovery",
+    "Case management conference and ADR",
+    "Pretrial motions and preparation",
+    "Trial",
+    "Post-trial motions"
+   ],
+   "why": "The standard litigation process."
+  },
+  {
+   "type": "match",
+   "title": "Defendant responses",
+   "prompt": "Match each response.",
+   "points": 14,
+   "pairs": [
+    {
+     "left": "Answer",
+     "right": "Admits or denies each allegation"
+    },
+    {
+     "left": "Motion to dismiss",
+     "right": "Asks the court to end the case without an answer, for example for a legal defect"
+    },
+    {
+     "left": "Counterclaim",
+     "right": "The defendant's own claim against the plaintiff"
+    },
+    {
+     "left": "Cross-claim",
+     "right": "A claim against a co-defendant"
+    }
+   ],
+   "why": "Each response changes what comes next."
+  },
+  {
+   "type": "match",
+   "title": "ADR types",
+   "prompt": "Match each type.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Mediation",
+     "right": "A neutral helps the parties reach their own agreement"
+    },
+    {
+     "left": "Arbitration",
+     "right": "A neutral hears the case and makes a decision"
+    },
+    {
+     "left": "Settlement conference",
+     "right": "A judge or neutral meets with the parties to encourage settlement"
+    }
+   ],
+   "why": "Most cases resolve before trial."
+  },
+  {
+   "type": "fields",
+   "title": "Answer deadline",
+   "prompt": "Example rule: 21 days after service.",
+   "points": 14,
+   "fields": [
+    {
+     "label": "Served 03/20/2026: answer due (YYYY-MM-DD)",
+     "kind": "date",
+     "accept": [
+      "2026-04-10"
+     ],
+     "why": "March 20 + 21 days."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Bench or jury?",
+   "prompt": "Sort each feature.",
+   "points": 16,
+   "buckets": [
+    "Bench trial",
+    "Jury trial"
+   ],
+   "items": [
+    {
+     "text": "The judge decides the facts and the law",
+     "bucket": 0,
+     "why": "No jury."
+    },
+    {
+     "text": "Jurors decide the facts",
+     "bucket": 1,
+     "why": "Jury trial."
+    },
+    {
+     "text": "Usually shorter and less formal",
+     "bucket": 0,
+     "why": "No jury selection."
+    },
+    {
+     "text": "Requires jury selection",
+     "bucket": 1,
+     "why": "Voir dire."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "No answer",
+   "prompt": "It's 04/14. The answer was due 04/10 and nothing is on the docket.",
+   "points": 30,
+   "options": [
+    {
+     "text": "Check the docket and service list, then tell the attorney with the dates",
+     "best": true,
+     "feedback": "You track and report; the attorney decides."
+    },
+    {
+     "text": "File for default yourself",
+     "best": false,
+     "feedback": "The attorney decides."
+    },
+    {
+     "text": "Call the defendant directly",
+     "best": false,
+     "feedback": "Never contact a represented party."
+    },
+    {
+     "text": "Wait another month",
+     "best": false,
+     "feedback": "Report it now."
+    }
+   ]
+  }
+ ],
+ "lesson": "day-1-litigation-overview",
+ "pass": 80
+}

@@ -1,0 +1,238 @@
+{
+ "title": "Run the Household",
+ "skill": "Home management, insurance claims, risk and lifestyle support",
+ "minutes": 20,
+ "brief": "You're the personal assistant to Maria and Dan Chen in Boston. You manage their home, vendors, insurance and family calendar. You can approve household spending up to $300.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "The service call",
+   "prompt": "The dishwasher is leaking. Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Check the home binder for a warranty",
+    "Contact the warranty provider, or get quotes if there's none",
+    "Book a licensed technician and confirm the arrival window and estimate",
+    "Arrange access through someone on site",
+    "Confirm the job is done and file the invoice",
+    "Update the home binder"
+   ],
+   "why": "Warranty first, then book, access, confirm, file."
+  },
+  {
+   "type": "sort",
+   "title": "The digital home binder",
+   "prompt": "What belongs in the binder?",
+   "points": 12,
+   "buckets": [
+    "Belongs in the binder",
+    "Keep out"
+   ],
+   "items": [
+    {
+     "text": "Appliance warranties and manuals",
+     "bucket": 0,
+     "why": "Needed for repairs."
+    },
+    {
+     "text": "Vendor list with contacts and rates",
+     "bucket": 0,
+     "why": "Speeds up bookings."
+    },
+    {
+     "text": "Insurance policy summaries and claim numbers",
+     "bucket": 0,
+     "why": "Needed in an emergency."
+    },
+    {
+     "text": "The alarm code written in a shared doc",
+     "bucket": 1,
+     "why": "Store codes in a password manager, not a shared document."
+    },
+    {
+     "text": "Utility account numbers and due dates",
+     "bucket": 0,
+     "why": "Bill management."
+    },
+    {
+     "text": "Your opinions about the family's spending",
+     "bucket": 1,
+     "why": "Professional records only."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "The claim",
+   "prompt": "A pipe burst at the Chens' home. Put the steps in order.",
+   "points": 14,
+   "steps": [
+    "Make sure everyone is safe and the leak is stopped",
+    "Photograph and video the damage before cleanup",
+    "Notify the carrier and get the claim number",
+    "Start mitigation and save every receipt",
+    "Book the adjuster's inspection and log every call",
+    "Report the status to your executive"
+   ],
+   "why": "Safety, evidence, notify, mitigate, track, report."
+  },
+  {
+   "type": "fields",
+   "title": "Read the policy tracker",
+   "prompt": "Today is March 2, 2026. Answer from the tracker.",
+   "points": 14,
+   "source": {
+    "title": "Policy tracker",
+    "text": "Homeowners · Atlas Mutual · Deductible $2,500 · Renews 2026-04-15\nAuto (2 vehicles) · Statewide · Renews 2026-03-10\nUmbrella $2M · Atlas Mutual · Renews 2026-04-15\nJewelry rider · Atlas Mutual · Appraisal dated 2019"
+   },
+   "fields": [
+    {
+     "label": "Which policy renews first?",
+     "accept": [
+      "Auto",
+      "Auto (2 vehicles)",
+      "auto policy"
+     ],
+     "why": "March 10."
+    },
+    {
+     "label": "Homeowners deductible ($)",
+     "kind": "money",
+     "accept": [
+      "2500"
+     ],
+     "why": "$2,500."
+    },
+    {
+     "label": "Which item needs a new appraisal?",
+     "accept": [
+      "Jewelry",
+      "Jewelry rider",
+      "jewelry appraisal"
+     ],
+     "why": "A 2019 appraisal is likely out of date."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Handle or escalate?",
+   "prompt": "Sort each issue.",
+   "points": 14,
+   "buckets": [
+    "Handle it",
+    "Escalate to the executive"
+   ],
+   "items": [
+    {
+     "text": "Reorder household cleaning supplies ($85)",
+     "bucket": 0,
+     "why": "Within your $300 limit."
+    },
+    {
+     "text": "The auto policy lapses in 8 days and the card on file was declined",
+     "bucket": 1,
+     "why": "Coverage lapse is a high risk."
+    },
+    {
+     "text": "Book the regular gutter cleaning ($180)",
+     "bucket": 0,
+     "why": "Routine and within your limit."
+    },
+    {
+     "text": "A contractor asks for a $4,000 deposit by wire",
+     "bucket": 1,
+     "why": "Above your limit, and wire requests are a fraud risk."
+    },
+    {
+     "text": "A reporter calls about the family",
+     "bucket": 1,
+     "why": "Reputation risk."
+    },
+    {
+     "text": "Reschedule the dog groomer",
+     "bucket": 0,
+     "why": "Routine."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Privacy",
+   "prompt": "Another parent asks you if the Chens are selling their lake house.",
+   "points": 12,
+   "options": [
+    {
+     "text": "\"I just handle scheduling, so I wouldn't know!\" and change the subject",
+     "best": true,
+     "feedback": "Friendly, and it confirms nothing."
+    },
+    {
+     "text": "\"I can't say anything about that.\"",
+     "best": false,
+     "feedback": "Sounds like there's something to say."
+    },
+    {
+     "text": "\"Not that I know of.\"",
+     "best": false,
+     "feedback": "Any answer is information."
+    },
+    {
+     "text": "\"Yes, but keep it quiet.\"",
+     "best": false,
+     "feedback": "A serious breach of trust."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Claim update",
+   "prompt": "Write a short update to Maria about the water damage claim.",
+   "points": 22,
+   "minWords": 30,
+   "context": "Claim HO-55812 is open with Atlas Mutual. The adjuster inspects Thursday at 2 PM. Drying started yesterday. Out-of-pocket so far: $640, and the $2,500 deductible applies. Nothing is needed from her until the estimate arrives.",
+   "model": "Hi Maria, quick update on the guest bath water damage: claim HO-55812 is open with Atlas Mutual, drying started yesterday, and the adjuster inspects Thursday at 2 PM. Out-of-pocket so far is $640; the $2,500 deductible applies. Nothing needed from you until the estimate arrives.",
+   "rubric": [
+    {
+     "criterion": "Claim number and carrier",
+     "points": 5,
+     "keywords": [
+      "ho-55812",
+      "atlas"
+     ]
+    },
+    {
+     "criterion": "Next step with date and time",
+     "points": 5,
+     "keywords": [
+      "thursday",
+      "2 pm",
+      "adjuster"
+     ]
+    },
+    {
+     "criterion": "Costs and deductible",
+     "points": 6,
+     "keywords": [
+      "$640",
+      "640",
+      "2,500",
+      "deductible"
+     ]
+    },
+    {
+     "criterion": "Tells her what's needed from her",
+     "points": 6,
+     "keywords": [
+      "nothing needed",
+      "no action",
+      "until the estimate",
+      "nothing from you"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "ea-pa-training-day-5",
+ "pass": 80
+}

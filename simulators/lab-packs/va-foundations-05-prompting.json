@@ -1,0 +1,285 @@
+{
+ "title": "Prompt Like a Professional",
+ "skill": "AI strengths and limits, the six prompt ingredients, privacy and verification",
+ "minutes": 20,
+ "brief": "You're the VA for Coastal Home Team, a real estate team in Tampa, Florida. The team allows ChatGPT on the company's business account for drafting, with no client personal details. Use AI well, and keep the client safe.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Good job for AI?",
+   "prompt": "Sort each task: a good job for an AI draft, or something AI is bad at (or shouldn't decide).",
+   "points": 14,
+   "buckets": [
+    "Good for AI",
+    "Bad for AI"
+   ],
+   "items": [
+    {
+     "text": "First draft of a welcome email for new buyers",
+     "bucket": 0,
+     "why": "Drafting is a strength. You then review it."
+    },
+    {
+     "text": "Today's mortgage rates to quote to a client",
+     "bucket": 1,
+     "why": "Current facts it wasn't given: AI may invent them."
+    },
+    {
+     "text": "Rewrite a blunt message so it sounds polite",
+     "bucket": 0,
+     "why": "Rewriting tone is a strength."
+    },
+    {
+     "text": "Which Florida law applies to a buyer's deposit dispute",
+     "bucket": 1,
+     "why": "Legal answers can be invented; that's for a licensed professional."
+    },
+    {
+     "text": "Turn messy showing notes into a table",
+     "bucket": 0,
+     "why": "Extracting into a table is a strength (then check it)."
+    },
+    {
+     "text": "Count exactly how many times a word appears in a 30-page contract",
+     "bucket": 1,
+     "why": "AI miscounts in long text."
+    },
+    {
+     "text": "Brainstorm 10 subject lines for a newsletter",
+     "bucket": 0,
+     "why": "Brainstorming options is a strength."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Name the ingredient",
+   "prompt": "Match each part of this prompt to the ingredient it is.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "\"You are an executive assistant to a busy U.S. real estate agent.\"",
+     "right": "Role"
+    },
+    {
+     "left": "\"Draft a reply to the buyer's email below.\"",
+     "right": "Task"
+    },
+    {
+     "left": "\"The buyer is first-time, nervous about closing costs; the agent wants to reassure them.\"",
+     "right": "Context"
+    },
+    {
+     "left": "\"Three short paragraphs, then a bulleted list of next steps.\"",
+     "right": "Format"
+    },
+    {
+     "left": "\"Here's how the agent usually writes: [sample]. Match this style.\"",
+     "right": "Examples"
+    },
+    {
+     "left": "\"Under 150 words. Don't mention specific dollar amounts.\"",
+     "right": "Constraints"
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Spot the hallucinations",
+   "prompt": "You gave the AI only the listing address, the price ($485,000) and the open house time (Saturday 1 to 4 PM). Mark every sentence that contains something you'll need to verify or remove.",
+   "points": 16,
+   "segments": [
+    {
+     "text": "Join us for an open house at 412 Bayshore Lane this Saturday, 1 to 4 PM!",
+     "bad": false,
+     "why": "All given by you."
+    },
+    {
+     "text": "This home is listed at $485,000.",
+     "bad": false,
+     "why": "Given by you."
+    },
+    {
+     "text": "It's in the top-rated Bayshore Elementary school district.",
+     "bad": true,
+     "why": "School and rating weren't given: likely invented."
+    },
+    {
+     "text": "Homes in this neighborhood rose 12% in value last year.",
+     "bad": true,
+     "why": "A statistic it wasn't given."
+    },
+    {
+     "text": "Come see why this could be your next home.",
+     "bad": false,
+     "why": "Opinion wording, not a fact claim."
+    },
+    {
+     "text": "See the full virtual tour at www.bayshorelanetour.com.",
+     "bad": true,
+     "why": "Invented links are common. Remove unless you have the real one."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Safe to paste?",
+   "prompt": "Mark everything that must NOT be pasted into the AI tool.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "\"A buyer is nervous about closing costs\" (no name)",
+     "bad": false,
+     "why": "No personal details."
+    },
+    {
+     "text": "The buyer's full name with their bank statement figures",
+     "bad": true,
+     "why": "Personal financial details."
+    },
+    {
+     "text": "The team's own public listing description",
+     "bad": false,
+     "why": "Already public."
+    },
+    {
+     "text": "The MLS login and password so the AI can \"look it up\"",
+     "bad": true,
+     "why": "Never share logins with any tool."
+    },
+    {
+     "text": "A seller's Social Security number from the disclosure form",
+     "bad": true,
+     "why": "Never."
+    },
+    {
+     "text": "Notes with names replaced by Client A and Client B",
+     "bad": false,
+     "why": "Details removed: fine on an approved account."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Which pattern?",
+   "prompt": "Match each daily task to the prompt pattern you'd use.",
+   "points": 10,
+   "pairs": [
+    {
+     "left": "A 40-message email thread the agent needs to understand in 1 minute",
+     "right": "Summarize"
+    },
+    {
+     "left": "Your own message that sounds too blunt",
+     "right": "Rewrite"
+    },
+    {
+     "left": "Names, phones and budgets buried in call notes",
+     "right": "Extract into a table"
+    },
+    {
+     "left": "A new FAQ page for first-time buyers",
+     "right": "Draft"
+    },
+    {
+     "left": "Ideas for 10 social posts in January",
+     "right": "Brainstorm"
+    },
+    {
+     "left": "Steps to prepare a listing every time",
+     "right": "Checklist"
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The citation",
+   "prompt": "Your law-firm client asks you to tidy a memo. The AI you used added a case citation, \"Harmon v. Delgado, 512 So. 3d 221 (Fla. 2021)\", that wasn't in the original. What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Remove it or flag it to the attorney: you never add a citation you can't verify from an official source",
+     "best": true,
+     "feedback": "Courts have sanctioned lawyers for AI-invented citations. Legal content is the attorney's call."
+    },
+    {
+     "text": "Keep it; it looks properly formatted",
+     "best": false,
+     "feedback": "Invented citations look perfectly formatted. That's the danger."
+    },
+    {
+     "text": "Ask the AI whether the case is real",
+     "best": false,
+     "feedback": "The AI can confirm its own invention. Check the source, not another AI answer."
+    },
+    {
+     "text": "Search for it once; if nothing comes up, leave it in anyway",
+     "best": false,
+     "feedback": "Not found means it doesn't go in."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write the prompt",
+   "prompt": "Write a complete prompt (with all six ingredients) asking the AI to draft a reply to a seller who asked why their house hasn't had offers after 3 weeks. Use only the details below; don't include personal data.",
+   "points": 22,
+   "minWords": 70,
+   "context": "Agent: Kim, Coastal Home Team. Facts: 3 weeks on the market, 14 showings, buyer feedback says the price is high for the area and the kitchen is dated. Kim wants to suggest a meeting to talk about a price adjustment or small updates. Kim's tone: warm, direct, no jargon. Reply goes by email.",
+   "rubric": [
+    {
+     "criterion": "Role and task are clear (assistant to a real estate agent; draft the email reply)",
+     "points": 5,
+     "keywords": [
+      "you are",
+      "assistant",
+      "draft",
+      "reply",
+      "email"
+     ]
+    },
+    {
+     "criterion": "Context: the facts given (3 weeks, 14 showings, price and kitchen feedback, goal of a meeting)",
+     "points": 6,
+     "keywords": [
+      "3 weeks",
+      "three weeks",
+      "14",
+      "showings",
+      "price",
+      "kitchen",
+      "meeting"
+     ]
+    },
+    {
+     "criterion": "Format and constraints (length or structure; warm, direct, no jargon; no invented numbers)",
+     "points": 6,
+     "keywords": [
+      "words",
+      "paragraph",
+      "warm",
+      "direct",
+      "jargon",
+      "don't",
+      "do not",
+      "avoid"
+     ]
+    },
+    {
+     "criterion": "An example or style guide, and no personal client details",
+     "points": 5,
+     "keywords": [
+      "example",
+      "style",
+      "tone",
+      "like this",
+      "sample"
+     ]
+    }
+   ],
+   "model": "You are an experienced assistant to Kim, a real estate agent at Coastal Home Team in Tampa. Draft a reply email to a seller who asked why their house hasn't had any offers yet.\n\nContext: the home has been on the market 3 weeks with 14 showings. Buyer feedback says the price is high for the area and the kitchen looks dated. Kim wants to reassure the seller that showings are healthy and invite them to a short meeting to discuss either a price adjustment or small kitchen updates.\n\nFormat: 3 short paragraphs, under 150 words, ending with two suggested meeting times as placeholders: [time 1], [time 2].\nConstraints: warm, direct, no real estate jargon. Do not invent prices, percentages or market statistics. Don't promise results.\nStyle example: \"Hi Sam, thanks for checking in. Here's where things stand...\""
+  }
+ ],
+ "lesson": "va-foundations-05-ai-utilization-basics-prompting",
+ "pass": 80
+}
