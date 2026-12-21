@@ -1,8 +1,22 @@
 import { json, requireSession, logActivity, isMaster, buildFullName } from '../_utils.js';
 import { ensurePaywallTables, cleanPaymentUrl } from '../_paywall.js';
 import { ensurePromoTables, personalPrices, offerFor, launchState, promoTag, applyPct, onPaid, onRefund } from '../_promo.js';
-import { notifyOwnerOfPayment } from '../_payment-notify.js';
+import { notifyOwnerOfPayment, notifyOwnerOfAttempt, money as fmtMoney } from '../_payment-notify.js';
+import { sendTransactionalEmail, ensureEmailLog, mailProvider } from '../_email.js';
 
+// 🛡 Against fake payments (a made-up reference or an edited receipt screenshot): nothing a subscriber sends can unlock a Suite.
+//   • Opening checkout on a way to pay (START) gives that attempt its own payment code (TVC-7K3Q) and its own exact amount: the
+//     price plus a few centavos / cents (₱499 → ₱499.37) that no other open attempt has. The subscriber sends exactly that and
+//     puts the code in the payment's message. The Master Account checks the money in their OWN GCash / GoTyme / Wise history by
+//     that exact amount and code: an edited screenshot cannot put a payment there.
+//   • The Master Account is emailed when someone opens checkout (an attempt, at most one per subscriber and Suite every
+//     ATTEMPT_EMAIL_MINUTES) and again when they submit.
+//   • A submission needs the attempt's code, the reference (GCash 13 digits; GoTyme; Wise transfer number), the account it was
+//     sent from and a receipt screenshot (evidence only). A receipt already used on another payment is refused.
+//   • A rejected payment flags the account; BLOCK_AFTER rejections stop it paying until the Master Account clears it (CLEAR_FLAG).
+//     SUBMITS_PER_DAY submissions and STARTS_PER_DAY attempts per account a day. An attempt expires after INTENT_HOURS.
+// 🌐 PayMongo is offered only with PAYMONGO_ENABLED=1 as well as its key (onlineEnabled): it stays off until the business permit.
+//
 // 💰 /api/payments: the platform's payments and financials. Payment is per Suite (never per lesson / day): a subscriber pays
 // for one Suite or the Full Suite straight to the Master Account: GCash, GoTyme or bank transfer (QR) in pesos, Wise or PayPal
 // in dollars, then submits the reference / transaction ID here. The Master Account gets an email at once (functions/_payment-notify.js:
@@ -19,9 +33,13 @@ import { notifyOwnerOfPayment } from '../_payment-notify.js';
 // GET                        → payment methods (masked for subscribers, in full for the Master Account), prices, own payments
 //                              (a trainee's prices are their own: after their best 🎁 promo offer, functions/_promo.js; listPrices = before it)
 // GET ?view=ledger  (Master) → + every payment and the summary (revenue by currency, today / this month / all time, by kind)
+// GET ?receipt=<payment id> (Master) → that payment's receipt screenshot (an image)
 // POST { action }:
-//   SUBMIT {item, method: GCash|GoTyme|Bank transfer|Wise|PayPal, reference, payerName}   a subscriber
+//   START  {item, method}  a subscriber opens checkout on a way to pay → { code, amount, currency, expiresAt } (the same attempt
+//          comes back while it is open)
+//   SUBMIT {item, method: GCash|GoTyme|Bank transfer|Wise|PayPal, code, reference, sender, receipt (data:image), payerName}   a subscriber
 //   VERIFY {id} | REJECT {id, note} | REFUND {id, note}          Master
+//   CLEAR_FLAG {username}                                        Master (lets a flagged / blocked account pay again)
 //   RECORD {username, item, currency, amount, method, reference, note}   Master (an offline payment, Verified)
 //   SET_PRICE {item, php, usd, phpWas, usdWas}  (pesos / dollars; '' clears; *Was = the original price, shown struck
 //             through next to a discounted one; left out = unchanged)  Master
@@ -38,9 +56,18 @@ const PAY = {
          wise: { method: 'Wise', currency: 'USD', fields: ['name', 'bank', 'number', 'routing', 'swift', 'email', 'link', 'qr'] },
     paypal: { method: 'PayPal', currency: 'USD', fields: ['name', 'email', 'link', 'qr'] }
 };
-const keyOfMethod = (m) => Object.keys(PAY).find((k) => PAY[k].method === m);
+export const keyOfMethod = (m) => Object.keys(PAY).find((k) => PAY[k].method === m);
 const noCache = { 'Cache-Control': 'no-store' };
 const QR_MAX = 400000;   // a GCash QR as a data: image, at most ~400 KB
+export const INTENT_HOURS = 24;            // a payment code / exact amount works this long
+export const SUBMITS_PER_DAY = 3;          // payments one account can submit in 24 hours
+export const STARTS_PER_DAY = 10;          // new payment attempts one account can open in 24 hours
+export const BLOCK_AFTER = 2;              // rejected payments before an account cannot pay any more (until cleared)
+export const ATTEMPT_EMAIL_MINUTES = 30;   // at most one "someone is paying" email per subscriber and Suite in this time
+export const RECEIPT_MAX = 1000000;        // a receipt screenshot, at most 1 MB (the page shrinks it first)
+const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';   // (no 0/O, 1/I/L: read off a phone screen)
+// 🌐 PayMongo (functions/api/paymongo.js) is offered only when it is switched on as well as set up
+export const onlineEnabled = (env) => !!(env && env.PAYMONGO_SECRET_KEY) && String((env && env.PAYMONGO_ENABLED) || '').trim() === '1';
 
 let tablesOk = false;
 export async function ensureTables(db) {
@@ -50,8 +77,15 @@ export async function ensureTables(db) {
         `CREATE TABLE IF NOT EXISTS payments (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL, item TEXT NOT NULL, item_label TEXT, currency TEXT NOT NULL, amount INTEGER NOT NULL, method TEXT, reference TEXT, payer_name TEXT, status TEXT NOT NULL DEFAULT 'Submitted', note TEXT, submitted_at TEXT DEFAULT (datetime('now')), decided_at TEXT, decided_by TEXT)`,
         `CREATE INDEX IF NOT EXISTS payments_ref ON payments (reference)`,
         `CREATE TABLE IF NOT EXISTS prices (item TEXT PRIMARY KEY, php INTEGER, usd INTEGER, php_was INTEGER, usd_was INTEGER, updated_by TEXT, updated_at TEXT)`,
-        `CREATE TABLE IF NOT EXISTS payment_settings (key TEXT PRIMARY KEY, value TEXT, updated_by TEXT, updated_at TEXT)`
+        `CREATE TABLE IF NOT EXISTS payment_settings (key TEXT PRIMARY KEY, value TEXT, updated_by TEXT, updated_at TEXT)`,
+        // 🛡 one row per checkout attempt: its code and exact amount (status Open → Used | Expired)
+        `CREATE TABLE IF NOT EXISTS payment_intents (code TEXT PRIMARY KEY, username TEXT NOT NULL, item TEXT NOT NULL, method TEXT NOT NULL, currency TEXT NOT NULL, base INTEGER NOT NULL, amount INTEGER NOT NULL, promo TEXT, status TEXT NOT NULL DEFAULT 'Open', payment_id INTEGER, created_at TEXT DEFAULT (datetime('now')), expires_at TEXT NOT NULL, notified_at TEXT)`,
+        `CREATE INDEX IF NOT EXISTS payment_intents_user ON payment_intents (username, item, status)`,
+        `CREATE TABLE IF NOT EXISTS payment_receipts (payment_id INTEGER PRIMARY KEY, data TEXT NOT NULL, sha TEXT NOT NULL, created_at TEXT DEFAULT (datetime('now')))`,
+        `CREATE INDEX IF NOT EXISTS payment_receipts_sha ON payment_receipts (sha)`,
+        `CREATE TABLE IF NOT EXISTS payment_flags (username TEXT PRIMARY KEY, rejections INTEGER NOT NULL DEFAULT 0, blocked INTEGER NOT NULL DEFAULT 0, last_reason TEXT, updated_at TEXT, cleared_by TEXT)`
     ]) await db.prepare(q).run();
+    for (const c of ['intent_code TEXT', 'sender_account TEXT', 'receipt_sha TEXT']) { try { await db.prepare(`ALTER TABLE payments ADD COLUMN ${c}`).run(); } catch (e) { /* already there */ } }
     // (a prices table from before the original-price columns)
     for (const c of ['php_was', 'usd_was']) { try { await db.prepare(`ALTER TABLE prices ADD COLUMN ${c} INTEGER`).run(); } catch (e) { /* already there */ } }
     await ensurePromoTables(db);
@@ -107,6 +141,72 @@ export async function closeCheckouts(env, db, rows) {
     return n;
 }
 
+// 🛡 an account's flag: { rejections, blocked } (no row = clean)
+export async function flagOf(db, username) {
+    const r = await db.prepare(`SELECT rejections, blocked, last_reason, cleared_by FROM payment_flags WHERE username = ?`).bind(username).first();
+    return r ? { rejections: Number(r.rejections) || 0, blocked: !!r.blocked, lastReason: r.last_reason || '' } : { rejections: 0, blocked: false, lastReason: '' };
+}
+// a rejection counts +1 (BLOCK_AFTER of them blocks the account); a rejected payment verified after all takes one back
+async function bumpFlag(db, username, delta, reason) {
+    await db.prepare(`INSERT INTO payment_flags (username, rejections, blocked, last_reason, updated_at) VALUES (?, 0, 0, NULL, datetime('now')) ON CONFLICT(username) DO NOTHING`).bind(username).run();
+    await db.prepare(`UPDATE payment_flags SET rejections = MAX(0, rejections + ?), last_reason = COALESCE(?, last_reason), updated_at = datetime('now') WHERE username = ?`).bind(delta, reason || null, username).run();
+    await db.prepare(`UPDATE payment_flags SET blocked = CASE WHEN rejections >= ? THEN 1 ELSE 0 END WHERE username = ?`).bind(BLOCK_AFTER, username).run();
+}
+export const BLOCKED_MSG = 'Payments from this account are paused because earlier payments could not be found. Please contact us at thevirtualcirclevabootcamp@gmail.com.';
+
+// a receipt screenshot: a PNG, JPG or WebP data: image whose bytes really are that, at most RECEIPT_MAX → { data, sha } | null
+export async function readReceipt(v) {
+    const m = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/=]+)$/.exec(String(v || ''));
+    if (!m) return null;
+    let bytes; try { bytes = Uint8Array.from(atob(m[2]), (c) => c.charCodeAt(0)); } catch (e) { return null; }
+    if (!bytes.length || bytes.length > RECEIPT_MAX) return null;
+    const magic = { png: [0x89, 0x50, 0x4e, 0x47], jpeg: [0xff, 0xd8, 0xff], webp: [0x52, 0x49, 0x46, 0x46] }[m[1]];
+    if (!magic.every((b, i) => bytes[i] === b)) return null;
+    const sha = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((b) => b.toString(16).padStart(2, '0')).join('');
+    return { data: v, sha };
+}
+// the account a payment was sent from: a GCash / GoTyme mobile number (09XX…) or GoTyme / bank account number, else a name or
+// email (Wise, PayPal, bank) → cleaned text | null
+export function cleanSender(method, v) {
+    const t = String(v || '').trim().replace(/\s+/g, ' ');
+    const d = t.replace(/[\s-]/g, '');
+    const mobile = /^(\+?63|0)9\d{9}$/.test(d) ? '0' + d.replace(/^(\+?63|0)/, '') : null;
+    if (method === 'GCash') return mobile;
+    if (method === 'GoTyme') return mobile || (/^\d{10,16}$/.test(d) ? d : null);
+    return t.length >= 3 && t.length <= 80 && !/[<>]/.test(t) ? t : null;
+}
+const newCode = () => 'TVC-' + Array.from(crypto.getRandomValues(new Uint8Array(4)), (b) => CODE_CHARS[b % CODE_CHARS.length]).join('');
+// the few centavos / cents that make this attempt's amount its own (1–99, not taken by another open attempt at that price)
+async function pickTag(db, currency, base) {
+    const { results } = await db.prepare(`SELECT amount FROM payment_intents WHERE status = 'Open' AND currency = ? AND base = ? AND expires_at > datetime('now')`).bind(currency, base).all();
+    const used = new Set((results || []).map((r) => Number(r.amount) - base));
+    const free = []; for (let t = 1; t <= 99; t++) if (!used.has(t)) free.push(t);
+    const pool = free.length ? free : Array.from({ length: 99 }, (_, i) => i + 1);   // (99 open at one price: the code still tells them apart)
+    return pool[crypto.getRandomValues(new Uint32Array(1))[0] % pool.length];
+}
+const expireIntents = (db) => db.prepare(`UPDATE payment_intents SET status = 'Expired' WHERE status = 'Open' AND expires_at <= datetime('now')`).run();
+
+// 📧 the subscriber's own email when the Master Account decides their payment ("unlocked" / "could not be confirmed"). Logged
+// in email_log like every automated email; an account with no email address is logged as not sent, with that reason.
+export async function tellSubscriber(env, p, status) {
+    try {
+        const kind = status === 'Verified' ? 'payment-unlock' : 'payment-rejected';
+        const user = env.DB ? await env.DB.prepare(`SELECT email, first_name FROM users WHERE username = ?`).bind(p.username).first().catch(() => null) : null;
+        const to = user && String(user.email || '').trim();
+        const label = p.item_label || p.item, ref = 'payment #' + p.id;
+        if (!to || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) {
+            if (env.TRAINING_DB) { await ensureEmailLog(env.TRAINING_DB); await env.TRAINING_DB.prepare(`INSERT INTO email_log (kind, to_addr, subject, username, ref, ok, error, provider) VALUES (?, '', ?, ?, ?, 0, 'This account has no email address', ?)`).bind(kind, label, p.username, ref, mailProvider(env) || 'none').run(); }
+            return;
+        }
+        const hi = user.first_name ? 'Hi ' + String(user.first_name).trim() + ',' : 'Hi,';
+        const text = status === 'Verified'
+            ? [hi, '', `We received your payment of ${fmtMoney(p.amount, p.currency)}. ${label} is now unlocked on your account. There is nothing more to do.`, '', 'Payment reference: ' + p.reference, '', 'Enjoy your training!', 'The Virtual Circle VA Bootcamp']
+            : [hi, '', `We could not find your payment of ${fmtMoney(p.amount, p.currency)} by ${p.method} (reference ${p.reference}) for ${label}, so it was not confirmed and nothing was unlocked.`, '',
+               'If you did pay, reply to this email with the receipt and the number you paid from, and we will check again.', '', 'The Virtual Circle VA Bootcamp'];
+        await sendTransactionalEmail(env, { to, tag: kind, log: { kind, username: p.username, ref }, subject: status === 'Verified' ? `Payment received: ${label} is unlocked` : `We could not confirm your payment for ${label}`, text: text.join('\n') });
+    } catch (e) { /* a courtesy: the decision is already made */ }
+}
+
 // ✅ THE one way a payment is verified, rejected or refunded: the Master Account's buttons in Financials (VERIFY / REJECT /
 // REFUND below) and the email links (functions/api/payment-decision.js, decided by 'MASTERLEI (email link)') both come here.
 // Verify unlocks what it paid for and counts its referral; a refund locks it again unless another confirmed payment still pays
@@ -127,7 +227,11 @@ export async function decidePayment(env, p, action, { by, actor, batch, note, vi
     // (a refund locks the Suite again, unless another confirmed payment still pays for it)
     if (info && action === 'REFUND' && !(await stillPaid(db, p))) await setAccess(db, info, p.username, 'Revoked', by);
     if (action === 'VERIFY') await onPaid(db, p);     // 🎁 its referral counts, its reward is used
+    // 🛡 a rejection flags the account (BLOCK_AFTER of them stop it paying); a rejected payment verified after all is taken back
+    if (action === 'REJECT') await bumpFlag(db, p.username, 1, clean || 'Payment not found');
+    if (action === 'VERIFY' && p.status === 'Rejected') await bumpFlag(db, p.username, -1, null);
     if (action === 'REFUND') await onRefund(db, p);
+    if (action === 'VERIFY' || action === 'REJECT') await tellSubscriber(env, { ...p, status }, status);
     await logActivity(db, actor, batch, 'PAYMENT_' + status.toUpperCase(), { id: p.id, username: p.username, item: p.item, currency: p.currency, amount: p.amount, ...(via ? { via, decidedBy: by } : {}) });
     return { ok: true, status };
 }
@@ -145,6 +249,8 @@ export function cleanReference(method, v) {
     const t = String(v || '').trim();
     if (method === 'GCash') { const d = t.replace(/\s+/g, ''); return /^\d{13}$/.test(d) ? d : null; }
     if (method === 'GoTyme') { const g = t.replace(/[\s-]+/g, ''); return /^[A-Za-z0-9]{8,30}$/.test(g) && (g.match(/\d/g) || []).length >= 6 ? g.toUpperCase() : null; }
+    // Wise: its transfer number (#123456789, kept as the digits); a transfer sent into Wise from a bank keeps that bank's reference
+    if (method === 'Wise') { const w = t.replace(/[\s#]+/g, ''); if (/^\d{7,12}$/.test(w)) return w; }
     const c = t.replace(/\s+/g, '');
     return /^[A-Za-z0-9#-]{6,40}$/.test(c) ? c.toUpperCase() : null;
 }
@@ -179,23 +285,34 @@ export async function pricesOf(db) {
     return Object.fromEntries((results || []).map((r) => [r.item, { php: r.php, usd: r.usd, phpWas: was(r.php, r.php_was), usdWas: was(r.usd, r.usd_was) }]));
 }
 
-function summarize(rows) {
-    const now = new Date(), today = now.toISOString().slice(0, 10), month = today.slice(0, 7);
+// 📒 the day a stored UTC time falls on in Manila ('2026-12-18 17:30:00' → '2026-12-19'): the business runs on Manila time, so
+// "today" and "this month" are Manila's (they used to be UTC's: a payment before 8 AM Manila counted on the day before)
+export function manilaDay(stored) {
+    const d = stored ? new Date(String(stored).replace(' ', 'T') + (/[zZ]|[+-]\d\d:?\d\d$/.test(String(stored)) ? '' : 'Z')) : new Date();
+    return isNaN(d) ? '' : new Date(d.getTime() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+}
+export function summarize(rows, now = new Date()) {
+    const today = manilaDay(now.toISOString()), month = today.slice(0, 7);
     const zero = () => ({ PHP: 0, USD: 0 });
-    const s = { all: zero(), month: zero(), today: zero(), refunded: zero(), pending: 0, pendingAmount: zero(), verifiedCount: 0, byKind: { suite: zero(), topic: zero() }, byMonth: {} };
+    const s = { all: zero(), month: zero(), today: zero(), refunded: zero(), rejected: zero(), pending: 0, pendingAmount: zero(), verifiedCount: 0, freeCount: 0, rejectedCount: 0, byKind: { suite: zero(), topic: zero() }, byMethod: {}, byMonth: {} };
     for (const p of rows) {
-        const c = CURRENCIES.includes(p.currency) ? p.currency : 'PHP';
-        if (p.status === 'Submitted') { s.pending++; s.pendingAmount[c] += p.amount; continue; }
-        if (p.status === 'Refunded') { s.refunded[c] += p.amount; continue; }
+        const c = CURRENCIES.includes(p.currency) ? p.currency : 'PHP', amt = Number(p.amount) || 0;
+        if (p.status === 'Submitted') { s.pending++; s.pendingAmount[c] += amt; continue; }
+        if (p.status === 'Refunded') { s.refunded[c] += amt; continue; }
+        if (p.status === 'Rejected') { s.rejectedCount++; s.rejected[c] += amt; continue; }
         if (p.status !== 'Verified') continue;
-        const day = String(p.decided_at || p.submitted_at || '').slice(0, 10);
-        s.verifiedCount++; s.all[c] += p.amount;
-        if (day.slice(0, 7) === month) s.month[c] += p.amount;
-        if (day === today) s.today[c] += p.amount;
+        // a free (🎁 Promo, ₱0) unlock is not a sale: it is counted apart, never as a paid unlock
+        if (!amt) { s.freeCount++; continue; }
+        const day = manilaDay(p.decided_at || p.submitted_at);
+        s.verifiedCount++; s.all[c] += amt;
+        if (day.slice(0, 7) === month) s.month[c] += amt;
+        if (day === today) s.today[c] += amt;
         const kind = p.item === 'suite' ? 'suite' : 'topic';
-        s.byKind[kind][c] += p.amount;
+        s.byKind[kind][c] += amt;
+        const mth = p.method || 'Other';
+        (s.byMethod[mth] = s.byMethod[mth] || { count: 0, ...zero() }); s.byMethod[mth].count++; s.byMethod[mth][c] += amt;
         const m = day.slice(0, 7) || 'unknown';
-        (s.byMonth[m] = s.byMonth[m] || zero())[c] += p.amount;
+        (s.byMonth[m] = s.byMonth[m] || zero())[c] += amt;
     }
     return s;
 }
@@ -206,9 +323,18 @@ export async function onRequestGet({ request, env }) {
     const db = env.TRAINING_DB, me = auth.session;
     try {
         await ensureTables(db);
+        // 🧾 a payment's receipt screenshot: the Master Account's only
+        const rid = new URL(request.url).searchParams.get('receipt');
+        if (rid !== null) {
+            if (!isMaster(me)) return json({ success: false, error: 'Receipts are for the Master Account only.' }, 403, noCache);
+            const rc = await db.prepare(`SELECT data FROM payment_receipts WHERE payment_id = ?`).bind(Number(rid) || 0).first();
+            const m = rc && /^data:(image\/(?:png|jpeg|webp));base64,(.+)$/.exec(rc.data);
+            if (!m) return json({ success: false, error: 'No receipt for this payment.' }, 404, noCache);
+            return new Response(Uint8Array.from(atob(m[2]), (c) => c.charCodeAt(0)), { headers: { 'Content-Type': m[1], 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'" } });
+        }
         const [settings, prices, mine] = await Promise.all([settingsOf(db, isMaster(me)), pricesOf(db),
             db.prepare(`SELECT id, item, item_label, currency, amount, method, reference, status, note, submitted_at, decided_at FROM payments WHERE username = ? ORDER BY id DESC LIMIT 100`).bind(me.username).all()]);
-        settings.online = !!env.PAYMONGO_SECRET_KEY;   // 🌐 pay on the website through PayMongo (functions/api/paymongo.js)
+        settings.online = onlineEnabled(env);   // 🌐 pay on the website through PayMongo (functions/api/paymongo.js): off until switched on
         const own = me.userType === 'Trainee' ? await personalPrices(db, me.username, prices) : prices;
         const out = { success: true, master: isMaster(me), settings, prices: own, listPrices: prices, mine: mine.results || [] };
         if (new URL(request.url).searchParams.get('view') === 'ledger') {
@@ -216,6 +342,10 @@ export async function onRequestGet({ request, env }) {
             const { results } = await db.prepare(`SELECT * FROM payments ORDER BY id DESC LIMIT 5000`).all();
             out.ledger = results || [];
             out.summary = summarize(out.ledger);
+            const rc = await db.prepare(`SELECT payment_id FROM payment_receipts`).all();
+            out.receipts = (rc.results || []).map((r) => r.payment_id);
+            const fl = await db.prepare(`SELECT * FROM payment_flags WHERE rejections > 0 OR blocked = 1`).all();
+            out.flags = Object.fromEntries((fl.results || []).map((f) => [f.username, { rejections: f.rejections, blocked: !!f.blocked, lastReason: f.last_reason || '' }]));
         }
         return json(out, 200, noCache);
     } catch (e) { return json({ success: false, error: e.message }, 500, noCache); }
@@ -232,43 +362,127 @@ export async function onRequestPost(context) {
     try {
         await ensureTables(db);
 
-        if (action === 'SUBMIT') {
-            if (me.userType !== 'Trainee') return json({ success: false, error: 'Only subscribers pay for Suites.' }, 403);
+        // 🛡 shared by START and SUBMIT: who may pay for what, by which way, at what amount → { info, mk, currency, list, offer } | { response }
+        const payable = async () => {
+            if (me.userType !== 'Trainee') return { response: json({ success: false, error: 'Only subscribers pay for Suites.' }, 403) };
             const info = await itemInfo(db, body.item);
-            if (!info) return json({ success: false, error: 'Payment is per Suite: choose a Suite or the Full Suite.' }, 404);
+            if (!info) return { response: json({ success: false, error: 'Payment is per Suite: choose a Suite or the Full Suite.' }, 404) };
             const mk = keyOfMethod(body.method), ways = (await settingsOf(db, true)).methods;
-            if (!mk || !ways[mk].ready) return json({ success: false, error: 'Choose one of the payment methods shown.' }, 400);
+            if (!mk || !ways[mk].ready) return { response: json({ success: false, error: 'Choose one of the payment methods shown.' }, 400) };
+            const flag = await flagOf(db, me.username);
+            if (flag.blocked) return { response: json({ success: false, error: BLOCKED_MSG, code: 'payments-blocked' }, 403) };
             const currency = PAY[mk].currency;
             const price = (await pricesOf(db))[body.item];
             const list = price && price[currency.toLowerCase()];
-            if (!list) return json({ success: false, error: 'This Suite has no ' + (currency === 'PHP' ? 'peso' : 'dollar') + ' price yet. Please contact us.' }, 400);
+            if (!list) return { response: json({ success: false, error: 'This Suite has no ' + (currency === 'PHP' ? 'peso' : 'dollar') + ' price yet. Please contact us.' }, 400) };
             // 🎁 their best offer (functions/_promo.js); a free one is claimed on /api/promo, not paid for
             const offer = await offerFor(db, me.username, body.item, await launchState(db));
-            if (offer && offer.pct >= 100) return json({ success: false, error: 'This Suite is free for you: claim it instead of paying.' }, 409);
-            const amount = applyPct(list, offer ? offer.pct : 0), promo = promoTag(offer);
-            const reference = cleanReference(PAY[mk].method, body.reference);
+            if (offer && offer.pct >= 100) return { response: json({ success: false, error: 'This Suite is free for you: claim it instead of paying.' }, 409) };
+            const open = await db.prepare(`SELECT id FROM payments WHERE username = ? AND item = ? AND status = 'Submitted'`).bind(me.username, body.item).first();
+            if (open) return { response: json({ success: false, error: 'Your payment for this Suite is already being confirmed.' }, 409) };
+            return { info, mk, currency, list, offer, flag };
+        };
+        const whoIs = async () => {
+            const user = env.DB ? await env.DB.prepare(`SELECT first_name, mi, last_name, suffix FROM users WHERE username = ?`).bind(me.username).first().catch(() => null) : null;
+            return { username: me.username, fullName: buildFullName(user) || me.fullName };
+        };
+        const later = (job) => { const t = job().catch(() => {}); if (typeof context.waitUntil === 'function') context.waitUntil(t); else return t; };
+
+        // 🛡 START: a subscriber picks a way to pay → this attempt's own code and exact amount (the same one while it is open)
+        if (action === 'START') {
+            const ok = await payable();
+            if (ok.response) return ok.response;
+            await expireIntents(db);
+            const base = applyPct(ok.list, ok.offer ? ok.offer.pct : 0), promo = promoTag(ok.offer), method = PAY[ok.mk].method;
+            let it = await db.prepare(`SELECT * FROM payment_intents WHERE username = ? AND item = ? AND method = ? AND status = 'Open' AND base = ? AND (promo IS ? OR promo = ?) ORDER BY created_at DESC LIMIT 1`)
+                .bind(me.username, body.item, method, base, promo, promo).first();
+            if (!it) {
+                const made = await db.prepare(`SELECT COUNT(*) AS n FROM payment_intents WHERE username = ? AND created_at > datetime('now', '-1 day')`).bind(me.username).first();
+                if (made && made.n >= STARTS_PER_DAY) return json({ success: false, error: 'Too many payment attempts today. Please finish the one you started, or try again tomorrow.' }, 429);
+                const amount = base + await pickTag(db, ok.currency, base);
+                for (let i = 0; i < 5 && !it; i++) {
+                    const code = newCode();
+                    const r = await db.prepare(`INSERT OR IGNORE INTO payment_intents (code, username, item, method, currency, base, amount, promo, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now', ?))`)
+                        .bind(code, me.username, body.item, method, ok.currency, base, amount, promo, '+' + INTENT_HOURS + ' hours').run();
+                    if (r && r.meta && r.meta.changes) it = await db.prepare(`SELECT * FROM payment_intents WHERE code = ?`).bind(code).first();
+                }
+                if (!it) return json({ success: false, error: 'Please try again.' }, 500);
+                await log('PAYMENT_ATTEMPT', { item: body.item, method, currency: ok.currency, amount: it.amount, code: it.code });
+            }
+            // 📧 "someone is paying": at most one per subscriber and Suite every ATTEMPT_EMAIL_MINUTES, except a flagged account's new
+            // attempt, which always tells the Master Account
+            const recent = await db.prepare(`SELECT 1 FROM payment_intents WHERE username = ? AND item = ? AND notified_at > datetime('now', ?)`).bind(me.username, body.item, '-' + ATTEMPT_EMAIL_MINUTES + ' minutes').first();
+            if (!recent || (ok.flag.rejections && !it.notified_at)) {
+                await db.prepare(`UPDATE payment_intents SET notified_at = datetime('now') WHERE code = ?`).bind(it.code).run();
+                const row = it, label = ok.info.label, flag = ok.flag, origin = new URL(request.url).origin;
+                const w = later(async () => notifyOwnerOfAttempt(env, origin, { ...row, item_label: label }, await whoIs(), flag));
+                if (w) await w;
+            }
+            return json({ success: true, code: it.code, amount: it.amount, currency: it.currency, base: it.base, method, expiresAt: it.expires_at });
+        }
+
+        if (action === 'SUBMIT') {
+            const ok = await payable();
+            if (ok.response) return ok.response;
+            const { info, mk } = ok, method = PAY[mk].method;
+            await expireIntents(db);
+            const code = String(body.code || '').trim().toUpperCase();
+            const it = /^TVC-[A-Z0-9]{4}$/.test(code) ? await db.prepare(`SELECT * FROM payment_intents WHERE code = ?`).bind(code).first() : null;
+            if (!it || it.username !== me.username || it.item !== body.item || it.method !== method)
+                return json({ success: false, error: 'Start again from the payment button: this payment code is not yours or not for this Suite.' }, 400);
+            if (it.status !== 'Open') return json({ success: false, error: it.status === 'Expired' ? `This payment code expired (codes last ${INTENT_HOURS} hours). Close this and press the payment button again for a new one.` : 'This payment code was already used.' }, 409);
+            const reference = cleanReference(method, body.reference);
             if (!reference) return json({ success: false, error: mk === 'gcash' ? 'Type the 13-digit GCash reference number from your receipt.'
-                : mk === 'gotyme' ? 'Type the GoTyme reference number from your receipt (8 to 30 letters and digits).' : 'Type the reference or transaction ID from your receipt.' }, 400);
+                : mk === 'gotyme' ? 'Type the GoTyme reference number from your receipt (8 to 30 letters and digits).'
+                : mk === 'wise' ? 'Type the Wise transfer number from your receipt (e.g. #123456789).' : 'Type the reference or transaction ID from your receipt.' }, 400);
+            const sender = cleanSender(method, body.sender);
+            if (!sender) return json({ success: false, error: mk === 'gcash' ? 'Type the GCash number you paid from (09XX XXX XXXX).'
+                : mk === 'gotyme' ? 'Type the GoTyme mobile or account number you paid from.' : 'Type the name or email of the account you paid from.' }, 400);
+            const receipt = await readReceipt(body.receipt);
+            if (!receipt) return json({ success: false, error: 'Add a screenshot of your receipt (PNG or JPG, under 1 MB).' }, 400);
             const dup = await db.prepare(`SELECT id FROM payments WHERE reference = ? AND status != 'Rejected'`).bind(reference).first();
             if (dup) return json({ success: false, error: 'That reference number was already used. Check your receipt, or contact us.' }, 409);
-            const open = await db.prepare(`SELECT id FROM payments WHERE username = ? AND item = ? AND status = 'Submitted'`).bind(me.username, body.item).first();
-            if (open) return json({ success: false, error: 'Your payment for this Suite is already being confirmed.' }, 409);
+            const sameReceipt = await db.prepare(`SELECT r.payment_id, p.username, p.status FROM payment_receipts r JOIN payments p ON p.id = r.payment_id WHERE r.sha = ?`).bind(receipt.sha).all();
+            const reused = (sameReceipt.results || []);
+            if (reused.some((x) => x.status !== 'Rejected')) return json({ success: false, error: 'That receipt was already sent for another payment. Add the receipt of this payment.' }, 409);
+            const sent = await db.prepare(`SELECT COUNT(*) AS n FROM payments WHERE username = ? AND intent_code IS NOT NULL AND submitted_at > datetime('now', '-1 day')`).bind(me.username).first();
+            if (sent && sent.n >= SUBMITS_PER_DAY) return json({ success: false, error: 'Too many payments submitted today. Please contact us if you need help.' }, 429);
             const payer = String(body.payerName || '').trim().slice(0, 80);
-            const r = await db.prepare(`INSERT INTO payments (username, item, item_label, currency, amount, method, reference, payer_name, status, promo) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'Submitted', ?)`)
-                .bind(me.username, body.item, info.label, currency, amount, PAY[mk].method, reference, payer, promo).run();
+            const r = await db.prepare(`INSERT INTO payments (username, item, item_label, currency, amount, method, reference, payer_name, status, promo, intent_code, sender_account, receipt_sha) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'Submitted', ?, ?, ?, ?)`)
+                .bind(me.username, body.item, info.label, it.currency, it.amount, method, reference, payer, it.promo, it.code, sender, receipt.sha).run();
             const id = r && r.meta && r.meta.last_row_id;
-            await log('PAYMENT_SUBMITTED', { item: body.item, method: PAY[mk].method, currency, amount, reference, promo });
+            await db.prepare(`INSERT OR REPLACE INTO payment_receipts (payment_id, data, sha) VALUES (?, ?, ?)`).bind(id, receipt.data, receipt.sha).run();
+            await db.prepare(`UPDATE payment_intents SET status = 'Used', payment_id = ? WHERE code = ?`).bind(id, it.code).run();
+            // (the other open attempts for this Suite are spent: one payment at a time)
+            await db.prepare(`UPDATE payment_intents SET status = 'Expired' WHERE username = ? AND item = ? AND status = 'Open'`).bind(me.username, body.item).run();
+            await log('PAYMENT_SUBMITTED', { item: body.item, method, currency: it.currency, amount: it.amount, reference, code: it.code, promo: it.promo });
             // 📧 tell the Master Account at once (functions/_payment-notify.js); never in the way of the submission
-            const tell = (async () => {
+            const flag = ok.flag, origin = new URL(request.url).origin, reusedBy = reused.map((x) => x.username);
+            const w = later(async () => {
                 const row = await db.prepare(`SELECT * FROM payments WHERE id = ?`).bind(id).first();
-                const user = env.DB ? await env.DB.prepare(`SELECT first_name, mi, last_name, suffix FROM users WHERE username = ?`).bind(me.username).first().catch(() => null) : null;
-                if (row) await notifyOwnerOfPayment(env, new URL(request.url).origin, row, { username: me.username, fullName: buildFullName(user) || me.fullName });
-            })().catch(() => {});
-            if (typeof context.waitUntil === 'function') context.waitUntil(tell); else await tell;
+                if (row) await notifyOwnerOfPayment(env, origin, row, await whoIs(), { flag, reusedBy });
+            });
+            if (w) await w;
             return json({ success: true, id, status: 'Submitted', checking: true });
         }
 
         if (!isMaster(me)) return json({ success: false, error: 'Only the Master Account manages payments.' }, 403);
+
+        if (action === 'CLEAR_FLAG') {
+            const username = String(body.username || '').trim();
+            await db.prepare(`UPDATE payment_flags SET rejections = 0, blocked = 0, cleared_by = ?, updated_at = datetime('now') WHERE username = ?`).bind(me.username, username).run();
+            await log('PAYMENT_FLAG_CLEARED', { username });
+            return json({ success: true });
+        }
+
+        // 🧹 stale attempts: opened, never paid (Expired), removed from the monitor; nothing that was paid is touched
+        if (action === 'CLEAR_STALE') {
+            await expireIntents(db);
+            const r = await db.prepare(`DELETE FROM payment_intents WHERE status = 'Expired'`).run();
+            await log('PAYMENT_ATTEMPTS_CLEARED', { removed: (r && r.meta && r.meta.changes) || 0 });
+            return json({ success: true, removed: (r && r.meta && r.meta.changes) || 0 });
+        }
+
 
         if (action === 'VERIFY' || action === 'REJECT' || action === 'REFUND') {
             const p = await db.prepare(`SELECT * FROM payments WHERE id = ?`).bind(Number(body.id) || 0).first();
@@ -289,7 +503,9 @@ export async function onRequestPost(context) {
             const amount = toMinor(body.amount);
             if (!amount) return json({ success: false, error: 'Type the amount paid.' }, 400);
             const method = METHODS.includes(body.method) ? body.method : 'Other';
-            const reference = String(body.reference || '').trim().slice(0, 60) || null;
+            // (cleaned as checkout cleans it, so the same reference typed either way is caught as a duplicate)
+            const typed = String(body.reference || '').trim().slice(0, 60);
+            const reference = typed ? (cleanReference(method, typed) || typed.replace(/\s+/g, '').toUpperCase()) : null;
             if (reference && await db.prepare(`SELECT id FROM payments WHERE reference = ? AND status != 'Rejected'`).bind(reference).first())
                 return json({ success: false, error: 'That reference number was already used.' }, 409);
             const ins = await db.prepare(`INSERT INTO payments (username, item, item_label, currency, amount, method, reference, status, note, decided_at, decided_by) VALUES (?, ?, ?, ?, ?, ?, ?, 'Verified', ?, datetime('now'), ?)`)

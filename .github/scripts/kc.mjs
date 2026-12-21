@@ -10,7 +10,8 @@ import * as kc from '../../functions/api/kc.js';
 import { KC_BANK } from '../../functions/_kc-bank.js';
 import { createSessionToken, upsertSessionHeartbeat, MASTER_USERNAME } from '../../functions/_utils.js';
 
-const SLUG = 'va-foundations-01-welcome-to-the-va-world';
+const SLUG = 'case-management-training-day-1';   // a paid lesson (VA Foundations is the free tier)
+const FREE_SLUG = 'va-foundations-01-welcome-to-the-va-world';
 const sql = new DatabaseSync(':memory:');
 sql.exec(`CREATE TABLE users (id TEXT, username TEXT, status TEXT, user_type TEXT);
 CREATE TABLE heartbeats (username TEXT PRIMARY KEY, full_name TEXT, batch_id TEXT, user_type TEXT, current_case TEXT, last_seen TEXT);
@@ -18,7 +19,7 @@ CREATE TABLE site_state (id INTEGER PRIMARY KEY, locked INTEGER, locked_by_batch
 CREATE TABLE activity_log (actor_username TEXT, actor_batch TEXT, action TEXT, details TEXT);
 CREATE TABLE trainee_topic_access (trainee_username TEXT, topic_key TEXT, status TEXT, requested_at TEXT, decided_at TEXT, decided_by TEXT, PRIMARY KEY (trainee_username, topic_key));
 INSERT INTO users VALUES ('1','ann','Approved','Trainee'), ('2','bob','Approved','Trainee'), ('3','boss','Approved','Admin');
-INSERT INTO trainee_topic_access VALUES ('ann','VA FOUNDATIONS','Approved',NULL,NULL,NULL);`);
+INSERT INTO trainee_topic_access VALUES ('ann','CM TRAINING','Approved',NULL,NULL,NULL);`);
 const stmt = (q) => { let a = []; const o = { bind: (...x) => { a = x; return o; }, run: async () => { const r = sql.prepare(q).run(...a); return { meta: { changes: r.changes, last_row_id: Number(r.lastInsertRowid) } }; }, first: async () => sql.prepare(q).get(...a) || null, all: async () => ({ results: sql.prepare(q).all(...a) }) }; return o; };
 const env = { DB: { prepare: stmt }, TRAINING_DB: { prepare: stmt }, SESSION_SECRET: 'test-secret' };
 let failed = 0;
@@ -42,6 +43,7 @@ let r = await call(null, 'GET', null, '?slug=' + SLUG);
 check(r.status === 401, 'signed out: refused');
 r = await call(bob, 'GET', null, '?slug=' + SLUG);
 check(r.status === 403 && r.body.locked, 'a trainee whose Suite is locked cannot take its check');
+check((await call(bob, 'GET', null, '?slug=' + FREE_SLUG)).status === 200, 'any signed-in trainee can take a free-tier lesson\'s check');
 r = await call(ann, 'GET', null, '?slug=no-such-lesson');
 check(r.status === 404, 'a lesson with no Knowledge Check: 404');
 r = await call(ann, 'GET', null, '?slug=' + SLUG);

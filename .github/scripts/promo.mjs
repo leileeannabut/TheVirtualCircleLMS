@@ -21,9 +21,9 @@ const pwUrl = put('_paywall.mjs', fs.readFileSync('functions/_paywall.js', 'utf8
 const promoUrl = put('_promo.mjs', fs.readFileSync('functions/_promo.js', 'utf8'));
 const fix = (t) => t.replace("'../_utils.js'", `'${utilsUrl}'`).replace("'../_paywall.js'", `'${pwUrl}'`).replace("'../_promo.js'", `'${promoUrl}'`);
 const notifyUrl = put('_payment-notify.mjs', fs.readFileSync('functions/_payment-notify.js', 'utf8').replace("'./_utils.js'", `'${utilsUrl}'`).replace("'./_email.js'", `'${put('_email-n.mjs', fs.readFileSync('functions/_email.js', 'utf8'))}'`));
-const payUrl = put('payments.mjs', fix(fs.readFileSync('functions/api/payments.js', 'utf8')).replace("'../_payment-notify.js'", `'${notifyUrl}'`));
-put('_programs.js', fs.readFileSync('functions/_programs.js', 'utf8'));   // (_ft-block.js reads the program list from beside it)
 const emailUrl = put('_email.mjs', fs.readFileSync('functions/_email.js', 'utf8'));
+const payUrl = put('payments.mjs', fix(fs.readFileSync('functions/api/payments.js', 'utf8')).replace("'../_payment-notify.js'", `'${notifyUrl}'`).replace("'../_email.js'", `'${emailUrl}'`));
+put('_programs.js', fs.readFileSync('functions/_programs.js', 'utf8'));   // (_ft-block.js reads the program list from beside it)
 const ftbUrl = put('_ft-block.mjs', fs.readFileSync('functions/_ft-block.js', 'utf8').replace("'./_utils.js'", `'${utilsUrl}'`));
 const pmUrl = put('paymongo.mjs', fix(fs.readFileSync('functions/api/paymongo.js', 'utf8')).replace("'./payments.js'", `'${payUrl}'`).replace("'../_email.js'", `'${emailUrl}'`).replace("'../_ft-block.js'", `'${ftbUrl}'`));
 const prUrl = put('promo-api.mjs', fix(fs.readFileSync('functions/api/promo.js', 'utf8')).replace("'./payments.js'", `'${payUrl}'`));
@@ -61,8 +61,15 @@ const price = async (who, item) => (await call(pay, 'payments', T[who], 'GET')).
 const promo = (who) => call(pr, 'promo', T[who], 'GET');
 const LAUNCH = 'topic:VA FOUNDATIONS', CM = 'topic:CM TRAINING', LIT = 'topic:LITIGATION';
 let ref = 1000000000000;
-const submit = (who, item) => call(pay, 'payments', T[who], 'POST', { action: 'SUBMIT', item, method: 'GCash', reference: String(++ref) });
-const lastPay = () => sql.prepare(`SELECT * FROM payments ORDER BY id DESC LIMIT 1`).get();
+// 🛡 START (this attempt's code and exact amount: the price after the offer, plus a few centavos), then SUBMIT with it
+const submit = async (who, item) => {
+    const st = await call(pay, 'payments', T[who], 'POST', { action: 'START', item, method: 'GCash' });
+    if (st.status !== 200) return st;
+    return call(pay, 'payments', T[who], 'POST', { action: 'SUBMIT', item, method: 'GCash', reference: String(++ref), code: st.body.code, sender: '09175550001',
+        receipt: 'data:image/png;base64,' + Buffer.from([0x89, 0x50, 0x4e, 0x47, ref & 255, (ref >> 8) & 255, (ref >> 16) & 255]).toString('base64') });
+};
+// (amount: the price the offer gave, without the centavos that make the attempt's amount its own: those are the intent's base)
+const lastPay = () => { const p = sql.prepare(`SELECT * FROM payments ORDER BY id DESC LIMIT 1`).get(); const it = p && p.intent_code && sql.prepare(`SELECT base FROM payment_intents WHERE code = ?`).get(p.intent_code); return it ? { ...p, paid: p.amount, amount: it.base } : p; };
 const verify = (id) => call(pay, 'payments', master, 'POST', { action: 'VERIFY', id });
 
 // prices: ₱299 a Suite (was ₱499), ₱2,999 the Full Suite
@@ -151,7 +158,7 @@ r = await call(pr, 'promo', T.jo, 'POST', { action: 'JOIN', code });
 check(r.status === 409, 'a link is for new members: someone who already paid cannot join with it');
 
 // a second paying referral (online, PayMongo) → bob earns 50% off his next Suite
-env.PAYMONGO_SECRET_KEY = 'sk_test';
+env.PAYMONGO_SECRET_KEY = 'sk_test'; env.PAYMONGO_ENABLED = '1';
 let created = null;
 globalThis.fetch = async (url, init = {}) => { created = JSON.parse(init.body); return new Response(JSON.stringify({ data: { id: 'cs_1', attributes: { checkout_url: 'https://pay/cs_1' } } }), { status: 200 }); };
 r = await call(pm, 'paymongo', T.hal, 'POST', { action: 'START', item: CM });

@@ -46,7 +46,8 @@ const call = async (who, method, body) => {
 const slugsOf = (track) => Object.keys(DECK_TRACKS).filter(s => DECK_TRACKS[s] === track);
 const cm = slugsOf('CM TRAINING'), ea = slugsOf('EA  PA TRAINING-OUTSOURCED MANP'), free = pw.FREE_LESSONS;
 check(cm.length > 1 && ea.length > 0 && free.length >= 1 && free.includes('keyboard-shortcuts') && !free.includes('shadowing-etiquette') && !DECK_TRACKS['shadowing-etiquette'], 'the lesson list has paid trainings and the free lessons (Keyboard Shortcuts among them; Shadowing Etiquette is gone)');
-check(!(await pw.lessonUnlocked(env, ann, slugsOf('FREE UPSKILL PROGRAMS').find(s => !free.includes(s)))), 'the free tier is a few lessons: the rest of their Suite is paid');
+check(slugsOf('FREE UPSKILL PROGRAMS').every((s) => free.includes(s)) && slugsOf('VA FOUNDATIONS').every((s) => free.includes(s)) && (await pw.lessonUnlocked(env, ann, slugsOf('VA FOUNDATIONS')[5])), 'the free tier: the VA Foundational and Communication Mastery Suites, whole');
+check(!(await pw.lessonUnlocked(env, ann, cm[0])), 'a paid Suite stays locked');
 
 check(!(await pw.lessonUnlocked(env, ann, cm[0])), 'with nothing paid a lesson is locked');
 for (const f of free) check(await pw.lessonUnlocked(env, ann, f), `the free lesson ${f} is open`);

@@ -1155,13 +1155,13 @@
         const isAdmin = session.userType === 'Admin';
 
         // 🎨 Each track's own identity on its card: an emblem and a colour, with the name in that colour (TRACK_LOOK).
-        const tkOpen = (t, live) => { const k = TRACK_LOOK[t.key], free = (PINNED_PROGRAMS.includes(t.key) ? ' has-free' : '') + (STILL_TRACKS.includes(t.key) ? ' still' : ''); return k ? `<div class="topic-card tk${live ? ' live' : ' soon'}${free}${t.key === 'STANDARD TRAINING' ? ' tk-ft' : ''}" style="--tk:${k[1]};--tkd:${(t.key.length * 0.37) % 3}s">` : `<div class="topic-card${live ? '' : ' soon'}${free}">`; };
+        const tkOpen = (t, live) => { const k = TRACK_LOOK[t.key], free = (FREE_TRACKS.includes(t.key) || (TRACK_DECKS[t.key] || []).some(d => d.free) ? ' has-free' : '') + (STILL_TRACKS.includes(t.key) ? ' still' : ''); return k ? `<div class="topic-card tk${live ? ' live' : ' soon'}${free}${t.key === 'STANDARD TRAINING' ? ' tk-ft' : ''}" style="--tk:${k[1]};--tkd:${(t.key.length * 0.37) % 3}s">` : `<div class="topic-card${live ? '' : ' soon'}${free}">`; };
         const tkTitle = (t) => { const k = TRACK_LOOK[t.key];
             // the track's emblem is a big tile on the card's left, the full height of the card (.tk-big); the name sits beside it
             const big = k ? `<span class="tk-big" aria-hidden="true">${emblem(k[0])}</span>` : '';
             const line = k ? `<span class="tk-name">${escapeHtml(t.name)}</span>` : escapeHtml(t.name);
             // the Free Upskill badge goes in the bottom row (.has-free), just before the status and the action
-            return big + `<h3>${line}</h3>` + (PINNED_PROGRAMS.includes(t.key) ? '<span class="topic-free">1 free lesson</span>' : ''); };
+            return big + `<h3>${line}</h3>` + (FREE_TRACKS.includes(t.key) ? '<span class="topic-free">Free</span>' : (TRACK_DECKS[t.key] || []).some(d => d.free) ? '<span class="topic-free">1 free lesson</span>' : ''); };
         const cardFor = (t) => {
             if (PORTAL_TOOLS[t.key]) return toolCard(t);
             const built = SSO_PROGRAMS.includes(t.key);
@@ -1217,7 +1217,7 @@
     // it, so the whole Training Hub is one screen. A Suite paid online (PayMongo) unlocks by itself as soon as the payment is
     // confirmed (functions/api/paymongo.js); a payment by typed reference or by the old payment link is checked by hand; free ones are open. Its lessons are written out on lesson cards (lessons.js), and
     // the server keeps a locked training's lessons closed too (functions/_paywall.js).
-    const FREE_TRACKS = [];   // no whole training is free: the free tier is one lesson (index.json "free", functions/_paywall.js)
+    const FREE_TRACKS = ['VA FOUNDATIONS', 'FREE UPSKILL PROGRAMS'];   // 🆓 whole Suites that are free (functions/_paywall.js FREE_TRACKS); other Suites keep a free lesson (index.json "free")
     let __pick = null;
     try { __pick = localStorage.getItem('tvc_pick') || null; } catch (e) { /* no storage: start on the first training */ }
     function pickerState(session, t) {
@@ -1227,7 +1227,7 @@
         const free = FREE_TRACKS.includes(t.key);
         const suite = !isAdmin && !isPublic && suiteStatus() === 'approved' && !st.startsWith('suspended');
         const unlocked = isAdmin || suite || st === 'approved' || st === 'passed' || (free && !isPublic);
-        const label = isPublic ? 'Sign in to subscribe' : isAdmin ? 'Admin: everything open' : st === 'passed' ? 'Completed' : suite ? 'Full Suite'
+        const label = isPublic ? (free ? 'Free · sign in to start' : 'Sign in to subscribe') : isAdmin ? (free ? 'Free' : 'Admin: everything open') : st === 'passed' ? 'Completed' : free ? 'Free' : suite ? 'Full Suite'
             : st === 'approved' ? 'Unlocked' : free ? 'Free' : st === 'pending' ? 'Unlock pending' : st.startsWith('suspended') ? 'Suspended' : 'Locked';
         const tone = unlocked ? 'open' : st === 'pending' ? 'wait' : st.startsWith('suspended') ? 'stop' : 'locked';
         return { isAdmin, isPublic, st, free, unlocked, suite, label, tone };
@@ -1309,7 +1309,7 @@
         const keys = live.flatMap(g => g.items.map(t => t.key));
         if (!keys.includes(__pick)) __pick = keys[0] || null;
         const optText = (t) => { const s = pickerState(session, t); const n = (TRACK_DECKS[t.key] || []).length;
-            return `${t.name}${n ? ` · ${n} lesson${n > 1 ? 's' : ''}` : ''}${s.isPublic || s.isAdmin ? '' : s.unlocked ? ' · Unlocked' : s.st === 'pending' ? ' · Pending' : ' · Locked'}`; };
+            return `${t.name}${n ? ` · ${n} lesson${n > 1 ? 's' : ''}` : ''}${s.free ? ' · Free' : s.isPublic || s.isAdmin ? '' : s.unlocked ? ' · Unlocked' : s.st === 'pending' ? ' · Pending' : ' · Locked'}`; };
         grid.className = 'tp';
         grid.innerHTML = `
             <aside class="tp-pick" aria-label="Choose a training">
@@ -1399,6 +1399,7 @@
         const t = escapeHtml(d.title);
         const go = `<button type="button" class="tp-lt tp-lo" data-slug="${escapeHtml(d.slug)}" onclick="openPickLesson(this.dataset.slug)" title="Open this lesson">${t}</button>`;
         if (s.isPublic) return `<li><span class="tp-lt">${t}</span></li>`;
+        if (s.free) return `<li class="op">${go}<span class="tp-ls ok">Free</span></li>`;
         if (s.isAdmin || s.unlocked) return `<li>${go}</li>`;
         if (lessonStatus(d.slug) === 'approved') return `<li class="op">${go}<span class="tp-ls ok">Free preview</span></li>`;
         return `<li class="lk"><span class="tp-lt">${t}</span></li>`;

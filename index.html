@@ -116,8 +116,9 @@
     .fb-card { position: relative; background: #fff; border: 1px solid var(--tvc-line); border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; }
     .fb-card p { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--tvc-ink); }
     .fb-card .who { font-size: 14px; color: var(--tvc-muted); } .fb-card .who b { color: var(--tvc-ink); }
-    .fb-card.sample { border-style: dashed; }
-    .fb-tag { position: absolute; top: 14px; right: 14px; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #7a5600; background: #fff7dc; border: 1px solid #f3d27a; border-radius: 999px; padding: 3px 9px; }
+    .fb-tag { position: absolute; top: 14px; right: 14px; display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #0c5a3c; background: #e3f7ee; border: 1px solid #9fdcbf; border-radius: 999px; padding: 3px 9px; }
+    .fb-empty { grid-column: 1 / -1; background: #fff; border: 1px dashed var(--tvc-line); border-radius: 14px; padding: 26px 22px; text-align: center; color: var(--tvc-muted); font-size: 15.5px; line-height: 1.6; }
+    .fb-empty b { display: block; font-family: var(--font-display); font-size: 20px; color: var(--tvc-ink); margin-bottom: 4px; }
     .fb-note { margin: 14px 0 0; font-size: 13.5px; color: var(--tvc-muted); }
     .fb-form { margin-top: 28px; background: #fff; border: 1px solid var(--tvc-line); border-radius: 16px; padding: 22px; display: grid; gap: 14px; max-width: 720px; }
     .fb-form h3 { margin: 0; font-family: var(--font-display); font-size: 22px; color: var(--tvc-ink); }
@@ -285,7 +286,7 @@
                 <div class="lp-ctas lp-rise d4">
                     <a href="/programs.html" class="lp-free">
                         <span class="lp-free-tag">Free</span>
-                        <span class="lp-free-txt"><strong>Free Lessons</strong><span>Start with Articulation Training, free when you register.</span></span>
+                        <span class="lp-free-txt"><strong>Free Suites</strong><span>The VA Foundational Suite and the Communication Mastery Suite are free when you register.</span></span>
                         <svg class="lp-ico" aria-hidden="true"><use href="#i-arrow"/></svg>
                     </a>
                     <a href="/programs.html" class="lp-btn glass">See the Suites</a>
@@ -447,6 +448,7 @@
             <p class="lp-lede">Each niche is its own Suite: lessons, activities and recorded lectures, with feedback as you go. Enrol in one, or unlock them all with the Full Suite.</p>
         </div>
         <div class="lp-niche-grid">
+            <article class="lp-niche free" data-reveal><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-rocket"/></svg></span><span class="lp-badge free">Free</span></div><h3>VA Foundational Suite</h3><p>Start here: Google Workspace, AI tools, business email, clients and freelancing. 12 lessons, free for every trainee.</p></article>
             <article class="lp-niche" data-reveal><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span><span class="num">01</span></div><h3>Personal Injury / Case Management</h3><p>Run PI case files from intake through treatment, demand and settlement.</p></article>
             <article class="lp-niche n-rose" data-reveal style="--rd:.05s"><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-med"/></svg></span><span class="num">02</span></div><h3>Medical Records Specialist</h3><p>Request, track and organise medical records and bills from every provider.</p></article>
             <article class="lp-niche n-purple" data-reveal style="--rd:.08s"><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-pen"/></svg></span><span class="num">03</span></div><h3>Medical Summary and Demand</h3><p>Summarise the medical records and build the demand packet.</p></article>
@@ -457,7 +459,7 @@
             <article class="lp-niche n-purple" data-reveal style="--rd:.1s"><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-phone"/></svg></span><span class="num">08</span></div><h3>Reception &amp; Intake</h3><p>Answer, screen and log new callers, practised on mock calls in RING CIRCLE.</p></article>
             <article class="lp-niche" data-reveal style="--rd:.15s"><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-cal"/></svg></span><span class="num">09</span></div><h3>Calendaring</h3><p>Court dates, deadlines and docketing, kept without a miss.</p></article>
             <article class="lp-niche n-rose" data-reveal><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-pen"/></svg></span><span class="num">10</span></div><h3>Legal Drafting &amp; Letters</h3><p>Letters, requests and correspondence drafted to firm standard.</p></article>
-            <article class="lp-niche free" data-reveal style="--rd:.05s"><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-rocket"/></svg></span><span class="lp-badge free">Free</span></div><h3>Free upskill programs</h3><p>Extra skills on the house, open to every trainee.</p></article>
+            <article class="lp-niche free" data-reveal style="--rd:.05s"><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-rocket"/></svg></span><span class="lp-badge free">Free</span></div><h3>Communication Mastery Suite</h3><p>Free upskill programs: articulation, executive presence, interviews and landing a client. Open to every trainee.</p></article>
         </div>
         <div class="lp-glow lp-suite-strip" data-reveal>
             <div class="lp-in">
@@ -590,7 +592,7 @@
             <div class="fb-score" id="fb-score" hidden><b id="fb-avg"></b><span><span class="fb-stars" id="fb-avg-stars"></span><br><span id="fb-count"></span></span></div>
         </div>
         <div class="fb-grid" id="fb-list"></div>
-        <p class="fb-note" id="fb-note" hidden>These are samples, with illustrative names, of the kind of feedback we ask for. Real learners' ratings replace them as they come in.</p>
+        <p class="fb-note" id="fb-note" hidden>✓ Verified learner: written by a learner from their own Virtual Circle account, in their own words, and shared with their permission.</p>
         <form class="fb-form" id="fb-form" onsubmit="return false">
             <h3>Rate the platform</h3>
             <div class="fb-rate" id="fb-rate" role="radiogroup" aria-label="Your rating">
@@ -760,27 +762,22 @@
 
 <script>
 // ⭐ Platform Feedback (functions/api/platform-feedback.js): approved, shared feedback from real learners.
-// Until there is some, three cards marked "Sample" show the kind of feedback asked for. They carry illustrative first names,
-// but keep the Sample badge and the note under them, so they are never presented as real reviews.
+// Each one carries a "Verified learner" badge: it was sent from a learner's own signed-in account, its writer agreed to share it,
+// and an administrator approved it. Until there is one, the section invites learners to be the first: no made-up reviews.
 (function () {
     const $ = (id) => document.getElementById(id);
     const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const stars = (n) => '★★★★★'.slice(0, Math.round(n)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(n));
-    const SAMPLES = [
-        { rating: 5, comment: 'The practice calls felt like the real thing, and the feedback showed me exactly what to fix.', name: 'Joy M.', role: 'Case Management' },
-        { rating: 5, comment: 'I could learn on my phone after work, at my own pace, and pick up where I left off.', name: 'Carlo R.', role: 'Executive / PA' },
-        { rating: 4, comment: 'The lessons are clear and the simulators make the steps stick. I would like even more drills.', name: 'Andrea L.', role: 'Medical Records' }
-    ];
-    const card = (f, sample) => `<article class="fb-card${sample ? ' sample' : ''}">${sample ? '<span class="fb-tag">Sample</span>' : ''}
+    const card = (f) => `<article class="fb-card"><span class="fb-tag" title="Sent from a learner's own Virtual Circle account and approved">✓ Verified learner</span>
         <span class="fb-stars" aria-label="${f.rating} out of 5">${stars(f.rating)}</span><p>${esc(f.comment)}</p>
         <span class="who"><b>${esc(f.name || 'A Virtual Circle learner')}</b>${f.role ? ' · ' + esc(f.role) : ''}</span></article>`;
     function show(d) {
         const items = (d && d.items) || [];
         if (items.length) {
-            $('fb-list').innerHTML = items.map((f) => card(f, false)).join('');
+            $('fb-list').innerHTML = items.map(card).join('');
             $('fb-avg').textContent = d.average; $('fb-avg-stars').textContent = stars(d.average);
-            $('fb-count').textContent = d.count + (d.count === 1 ? ' rating' : ' ratings'); $('fb-score').hidden = false; $('fb-note').hidden = true;
-        } else { $('fb-list').innerHTML = SAMPLES.map((f) => card(f, true)).join(''); $('fb-note').hidden = false; }
+            $('fb-count').textContent = d.count + (d.count === 1 ? ' rating' : ' ratings'); $('fb-score').hidden = false; $('fb-note').hidden = false;
+        } else { $('fb-list').innerHTML = '<div class="fb-empty"><b>Be one of the first to rate the platform</b>Learners\u2019 ratings appear here, each one verified from the learner\u2019s own account. Signed in? Rate it below.</div>'; $('fb-note').hidden = true; }
     }
     fetch('/api/platform-feedback').then((r) => r.json()).then(show).catch(() => show(null));
     let rating = 0;

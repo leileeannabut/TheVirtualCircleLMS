@@ -117,6 +117,7 @@ Keep a copy of them somewhere safe (a password manager).
 | Name | Type | Value |
 |---|---|---|
 | `PAYMONGO_SECRET_KEY` | 🔒 Secret | From PayMongo → Developers → API keys (`sk_test_…` first, `sk_live_…` when approved). |
+| `PAYMONGO_ENABLED` | Variable | `1` offers Pay online. Leave it unset until the business permit and PayMongo live approval: the key alone does not turn it on. |
 | `PAYMONGO_WEBHOOK_SECRET` | 🔒 Secret | PayMongo → Developers → Webhooks → create one for `https://<your hub>/api/paymongo-webhook`, events `checkout_session.payment.paid`, `payment.refunded` and `payment.refund.updated`; copy its `whsk_…`. |
 
 **Optional** (add when you need them; full list with defaults in `README.md` → *⚙ Settings*):
@@ -386,5 +387,5 @@ Domains & Routes → Add → Custom domain** (e.g. `bootcamp.yourdomain.com`). D
 | "Too many wrong passwords" on the admin sign-in and it was not you | Someone on your own connection (the same home, office or phone network) is guessing: the limit is per connection, so a stranger elsewhere cannot cause it. Sign in from another connection (for example your phone's data) or wait 10 minutes, then set `ADMIN_DOOR`: tries from outside the door can then never block you. |
 | Apps say "Not available yet" / not signed in | `PORTAL_SSO_SECRET` differs between the Hub and the app, or `COURSE_DOMAIN` / `PORTAL_URL` isn't set. |
 | AI feedback says it's unavailable | `ANTHROPIC_API_KEY` (or a `GEMINI_API_KEY`) missing on the Hub. |
-| Online payment button missing | `PAYMONGO_SECRET_KEY` not set; checkout falls back to QR + reference number. |
+| Online payment button missing | `PAYMONGO_SECRET_KEY` or `PAYMONGO_ENABLED=1` not set (off on purpose until the business permit); checkout uses exact amount + payment code + reference + receipt. |
 | Paid but Suite didn't unlock | The PayMongo webhook isn't set or its secret differs; the payment still records when the buyer returns to the site. |

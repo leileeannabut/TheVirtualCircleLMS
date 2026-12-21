@@ -104,7 +104,7 @@
         return `<article class="vl-card" data-slug="${esc(d.slug)}">
             <button type="button" class="vl-card-head" aria-expanded="false" aria-controls="vl-body-${i}">
                 <span class="vl-num">${i + 1}</span>
-                <span class="vl-card-title"><b>${esc(d.title)}</b><small>${esc(d.course || '')}${d.slides ? ` · ${d.slides} points` : ''}${Array.isArray(d.practice) && d.practice.length ? ` · ${d.practice.length} practice` : ''}</small></span>
+                <span class="vl-card-title"><b>${esc(d.title)}${d.free ? ' <span class="vl-free">Free</span>' : ''}</b><small>${esc(d.course || '')}${d.slides ? ` · ${d.slides} points` : ''}${Array.isArray(d.practice) && d.practice.length ? ` · ${d.practice.length} practice` : ''}</small></span>
                 <span class="vl-open" aria-hidden="true">Open slides</span>
             </button>
             <a class="vl-watch" href="/decks/deck.html?d=${encodeURIComponent(d.slug)}&amp;from=hub&amp;play=1" title="Watch this lesson as a narrated video with captions">▶ Video lesson</a>

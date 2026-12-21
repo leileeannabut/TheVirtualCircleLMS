@@ -48,8 +48,9 @@ Deploying:
 
 Subscribers can pay for a Suite on the website with GCash, Maya, a card or GrabPay. The Suite unlocks by itself, and the
 payment shows in Financials → Ledger as Verified. PayMongo's page shows only the business name on your PayMongo
-account, so use your business name there (e.g. TVC Learning Suite). Until the key below is added, checkout works as
-before (QR and reference number). Online payment is in pesos; dollar payments stay on Wise and PayPal.
+account, so use your business name there (e.g. TVC Learning Suite). **PayMongo is off until you switch it on:** it needs
+the key below **and** the plain variable `PAYMONGO_ENABLED` = `1` (left off while there is no business permit). A key on its
+own opens no payment pages; checkout uses GCash, GoTyme, Wise, PayPal and bank transfer as below. Online payment is in pesos; dollar payments stay on Wise and PayPal.
 
 1. Sign up at paymongo.com and finish the business verification. Test keys work right away; live keys come after approval.
 2. PayMongo dashboard → **Developers → API keys**: copy the **secret key** (`sk_test_…` to test, `sk_live_…` when live).
@@ -80,9 +81,27 @@ suspended) unlocks nothing and shows in Financials under **Waiting to verify** w
 Reject. Payments by typed reference (GCash QR, GoTyme, bank transfer, Wise, PayPal) cannot be confirmed by a machine, so those
 still wait for your Verify. Grant, Revoke, Suspend, Restore and Refund keep working as before.
 
-Payment emails to you: each time a trainee submits a payment by typed reference, an email goes at once to
-`PAYMENTS_NOTIFY_EMAIL` (optional variable; default thevirtualcirclevabootcamp@gmail.com) with the trainee, Suite, amount,
-method, reference and time, and two buttons: **Payment received: unlock** and **Not received: reject**. Check the payment in
+🛡 **Against fake payments** (GCash, GoTyme, Wise, PayPal, bank). Nothing a trainee sends can unlock a Suite; only your Verify does.
+- Opening checkout on a way to pay gives that attempt its own **payment code** (e.g. `TVC-7K3Q`) and its own **exact amount**:
+  the price plus a few centavos / cents (₱299 → ₱299.37) that no other open attempt has. The trainee sends that exact amount
+  with the code in the payment's message. Codes last 24 hours.
+- To submit, they give the code, the reference (GCash: 13 digits; Wise: the transfer number, e.g. #123456789), the number or
+  account they paid from, and a **receipt screenshot** (evidence only). The same receipt image twice is refused; a reference
+  works once; 3 submissions and 10 attempts per account a day.
+- **Verify only when you find that exact amount (and code) in your own app's transaction history.** An edited screenshot
+  cannot put money there.
+- A rejected payment **flags** the account (every later email about it is marked ⚠); a second rejection **blocks** it from
+  paying until you press **Clear flag** in Financials → 🛡 Monitor. Verifying a rejected payment after all takes one back.
+- Financials → **🛡 Monitor** is the snapshot: payments waiting (riskiest first, with the reasons: flagged account, a receipt
+  or sender number another account used, submitted seconds after opening checkout, a payer name that isn't theirs, a long
+  wait), every checkout attempt (paid, open or abandoned), flagged accounts, **every automated email and whether it was
+  sent** (and why not), and **who holds access** with what is behind it (a payment, a free promo, or nothing), when they were
+  last seen and whether their unlock email went out, with **Remove** (the same as Program Access → Revoke).
+
+Payment emails to you: each time a trainee **opens checkout** on a way to pay you get a "Payment attempt" email (at most one
+per trainee and Suite every 30 minutes; always for a flagged account), and each time a trainee submits a payment by typed reference, an email goes at once to
+`PAYMENTS_NOTIFY_EMAIL` (optional variable; default thevirtualcirclevabootcamp@gmail.com) with the trainee, Suite, exact amount,
+method, payment code, reference, the number it was sent from and time, and two buttons: **Payment received: unlock** and **Not received: reject**. Check the payment in
 your GCash or GoTyme app first. A button opens a page that shows the payment; nothing changes until you press the button on
 that page. Each link works once, only while the payment is still waiting, and expires after 7 days. It needs
 email set up (below; the links are signed with `SESSION_SECRET`, already set). Without it no email

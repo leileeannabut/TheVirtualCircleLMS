@@ -29,6 +29,9 @@ TRACKS = {
     'other': 'FREE UPSKILL PROGRAMS',
     'real estate': 'REAL ESTATE LAW', 'medsum & demand': 'MEDSUM AND DEMAND', 'ea/pa': 'EA  PA TRAINING-OUTSOURCED MANP', 'client interview prep': 'CLIENT INTERVIEW PREP',
 }
+# 🆓 Whole Suites that are free: every lesson in them is free (open to every signed-in subscriber). Keep in step with
+# functions/_paywall.js FREE_TRACKS and programs.html FREE_TRACKS.
+FREE_TRACKS = ['VA FOUNDATIONS', 'FREE UPSKILL PROGRAMS']
 out = []
 for f in sorted(d.glob('*.json')):
     if f.name == 'index.json':
@@ -46,7 +49,7 @@ for f in sorted(d.glob('*.json')):
     kcf = here / 'kc' / (f.stem + '.json')
     if kcf.exists():
         e['kc'] = len(json.loads(kcf.read_text(encoding='utf-8')).get('questions', []))
-    if j.get('free'):
+    if j.get('free') or e['track'] in FREE_TRACKS:
         e['free'] = True   # the free tier: open to every signed-in subscriber (functions/_paywall.js FREE_LESSONS)
     out.append(e)
 # The server's copy of which track each lesson belongs to: functions/_middleware.js lets a subscriber read a lesson

@@ -48,6 +48,12 @@ jobs:
         run: node --no-warnings .github/scripts/unlocks.mjs
       - name: Payments and financials (GCash and GoTyme checkout, the payment email and its one-click links, Master verification, refunds, ledger)
         run: node --no-warnings .github/scripts/payments.mjs
+      - name: Fake-payment guard and payment monitor (exact amount + code per attempt, receipts, flags and blocks, attempt and decision emails, email log, monitor, Manila days)
+        run: node --no-warnings .github/scripts/payment-guard.mjs
+      - name: VAult finds the portal by itself (PORTAL_URL blank on workers.dev)
+        run: node apps/vault/tests/portal-address.cjs
+      - name: Help Chat (bot with the learner's own record and lessons, payment hand-offs to a person, take over and hand back, privacy)
+        run: node --no-warnings .github/scripts/chat.mjs
       - name: Knowledge Checks (server-side questions and grading, lesson locks, saved to the learner's record)
         run: node --no-warnings .github/scripts/kc.mjs
       - name: Lesson Practicals and Knowledge Checks (Practical right before the check, known tools, Skills Lab packs, answers kept server-side)
