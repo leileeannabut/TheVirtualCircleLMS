@@ -1,0 +1,205 @@
+{
+ "title": "Interview Ready",
+ "skill": "STAR answers, introductions, questions, red flags and follow-up",
+ "minutes": 15,
+ "brief": "You have a video interview with Dana Cole, a real estate agent in Phoenix, Arizona, for a part-time VA role (inbox, calendar, CRM).",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "Build the STAR answer",
+   "prompt": "Put these parts in STAR order.",
+   "points": 14,
+   "steps": [
+    "\"At my last role, a client emailed angrily that his invoice was wrong.\"",
+    "\"I had to fix it the same day without losing him.\"",
+    "\"I called him, found a duplicate line, and sent a corrected invoice within an hour.\"",
+    "\"He paid that day and renewed for six months.\""
+   ],
+   "why": "Situation, Task, Action, Result."
+  },
+  {
+   "type": "spot",
+   "title": "Fix the introduction",
+   "prompt": "Mark every weak part of this 60-second introduction.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "\"Hi, I'm Ana, a VA based in Cebu.\"",
+     "bad": false,
+     "why": "Clear start."
+    },
+    {
+     "text": "\"I was born in 1996 and I have three siblings.\"",
+     "bad": true,
+     "why": "Personal details that don't help the client."
+    },
+    {
+     "text": "\"For 2 years I've managed inboxes and calendars for two U.S. real estate agents.\"",
+     "bad": false,
+     "why": "Relevant experience."
+    },
+    {
+     "text": "\"I'm a fast learner and hardworking.\"",
+     "bad": true,
+     "why": "Claims without proof; give an example instead."
+    },
+    {
+     "text": "\"I'd love to help you keep leads from slipping through.\"",
+     "bad": false,
+     "why": "Ties to her need."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Questions to ask",
+   "prompt": "Sort each question.",
+   "points": 12,
+   "buckets": [
+    "Good to ask",
+    "Avoid"
+   ],
+   "items": [
+    {
+     "text": "\"What would a successful first month look like?\"",
+     "bucket": 0,
+     "why": "Shows you care about results."
+    },
+    {
+     "text": "\"Which tools do you use for your CRM?\"",
+     "bucket": 0,
+     "why": "Practical."
+    },
+    {
+     "text": "\"How many days off do I get?\" (as your first question)",
+     "bucket": 1,
+     "why": "Ask later, once there's interest."
+    },
+    {
+     "text": "\"How do you prefer to communicate: email, text or calls?\"",
+     "bucket": 0,
+     "why": "Shows you'll adapt."
+    },
+    {
+     "text": "\"Do you even know what a VA does?\"",
+     "bucket": 1,
+     "why": "Disrespectful."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Real or red flag?",
+   "prompt": "Sort each situation.",
+   "points": 14,
+   "buckets": [
+    "Normal",
+    "Red flag"
+   ],
+   "items": [
+    {
+     "text": "A paid 2-hour trial task with clear instructions",
+     "bucket": 0,
+     "why": "Normal and fair."
+    },
+    {
+     "text": "\"Buy our $150 training kit before you start\"",
+     "bucket": 1,
+     "why": "Never pay to get hired."
+    },
+    {
+     "text": "A typing and email-writing test",
+     "bucket": 0,
+     "why": "Common skills test."
+    },
+    {
+     "text": "Chat-only interview, never on video, pay far above market",
+     "bucket": 1,
+     "why": "Classic scam signs."
+    },
+    {
+     "text": "\"Send your bank login so we can set up payroll\"",
+     "bucket": 1,
+     "why": "Never share logins."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Interview time",
+   "prompt": "The interview is at 9:00 AM Arizona time (MST, UTC-7, no daylight saving) on Tuesday. What time is it in Manila (UTC+8)?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Midnight (12:00 AM) Wednesday",
+     "best": true,
+     "feedback": "Manila is 15 hours ahead of Arizona."
+    },
+    {
+     "text": "9:00 PM Tuesday",
+     "best": false,
+     "feedback": "That's 12 hours, not 15."
+    },
+    {
+     "text": "11:00 PM Tuesday",
+     "best": false,
+     "feedback": "Arizona is UTC-7 all year."
+    },
+    {
+     "text": "9:00 AM Wednesday",
+     "best": false,
+     "feedback": "That's 24 hours."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Thank-you email",
+   "prompt": "Write your thank-you email to Dana after the interview.",
+   "points": 34,
+   "minWords": 40,
+   "context": "Send it the same day. Mention one specific thing from the conversation (her goal of following up with new leads within an hour), restate how you'd help, and say you're available for a trial task.",
+   "model": "Subject: Thank you for today's interview. Hi Dana, thank you for taking the time to talk with me today. I enjoyed hearing about your goal of following up with every new lead within an hour. With my experience managing inboxes and CRMs for U.S. agents, I'm confident I can help you hit that. I'd be happy to do a short trial task whenever it suits you. Best regards, Ana",
+   "rubric": [
+    {
+     "criterion": "Clear subject and thanks",
+     "points": 8,
+     "keywords": [
+      "thank"
+     ]
+    },
+    {
+     "criterion": "References something specific from the call",
+     "points": 10,
+     "keywords": [
+      "lead",
+      "within an hour",
+      "follow up",
+      "follow-up"
+     ]
+    },
+    {
+     "criterion": "Restates how you'd help",
+     "points": 8,
+     "keywords": [
+      "inbox",
+      "crm",
+      "help",
+      "experience"
+     ]
+    },
+    {
+     "criterion": "Offers a next step (trial)",
+     "points": 8,
+     "keywords": [
+      "trial",
+      "available",
+      "happy to"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "career-upskill-03-nailing-the-interview",
+ "pass": 80
+}
