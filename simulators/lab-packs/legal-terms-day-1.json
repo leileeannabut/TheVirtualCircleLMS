@@ -1,0 +1,179 @@
+{
+ "title": "Legal Terms on the Job",
+ "skill": "Core personal injury and litigation terms",
+ "minutes": 15,
+ "brief": "You've just joined a personal injury firm as a VA. Use the right legal term in every conversation.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "Match the term",
+   "prompt": "Match each term to its meaning.",
+   "points": 14,
+   "pairs": [
+    {
+     "left": "Statute of limitations",
+     "right": "The deadline to file a lawsuit"
+    },
+    {
+     "left": "Retainer agreement",
+     "right": "The contract that hires the firm"
+    },
+    {
+     "left": "Lien",
+     "right": "A right to be paid from the settlement"
+    },
+    {
+     "left": "Complaint",
+     "right": "The first court filing that starts the lawsuit"
+    },
+    {
+     "left": "Expert witness",
+     "right": "A specialist who gives opinion testimony"
+    },
+    {
+     "left": "Policy",
+     "right": "The insurance contract with coverage and limits"
+    }
+   ],
+   "why": "These come up every day at a PI firm."
+  },
+  {
+   "type": "fields",
+   "title": "Finish the conversation",
+   "prompt": "Type the missing term.",
+   "points": 18,
+   "fields": [
+    {
+     "label": "Client: \"Do I sign something to hire you?\" Attorney: \"Yes, the ___ agreement.\"",
+     "accept": [
+      "retainer"
+     ],
+     "why": "The retainer agreement."
+    },
+    {
+     "label": "Adjuster: \"Send proof of the charges.\" Paralegal: \"I'll forward the medical ___.\"",
+     "accept": [
+      "bills"
+     ],
+     "why": "Bills show the charges; records show the treatment."
+    },
+    {
+     "label": "Attorney: \"We're asking the hospital to reduce its ___.\"",
+     "accept": [
+      "lien"
+     ],
+     "why": "Liens are often negotiated down."
+    },
+    {
+     "label": "Attorney: \"We filed the ___ this morning, so the lawsuit has started.\"",
+     "accept": [
+      "complaint"
+     ],
+     "why": "The complaint starts the lawsuit."
+    },
+    {
+     "label": "Clinic: \"We need written permission under ___ to release records.\"",
+     "accept": [
+      "HIPAA"
+     ],
+     "why": "HIPAA authorization."
+    },
+    {
+     "label": "Client: \"Do we have to go to trial?\" Attorney: \"Not if we reach a ___.\"",
+     "accept": [
+      "settlement"
+     ],
+     "why": "A settlement resolves the case without trial."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Who handles it?",
+   "prompt": "Sort each task.",
+   "points": 12,
+   "buckets": [
+    "Reception",
+    "Intake",
+    "Paralegal"
+   ],
+   "items": [
+    {
+     "text": "Answering a call and routing it to the right team",
+     "bucket": 0,
+     "why": "Reception."
+    },
+    {
+     "text": "Screening a new caller's accident facts",
+     "bucket": 1,
+     "why": "Intake."
+    },
+    {
+     "text": "Preparing discovery responses for attorney review",
+     "bucket": 2,
+     "why": "Paralegal."
+    },
+    {
+     "text": "Booking a new caller's consultation",
+     "bucket": 1,
+     "why": "Intake."
+    },
+    {
+     "text": "Greeting a courier and logging the delivery",
+     "bucket": 0,
+     "why": "Reception."
+    },
+    {
+     "text": "Organizing medical records for the demand",
+     "bucket": 2,
+     "why": "Paralegal support."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The most urgent date",
+   "prompt": "A new client was hurt almost two years ago. Which date must the firm confirm first?",
+   "points": 14,
+   "options": [
+    {
+     "text": "The statute of limitations",
+     "best": true,
+     "feedback": "If it passes, the claim is usually lost for good."
+    },
+    {
+     "text": "The next mediation date",
+     "best": false,
+     "feedback": "There's no mediation yet; the filing deadline comes first."
+    },
+    {
+     "text": "The client's birthday",
+     "best": false,
+     "feedback": "Not a legal deadline."
+    },
+    {
+     "text": "The adjuster's vacation",
+     "best": false,
+     "feedback": "Not a legal deadline."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "From call to resolution",
+   "prompt": "Put these steps of a typical case in order.",
+   "points": 12,
+   "steps": [
+    "Reception answers the call",
+    "Intake screens the case",
+    "The client signs the retainer agreement",
+    "The firm collects medical records and bills",
+    "The firm negotiates with the claims adjuster",
+    "The case reaches a settlement and liens are resolved"
+   ],
+   "why": "If no settlement is reached, the firm may file a complaint and go to trial."
+  }
+ ],
+ "lesson": "day-1-crossword-puzzle-legal-terms",
+ "pass": 80
+}
