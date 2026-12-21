@@ -1,0 +1,189 @@
+{
+ "title": "Claims Desk Basics",
+ "skill": "Claims terms, declarations pages, PI vs PD and dates of loss",
+ "minutes": 15,
+ "brief": "You're a claims specialist VA at an injury firm in Atlanta, Georgia. Your client, Rosa Diaz, was hit by an Uber driver on 06/12/2026.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "Match the term",
+   "prompt": "Match each term to its meaning.",
+   "points": 14,
+   "pairs": [
+    {
+     "left": "Date of loss",
+     "right": "The date the accident happened"
+    },
+    {
+     "left": "Declarations page",
+     "right": "Shows the insured, vehicles, coverages and limits"
+    },
+    {
+     "left": "Liability insurance",
+     "right": "Pays for harm the policyholder causes to others"
+    },
+    {
+     "left": "Property damage",
+     "right": "Damage to the vehicle or other property"
+    },
+    {
+     "left": "Personal injury",
+     "right": "The bodily injury part of the claim"
+    },
+    {
+     "left": "Ridesharing company",
+     "right": "Uber or Lyft"
+    }
+   ],
+   "why": "These terms appear on almost every claim."
+  },
+  {
+   "type": "fields",
+   "title": "Read the declarations page",
+   "prompt": "Answer from the declarations page.",
+   "points": 16,
+   "source": {
+    "title": "Declarations page",
+    "text": "Named insured: Kevin Tran · Policy 44-8812-09\nPolicy period: 01/15/2026 to 07/15/2026\nVehicle: 2021 Honda Civic\nBodily injury liability: $30,000 per person / $60,000 per accident\nProperty damage liability: $25,000 per accident\nMedical payments: $5,000"
+   },
+   "fields": [
+    {
+     "label": "Most this policy pays one injured person for bodily injury ($)",
+     "kind": "money",
+     "accept": [
+      "30000"
+     ],
+     "why": "$30,000 per person."
+    },
+    {
+     "label": "Property damage limit ($)",
+     "kind": "money",
+     "accept": [
+      "25000"
+     ],
+     "why": "$25,000 per accident."
+    },
+    {
+     "label": "Is a 06/12/2026 date of loss inside the policy period? (yes/no)",
+     "accept": [
+      "yes"
+     ],
+     "why": "June 12 is between January 15 and July 15."
+    },
+    {
+     "label": "Policy number",
+     "accept": [
+      "44-8812-09",
+      "44881209"
+     ],
+     "why": "Copy it exactly."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "PI or PD?",
+   "prompt": "Sort each item.",
+   "points": 12,
+   "buckets": [
+    "Personal injury",
+    "Property damage"
+   ],
+   "items": [
+    {
+     "text": "Repair estimate for Rosa's car",
+     "bucket": 1,
+     "why": "Vehicle damage."
+    },
+    {
+     "text": "Emergency room bill",
+     "bucket": 0,
+     "why": "Treatment for injuries."
+    },
+    {
+     "text": "Rental car while hers is repaired",
+     "bucket": 1,
+     "why": "Part of the vehicle loss."
+    },
+    {
+     "text": "Physical therapy records",
+     "bucket": 0,
+     "why": "Treatment."
+    },
+    {
+     "text": "Total loss valuation of the car",
+     "bucket": 1,
+     "why": "Vehicle loss."
+    },
+    {
+     "text": "Pain and suffering",
+     "bucket": 0,
+     "why": "Injury damages."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the dates",
+   "prompt": "Rosa's date of loss is 06/12/2026. Mark every line in this letter that's wrong.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Re: Our client Rosa Diaz",
+     "bad": false,
+     "why": "Correct."
+    },
+    {
+     "text": "Date of loss: 06/21/2026",
+     "bad": true,
+     "why": "Digits swapped: it's 06/12/2026."
+    },
+    {
+     "text": "Your insured: Kevin Tran, policy 44-8812-09",
+     "bad": false,
+     "why": "Matches the declarations page."
+    },
+    {
+     "text": "The collision occurred on June 12, 2026, at Peachtree St. and 10th St.",
+     "bad": false,
+     "why": "Matches the date of loss."
+    },
+    {
+     "text": "Please confirm coverage for the 12/06/2026 accident.",
+     "bad": true,
+     "why": "Day and month swapped. Use one date format."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The dropped case",
+   "prompt": "Rosa tells the firm she no longer wants to pursue her claim, and the attorney closes the case. What do you do with the open claims?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Update the case system and send the carriers the firm's withdrawal notice the attorney approves",
+     "best": true,
+     "feedback": "Carriers must know the firm no longer represents her."
+    },
+    {
+     "text": "Leave the claims open in case she changes her mind",
+     "best": false,
+     "feedback": "Carriers would keep contacting the firm about a client it no longer represents."
+    },
+    {
+     "text": "Call the adjuster and explain why she dropped it",
+     "best": false,
+     "feedback": "Her reasons are confidential."
+    },
+    {
+     "text": "Delete the file",
+     "best": false,
+     "feedback": "Files are closed and kept, never deleted."
+    }
+   ]
+  }
+ ],
+ "lesson": "claims-specialist-training",
+ "pass": 80
+}

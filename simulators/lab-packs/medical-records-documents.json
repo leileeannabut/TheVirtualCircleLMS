@@ -1,0 +1,166 @@
+{
+ "title": "Document Detective Desk",
+ "skill": "Medical documents, PHI and records requests",
+ "minutes": 15,
+ "brief": "You're a medical records specialist VA at an injury firm in Chicago. Your client, Tom Baker, treated at Lakeshore Hospital and Westside Physical Therapy after a crash on 04/02/2026.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "Which document?",
+   "prompt": "Match each document to its purpose.",
+   "points": 14,
+   "pairs": [
+    {
+     "left": "MEDLOR",
+     "right": "Tells the provider the firm represents the patient and requests records"
+    },
+    {
+     "left": "Letter of protection",
+     "right": "Promises payment from the settlement so the client can treat now"
+    },
+    {
+     "left": "Admission summary",
+     "right": "What happened when the patient arrived at the hospital"
+    },
+    {
+     "left": "X-ray report",
+     "right": "The radiologist's written findings"
+    },
+    {
+     "left": "Itemized bill",
+     "right": "Each charge with its date and code"
+    },
+    {
+     "left": "HIPAA authorization",
+     "right": "The patient's signed permission to release records"
+    }
+   ],
+   "why": "Every records file uses these documents."
+  },
+  {
+   "type": "sort",
+   "title": "PHI or not?",
+   "prompt": "Sort each item.",
+   "points": 12,
+   "buckets": [
+    "PHI",
+    "Not PHI"
+   ],
+   "items": [
+    {
+     "text": "Tom Baker's MRI results",
+     "bucket": 0,
+     "why": "Health information tied to a patient."
+    },
+    {
+     "text": "Tom's physical therapy visit dates",
+     "bucket": 0,
+     "why": "Treatment dates identify care."
+    },
+    {
+     "text": "Lakeshore Hospital's public fax number",
+     "bucket": 1,
+     "why": "Public business information."
+    },
+    {
+     "text": "An itemized bill with Tom's name",
+     "bucket": 0,
+     "why": "Bills with a name are PHI."
+    },
+    {
+     "text": "A blank HIPAA authorization form",
+     "bucket": 1,
+     "why": "No patient information yet."
+    },
+    {
+     "text": "\"Tom has a herniated disc\" in a chat message",
+     "bucket": 0,
+     "why": "A diagnosis tied to a name."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "What's wrong with the request?",
+   "prompt": "Mark every problem in this records request to Westside Physical Therapy.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "On firm letterhead, addressed to Westside PT Records Dept.",
+     "bad": false,
+     "why": "Correct."
+    },
+    {
+     "text": "Patient: Tom Baker, DOB 09/14/1985",
+     "bad": false,
+     "why": "Identifies the patient."
+    },
+    {
+     "text": "Dates of treatment: 01/01/2025 to present",
+     "bad": true,
+     "why": "Treatment starts after the 04/02/2026 crash; wrong dates cause delays."
+    },
+    {
+     "text": "Requesting: records only",
+     "bad": true,
+     "why": "Request itemized bills too."
+    },
+    {
+     "text": "HIPAA authorization: will send later",
+     "bad": true,
+     "why": "Providers won't release records without it."
+    },
+    {
+     "text": "Please send via fax to (312) 555-0188",
+     "bad": false,
+     "why": "Clear return method."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Sending records",
+   "prompt": "The case manager asks you to send Tom's hospital records to the demand writer. How?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Through the firm's case system or secure shared folder",
+     "best": true,
+     "feedback": "PHI stays in secure, approved channels."
+    },
+    {
+     "text": "From your personal Gmail",
+     "best": false,
+     "feedback": "Never send PHI from personal accounts."
+    },
+    {
+     "text": "As photos in a group chat",
+     "best": false,
+     "feedback": "Chats aren't secure and reach too many people."
+    },
+    {
+     "text": "Print and mail them to the writer's home",
+     "best": false,
+     "feedback": "Keep records in the firm's systems."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "The records workflow",
+   "prompt": "Put the steps in order.",
+   "points": 14,
+   "steps": [
+    "Confirm each provider and the dates of treatment with the client",
+    "Prepare the MEDLOR with the signed HIPAA authorization",
+    "Send the request and note the date sent",
+    "Calendar a follow-up date",
+    "Follow up until records and itemized bills arrive",
+    "Check what arrived covers every date of treatment, and upload it to the file"
+   ],
+   "why": "Confirm, prepare, send, calendar, follow up, check and file."
+  }
+ ],
+ "lesson": "medical-records-specialist-training",
+ "pass": 80
+}
