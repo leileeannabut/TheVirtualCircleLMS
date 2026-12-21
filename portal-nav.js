@@ -180,10 +180,11 @@ const PortalNav = {
         // it goes on those pages, and the smoke test wants the Back button on every page.
         const tv = PortalNav.traineeView();
         const switchBtn = (cls) => `<button type="button" class="${cls}" onclick="PortalNav.switchView()" title="${tv ? 'Back to the admin view' : 'See Virtual Circle Training Hub as a trainee does'}"${tv ? ' aria-pressed="true"' : ''}>${cls ? '' : PortalNav.icon('eye')}${tv ? 'Admin view' : 'Switch view'}</button>`;
-        const moreOn = active === 'decks' || active === 'referrals' || active === 'community' || active === 'growth';
-        const more = `<button type="button" class="pn-pill pn-more${moreOn ? ' on' : ''}" aria-haspopup="true" aria-expanded="false" onclick="PortalNav.toggleMenu(this, event)" title="Training Decks, Referrals, The Circle, Switch view">More${PortalNav.icon('chevron-down', 'tvc-ico pn-caret')}</button>`
+        const moreOn = active === 'chat' || active === 'decks' || active === 'referrals' || active === 'community' || active === 'growth';
+        const more = `<button type="button" class="pn-pill pn-more${moreOn ? ' on' : ''}" aria-haspopup="true" aria-expanded="false" onclick="PortalNav.toggleMenu(this, event)" title="Chat Inbox, Training Decks, Referrals, The Circle, Switch view">More${PortalNav.icon('chevron-down', 'tvc-ico pn-caret')}</button>`
             + `<div class="pn-menu">`
             + item('decks', '/decks/', 'slides', 'Training Decks', 'Every training deck, in The Virtual Circle look')
+            + item('chat', '/chat-inbox.html', 'message', 'Chat Inbox', 'Learners’ Help Chat conversations: take one over, reply, hand it back')
             + item('referrals', '/referrals.html', 'user-plus', 'Referrals', 'People referred from “Got a referral?” on the home page')
             + item('community', '/community-admin.html', 'globe', 'The Circle', 'The free community: members, role briefs, verified jobs and scam reports')
             + (PortalNav.isMasterView() || active === 'growth' ? item('growth', '/growth.html', 'trend', 'Growth', 'Funnels, SEO & AI search, the Auto Marketer and leads (Master Account)') : '')
