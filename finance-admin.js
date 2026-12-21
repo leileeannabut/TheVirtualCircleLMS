@@ -9,6 +9,7 @@
     const when = (v) => { if (!v) return ''; const d = new Date(String(v).replace(' ', 'T') + 'Z'); return isNaN(d) ? esc(v) : d.toLocaleString([], { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }); };
     const users = () => { try { return typeof __usersCache !== 'undefined' && Array.isArray(__usersCache) ? __usersCache : []; } catch (e) { return []; } };
     const nameOf = (u) => { const x = users().find((r) => r.username === u); return x && x.fullName ? esc(x.fullName) + ' <span class="fi-muted">' + esc(u) + '</span>' : esc(u); };
+    let mon = null, monDays = 30, accFilter = 'review', mailFilter = 'all', staleDays = 30;
     let data = null, promo = null, funnel = null, funnelDays = 30, topics = [], lessons = [], filter = 'Submitted', search = '', tab = 'overview';
 
     const CSS = `
@@ -105,8 +106,11 @@
             <div class="fi-kpi"><span>Today</span><b>${both(s.today)}</b></div>
             <div class="fi-kpi warn"><span>Waiting to verify (${s.pending})</span><b>${both(s.pendingAmount)}</b></div>
             <div class="fi-kpi"><span>Refunded</span><b>${both(s.refunded)}</b></div>
-            <div class="fi-kpi"><span>Paid unlocks</span><b>${s.verifiedCount}</b></div>
+            <div class="fi-kpi"><span>Paid unlocks</span><b>${s.verifiedCount}${s.freeCount ? ` <small>· ${s.freeCount} free</small>` : ''}</b></div>
+            <div class="fi-kpi"><span>Rejected (${s.rejectedCount || 0})</span><b>${both(s.rejected || { PHP: 0, USD: 0 })}</b></div>
           </div>
+          ${Object.keys(s.byMethod || {}).length ? `<div class="fi-kpis">${Object.entries(s.byMethod).map(([m, v]) => `<div class="fi-kpi"><span>${esc(m)} · ${v.count}</span><b>${both(v)}</b></div>`).join('')}</div>` : ''}
+          <p class="fi-note">Today and this month are Manila days. Free (🎁 promo) unlocks are counted apart, never as sales.</p>
           <div class="fi-kpis">
             <div class="fi-kpi"><span>Full Suite sales</span><b>${both(s.byKind.suite)}</b></div>
             <div class="fi-kpi"><span>Suite sales</span><b>${both(s.byKind.topic)}</b></div>
@@ -114,14 +118,18 @@
           ${months.length ? `<div class="fi-h">Peso revenue by month</div><div class="fi-bars">${months.map((m) => `<div class="fi-bar"><span>${money(s.byMonth[m].PHP, 'PHP')}</span><i style="height:${Math.round(s.byMonth[m].PHP / max * 100)}%"></i></div>`).join('')}</div>
             <div class="fi-axis">${months.map((m) => `<span>${new Date(m + '-01T00:00:00').toLocaleString([], { month: 'short', year: '2-digit' })}</span>`).join('')}</div>` : ''}
           <div class="fi-h">Waiting to verify (${pend.length})</div>
-          ${pend.length ? ledgerTable(pend) : '<p class="fi-note">Nothing waiting. A payment made online (PayMongo) is confirmed by PayMongo and unlocks the Suite by itself: it never waits here. Only a payment sent with a typed reference (GCash QR, GoTyme, bank, Wise, PayPal) waits here: you also get an email for each one, with buttons to unlock or reject it. Check the reference in that app, then Verify it here or from the email. An online payment shows here only if something did not add up, with the reason in its note.</p>'}`;
+          ${pend.length ? ledgerTable(pend) : '<p class="fi-note">Nothing waiting. A payment made online (PayMongo) is confirmed by PayMongo and unlocks the Suite by itself: it never waits here. Only a payment sent with a typed reference (GCash, GoTyme, bank, Wise, PayPal) waits here: you get an email when someone opens checkout and another when they submit, with buttons to unlock or reject it. Find the exact amount and code in your own app&rsquo;s history (never trust the screenshot alone), then Verify it here or from the email. An online payment shows here only if something did not add up, with the reason in its note.</p>'}`;
     }
 
+    const flagBadge = (u) => { const f = data && data.flags && data.flags[u]; return f ? ` <span class="fi-pill ${f.blocked ? 'Rejected' : 'Submitted'}" title="${esc(f.lastReason || '')}">${f.blocked ? '⛔ blocked' : '⚠ flagged'} · ${f.rejections} rejected</span>` : ''; };
+    const hasReceipt = (id) => !!(data && Array.isArray(data.receipts) && data.receipts.includes(id));
     function ledgerTable(rows) {
-        return `<div class="fi-scroll"><table class="fi-table"><thead><tr><th>#</th><th>Date</th><th>Subscriber</th><th>For</th><th style="text-align:right">Amount</th><th>Method</th><th>Reference</th><th>Status</th><th></th></tr></thead><tbody>
-          ${rows.map((p) => `<tr><td class="fi-muted">${p.id}</td><td>${when(p.submitted_at)}</td><td>${nameOf(p.username)}${p.payer_name ? `<br><span class="fi-muted">paid as ${esc(p.payer_name)}</span>` : ''}</td>
-            <td>${esc(itemName(p.item))}</td><td class="n">${money(p.amount, p.currency)}</td><td>${esc(p.method || '')}</td><td class="fi-ref">${esc(p.reference || '')}</td>
-            <td><span class="fi-pill ${esc(p.status)}">${esc(p.status)}</span>${p.note ? `<br><span class="fi-muted">${esc(p.note)}</span>` : ''}</td>
+        return `<div class="fi-scroll"><table class="fi-table"><thead><tr><th>#</th><th>Submitted</th><th>Subscriber</th><th>For</th><th style="text-align:right">Amount</th><th>Method</th><th>Code · reference</th><th>Sent from</th><th>Receipt</th><th>Status</th><th></th></tr></thead><tbody>
+          ${rows.map((p) => `<tr><td class="fi-muted">${p.id}</td><td>${when(p.submitted_at)}</td><td>${nameOf(p.username)}${flagBadge(p.username)}${p.payer_name ? `<br><span class="fi-muted">paid as ${esc(p.payer_name)}</span>` : ''}</td>
+            <td>${esc(itemName(p.item))}${p.promo ? `<br><span class="fi-muted">🎁 ${esc(p.promo)}</span>` : ''}</td><td class="n">${money(p.amount, p.currency)}</td><td>${esc(p.method || '')}</td>
+            <td class="fi-ref">${p.intent_code ? `<b>${esc(p.intent_code)}</b><br>` : ''}${esc(p.reference || '')}</td><td class="fi-ref">${esc(p.sender_account || '')}</td>
+            <td>${hasReceipt(p.id) ? `<a class="fi-btn ghost" href="/api/payments?receipt=${p.id}" target="_blank" rel="noopener">View</a>` : '<span class="fi-muted">—</span>'}</td>
+            <td><span class="fi-pill ${esc(p.status)}">${esc(p.status)}</span>${p.decided_at ? `<br><span class="fi-muted">${when(p.decided_at)}${p.decided_by ? ' · ' + esc(p.decided_by) : ''}</span>` : ''}${p.note ? `<br><span class="fi-muted">${esc(p.note)}</span>` : ''}</td>
             <td class="act">${p.status === 'Submitted' ? `<button class="fi-btn ok" onclick="fiAct('VERIFY',${p.id})">Verify</button> <button class="fi-btn no" onclick="fiAct('REJECT',${p.id})">Reject</button>`
                 : p.status === 'Verified' ? `<button class="fi-btn ghost" onclick="fiAct('REFUND',${p.id})">Refund</button>`
                 : p.status === 'Rejected' ? `<button class="fi-btn ghost" onclick="fiAct('VERIFY',${p.id})">Verify anyway</button>` : ''}</td></tr>`).join('')}
@@ -130,7 +138,7 @@
 
     function ledger() {
         const q = search.toLowerCase();
-        const rows = data.ledger.filter((p) => (filter === 'All' || p.status === filter) && (!q || [p.username, p.reference, p.payer_name, itemName(p.item)].some((v) => String(v || '').toLowerCase().includes(q))));
+        const rows = data.ledger.filter((p) => (filter === 'All' || p.status === filter) && (!q || [p.username, p.reference, p.payer_name, p.intent_code, p.sender_account, itemName(p.item)].some((v) => String(v || '').toLowerCase().includes(q))));
         return `<div class="fi-bar-row"><select onchange="fiFilter(this.value)">${['All', 'Submitted', 'Verified', 'Rejected', 'Refunded'].map((f) => `<option${f === filter ? ' selected' : ''}>${f}</option>`).join('')}</select>
             <input type="search" placeholder="Search subscriber, reference, item" value="${esc(search)}" oninput="fiSearch(this.value)" style="flex:1 1 220px">
             <button class="fi-btn gold" onclick="fiCsv()">Export CSV</button></div>
@@ -173,12 +181,12 @@
     }
 
     const WAYS = [['gcash', 'GCash', '₱ pesos', ['name', 'number', 'qr']], ['gotyme', 'GoTyme', '₱ pesos', ['name', 'number', 'qr']], ['bank', 'Bank account', '₱ pesos', ['bank', 'name', 'number', 'qr']],
-        ['wise', 'Wise', '$ dollars', ['name', 'email', 'link', 'qr']], ['paypal', 'PayPal', '$ dollars', ['name', 'email', 'link', 'qr']]];
-    const FIELD = { bank: ['Bank', 'BDO, BPI, UnionBank…'], name: ['Account name (private: never shown)', ''], number: ['Account number', ''], email: ['Email', ''], link: ['Payment link', 'https://…'] };
+        ['wise', 'Wise', '$ dollars', ['name', 'bank', 'number', 'routing', 'swift', 'email', 'link', 'qr']], ['paypal', 'PayPal', '$ dollars', ['name', 'email', 'link', 'qr']]];
+    const FIELD = { bank: ['Bank', 'BDO, BPI, UnionBank…'], name: ['Account name (private: never shown)', ''], number: ['Account number', ''], email: ['Email', ''], link: ['Payment link', 'https://…'], routing: ['Routing number (9 digits)', ''], swift: ['SWIFT / BIC', ''] };
     function settings() {
         const m = data.settings.methods || {};
         return `<p class="fi-note">The ways subscribers pay. They never see your account name or email: every account shows as paid to the <b>payee name</b> below, with the number masked (e.g. 0917 ••• •567). Only you see the full details here.</p>
-          <p class="fi-note" style="margin:0 0 12px">${data.settings.online ? '🌐 <b>Pay online (PayMongo) is on</b>: subscribers can pay with GCash, Maya, a card or GrabPay on the website, and the Suite unlocks by itself the moment PayMongo confirms the payment. Those payments appear in the ledger as Verified, with nothing for you to do. A refund you make in PayMongo locks the Suite again by itself.' : '🌐 Pay online (PayMongo) is off. Add the <code>PAYMONGO_SECRET_KEY</code> secret in Cloudflare to turn it on (SETUP.md).'}</p>
+          <p class="fi-note" style="margin:0 0 12px">${data.settings.online ? '🌐 <b>Pay online (PayMongo) is on</b>: subscribers can pay with GCash, Maya, a card or GrabPay on the website, and the Suite unlocks by itself the moment PayMongo confirms the payment. Those payments appear in the ledger as Verified, with nothing for you to do. A refund you make in PayMongo locks the Suite again by itself.' : '🌐 Pay online (PayMongo) is off. Subscribers pay by GCash, GoTyme, Wise, PayPal or bank with an exact amount, a payment code, their reference and a receipt. To turn PayMongo on later (once you have the business permit), set the <code>PAYMONGO_SECRET_KEY</code> secret and the variable <code>PAYMONGO_ENABLED</code> = 1 in Cloudflare (SETUP.md).'}</p>
           <div class="fi-form"><label>Payee name (what subscribers see)<input id="fi-s-payee" value="${esc(data.settings.payeeName || '')}" maxlength="80" placeholder="TVC Learning Suite"></label></div>
           <div class="fi-ways">${WAYS.map(([k, title, cur, fields]) => { const v = m[k] || {}; return `<div class="fi-way"><div class="fi-way-h"><b>${title}</b><span>${cur}</span>${v.ready ? '<i>On</i>' : '<i class="off">Off</i>'}</div>
             ${fields.filter((f) => f !== 'qr').map((f) => `<label>${FIELD[f][0]}${k === 'gcash' && f === 'number' ? ' (09XX XXX XXXX)' : k === 'gotyme' && f === 'number' ? ' (GoTyme account number)' : ''}<input data-w="${k}" data-f="${f}" value="${esc(v[f] || '')}" placeholder="${esc(FIELD[f][1])}"${f === 'number' ? ' inputmode="numeric"' : ''}></label>`).join('')}
@@ -269,14 +277,135 @@
     }
     window.fiFunnelDays = (d) => { funnelDays = d; funnel = null; render(); loadFunnel(); };
 
+    // 🛡 the payment monitor (functions/api/payment-monitor.js): fake-payment signals in one snapshot, every automated email and
+    // whether it went out, and access with nothing confirmed behind it (to remove)
+    const nm = (u) => { const n = mon && mon.names && mon.names[u]; return n && n !== u ? `${esc(n)} <span class="fi-muted">${esc(u)}</span>` : esc(u); };
+    const ago = (v) => { if (!v) return 'never'; const d = new Date(String(v).replace(' ', 'T') + (/Z$/.test(v) ? '' : 'Z')); const h = (Date.now() - d) / 3600000;
+        return isNaN(h) ? esc(v) : h < 1 ? Math.max(1, Math.round(h * 60)) + ' min ago' : h < 48 ? Math.round(h) + ' h ago' : Math.round(h / 24) + ' days ago'; };
+    const hours = (v) => { const d = new Date(String(v || '').replace(' ', 'T') + 'Z'); return isNaN(d) ? Infinity : (Date.now() - d) / 3600000; };
+    // why a payment waiting to verify looks risky → [{ level: 'high' | 'mid', text }]
+    function risks(p) {
+        const out = [], f = mon.flags.find((x) => x.username === p.username);
+        if (f && f.blocked) out.push({ level: 'high', text: `account blocked (${f.rejections} rejected)` });
+        else if (f) out.push({ level: 'high', text: `${f.rejections} earlier payment${f.rejections === 1 ? '' : 's'} rejected` });
+        if (mon.receipts.some((r) => String(r.ids).split(',').map(Number).includes(p.id))) out.push({ level: 'high', text: 'same receipt image as another payment' });
+        const sh = mon.senders.find((x) => x.sender === p.sender_account);
+        if (sh) out.push({ level: 'high', text: `sender ${p.sender_account} also used by ${String(sh.users).split(',').filter((u) => u !== p.username).join(', ')}` });
+        if (!p.intent_code) out.push({ level: 'mid', text: 'no payment code (older checkout)' });
+        if (!p.has_receipt) out.push({ level: 'mid', text: 'no receipt screenshot' });
+        const at = p.intent_code && mon.attempts.find((a) => a.code === p.intent_code);
+        if (at) { const secs = (new Date(String(p.submitted_at).replace(' ', 'T') + 'Z') - new Date(String(at.created_at).replace(' ', 'T') + 'Z')) / 1000;
+            if (secs >= 0 && secs < 90) out.push({ level: 'mid', text: `submitted ${Math.round(secs)} s after opening checkout (a real transfer usually takes longer: a receipt made beforehand?)` }); }
+        const tries = mon.attempts.filter((a) => a.username === p.username).length;
+        if (tries >= 5) out.push({ level: 'mid', text: `${tries} payment attempts in ${mon.days} days` });
+        if (p.payer_name && mon.names[p.username] && !String(p.payer_name).toLowerCase().split(/\s+/).some((w) => w.length > 2 && String(mon.names[p.username]).toLowerCase().includes(w)))
+            out.push({ level: 'mid', text: `paid as "${p.payer_name}", account is ${mon.names[p.username]}` });
+        if (p.hours_waited > 24) out.push({ level: 'mid', text: `waiting ${Math.round(p.hours_waited)} h` });
+        return out;
+    }
+    function monitorTab() {
+        const range = `<div class="fi-range" role="group" aria-label="Range">${[7, 30, 90, 365].map((d) => `<button type="button" aria-pressed="${d === monDays}" onclick="fiMonDays(${d})">${d} days</button>`).join('')}</div>`;
+        if (!mon) return range + '<p class="fi-note">Loading…</p>';
+        if (mon.error) return range + `<p class="fi-msg bad">${esc(mon.error)}</p>`;
+        const pend = mon.payments.filter((p) => p.status === 'Submitted').map((p) => ({ p, r: risks(p) })).sort((a, b) => b.r.filter((x) => x.level === 'high').length - a.r.filter((x) => x.level === 'high').length || b.r.length - a.r.length);
+        const atByStatus = (st) => mon.attempts.filter((a) => a.status === st).length;
+        const failed = mon.emails.filter((e) => !e.ok), oldest = pend.length ? Math.max(...pend.map((x) => x.p.hours_waited || 0)) : 0;
+        const stale = (a) => hours(a.lastSeen) > staleDays * 24;
+        const noBack = mon.access.filter((a) => a.source === 'granted'), quiet = mon.access.filter(stale), mailBad = mon.access.filter((a) => a.source === 'paid' && (!a.unlockEmail || !a.unlockEmail.ok));
+        const kpi = (label, v, cls, sub) => `<div class="fi-kpi ${cls || ''}"><span>${label}</span><b>${v}${sub ? ` <small>${sub}</small>` : ''}</b></div>`;
+        const risky = pend.filter((x) => x.r.some((y) => y.level === 'high')).length;
+        return range + `
+          <div class="fi-kpis">
+            ${kpi('Waiting to verify', pend.length, pend.length ? 'warn' : '', pend.length ? `· oldest ${Math.round(oldest)} h` : '')}
+            ${kpi('🚨 High-risk waiting', risky, risky ? 'warn' : '')}
+            ${kpi('Rejected payments', mon.payments.filter((p) => p.status === 'Rejected').length, '', `in ${mon.days} days`)}
+            ${kpi('Flagged accounts', mon.flags.length, mon.flags.length ? 'warn' : '', `· ${mon.flags.filter((f) => f.blocked).length} blocked`)}
+            ${kpi('Reused receipts', mon.receipts.length, mon.receipts.length ? 'warn' : '')}
+            ${kpi('Shared sender accounts', mon.senders.length, mon.senders.length ? 'warn' : '')}
+            ${kpi('Checkout attempts', mon.attempts.length, '', `· ${atByStatus('Used')} paid · ${atByStatus('Expired')} abandoned · ${atByStatus('Open')} open`)}
+            ${kpi('Emails not sent', failed.length, failed.length ? 'warn' : '', `of ${mon.emails.length}`)}
+          </div>
+          ${mon.mailOn ? '' : '<p class="fi-msg bad">Email is not set up, so no payment emails are going out (GMAIL_SCRIPT_URL + GMAIL_SCRIPT_SECRET, or POSTMARK_SERVER_TOKEN + EMAIL_FROM in Cloudflare).</p>'}
+
+          <div class="fi-h">🚨 Waiting to verify, riskiest first (${pend.length})</div>
+          <p class="fi-note">Verify only after you find the exact amount and code in your own app's history. The signals below are reasons to look harder, not proof either way.</p>
+          ${pend.length ? `<div class="fi-scroll"><table class="fi-table"><thead><tr><th>#</th><th>Subscriber</th><th>For</th><th style="text-align:right">Exact amount</th><th>Method · code · reference</th><th>Sent from</th><th>Receipt</th><th>Signals</th><th></th></tr></thead><tbody>
+            ${pend.map(({ p, r }) => `<tr><td class="fi-muted">${p.id}<br>${ago(p.submitted_at)}</td><td>${nm(p.username)}${p.payer_name ? `<br><span class="fi-muted">paid as ${esc(p.payer_name)}</span>` : ''}</td><td>${esc(p.item_label || p.item)}</td>
+              <td class="n">${money(p.amount, p.currency)}</td><td class="fi-ref">${esc(p.method)}<br><b>${esc(p.intent_code || '—')}</b><br>${esc(p.reference || '')}</td><td class="fi-ref">${esc(p.sender_account || '—')}</td>
+              <td>${p.has_receipt ? `<a class="fi-btn ghost" href="/api/payments?receipt=${p.id}" target="_blank" rel="noopener">View</a>` : '—'}</td>
+              <td>${r.length ? r.map((x) => `<span class="fi-pill ${x.level === 'high' ? 'Rejected' : 'Submitted'}" style="margin:0 4px 4px 0">${esc(x.text)}</span>`).join('') : '<span class="fi-pill Verified">no warning signs</span>'}</td>
+              <td class="act"><button class="fi-btn ok" onclick="fiAct('VERIFY',${p.id})">Verify</button> <button class="fi-btn no" onclick="fiAct('REJECT',${p.id})">Reject</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="fi-note">Nothing waiting.</p>'}
+
+          <div class="fi-h">⚠ Flagged accounts (${mon.flags.length})</div>
+          ${mon.flags.length ? `<div class="fi-scroll"><table class="fi-table"><thead><tr><th>Subscriber</th><th>Rejected</th><th>State</th><th>Last reason</th><th>Updated</th><th></th></tr></thead><tbody>
+            ${mon.flags.map((f) => `<tr><td>${nm(f.username)}</td><td class="n">${f.rejections}</td><td>${f.blocked ? '<span class="fi-pill Rejected">⛔ cannot pay</span>' : `<span class="fi-pill Submitted">flagged · ${mon.blockAfter - f.rejections} more blocks</span>`}</td>
+              <td>${esc(f.last_reason || '')}</td><td>${when(f.updated_at)}</td><td class="act"><button class="fi-btn ghost" onclick="fiClearFlag('${esc(f.username)}')">Clear flag</button></td></tr>`).join('')}</tbody></table></div>`
+            : `<p class="fi-note">No flagged accounts. A rejected payment flags its account; ${mon.blockAfter} rejections stop it paying until you clear it here.</p>`}
+          ${mon.receipts.length || mon.senders.length ? `<div class="fi-h">🔁 Shared across payments</div><div class="fi-scroll"><table class="fi-table"><thead><tr><th>What</th><th>Used by</th><th>Payments</th></tr></thead><tbody>
+            ${mon.receipts.map((r) => `<tr><td>Same receipt image</td><td>${String(r.users).split(',').map(nm).join(', ')}</td><td class="fi-ref">${esc(String(r.ids).split(',').map((i) => '#' + i).join(' '))}</td></tr>`).join('')}
+            ${mon.senders.map((x) => `<tr><td>${esc(x.method)} sender <b class="fi-ref">${esc(x.sender)}</b></td><td>${String(x.users).split(',').map(nm).join(', ')}</td><td class="fi-muted">${x.n} accounts</td></tr>`).join('')}</tbody></table></div>` : ''}
+
+          <div class="fi-h">👀 Checkout attempts (${mon.attempts.length}) <button class="fi-btn ghost" style="margin-left:8px" onclick="fiClearStale()">Remove abandoned attempts</button></div>
+          <p class="fi-note">Every time someone opens checkout on a way to pay. "Abandoned" means the code expired after ${mon.intentHours} hours without a payment being submitted. If money with that code arrives anyway, record it in the Ledger.</p>
+          ${mon.attempts.length ? `<div class="fi-scroll"><table class="fi-table"><thead><tr><th>Opened</th><th>Subscriber</th><th>For</th><th>Method</th><th style="text-align:right">Exact amount</th><th>Code</th><th>State</th><th>You were emailed</th></tr></thead><tbody>
+            ${mon.attempts.slice(0, 300).map((a) => `<tr><td>${when(a.created_at)}</td><td>${nm(a.username)}</td><td>${esc(itemName(a.item))}</td><td>${esc(a.method)}</td><td class="n">${money(a.amount, a.currency)}</td><td class="fi-ref"><b>${esc(a.code)}</b></td>
+              <td><span class="fi-pill ${a.status === 'Used' ? 'Verified' : a.status === 'Open' ? 'Submitted' : 'Refunded'}">${a.status === 'Used' ? 'submitted #' + a.payment_id : a.status === 'Open' ? 'open' : 'abandoned'}</span></td>
+              <td>${a.notified_at ? '✓ ' + ago(a.notified_at) : '<span class="fi-muted">grouped with an earlier one</span>'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="fi-note">No attempts in this range.</p>'}
+
+          <div class="fi-h">📬 Automated emails (${mon.emails.length})</div>
+          <div class="fi-kpis">${Object.entries(mon.emailStats).map(([k, v]) => kpi(esc(k), `${v.sent} sent`, v.failed ? 'warn' : '', v.failed ? `· ${v.failed} not sent` : '')).join('') || '<p class="fi-note">No emails in this range.</p>'}</div>
+          <div class="fi-bar-row"><select onchange="fiMailFilter(this.value)">${[['all', 'All emails'], ['failed', 'Not sent only'], ['payment', 'Payment emails only']].map(([k, l]) => `<option value="${k}"${k === mailFilter ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+          ${(() => { const list = mon.emails.filter((e) => mailFilter === 'failed' ? !e.ok : mailFilter === 'payment' ? /^payment/.test(e.kind) : true).slice(0, 300);
+            return list.length ? `<div class="fi-scroll"><table class="fi-table"><thead><tr><th>When</th><th>Kind</th><th>To</th><th>About</th><th>Status</th></tr></thead><tbody>
+            ${list.map((e) => `<tr><td>${when(e.sent_at)}</td><td>${esc(e.kind)}</td><td class="fi-ref">${esc(e.to_addr || '—')}</td><td>${e.username ? nm(e.username) + '<br>' : ''}<span class="fi-muted">${esc(e.subject || '')}${e.ref ? ' · ' + esc(e.ref) : ''}</span></td>
+              <td>${e.ok ? '<span class="fi-pill Verified">✓ sent</span>' : `<span class="fi-pill Rejected">not sent</span><br><span class="fi-muted">${esc(e.error || '')}</span>`}</td></tr>`).join('')}</tbody></table></div>` : '<p class="fi-note">Nothing here.</p>'; })()}
+
+          <div class="fi-h">🧹 Who holds access (${mon.access.length})</div>
+          <p class="fi-note">Every open Suite and Full Suite access, and what is behind it. <b>Remove</b> closes that Suite for them (the same as Program Access → Revoke: it also reaches the program's own records; the Full Suite is closed in Master Control's way). They can pay or ask again later.</p>
+          <div class="fi-bar-row"><select onchange="fiAccFilter(this.value)">${[['review', `Needs a look (${new Set([...noBack, ...quiet, ...mailBad]).size})`], ['granted', `No payment behind it (${noBack.length})`], ['quiet', `Not seen in ${staleDays}+ days (${quiet.length})`], ['mail', `Paid, unlock email not sent (${mailBad.length})`], ['all', `All (${mon.access.length})`]].map(([k, l]) => `<option value="${k}"${k === accFilter ? ' selected' : ''}>${l}</option>`).join('')}</select>
+            <label class="fi-muted">Not seen for <input type="number" min="1" max="365" value="${staleDays}" style="width:70px" onchange="fiStaleDays(this.value)"> days</label></div>
+          ${(() => { const pick = { review: (a) => noBack.includes(a) || quiet.includes(a) || mailBad.includes(a), granted: (a) => noBack.includes(a), quiet: stale, mail: (a) => mailBad.includes(a), all: () => true }[accFilter] || (() => true);
+            const list = mon.access.filter(pick).sort((a, b) => hours(b.lastSeen) - hours(a.lastSeen)).slice(0, 500);
+            return list.length ? `<div class="fi-scroll"><table class="fi-table"><thead><tr><th>Subscriber</th><th>Suite</th><th>Behind it</th><th>Opened</th><th>Last seen</th><th>Unlock email</th><th></th></tr></thead><tbody>
+            ${list.map((a) => `<tr><td>${nm(a.username)}${a.hasEmail ? '' : '<br><span class="fi-muted">no email on account</span>'}</td><td>${esc(itemName(a.item))}${a.status === 'Passed' ? '<br><span class="fi-muted">completed</span>' : ''}</td>
+              <td>${a.source === 'paid' ? `<span class="fi-pill Verified">paid #${a.paymentId}${a.viaFullSuite ? ' (Full Suite)' : ''}</span><br><span class="fi-muted">${esc(a.methods)}</span>` : a.source === 'free' ? '<span class="fi-pill Refunded">🎁 free promo</span>' : `<span class="fi-pill Submitted">no payment</span><br><span class="fi-muted">granted by ${esc(a.decided_by || 'unknown')}</span>`}</td>
+              <td>${when(a.decided_at)}</td><td>${stale(a) ? `<b style="color:#b42318">${ago(a.lastSeen)}</b>` : ago(a.lastSeen)}</td>
+              <td>${a.source !== 'paid' ? '<span class="fi-muted">—</span>' : a.unlockEmail ? (a.unlockEmail.ok ? '✓ sent ' + ago(a.unlockEmail.at) : `<span class="fi-pill Rejected">not sent</span><br><span class="fi-muted">${esc(a.unlockEmail.error || '')}</span>`) : '<span class="fi-muted">none recorded</span>'}</td>
+              <td class="act"><button class="fi-btn no" onclick="fiRemoveAccess('${esc(a.username)}','${esc(a.item)}')">Remove</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="fi-note">Nothing here.</p>'; })()}`;
+    }
+    async function loadMonitor() {
+        try { const d = await (await fetch('/api/payment-monitor?days=' + monDays, { credentials: 'include', cache: 'no-store' })).json(); mon = d && d.success ? d : { error: (d && d.error) || 'Could not load the monitor.' }; }
+        catch (e) { mon = { error: 'Could not load the monitor.' }; }
+        if (tab === 'monitor') render();
+    }
+    window.fiMonDays = (d) => { monDays = d; mon = null; render(); loadMonitor(); };
+    window.fiAccFilter = (v) => { accFilter = v; render(); };
+    window.fiMailFilter = (v) => { mailFilter = v; render(); };
+    window.fiStaleDays = (v) => { staleDays = Math.min(365, Math.max(1, parseInt(v, 10) || 30)); render(); };
+    window.fiClearFlag = async (u) => { if (!confirm(`Clear the flag on ${u}? Their rejection count goes back to 0 and they can pay again.`)) return;
+        try { await api({ action: 'CLEAR_FLAG', username: u }); await Promise.all([load(), loadMonitor()]); } catch (e) { alert(e.message); } };
+    window.fiClearStale = async () => { if (!confirm('Remove every abandoned (expired, never submitted) checkout attempt from the monitor? Payments are not touched.')) return;
+        try { const r = await api({ action: 'CLEAR_STALE' }); await loadMonitor(); alert(r.removed + ' abandoned attempt(s) removed.'); } catch (e) { alert(e.message); } };
+    window.fiRemoveAccess = async (u, item) => {
+        if (!confirm(`Remove ${itemName(item)} from ${u}? They lose access at once (their records stay; Program Access → Grant gives it back).`)) return;
+        try {
+            const suite = item === 'suite';
+            const r = await fetch(suite ? '/api/unlocks' : '/api/topics', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(suite ? { action: 'DECIDE_SUITE', username: u, status: 'Revoked' } : { action: 'DENY', topicKey: item.slice(6), traineeUsername: u }) });
+            const out = await r.json().catch(() => ({}));
+            if (!r.ok || !out.success) throw new Error(out.error || 'That did not work.');
+            await loadMonitor(); if (typeof window.loadProgramAccess === 'function') window.loadProgramAccess();
+        } catch (e) { alert(e.message); }
+    };
+
     function render() {
         const box = document.getElementById('finance-panel');
         if (!box) return;
         if (!data) { box.innerHTML = ''; return; }
-        const tabs = [['overview', 'Overview'], ['ledger', 'Ledger'], ['prices', 'Suite prices'], ['settings', 'Payment methods'], ['promo', '🎁 Promo'], ['funnel', '📈 Funnel']];
+        const tabs = [['overview', 'Overview'], ['ledger', 'Ledger'], ['prices', 'Suite prices'], ['settings', 'Payment methods'], ['monitor', '🛡 Monitor'], ['promo', '🎁 Promo'], ['funnel', '📈 Funnel']];
         box.innerHTML = `<div class="fi-wrap"><div class="fi-head"><div><h3>Financials</h3><p>GCash, GoTyme, bank, Wise and PayPal payments, verified by you. Master Account only.</p></div>
             <div class="fi-tabs">${tabs.map(([k, n]) => `<button type="button" aria-pressed="${k === tab}" onclick="fiTab('${k}')">${n}${k === 'overview' && data.summary.pending ? ` (${data.summary.pending})` : ''}</button>`).join('')}</div></div>
-          <div class="fi-body">${{ overview, ledger, prices, settings, promo: promoTab, funnel: funnelTab }[tab]()}</div></div>`;
+          <div class="fi-body">${{ overview, ledger, prices, settings, monitor: monitorTab, promo: promoTab, funnel: funnelTab }[tab]()}</div></div>`;
         document.querySelectorAll('#finance-panel input[data-qr]').forEach((f) => f.onchange = () => readQr(f.dataset.qr, f.files[0]));
     }
 
@@ -312,7 +441,7 @@
         } catch (e) { box.innerHTML = '<p class="fi-msg bad">' + esc(e.message) + '</p>'; }
     }
 
-    window.fiTab = (k) => { tab = k; render(); if (k === 'funnel') loadFunnel(); };
+    window.fiTab = (k) => { tab = k; render(); if (k === 'funnel') loadFunnel(); if (k === 'monitor') loadMonitor(); };
     window.fiFilter = (v) => { filter = v; render(); };
     window.fiSearch = (v) => { search = v; render(); const el = document.querySelector('.fi-bar-row input[type=search]'); if (el) { el.focus(); el.setSelectionRange(v.length, v.length); } };
     window.fiAct = async (action, id) => {
@@ -322,7 +451,7 @@
         if (action === 'VERIFY' && !confirm(`Verify ${what}?\n\nCheck the reference in your GCash, GoTyme, bank, Wise or PayPal app first. This unlocks ${itemName(p.item)} for them.`)) return;
         if (action === 'REJECT') { note = prompt(`Reject ${what}? Why (shown in the ledger)`, 'No matching payment found'); if (note === null) return; }
         if (action === 'REFUND') { note = prompt(`Refund ${what}? This locks ${itemName(p.item)} again. Note:`, 'Refunded'); if (note === null) return; }
-        try { await api({ action, id, note }); await load(); if (typeof window.loadUnlocks === 'function') window.loadUnlocks(); }
+        try { await api({ action, id, note }); await load(); if (tab === 'monitor') loadMonitor(); if (typeof window.loadUnlocks === 'function') window.loadUnlocks(); }
         catch (e) { alert(e.message); }
     };
     window.fiRecord = async () => {
@@ -347,7 +476,7 @@
     };
     window.fiClearQr = (k) => { pendingQr[k] = ''; const pv = document.getElementById('fi-qr-' + k); if (pv) pv.style.display = 'none'; say('fi-s-msg', 'QR removed: press Save payment details.', true); };
     window.fiCsv = () => {
-        const cols = ['id', 'submitted_at', 'decided_at', 'username', 'payer_name', 'item', 'item_label', 'currency', 'amount', 'method', 'reference', 'status', 'note', 'decided_by'];
+        const cols = ['id', 'submitted_at', 'decided_at', 'decided_by', 'username', 'payer_name', 'sender_account', 'item', 'item_label', 'currency', 'amount', 'method', 'intent_code', 'reference', 'promo', 'status', 'note'];
         const cell = (v) => { const t = String(v == null ? '' : v); return /[",\n]/.test(t) || /^[=+\-@]/.test(t) ? '"' + (/^[=+\-@]/.test(t) ? "'" : '') + t.replace(/"/g, '""') + '"' : t; };
         const lines = [cols.join(',')].concat(data.ledger.map((p) => cols.map((c) => cell(c === 'amount' ? (p.amount / 100).toFixed(2) : p[c])).join(',')));
         const a = document.createElement('a');

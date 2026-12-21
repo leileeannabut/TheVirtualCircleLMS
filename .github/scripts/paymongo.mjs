@@ -21,9 +21,9 @@ const dtUrl = put('_deck-tracks.mjs', fs.readFileSync('functions/_deck-tracks.js
 const pwUrl = put('_paywall.mjs', fs.readFileSync('functions/_paywall.js', 'utf8').replace("'./_deck-tracks.js'", `'${dtUrl}'`));
 const promoUrl = put('_promo.mjs', fs.readFileSync('functions/_promo.js', 'utf8'));
 const notifyUrl = put('_payment-notify.mjs', fs.readFileSync('functions/_payment-notify.js', 'utf8').replace("'./_utils.js'", `'${utilsUrl}'`).replace("'./_email.js'", `'${put('_email-n.mjs', fs.readFileSync('functions/_email.js', 'utf8'))}'`));
-const payUrl = put('payments.mjs', fs.readFileSync('functions/api/payments.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`).replace("'../_paywall.js'", `'${pwUrl}'`).replace("'../_promo.js'", `'${promoUrl}'`).replace("'../_payment-notify.js'", `'${notifyUrl}'`));
-put('_programs.js', fs.readFileSync('functions/_programs.js', 'utf8'));   // (_ft-block.js reads the program list from beside it)
 const emailUrl = put('_email.mjs', fs.readFileSync('functions/_email.js', 'utf8'));
+const payUrl = put('payments.mjs', fs.readFileSync('functions/api/payments.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`).replace("'../_paywall.js'", `'${pwUrl}'`).replace("'../_promo.js'", `'${promoUrl}'`).replace("'../_payment-notify.js'", `'${notifyUrl}'`).replace("'../_email.js'", `'${emailUrl}'`));
+put('_programs.js', fs.readFileSync('functions/_programs.js', 'utf8'));   // (_ft-block.js reads the program list from beside it)
 const ftbUrl = put('_ft-block.mjs', fs.readFileSync('functions/_ft-block.js', 'utf8').replace("'./_utils.js'", `'${utilsUrl}'`));
 const pmUrl = put('paymongo.mjs', fs.readFileSync('functions/api/paymongo.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`).replace("'./payments.js'", `'${payUrl}'`).replace("'../_promo.js'", `'${promoUrl}'`).replace("'../_email.js'", `'${emailUrl}'`).replace("'../_ft-block.js'", `'${ftbUrl}'`));
 const hookUrl = put('paymongo-webhook.mjs', fs.readFileSync('functions/api/paymongo-webhook.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`).replace("'./paymongo.js'", `'${pmUrl}'`));
@@ -90,7 +90,12 @@ check(r.status === 503, 'and starting one is refused');
 
 env.PAYMONGO_SECRET_KEY = 'sk_test_abc';
 r = await call(pay, 'payments', ann, 'GET');
-check(r.body.settings.online === true, 'with the key, Pay online is on');
+check(r.body.settings.online === false, 'the key alone does not turn Pay online on (no business permit yet: PAYMONGO_ENABLED is off)');
+r = await call(pm, 'paymongo', ann, 'POST', { action: 'START', item: 'topic:CM TRAINING' });
+check(r.status === 503, 'and with the key alone, starting an online payment is refused');
+env.PAYMONGO_ENABLED = '1';
+r = await call(pay, 'payments', ann, 'GET');
+check(r.body.settings.online === true, 'with the key and PAYMONGO_ENABLED=1, Pay online is on');
 r = await call(pm, 'paymongo', boss, 'POST', { action: 'START', item: 'topic:CM TRAINING' });
 check(r.status === 403, 'an admin does not pay');
 r = await call(pm, 'paymongo', ann, 'POST', { action: 'START', item: 'topic:NOPE' });
@@ -155,7 +160,7 @@ check(led.summary.all.PHP === 250000 + 999900, 'online payments count in the Fin
 const co = fs.readFileSync('checkout.js', 'utf8'), fin = fs.readFileSync('finance-admin.js', 'utf8'), paid = fs.readFileSync('paid.html', 'utf8');
 check(/'online'/.test(co) && /\/api\/paymongo/.test(co) && /action: 'START'/.test(co), 'checkout offers Pay online');
 check(/action: 'CONFIRM'/.test(paid), 'the return page confirms the payment');
-check(/PAYMONGO_SECRET_KEY/.test(fin), 'Financials says whether Pay online is on');
+check(/PAYMONGO_SECRET_KEY/.test(fin) && /PAYMONGO_ENABLED/.test(fin), 'Financials says whether Pay online is on, and how to switch it on');
 check(!/paid\.html/.test(fs.readFileSync('functions/_middleware.js', 'utf8')), 'the return page is not behind a sign-in redirect');
 
 

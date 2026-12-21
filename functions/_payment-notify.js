@@ -1,3 +1,4 @@
+// 👀 Also "Payment attempt" (notifyOwnerOfAttempt): someone opened checkout on a way to pay, before they have paid.
 // 📧 "A payment to check": the Master Account's email when a trainee submits a payment by typed reference (GCash, GoTyme,
 // bank transfer, Wise, PayPal: functions/api/payments.js SUBMIT). Not a routed endpoint.
 //
@@ -76,31 +77,71 @@ export async function checkDecisionLink(env, link, payment, now = Math.floor(Dat
     return link.exp < now ? 'expired' : 'ok';
 }
 
-/* ------------------------------------------------------------------ the email */
-// p: the payment row; who: { username, fullName }. Never throws, never in the way of the submission. → { ok, error, skipped }
-export async function notifyOwnerOfPayment(env, origin, p, who) {
+/* ------------------------------------------------------------------ the emails */
+const btn = (href, label, bg, fg) => `<a href="${esc(href)}" style="display:inline-block;margin:0 8px 8px 0;padding:12px 18px;border-radius:999px;background:${bg};color:${fg};font-weight:800;text-decoration:none">${esc(label)}</a>`;
+const table = (rows) => `<table style="border-collapse:collapse;font-size:14px;margin:12px 0">${rows.map(([k, v]) => `<tr><td style="padding:4px 14px 4px 0;color:#5b6178">${esc(k)}</td><td style="padding:4px 0;font-weight:700">${esc(v)}</td></tr>`).join('')}</table>`;
+// 🛡 what to warn about: a flagged account, a receipt someone already sent
+function warnings(ctx) {
+    const out = [], f = (ctx && ctx.flag) || {};
+    if (f.rejections) out.push(`⚠ FLAGGED ACCOUNT: ${f.rejections} earlier payment${f.rejections === 1 ? ' was' : 's were'} rejected${f.lastReason ? ' (last: ' + f.lastReason + ')' : ''}.`);
+    const by = ((ctx && ctx.reusedBy) || []).filter(Boolean);
+    if (by.length) out.push(`⚠ This exact receipt image was sent before, on a payment that was rejected (${[...new Set(by)].join(', ')}).`);
+    return out;
+}
+const CHECK = (p) => [`How to check (never from the screenshot alone):`,
+    `1. Open YOUR ${p.method} app → transaction history.`,
+    `2. Find an incoming ${money(p.amount, p.currency)} — this exact amount, centavos included${p.intent_code ? `, with ${p.intent_code} in the message` : ''}.`,
+    `3. Match the reference${p.sender_account ? ' and the sender (' + p.sender_account + ')' : ''}. No such payment in your history = reject it.`];
+
+// 👀 "Someone is paying": a subscriber opened checkout on a way to pay (POST /api/payments START). At most one per subscriber
+// and Suite every ATTEMPT_EMAIL_MINUTES. it: the payment_intents row (+ item_label). Never throws. → { ok, error, skipped }
+export async function notifyOwnerOfAttempt(env, origin, it, who, flag) {
+    try {
+        if (!mailProvider(env)) return { ok: false, skipped: true, error: 'Email is not configured.' };
+        const name = String((who && who.fullName) || '').trim() || it.username;
+        const rows = [['Trainee', name], ['Username', it.username], ['Suite', it.item_label || it.item], ['Method', it.method],
+            ['Exact amount to expect', money(it.amount, it.currency) + ' (' + it.currency + ')'], ['Payment code', it.code], ['Opened', manilaTime(it.created_at)], ['Code expires', manilaTime(it.expires_at)]];
+        const warn = warnings({ flag });
+        const subject = `${warn.length ? '⚠ ' : ''}Payment attempt: ${name} is paying ${money(it.amount, it.currency)} by ${it.method} (${it.code})`;
+        const intro = `${name} opened checkout to pay for ${it.item_label || it.item} by ${it.method}. Nothing is unlocked. If they pay, a ${money(it.amount, it.currency)} payment with ${it.code} in its message should arrive in your ${it.method} account, and you will get a second email when they submit their reference.`;
+        const fin = origin ? origin + '/core.html' : '';
+        const text = [...warn, ...(warn.length ? [''] : []), intro, '', ...rows.map(([k, v]) => `${k}: ${v}`), '', 'Open Financials → 🛡 Monitor to see every attempt.', '', 'The Virtual Circle VA Bootcamp'].join('\n');
+        const html = `<div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#0f1b4d;max-width:560px">
+${warn.map((w) => `<p style="margin:0 0 8px;padding:10px 12px;border-radius:10px;background:#fde4e1;color:#b42318;font-weight:800">${esc(w)}</p>`).join('')}
+<p style="font-size:16px">${esc(intro)}</p>${table(rows)}
+<p style="font-size:12px;color:#5b6178">Every attempt is in Financials → 🛡 Monitor${fin ? ` (<a href="${esc(fin)}">open the admin page</a>)` : ''}.</p></div>`;
+        return await sendTransactionalEmail(env, { to: notifyAddress(env), subject, text, html, tag: 'payment-attempt', log: { kind: 'payment-attempt', username: it.username, ref: it.code } });
+    } catch (e) { return { ok: false, error: e.message }; }
+}
+
+// p: the payment row; who: { username, fullName }; ctx: { flag, reusedBy }. Never throws, never in the way of the submission.
+// → { ok, error, skipped }
+export async function notifyOwnerOfPayment(env, origin, p, who, ctx) {
     try {
         if (!mailProvider(env)) return { ok: false, skipped: true, error: 'Email is not configured.' };
         const [approve, reject] = await Promise.all([decisionUrl(env, origin, p, 'approve'), decisionUrl(env, origin, p, 'reject')]);
         const name = String((who && who.fullName) || '').trim() || p.username;
         const amount = money(p.amount, p.currency) + ' (' + p.currency + ')';
         const rows = [['Trainee', name], ['Username', p.username], ['Suite', p.item_label || p.item], ['Amount', amount], ['Method', p.method],
-            ['Reference', p.reference], ['Name on the payment', p.payer_name || '(not given)'], ['Submitted', manilaTime(p.submitted_at)]];
-        const subject = `Payment to check: ${money(p.amount, p.currency)} by ${p.method} from ${name}`;
+            ...(p.intent_code ? [['Payment code', p.intent_code]] : []), ['Reference', p.reference], ...(p.sender_account ? [['Sent from', p.sender_account]] : []),
+            ['Name on the payment', p.payer_name || '(not given)'], ['Receipt screenshot', p.receipt_sha ? 'attached to the payment (open either button to see it)' : '(none)'], ['Submitted', manilaTime(p.submitted_at)]];
+        const warn = warnings(ctx);
+        const subject = `${warn.length ? '⚠ ' : ''}Payment to check: ${money(p.amount, p.currency)} by ${p.method} from ${name}`;
         const fin = origin ? origin + '/core.html' : '';
-        const text = [`${name} says they paid for ${p.item_label || p.item}. Check your ${p.method} account for this payment, then choose below.`, '',
-            ...rows.map(([k, v]) => `${k}: ${v}`), '',
+        const text = [...warn, ...(warn.length ? [''] : []), `${name} says they paid for ${p.item_label || p.item}. Check your ${p.method} account for this payment, then choose below.`, '',
+            ...rows.map(([k, v]) => `${k}: ${v}`), '', ...CHECK(p), '',
             ...(approve ? ['Payment received: unlock', approve, '', 'Not received: reject', reject, '',
-                'Each button opens a page that shows the payment first. Nothing changes until you press the button on that page. The links work once and expire in 7 days.']
+                'Each button opens a page that shows the payment and its receipt first. Nothing changes until you press the button on that page. The links work once and expire in 7 days.']
                 : ['Open Financials to verify or reject it.']),
             'You can also do this in Financials → Waiting to verify.', '', 'The Virtual Circle VA Bootcamp'].join('\n');
-        const btn = (href, label, bg, fg) => `<a href="${esc(href)}" style="display:inline-block;margin:0 8px 8px 0;padding:12px 18px;border-radius:999px;background:${bg};color:${fg};font-weight:800;text-decoration:none">${esc(label)}</a>`;
         const html = `<div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#0f1b4d;max-width:560px">
+${warn.map((w) => `<p style="margin:0 0 8px;padding:10px 12px;border-radius:10px;background:#fde4e1;color:#b42318;font-weight:800">${esc(w)}</p>`).join('')}
 <p style="font-size:16px">${esc(name)} says they paid for <b>${esc(p.item_label || p.item)}</b>. Check your ${esc(p.method)} account for this payment, then choose below.</p>
-<table style="border-collapse:collapse;font-size:14px;margin:12px 0">${rows.map(([k, v]) => `<tr><td style="padding:4px 14px 4px 0;color:#5b6178">${esc(k)}</td><td style="padding:4px 0;font-weight:700">${esc(v)}</td></tr>`).join('')}</table>
+${table(rows)}
+<p style="font-size:13px;line-height:1.6;padding:10px 12px;border-radius:10px;background:#fff6cf">${CHECK(p).map(esc).join('<br>')}</p>
 ${approve ? `<p>${btn(approve, 'Payment received: unlock', '#127a52', '#fff')}${btn(reject, 'Not received: reject', '#b42318', '#fff')}</p>
-<p style="font-size:12px;color:#5b6178">Each button opens a page that shows the payment first. Nothing changes until you press the button on that page. The links work once and expire in 7 days.</p>` : '<p>Open Financials to verify or reject it.</p>'}
+<p style="font-size:12px;color:#5b6178">Each button opens a page that shows the payment and its receipt first. Nothing changes until you press the button on that page. The links work once and expire in 7 days.</p>` : '<p>Open Financials to verify or reject it.</p>'}
 <p style="font-size:12px;color:#5b6178">You can also do this in Financials → Waiting to verify${fin ? ` (<a href="${esc(fin)}">open the admin page</a>)` : ''}.</p></div>`;
-        return await sendTransactionalEmail(env, { to: notifyAddress(env), subject, text, html, tag: 'payment-to-check' });
+        return await sendTransactionalEmail(env, { to: notifyAddress(env), subject, text, html, tag: 'payment-to-check', log: { kind: 'payment-to-check', username: p.username, ref: 'payment #' + p.id } });
     } catch (e) { return { ok: false, error: e.message }; }
 }

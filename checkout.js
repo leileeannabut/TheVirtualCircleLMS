@@ -1,6 +1,8 @@
 // 💰 Checkout (functions/api/payments.js): payment is per Suite. A subscriber pays for a Suite or the Full Suite straight to the
 // Master Account: GCash, GoTyme or bank transfer (QR) in pesos, Wise or PayPal in dollars, then types the reference from the receipt.
-// 🌐 When PayMongo is set up (functions/api/paymongo.js), "Pay online" comes first: the subscriber pays on PayMongo's secure
+// 🛡 Each way to pay gets its own payment code and exact amount (₱499.37) from the server (START): the subscriber sends that
+// exact amount with the code in the message, then gives the reference, the account they paid from and a receipt screenshot.
+// 🌐 When PayMongo is switched on (PAYMONGO_ENABLED=1 with its key: functions/api/paymongo.js), "Pay online" comes first: the subscriber pays on PayMongo's secure
 // page (GCash, Maya, card, GrabPay) and the Suite unlocks by itself, with nothing to type.
 // Account details are shown masked (the server never sends them in full). A payment made with a typed reference (GCash QR, GoTyme,
 // bank, Wise, PayPal) cannot be confirmed by a machine, so the Master Account is emailed at once, checks it by hand and confirms it;
@@ -71,6 +73,12 @@
     .co-link{display:inline-block;margin-top:4px;padding:10px 16px;border-radius:999px;background:#0f1b4d;color:#fff;text-decoration:none;font-weight:800;font-size:14px}
     .co-msg{min-height:20px;margin:10px 0 0;font-size:13px;font-weight:700}.co-msg.bad{color:#b42318}.co-msg.good{color:#127a52}
     .co-fine{font-size:12px;color:var(--tvc-muted,#5b6178);margin:12px 0 0;line-height:1.5}
+    .co-exact{position:relative;margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#fff6cf;border:1.5px solid #f2d98a}
+    .co-exact.code{background:#f5f7ff;border-color:#dfe5ff}
+    .co-exact span{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--tvc-muted,#5b6178)}
+    .co-exact>b{font:800 26px/1.2 var(--font-display,'Outfit',sans-serif);letter-spacing:.02em}
+    .co-exact small{display:block;margin-top:4px;font-size:12px;line-height:1.45;color:var(--tvc-muted,#5b6178)}
+    .co-field input[type=file]{padding:9px;font-size:13px}
     .co-promo{margin:0 0 12px;padding:8px 12px;border-radius:12px;background:#ecfdf3;color:#127a52;font-size:13px;font-weight:800}
     .co-done{text-align:center;padding:10px 0}.co-done b{display:block;font:800 20px var(--font-display,'Outfit',sans-serif);margin:8px 0}
     @media (max-width:480px){.co-gcash{flex-direction:column;text-align:center}.co-top h2{font-size:19px}}`;
@@ -129,50 +137,106 @@
         };
     }
 
-    function render() {
+    // 🛡 this attempt's own payment code and exact amount (POST /api/payments START), kept while the sheet is open
+    async function intentFor(item, way) {
+        const k = item + '|' + way;
+        current.intents = current.intents || {};
+        if (current.intents[k]) return current.intents[k];
+        const r = await fetch('/api/payments', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'START', item, method: WAY_NAME[way] }) });
+        const out = await r.json().catch(() => ({}));
+        if (!r.ok || !out.success) throw new Error(out.error || 'Payment could not be started. Please try again.');
+        return (current.intents[k] = out);
+    }
+    const copyBtn = (v) => `<button type="button" class="co-copy" data-copy="${esc(v)}">Copy</button>`;
+
+    async function render() {
         if (current.way === 'online') return renderOnline();
-        const { item, title, cur, way } = current, p = priceOf(item) || {}, s = (data && data.settings) || {}, m = (s.methods || {})[way] || {};
-        const amount = cur === 'USD' ? p.usd : p.php;
-        const rows = [m.bank ? ['Bank', esc(m.bank)] : null, ['Pay to', esc(m.name || s.payeeName || 'TVC Learning Suite')], m.number ? [way === 'gcash' ? 'GCash number' : way === 'gotyme' ? 'GoTyme account number' : 'Account number', esc(m.number)] : null, ['Amount', money(amount, cur)]].filter(Boolean);
+        const { item, title, cur, way } = current, p = priceOf(item) || {};
+        sheet.innerHTML = `<div class="co-panel">${top(title)}<div class="co-body">${promoNote(p)}${curButtons(p, cur)}<p class="co-msg">Preparing your payment…</p></div></div>`;
+        wire();
+        let it;
+        try { it = await intentFor(item, way); }
+        catch (e) { if (current.way !== way || current.item !== item) return;
+            sheet.querySelector('.co-msg').className = 'co-msg bad'; sheet.querySelector('.co-msg').textContent = e.message; return; }
+        if (current.way !== way || current.item !== item) return;   // (they switched while it loaded)
+        const s = (data && data.settings) || {}, m = (s.methods || {})[way] || {};
+        const amount = it.amount, amt = money(amount, cur);
+        const rows = [m.bank ? ['Bank', esc(m.bank)] : null, ['Pay to', esc(m.name || s.payeeName || 'TVC Learning Suite')],
+            m.number ? [way === 'gcash' ? 'GCash number' : way === 'gotyme' ? 'GoTyme account number' : 'Account number', esc(m.number)] : null,
+            m.routing ? ['Routing number', esc(m.routing)] : null, m.swift ? ['SWIFT / BIC', esc(m.swift)] : null].filter(Boolean);
         const link = m.link ? payLink(way, m, amount) : '';
-        const how = m.qr ? `Scan the QR with your ${way === 'gcash' ? 'GCash' : way === 'gotyme' ? 'GoTyme or banking' : way === 'bank' ? 'banking or GCash' : WAY_NAME[way]} app and send exactly <b>${money(amount, cur)}</b>.`
-            : link ? `Pay exactly <b>${money(amount, cur)}</b> through the secure ${WAY_NAME[way]} link.` : `Send exactly <b>${money(amount, cur)}</b>.`;
-        const refLabel = way === 'gcash' ? 'GCash reference number' : way === 'gotyme' ? 'GoTyme reference number' : way === 'bank' ? 'Bank reference / transaction number' : WAY_NAME[way] + ' transaction ID';
+        const app = way === 'gcash' ? 'GCash' : way === 'gotyme' ? 'GoTyme or banking' : way === 'bank' ? 'banking or GCash' : WAY_NAME[way];
+        const refLabel = way === 'gcash' ? 'GCash reference number (13 digits)' : way === 'gotyme' ? 'GoTyme reference number' : way === 'wise' ? 'Wise transfer number' : way === 'bank' ? 'Bank reference / transaction number' : WAY_NAME[way] + ' transaction ID';
+        const refPh = way === 'gcash' ? 'e.g. 1009 876 543 210' : way === 'wise' ? 'e.g. #123456789' : 'from your receipt';
+        const senderLabel = way === 'gcash' ? 'GCash number you paid from' : way === 'gotyme' ? 'GoTyme mobile or account number you paid from' : 'Name or email of the account you paid from';
+        const exp = new Date(String(it.expiresAt).replace(' ', 'T') + 'Z');
         sheet.innerHTML = `<div class="co-panel">${top(title)}
           <div class="co-body">${promoNote(p)}${curButtons(p, cur)}
-            <div class="co-step"><span class="co-n">1</span><p>${how}</p></div>
-            <div class="co-gcash">${m.qr ? `<img src="${esc(m.qr)}" alt="${WAY_NAME[way]} QR code">` : ''}<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>
-            ${link ? `<p style="margin:-4px 0 14px 38px"><a class="co-link" href="${esc(link)}" target="_blank" rel="noopener">Pay ${money(amount, cur)} with ${WAY_NAME[way]} &rarr;</a></p>` : ''}
+            <div class="co-exact"><span>Send exactly</span><b>${amt}</b>${copyBtn((amount / 100).toFixed(2))}
+              <small>Your payment's own amount${it.base && it.amount !== it.base ? ` (${money(it.base, cur)} + ${money(it.amount - it.base, cur)} so we can find it)` : ''}. Send this exact amount, centavos included.</small></div>
+            <div class="co-exact code"><span>Your payment code</span><b>${esc(it.code)}</b>${copyBtn(it.code)}<small>Put it in the payment's <b>message / note / reference</b> field.${isNaN(exp) ? '' : ' It works until ' + exp.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '.'}</small></div>
+            <div class="co-step"><span class="co-n">1</span><p>${m.qr ? `Scan the QR with your ${app} app and send` : link ? `Open the ${WAY_NAME[way]} link and send` : 'Send'} exactly <b>${amt}</b>${m.qr || link ? '' : ' to the account below'}, with <b>${esc(it.code)}</b> in the message.</p></div>
+            <div class="co-gcash">${m.qr ? `<img src="${esc(m.qr)}" alt="${WAY_NAME[way]} QR code">` : ''}<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}<dt>Amount</dt><dd>${amt}</dd></dl></div>
+            ${link ? `<p style="margin:-4px 0 14px 38px"><a class="co-link" href="${esc(link)}" target="_blank" rel="noopener">Pay ${amt} with ${WAY_NAME[way]} &rarr;</a></p>` : ''}
             <span class="co-lock">🔒 Payments go to ${esc(s.payeeName || 'TVC Learning Suite')}. Account details are masked for your security</span>
-            <div class="co-step"><span class="co-n">2</span><p>Type the <b>${way === 'gcash' ? '13-digit reference number' : way === 'gotyme' ? 'reference number' : 'reference / transaction ID'}</b> from your receipt.</p></div>
-            <label class="co-field"><span>${refLabel}</span><input id="co-ref" ${way === 'gcash' ? 'inputmode="numeric" placeholder="e.g. 1009 876 543 210" maxlength="20"' : way === 'gotyme' ? 'placeholder="from your GoTyme receipt" maxlength="40"' : 'placeholder="from your receipt" maxlength="40"'} autocomplete="off"></label>
+            <div class="co-step"><span class="co-n">2</span><p>Fill in what your receipt shows and add a screenshot of it.</p></div>
+            <label class="co-field"><span>${refLabel}</span><input id="co-ref" ${way === 'gcash' ? 'inputmode="numeric" maxlength="20"' : 'maxlength="40"'} placeholder="${refPh}" autocomplete="off"></label>
+            <label class="co-field"><span>${senderLabel}</span><input id="co-sender" ${way === 'gcash' || way === 'gotyme' ? 'inputmode="tel" placeholder="09XX XXX XXXX"' : 'placeholder="as it shows on the transfer"'} maxlength="80" autocomplete="off"></label>
+            <label class="co-field"><span>Receipt screenshot</span><input id="co-receipt" type="file" accept="image/png,image/jpeg,image/webp"><small class="co-fine" id="co-receipt-msg" style="display:block;margin:6px 0 0"></small></label>
             <label class="co-field"><span>Name on the payment <small style="font-weight:600;color:#5b6178">(optional)</small></span><input id="co-name" autocomplete="name" maxlength="80"></label>
             <button type="button" class="co-go" id="co-go">I've paid: confirm my payment</button>
             <p class="co-msg" id="co-msg"></p>
-            <p class="co-fine">${cur === 'PHP' && s.online ? 'Want it open right away? Choose <b>Pay online</b> above: it unlocks by itself. ' : ''}${esc(s.paymentsNote || 'This way of paying is checked by hand: we match your reference and unlock the Suite, usually within the day. Every reference number can be used once.')}</p>
+            <p class="co-fine">🛡 This way of paying is checked by hand: every payment is checked against our own ${WAY_NAME[way]} account by its exact amount and code. A screenshot alone never unlocks a Suite, and a payment we can't find is rejected and the account is flagged. ${cur === 'PHP' && s.online ? 'Want it open right away? Choose <b>Pay online</b> above: it unlocks by itself. ' : ''}${esc(s.paymentsNote || 'We usually confirm within the day. Every reference number can be used once.')}</p>
           </div></div>`;
         wire();
-        sheet.querySelector('#co-go').onclick = submit;
-        setTimeout(() => { const r = sheet.querySelector('#co-ref'); if (r) r.focus(); }, 30);
+        sheet.querySelectorAll('[data-copy]').forEach((b) => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1500); } catch (e) { /* select it by hand */ } });
+        sheet.querySelector('#co-receipt').onchange = (e) => readReceipt(e.target.files[0]);
+        sheet.querySelector('#co-go').onclick = () => submit(it);
+        current.receipt = '';
     }
 
-    async function submit() {
+    // the receipt, shrunk in the browser to a JPEG the server takes (under 1 MB)
+    function readReceipt(file) {
+        const msg = sheet.querySelector('#co-receipt-msg');
+        current.receipt = '';
+        if (!file) { msg.textContent = ''; return; }
+        if (!/^image\/(png|jpeg|webp)$/.test(file.type)) { msg.textContent = 'Choose a PNG or JPG screenshot.'; return; }
+        const img = new Image(), url = URL.createObjectURL(file);
+        img.onload = () => {
+            const k = Math.min(1, 1400 / Math.max(img.width, img.height));
+            const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+            const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+            let q = 0.85, out = c.toDataURL('image/jpeg', q);
+            while (out.length > 1300000 && q > 0.4) { q -= 0.15; out = c.toDataURL('image/jpeg', q); }
+            URL.revokeObjectURL(url);
+            if (out.length > 1300000) { msg.textContent = 'That image is too large. Crop it to the receipt and try again.'; return; }
+            current.receipt = out; msg.textContent = '✓ Receipt added';
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); msg.textContent = 'That file is not an image.'; };
+        img.src = url;
+    }
+
+    async function submit(it) {
         const btn = sheet.querySelector('#co-go'), msg = sheet.querySelector('#co-msg');
-        const reference = sheet.querySelector('#co-ref').value, payerName = sheet.querySelector('#co-name').value;
-        if (!reference.trim()) { msg.className = 'co-msg bad'; msg.textContent = 'Type the reference number from your receipt first.'; return; }
+        const v = (id) => sheet.querySelector(id).value;
+        const bad = (t) => { msg.className = 'co-msg bad'; msg.textContent = t; };
+        if (!v('#co-ref').trim()) return bad('Type the reference number from your receipt first.');
+        if (!v('#co-sender').trim()) return bad('Type the account you paid from.');
+        if (!current.receipt) return bad('Add a screenshot of your receipt.');
         btn.disabled = true; msg.className = 'co-msg'; msg.textContent = 'Sending…';
         try {
             const r = await fetch('/api/payments', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ action: 'SUBMIT', item: current.item, method: WAY_NAME[current.way], reference, payerName }) });
+                body: JSON.stringify({ action: 'SUBMIT', item: current.item, method: WAY_NAME[current.way], code: it.code, reference: v('#co-ref'), sender: v('#co-sender'), receipt: current.receipt, payerName: v('#co-name') }) });
             const out = await r.json().catch(() => ({}));
             if (!r.ok || !out.success) throw new Error(out.error || 'That did not go through. Please try again.');
             track('payment_submitted');
+            current.intents = {};
             await load(true);
             sheet.querySelector('.co-body').innerHTML = `<div class="co-done"><div style="font-size:40px">✓</div><b>Thank you! Your payment is being checked</b>
-                <p class="co-fine" style="font-size:14px">A ${WAY_NAME[current.way]} payment is checked by hand. We have been told, and we match your reference in our ${WAY_NAME[current.way]} account. <b>${esc(current.title)}</b> opens once your payment is confirmed, usually within the day. Keep this page open if you like: you will see it unlock here.</p>
+                <p class="co-fine" style="font-size:14px">We look for <b>${money(it.amount, it.currency)}</b> with code <b>${esc(it.code)}</b> in our ${WAY_NAME[current.way]} account. <b>${esc(current.title)}</b> opens once we find it, usually within the day, and we email you. Keep this page open if you like: you will see it unlock here.</p>
                 <button type="button" class="co-go" style="margin-top:12px" onclick="VCCheckout.close()">Done</button></div>`;
             if (typeof current.onDone === 'function') current.onDone();
-        } catch (e) { msg.className = 'co-msg bad'; msg.textContent = e.message; btn.disabled = false; }
+        } catch (e) { bad(e.message); btn.disabled = false; }
     }
 
     // 🎁 a Suite that is free for this trainee: one button, no payment
@@ -209,7 +273,7 @@
         if (p.free) { current = { item, title, onDone }; renderFree(); sheet.classList.add('open'); return; }
         const cur = p.php && ways('PHP').length ? 'PHP' : p.usd && ways('USD').length ? 'USD' : '';
         if (!cur) { askByEmail('Payments are not set up yet.', title); return; }
-        current = { item, title, onDone, cur, way: ways(cur)[0] };
+        current = { item, title, onDone, cur, way: ways(cur)[0], intents: {} };
         render(); sheet.classList.add('open');
     }
     window.VCCheckout = { load, priceOf, pendingFor, label, labelHtml, money, open, close };
