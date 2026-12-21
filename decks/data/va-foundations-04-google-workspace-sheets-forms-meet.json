@@ -109,6 +109,28 @@
   {
    "layout": "content",
    "kicker": "Designing a Tracker",
+   "title": "Common Tracker Mistakes",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Merged cells: they break sorting and filters",
+      "Two facts in one cell: \"Maria, 555-0101\" can't be sorted or counted",
+      "Typed statuses: \"won\", \"Won \", \"WON\" count as three different values",
+      "Blank rows in the middle: sorts and filters stop at the gap",
+      "Totals typed by hand: they go stale the moment data changes"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Dropdowns for anything you'll count, formulas for anything you'll total, one fact per cell."
+    }
+   ],
+   "notes": "Before we build, here's what breaks trackers. Merged cells look tidy but break sorting and filters. Two facts in one cell, like a name and a phone number together, can't be sorted or counted. Typed statuses are a silent killer: lowercase won, Won with a trailing space, and WON in capitals are three different values to COUNTIF, so your numbers come out wrong. Blank rows in the middle make sorts and filters stop at the gap. And totals typed by hand go stale the moment someone changes the data. The fix for all of them: dropdowns for anything you'll count, formulas for anything you'll total, and one fact per cell."
+  },
+  {
+   "layout": "content",
+   "kicker": "Designing a Tracker",
    "title": "Freeze the Header and Format It",
    "blocks": [
     {
@@ -291,6 +313,30 @@
     }
    ],
    "notes": "Dates in Sheets are really numbers, which means you can add and subtract them. TODAY returns the current date and updates automatically each day. TODAY minus the Date In column gives the number of days a lead has been waiting; format that column as a plain number, not a date. A follow-up date minus TODAY tells you how many days are left; a negative number means it is late. Adding seven to a date gives the date one week later, and WORKDAY adds working days while skipping weekends, which is handy for setting follow-ups. Here is an important detail for Filipino VAs: TODAY uses the spreadsheet's own time zone setting, found in File, Settings. Because you work while your client sleeps, set the sheet to the client's U.S. time zone. Otherwise, a task can show as overdue on your Philippine morning when it is still yesterday for the client."
+  },
+  {
+   "layout": "content",
+   "kicker": "Designing a Tracker",
+   "title": "Worked Example: Flag Overdue Follow-Ups",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Lead tracker: column H is the Follow-up date, column G the Status. Goal: a column that says OVERDUE when a follow-up date has passed and the lead isn't Won or Lost."
+    },
+    {
+     "type": "callout",
+     "text": "=IF(AND(H2<TODAY(), H2<>\"\", G2<>\"Won\", G2<>\"Lost\"), \"OVERDUE\", \"\")"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Fill it down the column",
+      "Add a conditional formatting rule: text is exactly OVERDUE → red fill",
+      "Sort or filter by it every morning: that's your follow-up list"
+     ]
+    }
+   ],
+   "notes": "Let's build something you'll use every day. In the lead tracker, column H holds the follow-up date and column G the status. We want a column that says OVERDUE when the follow-up date has passed and the lead isn't closed. The formula is IF, AND: H2 is before TODAY, H2 isn't blank, and the status isn't Won or Lost. If all are true, it shows OVERDUE; otherwise nothing. The blank check matters: without it, every lead with no follow-up date would be flagged. Fill it down, add a conditional format so OVERDUE turns red, and filter by it each morning. That filtered list is your follow-up work for the day, and because TODAY updates itself, the sheet stays current without you touching it."
   },
   {
    "layout": "content",
@@ -516,6 +562,39 @@
    "notes": "Once people start submitting, open the Responses tab to see summary charts and each individual response. Click Link to Sheets to create a spreadsheet that fills automatically with every new answer, one row per response, with a timestamp in the first column. From the Responses tab menu you can also turn on email notifications so the client or you know when a new lead arrives. In Settings you can collect email addresses, limit people to one response, which requires them to sign in, and write a friendly confirmation message. In the linked sheet, add your own working columns, such as Status and Assigned To, to the right of the form's columns. Never insert columns in the middle or rename the form columns, because new responses will not line up. Many VAs keep the response tab untouched and build the working tracker on a separate tab."
   },
   {
+   "layout": "content",
+   "kicker": "Designing a Tracker",
+   "title": "Worked Example: An Intake Form for a Coach",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Section 1: About you",
+       "text": "Full name (short answer, required), Email (short answer, email validation, required), Time zone (dropdown)"
+      },
+      {
+       "title": "Section 2: Your goals",
+       "text": "What do you want help with? (checkboxes), Describe your situation (paragraph)"
+      },
+      {
+       "title": "Section 3: Next step",
+       "text": "Preferred call times (checkboxes), How did you hear about us? (dropdown)"
+      },
+      {
+       "title": "After submit",
+       "text": "Confirmation message says what happens next and when"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Seven questions, three sections, under three minutes. Every answer lands in the linked Sheet."
+    }
+   ],
+   "notes": "Here's an intake form built the right way, for a life coach in Texas. Section one, about you: full name and email, both required, with email validation so typos get caught, and a time zone dropdown. Section two, goals: a checkbox list of what they want help with, and a paragraph to describe their situation. Section three, next step: checkboxes for preferred call times and a dropdown for how they heard about the coach. The confirmation message tells them exactly what happens next, for example, we'll email you within one business day to book your call. Seven questions, three sections, under three minutes, and every response lands in the linked Sheet, ready for your lead tracker."
+  },
+  {
    "layout": "section",
    "kicker": "Google Workspace Mastery",
    "title": "Part 5: Google Meet",
@@ -633,6 +712,18 @@
    "notes": "Good notes turn a meeting into results. Before the call, create a notes document from your template and attach it to the calendar event, so everyone can find it. During the call, do not try to write everything. Focus on three things: decisions made, action items with an owner and a due date, and questions still open. After the call, send a short recap by email the same business day for the client, while everyone still remembers. Use a simple format, like the one on the slide, and write dates in the U.S. style with the time zone. Then put the action items into your task tracker or Google Tasks, so nothing depends on memory. For example, after a call with a coaching client about a new program launch, your recap lists who writes the sales page, who sets up the form, and the launch date."
   },
   {
+   "layout": "content",
+   "kicker": "Designing a Tracker",
+   "title": "Worked Example: A Meeting Recap Email",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Subject: Recap: Website kickoff, Dec 9\n\nHi team,\n\nThanks for today. Here's what we agreed:\n\nDecisions\n• Launch date: January 20\n• Homepage uses the blue palette\n\nAction items\n• Jen: send product photos, by Dec 12\n• Maria (VA): draft the FAQ page, by Dec 13\n• Tom: approve the budget, by Dec 11\n\nNext meeting: Tuesday, Dec 16, 10:00 AM Eastern (invite sent).\n\nNotes: [link to the notes Doc]\n\nBest,\nMaria"
+    }
+   ],
+   "notes": "Here's a meeting recap that people actually read. The subject says what meeting and when. It opens with decisions, because those are what people forget or remember differently. Then action items, each with one owner and one due date. Then the next meeting, with the time zone, and a link to the full notes. Send it within a few hours, while everyone still remembers. A good recap prevents the most common follow-up problem: everyone leaving the call thinking someone else would do the task."
+  },
+  {
    "layout": "section",
    "kicker": "Google Workspace Mastery",
    "title": "Part 6: Google Tasks and Keep",
@@ -698,23 +789,50 @@
    "notes": "Time to build it yourself. Imagine a U.S. life coach wants a simple system for new inquiries. First, build a Google Form with six to eight questions, using at least three question types, at least three required questions and one section that appears only for certain answers. Second, link it to a new sheet and submit five test responses with different answers. Third, add your own Status and Next Follow-Up columns to the right, with a dropdown and dates; give one response a follow-up date in the past. Fourth, freeze the header and add a custom formula rule that turns overdue rows red. Fifth, create a Summary tab with COUNTIF by status and one XLOOKUP that finds a lead's email by name. Finally, protect the Summary tab, make a filter view and schedule a Meet call. You are done when a new test response appears automatically and the overdue row turns red."
   },
   {
-   "layout": "content",
-   "kicker": "Google Workspace Mastery",
-   "title": "Self-Check",
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "va-foundations-04-sheets-forms-meet",
+    "title": "Build and Use a Lead Tracker",
+    "note": "7 tasks · about 25 minutes"
+   },
+   "title": "Practical: Build and Use a Lead Tracker",
    "blocks": [
+    {
+     "type": "p",
+     "text": "In the Skills Lab you'll work with a real lead tracker:"
+    },
     {
      "type": "list",
      "items": [
-      "1. Why should you avoid sorting a single selected column?",
-      "2. What is the difference between a filter and a filter view?",
-      "3. Write a formula that counts how many rows in G2:G say Won.",
-      "4. Why should a tracker's time zone match the client's?",
-      "5. Where should you add your own columns in a form response sheet?",
-      "6. What must you do before recording a Meet call?"
+      "Spot what's wrong with a tracker's design",
+      "Read the tracker and work out the numbers",
+      "Write the formulas",
+      "Match each formula to its job",
+      "Pick the right Form question types",
+      "Decide what to share in a meeting",
+      "Write the meeting recap"
      ]
     }
    ],
-   "notes": "Answer each question first, then compare. One: sorting one column reorders only that column, so the data in each row no longer matches; always select the whole range and use Sort range with a header row. Two: a filter changes what everyone sees, while a filter view is personal and does not affect other people using the sheet. Three: =COUNTIF(G2:G,\"Won\"). Four: TODAY and date rules use the sheet's time zone, and you work while the client sleeps, so a mismatch can mark tasks overdue too early or too late. Five: to the right of the form's columns, never between them, and do not rename the form columns. Six: get permission from the client and announce it to everyone, because some U.S. states require all participants to consent. Review any part where you missed an answer, then redo that step."
+   "notes": "Open the Skills Lab for this lesson's Practical. You'll find the design problems in a messy tracker, read a lead tracker and work out the counts and dates, write the formulas, match formulas to their jobs, choose question types for an intake form, decide what to share on screen in a client meeting, and write the recap email. Aim for eighty percent, then come back for the Knowledge Check."
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for VA Foundations 4: Google Workspace Mastery: Sheets, Forms & Meet. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
    "layout": "content",

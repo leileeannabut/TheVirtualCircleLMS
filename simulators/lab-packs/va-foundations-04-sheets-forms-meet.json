@@ -1,0 +1,283 @@
+{
+ "title": "Build and Use a Lead Tracker",
+ "skill": "Sheets design and formulas, Forms, Meet and follow-ups",
+ "minutes": 25,
+ "brief": "You're the VA for Bright Path Coaching in Austin, Texas. The coach, Dana, collects leads with a Google Form and tracks them in a Sheet. Today is Monday, December 15, 2026.",
+ "tasks": [
+  {
+   "type": "spot",
+   "title": "What's wrong with this tracker?",
+   "prompt": "Mark every design problem.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Row 1 is a single header row: Date In, Name, Email, Source, Status, Follow-up",
+     "bad": false,
+     "why": "One header row is right."
+    },
+    {
+     "text": "The Name column holds \"Maria Santos, 555-0101\"",
+     "bad": true,
+     "why": "Two facts in one cell. Phone needs its own column."
+    },
+    {
+     "text": "Status values typed freely: Won, won, WON, Won (space)",
+     "bad": true,
+     "why": "Use a dropdown, or COUNTIF counts them as different values."
+    },
+    {
+     "text": "The header row is frozen",
+     "bad": false,
+     "why": "Good: it stays visible while scrolling."
+    },
+    {
+     "text": "Rows 20 to 22 are blank, with more leads below",
+     "bad": true,
+     "why": "Blank rows stop sorts and filters at the gap."
+    },
+    {
+     "text": "The month's total of leads is typed by hand at the bottom",
+     "bad": true,
+     "why": "Typed totals go stale. Use COUNTA or COUNTIF."
+    },
+    {
+     "text": "Header cells A1:C1 merged into one cell titled \"Lead\"",
+     "bad": true,
+     "why": "Merged cells break sorting and filtering."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Read the tracker",
+   "prompt": "Today is December 15, 2026. Answer from the tracker.",
+   "points": 15,
+   "source": {
+    "title": "Lead tracker (A: Date In · B: Name · C: Source · D: Status · E: Follow-up)",
+    "text": "2026-12-01 · Ana Cruz · Referral · Won · —\n2026-12-03 · Ben Ortiz · Instagram · Contacted · 2026-12-12\n2026-12-05 · Cara Lim · Referral · New · 2026-12-16\n2026-12-08 · Dev Patel · Website · Contacted · 2026-12-10\n2026-12-10 · Eli Ross · Referral · Lost · 2026-12-11\n2026-12-12 · Fay Wu · Instagram · New · 2026-12-15"
+   },
+   "fields": [
+    {
+     "label": "How many leads came from Referral?",
+     "kind": "number",
+     "accept": [
+      "3"
+     ],
+     "why": "Ana, Cara and Eli."
+    },
+    {
+     "label": "How many leads are overdue (follow-up before today, not Won or Lost)?",
+     "kind": "number",
+     "accept": [
+      "2"
+     ],
+     "why": "Ben (Dec 12) and Dev (Dec 10). Eli is Lost; Fay is due today, not overdue."
+    },
+    {
+     "label": "How many days since Dev Patel's lead came in? (TODAY()-A)",
+     "kind": "number",
+     "accept": [
+      "7"
+     ],
+     "why": "Dec 15 minus Dec 8 = 7."
+    },
+    {
+     "label": "Whose follow-up is due today?",
+     "accept": [
+      "Fay Wu",
+      "Fay"
+     ],
+     "why": "Fay's follow-up date is Dec 15."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Write the formulas",
+   "prompt": "Write each formula for the tracker above (Source in column C, Status in D, Follow-up in E, rows from 2).",
+   "points": 15,
+   "fields": [
+    {
+     "label": "Count leads with Status \"New\"",
+     "accept": [
+      "=COUNTIF(D2:D,\"New\")",
+      "=COUNTIF(D:D,\"New\")",
+      "=COUNTIF(D2:D7,\"New\")",
+      "COUNTIF(D2:D,\"New\")"
+     ],
+     "why": "COUNTIF(range, value)."
+    },
+    {
+     "label": "In row 2, show \"Send welcome pack\" when the status is Won, otherwise nothing",
+     "accept": [
+      "=IF(D2=\"Won\",\"Send welcome pack\",\"\")",
+      "IF(D2=\"Won\",\"Send welcome pack\",\"\")"
+     ],
+     "why": "IF(test, value if true, value if false)."
+    },
+    {
+     "label": "Days until the follow-up in row 3 (negative = overdue)",
+     "accept": [
+      "=E3-TODAY()",
+      "E3-TODAY()"
+     ],
+     "why": "Follow-up date minus today."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Which formula does the job?",
+   "prompt": "Match each job to the formula.",
+   "points": 10,
+   "pairs": [
+    {
+     "left": "Find a product's price from another tab",
+     "right": "XLOOKUP"
+    },
+    {
+     "left": "Count leads from Instagram",
+     "right": "COUNTIF"
+    },
+    {
+     "left": "Add up this month's invoice amounts",
+     "right": "SUM"
+    },
+    {
+     "left": "Join first and last name into one cell",
+     "right": "& (or TEXTJOIN)"
+    },
+    {
+     "left": "Show OVERDUE only when two conditions are true",
+     "right": "IF with AND"
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Pick the question type",
+   "prompt": "Choose the best Google Form question type for each.",
+   "points": 12,
+   "buckets": [
+    "Short answer",
+    "Paragraph",
+    "Multiple choice",
+    "Checkboxes",
+    "Dropdown"
+   ],
+   "items": [
+    {
+     "text": "Email address",
+     "bucket": 0,
+     "why": "Short answer, with email validation."
+    },
+    {
+     "text": "Describe your situation in a few sentences",
+     "bucket": 1,
+     "why": "Paragraph for longer text."
+    },
+    {
+     "text": "Which services interest you? (pick all that apply)",
+     "bucket": 3,
+     "why": "Many answers: Checkboxes."
+    },
+    {
+     "text": "Have you worked with a coach before? Yes / No",
+     "bucket": 2,
+     "why": "One answer from a few: Multiple choice."
+    },
+    {
+     "text": "Which U.S. state are you in?",
+     "bucket": 4,
+     "why": "One answer from a long list: Dropdown."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Sharing your screen",
+   "prompt": "In a Meet call with Dana and a new client, you need to show the client the intake form results. What do you share?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Just the browser tab with a filter view showing only this client's row",
+     "best": true,
+     "feedback": "Share one tab, showing only what this client should see."
+    },
+    {
+     "text": "Your entire screen, so you can switch quickly",
+     "best": false,
+     "feedback": "Your whole screen can show other clients' data, messages and notifications."
+    },
+    {
+     "text": "The whole lead tracker, all rows",
+     "best": false,
+     "feedback": "Other leads' names and details are private."
+    },
+    {
+     "text": "Nothing; read the answers aloud instead",
+     "best": false,
+     "feedback": "Sharing the right view is fine and faster; just keep it to this client."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write the recap",
+   "prompt": "Write the recap email after Dana's kickoff call with new client Sam Reyes.",
+   "points": 22,
+   "minWords": 60,
+   "context": "Decisions: 8 weekly sessions starting January 6; sessions are Tuesdays 6:00 PM Central on Meet. Action items: Sam fills in the goals worksheet by Jan 2; Dana sends the coaching agreement by Dec 18; you (the VA) send the calendar invites for all 8 sessions by Dec 19. Notes are in the 'Sam Reyes - Kickoff Notes' Doc.",
+   "rubric": [
+    {
+     "criterion": "Clear subject naming the meeting",
+     "points": 4,
+     "keywords": [
+      "subject",
+      "recap",
+      "kickoff"
+     ]
+    },
+    {
+     "criterion": "Lists the decisions (8 sessions from Jan 6, Tuesdays 6 PM Central)",
+     "points": 6,
+     "keywords": [
+      "january 6",
+      "jan 6",
+      "tuesday",
+      "6:00",
+      "6 pm",
+      "central",
+      "8"
+     ]
+    },
+    {
+     "criterion": "Action items each with one owner and a due date",
+     "points": 6,
+     "keywords": [
+      "jan 2",
+      "dec 18",
+      "dec 19",
+      "worksheet",
+      "agreement",
+      "invites"
+     ]
+    },
+    {
+     "criterion": "Links or mentions the notes; friendly, concise tone",
+     "points": 6,
+     "keywords": [
+      "notes",
+      "doc",
+      "link",
+      "thanks",
+      "thank"
+     ]
+    }
+   ],
+   "model": "Subject: Recap: Kickoff call, Dec 15\n\nHi Sam,\n\nThanks for a great kickoff today. Here's what we agreed:\n\nDecisions\n• 8 weekly coaching sessions, starting Tuesday, January 6\n• Sessions on Tuesdays at 6:00 PM Central, on Google Meet\n\nAction items\n• Sam: complete the goals worksheet by Jan 2\n• Dana: send the coaching agreement by Dec 18\n• Maria (VA): send calendar invites for all 8 sessions by Dec 19\n\nFull notes: Sam Reyes - Kickoff Notes [link]\n\nBest,\nMaria, on behalf of Dana"
+  }
+ ],
+ "lesson": "va-foundations-04-google-workspace-sheets-forms-meet",
+ "pass": 80
+}

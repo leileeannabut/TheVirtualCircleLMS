@@ -155,6 +155,39 @@
   {
    "layout": "content",
    "kicker": "Google Drive Foundations",
+   "title": "Worked Example: Cleaning Up a Messy Folder",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Before: final contract (2).pdf",
+       "text": "After: 2026-12-09 - Rivera - Purchase Agreement - SIGNED.pdf"
+      },
+      {
+       "title": "Before: Copy of listing photos",
+       "text": "After: 2026-12-02 - Rivera - Listing Photos"
+      },
+      {
+       "title": "Before: proposal NEW new.docx",
+       "text": "After: 2026-12-10 - Patel - Proposal - v3 DRAFT"
+      },
+      {
+       "title": "Before: notes",
+       "text": "After: 2026-11-30 - Rivera - Showing Notes"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Date first (YYYY-MM-DD), then client, then document type, then version or status. Files sort themselves."
+    }
+   ],
+   "notes": "Here's what a cleanup looks like. A client's folder has files named final contract two, Copy of listing photos, proposal NEW new, and just notes. Nobody can tell what's current. Apply the pattern: date first in year-month-day order, then the client or project, then the document type, then the version or status. Final contract two becomes 2026-12-09, Rivera, Purchase Agreement, SIGNED. Proposal NEW new becomes 2026-12-10, Patel, Proposal, version 3 DRAFT. Because the date leads in year-month-day order, the files sort by date on their own, and anyone can find the latest version in seconds. Before renaming a client's whole folder, show them the new pattern on two or three files and get a yes."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Drive Foundations",
    "title": "Shortcuts, Stars and Copies",
    "blocks": [
     {
@@ -314,6 +347,32 @@
   },
   {
    "layout": "content",
+   "kicker": "Google Drive Foundations",
+   "title": "Scenario: The Wrong Link Was Sent",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You shared a folder with a vendor using \"Anyone with the link\". It turns out the folder also holds client contracts."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Right away: change General access to Restricted",
+      "2. Remove anyone who shouldn't have access",
+      "3. Check the folder's activity (Details, Activity) for who opened files",
+      "4. Tell your client what happened, what you fixed, and when, in one clear message",
+      "5. Share only the specific file the vendor needs, by name"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Fix it first, then tell the client honestly. Hiding a sharing mistake is worse than the mistake."
+    }
+   ],
+   "notes": "Mistakes happen, so let's practise the recovery. You shared a folder with a vendor using Anyone with the link, then realize the folder also holds client contracts. First, right away, change General access to Restricted, which stops the link from working for anyone not added by name. Second, remove anyone who shouldn't be there. Third, open the folder's details and check the activity, so you know whether files were opened. Fourth, tell your client: what happened, what you fixed, and when. Keep it short and honest. Fifth, share only the file the vendor actually needs, by name. Hiding a sharing mistake does far more damage than the mistake itself; clients trust VAs who report and fix."
+  },
+  {
+   "layout": "content",
    "kicker": "Sharing and Permissions",
    "title": "More Sharing Settings",
    "blocks": [
@@ -460,6 +519,39 @@
   },
   {
    "layout": "content",
+   "kicker": "Google Drive Foundations",
+   "title": "Worked Example: Editing a Client's Proposal",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Typo or obvious error",
+       "text": "Suggest the fix; the client accepts it in one click"
+      },
+      {
+       "title": "A sentence that could be clearer",
+       "text": "Suggest a rewrite and add a comment: \"Shorter version, okay?\""
+      },
+      {
+       "title": "A missing price or date",
+       "text": "Comment and assign it to the client: you don't guess numbers"
+      },
+      {
+       "title": "Formatting",
+       "text": "Fix headings and spacing in Suggesting mode"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "In someone else's document, suggest and comment. Edit directly only when they ask you to."
+    }
+   ],
+   "notes": "Let's say your client asks you to review their proposal in Google Docs. Switch to Suggesting mode first, so every change shows in colour for them to accept or reject. A typo: suggest the fix. A sentence that could be clearer: suggest a rewrite and add a short comment, so they understand why. A missing price or date: don't guess. Add a comment and assign it to the client with an at-mention, so it shows up in their task list. Formatting like headings and spacing can be fixed in Suggesting mode too. The rule is simple: in someone else's document, suggest and comment; edit directly only when they've told you to."
+  },
+  {
+   "layout": "content",
    "kicker": "Collaborating in Docs",
    "title": "Version History in Docs",
    "blocks": [
@@ -580,6 +672,29 @@
   },
   {
    "layout": "content",
+   "kicker": "Google Drive Foundations",
+   "title": "Common Mistakes in Drive and Docs",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Keeping client files in your own My Drive",
+      "Sharing a whole folder when one file was needed",
+      "\"Anyone with the link\" for sensitive files",
+      "Downloading copies and editing them, so versions split",
+      "Deleting instead of moving, then the trash empties after 30 days",
+      "Sending an editable Doc when a PDF was needed"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "One file, in the client's Drive, shared with the fewest people, at the lowest role that works."
+    }
+   ],
+   "notes": "Here are the mistakes we see most. Keeping client files in your own My Drive: if you leave, the files leave with you. Keep them in the client's Shared drive or account. Sharing a whole folder when one file was needed. Using Anyone with the link for sensitive files. Downloading a copy, editing it and re-uploading it, so there are now two versions and nobody knows which is right. Deleting instead of moving: Google Drive empties the trash after thirty days. And sending an editable Doc when the client wanted a PDF the other side can't change. The rule that avoids all of these: one file, in the client's Drive, shared with the fewest people, at the lowest role that works."
+  },
+  {
+   "layout": "content",
    "kicker": "Structure and Speed in Docs",
    "title": "E-Signature Basics",
    "blocks": [
@@ -673,23 +788,50 @@
    "notes": "Now practise on your own. Use your personal Google account and a second email address of your own to act as the client. Imagine you are setting up Drive for a small U.S. online store that sells home goods. First, create five numbered top-level folders, such as Admin, Products, Suppliers, Orders and Marketing, and write a short Read Me document explaining your naming convention. Second, create or upload three files with year-first dates in their names. Third, share one file with your second email as Commenter and check General access is Restricted. Fourth, add a shortcut to a file in a second folder. Fifth, in a Doc, use proper headings, assign a comment, make suggestions, and name a version. Finally, build a short Slides deck with notes and download it as a PDF. You are done when the checklist on the slide is true."
   },
   {
-   "layout": "content",
-   "kicker": "Google Workspace Mastery",
-   "title": "Self-Check",
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "va-foundations-03-drive-and-docs",
+    "title": "Organize and Share a Client's Drive",
+    "note": "7 tasks · about 20 minutes"
+   },
+   "title": "Practical: Organize and Share a Client's Drive",
    "blocks": [
+    {
+     "type": "p",
+     "text": "In the Skills Lab you'll set up and protect a client's Drive:"
+    },
     {
      "type": "list",
      "items": [
-      "1. Why should business files live in a Shared drive rather than a VA's My Drive?",
-      "2. Write a file name for a proposal draft sent to client Patel on 5 January 2027.",
-      "3. What is the risk of Anyone with the link on a customer list?",
-      "4. Which role lets someone comment but not edit?",
-      "5. How do you edit a client's text so they can approve each change?",
-      "6. How do you get back a paragraph someone deleted yesterday?"
+      "Rename files with the naming pattern",
+      "Match each sharing role to what it allows",
+      "Choose the right role for each person",
+      "Spot the unsafe sharing settings",
+      "Put an ownership transfer in order",
+      "Decide how to edit a client's document",
+      "Write a note that reports a sharing mistake"
      ]
     }
    ],
-   "notes": "Try to answer each question before reading on. One: files in a Shared drive belong to the organization, so they stay when people leave; files in a VA's My Drive are owned by the VA and could be lost. Two: something like 2027-01-05 - Patel - Proposal - DRAFT, with the date written year first. Three: anyone who gets the link, including through a forwarded email, can open it without signing in, so the business loses control of private customer data. Four: Commenter. Five: switch to Suggesting mode, so each change can be accepted or rejected. Six: open File, Version history, See version history, find the version before the deletion and restore it or copy the paragraph back. If you missed any, revisit that part of the lesson and repeat the matching step of the practice activity."
+   "notes": "Open the Skills Lab for this lesson's Practical. You'll rename files with the naming pattern, match each sharing role to what it allows, pick the right role for each person who needs a file, spot unsafe sharing settings, put an ownership transfer in order, decide how to handle edits in a client's document, and write the message you'd send after a sharing mistake. Aim for eighty percent, then come back for the Knowledge Check."
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for VA Foundations 3: Google Workspace Mastery: Drive, Docs & Sharing. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
    "layout": "content",
