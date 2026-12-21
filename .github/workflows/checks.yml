@@ -144,7 +144,7 @@ jobs:
   smoke:
     name: Smoke test in a browser
     runs-on: ubuntu-24.04   # (Playwright 1.56 has no Chromium for ubuntu-latest, now 26.04)
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -185,7 +185,7 @@ jobs:
       - name: Client management simulators in a browser (a task worked by hand in each system, work kept per person, every screen on a computer and a phone)
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
-        run: node .github/scripts/cms-sims-ui.cjs
+        run: printf '%s\n' tasks tasks2 tasks3 desktop phone | xargs -P 3 -I{} env PART={} node .github/scripts/cms-sims-ui.cjs   # (three parts at a time)
       - name: Google Calendar Sim (the week, every request doable, the check, the page, an Admin's schedule)
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
