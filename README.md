@@ -89,6 +89,26 @@ Three simulators on the REALeX hub (`/simulators.html`) train the paperwork side
 - **Traps:** a privileged memo, the attorney-only case summary, a superseded complaint and private intake notes must never be filed.
 - **Scenarios:** the Harlow opposition (federal), John Doe's First Amended Complaint (state), and opening Santos v. Brightway Grocers (civil cover sheet, summons, $435 unlimited-civil fee, personal service). Data: `simulators/efiling-data.js`.
 
+## 💬 Help Chat (TVC Help) and the Chat Inbox
+
+A **Help** button on every page for a signed-in learner (`chat-widget.js`, added by `portal.js` and on the lesson player, Flash Cards, Blueprint and certificates).
+
+- **TVC Help** (`functions/api/chat.js`, rules and portal guide in `functions/_chat-knowledge.js`) answers through the AI gateway (`module: 'portal'`). It knows:
+  - the portal guide;
+  - the live Suites, their prices and lessons;
+  - the learner's **own** record (unlocked Suites, payments on record and their status, Knowledge Check and simulator scores);
+  - on a lesson the learner has unlocked, that lesson's content, so it can tutor and quiz them (never a Knowledge Check's answers).
+- **Payments go to a person.** A question about paying, a refund, or "I already paid" is handed off without asking the AI. "Talk to a person" is handed off too, and so is anything the AI can't answer.
+- **Hand-off emails.** A hand-off emails `CHAT_NOTIFY_EMAIL` (default: the payments address), with a link to the chat. A waiting chat emails again for a new message at most every 30 minutes.
+- **Chat Inbox** (`/chat-inbox.html`, admins; More → Chat Inbox): every chat, with the ones needing a person first, and the learner's record beside it.
+  - **Take over** (or just reply): the assistant stays quiet and the learner sees your replies, with your name.
+  - **Hand back**: the assistant answers again.
+  - **Close**: ends the chat.
+- **Limits:** 1,000 characters per message, 20 messages per learner per 10 minutes, and 120 assistant answers per learner per day.
+- **Requests:** none until the chat is opened. While a person has the chat, it checks for replies every 5 s when open and every 30 s when closed.
+- **Tables** (`TRAINING_DB`, made on first use): `chat_threads`, `chat_messages`.
+- **Test:** `.github/scripts/chat.mjs`.
+
 ## 🤝 Got a referral?
 
 The **Got a referral?** button on the home page (a pill in the top navigation) opens a pop-up card. Anyone can use it to refer someone to The Virtual Circle.
