@@ -1,0 +1,153 @@
+{
+ "title": "Inheritance, Accounts and Directives",
+ "skill": "Intestacy, retirement accounts, directives and trust funding",
+ "minutes": 15,
+ "brief": "You support an estate planning attorney. Clients: John and Maria Lopez, married, two adult children; Maria's mother lives with them.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "Retirement accounts",
+   "prompt": "Match each account.",
+   "points": 18,
+   "pairs": [
+    {
+     "left": "Traditional IRA",
+     "right": "Contributions often tax-deductible; withdrawals generally taxed"
+    },
+    {
+     "left": "Roth IRA",
+     "right": "After-tax contributions; qualified withdrawals tax-free"
+    },
+    {
+     "left": "401(k)",
+     "right": "Employer-sponsored retirement plan"
+    },
+    {
+     "left": "403(b)",
+     "right": "Retirement plan for many nonprofit and public school employees"
+    }
+   ],
+   "why": "Each has its own beneficiary form."
+  },
+  {
+   "type": "spot",
+   "title": "Beneficiary review",
+   "prompt": "Mark every designation to flag for the attorney.",
+   "points": 22,
+   "segments": [
+    {
+     "text": "401(k): primary John Lopez 100%, contingent: none",
+     "bad": true,
+     "why": "No contingent beneficiary."
+    },
+    {
+     "text": "Roth IRA: \"my children\"",
+     "bad": true,
+     "why": "Too vague: names and shares needed."
+    },
+    {
+     "text": "Life insurance: Living Trust of Maria Lopez, as the attorney advised",
+     "bad": false,
+     "why": "Matches the plan."
+    },
+    {
+     "text": "Bank account: POD to John Lopez",
+     "bad": false,
+     "why": "Consistent."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Healthcare directives",
+   "prompt": "Match each document.",
+   "points": 18,
+   "pairs": [
+    {
+     "left": "Living will",
+     "right": "States wishes about life-sustaining treatment"
+    },
+    {
+     "left": "Healthcare power of attorney",
+     "right": "Names someone to make medical decisions"
+    },
+    {
+     "left": "POLST",
+     "right": "A doctor's order for current treatment wishes, for seriously ill patients"
+    },
+    {
+     "left": "Mental health treatment declaration",
+     "right": "States preferences for mental health care"
+    }
+   ],
+   "why": "Different documents, different jobs."
+  },
+  {
+   "type": "sort",
+   "title": "Retitle into the trust?",
+   "prompt": "Sort each asset (follow the attorney's plan in real cases).",
+   "points": 20,
+   "buckets": [
+    "Usually retitled",
+    "Usually not retitled"
+   ],
+   "items": [
+    {
+     "text": "The family home",
+     "bucket": 0,
+     "why": "New deed to the trustee."
+    },
+    {
+     "text": "Brokerage account",
+     "bucket": 0,
+     "why": "Retitled or TOD to the trust."
+    },
+    {
+     "text": "401(k)",
+     "bucket": 1,
+     "why": "Beneficiary form instead."
+    },
+    {
+     "text": "Traditional IRA",
+     "bucket": 1,
+     "why": "Beneficiary form instead."
+    },
+    {
+     "text": "Everyday car",
+     "bucket": 1,
+     "why": "Often left outside the trust."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Funding status",
+   "prompt": "Three months after signing, the deed to the trust hasn't been recorded.",
+   "points": 22,
+   "options": [
+    {
+     "text": "Check the tracker, follow up on the recording, and tell the attorney",
+     "best": true,
+     "feedback": "Unfunded assets aren't controlled by the trust."
+    },
+    {
+     "text": "Assume it's done",
+     "best": false,
+     "feedback": "Get proof of recording."
+    },
+    {
+     "text": "Record it yourself without the attorney",
+     "best": false,
+     "feedback": "Follow the attorney's process."
+    },
+    {
+     "text": "Tell the client it doesn't matter",
+     "best": false,
+     "feedback": "It matters a lot."
+    }
+   ]
+  }
+ ],
+ "lesson": "estate-planning-day-3",
+ "pass": 80
+}

@@ -1,0 +1,147 @@
+{
+ "title": "Build the Estate File",
+ "skill": "Estate roles, inventories, documents and scope",
+ "minutes": 15,
+ "brief": "You're a legal assistant at an estate planning firm. Client: Maria Lopez, 58, married, two adult children.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "Who does what?",
+   "prompt": "Match each role.",
+   "points": 18,
+   "pairs": [
+    {
+     "left": "Executor / personal representative",
+     "right": "Carries out the will and administers the estate"
+    },
+    {
+     "left": "Trustee",
+     "right": "Manages trust assets for the beneficiaries"
+    },
+    {
+     "left": "Health care agent",
+     "right": "Makes medical decisions if the client can't"
+    },
+    {
+     "left": "Financial agent (durable POA)",
+     "right": "Handles finances if the client can't"
+    },
+    {
+     "left": "Guardian",
+     "right": "Cares for minor children if both parents die"
+    }
+   ],
+   "why": "Every estate plan names these roles."
+  },
+  {
+   "type": "spot",
+   "title": "Check the inventory",
+   "prompt": "Maria's goal: everything to her husband, then to her two children. Mark every line to flag.",
+   "points": 20,
+   "segments": [
+    {
+     "text": "Home · joint with husband",
+     "bad": false,
+     "why": "Consistent."
+    },
+    {
+     "text": "Life insurance · beneficiary: ex-husband",
+     "bad": true,
+     "why": "Inconsistent with her goals; flag for the attorney."
+    },
+    {
+     "text": "401(k) · husband primary, children contingent",
+     "bad": false,
+     "why": "Consistent."
+    },
+    {
+     "text": "Brokerage account · no beneficiary, value unknown",
+     "bad": true,
+     "why": "Missing information; request a statement."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "The planning process",
+   "prompt": "Put the steps in order.",
+   "points": 18,
+   "steps": [
+    "Assess assets and liabilities",
+    "Define the client's goals",
+    "Attorney drafts the documents",
+    "Signing meeting with the required formalities",
+    "Store documents securely",
+    "Review and update regularly"
+   ],
+   "why": "Assess, plan, draft, execute, store, review."
+  },
+  {
+   "type": "sort",
+   "title": "Your scope",
+   "prompt": "Sort each task.",
+   "points": 22,
+   "buckets": [
+    "Legal assistant can do it",
+    "Attorney only"
+   ],
+   "items": [
+    {
+     "text": "Collect deeds and account statements",
+     "bucket": 0,
+     "why": "Information gathering."
+    },
+    {
+     "text": "Advise the client whether to set up a trust",
+     "bucket": 1,
+     "why": "Legal advice."
+    },
+    {
+     "text": "Schedule the signing and book witnesses",
+     "bucket": 0,
+     "why": "Logistics."
+    },
+    {
+     "text": "Decide how assets should be divided",
+     "bucket": 1,
+     "why": "The client decides with the attorney's advice."
+    },
+    {
+     "text": "Prepare a draft from the attorney's approved template",
+     "bucket": 0,
+     "why": "Under supervision."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "A question you can't answer",
+   "prompt": "Maria asks: \"Should I leave more to my daughter than my son?\"",
+   "points": 22,
+   "options": [
+    {
+     "text": "\"That's an important decision for you to discuss with the attorney; I'll add it to your questions for the meeting.\"",
+     "best": true,
+     "feedback": "Stay in scope and help her get the answer."
+    },
+    {
+     "text": "\"Yes, daughters usually need more.\"",
+     "best": false,
+     "feedback": "Legal and personal advice: never."
+    },
+    {
+     "text": "\"Split it equally, it's simplest.\"",
+     "best": false,
+     "feedback": "Still advice."
+    },
+    {
+     "text": "Ignore the question",
+     "best": false,
+     "feedback": "Help her bring it to the attorney."
+    }
+   ]
+  }
+ ],
+ "lesson": "estate-planning-day-1",
+ "pass": 80
+}
