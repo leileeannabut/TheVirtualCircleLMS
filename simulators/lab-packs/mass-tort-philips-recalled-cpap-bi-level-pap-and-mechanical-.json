@@ -1,0 +1,145 @@
+{
+ "title": "CPAP Case Desk",
+ "skill": "Mass tort process, evidence and accuracy",
+ "minutes": 15,
+ "brief": "You're a mass tort legal assistant on recalled CPAP cases. Your client, Tom Baker, used a recalled device for several years.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "The process",
+   "prompt": "Put the steps in order.",
+   "points": 18,
+   "steps": [
+    "Help the client register the device with the recall program",
+    "Intake interview and consultation",
+    "Collect proof of device use and medical records",
+    "Document economic losses",
+    "File the complaint; case enters the MDL",
+    "Complete and submit the Plaintiff Fact Sheet",
+    "Register for the settlement program and submit claim documents",
+    "Resolve liens and distribute funds"
+   ],
+   "why": "Each stage builds on the last."
+  },
+  {
+   "type": "sort",
+   "title": "Proof of use",
+   "prompt": "Sort each item.",
+   "points": 18,
+   "buckets": [
+    "Proves device use",
+    "Doesn't prove use"
+   ],
+   "items": [
+    {
+     "text": "Photo of the device label showing the model and serial number",
+     "bucket": 0,
+     "why": "Identifies the device."
+    },
+    {
+     "text": "Supplier invoices for masks and filters over 4 years",
+     "bucket": 0,
+     "why": "Shows ongoing use."
+    },
+    {
+     "text": "Compliance data report from the device",
+     "bucket": 0,
+     "why": "Shows actual usage."
+    },
+    {
+     "text": "A news article about the recall",
+     "bucket": 1,
+     "why": "General, not about this client."
+    },
+    {
+     "text": "Client's statement with no documents",
+     "bucket": 1,
+     "why": "Needs support."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the Plaintiff Fact Sheet",
+   "prompt": "Compare with the records. Mark every answer to fix.",
+   "points": 22,
+   "segments": [
+    {
+     "text": "Device serial number matches the recall registration",
+     "bad": false,
+     "why": "Consistent."
+    },
+    {
+     "text": "Use: 2015 to 2021 (supplier invoices start in 2017)",
+     "bad": true,
+     "why": "Use dates must be supported; reconcile with the client."
+    },
+    {
+     "text": "Diagnosis date: 08/2022, per pulmonology records",
+     "bad": false,
+     "why": "Supported."
+    },
+    {
+     "text": "Smoking history: none (records note 20 years of smoking)",
+     "bad": true,
+     "why": "Contradicts the records; flag it."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "What do you do?",
+   "prompt": "The client threw the device away after the recall. What now?",
+   "points": 20,
+   "options": [
+    {
+     "text": "Look for other proof: prescription, supplier and insurance records, recall registration and compliance data",
+     "best": true,
+     "feedback": "Other records can prove use; never invent details."
+    },
+    {
+     "text": "Close the case",
+     "best": false,
+     "feedback": "Not the right move; follow the process and escalate to the attorney."
+    },
+    {
+     "text": "Ask the client to buy a new one",
+     "best": false,
+     "feedback": "Not the right move; follow the process and escalate to the attorney."
+    },
+    {
+     "text": "Make up a serial number",
+     "best": false,
+     "feedback": "Not the right move; follow the process and escalate to the attorney."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Key terms",
+   "prompt": "Match each term.",
+   "points": 22,
+   "pairs": [
+    {
+     "left": "MDL",
+     "right": "Similar federal cases grouped before one judge for pretrial proceedings"
+    },
+    {
+     "left": "Plaintiff Fact Sheet",
+     "right": "Court-required questionnaire about the plaintiff"
+    },
+    {
+     "left": "Bellwether trial",
+     "right": "A representative trial that informs how other cases may resolve"
+    },
+    {
+     "left": "Settlement administrator",
+     "right": "Manages claims and payments in a settlement program"
+    }
+   ],
+   "why": "The vocabulary of mass torts."
+  }
+ ],
+ "lesson": "mass-tort-philips-recalled-cpap-bi-level-pap-and-mechanical-ventilator",
+ "pass": 80
+}

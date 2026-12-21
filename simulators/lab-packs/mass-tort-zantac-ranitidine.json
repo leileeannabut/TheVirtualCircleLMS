@@ -1,0 +1,145 @@
+{
+ "title": "Zantac Case Desk",
+ "skill": "Mass tort process, evidence and accuracy",
+ "minutes": 15,
+ "brief": "You're a legal assistant on ranitidine cases. Your client, Carol Diaz, took Zantac for heartburn for several years and was later diagnosed with cancer.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "The process",
+   "prompt": "Put the steps in order.",
+   "points": 18,
+   "steps": [
+    "Intake interview with a standardized questionnaire",
+    "Diagnosis and product use details gathered",
+    "Retainer and HIPAA signed; case file created",
+    "Medical and pharmacy records requested and tracked",
+    "Product use and medical chronology built",
+    "Complaint filed in the right jurisdiction; deadlines calendared",
+    "Rulings monitored and clients updated",
+    "Settlement enrollment, claim forms, liens and disbursement"
+   ],
+   "why": "Each stage builds on the last."
+  },
+  {
+   "type": "sort",
+   "title": "Proof of use",
+   "prompt": "Sort each item.",
+   "points": 18,
+   "buckets": [
+    "Proves use",
+    "Doesn't prove use"
+   ],
+   "items": [
+    {
+     "text": "Pharmacy records showing ranitidine fills",
+     "bucket": 0,
+     "why": "Direct proof."
+    },
+    {
+     "text": "Store loyalty card history showing Zantac purchases",
+     "bucket": 0,
+     "why": "Proof of OTC purchases."
+    },
+    {
+     "text": "Doctor's note: \"patient takes Zantac daily for GERD\"",
+     "bucket": 0,
+     "why": "Medical documentation."
+    },
+    {
+     "text": "A TV ad for Zantac",
+     "bucket": 1,
+     "why": "Not about the client."
+    },
+    {
+     "text": "Client says \"I think I took it\" with no records",
+     "bucket": 1,
+     "why": "Needs support."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the Plaintiff Fact Sheet",
+   "prompt": "Compare with the records. Mark every answer to fix.",
+   "points": 22,
+   "segments": [
+    {
+     "text": "Use: 2010 to 2019, supported by pharmacy and loyalty records",
+     "bad": false,
+     "why": "Supported."
+    },
+    {
+     "text": "Diagnosis date: 2018 (pathology report dated 2020)",
+     "bad": true,
+     "why": "Must match the pathology report."
+    },
+    {
+     "text": "Frequency: daily, per GI notes",
+     "bad": false,
+     "why": "Supported."
+    },
+    {
+     "text": "Other medications: none (records list several)",
+     "bad": true,
+     "why": "Inaccurate; reconcile."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "What do you do?",
+   "prompt": "A client only bought Zantac over the counter and has no receipts.",
+   "points": 20,
+   "options": [
+    {
+     "text": "Ask about store loyalty accounts and doctors' notes mentioning the use, and request them",
+     "best": true,
+     "feedback": "OTC use can sometimes be proven through other records."
+    },
+    {
+     "text": "Close the case",
+     "best": false,
+     "feedback": "Not the right move; follow the process and escalate to the attorney."
+    },
+    {
+     "text": "Write that she had receipts",
+     "best": false,
+     "feedback": "Not the right move; follow the process and escalate to the attorney."
+    },
+    {
+     "text": "Ignore the gap",
+     "best": false,
+     "feedback": "Not the right move; follow the process and escalate to the attorney."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Key terms",
+   "prompt": "Match each term.",
+   "points": 22,
+   "pairs": [
+    {
+     "left": "MDL",
+     "right": "Similar federal cases grouped before one judge for pretrial proceedings"
+    },
+    {
+     "left": "Plaintiff Fact Sheet",
+     "right": "Court-required questionnaire about the plaintiff"
+    },
+    {
+     "left": "Bellwether trial",
+     "right": "A representative trial that informs how other cases may resolve"
+    },
+    {
+     "left": "Settlement administrator",
+     "right": "Manages claims and payments in a settlement program"
+    }
+   ],
+   "why": "The vocabulary of mass torts."
+  }
+ ],
+ "lesson": "mass-tort-zantac-ranitidine",
+ "pass": 80
+}

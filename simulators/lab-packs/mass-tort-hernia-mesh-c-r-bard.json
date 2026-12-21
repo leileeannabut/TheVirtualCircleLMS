@@ -1,0 +1,145 @@
+{
+ "title": "Hernia Mesh Case Desk",
+ "skill": "Mass tort process, evidence and accuracy",
+ "minutes": 15,
+ "brief": "You're a mass tort legal assistant on hernia mesh cases. Your client, Lisa Grant, had a hernia repair in 2019 and a revision surgery in 2023.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "The process",
+   "prompt": "Put the steps in order.",
+   "points": 18,
+   "steps": [
+    "Intake interview and screening questionnaire",
+    "Retainer and HIPAA signed; case file opened",
+    "Records requested, including the implant log",
+    "Medical chronology and product identification",
+    "Complaint filed and case enters the MDL",
+    "Plaintiff Fact Sheet completed and checked against records",
+    "Bellwether monitoring and client updates",
+    "Settlement program registration, liens and disbursement"
+   ],
+   "why": "Each stage builds on the last."
+  },
+  {
+   "type": "sort",
+   "title": "What proves the product?",
+   "prompt": "Sort each item.",
+   "points": 18,
+   "buckets": [
+    "Product proof",
+    "Not product proof"
+   ],
+   "items": [
+    {
+     "text": "Implant log with the mesh brand and lot number",
+     "bucket": 0,
+     "why": "Direct product identification."
+    },
+    {
+     "text": "Operative report naming the mesh product",
+     "bucket": 0,
+     "why": "Names the device."
+    },
+    {
+     "text": "Client's memory that \"it was probably Bard\"",
+     "bucket": 1,
+     "why": "Needs documentary proof."
+    },
+    {
+     "text": "Discharge instructions with no device details",
+     "bucket": 1,
+     "why": "Doesn't identify the product."
+    },
+    {
+     "text": "Explant pathology report describing the removed mesh",
+     "bucket": 0,
+     "why": "Supports identification and injury."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the Plaintiff Fact Sheet",
+   "prompt": "Compare with the records. Mark every answer to fix.",
+   "points": 22,
+   "segments": [
+    {
+     "text": "Surgery date: 03/12/2019 (records say 03/21/2019)",
+     "bad": true,
+     "why": "Date doesn't match the operative report."
+    },
+    {
+     "text": "Product: Bard Ventralex, lot noted in implant log",
+     "bad": false,
+     "why": "Matches the records."
+    },
+    {
+     "text": "Revision surgery: none (records show a 2023 revision)",
+     "bad": true,
+     "why": "Omits the revision."
+    },
+    {
+     "text": "Symptoms: chronic pain since 2021, per pain clinic notes",
+     "bad": false,
+     "why": "Supported."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "What do you do?",
+   "prompt": "The operative report says only \"mesh placed\". What do you request?",
+   "points": 20,
+   "options": [
+    {
+     "text": "The hospital's implant log or sticker sheet for that surgery",
+     "best": true,
+     "feedback": "The implant log identifies the exact product and lot."
+    },
+    {
+     "text": "The discharge summary again",
+     "best": false,
+     "feedback": "Not the right move; follow the process and escalate to the attorney."
+    },
+    {
+     "text": "A photo from the client",
+     "best": false,
+     "feedback": "Not the right move; follow the process and escalate to the attorney."
+    },
+    {
+     "text": "Nothing; it's enough",
+     "best": false,
+     "feedback": "Not the right move; follow the process and escalate to the attorney."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Key terms",
+   "prompt": "Match each term.",
+   "points": 22,
+   "pairs": [
+    {
+     "left": "MDL",
+     "right": "Similar federal cases grouped before one judge for pretrial proceedings"
+    },
+    {
+     "left": "Plaintiff Fact Sheet",
+     "right": "Court-required questionnaire about the plaintiff"
+    },
+    {
+     "left": "Bellwether trial",
+     "right": "A representative trial that informs how other cases may resolve"
+    },
+    {
+     "left": "Settlement administrator",
+     "right": "Manages claims and payments in a settlement program"
+    }
+   ],
+   "why": "The vocabulary of mass torts."
+  }
+ ],
+ "lesson": "mass-tort-hernia-mesh-c-r-bard",
+ "pass": 80
+}

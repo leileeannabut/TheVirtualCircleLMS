@@ -1,0 +1,145 @@
+{
+ "title": "3M Earplug Case Desk",
+ "skill": "Mass tort process, evidence and accuracy",
+ "minutes": 15,
+ "brief": "You're a legal assistant on 3M earplug cases. Your client, Sgt. James Reed, served in the Army from 2006 to 2014 and has tinnitus.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "The process",
+   "prompt": "Put the steps in order.",
+   "points": 18,
+   "steps": [
+    "Screening interview",
+    "Onboarding documents signed",
+    "Plaintiff Fact Sheet started; case file created in the CMS",
+    "Military and civilian records and audiograms requested",
+    "Records tracked, organized and summarized",
+    "PFS completed, checked and submitted",
+    "Court orders monitored; client updated",
+    "Settlement registration, liens and closure"
+   ],
+   "why": "Each stage builds on the last."
+  },
+  {
+   "type": "sort",
+   "title": "Key evidence",
+   "prompt": "Sort each item.",
+   "points": 18,
+   "buckets": [
+    "Key evidence",
+    "Not needed"
+   ],
+   "items": [
+    {
+     "text": "Military audiograms from entry and later service",
+     "bucket": 0,
+     "why": "Shows hearing changes."
+    },
+    {
+     "text": "Recent audiogram from an audiologist",
+     "bucket": 0,
+     "why": "Current status."
+    },
+    {
+     "text": "Tinnitus diagnosis with date",
+     "bucket": 0,
+     "why": "Injury proof."
+    },
+    {
+     "text": "Client's favorite music playlist",
+     "bucket": 1,
+     "why": "Irrelevant."
+    },
+    {
+     "text": "Deployment and training records",
+     "bucket": 0,
+     "why": "Shows exposure and product use context."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the Plaintiff Fact Sheet",
+   "prompt": "Compare with the records. Mark every answer to fix.",
+   "points": 22,
+   "segments": [
+    {
+     "text": "Service: Army, 2006 to 2014, per DD-214",
+     "bad": false,
+     "why": "Supported."
+    },
+    {
+     "text": "Earplugs issued: \"don't remember\" (client described them at intake)",
+     "bad": true,
+     "why": "Reconcile with intake notes."
+    },
+    {
+     "text": "Tinnitus diagnosis: 2016, per VA audiology",
+     "bad": false,
+     "why": "Supported."
+    },
+    {
+     "text": "Other noise exposure: none (intake notes say he works in construction)",
+     "bad": true,
+     "why": "Must be accurate; flag it."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "What do you do?",
+   "prompt": "A court order requires audiograms by a deadline, and one VA audiogram is missing.",
+   "points": 20,
+   "options": [
+    {
+     "text": "Follow up with the VA, log it, and tell the attorney before the deadline",
+     "best": true,
+     "feedback": "Court-ordered deadlines carry consequences; escalate early."
+    },
+    {
+     "text": "Ignore the order",
+     "best": false,
+     "feedback": "Not the right move; follow the process and escalate to the attorney."
+    },
+    {
+     "text": "Submit without telling anyone",
+     "best": false,
+     "feedback": "Not the right move; follow the process and escalate to the attorney."
+    },
+    {
+     "text": "Create a summary from memory",
+     "best": false,
+     "feedback": "Not the right move; follow the process and escalate to the attorney."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Key terms",
+   "prompt": "Match each term.",
+   "points": 22,
+   "pairs": [
+    {
+     "left": "MDL",
+     "right": "Similar federal cases grouped before one judge for pretrial proceedings"
+    },
+    {
+     "left": "Plaintiff Fact Sheet",
+     "right": "Court-required questionnaire about the plaintiff"
+    },
+    {
+     "left": "Bellwether trial",
+     "right": "A representative trial that informs how other cases may resolve"
+    },
+    {
+     "left": "Settlement administrator",
+     "right": "Manages claims and payments in a settlement program"
+    }
+   ],
+   "why": "The vocabulary of mass torts."
+  }
+ ],
+ "lesson": "mass-tort-case-digest-3m",
+ "pass": 80
+}
