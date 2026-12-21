@@ -1,0 +1,100 @@
+{
+ "title": "Records and Bills from MyChart",
+ "skill": "Formal copies and itemized bills in MyChart",
+ "minutes": 10,
+ "brief": "Your client, Jane Rivera, was hurt on 09/03/2026 and is still treating at a health system that uses MyChart. She's on a call with you and has given consent.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "Request a formal copy",
+   "prompt": "Put the steps in order.",
+   "points": 25,
+   "steps": [
+    "Log in and open the menu",
+    "Find the Sharing Hub and choose \"Yourself\"",
+    "Click Request a formal copy and set the dates",
+    "Choose All Records",
+    "Continue, agree to the terms and send the request",
+    "Later: Document Center › Requested Records › download"
+   ],
+   "why": "Request now, download when it's ready."
+  },
+  {
+   "type": "order",
+   "title": "Get the itemized bill",
+   "prompt": "Put the steps in order.",
+   "points": 25,
+   "steps": [
+    "Open Billing Summary",
+    "Choose the bill and click View Balance Details",
+    "Open the Documents tab and click Get New Itemized Bill",
+    "Set the dates and click Generate",
+    "View the itemized bill PDF, review and save"
+   ],
+   "why": "The MyChart billing flow."
+  },
+  {
+   "type": "choose",
+   "title": "Date range",
+   "prompt": "Jane is still treating. Which date range do you request?",
+   "points": 20,
+   "options": [
+    {
+     "text": "09/03/2026 to today",
+     "best": true,
+     "feedback": "From the date of loss through ongoing treatment."
+    },
+    {
+     "text": "01/01/2020 to today",
+     "best": false,
+     "feedback": "Ask the attorney before requesting older records."
+    },
+    {
+     "text": "09/03/2026 only",
+     "best": false,
+     "feedback": "Misses all later treatment."
+    },
+    {
+     "text": "Leave the dates blank",
+     "best": false,
+     "feedback": "Set a clear range."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the bill",
+   "prompt": "Mark every line that needs attention.",
+   "points": 30,
+   "segments": [
+    {
+     "text": "09/03/2026 · ED visit level 4 · $2,900.00",
+     "bad": false,
+     "why": "Accident-related, in range."
+    },
+    {
+     "text": "08/15/2026 · Office visit · $240.00",
+     "bad": true,
+     "why": "Before the date of loss: flag it."
+    },
+    {
+     "text": "10/20/2026 · MRI lumbar · $1,200.00",
+     "bad": false,
+     "why": "Accident-related."
+    },
+    {
+     "text": "Insurance payment mixed into the charge column",
+     "bad": true,
+     "why": "Payments should be shown separately."
+    },
+    {
+     "text": "Balance due: $1,410.00 (no line items)",
+     "bad": true,
+     "why": "A balance summary isn't an itemized bill."
+    }
+   ]
+  }
+ ],
+ "lesson": "mychart",
+ "pass": 80
+}

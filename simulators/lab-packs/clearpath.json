@@ -1,0 +1,117 @@
+{
+ "title": "Submit a Clearpath Request",
+ "skill": "Requesting imaging records through Clearpath",
+ "minutes": 10,
+ "brief": "You need the lumbar MRI report for client Jane Rivera (DOB 04/12/1988), done on 10/20/2026 at Advanced Imaging, North Dallas location.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "The steps",
+   "prompt": "Put the steps in order.",
+   "points": 25,
+   "steps": [
+    "Log in to the Clearpath portal",
+    "Click Submit Legal Request and enter the patient details",
+    "Select the imaging center, case type and date of service",
+    "Attach the executed HIPAA",
+    "Submit, then log the request and a follow-up date"
+   ],
+   "why": "Details, provider, authorization, submit, track."
+  },
+  {
+   "type": "spot",
+   "title": "Check the request",
+   "prompt": "Mark every error.",
+   "points": 30,
+   "segments": [
+    {
+     "text": "Patient: Jane Rivera",
+     "bad": false,
+     "why": "Correct."
+    },
+    {
+     "text": "DOB: 12/04/1988",
+     "bad": true,
+     "why": "Day and month swapped: 04/12/1988."
+    },
+    {
+     "text": "Imaging center: Advanced Imaging, South Dallas",
+     "bad": true,
+     "why": "The MRI was at the North Dallas location."
+    },
+    {
+     "text": "Date of service: 10/20/2026",
+     "bad": false,
+     "why": "Matches."
+    },
+    {
+     "text": "HIPAA attached: signed and dated 09/10/2026",
+     "bad": false,
+     "why": "Executed and current."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Is the HIPAA usable?",
+   "prompt": "Sort each HIPAA.",
+   "points": 25,
+   "buckets": [
+    "Usable",
+    "Not usable"
+   ],
+   "items": [
+    {
+     "text": "Signed by the client, legible, valid until 09/2027",
+     "bucket": 0,
+     "why": "Executed and current."
+    },
+    {
+     "text": "Unsigned",
+     "bucket": 1,
+     "why": "Must be executed."
+    },
+    {
+     "text": "Expired last month",
+     "bucket": 1,
+     "why": "Get a new signature."
+    },
+    {
+     "text": "Blurry photo where the name can't be read",
+     "bucket": 1,
+     "why": "Must be legible."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The request stalls",
+   "prompt": "Ten business days later, the request still shows \"Pending\".",
+   "points": 20,
+   "options": [
+    {
+     "text": "Check the request details, then contact the center or portal support and log the follow-up",
+     "best": true,
+     "feedback": "Systematic follow-up keeps records moving."
+    },
+    {
+     "text": "Submit a duplicate request",
+     "best": false,
+     "feedback": "Duplicates can cause confusion and double fees."
+    },
+    {
+     "text": "Wait another month",
+     "best": false,
+     "feedback": "Follow up now."
+    },
+    {
+     "text": "Ask the client to go get it",
+     "best": false,
+     "feedback": "Try the proper channel first."
+    }
+   ]
+  }
+ ],
+ "lesson": "clearpath",
+ "pass": 80
+}
