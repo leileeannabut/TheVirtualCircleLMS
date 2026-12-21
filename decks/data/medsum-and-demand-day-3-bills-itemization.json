@@ -249,6 +249,39 @@
   },
   {
    "layout": "content",
+   "kicker": "Net Sheet",
+   "title": "Worked Example: Multiplier vs. Per Diem",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Multiplier",
+       "text": "Medical bills $13,970 × 2.5 (moderate injury, 5 months of care) = $34,925"
+      },
+      {
+       "title": "Per diem",
+       "text": "148 days from the crash to discharge × $200/day = $29,600"
+      },
+      {
+       "title": "What changes the number",
+       "text": "Severity, objective findings (like an MRI herniation), surgery or injections, permanence, and how daily life was affected"
+      },
+      {
+       "title": "Your role",
+       "text": "Run the numbers the attorney asks for and show the math. The attorney picks the method and the final figure"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "These are negotiation tools, not formulas a court must follow."
+    }
+   ],
+   "notes": "Let's compare the two methods with the same case. The multiplier method takes the medical bills of thirteen thousand nine hundred seventy and multiplies by two and a half for a moderate injury with five months of care: thirty-four thousand nine hundred twenty-five. The per diem method takes a hundred forty-eight days from the crash to discharge at two hundred a day: twenty-nine thousand six hundred. What changes the number? Severity, objective findings like an MRI herniation, injections or surgery, permanence, and how daily life was affected. Your role is to run the numbers the attorney asks for and show the math. The attorney picks the method and the final figure. These are negotiation tools, not formulas a court must follow."
+  },
+  {
+   "layout": "content",
    "kicker": "General Damages",
    "title": "Loss of Enjoyment of Life",
    "blocks": [
@@ -581,6 +614,31 @@
     }
    ],
    "notes": "With the medical care clearly defined, the next step is financial reconciliation.\n\n1. Total Charges (Billed Amount): the provider's original price before any insurance discounts. It shows the full, unadjusted cost of care and is often used as the starting baseline for economic losses, depending on local court rules.\n\n2. Insurance Adjustments and Write-Offs: the pre-negotiated discounts applied by insurers or providers. Tracking them keeps our numbers transparent.\n\n3. Adjusted/Allowed Amount: the total accepted after contractual discounts. It is a more conservative figure that holds up under paid versus billed standards.\n\n4. Patient Responsibility: copays, deductibles, and leftover balances paid directly by the client. This is real money out of the client's pocket.\n\nDocumenting both the full billed amounts and the out-of-pocket costs gives flexibility in framing the case value while keeping every number accurate."
+  },
+  {
+   "layout": "content",
+   "kicker": "Net Sheet",
+   "title": "Worked Example: Itemizing Three Bills",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Columns: Provider · Dates of service · CPT codes · Billed · Adjusted / paid · Balance · Source page"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Metro ER · 09/03/2026 · 99284, 72125 · $4,850.00 · $2,910.00 paid · $0.00 · p. 41-44",
+      "Core PT · 09/08 to 11/24/2026 (24 visits) · 97110, 97140 · $6,720.00 · $4,032.00 paid · $0.00 · p. 45-71",
+      "Advanced Imaging · 10/20/2026 · 72148 · $2,400.00 · $1,200.00 paid · $0.00 · p. 72",
+      "Totals · Billed $13,970.00 · Paid $8,142.00"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Confirm which column the client or firm wants in the demand: billed or paid. Then use that column everywhere."
+    }
+   ],
+   "notes": "Here's an itemization for three bills. Each row has the provider, dates of service, CPT codes, the billed amount, what was adjusted or paid, the balance, and the source page. Metro ER billed four thousand eight fifty, with two thousand nine ten paid. Core PT, twenty-four visits, billed six thousand seven twenty, with four thousand thirty-two paid. Advanced Imaging billed twenty-four hundred, with twelve hundred paid. Totals: thirteen thousand nine hundred seventy billed and eight thousand one hundred forty-two paid. Confirm which column the client or firm wants in the demand, billed or paid, and use that column everywhere."
   },
   {
    "layout": "content",
@@ -918,6 +976,68 @@
     }
    ],
    "notes": "Having identified key billing risks, we put oversight in place so only verified data enters the demand package.\n\n1. Flag suspicious entries: duplicates, missing bills, and unrelated charges must be flagged in the MedSum notes early so they are resolved before the demand is finalized.\n\n2. Communicate early: escalate questionable entries promptly to the attorney or senior legal team, so everyone agrees on how to handle them and the demand is not delayed.\n\n3. Document everything: keep internal notes, provider or client confirmations, and attorney instructions, so you can defend the numbers if challenged.\n\n4. Maintain chronological accuracy: even while bills are pending, the medical summary must show a properly ordered treatment timeline, because that demonstrates progression of care and supports causation."
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "bills-itemization",
+    "title": "Itemize the Bills",
+    "note": "6 tasks · about 20 minutes"
+   },
+   "title": "Practical: Itemize the Bills",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In the Skills Lab you'll build an itemization and damages estimate:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Pick the right details from a bill",
+      "Total billed and paid amounts",
+      "Spot billing problems",
+      "Run the multiplier and per diem methods",
+      "Sort economic and non-economic damages",
+      "Compute a client's estimated net"
+     ]
+    }
+   ],
+   "notes": "Open the Skills Lab for this lesson's first Practical. You'll pick bill details, total billed and paid amounts, spot billing problems, run the multiplier and per diem methods, sort damages, and compute an estimated net. Aim for eighty percent."
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "packet",
+    "title": "Packet Assembly",
+    "note": "Simulator · about 20 minutes"
+   },
+   "title": "Practical: Assemble the Packet",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Now put your itemized bills into a complete demand packet in Packet Assembly."
+    }
+   ],
+   "notes": "Next, open Packet Assembly and put your itemized bills into a complete demand packet. Then come back for the Knowledge Check."
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for Day 3: Bills Itemization. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
    "layout": "content",
