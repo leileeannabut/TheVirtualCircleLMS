@@ -1,0 +1,241 @@
+{
+ "title": "Secure Your Setup and Spot the Scam",
+ "skill": "Backups, passwords, 2FA, phishing and safe handling of client data",
+ "minutes": 20,
+ "brief": "You're the VA for Harbor Dental, a dental clinic in Seattle (Pacific time). You manage the office inbox, appointment software and supplier invoices. Keep the clinic safe.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Weak or strong?",
+   "prompt": "Rate each password.",
+   "points": 12,
+   "buckets": [
+    "Weak",
+    "Strong"
+   ],
+   "items": [
+    {
+     "text": "HarborDental2026",
+     "bucket": 0,
+     "why": "The business name plus a year: an early guess."
+    },
+    {
+     "text": "cactus-violin-harbor-seven-orbit",
+     "bucket": 1,
+     "why": "Long passphrase of random words."
+    },
+    {
+     "text": "P@ssw0rd!",
+     "bucket": 0,
+     "why": "Symbol swaps fool nobody."
+    },
+    {
+     "text": "Maria1990",
+     "bucket": 0,
+     "why": "Name and birth year."
+    },
+    {
+     "text": "9vK#q2Lm!xT7rW4z (from a password manager)",
+     "bucket": 1,
+     "why": "Long and random."
+    },
+    {
+     "text": "The same strong password used on every account",
+     "bucket": 0,
+     "why": "One leak opens everything. Unique per account."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Phishing red flags",
+   "prompt": "Mark every red flag in this email.",
+   "points": 16,
+   "segments": [
+    {
+     "text": "From: Microsoft 365 Security <alerts@micros0ft-support.net>",
+     "bad": true,
+     "why": "Look-alike domain with a zero."
+    },
+    {
+     "text": "Subject: Your mailbox will be deleted in 2 hours",
+     "bad": true,
+     "why": "Urgency and fear."
+    },
+    {
+     "text": "Hello user,",
+     "bad": true,
+     "why": "Generic greeting instead of a name."
+    },
+    {
+     "text": "We noticed unusual sign-in activity on your account.",
+     "bad": false,
+     "why": "Real alerts say this too; on its own it's not proof."
+    },
+    {
+     "text": "Click here and enter your password and the code we text you to keep your mailbox.",
+     "bad": true,
+     "why": "Nobody legitimate asks for your password and code by email."
+    },
+    {
+     "text": "Attachment: Mailbox_Restore.html",
+     "bad": true,
+     "why": "An HTML attachment that opens a fake login page."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "The internet goes down",
+   "prompt": "Put the outage steps in order.",
+   "points": 10,
+   "steps": [
+    "Switch to your backup internet or power right away",
+    "Tell your client quickly: what happened, what you're doing, when you'll be back",
+    "Handle anything urgent first once you're back",
+    "Note the outage and the time lost in your log and report"
+   ],
+   "why": "Switch, tell, catch up on what's urgent, record it."
+  },
+  {
+   "type": "sort",
+   "title": "Good habit or risk?",
+   "prompt": "Sort each habit.",
+   "points": 14,
+   "buckets": [
+    "Good habit",
+    "Risk"
+   ],
+   "items": [
+    {
+     "text": "Locking the screen (Windows + L) every time you step away",
+     "bucket": 0,
+     "why": "Keeps family and visitors out of client data."
+    },
+    {
+     "text": "Using a separate browser profile for each client",
+     "bucket": 0,
+     "why": "Keeps logins, history and files apart."
+    },
+    {
+     "text": "Saving patient files to your personal laptop's Downloads folder",
+     "bucket": 1,
+     "why": "Client files stay in the client's systems."
+    },
+    {
+     "text": "Working from a coffee shop's open Wi-Fi without a VPN the client approved",
+     "bucket": 1,
+     "why": "Public Wi-Fi isn't safe for client systems."
+    },
+    {
+     "text": "Letting your cousin use your work laptop for school",
+     "bucket": 1,
+     "why": "Work devices stay yours alone."
+    },
+    {
+     "text": "Turning on 2FA with an authenticator app",
+     "bucket": 0,
+     "why": "A stolen password alone isn't enough."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "You clicked a bad link",
+   "prompt": "You entered your password on a fake page. Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Stop: close the page and don't type anything more",
+    "Change the password from a safe device, and anywhere you reused it",
+    "Check 2FA is on and sign out other sessions",
+    "Tell your client right away, honestly",
+    "Watch for strange activity and follow the client's instructions"
+   ],
+   "why": "Contain it, secure the account, tell the client fast."
+  },
+  {
+   "type": "choose",
+   "title": "New bank details",
+   "prompt": "An email from the clinic's regular supply company asks to send this month's $3,200 payment to a new bank account. What do you do?",
+   "points": 14,
+   "options": [
+    {
+     "text": "Call the supplier on the number already on file, and tell the clinic manager before any payment",
+     "best": true,
+     "feedback": "Bank changes are verified by phone on a known number, every time."
+    },
+    {
+     "text": "Reply to the email asking them to confirm",
+     "best": false,
+     "feedback": "The scammer controls that email and will happily confirm."
+    },
+    {
+     "text": "Pay it: it's the usual supplier",
+     "best": false,
+     "feedback": "This is exactly how invoice fraud works."
+    },
+    {
+     "text": "Call the phone number in the email's signature",
+     "best": false,
+     "feedback": "That number may belong to the scammer. Use the one on file."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "The outage message",
+   "prompt": "Your internet went down at 9:40 AM Pacific. Write the message you send the clinic manager, Joy, from your phone.",
+   "points": 22,
+   "minWords": 30,
+   "context": "You're switching to your pocket Wi-Fi now and expect to be back in 10 minutes. The urgent item: confirming two patients for the 11:00 AM slots.",
+   "rubric": [
+    {
+     "criterion": "Says what happened (internet outage)",
+     "points": 5,
+     "keywords": [
+      "internet",
+      "outage",
+      "down",
+      "connection"
+     ]
+    },
+    {
+     "criterion": "Says what you're doing (switching to backup / pocket Wi-Fi)",
+     "points": 5,
+     "keywords": [
+      "backup",
+      "pocket",
+      "wi-fi",
+      "wifi",
+      "hotspot",
+      "switching"
+     ]
+    },
+    {
+     "criterion": "Gives when you'll be back, with a time or minutes",
+     "points": 6,
+     "keywords": [
+      "10 minutes",
+      "9:50",
+      "minutes",
+      "back"
+     ]
+    },
+    {
+     "criterion": "Mentions the urgent item will be handled first; short and calm",
+     "points": 6,
+     "keywords": [
+      "11:00",
+      "11 am",
+      "patients",
+      "confirm",
+      "first"
+     ]
+    }
+   ],
+   "model": "Hi Joy, heads-up: my internet just went down (9:40 AM PT). I'm switching to my pocket Wi-Fi now and expect to be back online by 9:50. First thing when I'm back, I'll confirm the two patients for the 11:00 AM slots. I'll message you as soon as I'm online."
+  }
+ ],
+ "lesson": "va-foundations-09-remote-work-setup-security",
+ "pass": 80
+}
