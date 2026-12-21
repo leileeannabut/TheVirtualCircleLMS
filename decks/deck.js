@@ -32,6 +32,16 @@
             case 'list': return `<ul class="sl-list">${(b.items || []).map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
             case 'callout': return `<p class="sl-callout">${esc(b.text)}</p>`;
             case 'cards': return (b.items || []).map((c) => `<div class="sl-card">${c.title ? `<b>${esc(c.title)}</b>` : ''}${esc(c.text || '')}</div>`).join('');
+            // ▶ a YouTube video from an official channel: { type: 'video', youtube: '<11-character id>', title, channel, start (seconds) }
+            // youtube-nocookie.com (privacy-enhanced mode), no related videos from other channels at the end
+            case 'video': {
+                const id = /^[A-Za-z0-9_-]{11}$/.test(String(b.youtube || '')) ? b.youtube : '';
+                if (!id) return '';
+                const start = Number(b.start) > 0 ? '&start=' + Math.floor(Number(b.start)) : '';
+                return `<div class="sl-video"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1${start}" title="${esc(b.title || 'Video')}" loading="lazy"
+                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    <small>▶ ${esc(b.title || '')}${b.channel ? ' · ' + esc(b.channel) : ''}</small></div>`;
+            }
             default: return `<p class="sl-p">${esc(b.text)}</p>`;
         }
     }
@@ -78,7 +88,7 @@
     // Shrink a slide's body text step by step until it fits (long slides from the source decks).
     function fit(stage) {
         const body = stage.querySelector('[data-body]');
-        if (body) {
+        if (body && !body.querySelector('.sl-video')) {
             let scale = 1;
             while (body.scrollHeight > body.clientHeight + 2 && scale > 0.55) {
                 scale -= 0.05;
@@ -114,6 +124,7 @@
         $('dk-prog').style.width = ((idx + 1) / total * 100) + '%';
         $('dk-notes-text').textContent = s.notes || 'No speaker notes for this slide.';
         if ((s.layout || '') === 'kc') KC.status();
+        if (window.VCNarrator) window.VCNarrator.onShow(idx);
         const u = new URL(location.href); u.searchParams.set('s', idx + 1); history.replaceState(null, '', u);
     }
 
@@ -202,6 +213,87 @@
         return { open, status };
     })();
 
+
+    // 🎬 Video lesson: the lesson as a narrated video, in the player. ▶ Play reads each slide's speaker notes aloud (the
+    // browser's own text-to-speech, no download, no cost) with captions, and moves on by itself. It pauses at a Practical, a
+    // Knowledge Check and a YouTube "Watch" slide, where the learner has something to do; ▶ Play carries on. Turning a page by
+    // hand while it plays reads the new page. ?play=1 opens with the big start button (speech needs one tap to begin).
+    const Narrator = (function () {
+        const synth = window.speechSynthesis;
+        let playing = false, queue = [], at = 0, rate = 1, voice = null, gen = 0, cap = null, btn = null, rateBtn = null;
+        const RATES = [1, 1.15, 1.3, 0.9];
+        function pickVoice() {
+            if (!synth) return null;
+            const vs = synth.getVoices().filter((v) => /^en[-_]/i.test(v.lang));
+            const pref = [/Google US English/i, /Microsoft (Aria|Jenny|Guy).*Online/i, /Samantha/i, /Microsoft (Aria|Jenny|Zira)/i, /en[-_]US/i];
+            for (const re of pref) { const v = vs.find((x) => re.test(x.name) || re.test(x.lang)); if (v) return v; }
+            return vs[0] || null;
+        }
+        if (synth) { voice = pickVoice(); synth.onvoiceschanged = () => { voice = pickVoice(); }; }
+        // what a slide says: its notes, or (with no notes) its title and text
+        function script(s) {
+            const t = String(s.notes || '').trim() || [s.title, ...(s.blocks || []).map((b) => b.text || (b.items || []).map((i) => typeof i === 'string' ? i : [i.title, i.text].filter(Boolean).join(': ')).join('. '))].filter(Boolean).join('. ');
+            return (t.replace(/\s+/g, ' ').match(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g) || []).map((x) => x.trim()).filter(Boolean);
+        }
+        const stopsAt = (s) => s.layout === 'practice' || s.layout === 'kc' || (s.blocks || []).some((b) => b.type === 'video');
+        function caption(t) { if (cap) { cap.textContent = t || ''; cap.hidden = !t; } }
+        function setBtn() { if (btn) { btn.textContent = playing ? '❚❚ Pause' : '▶ Play lesson'; btn.setAttribute('aria-pressed', String(playing)); } }
+        function speakSlide(i) {
+            const my = ++gen; synth.cancel();
+            queue = script(deck.slides[i]); at = 0;
+            const next = () => {
+                if (my !== gen || !playing) return;
+                if (at >= queue.length) return slideDone(i, my);
+                const u = new SpeechSynthesisUtterance(queue[at]);
+                if (voice) u.voice = voice; u.lang = (voice && voice.lang) || 'en-US'; u.rate = rate;
+                u.onend = () => { if (my === gen) { at++; next(); } };
+                u.onerror = (e) => { if (my === gen && e.error !== 'interrupted' && e.error !== 'canceled') { at++; next(); } };
+                caption(queue[at]);
+                synth.speak(u);
+            };
+            next();
+        }
+        function slideDone(i, my) {
+            const s = deck.slides[i];
+            if (stopsAt(s)) {
+                playing = false; setBtn();
+                caption(s.layout === 'kc' ? 'Paused: take the Knowledge Check, then press ▶ Play to finish the lesson.' : s.layout === 'practice' ? 'Paused: do the Practical, then press ▶ Play to continue.' : 'Paused: watch the video, then press ▶ Play to continue.');
+                return;
+            }
+            if (i >= deck.slides.length - 1) { playing = false; setBtn(); caption('That\u2019s the end of the lesson. Well done!'); return; }
+            setTimeout(() => { if (my === gen && playing) show(i + 1); }, 700);
+        }
+        function play() {
+            if (!synth) { caption('Your browser can\u2019t read aloud. Try Chrome, Edge or Safari, or read the Notes instead.'); return; }
+            playing = true; setBtn(); hideStart();
+            // at a stop it has already read, ▶ goes on to the next slide
+            if (cap && /^Paused/.test(cap.textContent) && idx < deck.slides.length - 1) show(idx + 1); else speakSlide(idx);
+        }
+        function pause() { playing = false; gen++; synth && synth.cancel(); setBtn(); caption(''); }
+        function hideStart() { const o = document.getElementById('dk-play-start'); if (o) o.remove(); }
+        function mount() {
+            const tools = document.querySelector('.dk-tools');
+            btn = document.createElement('button'); btn.type = 'button'; btn.id = 'dk-play-btn'; btn.title = 'Play this lesson as a narrated video (P)';
+            btn.onclick = () => (playing ? pause() : play());
+            rateBtn = document.createElement('button'); rateBtn.type = 'button'; rateBtn.id = 'dk-rate-btn'; rateBtn.title = 'Reading speed'; rateBtn.textContent = '1×';
+            rateBtn.onclick = () => { rate = RATES[(RATES.indexOf(rate) + 1) % RATES.length]; rateBtn.textContent = rate + '×'; if (playing) speakSlide(idx); };
+            tools.prepend(rateBtn); tools.prepend(btn); setBtn();
+            cap = document.createElement('div'); cap.id = 'dk-caption'; cap.setAttribute('aria-live', 'polite'); cap.hidden = true;
+            document.getElementById('dk-wrap').appendChild(cap);
+            if (new URLSearchParams(location.search).get('play') === '1') {
+                const o = document.createElement('button'); o.type = 'button'; o.id = 'dk-play-start';
+                o.innerHTML = '<span>▶</span><b>Start the video lesson</b><small>Narrated slides with captions · pauses at the Practical and Knowledge Check</small>';
+                o.onclick = play; document.getElementById('dk-wrap').appendChild(o);
+            }
+            document.addEventListener('keydown', (e) => { if ((e.key === 'p' || e.key === 'P') && !(e.target.closest && e.target.closest('input,textarea,#dk-kc,#vcc'))) { e.preventDefault(); playing ? pause() : play(); } });
+            window.addEventListener('pagehide', () => synth && synth.cancel());
+        }
+        // a page turn (by hand or by the narrator): read it if playing
+        function onShow(i) { if (playing) speakSlide(i); else if (cap && !/^Paused/.test(cap.textContent)) caption(''); }
+        return { mount, onShow, play, pause };
+    })();
+    window.VCNarrator = Narrator;
+
     $('dk-prev').onclick = () => show(idx - 1);
     $('dk-next').onclick = () => show(idx + 1);
     $('dk-notes-btn').onclick = toggleNotes;
@@ -237,6 +329,7 @@
             if (!Array.isArray(deck.slides) || !deck.slides.length) throw new Error('empty');
             document.title = `${deck.title} · The Virtual Circle`;
             $('dk-name').textContent = deck.course ? `${deck.course} · ${deck.title}` : deck.title;
+            Narrator.mount();
             show((parseInt(params.get('s'), 10) || 1) - 1);
             // (no download: the decks are watched here only, never handed out as files)
         })

@@ -102,3 +102,10 @@ html.vl-lock { overflow: hidden; }
     .vl-acts a { text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) { .vl-btn { transition: none; } }
+
+/* 🎬 ▶ Video lesson: the lesson as a narrated video (decks/deck.html?play=1), beside "Open slides" */
+.vl-card { position: relative; }
+.vl-watch { display: inline-block; margin: 0 0 .7rem 3.4rem; padding: .3rem .75rem; border-radius: 999px; font-weight: 800; font-size: .8rem; text-decoration: none;
+  color: var(--tvc-ink, #0f1b4d); background: linear-gradient(180deg, #fde7b0, #f5c451 50%, #e0a43a); }
+.vl-watch:hover { filter: brightness(1.05); }
+.vl-card.open .vl-watch { display: none; }
