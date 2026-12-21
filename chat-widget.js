@@ -20,8 +20,10 @@
         try { return JSON.parse(sessionStorage.getItem('TVC_SESSION_V1') || localStorage.getItem('TVC_SESSION_V1') || 'null'); } catch (e) { return null; }
     }
     async function who() {
-        const s = session();
+        let s = session();
         if (s && s.userType) return s;
+        // a simulator page already asks /api/me once (Sim.ready): wait for that answer instead of asking again
+        try { if (typeof Sim !== "undefined" && Sim && Sim.ready) { const r = await Sim.ready; s = (r && r.userType) ? r : session(); return s && s.userType ? s : { userType: '' }; } } catch (e) { /* ask below */ }
         try { const c = sessionStorage.getItem('TVC_CHAT_ME'); if (c) return JSON.parse(c); } catch (e) { /* none */ }
         try {
             const r = await fetch('/api/me', { credentials: 'include', cache: 'no-store' });
