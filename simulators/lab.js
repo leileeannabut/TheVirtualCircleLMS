@@ -9,7 +9,7 @@
      order   steps: [text, in the right order], why                                  put the steps in order
      fields  source: { title, text }, fields: [{ label, kind: text|number|money|date, accept: [answers], hint, why }]
              read a document and fill in what it says (or what follows from it)
-     spot    segments: [{ text, bad: true|false, why }]                              mark every line that has a problem
+     spot    segments: [{ text, bad: true|false, why }]  (any task may also carry source: { title, text }, shown above it)                              mark every line that has a problem
      match   pairs: [{ left, right }], why                                           match each term to its meaning
      choose  scenario, options: [{ text, best: true|false, feedback }]               choose the best next move
      write   context, minWords, rubric: [{ criterion, points, keywords: [...] }], model
@@ -136,6 +136,7 @@
             ${at === 0 && !done && pack.brief ? `<div class="lab-brief">${esc(pack.brief)}</div>` : ''}${stepsBar()}
             <div class="lab-task"><span class="lab-kind">Task ${at + 1} of ${pack.tasks.length} · ${KIND[t.type] || t.type} · ${pts(t)} points</span>
               <h3>${esc(t.title || '')}</h3><p class="lab-prompt">${esc(t.prompt || '')}</p>
+              ${t.source && t.type !== 'fields' && t.type !== 'write' ? `<div class="lab-doc">${t.source.title ? `<b>${esc(t.source.title)}</b>` : ''}${esc(t.source.text)}</div>` : ''}
               <div id="lab-body">${ty.draw(t, s, done, r)}</div>
               ${r ? `<div class="lab-result ${verdict}">${Math.round(r.frac * pts(t) * 10) / 10} of ${pts(t)} points · ${esc(r.detail)}</div>` : ''}
               <div class="lab-actions"><button type="button" class="sim-btn ghost" data-go="-1"${at ? '' : ' disabled'}>&larr; Back</button>
