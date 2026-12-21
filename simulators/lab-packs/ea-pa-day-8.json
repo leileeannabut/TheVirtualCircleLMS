@@ -1,0 +1,212 @@
+{
+ "title": "Access, Crisis and Workflow",
+ "skill": "Access control, crisis response, donations tracking and workflows",
+ "minutes": 20,
+ "brief": "You're the EA to Maria Chen, CEO of Brightline Health. You manage account access requests, the donations log and the crisis playbook.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Least privilege",
+   "prompt": "Lina is a new marketing coordinator. Which access should she get?",
+   "points": 14,
+   "buckets": [
+    "Give it",
+    "Don't give it"
+   ],
+   "items": [
+    {
+     "text": "Company Google Workspace account",
+     "bucket": 0,
+     "why": "Needed for her job."
+    },
+    {
+     "text": "Canva editor",
+     "bucket": 0,
+     "why": "Marketing design."
+    },
+    {
+     "text": "Payroll system",
+     "bucket": 1,
+     "why": "Not needed for her role."
+    },
+    {
+     "text": "The board's confidential folder",
+     "bucket": 1,
+     "why": "Need-to-know only."
+    },
+    {
+     "text": "Asana marketing project",
+     "bucket": 0,
+     "why": "Her team's work."
+    },
+    {
+     "text": "Admin rights on all company tools \"just in case\"",
+     "bucket": 1,
+     "why": "The opposite of least privilege."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Offboarding",
+   "prompt": "A contractor's last day is Friday. Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Confirm the end date and the systems they use",
+    "Transfer their file ownership to the manager",
+    "Remove their access at the end of the last day",
+    "Change any shared passwords they knew",
+    "Log what was removed, when, and by whom"
+   ],
+   "why": "Confirm, transfer, remove, change, log."
+  },
+  {
+   "type": "order",
+   "title": "Crisis response",
+   "prompt": "Maria's email seems hacked. Put the steps in order.",
+   "points": 14,
+   "steps": [
+    "Pause and verify: check sent mail and sign-in activity",
+    "Contain: alert IT to reset access and sign out sessions",
+    "Escalate to Maria and the crisis lead",
+    "Send one approved holding message to affected people",
+    "Document every action with times"
+   ],
+   "why": "Verify, contain, escalate, communicate, document."
+  },
+  {
+   "type": "spot",
+   "title": "Check the donations log",
+   "prompt": "Mark every entry that isn't audit-ready.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "2026-02-03 · Boston Food Bank · $2,500 · approved by M. Chen (email saved) · receipt on file",
+     "bad": false,
+     "why": "Complete."
+    },
+    {
+     "text": "2026-02-10 · \"Kids charity\" · $1,000 · approved verbally",
+     "bad": true,
+     "why": "Full legal name and written approval needed."
+    },
+    {
+     "text": "2026-02-18 · Harbor Arts Council · $500 · approved by M. Chen (email saved) · no receipt",
+     "bad": true,
+     "why": "Get the acknowledgment or receipt."
+    },
+    {
+     "text": "2026-02-25 · City Hospital Foundation · $5,000 · approved by M. Chen and CFO · receipt on file",
+     "bad": false,
+     "why": "Complete, with dual approval."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "First move",
+   "prompt": "A client calls: they got an email from Maria asking them to pay an invoice to a new bank account. Maria is in a meeting.",
+   "points": 12,
+   "options": [
+    {
+     "text": "Tell the client not to pay or click anything, then alert IT and Maria right away",
+     "best": true,
+     "feedback": "Protect the client first, then contain and escalate."
+    },
+    {
+     "text": "Confirm the bank details are correct",
+     "best": false,
+     "feedback": "You don't know that; it may be fraud."
+    },
+    {
+     "text": "Wait for Maria's meeting to end",
+     "best": false,
+     "feedback": "Minutes matter in a compromise."
+    },
+    {
+     "text": "Reply to the suspicious email asking if it's real",
+     "best": false,
+     "feedback": "Never reply to a suspected compromised thread."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Operational maturity",
+   "prompt": "Match each description to the maturity level.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Everything is manual and handled by email as it comes",
+     "right": "Reactive"
+    },
+    {
+     "left": "Templates and checklists exist for common tasks",
+     "right": "Organized"
+    },
+    {
+     "left": "Workflows are documented, measured and partly automated",
+     "right": "Systematic"
+    },
+    {
+     "left": "Problems are predicted and prevented using data",
+     "right": "Strategic"
+    }
+   ],
+   "why": "The goal is to move up one level at a time."
+  },
+  {
+   "type": "write",
+   "title": "The holding message",
+   "prompt": "Write the short message to clients who received the suspicious email.",
+   "points": 22,
+   "minWords": 25,
+   "context": "Don't speculate about what happened. Tell them not to click the link or pay anything, say you're looking into it, and that you'll follow up today.",
+   "model": "Hello, you may have received an email this morning that appeared to come from Maria Chen asking you to review an invoice. Please don't click the link or make any payment. We're looking into it and will follow up with you today. Thank you for your patience.",
+   "rubric": [
+    {
+     "criterion": "Identifies the email clearly",
+     "points": 5,
+     "keywords": [
+      "email",
+      "this morning",
+      "appeared"
+     ]
+    },
+    {
+     "criterion": "Tells them not to click or pay",
+     "points": 7,
+     "keywords": [
+      "don't click",
+      "do not click",
+      "not click",
+      "no payment",
+      "don't pay",
+      "not pay",
+      "make any payment"
+     ]
+    },
+    {
+     "criterion": "Says you're looking into it and will follow up",
+     "points": 6,
+     "keywords": [
+      "looking into",
+      "investigating",
+      "follow up",
+      "update"
+     ]
+    },
+    {
+     "criterion": "Calm, no speculation",
+     "points": 4,
+     "keywords": [
+      "thank",
+      "patience"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "ea-pa-training-day-8",
+ "pass": 80
+}
