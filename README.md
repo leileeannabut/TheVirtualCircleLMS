@@ -446,6 +446,8 @@ left in the dashboard does nothing and can be removed.
 | `CLAUDE_CHAT_MODEL` / `CLAUDE_GRADING_MODEL` | Claude models for practice chats / for reviews and grading. | `claude-haiku-5-5` / `claude-sonnet-5-5` |
 | 🔒 `GEMINI_API_KEY`, `GEMINI_API_KEY1`, `GEMINI_API_KEY2`, … | The Gemini key pool; each request starts on the next key. | (none) |
 | `GEMINI_MODEL` | Tried first for the AI review of a submission, before the built-in Flash list. | (the built-in list) |
+| `PAYMONGO_ENABLED`                                                    | `1` offers PayMongo's Pay online (with `PAYMONGO_SECRET_KEY`). Off until the business permit.                                                         | off                                           |
+| `PAYMENTS_NOTIFY_EMAIL`                                               | Where payment attempt and "payment to check" emails go. Every automated email is logged (Financials → 🛡 Monitor).                                   | thevirtualcirclevabootcamp@gmail.com          |
 | 🔒 `AI_RELAY_SECRET`, `AI_RELAY_URL` | The US relay for Gemini (regions Gemini refuses). | off; the EA/PA Worker's `/api/ai-relay` |
 | `AI_PREFER` | `gemini`: the Portal's own keys before the relay. | relay first |
 | `WORKERS_AI` | `off`: no Cloudflare Workers AI backup. | on (when the AI binding is there) |

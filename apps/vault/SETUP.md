@@ -38,7 +38,7 @@ Set these in **Workers & Pages → tvc-vault → Settings → Variables and Secr
 | Name | Kind | Value |
 |---|---|---|
 | `SESSION_SECRET` | **secret** (required) | A long random string, e.g. `openssl rand -base64 48`. Set it with `npx wrangler secret put SESSION_SECRET`. |
-| `PORTAL_URL` | var | The portal's address, e.g. `https://tvclms.<your-subdomain>.workers.dev` (no trailing slash). **Blank turns single sign-on off**: the sign-in page says so and the portal Home link is hidden. |
+| `PORTAL_URL` | var | The portal's address, e.g. `https://tvclms.<your-subdomain>.workers.dev` (no trailing slash). **Blank:** a VAult at `tvc-vault.<subdomain>.workers.dev` uses `https://thevirtualcirclelms.<subdomain>.workers.dev` (the portal's Worker on the same account); anywhere else, single sign-on is off and the sign-in page says so. Set it for a custom domain. |
 | `PORTAL_MASTER_USERNAME` | var (optional) | The portal's Master Account username. Default `MASTERLEI`. It must match the portal's `MASTER_USERNAME`. |
 | `COURSE_HANDOUTS_BASE` | var (optional) | A raw-file base URL of the course repository whose handouts are synced hourly, e.g. `https://raw.githubusercontent.com/<org>/<repo>/main/`. Blank turns the sync off. |
 | `KB_CODE_LOGIN` | var (optional) | `on` switches the old team-access-code sign-in back on. Use it for testing only; leave it blank in production. |

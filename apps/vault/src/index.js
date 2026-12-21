@@ -12,8 +12,21 @@ const infoOnly = () => fail('Info Access is view-only. Tenured team members can 
 const READER_DAYS = 30, ADMIN_HOURS = 12, PAGE = 24, PORTAL_READER_HOURS = 12;
 // People sign in once, on the Virtual Circle Portal. It sends them here with a short-lived signed ticket, which this Worker
 // hands back to the Portal to check (so this Worker needs no shared secret) before it starts its own session.
-// The portal's address is the PORTAL_URL var (SETUP.md). Blank: single sign-on is off (the gate says so; nothing breaks).
+// The portal's address is the PORTAL_URL var (SETUP.md), or, when it is blank, found from VAult's own workers.dev address
+// (derivedPortal). Neither: single sign-on is off (the gate says so; nothing breaks).
 const portalBase = (env) => String(env.PORTAL_URL || '').trim().replace(/\/+$/, '');
+// With PORTAL_URL blank, a VAult on its workers.dev address finds the portal by itself: both Workers are on the same Cloudflare
+// account, so tvc-vault.<subdomain>.workers.dev's portal is thevirtualcirclelms.<subdomain>.workers.dev (the portal's Worker
+// name, its wrangler.toml). Nobody else can run a Worker on that account's subdomain, so this is as trusted as the var.
+// PORTAL_URL, when set, always wins (a custom domain, a different name).
+export const PORTAL_WORKER = 'thevirtualcirclelms';
+export function derivedPortal(request) {
+    try {
+        const h = new URL(request.url).hostname.toLowerCase();
+        const m = /^tvc-vault\.([a-z0-9-]+)\.workers\.dev$/.exec(h);
+        return m ? `https://${PORTAL_WORKER}.${m[1]}.workers.dev` : '';
+    } catch (e) { return ''; }
+}
 const noPortal = () => fail('Single sign-on isn’t set up yet: this VAult has no portal address (PORTAL_URL). Ask an administrator.', 503, { code: 'NO_PORTAL' });
 // The team access code only works when KB_CODE_LOGIN is set to "on" (it is off: nobody signs in a second time here).
 const codeLoginOn = (env) => String(env.KB_CODE_LOGIN || '').toLowerCase() === 'on';
@@ -21,6 +34,7 @@ const HOURLY = '23 * * * *';   // wrangler.jsonc's hourly cron (the other one ru
 
 export default {
     async fetch(request, env) {
+        if (!portalBase(env)) { const p = derivedPortal(request); if (p) env = Object.assign(Object.create(env), { PORTAL_URL: p }); }
         const url = new URL(request.url);
         const path = url.pathname;
         // public/seed/ holds documents the admin imports into the library; the Worker reads them itself, so they are never served to visitors.
