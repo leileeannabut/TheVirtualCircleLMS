@@ -1,0 +1,217 @@
+{
+ "title": "The Records Desk",
+ "skill": "HIPAA, requests, timelines, red flags and bills",
+ "minutes": 20,
+ "brief": "You're the medical records specialist at an injury firm in Phoenix, Arizona. Your client, Jane Rivera, was rear-ended on 09/03/2026. The at-fault driver's bodily injury limit is $25,000.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "HIPAA OK or violation?",
+   "prompt": "Sort each action.",
+   "points": 12,
+   "buckets": [
+    "OK",
+    "HIPAA problem"
+   ],
+   "items": [
+    {
+     "text": "Uploading Jane's MRI report to the firm's case system",
+     "bucket": 0,
+     "why": "Secure, approved system."
+    },
+    {
+     "text": "Emailing her records from your personal Gmail",
+     "bucket": 1,
+     "why": "Never use personal accounts for PHI."
+    },
+    {
+     "text": "Sending a request with her signed HIPAA authorization attached",
+     "bucket": 0,
+     "why": "The authorization allows the release."
+    },
+    {
+     "text": "Faxing records to a number you didn't double-check",
+     "bucket": 1,
+     "why": "Misdirected PHI is a common violation."
+    },
+    {
+     "text": "Discussing her diagnosis with a friend who also works at a law firm",
+     "bucket": 1,
+     "why": "Share only with people working the case."
+    },
+    {
+     "text": "Downloading records to your personal laptop to read offline",
+     "bucket": 1,
+     "why": "No PHI on personal devices."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the request",
+   "prompt": "Mark every problem before this request goes to Spine Chiropractic.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Patient: Jane Rivera, DOB 04/12/1988",
+     "bad": false,
+     "why": "Name and DOB included."
+    },
+    {
+     "text": "Dates of service: 09/03/2025 to present",
+     "bad": true,
+     "why": "Wrong year: the loss was 09/03/2026."
+    },
+    {
+     "text": "Requesting: complete medical records",
+     "bad": true,
+     "why": "Also request the itemized bills."
+    },
+    {
+     "text": "Attached: MedLOR on firm letterhead",
+     "bad": false,
+     "why": "Correct."
+    },
+    {
+     "text": "HIPAA authorization: signed by the client's sister",
+     "bad": true,
+     "why": "The client signs, unless a legal representative is documented."
+    },
+    {
+     "text": "Return to: records@firm-secure portal",
+     "bad": false,
+     "why": "Clear secure return."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "The request workflow",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Check the signed HIPAA (or HITECH) form is in the file",
+    "Confirm the provider, location and dates of service",
+    "Draft the MedLOR and attach the authorization",
+    "Send to the right department or retrieval service and log it",
+    "Follow up in 5 to 7 business days",
+    "Check what arrives is complete and covers every date of service"
+   ],
+   "why": "Authorization, details, draft, send, follow up, verify."
+  },
+  {
+   "type": "order",
+   "title": "Build the timeline",
+   "prompt": "Put Jane's visits in date order.",
+   "points": 12,
+   "steps": [
+    "09/03/2026 · Metro ER",
+    "09/08/2026 · Spine Chiropractic initial exam",
+    "09/29/2026 · Lumbar MRI",
+    "10/14/2026 · Orthopedic consult",
+    "11/05/2026 · Epidural steroid injection",
+    "11/26/2026 · Chiropractic discharge"
+   ],
+   "why": "Sort by date, not by provider."
+  },
+  {
+   "type": "spot",
+   "title": "Spot the red flags",
+   "prompt": "Mark every red flag in these record notes.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "ER 09/03: \"Patient denies prior back problems.\"",
+     "bad": false,
+     "why": "On its own, fine."
+    },
+    {
+     "text": "Ortho 10/14: \"Chronic low back pain since 2022.\"",
+     "bad": true,
+     "why": "Inconsistent with the ER history; possible pre-existing condition."
+    },
+    {
+     "text": "Chiropractic: visits 09/08 to 09/15, then next visit 10/30.",
+     "bad": true,
+     "why": "A six-week treatment gap."
+    },
+    {
+     "text": "Ortho note references an MRI; no MRI report in the file.",
+     "bad": true,
+     "why": "Missing record: request it."
+    },
+    {
+     "text": "Pain Center 11/05: L4-L5 epidural steroid injection performed.",
+     "bad": false,
+     "why": "Documented treatment."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Total the bills",
+   "prompt": "Answer from the bills.",
+   "points": 16,
+   "source": {
+    "title": "Bills received",
+    "text": "Metro ER $4,850\nSpine Chiropractic $6,720\nAdvanced Imaging (MRI) $2,400\nDr. Patel, Orthopedics $650\nValley Pain Center $3,900\nAt-fault BI limit: $25,000"
+   },
+   "fields": [
+    {
+     "label": "Total billed ($)",
+     "kind": "money",
+     "accept": [
+      "18520"
+     ],
+     "why": "4,850 + 6,720 + 2,400 + 650 + 3,900."
+    },
+    {
+     "label": "Room left under the $25,000 limit ($)",
+     "kind": "money",
+     "accept": [
+      "6480"
+     ],
+     "why": "$25,000 − $18,520."
+    },
+    {
+     "label": "Should you flag this to the case manager now? (yes/no)",
+     "accept": [
+      "yes"
+     ],
+     "why": "Bills are already over 70% of the limit, and treatment may continue."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "What to look for",
+   "prompt": "Match each record type to the key thing to extract.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "ER record",
+     "right": "Chief complaint, mechanism of injury, first diagnosis"
+    },
+    {
+     "left": "MRI report",
+     "right": "The impression section's findings"
+    },
+    {
+     "left": "Chiropractic notes",
+     "right": "Visit frequency, pain scores and discharge"
+    },
+    {
+     "left": "Orthopedic notes",
+     "right": "Diagnosis, recommendations and future care"
+    },
+    {
+     "left": "Operative report",
+     "right": "The procedure performed and the findings"
+    }
+   ],
+   "why": "Review records in order of importance."
+  }
+ ],
+ "lesson": "medical-records-specialist",
+ "pass": 80
+}
