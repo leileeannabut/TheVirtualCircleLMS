@@ -1,0 +1,156 @@
+{
+ "title": "Set Up and Review the Lien",
+ "skill": "HI subro setup, ledgers, removals and final liens",
+ "minutes": 20,
+ "brief": "You handle HI subrogation for Jane Rivera (DOL 09/03/2026), insured by BlueCross. Figures are examples.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "Setup steps",
+   "prompt": "Put the steps in order.",
+   "points": 14,
+   "steps": [
+    "Check intake and the MVA questionnaire",
+    "Confirm whether the client was transported to the hospital",
+    "Get the health insurance details and ID",
+    "Set up the HI subro claim in the CMS",
+    "Generate and send the subrogation letter with the HIPAA and card",
+    "Confirm receipt",
+    "Review the subro lien",
+    "Request the final lien at settlement"
+   ],
+   "why": "The HI subro workflow."
+  },
+  {
+   "type": "sort",
+   "title": "Checklist",
+   "prompt": "Sort each checklist answer.",
+   "points": 12,
+   "buckets": [
+    "Ready to move on",
+    "Needs action"
+   ],
+   "items": [
+    {
+     "text": "Client has health insurance; card copy in file",
+     "bucket": 0,
+     "why": "Done."
+    },
+    {
+     "text": "No notice of lien received after 45 days",
+     "bucket": 1,
+     "why": "Follow up with the plan."
+    },
+    {
+     "text": "HIPAA signed and current",
+     "bucket": 0,
+     "why": "Done."
+    },
+    {
+     "text": "Providers billed the client directly, not insurance",
+     "bucket": 1,
+     "why": "Send the providers the HI details."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Review the ledger",
+   "prompt": "DOL 09/03/2026. Mark every line to dispute.",
+   "points": 16,
+   "segments": [
+    {
+     "text": "09/03/2026 · Metro ER · $2,910.00",
+     "bad": false,
+     "why": "Related."
+    },
+    {
+     "text": "08/12/2026 · Annual physical · $72.00",
+     "bad": true,
+     "why": "Before the DOL."
+    },
+    {
+     "text": "09/08 to 11/24/2026 · Core PT · $2,400.00",
+     "bad": false,
+     "why": "Related."
+    },
+    {
+     "text": "10/05/2026 · Allergy clinic · $145.00",
+     "bad": true,
+     "why": "Unrelated condition."
+    },
+    {
+     "text": "10/20/2026 · Lumbar MRI · $600.00",
+     "bad": false,
+     "why": "Related."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Verified total",
+   "prompt": "Total only the related lines.",
+   "points": 14,
+   "fields": [
+    {
+     "label": "Verified related total ($)",
+     "kind": "money",
+     "accept": [
+      "5910"
+     ],
+     "why": "$2,910 + $2,400 + $600."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Cost-benefit",
+   "prompt": "Work out the numbers.",
+   "points": 14,
+   "source": {
+    "title": "Core PT",
+    "text": "Full charges: $6,720\nBlueCross contracted payment: $4,032"
+   },
+   "fields": [
+    {
+     "label": "Amount saved by billing health insurance ($)",
+     "kind": "money",
+     "accept": [
+      "2688"
+     ],
+     "why": "$6,720 − $4,032."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Before settlement",
+   "prompt": "The case is about to settle. What do you request from the plan?",
+   "points": 30,
+   "options": [
+    {
+     "text": "A final subrogation lien letter with the itemized ledger, and review it again",
+     "best": true,
+     "feedback": "Only the final, verified amount is paid."
+    },
+    {
+     "text": "Nothing; use the first notice of lien",
+     "best": false,
+     "feedback": "Amounts change; get the final."
+    },
+    {
+     "text": "A copy of the client's policy",
+     "best": false,
+     "feedback": "Not what's needed now."
+    },
+    {
+     "text": "The plan's annual report",
+     "best": false,
+     "feedback": "Irrelevant."
+    }
+   ]
+  }
+ ],
+ "lesson": "health-insurance-subrogation-day-3",
+ "pass": 80
+}
