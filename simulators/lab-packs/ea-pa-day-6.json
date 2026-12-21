@@ -1,0 +1,245 @@
+{
+ "title": "Set Up and Stay Compliant",
+ "skill": "Business formation support, compliance calendars, projects and KPIs",
+ "minutes": 20,
+ "brief": "You're the EA to Maria Chen. She's forming Brightline Advisory LLC in Massachusetts with an attorney and a CPA. You organize, track and remind.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "Formation steps",
+   "prompt": "Put the LLC formation support steps in order.",
+   "points": 14,
+   "steps": [
+    "Check the business name is available in the state database",
+    "Confirm the registered agent",
+    "The formation document is filed with the state",
+    "Obtain the EIN from the IRS",
+    "Store the signed operating agreement",
+    "Open the bank account and check licenses",
+    "Add ongoing deadlines to the compliance calendar"
+   ],
+   "why": "Name, agent, filing, EIN, agreement, bank and licenses, calendar."
+  },
+  {
+   "type": "sort",
+   "title": "Yours or theirs?",
+   "prompt": "Sort each task.",
+   "points": 12,
+   "buckets": [
+    "You can do it",
+    "Attorney or CPA decides"
+   ],
+   "items": [
+    {
+     "text": "Choosing between an LLC and an S corporation",
+     "bucket": 1,
+     "why": "Legal and tax advice."
+    },
+    {
+     "text": "Saving the stamped formation document to the corporate records folder",
+     "bucket": 0,
+     "why": "Records management."
+    },
+    {
+     "text": "Setting reminders for the annual report",
+     "bucket": 0,
+     "why": "Compliance tracking."
+    },
+    {
+     "text": "Deciding how profits are split in the operating agreement",
+     "bucket": 1,
+     "why": "Legal decision."
+    },
+    {
+     "text": "Collecting the members' contact details for the filing",
+     "bucket": 0,
+     "why": "Information gathering."
+    },
+    {
+     "text": "Deciding the quarterly estimated tax amounts",
+     "bucket": 1,
+     "why": "Tax advice."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Reminder dates",
+   "prompt": "The annual report is due 2026-06-30. Enter each reminder date (YYYY-MM-DD).",
+   "points": 14,
+   "fields": [
+    {
+     "label": "60 days before",
+     "kind": "date",
+     "accept": [
+      "2026-05-01"
+     ],
+     "why": "June 30 minus 60 days is May 1."
+    },
+    {
+     "label": "30 days before",
+     "kind": "date",
+     "accept": [
+      "2026-05-31"
+     ],
+     "why": "June 30 minus 30 days is May 31."
+    },
+    {
+     "label": "7 days before",
+     "kind": "date",
+     "accept": [
+      "2026-06-23"
+     ],
+     "why": "June 23."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Project lifecycle",
+   "prompt": "Match each task to its project stage.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Asking what \"done\" looks like and the deadline",
+     "right": "Intake and clarification"
+    },
+    {
+     "left": "Listing what's in and out of the project",
+     "right": "Scope definition"
+    },
+    {
+     "left": "Assigning tasks with owners and dates",
+     "right": "Delegation"
+    },
+    {
+     "left": "Weekly status update with risks",
+     "right": "Monitoring and reporting"
+    },
+    {
+     "left": "Lessons learned and archiving files",
+     "right": "Closeout and review"
+    }
+   ],
+   "why": "Each stage has its own job."
+  },
+  {
+   "type": "sort",
+   "title": "Strong or weak KPI?",
+   "prompt": "Sort each KPI.",
+   "points": 12,
+   "buckets": [
+    "Strong KPI",
+    "Weak KPI"
+   ],
+   "items": [
+    {
+     "text": "Average email response time under 4 business hours",
+     "bucket": 0,
+     "why": "Specific and measurable."
+    },
+    {
+     "text": "\"Be more responsive\"",
+     "bucket": 1,
+     "why": "Not measurable."
+    },
+    {
+     "text": "Compliance deadlines met: 100%, with receipts saved",
+     "bucket": 0,
+     "why": "Specific, measurable, verifiable."
+    },
+    {
+     "text": "\"Do a good job on travel\"",
+     "bucket": 1,
+     "why": "Vague."
+    },
+    {
+     "text": "Focus hours protected each week vs. planned",
+     "bucket": 0,
+     "why": "Tied to executive productivity."
+    },
+    {
+     "text": "Number of emails you sent",
+     "bucket": 1,
+     "why": "Activity, not results."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Escalation",
+   "prompt": "Five days before the annual report is due, the state website shows the LLC as \"Not in good standing\".",
+   "points": 14,
+   "options": [
+    {
+     "text": "Tell Maria and the attorney today, with a screenshot, and ask how they want to fix it",
+     "best": true,
+     "feedback": "A legal standing issue is escalated immediately with evidence."
+    },
+    {
+     "text": "File the annual report yourself and hope it fixes it",
+     "best": false,
+     "feedback": "There may be another cause; let the attorney decide."
+    },
+    {
+     "text": "Wait until after the due date",
+     "best": false,
+     "feedback": "Standing issues can grow worse."
+    },
+    {
+     "text": "Note it in next month's KPI report",
+     "best": false,
+     "feedback": "Too late for a risk this serious."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "The KPI insight",
+   "prompt": "Write the insight line for Maria's monthly KPI report.",
+   "points": 22,
+   "minWords": 25,
+   "context": "Focus time: 14 of 16 planned hours (88%). The 2 lost hours were both taken by last-minute board prep. Next month you plan to block board prep a week earlier.",
+   "model": "Focus time was 14 of 16 planned hours (88%). Both lost hours went to last-minute board prep, so next month I'll block board prep a week earlier to protect your focus time.",
+   "rubric": [
+    {
+     "criterion": "States the result with the number",
+     "points": 6,
+     "keywords": [
+      "14",
+      "16",
+      "88"
+     ]
+    },
+    {
+     "criterion": "Explains the cause",
+     "points": 6,
+     "keywords": [
+      "board prep",
+      "last-minute",
+      "because",
+      "went to"
+     ]
+    },
+    {
+     "criterion": "Proposes a specific improvement",
+     "points": 6,
+     "keywords": [
+      "week earlier",
+      "next month",
+      "block"
+     ]
+    },
+    {
+     "criterion": "Concise and executive-ready",
+     "points": 4,
+     "keywords": [
+      "focus"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "ea-pa-training-day-6",
+ "pass": 80
+}
