@@ -1,0 +1,152 @@
+{
+ "title": "Plans, Networks and Vendors",
+ "skill": "Health plan types, networks and subrogation companies",
+ "minutes": 15,
+ "brief": "You manage health insurance subrogation for several clients at a PI firm.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "Who runs it?",
+   "prompt": "Match each plan to who administers it.",
+   "points": 14,
+   "pairs": [
+    {
+     "left": "Medicare",
+     "right": "Federal government (CMS), mainly people 65+"
+    },
+    {
+     "left": "Medicaid",
+     "right": "Federal and state governments together, low-income coverage"
+    },
+    {
+     "left": "TRICARE",
+     "right": "Department of Defense, for military members and families"
+    },
+    {
+     "left": "ERISA plan",
+     "right": "An employer's benefit plan governed by federal law"
+    },
+    {
+     "left": "Marketplace plan",
+     "right": "Bought by individuals through Healthcare.gov or a state exchange"
+    }
+   ],
+   "why": "The plan type affects the recovery rules."
+  },
+  {
+   "type": "sort",
+   "title": "In or out of network?",
+   "prompt": "Sort each statement.",
+   "points": 12,
+   "buckets": [
+    "In-network",
+    "Out-of-network"
+   ],
+   "items": [
+    {
+     "text": "Provider has a contract with the plan and accepts discounted rates",
+     "bucket": 0,
+     "why": "In-network."
+    },
+    {
+     "text": "Patient may owe more because there's no contracted rate",
+     "bucket": 1,
+     "why": "Out-of-network."
+    },
+    {
+     "text": "Plan pays the agreed contracted amount",
+     "bucket": 0,
+     "why": "In-network."
+    },
+    {
+     "text": "Provider may bill the patient for the difference",
+     "bucket": 1,
+     "why": "Balance billing risk."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Follow the money",
+   "prompt": "Put the steps in order.",
+   "points": 14,
+   "steps": [
+    "The accident happens",
+    "Providers bill for the care",
+    "The health plan pays the contracted amounts",
+    "The plan's subrogation vendor asserts a lien",
+    "The case settles",
+    "The verified lien is paid from the settlement"
+   ],
+   "why": "From crash to lien payoff."
+  },
+  {
+   "type": "choose",
+   "title": "Find the vendor",
+   "prompt": "You don't know which company handles subrogation for Jane's BlueCross plan. What's the best first step?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Check the card and call member services to ask who handles subrogation",
+     "best": true,
+     "feedback": "The plan knows its recovery vendor."
+    },
+    {
+     "text": "Guess the biggest subrogation company",
+     "best": false,
+     "feedback": "Plans use different vendors."
+    },
+    {
+     "text": "Wait for the settlement",
+     "best": false,
+     "feedback": "Find it early."
+    },
+    {
+     "text": "Ask the at-fault driver's insurer",
+     "best": false,
+     "feedback": "They don't know the client's plan."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Who are you talking to?",
+   "prompt": "Sort each caller.",
+   "points": 14,
+   "buckets": [
+    "Provider",
+    "Health plan",
+    "Subrogation company"
+   ],
+   "items": [
+    {
+     "text": "Core PT's billing office about a balance",
+     "bucket": 0,
+     "why": "The provider."
+    },
+    {
+     "text": "BlueCross member services",
+     "bucket": 1,
+     "why": "The health plan."
+    },
+    {
+     "text": "A recovery vendor asking about the accident for BlueCross",
+     "bucket": 2,
+     "why": "The subrogation company."
+    },
+    {
+     "text": "Metro ER's patient accounts",
+     "bucket": 0,
+     "why": "The provider."
+    },
+    {
+     "text": "A letter asserting a lien on behalf of the plan",
+     "bucket": 2,
+     "why": "The subrogation company."
+    }
+   ]
+  }
+ ],
+ "lesson": "health-insurance-subrogation-day-2",
+ "pass": 80
+}
