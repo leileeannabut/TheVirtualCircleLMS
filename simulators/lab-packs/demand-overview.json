@@ -1,0 +1,183 @@
+{
+ "title": "Build the Demand",
+ "skill": "BI vs UM/UIM, letter structure, records workflow and tone",
+ "minutes": 20,
+ "brief": "You're a demand specialist. Client: Jane Rivera, rear-ended on 09/03/2026 by Kevin Tran on Elm St.; Mr. Tran was cited for following too closely.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Which demand?",
+   "prompt": "Sort each scenario.",
+   "points": 14,
+   "buckets": [
+    "BI demand only",
+    "UM/UIM demand needed"
+   ],
+   "items": [
+    {
+     "text": "At-fault driver has $100,000 BI; damages are about $40,000",
+     "bucket": 0,
+     "why": "BI limits cover the damages."
+    },
+    {
+     "text": "Hit-and-run; the driver was never found",
+     "bucket": 1,
+     "why": "Uninsured motorist claim."
+    },
+    {
+     "text": "At-fault driver has $25,000 BI; damages are about $90,000",
+     "bucket": 1,
+     "why": "Underinsured: UIM fills the gap."
+    },
+    {
+     "text": "At-fault driver had no insurance",
+     "bucket": 1,
+     "why": "Uninsured motorist claim."
+    },
+    {
+     "text": "At-fault commercial truck with $1M coverage; damages $150,000",
+     "bucket": 0,
+     "why": "BI limits cover the damages."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Letter sections",
+   "prompt": "Put the demand letter sections in order.",
+   "points": 12,
+   "steps": [
+    "Synopsis of the accident",
+    "Liability",
+    "Injuries and treatment",
+    "Damages: medical specials, lost wages, non-economic",
+    "The demand amount and response deadline"
+   ],
+   "why": "Tell what happened, why they're liable, what it cost, what you ask."
+  },
+  {
+   "type": "order",
+   "title": "Records workflow",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Identify records needed",
+    "Gather signed authorizations",
+    "Prepare request packets",
+    "Send requests and log them",
+    "Follow up systematically",
+    "Receive and review for completeness"
+   ],
+   "why": "The records request workflow."
+  },
+  {
+   "type": "spot",
+   "title": "Common mistakes",
+   "prompt": "Mark every mistake in these demand excerpts.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "\"Ms. Rivera treated with Core PT for 24 visits (Exhibit 6).\"",
+     "bad": false,
+     "why": "Fact with a document."
+    },
+    {
+     "text": "\"Ms. Rivera will never walk normally again.\" (no doctor says this)",
+     "bad": true,
+     "why": "Exaggeration unsupported by records."
+    },
+    {
+     "text": "\"Your company is trying to cheat our client.\"",
+     "bad": true,
+     "why": "Aggressive language."
+    },
+    {
+     "text": "\"Medical specials total $13,970 (Exhibit 9).\"",
+     "bad": false,
+     "why": "Supported."
+    },
+    {
+     "text": "Demand of $2,000,000 for a soft-tissue injury with $13,970 in bills",
+     "bad": true,
+     "why": "Unrealistic and unsupported."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "No response",
+   "prompt": "The 30-day response deadline passed with no reply from the adjuster.",
+   "points": 12,
+   "options": [
+    {
+     "text": "Follow up in writing, note it in the file, and tell the attorney",
+     "best": true,
+     "feedback": "The attorney decides next steps, which may include filing suit."
+    },
+    {
+     "text": "Lower the demand on your own",
+     "best": false,
+     "feedback": "Only the attorney sets the demand."
+    },
+    {
+     "text": "Wait another three months",
+     "best": false,
+     "feedback": "Silence should prompt action."
+    },
+    {
+     "text": "Close the file",
+     "best": false,
+     "feedback": "The claim is still open."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write the synopsis",
+   "prompt": "Write the synopsis paragraph that opens Jane's demand.",
+   "points": 24,
+   "minWords": 35,
+   "context": "09/03/2026, about 8:15 AM, Jane Rivera was stopped at a red light on Elm St. at 5th Ave. in Dallas. Kevin Tran (your insured) rear-ended her 2022 Toyota Corolla. Dallas PD cited Mr. Tran for following too closely. Jane went to Metro ER the same day.",
+   "model": "On September 3, 2026, at about 8:15 AM, our client Jane Rivera was stopped at a red light on Elm St. at 5th Ave. in Dallas when your insured, Kevin Tran, rear-ended her 2022 Toyota Corolla. Dallas police cited Mr. Tran for following too closely. Ms. Rivera was treated at Metro ER the same day.",
+   "rubric": [
+    {
+     "criterion": "Date, time and place",
+     "points": 6,
+     "keywords": [
+      "september 3",
+      "09/03",
+      "8:15",
+      "elm"
+     ]
+    },
+    {
+     "criterion": "Who hit whom",
+     "points": 6,
+     "keywords": [
+      "tran",
+      "rear-ended",
+      "your insured"
+     ]
+    },
+    {
+     "criterion": "Liability fact (citation)",
+     "points": 6,
+     "keywords": [
+      "cited",
+      "following too closely"
+     ]
+    },
+    {
+     "criterion": "Prompt treatment",
+     "points": 6,
+     "keywords": [
+      "metro er",
+      "same day"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "medsum-and-demand-day-3-demand-overview",
+ "pass": 80
+}

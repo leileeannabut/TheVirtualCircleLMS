@@ -1,0 +1,143 @@
+{
+ "title": "The Business Law Desk",
+ "skill": "Formation, renewals, contracts, intake and calendaring",
+ "minutes": 15,
+ "brief": "You're a legal assistant at a Florida business law firm using Lawmatics and Clio.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "Practice areas",
+   "prompt": "Match each request to the service.",
+   "points": 18,
+   "pairs": [
+    {
+     "left": "\"We want to start an LLC.\"",
+     "right": "Business formation"
+    },
+    {
+     "left": "\"Can you check this lease before I sign?\"",
+     "right": "Contract review"
+    },
+    {
+     "left": "\"A customer owes us $12,000.\"",
+     "right": "Demand letter"
+    },
+    {
+     "left": "\"We want to protect our brand name.\"",
+     "right": "Trademark"
+    },
+    {
+     "left": "\"We need someone to receive legal papers in Florida.\"",
+     "right": "Registered agent services"
+    }
+   ],
+   "why": "Route each caller to the right service."
+  },
+  {
+   "type": "fields",
+   "title": "Annual report reminders",
+   "prompt": "Florida annual reports are due by May 1. Enter each date for 2027 (YYYY-MM-DD).",
+   "points": 18,
+   "fields": [
+    {
+     "label": "Last day to file without a late fee",
+     "kind": "date",
+     "accept": [
+      "2027-05-01"
+     ],
+     "why": "May 1."
+    },
+    {
+     "label": "Reminder 30 days before the deadline",
+     "kind": "date",
+     "accept": [
+      "2027-04-01"
+     ],
+     "why": "April 1."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Conflict check names",
+   "prompt": "Which names go into the conflict check for a contract dispute?",
+   "points": 18,
+   "buckets": [
+    "Check it",
+    "Not needed"
+   ],
+   "items": [
+    {
+     "text": "The client's business",
+     "bucket": 0,
+     "why": "Always."
+    },
+    {
+     "text": "The other company in the dispute",
+     "bucket": 0,
+     "why": "Adverse party."
+    },
+    {
+     "text": "The other company's owner",
+     "bucket": 0,
+     "why": "Related party."
+    },
+    {
+     "text": "The client's favorite restaurant",
+     "bucket": 1,
+     "why": "Not a party."
+    },
+    {
+     "text": "The client's business partner",
+     "bucket": 0,
+     "why": "Related party."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "New client flow",
+   "prompt": "Put the steps in order.",
+   "points": 20,
+   "steps": [
+    "Potential new client contacts the firm",
+    "Intake call and conflict check",
+    "Consultation booked",
+    "Fee agreement sent in Lawmatics and signed",
+    "Client onboarded into Clio",
+    "Matter work begins"
+   ],
+   "why": "Lead to active matter."
+  },
+  {
+   "type": "choose",
+   "title": "Legal advice",
+   "prompt": "A caller asks: \"Should I form an LLC or an S corp?\"",
+   "points": 26,
+   "options": [
+    {
+     "text": "\"That's a great question for the attorney. I can book you a formation consultation.\"",
+     "best": true,
+     "feedback": "Stay in scope; book the right appointment."
+    },
+    {
+     "text": "\"LLC, definitely.\"",
+     "best": false,
+     "feedback": "Legal advice."
+    },
+    {
+     "text": "\"Google it.\"",
+     "best": false,
+     "feedback": "Unhelpful."
+    },
+    {
+     "text": "\"Whatever's cheaper.\"",
+     "best": false,
+     "feedback": "Still advice."
+    }
+   ]
+  }
+ ],
+ "lesson": "business-law-training-material",
+ "pass": 80
+}

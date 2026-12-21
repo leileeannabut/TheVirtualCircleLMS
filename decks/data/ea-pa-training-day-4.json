@@ -636,6 +636,43 @@
   },
   {
    "layout": "content",
+   "kicker": "Email Management",
+   "title": "Worked Example: Catching Data Entry Errors",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Transposed digits",
+       "text": "Phone (617) 555-0193 entered as (617) 555-0139: compare against the source, digit by digit"
+      },
+      {
+       "title": "Inconsistent formats",
+       "text": "\"03/04/26\", \"March 4\" and \"2026-03-04\" in one column: pick one format and apply it"
+      },
+      {
+       "title": "Duplicates",
+       "text": "\"Jon Smith\" and \"Jonathan Smith\" with the same email: merge, don't double-count"
+      },
+      {
+       "title": "Blank required fields",
+       "text": "Lead with no source: flag it, don't guess"
+      },
+      {
+       "title": "Wrong field",
+       "text": "City typed in the State column: sort or filter each column to spot outliers"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Spot-check 10% of entries against the source before you report the batch as done."
+    }
+   ],
+   "notes": "Here are the data entry errors you'll catch most often. Transposed digits, like five five five oh one nine three becoming oh one three nine: compare against the source digit by digit. Inconsistent formats, like three different date styles in one column: pick one and apply it. Duplicates, like Jon and Jonathan Smith with the same email: merge them. Blank required fields: flag them, never guess. And data in the wrong field: sorting or filtering each column makes outliers jump out. Before you report a batch as done, spot-check about ten percent of the entries against the source."
+  },
+  {
+   "layout": "content",
    "kicker": "Data Entry",
    "title": "How to: Step 6: Maintain Security & Confidentiality",
    "blocks": [
@@ -1332,6 +1369,43 @@
     }
    ],
    "notes": "Tier 1 emails need immediate escalation: legal deadlines, high-value clients, media inquiries, financial approvals and crisis communications. Flag these to the executive right away by Slack, text or call. Tier 2 emails are strategic, such as revenue opportunities, partnerships and board communications, and need a draft response within 2 to 4 hours. Use a priority matrix based on impact and urgency."
+  },
+  {
+   "layout": "content",
+   "kicker": "Email Management",
+   "title": "Worked Example: Triage a Morning Inbox",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Tier 1: text Maria now",
+       "text": "Court clerk: hearing moved to tomorrow 9 AM · Bank: wire approval needed by 11 AM"
+      },
+      {
+       "title": "Tier 2: draft within 2 to 4 hours",
+       "text": "Partner proposal from Acme · Board member asking about Q1 numbers"
+      },
+      {
+       "title": "Tier 3: handle or file",
+       "text": "Meeting confirmations (accept, add to calendar) · Receipts (label Finance/Receipts)"
+      },
+      {
+       "title": "Delete or unsubscribe",
+       "text": "Webinar promotions, newsletters she never opens"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Then send one briefing: \"2 urgent items texted to you · 2 drafts ready for review · 6 meetings confirmed · nothing else needs you today.\""
+    },
+    {
+     "type": "callout",
+     "text": "The goal of triage: your executive sees only what needs her, already prepared."
+    }
+   ],
+   "notes": "Let's triage a real morning inbox. Tier one, text your executive right away: a court clerk moving a hearing to tomorrow, and a bank wire approval due by eleven. Tier two, draft responses within two to four hours: a partner proposal and a board member's question. Tier three, handle or file yourself: accept meeting confirmations and add them to the calendar, and label receipts. And delete or unsubscribe from promotions she never opens. Then send one short briefing, instead of forwarding a dozen emails. The goal of triage is that your executive sees only what needs her, already prepared."
   },
   {
    "layout": "content",
@@ -2088,6 +2162,43 @@
     }
    ],
    "notes": "Boolean search refines online searches. Identify key terms, then use AND to combine, OR for alternatives and NOT to exclude. Test and adjust your search strings, and use quotes for exact phrases."
+  },
+  {
+   "layout": "content",
+   "kicker": "Email Management",
+   "title": "Worked Example: Boolean Search",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "AND narrows",
+       "text": "\"executive coach\" AND Boston: both must appear"
+      },
+      {
+       "title": "OR widens",
+       "text": "(CEO OR \"chief executive\") AND healthcare"
+      },
+      {
+       "title": "NOT excludes",
+       "text": "\"leadership retreat\" NOT wedding"
+      },
+      {
+       "title": "Quotes",
+       "text": "\"board of directors\" finds the exact phrase"
+      },
+      {
+       "title": "site: and filetype:",
+       "text": "\"vendor due diligence\" site:sec.gov filetype:pdf"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Start broad, then add one operator at a time until the results are on target. Note which sources you used."
+    }
+   ],
+   "notes": "Here's Boolean search in practice. AND narrows: executive coach AND Boston means both must appear. OR widens: CEO OR chief executive, combined with healthcare. NOT excludes: leadership retreat NOT wedding removes the wedding venues. Quotes find an exact phrase, like board of directors. And in Google, site colon and filetype colon narrow to a website and a file type, like PDFs on sec dot gov. Start broad, add one operator at a time until the results are on target, and note which sources you used so your executive can trust the findings."
   },
   {
    "layout": "content",
@@ -3225,6 +3336,69 @@
     }
    ],
    "notes": "An urgent email says the Motion to Compel hearing in Smith v. Horizon Insurance has moved to March 5 at 9:00 AM, which conflicts with the claims adjuster's deposition at 10:30 AM. The court reporter is non-refundable, the expert consultant is booked, and opposing counsel refuses to move the deposition. Create a visual decision matrix, rank the options by low, medium or high risk, and justify your recommendation in under 90 seconds, balancing the client's cost concerns with procedural demands."
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "ea-pa-day-4",
+    "title": "The Admin Command Center",
+    "note": "7 tasks · about 20 minutes"
+   },
+   "title": "Practical: The Admin Command Center",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In the Skills Lab you'll run the admin side of an executive's world:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Spot data entry errors",
+      "Name files with the standard convention",
+      "Triage an inbox by tier",
+      "Choose how to handle a privileged email",
+      "Build Boolean searches",
+      "Pick the right file-access level",
+      "Write the morning email briefing"
+     ]
+    }
+   ],
+   "notes": "Open the Skills Lab for this lesson's first Practical. You'll spot data entry errors, name files, triage an inbox, handle a privileged email, build Boolean searches, choose file access, and write a morning briefing that our AI coach scores. Aim for eighty percent."
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "mail",
+    "title": "Mail Sorting Room",
+    "note": "Simulator · about 15 minutes"
+   },
+   "title": "Practical: Sort the Inbox",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Now sort a busy executive inbox in the Mail Sorting Room: labels, priorities and filters."
+    }
+   ],
+   "notes": "Next, open the Mail Sorting Room and sort a busy executive inbox with labels, priorities and filters. Then come back for the Knowledge Check."
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for EA / PA Training Day 4. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
    "layout": "section",

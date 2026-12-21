@@ -1,0 +1,256 @@
+{
+ "title": "Plan and Run a Shift",
+ "skill": "Prioritizing, time-blocking, estimating, honest hours and early warnings",
+ "minutes": 20,
+ "brief": "You're the VA for Lakeside Goods, an online home-goods store in Chicago (Central time). Your shift is 9:00 AM to 1:00 PM Central. Today is Tuesday.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "The matrix",
+   "prompt": "Put each task in the right box.",
+   "points": 16,
+   "buckets": [
+    "Do now",
+    "Schedule",
+    "Handle quickly",
+    "Drop or park"
+   ],
+   "items": [
+    {
+     "text": "A customer's order shipped to the wrong address and they're waiting for a fix",
+     "bucket": 0,
+     "why": "Urgent and important: a customer is affected now."
+    },
+    {
+     "text": "Write product descriptions for next month's new line",
+     "bucket": 1,
+     "why": "Important, not urgent: schedule it."
+    },
+    {
+     "text": "Answer a routine \"what are your hours?\" email",
+     "bucket": 2,
+     "why": "Quick, routine: handle it fast with a template."
+    },
+    {
+     "text": "Re-color the folders in the shared drive nobody asked about",
+     "bucket": 3,
+     "why": "Neither urgent nor important."
+    },
+    {
+     "text": "The sale page shows the wrong price during a live sale",
+     "bucket": 0,
+     "why": "Costs money every minute."
+    },
+    {
+     "text": "Prepare the quarterly inventory report due in two weeks",
+     "bucket": 1,
+     "why": "Important, with time: schedule it."
+    },
+    {
+     "text": "Confirm tomorrow's delivery slot with the courier by phone",
+     "bucket": 2,
+     "why": "Time-bound but routine: keep it short."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "A time-blocked shift",
+   "prompt": "Put this shift's blocks in a sensible order.",
+   "points": 12,
+   "steps": [
+    "9:00 Start-of-shift message and review the client's top three",
+    "9:15 Inbox and customer messages while the client is online",
+    "10:30 Deep work: product descriptions (notifications off)",
+    "11:45 Break",
+    "12:00 Batch: courier calls and order updates",
+    "12:45 Update trackers and send the end-of-day report"
+   ],
+   "why": "Live work while the client is online, deep work in a protected block, batching small tasks, and the report last."
+  },
+  {
+   "type": "fields",
+   "title": "Estimate it",
+   "prompt": "Work it out.",
+   "points": 14,
+   "source": {
+    "title": "Task: update 120 product listings",
+    "text": "Each listing takes about 3 minutes. Add a 20% buffer for questions and surprises. You start at 9:30 AM Central."
+   },
+   "fields": [
+    {
+     "label": "Minutes for the listings (no buffer)",
+     "kind": "number",
+     "accept": [
+      "360"
+     ],
+     "why": "120 × 3 = 360 minutes."
+    },
+    {
+     "label": "Total with the 20% buffer, in minutes",
+     "kind": "number",
+     "accept": [
+      "432"
+     ],
+     "why": "360 × 1.2 = 432 minutes (7 hours 12 minutes)."
+    },
+    {
+     "label": "So does it fit in today's 4-hour shift? (yes/no)",
+     "accept": [
+      "no"
+     ],
+     "why": "432 minutes is over 7 hours: tell the client it needs two shifts."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Honest time logs",
+   "prompt": "Mark every entry that's too vague or not honest.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Admin work, 3 hrs",
+     "bad": true,
+     "why": "Too vague: what admin work?"
+    },
+    {
+     "text": "Answered 18 customer emails; refunded 2 orders (#4410, #4415), 1 hr 10 min",
+     "bad": false,
+     "why": "Specific and checkable."
+    },
+    {
+     "text": "Logged 4 hrs for a 2-hr task because I was thinking about it at dinner",
+     "bad": true,
+     "why": "Only log time you actually worked."
+    },
+    {
+     "text": "Updated 40 product prices for the January sale, 55 min",
+     "bad": false,
+     "why": "Clear."
+    },
+    {
+     "text": "Stuff for the client, 2 hrs",
+     "bad": true,
+     "why": "Says nothing."
+    },
+    {
+     "text": "Whole week entered from memory on Friday night",
+     "bad": true,
+     "why": "Log as you go, not from memory."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Everything is urgent",
+   "prompt": "The owner sends 4 \"URGENT\" tasks at 9:05 AM. What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Reply with your proposed order and times, and ask if they'd change anything",
+     "best": true,
+     "feedback": "Propose the order; the client confirms in one word."
+    },
+    {
+     "text": "Do them in the order received",
+     "best": false,
+     "feedback": "The order received is rarely the right priority."
+    },
+    {
+     "text": "Do the easiest first to feel productive",
+     "best": false,
+     "feedback": "Easy isn't the same as important."
+    },
+    {
+     "text": "Wait until the client tells you which is first",
+     "best": false,
+     "feedback": "Waiting wastes time. Propose, then adjust."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The deadline",
+   "prompt": "At 11:00 AM you see you can't finish the report due at 1:00 PM Central: you still need the supplier's numbers. What's best?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Tell the owner now: what's done, what's missing, and two options with times",
+     "best": true,
+     "feedback": "Bad news early, with options, is a favor."
+    },
+    {
+     "text": "Keep working and hope the numbers arrive",
+     "best": false,
+     "feedback": "Hope isn't a plan; the owner can't help if they don't know."
+    },
+    {
+     "text": "Send it at 1:00 PM with the missing numbers guessed",
+     "best": false,
+     "feedback": "Never guess numbers in a client report."
+    },
+    {
+     "text": "Log off at 1:00 PM and explain tomorrow",
+     "best": false,
+     "feedback": "The owner should know before the deadline."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "The heads-up",
+   "prompt": "Write the chat message to the owner, Sam, about the report from the last task.",
+   "points": 20,
+   "minWords": 35,
+   "context": "Report due 1:00 PM CT. 80% done. Missing: the supplier's November cost numbers. Options: if Sam forwards the supplier's email by 12:00 PM CT you'll finish by 2:00 PM CT; or you send it at 1:00 PM CT with November marked 'pending'.",
+   "rubric": [
+    {
+     "criterion": "Bottom line first: the report will be late without the supplier numbers",
+     "points": 5,
+     "keywords": [
+      "report",
+      "supplier",
+      "missing",
+      "need",
+      "late"
+     ]
+    },
+    {
+     "criterion": "Says what's done (80%)",
+     "points": 4,
+     "keywords": [
+      "80",
+      "done",
+      "ready"
+     ]
+    },
+    {
+     "criterion": "Gives both options with times in Central (12 PM / 2 PM / 1 PM CT)",
+     "points": 7,
+     "keywords": [
+      "12",
+      "2:00",
+      "2 pm",
+      "1:00",
+      "ct",
+      "central",
+      "pending"
+     ]
+    },
+    {
+     "criterion": "Short, calm, ends with a question",
+     "points": 4,
+     "keywords": [
+      "?",
+      "which",
+      "prefer"
+     ]
+    }
+   ],
+   "model": "Hi Sam, heads-up on the 1 PM CT report: it's 80% done, but I still need the supplier's November cost numbers. Two options: if you forward their email by 12 PM CT, I'll finish by 2 PM CT. Or I can send it at 1 PM CT with November marked 'pending'. Which do you prefer?"
+  }
+ ],
+ "lesson": "va-foundations-08-time-management-productivity",
+ "pass": 80
+}

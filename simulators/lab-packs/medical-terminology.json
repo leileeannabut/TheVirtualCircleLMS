@@ -1,0 +1,175 @@
+{
+ "title": "Read the Chart",
+ "skill": "Medical abbreviations, directions and regions",
+ "minutes": 15,
+ "brief": "You're a medical summary writer at a PI firm. Read each record the way the provider wrote it.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "Abbreviations",
+   "prompt": "Match each abbreviation.",
+   "points": 14,
+   "pairs": [
+    {
+     "left": "c/o",
+     "right": "Complains of"
+    },
+    {
+     "left": "s/p",
+     "right": "Status post (after)"
+    },
+    {
+     "left": "Dx",
+     "right": "Diagnosis"
+    },
+    {
+     "left": "Tx",
+     "right": "Treatment"
+    },
+    {
+     "left": "LOC",
+     "right": "Loss of consciousness"
+    },
+    {
+     "left": "ADL",
+     "right": "Activities of daily living"
+    }
+   ],
+   "why": "These appear in almost every record."
+  },
+  {
+   "type": "fields",
+   "title": "Decode it",
+   "prompt": "Type the meaning of each part.",
+   "points": 14,
+   "source": {
+    "title": "Note",
+    "text": "\"Pt c/o LBP 6/10. PT 2x/wk x 4 wks. F/u 3 wks.\""
+   },
+   "fields": [
+    {
+     "label": "LBP",
+     "accept": [
+      "low back pain",
+      "lower back pain"
+     ],
+     "why": "Low back pain."
+    },
+    {
+     "label": "How many PT visits in total?",
+     "kind": "number",
+     "accept": [
+      "8"
+     ],
+     "why": "2 a week for 4 weeks."
+    },
+    {
+     "label": "F/u",
+     "accept": [
+      "follow up",
+      "follow-up",
+      "followup"
+     ],
+     "why": "Follow up."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Directions",
+   "prompt": "Match each term.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Anterior",
+     "right": "Front"
+    },
+    {
+     "left": "Posterior",
+     "right": "Back"
+    },
+    {
+     "left": "Lateral",
+     "right": "Toward the side"
+    },
+    {
+     "left": "Distal",
+     "right": "Farther from the trunk"
+    },
+    {
+     "left": "Bilateral",
+     "right": "Both sides"
+    }
+   ],
+   "why": "Directions tell you exactly where the injury is."
+  },
+  {
+   "type": "sort",
+   "title": "Which region?",
+   "prompt": "Sort each finding by spine region.",
+   "points": 12,
+   "buckets": [
+    "Cervical (neck)",
+    "Thoracic (mid back)",
+    "Lumbar (low back)"
+   ],
+   "items": [
+    {
+     "text": "C5-C6 disc bulge",
+     "bucket": 0,
+     "why": "C = cervical."
+    },
+    {
+     "text": "L4-L5 herniation",
+     "bucket": 2,
+     "why": "L = lumbar."
+    },
+    {
+     "text": "T8 compression fracture",
+     "bucket": 1,
+     "why": "T = thoracic."
+    },
+    {
+     "text": "Whiplash with neck stiffness",
+     "bucket": 0,
+     "why": "Neck."
+    },
+    {
+     "text": "L5-S1 radiculopathy",
+     "bucket": 2,
+     "why": "Lumbosacral."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the summary line",
+   "prompt": "The record says: \"c/o R shoulder pain; Dx R rotator cuff strain; denies LOC.\" Mark every error in this summary.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Patient complained of left shoulder pain.",
+     "bad": true,
+     "why": "R means right."
+    },
+    {
+     "text": "Diagnosis: right rotator cuff strain.",
+     "bad": false,
+     "why": "Correct."
+    },
+    {
+     "text": "Patient lost consciousness briefly.",
+     "bad": true,
+     "why": "She denied loss of consciousness."
+    },
+    {
+     "text": "Source: Metro ER, 09/03/2026, p. 6.",
+     "bad": false,
+     "why": "Cites the page."
+    }
+   ]
+  }
+ ],
+ "lesson": "day-1-2-common-medical-terminologies",
+ "pass": 80
+}

@@ -1,0 +1,286 @@
+{
+ "title": "Ready for a U.S. Law Firm",
+ "skill": "U.S. legal basics, practice areas, time zones and attorney styles",
+ "minutes": 20,
+ "brief": "You're a new legal VA in Manila supporting a U.S. law firm with offices in New York, Chicago and Los Angeles. Today is a weekday in December.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Civil or criminal?",
+   "prompt": "Sort each matter.",
+   "points": 12,
+   "buckets": [
+    "Civil",
+    "Criminal"
+   ],
+   "items": [
+    {
+     "text": "A driver sues another driver for injuries from a crash",
+     "bucket": 0,
+     "why": "A private party seeks compensation."
+    },
+    {
+     "text": "The state charges someone with burglary",
+     "bucket": 1,
+     "why": "The government prosecutes a crime."
+    },
+    {
+     "text": "A divorce and custody case",
+     "bucket": 0,
+     "why": "Family law is civil."
+    },
+    {
+     "text": "A business sues a vendor for breach of contract",
+     "bucket": 0,
+     "why": "Civil dispute."
+    },
+    {
+     "text": "A DUI charge",
+     "bucket": 1,
+     "why": "Prosecuted by the government."
+    },
+    {
+     "text": "A tenant sues a landlord over a security deposit",
+     "bucket": 0,
+     "why": "Civil dispute."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Which document?",
+   "prompt": "Match each document to its purpose.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Retainer agreement",
+     "right": "The client hires the firm"
+    },
+    {
+     "left": "HIPAA authorization",
+     "right": "Allows release of medical records"
+    },
+    {
+     "left": "Letter of representation",
+     "right": "Tells insurers and others the firm represents the client"
+    },
+    {
+     "left": "Complaint",
+     "right": "Starts a lawsuit"
+    },
+    {
+     "left": "Affidavit",
+     "right": "A written, sworn statement of facts"
+    }
+   ],
+   "why": "You'll see these documents every week."
+  },
+  {
+   "type": "sort",
+   "title": "Route by practice area",
+   "prompt": "Which team should each caller reach?",
+   "points": 14,
+   "buckets": [
+    "Personal injury",
+    "Family law",
+    "Estate planning",
+    "Business law"
+   ],
+   "items": [
+    {
+     "text": "\"I slipped on a wet floor at a grocery store.\"",
+     "bucket": 0,
+     "why": "Premises liability is personal injury."
+    },
+    {
+     "text": "\"I need to modify my child support order.\"",
+     "bucket": 1,
+     "why": "Family law."
+    },
+    {
+     "text": "\"My dad passed away and we need help with probate.\"",
+     "bucket": 2,
+     "why": "Estate and probate."
+    },
+    {
+     "text": "\"We're forming an LLC with two partners.\"",
+     "bucket": 3,
+     "why": "Business formation."
+    },
+    {
+     "text": "\"I want to set up a trust for my grandchildren.\"",
+     "bucket": 2,
+     "why": "Estate planning."
+    },
+    {
+     "text": "\"A dog bit my son at the park.\"",
+     "bucket": 0,
+     "why": "Dog bites are personal injury."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Convert the time",
+   "prompt": "It's December (U.S. standard time). Manila is UTC+8. What time is it in Manila? Use the format 10:00 PM.",
+   "points": 18,
+   "fields": [
+    {
+     "label": "9:00 AM ET (New York)",
+     "accept": [
+      "10:00 PM",
+      "10 PM",
+      "10:00PM",
+      "22:00"
+     ],
+     "why": "ET is 13 hours behind Manila in winter."
+    },
+    {
+     "label": "2:00 PM CT (Chicago)",
+     "accept": [
+      "4:00 AM",
+      "4 AM",
+      "4:00AM",
+      "04:00"
+     ],
+     "why": "CT is 14 hours behind: 4:00 AM the next day."
+    },
+    {
+     "label": "8:30 AM PT (Los Angeles)",
+     "accept": [
+      "12:30 AM",
+      "12:30AM",
+      "00:30"
+     ],
+     "why": "PT is 16 hours behind: 12:30 AM the next day."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "State abbreviations",
+   "prompt": "Type the two-letter abbreviation.",
+   "points": 12,
+   "fields": [
+    {
+     "label": "Texas",
+     "accept": [
+      "TX"
+     ],
+     "why": "TX."
+    },
+    {
+     "label": "Florida",
+     "accept": [
+      "FL"
+     ],
+     "why": "FL."
+    },
+    {
+     "label": "Illinois",
+     "accept": [
+      "IL"
+     ],
+     "why": "IL."
+    },
+    {
+     "label": "Arizona",
+     "accept": [
+      "AZ"
+     ],
+     "why": "AZ."
+    },
+    {
+     "label": "Georgia",
+     "accept": [
+      "GA"
+     ],
+     "why": "GA."
+    },
+    {
+     "label": "Nevada",
+     "accept": [
+      "NV"
+     ],
+     "why": "NV."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Attorney styles",
+   "prompt": "Match each attorney style to how to work with them.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "The Guardian",
+     "right": "Structured updates, strict deadlines, double-checked accuracy"
+    },
+    {
+     "left": "The Phantom",
+     "right": "Regular short follow-ups and clear decision requests"
+    },
+    {
+     "left": "The Visionary",
+     "right": "A can-do attitude, flexibility, and you keep the details organized"
+    },
+    {
+     "left": "The Partner",
+     "right": "Be proactive: anticipate needs and flag issues early"
+    }
+   ],
+   "why": "Adapting to the attorney's style builds a lasting relationship."
+  },
+  {
+   "type": "write",
+   "title": "Reach the Phantom",
+   "prompt": "Attorney Hale hasn't replied in two days. You need her approval to send a demand by Friday. Write a short follow-up email.",
+   "points": 20,
+   "minWords": 30,
+   "context": "The demand for client Rosa Diaz is ready for review in the case folder. If she approves by Thursday 5 PM ET, you can send it Friday morning.",
+   "model": "Hi Attorney Hale, a quick follow-up on the Rosa Diaz demand. It's ready for your review in the case folder. Could you approve it, or send any changes, by Thursday at 5 PM ET? That lets me send it Friday morning. A simple \"approved\" reply works. Thank you!",
+   "rubric": [
+    {
+     "criterion": "Names the case and what's needed",
+     "points": 5,
+     "keywords": [
+      "diaz",
+      "demand",
+      "approve",
+      "approval",
+      "review"
+     ]
+    },
+    {
+     "criterion": "Gives a clear deadline with time zone",
+     "points": 5,
+     "keywords": [
+      "thursday",
+      "5 pm",
+      "et"
+     ]
+    },
+    {
+     "criterion": "Explains why the deadline matters",
+     "points": 5,
+     "keywords": [
+      "friday",
+      "send"
+     ]
+    },
+    {
+     "criterion": "Short, polite and easy to answer",
+     "points": 5,
+     "keywords": [
+      "thank",
+      "quick",
+      "simple",
+      "reply"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "virtual-assistant-essentials",
+ "pass": 80
+}

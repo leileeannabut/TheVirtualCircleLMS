@@ -206,6 +206,43 @@
    "notes": "When an outage happens, act fast and communicate. Step one, switch to your backup internet or power immediately. Step two, tell your client quickly, using the channel they prefer, such as Slack or a text message. Step three, be specific: what happened, what is affected, and when you expect to be back to normal. Look at the example on the slide: it is calm, short and gives a U.S. time with the time zone.\n\nStep four, save your work and focus on the most urgent tasks first. Step five, record the downtime honestly. If you were offline for forty minutes, do not bill or log those forty minutes as work.\n\nThe most common mistake is silence. A VA who disappears for two hours without a message worries the client far more than a VA who sends a quick update and keeps working on backup."
   },
   {
+   "layout": "content",
+   "kicker": "Home Office Setup",
+   "title": "Worked Example: Your Setup Checklist",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Speed test",
+       "text": "Download and upload both above what your client's calls need; save a screenshot for applications"
+      },
+      {
+       "title": "Backup internet",
+       "text": "Pocket Wi-Fi or hotspot on a different network from your main ISP"
+      },
+      {
+       "title": "Backup power",
+       "text": "UPS for the router and modem; laptop charged; power bank for the phone"
+      },
+      {
+       "title": "Headset test",
+       "text": "Record yourself for 30 seconds: is the voice clear, with no fan or street noise?"
+      },
+      {
+       "title": "Camera and light",
+       "text": "Light in front of you, not behind; neutral background"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Test your backups before you need them: switch to the hotspot once a week for five minutes."
+    }
+   ],
+   "notes": "Here's a setup checklist you can run tonight. Run a speed test and save the screenshot; many clients ask for it when you apply. Check your backup internet is on a different network from your main provider, because if both depend on the same lines, an outage takes both down. Put your router and modem on a UPS, so a brownout doesn't drop your connection even while your laptop runs on battery. Record yourself for thirty seconds with your headset and listen back for fans, roosters or street noise. Put your light in front of you, not behind. And test the backups before you need them: once a week, switch to the hotspot for five minutes. The worst time to discover your backup doesn't work is during an outage."
+  },
+  {
    "layout": "section",
    "kicker": "Communication & Work Tools",
    "title": "Part 2: Communication and Work Tools",
@@ -444,6 +481,39 @@
   },
   {
    "layout": "content",
+   "kicker": "Home Office Setup",
+   "title": "Worked Example: Building a Passphrase",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Weak",
+       "text": "Maria1990! — a name and a birth year are the first things attackers try"
+      },
+      {
+       "title": "Weak",
+       "text": "P@ssw0rd123 — swapping letters for symbols fools nobody"
+      },
+      {
+       "title": "Strong",
+       "text": "lantern-mango-river-quiet-47 — long, random words, easy to type, hard to guess"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "A different password for every account; the password manager remembers them",
+      "Turn on 2FA with an authenticator app where you can",
+      "Never reuse a client's password anywhere else"
+     ]
+    }
+   ],
+   "notes": "Let's compare passwords. Maria nineteen-ninety with an exclamation mark is weak: names and birth years are the first guesses, and attackers try them automatically. P at sign s s w zero r d one two three is weak too: swapping letters for symbols is a trick every cracking tool knows. Lantern, mango, river, quiet, forty-seven is strong: five random words are long and easy to type, but hard to guess. Use a different one for every account and let your password manager remember them. Turn on two-factor with an authenticator app where you can. And never reuse a client's password anywhere else."
+  },
+  {
+   "layout": "content",
    "kicker": "Passwords & Accounts",
    "title": "Never Share Client Logins",
    "blocks": [
@@ -566,6 +636,39 @@
     }
    ],
    "notes": "Verifying is simple. Contact the person through a channel you already know is real: a phone number you saved earlier, or your usual Slack or Teams chat with your client. Never use the contact details inside the suspicious message, because those lead straight to the scammer.\n\nFor websites, do not click the link in the message. Type the address yourself or use your bookmark, and log in from there. If there really is an issue with the account, you will see it.\n\nIt helps to agree on a rule with your client during onboarding, such as: any new payee or change of bank details must be confirmed by a phone call.\n\nDo not worry about bothering your client. Most U.S. clients are happy you checked. Delaying a real request by ten minutes is fine. Paying a fake invoice can cost thousands of dollars."
+  },
+  {
+   "layout": "content",
+   "kicker": "Home Office Setup",
+   "title": "Scenario: The Vendor Changed Its Bank Account?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An email from your client's regular supplier says: \"We've changed banks. Please pay this month's invoice of $8,400 to the new account below. It's urgent.\" The address is supplier-billing.co instead of supplier.com."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Red flags",
+       "text": "New bank details, urgency, a look-alike address"
+      },
+      {
+       "title": "Don't",
+       "text": "Pay, reply with questions to that email, or open attachments"
+      },
+      {
+       "title": "Do",
+       "text": "Call the supplier on the number you already have, and tell your client before any payment"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Any change of bank details is verified by phone on a known number. Every time."
+    }
+   ],
+   "notes": "This is one of the most expensive scams businesses face. An email from your client's regular supplier says they've changed banks and asks for this month's eight thousand four hundred dollar invoice to be paid to a new account, urgently. Look at the address: supplier dash billing dot co, not supplier dot com. Red flags: new bank details, urgency, and a look-alike address. Don't pay, don't reply to that email, and don't open attachments. Call the supplier using the number you already have on file, not one in the email, and tell your client before any payment is made. The rule: any change of bank details is verified by phone on a known number, every time."
   },
   {
    "layout": "content",
@@ -768,23 +871,50 @@
    "notes": "Now apply everything to your own setup. First, run a speed test and save the screenshot. Write down your backup internet, such as a pocket Wi-Fi on a different network, and your backup power, such as a UPS. If you do not have one yet, note your plan.\n\nSecond, record a one-minute test video and honestly review your audio, lighting and background.\n\nThird, set up a password manager and turn on two-factor authentication for your email and for the manager itself.\n\nFourth, create a separate work browser profile and set your screen to lock automatically after a few minutes.\n\nFifth, write two short templates: an outage message to a client, and a report for when you clicked a bad link, including what happened, when, and what you have done.\n\nYou are done when you have a one-page checklist with every item marked done, or planned with a date."
   },
   {
-   "layout": "content",
-   "kicker": "Practice",
-   "title": "Self-Check",
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "va-foundations-09-remote-security",
+    "title": "Secure Your Setup and Spot the Scam",
+    "note": "7 tasks · about 20 minutes"
+   },
+   "title": "Practical: Secure Your Setup and Spot the Scam",
    "blocks": [
+    {
+     "type": "p",
+     "text": "In the Skills Lab you'll protect a client like a pro:"
+    },
     {
      "type": "list",
      "items": [
-      "1. Why do you need a UPS if your laptop has a battery?",
-      "2. What three things should an outage message to a client include?",
-      "3. What makes a password strong, and why use a password manager?",
-      "4. An email from your 'client' asks you to buy gift cards urgently. What do you do?",
-      "5. You clicked a suspicious link and typed your password. What are your first steps?",
-      "6. What does the Philippine Data Privacy Act of 2012 require of you in practice?"
+      "Rate passwords: weak or strong",
+      "Spot the phishing red flags in an email",
+      "Put the outage steps in order",
+      "Sort good and bad security habits",
+      "Put the \"I clicked something bad\" steps in order",
+      "Decide what to do about changed bank details",
+      "Write the outage message to your client"
      ]
     }
    ],
-   "notes": "Answer these on your own first, then check. One: during a brownout your router and modem lose power, so your internet drops even if your laptop is charged; a UPS keeps them running for a short time. Two: what happened, what is affected, and when you expect to be back, with U.S. times and time zones. Three: it is long and unique to each account; a password manager generates and stores unique passwords so you do not reuse them, and it will not auto-fill on fake sites. Four: do not reply or buy anything; verify with your client through a known channel, like a saved phone number or your usual Slack chat. Five: stop, report it to your client immediately, and change the password from a safe device while checking 2FA. Six: handle personal data only for legitimate work purposes, keep it secure, use only what you need, and report problems quickly."
+   "notes": "Open the Skills Lab for this lesson's Practical. You'll rate passwords, spot the red flags in a phishing email, put the outage steps in order, sort good and bad security habits, put the I-clicked-something-bad steps in order, decide what to do about a vendor's changed bank details, and write an outage message that our AI coach scores. Aim for eighty percent, then come back for the Knowledge Check."
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for VA Foundations 9: Remote Work Setup, Tools & Data Security. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
    "layout": "content",

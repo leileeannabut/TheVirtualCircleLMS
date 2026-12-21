@@ -1,0 +1,281 @@
+{
+ "title": "Search, Filters and Scheduling",
+ "skill": "Gmail search, labels, filters, time zones and calendar etiquette",
+ "minutes": 20,
+ "brief": "You manage the inbox and calendar of Attorney Grace Chen, a solo attorney in New York (Eastern time). It is a Tuesday in October (daylight saving time is on). Work through each task; it's checked when you press Check.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Write the search",
+   "prompt": "Type the Gmail search that finds each of these. Use operators with no space after the colon.",
+   "points": 15,
+   "fields": [
+    {
+     "label": "Unread emails from anyone at insureco.com",
+     "accept": [
+      "is:unread from:insureco.com",
+      "from:insureco.com is:unread",
+      "is:unread from:@insureco.com",
+      "from:@insureco.com is:unread"
+     ],
+     "why": "is:unread plus from:insureco.com, in either order."
+    },
+    {
+     "label": "Emails with the exact phrase settlement offer",
+     "accept": [
+      "\"settlement offer\""
+     ],
+     "why": "Quotes find the exact phrase."
+    },
+    {
+     "label": "Emails that have a PDF attached",
+     "accept": [
+      "filename:pdf",
+      "has:attachment filename:pdf",
+      "filename:pdf has:attachment"
+     ],
+     "why": "filename:pdf finds PDF attachments."
+    },
+    {
+     "label": "Emails older than 7 days still labelled 1-Action",
+     "accept": [
+      "label:1-action older_than:7d",
+      "older_than:7d label:1-action"
+     ],
+     "why": "label: plus older_than:7d."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Label the morning's mail",
+   "prompt": "Put each email under the right label in Attorney Chen's system.",
+   "points": 15,
+   "buckets": [
+    "1-Action",
+    "2-Waiting",
+    "3-Reference",
+    "Court & Deadlines"
+   ],
+   "items": [
+    {
+     "text": "Clerk: \"Notice of hearing, Smith v. Rowe, moved to Nov 4\"",
+     "bucket": 3,
+     "why": "Court notices always go to Court & Deadlines (and get flagged)."
+    },
+    {
+     "text": "New client: \"I was in a car accident, can you help?\"",
+     "bucket": 0,
+     "why": "Needs a reply (the intake template)."
+    },
+    {
+     "text": "You asked the hospital for records; their auto-reply says 10 business days",
+     "bucket": 1,
+     "why": "You're waiting on someone else."
+    },
+    {
+     "text": "Signed retainer agreement, PDF, nothing to do",
+     "bucket": 2,
+     "why": "Keep for reference; no action."
+    },
+    {
+     "text": "Client asks to move Friday's call",
+     "bucket": 0,
+     "why": "Needs a reply with new times."
+    },
+    {
+     "text": "Opposing counsel: \"We'll send our response by Friday\"",
+     "bucket": 1,
+     "why": "Waiting on them; follow up if it doesn't come."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Which of these is a problem?",
+   "prompt": "Mark every item that's risky or wrong for a client's mailbox.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Filter: from:court.gov → Apply label Court & Deadlines, Star it, Never send to Spam",
+     "bad": false,
+     "why": "A good filter for court notices."
+    },
+    {
+     "text": "Filter: has the words \"unsubscribe\" → Delete it",
+     "bad": true,
+     "why": "Deleting in a client's mailbox can lose real mail. Archive or label instead."
+    },
+    {
+     "text": "Filter: from:client@ (all client email) → Skip the Inbox",
+     "bad": true,
+     "why": "Client mail would never show up where people look."
+    },
+    {
+     "text": "Email from ceo.grace.chen@gmail.com: \"Urgent, buy 5 gift cards, send codes\"",
+     "bad": true,
+     "why": "Classic phishing: new address, urgency, money. Verify on a known channel."
+    },
+    {
+     "text": "Undo Send set to 30 seconds (with the client's okay)",
+     "bad": false,
+     "why": "Good practice."
+    },
+    {
+     "text": "Changing the client's email forwarding to your own address so you don't miss anything",
+     "bad": true,
+     "why": "Never change forwarding or settings without approval."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Convert the times",
+   "prompt": "It's October (U.S. daylight time). Manila is UTC+8; Eastern daylight is UTC-4, Central UTC-5, Pacific UTC-7. Give the times as h:mm AM/PM.",
+   "points": 15,
+   "fields": [
+    {
+     "label": "9:00 AM Eastern is what time in Manila?",
+     "accept": [
+      "9:00 PM",
+      "9 PM",
+      "9PM",
+      "9:00PM",
+      "21:00"
+     ],
+     "why": "Manila is 12 hours ahead of EDT."
+    },
+    {
+     "label": "2:30 PM Eastern is what time in Los Angeles?",
+     "accept": [
+      "11:30 AM",
+      "11:30AM",
+      "11:30"
+     ],
+     "why": "Pacific is 3 hours behind Eastern."
+    },
+    {
+     "label": "11:00 AM Central is what time in Manila?",
+     "accept": [
+      "12:00 AM",
+      "12 AM",
+      "12AM",
+      "midnight",
+      "12:00AM",
+      "00:00"
+     ],
+     "why": "Manila is 13 hours ahead of CDT: midnight."
+    },
+    {
+     "label": "In January (standard time), 9:00 AM Eastern is what time in Manila?",
+     "accept": [
+      "10:00 PM",
+      "10 PM",
+      "10PM",
+      "10:00PM",
+      "22:00"
+     ],
+     "why": "In winter, EST is UTC-5: 13 hours behind Manila."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Two meetings at once",
+   "prompt": "Attorney Chen has a deposition prep call at 3 PM Thursday. A new client books a consultation at 3 PM Thursday through the booking page by mistake. What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Leave the prep call, email the new client with two or three other consultation times in their time zone, and update the event once they choose.",
+     "best": true,
+     "feedback": "Keep the fixed commitment, offer specific alternatives, then update the existing event."
+    },
+    {
+     "text": "Delete the consultation without telling anyone.",
+     "best": false,
+     "feedback": "The client would show up to a meeting that no longer exists."
+    },
+    {
+     "text": "Move the deposition prep yourself; the client matters more.",
+     "best": false,
+     "feedback": "Never move the client's commitments without asking. Prep for a deposition isn't yours to move."
+    },
+    {
+     "text": "Keep both and hope one cancels.",
+     "best": false,
+     "feedback": "Conflicts don't fix themselves. Scan the week daily and resolve them early."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Set up a filter the safe way",
+   "prompt": "Put the steps in order.",
+   "points": 9,
+   "steps": [
+    "Run a search that finds exactly the emails you want",
+    "Check the results: only the right emails?",
+    "Open search options and click Create filter",
+    "Choose actions: label, star, never send to Spam",
+    "Tick 'Also apply to matching conversations' if the client wants old mail sorted",
+    "Create the filter and check the label"
+   ],
+   "why": "Search and check first, then create the filter."
+  },
+  {
+   "type": "write",
+   "title": "Reschedule a call",
+   "prompt": "Write the email to Mr. Ortiz (in Denver, Mountain time) rescheduling tomorrow's 1:00 PM Eastern call with Attorney Chen, because she has to cover a hearing. Offer specific new times.",
+   "points": 20,
+   "minWords": 50,
+   "context": "Attorney Chen is free Thursday 10:00 AM to 12:00 PM Eastern and Friday 2:00 to 4:00 PM Eastern. It's October: Mountain daylight time is 2 hours behind Eastern.",
+   "rubric": [
+    {
+     "criterion": "Clear subject and a short reason, apologizing once",
+     "points": 5,
+     "keywords": [
+      "subject",
+      "reschedul",
+      "hearing",
+      "sorry",
+      "apolog"
+     ]
+    },
+    {
+     "criterion": "Offers two or three specific new times",
+     "points": 5,
+     "keywords": [
+      "thursday",
+      "friday",
+      "am",
+      "pm"
+     ]
+    },
+    {
+     "criterion": "Gives times in Mr. Ortiz's time zone (Mountain) correctly: e.g. 8:00 AM MT Thursday, 12:00 PM MT Friday",
+     "points": 5,
+     "keywords": [
+      "mountain",
+      "mt",
+      "your time",
+      "8:00",
+      "12:00"
+     ]
+    },
+    {
+     "criterion": "Professional tone, says the invite will be updated",
+     "points": 5,
+     "keywords": [
+      "invite",
+      "update",
+      "calendar",
+      "regards"
+     ]
+    }
+   ],
+   "model": "Subject: Rescheduling tomorrow's call with Attorney Chen\n\nHi Mr. Ortiz,\n\nAttorney Chen has to cover a court hearing tomorrow afternoon, so she can't make our 1:00 PM Eastern call. I'm sorry for the change.\n\nWould one of these work instead (your time, Mountain)?\n• Thursday, 8:30 AM MT\n• Thursday, 9:30 AM MT\n• Friday, 12:30 PM MT\n\nAs soon as you choose, I'll update the existing calendar invite.\n\nBest regards,\nMaria Santos\nVirtual Assistant to Attorney Grace Chen"
+  }
+ ],
+ "lesson": "va-foundations-02-google-workspace-gmail-calendar",
+ "pass": 80
+}

@@ -1,0 +1,154 @@
+{
+ "title": "Trademark Desk",
+ "skill": "Distinctiveness, clearance searches, filing and maintenance",
+ "minutes": 15,
+ "brief": "You're an IP legal VA. Client: Lumina Home wants to register LUMINA HOME for home cleaning products.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Distinctiveness",
+   "prompt": "Sort each mark for home cleaning products.",
+   "points": 22,
+   "buckets": [
+    "Strong (fanciful/arbitrary/suggestive)",
+    "Weak or unprotectable (descriptive/generic)"
+   ],
+   "items": [
+    {
+     "text": "\"Zorvex\" (invented word)",
+     "bucket": 0,
+     "why": "Fanciful."
+    },
+    {
+     "text": "\"Glacier\" for soap",
+     "bucket": 0,
+     "why": "Arbitrary or suggestive."
+    },
+    {
+     "text": "\"Clean Floors\" for floor cleaner",
+     "bucket": 1,
+     "why": "Descriptive."
+    },
+    {
+     "text": "\"Soap\" for soap",
+     "bucket": 1,
+     "why": "Generic: never protectable."
+    },
+    {
+     "text": "\"Shinemaster\" for polish",
+     "bucket": 0,
+     "why": "Suggestive."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Search variations",
+   "prompt": "Which should you search for LUMINA?",
+   "points": 18,
+   "buckets": [
+    "Search it",
+    "Not needed"
+   ],
+   "items": [
+    {
+     "text": "LUMINA (exact)",
+     "bucket": 0,
+     "why": "Exact mark."
+    },
+    {
+     "text": "LUMENA, LOOMINA (spelling and sound-alikes)",
+     "bucket": 0,
+     "why": "Similar marks."
+    },
+    {
+     "text": "Lumina in related classes",
+     "bucket": 0,
+     "why": "Related goods."
+    },
+    {
+     "text": "Unrelated words like \"Tiger\"",
+     "bucket": 1,
+     "why": "Not similar."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Maintenance windows",
+   "prompt": "Registered 2020-06-15. Enter the dates (YYYY-MM-DD).",
+   "points": 20,
+   "fields": [
+    {
+     "label": "Section 8 window opens (5th anniversary)",
+     "kind": "date",
+     "accept": [
+      "2025-06-15"
+     ],
+     "why": "The 5th anniversary."
+    },
+    {
+     "label": "Section 8 window closes (6th anniversary, before grace)",
+     "kind": "date",
+     "accept": [
+      "2026-06-15"
+     ],
+     "why": "The 6th anniversary."
+    },
+    {
+     "label": "Renewal window opens (9th anniversary)",
+     "kind": "date",
+     "accept": [
+      "2029-06-15"
+     ],
+     "why": "The 9th anniversary."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Application steps",
+   "prompt": "Put the steps in order.",
+   "points": 20,
+   "steps": [
+    "Clearance search and report to the attorney",
+    "Determine the filing basis (use or intent to use)",
+    "Select goods/services and classes",
+    "Gather the owner's information and specimens",
+    "Attorney reviews and files with the USPTO",
+    "Track examination and respond to office actions by the deadline"
+   ],
+   "why": "Clear, prepare, file, track."
+  },
+  {
+   "type": "choose",
+   "title": "Stay in scope",
+   "prompt": "The client asks: \"Is our mark safe to use?\"",
+   "points": 20,
+   "options": [
+    {
+     "text": "\"I'll include your question in the search report for the attorney, who will advise you.\"",
+     "best": true,
+     "feedback": "VAs report findings; attorneys give opinions."
+    },
+    {
+     "text": "\"Yes, no exact matches.\"",
+     "best": false,
+     "feedback": "A legal opinion; similar marks matter too."
+    },
+    {
+     "text": "\"No, change it.\"",
+     "best": false,
+     "feedback": "Also an opinion."
+    },
+    {
+     "text": "Ignore the question",
+     "best": false,
+     "feedback": "Route it."
+    }
+   ]
+  }
+ ],
+ "lesson": "intellectual-property-law-day-3",
+ "pass": 80
+}

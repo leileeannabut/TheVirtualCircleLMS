@@ -215,6 +215,39 @@
   },
   {
    "layout": "content",
+   "kicker": "Responsible Use",
+   "title": "Worked Example: A Macro, Start to Finish",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "1. Find the question",
+       "text": "Top question this month: \"Can I reschedule my session?\" (asked 23 times)"
+      },
+      {
+       "title": "2. Get the facts",
+       "text": "Policy: free reschedule up to 24 hours before; link to the booking page"
+      },
+      {
+       "title": "3. Prompt",
+       "text": "\"Draft a friendly reply for a U.S. coaching business... policy: [policy]... under 80 words, with [Name] and [Link] placeholders.\""
+      },
+      {
+       "title": "4. Review and approve",
+       "text": "Check the policy wording; the client approves; save it in the help desk"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "\"Hi [Name], of course! You can reschedule for free up to 24 hours before your session here: [Link]. Inside 24 hours, just reply and we'll do our best. See you soon!\""
+    }
+   ],
+   "notes": "Here's a macro built with the workflow loop. First, find the question worth a macro: this month, can I reschedule my session was asked twenty-three times. Second, get the real facts from the client, here the policy: free rescheduling up to twenty-four hours before, plus the booking link. AI never decides policy. Third, prompt the AI with the policy and placeholders for the name and link, and a word limit. Fourth, review: is the policy wording exactly right? Then the client approves it and you save it in the help desk. Now a reply that took five minutes takes twenty seconds, and it's always consistent."
+  },
+  {
+   "layout": "content",
    "kicker": "Communication Workflows",
    "title": "Social Media Captions",
    "blocks": [
@@ -346,6 +379,39 @@
     }
    ],
    "notes": "A standard operating procedure, or SOP, is a written step-by-step guide for a task. Clients love VAs who write SOPs, because it means work can continue when someone is sick or on leave.\n\nHere is the workflow. First, do the task yourself and write rough notes, or record your screen while you narrate. Second, ask AI to turn your notes into a clean SOP with a purpose, the tools needed, numbered steps and quality checks. Third, test it by following the SOP exactly as written. You will find gaps, like a missing login step. Fourth, fix those gaps and add screenshots and the real tool names. Fifth, ask your client to approve it, and store it in their shared drive, not your personal one.\n\nThe common mistake is asking AI to write an SOP for a task without giving it your notes. You get a generic process that does not match your client at all."
+  },
+  {
+   "layout": "content",
+   "kicker": "Responsible Use",
+   "title": "Worked Example: From Rough Notes to an SOP",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Your notes",
+       "text": "\"open shopify, orders, filter unfulfilled, check address, print label in shipstation, mark fulfilled, email tracking\""
+      },
+      {
+       "title": "AI's first draft",
+       "text": "Numbered steps with headings: Purpose, Tools, Steps, Checks"
+      },
+      {
+       "title": "Your review",
+       "text": "You add the real details: which printer, the address-check rule, the email template name"
+      },
+      {
+       "title": "Test",
+       "text": "A teammate follows it once; you fix the step they got stuck on"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "AI organizes your knowledge. It can't know what you didn't tell it, so the details come from you."
+    }
+   ],
+   "notes": "Let's turn rough notes into a standard operating procedure. Your notes are a messy line: open Shopify, orders, filter unfulfilled, check the address, print the label in ShipStation, mark fulfilled, email tracking. The AI turns them into a clean draft with a purpose, the tools, numbered steps and checks. Then you add what it couldn't know: which printer, the rule for checking addresses, the exact name of the tracking email template. Finally, test it: ask a teammate to follow it once without help, and fix the step where they got stuck. AI organizes your knowledge; the knowledge still comes from you."
   },
   {
    "layout": "section",
@@ -666,6 +732,39 @@
   {
    "layout": "content",
    "kicker": "Responsible Use",
+   "title": "Scenario: A Customer Asks a Legal Question",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A customer of your client's online store writes: \"Your product broke and I got hurt. Can I sue you? What are my rights?\""
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Don't",
+       "text": "Ask AI for the answer, or explain rights or laws yourself"
+      },
+      {
+       "title": "Do",
+       "text": "Acknowledge, don't admit fault, and say the team will follow up"
+      },
+      {
+       "title": "Then",
+       "text": "Escalate to your client right away, with the message and order details"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Injury + \"sue\" = escalate the same day. Your job is to route it, not to answer it."
+    }
+   ],
+   "notes": "Here's a situation where AI must stay out. A customer of your client's online store writes that a product broke, they were hurt, and asks whether they can sue and what their rights are. Don't ask an AI for an answer, and don't explain rights or laws yourself; that's legal advice. Reply briefly: thank them for telling you, say you're sorry to hear they were hurt, and that the team will follow up shortly. Don't admit fault and don't promise anything. Then escalate to your client the same day, with the message and the order details. Injury plus a mention of suing means escalate, every time."
+  },
+  {
+   "layout": "content",
+   "kicker": "Responsible Use",
    "title": "Can I Use AI for This Task?",
    "blocks": [
     {
@@ -746,23 +845,50 @@
    "notes": "Time to practice on your own. Use only made-up business details.\n\nFirst, write the decision checklist in your own words and run it on five tasks, such as replying to a vendor, summarizing a meeting, or answering a customer's refund question. Write your decision and why.\n\nSecond, anonymize the sample email from this lesson in your own words, then use AI to draft a caring reply. Check it with the verification checklist.\n\nThird, create three customer-service macros for an imaginary U.S. online store: where is my order, how do I return an item, and a damaged item.\n\nFourth, take any task you know well, write rough notes, turn them into a six to ten step SOP with AI, then follow the SOP yourself to test it and fix gaps.\n\nFifth, write five questions for a new client about their AI policy. You are done when all five pieces are in one document."
   },
   {
-   "layout": "content",
-   "kicker": "Practice",
-   "title": "Self-Check",
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "va-foundations-06-ai-workflows",
+    "title": "Use AI Responsibly at Work",
+    "note": "7 tasks · about 20 minutes"
+   },
+   "title": "Practical: Use AI Responsibly at Work",
    "blocks": [
+    {
+     "type": "p",
+     "text": "In the Skills Lab you'll run real tasks through the AI workflow:"
+    },
     {
      "type": "list",
      "items": [
-      "1. What are the five steps of the AI-assisted workflow loop?",
-      "2. Name four types of information you must never paste into an unapproved AI tool.",
-      "3. How do you anonymize a customer email before using AI?",
-      "4. Why must you test an AI-suggested spreadsheet formula?",
-      "5. A customer asks whether they have a legal case. What do you do?",
-      "6. In the decision checklist, what does 'not sure' mean?"
+      "Put the workflow loop in order",
+      "Decide: use AI, ask the client first, or don't use AI",
+      "Spot the details that must be anonymized",
+      "Match tasks to the right workflow",
+      "Choose how to handle a legal question",
+      "Choose when to disclose AI use",
+      "Anonymize a customer message and write the prompt"
      ]
     }
    ],
-   "notes": "Answer these yourself first, then check. One: check, prepare, prompt and refine, review and finalize; AI is only involved in the prompting step. Two: any four of confidential business information, personal data, financial data, medical information, legal case details or privileged communications, and HR matters. Three: replace names with roles, remove contact details and account or order numbers, generalize sensitive details and keep only what the task needs; add real details back yourself afterward. Four: a formula can run without errors and still calculate the wrong thing, so test it on a copy with rows where you already know the answer. Five: do not answer and do not ask AI; politely tell the customer you will pass the question to the attorney or your client. Six: not sure counts as no: do it without AI or ask your client first."
+   "notes": "Open the Skills Lab for this lesson's Practical. You'll put the AI workflow loop in order, decide for each task whether to use AI, ask the client first or not use AI at all, spot what must be anonymized, match tasks to workflows, handle a customer's legal question, decide when to disclose AI use, and anonymize a real-looking customer message before writing the prompt. Our AI coach scores the last one. Aim for eighty percent, then come back for the Knowledge Check."
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for VA Foundations 6: AI Utilization Mastery: AI Workflows & Responsible Use. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
    "layout": "content",

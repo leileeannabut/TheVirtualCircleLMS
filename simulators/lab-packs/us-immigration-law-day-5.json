@@ -1,0 +1,138 @@
+{
+ "title": "Immigration Case Management",
+ "skill": "Deadlines, audits, confidentiality and ethics",
+ "minutes": 15,
+ "brief": "You manage immigration case files for an attorney.",
+ "tasks": [
+  {
+   "type": "spot",
+   "title": "Audit the file",
+   "prompt": "Today is 03/01/2026. Mark every issue to report.",
+   "points": 24,
+   "segments": [
+    {
+     "text": "RFE received 01/20; response due 04/15; not started",
+     "bad": true,
+     "why": "High risk: start now."
+    },
+    {
+     "text": "Biometrics appointment 03/28, client confirmed",
+     "bad": false,
+     "why": "On track."
+    },
+    {
+     "text": "Passport expires 07/2026",
+     "bad": true,
+     "why": "Flag for renewal."
+    },
+    {
+     "text": "Marriage certificate translation missing",
+     "bad": true,
+     "why": "Needed evidence."
+    },
+    {
+     "text": "Case status checked 02/28 and logged",
+     "bad": false,
+     "why": "Up to date."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Can a legal assistant do it?",
+   "prompt": "Sort each task.",
+   "points": 20,
+   "buckets": [
+    "Yes",
+    "No: attorney only"
+   ],
+   "items": [
+    {
+     "text": "Track deadlines and status",
+     "bucket": 0,
+     "why": "Case management."
+    },
+    {
+     "text": "Tell a client which visa to choose",
+     "bucket": 1,
+     "why": "Legal advice."
+    },
+    {
+     "text": "Prepare forms for attorney review",
+     "bucket": 0,
+     "why": "Under supervision."
+    },
+    {
+     "text": "Represent a client at an interview",
+     "bucket": 1,
+     "why": "Requires authorization."
+    },
+    {
+     "text": "Translate client communications if qualified and approved",
+     "bucket": 0,
+     "why": "With firm approval."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "RFE response",
+   "prompt": "Put the steps in order.",
+   "points": 18,
+   "steps": [
+    "Calendar the RFE deadline the day it arrives",
+    "Send the attorney the RFE and the file",
+    "Request the evidence from the client with a deadline",
+    "Assemble the response for attorney review",
+    "File before the deadline and save proof of delivery"
+   ],
+   "why": "Calendar, consult, collect, assemble, file."
+  },
+  {
+   "type": "choose",
+   "title": "Confidentiality",
+   "prompt": "A client's employer calls asking whether the client's green card case has been approved.",
+   "points": 18,
+   "options": [
+    {
+     "text": "Say you can't share any client information without the client's authorization",
+     "best": true,
+     "feedback": "Confidentiality applies to everyone."
+    },
+    {
+     "text": "Share the status",
+     "best": false,
+     "feedback": "Breach."
+    },
+    {
+     "text": "Say \"it's looking good\"",
+     "best": false,
+     "feedback": "Still a disclosure."
+    },
+    {
+     "text": "Give the receipt number",
+     "best": false,
+     "feedback": "Confidential."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Status tools",
+   "prompt": "Type the USCIS website domain where forms and case status are found.",
+   "points": 20,
+   "fields": [
+    {
+     "label": "Website",
+     "accept": [
+      "uscis.gov",
+      "www.uscis.gov"
+     ],
+     "why": "The official source."
+    }
+   ]
+  }
+ ],
+ "lesson": "us-immigration-law-day-5",
+ "pass": 80
+}

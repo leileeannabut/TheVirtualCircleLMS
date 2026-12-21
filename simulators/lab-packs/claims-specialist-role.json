@@ -1,0 +1,223 @@
+{
+ "title": "Work the Claims",
+ "skill": "Coverages, claims, LORs, limits, rideshare and liability",
+ "minutes": 20,
+ "brief": "You're a claims specialist at Lone Star Injury Law in Dallas, Texas. Your new client, Rosa Diaz, was rear-ended on 11/30/2026 by Kevin Tran.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "The claims workflow",
+   "prompt": "Put the claims specialist's steps in order.",
+   "points": 12,
+   "steps": [
+    "Determine the available coverages",
+    "Open the claims",
+    "Send the letters of representation",
+    "Get the LOR acknowledgments and declarations pages",
+    "Follow up until liability is accepted in writing"
+   ],
+   "why": "Coverage, claims, LORs, acknowledgments, liability."
+  },
+  {
+   "type": "fields",
+   "title": "Read the declarations page",
+   "prompt": "Answer from Kevin Tran's declarations page.",
+   "points": 14,
+   "source": {
+    "title": "Atlas Mutual · Policy AM-55120-7",
+    "text": "Named insured: Kevin Tran\nPolicy period: 06/01/2026 to 12/01/2026\nBodily injury: $50,000 per person / $100,000 per accident\nProperty damage: $25,000\nUninsured/underinsured motorist: rejected\nDeductible (collision): $500"
+   },
+   "fields": [
+    {
+     "label": "BI limit per person ($)",
+     "kind": "money",
+     "accept": [
+      "50000"
+     ],
+     "why": "$50,000."
+    },
+    {
+     "label": "Is the 11/30/2026 loss inside the policy period? (yes/no)",
+     "accept": [
+      "yes"
+     ],
+     "why": "It ends 12/01/2026."
+    },
+    {
+     "label": "Does Kevin's policy have UM/UIM coverage? (yes/no)",
+     "accept": [
+      "no"
+     ],
+     "why": "Rejected."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Split limits",
+   "prompt": "Kevin's policy is $50,000/$100,000. Three people were hurt, with injuries worth $70,000, $40,000 and $20,000. If paid in that order, how much can each recover from his policy?",
+   "points": 16,
+   "fields": [
+    {
+     "label": "Person 1 ($70,000 injuries)",
+     "kind": "money",
+     "accept": [
+      "50000"
+     ],
+     "why": "Capped at $50,000 per person."
+    },
+    {
+     "label": "Person 2 ($40,000 injuries)",
+     "kind": "money",
+     "accept": [
+      "40000"
+     ],
+     "why": "Under the per-person cap; $90,000 used so far."
+    },
+    {
+     "label": "Person 3 ($20,000 injuries)",
+     "kind": "money",
+     "accept": [
+      "10000"
+     ],
+     "why": "Only $10,000 is left of the $100,000 per accident."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Which rideshare period?",
+   "prompt": "Match each situation to its period.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Driver had the app off, running errands",
+     "right": "Period 0: personal insurance only"
+    },
+    {
+     "left": "App on, waiting for a ride request",
+     "right": "Period 1: limited TNC liability"
+    },
+    {
+     "left": "Accepted a ride, driving to the pickup",
+     "right": "Period 2: $1 million TNC liability"
+    },
+    {
+     "left": "Passenger in the car",
+     "right": "Period 3: $1 million liability plus UM/UIM"
+    }
+   ],
+   "why": "Always ask what the driver was doing at the time."
+  },
+  {
+   "type": "sort",
+   "title": "Liability vs. coverage",
+   "prompt": "Sort each adjuster's response.",
+   "points": 12,
+   "buckets": [
+    "Good news: move toward demand",
+    "Problem: flag to the attorney"
+   ],
+   "items": [
+    {
+     "text": "\"We accept 100% liability\", confirmed in writing",
+     "bucket": 0,
+     "why": "Liability accepted in writing."
+    },
+    {
+     "text": "\"Our insured was at fault, but the policy had lapsed\"",
+     "bucket": 1,
+     "why": "Liability accepted, coverage denied."
+    },
+    {
+     "text": "\"We find your client 30% at fault\"",
+     "bucket": 1,
+     "why": "Partial liability reduces recovery."
+    },
+    {
+     "text": "\"We deny liability\"",
+     "bucket": 1,
+     "why": "Request the denial in writing and gather evidence."
+    },
+    {
+     "text": "LOR acknowledged, with the declarations page attached",
+     "bucket": 0,
+     "why": "You have the limits."
+    },
+    {
+     "text": "\"The driver wasn't listed on the policy\"",
+     "bucket": 1,
+     "why": "A possible coverage issue."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "After a denial",
+   "prompt": "The BI adjuster calls to say they deny liability. What's your first step?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Ask for the denial and its reasons in writing, and tell the attorney",
+     "best": true,
+     "feedback": "A written denial shows what evidence is needed."
+    },
+    {
+     "text": "Close the claim",
+     "best": false,
+     "feedback": "Denials are often disputed."
+    },
+    {
+     "text": "Argue with the adjuster about fault",
+     "best": false,
+     "feedback": "Stay professional; the attorney leads disputes."
+    },
+    {
+     "text": "Tell the client the case is over",
+     "best": false,
+     "feedback": "The attorney advises the client."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the LOR",
+   "prompt": "Mark every problem in this draft letter of representation to Atlas Mutual.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Re: Our client Rosa Diaz · Your insured Kevin Tran",
+     "bad": false,
+     "why": "Correct."
+    },
+    {
+     "text": "Date of loss: 11/03/2026",
+     "bad": true,
+     "why": "The date of loss is 11/30/2026."
+    },
+    {
+     "text": "Claim number: (blank)",
+     "bad": true,
+     "why": "Include the claim number you got on the call."
+    },
+    {
+     "text": "Please direct all communication regarding this claim to our office.",
+     "bad": false,
+     "why": "The LOR's main purpose."
+    },
+    {
+     "text": "Please send a certified copy of the policy and the declarations page.",
+     "bad": false,
+     "why": "Requests the limits."
+    },
+    {
+     "text": "Our client suffered a herniated disc and needs surgery.",
+     "bad": true,
+     "why": "No injury details in the LOR at this stage."
+    }
+   ]
+  }
+ ],
+ "lesson": "the-claims-specialist-role",
+ "pass": 80
+}

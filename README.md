@@ -108,6 +108,14 @@ A **Help** button on every page for a signed-in learner (`chat-widget.js`, added
 - **Requests:** none until the chat is opened. While a person has the chat, it checks for replies every 5 s when open and every 30 s when closed.
 - **Tables** (`TRAINING_DB`, made on first use): `chat_threads`, `chat_messages`.
 - **Test:** `.github/scripts/chat.mjs`.
+## 🧪 Lesson Practicals, ✅ Knowledge Checks and the Skills Lab
+
+Every lesson ends the same way: its parts, then a **Practical** (hands-on, in a simulator), then the **Knowledge Check**, then the takeaways.
+
+- **Practical** (`"layout": "practice"` slide in `decks/data/<slug>.json`): says what to do and opens the tool, signed in, with the lesson's course as `?program=`. Tools are listed once in `decks/practice-tools.js` (shared by the player and the lesson cards). A lesson that no other simulator fits uses the **Skills Lab**.
+- **Skills Lab** (`/simulators/lab.html?pack=<pack>`, `simulators/lab.js`): runs a pack from `simulators/lab-packs/<pack>.json`, task by task. Seven task types: sort, order, fill in from a document, spot the problem, match, choose the best move, and write (scored against a rubric by the AI coach through `/api/sim-ai`, or by keywords when it can't be reached). Partial credit everywhere; pass mark 80%. The score is saved like every simulator (`Sim.saveResult`, simulator "Skills Lab"). With no `?pack=` it lists every pack. It's a card on the REALeX hub.
+- **Knowledge Check** (`"layout": "kc"` slide): the button opens it over the deck. Questions **and answers** live in `decks/kc/<slug>.json`, kept off the web (`_redirects`, `.assetsignore`) and compiled into `functions/_kc-bank.js`. `/api/kc` (`functions/api/kc.js`) sends the questions in a new order with no answers, grades on the server, and returns the review with each correct answer and why. Only someone who may open the lesson can take it. A trainee's attempt is saved: `kc_attempts` (every attempt, best score), `simulator_results` (simulator "Knowledge Check", with their other scores) and, for FT, CM, EA and PD lessons, that course's own store. An admin's preview is graded, never saved. 20 attempts a lesson a day.
+- **Building:** after changing a lesson, its Knowledge Check or a pack, run `python3 decks/build-index.py` (it refreshes `decks/data/index.json`, `functions/_kc-bank.js` and `simulators/lab-packs/index.json`). `.github/scripts/lessons-practice.mjs` fails if a Practical isn't right before its Knowledge Check, names an unknown tool or pack, or the bank is out of date; `.github/scripts/kc.mjs` checks the server.
 
 ## 🤝 Got a referral?
 

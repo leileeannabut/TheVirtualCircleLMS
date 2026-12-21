@@ -1,0 +1,220 @@
+{
+ "title": "Your First Client File",
+ "skill": "The case management roadmap, client-centered care and documentation",
+ "minutes": 20,
+ "brief": "You're the case manager at Lone Star Injury Law in Dallas, Texas (Central time). Your new client, Rosa Diaz, was rear-ended on 11/30/2026.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "The roadmap",
+   "prompt": "Put the stages in order.",
+   "points": 12,
+   "steps": [
+    "Preparation",
+    "Engagement",
+    "Assessment",
+    "Planning",
+    "Implementation",
+    "Monitoring",
+    "Evaluation",
+    "Closure"
+   ],
+   "why": "The eight-stage case management roadmap."
+  },
+  {
+   "type": "match",
+   "title": "Which stage?",
+   "prompt": "Match each task to its stage.",
+   "points": 14,
+   "pairs": [
+    {
+     "left": "Welcome call within 24 hours of signing",
+     "right": "Engagement"
+    },
+    {
+     "left": "Asking about transport, childcare and missed work",
+     "right": "Assessment"
+    },
+    {
+     "left": "Setting check-ins every two weeks",
+     "right": "Planning"
+    },
+    {
+     "left": "Booking PT near her work",
+     "right": "Implementation"
+    },
+    {
+     "left": "Bi-weekly calls watching for treatment gaps",
+     "right": "Monitoring"
+    },
+    {
+     "left": "Sending the closing letter",
+     "right": "Closure"
+    }
+   ],
+   "why": "Each stage has its own purpose."
+  },
+  {
+   "type": "spot",
+   "title": "Check the case note",
+   "prompt": "Mark every weak part of this note.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "12/21/2026 10:15 AM CT · Outbound call to Rosa Diaz.",
+     "bad": false,
+     "why": "Date, time, zone, who."
+    },
+    {
+     "text": "She seemed kind of dramatic about her pain.",
+     "bad": true,
+     "why": "Opinion, not fact. Record what she reported."
+    },
+    {
+     "text": "Attending PT 2x/week; missed 12/16 due to childcare.",
+     "bad": false,
+     "why": "Facts with the reason."
+    },
+    {
+     "text": "Told her she probably needs an MRI.",
+     "bad": true,
+     "why": "Never give medical advice."
+    },
+    {
+     "text": "Will follow up sometime.",
+     "bad": true,
+     "why": "Give a specific date."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Client-centered",
+   "prompt": "Rosa says: \"I keep missing PT because I can't leave my kids.\" What do you say?",
+   "points": 14,
+   "options": [
+    {
+     "text": "\"That's a lot to juggle. Would a Saturday or evening slot help? I'll check with the clinic and call you Thursday.\"",
+     "best": true,
+     "feedback": "Empathy plus a real solution and a follow-up."
+    },
+    {
+     "text": "\"You need to go, or your case will suffer.\"",
+     "best": false,
+     "feedback": "True, but it adds pressure without help."
+    },
+    {
+     "text": "\"Just bring the kids.\"",
+     "best": false,
+     "feedback": "Dismissive and may not be allowed."
+    },
+    {
+     "text": "\"Okay, noted.\"",
+     "best": false,
+     "feedback": "No help offered."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Can you say it?",
+   "prompt": "Sort what a case manager can say to a client.",
+   "points": 12,
+   "buckets": [
+    "OK to say",
+    "Leave to the attorney or doctor"
+   ],
+   "items": [
+    {
+     "text": "\"Your next PT visit is Tuesday at 4 PM.\"",
+     "bucket": 0,
+     "why": "Scheduling information."
+    },
+    {
+     "text": "\"Your case is worth about $50,000.\"",
+     "bucket": 1,
+     "why": "Valuation is the attorney's."
+    },
+    {
+     "text": "\"We've requested your ER records.\"",
+     "bucket": 0,
+     "why": "A status update."
+    },
+    {
+     "text": "\"You should stop PT; it's not helping.\"",
+     "bucket": 1,
+     "why": "Medical advice."
+    },
+    {
+     "text": "\"The attorney will call you about the offer.\"",
+     "bucket": 0,
+     "why": "Sets expectations."
+    },
+    {
+     "text": "\"Don't accept the adjuster's offer.\"",
+     "bucket": 1,
+     "why": "Legal advice; the attorney advises."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write the case note",
+   "prompt": "Write the case note for this call.",
+   "points": 24,
+   "minWords": 35,
+   "context": "12/21/2026, 10:15 AM CT, you called Rosa's cell. Neck pain 5/10, improving; low back unchanged. PT twice a week at Core PT; missed 12/16 because of childcare. She asked for Saturday slots; you'll confirm by 12/24. No new providers, no ER visits. Next check-in 01/04/2027.",
+   "model": "12/21/2026 10:15 AM CT. Outbound call to client Rosa Diaz (cell). Reports neck pain 5/10, improving; low back pain unchanged. Attending PT 2x/week at Core PT; missed 12/16 due to childcare. Requested Saturday slots; will confirm by 12/24. No new providers. No ER visits. Next check-in 01/04/2027. A. Cruz",
+   "rubric": [
+    {
+     "criterion": "Date, time and who was called",
+     "points": 5,
+     "keywords": [
+      "12/21",
+      "10:15",
+      "rosa"
+     ]
+    },
+    {
+     "criterion": "Pain levels as reported",
+     "points": 5,
+     "keywords": [
+      "5/10",
+      "neck",
+      "back"
+     ]
+    },
+    {
+     "criterion": "Treatment attendance with the missed visit",
+     "points": 5,
+     "keywords": [
+      "pt",
+      "2x",
+      "twice",
+      "12/16",
+      "childcare"
+     ]
+    },
+    {
+     "criterion": "Action and follow-up dates",
+     "points": 5,
+     "keywords": [
+      "saturday",
+      "12/24",
+      "01/04"
+     ]
+    },
+    {
+     "criterion": "Facts only, includes no new providers or ER",
+     "points": 4,
+     "keywords": [
+      "no new",
+      "no er"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "case-management-training-day-1",
+ "pass": 80
+}

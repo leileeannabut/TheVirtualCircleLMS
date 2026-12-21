@@ -1,0 +1,149 @@
+{
+ "title": "Family Law Intake and Trust",
+ "skill": "Matter types, intake, process and trust accounting",
+ "minutes": 15,
+ "brief": "You're a legal assistant at a family law firm in Texas. Fee agreements here are examples.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "Matter types",
+   "prompt": "Match each caller to the matter type.",
+   "points": 18,
+   "pairs": [
+    {
+     "left": "\"My husband and I are separating.\"",
+     "right": "Divorce"
+    },
+    {
+     "left": "\"I want more time with my kids.\"",
+     "right": "Custody and visitation"
+    },
+    {
+     "left": "\"He hasn't paid support in 4 months.\"",
+     "right": "Child support enforcement"
+    },
+    {
+     "left": "\"I need to prove I'm the father.\"",
+     "right": "Paternity"
+    },
+    {
+     "left": "\"We want to sign an agreement before the wedding.\"",
+     "right": "Prenuptial agreement"
+    }
+   ],
+   "why": "Route each matter correctly."
+  },
+  {
+   "type": "order",
+   "title": "Process flow",
+   "prompt": "Put the steps in order.",
+   "points": 18,
+   "steps": [
+    "Initial contact and intake",
+    "Case assessment and strategy",
+    "Case initiation (petition filed)",
+    "Response from the other party",
+    "Discovery",
+    "Negotiation or mediation",
+    "Hearing or trial",
+    "Post-judgment actions and case closure"
+   ],
+   "why": "The family law process flow."
+  },
+  {
+   "type": "sort",
+   "title": "Safe contact",
+   "prompt": "A caller says her spouse checks her phone. Sort each step.",
+   "points": 18,
+   "buckets": [
+    "Do it",
+    "Don't"
+   ],
+   "items": [
+    {
+     "text": "Ask for a safe number and safe times to call",
+     "bucket": 0,
+     "why": "Protects her."
+    },
+    {
+     "text": "Ask whether messages or emails are safe",
+     "bucket": 0,
+     "why": "Shared devices are risky."
+    },
+    {
+     "text": "Leave a detailed voicemail on the family phone",
+     "bucket": 1,
+     "why": "Could put her at risk."
+    },
+    {
+     "text": "Send appointment reminders to a shared email without asking",
+     "bucket": 1,
+     "why": "Could reveal she's seeking help."
+    },
+    {
+     "text": "Tell her to call 911 if she's in immediate danger",
+     "bucket": 0,
+     "why": "Safety first."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Evergreen retainer",
+   "prompt": "Example terms: replenish to $5,000 when the balance falls below $1,500.",
+   "points": 24,
+   "source": {
+    "title": "Ledger",
+    "text": "Trust balance: $5,000\nMarch billed: $2,775\nApril billed: $900"
+   },
+   "fields": [
+    {
+     "label": "Balance after April ($)",
+     "kind": "money",
+     "accept": [
+      "1325"
+     ],
+     "why": "$5,000 − $2,775 − $900."
+    },
+    {
+     "label": "Replenishment amount ($)",
+     "kind": "money",
+     "accept": [
+      "3675"
+     ],
+     "why": "Back up to $5,000."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Trust funds",
+   "prompt": "The attorney asks you to move $2,000 from trust to the operating account today, but no invoice has been sent.",
+   "points": 22,
+   "options": [
+    {
+     "text": "Point out there's no invoice yet and ask how the attorney wants it billed first",
+     "best": true,
+     "feedback": "Trust money is the client's until earned and billed."
+    },
+    {
+     "text": "Move it; the attorney asked",
+     "best": false,
+     "feedback": "Withdrawals need proper billing; raise it respectfully."
+    },
+    {
+     "text": "Move $1,000 instead",
+     "best": false,
+     "feedback": "Same problem."
+    },
+    {
+     "text": "Ask the client",
+     "best": false,
+     "feedback": "Raise it with the attorney first."
+    }
+   ]
+  }
+ ],
+ "lesson": "family-law-training-day-1",
+ "pass": 80
+}

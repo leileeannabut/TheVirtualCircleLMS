@@ -1,0 +1,212 @@
+{
+ "title": "Land Your First Client",
+ "skill": "Offers, proposals, outreach, discovery and safety",
+ "minutes": 15,
+ "brief": "You're a new VA focused on U.S. real estate agents. A job post from Mark Diaz in Austin says: \"Missing new leads after hours. Need someone to respond fast and keep my CRM updated. 15 hrs/week.\"",
+ "tasks": [
+  {
+   "type": "choose",
+   "title": "Sharpest offer",
+   "prompt": "Which one-sentence offer is best for Mark?",
+   "points": 12,
+   "options": [
+    {
+     "text": "\"I help real estate agents answer every new lead within 15 minutes and keep their CRM up to date.\"",
+     "best": true,
+     "feedback": "Who, what and the result he cares about."
+    },
+    {
+     "text": "\"I'm a hardworking VA who can do anything.\"",
+     "best": false,
+     "feedback": "Vague."
+    },
+    {
+     "text": "\"I have a degree in business administration.\"",
+     "best": false,
+     "feedback": "About you, not his problem."
+    },
+    {
+     "text": "\"Hire me, I'm cheap.\"",
+     "best": false,
+     "feedback": "Competing on price undervalues you."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Fix the proposal",
+   "prompt": "Mark every problem in this proposal.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "\"Dear Sir/Madam, Good day!\"",
+     "bad": true,
+     "why": "Use his name: Hi Mark."
+    },
+    {
+     "text": "\"You mentioned you're missing new leads after hours.\"",
+     "bad": false,
+     "why": "Personalized hook."
+    },
+    {
+     "text": "\"I have worked as a VA, data encoder, customer service rep, cashier and tutor.\"",
+     "bad": true,
+     "why": "Only list relevant experience."
+    },
+    {
+     "text": "\"Last year I kept an agent's response time under 15 minutes for 400+ leads.\"",
+     "bad": false,
+     "why": "Specific proof."
+    },
+    {
+     "text": "\"Please check my attached 12-page resume.\"",
+     "bad": true,
+     "why": "Keep it short; link 1 to 2 relevant samples."
+    },
+    {
+     "text": "\"Could we do a 15-minute call this week?\"",
+     "bad": false,
+     "why": "Clear next step."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Proposal order",
+   "prompt": "Put the parts of a good proposal in order.",
+   "points": 12,
+   "steps": [
+    "Personalized hook about their need",
+    "How you'd solve it",
+    "Short proof (a result or sample)",
+    "A clear next step"
+   ],
+   "why": "Their need first, then you, then the ask."
+  },
+  {
+   "type": "sort",
+   "title": "Outreach etiquette",
+   "prompt": "Sort each outreach move.",
+   "points": 12,
+   "buckets": [
+    "Good practice",
+    "Avoid"
+   ],
+   "items": [
+    {
+     "text": "Mentioning a specific post of theirs you found useful",
+     "bucket": 0,
+     "why": "Shows real research."
+    },
+    {
+     "text": "Sending the same message to 200 agents with \"Dear Realtor\"",
+     "bucket": 1,
+     "why": "Generic spam."
+    },
+    {
+     "text": "One short follow-up after 5 to 7 days",
+     "bucket": 0,
+     "why": "Polite persistence."
+    },
+    {
+     "text": "Following up daily for two weeks",
+     "bucket": 1,
+     "why": "Pushy."
+    },
+    {
+     "text": "Offering one quick idea that helps them",
+     "bucket": 0,
+     "why": "Gives value first."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Safe or unsafe?",
+   "prompt": "Sort each situation.",
+   "points": 14,
+   "buckets": [
+    "Safe",
+    "Unsafe"
+   ],
+   "items": [
+    {
+     "text": "Paid 1-week trial with agreed tasks and rate",
+     "bucket": 0,
+     "why": "Clear terms."
+    },
+    {
+     "text": "Client wants you to move off the platform before any contract",
+     "bucket": 1,
+     "why": "You lose protection, and it may break platform rules."
+    },
+    {
+     "text": "Client sends a check and asks you to send part back",
+     "bucket": 1,
+     "why": "A fake-check scam."
+    },
+    {
+     "text": "Weekly invoices through the platform",
+     "bucket": 0,
+     "why": "Protected payments."
+    },
+    {
+     "text": "\"Unpaid trial: build our whole CRM first\"",
+     "bucket": 1,
+     "why": "Free work, not a trial."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write the proposal",
+   "prompt": "Write a short proposal to Mark.",
+   "points": 36,
+   "minWords": 50,
+   "context": "Use his name, his need (missing after-hours leads, outdated CRM), how you'd help (respond within 15 minutes, 5 to 9 PM; clean up the CRM in two weeks), one proof point (you kept an agent's response time under 15 minutes for 400+ leads), and a next step (a 15-minute call).",
+   "model": "Hi Mark, you mentioned you're missing new leads after hours and your CRM needs updating. I'd respond to every new lead within 15 minutes from 5 to 9 PM your time, and clean up your CRM in the first two weeks. Last year I kept a Phoenix agent's response time under 15 minutes for more than 400 leads. Could we do a 15-minute call this week to see if it's a fit?",
+   "rubric": [
+    {
+     "criterion": "Uses his name and names his need",
+     "points": 8,
+     "keywords": [
+      "mark",
+      "leads",
+      "after hours",
+      "crm"
+     ]
+    },
+    {
+     "criterion": "Explains how you'd help",
+     "points": 10,
+     "keywords": [
+      "15 minutes",
+      "respond",
+      "clean up",
+      "two weeks"
+     ]
+    },
+    {
+     "criterion": "Gives specific proof",
+     "points": 10,
+     "keywords": [
+      "400",
+      "last year",
+      "response time"
+     ]
+    },
+    {
+     "criterion": "Clear next step",
+     "points": 8,
+     "keywords": [
+      "call",
+      "this week",
+      "?"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "career-upskill-04-landing-a-client",
+ "pass": 80
+}

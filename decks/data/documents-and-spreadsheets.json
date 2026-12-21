@@ -666,6 +666,30 @@
   },
   {
    "layout": "content",
+   "kicker": "Functions and Formulas",
+   "title": "Worked Example: Formatting a Client Letter",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Line spacing 1.0 (single), with 6 to 12 pt after each paragraph",
+      "Left aligned, not justified, for letters and emails",
+      "Header: firm letterhead on the first page only (Different First Page)",
+      "Footer: page numbers as \"Page 2 of 3\" from page 2",
+      "Lists for enclosures; numbered lists for steps",
+      "Spell check run, then a read-through for words it can't catch (\"trail\" for \"trial\")",
+      "Find and Replace (Ctrl + H) to fix a misspelled client name everywhere at once"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Spell check won't catch a correctly spelled wrong word. Always read it once more before it goes out."
+    }
+   ],
+   "notes": "Let's put the document tools together on a client letter. Use single line spacing with six to twelve points after each paragraph. Keep it left aligned, not justified. Put the firm letterhead in the header on the first page only, using Different First Page, and page numbers like page two of three in the footer from page two. Use bulleted lists for enclosures and numbered lists for steps. Run spell check, then read it again for words spell check can't catch, like trail instead of trial. And if the client's name is misspelled throughout, use Find and Replace with Control plus H to fix every instance at once."
+  },
+  {
+   "layout": "content",
    "kicker": "Redaction",
    "title": "Redaction: Save as PDF",
    "blocks": [
@@ -755,6 +779,39 @@
     }
    ],
    "notes": "After redacting, Acrobat prompts you to save. You can keep making further redactions and save new versions, but text that has already been redacted cannot be restored."
+  },
+  {
+   "layout": "content",
+   "kicker": "Functions and Formulas",
+   "title": "Why Redaction Must Be Real",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Not redaction",
+       "text": "Black highlighting or a black box drawn in Word: the text is still there and can be copied, searched or uncovered"
+      },
+      {
+       "title": "Real redaction",
+       "text": "The Redact tool removes the text from the PDF itself, then Sanitize removes hidden data like metadata and comments"
+      },
+      {
+       "title": "Check it",
+       "text": "Open the redacted file, try to select and search the redacted words. If you can find them, it isn't redacted"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Commonly redacted: Social Security numbers, dates of birth, bank and account numbers, minors' names, and anything the attorney marks."
+    },
+    {
+     "type": "callout",
+     "text": "Always redact a copy. Keep the original unredacted file in the case folder."
+    }
+   ],
+   "notes": "Here's why redaction must be real. Black highlighting or a black box drawn in Word isn't redaction: the text is still underneath and can be copied, searched or uncovered. Real redaction uses the Redact tool to remove the text from the PDF itself, and then Sanitize removes hidden data like metadata and comments. Then check it: open the redacted file and try to select or search for the redacted words. If you can find them, it isn't redacted. Commonly redacted items include Social Security numbers, dates of birth, account numbers, minors' names and anything the attorney marks. And always redact a copy, keeping the original in the case folder."
   },
   {
    "layout": "section",
@@ -2252,6 +2309,43 @@
   },
   {
    "layout": "content",
+   "kicker": "Functions and Formulas",
+   "title": "Which Lookup Should I Use?",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "VLOOKUP",
+       "text": "Looks down the first column and returns a value from a column to the right. Use FALSE for an exact match"
+      },
+      {
+       "title": "HLOOKUP",
+       "text": "The same, but across the first row"
+      },
+      {
+       "title": "INDEX MATCH",
+       "text": "Looks in any column and returns from any column, left or right. Doesn't break when columns are inserted"
+      },
+      {
+       "title": "XLOOKUP (newer Excel and Google Sheets)",
+       "text": "One function that does both directions, with a built-in \"not found\" value"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Example: =VLOOKUP(\"Rivera\", A2:E50, 4, FALSE) finds Rivera in column A and returns the 4th column of the range."
+    },
+    {
+     "type": "callout",
+     "text": "Wrap lookups in IFERROR to show \"Not found\" instead of #N/A."
+    }
+   ],
+   "notes": "So which lookup should you use? VLOOKUP looks down the first column and returns a value from a column to the right; always use FALSE for an exact match. HLOOKUP does the same across the first row. INDEX MATCH can look in any column and return from any column, left or right, and it doesn't break when someone inserts a column. And XLOOKUP, in newer Excel and Google Sheets, does both directions in one function with a built-in not-found value. In the example, VLOOKUP of Rivera in A2 to E50, column four, FALSE, finds Rivera in column A and returns the fourth column. And wrap lookups in IFERROR to show not found instead of the N-A error."
+  },
+  {
+   "layout": "content",
    "kicker": "Conditional Functions",
    "title": "COUNTIF",
    "blocks": [
@@ -2321,6 +2415,33 @@
     }
    ],
    "notes": "In this example we add the cases for France, but only on days when deaths were below 100. The condition is checked in one column and the values are added from another."
+  },
+  {
+   "layout": "content",
+   "kicker": "Functions and Formulas",
+   "title": "Worked Example: A Case Bills Tracker",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Columns: A Provider · B Date of service · C Billed · D Paid · E Balance · F Status"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Balance in E2: =C2-D2 (then double-click the fill handle)",
+      "Total billed: =SUM(C2:C40)",
+      "Total still owed to chiropractors: =SUMIF(A2:A40,\"*Chiro*\",E2:E40)",
+      "Bills still pending: =COUNTIF(F2:F40,\"Pending\")",
+      "Pending bills over $1,000: =COUNTIFS(F2:F40,\"Pending\",E2:E40,\">1000\")",
+      "% of a $25,000 limit used: =SUM(C2:C40)/$H$1 (H1 holds the limit)"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Put limits and rates in one cell and use an absolute reference ($H$1), so every formula updates when it changes."
+    }
+   ],
+   "notes": "Here's a bills tracker you might build for a case. Columns for provider, date of service, billed, paid, balance and status. The balance is billed minus paid, filled down with a double-click on the fill handle. SUM totals the billed column. SUMIF with a wildcard totals what's still owed to any provider with chiro in the name. COUNTIF counts pending bills, and COUNTIFS counts pending bills over a thousand dollars. And to see how much of a twenty-five-thousand-dollar limit is used, divide the total by the limit cell, using an absolute reference. Put limits and rates in one cell with dollar signs, so every formula updates when the number changes."
   },
   {
    "layout": "content",
@@ -2574,6 +2695,47 @@
     }
    ],
    "notes": "Because extra spaces are invisible, they usually go unnoticed until a formula stops working. Use =TRIM(B2) in a helper column to clean the data before analysing it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Functions and Formulas",
+   "title": "Worked Example: Cleaning a Messy Client List",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Extra spaces",
+       "text": "\"  maria   lopez \" → =TRIM(A2) → \"maria lopez\""
+      },
+      {
+       "title": "Wrong case",
+       "text": "\"maria lopez\" → =PROPER(B2) → \"Maria Lopez\""
+      },
+      {
+       "title": "Joined names",
+       "text": "First in A, last in B → =A2&\" \"&B2"
+      },
+      {
+       "title": "First 3 letters of a code",
+       "text": "\"PIX-20931\" → =LEFT(A2,3) → \"PIX\""
+      },
+      {
+       "title": "Numbers stored as text",
+       "text": "\"1,250\" (left aligned) → =VALUE(A2) → 1250"
+      },
+      {
+       "title": "Duplicates",
+       "text": "=UNIQUE(A2:A200) lists each name once"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Clean in helper columns, check the results, then paste as values over the original."
+    }
+   ],
+   "notes": "Client lists often arrive messy. Here's how to clean one. TRIM removes extra spaces. PROPER fixes the capitalization. The ampersand joins first and last names with a space. LEFT pulls the first three letters of a code. VALUE turns numbers stored as text back into numbers you can add. And UNIQUE lists each name once, so you can spot duplicates. Do the cleaning in helper columns, check the results, then paste as values over the original."
   },
   {
    "layout": "content",
@@ -3056,6 +3218,70 @@
     }
    ],
    "notes": "Here are the errors you will see most often and how to fix them. Hash marks mean the column is too narrow. A formula showing as text needs an equal sign and a non-text cell format. #NAME! usually means a typo in a function name, #DIV/0! means dividing by zero or a blank cell, and #VALUE! means the wrong type of input."
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "documents-and-spreadsheets",
+    "title": "Docs and Sheets on the Job",
+    "note": "8 tasks · about 25 minutes"
+   },
+   "title": "Practical: Docs and Sheets on the Job",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In the Skills Lab you'll format, redact and calculate like a legal VA:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Spot the formatting problems in a letter",
+      "Sort real and fake redaction",
+      "Match each document tool to the job",
+      "Read formulas and predict the result",
+      "Write the formula for each task",
+      "Fix the cell reference",
+      "Choose the right lookup",
+      "Name the Excel error"
+     ]
+    }
+   ],
+   "notes": "Open the Skills Lab for this lesson's first Practical. You'll spot formatting problems in a letter, sort real and fake redaction, match document tools to jobs, predict formula results, write formulas, fix a cell reference, choose a lookup, and name Excel errors. Aim for eighty percent."
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "drive",
+    "title": "Folder Blueprint",
+    "note": "Simulator · about 15 minutes"
+   },
+   "title": "Practical: Organize the Case Files",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Now organize a client's documents and spreadsheets in the Folder Blueprint simulator: folders, clear file names and the right place for every file."
+    }
+   ],
+   "notes": "Next, open the Folder Blueprint simulator and organize a client's documents and spreadsheets with clear folders and file names. Then come back for the Knowledge Check."
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for Documents and Spreadsheets. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
    "layout": "content",

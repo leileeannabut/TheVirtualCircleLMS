@@ -1,0 +1,221 @@
+{
+ "title": "Meetings, Passwords and Records",
+ "skill": "Agendas, minutes, transcription, passwords and records",
+ "minutes": 20,
+ "brief": "You're the EA to Lei Mysterio, owner of LM Advertising Inc. in Los Angeles (Pacific time). You run her meetings, accounts and records.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "Build the agenda",
+   "prompt": "Put these agenda items in a sensible order.",
+   "points": 12,
+   "steps": [
+    "Welcome and purpose of the meeting",
+    "Review actions from the last meeting",
+    "Main discussion: Q2 campaign plan",
+    "Decisions needed: budget and launch date",
+    "Assign actions and owners",
+    "Confirm the next meeting"
+   ],
+   "why": "Purpose, review, discuss, decide, assign, schedule."
+  },
+  {
+   "type": "fields",
+   "title": "Clean verbatim",
+   "prompt": "Type the clean verbatim version of this line (no fillers, false starts or repeats).",
+   "points": 12,
+   "source": {
+    "title": "Audio",
+    "text": "\"Um, so we, we need the, uh, final designs by Friday.\""
+   },
+   "fields": [
+    {
+     "label": "Clean verbatim",
+     "accept": [
+      "We need the final designs by Friday.",
+      "So we need the final designs by Friday."
+     ],
+     "why": "Remove um, uh and the repeated words."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Password strength",
+   "prompt": "Sort each password.",
+   "points": 12,
+   "buckets": [
+    "Strong",
+    "Weak"
+   ],
+   "items": [
+    {
+     "text": "LMAdvertising2026",
+     "bucket": 1,
+     "why": "Company name plus year."
+    },
+    {
+     "text": "harbor-violin-cactus-orbit-29",
+     "bucket": 0,
+     "why": "Long passphrase."
+    },
+    {
+     "text": "password123",
+     "bucket": 1,
+     "why": "One of the most common passwords."
+    },
+    {
+     "text": "A 20-character random password from the password manager",
+     "bucket": 0,
+     "why": "Long and random."
+    },
+    {
+     "text": "Lei's birthday",
+     "bucket": 1,
+     "why": "Easy to find online."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Password habits",
+   "prompt": "Sort each habit.",
+   "points": 12,
+   "buckets": [
+    "Safe",
+    "Unsafe"
+   ],
+   "items": [
+    {
+     "text": "2FA turned on for the company email",
+     "bucket": 0,
+     "why": "A second layer of protection."
+    },
+    {
+     "text": "The same password on every client account",
+     "bucket": 1,
+     "why": "One leak opens everything."
+    },
+    {
+     "text": "Passwords saved in a shared spreadsheet",
+     "bucket": 1,
+     "why": "Use a password manager."
+    },
+    {
+     "text": "Recovery email and phone kept up to date",
+     "bucket": 0,
+     "why": "So you can recover safely."
+    },
+    {
+     "text": "Changing a password after it was sent by chat",
+     "bucket": 0,
+     "why": "Plain-text passwords are exposed."
+    },
+    {
+     "text": "Using a personal email to sign up for company tools",
+     "bucket": 1,
+     "why": "Use company-approved addresses."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Share the access",
+   "prompt": "A new freelance designer needs to use the company Canva account.",
+   "points": 14,
+   "options": [
+    {
+     "text": "Invite them with their own login and the right role, or share through the password manager",
+     "best": true,
+     "feedback": "Their own access is best; the manager is the fallback."
+    },
+    {
+     "text": "Text them the password",
+     "best": false,
+     "feedback": "Plain text can be forwarded or leaked."
+    },
+    {
+     "text": "Email the password with \"Confidential\" in the subject",
+     "best": false,
+     "feedback": "Still plain text."
+    },
+    {
+     "text": "Log in on their laptop for them",
+     "best": false,
+     "feedback": "You lose control of the session."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Record lifecycle",
+   "prompt": "Put the stages in order.",
+   "points": 12,
+   "steps": [
+    "Creation or receipt",
+    "Classification and naming",
+    "Storage in the right folder with access controls",
+    "Use and updates, with version control",
+    "Retention for the required period",
+    "Archiving or secure disposal"
+   ],
+   "why": "Every record moves through the same lifecycle."
+  },
+  {
+   "type": "write",
+   "title": "The follow-up email",
+   "prompt": "Write the follow-up email after the Q2 campaign meeting.",
+   "points": 26,
+   "minWords": 40,
+   "context": "Meeting March 4. Decisions: launch April 15; budget capped at $25,000. Actions: Lina drafts the brief by March 8; Raj gets two agency quotes by March 11. Open question: include the partner webinar? Lei decides by March 10. Next meeting: March 12, 2:00 PM PT.",
+   "model": "Subject: Summary and actions: Q2 Campaign Meeting, March 4. Decisions: launch on April 15; budget capped at $25,000. Actions: Lina to draft the campaign brief by March 8. Raj to get two agency quotes by March 11. Open question: include the partner webinar? Lei to decide by March 10. Next meeting: March 12, 2:00 PM PT.",
+   "rubric": [
+    {
+     "criterion": "Clear subject with meeting and date",
+     "points": 4,
+     "keywords": [
+      "subject",
+      "march 4",
+      "summary"
+     ]
+    },
+    {
+     "criterion": "Both decisions",
+     "points": 6,
+     "keywords": [
+      "april 15",
+      "25,000"
+     ]
+    },
+    {
+     "criterion": "Actions with owners and dates",
+     "points": 8,
+     "keywords": [
+      "lina",
+      "march 8",
+      "raj",
+      "march 11"
+     ]
+    },
+    {
+     "criterion": "Open question with decider and date",
+     "points": 4,
+     "keywords": [
+      "webinar",
+      "march 10"
+     ]
+    },
+    {
+     "criterion": "Next meeting with time zone",
+     "points": 4,
+     "keywords": [
+      "march 12",
+      "pt"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "ea-pa-training-day-7",
+ "pass": 80
+}

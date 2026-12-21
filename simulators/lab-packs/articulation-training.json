@@ -1,0 +1,211 @@
+{
+ "title": "Speak Clearly",
+ "skill": "Sounds, stress, fillers, numbers and structure",
+ "minutes": 15,
+ "brief": "You're a VA in the Philippines supporting a U.S. law firm by phone and video. Clarity, not accent, is the goal.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "-ed endings",
+   "prompt": "How does each -ed ending sound?",
+   "points": 14,
+   "buckets": [
+    "T",
+    "D",
+    "ID"
+   ],
+   "items": [
+    {
+     "text": "worked",
+     "bucket": 0,
+     "why": "After voiceless k."
+    },
+    {
+     "text": "faxed",
+     "bucket": 0,
+     "why": "After voiceless s sound."
+    },
+    {
+     "text": "called",
+     "bucket": 1,
+     "why": "After voiced l."
+    },
+    {
+     "text": "filed",
+     "bucket": 1,
+     "why": "After voiced l."
+    },
+    {
+     "text": "needed",
+     "bucket": 2,
+     "why": "After d."
+    },
+    {
+     "text": "updated",
+     "bucket": 2,
+     "why": "After t."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Word stress",
+   "prompt": "Match each word to its stressed syllable.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "calendar",
+     "right": "CAL-en-dar"
+    },
+    {
+     "left": "attorney",
+     "right": "at-TOR-ney"
+    },
+    {
+     "left": "important",
+     "right": "im-POR-tant"
+    },
+    {
+     "left": "appointment",
+     "right": "ap-POINT-ment"
+    }
+   ],
+   "why": "Stressing the wrong syllable makes words hard to recognize."
+  },
+  {
+   "type": "spot",
+   "title": "Spot the fillers",
+   "prompt": "Mark every part that's a filler or adds nothing.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Um,",
+     "bad": true,
+     "why": "Filler."
+    },
+    {
+     "text": "the Smith file is ready for review.",
+     "bad": false,
+     "why": "The message."
+    },
+    {
+     "text": "Like, basically,",
+     "bad": true,
+     "why": "Fillers."
+    },
+    {
+     "text": "I sent it to your inbox at 3 PM.",
+     "bad": false,
+     "why": "Useful detail."
+    },
+    {
+     "text": "You know what I mean?",
+     "bad": true,
+     "why": "Adds nothing."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Group the number",
+   "prompt": "Type how you'd group this phone number when saying it: 2145550193.",
+   "points": 12,
+   "fields": [
+    {
+     "label": "Grouped",
+     "accept": [
+      "214 555 0193",
+      "214-555-0193",
+      "(214) 555-0193"
+     ],
+     "why": "3, 3, then 4 digits, with small pauses."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Phonetic alphabet",
+   "prompt": "Type the phonetic word for each letter.",
+   "points": 18,
+   "fields": [
+    {
+     "label": "B",
+     "accept": [
+      "Bravo"
+     ],
+     "why": "B as in Bravo."
+    },
+    {
+     "label": "V",
+     "accept": [
+      "Victor"
+     ],
+     "why": "V as in Victor."
+    },
+    {
+     "label": "F",
+     "accept": [
+      "Foxtrot"
+     ],
+     "why": "F as in Foxtrot."
+    },
+    {
+     "label": "S",
+     "accept": [
+      "Sierra"
+     ],
+     "why": "S as in Sierra."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Point first",
+   "prompt": "Rewrite this update so the point comes first, with no fillers.",
+   "points": 30,
+   "minWords": 20,
+   "context": "\"So, um, I was checking the calendar, and, like, there's a conflict, I think, with Thursday's 2 PM client call and your dentist thing? The client said Friday at 10 could work maybe.\"",
+   "model": "Quick update: Thursday's 2 PM client call overlaps your dentist appointment. The client can also do Friday at 10 AM. Shall I move it?",
+   "rubric": [
+    {
+     "criterion": "States the conflict first",
+     "points": 8,
+     "keywords": [
+      "thursday",
+      "2 pm",
+      "overlap",
+      "conflict"
+     ]
+    },
+    {
+     "criterion": "Offers the alternative",
+     "points": 8,
+     "keywords": [
+      "friday",
+      "10"
+     ]
+    },
+    {
+     "criterion": "Ends with a clear question",
+     "points": 8,
+     "keywords": [
+      "?",
+      "shall i",
+      "should i",
+      "move"
+     ]
+    },
+    {
+     "criterion": "No fillers",
+     "points": 6,
+     "keywords": [
+      "quick update",
+      "update"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "career-upskill-01-articulation-training",
+ "pass": 80
+}

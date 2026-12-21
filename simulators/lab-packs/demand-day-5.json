@@ -1,0 +1,202 @@
+{
+ "title": "Send, Track and Close",
+ "skill": "Sending demands, deadlines, responses, releases and closing",
+ "minutes": 25,
+ "brief": "You're the demand specialist on Jane Rivera v. Atlas Mutual (Claim AM-77812). The adjuster is Ms. Lin.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "Send and track",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Send by certified mail, return receipt requested",
+    "Log the tracking number and save the sent PDF",
+    "Email a courtesy copy if the adjuster accepts email",
+    "Confirm delivery from tracking",
+    "Calendar the response deadline with reminders",
+    "Call the adjuster to confirm receipt and note it"
+   ],
+   "why": "Proof of sending, proof of delivery, deadline."
+  },
+  {
+   "type": "fields",
+   "title": "The deadline",
+   "prompt": "The letter gives 30 days from delivery. Delivery was Thursday 03/05/2026.",
+   "points": 12,
+   "fields": [
+    {
+     "label": "Response deadline (YYYY-MM-DD)",
+     "kind": "date",
+     "accept": [
+      "2026-04-04"
+     ],
+     "why": "30 days after March 5."
+    },
+    {
+     "label": "14-day reminder (YYYY-MM-DD)",
+     "kind": "date",
+     "accept": [
+      "2026-03-21"
+     ],
+     "why": "14 days before April 4."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The extension",
+   "prompt": "Ms. Lin asks you for two more weeks to respond.",
+   "points": 12,
+   "options": [
+    {
+     "text": "Say you'll check with the attorney; if approved, confirm in writing and update the calendar",
+     "best": true,
+     "feedback": "Only the attorney agrees to extensions."
+    },
+    {
+     "text": "Agree on the phone yourself",
+     "best": false,
+     "feedback": "That's the attorney's decision."
+    },
+    {
+     "text": "Refuse and threaten to sue",
+     "best": false,
+     "feedback": "Not your call, and not the right tone."
+    },
+    {
+     "text": "Ignore the request",
+     "best": false,
+     "feedback": "Respond and escalate."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Adjuster responses",
+   "prompt": "Match each response to the next step.",
+   "points": 14,
+   "pairs": [
+    {
+     "left": "Settlement offer of $42,000",
+     "right": "Send to the attorney, who discusses it with the client"
+    },
+    {
+     "left": "Request for prior medical records",
+     "right": "Tell the attorney; gather only what's approved"
+    },
+    {
+     "left": "Policy limits offered",
+     "right": "Attorney reviews; check UIM before accepting"
+    },
+    {
+     "left": "Denial of liability",
+     "right": "Request the denial in writing; the attorney decides next steps"
+    },
+    {
+     "left": "No response by the deadline",
+     "right": "Follow up in writing and tell the attorney"
+    }
+   ],
+   "why": "Every response goes to the attorney; you keep the file moving."
+  },
+  {
+   "type": "spot",
+   "title": "Check the release",
+   "prompt": "The agreed settlement is $50,000 with Atlas Mutual for its insured, Kevin Tran. Mark every problem.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Releasor: Jane M. Rivera",
+     "bad": false,
+     "why": "Correct legal name."
+    },
+    {
+     "text": "Settlement amount: $5,000.00",
+     "bad": true,
+     "why": "Must be $50,000.00."
+    },
+    {
+     "text": "Releasees: Kevin Tran and Atlas Mutual",
+     "bad": false,
+     "why": "The agreed parties."
+    },
+    {
+     "text": "\"…and all other insurers, including Releasor's own UM/UIM carrier\"",
+     "bad": true,
+     "why": "Would release the client's UIM claim."
+    },
+    {
+     "text": "Date of loss: 09/03/2026",
+     "bad": false,
+     "why": "Correct."
+    },
+    {
+     "text": "Claim number: AM-71182",
+     "bad": true,
+     "why": "Should be AM-77812."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "After settlement",
+   "prompt": "Put the post-settlement steps in order.",
+   "points": 12,
+   "steps": [
+    "Confirm the settlement terms in writing",
+    "Get the release reviewed and signed",
+    "Track and confirm receipt of the settlement funds",
+    "Resolve and confirm all liens",
+    "Draft the disbursement sheet for attorney and client approval",
+    "Forward the case to the closing specialists"
+   ],
+   "why": "Terms, release, funds, liens, disbursement, closing."
+  },
+  {
+   "type": "write",
+   "title": "Confirm the extension",
+   "prompt": "The attorney approved extending the deadline to Friday, April 17, 2026. Write the confirmation email to Ms. Lin.",
+   "points": 24,
+   "minWords": 30,
+   "context": "Claim AM-77812, client Jane Rivera. Thank her for the call; confirm the new date; offer help with anything else needed.",
+   "model": "Hi Ms. Lin, thank you for the call today. As discussed, our office agrees to extend the response deadline on the Jane Rivera demand (Claim AM-77812) to Friday, April 17, 2026. Please let me know if anything else is needed for your review.",
+   "rubric": [
+    {
+     "criterion": "Thanks her and references the call",
+     "points": 5,
+     "keywords": [
+      "thank",
+      "call"
+     ]
+    },
+    {
+     "criterion": "Identifies the client and claim",
+     "points": 6,
+     "keywords": [
+      "rivera",
+      "am-77812"
+     ]
+    },
+    {
+     "criterion": "States the new deadline exactly",
+     "points": 8,
+     "keywords": [
+      "april 17",
+      "04/17"
+     ]
+    },
+    {
+     "criterion": "Offers further help",
+     "points": 5,
+     "keywords": [
+      "anything else",
+      "let me know"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "demand-training-day-5",
+ "pass": 80
+}

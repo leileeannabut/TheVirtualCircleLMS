@@ -1,0 +1,145 @@
+{
+ "title": "Losses, Appeals and Updates",
+ "skill": "Mass tort process, evidence and accuracy",
+ "minutes": 15,
+ "brief": "You support a mass tort team handling many plaintiffs in several litigations.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "The process",
+   "prompt": "Put the steps in order.",
+   "points": 18,
+   "steps": [
+    "Judgment or order entered",
+    "Appeal deadline calendared the same day",
+    "Notice of appeal filed by the attorney",
+    "Record prepared and transcripts ordered",
+    "Briefs filed on schedule",
+    "Oral argument",
+    "Decision"
+   ],
+   "why": "Each stage builds on the last."
+  },
+  {
+   "type": "sort",
+   "title": "Which litigation?",
+   "prompt": "Sort each item.",
+   "points": 18,
+   "buckets": [
+    "Product or drug",
+    "Environmental or exposure",
+    "Abuse"
+   ],
+   "items": [
+    {
+     "text": "Zantac",
+     "bucket": 0,
+     "why": "Drug."
+    },
+    {
+     "text": "Hernia mesh",
+     "bucket": 0,
+     "why": "Medical device."
+    },
+    {
+     "text": "AFFF firefighting foam",
+     "bucket": 1,
+     "why": "Exposure."
+    },
+    {
+     "text": "Asbestos",
+     "bucket": 1,
+     "why": "Exposure."
+    },
+    {
+     "text": "Clergy abuse",
+     "bucket": 2,
+     "why": "Abuse claims."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check for accuracy",
+   "prompt": "Mark every line that's wrong or risky.",
+   "points": 22,
+   "segments": [
+    {
+     "text": "\"The first bellwether ended in a defense verdict.\"",
+     "bad": false,
+     "why": "Honest fact."
+    },
+    {
+     "text": "\"Don't worry, we'll definitely win yours.\"",
+     "bad": true,
+     "why": "Never predict outcomes."
+    },
+    {
+     "text": "\"Your case is still active.\"",
+     "bad": false,
+     "why": "Accurate."
+    },
+    {
+     "text": "\"The other side cheated, so this doesn't count.\"",
+     "bad": true,
+     "why": "Speculation and unprofessional."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "What do you do?",
+   "prompt": "A judgment against one plaintiff was entered today. What do you do first?",
+   "points": 20,
+   "options": [
+    {
+     "text": "Calendar the appeal and post-trial motion deadlines with reminders and tell the attorney",
+     "best": true,
+     "feedback": "Deadlines start running at entry of judgment."
+    },
+    {
+     "text": "Wait for the attorney to ask",
+     "best": false,
+     "feedback": "Not the right move; follow the process and escalate to the attorney."
+    },
+    {
+     "text": "Tell all clients their cases are lost",
+     "best": false,
+     "feedback": "Not the right move; follow the process and escalate to the attorney."
+    },
+    {
+     "text": "File the notice of appeal yourself",
+     "best": false,
+     "feedback": "Not the right move; follow the process and escalate to the attorney."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Key terms",
+   "prompt": "Match each term.",
+   "points": 22,
+   "pairs": [
+    {
+     "left": "MDL",
+     "right": "Similar federal cases grouped before one judge for pretrial proceedings"
+    },
+    {
+     "left": "Plaintiff Fact Sheet",
+     "right": "Court-required questionnaire about the plaintiff"
+    },
+    {
+     "left": "Bellwether trial",
+     "right": "A representative trial that informs how other cases may resolve"
+    },
+    {
+     "left": "Settlement administrator",
+     "right": "Manages claims and payments in a settlement program"
+    }
+   ],
+   "why": "The vocabulary of mass torts."
+  }
+ ],
+ "lesson": "mass-tort-training-day-5",
+ "pass": 80
+}

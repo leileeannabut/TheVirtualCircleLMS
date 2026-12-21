@@ -1,0 +1,199 @@
+{
+ "title": "Itemize the Bills",
+ "skill": "Bill extraction, totals, billing errors and damages math",
+ "minutes": 20,
+ "brief": "You're building the itemization for Jane Rivera (DOL 09/03/2026). All figures are examples; the attorney sets the final numbers.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "What goes in the itemization?",
+   "prompt": "Sort each detail from a bill.",
+   "points": 12,
+   "buckets": [
+    "Include",
+    "Leave out"
+   ],
+   "items": [
+    {
+     "text": "Provider name",
+     "bucket": 0,
+     "why": "Always."
+    },
+    {
+     "text": "Date(s) of service",
+     "bucket": 0,
+     "why": "Ties the charge to treatment."
+    },
+    {
+     "text": "CPT codes",
+     "bucket": 0,
+     "why": "Identify the procedure."
+    },
+    {
+     "text": "Billed and paid amounts",
+     "bucket": 0,
+     "why": "Damages and liens."
+    },
+    {
+     "text": "The clinic's logo",
+     "bucket": 1,
+     "why": "Not data."
+    },
+    {
+     "text": "The patient's full Social Security number",
+     "bucket": 1,
+     "why": "Never include it; redact if present."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Totals",
+   "prompt": "Answer from the bills.",
+   "points": 14,
+   "source": {
+    "title": "Bills",
+    "text": "Metro ER: billed $4,850.00, paid $2,910.00\nCore PT: billed $6,720.00, paid $4,032.00\nAdvanced Imaging: billed $2,400.00, paid $1,200.00"
+   },
+   "fields": [
+    {
+     "label": "Total billed ($)",
+     "kind": "money",
+     "accept": [
+      "13970"
+     ],
+     "why": "$4,850 + $6,720 + $2,400."
+    },
+    {
+     "label": "Total paid ($)",
+     "kind": "money",
+     "accept": [
+      "8142"
+     ],
+     "why": "$2,910 + $4,032 + $1,200."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Billing problems",
+   "prompt": "Mark every problem in this PT bill.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "09/08/2026 · 97161 PT evaluation · $280",
+     "bad": false,
+     "why": "Matches the records."
+    },
+    {
+     "text": "09/10/2026 · 97110 therapeutic exercise · $140",
+     "bad": false,
+     "why": "Matches."
+    },
+    {
+     "text": "09/10/2026 · 97110 therapeutic exercise · $140",
+     "bad": true,
+     "why": "Duplicate line."
+    },
+    {
+     "text": "09/14/2026 · 97110 · $140 (records show the patient cancelled)",
+     "bad": true,
+     "why": "Charged for a visit that didn't happen."
+    },
+    {
+     "text": "08/30/2026 · 97140 manual therapy · $120",
+     "bad": true,
+     "why": "Before the date of loss."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Two methods",
+   "prompt": "Run both methods.",
+   "points": 14,
+   "fields": [
+    {
+     "label": "Multiplier: $13,970 × 2.5 ($)",
+     "kind": "money",
+     "accept": [
+      "34925"
+     ],
+     "why": "13,970 × 2.5."
+    },
+    {
+     "label": "Per diem: 148 days × $200 ($)",
+     "kind": "money",
+     "accept": [
+      "29600"
+     ],
+     "why": "148 × 200."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Economic or non-economic?",
+   "prompt": "Sort each damage.",
+   "points": 12,
+   "buckets": [
+    "Economic",
+    "Non-economic"
+   ],
+   "items": [
+    {
+     "text": "Medical bills",
+     "bucket": 0,
+     "why": "Measurable cost."
+    },
+    {
+     "text": "Lost wages",
+     "bucket": 0,
+     "why": "Measurable income."
+    },
+    {
+     "text": "Pain and suffering",
+     "bucket": 1,
+     "why": "Not a receipt-based cost."
+    },
+    {
+     "text": "Loss of enjoyment of life",
+     "bucket": 1,
+     "why": "Non-economic."
+    },
+    {
+     "text": "Out-of-pocket prescriptions",
+     "bucket": 0,
+     "why": "Receipts."
+    },
+    {
+     "text": "Emotional distress",
+     "bucket": 1,
+     "why": "Non-economic."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Estimated net",
+   "prompt": "Example only. Compute the client's estimated net.",
+   "points": 14,
+   "source": {
+    "title": "Scenario",
+    "text": "Settlement: $75,000\nAttorney fee: 33% = $24,750\nFirm costs: $300\nMedical payable: $18,000\nHealth insurance lien: $3,200"
+   },
+   "fields": [
+    {
+     "label": "Estimated net to client ($)",
+     "kind": "money",
+     "accept": [
+      "28750"
+     ],
+     "why": "75,000 − 24,750 − 300 − 18,000 − 3,200."
+    }
+   ]
+  }
+ ],
+ "lesson": "medsum-and-demand-day-3-bills-itemization",
+ "pass": 80
+}

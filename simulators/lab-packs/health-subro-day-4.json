@@ -1,0 +1,167 @@
+{
+ "title": "Medicare and Medicaid Liens",
+ "skill": "Medicare, Medicaid, collateral source and dual eligibility",
+ "minutes": 20,
+ "brief": "You handle government liens at a PI firm. Client Robert Hayes, 70, was hurt in a crash on 05/10/2026. The attorney confirms which state rules apply.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "Medicare steps",
+   "prompt": "Put the Medicare steps in order.",
+   "points": 14,
+   "steps": [
+    "Open the case in the Medicare portal with proof of representation",
+    "Receive the conditional payment letter",
+    "Review it and dispute unrelated charges",
+    "Report the settlement, fees and costs",
+    "Receive the final demand",
+    "Pay by the deadline and save the proof"
+   ],
+   "why": "Open, review, settle, final, pay."
+  },
+  {
+   "type": "spot",
+   "title": "Conditional payment letter",
+   "prompt": "DOL 05/10/2026, injuries: neck and right shoulder. Mark every line to dispute.",
+   "points": 16,
+   "segments": [
+    {
+     "text": "05/10/2026 · ER visit, neck pain · $1,240",
+     "bad": false,
+     "why": "Related."
+    },
+    {
+     "text": "04/02/2026 · Cardiology follow-up · $310",
+     "bad": true,
+     "why": "Before the accident and unrelated."
+    },
+    {
+     "text": "06/01/2026 · Shoulder MRI · $560",
+     "bad": false,
+     "why": "Related."
+    },
+    {
+     "text": "06/15/2026 · Cataract surgery · $2,100",
+     "bad": true,
+     "why": "Unrelated condition."
+    },
+    {
+     "text": "05/20 to 07/30/2026 · PT, neck and shoulder · $1,880",
+     "bad": false,
+     "why": "Related."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Medicare or Medicaid?",
+   "prompt": "Sort each feature.",
+   "points": 14,
+   "buckets": [
+    "Medicare",
+    "Medicaid"
+   ],
+   "items": [
+    {
+     "text": "Federal program, mainly people 65 and older",
+     "bucket": 0,
+     "why": "Medicare."
+    },
+    {
+     "text": "Run jointly by federal and state governments for low-income people",
+     "bucket": 1,
+     "why": "Medicaid."
+    },
+    {
+     "text": "Payer of last resort",
+     "bucket": 1,
+     "why": "Medicaid pays after other coverage."
+    },
+    {
+     "text": "Uses a conditional payment letter",
+     "bucket": 0,
+     "why": "Medicare's process."
+    },
+    {
+     "text": "Recovery rules vary by state",
+     "bucket": 1,
+     "why": "Medicaid."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Filing window",
+   "prompt": "Providers generally have 12 months from the date of service to bill Medicare.",
+   "points": 14,
+   "fields": [
+    {
+     "label": "Last day to bill for a 06/01/2026 service (YYYY-MM-DD)",
+     "kind": "date",
+     "accept": [
+      "2027-06-01"
+     ],
+     "why": "One year from the date of service; confirm the exact rule with the provider."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Dual-eligible",
+   "prompt": "Robert has both Medicare and Medicaid, and both paid bills. What do you do?",
+   "points": 14,
+   "options": [
+    {
+     "text": "Open both claims, get both itemizations, check for overlap, and summarize for the attorney",
+     "best": true,
+     "feedback": "Each program has its own claim."
+    },
+    {
+     "text": "Only deal with Medicare",
+     "best": false,
+     "feedback": "Medicaid may also have a claim."
+    },
+    {
+     "text": "Only deal with Medicaid",
+     "best": false,
+     "feedback": "Medicare must be resolved."
+    },
+    {
+     "text": "Wait for them to contact you",
+     "best": false,
+     "feedback": "Open them early."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Disbursement",
+   "prompt": "The settlement check arrived, but Medicare's final demand hasn't. What happens?",
+   "points": 28,
+   "options": [
+    {
+     "text": "Hold the Medicare amount (or don't disburse) until the final demand is resolved, as the attorney directs",
+     "best": true,
+     "feedback": "Unpaid Medicare claims can come back on the client and the firm."
+    },
+    {
+     "text": "Disburse everything to the client",
+     "best": false,
+     "feedback": "Medicare must be resolved first."
+    },
+    {
+     "text": "Pay Medicare an estimate and close",
+     "best": false,
+     "feedback": "Pay the final demand amount."
+    },
+    {
+     "text": "Ignore Medicare; it's a small amount",
+     "best": false,
+     "feedback": "Never ignore a Medicare claim."
+    }
+   ]
+  }
+ ],
+ "lesson": "health-insurance-subrogation-day-4",
+ "pass": 80
+}

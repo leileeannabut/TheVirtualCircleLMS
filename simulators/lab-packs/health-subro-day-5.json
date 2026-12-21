@@ -1,0 +1,166 @@
+{
+ "title": "Plans, Reductions and Payoffs",
+ "skill": "TRICARE, ERISA, reductions, PIP coordination and payoffs",
+ "minutes": 20,
+ "brief": "You handle health liens at a PI firm. Figures are examples; the attorney confirms which rules apply.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "Who handles it?",
+   "prompt": "Match each plan to a key point.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "TRICARE",
+     "right": "Military health program; the beneficiary must cooperate with recovery"
+    },
+    {
+     "left": "ERISA self-funded plan",
+     "right": "Plan documents often control recovery; ask for the plan language"
+    },
+    {
+     "left": "Kaiser Permanente",
+     "right": "Handles subrogation internally"
+    },
+    {
+     "left": "Medicare",
+     "right": "Federal recovery through the Medicare portal"
+    }
+   ],
+   "why": "Each payer has its own process."
+  },
+  {
+   "type": "fields",
+   "title": "Proportional reduction",
+   "prompt": "Work out the numbers.",
+   "points": 16,
+   "source": {
+    "title": "Case",
+    "text": "Settlement: $40,000 · Fees and costs: $14,000 (35%)\nPlan lien: $9,200"
+   },
+   "fields": [
+    {
+     "label": "Plan's share of procurement costs (35% of the lien) ($)",
+     "kind": "money",
+     "accept": [
+      "3220"
+     ],
+     "why": "$9,200 × 35%."
+    },
+    {
+     "label": "Reduced lien ($)",
+     "kind": "money",
+     "accept": [
+      "5980"
+     ],
+     "why": "$9,200 − $3,220."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Reduction request",
+   "prompt": "Put the steps in order.",
+   "points": 14,
+   "steps": [
+    "Get the final itemized lien",
+    "Verify every line is accident-related",
+    "Prepare the settlement facts and the math",
+    "Attach proof: settlement statement, limits, ledger",
+    "Send the request with a response deadline",
+    "Get the reduced amount confirmed in writing"
+   ],
+   "why": "Verify, calculate, document, request, confirm."
+  },
+  {
+   "type": "order",
+   "title": "PIP and health insurance",
+   "prompt": "In many PIP states, put the payments in order.",
+   "points": 14,
+   "steps": [
+    "PIP pays first up to its limit",
+    "Health insurance pays remaining covered bills",
+    "Health insurance may seek reimbursement from PIP for bills PIP should have paid",
+    "Remaining liens are resolved at settlement"
+   ],
+   "why": "Order depends on state and policy; the attorney confirms."
+  },
+  {
+   "type": "choose",
+   "title": "ERISA plan",
+   "prompt": "A self-funded ERISA plan asserts a full lien and refuses any reduction. What do you do first?",
+   "points": 14,
+   "options": [
+    {
+     "text": "Request the plan documents (summary plan description) and give them to the attorney",
+     "best": true,
+     "feedback": "Plan language often controls ERISA recovery."
+    },
+    {
+     "text": "Pay it in full immediately",
+     "best": false,
+     "feedback": "Check the plan's terms first."
+    },
+    {
+     "text": "Ignore it",
+     "best": false,
+     "feedback": "ERISA liens must be resolved."
+    },
+    {
+     "text": "Tell the client not to pay",
+     "best": false,
+     "feedback": "Legal advice; the attorney decides."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Reduction paragraph",
+   "prompt": "Write the core paragraph of the reduction request.",
+   "points": 30,
+   "minWords": 40,
+   "context": "Member Jane Rivera, file BC-55210. Settlement: $40,000 (policy limits). Fees and costs: $14,000 (35%). Lien: $9,200. Request a reduction of $3,220 to $5,980 for the plan's share of procurement costs. Reply within 14 days. The attorney approved this basis.",
+   "model": "Re: Member Jane Rivera, File BC-55210. This matter resolved for the $40,000 policy limits, with attorney fees and costs of $14,000 (35%). Your lien is $9,200. Because the plan benefits from the recovery our office obtained, we request that it share proportionally in those costs, reducing the lien by $3,220 to $5,980. Please confirm the reduced amount in writing within 14 days.",
+   "rubric": [
+    {
+     "criterion": "Identifies member and file",
+     "points": 6,
+     "keywords": [
+      "rivera",
+      "bc-55210"
+     ]
+    },
+    {
+     "criterion": "States settlement, fees and lien",
+     "points": 8,
+     "keywords": [
+      "40,000",
+      "14,000",
+      "9,200"
+     ]
+    },
+    {
+     "criterion": "States the reduction and basis",
+     "points": 8,
+     "keywords": [
+      "3,220",
+      "5,980",
+      "share",
+      "proportion"
+     ]
+    },
+    {
+     "criterion": "Asks for written confirmation with a deadline",
+     "points": 8,
+     "keywords": [
+      "writing",
+      "14 days",
+      "confirm"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "health-insurance-subrogation-day-5",
+ "pass": 80
+}

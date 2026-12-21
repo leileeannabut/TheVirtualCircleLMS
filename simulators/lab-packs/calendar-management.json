@@ -1,0 +1,210 @@
+{
+ "title": "Run the Calendar",
+ "skill": "Prioritizing, time blocking, buffers and rescheduling",
+ "minutes": 15,
+ "brief": "You manage the calendar for Maria Chen, CEO of a startup in New York (Eastern time). She wants deep work every morning and no meetings on Mondays before 11 AM.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Eisenhower matrix",
+   "prompt": "Sort each item.",
+   "points": 14,
+   "buckets": [
+    "Do now",
+    "Schedule",
+    "Delegate",
+    "Drop or batch"
+   ],
+   "items": [
+    {
+     "text": "The investor deck is due to the board in 2 hours",
+     "bucket": 0,
+     "why": "Urgent and important."
+    },
+    {
+     "text": "Planning next quarter's hiring",
+     "bucket": 1,
+     "why": "Important, not urgent: block time for it."
+    },
+    {
+     "text": "Booking a courier for contracts",
+     "bucket": 2,
+     "why": "Urgent, not important for Maria: you handle it."
+    },
+    {
+     "text": "A marketing newsletter",
+     "bucket": 3,
+     "why": "Neither."
+    },
+    {
+     "text": "Maria's annual physical",
+     "bucket": 1,
+     "why": "Important; schedule it before it becomes urgent."
+    },
+    {
+     "text": "Rescheduling a vendor call",
+     "bucket": 2,
+     "why": "Delegate to the VA."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Build the week",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Add the executive's protected time: deep work, lunch and personal commitments",
+    "Add recurring meetings",
+    "Open windows for external meetings, with buffers",
+    "Add admin blocks and the weekly review",
+    "Book meetings into the open windows as requests come in"
+   ],
+   "why": "Priorities first; meetings fill the space that's left."
+  },
+  {
+   "type": "spot",
+   "title": "Calendar check",
+   "prompt": "Mark every problem in Maria's Monday.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "8:00 to 10:00 AM · Deep work (protected)",
+     "bad": false,
+     "why": "Matches her preference."
+    },
+    {
+     "text": "10:00 to 10:30 AM · Vendor intro call",
+     "bad": true,
+     "why": "No meetings on Mondays before 11 AM."
+    },
+    {
+     "text": "11:00 to 12:00 · Team meeting",
+     "bad": false,
+     "why": "After 11 AM."
+    },
+    {
+     "text": "12:00 to 1:00 · Client lunch (Midtown, 30 min away)",
+     "bad": true,
+     "why": "No travel buffer after the 12:00 end of the team meeting."
+    },
+    {
+     "text": "1:00 to 1:30 · Call with \"Sam\" (no link, no agenda)",
+     "bad": true,
+     "why": "Add the link, the full name and the purpose."
+    },
+    {
+     "text": "4:30 to 5:00 PM · Email block",
+     "bad": false,
+     "why": "Admin time."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The double booking",
+   "prompt": "Maria accepted a 2 PM investor call; you'd booked a 2 PM vendor demo. What do you do first?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Confirm the priority, then offer the vendor two new times with the time zone",
+     "best": true,
+     "feedback": "Decide, then move the other meeting politely."
+    },
+    {
+     "text": "Delete the vendor demo without telling anyone",
+     "best": false,
+     "feedback": "Always tell the other party."
+    },
+    {
+     "text": "Keep both and let Maria choose at 2 PM",
+     "best": false,
+     "feedback": "Fix conflicts before they happen."
+    },
+    {
+     "text": "Cancel the investor call",
+     "best": false,
+     "feedback": "It's probably the higher priority; confirm first."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Which technique?",
+   "prompt": "Match each situation to the technique.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Maria keeps getting interrupted during focused work",
+     "right": "Time blocking"
+    },
+    {
+     "left": "A task takes less than two minutes",
+     "right": "The two-minute rule"
+    },
+    {
+     "left": "She struggles to focus for long stretches",
+     "right": "The Pomodoro Technique"
+    },
+    {
+     "left": "Too many low-value meetings",
+     "right": "The 80/20 rule"
+    },
+    {
+     "left": "Meetings always run over into the next one",
+     "right": "Buffer time"
+    }
+   ],
+   "why": "Different problems need different tools."
+  },
+  {
+   "type": "write",
+   "title": "The reschedule message",
+   "prompt": "Write the message to Sam Ortiz moving the 2 PM vendor demo.",
+   "points": 24,
+   "minWords": 25,
+   "context": "Offer Thursday at 11:00 AM or 3:00 PM ET. Apologize for the short notice. Don't share why Maria isn't available.",
+   "model": "Hi Sam, something urgent has come up for Maria at 2:00 PM ET today, so we need to move the demo. Would Thursday at 11:00 AM or 3:00 PM ET work for you? I'm sorry for the short notice, and thank you for your flexibility.",
+   "rubric": [
+    {
+     "criterion": "Says the meeting needs to move, without oversharing",
+     "points": 6,
+     "keywords": [
+      "move",
+      "reschedule",
+      "came up",
+      "urgent"
+     ]
+    },
+    {
+     "criterion": "Offers two specific times",
+     "points": 6,
+     "keywords": [
+      "thursday",
+      "11",
+      "3"
+     ]
+    },
+    {
+     "criterion": "Includes the time zone",
+     "points": 6,
+     "keywords": [
+      "et",
+      "eastern"
+     ]
+    },
+    {
+     "criterion": "Apologizes and stays polite",
+     "points": 6,
+     "keywords": [
+      "sorry",
+      "apolog",
+      "thank"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "calendar-management-training",
+ "pass": 80
+}

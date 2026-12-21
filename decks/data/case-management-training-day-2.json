@@ -243,6 +243,39 @@
   },
   {
    "layout": "content",
+   "kicker": "BI Settlement",
+   "title": "Worked Example: An Audit Findings Log",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Finding 1 · Medical",
+       "text": "ER bill missing from the packet (Metro ER, 09/03, $4,850) · Action: request the itemized bill today · Owner: records"
+      },
+      {
+       "title": "Finding 2 · Red flag",
+       "text": "14-day gap (10/01 to 10/15) · Action: get the client's reason in writing (car in repair, no ride) and the PT note confirming it · Owner: CM"
+      },
+      {
+       "title": "Finding 3 · Liability",
+       "text": "Police report lists the wrong date (09/30) · Action: request an amended report or note the discrepancy for the attorney · Owner: CM"
+      },
+      {
+       "title": "Finding 4 · Liens",
+       "text": "Health insurer lien amount not verified · Action: request a final lien letter · Owner: liens"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Every finding gets an action and an owner. The demand doesn't go out until each one is closed or explained."
+    }
+   ],
+   "notes": "Here's what an audit findings log looks like. Finding one: the ER bill is missing from the packet; request the itemized bill today. Finding two, a red flag: a fourteen-day treatment gap. Get the client's reason in writing, for example the car was in repair, and the therapist's note confirming it. Finding three: the police report lists the wrong date; request an amended report or flag the discrepancy for the attorney. Finding four: the health insurer's lien isn't verified; request a final lien letter. Every finding gets an action and an owner, and the demand doesn't go out until each one is closed or explained."
+  },
+  {
+   "layout": "content",
    "kicker": "Pre-Demand",
    "title": "Final Package Readiness",
    "blocks": [
@@ -762,6 +795,28 @@
   {
    "layout": "content",
    "kicker": "BI Settlement",
+   "title": "Worked Example: Bracketing in Numbers",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Demand: $100,000 · First offer: $30,000 · Gap: $70,000",
+      "CM (with the attorney's authority): \"If I can get the attorney into the $80s, can you get into the $50s?\"",
+      "Adjuster: \"I can do $45,000, maybe $50,000 with my manager.\"",
+      "New bracket: $50,000 to $80,000 · Midpoint: $65,000",
+      "Final, with client approval through the attorney: $62,500"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Only the attorney sets authority, and only the client accepts an offer. The CM carries the numbers, never decides them."
+    }
+   ],
+   "notes": "Here's bracketing in numbers. The demand is one hundred thousand and the first offer is thirty thousand, a seventy-thousand-dollar gap. With the attorney's authority, the case manager proposes a bracket: if I can get the attorney into the eighties, can you get into the fifties? The adjuster says forty-five, maybe fifty with a manager. Now the bracket is fifty to eighty, with a midpoint of sixty-five. The case settles at sixty-two thousand five hundred, with the client's approval through the attorney. Remember: only the attorney sets authority, and only the client accepts an offer. The case manager carries the numbers, but never decides them."
+  },
+  {
+   "layout": "content",
+   "kicker": "BI Settlement",
    "title": "Common Adjuster \"Stall Tactics\"",
    "blocks": [
     {
@@ -1014,6 +1069,47 @@
   {
    "layout": "content",
    "kicker": "BI Settlement",
+   "title": "Worked Example: Gross to Net",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Example only. Fees and costs follow each client's own agreement."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Gross settlement",
+       "text": "$62,500"
+      },
+      {
+       "title": "Attorney fee (33⅓%)",
+       "text": "−$20,833.33"
+      },
+      {
+       "title": "Case costs (receipts on file)",
+       "text": "−$1,250.00"
+      },
+      {
+       "title": "Medical liens after reductions",
+       "text": "−$14,200.00"
+      },
+      {
+       "title": "Net to client",
+       "text": "$26,216.67"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check every line against its source: fee agreement, cost receipts and final lien letters. The client signs before any money moves."
+    }
+   ],
+   "notes": "Here's a gross-to-net example. The gross settlement is sixty-two thousand five hundred. The attorney fee at a third is twenty thousand eight hundred thirty-three dollars and thirty-three cents. Case costs, backed by receipts, are twelve hundred fifty. Medical liens after reductions are fourteen thousand two hundred. That leaves twenty-six thousand two hundred sixteen dollars and sixty-seven cents for the client. As the case manager, check every line against its source: the fee agreement, the cost receipts and the final lien letters. And the client signs before any money moves."
+  },
+  {
+   "layout": "content",
+   "kicker": "BI Settlement",
    "title": "The Dismissal (The \"Court\" Filing)",
    "subtitle": "The Execution",
    "blocks": [
@@ -1142,6 +1238,69 @@
     }
    ],
    "notes": "You are in a critical situation with a liability case against Apex Delivery Services. Key points include:\n\n- John Doe, injured in an accident, is about to sign a release for a $100,000 settlement.\n- New medical evidence reveals permanent nerve damage and a 5% Whole Person Impairment rating.\n- Apex has a $1,000,000 commercial policy, but the team mistakenly anchored to a lower settlement.\n- John is frustrated and threatens to fire you if you don't pursue the case.\n- Pressuring him to sign risks legal issues due to a hidden indemnity clause and a statutory lien.\n- The adjuster demands the signed release in 5 minutes, or the $100,000 offer is revoked.\n- Apex is out of business, leaving only the insurance policy as an asset.\n\nYour immediate action plan should involve:\n1. Calmly communicate with John, explaining the new medical findings.\n2. Advise him against signing the release and discuss the potential for greater compensation.\n3. Contact the adjuster to request an extension, citing the new evidence and the need for proper evaluation.\n4. Prepare to file a lawsuit against Apex to secure the higher policy limit.\n5. Document all communications and decisions to protect against malpractice claims."
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "cm-day-2",
+    "title": "Audit, Negotiate, Settle",
+    "note": "7 tasks · about 25 minutes"
+   },
+   "title": "Practical: Audit, Negotiate, Settle",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In the Skills Lab you'll take a file from audit to settlement:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Spot the audit red flags",
+      "Sort what the demand packet needs",
+      "Work out a PIP set-off",
+      "Work out a bracket",
+      "Spot adjuster stall tactics",
+      "Calculate gross to net",
+      "Write the gap explanation for the demand"
+     ]
+    }
+   ],
+   "notes": "Open the Skills Lab for this lesson's first Practical. You'll spot audit red flags, build the demand packet checklist, work out a PIP set-off and a bracket, spot stall tactics, calculate gross to net, and write a treatment-gap explanation that our AI coach scores. Aim for eighty percent."
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "packet",
+    "title": "Packet Assembly",
+    "note": "Simulator · about 20 minutes"
+   },
+   "title": "Practical: Assemble the Demand Packet",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Now assemble a complete demand packet in the Packet Assembly simulator, in the right order, with nothing missing."
+    }
+   ],
+   "notes": "Next, open Packet Assembly and build a complete demand packet in the right order, with nothing missing. Then come back for the Knowledge Check."
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for Case Management Training Day 2. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
    "layout": "content",

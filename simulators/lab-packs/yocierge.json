@@ -1,0 +1,105 @@
+{
+ "title": "Order Records in YoCierge",
+ "skill": "Ordering and checking records through YoCierge",
+ "minutes": 10,
+ "brief": "You need Core PT records for Jane Rivera (DOB 04/12/1988), dates of service 09/08/2026 to 11/24/2026. You have her signed HIPAA.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "Order the records",
+   "prompt": "Put the steps in order.",
+   "points": 25,
+   "steps": [
+    "Click Order Records and search for the client",
+    "Uncheck the YIPAA box (you're using your own HIPAA)",
+    "Enter the patient's details",
+    "Upload the signed HIPAA",
+    "Select the provider and dates of service",
+    "Audit, then submit"
+   ],
+   "why": "The YoCierge order flow."
+  },
+  {
+   "type": "spot",
+   "title": "Input errors",
+   "prompt": "Mark every error in this order.",
+   "points": 30,
+   "segments": [
+    {
+     "text": "Patient: Jane Rivera · DOB 04/12/1988",
+     "bad": false,
+     "why": "Correct."
+    },
+    {
+     "text": "\"Check if using YIPAA form\": checked",
+     "bad": true,
+     "why": "Uncheck it when uploading your own HIPAA."
+    },
+    {
+     "text": "Provider: Core PT",
+     "bad": false,
+     "why": "Correct."
+    },
+    {
+     "text": "Dates of service: 09/08/2026 to 10/24/2026",
+     "bad": true,
+     "why": "Should run to 11/24/2026."
+    },
+    {
+     "text": "HIPAA uploaded: signed, legible, current",
+     "bad": false,
+     "why": "Correct."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Check what arrived",
+   "prompt": "Sort each finding.",
+   "points": 25,
+   "buckets": [
+    "Ready to save",
+    "Follow up first"
+   ],
+   "items": [
+    {
+     "text": "All 24 visits from 09/08 to 11/24, with Jane's name and DOB on each page",
+     "bucket": 0,
+     "why": "Complete and correct."
+    },
+    {
+     "text": "Records for a different Jane Rivera, different DOB",
+     "bucket": 1,
+     "why": "Wrong patient: report it."
+    },
+    {
+     "text": "Visits only through 10/15",
+     "bucket": 1,
+     "why": "Missing dates of service."
+    },
+    {
+     "text": "Records arrived but no itemized bill, though you ordered both",
+     "bucket": 1,
+     "why": "Follow up for the bill."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Name the file",
+   "prompt": "Use Client_Provider_Type_MM-DD-YYYY_to_MM-DD-YYYY.",
+   "points": 20,
+   "fields": [
+    {
+     "label": "File name",
+     "accept": [
+      "Rivera_CorePT_Records_09-08-2026_to_11-24-2026"
+     ],
+     "why": "Client, provider, type and the date range."
+    }
+   ]
+  }
+ ],
+ "lesson": "yocierge",
+ "pass": 80
+}

@@ -1,0 +1,124 @@
+{
+ "title": "Duplicates and ChartSwap",
+ "skill": "Lienholders, duplicate liens and ChartSwap requests",
+ "minutes": 15,
+ "brief": "You verify liens for Jane Rivera (DOL 09/03/2026). Several entities have sent lien notices.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "Lienholders",
+   "prompt": "Match each lienholder to its typical claim.",
+   "points": 16,
+   "pairs": [
+    {
+     "left": "Hospital",
+     "right": "Unpaid emergency or inpatient care"
+    },
+    {
+     "left": "Health insurer",
+     "right": "Reimbursement for accident-related care it paid"
+    },
+    {
+     "left": "Auto insurer (PIP/MedPay)",
+     "right": "Recovery of medical payments it made"
+    },
+    {
+     "left": "Government program",
+     "right": "Medicare or Medicaid recovery"
+    },
+    {
+     "left": "Factoring company",
+     "right": "A provider's account it bought"
+    }
+   ],
+   "why": "Know who's claiming and why."
+  },
+  {
+   "type": "spot",
+   "title": "Spot the duplicate",
+   "prompt": "Mark the entries that may be the same debt twice.",
+   "points": 20,
+   "segments": [
+    {
+     "text": "Core PT · DOS 09/08 to 11/24/2026 · $3,100",
+     "bad": true,
+     "why": "Same dates and amount as the funding company's lien."
+    },
+    {
+     "text": "Metro ER · DOS 09/03/2026 · $0",
+     "bad": false,
+     "why": "Separate provider."
+    },
+    {
+     "text": "MedRecovery Funding · \"Core PT services 09/08 to 11/24/2026\" · $3,100",
+     "bad": true,
+     "why": "Likely the same account, sold."
+    },
+    {
+     "text": "Pain Center · DOS 11/05/2026 · $1,450",
+     "bad": false,
+     "why": "Separate debt."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Duplicate check",
+   "prompt": "Put the steps in order.",
+   "points": 20,
+   "steps": [
+    "Compare provider, dates and amounts across lien notices",
+    "Call the original provider to ask whether the account was sold or assigned",
+    "Get the assignment in writing",
+    "Update the tracker to one debt and one current holder",
+    "Pay only the verified holder at disbursement"
+   ],
+   "why": "Compare, confirm, document, track, pay once."
+  },
+  {
+   "type": "order",
+   "title": "ChartSwap request",
+   "prompt": "Put the ChartSwap steps in order.",
+   "points": 20,
+   "steps": [
+    "Sign in to ChartSwap",
+    "Start a new request and identify the provider",
+    "Enter the patient details and dates",
+    "Upload the request letter and HIPAA",
+    "Submit, pay any fee, and track the request",
+    "Download and save the documents"
+   ],
+   "why": "The ChartSwap request flow."
+  },
+  {
+   "type": "choose",
+   "title": "Who gets paid?",
+   "prompt": "Core PT confirms in writing that it sold Jane's account to MedRecovery Funding on 12/15/2026.",
+   "points": 24,
+   "options": [
+    {
+     "text": "Pay MedRecovery Funding the verified balance, once, and note the assignment in the file",
+     "best": true,
+     "feedback": "The current holder gets paid, once."
+    },
+    {
+     "text": "Pay both to be safe",
+     "best": false,
+     "feedback": "That double-pays the same debt from the client's money."
+    },
+    {
+     "text": "Pay Core PT",
+     "best": false,
+     "feedback": "They no longer hold the account."
+    },
+    {
+     "text": "Pay neither",
+     "best": false,
+     "feedback": "The debt still has to be resolved."
+    }
+   ]
+  }
+ ],
+ "lesson": "lien-balance-verification-day-3",
+ "pass": 80
+}

@@ -1,0 +1,267 @@
+{
+ "title": "Take the Intake",
+ "skill": "Intake forms, conflict checks, the intake packet and fees",
+ "minutes": 20,
+ "brief": "You're the intake specialist at Lone Star Injury Law in Dallas, Texas (Central time). A new caller, Diego Morales, was hurt in a crash.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Fill in the intake form",
+   "prompt": "Fill in the form from the call notes.",
+   "points": 18,
+   "source": {
+    "title": "Call notes",
+    "text": "Caller Diego Morales, cell (469) 555-0177. Hit on 12/18/2026 at about 7:30 AM at Main St. and Elm St., Dallas, by a delivery van from Northline Freight; driver Paul Grant. Dallas PD came, report #26-118842. Diego went to Baylor ER that day with neck and back pain. His insurer is Statewide; the van's insurer is Atlas Commercial."
+   },
+   "fields": [
+    {
+     "label": "Date of loss (YYYY-MM-DD)",
+     "kind": "date",
+     "accept": [
+      "2026-12-18"
+     ],
+     "why": "12/18/2026."
+    },
+    {
+     "label": "Police report number",
+     "accept": [
+      "26-118842"
+     ],
+     "why": "Copy it exactly."
+    },
+    {
+     "label": "At-fault party's insurer",
+     "accept": [
+      "Atlas Commercial",
+      "Atlas"
+     ],
+     "why": "The van's insurer."
+    },
+    {
+     "label": "Where he was treated first",
+     "accept": [
+      "Baylor ER",
+      "Baylor",
+      "Baylor emergency room"
+     ],
+     "why": "First treatment that day."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Minimum first",
+   "prompt": "Which details do you get in the first minute, in case the call drops?",
+   "points": 12,
+   "buckets": [
+    "Minimum: get first",
+    "Later in the call"
+   ],
+   "items": [
+    {
+     "text": "Caller's full name",
+     "bucket": 0,
+     "why": "So you know who to call back."
+    },
+    {
+     "text": "Best phone number",
+     "bucket": 0,
+     "why": "To reach them if the call drops."
+    },
+    {
+     "text": "Estimated date of loss",
+     "bucket": 0,
+     "why": "Checks timing and urgency."
+    },
+    {
+     "text": "Vehicle make and model",
+     "bucket": 1,
+     "why": "Useful, but it can wait."
+    },
+    {
+     "text": "Employer and job title",
+     "bucket": 1,
+     "why": "Needed for lost wages later."
+    },
+    {
+     "text": "Email address",
+     "bucket": 0,
+     "why": "For confirmations and the packet."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Names for the conflict check",
+   "prompt": "From the call notes, list the parties to run through the conflict check.",
+   "points": 12,
+   "fields": [
+    {
+     "label": "The company involved",
+     "accept": [
+      "Northline Freight",
+      "Northline"
+     ],
+     "why": "Companies are checked too."
+    },
+    {
+     "label": "The other driver",
+     "accept": [
+      "Paul Grant"
+     ],
+     "why": "Every person involved."
+    },
+    {
+     "label": "The at-fault insurer",
+     "accept": [
+      "Atlas Commercial",
+      "Atlas"
+     ],
+     "why": "Insurance carrier conflicts are often overlooked."
+    }
+   ],
+   "source": {
+    "title": "Call notes",
+    "text": "Caller Diego Morales, cell (469) 555-0177. Hit on 12/18/2026 at about 7:30 AM at Main St. and Elm St., Dallas, by a delivery van from Northline Freight; driver Paul Grant. Dallas PD came, report #26-118842. Diego went to Baylor ER that day with neck and back pain. His insurer is Statewide; the van's insurer is Atlas Commercial."
+   }
+  },
+  {
+   "type": "choose",
+   "title": "A conflict hit",
+   "prompt": "Northline Freight shows up in the CRM as a party on another matter. What do you do?",
+   "points": 14,
+   "options": [
+    {
+     "text": "Flag it to the attorney before booking; tell Diego the firm will follow up",
+     "best": true,
+     "feedback": "You flag; the attorney decides."
+    },
+    {
+     "text": "Tell Diego the firm represents Northline so it can't help",
+     "best": false,
+     "feedback": "Never reveal another client or matter."
+    },
+    {
+     "text": "Ignore it and book the consultation",
+     "best": false,
+     "feedback": "Conflicts must be cleared first."
+    },
+    {
+     "text": "Decide it's waivable and book anyway",
+     "best": false,
+     "feedback": "Only the attorney decides on waivers."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "The intake packet",
+   "prompt": "Match each document to its purpose.",
+   "points": 14,
+   "pairs": [
+    {
+     "left": "Agreement for representation",
+     "right": "Hires the firm and sets the fee terms"
+    },
+    {
+     "left": "HIPAA authorization",
+     "right": "Lets providers release health records to the firm"
+    },
+    {
+     "left": "Affidavit of consent for police report",
+     "right": "Lets the firm get the police report"
+    },
+    {
+     "left": "Medicare/Medicaid consent",
+     "right": "Lets the firm get Medicare or Medicaid information"
+    },
+    {
+     "left": "Notice of termination",
+     "right": "Tells a previous attorney the client is changing firms"
+    },
+    {
+     "left": "Waiver of conflict of interest",
+     "right": "Client's informed consent when a conflict exists"
+    }
+   ],
+   "why": "The intake packet gives the firm what it needs to start the case."
+  },
+  {
+   "type": "fields",
+   "title": "Contingency fee example",
+   "prompt": "Example only: a 33⅓% contingency fee, and costs paid from the client's share. Work it out.",
+   "points": 12,
+   "source": {
+    "title": "Example",
+    "text": "Settlement: $30,000\nFee: one third\nCase costs: $900"
+   },
+   "fields": [
+    {
+     "label": "Attorney fee ($)",
+     "kind": "money",
+     "accept": [
+      "10000"
+     ],
+     "why": "$30,000 ÷ 3."
+    },
+    {
+     "label": "Client's share before medical bills ($)",
+     "kind": "money",
+     "accept": [
+      "19100"
+     ],
+     "why": "$30,000 − $10,000 − $900."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Close the call",
+   "prompt": "Write how you close the call with Diego.",
+   "points": 18,
+   "minWords": 30,
+   "context": "The conflict check is pending. The firm will call him back by 3 PM Central today. Ask him to have his photos, the police report number and his insurance card ready.",
+   "model": "Thank you, Diego. I have everything I need for now. Our office will review your information and call you back by 3 PM Central today. In the meantime, please have your photos, the police report number and your insurance card ready. Is (469) 555-0177 still the best number to reach you?",
+   "rubric": [
+    {
+     "criterion": "Thanks him by name",
+     "points": 4,
+     "keywords": [
+      "thank",
+      "diego"
+     ]
+    },
+    {
+     "criterion": "Commits to a specific follow-up time",
+     "points": 5,
+     "keywords": [
+      "3 pm",
+      "3:00",
+      "today",
+      "call you back"
+     ]
+    },
+    {
+     "criterion": "Tells him what to have ready",
+     "points": 5,
+     "keywords": [
+      "photos",
+      "police report",
+      "insurance card"
+     ]
+    },
+    {
+     "criterion": "Confirms the best contact number",
+     "points": 4,
+     "keywords": [
+      "number",
+      "555-0177",
+      "reach"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "the-intake-specialist-role",
+ "pass": 80
+}

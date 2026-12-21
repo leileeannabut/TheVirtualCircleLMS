@@ -1,0 +1,192 @@
+{
+ "title": "Draft the Demand Sections",
+ "skill": "Demand letter anatomy, documents, tone and damages",
+ "minutes": 20,
+ "brief": "You're drafting the demand for Jane Rivera (DOL 09/03/2026), rear-ended by Kevin Tran, insured by Atlas Mutual (BI limit $50,000).",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "Section order",
+   "prompt": "Put these demand sections in order.",
+   "points": 14,
+   "steps": [
+    "Header and recipient information",
+    "Statement of representation",
+    "Enclosures",
+    "Insurance coverage",
+    "Cause of injury",
+    "Injuries and medical treatment",
+    "Current status",
+    "Medical expenses and damages",
+    "Past and future pain and suffering",
+    "Settlement demand",
+    "Conclusion and signature"
+   ],
+   "why": "The anatomy of a demand letter."
+  },
+  {
+   "type": "match",
+   "title": "Supporting documents",
+   "prompt": "Match each document to the section it supports.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Declarations page",
+     "right": "Insurance coverage"
+    },
+    {
+     "left": "Crash report and citation",
+     "right": "Cause of injury"
+    },
+    {
+     "left": "Employer wage letter",
+     "right": "Lost wages"
+    },
+    {
+     "left": "Itemized bills",
+     "right": "Medical expenses and damages"
+    },
+    {
+     "left": "Client impact statement",
+     "right": "Pain and suffering, duties under duress"
+    }
+   ],
+   "why": "Every section points to a document."
+  },
+  {
+   "type": "sort",
+   "title": "Which demand type?",
+   "prompt": "Sort each case.",
+   "points": 12,
+   "buckets": [
+    "BI",
+    "UM",
+    "UIM",
+    "Premises liability"
+   ],
+   "items": [
+    {
+     "text": "Rear-ended by an insured driver with enough coverage",
+     "bucket": 0,
+     "why": "Bodily injury liability claim."
+    },
+    {
+     "text": "Hit by a driver with no insurance",
+     "bucket": 1,
+     "why": "Uninsured motorist."
+    },
+    {
+     "text": "Damages exceed the at-fault driver's limits",
+     "bucket": 2,
+     "why": "Underinsured motorist."
+    },
+    {
+     "text": "Slipped on an unmarked wet floor in a store",
+     "bucket": 3,
+     "why": "Property owner's liability."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Tone check",
+   "prompt": "Mark every line with a tone problem.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "\"Our office represents Jane Rivera for injuries from the September 3, 2026 collision.\"",
+     "bad": false,
+     "why": "Clear and professional."
+    },
+    {
+     "text": "\"Your insured was an idiot behind the wheel.\"",
+     "bad": true,
+     "why": "Insulting."
+    },
+    {
+     "text": "\"Ms. Rivera's MRI shows an L4-L5 herniation (Exhibit 7).\"",
+     "bad": false,
+     "why": "Factual and supported."
+    },
+    {
+     "text": "\"Pay now or we'll make you regret it.\"",
+     "bad": true,
+     "why": "A threat."
+    },
+    {
+     "text": "\"We look forward to your response within 30 days.\"",
+     "bad": false,
+     "why": "Polite with a deadline."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Economic damages",
+   "prompt": "Total the economic damages.",
+   "points": 14,
+   "source": {
+    "title": "Exhibits",
+    "text": "Past medical: $13,970.00\nFuture medical: $3,500.00\nLost wages: $2,960.00\nMileage: $114.91"
+   },
+   "fields": [
+    {
+     "label": "Total economic damages ($)",
+     "kind": "money",
+     "accept": [
+      "20544.91"
+     ],
+     "why": "13,970 + 3,500 + 2,960 + 114.91."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Current status",
+   "prompt": "Write the current status section.",
+   "points": 24,
+   "minWords": 35,
+   "context": "Last orthopedic visit 01/14/2027 (Dr. Patel): low back pain 4/10, worse after sitting more than 30 minutes; may need a repeat injection. She has returned to work but avoids lifting more than 15 pounds.",
+   "model": "As of her most recent orthopedic visit on January 14, 2027, Ms. Rivera reports low back pain of 4/10 that worsens after sitting for more than 30 minutes. Dr. Patel notes she may need a repeat injection. She has returned to work but avoids lifting more than 15 pounds.",
+   "rubric": [
+    {
+     "criterion": "Date and source of the latest visit",
+     "points": 6,
+     "keywords": [
+      "01/14",
+      "january 14",
+      "patel"
+     ]
+    },
+    {
+     "criterion": "Current pain level and triggers",
+     "points": 6,
+     "keywords": [
+      "4/10",
+      "sitting",
+      "30 minutes"
+     ]
+    },
+    {
+     "criterion": "Possible future care",
+     "points": 6,
+     "keywords": [
+      "repeat injection",
+      "injection"
+     ]
+    },
+    {
+     "criterion": "Effect on daily life or work",
+     "points": 6,
+     "keywords": [
+      "work",
+      "lifting",
+      "15 pounds"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "medsum-and-demand-day-4-demand-overview",
+ "pass": 80
+}

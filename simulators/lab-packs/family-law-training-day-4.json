@@ -1,0 +1,137 @@
+{
+ "title": "Sensitive Family Matters",
+ "skill": "Protective orders, grandparents' rights, surrogacy and cohabitation",
+ "minutes": 15,
+ "brief": "You're a legal assistant at a family law firm. You handle intake for protective orders, grandparents' rights, surrogacy, cohabitation and juvenile matters.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "A caller in danger",
+   "prompt": "Put the steps in order.",
+   "points": 20,
+   "steps": [
+    "If in immediate danger, tell them to call 911",
+    "Listen calmly without judging",
+    "Confirm a safe way to contact them",
+    "Share the hotline number",
+    "Route urgently to the attorney or protective order process",
+    "Document the facts objectively and confidentially"
+   ],
+   "why": "Safety first, then help, then documentation."
+  },
+  {
+   "type": "fields",
+   "title": "Hotline",
+   "prompt": "Type the National Domestic Violence Hotline phone number.",
+   "points": 14,
+   "fields": [
+    {
+     "label": "Phone number",
+     "accept": [
+      "1-800-799-7233",
+      "18007997233",
+      "800-799-7233",
+      "1 800 799 7233"
+     ],
+     "why": "1-800-799-7233 (or text START to 88788)."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Matter types",
+   "prompt": "Match each situation.",
+   "points": 20,
+   "pairs": [
+    {
+     "left": "A grandmother wants visitation after her son's divorce",
+     "right": "Grandparents' rights"
+    },
+    {
+     "left": "A couple using a gestational carrier",
+     "right": "Surrogacy and reproductive law"
+    },
+    {
+     "left": "An unmarried couple splitting up who own a house together",
+     "right": "Cohabitation"
+    },
+    {
+     "left": "A 15-year-old charged with shoplifting",
+     "right": "Juvenile law"
+    },
+    {
+     "left": "A spouse fears for her safety",
+     "right": "Protective order"
+    }
+   ],
+   "why": "Route each matter correctly."
+  },
+  {
+   "type": "sort",
+   "title": "Facts to record",
+   "prompt": "Which details belong in the intake note for a protective order inquiry?",
+   "points": 22,
+   "buckets": [
+    "Record it",
+    "Leave out"
+   ],
+   "items": [
+    {
+     "text": "Dates and descriptions of incidents, in the caller's words",
+     "bucket": 0,
+     "why": "Objective facts."
+    },
+    {
+     "text": "Children in the home",
+     "bucket": 0,
+     "why": "Affects custody issues."
+    },
+    {
+     "text": "Existing orders or police reports",
+     "bucket": 0,
+     "why": "Relevant history."
+    },
+    {
+     "text": "Your opinion of the caller's spouse",
+     "bucket": 1,
+     "why": "Opinions stay out."
+    },
+    {
+     "text": "Safe contact number and times",
+     "bucket": 0,
+     "why": "Essential for follow-up."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Legal status",
+   "prompt": "A caller says: \"We lived together for 10 years, so we're common-law married, right?\"",
+   "points": 24,
+   "options": [
+    {
+     "text": "\"That depends on your state's law. I'll note your situation and book you with the attorney.\"",
+     "best": true,
+     "feedback": "Record facts; the attorney determines status."
+    },
+    {
+     "text": "\"Yes, after 7 years you're married.\"",
+     "best": false,
+     "feedback": "A common myth, and legal advice."
+    },
+    {
+     "text": "\"No, that's not a thing.\"",
+     "best": false,
+     "feedback": "Some states recognize it."
+    },
+    {
+     "text": "\"Look it up online.\"",
+     "best": false,
+     "feedback": "Unhelpful."
+    }
+   ]
+  }
+ ],
+ "lesson": "family-law-training-day-4",
+ "pass": 80
+}

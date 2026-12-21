@@ -1,0 +1,183 @@
+{
+ "title": "Open Subrogation",
+ "skill": "Identifying and opening health insurance subrogation",
+ "minutes": 15,
+ "brief": "You handle health insurance subrogation for Jane Rivera, rear-ended on 09/03/2026. She has employer health insurance through BlueCross.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "Jargon",
+   "prompt": "Match each term.",
+   "points": 14,
+   "pairs": [
+    {
+     "left": "Subro",
+     "right": "Subrogation: the insurer's right to be repaid"
+    },
+    {
+     "left": "LOR",
+     "right": "Letter of representation"
+    },
+    {
+     "left": "DOL",
+     "right": "Date of loss"
+    },
+    {
+     "left": "EMS",
+     "right": "Emergency medical services"
+    },
+    {
+     "left": "UIM",
+     "right": "Underinsured motorist coverage"
+    }
+   ],
+   "why": "You'll use these every day."
+  },
+  {
+   "type": "sort",
+   "title": "Find every bill",
+   "prompt": "Which bills could come from Jane's ambulance ride and ER visit?",
+   "points": 14,
+   "buckets": [
+    "Likely bill",
+    "Not from this visit"
+   ],
+   "items": [
+    {
+     "text": "Ambulance (EMS)",
+     "bucket": 0,
+     "why": "Separate bill."
+    },
+    {
+     "text": "Hospital facility charge",
+     "bucket": 0,
+     "why": "Separate bill."
+    },
+    {
+     "text": "ER physician group",
+     "bucket": 0,
+     "why": "Often billed separately."
+    },
+    {
+     "text": "Radiologist who read the CT",
+     "bucket": 0,
+     "why": "Often billed separately."
+    },
+    {
+     "text": "Her dentist's annual cleaning",
+     "bucket": 1,
+     "why": "Unrelated."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "When to initiate",
+   "prompt": "When should subrogation be opened with the health plan?",
+   "points": 12,
+   "options": [
+    {
+     "text": "When the health plan has paid or will pay accident-related bills",
+     "best": true,
+     "feedback": "That's when it has a right to recover."
+    },
+    {
+     "text": "On every case, even if the client has no health insurance",
+     "best": false,
+     "feedback": "No plan, no subrogation."
+    },
+    {
+     "text": "Only after settlement",
+     "best": false,
+     "feedback": "Too late; the lien must be known before settlement."
+    },
+    {
+     "text": "Never",
+     "best": false,
+     "feedback": "Ignoring it causes problems at disbursement."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Opening steps",
+   "prompt": "Put the steps in order.",
+   "points": 14,
+   "steps": [
+    "Call the plan's subrogation line with the member details and date of loss",
+    "Send the LOR and HIPAA the same day",
+    "Get the analyst's contact details and the subrogation file number",
+    "Calendar a 30-day follow-up for the itemized lien",
+    "Review the lien against the records when it arrives"
+   ],
+   "why": "Notify, authorize, record, follow up, verify."
+  },
+  {
+   "type": "sort",
+   "title": "What does the analyst need?",
+   "prompt": "Sort each item.",
+   "points": 12,
+   "buckets": [
+    "Give it",
+    "Don't give without attorney approval"
+   ],
+   "items": [
+    {
+     "text": "Member name, ID and date of birth",
+     "bucket": 0,
+     "why": "Identifies the member."
+    },
+    {
+     "text": "Date of loss and type of accident",
+     "bucket": 0,
+     "why": "Identifies the claim."
+    },
+    {
+     "text": "LOR and HIPAA",
+     "bucket": 0,
+     "why": "Authorizes communication."
+    },
+    {
+     "text": "The at-fault driver's insurance details",
+     "bucket": 1,
+     "why": "Ask the attorney first."
+    },
+    {
+     "text": "The firm's settlement strategy",
+     "bucket": 1,
+     "why": "Never shared."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Bills sent to the client",
+   "prompt": "Jane gets a bill from the ER physician group threatening collections. What do you do?",
+   "points": 14,
+   "options": [
+    {
+     "text": "Get the bill, confirm it was submitted to her health insurance, and send the provider our LOR and her insurance details",
+     "best": true,
+     "feedback": "Getting it billed to insurance protects her credit."
+    },
+    {
+     "text": "Tell her to ignore it",
+     "best": false,
+     "feedback": "Ignored bills can go to collections."
+    },
+    {
+     "text": "Tell her to pay it in full now",
+     "best": false,
+     "feedback": "It should go to insurance first."
+    },
+    {
+     "text": "Wait until settlement",
+     "best": false,
+     "feedback": "Collections can hurt her credit meanwhile."
+    }
+   ]
+  }
+ ],
+ "lesson": "health-insurance-subrogation-day-1",
+ "pass": 80
+}

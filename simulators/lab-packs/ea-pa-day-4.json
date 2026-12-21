@@ -1,0 +1,245 @@
+{
+ "title": "The Admin Command Center",
+ "skill": "Data entry, files, email triage, privilege and research",
+ "minutes": 20,
+ "brief": "You're the EA to Maria Chen, CEO of Brightline Health in Boston (Eastern time). You manage her inbox with delegated access, her shared drive and her research requests.",
+ "tasks": [
+  {
+   "type": "spot",
+   "title": "Data entry check",
+   "prompt": "Compare the CRM entry with the business card. Mark every error.",
+   "points": 14,
+   "source": {
+    "title": "Business card",
+    "text": "Dr. Lena Ortiz · Chief Medical Officer · Northside Clinics · (617) 555-0193 · lortiz@northsideclinics.com · Boston, MA"
+   },
+   "segments": [
+    {
+     "text": "Name: Lena Ortiz",
+     "bad": false,
+     "why": "Matches."
+    },
+    {
+     "text": "Title: Chief Marketing Officer",
+     "bad": true,
+     "why": "She's Chief Medical Officer."
+    },
+    {
+     "text": "Phone: (617) 555-0139",
+     "bad": true,
+     "why": "Transposed digits: 0193."
+    },
+    {
+     "text": "Email: lortiz@northsideclinics.com",
+     "bad": false,
+     "why": "Matches."
+    },
+    {
+     "text": "City: MA · State: Boston",
+     "bad": true,
+     "why": "City and state are swapped."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Name the files",
+   "prompt": "Use Client_DocumentType_YYYY-MM-DD_vX. Type each name with no extension.",
+   "points": 14,
+   "source": {
+    "title": "Files",
+    "text": "1. Northside Clinics services agreement, second draft, dated March 4, 2026\n2. Acme partnership proposal, final version, dated February 27, 2026"
+   },
+   "fields": [
+    {
+     "label": "File 1",
+     "accept": [
+      "Northside_ServicesAgreement_2026-03-04_v2",
+      "NorthsideClinics_ServicesAgreement_2026-03-04_v2",
+      "Northside_Services Agreement_2026-03-04_v2"
+     ],
+     "why": "Client, type, date, version."
+    },
+    {
+     "label": "File 2",
+     "accept": [
+      "Acme_PartnershipProposal_2026-02-27_Final",
+      "Acme_PartnershipProposal_2026-02-27_vFinal",
+      "Acme_Partnership Proposal_2026-02-27_Final"
+     ],
+     "why": "Final replaces the version number."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Triage by tier",
+   "prompt": "Sort each email.",
+   "points": 14,
+   "buckets": [
+    "Tier 1: notify now",
+    "Tier 2: draft in 2 to 4 hours",
+    "Tier 3: handle or file"
+   ],
+   "items": [
+    {
+     "text": "Court clerk: hearing moved to tomorrow 9 AM",
+     "bucket": 0,
+     "why": "Legal deadline."
+    },
+    {
+     "text": "Reporter asking for comment by 5 PM",
+     "bucket": 0,
+     "why": "Media inquiry."
+    },
+    {
+     "text": "Partnership proposal from Acme",
+     "bucket": 1,
+     "why": "Strategic opportunity."
+    },
+    {
+     "text": "Board member asking for Q1 numbers next week",
+     "bucket": 1,
+     "why": "Board communication."
+    },
+    {
+     "text": "Meeting confirmation for Thursday",
+     "bucket": 2,
+     "why": "Accept and calendar."
+    },
+    {
+     "text": "Uber receipt",
+     "bucket": 2,
+     "why": "Label and file."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "A privileged email",
+   "prompt": "Outside counsel emails Maria legal advice about a dispute, marked \"Privileged & Confidential\". A vendor in the thread asks you to forward it to them.",
+   "points": 14,
+   "options": [
+    {
+     "text": "Don't forward it; tell Maria, and let counsel decide what can be shared",
+     "best": true,
+     "feedback": "Forwarding to a third party can waive privilege."
+    },
+    {
+     "text": "Forward it; the vendor is involved",
+     "best": false,
+     "feedback": "Third parties can break attorney-client privilege."
+    },
+    {
+     "text": "Reply-all with your summary",
+     "best": false,
+     "feedback": "Same risk."
+    },
+    {
+     "text": "Delete it",
+     "best": false,
+     "feedback": "Never delete legal correspondence."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Build the search",
+   "prompt": "Write a Google search for each.",
+   "points": 12,
+   "fields": [
+    {
+     "label": "The exact phrase executive retreat, but not wedding",
+     "accept": [
+      "\"executive retreat\" -wedding",
+      "\"executive retreat\" NOT wedding"
+     ],
+     "why": "Quotes for the phrase; minus (or NOT) excludes."
+    },
+    {
+     "label": "PDFs about vendor due diligence on sec.gov",
+     "accept": [
+      "\"vendor due diligence\" site:sec.gov filetype:pdf",
+      "vendor due diligence site:sec.gov filetype:pdf",
+      "\"vendor due diligence\" filetype:pdf site:sec.gov"
+     ],
+     "why": "site: and filetype: narrow the results."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Who gets access?",
+   "prompt": "Match each folder to the right access.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Board minutes",
+     "right": "Maria, the board secretary and you only"
+    },
+    {
+     "left": "Company holiday schedule",
+     "right": "Everyone in the company, view only"
+    },
+    {
+     "left": "Salary spreadsheet",
+     "right": "Maria and HR only"
+    },
+    {
+     "left": "Draft press release",
+     "right": "Maria, communications and you, edit"
+    }
+   ],
+   "why": "Role-based access: only the people who need it."
+  },
+  {
+   "type": "write",
+   "title": "Morning briefing",
+   "prompt": "Write Maria's morning email briefing.",
+   "points": 20,
+   "minWords": 35,
+   "context": "Overnight: 2 client escalations (you drafted replies), a vendor contract awaiting her approval that expires Friday, a media request from Business Today due tomorrow, 3 meeting confirmations secured, and Finance flagged an $8,450 payment discrepancy.",
+   "model": "Good morning, Maria. Needs you: 1. Vendor contract approval, expires Friday. 2. Business Today media request, deadline tomorrow; shall I route it to communications? 3. Finance flagged an $8,450 payment discrepancy. Ready for review: replies drafted for 2 client escalations. Done: 3 meetings confirmed.",
+   "rubric": [
+    {
+     "criterion": "Leads with what needs her decision",
+     "points": 5,
+     "keywords": [
+      "needs you",
+      "decision",
+      "approve",
+      "approval"
+     ]
+    },
+    {
+     "criterion": "Includes the deadlines (Friday, tomorrow)",
+     "points": 5,
+     "keywords": [
+      "friday",
+      "tomorrow"
+     ]
+    },
+    {
+     "criterion": "Mentions the $8,450 discrepancy",
+     "points": 5,
+     "keywords": [
+      "8,450",
+      "discrepancy"
+     ]
+    },
+    {
+     "criterion": "Summarizes what's done or drafted",
+     "points": 5,
+     "keywords": [
+      "drafted",
+      "confirmed",
+      "done",
+      "ready"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "ea-pa-training-day-4",
+ "pass": 80
+}

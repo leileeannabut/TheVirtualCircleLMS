@@ -1,0 +1,117 @@
+{
+ "title": "Patent Desk",
+ "skill": "Patent types, requirements, applications and deadlines",
+ "minutes": 15,
+ "brief": "You're an IP legal VA. Client: inventor Sam Ortiz, who designed a new kitchen tool.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "Patent types",
+   "prompt": "Match each invention.",
+   "points": 20,
+   "pairs": [
+    {
+     "left": "A new mechanism that peels fruit faster",
+     "right": "Utility patent"
+    },
+    {
+     "left": "The unique ornamental shape of the tool's handle",
+     "right": "Design patent"
+    },
+    {
+     "left": "A new asexually reproduced rose variety",
+     "right": "Plant patent"
+    }
+   ],
+   "why": "Each type protects something different."
+  },
+  {
+   "type": "match",
+   "title": "Requirements",
+   "prompt": "Match each requirement.",
+   "points": 20,
+   "pairs": [
+    {
+     "left": "Novelty",
+     "right": "Not already known in the prior art"
+    },
+    {
+     "left": "Non-obviousness",
+     "right": "Not an obvious step to a skilled person"
+    },
+    {
+     "left": "Utility",
+     "right": "Has a useful purpose"
+    },
+    {
+     "left": "Adequate disclosure",
+     "right": "Described well enough for others to make and use it"
+    }
+   ],
+   "why": "An invention must meet all of them."
+  },
+  {
+   "type": "fields",
+   "title": "Provisional deadline",
+   "prompt": "A provisional was filed 2026-03-02.",
+   "points": 20,
+   "fields": [
+    {
+     "label": "Non-provisional filing deadline (YYYY-MM-DD)",
+     "kind": "date",
+     "accept": [
+      "2027-03-02"
+     ],
+     "why": "12 months later; the attorney confirms."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Patent process",
+   "prompt": "Put the steps in order.",
+   "points": 20,
+   "steps": [
+    "Invention conception and documentation",
+    "Prior art search and patentability assessment",
+    "Decide the application type",
+    "Draft the application",
+    "File with the USPTO",
+    "Examination and office action responses",
+    "Allowance and issuance",
+    "Maintenance fees"
+   ],
+   "why": "From idea to maintained patent."
+  },
+  {
+   "type": "choose",
+   "title": "A planned launch",
+   "prompt": "Sam plans to show the tool at a trade show next month, before any filing.",
+   "points": 20,
+   "options": [
+    {
+     "text": "Flag it to the attorney right away, since disclosure before filing can affect patent rights",
+     "best": true,
+     "feedback": "Timing matters; the attorney advises."
+    },
+    {
+     "text": "Tell him it's fine",
+     "best": false,
+     "feedback": "That's a legal judgment."
+    },
+    {
+     "text": "Tell him to cancel",
+     "best": false,
+     "feedback": "Also a legal judgment."
+    },
+    {
+     "text": "Ignore it",
+     "best": false,
+     "feedback": "Flag it now."
+    }
+   ]
+  }
+ ],
+ "lesson": "intellectual-property-law-day-4",
+ "pass": 80
+}

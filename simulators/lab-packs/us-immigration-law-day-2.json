@@ -1,0 +1,147 @@
+{
+ "title": "Green Card Packet",
+ "skill": "Visa types, adjustment of status, inadmissibility and the I-864",
+ "minutes": 15,
+ "brief": "You're an immigration legal assistant preparing a family-based adjustment packet. The attorney confirms every form and requirement.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "Forms",
+   "prompt": "Match each form.",
+   "points": 22,
+   "pairs": [
+    {
+     "left": "I-130",
+     "right": "Petition for an alien relative"
+    },
+    {
+     "left": "I-485",
+     "right": "Application to adjust status to permanent resident"
+    },
+    {
+     "left": "I-864",
+     "right": "Affidavit of support from the sponsor"
+    },
+    {
+     "left": "I-765",
+     "right": "Application for employment authorization"
+    },
+    {
+     "left": "I-131",
+     "right": "Application for a travel document"
+    }
+   ],
+   "why": "Know the core family-based forms."
+  },
+  {
+   "type": "spot",
+   "title": "Check the packet",
+   "prompt": "Mark every problem before the attorney's review.",
+   "points": 22,
+   "segments": [
+    {
+     "text": "I-485 downloaded from a third-party website last year",
+     "bad": true,
+     "why": "Use the current edition from uscis.gov."
+    },
+    {
+     "text": "Marriage certificate copy included",
+     "bad": false,
+     "why": "Required evidence."
+    },
+    {
+     "text": "I-864 with the sponsor's most recent tax return",
+     "bad": false,
+     "why": "Correct."
+    },
+    {
+     "text": "Birth certificate in Spanish, no translation",
+     "bad": true,
+     "why": "Foreign documents need a certified English translation."
+    },
+    {
+     "text": "I-94 record printed",
+     "bad": false,
+     "why": "Shows lawful entry."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Immigrant or nonimmigrant?",
+   "prompt": "Sort each visa.",
+   "points": 18,
+   "buckets": [
+    "Nonimmigrant",
+    "Immigrant"
+   ],
+   "items": [
+    {
+     "text": "J-1 exchange visitor",
+     "bucket": 0,
+     "why": "Temporary."
+    },
+    {
+     "text": "L-1 intracompany transferee",
+     "bucket": 0,
+     "why": "Temporary."
+    },
+    {
+     "text": "IR-1 spouse of a U.S. citizen",
+     "bucket": 1,
+     "why": "Permanent."
+    },
+    {
+     "text": "O-1 extraordinary ability",
+     "bucket": 0,
+     "why": "Temporary."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Packet assembly",
+   "prompt": "Put the steps in order.",
+   "points": 18,
+   "steps": [
+    "Collect client documents and translations",
+    "Download current forms from uscis.gov",
+    "Prepare forms for attorney review",
+    "Assemble evidence with an exhibit index and cover letter",
+    "Attorney reviews; client signs",
+    "File and save the receipt notices"
+   ],
+   "why": "Collect, prepare, review, file, track."
+  },
+  {
+   "type": "choose",
+   "title": "A possible inadmissibility issue",
+   "prompt": "During intake, the client mentions a past overstay and an arrest years ago.",
+   "points": 18,
+   "options": [
+    {
+     "text": "Record the facts accurately and flag them to the attorney right away",
+     "best": true,
+     "feedback": "These may raise inadmissibility issues the attorney must assess."
+    },
+    {
+     "text": "Leave them out of the file",
+     "best": false,
+     "feedback": "Never omit facts."
+    },
+    {
+     "text": "Tell the client it won't matter",
+     "best": false,
+     "feedback": "Legal judgment."
+    },
+    {
+     "text": "Tell the client they're not eligible",
+     "best": false,
+     "feedback": "Also legal judgment."
+    }
+   ]
+  }
+ ],
+ "lesson": "us-immigration-law-day-2",
+ "pass": 80
+}

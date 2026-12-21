@@ -1,0 +1,232 @@
+{
+ "title": "The PI Front Desk",
+ "skill": "Confidentiality with adjusters, media, employers and attorneys",
+ "minutes": 15,
+ "brief": "You're the receptionist at Bayview Injury Law in San Diego. Callers try to learn about the firm's clients. Keep everything confidential and stay professional.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Safe or unsafe reply?",
+   "prompt": "Sort each reply.",
+   "points": 14,
+   "buckets": [
+    "Safe",
+    "Unsafe"
+   ],
+   "items": [
+    {
+     "text": "\"I'm not able to discuss any client matters.\"",
+     "bucket": 0,
+     "why": "Confirms nothing."
+    },
+    {
+     "text": "\"I can't tell you about Mr. Cruz's case.\"",
+     "bucket": 1,
+     "why": "Confirms there's a case."
+    },
+    {
+     "text": "\"She's doing better; therapy is helping.\"",
+     "bucket": 1,
+     "why": "Shares treatment details."
+    },
+    {
+     "text": "\"I'll pass your name and number to one of our attorneys.\"",
+     "bucket": 0,
+     "why": "Takes a message."
+    },
+    {
+     "text": "\"We haven't decided whether to sue yet.\"",
+     "bucket": 1,
+     "why": "Reveals strategy and confirms a matter."
+    },
+    {
+     "text": "\"We don't comment on any matters.\"",
+     "bucket": 0,
+     "why": "The right media reply."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Too much information",
+   "prompt": "An adjuster calls about Jason Cruz. Mark every phrase that gives something away.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "\"Good afternoon, Bayview Injury Law.",
+     "bad": false,
+     "why": "Fine."
+    },
+    {
+     "text": "Yes, we represent Jason,",
+     "bad": true,
+     "why": "Confirms representation."
+    },
+    {
+     "text": "but I can't discuss his back injury.",
+     "bad": true,
+     "why": "Reveals the injury while saying you can't discuss it."
+    },
+    {
+     "text": "If you send your request in writing with your claim number,",
+     "bad": false,
+     "why": "Safe path."
+    },
+    {
+     "text": "I'll make sure the right person receives it.\"",
+     "bad": false,
+     "why": "Takes the request."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Channel 7 is calling",
+   "prompt": "A reporter asks you to confirm a client's name and give a short statement about a pedestrian accident.",
+   "points": 12,
+   "options": [
+    {
+     "text": "\"We don't comment on any matters. I can take your name and number for our attorney.\"",
+     "best": true,
+     "feedback": "No confirmation, no statement, a message for the attorney."
+    },
+    {
+     "text": "\"No comment on Ms. Ruiz's case.\"",
+     "best": false,
+     "feedback": "Naming her confirms she's a client."
+    },
+    {
+     "text": "\"Our client is recovering well.\"",
+     "best": false,
+     "feedback": "Never give statements to media."
+    },
+    {
+     "text": "\"Call back tomorrow when the attorney is in.\"",
+     "best": false,
+     "feedback": "Take a message instead of inviting a follow-up call."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "What do they want?",
+   "prompt": "Match each caller to what they usually ask for.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Insurance adjuster",
+     "right": "Treatment details or a recorded statement"
+    },
+    {
+     "left": "Employer's HR",
+     "right": "Return-to-work dates"
+    },
+    {
+     "left": "Store manager",
+     "right": "Whether the person will sue, to close an incident report"
+    },
+    {
+     "left": "Reporter",
+     "right": "A name and a statement"
+    },
+    {
+     "left": "Another law firm",
+     "right": "Confirmation of representation"
+    }
+   ],
+   "why": "Knowing what they want helps you recognize the question, and decline it."
+  },
+  {
+   "type": "fields",
+   "title": "Log the call",
+   "prompt": "Fill in the call log from this call.",
+   "points": 14,
+   "source": {
+    "title": "Call at 2:15 PM",
+    "text": "Daniel Ortiz from GlobalTech HR called on 619-555-0142 asking whether Mr. Mendoza is still receiving treatment and when he'll return to work. You said you couldn't share information about any individual and took a message for the case manager, Liza."
+   },
+   "fields": [
+    {
+     "label": "Caller's company",
+     "accept": [
+      "GlobalTech HR",
+      "GlobalTech"
+     ],
+     "why": "Who they said they're with."
+    },
+    {
+     "label": "Callback number",
+     "accept": [
+      "619-555-0142",
+      "6195550142",
+      "619 555 0142"
+     ],
+     "why": "So the case manager can follow up."
+    },
+    {
+     "label": "Message sent to",
+     "accept": [
+      "Liza",
+      "Liza (case manager)",
+      "case manager Liza",
+      "the case manager"
+     ],
+     "why": "Who received the message."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Reply to the adjuster",
+   "prompt": "Mark from Premier Auto Insurance asks: \"Can you confirm whether Jason Cruz is being treated for back injuries and whether he's hired your firm?\" Write your reply.",
+   "points": 24,
+   "minWords": 25,
+   "context": "Don't confirm anything. Offer a written route and take his details.",
+   "model": "Thank you for calling, Mark. I'm not able to discuss any client matters or confirm representation. If you send your request in writing with your claim number, I'll make sure it reaches the right person. May I take your phone number and email?",
+   "rubric": [
+    {
+     "criterion": "Polite and professional",
+     "points": 6,
+     "keywords": [
+      "thank",
+      "happy",
+      "glad"
+     ]
+    },
+    {
+     "criterion": "Doesn't confirm representation or treatment",
+     "points": 6,
+     "keywords": [
+      "not able",
+      "can't",
+      "cannot",
+      "unable",
+      "any client"
+     ]
+    },
+    {
+     "criterion": "Offers the written route",
+     "points": 6,
+     "keywords": [
+      "writing",
+      "written",
+      "claim number",
+      "email"
+     ]
+    },
+    {
+     "criterion": "Takes his details",
+     "points": 6,
+     "keywords": [
+      "number",
+      "email",
+      "name",
+      "message"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "personal-injury-workflow-and-reception-training-pi-focused",
+ "pass": 80
+}
