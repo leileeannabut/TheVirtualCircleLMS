@@ -33,6 +33,11 @@
         email:   { label: 'Email Replies',           href: '/simulators/email-replies.html' },
         call:    { label: 'Call Sim',                href: '/simulators/call.html' },
         drive:   { label: 'Backup Drive',            href: '/simulators/drive.html' },
+        petition: { label: 'Petition Circle',        href: '/simulators/petition-circle.html' },
+        lead:    { label: 'Lead Circle',             href: '/simulators/lead-circle.html' },
+        matter:  { label: 'Matter Circle',           href: '/simulators/matter-circle.html' },
+        lien:    { label: 'Lien Circle',             href: '/simulators/lien-circle.html' },
+        client:  { label: 'Client Circle',           href: '/simulators/client-circle.html' },
         hub:     { label: 'Simulators hub',          href: '/simulators.html' }
     };
     // Only same-site paths: a value from the JSON can never send a trainee to another site or run script.

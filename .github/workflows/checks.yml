@@ -122,6 +122,8 @@ jobs:
         run: node --no-warnings .github/scripts/sim-results.mjs
       - name: Backup Drive (the CM course's structure, graded automatically and scored; built in the trainee's own Google Drive; tokens sealed; trainers read only)
         run: node --no-warnings .github/scripts/drive-backup.mjs
+      - name: Client management simulators (every graded task solved scores 100, untouched 0, the usual mistakes caught, on nine start dates)
+        run: node --no-warnings .github/scripts/cms-sims.mjs
       - name: Email Replies gives a practice score on five fixed metrics
         run: node --no-warnings .github/scripts/email-scorecard.mjs
       - name: Sign-up follow-through (who gets the reminder emails and who never does, the four emails at their gaps and once each, stops on progress / unsubscribe / a closed account, limits a run and a day, no mail set up is a quiet no-op, the switch, the test email)
@@ -174,6 +176,10 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
         run: node .github/scripts/sim-identity.cjs
+      - name: Client management simulators in a browser (a task worked by hand in each system, work kept per person, every screen on a computer and a phone)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/cms-sims-ui.cjs
       - name: Google Calendar Sim (the week, every request doable, the check, the page, an Admin's schedule)
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules

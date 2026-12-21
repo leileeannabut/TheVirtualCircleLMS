@@ -58,6 +58,11 @@ const PAGES = [
     ['Docket System', '/simulators/docket.html'],
     ['Medical Records Requests', '/simulators/records.html'],
     ['Court E-Filing', '/simulators/efiling.html'],
+    ['Petition Circle', '/simulators/petition-circle.html'],
+    ['Lead Circle', '/simulators/lead-circle.html'],
+    ['Matter Circle', '/simulators/matter-circle.html'],
+    ['Lien Circle', '/simulators/lien-circle.html'],
+    ['Client Circle', '/simulators/client-circle.html'],
     ['REALeX hub', '/simulators.html']
 ];
 (async () => {

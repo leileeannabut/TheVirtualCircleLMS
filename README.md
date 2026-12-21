@@ -109,6 +109,10 @@ A **Help** button on every page for a signed-in learner (`chat-widget.js`, added
 - **Tables** (`TRAINING_DB`, made on first use): `chat_threads`, `chat_messages`.
 - **Test:** `.github/scripts/chat.mjs`.
 
+## Client management simulators
+
+Five practice systems on the Simulators page, under **Manage the clients**: Lead Circle (reception and intake), Petition Circle (immigration), Matter Circle (litigation and calendaring), Lien Circle (liens and medical records) and Client Circle (EA / PA). Each has 8 graded tasks scored out of 100, with what was missed, and a sandbox. Scores go to the trainee's account; unfinished work stays in their browser. How they are built: `SIMULATORS.md`.
+
 ## 🤝 Got a referral?
 
 The **Got a referral?** button on the home page (a pill in the top navigation) opens a pop-up card. Anyone can use it to refer someone to The Virtual Circle.
