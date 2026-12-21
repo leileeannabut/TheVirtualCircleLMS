@@ -128,7 +128,30 @@ export async function sendMarketingBatch(env, messages, tag) {
 // stream (POSTMARK_TRANSACTIONAL_STREAM, default 'outbound', the one every Postmark server starts with), with no
 // unsubscribe header: it is a receipt, not marketing. html is optional (a plain-text body always goes too). → { ok, error }
 // (Also the Master Account's "payment to check" email: functions/_payment-notify.js.)
-export async function sendTransactionalEmail(env, { to, subject, text, html, tag }) {
+// 📬 Every transactional email is recorded in email_log (TRAINING_DB): what it was, to whom, and whether it went out, so the
+// Master Account can see in Financials → 🛡 Monitor that the automated emails really were sent (or why not). log: { kind,
+// username, ref } (optional; the tag is the kind). Recording never gets in the way of sending.
+export async function ensureEmailLog(db) {
+    await db.prepare(`CREATE TABLE IF NOT EXISTS email_log (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT, to_addr TEXT, subject TEXT, username TEXT, ref TEXT, ok INTEGER NOT NULL, error TEXT, provider TEXT, sent_at TEXT DEFAULT (datetime('now')))`).run();
+}
+async function logEmail(env, m, out) {
+    try {
+        const db = env && env.TRAINING_DB;
+        if (!db) return;
+        await ensureEmailLog(db);
+        const l = m.log || {};
+        await db.prepare(`INSERT INTO email_log (kind, to_addr, subject, username, ref, ok, error, provider) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`)
+            .bind(String(l.kind || m.tag || 'portal').slice(0, 40), String(m.to || '').slice(0, 200), String(m.subject || '').slice(0, 200), l.username || null, l.ref ? String(l.ref).slice(0, 80) : null,
+                out && out.ok ? 1 : 0, out && !out.ok ? String(out.error || 'not sent').slice(0, 300) : null, mailProvider(env) || 'none').run();
+        if (Math.random() < 0.02) await db.prepare(`DELETE FROM email_log WHERE sent_at < datetime('now', '-180 days')`).run();
+    } catch (e) { /* the log is a courtesy */ }
+}
+export async function sendTransactionalEmail(env, m) {
+    const out = await sendTransactionalEmailRaw(env, m);
+    await logEmail(env, m, out);
+    return out;
+}
+async function sendTransactionalEmailRaw(env, { to, subject, text, html, tag }) {
     if (!mailProvider(env)) return { ok: false, error: NOT_SET_UP + '.' };
     if (mailProvider(env) === 'gmail') return oneViaGmail(env, { to, subject, text, html }, 0);   // (no reserve: these use it)
     try {
