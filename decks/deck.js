@@ -6,6 +6,11 @@
        "blocks": [ {"type":"p","text":"..."} | {"type":"h","text":"..."} | {"type":"list","items":["..."]}
                  | {"type":"callout","text":"..."} | {"type":"cards","items":[{"title":"...","text":"..."}]} ],
        "notes": "..." } ] }
+   🧪 "layout": "practice" — the lesson's Practical, right before its Knowledge Check: the blocks say what to do, and
+      "practice": { "tool": "<decks/practice-tools.js key>", "pack": "<Skills Lab pack, for tool lab>", "title", "note" }
+      adds the button that opens the tool (signed in, with the lesson's course as ?program=).
+   ✅ "layout": "kc" — the Knowledge Check: a button opens it over the deck. Its questions and answers are never in this
+      file: they live in decks/kc/<slug>.json and are asked and graded by /api/kc, which saves the score to the learner's record.
    Keys: arrows / space / PageUp-PageDown move, Home/End jump, N notes, F full screen.
    ?s=<n> opens slide n (1-based) and the address keeps up as you move. */
 (function () {
@@ -31,6 +36,18 @@
         }
     }
 
+    const PT = window.VC_PRACTICE_TOOLS;
+    // the extra row a Practical or Knowledge Check slide carries under its body
+    function actionsHtml(s, layout) {
+        if (layout === 'practice' && s.practice && PT) {
+            const href = PT.hrefOf(s.practice, deck.track);
+            return href ? `<div class="sl-actions"><a class="sl-go" href="${esc(href)}" target="_blank" rel="noopener" data-act="1">Open ${esc(PT.labelOf(s.practice))} &rarr;</a>
+                <span class="sl-go-note">Opens in a new tab. Come back here for the Knowledge Check.</span></div>` : '';
+        }
+        if (layout === 'kc') return `<div class="sl-actions"><button type="button" class="sl-go" data-kc="1" data-act="1">Start the Knowledge Check &rarr;</button><span class="sl-go-note" id="kc-mine"></span></div>`;
+        return '';
+    }
+
     function slideHtml(s, n, total) {
         const layout = s.layout || (n === 0 ? 'cover' : 'content');
         if (layout === 'cover') {
@@ -46,14 +63,14 @@
         }
         const blocks = s.blocks || [];
         const cards = blocks.length && blocks.every((b) => b.type === 'cards');
-        return `<section class="sl ${layout === 'section' ? 'section' : ''}">
+        return `<section class="sl ${layout === 'section' ? 'section' : ''}${layout === 'practice' ? ' practice' : ''}${layout === 'kc' ? ' kc' : ''}">
             <img class="sl-mark" src="/img/virtual-circle-mark.png" alt="The Virtual Circle">
             <div class="sl-head">
                 ${s.kicker ? `<div class="sl-kicker">${esc(s.kicker)}</div>` : ''}
                 ${s.title ? `<h2 class="sl-title" data-fit="1">${esc(s.title)}</h2>` : ''}
                 ${s.subtitle ? `<div class="sl-h">${esc(s.subtitle)}</div>` : ''}
             </div>
-            ${layout === 'section' ? '' : `<div class="sl-rule"></div><div class="sl-body${cards ? ' cols' : ''}" data-body="1">${blocks.map(block).join('')}</div>`}
+            ${layout === 'section' ? '' : `<div class="sl-rule"></div><div class="sl-body${cards ? ' cols' : ''}" data-body="1">${blocks.map(block).join('')}</div>${actionsHtml(s, layout)}`}
             <div class="sl-num">${n + 1} / ${total}</div>
         </section>`;
     }
@@ -96,6 +113,7 @@
         $('dk-count').textContent = `${idx + 1} / ${total}`;
         $('dk-prog').style.width = ((idx + 1) / total * 100) + '%';
         $('dk-notes-text').textContent = s.notes || 'No speaker notes for this slide.';
+        if ((s.layout || '') === 'kc') KC.status();
         const u = new URL(location.href); u.searchParams.set('s', idx + 1); history.replaceState(null, '', u);
     }
 
@@ -109,13 +127,91 @@
         if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {});
     }
 
+
+    // ✅ The Knowledge Check, over the deck: questions from /api/kc (a new order each time, no answers), graded there and saved
+    // to the learner's record; the review shows each answer with why.
+    const KC = (function () {
+        let box = null, qs = null, picked = {}, at = 0;
+        const mineText = (m) => !m || !m.attempts ? 'Not taken yet.' : `Best ${m.best}% · ${m.attempts} attempt${m.attempts === 1 ? '' : 's'}${m.passed ? ' · ✓ passed' : ''}`;
+        async function status() {
+            const el = document.getElementById('kc-mine');
+            if (!el) return;
+            try { const d = await (await fetch('/api/kc?slug=' + encodeURIComponent(slug), { credentials: 'include', cache: 'no-store' })).json();
+                if (d.success) el.textContent = `${d.total} questions · pass mark ${d.pass}% · ` + (d.admin ? 'admins are not scored' : mineText(d.mine)); }
+            catch (e) { /* the button still works */ }
+        }
+        function shell(inner) {
+            if (!box) {
+                box = document.createElement('div'); box.id = 'dk-kc'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'kc-h');
+                document.body.appendChild(box);
+                box.addEventListener('click', onClick);
+                document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
+            }
+            box.innerHTML = `<div class="kc-panel"><header class="kc-top"><div><small>Knowledge Check</small><h2 id="kc-h">${esc(deck.title)}</h2></div>
+                <button type="button" class="kc-x" data-k="close" aria-label="Close">✕</button></header><div class="kc-body">${inner}</div></div>`;
+            box.classList.add('open');
+        }
+        function close() { if (box) box.classList.remove('open'); status(); }
+        async function open() {
+            shell('<p class="kc-wait">Loading the questions…</p>');
+            try {
+                const r = await fetch('/api/kc?slug=' + encodeURIComponent(slug), { credentials: 'include', cache: 'no-store' });
+                const d = await r.json().catch(() => ({}));
+                if (!r.ok || !d.success) throw new Error(d.error || 'The Knowledge Check could not be loaded.');
+                qs = d; picked = {}; at = 0; question();
+            } catch (e) { shell(`<p class="kc-wait">${esc(e.message)}</p><button type="button" class="kc-btn" data-k="close">Back to the lesson</button>`); }
+        }
+        function question() {
+            const q = qs.questions[at], n = qs.questions.length;
+            shell(`<div class="kc-prog"><i style="width:${Math.round(at / n * 100)}%"></i></div>
+                <p class="kc-count">Question ${at + 1} of ${n}</p><h3 class="kc-q">${esc(q.q)}</h3>
+                <div class="kc-opts" role="radiogroup">${q.options.map((o) => `<button type="button" role="radio" class="kc-opt" data-o="${o.id}" aria-checked="${picked[q.id] === o.id}">${esc(o.text)}</button>`).join('')}</div>
+                <div class="kc-nav"><button type="button" class="kc-btn ghost" data-k="prev"${at ? '' : ' disabled'}>&larr; Back</button>
+                ${at < n - 1 ? `<button type="button" class="kc-btn" data-k="next"${picked[q.id] == null ? ' disabled' : ''}>Next &rarr;</button>`
+                    : `<button type="button" class="kc-btn gold" data-k="submit"${Object.keys(picked).length < n ? ' disabled' : ''}>Submit my answers</button>`}</div>`);
+        }
+        async function submit() {
+            shell('<p class="kc-wait">Checking your answers…</p>');
+            try {
+                const r = await fetch('/api/kc', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug, answers: picked }) });
+                const d = await r.json().catch(() => ({}));
+                if (!r.ok || !d.success) throw new Error(d.error || 'Your answers could not be checked. Please try again.');
+                shell(`<div class="kc-result ${d.passed ? 'ok' : 'no'}"><b>${d.score}%</b><span>${d.correct} of ${d.total} correct · ${d.passed ? '✓ Passed' : 'Pass mark is ' + d.pass + '%: review and try again'}</span>
+                    <small>${d.saved ? 'Saved to your record.' : 'Admin preview: not saved.'}${d.mine ? ' ' + esc(mineText(d.mine)) : ''}</small></div>
+                    <h3 class="kc-rev-h">Review</h3>
+                    <ol class="kc-review">${d.review.map((x) => `<li class="${x.right ? 'ok' : 'no'}"><b>${esc(x.q)}</b>
+                        <span>${x.right ? '✓' : '✕'} Your answer: ${esc(x.chosenText || '—')}</span>${x.right ? '' : `<span class="kc-right">Correct answer: ${esc(x.answerText)}</span>`}
+                        ${x.why ? `<small>${esc(x.why)}</small>` : ''}</li>`).join('')}</ol>
+                    <div class="kc-nav"><button type="button" class="kc-btn ghost" data-k="close">Back to the lesson</button><button type="button" class="kc-btn gold" data-k="again">Try again</button></div>`);
+            } catch (e) { shell(`<p class="kc-wait">${esc(e.message)}</p><div class="kc-nav"><button type="button" class="kc-btn" data-k="retry">Try again</button></div>`); }
+        }
+        function onClick(e) {
+            if (e.target === box) return close();
+            const o = e.target.closest('[data-o]');
+            if (o) { picked[qs.questions[at].id] = Number(o.dataset.o); question(); return; }
+            const k = e.target.closest('[data-k]');
+            if (!k || k.disabled) return;
+            const a = k.dataset.k;
+            if (a === 'close') close();
+            else if (a === 'next') { at++; question(); }
+            else if (a === 'prev') { at--; question(); }
+            else if (a === 'submit') submit();
+            else if (a === 'again') open();
+            else if (a === 'retry') submit();
+        }
+        return { open, status };
+    })();
+
     $('dk-prev').onclick = () => show(idx - 1);
     $('dk-next').onclick = () => show(idx + 1);
     $('dk-notes-btn').onclick = toggleNotes;
     $('dk-full-btn').onclick = toggleFull;
-    $('dk-stage').onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); show(idx + (e.clientX < r.left + r.width / 3 ? -1 : 1)); };
+    $('dk-stage').onclick = (e) => {
+        if (e.target.closest && e.target.closest('[data-kc]')) { KC.open(); return; }
+        if (e.target.closest && e.target.closest('[data-act],a,button')) return;   // a Practical's link or the check's button: not a page turn
+        const r = e.currentTarget.getBoundingClientRect(); show(idx + (e.clientX < r.left + r.width / 3 ? -1 : 1)); };
     document.addEventListener('keydown', (e) => {
-        if (e.target.closest && e.target.closest('input,textarea')) return;
+        if (e.target.closest && e.target.closest('input,textarea,#dk-kc')) return;
         const k = e.key;
         if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); show(idx + 1); }
         else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); show(idx - 1); }
