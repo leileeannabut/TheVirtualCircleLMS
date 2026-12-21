@@ -168,6 +168,51 @@
    "notes": "A good label system is simple enough that your client can understand it at a glance. One approach that works well is a small set of action labels, numbered so they sort to the top: 1-Action, 2-Waiting and 3-Reference. Then add topic labels such as Court & Deadlines and Billing, and nested labels for clients or matters. To nest a label, choose Nest label under when you create it, so Clients becomes the parent and each client name sits under it. You can give each label a colour from the three-dot menu next to it in the sidebar. The common mistake is creating fifty labels in the first week. Your client will not use them and you will spend more time tagging than working. Propose your label plan to the client in writing before you build it."
   },
   {
+   "layout": "content",
+   "kicker": "Google Calendar Essentials",
+   "title": "Worked Example: Triage 10 Emails in 10 Minutes",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Monday, 9:05 PM Manila. Attorney Chen's inbox has 10 new emails. One pass, one decision each:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Court notice (hearing moved)",
+       "text": "Label Court & Deadlines, star red, flag in your summary right away"
+      },
+      {
+       "title": "New client inquiry",
+       "text": "Reply with the intake template, label 1-Action until the intake form comes back"
+      },
+      {
+       "title": "Adjuster asks for records",
+       "text": "Label 2-Waiting after you forward to the paralegal"
+      },
+      {
+       "title": "Invoice from a court reporter",
+       "text": "Label Billing, note it for the client's approval (don't pay)"
+      },
+      {
+       "title": "Newsletter and 2 promos",
+       "text": "Archive (they stay searchable)"
+      },
+      {
+       "title": "Client: \"Can we talk this week?\"",
+       "text": "Offer 2 times from the calendar, label 1-Action"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Touch each email once: reply, label, archive, or flag for the client. Never leave it \"read but undecided\"."
+    }
+   ],
+   "notes": "Let's watch triage happen. It is Monday evening in Manila, Monday morning for Attorney Chen in New York, and ten new emails are waiting. The rule is one pass, one decision per email. The court notice about a moved hearing is urgent: label it Court and Deadlines, give it a red star, and put it at the top of your summary so the attorney sees it first. The new client inquiry gets the intake template reply and the 1-Action label until the form comes back. The adjuster asking for records is forwarded to the paralegal and labelled 2-Waiting. The court reporter's invoice is labelled Billing and noted for the client's approval: you don't pay invoices you weren't told to pay. The newsletter and promos are archived, so they're out of the way but still searchable. And the client asking to talk gets two specific times from the calendar. Ten emails, ten decisions, no email left read but undecided. That habit is what keeps an inbox at zero."
+  },
+  {
    "layout": "section",
    "kicker": "Google Workspace Mastery",
    "title": "Part 2: Search, Filters & Stars",
@@ -269,6 +314,28 @@
     }
    ],
    "notes": "Here are four practical filters. For a law firm, court notices are the highest priority. A filter that labels them, stars them and protects them from Spam makes sure they are never missed; you would use the court's actual email domain from a real notice. For newsletters, a search for the word unsubscribe catches most marketing mail; labelling it Reading and skipping the inbox keeps the inbox for real conversations. Be careful though: some important emails also contain the word unsubscribe, so review the results before you create this filter. For an e-commerce client, label order notifications from their store platform. For any client, an invoice filter keeps billing documents together for the bookkeeper. After creating a filter, check the label over the next few days to confirm it is catching the right emails and nothing else."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Calendar Essentials",
+   "title": "Common Search and Filter Mistakes",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Spaces in operators: from: garcia (wrong) vs from:garcia (right)",
+      "Forgetting quotes for phrases: \"settlement offer\" finds the exact words",
+      "Creating a filter before testing the search: it may catch the wrong emails",
+      "\"Delete it\" filters in a client's mailbox: archive or label instead",
+      "Filters that skip the inbox for court or client mail: urgent mail disappears"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Test the search first. If the results are exactly right, then create the filter."
+    }
+   ],
+   "notes": "Here are the mistakes that trip up new VAs. First, a space after the colon. from colon space garcia doesn't work as an operator; from colon garcia, with no space, does. Second, forgetting quotation marks for a phrase: settlement offer in quotes finds those exact words together. Third, creating a filter before testing the search. Always run the search first and look at the results; a filter quietly acts on every future email that matches. Fourth, filters that delete. In a client's mailbox, archive or label instead, because a deleted email can be gone for good after thirty days. And fifth, a filter that skips the inbox for court or client emails. Urgent mail then never shows up where people look. Test the search, check the results, then create the filter."
   },
   {
    "layout": "content",
@@ -529,6 +596,39 @@
    "notes": "The summary is what turns your invisible work into visible value. A busy attorney or business owner will rarely open every label to check what you did. A short message at the end of your shift tells them exactly where things stand. Organize it in the same order every day: what needs their decision, what you finished, what you are waiting on, and anything they should simply know. Keep each line short, with names and enough detail to act. Notice that the example does not include confidential details beyond what is needed; for a law firm, follow the firm's rules on where summaries are sent, often an internal chat or the firm's own email. A common mistake is sending a long paragraph that the client has to read twice. Use bullet points and counts so they can read it in thirty seconds."
   },
   {
+   "layout": "content",
+   "kicker": "Google Calendar Essentials",
+   "title": "Scenario: Something Odd in the Client's Inbox",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An email \"from your client\" asks you to buy five $100 gift cards urgently and send the codes. It's from a Gmail address you've never seen."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Don't",
+       "text": "Buy anything, reply with codes, or click links in it"
+      },
+      {
+       "title": "Do",
+       "text": "Verify on a channel you already use with the client (Slack, their known number)"
+      },
+      {
+       "title": "Then",
+       "text": "Report it, mark as phishing, and note it in your summary"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Urgency + money + a new address = verify first, always."
+    }
+   ],
+   "notes": "Let's practise a situation you will meet. An email that looks like it's from your client asks you to urgently buy five gift cards and send the codes. The address is a Gmail account you've never seen. This is a very common scam. Don't buy anything, don't reply with codes, and don't click links in it. Verify on a channel you already use with the client, like Slack or their known phone number, never by replying to the suspicious email. Then mark it as phishing and mention it in your summary. The pattern to remember: urgency plus money plus a new address means you verify first, every time. Your client will thank you."
+  },
+  {
    "layout": "section",
    "kicker": "Google Workspace Mastery",
    "title": "Part 5: Google Calendar Essentials",
@@ -584,6 +684,39 @@
     }
    ],
    "notes": "Let's do the math once so you understand it. The Philippines is always UTC plus 8 and has no daylight saving time. U.S. Eastern is UTC minus 5 in winter and minus 4 in summer, so the Philippines is 13 hours ahead in winter and 12 hours ahead in summer. Pacific is 16 hours behind in winter and 15 in summer. Example: in December, a 9:00 AM meeting in New York is 10:00 PM in Manila the same day. A 9:00 AM meeting in Los Angeles is 1:00 AM in Manila the next day. In the U.S., clocks change on the second Sunday of March and the first Sunday of November. On those dates, every recurring meeting with you shifts by one hour on your side, even though nothing changed for the client. The common mistake is keeping your old PH schedule and arriving an hour late. Mark both dates in your own calendar."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Calendar Essentials",
+   "title": "Worked Example: One Meeting, Three Time Zones",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In July, a client in Chicago wants a 30-minute call at 10:00 AM Central with a vendor in Los Angeles."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Chicago (CDT, UTC-5)",
+       "text": "10:00 AM"
+      },
+      {
+       "title": "Los Angeles (PDT, UTC-7)",
+       "text": "8:00 AM"
+      },
+      {
+       "title": "Manila (PHT, UTC+8)",
+       "text": "11:00 PM the same day"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Create the event in the client's time zone, and add the Manila time as a secondary column so you never convert by hand."
+    }
+   ],
+   "notes": "Let's convert one meeting for three people. It's July, so U.S. daylight saving time is on. Your client in Chicago wants 10 AM Central. Chicago in summer is UTC minus five; Los Angeles is UTC minus seven, two hours behind Chicago, so the vendor joins at 8 AM. Manila is UTC plus eight, thirteen hours ahead of Chicago in summer, so for you it's 11 PM the same day. Create the event in the client's time zone, and turn on a secondary time zone in Calendar settings, so Manila time shows next to it. Then the calendar does the math, and Google shows every guest the time in their own zone."
   },
   {
    "layout": "content",
@@ -792,6 +925,18 @@
   },
   {
    "layout": "content",
+   "kicker": "Google Calendar Essentials",
+   "title": "Worked Example: A Rescheduling Email",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Subject: Rescheduling Thursday's call with Attorney Chen\n\nHi Ms. Patel,\n\nAttorney Chen has a court hearing that moved to Thursday afternoon, so she can't make our 2:00 PM call. I'm sorry for the change.\n\nCould one of these work instead (Eastern time)?\n• Friday, March 14, 10:00 AM\n• Friday, March 14, 3:30 PM\n• Monday, March 17, 11:00 AM\n\nI'll update the invite as soon as you choose.\n\nBest regards,\nMaria Santos, Virtual Assistant to Attorney Chen"
+    }
+   ],
+   "notes": "Here is a rescheduling email that follows the etiquette. The subject says exactly what it's about. It gives a short reason, apologizes once, and moves on. It offers three specific new times, with the day, the date and the time zone, so the other person can just pick one. And it promises the next step: updating the existing invite, not sending a new one, so nobody ends up with two events. Notice what it doesn't do: no long apology, no vague 'whenever works for you', and no change on the calendar until the person confirms."
+  },
+  {
+   "layout": "content",
    "kicker": "Google Workspace Mastery",
    "title": "Practice Activity",
    "blocks": [
@@ -818,23 +963,75 @@
    "notes": "Now it is your turn. Use your own free Gmail and Google Calendar so nothing real is at risk. Imagine you have just started as VA for a small law firm in Florida, which uses Eastern Time. First, create the four labels on the slide. Second, build one filter from a search, for example emails from your own second address, and send yourself a test to see it work. Third, save a template for acknowledging a new inquiry. Fourth, schedule an email to yourself to arrive at 9:00 AM Eastern tomorrow; work out the Philippine time carefully, remembering whether daylight saving is in effect. Fifth, set up the two time zones in Calendar. Finally, create an appointment schedule and book a slot yourself from another browser or account. You are done when everything exists and the test booking shows the correct time."
   },
   {
-   "layout": "content",
-   "kicker": "Google Workspace Mastery",
-   "title": "Self-Check",
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "mail",
+    "title": "Run a Client's Inbox",
+    "note": "Gmail-style practice inbox"
+   },
+   "title": "Practical: Run a Client's Inbox",
    "blocks": [
+    {
+     "type": "p",
+     "text": "Open the Mail Sorting Room, a Gmail-style practice inbox, and handle the client's mail the way you learned:"
+    },
     {
      "type": "list",
      "items": [
-      "1. What is the difference between archiving and deleting in Gmail?",
-      "2. Write a search for unread emails from insureco.com with attachments.",
-      "3. How does a client give you access to their Gmail without sharing a password?",
-      "4. A 9:00 AM Pacific meeting in January: what time is it in Manila?",
-      "5. Which calendar sharing level lets you edit events but not reshare?",
-      "6. What should you do with HOLD events once a time is confirmed?"
+      "Drag each email onto the right label or folder",
+      "Star and snooze what needs a follow-up",
+      "Archive what needs no action; never delete client mail",
+      "Write the handoff note for anything the client must decide"
      ]
     }
    ],
-   "notes": "Answer these questions on your own first, then check. One: archiving removes an email from the inbox but keeps it in All Mail and search; deleting sends it to Trash, where it is permanently removed after about 30 days. Two: from:insureco.com is:unread has:attachment. Three: through delegation, in Settings, Accounts, Grant access to your account. Four: in January, Pacific is on standard time, UTC minus 8, so Manila is 16 hours ahead: 1:00 AM the next day. Five: Make changes to events. Six: delete the HOLD events you no longer need so the calendar shows real availability. If you missed more than two, go back to that part of the lesson and practise the steps again before moving on."
+   "notes": "Your first Practical is the Mail Sorting Room, a Gmail-style practice inbox. It looks and works like Gmail, so everything from this lesson applies. Drag each email onto the right label or folder, star and snooze what needs a follow-up, archive what needs no action, and write a handoff note for anything the client must decide. It's graded as you go and saved to your record."
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "va-foundations-02-inbox-and-calendar",
+    "title": "Search, Filters and Scheduling",
+    "note": "7 tasks · about 20 minutes"
+   },
+   "title": "Practical: Search, Filters and Scheduling",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Then, in the Skills Lab:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Build Gmail searches for real requests",
+      "Sort emails into your label system",
+      "Spot the risky filter and the phishing email",
+      "Convert meeting times across U.S. zones and Manila",
+      "Choose how to handle a calendar conflict",
+      "Write a rescheduling email"
+     ]
+    }
+   ],
+   "notes": "Your second Practical is in the Skills Lab. You'll write Gmail searches for real requests, sort emails into the label system, spot a risky filter and a phishing email, convert meeting times between U.S. time zones and Manila, decide how to handle a calendar conflict, and write a rescheduling email that the AI coach scores. Aim for eighty percent, then come back for the Knowledge Check."
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for VA Foundations 2: Google Workspace Mastery: Gmail & Calendar. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
    "layout": "content",
