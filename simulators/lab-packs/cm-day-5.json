@@ -1,0 +1,245 @@
+{
+ "title": "The Litigation Desk",
+ "skill": "Service, deadlines, discovery, depositions and file maintenance",
+ "minutes": 25,
+ "brief": "You're the case manager on Davies v. Northline Freight, now in litigation. Attorney: Ms. Hale. Deadline rules here are examples; the attorney confirms the real ones.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "Litigation phases",
+   "prompt": "Put the phases in order.",
+   "points": 12,
+   "steps": [
+    "Complaint filed before the statute of limitations",
+    "Defendant served; proof of service filed",
+    "Defendant's answer",
+    "Written discovery: interrogatories, RFPs, RFAs",
+    "Depositions",
+    "Mediation and trial preparation"
+   ],
+   "why": "Pleadings, service, answer, discovery, depositions, resolution."
+  },
+  {
+   "type": "fields",
+   "title": "Count the deadline",
+   "prompt": "Example rule: 30 days to respond; exclude the trigger day; a weekend rolls to Monday.",
+   "points": 14,
+   "source": {
+    "title": "Trigger",
+    "text": "Interrogatories served by hand on Monday, 03/02/2026."
+   },
+   "fields": [
+    {
+     "label": "Response due (YYYY-MM-DD)",
+     "kind": "date",
+     "accept": [
+      "2026-04-01"
+     ],
+     "why": "Day 30 after 03/02 is 04/01, a Wednesday."
+    },
+    {
+     "label": "If served by mail with 3 days added (YYYY-MM-DD)",
+     "kind": "date",
+     "accept": [
+      "2026-04-06"
+     ],
+     "why": "04/04 is a Saturday, so it rolls to Monday 04/06."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Discovery documents",
+   "prompt": "Match each document to what it does.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Interrogatories",
+     "right": "Written questions answered under oath"
+    },
+    {
+     "left": "Requests for production (RFP)",
+     "right": "Asks for documents and records"
+    },
+    {
+     "left": "Requests for admission (RFA)",
+     "right": "Asks the other side to admit or deny facts"
+    },
+    {
+     "left": "Subpoena duces tecum",
+     "right": "Orders a non-party to produce records"
+    },
+    {
+     "left": "Deposition",
+     "right": "Live testimony under oath, recorded by a court reporter"
+    }
+   ],
+   "why": "Missed RFA deadlines can mean facts are deemed admitted."
+  },
+  {
+   "type": "sort",
+   "title": "File it right",
+   "prompt": "Which litigation folder?",
+   "points": 12,
+   "buckets": [
+    "01_PLEADINGS",
+    "02_DISCOVERY",
+    "03_CORRESPONDENCE"
+   ],
+   "items": [
+    {
+     "text": "Filed complaint with e-filing receipt",
+     "bucket": 0,
+     "why": "A pleading."
+    },
+    {
+     "text": "Defendant's answer",
+     "bucket": 0,
+     "why": "A pleading."
+    },
+    {
+     "text": "Our responses to interrogatories",
+     "bucket": 1,
+     "why": "Discovery."
+    },
+    {
+     "text": "Records produced by a hospital under subpoena",
+     "bucket": 1,
+     "why": "Discovery."
+    },
+    {
+     "text": "Letter to opposing counsel about deposition dates",
+     "bucket": 2,
+     "why": "Correspondence."
+    },
+    {
+     "text": "Email from the court reporter confirming the room",
+     "bucket": 2,
+     "why": "Correspondence."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Deposition prep",
+   "prompt": "Mark every mistake in this prep note to the client.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Your deposition is Tuesday, 04/14, at 10:00 AM CT; please arrive 30 minutes early.",
+     "bad": false,
+     "why": "Clear logistics."
+    },
+    {
+     "text": "Always tell the complete truth.",
+     "bad": false,
+     "why": "Rule 1."
+    },
+    {
+     "text": "If you're not sure, give your best guess so you sound confident.",
+     "bad": true,
+     "why": "Never guess; \"I don't know\" is a fine answer."
+    },
+    {
+     "text": "Fill any silence so the lawyer doesn't think you're hiding something.",
+     "bad": true,
+     "why": "Answer only the question asked; silence is fine."
+    },
+    {
+     "text": "Wear business casual.",
+     "bad": false,
+     "why": "Appropriate."
+    },
+    {
+     "text": "Bring all your medical records and read from them.",
+     "bad": true,
+     "why": "Bring only what the attorney tells you to bring."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The \"lesser of\" rule",
+   "prompt": "The client's car was worth $5,000 before the crash. Repairs would cost $7,000. Under the lesser-of rule, the likely property damage award is…",
+   "points": 12,
+   "options": [
+    {
+     "text": "$5,000",
+     "best": true,
+     "feedback": "The lesser of repair cost and the value lost."
+    },
+    {
+     "text": "$7,000",
+     "best": false,
+     "feedback": "Repair cost is capped at the car's value."
+    },
+    {
+     "text": "$12,000",
+     "best": false,
+     "feedback": "They aren't added together."
+    },
+    {
+     "text": "$2,000",
+     "best": false,
+     "feedback": "That's the difference, not the award."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Deposition reminder",
+   "prompt": "Write the day-before reminder to the client, Jordan Davies.",
+   "points": 24,
+   "minWords": 40,
+   "context": "Deposition Tuesday 04/14 at 10:00 AM CT at Hale & Ortiz, 400 Main St., Suite 900. Arrive by 9:30 for a short prep with Ms. Hale. Business casual. Bring photo ID only. Remember: tell the truth, don't guess, answer only what's asked. Call you with any questions.",
+   "model": "Hi Jordan, a reminder that your deposition is tomorrow, Tuesday 04/14, at 10:00 AM CT at our office, 400 Main St., Suite 900. Please arrive by 9:30 AM for a short prep with Ms. Hale. Wear business casual and bring only your photo ID. Remember: tell the truth, don't guess, and answer only what's asked. Call me with any questions.",
+   "rubric": [
+    {
+     "criterion": "Date, time with zone, and location",
+     "points": 6,
+     "keywords": [
+      "04/14",
+      "10:00",
+      "ct",
+      "400 main"
+     ]
+    },
+    {
+     "criterion": "Arrive early for prep",
+     "points": 5,
+     "keywords": [
+      "9:30",
+      "prep"
+     ]
+    },
+    {
+     "criterion": "What to wear and bring",
+     "points": 5,
+     "keywords": [
+      "business casual",
+      "photo id"
+     ]
+    },
+    {
+     "criterion": "Key testimony reminders",
+     "points": 5,
+     "keywords": [
+      "truth",
+      "guess",
+      "only what"
+     ]
+    },
+    {
+     "criterion": "Invites questions",
+     "points": 3,
+     "keywords": [
+      "questions",
+      "call"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "case-management-training-day-5",
+ "pass": 80
+}
