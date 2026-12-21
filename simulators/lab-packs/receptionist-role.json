@@ -1,0 +1,250 @@
+{
+ "title": "The Front Desk Shift",
+ "skill": "Triage, routing, authorization, messages and transfers",
+ "minutes": 20,
+ "brief": "You're the receptionist at Lone Star Injury Law in Dallas, Texas (Central time). Attorneys: Chen and Morales. Paralegal: Kim. You answer every call and log it in the CRM.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Triage the calls",
+   "prompt": "Sort each call by urgency.",
+   "points": 14,
+   "buckets": [
+    "Urgent: warm transfer now",
+    "Important: same day",
+    "Decline politely"
+   ],
+   "items": [
+    {
+     "text": "Court clerk about a hearing that starts in an hour",
+     "bucket": 0,
+     "why": "Court staff and same-day deadlines are urgent."
+    },
+    {
+     "text": "Adjuster with a claim number asking for a callback",
+     "bucket": 1,
+     "why": "Important; same-day message or transfer."
+    },
+    {
+     "text": "\"We met at the conference; I'd love 10 minutes to show the attorney our AI tool\"",
+     "bucket": 2,
+     "why": "A sales call with a claimed prior meeting."
+    },
+    {
+     "text": "Existing client asking for a case update",
+     "bucket": 1,
+     "why": "Important; route to the case manager."
+    },
+    {
+     "text": "Client says she was just in another accident and is at the hospital",
+     "bucket": 0,
+     "why": "A new injury is urgent."
+    },
+    {
+     "text": "Robocall about your \"car's extended warranty\"",
+     "bucket": 2,
+     "why": "Spam."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Route the caller",
+   "prompt": "Match each caller to where they should go.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "New caller hurt in a crash last week",
+     "right": "Intake"
+    },
+    {
+     "left": "Opposing counsel on a litigated case",
+     "right": "The handling attorney or paralegal"
+    },
+    {
+     "left": "Hospital billing office with an updated balance",
+     "right": "Records and bills team"
+    },
+    {
+     "left": "Police records department about a report request",
+     "right": "The person who requested it, by message"
+    },
+    {
+     "left": "Court staff about a hearing",
+     "right": "Warm transfer to the litigation team"
+    }
+   ],
+   "why": "Knowing every department's job is how you route correctly."
+  },
+  {
+   "type": "order",
+   "title": "The authorization decision tree",
+   "prompt": "A caller asks about a client's case. Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Get the caller's name and relationship to the client",
+    "Search the CRM for the client and the authorized-person list",
+    "If not listed, share nothing and explain the firm's policy",
+    "Offer to take a message for the client or case manager",
+    "Log the call in the CRM"
+   ],
+   "why": "Spouses, parents and adult children are not automatically authorized."
+  },
+  {
+   "type": "spot",
+   "title": "Fix the message",
+   "prompt": "Mark every weak or missing part of this message.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "12/21, 2:10 PM CT.",
+     "bad": false,
+     "why": "Date, time and time zone."
+    },
+    {
+     "text": "Some lady from an insurance company called.",
+     "bad": true,
+     "why": "Get her name and company."
+    },
+    {
+     "text": "Callback: (214) 555-0199.",
+     "bad": false,
+     "why": "Callback number captured."
+    },
+    {
+     "text": "About one of our clients.",
+     "bad": true,
+     "why": "Which client? Get the claim number and date of loss."
+    },
+    {
+     "text": "Wants a recorded statement from the client.",
+     "bad": false,
+     "why": "Clear request; the attorney decides."
+    },
+    {
+     "text": "Said it's kind of urgent.",
+     "bad": true,
+     "why": "Get a specific deadline."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Which transfer?",
+   "prompt": "A distressed client wants to speak to attorney Chen right away, and Chen is available.",
+   "points": 12,
+   "options": [
+    {
+     "text": "Warm transfer: introduce the client and the reason before connecting",
+     "best": true,
+     "feedback": "The attorney is prepared and the client isn't left wondering."
+    },
+    {
+     "text": "Cold transfer without telling the client",
+     "best": false,
+     "feedback": "Not recommended; the caller may feel dropped."
+    },
+    {
+     "text": "Put her on hold for 10 minutes while you look for notes",
+     "best": false,
+     "feedback": "Keep holds short and check back."
+    },
+    {
+     "text": "Ask her to call back tomorrow",
+     "best": false,
+     "feedback": "The attorney is available now."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The \"prior meeting\" caller",
+   "prompt": "\"Hi, I spoke with attorney Morales last week. Can you put me straight through? It's about our marketing proposal.\"",
+   "points": 12,
+   "options": [
+    {
+     "text": "\"I'd be happy to take your name, company and number and pass it to her.\"",
+     "best": true,
+     "feedback": "Polite, and it protects the attorney's time."
+    },
+    {
+     "text": "Transfer straight through",
+     "best": false,
+     "feedback": "Claimed prior meetings are a common sales tactic."
+    },
+    {
+     "text": "Give out her direct line",
+     "best": false,
+     "feedback": "Never give out attorneys' direct lines to unknown callers."
+    },
+    {
+     "text": "Hang up",
+     "best": false,
+     "feedback": "Stay professional."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write the message",
+   "prompt": "Write the CRM message for attorney Chen from this call.",
+   "points": 24,
+   "minWords": 35,
+   "context": "12/21 at 11:05 AM CT. Linda Park, adjuster at Statewide Insurance, (214) 555-0136, lpark@statewide.com. Claim 77-401-2219, date of loss 08/14/2026, client Marco Ruiz. She has a settlement offer and wants to talk today before 4 PM. You read the message back and she confirmed it.",
+   "model": "12/21, 11:05 AM CT. Linda Park, adjuster, Statewide Insurance, (214) 555-0136, lpark@statewide.com. Claim 77-401-2219, DOL 08/14/2026, client Marco Ruiz. She has a settlement offer and would like to discuss it today before 4 PM CT. Message read back and confirmed. Tagging attorney Chen.",
+   "rubric": [
+    {
+     "criterion": "Date and time with time zone",
+     "points": 4,
+     "keywords": [
+      "12/21",
+      "11:05",
+      "ct"
+     ]
+    },
+    {
+     "criterion": "Caller's name, role, company and contact details",
+     "points": 6,
+     "keywords": [
+      "linda",
+      "park",
+      "statewide",
+      "555-0136",
+      "lpark"
+     ]
+    },
+    {
+     "criterion": "Claim number, date of loss and client",
+     "points": 6,
+     "keywords": [
+      "77-401-2219",
+      "08/14",
+      "ruiz",
+      "claim"
+     ]
+    },
+    {
+     "criterion": "What she wants and the deadline",
+     "points": 5,
+     "keywords": [
+      "offer",
+      "settlement",
+      "4 pm",
+      "today"
+     ]
+    },
+    {
+     "criterion": "Notes that it was confirmed and who it's for",
+     "points": 3,
+     "keywords": [
+      "confirmed",
+      "read back",
+      "chen"
+     ]
+    }
+   ]
+  }
+ ],
+ "lesson": "the-receptionist-role",
+ "pass": 80
+}
