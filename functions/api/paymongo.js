@@ -30,10 +30,11 @@
 //   PAYMONGO_SECRET_KEY      sk_test_… while testing, sk_live_… when live (PayMongo dashboard → Developers → API keys)
 //   PAYMONGO_WEBHOOK_SECRET  whsk_… (the webhook's secret key, see SETUP.md)
 //   PAYMONGO_METHODS         optional variable: the ways to pay, default gcash,paymaya,card,grab_pay
-// Without PAYMONGO_SECRET_KEY the online option is hidden and checkout works as before (QR + reference).
+//   PAYMONGO_ENABLED         set to 1 to offer it (off by default: without it, a key alone does not turn Pay online on)
+// Without both, the online option is hidden and checkout works as before (exact amount + code + reference + receipt).
 // 📧 With POSTMARK_SERVER_TOKEN and EMAIL_FROM set, the subscriber also gets a short "your Suite is unlocked" email.
 import { json, requireSession, logActivity } from '../_utils.js';
-import { ensureTables, itemInfo, setAccess, pricesOf, closeCheckouts, stillPaid } from './payments.js';
+import { ensureTables, itemInfo, setAccess, pricesOf, closeCheckouts, stillPaid, onlineEnabled } from './payments.js';
 import { offerFor, launchState, promoTag, applyPct, onPaid, onRefund, FRIEND_PCT } from '../_promo.js';
 import { sendTransactionalEmail } from '../_email.js';
 import { PROGRAM_PREFIX, programUnblock } from '../_ft-block.js';
@@ -158,7 +159,7 @@ async function tellByEmail(env, username, label, amount, reference, origin) {
         const to = user && String(user.email || '').trim();
         if (!to || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return;
         const hi = user.first_name ? 'Hi ' + String(user.first_name).trim() + ',' : 'Hi,';
-        await sendTransactionalEmail(env, { to, tag: 'payment-unlock', subject: 'Payment received: ' + label + ' is unlocked',
+        await sendTransactionalEmail(env, { to, tag: 'payment-unlock', log: { kind: 'payment-unlock', username, ref: reference }, subject: 'Payment received: ' + label + ' is unlocked',
             text: [hi, '', 'We received your payment of ' + peso(amount) + '. ' + label + ' is now unlocked on your account. There is nothing more to do.', '',
                 ...(origin ? ['Open it here: ' + origin + '/programs.html'] : []), 'Payment reference: ' + reference, '', 'Enjoy your training!', 'The Virtual Circle VA Bootcamp'].join('\n') });
     } catch (e) { /* the email is a courtesy: the Suite is already open */ }
@@ -325,6 +326,9 @@ export async function onRequestPost({ request, env }) {
         await ensureCheckoutTable(db);
 
         if (body.action === 'START') {
+            // 🌐 off until PAYMONGO_ENABLED=1 (no business permit yet): a key left in Cloudflare does not open new payment pages.
+            // (CONFIRM and the webhook still settle a payment already made on a page opened while it was on.)
+            if (!onlineEnabled(env)) return json({ success: false, error: 'Online payment is not available right now. Please pay by GCash, GoTyme or Wise.' }, 503);
             if (me.userType !== 'Trainee') return json({ success: false, error: 'Only subscribers pay for Suites.' }, 403);
             const info = await itemInfo(db, body.item);
             if (!info) return json({ success: false, error: 'Payment is per Suite: choose a Suite or the Full Suite.' }, 404);

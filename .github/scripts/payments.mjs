@@ -21,14 +21,14 @@ const promoUrl = put('_promo.mjs', fs.readFileSync('functions/_promo.js', 'utf8'
 const pw = await import(pwUrl);
 const emailUrl = put('_email.mjs', fs.readFileSync('functions/_email.js', 'utf8'));
 const notifyUrl = put('_payment-notify.mjs', fs.readFileSync('functions/_payment-notify.js', 'utf8').replace("'./_utils.js'", `'${utilsUrl}'`).replace("'./_email.js'", `'${emailUrl}'`));
-const payUrl = put('payments.mjs', fs.readFileSync('functions/api/payments.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`).replace("'../_paywall.js'", `'${pwUrl}'`).replace("'../_promo.js'", `'${promoUrl}'`).replace("'../_payment-notify.js'", `'${notifyUrl}'`));
+const payUrl = put('payments.mjs', fs.readFileSync('functions/api/payments.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`).replace("'../_paywall.js'", `'${pwUrl}'`).replace("'../_promo.js'", `'${promoUrl}'`).replace("'../_payment-notify.js'", `'${notifyUrl}'`).replace("'../_email.js'", `'${emailUrl}'`));
 const api = await import(payUrl);
-const decision = await import(put('payment-decision.mjs', fs.readFileSync('functions/api/payment-decision.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`).replace("'./payments.js'", `'${payUrl}'`).replace("'../_payment-notify.js'", `'${notifyUrl}'`)));
+const decision = await import(put('payment-decision.mjs', fs.readFileSync('functions/api/payment-decision.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`).replace("'./payments.js'", `'${payUrl}'`).replace("'../_payment-notify.js'", `'${notifyUrl}'`).replace("'../_email.js'", `'${emailUrl}'`)));
 const notify = await import(notifyUrl);
 // 📧 Postmark, stubbed: every message the portal sends is kept here (nothing leaves the machine)
-const mail = [];
+const mail = [], attemptMail = [];
 globalThis.fetch = async (url, init = {}) => {
-    if (String(url).startsWith('https://api.postmarkapp.com/')) { mail.push(JSON.parse(init.body)); return new Response(JSON.stringify({ ErrorCode: 0, MessageID: 'm' + mail.length }), { status: 200 }); }
+    if (String(url).startsWith('https://api.postmarkapp.com/')) { const m = JSON.parse(init.body); (m.Tag === 'payment-attempt' ? attemptMail : mail).push(m); return new Response(JSON.stringify({ ErrorCode: 0, MessageID: 'm' + mail.length }), { status: 200 }); }
     throw new Error('no network in this check: ' + url);
 };
 const u = await import(utilsUrl);
@@ -56,6 +56,18 @@ const call = async (who, method, body, qs = '') => {
     const request = new Request('https://portal.example/api/payments' + qs, { method, headers: { Cookie: cookie, Origin: 'https://portal.example', 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
     const res = await (method === 'GET' ? api.onRequestGet : api.onRequestPost)({ request, env });
     return { status: res.status, body: await res.json() };
+};
+// 🛡 paying is two steps now: START (this attempt's code and exact amount), then SUBMIT with the code, the reference, the account
+// paid from and a receipt screenshot. Each receipt here is a different tiny PNG (the same image twice is refused).
+let receiptN = 0;
+const receiptOf = (n) => 'data:image/png;base64,' + Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, n & 255, (n >> 8) & 255]).toString('base64');
+const SENDER = { GCash: '0917 555 0001', GoTyme: '0917 555 0002', 'Bank transfer': 'Juan Dela Cruz', Wise: 'Bob Smith', PayPal: 'bob@pp.example' };
+const lastStart = {};
+const pay = async (who, body, extra = {}) => {
+    const st = await call(who, 'POST', { action: 'START', item: body.item, method: body.method });
+    lastStart[who.username] = st;
+    if (st.status !== 200) return st;
+    return call(who, 'POST', { action: 'SUBMIT', code: st.body.code, sender: SENDER[body.method], receipt: receiptOf(++receiptN), ...body, ...extra });
 };
 const cm = Object.keys(DECK_TRACKS).filter(s => DECK_TRACKS[s] === 'CM TRAINING');
 
@@ -110,23 +122,23 @@ r = await call(boss, 'GET', null, '?view=ledger');
 check(r.status === 403, 'an ordinary admin cannot open the ledger');
 
 // a subscriber pays
-r = await call(ann, 'POST', { action: 'SUBMIT', item: 'lesson:' + cm[0], method: 'GCash', reference: '1009876543210' });
+r = await pay(ann, { item: 'lesson:' + cm[0], method: 'GCash', reference: '1009876543210' });
 check(r.status === 404, 'a single lesson cannot be bought');
-r = await call(ann, 'POST', { action: 'SUBMIT', item: 'topic:CM TRAINING', method: 'Venmo', reference: '1009876543210' });
+r = await pay(ann, { item: 'topic:CM TRAINING', method: 'Venmo', reference: '1009876543210' });
 check(r.status === 400, 'only the payment methods set up are taken');
-r = await call(ann, 'POST', { action: 'SUBMIT', item: 'topic:CM TRAINING', method: 'GCash', reference: '12345' });
+r = await pay(ann, { item: 'topic:CM TRAINING', method: 'GCash', reference: '12345' });
 check(r.status === 400, 'a GCash reference must be 13 digits');
-r = await call(ann, 'POST', { action: 'SUBMIT', item: 'topic:EA  PA TRAINING-OUTSOURCED MANP', method: 'GCash', reference: '1009876543219' });
+r = await pay(ann, { item: 'topic:EA  PA TRAINING-OUTSOURCED MANP', method: 'GCash', reference: '1009876543219' });
 check(r.status === 400, 'a Suite with no price cannot be paid');
-r = await call(ann, 'POST', { action: 'SUBMIT', item: 'topic:CM TRAINING', method: 'GCash', reference: '1009 876 543 210', payerName: 'Ann' });
+r = await pay(ann, { item: 'topic:CM TRAINING', method: 'GCash', reference: '1009 876 543 210', payerName: 'Ann' });
 check(r.status === 200 && r.body.status === 'Submitted', 'a subscriber submits a GCash payment for a Suite');
 const topicGcash = r.body.id;
 check(!(await pw.trackUnlocked(env, ann, 'CM TRAINING')), 'a submitted payment does not unlock anything yet');
-r = await call(ann, 'POST', { action: 'SUBMIT', item: 'topic:CM TRAINING', method: 'Bank transfer', reference: 'BDO-998877' });
+r = await pay(ann, { item: 'topic:CM TRAINING', method: 'Bank transfer', reference: 'BDO-998877' });
 check(r.status === 409, 'a second payment for the same Suite while one is being confirmed is refused');
-r = await call(bob, 'POST', { action: 'SUBMIT', item: 'suite', method: 'GCash', reference: '1009876543210' });
+r = await pay(bob, { item: 'suite', method: 'GCash', reference: '1009876543210' });
 check(r.status === 409, 'a reference number cannot be used twice');
-r = await call(bob, 'POST', { action: 'SUBMIT', item: 'suite', method: 'PayPal', reference: 'pp-7788aa' });
+r = await pay(bob, { item: 'suite', method: 'PayPal', reference: 'pp-7788aa' });
 check(r.status === 200, 'a subscriber pays the Full Suite in dollars by PayPal');
 const suitePay = r.body.id;
 r = await call(boss, 'POST', { action: 'VERIFY', id: topicGcash });
@@ -140,7 +152,7 @@ r = await call(master, 'POST', { action: 'VERIFY', id: topicGcash });
 check(r.status === 409, 'a payment cannot be verified twice');
 r = await call(master, 'POST', { action: 'REJECT', id: suitePay, note: 'no such transfer' });
 check(r.status === 200 && !(await pw.suiteUnlocked(env, bob)), 'a rejected payment unlocks nothing');
-r = await call(bob, 'POST', { action: 'SUBMIT', item: 'suite', method: 'Wise', reference: 'PP-7788AA' });
+r = await pay(bob, { item: 'suite', method: 'Wise', reference: 'PP-7788AA' });
 check(r.status === 200, 'after a rejection the subscriber can submit again (the rejected reference is free again)');
 r = await call(master, 'POST', { action: 'VERIFY', id: r.body.id });
 check(r.status === 200 && await pw.suiteUnlocked(env, bob) && await pw.lessonUnlocked(env, bob, cm[2]), 'a verified Full Suite payment opens everything');
@@ -156,10 +168,16 @@ r = await call(master, 'GET', null, '?view=ledger');
 const s = r.body.summary;
 check(mail.length === 0, 'with no mail set up (no POSTMARK_SERVER_TOKEN / EMAIL_FROM), submitting sends nothing and still works');
 check(r.status === 200 && r.body.ledger.length === 4, 'the ledger lists every payment, the rejected one too (4)');
-check(s.all.PHP === 150000 && s.all.USD === 19950, `revenue: ₱${s.all.PHP / 100} and $${s.all.USD / 100} verified`);
-check(s.refunded.PHP === 250000, 'refunds are counted apart (₱2,500)');
-check(s.today.PHP === s.all.PHP && s.month.USD === 19950, 'today and this month');
-check(s.byKind.suite.USD === 19950 && s.byKind.topic.PHP === 150000, 'revenue by kind: Suite and Full Suite');
+// (a payment's amount is its attempt's exact amount: the price plus the few centavos / cents that made it its own)
+const L = r.body.ledger, ver = L.filter((p) => p.status === 'Verified' && p.amount > 0);
+const sum = (rows, c) => rows.filter((p) => p.currency === c).reduce((t, p) => t + p.amount, 0);
+const bobWise = L.find((p) => p.username === 'bob' && p.method === 'Wise' && p.status === 'Verified');
+check(s.all.PHP === sum(ver, 'PHP') && s.all.PHP === 150000 && s.all.USD === bobWise.amount && bobWise.amount > 19950 && bobWise.amount < 19950 + 100, `revenue: ₱${s.all.PHP / 100} and $${s.all.USD / 100} verified (the Full Suite's $199.50 plus its own cents)`);
+const refunded = L.find((p) => p.status === 'Refunded');
+check(s.refunded.PHP === refunded.amount && refunded.amount > 250000 && refunded.amount < 250100, `refunds are counted apart (₱${refunded.amount / 100})`);
+check(s.today.PHP === s.all.PHP && s.month.USD === s.all.USD, 'today and this month');
+check(s.byKind.suite.USD === s.all.USD && s.byKind.topic.PHP === 150000, 'revenue by kind: Suite and Full Suite');
+check(s.rejectedCount === 1 && s.byMethod.Cash && s.byMethod.Cash.PHP === 150000 && s.byMethod.Wise.count === 1, 'the summary counts rejected payments apart and splits revenue by method');
 check(s.pending === 0, 'nothing pending');
 r = await call(ann, 'GET');
 check(r.body.mine.length === 1 && r.body.mine[0].status === 'Refunded', 'a subscriber sees their own payments');
@@ -197,15 +215,15 @@ const dcall = async (method, link, { origin = 'https://portal.example', who = nu
 
 // mail is set up from here on
 env.POSTMARK_SERVER_TOKEN = 'pm-token'; env.EMAIL_FROM = 'portal@example.test';
-r = await call(carl, 'POST', { action: 'SUBMIT', item: 'topic:CM TRAINING', method: 'GoTyme', reference: '12345' });
+r = await pay(carl, { item: 'topic:CM TRAINING', method: 'GoTyme', reference: '12345' });
 check(r.status === 400 && /GoTyme reference/.test(r.body.error), 'a GoTyme reference that is too short is refused');
-r = await call(carl, 'POST', { action: 'SUBMIT', item: 'topic:CM TRAINING', method: 'GoTyme', reference: 'ABCDEFGHJK' });
+r = await pay(carl, { item: 'topic:CM TRAINING', method: 'GoTyme', reference: 'ABCDEFGHJK' });
 check(r.status === 400, 'a GoTyme reference with no digits is refused');
-r = await call(carl, 'POST', { action: 'SUBMIT', item: 'topic:CM TRAINING', method: 'GoTyme', reference: 'GT12<script>34567' });
+r = await pay(carl, { item: 'topic:CM TRAINING', method: 'GoTyme', reference: 'GT12<script>34567' });
 check(r.status === 400 && mail.length === 0, 'a GoTyme reference with odd characters is refused, and a refused payment sends no email');
 // carl was referred by bob (a paying client): his paid Suite counts as bob's paying referral (onPaid), the same either way it is verified
 sql.exec(`INSERT INTO referrals (referred, referrer) VALUES ('carl', 'bob'), ('dina', 'bob')`);
-r = await call(carl, 'POST', { action: 'SUBMIT', item: 'topic:CM TRAINING', method: 'GoTyme', reference: 'gt 2026-1218 7788', payerName: 'Carl R.' });
+r = await pay(carl, { item: 'topic:CM TRAINING', method: 'GoTyme', reference: 'gt 2026-1218 7788', payerName: 'Carl R.' });
 check(r.status === 200 && r.body.status === 'Submitted', 'a subscriber submits a GoTyme payment for a Suite');
 const carlPay = payRow(r.body.id);
 check(carlPay.method === 'GoTyme' && carlPay.reference === 'GT202612187788' && carlPay.currency === 'PHP', `the GoTyme payment is kept in pesos with its reference cleaned (${carlPay.reference})`);
@@ -222,7 +240,7 @@ check(!!approveCarl && !!rejectCarl && approveCarl !== rejectCarl && /Payment re
 check(/Payment received: unlock<\/a>/.test(m1.HtmlBody) && /Not received: reject<\/a>/.test(m1.HtmlBody) && m1.HtmlBody.includes(approveCarl.replace(/&/g, '&amp;')), 'the HTML version has the two buttons');
 check(new URL(approveCarl).searchParams.get('p') === String(carlPay.id), 'each link names this payment');
 env.PAYMENTS_NOTIFY_EMAIL = 'owner@example.test';
-r = await call(dina, 'POST', { action: 'SUBMIT', item: 'topic:CM TRAINING', method: 'GCash', reference: '2009876543210' });
+r = await pay(dina, { item: 'topic:CM TRAINING', method: 'GCash', reference: '2009876543210' });
 check(r.status === 200 && mail.length === 2 && mail[1].To === 'owner@example.test' && /Method: GCash/.test(mail[1].TextBody), 'PAYMENTS_NOTIFY_EMAIL sends it elsewhere; a GCash payment is told the same way');
 const dinaPay = payRow(r.body.id);
 delete env.PAYMENTS_NOTIFY_EMAIL;
@@ -293,7 +311,7 @@ r = await call(master, 'POST', { action: 'VERIFY', id: carlPay.id });
 check(r.status === 409, 'Financials cannot verify it again either');
 
 // reject from the email: exactly what Reject does
-r = await call(ann, 'POST', { action: 'SUBMIT', item: 'suite', method: 'GoTyme', reference: 'GT55667788' });
+r = await pay(ann, { item: 'suite', method: 'GoTyme', reference: 'GT55667788' });
 check(r.status === 200, 'a GoTyme payment for the Full Suite');
 const annPay = payRow(r.body.id), mAnn = mail[mail.length - 1];
 check(/Ann Cruz/.test(mAnn.TextBody) && mAnn.TextBody.includes(notify.money(annPay.amount, 'PHP')), 'its email names Ann Cruz and the server\'s amount');
@@ -320,13 +338,13 @@ check(last.status === 429 && other.status === 409, `more than ${decision.DECISIO
 // mail set up but Postmark down: the submission still goes through and waits in Financials
 const realFetch = globalThis.fetch;
 globalThis.fetch = async () => { throw new Error('Postmark is down'); };
-r = await call(bob, 'POST', { action: 'SUBMIT', item: 'topic:CM TRAINING', method: 'GoTyme', reference: 'GT99887766' });
+r = await pay(bob, { item: 'topic:CM TRAINING', method: 'GoTyme', reference: 'GT99887766' });
 globalThis.fetch = realFetch;
 check(r.status === 200 && payRow(r.body.id).status === 'Submitted', 'if the email cannot go out, the payment is still taken');
 // no mail set up: no email, and the payment waits under "Waiting to verify" as before
 delete env.POSTMARK_SERVER_TOKEN; delete env.EMAIL_FROM;
 const sent = mail.length;
-r = await call(dina, 'POST', { action: 'SUBMIT', item: 'suite', method: 'GoTyme', reference: 'GT11223344' });
+r = await pay(dina, { item: 'suite', method: 'GoTyme', reference: 'GT11223344' });
 check(r.status === 200 && mail.length === sent, 'with no mail set up, a GoTyme payment is taken and nothing is sent');
 r = await call(master, 'GET', null, '?view=ledger');
 check(r.body.summary.pending === 2 && r.body.ledger.filter((p) => p.status === 'Submitted').every((p) => p.method === 'GoTyme'), 'both wait in Financials → Waiting to verify, with Verify and Reject as before');
