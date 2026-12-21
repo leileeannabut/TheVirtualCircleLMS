@@ -1,0 +1,285 @@
+{
+ "title": "Docs and Sheets on the Job",
+ "skill": "Formatting, redaction, formulas and lookups",
+ "minutes": 25,
+ "brief": "You're a legal VA preparing a letter and a bills tracker for client Jane Rivera's case.",
+ "tasks": [
+  {
+   "type": "spot",
+   "title": "Format check",
+   "prompt": "Mark every formatting problem in this draft letter.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "Line spacing: 2.0 throughout",
+     "bad": true,
+     "why": "Business letters use 1.0 with space after paragraphs."
+    },
+    {
+     "text": "Alignment: left",
+     "bad": false,
+     "why": "Correct for letters."
+    },
+    {
+     "text": "Letterhead repeated in the header on every page",
+     "bad": true,
+     "why": "Use Different First Page."
+    },
+    {
+     "text": "Enclosures listed as bullets",
+     "bad": false,
+     "why": "A clear list."
+    },
+    {
+     "text": "\"The trail is set for March 3\"",
+     "bad": true,
+     "why": "Spell check won't catch \"trail\" for \"trial\"."
+    },
+    {
+     "text": "Page numbers in the footer from page 2",
+     "bad": false,
+     "why": "Correct."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Real redaction?",
+   "prompt": "Sort each method.",
+   "points": 12,
+   "buckets": [
+    "Real redaction",
+    "Not redaction"
+   ],
+   "items": [
+    {
+     "text": "Highlighting the SSN in black in Word",
+     "bucket": 1,
+     "why": "The text is still there."
+    },
+    {
+     "text": "Acrobat Redact tool, Apply, then Sanitize",
+     "bucket": 0,
+     "why": "Removes the text and hidden data."
+    },
+    {
+     "text": "Drawing a black rectangle over the text in a PDF",
+     "bucket": 1,
+     "why": "The text can still be selected underneath."
+    },
+    {
+     "text": "Changing the font color to white",
+     "bucket": 1,
+     "why": "Invisible, but still there."
+    },
+    {
+     "text": "Redacting, then checking you can't search for the redacted words",
+     "bucket": 0,
+     "why": "The check proves it worked."
+    },
+    {
+     "text": "Redacting the original and deleting the unredacted file",
+     "bucket": 1,
+     "why": "Redact a copy; keep the original."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Which tool?",
+   "prompt": "Match each job to the tool.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "The client's name is misspelled 14 times",
+     "right": "Find and Replace (Ctrl + H)"
+    },
+    {
+     "left": "Start a new section on a fresh page",
+     "right": "Page break"
+    },
+    {
+     "left": "Mark every page DRAFT",
+     "right": "Watermark"
+    },
+    {
+     "left": "Build a contents page from headings",
+     "right": "Table of contents"
+    },
+    {
+     "left": "Letterhead on page 1 only",
+     "right": "Different First Page header"
+    }
+   ],
+   "why": "The right tool saves time and avoids errors."
+  },
+  {
+   "type": "fields",
+   "title": "Predict the result",
+   "prompt": "What does each formula return?",
+   "points": 14,
+   "fields": [
+    {
+     "label": "=10+2*3",
+     "kind": "number",
+     "accept": [
+      "16"
+     ],
+     "why": "Multiplication first: 2×3 = 6, plus 10."
+    },
+    {
+     "label": "=(10+2)*3",
+     "kind": "number",
+     "accept": [
+      "36"
+     ],
+     "why": "Parentheses first."
+    },
+    {
+     "label": "=MOD(17,5)",
+     "kind": "number",
+     "accept": [
+      "2"
+     ],
+     "why": "17 ÷ 5 leaves a remainder of 2."
+    },
+    {
+     "label": "=LEN(\"Rivera\")",
+     "kind": "number",
+     "accept": [
+      "6"
+     ],
+     "why": "Six characters."
+    },
+    {
+     "label": "=LEFT(\"PIX-20931\",3)",
+     "accept": [
+      "PIX"
+     ],
+     "why": "The first three characters."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Write the formula",
+   "prompt": "Columns: A Provider · C Billed (C2:C40) · E Balance (E2:E40) · F Status (F2:F40). Write each formula.",
+   "points": 16,
+   "fields": [
+    {
+     "label": "Total billed",
+     "accept": [
+      "=SUM(C2:C40)",
+      "SUM(C2:C40)"
+     ],
+     "why": "SUM adds the range."
+    },
+    {
+     "label": "Number of bills with status Pending",
+     "accept": [
+      "=COUNTIF(F2:F40,\"Pending\")",
+      "COUNTIF(F2:F40,\"Pending\")",
+      "=COUNTIF(F2:F40, \"Pending\")"
+     ],
+     "why": "COUNTIF counts cells that match."
+    },
+    {
+     "label": "Total balance for Pending bills",
+     "accept": [
+      "=SUMIF(F2:F40,\"Pending\",E2:E40)",
+      "SUMIF(F2:F40,\"Pending\",E2:E40)",
+      "=SUMIF(F2:F40, \"Pending\", E2:E40)"
+     ],
+     "why": "SUMIF: range to check, criteria, range to add."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Fix the reference",
+   "prompt": "H1 holds the $25,000 policy limit. In G2 you wrote =C2/H1 and filled it down. Row 3 shows #DIV/0!. What's the fix?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Use =C2/$H$1 so the limit cell doesn't move",
+     "best": true,
+     "feedback": "An absolute reference stays fixed when filled down."
+    },
+    {
+     "text": "Type 25000 into every row of column H",
+     "best": false,
+     "feedback": "Works, but one cell with an absolute reference is cleaner."
+    },
+    {
+     "text": "Use IFERROR to hide the error",
+     "best": false,
+     "feedback": "That hides the problem instead of fixing it."
+    },
+    {
+     "text": "Delete row 3",
+     "best": false,
+     "feedback": "The formula is the problem, not the row."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Which lookup?",
+   "prompt": "Your client list has the name in column D and the claim number in column A. You need the claim number for a name.",
+   "points": 10,
+   "options": [
+    {
+     "text": "INDEX MATCH (or XLOOKUP)",
+     "best": true,
+     "feedback": "They can return a value from a column to the left."
+    },
+    {
+     "text": "VLOOKUP",
+     "best": false,
+     "feedback": "VLOOKUP can only return columns to the right of the lookup column."
+    },
+    {
+     "text": "HLOOKUP",
+     "best": false,
+     "feedback": "HLOOKUP searches across a row."
+    },
+    {
+     "text": "COUNTIF",
+     "best": false,
+     "feedback": "Counts matches; doesn't return a value."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Name the error",
+   "prompt": "Match each error to its usual cause.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "#DIV/0!",
+     "right": "Dividing by zero or an empty cell"
+    },
+    {
+     "left": "#N/A",
+     "right": "A lookup didn't find the value"
+    },
+    {
+     "left": "#VALUE!",
+     "right": "The wrong type of data, like text in a math formula"
+    },
+    {
+     "left": "#REF!",
+     "right": "A referenced cell was deleted"
+    },
+    {
+     "left": "######",
+     "right": "The column is too narrow"
+    }
+   ],
+   "why": "Knowing the error tells you where to look."
+  }
+ ],
+ "lesson": "documents-and-spreadsheets",
+ "pass": 80
+}
