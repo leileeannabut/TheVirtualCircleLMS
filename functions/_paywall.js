@@ -8,7 +8,9 @@
 // DECK_FREE by decks/build-index.py), open to every signed-in subscriber; everything else is paid. Admins see all.
 import { DECK_TRACKS, DECK_FREE } from './_deck-tracks.js';
 
-export const FREE_TRACKS = [];   // no whole training is free any more: only the free lesson(s) below
+// 🆓 Whole Suites that are free for every signed-in subscriber (tagged Free on the Training Hub, the lesson cards and the landing
+// page). Keep in step with decks/build-index.py and programs.html. Other Suites keep their free lesson(s) below.
+export const FREE_TRACKS = ['VA FOUNDATIONS', 'FREE UPSKILL PROGRAMS'];
 export const FREE_LESSONS = DECK_FREE || [];
 const OPEN = ['approved', 'passed'];
 const open = (row) => !!row && OPEN.includes(String(row.status || '').toLowerCase());

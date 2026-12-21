@@ -93,4 +93,4 @@ export const DECK_TRACKS = {
  "yocierge": "FREE UPSKILL PROGRAMS"
 };
 // The free tier: lessons every signed-in subscriber may open (a deck with "free": true).
-export const DECK_FREE = ["career-upskill-01-articulation-training", "keyboard-shortcuts"];
+export const DECK_FREE = ["career-upskill-01-articulation-training", "career-upskill-02-executive-presence", "career-upskill-03-nailing-the-interview", "career-upskill-04-landing-a-client", "clearpath", "keyboard-shortcuts", "law-firm-communication", "law-firm-communications-mastery", "mychart", "va-foundations-01-welcome-to-the-va-world", "va-foundations-02-google-workspace-gmail-calendar", "va-foundations-03-google-workspace-drive-docs", "va-foundations-04-google-workspace-sheets-forms-meet", "va-foundations-05-ai-utilization-basics-prompting", "va-foundations-06-ai-utilization-workflows", "va-foundations-07-business-email-writing", "va-foundations-08-time-management-productivity", "va-foundations-09-remote-work-setup-security", "va-foundations-10-working-with-clients", "va-foundations-11-freelancing-essentials", "va-foundations-12-canva-essentials", "yocierge"];
