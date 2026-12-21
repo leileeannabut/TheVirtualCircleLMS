@@ -1072,4 +1072,4 @@ const PendingNote = (() => {
 })();
 
 // 💬 The Help Chat (chat-widget.js): the chat button for a signed-in learner, on every page that loads portal.js.
-(function () { try { if (window.VCChat || document.querySelector('script[src^="/chat-widget.js"]')) return; const s = document.createElement('script'); s.src = '/chat-widget.js?v=20261221'; s.defer = true; document.head.appendChild(s); } catch (e) { /* no chat on this page */ } })();
+(function () { try { if (window.VCChat || document.querySelector('script[src^="/chat-widget.js"]')) return; const s = document.createElement('script'); s.src = '/chat-widget.js?v=20261221b'; s.defer = true; document.head.appendChild(s); } catch (e) { /* no chat on this page */ } })();

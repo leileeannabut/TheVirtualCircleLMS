@@ -22,6 +22,10 @@
     async function who() {
         const s = session();
         if (s && s.userType) return s;
+        // The Simulators page and every simulator (they load simulators/sim.js) already ask /api/me once when the tab has no copy of
+        // the person: use that answer. This file can run before sim.js has, so let the page finish loading its scripts first.
+        if (document.readyState === 'loading') await new Promise((ok) => document.addEventListener('DOMContentLoaded', ok, { once: true }));
+        if (typeof Sim !== 'undefined' && Sim.ready) { const p = await Sim.ready; return p && p.userType ? p : { userType: '' }; }
         try { const c = sessionStorage.getItem('TVC_CHAT_ME'); if (c) return JSON.parse(c); } catch (e) { /* none */ }
         try {
             const r = await fetch('/api/me', { credentials: 'include', cache: 'no-store' });
