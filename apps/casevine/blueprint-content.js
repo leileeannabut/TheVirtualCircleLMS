@@ -304,7 +304,7 @@
                 'A change merged on GitHub goes live by itself a minute or two later.',
                 'Open pages notice and reload at a quiet moment: never while someone is typing, on a call, or with unsaved library edits.',
                 'Nobody needs to tell trainees to refresh; Ctrl+Shift+R gets the new version at once.'],
-              where: 'GitHub → team-litigation-lab/CaseManagementTraining.',
+              where: 'GitHub → leileeannabut/TheVirtualCircleLMS.',
               tip: 'Merge changes outside class hours when you can.' },
             { icon: '🗄', title: 'Data and records', points: [
                 'One Cloudflare D1 database (tvc-casevine-db): accounts, saved cases and every earlier version, results, library edits, reviews, time, calendar, intakes and the activity log.',
