@@ -10,7 +10,8 @@
    "title": "AI Utilization Mastery",
    "subtitle": "AI Basics & Prompting",
    "blocks": [],
-   "notes": "Welcome to AI Utilization Mastery, part one: AI Basics and Prompting. Today many U.S. clients expect their virtual assistant to know how to use AI tools well, and to use them safely. That does not mean letting a chatbot do your job. It means using AI as a fast helper for first drafts, summaries and ideas, while you stay the careful professional who checks every word.\n\nIn this lesson you will learn what generative AI assistants are, what they do well and where they fail, and how to write prompts that get useful results on the first or second try. You will also build a small library of reusable prompt templates. In the next lesson, AI Workflows and Responsible Use, we go deeper into real client workflows and the confidentiality rules. Take your time, pause the lesson whenever you want to try something, and let's begin."
+   "notes": "Welcome to AI Utilization Mastery, part one: AI Basics and Prompting. Today many U.S. clients expect their virtual assistant to know how to use AI tools well, and to use them safely. That does not mean letting a chatbot do your job. It means using AI as a fast helper for first drafts, summaries and ideas, while you stay the careful professional who checks every word.\n\nIn this lesson you will learn what generative AI assistants are, what they do well and where they fail, and how to write prompts that get useful results on the first or second try. You will also build a small library of reusable prompt templates. In the next lesson, AI Workflows and Responsible Use, we go deeper into real client workflows and the confidentiality rules. Take your time, pause the lesson whenever you want to try something, and let's begin.",
+   "part": "What Generative AI Assistants Are"
   },
   {
    "layout": "content",
@@ -50,7 +51,7 @@
   {
    "layout": "section",
    "kicker": "AI Utilization Mastery",
-   "title": "Part 1: What Generative AI Assistants Are",
+   "title": "What Generative AI Assistants Are",
    "blocks": [],
    "notes": "Let's start with the basics. Before you can use a tool well, you need a simple, honest picture of what it is. In this part we will define generative AI, look at the chat assistants you are most likely to meet in client work, and explain in plain language how they create their answers. Understanding how they work will also explain why they sometimes make mistakes, which we cover in part two. Do not worry if you have never used one before; we start from zero."
   },
@@ -162,9 +163,10 @@
   {
    "layout": "section",
    "kicker": "AI Utilization Mastery",
-   "title": "Part 2: Strengths and Limits",
+   "title": "Strengths and Limits",
    "blocks": [],
-   "notes": "Now that you know what these tools are, let's be honest about what they are good at and what they are bad at. A skilled VA uses AI where it shines and avoids it, or checks it very carefully, where it is weak. In this part we will also cover hallucinations, the term for confident but false answers, and why they matter so much when you work for a U.S. law firm."
+   "notes": "Now that you know what these tools are, let's be honest about what they are good at and what they are bad at. A skilled VA uses AI where it shines and avoids it, or checks it very carefully, where it is weak. In this part we will also cover hallucinations, the term for confident but false answers, and why they matter so much when you work for a U.S. law firm.",
+   "part": "Strengths and Limits"
   },
   {
    "layout": "content",
@@ -259,7 +261,15 @@
     {
      "type": "callout",
      "text": "\"Your property tax appeal was filed on March 3. Under Florida Statute 194.011(9), the county must respond within 15 days. You can track it at www.flcountyappeals-portal.com.\""
-    },
+    }
+   ],
+   "notes": "Let's practise catching a hallucination. You asked an AI to draft an update to a client about a property tax appeal, and it wrote three confident sentences. Look at each fact."
+  },
+  {
+   "layout": "content",
+   "kicker": "AI Utilization Mastery",
+   "title": "Worked Example: Spot the Hallucination (continued)",
+   "blocks": [
     {
      "type": "cards",
      "items": [
@@ -282,7 +292,7 @@
      "text": "Fluent is not the same as correct. Every name, number, date, law and link gets checked at the source."
     }
    ],
-   "notes": "Let's practise catching a hallucination. You asked an AI to draft an update to a client about a property tax appeal, and it wrote three confident sentences. Look at each fact. The filing date: did you give the AI that date? If not, it may have invented it. Check the file. The statute number and the fifteen-day rule: this is exactly the kind of thing AI makes up, a real-sounding law with a real-looking number. You never send a legal rule that you didn't verify from the official source, and in a law firm, that's the attorney's call. The website: invented links are very common. Open it; if it doesn't exist or isn't official, it comes out. The lesson: the more confident and specific a sentence sounds, the more carefully you check it."
+   "notes": "The filing date: did you give the AI that date? If not, it may have invented it. Check the file. The statute number and the fifteen-day rule: this is exactly the kind of thing AI makes up, a real-sounding law with a real-looking number. You never send a legal rule that you didn't verify from the official source, and in a law firm, that's the attorney's call. The website: invented links are very common. Open it; if it doesn't exist or isn't official, it comes out. The lesson: the more confident and specific a sentence sounds, the more carefully you check it."
   },
   {
    "layout": "content",
@@ -379,9 +389,10 @@
   {
    "layout": "section",
    "kicker": "AI Utilization Mastery",
-   "title": "Part 3: Writing a Good Prompt",
+   "title": "Writing a Good Prompt",
    "blocks": [],
-   "notes": "Now for the most practical part of the lesson. The quality of AI output depends heavily on the quality of your prompt. A vague prompt gives you a vague, generic answer. A clear, specific prompt gives you a draft you can almost use. In this part you will learn six ingredients of a good prompt, how to iterate when the first answer is not right, and you will see before and after examples."
+   "notes": "Now for the most practical part of the lesson. The quality of AI output depends heavily on the quality of your prompt. A vague prompt gives you a vague, generic answer. A clear, specific prompt gives you a draft you can almost use. In this part you will learn six ingredients of a good prompt, how to iterate when the first answer is not right, and you will see before and after examples.",
+   "part": "Writing a Good Prompt"
   },
   {
    "layout": "content",
@@ -415,6 +426,41 @@
     }
    ],
    "notes": "Here are the six ingredients of a strong prompt: role, task, context, format, examples and constraints. Role tells the AI who to act as, like an experienced executive assistant. Task says exactly what you want: write a reply, summarize, make a table. Context gives the background the AI cannot guess: who the audience is, what happened, and what tone to use. Format describes the shape of the answer: three bullet points, a table, under 120 words. Examples show a sample you want it to copy. Constraints set the rules, such as do not promise a date, or use American English.\n\nYou do not need all six for a simple request. Fix the grammar in this sentence is fine on its own. But for anything that will go to a client, using four or more ingredients usually makes a big difference."
+  },
+  {
+   "layout": "content",
+   "kicker": "AI Utilization Mastery",
+   "title": "Building a Strong Prompt",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "stack",
+     "items": [
+      {
+       "icon": "user",
+       "title": "Role and task",
+       "text": "Who, and do what"
+      },
+      {
+       "icon": "map-pin",
+       "title": "Context",
+       "text": "Who it's for, and why"
+      },
+      {
+       "icon": "file-text",
+       "title": "Format and examples",
+       "text": "What it should look like"
+      },
+      {
+       "icon": "shield",
+       "title": "Limits",
+       "text": "What to leave out"
+      }
+     ],
+     "caption": "A weak answer usually means one of these is missing."
+    }
+   ],
+   "notes": "Picture it in layers, from the top. Role and task: Who, and do what. Context: Who it's for, and why. Format and examples: What it should look like. Limits: What to leave out. A weak answer usually means one of these is missing."
   },
   {
    "layout": "content",
@@ -633,9 +679,10 @@
   {
    "layout": "section",
    "kicker": "AI Utilization Mastery",
-   "title": "Part 4: Daily Prompt Patterns for VAs",
+   "title": "Daily Prompt Patterns for VAs",
    "blocks": [],
-   "notes": "You now know how to build a good prompt. In this part we look at six prompt patterns you will use almost every day as a VA: rewrite, summarize, draft, extract into a table, brainstorm and checklist. For each one you will see when to use it and a sample prompt you can adapt. By the end of this part you should have six starter prompts saved in your notes."
+   "notes": "You now know how to build a good prompt. In this part we look at six prompt patterns you will use almost every day as a VA: rewrite, summarize, draft, extract into a table, brainstorm and checklist. For each one you will see when to use it and a sample prompt you can adapt. By the end of this part you should have six starter prompts saved in your notes.",
+   "part": "Daily Prompt Patterns for VAs"
   },
   {
    "layout": "content",
@@ -814,9 +861,10 @@
   {
    "layout": "section",
    "kicker": "AI Utilization Mastery",
-   "title": "Part 5: Prompt Templates and Verifying Output",
+   "title": "Prompt Templates and Verifying Output",
    "blocks": [],
-   "notes": "In this last part we make your new skills fast and safe. First, you will learn to save good prompts as reusable templates, so you are not reinventing them every day. Then we focus on the most important habit of all: verifying every AI output before it reaches a client. Speed is only valuable if the work is correct."
+   "notes": "In this last part we make your new skills fast and safe. First, you will learn to save good prompts as reusable templates, so you are not reinventing them every day. Then we focus on the most important habit of all: verifying every AI output before it reaches a client. Speed is only valuable if the work is correct.",
+   "part": "Prompt Templates and Verifying Output"
   },
   {
    "layout": "content",
@@ -895,6 +943,41 @@
     }
    ],
    "notes": "Here is your verification checklist. Use it every time, even for a short email.\n\nFacts: check every name, date, time, time zone, number, price and link. Click the links. Completeness: did the draft include everything you asked for? Accuracy: does it match the source document or thread exactly? Tone: does it sound like your client, and does it fit the person reading it? Promises: did the AI add a commitment like we will refund you in full or we guarantee delivery by Friday? Remove anything the client did not approve. Privacy: make sure no confidential details were added or exposed.\n\nFinally, read it once slowly as if you were the recipient. Many VAs skip this final read when they are busy, and that is exactly when a mistake gets through. Verification is not an extra step; it is the job."
+  },
+  {
+   "layout": "content",
+   "kicker": "AI Utilization Mastery",
+   "title": "Before It Leaves Your Screen",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "search",
+       "title": "Facts",
+       "text": "Names, dates, numbers"
+      },
+      {
+       "icon": "message-circle",
+       "title": "Tone",
+       "text": "Does it sound like us?"
+      },
+      {
+       "icon": "lock",
+       "title": "Privacy",
+       "text": "Anything that shouldn't be there?"
+      },
+      {
+       "icon": "user-check",
+       "title": "You",
+       "text": "Your name is on it"
+      }
+     ],
+     "caption": "The tool drafts. You're the one who's responsible."
+    }
+   ],
+   "notes": "Let's see the whole path at a glance. First: Facts: Names, dates, numbers. Tone: Does it sound like us? Privacy: Anything that shouldn't be there? Last: You: Your name is on it. The tool drafts. You're the one who's responsible."
   },
   {
    "layout": "content",
@@ -983,7 +1066,8 @@
      ]
     }
    ],
-   "notes": "Open the Skills Lab for this lesson's Practical. You'll sort tasks that AI is good and bad at, identify the six ingredients in a prompt, spot hallucinations in an AI draft, spot what must never be pasted into an AI tool, match daily tasks to prompt patterns, decide what to do with a legal citation an AI gave you, and write a complete prompt that our AI coach scores. Aim for eighty percent, then come back for the Knowledge Check."
+   "notes": "Open the Skills Lab for this lesson's Practical. You'll sort tasks that AI is good and bad at, identify the six ingredients in a prompt, spot hallucinations in an AI draft, spot what must never be pasted into an AI tool, match daily tasks to prompt patterns, decide what to do with a legal citation an AI gave you, and write a complete prompt that our AI coach scores. Aim for eighty percent, then come back for the Knowledge Check.",
+   "part": "Practice and Knowledge Check"
   },
   {
    "layout": "kc",

@@ -70,12 +70,58 @@
   {
    "layout": "content",
    "kicker": "Requesting Medical Records",
+   "title": "Consent Comes First",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "message-circle",
+       "title": "Ask",
+       "text": "In plain words"
+      },
+      {
+       "icon": "calendar",
+       "title": "Note it",
+       "text": "Date and permission"
+      },
+      {
+       "icon": "smartphone",
+       "title": "Client signs in",
+       "text": "And shares the screen"
+      },
+      {
+       "icon": "download",
+       "title": "Take only what's needed"
+      },
+      {
+       "icon": "log-out",
+       "title": "Sign out"
+      }
+     ],
+     "caption": "You never need the client's password."
+    }
+   ],
+   "notes": "Let's see the whole path at a glance. First: Ask: In plain words. Note it: Date and permission. Client signs in: And shares the screen. Take only what's needed. Last: Sign out. You never need the client's password."
+  },
+  {
+   "layout": "content",
+   "kicker": "Requesting Medical Records",
    "title": "What You Might Say to the Client",
    "blocks": [
     {
      "type": "p",
      "text": "\"Hi Jane, this is Sam from Harper Law. Your hospital has an online account called MyChart, and we can use it to request your records faster. You'll sign in yourself and share your screen, and I'll tell you where to click. You won't need to tell me your password. Is that okay with you, and is now a good time?\""
-    },
+    }
+   ],
+   "notes": "Many clients are nervous about this, and some aren't comfortable with technology."
+  },
+  {
+   "layout": "content",
+   "kicker": "Requesting Medical Records",
+   "title": "What You Might Say to the Client (continued)",
+   "blocks": [
     {
      "type": "list",
      "items": [
@@ -89,7 +135,7 @@
      "text": "A client who feels in control will help you again next month."
     }
    ],
-   "notes": "Many clients are nervous about this, and some aren't comfortable with technology. Tell them what you'll do, why it helps them, and that they stay in control. Go one step at a time, and wait for them to say they see the button before you go on."
+   "notes": "Tell them what you'll do, why it helps them, and that they stay in control. Go one step at a time, and wait for them to say they see the button before you go on."
   },
   {
    "layout": "content",
@@ -299,6 +345,31 @@
   },
   {
    "layout": "content",
+   "kicker": "Requesting Medical Records",
+   "title": "Summary or Formal Copy?",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "eye",
+       "title": "Visit summary",
+       "text": "Quick to see / Good for dates / Not the full record"
+      },
+      {
+       "icon": "file-check",
+       "title": "Formal copy",
+       "text": "Complete / Takes longer / What the case needs"
+      }
+     ],
+     "caption": "Look at the first. Request the second."
+    }
+   ],
+   "notes": "Here they are next to each other. Visit summary: Quick to see; Good for dates; Not the full record. Formal copy: Complete; Takes longer; What the case needs. Look at the first. Request the second."
+  },
+  {
+   "layout": "content",
    "kicker": "Checking Status and Downloading",
    "title": "Open the Menu Again",
    "blocks": [
@@ -433,7 +504,7 @@
   },
   {
    "layout": "content",
-   "kicker": "Requesting Medical Records",
+   "kicker": "Downloading Itemized Billing",
    "title": "Worked Example: Reading an Itemized Bill",
    "blocks": [
     {

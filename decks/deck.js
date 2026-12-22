@@ -4,13 +4,16 @@
        "layout": "cover" | "section" | "content" (default),
        "kicker": "...", "title": "...", "subtitle": "...",
        "blocks": [ {"type":"p","text":"..."} | {"type":"h","text":"..."} | {"type":"list","items":["..."]}
-                 | {"type":"callout","text":"..."} | {"type":"cards","items":[{"title":"...","text":"..."}]} ],
+                 | {"type":"callout","text":"..."} | {"type":"cards","items":[{"title":"...","text":"..."}]} | {"type":"figure", ...} ],
        "notes": "..." } ] }
    🧪 "layout": "practice" — the lesson's Practical, right before its Knowledge Check: the blocks say what to do, and
       "practice": { "tool": "<decks/practice-tools.js key>", "pack": "<Skills Lab pack, for tool lab>", "title", "note" }
       adds the button that opens the tool (signed in, with the lesson's course as ?program=).
    ✅ "layout": "kc" — the Knowledge Check: a button opens it over the deck. Its questions and answers are never in this
       file: they live in decks/kc/<slug>.json and are asked and graded by /api/kc, which saves the score to the learner's record.
+   🖼 "figure" blocks are pictures (decks/figures.js), each on its own slide after the one it draws.
+   🧩 A long lesson has parts: "part": "<name>" on the first slide of each. The player lists them (Parts), shows how much is
+      left in this one, and stops at the end of each, a good place for a break. Finished parts are remembered in this browser.
    Keys: arrows / space / PageUp-PageDown move, Home/End jump, N notes, F full screen.
    ?s=<n> opens slide n (1-based) and the address keeps up as you move.
    ⚡ Every few slides, moving on opens a Quick check first (quick-check.js): not graded, and it can be skipped.
@@ -45,6 +48,7 @@
                     allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
                     <small>▶ ${esc(b.title || '')}${b.channel ? ' · ' + esc(b.channel) : ''}</small></div>`;
             }
+            case 'figure': return window.VCFigure ? window.VCFigure.html(b) : '';
             default: return `<p class="sl-p">${esc(b.text)}</p>`;
         }
     }
@@ -97,7 +101,7 @@
         if (isReader()) return;
         const body = stage.querySelector('[data-body]');
         if (body && !body.querySelector('.sl-video')) {
-            const over = () => body.scrollHeight > body.clientHeight + 2;
+            const over = () => body.scrollHeight > body.clientHeight + 2 || [...body.querySelectorAll('.fg-w b,.fg-t')].some((e) => e.scrollWidth > e.clientWidth + 1);   // or a word wider than its picture box
             const size = (scale) => {
                 body.style.setProperty('--k', scale);   // the gaps and paddings shrink with the text
                 body.querySelectorAll('.sl-p,.sl-h,.sl-list li,.sl-callout,.sl-card').forEach((el) => {
@@ -139,7 +143,7 @@
         fit(st);
         $('dk-wrap').scrollTop = 0;
         const left = minutesLeft(idx);
-        $('dk-count').innerHTML = `${idx + 1} / ${total}${left ? `<small>about ${left} min left</small>` : ''}`;
+        $('dk-count').innerHTML = `${idx + 1} / ${total}${Parts.label(idx) || (left ? `<small>about ${left} min left</small>` : '')}`;
         keepPlace(idx, total);
         $('dk-prog').style.width = ((idx + 1) / total * 100) + '%';
         $('dk-notes-text').textContent = s.notes || 'No speaker notes for this slide.';
@@ -155,6 +159,67 @@
         for (let i = deck.slides.length - 1; i >= 0; i--) { ahead[i] = sum; const s = deck.slides[i]; if (s.layout !== 'practice' && s.layout !== 'kc') sum += String(s.notes || s.title || '').split(/\s+/).length / 150; }
     }
     const minutesLeft = (i) => (ahead[i] >= 1 ? Math.round(ahead[i]) : 0);
+
+    // 🧩 the parts of a long lesson
+    const Parts = (function () {
+        const key = 'vc-deck-parts:' + slug;
+        let list = [], seen = new Set(), done = new Set(), box = null, then = null, btn = null;
+        const mins = (n) => (n >= 1.5 ? `about ${Math.round(n)} min` : 'about 1 min');
+        const partOf = (i) => { let k = 0; list.forEach((p, j) => { if (p.at <= i) k = j; }); return k; };
+        const isOpen = () => !!(box && box.classList.contains('open'));
+        function load(slides) {
+            const at = slides.map((s, i) => (s.part ? i : -1)).filter((i) => i >= 0);
+            if (at.length < 2) return;
+            list = at.map((a, k) => { const end = (at[k + 1] || slides.length) - 1; return { at: a, end, title: slides[a].part, min: (a ? ahead[a - 1] : ahead[0]) - ahead[end], hands: slides.slice(a, end + 1).some((s) => s.layout === 'practice' || s.layout === 'kc') }; });
+            try { done = new Set(JSON.parse(localStorage.getItem(key) || '[]').filter((k) => k < list.length)); } catch (e) { /* storage off */ }
+            document.querySelector('.dk-progress').insertAdjacentHTML('beforeend', list.slice(1).map((p) => `<b style="left:${p.at / slides.length * 100}%"></b>`).join(''));
+            btn = document.createElement('button'); btn.type = 'button'; btn.id = 'dk-parts-btn'; btn.title = 'The parts of this lesson'; btn.textContent = 'Parts';
+            btn.onclick = () => { Narrator.pause(); menu(); };
+            $('dk-notes-btn').before(btn);
+        }
+        function finish(k) { done.add(k); try { localStorage.setItem(key, JSON.stringify([...done])); } catch (e) { /* storage off */ } }
+        // "Part 2 of 5 · about 6 min": what is left of this part
+        function label(i) {
+            if (!list.length) return '';
+            const k = partOf(i), p = list[k], left = ahead[i] - ahead[p.end];
+            if (i === deck.slides.length - 1) finish(k);
+            return `<small>Part ${k + 1} of ${list.length}${left >= 1 && !p.hands ? ` · ${mins(left)}` : ''}</small>`;
+        }
+        // the end of a part, the first time it is reached in this visit; the last part ends with the lesson itself
+        const due = (i) => { const k = partOf(i); return list.length > 1 && k < list.length - 1 && list[k].end === i && !seen.has(k); };
+        const row = (p, k) => `<li class="${done.has(k) ? 'ok' : ''}"><button type="button" data-p="${k}"${k === partOf(idx) ? ' aria-current="true"' : ''}><i>${done.has(k) ? '✓' : k + 1}</i><span>${esc(p.title)}</span><small>${p.hands ? 'hands-on' : mins(p.min)}</small></button></li>`;
+        function panel(small, head, inner) {
+            if (!box) {
+                box = document.createElement('div'); box.id = 'dk-part'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'pt-h');
+                document.body.appendChild(box); box.addEventListener('click', onClick);
+            }
+            box.innerHTML = `<div class="kc-panel"><header class="kc-top"><div><small>${small}</small><h2 id="pt-h">${esc(head)}</h2></div><button type="button" class="kc-x" data-p="close" aria-label="Close">✕</button></header><div class="kc-body">${inner}</div></div>`;
+            box.classList.add('open');
+        }
+        function menu() {
+            then = null;
+            panel(`${done.size} of ${list.length} parts done`, 'Parts of this lesson', `<ol class="pt-list">${list.map(row).join('')}</ol>`);
+            const f = box.querySelector('[aria-current]'); if (f) f.focus({ preventScroll: true });
+        }
+        function open(i, after) {
+            const k = partOf(i), p = list[k], n = list[k + 1]; seen.add(k); finish(k); then = after; keepPlace(i + 1, deck.slides.length);
+            panel(`Part ${k + 1} of ${list.length}`, p.title, `<p class="pt-done">✓ You've finished this part.</p>
+                <p class="pt-next">Next: <b>${esc(n.title)}</b>${n.hands ? '' : `, ${mins(n.min)}`}. This is a good place for a break. Your place is saved on this device.</p>
+                <div class="kc-nav"><button type="button" class="kc-btn ghost" data-p="list">See all parts</button><button type="button" class="kc-btn gold" data-p="next">Start part ${k + 2} &rarr;</button></div>`);
+            box.querySelector('[data-p="next"]').focus({ preventScroll: true });
+        }
+        function close() { box.classList.remove('open'); then = null; }
+        function onClick(e) {
+            const b = e.target.closest('[data-p]'); if (!b) { if (e.target === box) close(); return; }
+            const a = b.dataset.p;
+            if (a === 'close') close();
+            else if (a === 'list') menu();
+            else if (a === 'next') { const f = then; close(); if (f) f(); }
+            else { const o = document.getElementById('dk-play-start'); if (o) o.remove(); close(); show(list[Number(a)].at); }
+        }
+        document.addEventListener('keydown', (e) => { if (isOpen() && e.key === 'Escape') { e.stopPropagation(); close(); } }, true);
+        return { load, label, due, open, isOpen, list: () => list };
+    })();
 
     // 📍 where the learner was, per lesson, in this browser only
     const placeKey = 'vc-deck-place:' + slug;
@@ -212,9 +277,10 @@
     })();
     // moving on by one slide: through the quick check when one is due
     function forward() {
-        if (Quick.isOpen()) return;
-        const i = idx;
-        if (Quick.due(i)) { Narrator.hush(); Quick.open(i, () => { Narrator.resume(); show(i + 1); }); } else show(i + 1);
+        if (Quick.isOpen() || Parts.isOpen()) return;
+        const i = idx, on = () => { Narrator.resume(); show(i + 1); };
+        const part = () => { if (Parts.due(i)) { Narrator.hush(); Parts.open(i, on); } else on(); };
+        if (Quick.due(i)) { Narrator.hush(); Quick.open(i, part); } else part();
     }
 
     function toggleNotes() {
@@ -326,7 +392,7 @@
         }
         const stopsAt = (s) => s.layout === 'practice' || s.layout === 'kc' || (s.blocks || []).some((b) => b.type === 'video');
         function caption(t) { if (cap) { cap.textContent = t || ''; cap.hidden = !t; } }
-        function setBtn() { if (btn) { btn.textContent = playing ? '❚❚ Pause' : '▶ Play lesson'; btn.setAttribute('aria-pressed', String(playing)); } }
+        function setBtn() { if (btn) { btn.innerHTML = playing ? '❚❚ Pause' : '▶ Play<span class="dk-w"> lesson</span>'; btn.setAttribute('aria-pressed', String(playing)); } }
         function speakSlide(i) {
             const my = ++gen; synth.cancel();
             queue = script(deck.slides[i]); at = 0;
@@ -358,7 +424,7 @@
             // at a stop it has already read, ▶ goes on to the next slide
             if (cap && /^Paused/.test(cap.textContent) && idx < deck.slides.length - 1) show(idx + 1); else speakSlide(idx);
         }
-        function pause() { playing = false; gen++; synth && synth.cancel(); setBtn(); caption(''); }
+        function pause() { playing = false; hushed = false; gen++; synth && synth.cancel(); setBtn(); caption(''); }
         function hideStart() { const o = document.getElementById('dk-play-start'); if (o) o.remove(); }
         function mount() {
             const tools = document.querySelector('.dk-tools');
@@ -374,14 +440,14 @@
                 o.innerHTML = '<span>▶</span><b>Start the video lesson</b><small>Narrated slides with captions · pauses at the Practical and Knowledge Check</small>';
                 o.onclick = play; document.getElementById('dk-wrap').appendChild(o);
             }
-            document.addEventListener('keydown', (e) => { if ((e.key === 'p' || e.key === 'P') && !(e.target.closest && e.target.closest('input,textarea,#dk-kc,#dk-quick,#vcc')) && !Quick.isOpen()) { e.preventDefault(); playing ? pause() : play(); } });
+            document.addEventListener('keydown', (e) => { if ((e.key === 'p' || e.key === 'P') && !(e.target.closest && e.target.closest('input,textarea,#dk-kc,#dk-quick,#dk-part,#vcc')) && !Quick.isOpen() && !Parts.isOpen()) { e.preventDefault(); playing ? pause() : play(); } });
             window.addEventListener('pagehide', () => synth && synth.cancel());
         }
         // a page turn (by hand or by the narrator): read it if playing
         function onShow(i) { if (playing) speakSlide(i); else if (cap && !/^Paused/.test(cap.textContent)) caption(''); }
         // a quick check opens while it plays: quiet for the questions, then on by itself
         let hushed = false;
-        function hush() { hushed = playing; if (playing) pause(); }
+        function hush() { hushed = hushed || playing; if (playing) { pause(); hushed = true; } }
         function resume() { if (hushed) { hushed = false; playing = true; setBtn(); } }
         return { mount, onShow, play, pause, hush, resume };
     })();
@@ -397,8 +463,8 @@
         const r = e.currentTarget.getBoundingClientRect(); if (isReader()) return;   // on a phone a tap is for reading and scrolling: the arrows and a swipe turn the page
         if (e.clientX < r.left + r.width / 3) show(idx - 1); else forward(); };
     document.addEventListener('keydown', (e) => {
-        if (e.target.closest && e.target.closest('input,textarea,#dk-kc,#dk-quick')) return;
-        if (Quick.isOpen()) return;
+        if (e.target.closest && e.target.closest('input,textarea,#dk-kc,#dk-quick,#dk-part')) return;
+        if (Quick.isOpen() || Parts.isOpen()) return;
         const k = e.key;
         if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); forward(); }
         else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); show(idx - 1); }
@@ -428,7 +494,7 @@
             if (!Array.isArray(deck.slides) || !deck.slides.length) throw new Error('empty');
             document.title = `${deck.title} · The Virtual Circle`;
             $('dk-name').textContent = deck.course ? `${deck.course} · ${deck.title}` : deck.title;
-            Quick.load(deck.slides); timeSlides(); Narrator.mount();
+            Quick.load(deck.slides); timeSlides(); Parts.load(deck.slides); Narrator.mount();
             show((parseInt(params.get('s'), 10) || 1) - 1);
             offerPlace();
             // (no download: the decks are watched here only, never handed out as files)

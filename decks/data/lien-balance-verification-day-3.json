@@ -9,7 +9,8 @@
    "title": "Lien Balance Verification",
    "subtitle": "Medical Lien Balance Verification Training – Day 3",
    "blocks": [],
-   "notes": "Welcome to Day 3 of Medical Lien Balance Verification Training. Today we build on what you already know about verifying balances. We will look at the entities that can place a lien on a client's claim, how to spot and handle duplicate liens, how to use ChartSwap to get lien documents, and then we will close with a summary and key takeaways. Keep your questions coming as we go, because every one of these topics shows up on real settled files."
+   "notes": "Welcome to Day 3 of Medical Lien Balance Verification Training. Today we build on what you already know about verifying balances. We will look at the entities that can place a lien on a client's claim, how to spot and handle duplicate liens, how to use ChartSwap to get lien documents, and then we will close with a summary and key takeaways. Keep your questions coming as we go, because every one of these topics shows up on real settled files.",
+   "part": "Who is involved"
   },
   {
    "layout": "content",
@@ -203,11 +204,12 @@
    "kicker": "Lien Verification",
    "title": "Duplicate Liens",
    "blocks": [],
-   "notes": "Part two is duplicate liens. We will walk through a real example in the case management system where a lien is handled by a company other than the provider, and then go step by step through how to check for duplicate liens and make sure only the legitimate lienholder gets paid."
+   "notes": "Part two is duplicate liens. We will walk through a real example in the case management system where a lien is handled by a company other than the provider, and then go step by step through how to check for duplicate liens and make sure only the legitimate lienholder gets paid.",
+   "part": "Duplicate liens"
   },
   {
    "layout": "content",
-   "kicker": "Chartswap",
+   "kicker": "Duplicate Liens",
    "title": "Worked Example: Spotting a Duplicate Lien",
    "blocks": [
     {
@@ -237,6 +239,35 @@
     }
    ],
    "notes": "Here's a duplicate lien. Core PT confirms a thirty-one-hundred-dollar balance. A week later, a funding company sends a lien for the same amount for the same Core PT dates of service. It may mean Core PT sold the account, so the same debt appears twice. Call Core PT and ask whether they sold or assigned the account, to whom and when, and get the assignment in writing. Then update the tracker to show one debt with one current holder, and pay only the verified holder. Same provider, same dates, same amount from two names: suspect a duplicate and verify before paying either."
+  },
+  {
+   "layout": "content",
+   "kicker": "Duplicate Liens",
+   "title": "Is It the Same Lien Twice?",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "choose",
+     "items": [
+      {
+       "icon": "files",
+       "title": "Same provider, same dates, same amount?"
+      },
+      {
+       "icon": "x",
+       "title": "All three match",
+       "text": "Likely a duplicate: ask in writing"
+      },
+      {
+       "icon": "search",
+       "title": "Something differs",
+       "text": "Compare the itemized bills"
+      }
+     ],
+     "caption": "Never delete one on a guess. Get the provider to confirm."
+    }
+   ],
+   "notes": "One question decides this one. Same provider, same dates, same amount? All three match: Likely a duplicate: ask in writing. Something differs: Compare the itemized bills. Never delete one on a guess. Get the provider to confirm."
   },
   {
    "layout": "content",
@@ -445,7 +476,8 @@
    "kicker": "Lien Verification",
    "title": "Chartswap",
    "blocks": [],
-   "notes": "Part three is ChartSwap. This is a platform you will use to request and download medical records, bills and lien documents. We will cover what it is, why it is useful, and then walk through the screens step by step, from logging in to saving the documents in the CMS."
+   "notes": "Part three is ChartSwap. This is a platform you will use to request and download medical records, bills and lien documents. We will cover what it is, why it is useful, and then walk through the screens step by step, from logging in to saving the documents in the CMS.",
+   "part": "ChartSwap"
   },
   {
    "layout": "content",
@@ -626,6 +658,42 @@
   {
    "layout": "content",
    "kicker": "Chartswap",
+   "title": "A Request in ChartSwap",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "file-plus",
+       "title": "New request"
+      },
+      {
+       "icon": "user",
+       "title": "Patient details"
+      },
+      {
+       "icon": "calendar",
+       "title": "Records and dates"
+      },
+      {
+       "icon": "download",
+       "title": "Download"
+      },
+      {
+       "icon": "folder",
+       "title": "Save it",
+       "text": "Client and provider in the name"
+      }
+     ],
+     "caption": "Check the date of birth twice. It's the detail that sends a request to the wrong file."
+    }
+   ],
+   "notes": "Here it is as a picture. Follow it from left to right. First: New request. Patient details. Records and dates. Download. Last: Save it: Client and provider in the name. Check the date of birth twice. It's the detail that sends a request to the wrong file."
+  },
+  {
+   "layout": "content",
+   "kicker": "Chartswap",
    "title": "ChartSwap Process Flow",
    "subtitle": "Upload to Processing Documents",
    "blocks": [
@@ -679,7 +747,8 @@
    "kicker": "Lien Verification",
    "title": "Summary",
    "blocks": [],
-   "notes": "Part four is the summary. We will review the main ideas from the whole Lien Balance Verification training, from why verification matters to monitoring, documentation and calculations, and then finish with three key takeaways to carry into your daily work."
+   "notes": "Part four is the summary. We will review the main ideas from the whole Lien Balance Verification training, from why verification matters to monitoring, documentation and calculations, and then finish with three key takeaways to carry into your daily work.",
+   "part": "Summary"
   },
   {
    "layout": "content",
@@ -799,7 +868,8 @@
      ]
     }
    ],
-   "notes": "Open the Skills Lab for this lesson's Practical. You'll match lienholders, spot a duplicate, order the duplicate check and the ChartSwap steps, and decide who gets paid. Aim for eighty percent, then come back for the Knowledge Check."
+   "notes": "Open the Skills Lab for this lesson's Practical. You'll match lienholders, spot a duplicate, order the duplicate check and the ChartSwap steps, and decide who gets paid. Aim for eighty percent, then come back for the Knowledge Check.",
+   "part": "Practice and Knowledge Check"
   },
   {
    "layout": "practice",

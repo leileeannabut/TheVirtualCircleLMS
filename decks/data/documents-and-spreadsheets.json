@@ -9,7 +9,8 @@
    "title": "Documents and Spreadsheets",
    "blocks": [],
    "notes": "Hello, welcome to your Documents and Spreadsheets Training.",
-   "subtitle": "Training"
+   "subtitle": "Training",
+   "part": "Word: layout, spelling and finding text"
   },
   {
    "layout": "section",
@@ -445,7 +446,8 @@
      "text": "There are two kinds of lists: bulleted and numbered lists. The buttons for both are found in the Paragraph group (bulleted to the left, numbered to the right)."
     }
    ],
-   "notes": "Word has two kinds of lists: bulleted and numbered. You will find both buttons in the Paragraph group on the Home tab, with bullets on the left and numbers on the right."
+   "notes": "Word has two kinds of lists: bulleted and numbered. You will find both buttons in the Paragraph group on the Home tab, with bullets on the left and numbers on the right.",
+   "part": "Word: lists, contents and page tools"
   },
   {
    "layout": "content",
@@ -696,7 +698,7 @@
   },
   {
    "layout": "content",
-   "kicker": "Functions and Formulas",
+   "kicker": "Table of Contents",
    "title": "Worked Example: Formatting a Client Letter",
    "blocks": [
     {
@@ -728,7 +730,8 @@
      "text": "Save the document as a PDF file, either by saving a copy or by printing to PDF."
     }
    ],
-   "notes": "Redaction permanently removes sensitive information from a document. The first step is to save the Word document as a PDF, either with Save as Adobe PDF or by printing to the Adobe PDF printer."
+   "notes": "Redaction permanently removes sensitive information from a document. The first step is to save the Word document as a PDF, either with Save as Adobe PDF or by printing to the Adobe PDF printer.",
+   "part": "Redaction"
   },
   {
    "layout": "content",
@@ -844,11 +847,37 @@
    "notes": "Here's why redaction must be real. Black highlighting or a black box drawn in Word isn't redaction: the text is still underneath and can be copied, searched or uncovered. Real redaction uses the Redact tool to remove the text from the PDF itself, and then Sanitize removes hidden data like metadata and comments. Then check it: open the redacted file and try to select or search for the redacted words. If you can find them, it isn't redacted. Commonly redacted items include Social Security numbers, dates of birth, account numbers, minors' names and anything the attorney marks. And always redact a copy, keeping the original in the case folder."
   },
   {
+   "layout": "content",
+   "kicker": "Functions and Formulas",
+   "title": "Covered Is Not the Same as Removed",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "eye-off",
+       "title": "Only covered",
+       "text": "A black box on top / The words are still underneath / Anyone can copy them"
+      },
+      {
+       "icon": "shield-check",
+       "title": "Properly redacted",
+       "text": "The words are deleted / Hidden data is cleared / Checked by trying to copy"
+      }
+     ],
+     "caption": "Test it: try to copy the text under the box."
+    }
+   ],
+   "notes": "Let's put them side by side. Only covered: A black box on top; The words are still underneath; Anyone can copy them. Properly redacted: The words are deleted; Hidden data is cleared; Checked by trying to copy. Test it: try to copy the text under the box."
+  },
+  {
    "layout": "section",
    "kicker": "Documents and Spreadsheets",
    "title": "Spreadsheets",
    "blocks": [],
-   "notes": "Now we move on to spreadsheets, starting with Microsoft Excel."
+   "notes": "Now we move on to spreadsheets, starting with Microsoft Excel.",
+   "part": "Excel: the basics and cell references"
   },
   {
    "layout": "content",
@@ -1190,7 +1219,8 @@
      "text": "The formula should be entered in the cell where you want the result of the calculation to appear. To do this, click on the desired cell and type in the formula directly."
     }
    ],
-   "notes": "Formulas let Excel do calculations such as adding, subtracting, multiplying and dividing. Click the cell where you want the result to appear and type the formula directly into it."
+   "notes": "Formulas let Excel do calculations such as adding, subtracting, multiplying and dividing. Click the cell where you want the result to appear and type the formula directly into it.",
+   "part": "Excel: first formulas"
   },
   {
    "layout": "content",
@@ -1252,6 +1282,41 @@
     }
    ],
    "notes": "Every formula has three basic parts. The equal sign tells Excel it is a formula. The inputs are cell references or constant values. The operators do the math: plus, minus, asterisk for multiply, slash for divide and caret for powers."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Formulas in Excel",
+   "title": "A Formula, Piece by Piece",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "math",
+     "items": [
+      {
+       "icon": "equal",
+       "title": "=",
+       "text": "Start here"
+      },
+      {
+       "icon": "table",
+       "title": "B2",
+       "text": "A cell"
+      },
+      {
+       "icon": "x",
+       "title": "*",
+       "text": "An operator"
+      },
+      {
+       "icon": "table",
+       "title": "C2",
+       "text": "Another cell"
+      }
+     ],
+     "caption": "Forget the equal sign and Excel shows text, not an answer."
+    }
+   ],
+   "notes": "Here's the sum as a picture. =: Start here. B2: A cell. *: An operator. C2: Another cell. Forget the equal sign and Excel shows text, not an answer."
   },
   {
    "layout": "content",
@@ -1687,7 +1752,8 @@
      "text": "Sample Formula: =MOD(A2,3)"
     }
    ],
-   "notes": "MOD returns the remainder after division. =MOD(A2,3) divides the value in A2 by 3 and returns what is left over."
+   "notes": "MOD returns the remainder after division. =MOD(A2,3) divides the value in A2 by 3 and returns what is left over.",
+   "part": "Excel: numbers, text and dates"
   },
   {
    "layout": "content",
@@ -2136,7 +2202,8 @@
     ],
     "answer": 0,
     "why": "Then it returns a value from the same row, in the column you choose."
-   }
+   },
+   "part": "Excel: lookups and logic"
   },
   {
    "layout": "content",
@@ -2165,6 +2232,41 @@
     }
    ],
    "notes": "The formula looks up the name in A11, searches the table A2 to E7, returns column 3, which holds the department, and uses 0 for an exact match. The result is Marketing."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lookup Functions",
+   "title": "How a Lookup Finds Its Answer",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "search",
+       "title": "Look for this",
+       "text": "A name or ID"
+      },
+      {
+       "icon": "table",
+       "title": "In this list",
+       "text": "The first column"
+      },
+      {
+       "icon": "arrow-right",
+       "title": "Go across",
+       "text": "To the column you want"
+      },
+      {
+       "icon": "target",
+       "title": "Bring it back",
+       "text": "Exact match"
+      }
+     ],
+     "caption": "If the ID isn't in the list exactly, there's nothing to bring back."
+    }
+   ],
+   "notes": "Let's see the whole path at a glance. First: Look for this: A name or ID. In this list: The first column. Go across: To the column you want. Last: Bring it back: Exact match. If the ID isn't in the list exactly, there's nothing to bring back."
   },
   {
    "layout": "content",
@@ -2462,7 +2564,7 @@
   },
   {
    "layout": "content",
-   "kicker": "Functions and Formulas",
+   "kicker": "Conditional Functions",
    "title": "Worked Example: A Case Bills Tracker",
    "blocks": [
     {
@@ -2501,7 +2603,8 @@
      "text": "The syntax of the Excel FIND function is as follows: FIND(find_text, within_text, [start_num])"
     }
    ],
-   "notes": "FIND tells you the position of a character or piece of text inside a longer text string. Its syntax takes the text to find, the text to search in, and an optional starting position."
+   "notes": "FIND tells you the position of a character or piece of text inside a longer text string. Its syntax takes the text to find, the text to search in, and an optional starting position.",
+   "part": "Excel: searching and cleaning text"
   },
   {
    "layout": "content",
@@ -2752,7 +2855,7 @@
   },
   {
    "layout": "content",
-   "kicker": "Functions and Formulas",
+   "kicker": "Data Cleaning Functions",
    "title": "Worked Example: Cleaning a Messy Client List",
    "blocks": [
     {
@@ -2843,7 +2946,8 @@
     ],
     "answer": 0,
     "why": "You can also ask for items that occur only once."
-   }
+   },
+   "part": "Excel: sorting, copying and fixing"
   },
   {
    "layout": "content",
@@ -3169,6 +3273,41 @@
   },
   {
    "layout": "content",
+   "kicker": "Absolute References",
+   "title": "What the Dollar Signs Lock",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "grid",
+     "items": [
+      {
+       "icon": "unlock",
+       "title": "A1",
+       "text": "Nothing is locked"
+      },
+      {
+       "icon": "arrow-left-right",
+       "title": "$A1",
+       "text": "The column stays"
+      },
+      {
+       "icon": "arrow-up-down",
+       "title": "A$1",
+       "text": "The row stays"
+      },
+      {
+       "icon": "lock",
+       "title": "$A$1",
+       "text": "Both stay"
+      }
+     ],
+     "caption": "The dollar sign locks whatever comes right after it."
+    }
+   ],
+   "notes": "Picture four boxes. A1: Nothing is locked. $A1: The column stays. A$1: The row stays. $A$1: Both stay. The dollar sign locks whatever comes right after it."
+  },
+  {
+   "layout": "content",
    "kicker": "The AutoCalculate Feature",
    "title": "The AutoCalculate Feature",
    "blocks": [
@@ -3274,14 +3413,31 @@
      "type": "list",
      "items": [
       "####### — Cell content too wide to display. · Widen the column.",
-      "Formula shows as text — You see =A1+B1 instead of the result. · Ensure the formula starts with = and the cell is not formatted as text.",
+      "Formula shows as text — You see =A1+B1 instead of the result. · Ensure the formula starts with = and the cell is not formatted as text."
+     ]
+    }
+   ],
+   "notes": "Here are the errors you will see most often and how to fix them. Hash marks mean the column is too narrow."
+  },
+  {
+   "layout": "content",
+   "kicker": "Troubleshooting",
+   "title": "Troubleshooting Common Excel Errors (continued)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Error — Meaning · Fix"
+    },
+    {
+     "type": "list",
+     "items": [
       "#NAME! — Excel doesn't recognize the function name. · Check for typos in function names (e.g., =SMU(A1:A10) → =SUM(A1:A10)).",
       "#DIV/0! — You're dividing by zero or a blank cell. · Make sure the divisor cell has a non-zero number.",
       "#VALUE! — Wrong type of input used (e.g., text instead of numbers). · Check your formula's inputs — they must match what the function expects."
      ]
     }
    ],
-   "notes": "Here are the errors you will see most often and how to fix them. Hash marks mean the column is too narrow. A formula showing as text needs an equal sign and a non-text cell format. #NAME! usually means a typo in a function name, #DIV/0! means dividing by zero or a blank cell, and #VALUE! means the wrong type of input."
+   "notes": "A formula showing as text needs an equal sign and a non-text cell format. #NAME! usually means a typo in a function name, #DIV/0! means dividing by zero or a blank cell, and #VALUE! means the wrong type of input."
   },
   {
    "layout": "content",
@@ -3299,7 +3455,8 @@
      ]
     }
    ],
-   "notes": "Before you practice, here are the points to remember. Let Word do the work: headers, page numbers, lists and the table of contents. Read the document after spell check. It misses correctly spelled wrong words. Redact with a real redaction tool, then sanitize the file. $ signs keep a cell reference fixed when you copy a formula. VLOOKUP looks in the first column and returns a value to its right. #N/A means no match."
+   "notes": "Before you practice, here are the points to remember. Let Word do the work: headers, page numbers, lists and the table of contents. Read the document after spell check. It misses correctly spelled wrong words. Redact with a real redaction tool, then sanitize the file. $ signs keep a cell reference fixed when you copy a formula. VLOOKUP looks in the first column and returns a value to its right. #N/A means no match.",
+   "part": "Practice and Knowledge Check"
   },
   {
    "layout": "practice",
