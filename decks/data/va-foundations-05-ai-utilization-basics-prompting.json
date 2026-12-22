@@ -593,7 +593,17 @@
      "text": "Same task, much better draft: the 'after' prompt answers every question the AI would otherwise guess."
     }
    ],
-   "notes": "Let's compare two prompts for the same task. The before prompt says: write an email saying the meeting is moved. The AI has to guess everything: who is writing, to whom, what meeting, moved to when, and in what tone. You will get a generic, probably too long email with blanks or invented details.\n\nThe after prompt gives the role, an executive assistant to a U.S. business coach. It gives the task and context: moving the Tuesday two p.m. Eastern call to Thursday at the same time. It sets the tone: short, friendly, brief apology. It sets the format and constraints: under 90 words, American English, no emojis, and a placeholder for the client name.\n\nNotice that the time zone is stated. Because you work from the Philippines, always write U.S. times with the zone, so neither you nor the AI mixes them up."
+   "notes": "Let's compare two prompts for the same task. The before prompt says: write an email saying the meeting is moved. The AI has to guess everything: who is writing, to whom, what meeting, moved to when, and in what tone. You will get a generic, probably too long email with blanks or invented details.\n\nThe after prompt gives the role, an executive assistant to a U.S. business coach. It gives the task and context: moving the Tuesday two p.m. Eastern call to Thursday at the same time. It sets the tone: short, friendly, brief apology. It sets the format and constraints: under 90 words, American English, no emojis, and a placeholder for the client name.\n\nNotice that the time zone is stated. Because you work from the Philippines, always write U.S. times with the zone, so neither you nor the AI mixes them up.",
+   "check": {
+    "q": "What makes the second prompt work better?",
+    "options": [
+     "It gives role, facts and limits",
+     "It uses more polite words",
+     "It is written in capitals"
+    ],
+    "answer": 0,
+    "why": "Clear context and limits mean less fixing afterwards."
+   }
   },
   {
    "layout": "content",

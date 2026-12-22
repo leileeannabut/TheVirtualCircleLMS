@@ -60,6 +60,8 @@ jobs:
         run: node --no-warnings .github/scripts/kc.mjs
       - name: Lesson Practicals and Knowledge Checks (Practical right before the check, known tools, Skills Lab packs, answers kept server-side)
         run: node .github/scripts/lessons-practice.mjs
+      - name: Quick checks inside the lessons, and no answer given away by its length
+        run: node .github/scripts/quick-checks.mjs
       - name: PayMongo (pay on the website; a confirmed payment unlocks the Suite by itself under the money rules; refunds; overrides)
         run: node --no-warnings .github/scripts/paymongo.mjs
       - name: Launch promo and referrals (free slots, 50% off, rewards)
@@ -178,6 +180,10 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
         run: node .github/scripts/lesson-fit.cjs
+      - name: The lesson player as a learner uses it (quick checks, saved place, read-aloud, readable on a phone)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/lesson-player.cjs
       - name: Email practice opens where the step needs it (?email= a scenario, ?inbox= an inbox)
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
