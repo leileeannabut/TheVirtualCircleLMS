@@ -33,6 +33,8 @@ const objects = {
     expense: { one: 'Shared expense', many: 'Shared expenses', icon: 'sheet', title: (r) => r.what, cols: ['kase', 'date', 'amount', 'payer', 'share', 'status'], pills: ['status'], fields: [F('what', 'Expense', 't', 0, '*'), F('kase', 'Case', 'r', 'kase', '*'), F('date', 'Date', 'd'), F('amount', 'Amount', '$', 0, '*'), F('payer', 'Who paid'), F('share', 'Other parent’s share %', 'n'), F('status', 'Paid back?', 's', ['Unpaid', 'Paid'])] },
     task: todo(STAFF, [['kase', 'Case']])
 };
+// The Whitlock hearing is on D.wd(26); its witness list is due exactly 14 days before.
+const witnessDue = (D) => D.add(D.diff(D.wd(26), D.today) - 14);
 const ev = (q, kase, kind, date, x) => q.added('event', (e) => e.kase === kase && e.kind === kind && e.date === date && (!x || x(e))).length > 0;
 
 const tasks = [
@@ -50,9 +52,9 @@ const tasks = [
         brief: () => `The court sent a notice about the Whitlock case. Please read it on the case.\n\n• Add the hearing with the right day, time and courtroom.\n• The notice has a second date hidden in it. Work it out and add it as a Deadline.\n• Move the case to Hearing set.\n• Give me a High priority task for the thing we have to file, due on that deadline.\n• Email Andre the hearing date, time and courtroom.`,
         checks: [
             [25, 'The hearing is on the calendar', (q, D) => ev(q, 'c2', 'Hearing', D.wd(26), (e) => e.time === '13:30' && /2A/i.test((e.notes || '') + e.title)), 'With the courtroom in the notes.'],
-            [25, 'The witness list deadline is 14 days before', (q, D) => ev(q, 'c2', 'Deadline', D.wd(16), (e) => /witness/i.test(e.title + (e.notes || ''))), (D) => D.long(D.wd(16))],
+            [25, 'The witness list deadline is 14 days before', (q, D) => ev(q, 'c2', 'Deadline', witnessDue(D), (e) => /witness/i.test(e.title + (e.notes || ''))), (D) => D.long(witnessDue(D))],
             [10, 'The case is at Hearing set', (q) => q.get('kase', 'c2').stage === 'Hearing set', ''],
-            [20, 'Marcus has the High priority task', (q, D) => H.todo(q, /Marcus/, D.wd(16), (t, x) => t.priority === 'High' && t.kase === 'c2' && /witness/i.test(x)), ''],
+            [20, 'Marcus has the High priority task', (q, D) => H.todo(q, /Marcus/, witnessDue(D), (t, x) => t.priority === 'High' && t.kase === 'c2' && /witness/i.test(x)), ''],
             [20, 'Andre has the time and the courtroom', (q) => { const t = said(q, 'kase', 'c2', 'email'); return /1:30/.test(t) && /2A/i.test(t); }, '']
         ] },
     { id: 3, level: 'Core', title: 'Check in financial documents', from: 'Marcus Bell, Paralegal', skill: 'Financial disclosure',
