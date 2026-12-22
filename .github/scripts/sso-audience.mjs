@@ -123,7 +123,7 @@ for (const [key, url] of Object.entries(launch.SSO_PROGRAMS)) {
 {
     const state = 'a'.repeat(64), at = async (token, q) => (await launch.onRequestGet({ request: new Request('https://portal.example/api/launch?' + q, { headers: { cookie: `tvc_session=${token}` } }), env })).headers.get('Location') || '';
     const ask = async (body) => { const r = await vt.onRequestPost({ request: new Request('https://x/api/verify-ticket', { method: 'POST', body: JSON.stringify(body) }), env }); return { status: r.status, ...(await r.json()) }; };
-    const want = { bridgedesk: 'https://bridge-desk.courses.example/api/sso', circle: 'https://thevirtualcircle.pages.dev/api/portal', growthos: 'https://the-virtual-circle.courses.example/auth/portal' };
+    const want = { bridgedesk: 'https://bridge-desk.courses.example/api/sso', circle: 'https://thevirtualcircle.pages.dev/api/portal', growthos: 'https://thevirtualcircle-freelancegrowthos.courses.example/auth/portal' };
     if (JSON.stringify(Object.keys(want).sort()) !== JSON.stringify([...vt.SITE_AUDIENCES].sort()) || JSON.stringify(Object.keys(launch.SSO_SITES).sort()) !== JSON.stringify(Object.keys(want).sort())) fail('SSO_SITES and SITE_AUDIENCES should name the same sites');
     for (const [site, base] of Object.entries(want)) {
         const begin = site === 'growthos' ? base : base + '/start';
