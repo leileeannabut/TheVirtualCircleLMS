@@ -7,7 +7,7 @@ import { ensurePaywallTables, lessonExists, cleanPaymentUrl } from '../_paywall.
 // GET  (signed in)  → { suite: {status, paymentUrl}, lessons: {slug: status}, lessonLinks: {slug: url} }
 //      (an admin also gets requests: [{kind, username, slug, status, requested_at}] and suiteMembers)
 // POST { action }:
-//   REQUEST_SUITE                       a trainee who has paid for the Full Suite asks for it (Pending)
+//   REQUEST_SUITE                       refused: the Full Suite opens when it is paid for
 //   DECIDE_LESSON {username, slug, status: Approved|Denied|Revoked}       any admin (a free preview: payment is per Suite)
 //   DECIDE_SUITE {username, status: Approved|Denied|Revoked}              the Master Account only
 //   GRANT_SUITE {username}              give a person the Full Suite directly    the Master Account only
@@ -66,12 +66,8 @@ export async function onRequestPost({ request, env }) {
 
         if (action === 'REQUEST_SUITE') {
             if (me.userType !== 'Trainee') return json({ success: false, error: 'Only subscribers can ask for an unlock.' }, 403);
-            await db.prepare(`INSERT INTO suite_access (trainee_username, status, requested_at) VALUES (?, 'Pending', datetime('now'))
-                ON CONFLICT(trainee_username) DO UPDATE SET status = CASE WHEN status IN ('Denied','Revoked') THEN 'Pending' ELSE status END,
-                requested_at = CASE WHEN status IN ('Denied','Revoked') THEN datetime('now') ELSE requested_at END`).bind(me.username).run();
-            await log('SUITE_UNLOCK_REQUESTED', {});
-            const row = await db.prepare(`SELECT status FROM suite_access WHERE trainee_username = ?`).bind(me.username).first();
-            return json({ success: true, status: row && row.status });
+            // 💳 pay per view: it opens when the payment is confirmed, never by asking
+            return json({ success: false, error: 'The Full Suite opens once it is paid for. If you have already paid, contact us.', code: 'PAYMENT_REQUIRED' }, 402);
         }
 
         if (me.userType !== 'Admin') return json({ success: false, error: 'Only admins can do that.' }, 403);

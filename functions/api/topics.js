@@ -1,12 +1,11 @@
-import { json, requireSession, logActivity, getSiteState } from '../_utils.js';
+import { json, requireSession, logActivity, getSiteState, isMaster } from '../_utils.js';
+import { FREE_TRACKS } from '../_paywall.js';
 import { PROGRAM_PREFIX, programBlock, programUnblock, programSweepClosed, ftSweep, autoSweep } from '../_ft-block.js';
 
-// Topic access: a trainee only sees "Approved" for topics an
-// admin has explicitly granted them, and "Pending" for ones they've asked
-// for. Deliberately admin-initiated for actual grants (GRANT), with
-// REQUEST_ACCESS as a lighter-weight ask-then-wait path for the trainee,
-// mirroring the same request → admin-approval shape registration already
-// uses elsewhere in this app.
+// Topic access. The platform is pay per view: a paid Suite opens when its payment is confirmed (paymongo.js by itself, or the Master
+// Account in Financials), and a free one the moment a trainee joins it (REQUEST_ACCESS). Nobody grants a Suite by hand here:
+//   APPROVE  only answers a request that was already waiting before this rule
+//   GRANT    only undoes a revoke, and only the Master Account can
 
 // The programs that have their own site and open through /api/launch: the one list of programs (_programs.js, through
 // _ft-block.js's PROGRAM_PREFIX). The Training Directory (programs.html) reads it from here rather than keeping its own copy;
@@ -124,15 +123,20 @@ export async function onRequestPost({ request, env }) {
             if (!topicKey) return json({ success: false, error: 'topicKey is required.' }, 400);
             if (!(await topicExists(db, topicKey))) return json({ success: false, error: 'Unknown training.' }, 404);
 
+            // 💳 Pay per view: nobody asks an admin for a paid Suite. It opens when its payment is confirmed (paymongo.js, payments.js).
+            if (!FREE_TRACKS.includes(topicKey)) return json({ success: false, error: 'This Suite opens once it is paid for. If you have already paid, contact us.', code: 'PAYMENT_REQUIRED' }, 402);
+            // A free Suite is joined at once. (A suspended one stays suspended; a finished one stays Completed.)
             await db.prepare(
-                `INSERT INTO trainee_topic_access (trainee_username, topic_key, status, requested_at)
-                 VALUES (?, ?, 'Pending', datetime('now'))
-                 ON CONFLICT(trainee_username, topic_key) DO UPDATE SET
-                    status = CASE WHEN trainee_topic_access.status = 'Denied' THEN 'Pending' ELSE trainee_topic_access.status END,
-                    requested_at = datetime('now')`
+                `INSERT INTO trainee_topic_access (trainee_username, topic_key, status, requested_at, decided_at, decided_by)
+                 VALUES (?, ?, 'Approved', datetime('now'), datetime('now'), 'Free Suite')
+                 ON CONFLICT(trainee_username, topic_key) DO UPDATE SET status = 'Approved', decided_at = excluded.decided_at, decided_by = excluded.decided_by
+                 WHERE trainee_topic_access.status IN ('Pending', 'Denied')`
             ).bind(auth.session.username, topicKey).run();
-            await logActivity(db, auth.session.username, auth.session.batchId, 'TOPIC_ACCESS_REQUESTED', { topicKey });
-            return json({ success: true });
+            const now = await db.prepare(`SELECT status FROM trainee_topic_access WHERE trainee_username = ? AND topic_key = ?`).bind(auth.session.username, topicKey).first();
+            if (!now || (now.status !== 'Approved' && now.status !== 'Passed')) return json({ success: false, error: 'Your access to this Suite is paused. Please contact us.' }, 403);
+            await logActivity(db, auth.session.username, auth.session.batchId, 'TOPIC_FREE_JOINED', { topicKey });
+            await ftFollow(env, topicKey, auth.session.username, false);
+            return json({ success: true, status: now.status });
         }
 
         if (action === 'GRANT' || action === 'APPROVE' || action === 'DENY') {
@@ -142,6 +146,13 @@ export async function onRequestPost({ request, env }) {
             if (!(await topicExists(db, topicKey))) return json({ success: false, error: 'Unknown training.' }, 404);
             if (!(await env.DB.prepare(`SELECT 1 AS ok FROM users WHERE username = ?`).bind(traineeUsername).first())) return json({ success: false, error: 'That trainee has no account.' }, 404);
 
+            if (action !== 'DENY') {
+                const row = await db.prepare(`SELECT status FROM trainee_topic_access WHERE trainee_username = ? AND topic_key = ?`).bind(traineeUsername, topicKey).first();
+                const cur = row ? String(row.status) : '';
+                if (action === 'APPROVE' && cur !== 'Pending') return json({ success: false, error: 'There is no request waiting for that Suite.' }, 409);
+                if (action === 'GRANT' && !isMaster(auth.session)) return json({ success: false, error: 'Only the Master Account can undo a revoke.' }, 403);
+                if (action === 'GRANT' && cur !== 'Denied') return json({ success: false, error: 'A Suite opens when it is paid for. For a payment made outside the site, use Financials → Record a payment.' }, 409);
+            }
             const status = action === 'DENY' ? 'Denied' : 'Approved';
             await db.prepare(
                 `INSERT INTO trainee_topic_access (trainee_username, topic_key, status, requested_at, decided_at, decided_by)
@@ -205,8 +216,7 @@ export async function onRequestPost({ request, env }) {
                     status = 'Passed', decided_at = datetime('now'), decided_by = excluded.decided_by`
             ).bind(traineeUsername, topicKey, auth.session.username).run();
 
-            // There is no required order any more, so passing one program doesn't open another:
-            // a trainee requests whichever program they want next and an admin approves it.
+            // There is no required order any more, so passing one program doesn't open another.
             const unlockedNext = null;
 
             await logActivity(db, auth.session.username, auth.session.batchId, 'TOPIC_MARKED_PASSED', { topicKey, traineeUsername, unlockedNext });

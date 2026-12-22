@@ -29,7 +29,7 @@ CREATE TABLE activity_log (id INTEGER PRIMARY KEY AUTOINCREMENT, actor_username 
 CREATE TABLE topics (key TEXT PRIMARY KEY, name TEXT, sort_order INTEGER);
 CREATE TABLE trainee_topic_access (trainee_username TEXT, topic_key TEXT, status TEXT, requested_at TEXT, decided_at TEXT, decided_by TEXT, PRIMARY KEY (trainee_username, topic_key));
 INSERT INTO site_state VALUES (1, 0, NULL, 0, NULL);
-INSERT INTO topics VALUES ('STANDARD TRAINING','Standard Training',1), ('CM TRAINING','CM Training',2), ('PROPERTY DAMAGE','Property Damage',3);
+INSERT INTO topics VALUES ('STANDARD TRAINING','Standard Training',1), ('CM TRAINING','CM Training',2), ('PROPERTY DAMAGE','Property Damage',3), ('MEDSUM AND DEMAND','Medsum',4), ('VA FOUNDATIONS','VA Foundational',5);
 INSERT INTO users VALUES ('1','ann','Ann',NULL,'Lee',NULL,'a@x','Approved','Trainee','B102826',NULL,NULL,NULL),
  ('2','matt','Matt',NULL,'Gan',NULL,'m@x','Approved','Admin','B1',NULL,NULL,NULL);
 INSERT INTO heartbeats VALUES ('ann','Ann Lee','B102826','Trainee',NULL,datetime('now')), ('matt','Matt Gan','B1','Admin',NULL,datetime('now'));
@@ -82,6 +82,18 @@ r = await post(admin, { action: 'CLEAR', topicKey: 'CM TRAINING', traineeUsernam
 check(r.status === 200 && st('gone', 'CM TRAINING') === undefined, `an admin clears the orphaned request (${r.status})`);
 r = await post(admin, { action: 'CLEAR', topicKey: 'CM TRAINING', traineeUsername: 'ann' });
 check(st('ann', 'CM TRAINING') === 'Passed', `clear never removes access already given (${st('ann', 'CM TRAINING')})`);
+// 💳 pay per view: a paid Suite can't be asked for or handed out; a free one is joined at once
+r = await post(ann, { action: 'REQUEST_ACCESS', topicKey: 'MEDSUM AND DEMAND' });
+check(r.status === 402 && st('ann', 'MEDSUM AND DEMAND') === undefined, `a paid Suite can't be requested (${r.status})`);
+r = await post(admin, { action: 'APPROVE', topicKey: 'MEDSUM AND DEMAND', traineeUsername: 'ann' });
+check(r.status === 409 && st('ann', 'MEDSUM AND DEMAND') === undefined, `approving with no request waiting opens nothing (${r.status})`);
+r = await post(admin, { action: 'APPROVE', topicKey: 'PROPERTY DAMAGE', traineeUsername: 'ann' });
+check(r.status === 200 && st('ann', 'PROPERTY DAMAGE') === 'Approved', `a request left from before is still answered (${r.status})`);
+r = await post(ann, { action: 'REQUEST_ACCESS', topicKey: 'VA FOUNDATIONS' });
+check(r.status === 200 && st('ann', 'VA FOUNDATIONS') === 'Approved', `a free Suite is joined at once (${r.status} ${st('ann', 'VA FOUNDATIONS')})`);
+await post(admin, { action: 'SUSPEND', topicKey: 'VA FOUNDATIONS', traineeUsername: 'ann' });
+r = await post(ann, { action: 'REQUEST_ACCESS', topicKey: 'VA FOUNDATIONS' });
+check(r.status === 403 && st('ann', 'VA FOUNDATIONS') === 'Suspended', `a suspended free Suite can't be rejoined (${r.status})`);
 const logged = sql.prepare(`SELECT action FROM activity_log`).all().map(x => x.action);
 check(['TOPIC_ACCESS_SUSPENDED', 'TOPIC_ACCESS_RESTORED', 'TOPIC_ACCESS_CLEARED'].every(a => logged.includes(a)), `suspend, restore and clear are logged (${[...new Set(logged)].join(', ')})`);
 

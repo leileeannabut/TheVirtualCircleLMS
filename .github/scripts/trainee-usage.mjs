@@ -149,7 +149,7 @@ check(/DELETE FROM last_active WHERE username = \?/.test(read('functions/_purge.
 /* ---- 7. the page: no Grant access picker; the usage line, the filter and the sort */
 const app = read('app.js');
 check(!/Grant access<\/button>/.test(app) && !/pa-add-/.test(app) && !/const grantable/.test(app), 'the Trainees table has no Grant access picker');
-check(/'Grant', u, key, 'GRANT'/.test(app), 'a denied program still has its Grant button');
+check(!/'Grant', u, key/.test(app) && /isBoss \? btn\('btn-ghost', '↩ Undo revoke'/.test(app), 'no Grant button: only the Master Account can undo a revoke');
 check(/fetch\('\/api\/trainee-usage'/.test(app.slice(app.indexOf('async function loadProgramAccess'), app.indexOf('const PA_HIDDEN'))), 'usage is loaded with the access list');
 const start = app.indexOf('let __paTopics = [], __paAccess = [];'), end = app.indexOf('const PA_DONE =');
 const els = {};
@@ -184,7 +184,7 @@ check(/Online now/.test(html) && /The Vault \(practice tool\)/.test(html), 'some
 check(/Signed up 5 days ago, never active/.test(html) && /pa-act old/.test(html), 'someone who signed up and never came reads so');
 check(/Active 3 weeks ago/.test(html), 'someone away 20 days reads so');
 check(/4 lessons opened/.test(html) && /2 pieces of work handed in/.test(html) && /3 simulator runs/.test(html), 'the counts are shown');
-check(/onclick="paSet\('bea','STANDARD TRAINING','GRANT'\)">Grant<\/button>/.test(html) && />⏸ Suspend</.test(html) && />Revoke</.test(html) && />Mark completed</.test(html), 'the program rows keep Grant (on a denied row), Suspend, Revoke and Mark completed');
+check(!/'GRANT'/.test(html) && />⏸ Suspend</.test(html) && />Revoke</.test(html) && />Mark completed</.test(html), 'an ordinary admin sees no way to grant; the rows keep Suspend, Revoke and Mark completed');
 check(/Not active in 7\+ days \(2\)/.test(html), 'the filter says how many are not active in 7+ days');
 ctx.__view('show', 'idle7');
 html = els['program-access-list'].innerHTML;
