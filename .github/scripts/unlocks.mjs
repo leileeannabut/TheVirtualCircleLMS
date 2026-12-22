@@ -61,6 +61,12 @@ for (const s of agentic) check(!(await pw.lessonUnlocked(env, ann, s)), `${s} is
     const price = () => (d.prepare(`SELECT php FROM prices WHERE item = 'topic:AGENTIC AI'`).get() || {}).php;
     d.exec(readFileSync(new URL('schema.sql', root), 'utf8'));
     seed(); check(price() === 19900 && !!d.prepare(`SELECT 1 FROM topics WHERE key = 'AGENTIC AI'`).get(), 'the first deploy adds the Agentic AI Suite at ₱199');
+    // the first prices: ₱299 for each paid Suite with lessons, ₱5,999 for the Full Suite, nothing for a free or an empty one
+    const php = Object.fromEntries(d.prepare('SELECT item, php FROM prices').all().map((p) => [p.item, p.php]));
+    const paidTracks = [...new Set(Object.values(DECK_TRACKS))].filter((t) => t && !pw.FREE_TRACKS.includes(t));
+    check(php.suite === 599900 && paidTracks.every((t) => php['topic:' + t] === (t === 'AGENTIC AI' ? 19900 : 29900)) && Object.keys(php).length === paidTracks.length + 1, 'the first deploy prices every paid Suite that has lessons, and the Full Suite');
+    d.exec(`UPDATE prices SET php = 100 WHERE item = 'suite'; DELETE FROM prices WHERE item = 'topic:LITIGATION'`); seed();
+    check(d.prepare(`SELECT php FROM prices WHERE item = 'suite'`).get().php === 100 && !d.prepare(`SELECT 1 FROM prices WHERE item = 'topic:LITIGATION'`).get(), 'later deploys keep prices as the Master Account left them');
     d.exec(`UPDATE prices SET php = 29900 WHERE item = 'topic:AGENTIC AI'`); seed(); check(price() === 29900, 'a later deploy keeps a changed price');
     d.exec(`DELETE FROM prices`); seed(); check(price() === undefined, 'a later deploy keeps a cleared price cleared');
 }

@@ -1,3 +1,4 @@
+import { salesOf, withSales } from '../_sales.js';
 import { json, requireSession, logActivity, isMaster, buildFullName } from '../_utils.js';
 import { ensurePaywallTables, cleanPaymentUrl } from '../_paywall.js';
 import { ensurePromoTables, personalPrices, offerFor, launchState, promoTag, applyPct, onPaid, onRefund } from '../_promo.js';
@@ -285,11 +286,13 @@ async function settingsOf(db, full) {
     }
     return { methods, payeeName, paymentsNote: m.payments_note || '' };
 }
-export async function pricesOf(db) {
+// what each item costs right now (a running sale included, functions/_sales.js); regular: the prices as Financials sets them
+export async function pricesOf(db, { regular } = {}) {
     const { results } = await db.prepare(`SELECT * FROM prices`).all();
     // an original price shows only when it is above the price (a discount)
     const was = (now, before) => before && now && before > now ? before : null;
-    return Object.fromEntries((results || []).map((r) => [r.item, { php: r.php, usd: r.usd, phpWas: was(r.php, r.php_was), usdWas: was(r.usd, r.usd_was) }]));
+    const list = Object.fromEntries((results || []).map((r) => [r.item, { php: r.php, usd: r.usd, phpWas: was(r.php, r.php_was), usdWas: was(r.usd, r.usd_was) }]));
+    return regular ? list : withSales(list, await salesOf(db));
 }
 
 // 📒 the day a stored UTC time falls on in Manila ('2026-12-18 17:30:00' → '2026-12-19'): the business runs on Manila time, so
@@ -355,11 +358,12 @@ export async function onRequestGet({ request, env }) {
             if (!m) return json({ success: false, error: 'No receipt for this payment.' }, 404, noCache);
             return new Response(Uint8Array.from(atob(m[2]), (c) => c.charCodeAt(0)), { headers: { 'Content-Type': m[1], 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'" } });
         }
-        const [settings, prices, mine] = await Promise.all([settingsOf(db, isMaster(me)), pricesOf(db),
+        const [settings, prices, mine] = await Promise.all([settingsOf(db, isMaster(me)), pricesOf(db, { regular: isMaster(me) }),
             db.prepare(`SELECT id, item, item_label, currency, amount, method, reference, status, note, submitted_at, decided_at FROM payments WHERE username = ? ORDER BY id DESC LIMIT 100`).bind(me.username).all()]);
         settings.online = onlineEnabled(env);   // 🌐 pay on the website through PayMongo (functions/api/paymongo.js): off until switched on
         const own = me.userType === 'Trainee' ? await personalPrices(db, me.username, prices) : prices;
         const out = { success: true, master: isMaster(me), settings, prices: own, listPrices: prices, mine: mine.results || [] };
+        if (isMaster(me)) out.sales = await salesOf(db);
         if (new URL(request.url).searchParams.get('view') === 'ledger') {
             if (!isMaster(me)) return json({ success: false, error: 'The financials are for the Master Account only.' }, 403, noCache);
             const { results } = await db.prepare(`SELECT * FROM payments ORDER BY id DESC LIMIT 5000`).all();
@@ -577,8 +581,16 @@ export async function onRequestPost(context) {
                 try { closed = await closeCheckouts(env, db, (await db.prepare(`SELECT id FROM paymongo_checkouts WHERE item = ? AND status = 'Open'`).bind(body.item).all()).results); } catch (e) { /* no online payments yet */ }
             }
             await log('PRICE_SET', { item: body.item, php, usd, phpWas, usdWas, closedCheckouts: closed });
-            const p = (await pricesOf(db))[body.item] || { php: null, usd: null, phpWas: null, usdWas: null };
+            const p = (await pricesOf(db, { regular: true }))[body.item] || { php: null, usd: null, phpWas: null, usdWas: null };
             return json({ success: true, ...p });
+        }
+
+        // 🏷 end a running sale now: the regular price is back, and the online payment pages opened at the sale price are closed
+        if (action === 'STOP_SALE') {
+            await db.prepare(`DELETE FROM payment_settings WHERE key = ?`).bind('sale:' + String(body.item || '')).run();
+            try { await closeCheckouts(env, db, (await db.prepare(`SELECT id FROM paymongo_checkouts WHERE item = ? AND status = 'Open'`).bind(body.item).all()).results); } catch (e) { /* no online payments yet */ }
+            await log('SALE_STOPPED', { item: body.item });
+            return json({ success: true });
         }
 
         if (action === 'SET_SETTINGS') {

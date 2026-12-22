@@ -59,6 +59,12 @@
             var v = php[el.getAttribute('data-price')];
             if (v) el.textContent = '₱' + (v / 100).toLocaleString('en-US');
         });
+        // 🏷 the Full Suite's price, and its sale while one is running (it goes away by itself when the sale ends)
+        var f = o.full, p = function (v) { return '₱' + (v / 100).toLocaleString('en-US'); };
+        if (f && f.php) Array.prototype.forEach.call(document.querySelectorAll('[data-sale]'), function (el) {
+            el.innerHTML = '<b>' + p(f.php) + '</b>' + (f.phpWas ? ' <s>' + p(f.phpWas) + '</s>' : '') + (f.sale ? ' <span>' + f.sale.label + '</span>' : '');
+            el.hidden = false;
+        });
     }).catch(function () { /* the written price stays */ });
 
     if (still) return;

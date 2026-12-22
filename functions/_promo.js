@@ -11,6 +11,7 @@
 // Tables (TRAINING_DB, made on first use): promo_claims, referral_codes, referrals, referral_rewards; payments.promo (which offer a
 // payment used: 'friend' | 'reward:<id>' | 'launch'); paymongo_checkouts.promo. Settings in payment_settings: promo_start (ISO time,
 // '' = off), promo_slots, promo_days.
+import { salesOf } from './_sales.js';
 export const LAUNCH_ITEM = 'topic:VA FOUNDATIONS';
 export const FRIEND_PCT = 50;
 export const HALF_AT = 2, FREE_AT = 5;
@@ -81,7 +82,9 @@ export async function offerFor(db, username, item, launch) {
         if (rw) return { kind: 'reward', pct: rw.kind === 'free' ? 100 : 50, rewardId: rw.id, label: rw.kind === 'free' ? 'Referral reward: free' : 'Referral reward: 50% off' };
     }
     const ref = await db.prepare(`SELECT referrer FROM referrals WHERE referred = ? AND paid_at IS NULL`).bind(username).first();
-    if (ref) {
+    // (an item already on sale for as much or more keeps its sale price: one offer per purchase, never both)
+    const sale = ref ? (await salesOf(db))[item] : null;
+    if (ref && !(sale && sale.pct >= FRIEND_PCT)) {
         const paid = await db.prepare(`SELECT 1 FROM payments WHERE username = ? AND (status = 'Verified' AND amount > 0 OR status = 'Submitted' AND promo = 'friend')`).bind(username).first();
         if (!paid) return { kind: 'friend', pct: FRIEND_PCT, label: 'Referral: 50% off your first Suite' };
     }

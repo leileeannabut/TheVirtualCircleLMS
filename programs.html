@@ -1322,7 +1322,7 @@
         if (!session || session.userType !== 'Trainee') return '';
         const st = suiteStatus(), url = String((__ul && __ul.suite && __ul.suite.paymentUrl) || '');
         if (st === 'approved') return `<div class="tp-suite on"><b>♛ Full Suite member</b><span>Every training and lesson is unlocked for you.</span></div>`;
-        if (coPrice('suite')) return `<div class="tp-suite"><b>♛ Full Suite</b><span>Unlock every Suite and lesson with one payment.</span>
+        if (coPrice('suite')) return `<div class="tp-suite"><b>♛ Full Suite</b><span>Unlock every Suite and lesson with one payment.${coPrice('suite').sale ? ` <b>${escapeHtml(coPrice('suite').sale.label)}.</b>` : ''}</span>
             <div class="tp-suite-act">${coPending('suite') ? '<span class="tp-btn off sm">Payment being confirmed</span>'
                 : `<button type="button" class="tp-btn gold sm" onclick="VCCheckout.open('suite', 'Full Suite: everything', afterCheckout)">Unlock everything · ${VCCheckout.labelHtml('suite')}</button>`}</div></div>`;
         return `<div class="tp-suite"><b>♛ Full Suite</b><span>Unlock every training and lesson with one payment.</span>
