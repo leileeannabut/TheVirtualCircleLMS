@@ -157,7 +157,7 @@ A free community for Filipino VAs, and direct hiring for founders with no placem
 - `/red-flags.html`: the Red-Flag Radar (published scam alerts) and the report form. A report may be anonymous.
 - `/hire.html`: a founder's role brief ("Post a direct role").
 
-**Admins: 🌐 The Circle** (`/community-admin.html`, under **More** in the admin bar, and in System Management) has five tabs:
+**Admins: 🌐 The Circle** (`/community-admin.html`, under **More** in the admin bar) has five tabs:
 
 - **Members**: approve or decline, see each member's invite code, who invited them and how many joined with their link. A declined sign-up stops counting as an invite.
 - **Role briefs**: read a founder's brief and press **Make a draft job**.

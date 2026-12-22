@@ -56,7 +56,7 @@ export const SSO_TOOLS = {
 export const SSO_SITES = {
     bridgedesk: { url: () => 'https://bridge-desk.COURSE_DOMAIN', start: '/api/sso/start', back: '/api/sso/callback' },
     circle: { url: (env) => env.COMMUNITY_SITE_URL || 'https://thevirtualcircle.pages.dev', start: '/api/portal/start', back: '/api/portal/callback' },
-    growthos: { url: (env) => env.GROWTH_OS_URL || 'https://the-virtual-circle.COURSE_DOMAIN', start: '/auth/portal', back: '/auth/portal/callback' }
+    growthos: { url: (env) => env.GROWTH_OS_URL || 'https://thevirtualcircle-freelancegrowthos.COURSE_DOMAIN', start: '/auth/portal', back: '/auth/portal/callback' }
 };
 export function siteAddress(env, id) {
     if (!Object.prototype.hasOwnProperty.call(SSO_SITES, id)) return '';
