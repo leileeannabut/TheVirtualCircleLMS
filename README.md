@@ -147,7 +147,7 @@ The **Got a referral?** button on the home page (a pill in the top navigation) o
 
 ## 🌐 The Circle (the free community)
 
-A free community for Filipino VAs, and direct hiring for founders with no placement fee. It is separate from trainee accounts: joining The Circle does not create a portal log-in.
+A free community for VAs worldwide, and direct hiring for founders with no placement fee. It is separate from trainee accounts: joining The Circle does not create a portal log-in.
 
 **Public pages** (no sign-in, linked from **The Circle** on the main page):
 

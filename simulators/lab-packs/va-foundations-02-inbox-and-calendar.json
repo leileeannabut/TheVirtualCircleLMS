@@ -131,11 +131,11 @@
   {
    "type": "fields",
    "title": "Convert the times",
-   "prompt": "It's October (U.S. daylight time). Manila is UTC+8; Eastern daylight is UTC-4, Central UTC-5, Pacific UTC-7. Give the times as h:mm AM/PM.",
+   "prompt": "It's October (U.S. daylight time). Singapore is UTC+8; Eastern daylight is UTC-4, Central UTC-5, Pacific UTC-7. Give the times as h:mm AM/PM.",
    "points": 15,
    "fields": [
     {
-     "label": "9:00 AM Eastern is what time in Manila?",
+     "label": "9:00 AM Eastern is what time in Singapore?",
      "accept": [
       "9:00 PM",
       "9 PM",
@@ -143,7 +143,7 @@
       "9:00PM",
       "21:00"
      ],
-     "why": "Manila is 12 hours ahead of EDT."
+     "why": "Singapore is 12 hours ahead of EDT."
     },
     {
      "label": "2:30 PM Eastern is what time in Los Angeles?",
@@ -155,7 +155,7 @@
      "why": "Pacific is 3 hours behind Eastern."
     },
     {
-     "label": "11:00 AM Central is what time in Manila?",
+     "label": "11:00 AM Central is what time in Singapore?",
      "accept": [
       "12:00 AM",
       "12 AM",
@@ -164,10 +164,10 @@
       "12:00AM",
       "00:00"
      ],
-     "why": "Manila is 13 hours ahead of CDT: midnight."
+     "why": "Singapore is 13 hours ahead of CDT: midnight."
     },
     {
-     "label": "In January (standard time), 9:00 AM Eastern is what time in Manila?",
+     "label": "In January (standard time), 9:00 AM Eastern is what time in Singapore?",
      "accept": [
       "10:00 PM",
       "10 PM",
@@ -175,7 +175,7 @@
       "10:00PM",
       "22:00"
      ],
-     "why": "In winter, EST is UTC-5: 13 hours behind Manila."
+     "why": "In winter, EST is UTC-5: 13 hours behind Singapore."
     }
    ]
   },

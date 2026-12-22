@@ -3002,7 +3002,7 @@ function refreshClock() {
     const tzSelect = document.getElementById('tz-select');
     const clockEl = document.getElementById('live-clock');
     if (!tzSelect || !clockEl) return; // this page has no clock widget — nothing to do
-    const tz = tzSelect.value;
+    const tz = tzSelect.value || undefined;   // '' = this computer's own time zone
     const now = new Date();
     const text = new Intl.DateTimeFormat('en-US', {
         year: 'numeric', month: 'short', day: '2-digit',
