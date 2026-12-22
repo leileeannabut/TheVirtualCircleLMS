@@ -19,7 +19,7 @@ const portalBase = (env) => String(env.PORTAL_URL || '').trim().replace(/\/+$/, 
 // account, so tvc-vault.<subdomain>.workers.dev's portal is thevirtualcirclelms.<subdomain>.workers.dev (the portal's Worker
 // name, its wrangler.toml). Nobody else can run a Worker on that account's subdomain, so this is as trusted as the var.
 // PORTAL_URL, when set, always wins (a custom domain, a different name).
-export const PORTAL_WORKER = 'thevirtualcirclelms';
+const PORTAL_WORKER = 'thevirtualcirclelms';
 export function derivedPortal(request) {
     try {
         const h = new URL(request.url).hostname.toLowerCase();

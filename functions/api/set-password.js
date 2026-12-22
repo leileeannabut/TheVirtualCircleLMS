@@ -1,4 +1,4 @@
-import { json, logActivity, hashPassword, verifyPassword, needsNewPassword, loginBlocked, loginFailed, MASTER_USERNAME, findUserByUsername, AMBIGUOUS_USERNAME_MESSAGE, doorOpen, doorState } from '../_utils.js';
+import { json, logActivity, endUserSessions, hashPassword, verifyPassword, needsNewPassword, loginBlocked, loginFailed, MASTER_USERNAME, findUserByUsername, AMBIGUOUS_USERNAME_MESSAGE, doorOpen, doorState } from '../_utils.js';
 
 // POST /api/set-password: choosing a password without an administrator, for an account that is already approved.
 // The account stays Approved: nothing here sends it back to Master Control -> Registrations.
@@ -66,6 +66,7 @@ export async function onRequestPost({ request, env }) {
     }
 
     await db.prepare(`UPDATE users SET password = ? WHERE id = ?`).bind(await hashPassword(newPassword), user.id).run();
+    await endUserSessions(db, user.username);
     try { await db.prepare(`DELETE FROM heartbeats WHERE username = ?`).bind(user.username).run(); } catch (e) { /* none */ }
     await logActivity(db, user.username, user.batch_id, mode === 'first' ? 'set-first-password' : 'forgot-password-reset', null);
     return json({ success: true, userType: user.user_type });

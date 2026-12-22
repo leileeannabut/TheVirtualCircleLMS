@@ -96,7 +96,7 @@ const tasks = [
         checks: [
             [25, 'The mediation has the new day and time', (q, D) => { const e = q.get('event', 'e2'); return e.date === D.wd(9) && e.time === '13:00'; }, (D) => `${D.long(D.wd(9))} at 1:00 PM`],
             [10, 'There is only one mediation', (q) => !q.added('event').length, 'Edit the one that is there.', 'g'],
-            [20, 'Tessa was told by email', (q) => /1:00|1 ?pm/i.test(said(q, 'kase', 'c3', 'email')), ''],
+            [20, 'Tessa was told by email', (q) => /\b1:00|\b1 ?p\.?m|\b1 (o.clock )?in the afternoon/i.test(said(q, 'kase', 'c3', 'email')), ''],
             [15, 'Nobody called or texted Tessa', (q) => !q.logged('kase', 'c3', 'text').length && !q.logged('kase', 'c3', 'call').some((a) => !/miles/i.test(H.text([a]))), 'Email only.', 'g'],
             [25, 'You have told Atty. Thorne about Miles’s call', (q, D) => H.todo(q, /Thorne/, D.today, (t, x) => t.priority === 'High' && t.kase === 'c3' && /miles/i.test(x) && /address/i.test(x)), ''],
             [5, 'The case record wasn’t changed', (q) => q.untouched('kase'), '', 'g']

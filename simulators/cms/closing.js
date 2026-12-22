@@ -65,7 +65,7 @@ const tasks = [
     { id: 4, level: 'Core', title: 'Stop a wire fraud', from: 'Atty. Lionel Barrow', skill: 'Wire safety',
         brief: () => `Read the newest email on 77 Tannery Row, then the older note about the seller.\n\nOur rule: we never change bank details because of an email. We call the person at the number we verified, never a number or an address from the message.\n\nYou called the verified number, and Dina said: “I never sent that!”\n\n• Log that call, with the number you used.\n• Give me and Petra a High priority task each, for today: the wire goes only to the verified account.\n• Email the REAL Dina to confirm that nothing has changed. Don’t reply to the false message, and don’t put any account number in your email.`,
         checks: [
-            [25, 'The call is logged with the verified number', (q) => { const t = said(q, 'file', 'f3', 'call'); return /019-?1033/.test(t); }, '(555) 019-1033'],
+            [25, 'The call is logged with the verified number', (q) => { const t = said(q, 'file', 'f3', 'call'); return /019[-. ]?1033/.test(t); }, '(555) 019-1033'],
             [20, 'Atty. Barrow has a High priority task today', (q, D) => H.todo(q, /Barrow/, D.today, (t, x) => t.priority === 'High' && t.file === 'f3' && /wire|fraud|bank|account/i.test(x)), ''],
             [20, 'Petra has a High priority task today', (q, D) => H.todo(q, /Petra/, D.today, (t, x) => t.priority === 'High' && t.file === 'f3' && /wire|fraud|bank|account/i.test(x)), ''],
             [15, 'Dina was told that nothing has changed', (q) => /not changed|no change|nothing (has )?changed|same|did not change|unchanged/i.test(said(q, 'file', 'f3', 'email')), ''],
@@ -77,7 +77,7 @@ const tasks = [
         checks: [
             [40, 'The closing is at the first time that works', (q, D) => q.added('event', (e) => e.file === 'f2' && e.date === D.wd(4) && e.time === '13:00' && +e.dur === 60 && e.who === CLOSER).length > 0, 'Mina can be there at 11:30, but that would run into Petra’s lunch at noon. Petra is free again at 1:00 PM.'],
             [20, 'The file is at Closing set', (q) => q.get('file', 'f2').stage === 'Closing set', ''],
-            [20, 'The email has the time and asks for photo ID', (q) => { const t = said(q, 'file', 'f2', 'email'); return /1:00|1 ?pm/i.test(t) && /\bid\b|identification|license/i.test(t); }, ''],
+            [20, 'The email has the time and asks for photo ID', (q) => { const t = said(q, 'file', 'f2', 'email'); return /\b1:00|\b1 ?p\.?m|\b1 (o.clock )?in the afternoon/i.test(t) && /\bid\b|identification|license/i.test(t); }, ''],
             [15, 'It says to call before sending money', (q) => { const t = said(q, 'file', 'f2', 'email'); return /call/i.test(t) && /wire|wiring|money|fund/i.test(t); }, ''],
             [5, 'No other appointment was moved', (q) => q.untouched('event', [], true), '', 'g']
         ] },

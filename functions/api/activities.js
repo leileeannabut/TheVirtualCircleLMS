@@ -93,7 +93,7 @@ export async function onRequestPost({ request, env }) {
     const db = env.TRAINING_DB;
 
     try {
-        const body = await request.json();
+        const body = (await request.json().catch(() => null)) || {};
         const action = body.action || 'CREATE';
 
         // ---- CREATE: title only. Everything else is filled in later from the edit view. ----

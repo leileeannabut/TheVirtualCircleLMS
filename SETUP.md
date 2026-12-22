@@ -123,6 +123,9 @@ can go out from the LMS Gmail through a small Google Apps Script, `google/send-m
    `GMAIL_SCRIPT_URL` (the `/exec` URL) and `GMAIL_SCRIPT_SECRET` (the same password as `SECRET`).
    Optional: `EMAIL_FROM_NAME` (the name people see; default "The Virtual Circle") and `EMAIL_REPLY_TO`.
 
+If an email shows **not sent** in Financials > Monitor, its status says which step to fix. To check the address yourself, open
+`GMAIL_SCRIPT_URL` in a private browser window: it must show "The Virtual Circle mail sender is running" without a sign-in.
+
 A free Gmail account sends to about 100 people a day. The site keeps 15 of them for payment emails; when the day is
 used up the rest simply wait and go out the next day (the Growth page says so; it is not an error). If Postmark
 (`POSTMARK_SERVER_TOKEN` and `EMAIL_FROM`) is ever set, it is used instead. After editing the script, publish it again

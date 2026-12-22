@@ -4,7 +4,7 @@
 const fs = require('fs');
 const s = fs.readFileSync(require('path').join(__dirname, '../src/index.js'), 'utf8');
 const a = s.indexOf('export function derivedPortal'), b = s.indexOf('\n}\n', a) + 3;
-const worker = /export const PORTAL_WORKER = '([a-z0-9-]+)'/.exec(s)[1];
+const worker = /const PORTAL_WORKER = '([a-z0-9-]+)'/.exec(s)[1];
 const derivedPortal = new Function('PORTAL_WORKER', 'return ' + s.slice(a, b).replace('export ', ''))(worker);
 let failed = 0;
 const check = (ok, what) => { console.log((ok ? 'PASS ' : 'FAIL ') + what); if (!ok) failed++; };

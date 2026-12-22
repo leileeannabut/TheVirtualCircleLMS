@@ -90,7 +90,7 @@ export async function onRequestPost({ request, env }) {
     }
     const simulator = String(body.simulator || '').slice(0, 60);
     if (!simulator) return json({ success: false, error: 'simulator is required.' }, 400);
-    const score = Number.isFinite(Number(body.score)) ? Math.max(0, Math.min(100, Math.round(Number(body.score)))) : null;
+    const score = body.score != null && body.score !== '' && Number.isFinite(Number(body.score)) ? Math.max(0, Math.min(100, Math.round(Number(body.score)))) : null;
     try {
         await ensureSimResultsTable(env.TRAINING_DB);
         await env.TRAINING_DB.prepare(`INSERT INTO simulator_results (username, full_name, simulator, scenario, score, summary, details, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`)

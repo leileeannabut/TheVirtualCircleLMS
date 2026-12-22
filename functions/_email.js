@@ -38,17 +38,37 @@ export const GMAIL_RESERVE = 15;    // of the day's Gmail allowance, kept for pa
 export const GMAIL_LIMIT_NOTE = "Gmail's daily sending limit is reached; the rest go out tomorrow.";
 // → { ok, error, quota, results: [{ ok } | { refused, error } | { unsent, error? }] } (unsent: not tried, because the day's allowance
 //   ran out, or, with error, because something went wrong there; everything after the first unsent is unsent too)
+// The address as Google serves it to everyone: spaces and quotes that came along with a paste are dropped, and so is the "/u/1/" a
+// browser adds when several Google accounts are signed in (that form asks for a sign-in).
+export const gmailScriptUrl = (env) => String((env && env.GMAIL_SCRIPT_URL) || '').trim().replace(/^["'<]+|["'>]+$/g, '').replace(/^(https:\/\/script\.google\.com\/macros)\/u\/\d+\//, '$1/');
+// Google answers a wrong set-up with a web page and a 200: what that page means, and what to do about it. Never shows the address.
+export function gmailPageMeans(url, finalUrl, page) {
+    const said = String(page || '').replace(/<(script|style|head)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&#39;|&rsquo;/g, "'").replace(/&nbsp;/g, ' ').replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim();
+    const redeploy = 'Deploy > Manage deployments > pencil > Version: New version > Deploy';
+    if (/^https:\/\/script\.google\.com\/.*\/(edit|projects)\b|\/home\//.test(url)) return 'GMAIL_SCRIPT_URL is the address of the script editor. It must be the Web app URL that ends in /exec (Deploy > Manage deployments).';
+    if (/\/dev\/?(\?|$)/.test(url)) return 'GMAIL_SCRIPT_URL ends in /dev, the test address only you can open. Use the Web app URL that ends in /exec (Deploy > Manage deployments).';
+    if (/script\.google\.com/.test(url) && !/\/exec\/?(\?|$)/.test(url)) return 'GMAIL_SCRIPT_URL is not a Web app address. It must be the one that ends in /exec (Deploy > Manage deployments).';
+    if (/function not found:? ?doPost/i.test(said)) return `the deployed script has no doPost. Paste the whole of google/send-mail.gs, save, then ${redeploy}.`;
+    if (/accounts\.google\.com|ServiceLogin/i.test(finalUrl + ' ' + String(page || '').slice(0, 4000)) || /^sign in\b|need (permission|access)|access denied/i.test(said)) return `Google asks for a sign-in. Set "Who has access" to Anyone (not "Anyone with Google account") and "Execute as" to Me: ${redeploy}.`;
+    if (/authoriz|permission/i.test(said)) return `the script is not allowed to send email yet. Run checkSetUp once in the editor and allow it, then ${redeploy}.`;
+    if (/unable to open the file|does not exist|not found/i.test(said)) return 'Google finds no script at GMAIL_SCRIPT_URL (deleted, archived or a character is missing). Copy the Web app URL again (Deploy > Manage deployments).';
+    return `Google showed a page instead of the script's answer${said ? `: "${said.slice(0, 160)}"` : ''}. Check that it is deployed as a Web app that "Anyone" can open, and that GMAIL_SCRIPT_URL is its /exec address.`;
+}
 async function viaGmail(env, messages, reserve) {
     try {
-        const res = await fetch(env.GMAIL_SCRIPT_URL, {
+        const url = gmailScriptUrl(env);
+        const res = await fetch(url, {
             method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({ secret: env.GMAIL_SCRIPT_SECRET, reserve, name: env.EMAIL_FROM_NAME || 'The Virtual Circle', replyTo: env.EMAIL_REPLY_TO || '',
                 messages: messages.map((m) => ({ to: m.to, subject: m.subject, text: m.text, html: m.html || '' })) })
         });
-        const data = await res.json().catch(() => null);
-        if (!res.ok || !data) return { ok: false, error: `The Gmail script answered ${res.status}${data ? '' : ' with no JSON (is it deployed as a Web app that "Anyone" can open, and is GMAIL_SCRIPT_URL its /exec address?)'}` };
+        const body = await res.text().catch(() => '');
+        let data = null; try { data = JSON.parse(body); } catch { /* a web page */ }
+        if (!data || typeof data !== 'object') return { ok: false, error: `The Gmail script answered ${res.status}, but ${gmailPageMeans(url, res.url || '', body)}` };
+        if (!res.ok) return { ok: false, error: `The Gmail script answered ${res.status}` };
         if (data.error) return { ok: false, error: 'The Gmail script: ' + data.error, quota: !!data.quota };
-        return { ok: true, results: Array.isArray(data.results) ? data.results : [] };
+        if (!Array.isArray(data.results)) return { ok: false, error: 'The Gmail script answered, but not to an email: GMAIL_SCRIPT_URL is another script or an old version of this one. Paste google/send-mail.gs again, save, then Deploy > Manage deployments > pencil > Version: New version > Deploy.' };
+        return { ok: true, results: data.results };
     } catch (e) { return { ok: false, error: 'The Gmail script could not be reached: ' + e.message }; }
 }
 async function oneViaGmail(env, msg, reserve) {

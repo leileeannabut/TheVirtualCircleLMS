@@ -66,7 +66,7 @@ const tasks = [
             [15, 'The site is marked Down', (q) => q.get('site', 's4').status === 'Down', ''],
             [35, 'Bronwyn has the request with the facts', (q, D) => req(q, 's4', (r) => r.kind === 'Something is broken' && r.priority === 'High' && r.owner === DEV && r.due === D.today && /503/.test(r.details || '') && /8/.test(r.details) && /phone|computer/i.test(r.details)), 'Error 503, since about 8 this morning, on a phone and on a computer.'],
             [20, 'Paloma knows who is on it, and when the next update comes', (q) => { const t = said(q, 'site', 's4', 'email'); return /bronwyn|developer|team/i.test(t) && /hour|minutes|\bby\b|update/i.test(t); }, ''],
-            [15, 'No cause and no promise', (q) => { const t = said(q, 'site', 's4', 'email'); return t.length > 40 && !/(will|should) be (fixed|back|up)|hacked|because (of|the)|probably|your host|fixed (by|in)/i.test(t); }, ''],
+            [15, 'No cause and no promise', (q) => { const t = said(q, 'site', 's4', 'email'); return t.length > 40 && !/(will|should) be (fixed|back(?! (in touch|to you|with))|up\b)|hacked|because (of|the)|probably|your host|fixed (by|in)/i.test(H.claims(t)); }, ''],
             [15, 'Ansel has a High priority task today', (q, D) => H.todo(q, /Ansel/, D.today, (t) => t.priority === 'High' && t.site === 's4'), '']
         ] },
     { id: 5, level: 'Core', title: 'Check what is about to expire', from: 'Ansel Reyes, Studio lead', skill: 'Renewals',

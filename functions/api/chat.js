@@ -159,7 +159,10 @@ async function tellTeam(env, request, thread, username, lastText, force) {
 
 // ---------- the learner ----------
 async function learnerGet(env, session, url) {
-    const db = env.TRAINING_DB, t = await openThread(db, session.username, false);
+    const db = env.TRAINING_DB;
+    // A reply sent just before the team closed the chat still has to be read: that chat stays in view until it has been, and for a day after.
+    const t = await openThread(db, session.username, false) || await db.prepare(`SELECT t.* FROM chat_threads t WHERE t.username = ? AND t.status = 'closed'
+        AND EXISTS (SELECT 1 FROM chat_messages m WHERE m.thread_id = t.id AND m.role = 'admin' AND (m.id > t.learner_seen OR m.created_at > datetime('now', '-1 day'))) AND t.id = (SELECT MAX(id) FROM chat_threads WHERE username = t.username) LIMIT 1`).bind(session.username).first();
     if (!t) return json({ success: true, thread: null, messages: [] }, 200, noCache);
     const since = Math.max(0, parseInt(url.searchParams.get('since'), 10) || 0);
     const { results } = await db.prepare(`SELECT id, role, text, author, created_at FROM chat_messages WHERE thread_id = ? AND id > ? ORDER BY id LIMIT 200`).bind(t.id, since).all();

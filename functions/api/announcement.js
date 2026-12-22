@@ -29,7 +29,7 @@ export async function onRequestPost({ request, env }) {
     if (!auth.ok) return auth.response;
 
     try {
-        const { text, email } = await request.json();
+        const { text, email } = (await request.json().catch(() => null)) || {};
         const clean = String(text || '').trim().slice(0, 500);
         if (!clean) return json({ success: false, error: 'Announcement text is required.' }, 400);
 

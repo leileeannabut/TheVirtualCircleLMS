@@ -145,7 +145,7 @@ const tasks = [
             [10, 'The location is Courtroom 6A', (q) => /6A/i.test((q.get('event', 'e1') || {}).location || ''), ''],
             [15, 'There is only one hearing on the calendar', (q) => q.added('event').length === 0 && !!q.get('event', 'e1'), 'Two hearings on two dates is how people miss court.', 'g'],
             [20, 'The binder task moved to two business days before', (q, D) => q.get('task', 't1').due === D.wd(7), (D) => D.long(D.wd(7))],
-            [20, 'Elias was emailed the time and courtroom', (q) => { const t = H.text([...q.logged('matter', 'm4', 'email'), ...q.logged('contact', 'c4', 'email')]); return /2(:00)?\s*p\.?m/i.test(t) && /6A/i.test(t); }, 'Elias, not Elena.'],
+            [20, 'Elias was emailed the time and courtroom', (q) => { const t = H.text([...q.logged('matter', 'm4', 'email'), ...q.logged('contact', 'c4', 'email')]); return /\b2(:00)?\s*(p\.?m|(o.clock )?in the afternoon)/i.test(t) && /6A/i.test(t); }, 'Elias, not Elena.'],
             [10, 'A note records the change', (q) => /moved|resched|changed|new date|from/i.test(H.text(q.logged('matter', 'm4', 'note'))), '']
         ] },
     { id: 5, level: 'Core', title: 'Prepare a client’s bill', from: 'Beth Lowry, Office manager', skill: 'Billing',
