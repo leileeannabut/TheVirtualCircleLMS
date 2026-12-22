@@ -346,7 +346,7 @@ async function build(slug) {
     CUR_SLUG = slug;
     const deck = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', slug + '.json'), 'utf8'));
     // a picture (figures.js) becomes cards, with its takeaway in a panel
-    deck.slides.forEach((s) => { s.blocks = (s.blocks || []).flatMap((b) => b.type !== 'figure' ? [b] : [
+    deck.slides.forEach((s) => { s.blocks = (s.blocks || []).flatMap((b) => b.type === 'video' && b.file ? [{ type: 'p', text: b.title + '.' }, { type: 'callout', text: 'This video plays in the online lesson.' }] : b.type !== 'figure' ? [b] : [
         { type: 'cards', items: b.items.map((c, i) => ({ title: (/^(flow|cycle)$/.test(b.kind) ? `${i + 1}. ` : '') + c.title, text: String(c.text || '').replace(/ \/ /g, ' · ') })) }, { type: 'callout', text: b.caption }]); });
     const pres = new pptxgen();
     pres.layout = 'LAYOUT_16x9';

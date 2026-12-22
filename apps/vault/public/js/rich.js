@@ -7,6 +7,7 @@
 // gives the same page the surface showed (tests/rich-editor.cjs checks that on every bundled article).
 (function () {
     const FILES_IMG = /^\/files\/[0-9a-f-]{36}\/[^\s)]+$/;   // a photo uploaded to the library
+    const OWN_VIDEO = /^\/videos\/[a-z0-9-]+\.mp4$/;            // a training video that comes with the library
     const LIB_IMG = /^\/img\/[0-9a-f]{16}$/;                 // an image the library copied in
     const COLOR = /^(#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})|[a-zA-Z]{3,20})$/;
     const LINK = /^(https?:\/\/|mailto:|\/)/i;
@@ -167,6 +168,8 @@
                 if (inner.trim()) out.push(inner.split('\n').map(l => l ? '> ' + l : '>').join('\n'));
             } else if (t === 'PRE') {
                 out.push('```\n' + n.textContent.replace(/\n$/, '') + '\n```');
+            } else if (t === 'FIGURE' && OWN_VIDEO.test(n.dataset.video || '')) {   // one of the library's own videos goes back as it was written
+                out.push(`![${(n.dataset.title || '').replace(/[\]\n]/g, '')}](${n.dataset.video})`);
             } else if (t === 'HR') {
                 out.push('---');
             } else if (t === 'TABLE' || (t === 'DIV' && n.querySelector(':scope > table') && !n.querySelector(':scope > :not(table)'))) {

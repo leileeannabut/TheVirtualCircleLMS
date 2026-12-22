@@ -50,8 +50,10 @@ for (const entry of index) {
         ok(href.startsWith('/') && !href.startsWith('//'), `${entry.slug}: the Practical opens a same-site address (${href})`);
     }
     // ▶ YouTube "Watch" slides: a real 11-character id, a title and the official channel it's from
+    // 🎬 or the lesson's own video, with its captions and first picture beside it
     for (const s of deck.slides) for (const b of (s.blocks || []).filter((x) => x.type === 'video'))
-        ok(/^[A-Za-z0-9_-]{11}$/.test(b.youtube || '') && b.title && b.channel && s.notes, `${entry.slug}: the video on "${s.title}" has an id, a title, its channel and notes`);
+        if (b.file) ok(/^[a-z0-9-]+$/.test(b.file) && b.title && s.notes && ['mp4', 'vtt', 'jpg'].every((x) => fs.existsSync(`decks/video/${entry.slug}/${b.file}.${x}`)), `${entry.slug}: the video on "${s.title}" has a title, notes, its file, captions and picture`);
+        else ok(/^[A-Za-z0-9_-]{11}$/.test(b.youtube || '') && b.title && b.channel && s.notes, `${entry.slug}: the video on "${s.title}" has an id, a title, its channel and notes`);
     ok((entry.practice || []).length === pr.length && (kq.length ? entry.kc > 0 : !entry.kc), `${entry.slug}: index.json is up to date (run python3 decks/build-index.py)`);
 }
 

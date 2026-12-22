@@ -1,4 +1,5 @@
 import { lessonUnlocked, lessonSlug } from './_paywall.js';
+import { withRange } from './_range.js';
 import { requireSession, getCookie, verifySessionToken, hardenSessionSecret, getSiteState, sessionEnded, upsertSessionHeartbeat, sessionGoogleOk, renewedSessionCookie, doorOpen, doorKnock, isDoorPath, missingPage } from './_utils.js';
 import { ticketSession } from './api/ticket-login.js';
 
@@ -154,6 +155,11 @@ async function gate(context) {
                 { status: 403, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
         }
         if (!slug && /^\/flashcards(\.html)?\/?$/i.test(path)) lessonOpened(context, who, 'tool:flashcards');
+        if (slug && /^\/decks\/video\//i.test(path)) {   // 🎬 a lesson's own video: its lesson was opened already, so it isn't counted again
+            const whole = new Headers(request.headers); ['range', 'if-range', 'if-none-match', 'if-modified-since'].forEach((k) => whole.delete(k));
+            const res = await next(new Request(request, { headers: whole }));
+            return withRange(res, request, { 'Content-Type': /\.mp4$/i.test(path) ? 'video/mp4' : /\.vtt$/i.test(path) ? 'text/vtt; charset=utf-8' : 'image/jpeg', 'Cache-Control': 'private, max-age=3600' });
+        }
         if (slug) {   // (a subscriber's own lesson: never kept in a shared cache)
             lessonOpened(context, who, slug);
             const res = await next();

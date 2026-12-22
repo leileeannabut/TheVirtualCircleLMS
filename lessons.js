@@ -71,6 +71,7 @@
                 `<div class="vl-box">${c.title ? `<b>${esc(c.title)}</b>` : ''}${c.text ? `<span>${esc(c.text)}</span>` : ''}</div>`).join('')}</div>`;
             case 'figure': return `<div class="vl-boxes">${(b.items || []).map((c, i) =>   // a picture (decks/figures.js), as numbered boxes
                 `<div class="vl-box"><b>${/^(flow|cycle)$/.test(b.kind) ? i + 1 + '. ' : ''}${esc(c.title)}</b>${c.text ? `<span>${esc(String(c.text).replace(/ \/ /g, ' · '))}</span>` : ''}</div>`).join('')}</div>${b.caption ? `<p class="vl-tip"><span class="vl-tip-tag">Key point</span>${esc(b.caption)}</p>` : ''}`;
+            case 'video': return b.file ? `<p class="vl-p">▶ ${esc(b.title)} (plays in the slides)</p>` : '';
             default: return b && b.text ? `<p class="vl-p">${esc(b.text)}</p>` : '';
         }
     }

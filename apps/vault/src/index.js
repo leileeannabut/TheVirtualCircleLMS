@@ -3,6 +3,7 @@ import { masterUsername, ensureSchema, getSetting, setSetting, siteLocked, getRe
     READER_COOKIE, ADMIN_COOKIE, TYPES, DEFAULT_COLLECTIONS, LEGACY_COLLECTION, LEGACY_TYPE } from './db.js';
 import { startUpload, putPart, finishUpload, abortUpload, saveFileText, serveFile } from './files.js';
 import { syncCourseHandouts } from './sync.js';
+import { serveVideo, VIDEO_LINK } from './video.js';
 import { REF_RE, resolveRef, syncBundled, forgetRef, slugOf } from './bundled.js';
 
 // VAult Worker. Static pages come from public/ (the ASSETS
@@ -53,7 +54,7 @@ export default {
         const path = url.pathname;
         // public/seed/ holds documents the admin imports into the library; the Worker reads them itself, so they are never served to visitors.
         if (path.startsWith('/seed/')) return new Response('Not found', { status: 404 });
-        if (!path.startsWith('/api/') && !path.startsWith('/files/') && !path.startsWith('/img/') && !path.startsWith('/att/')) return env.ASSETS.fetch(request);
+        if (!path.startsWith('/api/') && !path.startsWith('/files/') && !path.startsWith('/img/') && !path.startsWith('/att/') && !path.startsWith('/videos/')) return env.ASSETS.fetch(request);
         try {
             const db = env.TRAINING_DB;
             // The lock lives in the portal's database and the schema in this one: neither waits for the other.
@@ -68,6 +69,7 @@ export default {
             if (write && !sameOrigin(request)) return fail('Requests must come from VAult.', 403);
             const ctx = { request, env, db, url, reader };
 
+            if (path.startsWith('/videos/')) return await serveVideo(request, env, path);
             if (path.startsWith('/files/')) return await serveFile(ctx, path.split('/')[2]);
             if (path.startsWith('/img/')) return await serveImage(ctx, path.split('/')[2]);
             if (path.startsWith('/att/')) return await serveImage(ctx, path.split('/')[2], true);

@@ -62,6 +62,8 @@ jobs:
         run: node .github/scripts/lessons-practice.mjs
       - name: Quick checks inside the lessons, and no answer given away by its length
         run: node .github/scripts/quick-checks.mjs
+      - name: The training videos (each has its captions, is locked, and plays on an iPhone), and no old outside files
+        run: node --no-warnings .github/scripts/own-videos.mjs
       - name: Pictures and parts inside the lessons (every lesson has a picture, long lessons are in parts, no crowded slide)
         run: node .github/scripts/lesson-pictures.mjs
       - name: PayMongo (pay on the website; a confirmed payment unlocks the Suite by itself under the money rules; refunds; overrides)
