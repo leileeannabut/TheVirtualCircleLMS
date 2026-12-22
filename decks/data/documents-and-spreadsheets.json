@@ -192,7 +192,17 @@
      ]
     }
    ],
-   "notes": "Always check the client's own rules for headers, footers and page numbers first. Beyond that, a few standard guidelines apply: page numbers go in the header or footer and Word keeps track of them, business letters have no header and only get page numbers at three or more pages, and footers with page numbers can start on the first page."
+   "notes": "Always check the client's own rules for headers, footers and page numbers first. Beyond that, a few standard guidelines apply: page numbers go in the header or footer and Word keeps track of them, business letters have no header and only get page numbers at three or more pages, and footers with page numbers can start on the first page.",
+   "check": {
+    "q": "Where do page numbers go in a document?",
+    "options": [
+     "In the header or footer",
+     "At the end of each paragraph",
+     "In the body, typed by hand"
+    ],
+    "answer": 0,
+    "why": "Word then keeps count for you as pages change."
+   }
   },
   {
    "layout": "content",
@@ -332,7 +342,17 @@
      "text": "Find Next highlights the first occurrence of the Find word. Clicking Find Next again will highlight the second occurrence, clicking Find Next again will highlight the next occurrence, and so on."
     }
    ],
-   "notes": "Type the word you are looking for in Find what, and its replacement in Replace with. Find Next highlights each occurrence in turn. If the dialog box covers your text, drag it by its title bar to move it out of the way."
+   "notes": "Type the word you are looking for in Find what, and its replacement in Replace with. Find Next highlights each occurrence in turn. If the dialog box covers your text, drag it by its title bar to move it out of the way.",
+   "check": {
+    "q": "In Find and Replace, what does Find Next do?",
+    "options": [
+     "Highlights the next match",
+     "Replaces every match",
+     "Closes the document"
+    ],
+    "answer": 0,
+    "why": "Use it to look at each match before you change anything."
+   }
   },
   {
    "layout": "content",
@@ -560,7 +580,17 @@
      "text": "To add an image as a watermark, go to Design > Watermark > Custom Watermark and select the Picture watermark in the Printed Watermark dialog box."
     }
    ],
-   "notes": "In the Printed Watermark dialog box you set the text and how it looks. Unchecking Semitransparent makes it darker, but it still will not hide the text. To use an image, choose Picture watermark in the same dialog box."
+   "notes": "In the Printed Watermark dialog box you set the text and how it looks. Unchecking Semitransparent makes it darker, but it still will not hide the text. To use an image, choose Picture watermark in the same dialog box.",
+   "check": {
+    "q": "You want a watermark to stand out more. What do you change?",
+    "options": [
+     "Uncheck the semitransparent box",
+     "Move it into the page footer",
+     "Raise the body text size"
+    ],
+    "answer": 0,
+    "why": "It gets darker but still doesn't cover the text."
+   }
   },
   {
    "layout": "content",
@@ -968,10 +998,6 @@
    "title": "Types of Cell References (review)",
    "blocks": [
     {
-     "type": "p",
-     "text": "Cell references tell Excel which cell(s) to use in a formula or function. Instead of typing numbers, you refer to the cell where the data is stored."
-    },
-    {
      "type": "h",
      "text": "Type — What It Does"
     },
@@ -1337,10 +1363,6 @@
    "title": "Types of Ranges (continued)",
    "blocks": [
     {
-     "type": "p",
-     "text": "In Microsoft Excel, a range refers to one or more cells selected or referenced for use in formulas, formatting, or functions. There are several types of ranges in Excel, depending on how the cells are grouped or used:"
-    },
-    {
      "type": "cards",
      "items": [
       {
@@ -1365,10 +1387,6 @@
    "kicker": "Range",
    "title": "Types of Ranges (continued)",
    "blocks": [
-    {
-     "type": "p",
-     "text": "In Microsoft Excel, a range refers to one or more cells selected or referenced for use in formulas, formatting, or functions. There are several types of ranges in Excel, depending on how the cells are grouped or used:"
-    },
     {
      "type": "cards",
      "items": [
@@ -1551,10 +1569,6 @@
    "title": "PRODUCT: Example (continued)",
    "blocks": [
     {
-     "type": "p",
-     "text": "This example shows how we have used the function PRODUCT to perform multiplication. As you can see, we didn’t use the mathematical operator here."
-    },
-    {
      "type": "callout",
      "text": "Sample Formula: =A2*B2"
     }
@@ -1607,7 +1621,17 @@
      "text": "As shown in the example, we have performed the subtotal calculation on cells ranging from A2 to A4."
     }
    ],
-   "notes": "SUBTOTAL can calculate an average, count, sum, minimum, maximum and more, depending on the number you give it first. In this example it works on cells A2 to A4."
+   "notes": "SUBTOTAL can calculate an average, count, sum, minimum, maximum and more, depending on the number you give it first. In this example it works on cells A2 to A4.",
+   "check": {
+    "q": "In =SUBTOTAL(1, A2:A4), what does the 1 choose?",
+    "options": [
+     "The type of calculation",
+     "The first row to use",
+     "The number of decimals"
+    ],
+    "answer": 0,
+    "why": "The first number picks average, count, sum and so on. 1 means average."
+   }
   },
   {
    "layout": "content",
@@ -1799,7 +1823,17 @@
      "text": "Sample Formula: =REPLACE(A15,1,1,\"B\")"
     }
    ],
-   "notes": "REPLACE swaps part of a text string by position. You tell it the original text, where to start, how many characters to replace, and the new text. =REPLACE(A15,1,1,\"B\") replaces the first character of A15 with B."
+   "notes": "REPLACE swaps part of a text string by position. You tell it the original text, where to start, how many characters to replace, and the new text. =REPLACE(A15,1,1,\"B\") replaces the first character of A15 with B.",
+   "check": {
+    "q": "In REPLACE, what does num_chars set?",
+    "options": [
+     "How many characters to replace",
+     "Where the replacing starts",
+     "What the new text will be"
+    ],
+    "answer": 0,
+    "why": "start_num says where. num_chars says how many."
+   }
   },
   {
    "layout": "content",
@@ -2092,7 +2126,17 @@
      ]
     }
    ],
-   "notes": "VLOOKUP searches down the first column of a table for a value and returns something from the same row in another column. You give it the value to find, the table, the column number to return, and whether you want an exact match. In most of our work you will want FALSE, an exact match."
+   "notes": "VLOOKUP searches down the first column of a table for a value and returns something from the same row in another column. You give it the value to find, the table, the column number to return, and whether you want an exact match. In most of our work you will want FALSE, an exact match.",
+   "check": {
+    "q": "Where does VLOOKUP search for your value?",
+    "options": [
+     "The first column of the table",
+     "The top row of the table",
+     "Any column you like"
+    ],
+    "answer": 0,
+    "why": "Then it returns a value from the same row, in the column you choose."
+   }
   },
   {
    "layout": "content",
@@ -2575,7 +2619,17 @@
      ]
     }
    ],
-   "notes": "SEARCH works like FIND, but it ignores capitalization and allows wildcards. For example, searching for e in Excel returns 1, even though the E is a capital letter."
+   "notes": "SEARCH works like FIND, but it ignores capitalization and allows wildcards. For example, searching for e in Excel returns 1, even though the E is a capital letter.",
+   "check": {
+    "q": "How does SEARCH differ from FIND?",
+    "options": [
+     "It ignores upper and lower case",
+     "It only works with numbers",
+     "It searches several sheets"
+    ],
+    "answer": 0,
+    "why": "SEARCH also accepts wildcards."
+   }
   },
   {
    "layout": "content",
@@ -2779,7 +2833,17 @@
      ]
     }
    ],
-   "notes": "UNIQUE returns a list without duplicates. It is only available in Microsoft 365. It needs the range, whether to compare by row or column, and whether you want every distinct value or only values that appear exactly once."
+   "notes": "UNIQUE returns a list without duplicates. It is only available in Microsoft 365. It needs the range, whether to compare by row or column, and whether you want every distinct value or only values that appear exactly once.",
+   "check": {
+    "q": "What can UNIQUE give you?",
+    "options": [
+     "A list without repeats",
+     "A list in A to Z order",
+     "The largest value"
+    ],
+    "answer": 0,
+    "why": "You can also ask for items that occur only once."
+   }
   },
   {
    "layout": "content",
@@ -3218,6 +3282,24 @@
     }
    ],
    "notes": "Here are the errors you will see most often and how to fix them. Hash marks mean the column is too narrow. A formula showing as text needs an equal sign and a non-text cell format. #NAME! usually means a typo in a function name, #DIV/0! means dividing by zero or a blank cell, and #VALUE! means the wrong type of input."
+  },
+  {
+   "layout": "content",
+   "kicker": "Before You Practice",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Let Word do the work: headers, page numbers, lists and the table of contents",
+      "Read the document after spell check. It misses correctly spelled wrong words",
+      "Redact with a real redaction tool, then sanitize the file",
+      "$ signs keep a cell reference fixed when you copy a formula",
+      "VLOOKUP looks in the first column and returns a value to its right. #N/A means no match"
+     ]
+    }
+   ],
+   "notes": "Before you practice, here are the points to remember. Let Word do the work: headers, page numbers, lists and the table of contents. Read the document after spell check. It misses correctly spelled wrong words. Redact with a real redaction tool, then sanitize the file. $ signs keep a cell reference fixed when you copy a formula. VLOOKUP looks in the first column and returns a value to its right. #N/A means no match."
   },
   {
    "layout": "practice",

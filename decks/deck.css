@@ -54,7 +54,8 @@ body.embed .dk-bar { padding: 8px 12px; }
 .dk-nav { width: 52px; height: 40px; padding: 0; font-size: 20px; }
 .dk-progress { flex: 1; height: 8px; border-radius: 99px; background: rgba(196,181,253,.25); overflow: hidden; }
 .dk-progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--purple-light), var(--gold)); transition: width .25s; }
-.dk-count { font-weight: 800; color: var(--yellow-light); min-width: 80px; text-align: right; }
+.dk-count { font-weight: 800; color: var(--yellow-light); min-width: 80px; text-align: right; line-height: 1.2; }
+.dk-count small { display: block; font-size: 11px; font-weight: 700; color: var(--purple-soft); white-space: nowrap; }
 .dk-notes {
     max-height: 30vh; overflow: auto; padding: 14px 22px 18px;
     background: var(--yellow-pale); color: var(--ink); border-top: 4px solid var(--purple);
@@ -149,8 +150,8 @@ body.embed .dk-bar { padding: 8px 12px; }
 .sl-go-note { font-size: 30px; font-weight: 700; color: var(--blue-mid); }
 
 /* ✅ the Knowledge Check panel, over the deck (normal page pixels, not the scaled slide) */
-#dk-kc { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(15,27,77,.7); backdrop-filter: blur(6px); }
-#dk-kc.open { display: flex; }
+#dk-kc, #dk-quick { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(15,27,77,.7); backdrop-filter: blur(6px); }
+#dk-kc.open, #dk-quick.open { display: flex; }
 .kc-panel { width: 100%; max-width: 760px; max-height: calc(100vh - 32px); overflow: auto; background: #fff; color: var(--ink); border-radius: 22px; box-shadow: 0 30px 80px rgba(0,0,0,.4); }
 .kc-top { position: sticky; top: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 22px; background: linear-gradient(135deg, var(--blue-deep), var(--blue-bright)); color: #fff; border-bottom: 3px solid var(--gold); }
 .kc-top small { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
@@ -205,3 +206,54 @@ body.embed .dk-bar { padding: 8px 12px; }
     #dk-full-btn { display: none; }
     a.dk-dl { padding: 6px 10px; font-size: 13px; }
 }
+
+/* ⚡ the quick check: the Knowledge Check's panel, smaller, with the answer shown at once */
+#dk-quick .kc-panel { max-width: 620px; }
+#dk-quick .kc-top { background: linear-gradient(135deg, var(--purple), var(--blue-bright)); }
+#dk-quick .kc-count { margin-top: 0; }
+#dk-quick .kc-opt:disabled { cursor: default; color: #5b6385; border-color: #ece8f8; }
+#dk-quick .kc-opt.right { border-color: #127a52; background: #dcf5e9; color: #0c5a3c; }
+#dk-quick .kc-opt.wrong { border-color: #d97706; background: #fff1d6; color: #7a4f00; }
+.qk-say { margin-top: 14px; padding: 12px 16px; border-radius: 14px; font-size: 15px; line-height: 1.5; font-weight: 600; }
+.qk-say.ok { background: #dcf5e9; color: #0c5a3c; } .qk-say.no { background: #fff1d6; color: #7a4f00; }
+.qk-pause { margin: 14px 0 0; font-size: 13px; font-weight: 600; color: #434d74; text-align: center; }
+
+/* 📍 "you stopped at slide 23" */
+#dk-resume { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); z-index: 7; width: max-content; max-width: calc(100% - 24px); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 12px;
+  padding: 12px 16px; border-radius: 18px; background: #fff; color: var(--ink); font-weight: 700; font-size: 15px; box-shadow: 0 16px 44px rgba(0,0,0,.35); }
+#dk-resume .kc-btn { padding: 9px 16px; font-size: 14px; }
+
+/* 📱 an upright phone: the slide is a page to scroll, at a normal reading size (deck.js sets body.reader) */
+.reader .dk-stage-wrap { display: block; overflow-y: auto; background: var(--yellow-pale); -webkit-overflow-scrolling: touch; }
+.reader .dk-stage { position: static; width: 100%; height: auto; min-height: 100%; display: flex; }
+.reader .sl { position: relative; inset: auto; flex: 1; min-width: 0; min-height: 100%; overflow: hidden; padding: 24px 20px 56px; }
+.reader .sl::after { left: 20px; bottom: 18px; font-size: 10px; }
+.reader .sl .sl-num { right: 20px; bottom: 16px; font-size: 12px; }
+.reader .sl-mark { display: none; }
+.reader .sl .sl-head { padding: 0; max-width: none; }
+.reader .sl .sl-kicker { font-size: 12px; gap: 10px; margin-bottom: 8px; }
+.reader .sl .sl-kicker::before { width: 24px; height: 2px; }
+.reader .sl .sl-title { font-size: 27px; line-height: 1.2; }
+.reader .sl .sl-h { margin-top: 6px; font-size: 18px; line-height: 1.35; }
+.reader .sl-rule { height: 0; margin: 0 0 16px; }
+.reader .sl .sl-body { display: flex; flex-direction: column; gap: 14px; height: auto; max-height: none; min-height: 0; flex: none; overflow: visible; }
+.reader .sl .sl-p { font-size: 17px; line-height: 1.55; font-weight: 600; }
+.reader .sl .sl-list, .reader .sl .sl-list.two, .reader .sl .sl-list.four { display: flex; flex-direction: column; gap: 10px; }
+.reader .sl .sl-list li { padding-left: 22px; font-size: 17px; line-height: 1.5; font-weight: 600; overflow-wrap: anywhere; }
+.reader .sl .sl-list li::before { left: 2px; top: .5em; width: 9px; height: 9px; }
+.reader .sl .sl-callout { padding: 14px 16px; font-size: 17px; line-height: 1.5; border-width: 1px; }
+.reader .sl .sl-card { padding: 14px 16px; font-size: 16px; line-height: 1.5; font-weight: 600; }
+.reader .sl .sl-card b { margin-bottom: 3px; font-size: 17px; }
+.reader .sl.cover, .reader .sl.section { justify-content: center; }
+.reader .sl.cover::before, .reader .sl.section::before { width: 260px; height: 260px; right: -130px; top: 0; border-width: 2px; outline-offset: 34px; }
+.reader .sl.cover::before { display: none; }
+.reader .sl.cover .sl-logo { position: static; transform: none; width: 150px; height: 150px; margin-bottom: 28px; }
+.reader .sl.cover .sl-title, .reader .sl.section .sl-title { font-size: 34px; }
+.reader .sl.cover .sl-sub { margin-top: 12px; font-size: 17px; }
+.reader .sl-actions { gap: 12px; margin-top: 20px; }
+.reader .sl-go { padding: 14px 24px; font-size: 17px; box-shadow: 0 4px 0 rgba(15,27,77,.15); }
+.reader .sl-go-note { font-size: 14px; }
+.reader .sl-video { gap: 8px; } .reader .sl-video iframe { width: 100%; height: auto; max-height: none; border-radius: 12px; } .reader .sl-video small { font-size: 14px; }
+.reader .dk-name { display: none; } .reader .dk-tools { margin-left: auto; }
+.reader #dk-caption { position: fixed; bottom: 70px; }
+@media (max-width: 640px) and (orientation: portrait) { .dk-app { height: 100dvh; } #dk-resume { top: 10px; } }

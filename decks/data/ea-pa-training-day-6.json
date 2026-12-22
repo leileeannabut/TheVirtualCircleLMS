@@ -123,7 +123,17 @@
      ]
     }
    ],
-   "notes": "When setting up a business, it's crucial to understand the various entity types and their implications. We'll explore common structures like sole proprietorships, partnerships, LLCs, and corporations. Each has unique benefits and drawbacks in terms of liability, taxation, and governance. Understanding these differences helps ensure you choose a structure that aligns with your business goals and regulatory needs."
+   "notes": "When setting up a business, it's crucial to understand the various entity types and their implications. We'll explore common structures like sole proprietorships, partnerships, LLCs, and corporations. Each has unique benefits and drawbacks in terms of liability, taxation, and governance. Understanding these differences helps ensure you choose a structure that aligns with your business goals and regulatory needs.",
+   "check": {
+    "q": "In a sole proprietorship, who is liable for its debts?",
+    "options": [
+     "The owner personally",
+     "The state it is in",
+     "Nobody: it is separate"
+    ],
+    "answer": 0,
+    "why": "There's no legal wall between the owner and the business."
+   }
   },
   {
    "layout": "content",
@@ -640,7 +650,17 @@
      ]
     }
    ],
-   "notes": "Understanding employment law is crucial to ensure your business complies with federal and state regulations. Key aspects include adhering to wage and hour laws, workers' compensation, and anti-discrimination policies. Additionally, keep up with payroll tax withholding and I-9 verification. Maintain an HR filing checklist and track employee start dates, tax forms, and benefits. Set automated reminders to ensure timely updates and renewals."
+   "notes": "Understanding employment law is crucial to ensure your business complies with federal and state regulations. Key aspects include adhering to wage and hour laws, workers' compensation, and anti-discrimination policies. Additionally, keep up with payroll tax withholding and I-9 verification. Maintain an HR filing checklist and track employee start dates, tax forms, and benefits. Set automated reminders to ensure timely updates and renewals.",
+   "check": {
+    "q": "What does Form I-9 verify?",
+    "options": [
+     "A worker's right to work",
+     "A worker's past salary",
+     "A worker's health cover"
+    ],
+    "answer": 0,
+    "why": "It's part of the hiring checklist, with tax forms and start dates."
+   }
   },
   {
    "layout": "content",
@@ -1463,7 +1483,17 @@
      ]
     }
    ],
-   "notes": "Let's dive into how you can excel in leadership competencies. As an assistant, your role is crucial in aligning projects with the executive's vision. It's about understanding priorities and translating them into actionable steps while anticipating needs.\n\nManaging teams, vendors, and partners without having direct authority requires tactical skills. Focus on setting clear expectations and maintaining a professional tone. Regular structured follow-ups and documented accountability are essential for effective influence.\n\nRemember, leadership is about thinking ahead and being prepared to manage diverse teams seamlessly."
+   "notes": "Let's dive into how you can excel in leadership competencies. As an assistant, your role is crucial in aligning projects with the executive's vision. It's about understanding priorities and translating them into actionable steps while anticipating needs.\n\nManaging teams, vendors, and partners without having direct authority requires tactical skills. Focus on setting clear expectations and maintaining a professional tone. Regular structured follow-ups and documented accountability are essential for effective influence.\n\nRemember, leadership is about thinking ahead and being prepared to manage diverse teams seamlessly.",
+   "check": {
+    "q": "You need a vendor to act, but you aren't their boss. Which skill is this?",
+    "options": [
+     "Influence without authority",
+     "Performance evaluation",
+     "Conflict avoidance"
+    ],
+    "answer": 0,
+    "why": "Assistants often move work along through trust, not rank."
+   }
   },
   {
    "layout": "content",
@@ -2279,7 +2309,17 @@
      ]
     }
    ],
-   "notes": "Let's dive into productivity and time management metrics. These are essential for assessing how effectively resources are utilized and tasks are completed within set time frames. By focusing on these areas, we can identify opportunities for improvement, streamline processes, and enhance overall efficiency."
+   "notes": "Let's dive into productivity and time management metrics. These are essential for assessing how effectively resources are utilized and tasks are completed within set time frames. By focusing on these areas, we can identify opportunities for improvement, streamline processes, and enhance overall efficiency.",
+   "check": {
+    "q": "What earns the top score for calendar management?",
+    "options": [
+     "No errors, and conflicts foreseen",
+     "Few errors, all of them fixed",
+     "Every invite accepted quickly"
+    ],
+    "answer": 0,
+    "why": "Top marks go to preventing the clash, not repairing it."
+   }
   },
   {
    "layout": "content",
@@ -2842,7 +2882,7 @@
       "Keep a central SOP repository (cloud-based or internal server)",
       "Cross-link SOPs to audit dashboards",
       "Ensure SOP adherence is measurable via KPIs: deadline adherence, error rates, filing accuracy",
-      "Perform audit simulations (use the 15-case mock scenario previously provided)"
+      "Perform audit simulations with a set of mock cases"
      ]
     },
     {
@@ -2859,7 +2899,7 @@
      ]
     }
    ],
-   "notes": "Ensuring SOP compliance and audit readiness is crucial for operational success. Start by maintaining a central SOP repository, either cloud-based or on an internal server, to streamline access and updates. Cross-link these SOPs to audit dashboards to enhance visibility.\n\nNext, measure compliance through key performance indicators like deadline adherence, error rates, and filing accuracy. These metrics are vital for assessing performance and identifying areas for improvement.\n\nMoreover, conduct audit simulations using the 15-case mock scenario to prepare the team for real audits. This practice helps identify gaps and improve processes.\n\nAfter each audit, update your SOPs based on findings and staff feedback. Encourage continuous improvement by tracking metrics over time and maintaining version control for all updates."
+   "notes": "Ensuring SOP compliance and audit readiness is crucial for operational success. Start by maintaining a central SOP repository, either cloud-based or on an internal server, to streamline access and updates. Cross-link these SOPs to audit dashboards to enhance visibility.\n\nNext, measure compliance through key performance indicators like deadline adherence, error rates, and filing accuracy. These metrics are vital for assessing performance and identifying areas for improvement.\n\nMoreover, conduct audit simulations using a set of mock cases to prepare the team for real audits. This practice helps identify gaps and improve processes.\n\nAfter each audit, update your SOPs based on findings and staff feedback. Encourage continuous improvement by tracking metrics over time and maintaining version control for all updates."
   },
   {
    "layout": "content",
@@ -2867,19 +2907,13 @@
    "title": "Audit Simulation Module",
    "blocks": [
     {
-     "type": "h",
-     "text": "Audit Scenario Setup"
-    },
-    {
      "type": "p",
-     "text": "Participants receive:"
+     "text": "A supervisor hands you 15 cases from different states. Hidden in them are:"
     },
     {
      "type": "list",
      "items": [
-      "15 mock cases",
-      "Mixed jurisdictions",
-      "3 hidden deadline errors",
+      "3 deadline errors",
       "2 incorrect state forms",
       "1 missing notarization",
       "1 late regulatory filing"
@@ -2887,14 +2921,32 @@
     },
     {
      "type": "callout",
-     "text": "Task: Conduct a compliance audit within 60 minutes."
+     "text": "Think it through: what would you check first, and what would you compare it with? Write your order down."
     },
     {
      "type": "p",
-     "text": "Task Materials: provided by your trainer."
+     "text": "A good order: deadlines first, then the right form for the state, then signatures and notarization, then proof of filing."
     }
    ],
-   "notes": "Let's dive into the audit scenario setup. Participants will receive 15 mock cases showcasing mixed jurisdictions. Your task is to identify three hidden deadline errors, two incorrect state forms, one missing notarization, and one late regulatory filing. This is a comprehensive exercise designed to evaluate your auditing competencies.\n\nIn the audit simulation module, you'll conduct a compliance audit within 60 minutes. All necessary task materials will be shared with you."
+   "notes": "Imagine a supervisor hands you fifteen cases from different states. Hidden in them are three deadline errors, two incorrect state forms, one missing notarization and one late regulatory filing. Before you read on, decide what you'd check first and what you'd compare it with. A good order is this. Deadlines first, because they do the most damage. Then the right form for each state. Then signatures and notarization. And last, the proof of filing."
+  },
+  {
+   "layout": "content",
+   "kicker": "Before You Practice",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "You organize, file and remind. The attorney and the executive decide",
+      "Every compliance row needs an owner, reminders and proof of filing",
+      "Escalate \"not in good standing\" at once, with evidence",
+      "A good KPI report has key numbers, one insight and one improvement",
+      "Write an SOP for any task that repeats"
+     ]
+    }
+   ],
+   "notes": "Before you practice, here are the points to remember. You organize, file and remind. The attorney and the executive decide. Every compliance row needs an owner, reminders and proof of filing. Escalate \"not in good standing\" at once, with evidence. A good KPI report has key numbers, one insight and one improvement. Write an SOP for any task that repeats."
   },
   {
    "layout": "practice",

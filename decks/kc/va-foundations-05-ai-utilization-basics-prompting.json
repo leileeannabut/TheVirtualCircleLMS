@@ -17,7 +17,7 @@
    "id": "q2",
    "q": "What is a hallucination?",
    "options": [
-    "When the AI refuses to answer",
+    "When the AI refuses to answer because of its safety rules",
     "When the AI states something false as if it were true",
     "A slow response",
     "A typo in your prompt"
@@ -32,7 +32,7 @@
     "Today's prices it wasn't given",
     "Rewriting your message in a friendlier tone",
     "Exact legal deadlines",
-    "Phone numbers of local businesses"
+    "Finding the current phone numbers of local shops"
    ],
    "answer": 1,
    "why": "Rewriting, drafting, summarizing and brainstorming are strengths. Facts it wasn't given are a weakness."
@@ -44,7 +44,7 @@
     "Role, task, context, format, examples, constraints",
     "Hello, please, thanks, sorry, urgent, now",
     "Subject, body, signature, date, time, place",
-    "Question, answer, source, link, date, author"
+    "Question, answer, source, link, date and the author's name"
    ],
    "answer": 0,
    "why": "Role, task, context, format, examples and constraints. Not every prompt needs all six, but more clarity gives better drafts."
@@ -80,7 +80,7 @@
     "A client's Social Security number",
     "Notes with names replaced by \"Client A\"",
     "The client's email password",
-    "A patient's diagnosis with their name"
+    "A patient's diagnosis with their full name"
    ],
    "answer": 1,
    "why": "Remove or replace personal details first, and use only tools and accounts the client approves."
@@ -115,7 +115,7 @@
    "options": [
     "It's faster to type",
     "So details from an earlier task don't mix into the new one",
-    "Old chats are deleted after an hour",
+    "Because old chats are deleted after an hour and can't be found",
     "Each chat costs money"
    ],
    "answer": 1,
@@ -125,7 +125,7 @@
    "id": "q11",
    "q": "You need names, phone numbers and budgets pulled out of messy call notes. Which pattern?",
    "options": [
-    "Brainstorm",
+    "Brainstorm ten ideas first",
     "Extract into a table",
     "Rewrite",
     "Checklist"
