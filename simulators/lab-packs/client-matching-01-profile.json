@@ -1,0 +1,237 @@
+{
+ "title": "Build Joy's Profile",
+ "skill": "Transferable skills, honest proof, samples, job posts and scams",
+ "minutes": 25,
+ "brief": "Joy worked at a hotel front desk for five years, and has finished legal VA training with practice cases. She's applying for her first VA role. Help her.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "Translate the work",
+   "prompt": "Match what Joy did with the skill that a client needs.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Took 60 calls a shift",
+     "right": "Phone handling and accurate messages"
+    },
+    {
+     "left": "Fixed double bookings",
+     "right": "Calendar management"
+    },
+    {
+     "left": "Kept guests' details private",
+     "right": "Confidentiality"
+    },
+    {
+     "left": "Calmed an angry guest at midnight",
+     "right": "Handling complaints"
+    }
+   ],
+   "why": "It's the same work with a clearer name."
+  },
+  {
+   "type": "sort",
+   "title": "Proof or just words?",
+   "prompt": "Sort the lines.",
+   "points": 12,
+   "buckets": [
+    "Proof",
+    "Just words"
+   ],
+   "items": [
+    {
+     "text": "\"Sorted about 80 emails a day into five folders\"",
+     "bucket": 0,
+     "why": "You can picture it."
+    },
+    {
+     "text": "\"Passionate team player\"",
+     "bucket": 1,
+     "why": "Anyone can say it."
+    },
+    {
+     "text": "\"Wrote the check-in guide that new staff still use\"",
+     "bucket": 0,
+     "why": "Real, without a number."
+    },
+    {
+     "text": "\"Excellent communication skills\"",
+     "bucket": 1,
+     "why": "Show one instead."
+    },
+    {
+     "text": "\"Called back each guest the same day\"",
+     "bucket": 0,
+     "why": "A clear result."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Honest and strong",
+   "prompt": "How should Joy describe her legal training?",
+   "points": 10,
+   "options": [
+    {
+     "text": "\"No experience, but please give me a chance\"",
+     "best": false,
+     "feedback": "It hides what she has."
+    },
+    {
+     "text": "\"Expert in all legal software\"",
+     "best": false,
+     "feedback": "One question would end it."
+    },
+    {
+     "text": "\"Two years as a paralegal\"",
+     "best": false,
+     "feedback": "It isn't true, and it can harm a firm."
+    },
+    {
+     "text": "\"Trained in legal intake, with graded practice on mock case files\"",
+     "best": true,
+     "feedback": "True, clear and relevant."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Clean up the profile",
+   "prompt": "Mark what should be removed or changed.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "\"I help busy law firms keep clients informed and calendars under control.\"",
+     "bad": false,
+     "why": "A strong first line."
+    },
+    {
+     "text": "\"Age 29, married, two children\"",
+     "bad": true,
+     "why": "It doesn't belong there."
+    },
+    {
+     "text": "\"Seeking an opportunity in a dynamic company\"",
+     "bad": true,
+     "why": "It's about her, not the client."
+    },
+    {
+     "text": "\"Available 9 to 5 Eastern\"",
+     "bad": false,
+     "why": "Useful."
+    },
+    {
+     "text": "Sample: a real guest's booking, with the name crossed out",
+     "bad": true,
+     "why": "Private. Use invented data."
+    },
+    {
+     "text": "Tools: 34 names, most of them never used",
+     "bad": true,
+     "why": "Only those she could use tomorrow."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Read the job post",
+   "prompt": "Find the facts.",
+   "points": 12,
+   "source": {
+    "title": "Job post",
+    "text": "Law firm needs a VA. We keep missing calls from new clients during hearings.\nMust: clear English, phone work, 9 to 5 Eastern. Nice to have: case software.\n$9 an hour, 30 hours a week. Start your message with the words \"blue sky\"."
+   },
+   "fields": [
+    {
+     "label": "Which two words must the message start with?",
+     "kind": "text",
+     "accept": [
+      "blue sky"
+     ],
+     "why": "A test of attention."
+    },
+    {
+     "label": "Pay for one week",
+     "kind": "money",
+     "accept": [
+      "270"
+     ],
+     "why": "9 x 30."
+    },
+    {
+     "label": "What's the real problem: missed calls, or software?",
+     "kind": "text",
+     "accept": [
+      "missed calls",
+      "calls"
+     ],
+     "why": "It's in the first line. Start there."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Real or risky?",
+   "prompt": "Sort the offers.",
+   "points": 12,
+   "buckets": [
+    "Looks normal",
+    "Walk away"
+   ],
+   "items": [
+    {
+     "text": "\"Pay $50 for your training pack before you start\"",
+     "bucket": 1,
+     "why": "You never pay to work."
+    },
+    {
+     "text": "A video interview, then a paid test of one hour",
+     "bucket": 0,
+     "why": "Fair to both."
+    },
+    {
+     "text": "\"Deposit this check, and send us $300 back\"",
+     "bucket": 1,
+     "why": "A classic fake-check scam."
+    },
+    {
+     "text": "\"Send us your bank password for the payroll\"",
+     "bucket": 1,
+     "why": "No one needs that."
+    },
+    {
+     "text": "A written contract with hours, pay and dates",
+     "bucket": 0,
+     "why": "Good."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "The application",
+   "prompt": "Write Joy's message to the law firm in the job post. Use her true experience.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Starts with \"blue sky\" and the firm's real problem",
+     "points": 5
+    },
+    {
+     "criterion": "Gives one true piece of proof",
+     "points": 5
+    },
+    {
+     "criterion": "Offers a sample, and asks one good question",
+     "points": 5
+    },
+    {
+     "criterion": "Is about 100 words or less, with her hours and nothing invented",
+     "points": 5
+    }
+   ],
+   "model": "Blue sky. You mentioned missed calls from new clients during hearings. At a hotel front desk I handled about 60 calls a shift, and kept a log so that every guest was called back the same day.\nI've since trained in legal intake, with graded practice on mock cases. Here's a sample call log: (link).\nWould you like new callers booked into your calendar, or only a message with the details? I'm available 9 to 5 Eastern, and could start on Monday."
+  }
+ ],
+ "lesson": "client-matching-01-profile",
+ "pass": 80
+}

@@ -1,0 +1,212 @@
+{
+ "title": "Plan Tidewell's Month",
+ "skill": "Goals, audience, voice, themes and an approved content calendar",
+ "minutes": 25,
+ "brief": "Tidewell is a small dog grooming salon. Marco, the owner, wants to fill quiet Tuesdays and Wednesdays. The voice is warm, calm and a little funny. He approves every post.",
+ "tasks": [
+  {
+   "type": "choose",
+   "title": "Find the goal",
+   "prompt": "Marco says, \"I want 10,000 followers.\" What do you write down as the goal?",
+   "points": 10,
+   "options": [
+    {
+     "text": "8 more midweek bookings a month by June 30",
+     "best": true,
+     "feedback": "It has a number, a date and a business reason."
+    },
+    {
+     "text": "Post every day",
+     "best": false,
+     "feedback": "That's work, not a goal."
+    },
+    {
+     "text": "Go viral by summer",
+     "best": false,
+     "feedback": "Nobody can plan that or promise it."
+    },
+    {
+     "text": "10,000 followers",
+     "best": false,
+     "feedback": "Followers in another city can't fill a Tuesday."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Whose voice?",
+   "prompt": "The salon is warm, calm and a little funny. Sort these lines.",
+   "points": 12,
+   "buckets": [
+    "Sounds like Tidewell",
+    "Doesn't"
+   ],
+   "items": [
+    {
+     "text": "\"Take your time. He can sniff everything first.\"",
+     "bucket": 0,
+     "why": "Calm and kind."
+    },
+    {
+     "text": "\"CHEAPEST GROOMS IN TOWN!!!\"",
+     "bucket": 1,
+     "why": "Loud, and \"cheap\" is on the never list."
+    },
+    {
+     "text": "\"Biscuit came in as a mop and left as a spaniel.\"",
+     "bucket": 0,
+     "why": "Warm, with a small joke."
+    },
+    {
+     "text": "\"Some dogs are just badly behaved.\"",
+     "bucket": 1,
+     "why": "It blames the customer's dog."
+    },
+    {
+     "text": "\"We leverage best-in-class canine solutions.\"",
+     "bucket": 1,
+     "why": "Nobody talks like that."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Match the theme",
+   "prompt": "Which theme does each idea belong to?",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "How to get a puppy used to clippers",
+     "right": "Calm tips"
+    },
+    {
+     "left": "Biscuit, muddy and then clean",
+     "right": "Before and after"
+    },
+    {
+     "left": "The quiet room at 8 AM",
+     "right": "Behind the scenes"
+    },
+    {
+     "left": "Two slots left on Tuesday",
+     "right": "Book now"
+    }
+   ],
+   "why": "Only one theme in four sells."
+  },
+  {
+   "type": "order",
+   "title": "From idea to post",
+   "prompt": "Put the steps in order.",
+   "points": 10,
+   "steps": [
+    "Pick the theme and the customer's question",
+    "Write the caption and choose the picture",
+    "Check permission for the photo",
+    "Send it for approval",
+    "Schedule it",
+    "Mark it as posted"
+   ],
+   "why": "Nothing is scheduled before it's approved."
+  },
+  {
+   "type": "fields",
+   "title": "Read the calendar",
+   "prompt": "Answer Marco's questions from the calendar.",
+   "points": 12,
+   "source": {
+    "title": "June, week 2",
+    "text": "Mon 8, 6 PM: Calm tip. Status: Scheduled\nWed 10, 6 PM: Before and after, Biscuit. Status: Waiting\nFri 12, noon: Open slots, Tuesday 16. Status: Draft"
+   },
+   "fields": [
+    {
+     "label": "How many posts are ready to go out?",
+     "kind": "number",
+     "accept": [
+      "1"
+     ],
+     "why": "Only Monday's is scheduled."
+    },
+    {
+     "label": "Which day's post is waiting for his approval?",
+     "kind": "text",
+     "accept": [
+      "Wednesday",
+      "Wed",
+      "Wednesday June 10",
+      "Wed 10"
+     ],
+     "why": "Its status is Waiting."
+    },
+    {
+     "label": "How many posts sell something?",
+     "kind": "number",
+     "accept": [
+      "1"
+     ],
+     "why": "Only Friday's asks for bookings."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the plan",
+   "prompt": "A helper wrote these notes. Mark the ones that will cause trouble.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "Every photo of a dog has its owner's permission in writing",
+     "bad": false,
+     "why": "Good habit."
+    },
+    {
+     "text": "If Marco doesn't reply, post it anyway",
+     "bad": true,
+     "why": "Silence isn't a yes."
+    },
+    {
+     "text": "All five posts this week say \"Book now\"",
+     "bad": true,
+     "why": "People stop listening. Rotate the themes."
+    },
+    {
+     "text": "One slot is kept open for something real",
+     "bad": false,
+     "why": "Room for a good moment."
+    },
+    {
+     "text": "We'll promise Marco 500 new followers by June",
+     "bad": true,
+     "why": "You can promise the work, not the result."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Ask for approval",
+   "prompt": "Write to Marco for approval of next week's three posts: a calm tip (Monday), a before and after of Biscuit (Wednesday), and open slots (Friday). Biscuit's owner has said yes to the photo.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Lists all three posts with their days",
+     "points": 5
+    },
+    {
+     "criterion": "Asks for a yes or changes, with a clear deadline",
+     "points": 5
+    },
+    {
+     "criterion": "Says what happens if he doesn't answer",
+     "points": 5
+    },
+    {
+     "criterion": "Is short and friendly, and mentions the photo permission",
+     "points": 5
+    }
+   ],
+   "model": "Hi Marco, next week's three posts are ready:\n1) Monday: calm tip on clippers\n2) Wednesday: Biscuit, before and after (the owner said yes to the photo)\n3) Friday: two open slots on Tuesday\nPlease say yes or send changes by Thursday noon. If I don't hear from you, I'll hold them. Thank you!"
+  }
+ ],
+ "lesson": "social-media-01-planning",
+ "pass": 80
+}

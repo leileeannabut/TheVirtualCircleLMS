@@ -1,0 +1,212 @@
+{
+ "title": "Make This Week's Posts",
+ "skill": "Hooks, captions, permissions, honest claims and final checks",
+ "minutes": 30,
+ "brief": "You're making this week's posts for Tidewell, a dog grooming salon. Marco approves them. The price list says a full groom is $60. Tuesdays are quiet days, with one dog at a time.",
+ "tasks": [
+  {
+   "type": "choose",
+   "title": "The first line",
+   "prompt": "The post is about calm Tuesdays. Which first line do you use?",
+   "points": 10,
+   "options": [
+    {
+     "text": "\"We are excited to share some news!\"",
+     "best": false,
+     "feedback": "It's about us, and says nothing."
+    },
+    {
+     "text": "\"Does your dog shake at the sound of clippers?\"",
+     "best": true,
+     "feedback": "Dee sees her own dog in it."
+    },
+    {
+     "text": "\"Tidewell Dog Grooming Salon\"",
+     "best": false,
+     "feedback": "They can already see the name."
+    },
+    {
+     "text": "\"Best groomers in the state!!!\"",
+     "best": false,
+     "feedback": "You can't prove it."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Build the caption",
+   "prompt": "Put the four parts in order.",
+   "points": 10,
+   "steps": [
+    "\"Does your dog shake at the sound of clippers?\"",
+    "\"Let him sniff them while they're switched off.\"",
+    "\"It took Biscuit three visits. Now he falls asleep.\"",
+    "\"Save this for bath day.\""
+   ],
+   "why": "Hook, help, human, one ask."
+  },
+  {
+   "type": "sort",
+   "title": "Can we use it?",
+   "prompt": "Sort these pictures and sounds.",
+   "points": 12,
+   "buckets": [
+    "Yes",
+    "Ask first",
+    "No"
+   ],
+   "items": [
+    {
+     "text": "A photo Marco took of his own quiet room",
+     "bucket": 0,
+     "why": "It's his."
+    },
+    {
+     "text": "A customer's photo that tags the salon",
+     "bucket": 1,
+     "why": "Tagging isn't permission to repost."
+    },
+    {
+     "text": "A spaniel picture from a web search",
+     "bucket": 2,
+     "why": "It belongs to someone."
+    },
+    {
+     "text": "A picture from a library that the salon pays for",
+     "bucket": 0,
+     "why": "Licensed. Keep the record."
+    },
+    {
+     "text": "Another salon's before-and-after",
+     "bucket": 2,
+     "why": "It isn't our work, and it isn't honest."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Honest or not?",
+   "prompt": "Mark the lines that must change before posting.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "\"This shampoo cures itchy skin.\"",
+     "bad": true,
+     "why": "A health claim without proof."
+    },
+    {
+     "text": "\"Biscuit's owner says he sleeps through it now.\" (she agreed to share it)",
+     "bad": false,
+     "why": "Real, and with permission."
+    },
+    {
+     "text": "\"Rated 5 stars by 1,000 dogs!\"",
+     "bad": true,
+     "why": "An invented number."
+    },
+    {
+     "text": "A creator's post with \"#sponsored\" as the last of 20 tags",
+     "bad": true,
+     "why": "It must be clear at the start."
+    },
+    {
+     "text": "\"Two slots left on Tuesday.\" (checked in the booking system)",
+     "bad": false,
+     "why": "True and useful."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "The final check",
+   "prompt": "Compare the post with the facts.",
+   "points": 12,
+   "source": {
+    "title": "The post and the facts",
+    "text": "POST: \"Friday June 11: two slots! Full groom $55. Biscut approves.\"\nFACTS: June 11, 2026 is a Thursday. The slots are on Friday. Full groom: $60. The dog is called Biscuit."
+   },
+   "fields": [
+    {
+     "label": "Correct date in June (number only)",
+     "kind": "number",
+     "accept": [
+      "12",
+      "12th"
+     ],
+     "why": "If June 11 is Thursday, Friday is June 12."
+    },
+    {
+     "label": "Correct price",
+     "kind": "money",
+     "accept": [
+      "60"
+     ],
+     "why": "From the price list."
+    },
+    {
+     "label": "The dog's name",
+     "kind": "text",
+     "accept": [
+      "Biscuit"
+     ],
+     "why": "Check names letter by letter."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Wrong account",
+   "prompt": "You posted a client's dog photo on another client's law firm page. It's been 3 minutes. What do you do?",
+   "points": 10,
+   "options": [
+    {
+     "text": "Leave it, since people like dogs",
+     "best": false,
+     "feedback": "It isn't their page."
+    },
+    {
+     "text": "Take it down and say nothing",
+     "best": false,
+     "feedback": "They may already have seen it."
+    },
+    {
+     "text": "Take it down, tell both clients, and fix how you switch accounts",
+     "best": true,
+     "feedback": "Quick, honest, and it won't happen again."
+    },
+    {
+     "text": "Blame the scheduling tool",
+     "best": false,
+     "feedback": "You choose the account."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write the post",
+   "prompt": "Write a caption for calm Tuesdays: one dog at a time, in the quiet room, two slots left next week, booking link in the bio. Then add alt text for a photo of a wet brown spaniel in a towel.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "The first line speaks to the owner of a nervous dog",
+     "points": 5
+    },
+    {
+     "criterion": "It says something only Tidewell can say: one dog at a time, the quiet room",
+     "points": 5
+    },
+    {
+     "criterion": "It has one clear ask, and no claims that can't be proved",
+     "points": 5
+    },
+    {
+     "criterion": "The alt text describes the picture in one line",
+     "points": 5
+    }
+   ],
+   "model": "Nervous dog? On Tuesdays we take one dog at a time, in the quiet room. No barking, and no rush. Biscuit used to shake. Now he falls asleep.\nTwo slots left next week. Link in bio.\n\nAlt text: A wet brown spaniel wrapped in a white towel, with sleepy eyes."
+  }
+ ],
+ "lesson": "social-media-02-creating",
+ "pass": 80
+}

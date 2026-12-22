@@ -1,0 +1,235 @@
+{
+ "title": "First Week at Harbor Yoga",
+ "skill": "Site basics, safe updates, web writing, images and change logs",
+ "minutes": 25,
+ "brief": "Harbor Yoga is a small studio. Nadia owns it. You have an editor login. A developer, Theo, is available when something needs code.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "The three pieces",
+   "prompt": "Match the word to what it is.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Domain",
+     "right": "The address people type"
+    },
+    {
+     "left": "Hosting",
+     "right": "The rented space where the files live"
+    },
+    {
+     "left": "Website",
+     "right": "The pages, words and pictures"
+    },
+    {
+     "left": "CMS",
+     "right": "The tool you use to edit it"
+    }
+   ],
+   "why": "Each may be paid to a different company."
+  },
+  {
+   "type": "order",
+   "title": "The safe update",
+   "prompt": "Put the steps in order.",
+   "points": 10,
+   "steps": [
+    "Save a copy of the old text",
+    "Make the change as a draft",
+    "Preview it on a computer and a phone",
+    "Publish",
+    "Check the live page in a private window"
+   ],
+   "why": "The last step is the one people skip."
+  },
+  {
+   "type": "sort",
+   "title": "You or Theo?",
+   "prompt": "Who should do it?",
+   "points": 12,
+   "buckets": [
+    "You",
+    "Ask Theo"
+   ],
+   "items": [
+    {
+     "text": "Change the price of a class pass",
+     "bucket": 0,
+     "why": "Text you can undo."
+    },
+    {
+     "text": "Change the domain's DNS settings",
+     "bucket": 1,
+     "why": "A mistake can take down the site and the email."
+    },
+    {
+     "text": "Add a news post",
+     "bucket": 0,
+     "why": "Everyday work."
+    },
+    {
+     "text": "Edit the code of the booking form",
+     "bucket": 1,
+     "why": "You can't undo it in a minute."
+    },
+    {
+     "text": "Replace a photo",
+     "bucket": 0,
+     "why": "Everyday work."
+    },
+    {
+     "text": "Remove strange code after a hack",
+     "bucket": 1,
+     "why": "It needs an expert."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Find every place",
+   "prompt": "The Monday class moves from 6:00 to 6:30.",
+   "points": 12,
+   "source": {
+    "title": "Search results for \"6:00\"",
+    "text": "Schedule page: \"Monday Flow, 6:00 PM\"\nHome page: \"Join us Mondays at 6:00\"\nTeacher page: \"Nadia opens at 6:00 AM\"\nFooter: \"Mon 6:00 PM\"\nBooking email: \"See you Monday at 6:00 PM\""
+   },
+   "fields": [
+    {
+     "label": "How many places need the new time?",
+     "kind": "number",
+     "accept": [
+      "4"
+     ],
+     "why": "All except the teacher page."
+    },
+    {
+     "label": "Which page must you NOT change?",
+     "kind": "text",
+     "accept": [
+      "Teacher page",
+      "Teacher",
+      "the teacher page"
+     ],
+     "why": "It's about opening in the morning."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Picture check",
+   "prompt": "A helper is about to upload these. Mark the problems.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "IMG_4471.jpg, 9 MB, straight from the phone",
+     "bad": true,
+     "why": "Too big, and the name says nothing."
+    },
+    {
+     "text": "evening-class.jpg, 180 KB, alt: \"Six people stretching in a bright studio\"",
+     "bad": false,
+     "why": "Ready."
+    },
+    {
+     "text": "yoga-pose.jpg, saved from a web search",
+     "bad": true,
+     "why": "We don't have the rights."
+    },
+    {
+     "text": "teacher.jpg, alt: \"yoga yoga best yoga studio\"",
+     "bad": true,
+     "why": "Alt text describes the picture."
+    },
+    {
+     "text": "A plain wave pattern, with empty alt text",
+     "bad": false,
+     "why": "Decoration can be skipped."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Make it pop",
+   "prompt": "Nadia writes, \"Can you make the home page pop?\" What do you do?",
+   "points": 10,
+   "options": [
+    {
+     "text": "Change the colors and publish",
+     "best": false,
+     "feedback": "Never experiment on the live site."
+    },
+    {
+     "text": "Say that it isn't your job",
+     "best": false,
+     "feedback": "It is, once it's clear."
+    },
+    {
+     "text": "Ask what visitors should do first, and send a draft",
+     "best": true,
+     "feedback": "A clear goal, then something to react to."
+    },
+    {
+     "text": "Add animations to each section",
+     "best": false,
+     "feedback": "You're guessing."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "A page to delete",
+   "prompt": "Nadia wants the old \"Summer 2025\" page gone. Other sites link to it. What do you do?",
+   "points": 10,
+   "options": [
+    {
+     "text": "Leave it up for ever",
+     "best": false,
+     "feedback": "They'd see old prices."
+    },
+    {
+     "text": "Delete it and move on",
+     "best": false,
+     "feedback": "Visitors will get an error page."
+    },
+    {
+     "text": "Rename it \"Summer 2026\" and keep the text",
+     "best": false,
+     "feedback": "The information would still be old."
+    },
+    {
+     "text": "Take it down and redirect visitors to the current schedule",
+     "best": true,
+     "feedback": "Nobody meets a dead end."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Tell Nadia it's done",
+   "prompt": "Write to Nadia. You changed Monday's class to 6:30 on the schedule, the home page and the footer. The booking email also says 6:00, and it needs her approval.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Lists the three places you changed",
+     "points": 6
+    },
+    {
+     "criterion": "Points out the booking email, and asks clearly for approval",
+     "points": 6
+    },
+    {
+     "criterion": "Says that you checked the live site",
+     "points": 4
+    },
+    {
+     "criterion": "Is short and friendly",
+     "points": 4
+    }
+   ],
+   "model": "Hi Nadia, Monday's class now says 6:30 PM on the schedule, the home page and the footer. I checked them live, on a computer and a phone.\nOne more: the booking email still says 6:00 PM. May I change that too?"
+  }
+ ],
+ "lesson": "website-01-content",
+ "pass": 80
+}

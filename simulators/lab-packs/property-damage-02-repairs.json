@@ -1,0 +1,232 @@
+{
+ "title": "Get Rosa Back on the Road",
+ "skill": "Estimates, supplements, rental dates and follow-ups",
+ "minutes": 30,
+ "brief": "It's mid-June. Northway has accepted fault for the crash. Rosa's sedan is at Alder Auto Body. You're the legal VA who keeps the shop, the adjuster (P. Lowell) and Rosa together.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Read the estimate",
+   "prompt": "Work out the numbers.",
+   "points": 12,
+   "source": {
+    "title": "Alder Auto Body",
+    "text": "Parts: $1,480\nLabor: 14 hours at $60\nPaint and materials: $620\nSensor calibration: $450\nTax: $110"
+   },
+   "fields": [
+    {
+     "label": "Labor",
+     "kind": "money",
+     "accept": [
+      "840"
+     ],
+     "why": "14 x 60."
+    },
+    {
+     "label": "The total",
+     "kind": "money",
+     "accept": [
+      "3500"
+     ],
+     "why": "1,480 + 840 + 620 + 450 + 110."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Compare the two",
+   "prompt": "The insurer's estimate is $2,690 for the same car.",
+   "points": 12,
+   "source": {
+    "title": "The insurer's estimate",
+    "text": "Parts: $1,480\nLabor: 8 hours at $60 = $480\nPaint and materials: $620\nSensor calibration: not listed\nTax: $110"
+   },
+   "fields": [
+    {
+     "label": "The difference in total",
+     "kind": "money",
+     "accept": [
+      "810"
+     ],
+     "why": "3,500 - 2,690."
+    },
+    {
+     "label": "How much of it is labor?",
+     "kind": "money",
+     "accept": [
+      "360"
+     ],
+     "why": "840 - 480."
+    },
+    {
+     "label": "How much is the missing calibration?",
+     "kind": "money",
+     "accept": [
+      "450"
+     ],
+     "why": "It isn't on the insurer's list."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "The supplement",
+   "prompt": "Put the steps in order.",
+   "points": 10,
+   "steps": [
+    "The shop takes off the bumper and finds more damage",
+    "The shop takes photos and writes a supplement",
+    "The shop sends it to the insurer",
+    "You call the adjuster to check that it arrived",
+    "It's approved, and work continues",
+    "You tell Rosa the new date"
+   ],
+   "why": "You make sure that each step has really happened."
+  },
+  {
+   "type": "fields",
+   "title": "The rental",
+   "prompt": "Rosa uses the rental cover on her own policy.",
+   "points": 12,
+   "source": {
+    "title": "Policy and rental",
+    "text": "Rental cover: $30 a day, $900 at most\nRental car: $42 a day\nPicked up: June 10"
+   },
+   "fields": [
+    {
+     "label": "How much does Rosa pay each day?",
+     "kind": "money",
+     "accept": [
+      "12"
+     ],
+     "why": "42 - 30."
+    },
+    {
+     "label": "How many days until the cover runs out?",
+     "kind": "number",
+     "accept": [
+      "30"
+     ],
+     "why": "900 / 30."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Both are waiting",
+   "prompt": "Alder says it's waiting for the insurer. Lowell says he never got the supplement. What do you do?",
+   "points": 10,
+   "options": [
+    {
+     "text": "Tell Rosa that both are waiting",
+     "best": false,
+     "feedback": "It's true, and it helps nobody."
+    },
+    {
+     "text": "Get the date and address it was sent to, have it sent again, and stay on the line with Lowell until he has it",
+     "best": true,
+     "feedback": "You find the paper."
+    },
+    {
+     "text": "Wait two more days",
+     "best": false,
+     "feedback": "You've already lost six."
+    },
+    {
+     "text": "Tell Alder to finish without approval",
+     "best": false,
+     "feedback": "Then who pays?"
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Name it",
+   "prompt": "Match the word to its meaning.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Supplement",
+     "right": "A request for the cost of extra damage"
+    },
+    {
+     "left": "Diminished value",
+     "right": "What the car lost because of its crash history"
+    },
+    {
+     "left": "Loss of use",
+     "right": "Not having your own car"
+    },
+    {
+     "left": "Aftermarket part",
+     "right": "Made by a company other than the car's maker"
+    },
+    {
+     "left": "Calibration",
+     "right": "Setting cameras and sensors again after a repair"
+    }
+   ],
+   "why": "You'll use these every week."
+  },
+  {
+   "type": "spot",
+   "title": "Judge the follow-up notes",
+   "prompt": "Mark the notes that aren't good enough.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "June 12: Alder found frame damage. Supplement sent 2 PM to Lowell's email. Checking tomorrow 10 AM",
+     "bad": false,
+     "why": "Clear."
+    },
+    {
+     "text": "June 13: Called. Still waiting",
+     "bad": true,
+     "why": "For what, from whom, until when?"
+    },
+    {
+     "text": "June 16: Told Rosa she'll get diminished value",
+     "bad": true,
+     "why": "You can't promise that."
+    },
+    {
+     "text": "June 17: Approved, $1,120. New finish date June 26. Rosa told",
+     "bad": false,
+     "why": "Complete."
+    },
+    {
+     "text": "June 20: Rental ends tomorrow. Will ask about it next week",
+     "bad": true,
+     "why": "It must be extended today."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Extend the rental",
+   "prompt": "Write to Lowell. The rental ends June 21. The shop needs until June 26, because the supplement was approved on June 17. Claim 44-8127.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Gives the claim number, the end date and the new date",
+     "points": 5
+    },
+    {
+     "criterion": "Gives the reason",
+     "points": 5
+    },
+    {
+     "criterion": "Asks for a written confirmation by a certain day",
+     "points": 5
+    },
+    {
+     "criterion": "Is polite and short, and says nothing about the injury",
+     "points": 5
+    }
+   ],
+   "model": "Subject: Claim 44-8127, Rosa Marin: rental extension to June 26\nHi P. Lowell, the rental ends on June 21. Alder Auto Body needs until June 26, because the supplement was approved on June 17.\nCould you extend the rental to June 26, and confirm by email by the end of tomorrow?\nThank you, Mia, Hale Law"
+  }
+ ],
+ "lesson": "property-damage-02-repairs",
+ "pass": 80
+}

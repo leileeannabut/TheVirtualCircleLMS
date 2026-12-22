@@ -1,0 +1,226 @@
+{
+ "title": "Write to Tom's Prospects",
+ "skill": "First messages, subject lines, email rules, follow-ups and replies",
+ "minutes": 30,
+ "brief": "You write outreach for Clear Desk, in Tom's name. He's approved the texts. Maria Chen is the office manager at Harbor Design, which moved to Pine Street last month. Clear Desk already cleans four offices on that street.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "Four lines",
+   "prompt": "Put the message in order.",
+   "points": 10,
+   "steps": [
+    "\"Hi Maria, congratulations on the new office on Pine Street.\"",
+    "\"After a move, cleaning often gets sorted in a rush.\"",
+    "\"We look after four offices on your street, in the evenings.\"",
+    "\"Would a price for your floor be useful?\""
+   ],
+   "why": "Why you, the problem, proof, a small ask."
+  },
+  {
+   "type": "sort",
+   "title": "Send it or change it?",
+   "prompt": "Sort these lines.",
+   "points": 12,
+   "buckets": [
+    "Good",
+    "Change it"
+   ],
+   "items": [
+    {
+     "text": "\"I hope this email finds you well.\"",
+     "bucket": 1,
+     "why": "It's empty."
+    },
+    {
+     "text": "\"I saw that you're hiring ten people this month.\"",
+     "bucket": 0,
+     "why": "Real, and about them."
+    },
+    {
+     "text": "\"We are the leading provider of solutions.\"",
+     "bucket": 1,
+     "why": "About us, with no proof."
+    },
+    {
+     "text": "\"Is this you, or should I ask somebody else?\"",
+     "bucket": 0,
+     "why": "Easy to answer."
+    },
+    {
+     "text": "\"Can we have 45 minutes tomorrow?\"",
+     "bucket": 1,
+     "why": "Too much for a stranger."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Is it allowed?",
+   "prompt": "Mark what must change before it's sent in the US.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "Subject: \"Re: our talk last week\". There was no talk",
+     "bad": true,
+     "why": "Misleading."
+    },
+    {
+     "text": "From: Tom Reed, Clear Desk",
+     "bad": false,
+     "why": "True."
+    },
+    {
+     "text": "There's no postal address in the email",
+     "bad": true,
+     "why": "It's required."
+    },
+    {
+     "text": "\"To unsubscribe, write us a letter\"",
+     "bad": true,
+     "why": "It must be easy to do."
+    },
+    {
+     "text": "\"Not useful? Reply 'no', and I won't write again.\"",
+     "bad": false,
+     "why": "Clear, and easy."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "When must it stop?",
+   "prompt": "Someone asks to be taken off the list on Monday, June 1. In this exercise there are no holidays.",
+   "points": 12,
+   "source": {
+    "title": "The rule",
+    "text": "US law: opt-outs must be honored within 10 business days. Day 1 is Tuesday, June 2."
+   },
+   "fields": [
+    {
+     "label": "The last legal day in June (number only)",
+     "kind": "number",
+     "accept": [
+      "15",
+      "15th"
+     ],
+     "why": "June 2 to 5 is 4 days, June 8 to 12 is 9 days, and June 15 is day 10."
+    },
+    {
+     "label": "When do YOU do it: today, or on the last day?",
+     "kind": "text",
+     "accept": [
+      "today",
+      "same day"
+     ],
+     "why": "The law is the minimum."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Reply to the reply",
+   "prompt": "Match what they say to your answer.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "\"Yes, send me a price.\"",
+     "right": "\"Great. How many desks, and is Tuesday at 10 good for a visit?\""
+    },
+    {
+     "left": "\"Not interested.\"",
+     "right": "\"Thank you for telling me. I won't write again.\""
+    },
+    {
+     "left": "\"Maybe after summer.\"",
+     "right": "\"Of course. I'll write in the first week of September.\""
+    },
+    {
+     "left": "\"How did you get my name?\"",
+     "right": "\"From your company's team page. I can remove it.\""
+    }
+   ],
+   "why": "Fast on yes, gracious on no."
+  },
+  {
+   "type": "choose",
+   "title": "The second message",
+   "prompt": "Maria hasn't replied for four days. What do you send?",
+   "points": 10,
+   "options": [
+    {
+     "text": "The same email again",
+     "best": false,
+     "feedback": "She's seen it."
+    },
+    {
+     "text": "\"Just checking in!\"",
+     "best": false,
+     "feedback": "Nothing new."
+    },
+    {
+     "text": "\"I'm disappointed that you haven't replied.\"",
+     "best": false,
+     "feedback": "She owes you nothing."
+    },
+    {
+     "text": "A useful tip about cleaning before the desks go in, and one light question",
+     "best": true,
+     "feedback": "It helps, even if she never buys."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "The first email",
+   "prompt": "Write to Ira Holt, office manager at Fox Media. They're hiring 10 people. Clear Desk cleans four offices nearby in the evenings. Write as Tom.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "The first line is about Fox Media, and gives the reason for writing now",
+     "points": 5
+    },
+    {
+     "criterion": "Has one true piece of proof, with nothing invented",
+     "points": 5
+    },
+    {
+     "criterion": "Ends with one small question",
+     "points": 5
+    },
+    {
+     "criterion": "Is under 90 words, with an easy way to say no",
+     "points": 5
+    }
+   ],
+   "model": "Subject: Cleaning as Fox Media grows\nHi Ira, I saw that you're hiring ten people this month. More people usually means a busier kitchen, and more complaints about it.\nWe clean four offices near you, in the evenings, after everyone's gone.\nWould a price for your floor be useful? If not, just reply \"no\", and I won't write again.\nTom Reed, Clear Desk\n12 Mill Road, Port Alder"
+  },
+  {
+   "type": "write",
+   "title": "The last message",
+   "prompt": "Maria hasn't replied to three emails. Write the fourth and last one.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says politely that this is the last message",
+     "points": 6
+    },
+    {
+     "criterion": "Leaves the door open, with one simple way to get in touch",
+     "points": 6
+    },
+    {
+     "criterion": "Has no guilt and no pressure",
+     "points": 4
+    },
+    {
+     "criterion": "Is about three sentences",
+     "points": 4
+    }
+   ],
+   "model": "Hi Maria, I'll stop here, since cleaning may not be on your list right now. If it ever is, you can reply to this email, and I'll send a price the same day. I hope that the new office is treating you well. Tom"
+  }
+ ],
+ "lesson": "lead-generation-02-messages",
+ "pass": 80
+}

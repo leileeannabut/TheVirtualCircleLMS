@@ -1,0 +1,234 @@
+{
+ "title": "Andre's Total Loss",
+ "skill": "Valuations, loan payoffs, releases and closing a PD claim",
+ "minutes": 30,
+ "brief": "You're the legal VA at Hale Law. Andre Bell's hatchback is a total loss after a crash on June 3. The insurer is Northway. The attorney is Dana Hale. Andre also has an open injury claim.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Is it a total loss?",
+   "prompt": "Work out the percentage.",
+   "points": 12,
+   "source": {
+    "title": "The numbers",
+    "text": "Value before the crash: $12,000\nRepair estimate: $9,600\nThe state's limit in this exercise: 75% of the value"
+   },
+   "fields": [
+    {
+     "label": "Repairs as a percent of the value (number only)",
+     "kind": "number",
+     "accept": [
+      "80"
+     ],
+     "why": "9,600 / 12,000 = 80%."
+    },
+    {
+     "label": "Is it over the limit? Yes or no",
+     "kind": "text",
+     "accept": [
+      "Yes"
+     ],
+     "why": "80 is more than 75."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the valuation",
+   "prompt": "Compare it with the file. FILE: Sport trim, 61,000 miles, sunroof, no earlier damage. Mark the mistakes in the report.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "Year 2019, blue hatchback",
+     "bad": false,
+     "why": "Matches."
+    },
+    {
+     "text": "Trim: Base",
+     "bad": true,
+     "why": "It's the Sport."
+    },
+    {
+     "text": "Mileage: 92,000",
+     "bad": true,
+     "why": "It should be 61,000."
+    },
+    {
+     "text": "Comparison car 1: Sport, 58,000 miles, 12 miles away",
+     "bad": false,
+     "why": "Similar and close."
+    },
+    {
+     "text": "Comparison car 2: Base, 131,000 miles, 300 miles away",
+     "bad": true,
+     "why": "Not similar, and not near."
+    },
+    {
+     "text": "Condition: poor. No reason given",
+     "bad": true,
+     "why": "Ask for the reason."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Where the money goes",
+   "prompt": "The corrected value is $13,400, with tax and fees.",
+   "points": 12,
+   "source": {
+    "title": "Payoff letter",
+    "text": "Balance on June 20: $9,900.00\nDaily interest: $2.00\nPayment will arrive on June 30"
+   },
+   "fields": [
+    {
+     "label": "How much is owed on June 30?",
+     "kind": "money",
+     "accept": [
+      "9920"
+     ],
+     "why": "10 days x $2.00 = $20."
+    },
+    {
+     "label": "How much is left for Andre?",
+     "kind": "money",
+     "accept": [
+      "3480"
+     ],
+     "why": "13,400 - 9,920."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Read the words",
+   "prompt": "Which wording is safe to send to Dana as \"car only\", and which must be stopped?",
+   "points": 12,
+   "buckets": [
+    "Car only: send for approval",
+    "Danger: stop it now"
+   ],
+   "items": [
+    {
+     "text": "\"Releases claims for property damage to the vehicle\"",
+     "bucket": 0,
+     "why": "Only the car."
+    },
+    {
+     "text": "\"Releases any and all claims, known and unknown\"",
+     "bucket": 1,
+     "why": "It includes the injury."
+    },
+    {
+     "text": "A check marked \"Full and final settlement of all claims\"",
+     "bucket": 1,
+     "why": "Cashing it could be a problem."
+    },
+    {
+     "text": "\"Property damage only. Bodily injury claims are not released\"",
+     "bucket": 0,
+     "why": "Very clear."
+    },
+    {
+     "text": "\"Including bodily injury\"",
+     "bucket": 1,
+     "why": "It would end his case."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The friendly adjuster",
+   "prompt": "Andre calls. \"The adjuster says it's just routine, and if I sign today I'll have the check tomorrow.\" You say…",
+   "points": 10,
+   "options": [
+    {
+     "text": "\"Please don't sign yet. Send it to me, and the attorney will read it today.\"",
+     "best": true,
+     "feedback": "Safe, and quick."
+    },
+    {
+     "text": "\"If it's routine, go ahead.\"",
+     "best": false,
+     "feedback": "You haven't read it."
+    },
+    {
+     "text": "\"Never talk to me about papers.\"",
+     "best": false,
+     "feedback": "He did the right thing by calling."
+    },
+    {
+     "text": "\"Sign it, but write 'car only' next to your name.\"",
+     "best": false,
+     "feedback": "That's legal advice, and it may not work."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Who gets what?",
+   "prompt": "Match the item to its meaning.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Actual cash value",
+     "right": "What the car was worth just before the crash"
+    },
+    {
+     "left": "Payoff letter",
+     "right": "What the lender is owed on a certain day"
+    },
+    {
+     "left": "Gap cover",
+     "right": "May pay when the loan is more than the value"
+    },
+    {
+     "left": "Salvage value",
+     "right": "What the wreck would sell for"
+    }
+   ],
+   "why": "Money questions come up on every total loss."
+  },
+  {
+   "type": "order",
+   "title": "Close the claim",
+   "prompt": "Put the steps in order.",
+   "points": 10,
+   "steps": [
+    "Check that every loss is on the list",
+    "The attorney reads and approves the release",
+    "Andre signs, and it's saved",
+    "The payment arrives, and the loan is paid",
+    "Share the photos and estimates with the injury team",
+    "Tell Andre that his injury claim is still open"
+   ],
+   "why": "Check that everything's claimed before anyone signs."
+  },
+  {
+   "type": "write",
+   "title": "The correction request",
+   "prompt": "Draft an email to Northway for Dana to approve. The report says Base trim and 92,000 miles. The car is a Sport with 61,000 miles. You have the window sticker and a May 20 oil change receipt. Claim 44-9310.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Names the two mistakes and the correct facts",
+     "points": 5
+    },
+    {
+     "criterion": "Names the proof for each",
+     "points": 5
+    },
+    {
+     "criterion": "Asks for a corrected valuation by a certain date",
+     "points": 5
+    },
+    {
+     "criterion": "Is polite, and says nothing about the injury or about accepting an offer",
+     "points": 5
+    }
+   ],
+   "model": "Subject: Claim 44-9310, Andre Bell: corrections to the valuation\nHello, the report has two mistakes:\n1) Trim: it says Base. The car is the Sport (window sticker attached).\n2) Mileage: it says 92,000. It was 61,000 (receipt of May 20 attached).\nPlease send a corrected valuation by Friday, June 19.\nThank you, Mia, Hale Law"
+  }
+ ],
+ "lesson": "property-damage-03-total-loss",
+ "pass": 80
+}

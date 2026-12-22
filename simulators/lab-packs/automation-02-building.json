@@ -1,0 +1,230 @@
+{
+ "title": "Build the Welcome Workflow",
+ "skill": "Field mapping, filters, branches, duplicates and testing",
+ "minutes": 30,
+ "brief": "You're building the welcome workflow for Bright Path. The form asks for parent name, email, phone, child's year and subject. The list has columns: Contact, Email, Mobile, Year, Subject.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "Match the fields",
+   "prompt": "Send each form field to its column.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Parent name",
+     "right": "Contact"
+    },
+    {
+     "left": "Email address",
+     "right": "Email"
+    },
+    {
+     "left": "Phone number",
+     "right": "Mobile"
+    },
+    {
+     "left": "Child's year",
+     "right": "Year"
+    }
+   ],
+   "why": "One wrong match, and you greet people by phone number."
+  },
+  {
+   "type": "order",
+   "title": "Build it in steps",
+   "prompt": "Put the work in order.",
+   "points": 10,
+   "steps": [
+    "Connect the client's work account",
+    "Build: form, then a row in the list",
+    "Test it with a made-up family",
+    "Add the welcome email, and test again",
+    "Add the duplicate check, and test again",
+    "Go live on a quiet day"
+   ],
+   "why": "One step, one test."
+  },
+  {
+   "type": "sort",
+   "title": "Where does it go?",
+   "prompt": "The workflow gets these forms. Sort them.",
+   "points": 12,
+   "buckets": [
+    "Math email",
+    "General email, and tell me",
+    "Needs a person"
+   ],
+   "items": [
+    {
+     "text": "Ana Lee, ana@example.com, Math",
+     "bucket": 0,
+     "why": "A normal case."
+    },
+    {
+     "text": "Ben Ito, no email address, Math",
+     "bucket": 2,
+     "why": "It can't send. Somebody calls."
+    },
+    {
+     "text": "Carla Diaz, carla@example.com, Other",
+     "bucket": 1,
+     "why": "Everything else."
+    },
+    {
+     "text": "Dev Rao, dev@example.com, Music (new)",
+     "bucket": 1,
+     "why": "A new choice that has no road yet."
+    },
+    {
+     "text": "Eve Stone, eve@example.com, Math",
+     "bucket": 0,
+     "why": "A normal case."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Read the test email",
+   "prompt": "The run shows a green tick. Open the email, and mark the problems.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "Hello {{first_name}},",
+     "bad": true,
+     "why": "The field wasn't filled in."
+    },
+    {
+     "text": "Thank you for asking about Math tutoring.",
+     "bad": false,
+     "why": "Right subject."
+    },
+    {
+     "text": "Book your free call here: (link opens last year's page)",
+     "bad": true,
+     "why": "Test each link."
+    },
+    {
+     "text": "From: no-reply@tool.example",
+     "bad": true,
+     "why": "It should come from Bright Path."
+    },
+    {
+     "text": "Questions? Reply to this email or call 555-0142.",
+     "bad": false,
+     "why": "Helpful."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Count them",
+   "prompt": "The first week is over.",
+   "points": 12,
+   "source": {
+    "title": "Week 1",
+    "text": "Forms received: 24\nRows added: 21\n\"Needs a person\": 2\nWelcome emails sent: 21"
+   },
+   "fields": [
+    {
+     "label": "How many forms ended up somewhere?",
+     "kind": "number",
+     "accept": [
+      "23"
+     ],
+     "why": "21 rows + 2 for a person."
+    },
+    {
+     "label": "How many are missing?",
+     "kind": "number",
+     "accept": [
+      "1"
+     ],
+     "why": "24 - 23. Find that family today."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The double",
+   "prompt": "One family got two welcome emails. The forms said \"Ana Lee\" and \"Anna Lee\", with the same email address. What's the best fix?",
+   "points": 10,
+   "options": [
+    {
+     "text": "Search by first name only",
+     "best": false,
+     "feedback": "Many people share a first name."
+    },
+    {
+     "text": "Search by email address before adding a row",
+     "best": true,
+     "feedback": "The address is the same, even if the name isn't."
+    },
+    {
+     "text": "Delete doubles by hand every Friday",
+     "best": false,
+     "feedback": "They've already got two emails."
+    },
+    {
+     "text": "Ask families to spell carefully",
+     "best": false,
+     "feedback": "They won't."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "After the fix",
+   "prompt": "You've fixed the duplicate check. What do you do next?",
+   "points": 10,
+   "options": [
+    {
+     "text": "Run all five tests again",
+     "best": true,
+     "feedback": "A fix can break something else."
+    },
+    {
+     "text": "Go live now",
+     "best": false,
+     "feedback": "Not tested yet."
+    },
+    {
+     "text": "Ask a real family to try it",
+     "best": false,
+     "feedback": "Never test on customers."
+    },
+    {
+     "text": "Test only the duplicate",
+     "best": false,
+     "feedback": "You'd miss a new problem."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "The test plan",
+   "prompt": "Write three tests for the welcome workflow, with the expected result for each: one normal, one with something missing, and one tricky.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Gives three different cases, with made-up families",
+     "points": 6
+    },
+    {
+     "criterion": "Gives a clear expected result for each",
+     "points": 6
+    },
+    {
+     "criterion": "Includes a missing email, a duplicate or an unknown subject",
+     "points": 4
+    },
+    {
+     "criterion": "Is clear enough for somebody else to run",
+     "points": 4
+    }
+   ],
+   "model": "1) Normal: Test Parent One, test1@example.com, Math. Expected: one row, Math email within 5 minutes.\n2) Missing: Test Parent Two, no email address, Reading. Expected: no email. The form appears in \"Needs a person\", and I get a message.\n3) Tricky: Test Parent One sends the form again with a different phone number. Expected: still one row, with the new number. No second welcome email."
+  }
+ ],
+ "lesson": "automation-02-building",
+ "pass": 80
+}

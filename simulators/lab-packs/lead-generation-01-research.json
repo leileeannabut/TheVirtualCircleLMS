@@ -1,0 +1,222 @@
+{
+ "title": "Build Tom's First List",
+ "skill": "Ideal customers, buying signs, qualifying, clean lists and data rules",
+ "minutes": 25,
+ "brief": "You research for Clear Desk, Tom's office cleaning company. FITS: offices with 20 to 80 people, within 10 miles. DOESN'T FIT: homes, restaurants, clinics. The office manager usually decides.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Does it fit?",
+   "prompt": "Use Tom's rules.",
+   "points": 12,
+   "buckets": [
+    "Fits",
+    "Leave out"
+   ],
+   "items": [
+    {
+     "text": "A design studio, 35 people, 2 miles away",
+     "bucket": 0,
+     "why": "Right size and place."
+    },
+    {
+     "text": "A dental clinic, 25 people, 1 mile away",
+     "bucket": 1,
+     "why": "Tom doesn't clean clinics."
+    },
+    {
+     "text": "A software company, 60 people, 4 miles away",
+     "bucket": 0,
+     "why": "It fits."
+    },
+    {
+     "text": "An insurance office, 45 people, 38 miles away",
+     "bucket": 1,
+     "why": "Too far."
+    },
+    {
+     "text": "An accountant, 3 people, 1 mile away",
+     "bucket": 1,
+     "why": "Too small."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Read the sign",
+   "prompt": "Match the sign to why it matters.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Moved to a new office last month",
+     "right": "They're choosing new suppliers now"
+    },
+    {
+     "left": "12 job ads this month",
+     "right": "More people means more mess"
+    },
+    {
+     "left": "A new office manager",
+     "right": "New people review old contracts"
+    },
+    {
+     "left": "A review: \"Great team, dirty kitchen\"",
+     "right": "The problem is already public"
+    }
+   ],
+   "why": "A sign gives you a reason to write."
+  },
+  {
+   "type": "fields",
+   "title": "Grade them",
+   "prompt": "One point each for: fits, has a sign, person found.",
+   "points": 12,
+   "source": {
+    "title": "Three leads",
+    "text": "Harbor Design: 35 people, 2 miles. Moved last month. Office manager: Maria Chen.\nLumen Software: 60 people, 4 miles. No sign. Office manager: Joel Park.\nAsh & Co: 50 people, 6 miles. No sign. No name found."
+   },
+   "fields": [
+    {
+     "label": "Points for Harbor Design",
+     "kind": "number",
+     "accept": [
+      "3"
+     ],
+     "why": "Three yeses: an A."
+    },
+    {
+     "label": "Points for Lumen Software",
+     "kind": "number",
+     "accept": [
+      "2"
+     ],
+     "why": "Fits, and the person is found: a B."
+    },
+    {
+     "label": "Points for Ash & Co",
+     "kind": "number",
+     "accept": [
+      "1"
+     ],
+     "why": "It only fits. Leave it for now."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Clean the list",
+   "prompt": "Mark the rows that need fixing.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "Harbor Design, Maria, Chen, Office manager, moved last month",
+     "bad": false,
+     "why": "Complete."
+    },
+    {
+     "text": "HARBOR DESIGN LLC, maria chen, -, the same website",
+     "bad": true,
+     "why": "A double."
+    },
+    {
+     "text": "Lumen Software, Joel, Park, (no source)",
+     "bad": true,
+     "why": "Note where you found him."
+    },
+    {
+     "text": "Bell Partners, already pays Clear Desk every month",
+     "bad": true,
+     "why": "Never sell to a customer."
+    },
+    {
+     "text": "Fox Media, Ira, Holt, Office manager, hiring 10 people",
+     "bad": false,
+     "why": "Complete."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The cheap list",
+   "prompt": "A website sells 10,000 email addresses for $30. Tom is excited. You say…",
+   "points": 10,
+   "options": [
+    {
+     "text": "\"I don't do that.\"",
+     "best": false,
+     "feedback": "No reason, and no solution."
+    },
+    {
+     "text": "\"Those people never asked, and many addresses are old. Complaints could send even your normal emails to spam. I'll find 50 that fit.\"",
+     "best": true,
+     "feedback": "It explains the risk, and offers a better way."
+    },
+    {
+     "text": "\"Great, let's send to all of them tonight.\"",
+     "best": false,
+     "feedback": "It could block his email."
+    },
+    {
+     "text": "\"OK, but only on weekends.\"",
+     "best": false,
+     "feedback": "The day doesn't change the problem."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Count the quality",
+   "prompt": "Work out this week's results.",
+   "points": 12,
+   "source": {
+    "title": "This week",
+    "text": "Offices checked: 60\nToo small: 14\nToo far: 7\nClinics: 5\nOf those that fit, A leads: 12"
+   },
+   "fields": [
+    {
+     "label": "How many fit?",
+     "kind": "number",
+     "accept": [
+      "34"
+     ],
+     "why": "60 - 14 - 7 - 5."
+    },
+    {
+     "label": "How many of those are B?",
+     "kind": "number",
+     "accept": [
+      "22"
+     ],
+     "why": "34 - 12, if the rest are B."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Report to Tom",
+   "prompt": "Write Tom a short note about this week. Checked 60, 34 fit, 12 are A. Say why you left 26 out, and what comes next.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Gives the numbers clearly",
+     "points": 5
+    },
+    {
+     "criterion": "Explains why the A leads are A",
+     "points": 5
+    },
+    {
+     "criterion": "Says what was left out, and why",
+     "points": 5
+    },
+    {
+     "criterion": "Ends with a next step or question",
+     "points": 5
+    }
+   ],
+   "model": "Hi Tom, I checked 60 offices this week. 34 fit, and 12 are A leads: right size, close by, and they've just moved or are hiring.\nI left out 26: 14 too small, 7 too far, and 5 clinics.\nThe 12 are at the top of the list, each with the person and a reason to write. Shall I draft messages for them?"
+  }
+ ],
+ "lesson": "lead-generation-01-research",
+ "pass": 80
+}
