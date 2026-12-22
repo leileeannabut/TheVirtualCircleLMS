@@ -90,18 +90,23 @@ body.embed .dk-bar { padding: 8px 12px; }
 .sl-title { margin: 0; font-family: 'Cambria', 'Merriweather', Georgia, serif; font-weight: 900; font-size: 76px; line-height: 1.12; color: var(--blue-deep); }
 .sl-head .sl-h { margin-top: 16px; color: var(--blue-mid); }
 .sl-rule { height: 40px; }   /* space only: no line under the title */
-.sl-body { position: relative; flex: 1; display: flex; flex-direction: column; gap: 24px; min-height: 0; }
-.sl-body.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 34px; align-content: start; }
+.sl-body { position: relative; flex: 1; display: flex; flex-direction: column; gap: calc(24px * var(--k, 1)); min-height: 0; }
+.sl-body.cols { display: grid; grid-template-columns: 1fr 1fr; gap: calc(28px * var(--k, 1)) 34px; align-content: start; }
+/* a slide too long for one column (deck.js fit): cards and long lists side by side, everything else full width */
+.sl-body.two { display: grid; grid-template-columns: 1fr 1fr; gap: calc(20px * var(--k, 1)) 28px; align-content: start; }
+.sl-body.two > :not(.sl-card) { grid-column: 1 / -1; }
+.sl-list.two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+.sl-list.four { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 24px; }
 .sl-p { margin: 0; font-size: 46px; line-height: 1.3; font-weight: 700; color: var(--ink); }
 .sl-h { margin: 6px 0 0; font-size: 48px; font-weight: 800; color: var(--blue-mid); }
-.sl-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px; }
+.sl-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: calc(18px * var(--k, 1)); }
 .sl-list li { position: relative; padding-left: 56px; font-size: 44px; line-height: 1.28; font-weight: 700; color: var(--ink); }
 .sl-list li::before { content: ""; position: absolute; left: 4px; top: .42em; width: 20px; height: 20px; background: var(--blue-bright); }
 .sl-callout {
-    margin: 0; padding: 28px 44px; font-size: 42px; line-height: 1.3; font-weight: 800;
+    margin: 0; padding: calc(28px * var(--k, 1)) 44px; font-size: 42px; line-height: 1.3; font-weight: 800;
     color: var(--yellow-light); background: var(--blue-deep); border: 2px solid var(--gold);
 }
-.sl-card { padding: 26px 32px; background: var(--purple-pale); font-size: 40px; line-height: 1.3; font-weight: 700; color: var(--ink); }
+.sl-card { padding: calc(26px * var(--k, 1)) 32px; background: var(--purple-pale); font-size: 40px; line-height: 1.3; font-weight: 700; color: var(--ink); }
 .sl-card b { display: block; color: var(--blue-mid); font-weight: 800; margin-bottom: 8px; }
 /* text that would overflow is shrunk by deck.js (data-fit) */
 

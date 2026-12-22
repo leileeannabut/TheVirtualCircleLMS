@@ -1,7 +1,7 @@
 {
  "title": "Submit a Clearpath Request",
  "skill": "Requesting imaging records through Clearpath",
- "minutes": 10,
+ "minutes": 15,
  "brief": "You need the lumbar MRI report for client Jane Rivera (DOB 04/12/1988), done on 10/20/2026 at Advanced Imaging, North Dallas location.",
  "tasks": [
   {
@@ -108,6 +108,63 @@
      "text": "Ask the client to go get it",
      "best": false,
      "feedback": "Try the proper channel first."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Find the details",
+   "prompt": "Read the notes and fill in the request.",
+   "points": 25,
+   "source": {
+    "title": "From the file",
+    "text": "Ortho note 10/06/2026: Low back pain persists. Refer for MRI lumbar spine without contrast.\nOrtho note 10/27/2026: MRI of 10/20/2026 reviewed with patient.\nStatement: Advanced Imaging, North Dallas. Patient Jane Rivera, DOB 04/12/1988."
+   },
+   "fields": [
+    {
+     "label": "Date of service (MM/DD/YYYY)",
+     "kind": "date",
+     "accept": [
+      "10/20/2026"
+     ],
+     "why": "10/06 is the referral and 10/27 is the review."
+    },
+    {
+     "label": "Imaging center location",
+     "accept": [
+      "North Dallas",
+      "Advanced Imaging, North Dallas",
+      "Advanced Imaging North Dallas"
+     ],
+     "why": "The statement gives the exact site."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "\"No record found\"",
+   "prompt": "You submitted with the right date and location, and the answer is \"No record found\". Jane married last month, and you used her new surname. What do you do?",
+   "points": 20,
+   "options": [
+    {
+     "text": "Resubmit under the name she used on the day of the scan, and note both names in the log",
+     "best": true,
+     "feedback": "The center filed the scan under the name it had that day."
+    },
+    {
+     "text": "Tell the attorney there was no MRI",
+     "best": false,
+     "feedback": "The treating doctor reviewed it, so it exists."
+    },
+    {
+     "text": "Submit the same request again",
+     "best": false,
+     "feedback": "The same details get the same answer."
+    },
+    {
+     "text": "Change the date and try again",
+     "best": false,
+     "feedback": "The date is right. The name is the problem."
     }
    ]
   }
