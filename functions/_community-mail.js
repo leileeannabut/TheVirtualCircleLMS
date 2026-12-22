@@ -96,7 +96,7 @@ export async function sendConfirm(env, base, memberId, { again = false, capped =
         const claim = await db.prepare(`UPDATE community_members SET confirm_sent_at = ?, confirm_sends = confirm_sends + 1 WHERE id = ? AND confirmed_at IS NULL AND (confirm_sent_at IS NULL OR confirm_sent_at < ?)`).bind(now.toISOString(), m.id, before).run();
         if (!(claim.meta && claim.meta.changes)) return { ok: false, error: 'Already sent.' };
         const unsub = await memberUnsubUrl(env, base, m);
-        const r = await sendMarketingEmail(env, { ...message(m, 'Confirm your email for The Circle', confirmBody(await confirmUrl(env, base, m)), unsub, WHY_CONFIRM), tag: 'circle-confirm' });
+        const r = await sendMarketingEmail(env, { ...message(m, 'Confirm your email for The Circle', confirmBody(await confirmUrl(env, base, m)), unsub, WHY_CONFIRM), tag: 'circle-confirm', log: { kind: 'circle-confirm' } });
         // not sent: as it was. (An address the mail service refuses stays marked as tried, so it is not owed again and again.)
         if (!r.ok && !r.refused) await db.prepare(`UPDATE community_members SET confirm_sent_at = ?, confirm_sends = ? WHERE id = ?`).bind(m.confirm_sent_at || null, m.confirm_sends || 0, m.id).run();
         return r;
@@ -164,7 +164,7 @@ export async function sendWelcome(env, base, memberId, { again = false } = {}) {
         const claim = await db.prepare(`UPDATE community_members SET welcome_sent_at = ? WHERE id = ? AND (welcome_sent_at IS NULL OR welcome_sent_at < ?)`).bind(now.toISOString(), m.id, before).run();
         if (!(claim.meta && claim.meta.changes)) return { ok: false, error: 'Already sent.' };
         const unsub = await memberUnsubUrl(env, base, m);
-        const r = await sendMarketingEmail(env, { ...message(m, 'Welcome to The Circle', welcomeBody(base, m), unsub), tag: 'circle-welcome' });
+        const r = await sendMarketingEmail(env, { ...message(m, 'Welcome to The Circle', welcomeBody(base, m), unsub), tag: 'circle-welcome', log: { kind: 'circle-welcome' } });
         if (!r.ok) await db.prepare(`UPDATE community_members SET welcome_sent_at = ? WHERE id = ?`).bind(m.welcome_sent_at || null, m.id).run();   // not sent: as it was, so it can be sent again
         return r;
     } catch (e) { return { ok: false, error: String(e && e.message) }; }

@@ -253,10 +253,10 @@ fallback.
   It needs the same email settings as the nurture emails (`POSTMARK_SERVER_TOKEN`, `EMAIL_FROM`) and a site address
   (the Canonical URL, or the Growth page opened once). Without them it sends nothing and says so.
 
-**How the jobs run (no Cron needed):** Cloudflare Pages Functions can't have Cron Triggers, so the site itself runs a
-"tick" in the background on normal traffic, at most once every 15 minutes (change with the plain variable
-`GROWTH_TICK_MINUTES`). Only one tick runs at a time (a lock in the database). When the site is quiet, an outside cron
-can trigger it:
+**How the jobs run (nothing to set up):** the Worker's own schedule runs a "tick" every 15 minutes (`[triggers]` in
+`wrangler.toml`, `scripts/worker-entry.js`), and a visit to the site can start one too, at most once every 15 minutes (the
+plain variable `GROWTH_TICK_MINUTES`). Only one tick runs at a time (a lock in the database). An outside cron is no longer
+needed; if you want one as well:
 1. Growth → Auto Marketer → **Outside cron → Make a new key**. Copy the key: it is shown **once** (only its hash is kept;
    making a new key stops the old one).
 2. At a free scheduler such as cron-job.org, add a job every 15 minutes: **POST** `https://<your site>/api/growth/tick`
@@ -369,7 +369,7 @@ Domains & Routes → Add → Custom domain** (e.g. `bootcamp.yourdomain.com`). D
 - [ ] A simulator activity gives automatic AI feedback (needs `ANTHROPIC_API_KEY`).
 - [ ] `/start.html` quiz works; Financials → 📈 Funnel shows the visit.
 - [ ] Growth: a funnel published at `/go/<name>`; canonical URL set; Search Console and Bing verified, sitemap submitted;
-  outside cron calling `/api/growth/tick` (optional).
+  outside cron calling `/api/growth/tick` (optional; the site has its own schedule).
 - [ ] CASE CIRCLE opens signed in from the Hub (if set up).
 - [ ] The crawler reports **0 errors** against the live address.
 - [ ] Swap PayMongo to `sk_live_…` + a live webhook, then press **Start** on the promo.

@@ -219,6 +219,17 @@ await jobs.runJob(env, 'promo');
 check(sql.prepare(`SELECT value FROM payment_settings WHERE key = 'promo_start'`).get().value === '' && sql.prepare(`SELECT state FROM growth_windows`).get().state === 'done', 'when the window ends the launch promo is switched off');
 
 // ---------- the tick ----------
+// (the emails need the site's address: without one, the first visit's is kept; one already known is never replaced)
+sql.exec(`DELETE FROM growth_settings WHERE key IN ('canonical_url', 'seen_origin')`);
+await tick.maybeTick(env, { by: 'cron', minMinutes: 0 });
+check(!(await g.getSettings(env.TRAINING_DB)).seen_origin, 'a scheduled tick has no address to keep');
+sql.exec(`UPDATE growth_tick SET last_run = NULL`); await tick.maybeTick(env, { by: 'site', origin: ORIGIN });
+check((await g.getSettings(env.TRAINING_DB)).seen_origin === ORIGIN, 'the first visit gives the emails the site address, with no admin opening the Growth page');
+sql.exec(`UPDATE growth_tick SET last_run = NULL`); await tick.maybeTick(env, { by: 'site', origin: 'https://other.example' });
+check((await g.getSettings(env.TRAINING_DB)).seen_origin === ORIGIN, 'a later visit on another address does not replace it');
+sql.exec(`UPDATE growth_tick SET last_run = NULL`);
+const wt = fs.readFileSync('wrangler.toml', 'utf8'), entry = fs.readFileSync('scripts/worker-entry.js', 'utf8');
+check(/^main = "scripts\/worker-entry\.js"/m.test(wt) && /^crons = \["\*\/15 \* \* \* \*"\]/m.test(wt) && /scheduled\(/.test(entry) && /maybeTick\(/.test(entry) && /hardenSessionSecret\(env\)/.test(entry), 'the Worker has a 15-minute schedule that runs the tick');
 const t1 = await tick.maybeTick(env, { by: 'site' });
 check(t1.ran === true && Array.isArray(t1.jobs), 'a tick runs when due');
 const t2 = await tick.maybeTick(env, { by: 'site' });

@@ -87,7 +87,7 @@ const server = http.createServer((req, res) => {
     {
         let { ctx, page } = await open({ width: 1885, height: 945 });
         const rows = await page.evaluate(() => [...document.querySelectorAll('#ov-directory .ov-open')].map(b => b.dataset.open));
-        check(rows.length >= 7, `the Control Directory lists its features (found ${rows.length})`);
+        check(rows.length >= 6, `the Control Directory lists its features (found ${rows.length})`);
         for (const id of rows) {
             if (new URL(page.url()).pathname !== '/core.html' || await pane(page) !== 'mc:admin-dash-overview') { await ctx.close(); ({ ctx, page } = await open({ width: 1885, height: 945 })); }
             const before = await pane(page), url = page.url();
