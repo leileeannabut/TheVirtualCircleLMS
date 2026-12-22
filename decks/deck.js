@@ -89,15 +89,21 @@
     function fit(stage) {
         const body = stage.querySelector('[data-body]');
         if (body && !body.querySelector('.sl-video')) {
-            let scale = 1;
-            while (body.scrollHeight > body.clientHeight + 2 && scale > 0.55) {
-                scale -= 0.05;
-                body.style.fontSize = '';
+            const over = () => body.scrollHeight > body.clientHeight + 2;
+            const size = (scale) => {
+                body.style.setProperty('--k', scale);   // the gaps and paddings shrink with the text
                 body.querySelectorAll('.sl-p,.sl-h,.sl-list li,.sl-callout,.sl-card').forEach((el) => {
                     el.style.fontSize = '';
                     const base = parseFloat(getComputedStyle(el).fontSize);
                     el.style.fontSize = Math.round(base * scale) + 'px';
                 });
+            };
+            const shrink = (least) => { let scale = 1; size(scale); while (over() && scale > least) { scale = Math.round((scale - 0.05) * 100) / 100; size(scale); } };
+            if (over()) shrink(0.8);
+            if (over()) {   // still too long: cards and long lists go in two columns, which keeps the text bigger than shrinking alone
+                if (body.querySelectorAll('.sl-card').length > 2) body.classList.add('two');
+                body.querySelectorAll('.sl-list').forEach((l) => { if (l.children.length > 3) l.classList.add(l.children.length > 24 ? 'four' : 'two'); });
+                shrink(0.45);
             }
         }
         stage.querySelectorAll('[data-fit]').forEach((t) => {
