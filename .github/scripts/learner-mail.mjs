@@ -366,5 +366,12 @@ check(T.filter((tb) => tb !== 'learner_announcements').every((tb) => purge.split
 
 globalThis.fetch = realFetch;
 fs.rmSync(tmp, { recursive: true, force: true });
+// 📬 each learner email sent one by one is in the email log (Financials → 🛡 Monitor) with its person and kind
+{
+    const one = outbox.filter((m) => /^learner-(inactive|weekly|milestone)$/.test(m.Tag));
+    const log = trn.prepare(`SELECT * FROM email_log WHERE kind LIKE 'learner-%' AND ok = 1`).all();
+    check(one.length > 0 && log.length === one.length && log.every((x) => x.username && /^learner-(inactive|weekly|milestone)$/.test(x.kind)),
+        `every learner email sent one by one is in the email log with its person and kind (${log.length} of ${one.length})`);
+}
 console.log(failed ? `\n${failed} check(s) FAILED` : '\nAll learner email checks passed.');
 process.exit(failed ? 1 : 0);

@@ -425,7 +425,7 @@ export async function runLearnerMail(env, base, { manual = false, now = new Date
         if (!m) { await release(); return 'taken'; }
         const links = { kind: await learnerUnsubUrl(env, base, u.username, kind), all: await learnerUnsubUrl(env, base, u.username, 'all') };
         const msg = render(kind, m, u.first_name, base, links);
-        const r = await inTime(sendMarketingEmail(env, { to: email, subject: msg.subject, text: msg.text, html: msg.html, unsubscribeUrl: links.all, tag: 'learner-' + kind }), sendTimeoutMs);
+        const r = await inTime(sendMarketingEmail(env, { to: email, subject: msg.subject, text: msg.text, html: msg.html, unsubscribeUrl: links.all, tag: 'learner-' + kind, log: { kind: 'learner-' + kind, username: u.username, ref: got.join(', ').slice(0, 80) } }), sendTimeoutMs);
         if (r.ok) { await mark(1); delete state.fails[u.username]; return 'sent'; }
         if (r.refused) {
             await mark(2);

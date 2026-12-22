@@ -2,7 +2,7 @@
 // they would, and it scores 100 and reaches /api/sim-results; the work is still there after a reload; another person on the same
 // browser never sees it; and no screen of any system throws or scrolls a phone sideways.
 // Usage: node .github/scripts/cms-sims-ui.cjs   (from the repository root; needs `npm i playwright`; SHOTS=<folder> keeps screenshots;
-// PART=tasks | desktop | phone runs that part alone, so the parts can run side by side)
+// PART=tasks | tasks2 | tasks3 | desktop | phone runs that part alone, so the parts can run side by side)
 const { chromium } = require('playwright');
 const http = require('http'); const fs = require('fs'); const path = require('path');
 const ROOT = process.cwd(), SHOTS = process.env.SHOTS, PART = process.env.PART || '';
@@ -71,11 +71,46 @@ let bad = 0; const fail = (m) => { bad++; console.log('  FAIL ' + m); };
     await start('client-circle', 4); let day = await D('D.wd(3)'); await nav('Deal board'); await shot('board-client'); await rec('Verano Foods – spring campaign'); await p.click('.cc-head.sub:has-text("Meetings") button'); await fill({ title: 'Spring campaign: Verano Foods', date: day, time: '11:15', dur: '45', contact: 'Camila Duarte', location: 'Video call', agenda: 'Goals for spring\nBudget\nTimeline' }); await btn('Email'); await fill({ subject: 'Confirmed', body: 'Confirmed: 8:15 AM Pacific / 11:15 AM Eastern, by video.' }); await shot('rec-client'); await done('client');
 
     }
+    const act = async (l, o) => { await btn(l); await fill(o); }, write = (how, body, subject) => act({ note: 'Add note', call: 'Log call', email: 'Email', text: 'Text' }[how], subject ? { subject, body } : { body });
+    if (!PART || PART === 'tasks2') {
+    // CAMPAIGN: schedule the approved posts
+    await start('campaign-circle', 2); for (const [t, d, time] of [['Sourdough Saturday', 3, '08:00'], ['Meet the baker', 4, '12:00'], ['Cinnamon roll reel', 5, '17:30']]) { const date = await D(`D.wd(${d})`); await nav('Posts'); await rec(t); await btn('Edit'); await fill({ status: 'Scheduled', date, time }); }
+    await nav('Content board'); await shot('board-campaign'); await rec('Holiday box preorder'); await write('email', 'Hello Odile, could you approve this post?', 'For your approval'); await shot('rec-campaign'); await done('campaign');
+    // LEDGER: two payments, and an overpayment that is refused
+    await start('ledger-circle', 3); await nav('Invoices'); await rec('Invoice 2041'); await btn('Receive payment'); await p.fill('.cc-dialog [name="amount"]', '5000'); await p.click('.cc-dialog button.primary'); if (!/more than the balance/.test(await p.locator('.cc-err').innerText())) fail('an invoice can be overpaid'); await fill({ amount: '1000', memo: 'TR-5518' }); await write('email', 'Thank you! $860.00 is still due.', 'Receipt'); await shot('rec-ledger');
+    await nav('Invoices'); await rec('Invoice 2038'); await act('Receive payment', { amount: '875.50', memo: '3307' }); await done('ledger'); await nav('Bank transactions'); await shot('list-ledger');
+    // REALTY: a showing
+    await start('realty-circle', 3); let when = await D('D.wd(2)'); await nav('Calendar'); await p.click('.cc-body .cc-head [data-act="new"]'); await fill({ title: 'Showing: Owen Castile', kind: 'Showing', date: when, time: '14:00', dur: '45', agent: 'Dev Anand (Agent, south side)', person: 'Owen Castile', listing: '18 Larkspur Ct', notes: 'Lockbox at the side door.' }); await nav('People'); await rec('Owen Castile'); await write('text', 'You are confirmed to see 18 Larkspur Ct at 2:00 PM.'); await shot('rec-realty'); await done('realty');
+    // ORDER: a return, refunded and restocked, and one that is too late
+    await start('order-circle', 4); await nav('Orders'); await rec('#1047'); await act('Refund', { amount: '62', why: 'Return, less the label', product: 'Linen throw, moss', qty: '1' }); await write('email', 'We refunded $62.00.', 'Your refund'); await shot('rec-order'); await nav('Orders'); await rec('#1044'); await write('email', 'I am sorry, returns close 30 days after the order. Please use HELLO10 next time.', 'Your return'); await done('order'); await nav('Products'); await shot('list-order');
+    // SUPPORT: merge two tickets
+    await start('support-circle', 4); await nav('Tickets'); await shot('list-support'); await rec('#498 Hub will not connect'); await btn('Merge a duplicate'); await p.locator('.cc-dialog [name="dup"]').selectOption({ index: await p.locator('.cc-dialog [name="dup"] option').evaluateAll((o) => o.findIndex((x) => /#499/.test(x.textContent))) }); await p.click('.cc-dialog button.primary');
+    await write('note', 'Red light. Serial number HB-77120.'); await write('email', 'I am sorry for the wait. I have both messages. Could you unplug the hub for 30 seconds?', 'Your hub'); await btn('Edit'); await fill({ priority: 'High', status: 'Pending' }); await shot('rec-support'); await done('support');
+    // CARE: move a visit
+    await start('care-circle', 2); when = await D('D.wd(3)'); await nav('Appointments'); await rec('Celia Ngata · Follow-up'); await btn('Edit'); await fill({ date: when, time: '08:00' }); await nav('Clients'); await rec('Celia Ngata'); await tab('Communications'); await write('call', 'Told Celia the visit is now at 8:00 AM.', 'New time'); await shot('rec-care'); await done('care'); await nav('Schedule'); await shot('cal-care');
+    }
+    if (!PART || PART === 'tasks3') {
+    const newTask = async (v) => { await nav('Tasks'); await p.click('.cc-body .cc-head [data-act="new"]'); await fill(v); };
+    // CLAIMANT: merge a double entry
+    await start('claimant-circle', 4); await nav('Claimants'); await shot('list-claimant'); await rec('Lorna Whitby'); await btn('Merge a duplicate'); await p.locator('.cc-dialog [name="dup"]').selectOption({ index: await p.locator('.cc-dialog [name="dup"] option').evaluateAll((o) => o.findIndex((x) => /Whitbey/.test(x.textContent))) }); await p.click('.cc-dialog button.primary');
+    await btn('Edit'); await fill({ phone: '(555) 016-1055' }); await write('note', 'Merged a duplicate: same date of birth. Updated the phone number.'); await shot('rec-claimant'); await done('claimant');
+    // ESTATE: a signing
+    await start('estate-circle', 5); let day = await D('D.wd(3)'); await nav('Calendar'); await p.click('.cc-body .cc-head [data-act="new"]'); await fill({ title: 'Signing: Balogun', date: day, time: '14:30', dur: '60', who: 'Atty. Verity Moss', family: 'Balogun, Tunde and Sade', notes: 'Two witnesses needed.' }); await nav('Client files'); await rec('Balogun, Tunde and Sade'); await btn('Edit'); await fill({ signing: day }); await tab('Activity feed'); await write('email', 'Your signing is at 2:30 PM. Please bring photo ID.', 'Your signing'); await shot('rec-estate'); await done('estate');
+    // DECREE: shared expenses
+    await start('decree-circle', 6); await nav('Shared expenses'); await shot('list-decree'); await newTask({ title: 'Expense claim', assignee: 'Atty. Isolde Thorne', due: await D('D.wd(2)'), notes: '3 expenses, $515.00 in all. 60% is $309.00.' }); await nav('Cases'); await rec('FL-201 Naomi Prescott'); await tab('Communications'); await write('note', 'Dentist, school trip and soccer fees.'); await shot('rec-decree'); await done('decree');
+    // MARK: a maintenance deadline
+    await start('mark-circle', 3); await nav('Docket'); await p.click('.cc-body .cc-head [data-act="new"]'); await fill({ kind: 'Declaration of use (years 5–6)', mark: 'JUNIPER TRAIL', due: await D('D.years(1, D.add(-40))') }); await nav('Trademarks'); await rec('JUNIPER TRAIL'); await write('note', `Window opened ${await D('D.long(D.add(-40))')} and closes ${await D('D.long(D.years(1, D.add(-40)))')}.`); await write('email', 'Do you still sell coffee and tea under this name? Please send a photo of each.', 'Your trademark'); await shot('rec-mark'); await done('mark');
+    // CLOSING: cash to close
+    await start('closing-circle', 7); await nav('Closing files'); await rec('26-102 412 Cedar Bluff'); await shot('rec-closing'); await tab('Activity feed'); await write('email', 'We are checking the figure. Petra will call you with it.', 'Your closing'); await newTask({ title: 'Approve the cash to close', assignee: 'Petra Voss (Closing officer)', due: await D('D.today'), priority: 'High', file: '26-102 412 Cedar Bluff', notes: 'Fees $4,000.00. Cash to close $52,000.00.' }); await done('closing');
+    // SITE: the page problems
+    await start('site-circle', 7); for (const [t, fix] of [['Image has no description (alt text)', 'Two hikers cross a wooden bridge over a stream'], ['Broken link', '/trail-map'], ['Link says only “click here”', 'See tour prices']]) { await nav('Page check'); await rec(t); await btn('Edit'); await fill({ fix, status: 'Fixed' }); }
+    await nav('Page check'); await shot('list-site'); await nav('Websites'); await rec('Mossback Trails'); await btn('Edit'); await fill({ used: '1.5' }); await tab('Communications'); await write('email', 'We described the bridge photo, fixed the map link and renamed the tour price link.', 'Three fixes'); await shot('rec-site'); await done('site'); await nav('Request board'); await shot('board-site');
+    }
     // every screen of every system: no errors, and nothing wider than a phone
     for (const [w, h, n] of [[1440, 900, 'desktop'], [390, 844, 'phone']]) {
         if (PART && PART !== n) continue;
         await p.setViewportSize({ width: w, height: h });
-        for (const s of ['petition', 'lead', 'matter', 'lien', 'client']) {
+        for (const s of ['petition', 'lead', 'matter', 'lien', 'client', 'campaign', 'ledger', 'realty', 'order', 'support', 'care', 'claimant', 'estate', 'decree', 'mark', 'closing', 'site']) {
             await p.goto(`${base}${s}-circle.html`); await p.waitForSelector('.cc-tasks'); const wide = async (n) => { if (w < 500 && await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) fail(`${s} ${n}: scrolls a phone sideways`); };
             await wide('start'); if (w < 500) await shot('phone-start-' + s); await p.click('[data-act="free"]'); if (w < 500) await shot('phone-' + s);
             const n = await p.locator('.cc-nav button').count(); for (let i = 0; i < n; i++) { await p.locator('.cc-nav button').nth(i).click(); await wide('screen ' + i); const l = p.locator('.cc-body td.cc-main a').first(); if (await l.count()) { await l.click(); await wide('record ' + i); const t = await p.locator('.cc-tabs button').count(); for (let j = 0; j < t; j++) { await p.locator('.cc-tabs button').nth(j).click(); await wide(`record ${i} tab ${j}`); } if (w < 500 && i === 2) await shot('phone-rec-' + s); await p.locator('.cc-rec-head [data-act="edit"]').click(); await wide('form ' + i); await p.click('.cc-dialog [data-close]'); await p.waitForSelector('.cc-dialog', { state: 'detached' }); } }

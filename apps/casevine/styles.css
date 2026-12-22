@@ -2248,3 +2248,8 @@ body:not(.bg-photo-active) #capture-area { background-color: var(--app-page) !im
     #capture-area .pdf-card.header-card { padding: 12px !important; }
     .mc-tabs { padding: 0 8px !important; }
 }
+
+/* Location of Incident is a short field, but long text (a story pasted or saved into it) wraps inside the card instead of
+   running across the page and pushing the Profile grid sideways */
+#kf-incident-location { white-space: normal !important; overflow-wrap: anywhere; word-break: break-word; overflow: hidden; text-overflow: clip; height: auto !important; max-height: none !important; }
+#profile-grid > *, #profile-grid .pdf-card { min-width: 0; }

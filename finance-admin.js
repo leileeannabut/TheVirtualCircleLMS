@@ -357,8 +357,8 @@
 
           <div class="fi-h">📬 Automated emails (${mon.emails.length})</div>
           <div class="fi-kpis">${Object.entries(mon.emailStats).map(([k, v]) => kpi(esc(k), `${v.sent} sent`, v.failed ? 'warn' : '', v.failed ? `· ${v.failed} not sent` : '')).join('') || '<p class="fi-note">No emails in this range.</p>'}</div>
-          <div class="fi-bar-row"><select onchange="fiMailFilter(this.value)">${[['all', 'All emails'], ['failed', 'Not sent only'], ['payment', 'Payment emails only']].map(([k, l]) => `<option value="${k}"${k === mailFilter ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
-          ${(() => { const list = mon.emails.filter((e) => mailFilter === 'failed' ? !e.ok : mailFilter === 'payment' ? /^payment/.test(e.kind) : true).slice(0, 300);
+          <div class="fi-bar-row"><select onchange="fiMailFilter(this.value)">${[['all', 'All emails'], ['failed', 'Not sent only'], ['payment', 'Payment emails only'], ['followup', 'Sign-up follow-ups only'], ['learner', 'Learner emails only']].map(([k, l]) => `<option value="${k}"${k === mailFilter ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+          ${(() => { const list = mon.emails.filter((e) => mailFilter === 'failed' ? !e.ok : mailFilter === 'payment' ? /^payment/.test(e.kind) : mailFilter === 'followup' ? /^followup/.test(e.kind) : mailFilter === 'learner' ? /^learner/.test(e.kind) : true).slice(0, 300);
             return list.length ? `<div class="fi-scroll"><table class="fi-table"><thead><tr><th>When</th><th>Kind</th><th>To</th><th>About</th><th>Status</th></tr></thead><tbody>
             ${list.map((e) => `<tr><td>${when(e.sent_at)}</td><td>${esc(e.kind)}</td><td class="fi-ref">${esc(e.to_addr || '—')}</td><td>${e.username ? nm(e.username) + '<br>' : ''}<span class="fi-muted">${esc(e.subject || '')}${e.ref ? ' · ' + esc(e.ref) : ''}</span></td>
               <td>${e.ok ? '<span class="fi-pill Verified">✓ sent</span>' : `<span class="fi-pill Rejected">not sent</span><br><span class="fi-muted">${esc(e.error || '')}</span>`}</td></tr>`).join('')}</tbody></table></div>` : '<p class="fi-note">Nothing here.</p>'; })()}
