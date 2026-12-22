@@ -14,7 +14,12 @@ previews = { }
 # `npx wrangler deploy`). The Pages Functions in functions/ are compiled into the Worker by the [build] step below,
 # and every request runs them first (as on Pages: _middleware.js guards the member pages), falling back to the
 # site's files through the ASSETS binding.
-main = ".wrangler/pages-functions/index.js"
+# scripts/worker-entry.js wraps that compiled site and adds the schedule below.
+main = "scripts/worker-entry.js"
+
+# Every 15 minutes: the automatic emails and the other Growth jobs (functions/_growth-tick.js), with or without visitors.
+[triggers]
+crons = ["*/15 * * * *"]
 
 [build]
 # In Cloudflare's build (WORKERS_CI=1) it also applies schema.sql + topics_seed.sql to both databases (safe to repeat).
