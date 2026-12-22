@@ -9,7 +9,8 @@ export const SUITE_NAMES = {
     'CM TRAINING': 'Case Management Suite', 'EA  PA TRAINING-OUTSOURCED MANP': 'Executive/Personal Assistant Suite', 'PROPERTY DAMAGE': 'Property Damage Claims Suite',
     'MEDSUM AND DEMAND': 'Medsum & Demand Suite', 'LIEN NEGOTIATION': 'Lien Negotiator Suite', 'LIEN VERIFICATION': 'Lien Verification Suite', 'HEALTH SUBRO': 'Health Subro Suite',
     'LITIGATION': 'Litigation Suite', 'MASS TORT': 'Mass Tort Suite', 'BUSINESS LAW': 'Business Law Suite', 'ESTATE PLANNING': 'Estate Planning Suite', 'FAMILY LAW': 'Family Law Suite',
-    'IMMIGRATION LAW': 'Immigration Law Suite', 'INTELLECTUAL PROPERTY LAW': 'Intellectual Property Law Suite', 'SETTLEMENTS CLOSING': 'Closing Specialist Suite'
+    'IMMIGRATION LAW': 'Immigration Law Suite', 'INTELLECTUAL PROPERTY LAW': 'Intellectual Property Law Suite', 'SETTLEMENTS CLOSING': 'Closing Specialist Suite',
+    'AGENTIC AI': 'Agentic AI Suite', 'AUTOMATION UPSKILL': 'Automation Upskill Suite', 'BOOKKEEPING': 'Bookkeeping Suite', 'CLIENT INTERVIEW PREP': 'Client Matching Essentials Suite', 'LEAD GENERATION OUTREACH': 'Lead Generation & Outreach Suite', 'REAL ESTATE LAW': 'Real Estate Law Suite', 'SOCIAL MEDIA MANAGEMENT': 'Social Media Management Suite', 'WEBSITE MANAGEMENT': 'Website Management Suite'
 };
 
 // Suite key → the lessons whose Knowledge Check must be passed
