@@ -255,6 +255,13 @@
     }
     @media (max-width: 1150px) { .sim-banner-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 620px) { .sim-banner-row { grid-template-columns: 1fr; } }
+    /* the niche systems: the same banner, its niche under the name, still (seventeen moving ones would be a lot) */
+    .sim-banner-row.niche .sim-banner::before { display: none; }
+    .sim-banner-row.niche .sim-banner-ic, .sim-banner-row.niche .sim-banner-go { animation: none; }
+    .sim-banner-row.niche .sim-banner-tx { text-align: left; }
+    .sim-banner-row.niche .sim-banner-tx b { font-size: 15.5px; letter-spacing: .05em; }
+    .sim-banner-row.niche .sim-banner-tx span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.3; color: var(--tvc-muted, #434d74) !important; }
+    .sim-banner-row.niche .sim-banner-go { font-size: 11.5px; padding: 5px 9px; }
     .sim-banner-ic { width: 48px; height: 48px; border-radius: 14px; background: rgba(184, 165, 255,.18); border: 1px solid rgba(196, 181, 253,.45); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
     .sim-banner-tx { flex: 1; min-width: 0; text-align: center; } .sim-banner-tx b { display: block; font-size: 16px; text-transform: uppercase; letter-spacing: .06em; } .sim-banner-tx span { font-size: 13px; color: #c7d2fe; }
     .sim-banner-go { background: linear-gradient(180deg, #fde7b0 0%, #f5c451 50%, #e0a43a 100%); color: var(--tvc-navy, #182a7a); font-weight: 800; font-size: 12px; border-radius: 999px; padding: 8px 16px; white-space: nowrap; }
@@ -595,6 +602,96 @@
     <a class="sim-banner" id="cms-banner" href="/api/launch?tool=cms" target="_blank" rel="noopener">
         <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18"/></svg></span>
         <span class="sim-banner-tx" title="CASE CIRCLE, the practice CMS every program uses: mock case files, the scored Front Desk Drill and your own practice cases. You are signed in from the Portal; your work is saved to your account."><b>CASE CIRCLE</b></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    </div>
+    <!-- One client management system for each niche (simulators/cms/), beside CASE CIRCLE and RING CIRCLE. Keep in step with
+         decks/practice-tools.js: .github/scripts/cms-sims.mjs fails if one is missing here. -->
+    <h2 class="tools-h" id="niche-tools">Client management systems <span>One for each niche: free practice, plus 8 graded tasks</span></h2>
+    <div class="sim-banner-row niche">
+    <a class="sim-banner" href="/simulators/lead-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 2v6h6"/><path d="m22 2-6 6"/><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg></span>
+        <span class="sim-banner-tx" title="Run a law firm’s intake pipeline: log leads, check conflicts, book consultations and send agreements. Prepares you for Lawmatics and Clio Grow-type systems."><b>LEAD CIRCLE</b><span>Reception &amp; Intake</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/petition-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>
+        <span class="sim-banner-tx" title="Keep immigration files moving: families, questionnaires, forms, receipts and evidence deadlines. Prepares you for Docketwise-type systems."><b>PETITION CIRCLE</b><span>Immigration Law</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/matter-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="m9 15 2 2 4-4"/></svg></span>
+        <span class="sim-banner-tx" title="Look after a law office’s matters: court dates, time entries, bills, trust money and documents. Prepares you for Clio Manage-type systems."><b>MATTER CIRCLE</b><span>Litigation &amp; Calendaring</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/lien-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></svg></span>
+        <span class="sim-banner-tx" title="Request records, chase providers, verify liens and log negotiations before a settlement is paid out. Prepares you for Filevine-type systems."><b>LIEN CIRCLE</b><span>Liens &amp; Records</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/claimant-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></span>
+        <span class="sim-banner-tx" title="Work a mass tort docket: screen claimants, order records, fix fact sheets and keep everyone informed. Prepares you for Litify-type systems."><b>CLAIMANT CIRCLE</b><span>Mass Tort</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/estate-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></svg></span>
+        <span class="sim-banner-tx" title="Support an estate planning office: client files, roles, property lists, proofreading and signings. Prepares you for WealthCounsel-type systems."><b>ESTATE CIRCLE</b><span>Estate Planning</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/decree-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3l8.384-8.381"/><path d="m16 16 6-6"/><path d="m21.5 10.5-8-8"/><path d="m8 8 6-6"/><path d="m8.5 7.5 8 8"/></svg></span>
+        <span class="sim-banner-tx" title="Run a family law office’s cases: court dates, documents, parenting calendars and client safety. Prepares you for MyCase-type systems."><b>DECREE CIRCLE</b><span>Family Law</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/mark-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span>
+        <span class="sim-banner-tx" title="Keep a trademark docket: filings, office actions, renewals, specimens and scam letters. Prepares you for Alt Legal-type systems."><b>MARK CIRCLE</b><span>Intellectual Property</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/closing-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></span>
+        <span class="sim-banner-tx" title="Take property files to the closing table: title items, payoffs, settlement figures and wire safety. Prepares you for Qualia-type systems."><b>CLOSING CIRCLE</b><span>Real Estate Law</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/client-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span>
+        <span class="sim-banner-tx" title="Keep an executive’s contacts, deals, tickets and meetings in order. Prepares you for HubSpot-type systems."><b>CLIENT CIRCLE</b><span>Executive &amp; Personal Assistant</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/campaign-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg></span>
+        <span class="sim-banner-tx" title="Run an agency’s client accounts: leads, posts and approvals, the shared inbox, follow-ups and reports. Prepares you for GoHighLevel-type systems."><b>CAMPAIGN CIRCLE</b><span>Social Media</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/site-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></span>
+        <span class="sim-banner-tx" title="Look after client websites: requests, updates, renewals, outages, quotes and reports. Prepares you for monday.com-type systems."><b>SITE CIRCLE</b><span>Website Management</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/ledger-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></span>
+        <span class="sim-banner-tx" title="Keep a small business’s books: invoices, payments, bills, the bank feed and the month-end summary. Prepares you for QuickBooks Online-type systems."><b>LEDGER CIRCLE</b><span>Bookkeeping</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/realty-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+        <span class="sim-banner-tx" title="Support a real estate team: route leads, book showings and track contract deadlines. Prepares you for Follow Up Boss-type systems."><b>REALTY CIRCLE</b><span>Real Estate</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/order-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg></span>
+        <span class="sim-banner-tx" title="Run an online store’s back office: products, orders, returns, discounts and stock. Prepares you for Shopify-type systems."><b>ORDER CIRCLE</b><span>E-commerce</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/support-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 18v-2a4 4 0 0 0-4-4H4"/><path d="m9 17-5-5 5-5"/></svg></span>
+        <span class="sim-banner-tx" title="Work a help desk: sort tickets, write answers, hand off problems and calm upset customers. Prepares you for Zendesk-type systems."><b>SUPPORT CIRCLE</b><span>Customer Support</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/care-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></span>
+        <span class="sim-banner-tx" title="Run a small practice’s front office: intake, scheduling, insurance, claims and privacy. Prepares you for SimplePractice-type systems."><b>CARE CIRCLE</b><span>Medical Office</span></span>
         <span class="sim-banner-go">Open →</span>
     </a>
     </div>

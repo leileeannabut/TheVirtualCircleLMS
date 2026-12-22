@@ -115,5 +115,12 @@ const worded = ([id, t, type, rid, body]) => {
 for (const x of FAIR) { const r = worded(x); if (!r.n || r.score !== 100) fail(`${x[0]} ${x[1]}: a fair answer scored ${r.score} (${r.lost || 'nothing to reword'}): “${x[4]}”`); }
 for (const x of WRONG) { const r = worded(x); if (!r.n || r.score === 100) fail(`${x[0]} ${x[1]}: a mistake cost nothing: “${x[4]}”`); }
 console.log(`${FAIR.length} fair wordings and ${WRONG.length} mistakes in words graded.`);
+// every system is a tool on the Training Hub (beside CASE CIRCLE and RING CIRCLE), on the landing page, and one a lesson can open
+const page = (f) => fs.readFileSync(path.join(process.cwd(), f), 'utf8'), hub = page('programs.html'), front = page('index.html'), tools = page('decks/practice-tools.js');
+for (const id of Object.keys(SYSTEMS)) {
+    if (!hub.includes(`class="sim-banner" href="/simulators/${id}-circle.html"`)) fail(`${id}: no banner on the Training Hub (programs.html)`);
+    if (!front.includes(`<li><b>${id.toUpperCase()} CIRCLE</b>`)) fail(`${id}: not in the toolkit on the landing page (index.html)`);
+    if (!tools.includes(`/simulators/${id}-circle.html`)) fail(`${id}: not in decks/practice-tools.js`);
+}
 if (bad) { console.log(`${bad} failure(s).`); process.exit(1); }
 console.log('Client management simulators: every answer key holds.');
