@@ -163,6 +163,26 @@ const PortalNav = {
         try { const raw = sessionStorage.getItem('TVC_SESSION_V1') || localStorage.getItem('TVC_SESSION_V1'); const s = raw && raw !== 'null' ? JSON.parse(raw) : null; return !!s && s.username === 'MASTERLEI'; }
         catch (e) { return false; }
     },
+    switchBtn(cls) {
+        const tv = PortalNav.traineeView();
+        return `<button type="button" class="${cls}" onclick="PortalNav.switchView()" title="${tv ? 'Back to the admin view' : 'See Virtual Circle Training Hub as a trainee does'}"${tv ? ' aria-pressed="true"' : ''}>${cls ? '' : PortalNav.icon('eye')}${tv ? 'Admin view' : 'Switch view'}</button>`;
+    },
+    // More: the dashboard's groups, and the pages that are not on it (also in the dashboard's own top bar, core.html)
+    moreHtml(active) {
+        const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+        const item = (id, href, icon, label, title) => `<a href="${href}"${active === id ? ' class="on" aria-current="page"' : ''} title="${esc(title)}">${PortalNav.icon(icon)}${label}</a>`;
+        const moreOn = active === 'decks' || active === 'referrals' || active === 'growth' || active === 'chat';
+        const master = PortalNav.isMasterView();
+        return `<button type="button" class="pn-pill pn-more${moreOn ? ' on' : ''}" aria-haspopup="true" aria-expanded="false" onclick="PortalNav.toggleMenu(this, event)" title="Access Control, Growth, Finance, System Management, Training Decks, Switch view">More${PortalNav.icon('chevron-down', 'tvc-ico pn-caret')}</button>`
+            + `<div class="pn-menu">`
+            + item('access', '/core.html#access-control', 'lock', 'Access Control', 'Log-ins, program access, accounts and the site lock')
+            + (master ? item('growth', '/growth.html', 'trend', 'Growth', 'Funnels, SEO, the Auto Marketer, follow-up emails and leads (Master Account)')
+                + item('finance', '/core.html#finance', 'landmark', 'Finance', 'Prices, payments, promos and the payment and email monitor (Master Account)') : '')
+            + item('system', '/core.html#system', 'sliders', 'System Management', 'Grades, who is online, broadcasts, the Chat Inbox, feedback and AI usage')
+            + item('decks', '/decks/', 'slides', 'Training Decks', 'Every training deck, in The Virtual Circle look')
+            + (PortalNav.traineeView() ? '' : PortalNav.switchBtn(''))
+            + `</div>`;
+    },
     // The admin top bar. active: 'orient' | 'sys' | 'decks' | 'monitor' | 'attendance' | 'referrals' | 'community' | 'growth'; opts.back as in html()
     // It fits one line at 1440px: the everyday destinations are pills, and Training Decks, Referrals and Switch view
     // sit under More (the More pill lights up when the page is one of them; Switch view comes out as its own lit pill
@@ -171,33 +191,20 @@ const PortalNav = {
         opts = opts || {};
         const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
         const pill = (id, href, label, title) => `<a class="pn-pill${active === id ? ' on' : ''}" href="${href}"${active === id ? ' aria-current="page"' : ''} title="${esc(title)}">${label}</a>`;
-        const item = (id, href, icon, label, title) => `<a href="${href}"${active === id ? ' class="on" aria-current="page"' : ''} title="${esc(title)}">${PortalNav.icon(icon)}${label}</a>`;
         const backTo = opts.back === false ? '' : (opts.back || '/programs.html');
         const back = backTo ? `<a class="pn-back" onclick="PortalNav.back('${backTo}')" title="Go back">← Back</a>` : '';
         // Back and Main Portal sat side by side on the pages whose Back goes to the landing
         // page, two buttons for one destination. There the named one is dropped: Back says where
         // it goes on those pages, and the smoke test wants the Back button on every page.
         const tv = PortalNav.traineeView();
-        const switchBtn = (cls) => `<button type="button" class="${cls}" onclick="PortalNav.switchView()" title="${tv ? 'Back to the admin view' : 'See Virtual Circle Training Hub as a trainee does'}"${tv ? ' aria-pressed="true"' : ''}>${cls ? '' : PortalNav.icon('eye')}${tv ? 'Admin view' : 'Switch view'}</button>`;
-        const moreOn = active === 'decks' || active === 'referrals' || active === 'community' || active === 'growth' || active === 'chat';
-        const master = PortalNav.isMasterView();
-        const more = `<button type="button" class="pn-pill pn-more${moreOn ? ' on' : ''}" aria-haspopup="true" aria-expanded="false" onclick="PortalNav.toggleMenu(this, event)" title="Access Control, Growth, Finance, System Management, Training Decks, The Circle, Switch view">More${PortalNav.icon('chevron-down', 'tvc-ico pn-caret')}</button>`
-            + `<div class="pn-menu">`
-            + item('access', '/core.html#access-control', 'lock', 'Access Control', 'Log-ins, program access, accounts and the site lock')
-            + (master ? item('growth', '/growth.html', 'trend', 'Growth', 'Funnels, SEO, the Auto Marketer, follow-up emails and leads (Master Account)')
-                + item('finance', '/core.html#finance', 'landmark', 'Finance', 'Prices, payments, promos and the payment and email monitor (Master Account)') : '')
-            + item('system', '/core.html#system', 'sliders', 'System Management', 'Grades, who is online, broadcasts, the Chat Inbox, feedback and AI usage')
-            + item('decks', '/decks/', 'slides', 'Training Decks', 'Every training deck, in The Virtual Circle look')
-            + item('community', '/community-admin.html', 'globe', 'The Circle', 'The free community: members, role briefs, verified jobs and scam reports')
-            + (tv ? '' : switchBtn(''))
-            + `</div>`;
+        const switchBtn = PortalNav.switchBtn;
         return back
             + (PortalNav.isMain(backTo) ? '' : pill('home', '/index.html?stay=1', PortalNav.icon('home') + 'Main Portal', 'The Virtual Circle VA Bootcamp landing page'))
             + (opts.blueprintMenu ? PortalNav.blueprintMenuHtml(active, '/blueprint.html?track=admin')
                 : pill('orient', '/blueprint.html?track=admin', 'Blueprint', 'The Platform Blueprint: how the portal works, for screen sharing'))
             + pill('sys', '/core.html#master', 'Admin Dashboard <b class="pn-reg-badge" id="idx-reg-badge"></b>', 'Every admin tool: Access Control, Growth, Finance and System Management')
             // (no Attendance pill: the bootcamp is self-paced, with no live batch sessions; /attendance.html stays, by URL)
-            + more
+            + PortalNav.moreHtml(active)
             + (tv ? switchBtn('pn-pill on') : '')
             + `<button type="button" class="pn-pill" onclick="PortalNav.logout()">Logout</button>`;
     },

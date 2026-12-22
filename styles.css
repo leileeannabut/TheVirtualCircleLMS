@@ -200,8 +200,6 @@
     .dash-live-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; animation: pulse 1.6s infinite; }
 
     /* Progress bars, softened */
-    .dash-progress-track { width: 100%; background: #eef2f7; height: 12px; border-radius: 999px; overflow: hidden; }
-    .dash-progress-fill { height: 100%; border-radius: 999px; transition: width 0.5s ease; }
 
     /* ===== SIDEBAR NAV (refined) ===== */
     .side-nav-btn {
@@ -425,7 +423,8 @@
     }
     #master-control-page.open { display:flex; }
     /* One admin screen: Master Control opens beside the admin menu (it no longer covers it), and its own header and tab row give way to that menu. */
-    body.admin-merged #master-control-page { inset: 0 0 0 280px; }
+    body.admin-merged #master-control-page { position: static; z-index: auto; flex: 1 1 0; min-width: 0; min-height: 0; }
+    body.admin-merged #master-control-page.open ~ main { display: none; }
     body.admin-merged #master-control-page .mc-header { display:none; }
     /* On the navy sidebar, not on paper: a muted grey here has to be lighter
        than the surface, not darker. #94a3b8 reads 7.0:1 on --navy-deep. */
@@ -437,7 +436,15 @@
     .admin-nav-group:first-child { margin-top:0; }
     .admin-nav-badge:not(:empty) { background:var(--tvc-purple, #5b3fc4); color:#fff; border-radius:999px; padding:1px 7px; font-size:10.5px; margin-left:auto; }
     a.side-nav-btn { display:flex; align-items:center; gap:10px; }
-    @media (max-width: 860px) { body.admin-merged #master-control-page { inset:0; } }
+    /* on a phone the menu is folded away behind the top bar's Menu button, and closes once a tool is chosen */
+    .top-menu-btn { display: none !important; }
+    @media (max-width: 860px) {
+        body.admin-merged .top-menu-btn { display: inline-flex !important; margin-right: auto; }
+        body.admin-merged #app-shell { flex-direction: column; }
+        body.admin-merged #app-shell > aside.custom-sidebar-panel { display: none; }
+        body.admin-merged.menu-open #app-shell > aside.custom-sidebar-panel { display: flex; width: 100% !important; max-height: none; flex: 1 1 auto; min-height: 0; }
+        body.admin-merged.menu-open #app-shell > :not(aside) { display: none !important; }
+    }
     body.admin-merged .pn-back.pn-float { left:auto !important; right:16px; }   /* the floating Back button no longer covers the admin menu */
     .mc-header {
         background: var(--navy); color:white; padding:16px 26px;

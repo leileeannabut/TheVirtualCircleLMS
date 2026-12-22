@@ -4,7 +4,7 @@
 //
 // GET  ?p&a&e&t → a small page with the payment's details and ONE button. Opening the link changes nothing (mail apps and
 //                 scanners open links by themselves).
-// POST ?p&a&e&t → does it, then shows what happened. Approve runs exactly what Financials → Verify runs (functions/api/payments.js
+// POST ?p&a&e&t → does it, then shows what happened. Approve runs exactly what Finance → Verify runs (functions/api/payments.js
 //                 decidePayment: unlock, ledger, referral, activity log), recorded as decided by 'MASTERLEI (email link)';
 //                 reject runs what Reject runs.
 // A changed, expired or wrong link, or a payment already decided, shows a clear message and changes nothing.
@@ -23,7 +23,7 @@ const page = (title, inner, status = 200) => new Response(`<!DOCTYPE html><html 
 table{border-collapse:collapse;font-size:14px;margin:8px 0 18px;width:100%}td{padding:5px 0;vertical-align:top}td:first-child{color:#5b6178;padding-right:14px;white-space:nowrap}td:last-child{font-weight:700;word-break:break-word}
 button{width:100%;border:0;border-radius:999px;padding:14px;font:800 16px system-ui,sans-serif;cursor:pointer;color:#fff}.ok{background:#127a52}.no{background:#b42318}
 small{color:#5b6178}a{color:#2545d3;font-weight:700}</style></head>
-<body><div class="card"><h1>${esc(title)}</h1>${inner}<p><small><a href="/core.html">Open Financials</a></small></p></div></body></html>`,
+<body><div class="card"><h1>${esc(title)}</h1>${inner}<p><small><a href="/core.html#finance">Open Finance</a></small></p></div></body></html>`,
     { status, headers: { 'Content-Type': 'text/html; charset=UTF-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'X-Frame-Options': 'DENY', 'Content-Security-Policy': "frame-ancestors 'none'", 'Referrer-Policy': 'no-referrer' } });
 const msg = (title, text, status) => page(title, `<p>${esc(text)}</p>`, status);
 
@@ -43,13 +43,13 @@ async function load(request, env) {
     const db = env.TRAINING_DB;
     if (await tooMany(db, request)) return { response: msg('Too many tries', 'Please wait a few minutes and open the link again.', 429) };
     const link = readDecisionLink(request.url);
-    const bad = () => ({ response: msg('This link is not valid', 'The link is incomplete or was changed. Use the button in the payment email exactly as it came, or verify the payment in Financials → Waiting to verify. Nothing was changed.', 400) });
+    const bad = () => ({ response: msg('This link is not valid', 'The link is incomplete or was changed. Use the button in the payment email exactly as it came, or verify the payment in Finance → Waiting to verify. Nothing was changed.', 400) });
     if (!link) return bad();
     await ensureTables(db);
     const p = await db.prepare(`SELECT * FROM payments WHERE id = ?`).bind(link.id).first();
     const state = await checkDecisionLink(env, link, p);
     if (state === 'bad') return bad();
-    if (state === 'expired') return { response: msg('This link has expired', 'The buttons in a payment email work for 7 days. Verify or reject this payment in Financials → Waiting to verify. Nothing was changed.', 410) };
+    if (state === 'expired') return { response: msg('This link has expired', 'The buttons in a payment email work for 7 days. Verify or reject this payment in Finance → Waiting to verify. Nothing was changed.', 410) };
     if (p.status !== 'Submitted') {
         return { response: msg('This payment was already decided', `It is ${p.status}${p.decided_by ? ' (by ' + p.decided_by + (p.decided_at ? ', ' + manilaTime(p.decided_at) : '') + ')' : ''}. This link cannot change it. Nothing was changed.`, 409) };
     }
@@ -97,7 +97,7 @@ export async function onRequestPost({ request, env }) {
             note: approve ? null : 'Not received (marked from the payment email)' });
         if (!out.ok) return msg('This payment was already decided', out.error + ' Nothing was changed.', 409);
         return approve
-            ? page('Unlocked', `<p><b>${esc(p.item_label || p.item)}</b> is now unlocked for ${esc(d.name)}. The payment is recorded as Verified in Financials.</p>${d.table}`)
+            ? page('Unlocked', `<p><b>${esc(p.item_label || p.item)}</b> is now unlocked for ${esc(d.name)}. The payment is recorded as Verified in Finance.</p>${d.table}`)
             : page('Rejected', `<p>The payment is marked as not received. Nothing was unlocked. ${esc(d.name)} will see that it could not be confirmed.</p>${d.table}`);
     } catch (e) { return msg('Please try again', 'Something went wrong on our side. Please open the link again in a minute.', 500); }
 }

@@ -439,6 +439,11 @@ check((await call(masterS, 'POST', '/api/follow-through', { action: 'TEST', to: 
     h = await hand(masterS, 'SEND_ONE', 'handy', 1);
     const h2 = await hand(masterS, 'SEND_ONE', 'handy', 2);
     check(h.status === 400 && h2.status === 400 && outbox.length === n0 + 1, 'a second press, and a second email the same day, send nothing');
+    check((await hand(masterS, 'COMPOSE', 'handy', 2)).status === 400, 'Open in Gmail is refused too on a day the address already had one (it could not be recorded)');
+    trn.prepare(`INSERT INTO signup_followup_sends (username, step, email, day, sent_at, done) VALUES ('handy2', 1, 'handy2@example.com', '2020-01-01', '2020-01-01T00:00:00.000Z', 0)`).run();
+    h = await hand(masterS, 'COMPOSE', 'handy2', 1);
+    check(h.status === 400 && /may have gone out/.test(h.body.error), 'an email that may already have gone out is not handed over to be sent again');
+    trn.prepare(`DELETE FROM signup_followup_sends WHERE username = 'handy2'`).run();
     h = await hand(masterS, 'MARK_SENT', 'handy2', 1);
     check(h.status === 200 && outbox.length === n0 + 1 && row('handy2').step === 1 && one(`SELECT done FROM signup_followup_sends WHERE username = 'handy2'`).done === 1, 'I sent it records the email without sending it');
     trn.prepare(`INSERT INTO submissions (trainee_username, activity_id) VALUES ('handy3', 1)`).run();

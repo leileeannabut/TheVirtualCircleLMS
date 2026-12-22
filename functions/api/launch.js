@@ -205,12 +205,17 @@ async function launch(ctx) {
         // Say why, instead of silently sending people back to the login page (which looked like a loop).
         const info = await auth.response.json().catch(() => ({}));
         const why = {
-            NOT_AUTHENTICATED: ['Please log in', 'The Portal doesn\'t see you as logged in on this browser. Log in again, then open the program from Virtual Circle Training Hub.'],
+            NOT_AUTHENTICATED: ['Please log in', 'The Portal doesn\'t see you as logged in on this browser. Log in with your Virtual Circle username and password: the page you asked for opens by itself.'],
             SESSION_EXPIRED: ['Your Portal session timed out', 'The Portal stays signed in only while a Portal page is open and active. Log in again, then open the program from Virtual Circle Training Hub.'],
             ACCESS_REVOKED: ['Your account isn\'t approved', 'Your account has been revoked or isn\'t approved yet. Please tell your trainer.'],
             SITE_LOCKED: ['The Portal is locked', 'An administrator has locked the Portal for now. Please try again later.']
         }[info.code] || ['Please log in', 'The Portal couldn\'t confirm your session. Log in again, then open the program from Virtual Circle Training Hub.'];
-        return page(401, why[0], why[1] + ` <span style="opacity:.6">(code: ${info.code || 'unknown'})</span>`, '/trainee-login.html', 'Go to Trainee Log In');
+        // After the log-in they land back here, so the site or program they asked for opens by itself. (Not with the old state:
+        // without one the site is asked for a fresh one, see above.)
+        const again = new URLSearchParams(params); again.delete('state');
+        const canLogIn = info.code !== 'ACCESS_REVOKED' && info.code !== 'SITE_LOCKED';
+        return page(401, why[0], why[1] + ` <span style="opacity:.6">(code: ${info.code || 'unknown'})</span>`,
+            canLogIn ? '/trainee-login.html?next=' + encodeURIComponent('/api/launch?' + again) : '/trainee-login.html', site && canLogIn ? 'Log in and continue' : 'Go to Trainee Log In');
     }
     // Ignore any space or line break pasted around the secret (the programs do the same).
     const secret = String(env.PORTAL_SSO_SECRET || '').trim();

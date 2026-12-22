@@ -8,7 +8,7 @@
 //   llmsFullTxt(ctx, …) /llms-full.txt: the same with every FAQ answer and every article's text
 import { peso } from './_growth.js';
 import { KEY_FACTS, FAQS, SITE_NAME, TAGLINE } from './_growth-facts.js';
-import { plainText, suiteAnchor } from './_growth-render.js';
+import { plainText, suiteAnchor, fullWas } from './_growth-render.js';
 
 // the pages a crawler has no business in (member and admin pages, sign-in, the API). The administrators' sign-in is NOT listed:
 // robots.txt is public, and naming it here would point at it. It is kept out of search by a noindex header instead (_middleware.js).
@@ -55,7 +55,7 @@ function programsList(ctx) {
 export function llmsTxt(ctx, funnels, articles) {
     const name = ctx.settings.site_name || SITE_NAME, b = ctx.base;
     return [`# ${name}`, '', `> ${TAGLINE}`, '', ...KEY_FACTS.map((f) => `- ${f}`), '',
-        '## Programs', '', programsList(ctx) || '- The Suites are listed at ' + b + '/about', ctx.programs.full && ctx.programs.full.php ? `- Full Suite: every Suite with one payment, ${peso(ctx.programs.full.php)}.` : '', '',
+        '## Programs', '', programsList(ctx) || '- The Suites are listed at ' + b + '/about', ctx.programs.full && ctx.programs.full.php ? `- Full Suite: every Suite with one payment, ${peso(ctx.programs.full.php)}${fullWas(ctx.programs.full)}.` : '', '',
         '## Pages', '', `- [Home](${b}/): the main page`, `- [Find your VA path](${b}/start): a 3-question quiz that recommends a Suite, with its price`,
         `- [About, programs and FAQ](${b}/about): the facts, every Suite and the common questions`, `- [Blog](${b}/blog): guides to virtual assistant work and training`,
         `- [Register](${b}/registration.html): create a trainee account`,

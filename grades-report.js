@@ -1,4 +1,4 @@
-// 📊 Grades & Progress → Grades Report (Master Control → 2 · Grading & Progress; its other tab opens 📈 Progress & Feedback, /progress.html): one consolidated report of every grader's scores, across every
+// 📊 Grades & Progress → Grades Report (Admin Dashboard → 2 · Grading & Progress; its other tab opens 📈 Progress & Feedback, /progress.html): one consolidated report of every grader's scores, across every
 // program, and nothing else. Grading, releasing and deleting live in each program (each course grades its own work), so this
 // view no longer carries them: the old Check & Release Grades sections stay in the page, hidden, so app.js's loaders still
 // find their elements.
@@ -94,7 +94,7 @@
         [...view.children].forEach(el => { el.hidden = true; el.style.display = 'none'; });   // the old grading tools: still there for app.js, not shown
         const wrap = document.createElement('div'); wrap.id = 'gr-wrap';
         wrap.innerHTML = `<div class="gr-tabs" role="tablist" aria-label="Grades & Progress"><span class="gr-tab on" role="tab" aria-selected="true"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6.5 16.5v-5M11 16.5V7M15.5 16.5v-7M20 16.5V4"/></svg>Grades Report</span><a class="gr-tab" role="tab" aria-selected="false" href="/progress.html"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 17.5 9 12l4 4 7.5-8"/><path d="M15 8h5.5v5.5"/></svg>Progress &amp; Feedback</a></div>
-            <div class="gr-hero"><div><div class="gr-eyebrow">Master Control · Grading &amp; Progress</div><h2><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6.5 16.5v-5M11 16.5V7M15.5 16.5v-7M20 16.5V4"/></svg>Grades Report</h2>
+            <div class="gr-hero"><div><div class="gr-eyebrow">Admin Dashboard · Grading &amp; Progress</div><h2><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6.5 16.5v-5M11 16.5V7M15.5 16.5v-7M20 16.5V4"/></svg>Grades Report</h2>
                 <p>Every grader's scores, across every program, in one place. Grading and releasing happen inside each program.</p></div>
                 <div class="gr-actions"><button type="button" class="gr-btn" id="gr-refresh">↻ Refresh</button><button type="button" class="gr-btn gold" id="gr-csv">⬇ Download CSV</button></div></div>
             <input type="search" id="gr-search" placeholder="Search by name" aria-label="Search the report">
@@ -146,5 +146,4 @@
     };
     const ifShown = () => { const v = document.getElementById('view-admin-grades'); if (v && !v.classList.contains('hidden')) load(); };
     mount(); hook(); ifShown(); document.addEventListener('DOMContentLoaded', () => { mount(); hook(); ifShown(); });
-    window.GradesReport = { load };
 })();

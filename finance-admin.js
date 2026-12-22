@@ -373,7 +373,7 @@
               <td>${e.ok ? '<span class="fi-pill Verified">✓ sent</span>' : `<span class="fi-pill Rejected">not sent</span><br><span class="fi-muted">${esc(e.error || '')}</span>`}</td></tr>`).join('')}</tbody></table></div>` : '<p class="fi-note">Nothing here.</p>'; })()}
 
           <div class="fi-h">🧹 Who holds access (${mon.access.length})</div>
-          <p class="fi-note">Every open Suite and Full Suite access, and what is behind it. <b>Remove</b> closes that Suite for them (the same as Program Access → Revoke: it also reaches the program's own records; the Full Suite is closed in Master Control's way). They can pay or ask again later.</p>
+          <p class="fi-note">Every open Suite and Full Suite access, and what is behind it. <b>Remove</b> closes that Suite for them (the same as Program Access → Revoke: it also reaches the program's own records; the Full Suite is closed in the Admin Dashboard's way). They can pay or ask again later.</p>
           <div class="fi-bar-row"><select onchange="fiAccFilter(this.value)">${[['review', `Needs a look (${new Set([...noBack, ...quiet, ...mailBad]).size})`], ['granted', `No payment behind it (${noBack.length})`], ['quiet', `Not seen in ${staleDays}+ days (${quiet.length})`], ['mail', `Paid, unlock email not sent (${mailBad.length})`], ['all', `All (${mon.access.length})`]].map(([k, l]) => `<option value="${k}"${k === accFilter ? ' selected' : ''}>${l}</option>`).join('')}</select>
             <label class="fi-muted">Not seen for <input type="number" min="1" max="365" value="${staleDays}" style="width:70px" onchange="fiStaleDays(this.value)"> days</label></div>
           ${(() => { const pick = { review: (a) => noBack.includes(a) || quiet.includes(a) || mailBad.includes(a), granted: (a) => noBack.includes(a), quiet: stale, mail: (a) => mailBad.includes(a), all: () => true }[accFilter] || (() => true);
@@ -415,7 +415,7 @@
         if (!box) return;
         if (!data) { box.innerHTML = ''; return; }
         const tabs = [['overview', 'Overview'], ['ledger', 'Ledger'], ['prices', 'Suite prices'], ['settings', 'Payment methods'], ['monitor', '🛡 Monitor'], ['promo', '🎁 Promo'], ['funnel', '📈 Funnel']];
-        box.innerHTML = `<div class="fi-wrap"><div class="fi-head"><div><h3>Financials</h3><p>GCash, GoTyme, bank, Wise and PayPal payments, verified by you. Master Account only.</p></div>
+        box.innerHTML = `<div class="fi-wrap"><div class="fi-head"><div><h3>Finance</h3><p>GCash, GoTyme, bank, Wise and PayPal payments, verified by you. Master Account only.</p></div>
             <div class="fi-tabs">${tabs.map(([k, n]) => `<button type="button" aria-pressed="${k === tab}" onclick="fiTab('${k}')">${n}${k === 'overview' && data.summary.pending ? ` (${data.summary.pending})` : ''}</button>`).join('')}</div></div>
           <div class="fi-body">${{ overview, ledger, prices, settings, monitor: monitorTab, promo: promoTab, funnel: funnelTab }[tab]()}</div></div>`;
         document.querySelectorAll('#finance-panel input[data-qr]').forEach((f) => f.onchange = () => readQr(f.dataset.qr, f.files[0]));
@@ -505,7 +505,6 @@
         const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
         const orig = window.loadProgramAccess;
         if (typeof orig === 'function') window.loadProgramAccess = async function () { const r = await orig.apply(this, arguments); if (data) load(); return r; };   // (an access change can change what is behind it here)
-        window.loadFinancials = load;
         // the Finance panel of the admin dashboard, on the tab asked for (mc-directory.js's Finance rows, /core.html#finance-monitor)
         window.openFinance = (k) => {
             if (typeof window.mcGo === 'function') window.mcGo('finance');

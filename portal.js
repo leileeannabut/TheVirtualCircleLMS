@@ -256,7 +256,7 @@ function showPasswordPanel(mode, username, note) {
     panel.dataset.mode = first ? 'first' : 'forgot';
     panel.innerHTML = `
         <div id="pw-msg" class="auth-msg ${first ? 'info' : ''}" ${first ? '' : 'style="display:none"'}>${esc(first ? (note || 'Choose a password for your account.') : '')}</div>
-        <p class="auth-pw-lead">${first ? 'Set up your account.' : 'Enter your username and the email you registered with, then choose a new password. You can sign in again straight away.' + (currentPortalMode === 'Admin' ? ' If this does not work for your administrator account, ask the Master Account to reset your password in Master Control.' : '')}</p>
+        <p class="auth-pw-lead">${first ? 'Set up your account.' : 'Enter your username and the email you registered with, then choose a new password. You can sign in again straight away.' + (currentPortalMode === 'Admin' ? ' If this does not work for your administrator account, ask the Master Account to reset your password in the Admin Dashboard.' : '')}</p>
         <div class="field"><label>Username</label><input type="text" id="pw-username" autocomplete="username" value="${esc(user)}" ${first ? 'readonly' : ''} placeholder="Enter your username"></div>
         ${first ? '' : '<div class="field"><label>Registered email</label><input type="email" id="pw-email" autocomplete="email" placeholder="The email you registered with"></div>'}
         <div class="field"><label>${first ? 'Choose a password' : 'New password'}</label><input type="password" id="pw-new" autocomplete="new-password" placeholder="At least 8 characters"></div>
@@ -336,9 +336,6 @@ function validateRegPassword(password) {
     }
     return null;
 }
-
-// (The registration form has no "Type of User" choice any more: it makes trainee accounts only.)
-function onRegUserTypeChange() { /* kept so an old cached page that still calls it does not throw */ }
 
 const DATA_ALLOW_PATTERNS = {
     'name': /[^A-Za-z\s'-]/g,
@@ -559,7 +556,7 @@ function applyAlertData(data) {
         // Alert is a trainee-facing broadcast, not something an admin's own
         // screen should be taken over by — they already know about it
         // (they can see it's active from the status line/controls right
-        // here in Master Control), and a full-screen takeover would just
+        // here in the Admin Dashboard), and a full-screen takeover would just
         // get in the way of them actually managing it or doing other work.
         const alertSession = getSession();
         if (alertSession && alertSession.userType === 'Admin') return;
@@ -649,7 +646,7 @@ function applySiteStateUI(state) {
     // Pause, like Alert, is a trainee-facing effect — an admin who paused
     // the site (or a different admin checking in) shouldn't have their own
     // screen blocked by it; they can already see the Paused/Active state
-    // in the label below and the toggle button right here in Master Control.
+    // in the label below and the toggle button right here in the Admin Dashboard.
     const pauseSession = getSession();
     const isAdminUser = !!(pauseSession && pauseSession.userType === 'Admin');
     if (pauseOverlay) pauseOverlay.classList.toggle('open', !isAdminUser && !state.locked && !!state.paused);
@@ -719,7 +716,7 @@ function applyAuthPageLockState(state) {
         if (heading) heading.textContent = state.locked ? 'Site Locked' : 'Admin Login';
         if (sub) sub.textContent = state.locked
             ? 'Enter the Master Account credentials to unlock the site.'
-            : 'Sign in with your own administrator username and password: one sign-in for every program, the simulators and Master Control.';
+            : 'Sign in with your own administrator username and password: one sign-in for every program, the simulators and the Admin Dashboard.';
         return;
     }
 
@@ -999,7 +996,7 @@ async function pollLive() {
    A few registrations can still wait for a decision: ones made before that change, an older Admin / Trainer
    sign-up (the public form no longer takes those) and a sign-up that was held back. While a trainer (any Admin account, the Master
    Account included) is signed in, those show as a small note in the bottom corner of Portal pages: a count and
-   a link to Master Control → Registrations, where each is approved or declined. The page under it stays fully
+   a link to Admin Dashboard → Registrations, where each is approved or declined. The page under it stays fully
    usable, and ✕ puts the note away until a registration that was not on it arrives. Never on the public landing page (index.html)
    and never in 👁 Trainee view. The list rides on /api/live (?pending=1), so it costs no extra request.
    ===================================================================== */
@@ -1025,7 +1022,7 @@ const PendingNote = (() => {
         // A small pill in the corner. It covers nothing but itself: no backdrop, and the page behind it works as usual.
         st.textContent = `
 #${ID}{position:fixed;left:14px;bottom:14px;z-index:2400;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 28px);padding:8px 8px 8px 14px;border-radius:999px;background:#fff;color:#182a7a;border:1px solid #cbd5e1;box-shadow:0 8px 24px -12px rgba(0,0,0,.45);font-family:inherit;font-size:13px;font-weight:700;line-height:1.3;}
-/* portal-nav.js puts a floating "← Back" button in a bottom corner of some pages (left, or right in Master Control):
+/* portal-nav.js puts a floating "← Back" button in a bottom corner of some pages (left, or right in the Admin Dashboard):
    the note sits above it, so neither covers the other, on a phone as well. */
 #${ID}.above-back, body:has(.pn-back.pn-float) #${ID}{bottom:66px;}
 #${ID} a{color:#182a7a;text-decoration:underline;white-space:nowrap;}
@@ -1035,7 +1032,7 @@ const PendingNote = (() => {
     }
 
     function open(e) {
-        // Master Control → Registrations (core.html's hash deep link).
+        // Admin Dashboard → Registrations (core.html's hash deep link).
         if (location.pathname === '/core.html' && typeof openAdminDashboard === 'function' && typeof showAdminDashTab === 'function') {
             e.preventDefault();
             try { openAdminDashboard(); showAdminDashTab('registrations'); } catch (err) { location.href = '/core.html#registrations'; }

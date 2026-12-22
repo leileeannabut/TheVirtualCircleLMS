@@ -124,15 +124,9 @@ Practice systems on the Simulators page, under **Manage the clients**: Claimant 
 
 ## 🤝 Got a referral?
 
-The **Got a referral?** button on the home page (a pill in the top navigation) opens a pop-up card. Anyone can use it to refer someone to The Virtual Circle.
+The home page has no referral form at the moment (Platform Feedback took its place), so no new referrals arrive. The endpoint and the list of the ones already sent stay.
 
-**What the form collects**
-- The person's full name, email and phone. Optional: location, the role they're interested in, LinkedIn, and why they'd be a good fit.
-- Their CV: PDF, DOC or DOCX, up to 10 MB.
-- The referrer's name, plus an optional email.
-- A consent box: the person agreed to share their details and CV.
-
-**Admins: 🤝 Referrals** (`/referrals.html`, linked from Master Control and the Directory's admin bar) lists every referral. From there you can:
+**Admins: 🤝 Referrals** (`/referrals.html`, linked from the Admin Dashboard → Growth, Master Account) lists every referral. From there you can:
 - download the CV;
 - set a status (New, Contacted, Interviewing, Hired, Not a fit) and keep a note;
 - filter, search and download a CSV;
@@ -157,7 +151,7 @@ A free community for Filipino VAs, and direct hiring for founders with no placem
 - `/red-flags.html`: the Red-Flag Radar (published scam alerts) and the report form. A report may be anonymous.
 - `/hire.html`: a founder's role brief ("Post a direct role").
 
-**Admins: 🌐 The Circle** (`/community-admin.html`, under **More** in the admin bar) has five tabs:
+**Admins: 🌐 The Circle** (`/community-admin.html`, opened by its address: it is not in the menus) has five tabs:
 
 - **Members**: approve or decline, see each member's invite code, who invited them and how many joined with their link. A declined sign-up stops counting as an invite.
 - **Role briefs**: read a founder's brief and press **Make a draft job**.
@@ -233,7 +227,7 @@ Two things deliberately stay, because they are not the person's work: the **acti
 
 ### 🧭 The admin bar
 
-Every main page (Virtual Circle Training Hub, Blueprint, the admin tools) gives a signed-in admin the same top bar, from `PortalNav.adminHtml` in `portal-nav.js`, on one line at 1440px: **Main Portal · Blueprint · Admin Dashboard · More ▾ · Logout**, where **More** holds the dashboard's four groups (Access Control, Growth, Finance, System Management; Growth and Finance for the Master Account only), Training Decks, The Circle and Switch view (it lights up on those pages, and Switch view comes out as its own pill while the trainee view is on). **Main Portal** opens the public landing page; the Admin dashboard (`core.html`) carries the same button in its own top bar, next to ← Training Index. **System Management** (`system.html`, admins only) is the Master Control of the platform, laid out as a control room (`control-room.css`): a hero band with the one way into 🛡 Master Control (its Dashboard & Directory), then one engineered card per function under three section pills — **Access & People**: Access Management (Log-in Approvals with the waiting count; Access Requests & Program Access, one panel; Users & Accounts; the admin password check) and Referrals; **Platform Health**: AI Usage Monitoring and GitHub, Cloudflare & Version Control (Actions, version history, the Cloudflare dashboard); **Releases & Feedback**: Platform Feedback, Updates & Blueprint (feedback from trainees, Broadcast & Ping, the Platform Blueprint). The pages those cards open (Master Control's panels, Referrals, Trainee Monitoring, `/api/ai-usage`, `/api/admin-password-check`) share the same hero band, section pills and blue-gold framed panels; a new admin destination goes in as a row on its card, not as a new card. **Switch view** shows Virtual Circle Training Hub as a trainee sees it (this tab only); press it again to go back. Trainees get **Home · Blueprint · My Evaluations · Logout** on the Directory (`PortalNav.traineeHtml`). Every link to the landing page (**Main Portal**, **Home**) goes to `/index.html?stay=1`, so a signed-in person reaches it instead of being sent on to the Directory by `functions/_middleware.js`. The sign-in pages link back with **← Go to Main Portal**.
+Every main page (Virtual Circle Training Hub, Blueprint, the admin tools) gives a signed-in admin the same top bar, from `PortalNav.adminHtml` in `portal-nav.js`, on one line at 1440px: **Main Portal · Blueprint · Admin Dashboard · More ▾ · Logout**, where **More** holds the dashboard's four groups (Access Control, Growth, Finance, System Management; Growth and Finance for the Master Account only), Training Decks and Switch view (it lights up on those pages, and Switch view comes out as its own pill while the trainee view is on). **Main Portal** opens the public landing page; the Admin dashboard (`core.html`) carries the same button in its own top bar, next to ← Training Index. **System Management** (`system.html`, admins only) is the Master Control of the platform, laid out as a control room (`control-room.css`): a hero band with the one way into 🛡 Master Control (its Dashboard & Directory), then one engineered card per function under three section pills — **Access & People**: Access Management (Log-in Approvals with the waiting count; Access Requests & Program Access, one panel; Users & Accounts; the admin password check) and Referrals; **Platform Health**: AI Usage Monitoring and GitHub, Cloudflare & Version Control (Actions, version history, the Cloudflare dashboard); **Releases & Feedback**: Platform Feedback, Updates & Blueprint (feedback from trainees, Broadcast & Ping, the Platform Blueprint). The pages those cards open (Master Control's panels, Referrals, Trainee Monitoring, `/api/ai-usage`, `/api/admin-password-check`) share the same hero band, section pills and blue-gold framed panels; a new admin destination goes in as a row on its card, not as a new card. **Switch view** shows Virtual Circle Training Hub as a trainee sees it (this tab only); press it again to go back. Trainees get **Home · Blueprint · My Evaluations · Logout** on the Directory (`PortalNav.traineeHtml`). Every link to the landing page (**Main Portal**, **Home**) goes to `/index.html?stay=1`, so a signed-in person reaches it instead of being sent on to the Directory by `functions/_middleware.js`. The sign-in pages link back with **← Go to Main Portal**.
 
 ## VAult
 
@@ -276,7 +270,7 @@ RING CIRCLE has **no sign-in of its own**: everyone opens it from here.
 
 **Hidden now that the bootcamp is self-paced.** Attendance was built around live sessions per batch, so its entry points are gone from Master Control, the admin bar, the Directory, Progress & Feedback and the Blueprint. The page and its API are kept unchanged (open `/attendance.html` directly; `attendance-days.mjs` still checks the backend), and the Google Sheet sync below still works if it was set up. What follows describes it as it was.
 
-**Admin → 🕘 Attendance** (`/attendance.html`; linked from Master Control and the Directory's admin bar) is every program's attendance, batch by batch, and **the one place it is taken**. The courses used to carry their own **Admin → 🕘 Attendance** tab (`js/attendance.js`); that tab has been removed from every course repo (Foundational-Training, EA-PA-TRAINING, Case-Management-Training, propertydamageclaimstraining), so attendance is taken here and nowhere else. The courses still record the automatic Time In (their Worker's `/api/checkin`), and the Google Sheet still syncs both ways.
+**Admin → 🕘 Attendance** (`/attendance.html`; linked from the Admin Dashboard → Growth, Master Account) is every program's attendance, batch by batch, and **the one place it is taken**. The courses used to carry their own **Admin → 🕘 Attendance** tab (`js/attendance.js`); that tab has been removed from every course repo (Foundational-Training, EA-PA-TRAINING, Case-Management-Training, propertydamageclaimstraining), so attendance is taken here and nowhere else. The courses still record the automatic Time In (their Worker's `/api/checkin`), and the Google Sheet still syncs both ways.
 
 - **A tab per program**, then a day: today's date in Eastern time (EST, or EDT in summer), ◀ ▶ through the training days, or any date.
 - **Each batch** lists its approved, active trainees. Each row has:

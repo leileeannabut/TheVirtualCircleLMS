@@ -1,5 +1,5 @@
 {
- "base": "http://127.0.0.1:39631",
+ "base": "http://127.0.0.1:32935",
  "local": true,
  "pages": [
   "/",
@@ -8,12 +8,14 @@
   "/blueprint.html",
   "/bootcamp.html",
   "/certificate.html",
+  "/chat-inbox.html",
   "/community-admin.html",
   "/community.html",
   "/core.html",
   "/decks/deck.html",
   "/decks/index.html",
   "/employers.html",
+  "/feedback-admin.html",
   "/flashcards.html",
   "/growth.html",
   "/handover.html",
@@ -33,6 +35,12 @@
   "/simulators/calendar.html",
   "/simulators/call.html",
   "/simulators/calsim.html",
+  "/simulators/campaign-circle.html",
+  "/simulators/care-circle.html",
+  "/simulators/claimant-circle.html",
+  "/simulators/client-circle.html",
+  "/simulators/closing-circle.html",
+  "/simulators/decree-circle.html",
   "/simulators/demand-packet.html",
   "/simulators/docket.html",
   "/simulators/drafting.html",
@@ -40,25 +48,282 @@
   "/simulators/efiling.html",
   "/simulators/email-replies.html",
   "/simulators/email.html",
+  "/simulators/estate-circle.html",
   "/simulators/gcal-review.html",
   "/simulators/gcal.html",
+  "/simulators/lab.html",
+  "/simulators/lead-circle.html",
+  "/simulators/ledger-circle.html",
+  "/simulators/lien-circle.html",
+  "/simulators/mark-circle.html",
+  "/simulators/matter-circle.html",
   "/simulators/my-evaluations.html",
+  "/simulators/order-circle.html",
+  "/simulators/petition-circle.html",
+  "/simulators/realty-circle.html",
   "/simulators/records.html",
+  "/simulators/site-circle.html",
+  "/simulators/support-circle.html",
   "/start.html",
   "/system.html",
   "/trainee-login.html",
   "/decks/",
   "/kb.html"
  ],
- "links": 126,
+ "links": 291,
  "apis": 0,
  "issues": [
+  {
+   "level": "warn",
+   "page": "/",
+   "view": "desktop",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/",
+   "view": "phone",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/admin-login.html",
+   "view": "desktop",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/admin-login.html",
+   "view": "phone",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/attendance.html",
+   "view": "desktop",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/attendance.html",
+   "view": "phone",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/chat-inbox.html",
+   "view": "desktop",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/chat-inbox.html",
+   "view": "phone",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/community-admin.html",
+   "view": "desktop",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/community-admin.html",
+   "view": "phone",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/core.html",
+   "view": "desktop",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/core.html",
+   "view": "desktop",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/core.html",
+   "view": "desktop",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/core.html",
+   "view": "phone",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/core.html",
+   "view": "phone",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/core.html",
+   "view": "phone",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/feedback-admin.html",
+   "view": "desktop",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/feedback-admin.html",
+   "view": "phone",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/growth.html",
+   "view": "desktop",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/growth.html",
+   "view": "phone",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/index.html",
+   "view": "desktop",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/index.html",
+   "view": "phone",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
   {
    "level": "warn",
    "page": "/offline.html",
    "view": "desktop",
    "kind": "no-app-manifest",
    "detail": ""
+  },
+  {
+   "level": "warn",
+   "page": "/programs.html",
+   "view": "desktop",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/programs.html",
+   "view": "phone",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/progress.html",
+   "view": "desktop",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/progress.html",
+   "view": "phone",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/referrals.html",
+   "view": "desktop",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/referrals.html",
+   "view": "phone",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/registration.html",
+   "view": "desktop",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/registration.html",
+   "view": "phone",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/simulators/demand-packet.html",
+   "view": "desktop",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/simulators/demand-packet.html",
+   "view": "desktop",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/simulators/demand-packet.html",
+   "view": "phone",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/simulators/demand-packet.html",
+   "view": "phone",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/simulators/drafting.html",
+   "view": "desktop",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js net::ERR_TUNNEL_CONNECTION_FAILED"
   },
   {
    "level": "warn",
@@ -73,6 +338,111 @@
    "view": "phone",
    "kind": "third-party-request-failed",
    "detail": "https://cdn.jsdelivr.net/npm/docx-preview@0.3.7/dist/docx-preview.min.js net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/simulators/drafting.html",
+   "view": "phone",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/simulators/gcal.html",
+   "view": "desktop",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/simulators/gcal.html",
+   "view": "phone",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/simulators/my-evaluations.html",
+   "view": "desktop",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/simulators/my-evaluations.html",
+   "view": "phone",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/simulators/records.html",
+   "view": "desktop",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/simulators/records.html",
+   "view": "phone",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/system.html",
+   "view": "desktop",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/system.html",
+   "view": "desktop",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/system.html",
+   "view": "desktop",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/system.html",
+   "view": "phone",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/system.html",
+   "view": "phone",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/system.html",
+   "view": "phone",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/trainee-login.html",
+   "view": "desktop",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  {
+   "level": "warn",
+   "page": "/trainee-login.html",
+   "view": "phone",
+   "kind": "third-party-request-failed",
+   "detail": "https://cdn.tailwindcss.com/ net::ERR_TUNNEL_CONNECTION_FAILED"
   }
  ]
 }

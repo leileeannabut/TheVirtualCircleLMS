@@ -71,6 +71,7 @@
     @media (max-width: 640px) { .bp-contents { columns: 1; } }
 </style>
 <link rel="stylesheet" href="/simulators/sim.css">
+<script>if (/[?&]track=admin/.test(location.search)) document.write('<script src="/admin-session.js"><\/script>');</script>
 <script src="/portal-nav.js"></script>
 <link rel="stylesheet" href="/theme.css">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -246,7 +247,7 @@ admin: [
   tip: 'Open only the day you are teaching. Trainees read ahead, and a day you have opened cannot be un-seen.' },
 { icon: '🤝', title: 'VAult review, Referrals and Sim reviews', points: [
     '📚 VAult review: approve posts, comments and profile changes, or send a post back with a note. Feature, archive, mark obsolete, edit or delete articles.',
-    '🤝 Referrals: people referred with "Got a referral?" on the main page — contact details and CV. Set a status, keep a note, delete when done.',
+    '🤝 Referrals: people referred to us — contact details and CV. Set a status, keep a note, delete when done.',
     "📆 Trainee Evaluations: trainees' Google Calendar work, one block per trainee (a row per track) with Last saved and AI feedback status (feedback is automatic: trainees see it on My Feedback as soon as it is written).",
     "🛠 Sim Scores: every run is saved under the trainee's name, and shows in Trainee Monitoring."],
   where: 'VAult review inside VAult; Referrals under Growth (Master Account).',
@@ -265,7 +266,7 @@ admin: [
     '3. Post an announcement in Broadcast & Ping if trainees need it.',
     '4. Review activities (Check & Release Grades) and Trainee Evaluations, and write Admin Feedback.',
     '5. Check Trainee Monitoring for anyone falling behind.',
-    '6. Review new VAult posts and comments, and any new referrals.'],
+    '6. Review new VAult posts and comments, and any referrals.'],
   where: 'The Admin Dashboard.',
   tip: 'Keep this order: program requests first, so nobody is locked out of the day you are about to open.' }
 ]
