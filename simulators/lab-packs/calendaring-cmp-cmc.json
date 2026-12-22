@@ -1,7 +1,7 @@
 {
  "title": "Calendar the Case",
  "skill": "Scheduling orders, CMPs and CMCs",
- "minutes": 15,
+ "minutes": 20,
  "brief": "You calendar for Davies v. Northline Freight. Trial is set for 09/14/2026. Rules here are examples; the attorney confirms the real ones.",
  "tasks": [
   {
@@ -142,6 +142,71 @@
      "text": "Calendar them next week",
      "best": false,
      "feedback": "Same day."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Trial moves",
+   "prompt": "The new order moves trial to 11/09/2026, and says the deadlines counted from trial move with it. Enter each new date (YYYY-MM-DD).",
+   "points": 24,
+   "fields": [
+    {
+     "label": "Expert disclosures: 90 days before trial",
+     "kind": "date",
+     "accept": [
+      "2026-08-11"
+     ],
+     "why": "Counting back 90 days from November 9."
+    },
+    {
+     "label": "Discovery cut-off: 60 days before trial",
+     "kind": "date",
+     "accept": [
+      "2026-09-10"
+     ],
+     "why": "Counting back 60 days from November 9."
+    },
+    {
+     "label": "Final pretrial conference: 14 days before trial",
+     "kind": "date",
+     "accept": [
+      "2026-10-26"
+     ],
+     "why": "Counting back 14 days from November 9."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the calendar entries",
+   "prompt": "The order dated 04/15/2026 sets a conference for 05/12/2026 at 9:00 AM, with the statement due 04/27/2026. Mark every entry that needs fixing.",
+   "points": 20,
+   "segments": [
+    {
+     "text": "Davies v. Northline: CMC, 05/12/2026, 9:00 AM. Source: order dated 04/15/2026",
+     "bad": false,
+     "why": "Case, event, time and source."
+    },
+    {
+     "text": "Davies statement, due sometime in April",
+     "bad": true,
+     "why": "It needs the exact date, 04/27/2026, and the source."
+    },
+    {
+     "text": "Davies v. Northline: CMC statement DUE 04/27/2026. Sam drafts, Ms. Harper approves",
+     "bad": false,
+     "why": "Clear, with an owner."
+    },
+    {
+     "text": "Response due in 10 days",
+     "bad": true,
+     "why": "Which case, from what date, and calendar or court days?"
+    },
+    {
+     "text": "Reminder for the CMC statement: 04/27/2026, 4:00 PM",
+     "bad": true,
+     "why": "One reminder on the last afternoon is too late."
     }
    ]
   }

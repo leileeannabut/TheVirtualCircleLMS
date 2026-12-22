@@ -1,7 +1,7 @@
 {
  "title": "Hernia Mesh Case Desk",
  "skill": "Mass tort process, evidence and accuracy",
- "minutes": 15,
+ "minutes": 20,
  "brief": "You're a mass tort legal assistant on hernia mesh cases. Your client, Lisa Grant, had a hernia repair in 2019 and a revision surgery in 2023.",
  "tasks": [
   {
@@ -138,6 +138,62 @@
     }
    ],
    "why": "The vocabulary of mass torts."
+  },
+  {
+   "type": "spot",
+   "title": "Check the chronology",
+   "prompt": "The records show: repair 03/21/2019 (operative report), revision surgery in 2023, pain clinic visits from 2021. Mark every line that needs fixing.",
+   "points": 20,
+   "segments": [
+    {
+     "text": "03/21/2019: hernia repair with mesh. Source: operative report, p. 2",
+     "bad": false,
+     "why": "Date, event, source and page."
+    },
+    {
+     "text": "2021: pain at the repair site. Source: none listed",
+     "bad": true,
+     "why": "A line needs a source. Add the pain clinic notes and page."
+    },
+    {
+     "text": "2023: revision surgery. Source: second operative report, p. 1",
+     "bad": false,
+     "why": "Supported and sourced."
+    },
+    {
+     "text": "2019 to 2021: client was clearly fine during this time",
+     "bad": true,
+     "why": "That's an assumption. Flag the gap and ask the client."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "No implant log",
+   "prompt": "The hospital answers: \"We have no implant log for this patient.\" What do you do next?",
+   "points": 20,
+   "options": [
+    {
+     "text": "Close the request and mark the product as unknown",
+     "best": false,
+     "feedback": "The proof may still be in another department."
+    },
+    {
+     "text": "Ask for the operating room record, the nurse's notes and the itemized bill, and log each answer",
+     "best": true,
+     "feedback": "The device is often recorded somewhere else, and the log shows the attorney what you tried."
+    },
+    {
+     "text": "Write down the brand the client remembers",
+     "best": false,
+     "feedback": "Memory isn't product proof."
+    },
+    {
+     "text": "Send the same request again with no changes",
+     "best": false,
+     "feedback": "Ask for something different, by name."
+    }
+   ]
   }
  ],
  "lesson": "mass-tort-hernia-mesh-c-r-bard",
