@@ -46,10 +46,6 @@
         { g: 'people', id: 'referrals', icon: '🤝', name: 'Referrals', go: { href: '/referrals.html' }, stat: () => '',
           what: 'People referred from “Got a referral?” on the home page, with their CVs.',
           steps: ['Open Referrals.', 'Read each referral and download the CV.', 'Follow up outside the portal, then mark it as handled.'] },
-        { g: 'people', id: 'community', icon: '🌐', name: 'The Circle', go: { href: '/community-admin.html' }, stat: () => '',
-          what: 'The free community for Filipino VAs: members and invites, founders’ role briefs, verified jobs and the Red-Flag Radar.',
-          steps: ['Open The Circle.', 'Members: approve each new member; the invite count and badges update by themselves.', 'Role briefs: read a founder’s brief, then Make a draft job. Jobs: check it and set it to Published (nothing under $5 an hour can be published).',
-                  'Scam reports: write the alert title and a public summary with names left out, then set the report to Published. The Radar shows only what you wrote.'] },
         // 📊 Grades & Progress, one row: the Grades Report, with its tab to Progress & Feedback (/progress.html)
         { g: 'grading', id: 'admin-grades', icon: '📊', name: 'Grades & Progress', go: { view: 'admin-grades' }, stat: () => '',
           what: 'Every grader’s scores across every program in one report, and each trainee’s progress and feedback (its 📈 tab).',
