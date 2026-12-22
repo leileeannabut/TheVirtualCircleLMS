@@ -28,8 +28,8 @@ table is created by the Pages Functions the first time it is needed. To set up a
 
 Deploying:
 
-1. It deploys as a **Worker** (Workers & Pages → Create → Import a repository → `team-litigation-lab/TVCLMS`,
-   branch `main`). Project name **`tvclms`** (it must match `name` in `wrangler.toml`).
+1. It deploys as a **Worker** (Workers & Pages → Create → Import a repository → `leileeannabut/TheVirtualCircleLMS`,
+   branch `main`). Project name **`thevirtualcirclelms`** (it must match `name` in `wrangler.toml`).
    Build command: *(empty)*. Deploy command: `npx wrangler deploy`.
    `wrangler deploy` first runs the `[build]` step in `wrangler.toml`, which compiles `functions/` into
    `.wrangler/pages-functions/index.js` (the Worker, started through `scripts/worker-entry.js`, which adds its schedule); the site's files are served as static assets, and
