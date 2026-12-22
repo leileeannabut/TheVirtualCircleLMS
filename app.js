@@ -3070,9 +3070,9 @@ function mcGo(tab) {
 }
 
 // ===== Program Access: who can open which program (functions/api/topics.js) =====
-// 🙋 Access Requests first: every trainee's request to open a program, waiting for an admin, as a table with Approve / Deny
-// (the same queue Virtual Circle Training Hub shows an admin). Then each trainee's programs, with the four ways an admin changes
-// one: Grant (open it), Revoke (close it: the trainee can ask again), ⏸ Suspend (pause it: no opening it, no asking again)
+// 💳 Pay per view: a Suite opens when it is paid for, never by a grant. 🙋 Access Requests shows only requests left from before that rule
+// (the same queue Virtual Circle Training Hub shows an admin). Then each trainee's programs, with the ways an admin changes
+// one: Mark completed, Revoke (close it; only the Master Account can undo that), ⏸ Suspend (pause it)
 // and ▶ Restore (give back what they had, Completed included).
 let __paTopics = [], __paAccess = [];
 // 📊 how each trainee is using the platform (functions/api/trainee-usage.js), and the lesson titles to name what they opened
@@ -3180,7 +3180,7 @@ function renderAccessRequests() {
     const pending = __paAccess.filter(a => a.status === 'Pending').sort((a, b) => String(a.requested_at || '').localeCompare(String(b.requested_at || '')));
     updateAccessRequestBadge(pending.length);
     const head = `<div class="mc-section-sub">🙋 Access Requests <span class="admin-nav-badge">${pending.length || ''}</span></div>`;
-    if (!pending.length) { box.innerHTML = head + '<p style="font-size:16px;font-weight:600;color:#334155;margin:0 0 16px;">No requests waiting. A Suite paid online unlocks by itself and never waits here. Only a request made by hand from Virtual Circle Training Hub shows up here.</p>'; return; }
+    if (!pending.length) { box.innerHTML = ''; return; }   // nobody asks any more (a Suite opens when it is paid for): only old requests show here
     box.innerHTML = head + `<div class="mc-table-wrap"><table class="mc-table">
         <thead><tr><th>Trainee</th><th>Username</th><th>Program / tool</th><th>Requested</th><th style="text-align:right;">Decision</th></tr></thead>
         <tbody>${pending.map(a => {
@@ -3233,6 +3233,7 @@ function renderProgramAccess() {
     const paBy = (u, key) => { const r = rowOf.get(u.username + '|' + key); const by = r && r.decided_by ? String(r.decided_by) : '';
         return by ? `<div class="mc-sub" style="margin-top:3px;">${/^PayMongo refund/.test(by) ? '↩ refunded online' : /^PayMongo/.test(by) ? '🌐 paid online, unlocked by itself' : /^Promo/.test(by) ? '🎁 promo' : 'by ' + escapeHtml(by)}${/^PayMongo/.test(by) ? `<br><span title="${escapeHtml(by)}">${escapeHtml(by.replace(/^PayMongo( refund)? \(auto: (.*)\)$/, '$2'))}</span>` : ''}</div>` : ''; };
     const btn = (cls, label, u, key, action) => `<button class="${cls}" onclick="paSet('${escapeHtml(u.username)}','${escapeHtml(key)}','${action}')">${label}</button>`;
+    const me = typeof getSession === 'function' ? getSession() : null, isBoss = !!me && me.username === 'MASTERLEI';
     const actionsFor = (u, key, st) => st === 'Free' ? '' : st === 'Approved' || st === 'Passed'
         ? (st === 'Approved' ? btn('btn-primary', 'Mark completed', u, key, 'MARK_PASSED') : '')
           + btn('btn-ghost', '⏸ Suspend', u, key, 'SUSPEND') + btn('btn-ghost btn-danger-ghost', 'Revoke', u, key, 'DENY')
@@ -3240,7 +3241,7 @@ function renderProgramAccess() {
         ? btn('btn-primary', '▶ Restore', u, key, 'RESTORE') + btn('btn-ghost btn-danger-ghost', 'Revoke', u, key, 'DENY')
         : st === 'Pending'
         ? btn('btn-primary', 'Approve', u, key, 'APPROVE') + btn('btn-ghost btn-danger-ghost', 'Deny', u, key, 'DENY')
-        : btn('btn-primary', 'Grant', u, key, 'GRANT');
+        : isBoss ? btn('btn-ghost', '↩ Undo revoke', u, key, 'GRANT') : '';   // (no Grant: a Suite opens when it is paid for. Only the Master Account can undo a revoke.)
     // a section opens the way it was left; with nothing recorded, the trainees' section is open;
     // while searching, every section with a match is open
     const isOpen = (key, dflt) => q ? true : (__paOpen.has(key) ? __paOpen.get(key) : dflt);
@@ -3328,7 +3329,7 @@ async function usersRevokedSweep() {
 window.usersRevokedSweep = usersRevokedSweep;
 async function paSet(username, topicKey, action) {
     const name = paName(topicKey);
-    if (action === 'DENY' && !confirm(`Revoke or deny ${username}'s access to ${name}?\n\nThey can request it again from Virtual Circle Training Hub.`)) return;
+    if (action === 'DENY' && !confirm(`Revoke or deny ${username}'s access to ${name}?\n\nA revoked Suite opens again only with a new payment, or if the Master Account undoes it.`)) return;
     if (action === 'SUSPEND' && !confirm(`Suspend ${username}'s access to ${name}?\n\nThey can't open it (or ask for it again) until you restore it. Nothing of theirs is removed.`)) return;
     try {
         const r = await postJson('/api/topics', { action, topicKey, traineeUsername: username });

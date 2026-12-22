@@ -494,7 +494,7 @@ env.TRAINING_DB = { prepare: stmt };
 
 // the admin's overrides win over an automatic unlock, and stay
 put('_programs.js', fs.readFileSync('functions/_programs.js', 'utf8'));
-const topics = await import(put('topics.mjs', fs.readFileSync('functions/api/topics.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`).replace("'../_ft-block.js'", `'${ftbUrl}'`)));
+const topics = await import(put('topics.mjs', fs.readFileSync('functions/api/topics.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`).replace("'../_ft-block.js'", `'${ftbUrl}'`).replace("'../_paywall.js'", `'${pwUrl}'`)));
 r = await call(topics, 'topics', boss, 'POST', { action: 'DENY', topicKey: 'CM TRAINING', traineeUsername: 'lee' });
 h = await hookPaid(leeCm); await confirm('lee');
 check(r.status === 200 && access('lee', 'CM TRAINING') === 'Denied' && h.body.recorded === false, 'an admin revoking a Suite that unlocked by itself locks it, and a replayed payment does not undo that');
@@ -506,7 +506,9 @@ check(r.status === 409 && /paused/.test(r.body.error), 'a suspended Suite cannot
 r = await call(topics, 'topics', boss, 'POST', { action: 'RESTORE', topicKey: 'CM TRAINING', traineeUsername: 'nan' });
 check(access('nan', 'CM TRAINING') === 'Approved', 'and Restore brings it back');
 r = await call(topics, 'topics', boss, 'POST', { action: 'GRANT', topicKey: 'LIT', traineeUsername: 'nan' });
-check(access('nan', 'LIT') === 'Approved' && rowsOf('nan').length === 1, 'a manual grant still works, with no payment');
+check(r.status === 403 && access('nan', 'LIT') !== 'Approved', 'an admin cannot grant a Suite by hand');
+r = await call(topics, 'topics', master, 'POST', { action: 'GRANT', topicKey: 'LIT', traineeUsername: 'nan' });
+check(r.status === 409 && access('nan', 'LIT') !== 'Approved', 'nor can the Master, unless it undoes a revoke: a Suite opens when it is paid for');
 r = await call(pay, 'payments', master, 'POST', { action: 'REFUND', id: rowsOf('pat')[0].id, note: 'test' });
 h = await hookPaid(pat1);
 check(r.status === 200 && access('pat', 'CM TRAINING') === 'Denied' && h.body.recorded === false, 'the Master Account refunding an online payment locks the Suite, and it stays locked');

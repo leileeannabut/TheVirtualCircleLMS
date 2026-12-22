@@ -44,7 +44,7 @@ INSERT INTO heartbeats VALUES ('matt','Matt Gan',NULL,'Admin',NULL,datetime('now
  ('MASTERLEI','System Administrator','MASTER-ADMIN','Admin',NULL,datetime('now'));`);
 const stmt = (q) => { let a = []; const o = { bind: (...x) => { a = x; return o; }, run: async () => { const r = sql.prepare(q).run(...a); return { success: true, meta: { changes: Number(r.changes) } }; }, first: async () => sql.prepare(q).get(...a) || null, all: async () => ({ results: sql.prepare(q).all(...a) }) }; return o; };
 const env = { DB: { prepare: stmt }, SESSION_SECRET: 'test-secret' };
-const register = await import(put('register.js', fix(fs.readFileSync('functions/api/register.js', 'utf8'))));
+const register = await import(put('register.js', fix(fs.readFileSync('functions/api/register.js', 'utf8')).replace("'../_signup-notify.js'", `'${put('_signup-notify.mjs', 'export async function notifyOwnerOfSignup() {}')}'`)));
 
 const failures = [];
 const check = (ok, m) => { console.log((ok ? 'PASS ' : 'FAIL ') + m); if (!ok) failures.push(m); };

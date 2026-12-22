@@ -1204,7 +1204,7 @@
             let statusLabel = { approved: 'Approved', passed: 'Completed', pending: 'Pending Approval', denied: 'Access Denied', locked: 'Not Yet Requested', suspended: 'Access Suspended', 'suspended-passed': 'Access Suspended' }[status];
             let actionHtml;
 
-            // No required order: any built program can be requested at any time, and an admin approves it.
+            // No required order. A free Suite is joined at once; a paid one opens when it is paid for.
 
             if (!built) {
                 actionHtml = `<span class="topic-action-btn disabled">Coming Soon</span>`;
@@ -1213,12 +1213,13 @@
                     ? `<button type="button" class="topic-action-btn primary" onclick="openTrackDecks('${escapeHtml(t.key)}')">Enter Program &rarr;</button>`
                     : `<a class="topic-action-btn primary" href="${programHref(t.key)}" target="_blank" rel="noopener">Enter Program &rarr;</a>`;
             } else if (status === 'pending') {
-                actionHtml = `<span class="topic-action-btn disabled">Awaiting Admin Approval</span>`;
+                actionHtml = `<span class="topic-action-btn disabled">Payment being confirmed</span>`;
             } else if (status.startsWith('suspended')) {   // ⏸ an admin paused it (Program Access → Suspend): no asking again until restored
                 actionHtml = `<a class="topic-action-btn disabled tvc-contact" href="${contactHref('My access to ' + t.name + ' is paused')}" title="Your access is paused for now. Email us about it.">Paused: contact us</a>`;
             } else {
-                // not requested yet, or denied: (re)request it
-                actionHtml = `<button class="topic-action-btn request" onclick="requestTopicAccess('${escapeHtml(t.key)}')">Request Access</button>`;
+                actionHtml = FREE_TRACKS.includes(t.key)
+                    ? `<button class="topic-action-btn request" onclick="requestTopicAccess('${escapeHtml(t.key)}')">Join (free)</button>`
+                    : `<span class="topic-action-btn disabled">Locked</span>`;
             }
 
             // 📑 the track's training slides, for an admin and for a trainee the track is open to
@@ -1310,7 +1311,6 @@
     window.afterCheckout = () => { __ul = null; loadUnlocks(__liveSession || window.__pickSession); };
     const coPrice = (item) => window.VCCheckout && VCCheckout.priceOf(item);
     const coPending = (item) => window.VCCheckout && VCCheckout.pendingFor(item);
-    window.requestSuiteUnlock = () => ulAsk({ action: 'REQUEST_SUITE' }, 'Thanks! This payment is checked by hand. We unlock the Full Suite once we have matched it.');
     function suiteCard(session) {
         if (!session || session.userType !== 'Trainee') return '';
         const st = suiteStatus(), url = String((__ul && __ul.suite && __ul.suite.paymentUrl) || '');
@@ -1320,7 +1320,7 @@
                 : `<button type="button" class="tp-btn gold sm" onclick="VCCheckout.open('suite', 'Full Suite: everything', afterCheckout)">Unlock everything · ${VCCheckout.labelHtml('suite')}</button>`}</div></div>`;
         return `<div class="tp-suite"><b>♛ Full Suite</b><span>Unlock every training and lesson with one payment.</span>
             <div class="tp-suite-act">${st === 'pending' ? '<span class="tp-btn off sm">Payment being confirmed</span>'
-                : `${url ? `<a class="tp-btn gold sm" href="${escapeHtml(url)}" target="_blank" rel="noopener">Pay in full &rarr;</a>` : `<a class="tp-btn off sm tvc-contact" href="${contactHref('Full Suite: how do I pay?')}">Contact us</a>`}<button type="button" class="tp-btn ghost sm" onclick="requestSuiteUnlock()">I've paid</button>`}</div></div>`;
+                : `${url ? `<a class="tp-btn gold sm" href="${escapeHtml(url)}" target="_blank" rel="noopener">Pay in full &rarr;</a>` : `<a class="tp-btn off sm tvc-contact" href="${contactHref('Full Suite: how do I pay?')}">Contact us</a>`}<a class="tp-btn ghost sm" href="${contactHref('I have paid for the Full Suite')}">Already paid? Tell us</a>`}</div></div>`;
     }
     // 🆓 the free Suites, as a banner at the top of the page with a FREE badge (trainees skip the slides, so make the free ones easy to find)
     function renderFreeBanner(session, all) {
@@ -1394,7 +1394,7 @@
             if (built && s.unlocked && (s.isAdmin || s.suite || s.st === 'approved' || s.st === 'passed')) actions.push(decks.length
                 ? `<button type="button" class="tp-btn blue" onclick="VCLessons.open('${k}', '${name}')">Enter program &rarr;</button>`
                 : `<a class="tp-btn blue" href="${programHref(t.key)}" target="_blank" rel="noopener">Enter program &rarr;</a>`);
-            if (built && s.free && !s.isAdmin && s.st !== 'approved' && s.st !== 'passed' && s.st !== 'pending') actions.push(`<button type="button" class="tp-btn blue" onclick="requestTopicAccess('${k}')">Join the program (free)</button>`);
+            if (built && s.free && !s.isAdmin && s.st !== 'approved' && s.st !== 'passed' && !s.st.startsWith('suspended')) actions.push(`<button type="button" class="tp-btn blue" onclick="requestTopicAccess('${k}')">Join the program (free)</button>`);
             if (!s.unlocked && !s.free) {
                 if (s.st === 'pending') actions.push(`<span class="tp-btn off">Payment being confirmed</span>`);
                 else if (s.st.startsWith('suspended')) actions.push(`<a class="tp-btn off tvc-contact" href="${contactHref('My access to ' + t.name + ' is paused')}">Paused: contact us</a>`);
@@ -1403,18 +1403,18 @@
                         : `<button type="button" class="tp-btn gold" onclick="VCCheckout.open('topic:${k}', '${name}', afterCheckout)">Unlock the whole Suite · ${VCCheckout.labelHtml('topic:' + t.key)}</button>`);
                 } else {
                     actions.push(pay ? `<a class="tp-btn gold" href="${escapeHtml(pay)}" target="_blank" rel="noopener">Pay for the whole training &rarr;</a>` : `<a class="tp-btn off tvc-contact" href="${contactHref('I would like to subscribe to ' + t.name)}">Contact us to subscribe</a>`);
-                    actions.push(`<button type="button" class="tp-btn ghost" onclick="requestTopicAccess('${k}')">I've paid for the training</button>`);
+                    if (pay) actions.push(`<a class="tp-btn ghost" href="${contactHref('I have paid for ' + t.name)}">Already paid? Tell us</a>`);
                 }
             }
             if (!decks.length && !built) actions.push(`<span class="tp-btn off">Coming soon</span>`);
         }
         const note = s.isPublic ? 'Sign in to see what is unlocked for you.'
-            : s.isAdmin ? 'You see every training open. Subscribers see it locked until they pay online (it then unlocks by itself), or you verify their payment in Financials, or you grant it in Program Access.'
+            : s.isAdmin ? 'You see every training open. Subscribers see it locked until they pay online (it then unlocks by itself) or you verify their payment in Financials.'
             : s.unlocked ? (s.free ? 'Free for every subscriber.' : 'Unlocked for you.')
             : s.st === 'pending' ? 'Thanks! This payment is checked by hand. An admin matches it and opens the Suite for you.'
-            : s.st === 'denied' ? (coPrice('topic:' + t.key) ? 'This Suite is locked for you right now. Unlock it below: paid online, it opens by itself.' : 'Your last unlock request was not approved. If you have paid, contact us and we will check it.')
+            : s.st === 'denied' ? (coPrice('topic:' + t.key) ? 'This Suite is locked for you right now. Unlock it below: paid online, it opens by itself.' : 'This Suite is closed for you right now. If you have paid for it, contact us and we will check.')
             : coPrice('topic:' + t.key) ? (decks.some(d => d.free) ? 'One lesson is free. Unlock the Suite once to read every lesson, at your own pace.' : 'Unlock the Suite once to read every lesson, at your own pace.')
-            : pay ? 'Pay through the secure link, then press “I’ve paid”. This way of paying is checked by hand, so an admin opens it after matching your payment.' : 'This Suite is by subscription. Press Contact us to email us and subscribe.';
+            : pay ? 'Pay through the secure link, then press “Already paid? Tell us”. We match this payment by hand, then open the Suite for you.' : 'This Suite is by subscription. Press Contact us to email us and subscribe.';
         box.innerHTML = `
             <div class="tp-head" style="${look ? `--tk:${escapeHtml(look[1])}` : ''}">
                 <span class="tp-emblem" aria-hidden="true">${look ? emblem(look[0]) : ''}</span>
@@ -1567,7 +1567,7 @@
     async function requestTopicAccess(topicKey) {
         try {
             await postJson('/api/topics', { action: 'REQUEST_ACCESS', topicKey });
-            showToast('Request sent. An admin will review it.', 'success');
+            showToast('You are in. This Suite is free.', 'success');
             loadTrainingIndex();
         } catch (e) {
             showToast(e.message, 'error');

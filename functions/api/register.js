@@ -1,4 +1,5 @@
 import { json, logActivity, hashPassword, isUsernameTombstoned, MASTER_USERNAME, usernameTaken, originAllowed, getSiteState, newAccountState, connectionKey, nameKey, emailKey } from '../_utils.js';
+import { notifyOwnerOfSignup } from '../_signup-notify.js';
 
 // Eight characters or more, and whatever characters they want. The rule used to be letters and digits ONLY
 // (and at least one of each), which quietly refused the password most people and every password manager
@@ -86,7 +87,7 @@ export async function onRequestGet({ env }) {
     return json({ success: true, turnstileSiteKey: turnstileOn(env) ? String(env.TURNSTILE_SITE_KEY) : null }, 200, { 'Cache-Control': 'no-store' });
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
     const db = env.DB;
     if (!originAllowed(request)) {
         return json({ success: false, error: 'Please register on The Virtual Circle registration page.', code: 'BAD_ORIGIN' }, 403);
@@ -288,6 +289,9 @@ export async function onRequestPost({ request, env }) {
 
     const letIn = state.status === 'Approved';
     await logActivity(db, username, state.batchId, 'register', { userType, status: state.status, batchId: state.batchId, letIn, held: letIn ? undefined : why, flags: why.length ? why : undefined });
+    // 🆕 tell the owner, after the answer has gone out (functions/_signup-notify.js)
+    const told = notifyOwnerOfSignup(env, new URL(request.url).origin, { name: [firstName, lastName].filter(Boolean).join(' '), username, email, letIn });
+    if (typeof waitUntil === 'function') waitUntil(told); else await told;
     // status tells the page what to say next: 'Approved' = sign in now; 'Pending' = an administrator checks it first.
     return json({ success: true, status: state.status, canSignIn: letIn });
 }

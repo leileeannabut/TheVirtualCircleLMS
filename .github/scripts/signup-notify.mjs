@@ -1,0 +1,22 @@
+// 🆕 The "New registration" email (functions/_signup-notify.js): goes to the owner, is logged, is capped, and never breaks a sign-up.
+import { DatabaseSync } from 'node:sqlite';
+import { notifyOwnerOfSignup, SIGNUP_ALERTS_PER_DAY } from '../../functions/_signup-notify.js';
+const sql = new DatabaseSync(':memory:');
+const prepare = (q) => { let a = []; const o = { bind: (...x) => { a = x; return o; }, run: async () => sql.prepare(q).run(...a), first: async () => sql.prepare(q).get(...a) || null, all: async () => ({ results: sql.prepare(q).all(...a) }) }; return o; };
+const env = { TRAINING_DB: { prepare }, GMAIL_SCRIPT_URL: 'https://script.example/exec', GMAIL_SCRIPT_SECRET: 'x'.repeat(16) };
+let sent = [], fail = false; globalThis.fetch = async (u, i) => { if (fail) throw new Error('down'); sent.push(JSON.parse(i.body)); return new Response(JSON.stringify({ results: [{ ok: true }] })); };
+const bad = []; const check = (ok, m) => { console.log((ok ? 'PASS ' : 'FAIL ') + m); if (!ok) bad.push(m); };
+const who = { name: 'Ana <b>Reyes', username: 'ana', email: 'ana@example.com', letIn: true };
+let r = await notifyOwnerOfSignup(env, 'https://p', who); const m = sent[0].messages[0];
+check(r.ok && m.to === 'thevirtualcirclevabootcamp@gmail.com' && /New registration/.test(m.subject), 'a sign-up emails the owner');
+check(/ana@example\.com/.test(m.text) && /Ana &lt;b&gt;Reyes/.test(m.html), 'it says who, escaped');
+check(sent[0].reserve > 0, 'it leaves the Gmail allowance kept for payment emails');
+check(sql.prepare(`SELECT kind, ok FROM email_log`).get().kind === 'new-registration', 'it is in the email log');
+await notifyOwnerOfSignup({ ...env, SIGNUP_NOTIFY_EMAIL: 'me@example.com' }, 'https://p', { ...who, letIn: false });
+check(sent[1].messages[0].to === 'me@example.com' && /on hold/.test(sent[1].messages[0].subject), 'SIGNUP_NOTIFY_EMAIL changes the address; a held sign-up says so');
+for (let i = 0; i < SIGNUP_ALERTS_PER_DAY + 5; i++) await notifyOwnerOfSignup(env, 'https://p', who);
+check(sent.length === SIGNUP_ALERTS_PER_DAY, `no more than ${SIGNUP_ALERTS_PER_DAY} a day (${sent.length})`);
+sql.exec('DELETE FROM email_log'); fail = true;
+r = await notifyOwnerOfSignup(env, 'https://p', who); check(r.ok === false, 'mail being down is not an error for the sign-up');
+r = await notifyOwnerOfSignup({}, 'https://p', who); check(r.ok === false, 'nor is email not being set up');
+if (bad.length) process.exit(1);
