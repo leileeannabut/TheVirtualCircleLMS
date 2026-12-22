@@ -119,7 +119,7 @@
             ['Never in the sequence', `had already started: ${n(f.never.already)} · already a subscriber: ${n(f.never.subscribed)} · second account on one email address: ${n(f.never.duplicate)}`],
             ['Last checked', f.last.at ? `${esc(when(f.last.at))} UTC (${esc(f.last.by || 'schedule')}): ${esc(f.last.note || '')}` : 'Not yet. It runs by itself within the hour.'],
             ['Last email sent', f.last.lastSentAt ? esc(when(f.last.lastSentAt)) + ' UTC' : 'None yet'],
-            ['The site\'s clock', f.clock.at ? `last ran ${esc(when(f.clock.at))} UTC, started by ${f.clock.by === 'cron' ? 'the outside cron' : 'a visit to the site'}` : 'Has not run yet']
+            ['The site\'s clock', f.clock.at ? `last ran ${esc(when(f.clock.at))} UTC, started by ${f.clock.by === 'cron' ? 'the schedule' : 'a visit to the site'}` : 'Has not run yet']
         ].map(([k, v]) => `<b>${esc(k)}</b><span>${v}</span>`).join('');
     }
     // ---- 👤 the follow-through person by person (/api/follow-through?view=people)

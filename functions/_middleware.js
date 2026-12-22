@@ -71,7 +71,7 @@ export function snapshotRedirect(request) {
     return new Response(null, { status: 302, headers: { Location: 'https://' + LIVE_HOST + url.pathname + url.search, 'Cache-Control': 'no-store' } });
 }
 
-// ⏱ The Growth suite's Auto Marketer has no Cron Trigger on Pages: a request starts its throttled tick in the background
+// ⏱ The Growth suite's Auto Marketer runs every 15 minutes (scripts/worker-entry.js); a request may also start its throttled tick
 // (functions/_growth-tick.js: at most once every GROWTH_TICK_MINUTES, one run at a time, locked in D1). Each isolate asks the
 // database at most once a minute; the module is loaded only then, and nothing here waits for it.
 let growthCheckedAt = 0;
@@ -80,7 +80,7 @@ function growthTick(context) {
     if (!context.waitUntil || !context.env || !context.env.TRAINING_DB || now - growthCheckedAt < 60000) return;
     growthCheckedAt = now;
     try {
-        context.waitUntil(import('./_growth-tick.js').then((m) => m.maybeTick(context.env, { by: 'site' })).catch((e) => console.error('growth tick failed', e)));
+        context.waitUntil(import('./_growth-tick.js').then((m) => m.maybeTick(context.env, { by: 'site', origin: new URL(context.request.url).origin })).catch((e) => console.error('growth tick failed', e)));
     } catch (e) { /* never in the way of the page */ }
 }
 
