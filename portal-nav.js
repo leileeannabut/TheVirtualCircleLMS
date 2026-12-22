@@ -171,16 +171,15 @@ const PortalNav = {
     moreHtml(active) {
         const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
         const item = (id, href, icon, label, title) => `<a href="${href}"${active === id ? ' class="on" aria-current="page"' : ''} title="${esc(title)}">${PortalNav.icon(icon)}${label}</a>`;
-        const moreOn = active === 'decks' || active === 'referrals' || active === 'community' || active === 'growth' || active === 'chat';
+        const moreOn = active === 'decks' || active === 'referrals' || active === 'growth' || active === 'chat';
         const master = PortalNav.isMasterView();
-        return `<button type="button" class="pn-pill pn-more${moreOn ? ' on' : ''}" aria-haspopup="true" aria-expanded="false" onclick="PortalNav.toggleMenu(this, event)" title="Access Control, Growth, Finance, System Management, Training Decks, The Circle, Switch view">More${PortalNav.icon('chevron-down', 'tvc-ico pn-caret')}</button>`
+        return `<button type="button" class="pn-pill pn-more${moreOn ? ' on' : ''}" aria-haspopup="true" aria-expanded="false" onclick="PortalNav.toggleMenu(this, event)" title="Access Control, Growth, Finance, System Management, Training Decks, Switch view">More${PortalNav.icon('chevron-down', 'tvc-ico pn-caret')}</button>`
             + `<div class="pn-menu">`
             + item('access', '/core.html#access-control', 'lock', 'Access Control', 'Log-ins, program access, accounts and the site lock')
             + (master ? item('growth', '/growth.html', 'trend', 'Growth', 'Funnels, SEO, the Auto Marketer, follow-up emails and leads (Master Account)')
                 + item('finance', '/core.html#finance', 'landmark', 'Finance', 'Prices, payments, promos and the payment and email monitor (Master Account)') : '')
             + item('system', '/core.html#system', 'sliders', 'System Management', 'Grades, who is online, broadcasts, the Chat Inbox, feedback and AI usage')
             + item('decks', '/decks/', 'slides', 'Training Decks', 'Every training deck, in The Virtual Circle look')
-            + item('community', '/community-admin.html', 'globe', 'The Circle', 'The free community: members, role briefs, verified jobs and scam reports')
             + (PortalNav.traineeView() ? '' : PortalNav.switchBtn(''))
             + `</div>`;
     },
