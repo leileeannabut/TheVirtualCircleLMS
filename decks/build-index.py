@@ -22,7 +22,7 @@ TRACKS = {
     'litigation': 'LITIGATION', 'mass tort': 'MASS TORT', 'business law': 'BUSINESS LAW', 'estate planning': 'ESTATE PLANNING',
     'family law': 'FAMILY LAW', 'immigration law': 'IMMIGRATION LAW', 'intellectual property law': 'INTELLECTUAL PROPERTY LAW',
     'real estate law': 'REAL ESTATE LAW', 'ea / pa': 'EA  PA TRAINING-OUTSOURCED MANP', 'ea pa': 'EA  PA TRAINING-OUTSOURCED MANP',
-    'va foundations': 'VA FOUNDATIONS', 'va foundational': 'VA FOUNDATIONS',
+    'agentic ai': 'AGENTIC AI', 'va foundations': 'VA FOUNDATIONS', 'va foundational': 'VA FOUNDATIONS',
     'executive assistant': 'EA  PA TRAINING-OUTSOURCED MANP', 'communication mastery': 'FREE UPSKILL PROGRAMS',
     'client matching': 'CLIENT INTERVIEW PREP', 'intellectual property': 'INTELLECTUAL PROPERTY LAW', 'immigration': 'IMMIGRATION LAW',
     # MyChart, YoCierge and Clearpath (software tools a VA uses) are free upskill lessons

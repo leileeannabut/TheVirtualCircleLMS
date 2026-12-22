@@ -1,7 +1,7 @@
 {
  "title": "3M Earplug Case Desk",
  "skill": "Mass tort process, evidence and accuracy",
- "minutes": 15,
+ "minutes": 20,
  "brief": "You're a legal assistant on 3M earplug cases. Your client, Sgt. James Reed, served in the Army from 2006 to 2014 and has tinnitus.",
  "tasks": [
   {
@@ -138,6 +138,48 @@
     }
    ],
    "why": "The vocabulary of mass torts."
+  },
+  {
+   "type": "order",
+   "title": "Hearing tests in order",
+   "prompt": "Put James's records in date order.",
+   "points": 18,
+   "steps": [
+    "2006: joining hearing test",
+    "2009: yearly test during service",
+    "2012: yearly test during service",
+    "2014: test on leaving the Army",
+    "2018: VA hearing test and rating decision"
+   ],
+   "why": "In date order, the tests show how his hearing changed beside the years of use."
+  },
+  {
+   "type": "choose",
+   "title": "The hunting question",
+   "prompt": "James asks: \"I used to hunt every fall. Should I leave that out?\" What do you say?",
+   "points": 20,
+   "options": [
+    {
+     "text": "\"Yes, it isn't relevant.\"",
+     "best": false,
+     "feedback": "The fact sheet asks about it."
+    },
+    {
+     "text": "\"Only mention it if they ask again.\"",
+     "best": false,
+     "feedback": "Hiding it damages his case."
+    },
+    {
+     "text": "\"Say you always wore ear protection.\"",
+     "best": false,
+     "feedback": "Never suggest an answer."
+    },
+    {
+     "text": "\"Please include it. The answers are given under oath, and it's much better that the attorney knows now.\"",
+     "best": true,
+     "feedback": "Honest answers protect the client."
+    }
+   ]
   }
  ],
  "lesson": "mass-tort-case-digest-3m",

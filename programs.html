@@ -520,6 +520,7 @@
 
     /* the four tools */
     .sim-banner-row { gap: 14px; margin-bottom: 18px; }
+    .more-sites { margin: 0 0 14px; font-size: 14px; color: #334155; } .more-sites a { color: var(--tvc-navy, #182a7a); font-weight: 700; }
     .sim-banner-row .sim-banner {
         --ac: var(--tvc-blue); --ac-soft: var(--tvc-sky);
         background: #fff !important; color: var(--tvc-ink); outline: 0; border: 1px solid var(--tvc-line);
@@ -790,6 +791,7 @@
         <span class="sim-banner-go">Open →</span>
     </a>
     </div>
+    <p class="more-sites">Your login also opens: <a href="/api/launch?tool=circle" target="_blank" rel="noopener" title="The Virtual Circle VA community. The first time, you connect your account there once.">Community</a> · <a href="/api/launch?tool=bridgedesk" target="_blank" rel="noopener" title="Bridge Desk, the job board. The first time, you connect your account there once.">Bridge Desk</a></p>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
@@ -832,6 +834,7 @@
     // section badges above them say Playbooks.
     const PROGRAM_NAMES = {
         'VA FOUNDATIONS': 'VA Foundational Suite',   // the general beginner Suite (any niche); STANDARD TRAINING is the personal-injury one
+        'AGENTIC AI': 'Agentic AI Suite',
         'STANDARD TRAINING': 'Legal VA Foundational Suite',
         // The live topics table still carries the old "CM Training" / "Revised CM Training"
         // from before the rename; these put the full names on the cards without a migration.
@@ -876,7 +879,7 @@
         'EA  PA TRAINING-OUTSOURCED MANP': ['🗓', '#a16207'], 'REVISED EA PA TRAINING': ['🗓', '#a16207'],
         'FREE UPSKILL PROGRAMS': ['🚀', '#0e7490'], 'CLIENT INTERVIEW PREP': ['🎙', '#4338ca'], 'CALENDAR MANAGEMENT TRAINING': ['📅', '#1c37b4'],
         'SOCIAL MEDIA MANAGEMENT': ['📣', '#c026d3'], 'BOOKKEEPING': ['📒', '#4d7c0f'], 'LEAD GENERATION OUTREACH': ['🎯', '#dc2626'],
-        'AUTOMATION UPSKILL': ['⚡', '#ca8a04'], 'WEBSITE MANAGEMENT': ['🌐', '#2545d3']
+        'AUTOMATION UPSKILL': ['⚡', '#ca8a04'], 'AGENTIC AI': ['💡', '#6d28d9'], 'WEBSITE MANAGEMENT': ['🌐', '#2545d3']
     };
     // 🖼 Each emblem drawn from the site's own picture (img/tracks: Microsoft's Fluent emoji, MIT), not the computer's emoji
     // font: Windows 10, Windows 11, a Mac and a phone each draw 🧭 differently, so two trainees saw two different Indexes.
@@ -886,7 +889,8 @@
     const TRACK_IMG_DIR = '/img/tracks/';
     const emblem = (e) => TRACK_IMG[e] ? `<img src="${TRACK_IMG_DIR + TRACK_IMG[e]}.svg" alt="" width="32" height="32" decoding="async">` : e;
     // Tracks taken off the Index (the trainer: "remove this"), even while the topics table still lists them.
-    const HIDDEN_TRACKS = ['LEAD GENERATION OUTREACH', 'AUTOMATION UPSKILL'];
+    // (Lead Generation and Automation came back when they got their lessons.)
+    const HIDDEN_TRACKS = [];
 
     // Programs shown on the index that aren't in the live topics table yet.
     // Added to the list only when the database doesn't already have the key,
@@ -895,14 +899,17 @@
     // It opens once it is in functions/_programs.js and launch.js (its own site).
     const EXTRA_PROGRAMS = [
         { key: 'VA FOUNDATIONS', name: 'VA Foundational Suite', sort_order: 0 },
+        { key: 'AGENTIC AI', name: 'Agentic AI Suite', sort_order: 0 },
         { key: 'FREE UPSKILL PROGRAMS', name: 'Communication Mastery Suite', sort_order: 0 },
         { key: 'LIEN NEGOTIATION', name: 'Lien Negotiator Suite', sort_order: 13 },
         { key: 'SETTLEMENTS CLOSING', name: 'Closing Specialist Suite', sort_order: 13 },
         { key: 'CLIENT INTERVIEW PREP', name: 'Client Matching Essentials Suite', sort_order: 0 },
-        // Beyond-Legal Skills, Coming Soon (no site yet, so not in functions/_programs.js)
+        // Business skills beyond legal work: their lessons are built in (decks/), so they have no site of their own (not in functions/_programs.js)
         { key: 'SOCIAL MEDIA MANAGEMENT', name: 'Social Media Management Suite', sort_order: 0 },
         { key: 'BOOKKEEPING', name: 'Bookkeeping Suite', sort_order: 0 },
         { key: 'WEBSITE MANAGEMENT', name: 'Website Management Suite', sort_order: 0 },
+        { key: 'LEAD GENERATION OUTREACH', name: 'Lead Generation & Outreach Suite', sort_order: 0 },
+        { key: 'AUTOMATION UPSKILL', name: 'Automation Upskill Suite', sort_order: 0 },
         { key: 'FLASH CARDS', name: 'Flash Cards', sort_order: 0 }
     ];
     // Portal pages anyone can open from a card, with no access request: they live on this site.
@@ -951,7 +958,7 @@
     // Resources) is reference material, not a gated training — always
     // freely requestable regardless of progression.
     const TOPIC_SEQUENCE = [
-        'VA FOUNDATIONS', 'STANDARD TRAINING', 'LITIGATION', 'MEDSUM AND DEMAND', 'CM TRAINING',
+        'VA FOUNDATIONS', 'AGENTIC AI', 'STANDARD TRAINING', 'LITIGATION', 'MEDSUM AND DEMAND', 'CM TRAINING',
         'EA  PA TRAINING-OUTSOURCED MANP', 'REVISED EA PA TRAINING', 'REVISED CM TRAINING',
         'BUSINESS LAW', 'ESTATE PLANNING', 'FAMILY LAW',
         'HEALTH SUBRO', 'IMMIGRATION LAW', 'INTELLECTUAL PROPERTY LAW', 'LIEN VERIFICATION', 'LIEN NEGOTIATION', 'SETTLEMENTS CLOSING',
@@ -1081,8 +1088,8 @@
 
         try {
             const res = await fetch('/api/topics', { credentials: 'include' });
-            const data = await res.json();
-            if (!data.success) throw new Error(data.error || 'Failed to load the training index.');
+            const data = await res.json().catch(() => ({}));
+            if (!data.success) throw new Error(data.error || 'The programs did not load. Please try again in a minute.');
             __topicsCache = (data.topics || []).map(t => PROGRAM_NAMES[t.key] ? { ...t, name: PROGRAM_NAMES[t.key] } : t);
             EXTRA_PROGRAMS.forEach(x => { if (!__topicsCache.some(t => t.key === x.key)) __topicsCache.push({ ...x }); });
             __accessCache = data.access || [];
@@ -1093,7 +1100,7 @@
             startLiveAccess(session);
         } catch (e) {
             const grid = document.getElementById('idx-topics');
-            if (grid) grid.innerHTML = `<div style="grid-column:1/-1; font-size:13px; color:#b91c1c; padding:20px; background:#fff; border-radius:12px;">${escapeHtml(e.message)}</div>`;
+            if (grid) grid.innerHTML = `<div style="grid-column:1/-1; font-size:13px; color:#b91c1c; padding:20px; background:#fff; border-radius:12px;">${escapeHtml(e.message)} <button type="button" onclick="location.reload()" style="margin-left:8px; font:inherit; font-weight:700; padding:5px 12px; border-radius:8px; border:1px solid currentColor; background:#fff; color:inherit; cursor:pointer;">Try again</button></div>`;
         }
     }
 
@@ -1244,6 +1251,9 @@
     const FREE_TRACKS = ['VA FOUNDATIONS', 'FREE UPSKILL PROGRAMS'];   // 🆓 whole Suites that are free (functions/_paywall.js FREE_TRACKS); other Suites keep a free lesson (index.json "free")
     let __pick = null;
     try { __pick = localStorage.getItem('tvc_pick') || null; } catch (e) { /* no storage: start on the first training */ }
+    // a link to one Suite (/programs.html?suite=AGENTIC%20AI, from the landing page) opens on it, and is remembered past the sign-in
+    const linkedSuite = new URLSearchParams(location.search).get('suite');
+    if (linkedSuite && PROGRAM_NAMES[linkedSuite]) { __pick = linkedSuite; try { localStorage.setItem('tvc_pick', __pick); } catch (e) { /* this visit only */ } }
     function pickerState(session, t) {
         const isAdmin = session.userType === 'Admin', isPublic = session.userType === 'Public';
         const row = isAdmin || isPublic ? null : __accessCache.find(a => a.topic_key === t.key);
@@ -1315,7 +1325,7 @@
         if (!session || session.userType !== 'Trainee') return '';
         const st = suiteStatus(), url = String((__ul && __ul.suite && __ul.suite.paymentUrl) || '');
         if (st === 'approved') return `<div class="tp-suite on"><b>♛ Full Suite member</b><span>Every training and lesson is unlocked for you.</span></div>`;
-        if (coPrice('suite')) return `<div class="tp-suite"><b>♛ Full Suite</b><span>Unlock every Suite and lesson with one payment.</span>
+        if (coPrice('suite')) return `<div class="tp-suite"><b>♛ Full Suite</b><span>Unlock every Suite and lesson with one payment.${coPrice('suite').sale ? ` <b>${escapeHtml(coPrice('suite').sale.label)}.</b>` : ''}</span>
             <div class="tp-suite-act">${coPending('suite') ? '<span class="tp-btn off sm">Payment being confirmed</span>'
                 : `<button type="button" class="tp-btn gold sm" onclick="VCCheckout.open('suite', 'Full Suite: everything', afterCheckout)">Unlock everything · ${VCCheckout.labelHtml('suite')}</button>`}</div></div>`;
         return `<div class="tp-suite"><b>♛ Full Suite</b><span>Unlock every training and lesson with one payment.</span>
@@ -1493,8 +1503,8 @@
         { title: 'Cross-Practice Legal VA Mastery', note: '',
           keys: ['LITIGATION', 'MASS TORT', 'BUSINESS LAW', 'ESTATE PLANNING', 'FAMILY LAW', 'IMMIGRATION LAW', 'INTELLECTUAL PROPERTY LAW', 'REAL ESTATE LAW'] },
         { title: 'Multi-Niche Mastery', note: '',
-          keys: ['EA  PA TRAINING-OUTSOURCED MANP', 'FREE UPSKILL PROGRAMS', 'CLIENT INTERVIEW PREP',
-                 'FLASH CARDS', 'BOOKKEEPING', 'WEBSITE MANAGEMENT', 'SOCIAL MEDIA MANAGEMENT'] }   // (📬 Your Daily Digest in Social Media Management's old place, the trainer's swap)
+          keys: ['AGENTIC AI', 'EA  PA TRAINING-OUTSOURCED MANP', 'FREE UPSKILL PROGRAMS', 'CLIENT INTERVIEW PREP',
+                 'FLASH CARDS', 'BOOKKEEPING', 'WEBSITE MANAGEMENT', 'SOCIAL MEDIA MANAGEMENT', 'LEAD GENERATION OUTREACH', 'AUTOMATION UPSKILL'] }   // (📬 Your Daily Digest in Social Media Management's old place, the trainer's swap)
     ];
     // How many across, so a group's last row is not a stub. Four is the default
     // and the widest the cards look right at; three when the count divides by

@@ -14,7 +14,8 @@ import { pathToFileURL } from 'node:url';
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'funnel-'));
 const put = (name, text) => { const p = path.join(tmp, name); fs.writeFileSync(p, text); return pathToFileURL(p).href; };
 const utilsUrl = put('_utils.mjs', fs.readFileSync('functions/_utils.js', 'utf8'));
-const fn = await import(put('funnel-api.mjs', fs.readFileSync('functions/api/funnel.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`)));
+const salesUrl = put('_sales.mjs', fs.readFileSync('functions/_sales.js', 'utf8'));
+const fn = await import(put('funnel-api.mjs', fs.readFileSync('functions/api/funnel.js', 'utf8').replace("'../_sales.js'", `'${salesUrl}'`).replace("'../_utils.js'", `'${utilsUrl}'`)));
 const u = await import(utilsUrl);
 
 const sql = new DatabaseSync(':memory:');

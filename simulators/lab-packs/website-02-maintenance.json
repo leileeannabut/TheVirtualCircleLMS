@@ -1,0 +1,223 @@
+{
+ "title": "Keep Harbor Yoga Online",
+ "skill": "Backups, safe updates, security checks and outage response",
+ "minutes": 30,
+ "brief": "You maintain Harbor Yoga's website for Nadia. Bookings come in every day. Theo, the developer, handles code. You have a list of renewal dates and a change log.",
+ "tasks": [
+  {
+   "type": "choose",
+   "title": "The backup plan",
+   "prompt": "Which plan do you suggest for a site with daily bookings?",
+   "points": 10,
+   "options": [
+    {
+     "text": "Pictures only, every week",
+     "best": false,
+     "feedback": "The bookings are in the database."
+    },
+    {
+     "text": "None, because the host is reliable",
+     "best": false,
+     "feedback": "Even good hosts fail."
+    },
+    {
+     "text": "Monthly, saved on the same server",
+     "best": false,
+     "feedback": "You could lose a month, and both copies at once."
+    },
+    {
+     "text": "Daily, files and database, stored somewhere else, tested twice a year",
+     "best": true,
+     "feedback": "Recent, complete, separate and proven."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "The update routine",
+   "prompt": "Put the steps in order.",
+   "points": 10,
+   "steps": [
+    "Pick a quiet time and tell Nadia",
+    "Take a fresh backup",
+    "Update one plugin",
+    "Test the home page, booking and form",
+    "Write it in the log, then do the next one"
+   ],
+   "why": "One change at a time means one suspect."
+  },
+  {
+   "type": "match",
+   "title": "Read the error",
+   "prompt": "Match the message to the first thing to do.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "404 on one page",
+     "right": "Restore the page or add a redirect"
+    },
+    {
+     "left": "503 on every page",
+     "right": "Check the host's status, and report it"
+    },
+    {
+     "left": "\"Not secure\" warning",
+     "right": "Check whether the certificate has expired"
+    },
+    {
+     "left": "\"Server not found\"",
+     "right": "Check if the domain has expired"
+    }
+   ],
+   "why": "Errors are clues."
+  },
+  {
+   "type": "sort",
+   "title": "Safe or risky?",
+   "prompt": "Sort what you find on a security check.",
+   "points": 12,
+   "buckets": [
+    "Fine",
+    "Fix it this week"
+   ],
+   "items": [
+    {
+     "text": "A designer who left last year is still an administrator",
+     "bucket": 1,
+     "why": "Take away the access today."
+    },
+    {
+     "text": "Two-step sign-in is on for Nadia",
+     "bucket": 0,
+     "why": "Good."
+    },
+    {
+     "text": "Three plugins that nobody uses, last updated in 2023",
+     "bucket": 1,
+     "why": "Ask to remove them."
+    },
+    {
+     "text": "The same password for the site and the email",
+     "bucket": 1,
+     "why": "One leak opens both."
+    },
+    {
+     "text": "The certificate renews by itself",
+     "bucket": 0,
+     "why": "Good. Check the date anyway."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "The expiry letter",
+   "prompt": "A letter arrives. Compare it with your list.",
+   "points": 12,
+   "source": {
+    "title": "The letter and your list",
+    "text": "LETTER: \"Domain Service Bureau. harboryoga.example expires soon! Pay $89 now.\"\nYOUR LIST: Domain with NameHarbor. Renews November 14. Cost: $15 a year. Auto-renew: on."
+   },
+   "fields": [
+    {
+     "label": "Which company really holds the domain?",
+     "kind": "text",
+     "accept": [
+      "NameHarbor",
+      "Name Harbor"
+     ],
+     "why": "It's on your list, and you can check in the account."
+    },
+    {
+     "label": "How much more does the letter ask for than the real price?",
+     "kind": "money",
+     "accept": [
+      "74"
+     ],
+     "why": "89 - 15 = 74."
+    },
+    {
+     "label": "Do you pay it? Yes or no",
+     "kind": "text",
+     "accept": [
+      "No"
+     ],
+     "why": "Tell Nadia, and keep a copy."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "The site is down",
+   "prompt": "Nadia calls: \"The website's gone!\" Put your first steps in order.",
+   "points": 10,
+   "steps": [
+    "Open it on a phone, using mobile data",
+    "Take a screenshot of the error",
+    "Check the domain date, the host's status page and the log",
+    "Tell Nadia what you know",
+    "Report it to the host or Theo"
+   ],
+   "why": "Find out how big it is before you act."
+  },
+  {
+   "type": "spot",
+   "title": "Judge the outage log",
+   "prompt": "A helper handled last month's outage. Mark what went wrong.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "8:02 Checked on a phone. Down for everyone",
+     "bad": false,
+     "why": "Right first step."
+    },
+    {
+     "text": "8:05 Updated all 12 plugins to see if it helped",
+     "bad": true,
+     "why": "Changes in the middle of a problem add new problems."
+    },
+    {
+     "text": "8:30 No news yet, so didn't write to Nadia",
+     "bad": true,
+     "why": "Write anyway. Silence is worse."
+    },
+    {
+     "text": "9:10 Site back. Tested booking and the form",
+     "bad": false,
+     "why": "Good."
+    },
+    {
+     "text": "9:15 Closed. No notes",
+     "bad": true,
+     "why": "What happened, and what will prevent it?"
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "The update",
+   "prompt": "The site has been down for everyone since 7:40. The host says it's a server problem. Your ticket is 8812. Write to Nadia at 8:00.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says what's known: down for everyone, since when, and why",
+     "points": 6
+    },
+    {
+     "criterion": "Says what's being done, with the ticket number",
+     "points": 5
+    },
+    {
+     "criterion": "Says when you'll write next",
+     "points": 5
+    },
+    {
+     "criterion": "Is calm, with something useful she can do now",
+     "points": 4
+    }
+   ],
+   "model": "Hi Nadia, the site has been down for everyone since about 7:40. It's a server problem at the host. I've reported it (ticket 8812), and I'm watching it.\nI'll write again at 8:30, even if nothing has changed.\nMeanwhile, could you post on Instagram that people can book by phone?"
+  }
+ ],
+ "lesson": "website-02-maintenance",
+ "pass": 80
+}

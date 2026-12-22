@@ -172,7 +172,17 @@
      "text": "Note: Logos like BCBS or UHC do not automatically mean non-ERISA."
     }
    ],
-   "notes": "This table is the core distinction. A self-funded plan is paid directly by the employer, is governed by federal ERISA, and is the hardest lien to reduce. A fully insured plan is paid by an insurance company, is governed by state law, and is easier. Now the note: a logo like BCBS or UHC does not automatically mean non-ERISA. Big carriers often just administer self-funded employer plans, so never decide the plan type from the card alone."
+   "notes": "This table is the core distinction. A self-funded plan is paid directly by the employer, is governed by federal ERISA, and is the hardest lien to reduce. A fully insured plan is paid by an insurance company, is governed by state law, and is easier. Now the note: a logo like BCBS or UHC does not automatically mean non-ERISA. Big carriers often just administer self-funded employer plans, so never decide the plan type from the card alone.",
+   "check": {
+    "q": "Which plan is usually hardest to negotiate?",
+    "options": [
+     "A self-funded ERISA plan",
+     "A fully insured plan",
+     "A plan under state law"
+    ],
+    "answer": 0,
+    "why": "The employer's own money pays, and federal law applies."
+   }
   },
   {
    "layout": "content",
@@ -478,7 +488,17 @@
      "text": "⚠️ If unclear: ➡️ Call Carrier and ask: \"Is this an ASO/Self-funded Employer Plan?\""
     }
    ],
-   "notes": "If the answer is yes, it is ASO or self-funded, so ERISA applies and you treat the carrier like a TPA. If the answer is no, it is fully insured, not ERISA, and state-regulated, so you handle it as a traditional insurance lien. If it is unclear, do not guess. Call the carrier and ask the exact question on the slide: is this an ASO or self-funded employer plan?"
+   "notes": "If the answer is yes, it is ASO or self-funded, so ERISA applies and you treat the carrier like a TPA. If the answer is no, it is fully insured, not ERISA, and state-regulated, so you handle it as a traditional insurance lien. If it is unclear, do not guess. Call the carrier and ask the exact question on the slide: is this an ASO or self-funded employer plan?",
+   "check": {
+    "q": "A card says \"Aetna\". Is it an ERISA plan?",
+    "options": [
+     "Ask if it's self-funded",
+     "Yes, all big carriers are",
+     "No, carriers never are"
+    ],
+    "answer": 0,
+    "why": "The logo doesn't tell you. One question to the carrier does."
+   }
   },
   {
    "layout": "content",
@@ -827,7 +847,17 @@
      ]
     }
    ],
-   "notes": "Now the recovery vendors, starting with the Rawlings Company. Their letters may say on behalf of the health plan, or subrogation and reimbursement. Rawlings is a recovery and subrogation vendor, not the ERISA plan administrator. Request the plan documents from the actual TPA or the employer. The negotiation tip is worth remembering: they enforce liens, but they do not control the ERISA rules."
+   "notes": "Now the recovery vendors, starting with the Rawlings Company. Their letters may say on behalf of the health plan, or subrogation and reimbursement. Rawlings is a recovery and subrogation vendor, not the ERISA plan administrator. Request the plan documents from the actual TPA or the employer. The negotiation tip is worth remembering: they enforce liens, but they do not control the ERISA rules.",
+   "check": {
+    "q": "What is the Rawlings Company's role?",
+    "options": [
+     "Recovering money for plans",
+     "Running the ERISA plan",
+     "Treating the client"
+    ],
+    "answer": 0,
+    "why": "It's a vendor. The plan sets the rules."
+   }
   },
   {
    "layout": "content",
@@ -1183,7 +1213,17 @@
      "text": "ERISA = Same Rules across all States (federal). Non-ERISA = State Rules vary; you must know each State's Lien and Subrogation Laws."
     }
    ],
-   "notes": "Georgia has a very hospital-friendly lien statute; hospital liens must be paid before the client, and Medicaid liens are negotiable but paperwork-heavy. In Texas, hospital liens are extremely powerful, LOP providers often refuse reductions unless the settlement is very low, and Medicaid uses a state schedule. The summary: ERISA rules are the same everywhere, but for non-ERISA plans you must know each state's laws."
+   "notes": "Georgia has a very hospital-friendly lien statute; hospital liens must be paid before the client, and Medicaid liens are negotiable but paperwork-heavy. In Texas, hospital liens are extremely powerful, LOP providers often refuse reductions unless the settlement is very low, and Medicaid uses a state schedule. The summary: ERISA rules are the same everywhere, but for non-ERISA plans you must know each state's laws.",
+   "check": {
+    "q": "Which liens follow the same rules in every state?",
+    "options": [
+     "ERISA",
+     "Hospital",
+     "Medicaid"
+    ],
+    "answer": 0,
+    "why": "ERISA is federal. Hospital and Medicaid rules change by state."
+   }
   },
   {
    "layout": "content",
@@ -1833,7 +1873,17 @@
      "text": "Type of Program: Federal Health Program for Railroad Workers"
     }
    ],
-   "notes": "Railroad Medicare and RRB health benefits cover railroad employees, retirees and dependents. It is a dual system. The Medicare portion follows Medicare Secondary Payer rules and carries a statutory lien. The private RRB portion has mandatory reimbursement and may fall under ERISA. So you need to know which portion paid the bills before you decide how to handle the lien."
+   "notes": "Railroad Medicare and RRB health benefits cover railroad employees, retirees and dependents. It is a dual system. The Medicare portion follows Medicare Secondary Payer rules and carries a statutory lien. The private RRB portion has mandatory reimbursement and may fall under ERISA. So you need to know which portion paid the bills before you decide how to handle the lien.",
+   "check": {
+    "q": "Who is covered by the Railroad Retirement Board program?",
+    "options": [
+     "Railroad workers and retirees",
+     "Anyone who travels by train",
+     "Truck and bus drivers"
+    ],
+    "answer": 0,
+    "why": "Its Medicare part follows Medicare's repayment rules."
+   }
   },
   {
    "layout": "content",
@@ -2059,82 +2109,6 @@
    "notes": "Here are two cheat sheets to keep at your desk. On the left, the Government Health Plans and Lien Cheat Sheet gives a quick reference of each plan, who it covers, its lien type and whether ERISA applies. On the right, the Private ERISA Health Plans Cheat Sheet summarizes coverage rules, subrogation rights, negotiation strategies and a comparison with government plans. Use them as a quick check, not a replacement for the plan documents."
   },
   {
-   "layout": "practice",
-   "kicker": "🧪 Practical",
-   "practice": {
-    "tool": "lab",
-    "pack": "lien-negotiator-part-2",
-    "title": "ERISA and Government Liens",
-    "note": "6 tasks · about 20 minutes"
-   },
-   "title": "Practical: ERISA and Government Liens",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "In the Skills Lab you'll handle the hardest liens:"
-    },
-    {
-     "type": "list",
-     "items": [
-      "Spot the ERISA clues",
-      "Match government plans to who runs them",
-      "Put the Medicare steps in order",
-      "Put the ERISA escalation steps in order",
-      "Review VA charges for relatedness",
-      "Write the lien summary line for the attorney"
-     ]
-    }
-   ],
-   "notes": "Open the Skills Lab for this lesson's Practical. You'll spot ERISA clues, match government plans, order the Medicare and ERISA escalation steps, review VA charges, and write a lien summary that our AI coach scores. Aim for eighty percent, then come back for the Knowledge Check."
-  },
-  {
-   "layout": "kc",
-   "kicker": "✅ Knowledge Check",
-   "title": "Knowledge Check",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "12 questions on everything in this lesson."
-    },
-    {
-     "type": "callout",
-     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
-    }
-   ],
-   "notes": "This is your Knowledge Check for The Lien Negotiator Role Part 2. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
-  },
-  {
-   "layout": "content",
-   "kicker": "Wrap-Up",
-   "title": "Key Takeaways",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Early Identification prevents Settlement Delays",
-      "ERISA Liens Override State Law",
-      "Documentation & Authorization are essential"
-     ]
-    }
-   ],
-   "notes": "Let's lock in the takeaways. Early identification prevents settlement delays. ERISA liens override state law. Documentation and authorization are essential. Negotiation is possible but limited, so always escalate to the attorney. And compliance ensures smooth disbursement. If you remember one thing, it is that finding ERISA late is what causes held settlements. Next, we look at some real sample documents."
-  },
-  {
-   "layout": "content",
-   "kicker": "Wrap-Up",
-   "title": "Key Takeaways",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Negotiation is possible but limited → always escalate to Attorney",
-      "Compliance ensures Smooth Disbursement"
-     ]
-    }
-   ],
-   "notes": "Let's lock in the takeaways. Early identification prevents settlement delays. ERISA liens override state law. Documentation and authorization are essential. Negotiation is possible but limited, so always escalate to the attorney. And compliance ensures smooth disbursement. If you remember one thing, it is that finding ERISA late is what causes held settlements. Next, we look at some real sample documents."
-  },
-  {
    "layout": "content",
    "kicker": "Sample",
    "title": "Sample: ERISA Reduction Form to Complete",
@@ -2229,7 +2203,17 @@
      ]
     }
    ],
-   "notes": "This slide tells you which plans to chase. The big four, private ERISA, Medicare, the VA and TRICARE, are priority: send a letter of representation automatically, whether or not a lien notice arrives, because they have absolute recovery rights. Medicaid, PEBA in South Carolina and Marketplace plans like Ambetter are non-priority: wait for a lien notice. Minor settlements may still need early attention."
+   "notes": "This slide tells you which plans to chase. The big four, private ERISA, Medicare, the VA and TRICARE, are priority: send a letter of representation automatically, whether or not a lien notice arrives, because they have absolute recovery rights. Medicaid, PEBA in South Carolina and Marketplace plans like Ambetter are non-priority: wait for a lien notice. Minor settlements may still need early attention.",
+   "check": {
+    "q": "A client has TRICARE. No lien notice has come. What do you do?",
+    "options": [
+     "Send the letter of representation",
+     "Wait for the lien notice",
+     "Treat it as low priority"
+    ],
+    "answer": 0,
+    "why": "Priority plans have strong rights, so make contact early."
+   }
   },
   {
    "layout": "content",
@@ -2447,7 +2431,17 @@
      ]
     }
    ],
-   "notes": "Step four is reviewing and disputing unrelated charges. Carefully review the CPL for unrelated treatment, pre-existing conditions and incorrect dates of service. If needed, submit disputes with medical records, physician statements or a timeline clarification. The pinned note is the one to remember: this is the only stage where reductions are possible, so do the review thoroughly before the final demand is issued."
+   "notes": "Step four is reviewing and disputing unrelated charges. Carefully review the CPL for unrelated treatment, pre-existing conditions and incorrect dates of service. If needed, submit disputes with medical records, physician statements or a timeline clarification. The pinned note is the one to remember: this is the only stage where reductions are possible, so do the review thoroughly before the final demand is issued.",
+   "check": {
+    "q": "Which charge would you dispute on a CPL?",
+    "options": [
+     "Treatment for an old injury",
+     "The ER visit on the crash date",
+     "An X-ray of the injured knee"
+    ],
+    "answer": 0,
+    "why": "Unrelated care, old conditions and wrong dates can come off."
+   }
   },
   {
    "layout": "content",
@@ -2736,7 +2730,17 @@
      ]
     }
    ],
-   "notes": "Now the VA workflow. Step one is identifying VA coverage. Determine whether the client received care at a VA hospital or VA clinic. Only accident-related care is subject to the lien. Check EOBs, VA medical records or provider letters to find out where the client was treated."
+   "notes": "Now the VA workflow. Step one is identifying VA coverage. Determine whether the client received care at a VA hospital or VA clinic. Only accident-related care is subject to the lien. Check EOBs, VA medical records or provider letters to find out where the client was treated.",
+   "check": {
+    "q": "What is the first question for a possible VA lien?",
+    "options": [
+     "Did they get care at a VA facility?",
+     "Did they serve overseas?",
+     "Do they own their own home?"
+    ],
+    "answer": 0,
+    "why": "Service alone doesn't create a lien. VA-paid care can."
+   }
   },
   {
    "layout": "content",
@@ -3142,6 +3146,82 @@
     }
    ],
    "notes": "This page shows more of the summary of medical expenses, the lien itemization. Itemizations often run several pages, so go through every line, not just the total. Check the dates of service, providers and amounts against the records. This line-by-line review is where unrelated charges are found and where most legitimate reductions start."
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "lien-negotiator-part-2",
+    "title": "ERISA and Government Liens",
+    "note": "6 tasks · about 20 minutes"
+   },
+   "title": "Practical: ERISA and Government Liens",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In the Skills Lab you'll handle the hardest liens:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Spot the ERISA clues",
+      "Match government plans to who runs them",
+      "Put the Medicare steps in order",
+      "Put the ERISA escalation steps in order",
+      "Review VA charges for relatedness",
+      "Write the lien summary line for the attorney"
+     ]
+    }
+   ],
+   "notes": "Open the Skills Lab for this lesson's Practical. You'll spot ERISA clues, match government plans, order the Medicare and ERISA escalation steps, review VA charges, and write a lien summary that our AI coach scores. Aim for eighty percent, then come back for the Knowledge Check."
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for The Lien Negotiator Role Part 2. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
+  },
+  {
+   "layout": "content",
+   "kicker": "Wrap-Up",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Early Identification prevents Settlement Delays",
+      "ERISA Liens Override State Law",
+      "Documentation & Authorization are essential"
+     ]
+    }
+   ],
+   "notes": "Let's lock in the takeaways. Early identification prevents settlement delays. ERISA liens override state law. Documentation and authorization are essential. Negotiation is possible but limited, so always escalate to the attorney. And compliance ensures smooth disbursement. If you remember one thing, it is that finding ERISA late is what causes held settlements."
+  },
+  {
+   "layout": "content",
+   "kicker": "Wrap-Up",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Negotiation is possible but limited → always escalate to Attorney",
+      "Compliance ensures Smooth Disbursement"
+     ]
+    }
+   ],
+   "notes": "Let's lock in the takeaways. Early identification prevents settlement delays. ERISA liens override state law. Documentation and authorization are essential. Negotiation is possible but limited, so always escalate to the attorney. And compliance ensures smooth disbursement. If you remember one thing, it is that finding ERISA late is what causes held settlements."
   },
   {
    "layout": "section",

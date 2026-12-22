@@ -1,0 +1,230 @@
+{
+ "title": "A Busy Day in the Comments",
+ "skill": "Sorting messages, complaint replies, escalation and monthly reports",
+ "minutes": 30,
+ "brief": "It's Saturday at Tidewell. You look after the page. Marco is with a customer, but you can call him for anything serious. The goal this month is 8 more midweek bookings.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Four piles",
+   "prompt": "Sort the comments.",
+   "points": 12,
+   "buckets": [
+    "Thank",
+    "Answer",
+    "Fix in private",
+    "Call Marco now"
+   ],
+   "items": [
+    {
+     "text": "\"Biscuit looks amazing!\"",
+     "bucket": 0,
+     "why": "A warm line is enough."
+    },
+    {
+     "text": "\"Do you take puppies?\"",
+     "bucket": 1,
+     "why": "Use the approved answers."
+    },
+    {
+     "text": "\"You cancelled on me twice this month.\"",
+     "bucket": 2,
+     "why": "Say sorry, then message them."
+    },
+    {
+     "text": "\"My dog came home with a cut. Calling my lawyer.\"",
+     "bucket": 3,
+     "why": "An injury and a lawyer are never yours alone."
+    },
+    {
+     "text": "\"I'm a reporter with the local paper. Can we talk?\"",
+     "bucket": 3,
+     "why": "Marco decides who speaks."
+    },
+    {
+     "text": "\"How much is a full groom?\"",
+     "bucket": 1,
+     "why": "$60, from the price list."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Hide, keep or call?",
+   "prompt": "Match the comment to the action.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "\"A bit expensive for me.\"",
+     "right": "Keep it, and reply politely"
+    },
+    {
+     "left": "\"Earn $5,000 a week, click here!\"",
+     "right": "Hide it as spam"
+    },
+    {
+     "left": "\"I know where you park your car.\"",
+     "right": "Screenshot it and call Marco"
+    },
+    {
+     "left": "\"Dee's number is 555-0142.\"",
+     "right": "Hide it to protect her privacy"
+    }
+   ],
+   "why": "Honest criticism stays."
+  },
+  {
+   "type": "choose",
+   "title": "The public reply",
+   "prompt": "\"Waited 50 minutes with a scared dog. Never again.\" Choose the reply.",
+   "points": 10,
+   "options": [
+    {
+     "text": "\"Sorry for any inconvenience.\"",
+     "best": false,
+     "feedback": "It sounds like a machine."
+    },
+    {
+     "text": "Delete the comment",
+     "best": false,
+     "feedback": "She'll come back louder."
+    },
+    {
+     "text": "\"You were late, so the wait was not our fault.\"",
+     "best": false,
+     "feedback": "Readers see blame."
+    },
+    {
+     "text": "\"Hi Dee, I'm sorry. Fifty minutes is too long for a nervous dog. I've messaged you so we can make it right.\"",
+     "best": true,
+     "feedback": "Name, sorry, private, fix."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The warning message",
+   "prompt": "A private message says, \"Your page breaks our rules and will be deleted in 24 hours. Confirm your password here.\" What do you do?",
+   "points": 10,
+   "options": [
+    {
+     "text": "Don't click. Check for notices inside the app's own settings, and tell Marco",
+     "best": true,
+     "feedback": "Real notices are in the app."
+    },
+    {
+     "text": "Reply and ask for more time",
+     "best": false,
+     "feedback": "You'd be talking to the thief."
+    },
+    {
+     "text": "Click quickly, since there's little time",
+     "best": false,
+     "feedback": "The hurry is the trick."
+    },
+    {
+     "text": "Send the password but not the code",
+     "best": false,
+     "feedback": "Never share either."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "The storm",
+   "prompt": "Forty angry comments arrive in an hour about a video. What do you do?",
+   "points": 10,
+   "steps": [
+    "Pause all scheduled posts",
+    "Take screenshots and call Marco",
+    "Agree on one short, true statement",
+    "Give the same answer everywhere",
+    "Write down what happened and what changes"
+   ],
+   "why": "Stop, collect, call, then one answer."
+  },
+  {
+   "type": "fields",
+   "title": "Read the numbers",
+   "prompt": "Work out the results for one post.",
+   "points": 12,
+   "source": {
+    "title": "Calm Tuesdays",
+    "text": "Reach: 1,200\nLikes, saves, shares and comments: 60\nClicks to the booking page: 30\nBookings: 6"
+   },
+   "fields": [
+    {
+     "label": "Engagement as a percent of reach (number only)",
+     "kind": "number",
+     "accept": [
+      "5"
+     ],
+     "why": "60 / 1,200 = 5%."
+    },
+    {
+     "label": "What percent of clicks became bookings? (number only)",
+     "kind": "number",
+     "accept": [
+      "20"
+     ],
+     "why": "6 / 30 = 20%."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "What next?",
+   "prompt": "The hat post: 9,000 reached, 0 bookings. Calm Tuesdays: 1,200 reached, 6 bookings. What do you suggest for June?",
+   "points": 10,
+   "options": [
+    {
+     "text": "Stop posting",
+     "best": false,
+     "feedback": "Six bookings came from one post."
+    },
+    {
+     "text": "More calm Tuesdays, and a hat now and then",
+     "best": true,
+     "feedback": "It follows the goal."
+    },
+    {
+     "text": "Only hats, since they reach the most",
+     "best": false,
+     "feedback": "Reach didn't fill one slot."
+    },
+    {
+     "text": "Buy followers",
+     "best": false,
+     "feedback": "They won't bring a dog."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "The five-line report",
+   "prompt": "Write May's report for Marco. Goal: 8 more midweek bookings. Result: 9. Calm Tuesdays brought 6. Shampoo posts got no clicks. Eleven people asked about puppies.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Starts with the goal and the result",
+     "points": 5
+    },
+    {
+     "criterion": "Says honestly what worked and what didn't",
+     "points": 5
+    },
+    {
+     "criterion": "Uses what people asked to suggest something",
+     "points": 5
+    },
+    {
+     "criterion": "Is about five lines, and ends with a question for Marco",
+     "points": 5
+    }
+   ],
+   "model": "Goal: 8 more midweek bookings. May: 9.\nWorked: calm Tuesdays. One post brought 6 bookings.\nDidn't: three shampoo posts, no clicks.\nPeople asked: do you take puppies? (11 times)\nJune: two calm posts a week, and one about a puppy's first visit. Is that OK with you?"
+  }
+ ],
+ "lesson": "social-media-03-community",
+ "pass": 80
+}

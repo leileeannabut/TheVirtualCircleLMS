@@ -28,6 +28,8 @@ export const KEY_FACTS = [
 export const SUITE_NOTES = {
     'VA FOUNDATIONS': { about: 'The habits, tools and client manners every VA is hired for: how a remote VA works with a firm, email, calls, tasks and deadlines.',
         learn: ['How a remote VA works with a law firm, day to day', 'Email, calls and the tools firms expect you to know', 'Managing tasks, files and deadlines without reminders'] },
+    'AGENTIC AI': { about: 'AI agents for VAs: what they are, how to plan, build and test one for a client, and how to supervise it safely. No coding needed.',
+        learn: ['What an AI agent is, and which jobs suit one', 'Writing the brief, setting limits and testing a workflow', 'Daily checks, privacy and offering it as a service'] },
     'STANDARD TRAINING': { about: 'The legal VA foundations: law-firm workflows, client communication, calendaring and documents.',
         learn: ['How a law firm runs its cases', 'Client calls and emails to firm standard', 'Calendaring and document basics'] },
     'CM TRAINING': { about: 'Personal injury case management from intake through treatment, demand and settlement.',
@@ -82,7 +84,7 @@ export const FAQS = [
 // "a" or "an" before a word
 export const an = (w) => (/^[aeiou]/i.test(String(w || '').trim()) ? 'an ' : 'a ') + w;
 // The Suites the posts and articles feature first (the core legal VA niches), then every other Suite in the site's order
-export const FEATURED = ['CM TRAINING', 'MEDSUM AND DEMAND', 'VA FOUNDATIONS', 'REVISED EA PA TRAINING', 'CALENDAR MANAGEMENT TRAINING', 'IMMIGRATION LAW', 'LITIGATION',
+export const FEATURED = ['AGENTIC AI', 'CM TRAINING', 'MEDSUM AND DEMAND', 'VA FOUNDATIONS', 'REVISED EA PA TRAINING', 'CALENDAR MANAGEMENT TRAINING', 'IMMIGRATION LAW', 'LITIGATION',
     'PROPERTY DAMAGE', 'STANDARD TRAINING', 'LIEN NEGOTIATION', 'LIEN VERIFICATION', 'SETTLEMENTS CLOSING', 'HEALTH SUBRO', 'MASS TORT', 'FAMILY LAW', 'ESTATE PLANNING'];
 export const featuredFirst = (suites) => [...(suites || [])].sort((a, b) => {
     const i = FEATURED.indexOf(a.key), j = FEATURED.indexOf(b.key);

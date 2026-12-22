@@ -14,6 +14,7 @@
 // over the same days.
 //
 // Table (TRAINING_DB, made on first use): funnel_events (sid, step, src, day, created_at), PRIMARY KEY (sid, step).
+import { salesOf, withSales } from '../_sales.js';
 import { json, requireSession, isMaster, originAllowed } from '../_utils.js';
 
 // the funnel in order (the admin view's bars); free_claimed is counted too but sits beside the chain (a launch slot, no payment)
@@ -74,9 +75,11 @@ export async function offers(db) {
     try { topics = (await db.prepare(`SELECT key, name, sort_order FROM topics ORDER BY sort_order, name`).all()).results || []; } catch (e) { /* no topics table */ }
     try { prices = (await db.prepare(`SELECT item, php, php_was FROM prices`).all()).results || []; } catch (e) { /* no prices yet */ }
     const p = Object.fromEntries(prices.map((r) => [r.item, { php: r.php || null, phpWas: r.php_was && r.php && r.php_was > r.php ? r.php_was : null }]));
+    const sales = await salesOf(db), now = withSales(p, sales);
     const suites = topics.filter((t) => !NOT_SUITES.includes(t.key)).map((t) => ({ item: 'topic:' + t.key, key: t.key, name: t.name,
-        php: (p['topic:' + t.key] || {}).php || null, phpWas: (p['topic:' + t.key] || {}).phpWas || null }));
-    return { suites, full: p.suite || null };
+        php: (now['topic:' + t.key] || {}).php || null, phpWas: (now['topic:' + t.key] || {}).phpWas || null }));
+    const f = now.suite;
+    return { suites, full: f ? { php: f.php, phpWas: f.phpWas, ...(f.sale ? { sale: f.sale } : {}) } : null };
 }
 
 export async function onRequestGet({ request, env }) {

@@ -20,7 +20,7 @@
     "It isn't",
     "The claim depends on proving which product was implanted",
     "For billing only",
-    "To choose the court"
+    "It decides which court and which judge will hear the claim"
    ],
    "answer": 1,
    "why": "No product ID, no case."
@@ -31,7 +31,7 @@
    "options": [
     "The police report",
     "The operative report and the hospital's implant log",
-    "The pharmacy record",
+    "The pharmacy record and the insurance card on file with us",
     "Tax returns"
    ],
    "answer": 1,
@@ -80,7 +80,7 @@
     "Gym records",
     "Revision surgery reports and pathology of removed mesh",
     "Car insurance",
-    "School transcripts"
+    "School transcripts and letters of reference from an employer"
    ],
    "answer": 1,
    "why": "They show complications."
@@ -101,7 +101,7 @@
    "id": "q9",
    "q": "Who decides whether a client qualifies?",
    "options": [
-    "The legal assistant alone",
+    "The legal assistant who took the call, if the answers seem to fit",
     "The attorney or case review team, using the intake information",
     "The client",
     "The manufacturer"
@@ -120,6 +120,30 @@
    ],
    "answer": 1,
    "why": "Communicate key developments clearly."
+  },
+  {
+   "id": "q11",
+   "q": "A sticker's lot number has one character you can't read. You…",
+   "options": [
+    "Use the character that looks the most likely to be right",
+    "Leave the lot number out and say nothing",
+    "Mark it unreadable and request a clearer copy",
+    "Ask the client what it probably says"
+   ],
+   "answer": 2,
+   "why": "A guessed character can identify the wrong product. Say it's unreadable and get a better copy."
+  },
+  {
+   "id": "q12",
+   "q": "A deficiency letter arrives today. What's first?",
+   "options": [
+    "Calendar the cure deadline",
+    "Call the client for a new statement",
+    "Wait until every missing record arrives",
+    "Send the same fact sheet again"
+   ],
+   "answer": 0,
+   "why": "The deadline is running from the start, so it goes on the calendar before anything else."
   }
  ]
 }

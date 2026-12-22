@@ -179,6 +179,7 @@
         const nLessons = (key) => lessons.filter((l) => l.track === key).length;
         return `<p class="fi-note">Payment is per Suite: one price opens every lesson (day) in it and its program. Leave a price blank to not sell it in that currency. Fill in an <b>original</b> price to show a discount: subscribers see it struck through (<s>₱499</s> ₱299). Pesos are paid by GCash, GoTyme or bank transfer, dollars by Wise or PayPal.</p>
           <div class="fi-scroll"><table class="fi-table">${head}<tbody>${priceRow('suite', '♛ Full Suite (everything)')}</tbody></table></div>
+          ${Object.entries(data.sales || {}).map(([item, s]) => `<p class="fi-note">🏷 <b>On sale: ${esc(s.label)}</b> (${item === 'suite' ? 'Full Suite' : esc(item.replace('topic:', ''))}). The price above is the regular one; the sale is taken off it, and ends by itself. <button class="fi-btn ghost" onclick="fiStopSale('${esc(item)}')">End the sale now</button></p>`).join('')}
           <div class="fi-h">Suites</div><div class="fi-scroll"><table class="fi-table">${head}<tbody>${topics.map((t) => priceRow('topic:' + t.key, t.name + (nLessons(t.key) ? ` · ${nLessons(t.key)} lessons` : ''))).join('')}</tbody></table></div>
           <div class="fi-msg" id="fi-p-msg"></div>`;
     }
@@ -227,6 +228,14 @@
         try { const d = await (await fetch('/api/promo?view=admin', { credentials: 'include', cache: 'no-store' })).json(); promo = d && d.success ? d : null; } catch (e) { promo = null; }
         if (tab === 'promo') render();
     }
+    window.fiStopSale = async (item) => {
+        if (!confirm('End this sale now? The regular price is charged from this moment.')) return;
+        try {
+            const d = await (await fetch('/api/payments', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'STOP_SALE', item }) })).json();
+            if (!d.success) throw new Error(d.error || 'Not saved.');
+            delete data.sales[item]; render();
+        } catch (e) { alert(e.message); }
+    };
     window.fiPromo = async (action) => {
         const body = { action };
         if (action === 'START') { body.slots = document.getElementById('fi-pr-slots').value; body.days = document.getElementById('fi-pr-days').value;

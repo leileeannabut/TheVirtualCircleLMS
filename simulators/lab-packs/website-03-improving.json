@@ -1,0 +1,255 @@
+{
+ "title": "Improve Harbor Yoga",
+ "skill": "Search basics, usability, accessibility, forms, reports and quotes",
+ "minutes": 30,
+ "brief": "It's the end of June. You're improving Harbor Yoga's site in the town of Port Alder, and writing Nadia's monthly report. She pays for a monthly care plan.",
+ "tasks": [
+  {
+   "type": "choose",
+   "title": "The page title",
+   "prompt": "Pick the best title for the page about beginner classes.",
+   "points": 10,
+   "options": [
+    {
+     "text": "Home",
+     "best": false,
+     "feedback": "It says nothing."
+    },
+    {
+     "text": "Yoga yoga best yoga cheap yoga yoga near me",
+     "best": false,
+     "feedback": "Repeating words harms it, and people don't trust it."
+    },
+    {
+     "text": "Beginner Yoga Classes in Port Alder",
+     "best": true,
+     "feedback": "Harbor Yoga: what, where and who, in people's own words."
+    },
+    {
+     "text": "Our Offerings",
+     "best": false,
+     "feedback": "Nobody types that."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Helps or harms?",
+   "prompt": "Sort these search ideas.",
+   "points": 12,
+   "buckets": [
+    "Helps",
+    "Harms"
+   ],
+   "items": [
+    {
+     "text": "Answer the questions that beginners ask, on the page",
+     "bucket": 0,
+     "why": "Useful pages do well."
+    },
+    {
+     "text": "Buy 500 links for $20",
+     "bucket": 1,
+     "why": "It breaks the rules."
+    },
+    {
+     "text": "Give each page its own title",
+     "bucket": 0,
+     "why": "Clear for people and search engines."
+    },
+    {
+     "text": "Copy the text from another studio",
+     "bucket": 1,
+     "why": "It isn't yours, and it adds nothing."
+    },
+    {
+     "text": "Keep the hours the same on the map and the site",
+     "bucket": 0,
+     "why": "People trust it."
+    },
+    {
+     "text": "Write five reviews yourself",
+     "bucket": 1,
+     "why": "Fake reviews can cost the listing."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "The visitor test",
+   "prompt": "You try to book on a phone. Mark each problem.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "The home page takes 9 seconds to show a photo",
+     "bad": true,
+     "why": "Too slow. Compress it."
+    },
+    {
+     "text": "The Book button is at the top and says \"Book a class\"",
+     "bad": false,
+     "why": "Clear."
+    },
+    {
+     "text": "Class times are in pale grey on white",
+     "bad": true,
+     "why": "Hard to read for many people."
+    },
+    {
+     "text": "The form says only \"Error\" when the email is missing",
+     "bad": true,
+     "why": "Say what's missing."
+    },
+    {
+     "text": "After booking: \"See you Monday at 6:30 PM\"",
+     "bad": false,
+     "why": "A clear message."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "The quiet inbox",
+   "prompt": "You test the contact form.",
+   "points": 12,
+   "source": {
+    "title": "The test",
+    "text": "June 24: test message sent from the contact form.\nForm settings: send to info@oldharbor.example\nNadia's real address: hello@harboryoga.example\nForm records: 7 messages since May 20"
+   },
+   "fields": [
+    {
+     "label": "Which address should the form send to?",
+     "kind": "text",
+     "accept": [
+      "hello@harboryoga.example"
+     ],
+     "why": "The old address isn't used any more."
+    },
+    {
+     "label": "How many people are waiting for a reply?",
+     "kind": "number",
+     "accept": [
+      "7"
+     ],
+     "why": "They're in the form's own records. Send Nadia the list today."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Read the numbers",
+   "prompt": "Work out June's results.",
+   "points": 12,
+   "source": {
+    "title": "June",
+    "text": "Visitors: 500\nBookings: 65\nMay: 480 visitors, 48 bookings"
+   },
+   "fields": [
+    {
+     "label": "What percent of June visitors booked? (number only)",
+     "kind": "number",
+     "accept": [
+      "13"
+     ],
+     "why": "65 / 500 = 13%."
+    },
+    {
+     "label": "What percent booked in May? (number only)",
+     "kind": "number",
+     "accept": [
+      "10"
+     ],
+     "why": "48 / 480 = 10%."
+    },
+    {
+     "label": "How many more bookings than in May?",
+     "kind": "number",
+     "accept": [
+      "17"
+     ],
+     "why": "65 - 48."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Say it for Nadia",
+   "prompt": "Match the technical line to plain words.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "\"Updated booking plugin to 6.1\"",
+     "right": "The booking tool is up to date and tested"
+    },
+    {
+     "left": "\"Compressed hero image\"",
+     "right": "The home page opens faster on phones"
+    },
+    {
+     "left": "\"Added alt attributes\"",
+     "right": "Blind visitors can now follow the pictures"
+    },
+    {
+     "left": "\"Configured 301 redirect\"",
+     "right": "Old links now lead to the right page"
+    }
+   ],
+   "why": "Tell her what it means for the studio."
+  },
+  {
+   "type": "choose",
+   "title": "The extra request",
+   "prompt": "Nadia writes, \"Could you also add an online shop this week?\" It isn't in the plan. You…",
+   "points": 10,
+   "options": [
+    {
+     "text": "Do it for free this once",
+     "best": false,
+     "feedback": "It becomes the new normal."
+    },
+    {
+     "text": "Say no",
+     "best": false,
+     "feedback": "You lose good work."
+    },
+    {
+     "text": "Welcome the idea, and send a short quote with hours, dates and what's included",
+     "best": true,
+     "feedback": "She can decide, and you're both clear."
+    },
+    {
+     "text": "Start now, and discuss the money later",
+     "best": false,
+     "feedback": "That's how arguments begin."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "The care report",
+   "prompt": "Write June's report. Daily backups ran. You updated 4 tools and tested booking. You fixed the contact form (7 people were waiting). Bookings: 65, up from 48. The prices page is slow on phones: 1 hour to fix.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says what was looked after, in plain words",
+     "points": 5
+    },
+    {
+     "criterion": "Reports the form problem honestly, with the 7 people",
+     "points": 5
+    },
+    {
+     "criterion": "Gives the booking numbers, compared with May",
+     "points": 5
+    },
+    {
+     "criterion": "Suggests the next step, with the time, and asks for a yes",
+     "points": 5
+    }
+   ],
+   "model": "Hi Nadia, here's June:\nLooked after: backups ran each day. I updated 4 tools and tested booking after each one.\nFixed: the contact form was sending messages to an old address. 7 people were waiting. The list is attached, and the form now works.\nResults: 65 bookings, up from 48 in May.\nNext: the prices page is slow on phones. It needs about 1 hour. Shall I go ahead?"
+  }
+ ],
+ "lesson": "website-03-improving",
+ "pass": 80
+}

@@ -1,0 +1,501 @@
+{
+ "title": "Website 2: Backups, Updates & When the Site Goes Down",
+ "course": "Website Management",
+ "source": "tvc-original",
+ "track": "WEBSITE MANAGEMENT",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Website Management Suite",
+   "title": "Website Management for VAs",
+   "subtitle": "Backups, Updates & When the Site Goes Down",
+   "blocks": [],
+   "notes": "Welcome back. A website is a bit like a car. It runs for months without a word, and then stops on the worst possible morning. Today you'll learn the quiet work that prevents that, and what to do in the first ten minutes when it happens anyway. We're still with Nadia at Harbor Yoga."
+  },
+  {
+   "layout": "content",
+   "kicker": "Website Management for VAs",
+   "title": "What You'll Be Able to Do",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson, you can:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Set up backups, and prove that they work",
+      "Update a site in a safe order",
+      "Spot common security risks",
+      "Handle an outage calmly, in the right order"
+     ]
+    }
+   ],
+   "notes": "By the end of this lesson, you'll be able to do the following. Set up backups, and prove that they work. Update a site in a safe order. Spot common security risks. Handle an outage calmly, in the right order."
+  },
+  {
+   "layout": "content",
+   "kicker": "Website Management for VAs",
+   "title": "Agenda",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Backups First",
+      "2. Updates Without Tears",
+      "3. Keep It Safe",
+      "4. When the Site Is Down",
+      "Practical, Knowledge Check and Key Takeaways"
+     ]
+    }
+   ],
+   "notes": "There are 4 parts today. Backups First. Updates Without Tears. Keep It Safe. When the Site Is Down. Then you'll practice, and check what you remember."
+  },
+  {
+   "layout": "section",
+   "title": "Part 1: Backups First",
+   "blocks": [],
+   "notes": "If you remember one thing from this lesson, let it be this. Never touch anything big without a backup.",
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "What a Good Backup Is",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Recent",
+       "text": "Daily for a shop or bookings. Weekly for a quiet site"
+      },
+      {
+       "title": "Somewhere else",
+       "text": "Not only on the same server"
+      },
+      {
+       "title": "Complete",
+       "text": "Files and database, both"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "How much work can we afford to lose? That's how often to back up."
+    }
+   ],
+   "notes": "A good backup has three qualities. It's recent. It's somewhere else, not only on the same server, because if the server dies, both die. And it's complete, which means the files and the database. The database holds the words, the orders, the bookings. A folder of pictures isn't a backup of a website.",
+   "check": {
+    "q": "Harbor Yoga takes bookings every day. How often should it be backed up?",
+    "options": [
+     "At least daily",
+     "Monthly",
+     "Once, when the site is built"
+    ],
+    "answer": 0,
+    "why": "A monthly backup could lose thirty days of bookings."
+   },
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "A Backup You Haven't Tested Is a Hope",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Restore to a test copy, never over the live site",
+      "Open three pages, a picture and a form",
+      "Write down the date, and how long it took"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Untested backups are hopes."
+    }
+   ],
+   "notes": "Lots of people find out that their backup was empty on the day they need it. So test it. Twice a year, ask the developer or the host to restore a copy to a test site. Not over the live one. Open three pages, a picture and a form. Then write the date down. Now it's not a hope. It's a backup.",
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "section",
+   "title": "Part 2: Updates Without Tears",
+   "blocks": [],
+   "notes": "Updates close holes that attackers already know about. But an update can also break something. So we do them in order.",
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "What Gets Updated",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Core",
+       "text": "The system itself"
+      },
+      {
+       "title": "Theme",
+       "text": "How it looks"
+      },
+      {
+       "title": "Plugins",
+       "text": "Extras: forms, booking, sliders"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Not used? Don't just switch it off. Ask to remove it."
+    }
+   ],
+   "notes": "On a site like WordPress, there are three layers. The core, which is the system itself. The theme, which is the look. And plugins, which add things like forms and booking. On Wix or Squarespace the company does most of this for you. On either, old and unused plugins are the weakest point. If you don't use it, ask to remove it.",
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The Safe Order",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Pick a quiet time, and tell the client",
+      "2. Take a fresh backup",
+      "3. Update one thing",
+      "4. Test: home page, booking, contact form, on a phone",
+      "5. Next one, then write it in the log"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "One at a time. Ten updates at once means ten suspects."
+    }
+   ],
+   "notes": "Here's the routine. Pick a quiet time, not Monday at nine. Back up. Read what the update says. Update one thing. Check the pages that make money: home, booking, contact form. Then the next one. One at a time. If you update ten plugins at once and the form breaks, you have ten suspects.",
+   "check": {
+    "q": "You updated the forms plugin and the contact form stopped working. What do you do?",
+    "options": [
+     "Go back to the earlier version, and tell the developer",
+     "Update the other plugins too",
+     "Remove the contact page"
+    ],
+    "answer": 0,
+    "why": "Undo the one thing that changed. That's why you do them one at a time."
+   },
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Tuesday, 6 AM",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "5:52",
+       "text": "Backup complete"
+      },
+      {
+       "title": "6:05",
+       "text": "Forms plugin updated. Test message arrived"
+      },
+      {
+       "title": "6:15",
+       "text": "Booking plugin updated. The Confirm button is dead"
+      },
+      {
+       "title": "6:20",
+       "text": "Rolled back. Booking works. Told Theo and Nadia"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Nobody noticed. That's what good maintenance looks like."
+    }
+   ],
+   "notes": "Let's follow one. It's Tuesday at six, and there are no classes until ten. Backup taken, five fifty-two. Forms plugin updated. Test message sent, and it arrived. Booking plugin updated. Test booking made. And the confirm button does nothing. Stop. Roll back that plugin. Test again, and it works. Then a note to Theo and to Nadia. Total time, thirty minutes. Customers affected, zero.",
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "section",
+   "title": "Part 3: Keep It Safe",
+   "blocks": [],
+   "notes": "Most attacks on small websites aren't personal. They're robots trying every door on the street. So lock the doors.",
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Five Locks",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "A password manager, and no reused passwords",
+      "Two-step sign-in for each administrator",
+      "Updates within days, not months",
+      "Remove access the day someone leaves",
+      "A secure connection (https), with the certificate renewed"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Old accounts are open windows."
+    }
+   ],
+   "notes": "Five simple locks stop most of it. Strong, different passwords in a password manager. Two-step sign-in. Updates on time. Fewer people with access. And the padlock, which means the site uses a secure connection. When someone leaves the team, take away their access that same day. Old accounts are open windows.",
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Fake Bills and Fake Warnings",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The letter",
+       "text": "\"URGENT: domain expiring. Pay $89 today.\""
+      },
+      {
+       "title": "Your list",
+       "text": "Registered with another company. Renews in November. $15"
+      },
+      {
+       "title": "Your action",
+       "text": "Don't pay. Tell Nadia, and keep a copy"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Never pay from the letter. Check the real account."
+    }
+   ],
+   "notes": "You'll get letters and emails that look official. Your domain is about to expire, pay eighty-nine dollars. Look closely. Is it the company that Nadia really uses? Check your list from lesson one. Many of these come from companies that want you to switch, or from thieves. Never pay from the letter. Sign in to the real account and look at the date there.",
+   "check": {
+    "q": "An email says that the hosting will be cut off today unless you pay by its link. What do you do?",
+    "options": [
+     "Sign in to the real host and look",
+     "Pay by the link, to be safe",
+     "Forward it to the visitors"
+    ],
+    "answer": 0,
+    "why": "If it's true, the real account will show it."
+   },
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Signs of a Hacked Site",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Pages or links that nobody made",
+      "Visitors sent somewhere else",
+      "An administrator nobody knows",
+      "A red warning in the browser"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Screenshot, call, change passwords. Don't start deleting."
+    }
+   ],
+   "notes": "How can you tell? Strange pages that you didn't make. Visitors sent to another site. New administrators you don't know. A warning from the browser or from Google. If you see one, don't start deleting. You could destroy the clues, and leave the back door open. Call the developer and the host, take screenshots, and change the passwords from a clean computer.",
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "section",
+   "title": "Part 4: When the Site Is Down",
+   "blocks": [],
+   "notes": "It's eight in the morning. Nadia calls. The website's gone! Take a breath. You have a list.",
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The First Ten Minutes",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Is it down for everyone? Try a phone on mobile data",
+      "2. Read the message, and take a screenshot",
+      "3. Check the domain date, the host's status page and your log",
+      "4. Tell the client, and call the host or the developer"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Everyone, or only you? Always start there."
+    }
+   ],
+   "notes": "First, is it down for everyone, or only for her? Open it on your phone, with wifi off. Second, read the error, and take a screenshot. Third, check the simple things. Did the domain expire? Is there a notice on the host's status page? Did someone change something? Fourth, tell the client what you know. Then call the person who can fix it.",
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "What the Error Is Telling You",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "404",
+       "text": "This page is missing. The site itself works"
+      },
+      {
+       "title": "500 or 503",
+       "text": "The server has a problem. Call the host or the developer"
+      },
+      {
+       "title": "\"Not secure\"",
+       "text": "The certificate may have expired"
+      },
+      {
+       "title": "Server not found",
+       "text": "Check the domain first"
+      }
+     ]
+    }
+   ],
+   "notes": "The errors look scary, but they're clues. A four oh four means the site is fine, but that page isn't there. A five hundred, or five oh three, means the server has a problem. Not secure usually means that the certificate has expired. And if the browser can't find the server at all, look at the domain first.",
+   "check": {
+    "q": "Visitors see \"404\" on the old prices page only. What is it?",
+    "options": [
+     "One missing page",
+     "A server that has crashed",
+     "An expired domain"
+    ],
+    "answer": 0,
+    "why": "The rest of the site works. Restore the page or add a redirect."
+   },
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Update the Client Every Half Hour",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "\"Nadia, the site is down for everyone since about 7:40. It's a server problem at the host. I've reported it (ticket 8812). I'll update you at 8:30. Meanwhile, could you post that people can book by phone?\""
+    },
+    {
+     "type": "callout",
+     "text": "What we know, what's being done, when I'll write next."
+    }
+   ],
+   "notes": "While it's down, silence is the worst thing. You don't need a solution to send an update. Say what you know, what's being done, and when you'll write again. Then keep that promise, even if nothing has changed. And give her something to do. She can post the booking phone number on Instagram.",
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "After It's Back",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "What happened",
+       "text": "The host's server failed"
+      },
+      {
+       "title": "How long",
+       "text": "7:40 to 9:05"
+      },
+      {
+       "title": "Effect",
+       "text": "About 12 people couldn't book online"
+      },
+      {
+       "title": "Next time",
+       "text": "An uptime alert, and the booking phone number ready to post"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Fix the cause, not only the site."
+    }
+   ],
+   "notes": "When it works again, test it: home, booking, form. Then write four lines. What happened, how long, who was affected, and what you'll do so that it won't happen again. If the domain expired, the fix isn't renewing it. It's auto-renew, a card that's up to date, and a reminder a month before.",
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "website-02-maintenance",
+    "title": "Keep Harbor Yoga Online",
+    "note": "8 tasks · about 30 minutes"
+   },
+   "title": "Practical: Keep Harbor Yoga Online",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In the Skills Lab you'll work through these tasks:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The backup plan",
+      "The update routine",
+      "Read the error",
+      "Safe or risky?",
+      "The expiry letter",
+      "The site is down",
+      "Judge the outage log",
+      "The update"
+     ]
+    }
+   ],
+   "notes": "Now it's your turn. You maintain Harbor Yoga's website for Nadia. Bookings come in every day. Theo, the developer, handles code. You have a list of renewal dates and a change log. Each task tells you what was right and why. You can do it again as often as you like."
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for Website 2: Backups, Updates & When the Site Goes Down. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Wrap-Up",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Backups: recent, somewhere else, complete, and tested",
+      "Quiet time, backup, one update, test, log",
+      "Remove what isn't used, and whoever has left",
+      "Never pay from a letter. Check the real account",
+      "Hacked? Screenshot, call, change passwords",
+      "Down? Everyone or only me? Then the error, the dates, the log",
+      "Update the client on time, even with no news"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. Backups: recent, somewhere else, complete, and tested. Quiet time, backup, one update, test, log. Remove what isn't used, and whoever has left. Never pay from a letter. Check the real account. Hacked? Screenshot, call, change passwords. Down? Everyone or only me? Then the error, the dates, the log. Update the client on time, even with no news."
+  },
+  {
+   "layout": "section",
+   "kicker": "Website Management for VAs",
+   "title": "Thank You",
+   "blocks": [],
+   "notes": "Great work. You can now keep a site healthy, and stay calm when it isn't. In lesson three, you'll make it easier to find, easier to use, and show the client what your work is worth each month."
+  }
+ ]
+}
