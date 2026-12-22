@@ -16,7 +16,10 @@
         { file: 'estate-planning', live: '2026-12-27T07:00:00+08:00', tag: 'Estate Planning', title: 'The signing is in one hour.', text: 'And a witness just cancelled. What do you do?', cta: 'See the Estate Planning Suite', href: '/about#suite-estate-planning' },
         { file: 'executive-assistant', live: '2026-12-27T19:00:00+08:00', tag: 'Executive Assistant', title: 'Your boss is double-booked.', text: 'Two meetings, both at 2 PM. Bring a fix, not just the problem.', cta: 'See the EA / PA Suite', href: '/about#suite-revised-ea-pa-training' },
         { file: 'real-estate-law', live: '2026-12-28T07:00:00+08:00', tag: 'Real Estate Law', title: 'Closing day. New account?', text: 'An email says the bank details changed. Do you update the file?', cta: 'See the Real Estate Law Suite', href: '/about#suite-real-estate-law' },
-        { file: 'lead-generation', live: '2026-12-28T19:00:00+08:00', tag: 'Lead Generation', title: '100 emails. 0 replies.', text: 'Should you send 100 more?', cta: 'See the Lead Generation Suite', href: '/about#suite-lead-generation-outreach' }
+        { file: 'lead-generation', live: '2026-12-28T19:00:00+08:00', tag: 'Lead Generation', title: '100 emails. 0 replies.', text: 'Should you send 100 more?', cta: 'See the Lead Generation Suite', href: '/about#suite-lead-generation-outreach' },
+        { file: 'customer-support', live: '2026-12-30T19:00:00+08:00', tag: 'Customer Support', title: 'Angry customer. Your turn.', text: 'He wants $389 back, today. Promise it, or ask first?', cta: 'Register free', href: '/registration.html' },
+        { file: 'online-store', live: '2026-12-31T07:00:00+08:00', tag: 'Online Store', title: '$692 order. Ship it?', text: 'Can you find the three red flags before it goes out?', cta: 'Register free', href: '/registration.html' },
+        { file: 'medical-va', live: '2026-12-31T19:00:00+08:00', tag: 'Medical VA', title: 'She sounds so worried.', text: 'Her sister might be a patient. What can you say?', cta: 'Register free', href: '/registration.html' }
     ];
     var sec = document.getElementById('reels');
     if (!sec) return;
