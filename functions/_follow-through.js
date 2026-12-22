@@ -421,7 +421,7 @@ export async function runFollowThrough(env, base, { manual = false, now = new Da
             if (!cur || cur.status !== 'active' || cur.step !== row.step) { await unclaim(db, row, step, iso); continue; }
             const unsub = await followUnsubUrl(env, base, row);
             const m = emailParts(step, user.first_name, `${base}/programs.html`, unsub);
-            const r = await inTime(sendMarketingEmail(env, { to: email, subject: m.subject, text: m.text, html: m.html, unsubscribeUrl: unsub, tag: 'followup-' + step }), sendTimeoutMs);
+            const r = await inTime(sendMarketingEmail(env, { to: email, subject: m.subject, text: m.text, html: m.html, unsubscribeUrl: unsub, tag: 'followup-' + step, log: { kind: 'followup-' + step, username: row.username, ref: `email ${step} of ${STEPS}` } }), sendTimeoutMs);
             if (r.ok) {
                 await db.prepare(`UPDATE signup_followup_sends SET done = 1 WHERE username = ? AND step = ?`).bind(row.username, step).run();
                 await afterSend(db, row, step, iso, nowMs);
@@ -500,6 +500,26 @@ export async function nudgeFor(env, session) {
 }
 
 /* ------------------------------------------------------------------ the admin's summary (read only) */
+// 👤 everyone the follow-up has seen, one row a person, newest first: where they are in it, each email (sent, refused, not
+// confirmed) and why it stopped. q: part of a username or email. → [{ username, email, status, step, enrolledAt, nextAt,
+// lastSentAt, returnedAt, stoppedAt, stopReason, failCount, sends: [{ step, at, state: 'sent'|'refused'|'unconfirmed'|'sending' }] }]
+export async function people(env, { q = '', status = '', limit = 300 } = {}) {
+    const db = env.TRAINING_DB;
+    await ensureFollowUpTables(db);
+    const like = '%' + low(q).replace(/[%_]/g, '') + '%', st = /^[a-z]{2,20}$/.test(status) ? status : '';
+    const n = Math.max(1, Math.min(1000, parseInt(limit, 10) || 300));
+    const list = await rows(db.prepare(`SELECT * FROM signup_followup WHERE (LOWER(username) LIKE ? OR LOWER(email) LIKE ?) AND (? = '' OR status = ?)
+        ORDER BY COALESCE(last_sent_at, enrolled_at) DESC, id DESC LIMIT ?`).bind(like, like, st, st, n));
+    const sends = {};
+    for (const part of chunks(list.map((r) => r.username), 80)) {
+        if (!part.length) continue;
+        for (const x of await rows(db.prepare(`SELECT username, step, sent_at, done FROM signup_followup_sends WHERE username IN (${marks(part)}) ORDER BY step`).bind(...part))) (sends[x.username] = sends[x.username] || []).push(x);
+    }
+    const stale = new Date(Date.now() - STALE_CLAIM_MINUTES * 60000).toISOString();
+    return list.map((r) => ({ username: r.username, email: r.email, status: r.status, step: r.step, enrolledAt: r.enrolled_at, nextAt: r.status === 'active' ? r.next_at : null,
+        lastSentAt: r.last_sent_at, returnedAt: r.returned_at, stoppedAt: r.stopped_at, stopReason: r.stop_reason, failCount: r.fail_count || 0,
+        sends: (sends[r.username] || []).map((x) => ({ step: x.step, at: x.sent_at, state: x.done === 1 ? 'sent' : x.done === 2 ? 'refused' : x.sent_at < stale ? 'unconfirmed' : 'sending' })) }));
+}
 export async function summary(env) {
     const db = env.TRAINING_DB;
     await ensureFollowUpTables(db);

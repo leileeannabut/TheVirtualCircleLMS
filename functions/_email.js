@@ -61,7 +61,14 @@ async function oneViaGmail(env, msg, reserve) {
 }
 
 export const marketingConfigured = (env) => !!mailProvider(env);
-export async function sendMarketingEmail(env, { to, subject, text, html, unsubscribeUrl, tag }) {
+// 📬 log: { kind, username, ref } records this one email in email_log (Financials → 🛡 Monitor), as every transactional email is:
+// the sign-up follow-up and the learner emails pass it, so the Master Account sees each one sent or not, and why.
+export async function sendMarketingEmail(env, m) {
+    const out = await sendMarketingEmailRaw(env, m);
+    if (m && m.log) await logEmail(env, m, out);
+    return out;
+}
+async function sendMarketingEmailRaw(env, { to, subject, text, html, unsubscribeUrl, tag }) {
     if (!marketingConfigured(env)) return { ok: false, error: NOT_SET_UP + '.' };
     if (mailProvider(env) === 'gmail') return oneViaGmail(env, { to, subject, text, html }, GMAIL_RESERVE);
     try {
