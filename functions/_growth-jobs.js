@@ -13,7 +13,7 @@
 //            window makes its code the active offer that the posts, emails and funnel banners carry.
 //
 // When: the throttled tick (functions/_growth-tick.js: from _middleware.js at most every 15 minutes, or POST /api/growth/tick from
-// an outside cron) calls runScheduled(env); the Growth page's "Run now" calls runJob. (The site is on Cloudflare Pages: no Cron Trigger.)
+// an outside cron) calls runScheduled(env); the Growth page's "Run now" calls runJob. (The Worker's schedule starts the tick every 15 minutes: scripts/worker-entry.js.)
 // AI: the shared AI gateway (_ai-gateway.js, module 'portal'); with no key, or on any AI error, the template is used instead.
 import { ensureGrowthTables, getSettings, putSetting, jobStates, logRun, programs, activeOffer, syncLeadStatuses, pingIndexNow, unsubUrl,
     slugify, clip, today, nowIso, esc, peso, NETWORKS } from './_growth.js';

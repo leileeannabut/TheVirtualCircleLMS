@@ -1,15 +1,17 @@
-// ⏱ Growth: the Auto Marketer's clock (not a routed endpoint). The site runs on Cloudflare Pages, and Pages Functions have no Cron
-// Triggers, so the jobs (_growth-jobs.js runScheduled: each decides for itself whether it is due) are run by a throttled "tick":
+// ⏱ Growth: the Auto Marketer's clock (not a routed endpoint). The jobs
+// (_growth-jobs.js runScheduled: each decides for itself whether it is due) are run by a throttled "tick":
 //
+//   0. The Worker's schedule, every 15 minutes (wrangler.toml [triggers], scripts/worker-entry.js).
 //   1. functions/_middleware.js: any request may start one in the background (context.waitUntil), at most once every
 //      TICK_MINUTES (env.GROWTH_TICK_MINUTES, default 15). Each Worker isolate also asks the database at most once a minute.
-//   2. POST /api/growth/tick with the header X-Growth-Key (functions/api/growth/tick.js): for an outside cron (cron-job.org, a
-//      tiny Worker later) so the jobs still run when the site is quiet. The key is made on the Growth page and shown once.
+//   2. POST /api/growth/tick with the header X-Growth-Key (functions/api/growth/tick.js): for an outside cron, if one
+//      is ever wanted as well. The key is made on the Growth page and shown once.
 //   3. The Growth page's "Run now" buttons run one job straight away (they don't use the tick).
 //
 // Only one tick runs at a time: a row in D1 (growth_tick, strongly consistent) is claimed with one UPDATE that succeeds only when
 // no run holds the lock (or its lock has gone stale after LOCK_MINUTES) and the last run is old enough.
 import { runScheduled } from './_growth-jobs.js';
+import { getSettings, putSetting } from './_growth.js';
 
 const LOCK_MINUTES = 10;
 
@@ -33,10 +35,18 @@ export async function releaseTick(db) {
 }
 
 // One tick, if it is due and nobody else is running one. → { ran: false, reason } | { ran: true, jobs: [...] }
-export async function maybeTick(env, { by = 'site', minMinutes } = {}) {
+// origin: the address the visit that started it came in on. The emails link back to the site and are not sent without an address, so
+// until one is known (the canonical URL, or an admin opening the Growth page) the first visit's is kept.
+export async function maybeTick(env, { by = 'site', minMinutes, origin = '' } = {}) {
     const db = env && env.TRAINING_DB;
     if (!db) return { ran: false, reason: 'no database' };
     if (!(await claimTick(db, minMinutes == null ? tickMinutes(env) : minMinutes, by))) return { ran: false, reason: 'not due, or another run is in progress' };
-    try { return { ran: true, jobs: await runScheduled(env) }; }
+    try {
+        if (/^https:\/\//.test(origin)) {
+            const s = await getSettings(db);
+            if (!s.canonical_url && !s.seen_origin) await putSetting(db, 'seen_origin', origin);
+        }
+        return { ran: true, jobs: await runScheduled(env) };
+    }
     finally { await releaseTick(db).catch(() => {}); }
 }
