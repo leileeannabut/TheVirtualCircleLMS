@@ -2106,7 +2106,7 @@
 
             if (!zones.length) return; // keep the built-in fallback list already in the HTML
 
-            const preferred = 'Asia/Manila';
+            const local = Intl.DateTimeFormat().resolvedOptions().timeZone, preferred = zones.includes(local) ? local : 'UTC';   // this computer's own time zone
             const groups = {};
             zones.forEach(z => {
                 const region = z.includes('/') ? z.split('/')[0] : 'Other';
@@ -2132,7 +2132,7 @@
         }
 
         function refreshClock() {
-            const tz = document.getElementById('tz-select').value;
+            const tz = document.getElementById('tz-select').value || undefined;   // '' = this computer's own time zone
             const now = new Date();
             const formatted = new Intl.DateTimeFormat('en-US', {
                 year: 'numeric', month: 'short', day: '2-digit',

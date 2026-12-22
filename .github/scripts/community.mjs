@@ -47,7 +47,7 @@ const call = async (who, method, url, body, headers = {}) => {
 const post = (body, who = null, headers) => call(who, 'POST', '/api/community', body, headers);
 const get = (q, who = null) => call(who, 'GET', '/api/community?' + q);
 const one = (q, ...a) => sql.prepare(q).get(...a);
-const member = (n, extra = {}) => ({ action: 'JOIN', firstName: 'VA ' + n, email: `va${n}@example.com`, niche: 'Legal support', island: 'Visayas', experience: 'Under 1 year', consent: true, ...extra });
+const member = (n, extra = {}) => ({ action: 'JOIN', firstName: 'VA ' + n, email: `va${n}@example.com`, niche: 'Legal support', island: 'Asia-Pacific', experience: 'Under 1 year', consent: true, ...extra });
 let r;
 
 // ---------- the public forms: the guards ----------

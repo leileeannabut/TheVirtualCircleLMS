@@ -37,12 +37,13 @@ Sim.module = 'calendaring';
 // Calendar: S.set.tz; syncZone). Each event still has its own time zone, in the event's editor.
 const NY = 'America/New_York';
 let ET = NY;
+const MY_TZ = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) { return 'UTC'; } })();   // the learner's own time zone (⚙ Settings → Show my local time too)
 const HH = 48;                       // pixels per hour on the Day and Week grids
 const DAYN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const DAY3 = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const TZS = [[NY, 'Eastern Time - New York'], ['America/Chicago', 'Central Time - Chicago'], ['America/Denver', 'Mountain Time - Denver'],
-    ['America/Los_Angeles', 'Pacific Time - Los Angeles'], ['Asia/Manila', 'Philippine Time - Manila'], ['UTC', 'Coordinated Universal Time']];
+    ['America/Los_Angeles', 'Pacific Time - Los Angeles'], ['Europe/London', 'United Kingdom Time - London'], ['Asia/Singapore', 'Singapore Standard Time'], ['UTC', 'Coordinated Universal Time']];
 const esc = (s) => Sim.esc(s);
 
 /* ---------- dates and times (dates are 'YYYY-MM-DD', times 'HH:MM', all on the firm's clock: Eastern) ---------- */
@@ -628,7 +629,11 @@ const gc = () => $('#gc');
 
 /* ---------- drawing ---------- */
 // The calendar's zone from the calendar itself (a calendar saved with another zone, the trainee's own or one a trainer opens)
-function syncZone() { ET = BLANK && S && S.set && TZS.some(z => z[0] === S.set.tz) ? S.set.tz : NY; document.querySelectorAll('.act-zone').forEach(b => { b.textContent = zoneName(ET); }); }
+function syncZone() {
+    // a calendar saved when the list still had Manila: Singapore is the same time all year
+    if (S && S.set && S.set.tz === 'Asia/Manila') S.set.tz = 'Asia/Singapore';
+    if (S && Array.isArray(S.events)) S.events.forEach(e => { if (e.tz === 'Asia/Manila') e.tz = 'Asia/Singapore'; });
+    ET = BLANK && S && S.set && TZS.some(z => z[0] === S.set.tz) ? S.set.tz : NY; document.querySelectorAll('.act-zone').forEach(b => { b.textContent = zoneName(ET); }); }
 const zoneName = (z) => (TZS.find(x => x[0] === z) || [0, z])[1];
 // The trainee picks another time zone for the calendar: every event keeps its moment, its date and times moved to the new clock
 // (as in Google Calendar; an event that would then end the next day ends at 11:59 PM, as the editor does).
@@ -752,7 +757,7 @@ function renderWeek(days) {
     const main = $('#gc-main'), today = etNow().date, nowM = mins(etNow().time);
     const evs = instances(days[0], days[days.length - 1]);
     const tz2 = S.set.tz2, d0 = days[0];
-    const off2 = tz2 ? offsetMin('Asia/Manila', d0) - offsetMin(ET, d0) : 0;
+    const off2 = tz2 ? offsetMin(MY_TZ, d0) - offsetMin(ET, d0) : 0;
     let hours = '';
     for (let h = 1; h < 24; h++) hours += `<span style="top:${h * HH}px">${tz2 ? `<em>${hourLabel(((h * 60 + off2) / 60 % 24 + 24) % 24 | 0)}</em>` : ''}${hourLabel(h)}</span>`;
     let lines = ''; for (let h = 1; h < 24; h++) lines += `<div class="ln" style="top:${h * HH}px"></div>`;
@@ -763,7 +768,7 @@ function renderWeek(days) {
     }).join('');
     const allDay = days.map(d => `<div class="cell">${evs.filter(e => e.date === d && e.allDay).map(e => chipHtml(e)).join('')}</div>`).join('');
     const scroll = $('#wk-scroll'), keep = scroll ? scroll.scrollTop : null;
-    main.innerHTML = `<div class="wk-head"><div class="wk-gut ${tz2 ? 'two' : ''}"><div class="tz">${tz2 ? gmt('Asia/Manila', d0) + '<br>' : ''}${gmt(ET, d0)}</div></div>${days.map(d => `<div class="wk-day ${d === today ? 'today' : ''}"><div class="dn">${DAY3[wd(d)]}</div><button class="dd" data-a="goday" data-d="${d}" aria-label="${esc(longDate(d))}">${+d.slice(8)}</button></div>`).join('')}</div>
+    main.innerHTML = `<div class="wk-head"><div class="wk-gut ${tz2 ? 'two' : ''}"><div class="tz">${tz2 ? gmt(MY_TZ, d0) + '<br>' : ''}${gmt(ET, d0)}</div></div>${days.map(d => `<div class="wk-day ${d === today ? 'today' : ''}"><div class="dn">${DAY3[wd(d)]}</div><button class="dd" data-a="goday" data-d="${d}" aria-label="${esc(longDate(d))}">${+d.slice(8)}</button></div>`).join('')}</div>
         <div class="wk-all"><div class="wk-gut ${tz2 ? 'two' : ''}"></div>${allDay}</div>
         <div class="wk-scroll" id="wk-scroll"><div class="wk-grid" style="height:${24 * HH}px"><div class="wk-hours ${tz2 ? 'two' : ''}">${hours}</div>${cols}</div></div>`;
     const sc = $('#wk-scroll'); sc.scrollTop = keep != null ? keep : 7 * HH;
@@ -1175,7 +1180,7 @@ function settings(anchor) {
         <label style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0">Default event length <select data-set="dur">${[15, 30, 45, 60].map(n => `<option value="${n}" ${S.set.dur === n ? 'selected' : ''}>${n} min</option>`).join('')}</select></label>
         <label style="display:flex;gap:8px;align-items:center;padding:6px 0"><input type="checkbox" data-set="weekends" ${S.set.weekends ? 'checked' : ''}> Show weekends</label>
         ${BLANK ? `<label style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0">Time zone <select data-set="tz" aria-label="The calendar’s time zone" style="max-width:150px">${TZS.map(z => `<option value="${z[0]}" ${z[0] === ET ? 'selected' : ''}>${esc(z[1])}</option>`).join('')}</select></label>` : ''}
-        <label style="display:flex;gap:8px;align-items:center;padding:6px 0"><input type="checkbox" data-set="tz2" ${S.set.tz2 ? 'checked' : ''}> Show Manila time too</label>
+        <label style="display:flex;gap:8px;align-items:center;padding:6px 0"><input type="checkbox" data-set="tz2" ${S.set.tz2 ? 'checked' : ''}> Show my local time too</label>
         <button class="txt" data-a="reset" style="margin-top:6px;padding:0">Start over (clear my calendar)</button>
         ${Sim.isAdmin() || BLANK ? '' : '<button class="txt" data-a="cc-open" style="margin-top:2px;padding:0">🎨 Color coding</button>'}
         ${Sim.isAdmin() && !BLANK ? `<button class="txt" data-a="admin-edit" style="margin-top:2px;padding:0">${G.admin ? 'Stop editing the weekly schedule' : '✎ Edit the weekly schedule (everyone)'}</button>

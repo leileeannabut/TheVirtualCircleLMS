@@ -52,7 +52,7 @@ const tracked = (base, settings, network, campaign) => {
 // draft to copy. (A publisher would read its own token, e.g. env.FACEBOOK_PAGE_TOKEN, and return { ok: false } when it isn't set.)
 export const PUBLISHERS = {};
 
-const TAGS = ['#VirtualAssistant', '#VATraining', '#LegalVA', '#WorkFromHome', '#VirtualAssistantPhilippines', '#RemoteWork', '#OnlineLearning', '#CareerGrowth'];
+const TAGS = ['#VirtualAssistant', '#VATraining', '#LegalVA', '#WorkFromHome', '#VirtualAssistantLife', '#RemoteWork', '#OnlineLearning', '#CareerGrowth'];
 const tagFor = (name) => '#' + nicheOf(name).replace(/[^A-Za-z0-9]+/g, '') + 'VA';
 export const ANGLES = ['suite', 'fact', 'faq', 'how', 'offer'];
 
