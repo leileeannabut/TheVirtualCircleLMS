@@ -40,7 +40,13 @@
             case 'cards': return (b.items || []).map((c) => `<div class="sl-card">${c.title ? `<b>${esc(c.title)}</b>` : ''}${esc(c.text || '')}</div>`).join('');
             // ▶ a YouTube video from an official channel: { type: 'video', youtube: '<11-character id>', title, channel, start (seconds) }
             // youtube-nocookie.com (privacy-enhanced mode), no related videos from other channels at the end
+            // 🎬 or the lesson's own video, with captions: { type: 'video', file: '<name>', title } is /decks/video/<lesson>/<name>.mp4 (+ .vtt, .jpg)
             case 'video': {
+                if (/^[a-z0-9-]+$/.test(String(b.file || ''))) {
+                    const v = `/decks/video/${slug}/${b.file}`;
+                    return `<div class="sl-video"><video controls playsinline preload="metadata" poster="${v}.jpg" aria-label="${esc(b.title || 'Video')}"><source src="${v}.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="${v}.vtt" default></video>
+                    <small>▶ ${esc(b.title || '')}</small></div>`;
+                }
                 const id = /^[A-Za-z0-9_-]{11}$/.test(String(b.youtube || '')) ? b.youtube : '';
                 if (!id) return '';
                 const start = Number(b.start) > 0 ? '&start=' + Math.floor(Number(b.start)) : '';

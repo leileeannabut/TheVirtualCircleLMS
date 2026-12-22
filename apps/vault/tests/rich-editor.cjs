@@ -38,6 +38,7 @@ const SAMPLES = [
   ['bold link', '**[Bold link](https://example.com)**'],
   ['photo', 'Before\n\n![a photo](/files/0123456789abcdef0123456789abcdef0123/photo%281%29.png)\n\nAfter'],
   ['library image', '![chart](/img/0123456789abcdef)'],
+  ['library video', 'Watch:\n\n![How it works](/videos/lien-demo.mp4)\n\nThen read on.'],
   ['bullet list', '- one\n- two\n- three'],
   ['numbered list', '1. one\n2. two\n3. three'],
   ['nested list', '- a\n  - b\n    - c\n  - d\n- e'],

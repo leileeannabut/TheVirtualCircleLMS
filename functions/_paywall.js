@@ -51,11 +51,11 @@ export async function lessonUnlocked(env, session, slug) {
         .bind(session.username, slug).first());
 }
 
-// /decks/data/<slug>.json and /decks/pptx/<slug>.pptx are one lesson each: the slug names it ('' for anything else,
+// /decks/data/<slug>.json, /decks/pptx/<slug>.pptx and /decks/video/<slug>/<name>.mp4 (.vtt, .jpg) are one lesson each: the slug names it ('' for anything else,
 // e.g. the lesson list index.json, the player and its styles, which every signed-in subscriber may load).
 export function lessonSlug(path) {
-    const m = /^\/decks\/(?:data\/([a-z0-9-]+)\.json|pptx\/([a-z0-9-]+)\.pptx)$/i.exec(path);
-    const slug = m ? (m[1] || m[2]).toLowerCase() : '';
+    const m = /^\/decks\/(?:data\/([a-z0-9-]+)\.json|pptx\/([a-z0-9-]+)\.pptx|video\/([a-z0-9-]+)\/[a-z0-9-]+\.(?:mp4|vtt|jpg))$/i.exec(path);
+    const slug = m ? (m[1] || m[2] || m[3]).toLowerCase() : '';
     return slug && slug !== 'index' ? slug : '';
 }
 export const lessonTrack = (slug) => Object.prototype.hasOwnProperty.call(DECK_TRACKS, slug) ? DECK_TRACKS[slug] : '';

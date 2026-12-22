@@ -22,7 +22,7 @@ const tlUrl = put('ticket-login.mjs', fs.readFileSync('functions/api/ticket-logi
 const dtUrl = put('_deck-tracks.mjs', fs.readFileSync('functions/_deck-tracks.js', 'utf8'));
 const pwUrl = put('_paywall.mjs', fs.readFileSync('functions/_paywall.js', 'utf8').replace("'./_deck-tracks.js'", `'${dtUrl}'`));
 const pw = await import(pwUrl);
-const mw = await import(put('_middleware.mjs', fs.readFileSync('functions/_middleware.js', 'utf8').replace("'./_paywall.js'", `'${pwUrl}'`).replace("'./_utils.js'", `'${utilsUrl}'`).replace("'./api/ticket-login.js'", `'${tlUrl}'`)));
+const mw = await import(put('_middleware.mjs', fs.readFileSync('functions/_middleware.js', 'utf8').replace("'./_range.js'", `'${put('_range.mjs', fs.readFileSync('functions/_range.js', 'utf8'))}'`).replace("'./_paywall.js'", `'${pwUrl}'`).replace("'./_utils.js'", `'${utilsUrl}'`).replace("'./api/ticket-login.js'", `'${tlUrl}'`)));
 const me = await import(put('me.mjs', fs.readFileSync('functions/api/me.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`)));
 const u = await import(utilsUrl);
 
@@ -77,6 +77,10 @@ tr = await hit('/simulators/drafting/hipaa/INTAKE%20-%20HIPAA%202.0%20for%20trai
 check(pw.lessonTrack('case-management-training-day-1') === 'CM TRAINING' && pw.lessonTrack('mychart') === 'FREE UPSKILL PROGRAMS' && pw.FREE_TRACKS.join() === 'VA FOUNDATIONS,FREE UPSKILL PROGRAMS', 'every lesson knows its track');
 tr = await hit('/decks/data/case-management-training-day-1.json', ann); check(tr.status === 403 && !tr.passed, 'a locked training\'s lesson is not served to a subscriber');
 tr = await hit('/decks/pptx/case-management-training-day-1.pptx', ann); check(tr.status === 403 && !tr.passed, 'nor its PowerPoint');
+const VID = '/decks/video/business-law-training-material/zoom-meetings';
+for (const x of ['mp4', 'vtt', 'jpg']) { tr = await hit(`${VID}.${x}`, ann); check(tr.status === 403 && !tr.passed, `nor its video (.${x})`); }
+tr = await hit(VID + '.mp4', ''); check(tr.status === 302 && !tr.passed, 'and a visitor who isn\'t signed in gets no video');
+tr = await hit(VID + '.mp4', boss); check(tr.passed && tr.status === 200, 'an admin can watch it');
 tr = await hit('/decks/data/index.json', ann); check(tr.passed, 'the lesson list is served (it names the lessons, not their content)');
 tr = await hit('/decks/data/career-upskill-01-articulation-training.json', ann); check(tr.passed, 'the free lesson is served');
 tr = await hit('/decks/data/mychart.json', ann); check(tr.passed, 'the whole Communication Mastery Suite is free (FREE_TRACKS)');

@@ -1,0 +1,288 @@
+@ vault/demand-day-1 | Demand Training, Day 1 | What a demand is and where it fits
+say: Welcome to day one of Demand Training. Today you'll learn what a demand is, what goes into the packet, and what can happen after it's sent.
+# What Is a Demand?
+fig hub: mail The demand ; car-front What happened ; scale Who is at fault ; heart-pulse How the client was hurt ; banknote What it cost ; target What we're asking for
+say: A demand is a letter to the insurance company, with proof attached. It answers five questions.
+say: What happened?
+say: Who is at fault, and why?
+say: How was the client hurt?
+say: What did it cost them?
+say: And what amount will settle the case?
+# Where It Fits
+fig flow: phone-incoming Intake ; file-plus Open claims ; stethoscope Treatment ; files Records and bills ; mail Demand ; handshake Settlement
+cap: No settlement? The attorney decides about a lawsuit.
+say: Here's where it sits in a case.
+say: The client calls, and the firm takes the case.
+say: The claims are opened with the insurers.
+say: The client gets treatment.
+say: We collect the records and bills.
+say: Then the demand goes out.
+say: And most of the time, it leads to a settlement.
+say: If it doesn't, the attorney decides whether to file a lawsuit.
+# Three Possible Answers
+fig choose: mail The insurer replies ; circle-check Accepts - Get it in writing ; x Refuses - Ask for the reason in writing ; clock Says nothing - Follow up before the deadline
+cap: Log the answer the same day, and tell the attorney.
+say: The insurer can do three things.
+say: It can accept. Get that in writing.
+say: It can refuse, or offer less. Ask for the reason in writing.
+say: Or it can say nothing. So follow up before the deadline, not after.
+say: Whatever comes back, log it the same day and tell the attorney.
+# When Their Insurance Isn't Enough
+fig split: car-front At-fault driver's policy - Pays first / Up to its limit ; shield Client's own UM or UIM - If they had none / Or not enough
+cap: Tell the client's insurer before signing any release.
+say: Sometimes the other driver's insurance isn't enough.
+say: Their policy pays first, up to its limit.
+say: Then the client's own policy may help. Uninsured coverage is for a driver with no insurance. Underinsured coverage is for one with too little.
+say: The order matters. The attorney must clear it with the client's insurer before anyone signs a release.
+# Good Habits
+fig split: circle-check Do - Use exact dates and amounts / Attach proof / Keep a calm tone ; x Don't - Guess / Exaggerate / Threaten
+say: A few habits make your demands stronger.
+say: Do use exact dates and amounts, attach proof for each one, and keep a calm tone.
+say: Don't guess, exaggerate or threaten. The reader handles many claims, and trust is what gets yours read.
+# Quick Review
+li: A demand is a letter with proof
+li: It comes after treatment, records and bills
+li: Accepted, refused or silent: log it and tell the attorney
+li: Check for the client's own coverage
+say: Let's review.
+say: A demand is a letter with proof.
+say: It comes after treatment, records and bills.
+say: Whatever the answer, log it and tell the attorney.
+say: And check for the client's own coverage. Now open the day one activity.
+
+@ vault/demand-day-2 | Demand Training, Day 2 | Building the demand packet
+say: Welcome to day two. Yesterday you learned what a demand is. Today you'll build the packet that goes with it.
+# What's in the Packet
+fig stack: mail The demand letter - On top ; siren Police report - And photos ; files Medical records - By provider, by date ; receipt Medical bills - In the same order ; briefcase Wage proof - If work was missed
+cap: If it's in the letter, the proof is in the packet.
+say: Think of the packet as a stack, from top to bottom.
+say: The demand letter goes on top.
+say: Then the police report and photos.
+say: Then the medical records, by provider and by date.
+say: Then the bills, in the same order as the records.
+say: And wage proof, if the client missed work.
+say: The rule is simple. If it's in the letter, the proof is in the packet.
+# Following the Treatment
+fig flow: ambulance Ambulance ; siren Emergency room ; scan Imaging ; activity Therapy ; stethoscope Specialist
+cap: A gap in the dates is a question you'll be asked.
+say: To gather records, follow the client's path.
+say: The ambulance.
+say: The emergency room.
+say: X-rays or an MRI.
+say: Physical therapy or chiropractic care.
+say: And any specialist, such as an orthopedic or pain doctor.
+say: If there's a gap in the dates, the insurer will ask about it. So ask the client first, and tell the attorney.
+# Records and Bills Are Not the Same
+fig split: file-text Record - What was done / Notes and results ; receipt Bill - What it cost / Codes and charges
+cap: You need both, from every provider.
+say: New VAs often mix these up.
+say: A record says what was done. It has the notes, the exam and the results.
+say: A bill says what it cost. It has the codes and the charges.
+say: You need both from every provider. An itemized bill, not just a balance.
+# The Checklist in Action
+li: ✓ Metro Ambulance: record and bill
+li: ✓ Lakeview Hospital: record and bill
+li: ✗ Clearview Imaging: record only, bill missing
+li: ✓ Summit Physical Therapy: record and bill
+cap: One missing bill is $1,900 the client never asks for.
+say: Let's check a made-up case. The client is Owen Marsh.
+say: Metro Ambulance. We have the record and the bill.
+say: Lakeview Hospital. We have both.
+say: Clearview Imaging. We have the record, but no bill.
+say: Summit Physical Therapy. We have both.
+say: That missing bill is nineteen hundred dollars. If you don't catch it, the client never asks for it.
+# Make It Easy to Read
+li: One font, clear headings, page numbers
+li: The client's name and claim number on every page
+li: Tables for bills and dates
+li: Bookmarks in the PDF, one for each provider
+say: Now make the packet easy to read.
+say: Use one font, clear headings and page numbers.
+say: Put the client's name and claim number on every page.
+say: Use tables for bills and dates.
+say: And add a bookmark for each provider, so the adjuster can jump to it.
+# The Last Look
+fig choose: eye Ready to send? ; circle-check Totals match - Letter and bills ; user-check Right client - On every page ; lock Private pages out - Nothing extra
+cap: Then the attorney reviews it. Always.
+say: Before you hand it over, take one last look.
+say: Do the totals in the letter match the bills?
+say: Is the right client on every page?
+say: And did you leave out private pages that don't belong, such as another patient's record?
+say: Then the attorney reviews it. Always. Now open the day two activity.
+
+@ vault/demand-day-3 | Demand Training, Day 3 | Damages and the net sheet
+say: Welcome to day three. Today is about numbers. What the client lost, and what the client takes home.
+# Three Kinds of Damages
+fig split: calculator Economic - Bills and wages / You can add it up ; heart-crack Non-economic - Pain and daily life / No receipt ; gavel Punitive - To punish / Rare
+cap: You add up the first. The attorney values the other two.
+say: Damages means what the client lost. There are three kinds.
+say: Economic damages have a receipt. Medical bills, lost wages, repairs.
+say: Non-economic damages don't. Pain, worry, and the things the client can't do anymore.
+say: Punitive damages punish very bad conduct. They're rare, and the rules differ by state.
+say: Your job is to add up the first kind perfectly. The attorney values the other two.
+# Add the Medical Bills
+fig stack: ambulance Metro Ambulance - $1,200 ; siren Lakeview Hospital - $3,850 ; scan Clearview Imaging - $1,900 ; activity Summit Physical Therapy - $4,950
+cap: Total: $11,900
+say: Let's add up Owen Marsh's bills.
+say: The ambulance, twelve hundred dollars.
+say: The hospital, three thousand eight hundred fifty.
+say: Imaging, nineteen hundred.
+say: Physical therapy, four thousand nine hundred fifty.
+say: The total is eleven thousand nine hundred. Add it twice.
+# Add the Lost Wages
+fig math: calendar Days - 12 ; clock Hours a day - 8 ; dollar-sign Hourly pay - $22 ; circle-check Lost wages - $2,112
+ops: × × =
+cap: You need two papers: a pay stub, and the employer's letter.
+say: Now the lost wages.
+say: Owen missed twelve days of work.
+say: He works eight hours a day.
+say: He earns twenty-two dollars an hour.
+say: That's two thousand one hundred twelve dollars.
+say: You'll need two papers to prove it. A pay stub, and a letter from the employer with the dates.
+# Economic Damages
+fig math: receipt Medical bills - $11,900 ; briefcase Lost wages - $2,112 ; circle-check Total - $14,012
+ops: + =
+say: Put them together.
+say: Eleven thousand nine hundred in medical bills.
+say: Plus two thousand one hundred twelve in wages.
+say: His economic damages are fourteen thousand and twelve dollars. That number goes in the demand letter.
+# What the Client Takes Home
+fig math: banknote Settlement - $45,000 ; briefcase Fee and costs - $15,850 ; receipt Bills and liens - $10,700 ; wallet Net to client - $18,450
+cap: This is the net sheet.
+say: After the case settles, you make a net sheet.
+say: Say it settles for forty-five thousand dollars.
+say: The attorney's fee is one third, fifteen thousand, and the costs are eight hundred fifty.
+say: The unpaid medical balances are eight thousand three hundred, and the health plan is owed two thousand four hundred.
+say: Owen takes home eighteen thousand four hundred fifty.
+say: That page is the net sheet. It shows the client where every dollar went.
+# Check It Backward
+fig flow: wallet Net - $18,450 ; receipt + Bills, liens - $29,150 ; briefcase + Fee, costs - $45,000 ; circle-check Matches the settlement
+say: Here's a quick way to catch mistakes. Work backward.
+say: Start with the net, eighteen thousand four hundred fifty.
+say: Add back the bills and liens. That's twenty-nine thousand one hundred fifty.
+say: Add back the fee and costs, and you're at forty-five thousand.
+say: It matches the settlement, so the sheet is right. Now open the day three activity.
+
+@ vault/demand-day-4 | Demand Training, Day 4 | Writing the demand letter
+say: Welcome to day four. You have the packet and the numbers. Today you'll write the letter.
+# When Is It Time?
+fig choose: calendar-check Is the case ready? ; stethoscope Treatment done - Or the doctor gave a plan ; files Everything in - Records and bills ; user-check Attorney says yes
+cap: Send it too early, and new bills won't be counted.
+say: First, is it time to write?
+say: The client has finished treating, or the doctor has written what care is still needed.
+say: All the records and bills are in.
+say: And the attorney says yes.
+say: If you send it too early, later bills won't be counted. If you wait too long, a legal deadline may pass. The attorney tracks that date.
+# The Letter in Five Parts
+fig flow: car-front What happened ; scale Why they're at fault ; heart-pulse The injuries ; house The losses ; target The demand
+cap: Each part answers the adjuster's next question.
+say: A demand letter can have many headings, but they fall into five parts.
+say: What happened.
+say: Why their driver is at fault.
+say: The injuries and the treatment.
+say: The losses. Money, work and daily life.
+say: And the demand itself, with a deadline.
+say: Each part answers the next question in the adjuster's mind.
+# Part 1 and 2: Facts and Fault
+card: Weak | Our client was minding his own business when your reckless driver smashed into him.
+card: Strong | On May 6, 2026, Owen Marsh was stopped at a red light on Oak Street when your insured hit his car from behind. The police report states that your insured followed too closely.
+cap: Facts are stronger than adjectives.
+say: Compare two openings.
+say: The first one is angry. Reckless driver. Smashed into him. But it proves nothing.
+say: The second gives a date, a place, and what the police report says.
+say: Facts are stronger than adjectives.
+# Part 3: The Injuries
+card: Weak | He had a lot of therapy and was in terrible pain.
+card: Strong | From May 13 to August 20, 2026, Mr. Marsh had 22 physical therapy visits at Summit Physical Therapy for a neck strain. At his first visit he rated his pain 8 out of 10.
+cap: Provider, dates, diagnosis, and the client's own words.
+say: Do the same with the injuries.
+say: A lot of therapy, and terrible pain. How much is a lot?
+say: Now you see the provider, the dates, the number of visits, the diagnosis, and a number for the pain.
+say: Take every word of it from the records. Never add an injury that isn't there.
+# Part 4: Daily Life
+card: Ask the client | What could you do before that you can't do now?
+card: Write it down | For three months, Mr. Marsh could not lift his two-year-old daughter.
+cap: One real detail is worth ten big words.
+say: Then show how life changed.
+say: Call the client and ask. What could you do before that you can't do now?
+say: Owen says he couldn't lift his two-year-old daughter for three months.
+say: That's one real detail, and it's worth ten big words.
+# Part 5: The Demand
+li: The amount, set by the attorney
+li: The date they must answer by
+li: Where to send the answer
+li: What the release must not give up
+say: Close with the demand. It needs four things.
+say: The amount. The attorney sets it, never you.
+say: The date they must answer by.
+say: Where to send the answer.
+say: And what the release must not give up, such as a claim on the client's own policy.
+# Check Before You Hand It Over
+li: Every total matches the bills
+li: Every date matches the records
+li: Names and claim number are spelled right
+li: The old client's details are gone from the template
+cap: The last one is the most common mistake.
+say: Before you hand it over, check four things.
+say: Every total matches the bills.
+say: Every date matches the records.
+say: Names and the claim number are spelled right.
+say: And the last client's details are gone from the template.
+say: That last one is the most common mistake, and the most embarrassing. Now open the day four activity and write your own.
+
+@ vault/demand-day-5 | Demand Training, Day 5 | Sending it and handling the answer
+say: Welcome to the last day. Today you'll send the demand, make sure it arrived, and handle what comes back.
+# Three Ways to Send It
+fig split: mail Mail - With tracking / Signature if required ; send Email - Ask for a reply / Watch the file size ; upload Portal - Save the receipt / Note the file number
+cap: Ask the adjuster which one they accept. Some demands must be mailed a certain way.
+say: There are three usual ways to send it.
+say: By mail, with tracking, and a signature when the attorney wants proof of delivery.
+say: By email. Ask for a reply, and check that the file isn't too big.
+say: Or through the insurer's portal. Save the receipt page.
+say: Ask the adjuster which one they accept. And check with the attorney, because some demands must be sent a certain way.
+# Did They Get It?
+fig flow: send Sent - Day 0 ; phone Call - Within 3 days ; user-check Name - Who has it ; mail Email - Confirm in writing ; calendar-check Calendar - The deadline
+cap: Without proof, they can say it never came.
+say: Sending is only half the job.
+say: On day zero, it goes out.
+say: Within three days, call the adjuster.
+say: Ask if they have it, and write down who you spoke with.
+say: Then send a short email that confirms the call.
+say: And put the deadline on the calendar, with a reminder a week before.
+say: Without proof, they can say it never came.
+# What to Say on the Call
+card: You | Hi, this is Ben from the law office for Owen Marsh, claim ending in 772. We sent a demand on Monday. Do you have the full packet?
+card: Adjuster | I have it. I'll need more time to review it.
+card: You | I'll pass that to the attorney. Could you send the request in writing, with the date you need?
+cap: Extra time is the attorney's decision.
+say: Here's how the call sounds.
+say: You give your name, the client and the claim number, and ask if the full packet arrived.
+say: The adjuster has it, but wants more time.
+say: You don't agree to it. You ask for the request in writing, and pass it to the attorney.
+say: Extra time is the attorney's decision.
+# Four Kinds of Answers
+fig grid: circle-check Accepts - Get it in writing ; banknote Offers less - Log it, tell the attorney ; file-plus Wants more proof - Find it, send it ; x Denies - Ask for the reason in writing
+cap: Every offer goes to the client. Every one.
+say: You'll see four kinds of answers. They accept. They offer less. They ask for more proof. Or they deny it. In each case, log it the same day and tell the attorney. And every offer goes to the client, because the client decides.
+# When New Bills Arrive
+fig flow: receipt New bill or record ; user-check Attorney agrees ; file-plus Short letter - What's new ; calculator New total ; send Send and confirm
+cap: This is a supplemental demand.
+say: What if a new bill arrives after you've sent it?
+say: Say Owen has one more visit, for three hundred fifty dollars.
+say: Tell the attorney, who decides whether to add it.
+say: Write a short letter that says what's new, and attach it.
+say: Update the total. Eleven thousand nine hundred becomes twelve thousand two hundred fifty.
+say: Then send it, and confirm it arrived, just like the first one.
+say: That's called a supplemental demand.
+# You Finished the Course
+li: Day 1: what a demand is
+li: Day 2: the packet
+li: Day 3: the numbers
+li: Day 4: the letter
+li: Day 5: sending it and handling the answer
+say: You've done all five days.
+say: You know what a demand is.
+say: You can build the packet.
+say: You can work out the numbers.
+say: You can write the letter.
+say: And you can send it and handle the answer. Open the last activity, and good luck.

@@ -178,7 +178,8 @@ body.embed .dk-bar { padding: 8px 12px; }
 
 /* ▶ a YouTube "Watch" slide: the video fills the body, 16:9 */
 .sl-video { display: flex; flex-direction: column; gap: 14px; align-items: center; }
-.sl-video iframe { width: 1280px; height: 720px; max-height: 560px; max-width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 22px; box-shadow: 0 20px 50px rgba(15,27,77,.25); background: #000; }
+.sl-video iframe, .sl-video video { width: 1280px; height: 720px; max-height: 560px; max-width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 22px; box-shadow: 0 20px 50px rgba(15,27,77,.25); background: #000; }
+.sl-video video { width: 1180px; height: 664px; max-height: none; }   /* our own videos: a full 16 by 9, no black bars */
 .sl-video small { font-size: 26px; font-weight: 700; color: var(--blue-mid); }
 .sl-callout { white-space: pre-line; }
 
@@ -247,7 +248,7 @@ body.embed .dk-bar { padding: 8px 12px; }
 .reader .sl-actions { gap: 12px; margin-top: 20px; }
 .reader .sl-go { padding: 14px 24px; font-size: 17px; box-shadow: 0 4px 0 rgba(15,27,77,.15); }
 .reader .sl-go-note { font-size: 14px; }
-.reader .sl-video { gap: 8px; } .reader .sl-video iframe { width: 100%; height: auto; max-height: none; border-radius: 12px; } .reader .sl-video small { font-size: 14px; }
+.reader .sl-video { gap: 8px; } .reader .sl-video iframe, .reader .sl-video video { width: 100%; height: auto; max-height: none; border-radius: 12px; } .reader .sl-video small { font-size: 14px; }
 .reader .dk-name { display: none; } .reader .dk-tools { margin-left: auto; }
 .reader #dk-caption { position: fixed; bottom: 70px; }
 @media (max-width: 640px) and (orientation: portrait) { .dk-app { height: 100dvh; } #dk-resume { top: 10px; } }
