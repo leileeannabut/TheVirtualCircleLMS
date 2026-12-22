@@ -25,7 +25,7 @@ import { toCourseFor } from './sim-results.js';
    Google: only drive.file, so this can see and change the folders and files it made and nothing else in
    the trainee's Drive. Tokens are sealed (AES-GCM) under a key derived from SESSION_SECRET and kept in
    TRAINING_DB.drive_backups (made on first use); they never leave this Function. Secrets, as on the CM
-   Worker: GOOGLE_CLIENT_ID (a plain variable) and GOOGLE_CLIENT_SECRET (a secret) on this Pages project,
+   Worker: DRIVE_CLIENT_ID (a plain variable) and DRIVE_CLIENT_SECRET (a secret) on this Pages project,
    with the Google Drive API on in that Google Cloud project, the drive.file scope on its OAuth consent
    screen and this site among the OAuth client's Authorized JavaScript origins. The CM course's client can
    be used as it is (add this site's origin to it). Until both are set, the page says the Backup Drive
@@ -128,7 +128,10 @@ async function unseal(env, sealed) {
     return new TextDecoder().decode(pt);
 }
 
-export const driveConfigured = (env) => !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+// GOOGLE_CLIENT_ID also turns on the company-only Google sign-in (_utils.js googleRequired), so the Drive backup has a name of its own:
+// setting it changes nothing about who can sign in. (A site set up before that keeps working on the shared one.)
+const driveClient = (env) => env.DRIVE_CLIENT_ID ? { id: env.DRIVE_CLIENT_ID, secret: env.DRIVE_CLIENT_SECRET } : { id: env.GOOGLE_CLIENT_ID, secret: env.GOOGLE_CLIENT_SECRET };
+export const driveConfigured = (env) => !!(driveClient(env).id && driveClient(env).secret);
 async function ensure(db) {
     await db.prepare(`CREATE TABLE IF NOT EXISTS drive_backups (username TEXT PRIMARY KEY, rec TEXT NOT NULL, updated_at TEXT NOT NULL)`).run();
 }
@@ -154,7 +157,7 @@ async function googleToken(params) {
 async function driveAccess(env, id, rec, force = false) {
     if (!force && rec.access && Number(rec.exp) > Date.now() + 60000) return unseal(env, rec.access);
     const { ok, data } = await googleToken({
-        client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET,
+        client_id: driveClient(env).id, client_secret: driveClient(env).secret,
         refresh_token: await unseal(env, rec.refresh), grant_type: 'refresh_token',
     });
     if (!ok) {
@@ -262,7 +265,7 @@ function driveStatus(env, rec) {
     const configured = driveConfigured(env);
     return {
         configured,
-        clientId: configured ? env.GOOGLE_CLIENT_ID : '',
+        clientId: configured ? driveClient(env).id : '',
         scopes: DRIVE_SCOPES,
         standard: FOLDER_STANDARD,
         why: FOLDER_WHY,
@@ -373,7 +376,7 @@ export async function onRequestPost({ request, env }) {
             const code = String(b.code || '');
             if (!code) return json({ error: 'Google sign-in didn\'t finish.' }, 400);
             const { ok, data } = await googleToken({
-                code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET,
+                code, client_id: driveClient(env).id, client_secret: driveClient(env).secret,
                 redirect_uri: 'postmessage', grant_type: 'authorization_code',
             });
             if (!ok) return json({ error: `Google sign-in failed: ${data.error_description || data.error || 'unknown error'}` }, 400);

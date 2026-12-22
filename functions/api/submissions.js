@@ -83,7 +83,7 @@ export async function onRequestGet({ request, env }) {
             // _utils.js) — null/undefined here just means it hasn't been
             // generated yet (still pending, generation failed, or the
             // ai_review column doesn't exist on this table yet).
-            ai_review: s.ai_review ? (() => { try { return JSON.parse(s.ai_review); } catch (e) { return null; } })() : null
+            ai_review: reviewFor(auth.session, s.ai_review)
         }));
         return json({ success: true, submissions });
     } catch (err) {
@@ -91,12 +91,20 @@ export async function onRequestGet({ request, env }) {
     }
 }
 
+// The stored review holds notes and a suggested score for the grader: a trainee is sent only the two parts written to them.
+function reviewFor(session, stored) {
+    let r = null;
+    try { r = stored ? JSON.parse(stored) : null; } catch (e) { /* none */ }
+    if (!r || session.userType === 'Admin') return r;
+    return { traineeCommentary: r.traineeCommentary || '', keyToCorrection: r.keyToCorrection || '' };
+}
+
 export async function onRequestPost({ request, env, waitUntil }) {
     const auth = await requireSession(request, env);
     if (!auth.ok) return auth.response;
 
     try {
-        const { action, activityId, activityTitle, notes, answers, submissionId, submissionIds, score, feedback, timeSpentSeconds } = await request.json();
+        const { action, activityId, activityTitle, notes, answers, submissionId, submissionIds, score, feedback, timeSpentSeconds } = (await request.json().catch(() => null)) || {};
         // NOTE: timeSpentSeconds arrives from the client (app.js tracks it
         // from when the activity modal opens to when SUBMIT fires) but is
         // not yet written to the submissions table below — that needs a
@@ -141,6 +149,9 @@ export async function onRequestPost({ request, env, waitUntil }) {
             const questions = parseJsonList(activityRow.questions);
             const answersJson = JSON.stringify(Array.isArray(answers) ? answers : []);
 
+            // A double press sends the same answers twice at once: only the first makes a row.
+            const once = `NOT EXISTS (SELECT 1 FROM submissions WHERE activity_id = ? AND trainee_username = ? AND answers = ? AND notes = ? AND submitted_at > datetime('now', '-15 seconds'))`;
+            const same = [activityId, auth.session.username, answersJson, notes || ''];
             let res;
             if (questions.length > 0) {
                 const { autoScore, totalPoints, hasEssay } = gradeAnswers(questions, answers);
@@ -148,25 +159,26 @@ export async function onRequestPost({ request, env, waitUntil }) {
                 // Automatic feedback only: every submission is graded and closed out straight away.
                 res = await env.TRAINING_DB.prepare(
                     `INSERT INTO submissions (activity_id, activity_title, trainee_username, trainee_name, notes, answers, auto_score, status, score, feedback, graded_at)
-                     VALUES (?, ?, ?, ?, ?, ?, ?, 'Graded', ?, ?, datetime('now'))`
+                     SELECT ?, ?, ?, ?, ?, ?, ?, 'Graded', ?, ?, datetime('now') WHERE ${once}`
                 ).bind(
                     activityId, storedTitle, auth.session.username,
                     auth.session.fullName || auth.session.username, notes || '',
                     answersJson, autoScore, percentOf(autoScore, totalPoints),
-                    hasEssay ? `Automatic feedback: written answers earn their points when answered in full (at least ${ESSAY_MIN} characters).` : ''
+                    hasEssay ? `Automatic feedback: written answers earn their points when answered in full (at least ${ESSAY_MIN} characters).` : '', ...same
                 ).run();
             } else {
                 // A question-less activity (a plain written response): graded automatically on whether it was answered.
                 const done = String(notes || '').replace(/\s+/g, ' ').trim().length >= ESSAY_MIN;
                 res = await env.TRAINING_DB.prepare(
                     `INSERT INTO submissions (activity_id, activity_title, trainee_username, trainee_name, notes, answers, status, score, feedback, graded_at)
-                     VALUES (?, ?, ?, ?, ?, ?, 'Graded', ?, ?, datetime('now'))`
+                     SELECT ?, ?, ?, ?, ?, ?, 'Graded', ?, ?, datetime('now') WHERE ${once}`
                 ).bind(
                     activityId, storedTitle, auth.session.username,
                     auth.session.fullName || auth.session.username, notes || '', answersJson,
-                    done ? 100 : 0, done ? 'Automatic feedback: response received. Well done.' : `Automatic feedback: write a full response (at least ${ESSAY_MIN} characters) and submit again.`
+                    done ? 100 : 0, done ? 'Automatic feedback: response received. Well done.' : `Automatic feedback: write a full response (at least ${ESSAY_MIN} characters) and submit again.`, ...same
                 ).run();
             }
+            if (res.meta.changes === 0) return json({ success: true, duplicate: true });
 
             await logActivity(
                 env.TRAINING_DB,
@@ -248,16 +260,16 @@ export async function onRequestPost({ request, env, waitUntil }) {
                 .map(Number).filter(Number.isInteger).slice(0, 500);
             if (!ids.length) return json({ success: false, error: "No submission ids given." }, 400);
 
-            const marks = ids.map(() => '?').join(',');
-            const { results } = await env.TRAINING_DB.prepare(
+            // (D1 takes at most 100 values in one statement)
+            const inParts = async (list, run) => { const out = []; for (let i = 0; i < list.length; i += 90) { const part = list.slice(i, i + 90); out.push(...((await run(part, part.map(() => '?').join(','))) || [])); } return out; };
+            const found = await inParts(ids, async (part, marks) => (await env.TRAINING_DB.prepare(
                 `SELECT id, trainee_username, activity_title, score FROM submissions WHERE id IN (${marks})`
-            ).bind(...ids).all();
-            const found = results || [];
+            ).bind(...part).all()).results);
             if (!found.length) return json({ success: false, error: "Those submissions are already gone." }, 404);
 
-            await env.TRAINING_DB.prepare(
-                `DELETE FROM submissions WHERE id IN (${found.map(() => '?').join(',')})`
-            ).bind(...found.map(r => r.id)).run();
+            await inParts(found.map(r => r.id), async (part, marks) => { await env.TRAINING_DB.prepare(
+                `DELETE FROM submissions WHERE id IN (${marks})`
+            ).bind(...part).run(); });
 
             await logActivity(
                 env.TRAINING_DB,

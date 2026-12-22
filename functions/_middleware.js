@@ -1,5 +1,5 @@
 import { lessonUnlocked, lessonSlug } from './_paywall.js';
-import { requireSession, getCookie, verifySessionToken, hardenSessionSecret, getSiteState, upsertSessionHeartbeat, sessionGoogleOk, renewedSessionCookie, doorOpen, doorKnock, isDoorPath, missingPage } from './_utils.js';
+import { requireSession, getCookie, verifySessionToken, hardenSessionSecret, getSiteState, sessionEnded, upsertSessionHeartbeat, sessionGoogleOk, renewedSessionCookie, doorOpen, doorKnock, isDoorPath, missingPage } from './_utils.js';
 import { ticketSession } from './api/ticket-login.js';
 
 // The Simulators are for signed-in Virtual Circle people only (the Knowledge Base is its own site, opened through /api/launch?tool=kb). A Portal session is checked BEFORE
@@ -35,7 +35,7 @@ async function signedInPerson(request, env) {
     if (!session) return null;
     // (🔐 a session from before the @example.com Google rule, or without it: the sign-in page, to sign in with Google)
     if (!sessionGoogleOk(env, session)) return null;
-    if ((await getSiteState(env.DB)).locked) return null;
+    if ((await getSiteState(env.DB)).locked || await sessionEnded(env.DB, session)) return null;
     if (session.username !== 'MASTERLEI') {
         const u = await env.DB.prepare(`SELECT status FROM users WHERE username = ?`).bind(session.username).first();
         if (!u || u.status !== 'Approved') return null;
@@ -116,6 +116,9 @@ async function gate(context) {
     // 🚪 The administrators' private door (_utils.js): /door/<the word in ADMIN_DOOR> lets this browser reach the admin sign-in.
     // A wrong word, too many tries and a site with no door set all get the answer for a page that does not exist.
     if (isDoorPath(path)) return doorKnock(request, env, path);
+    // An API call whose whole body is the word null: every route expects an object, so say so here instead of failing inside one.
+    if (/^(POST|PUT|PATCH|DELETE)$/.test(request.method) && path.startsWith('/api/') && Number(request.headers.get('content-length')) > 0 && Number(request.headers.get('content-length')) < 16
+        && (await request.clone().text()).trim() === 'null') return new Response(JSON.stringify({ success: false, error: 'Invalid request body.' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
     if (request.method === 'GET' && FRONT_DOORS.some((re) => re.test(path)) && !new URL(request.url).searchParams.has('stay')) {
         try {
             // A trainee who wants to sign in as an admin must see the admin sign-in, so only an admin is sent on from it.
@@ -181,7 +184,7 @@ async function gate(context) {
     if (request.method === 'GET' && url.searchParams.has('ticket')) {
         const ticket = url.searchParams.get('ticket'); url.searchParams.delete('ticket');
         const cur = await verifySessionToken(getCookie(request, 'tvc_session'), env.SESSION_SECRET).catch(() => null);
-        if (!(cur && cur.userType === 'Admin')) {
+        if (!(cur && cur.userType === 'Admin' && !(await sessionEnded(env.DB, cur).catch(() => false)))) {
             try {
                 const out = await ticketSession(env, ticket, request);
                 // (back to the same page on this site: a path asked for as //x must not come back as a Location to another site)

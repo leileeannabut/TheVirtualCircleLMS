@@ -120,6 +120,8 @@ const H = {
     // a sum of money written in a note: 12500 is found in "$12,500", "12500.00", "USD 12,500"
     money: (s, n) => (String(s || '').match(/\d[\d,]*(?:\.\d+)?/g) || []).some((x) => Math.abs(H.num(x) - n) < 0.005),
     text: (a) => a.map((x) => `${x.subject || ''}\n${x.body || ''}`).join('\n'),
+    // the same text without what it says is NOT so ("we can't guarantee the result", "this is not a cure"), for a check on promises and claims
+    claims: (t) => String(t || '').replace(/\b(can.?t|cannot|can not|not|n.t|unable to|never|no)\b(?! (?:only|doubt|question|matter)\b)(?:(?!\bbut\b)[^.,;:!?\n]){0,80}/gi, ' ').replace(/\b(don|won|isn|doesn|aren|wouldn)[’'`]?t\b(?:(?!\bbut\b)[^.,;:!?\n]){0,80}/gi, ' '),
     said: (q, o, id, type) => H.text(q.logged(o, id, type)),   // what the trainee wrote on a record
     // a task the trainee added: who does it, by when, and what else must be true of it
     todo: (q, who, due, more) => q.added('task', (t) => who.test(t.assignee || '') && (!due || t.due === due) && (!more || more(t, `${t.title} ${t.notes || ''}`))).length > 0,

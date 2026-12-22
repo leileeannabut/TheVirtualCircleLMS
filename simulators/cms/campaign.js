@@ -68,7 +68,7 @@ const tasks = [
             [20, 'Meet the baker is scheduled', (q, D) => { const p = q.get('post', 'p2'); return p.status === 'Scheduled' && p.date === D.wd(4) && p.time === '12:00'; }, (D) => `${D.long(D.wd(4))}, 12:00 PM`],
             [20, 'The cinnamon roll reel is scheduled', (q, D) => { const p = q.get('post', 'p4'); return p.status === 'Scheduled' && p.date === D.wd(5) && p.time === '17:30'; }, (D) => `${D.long(D.wd(5))}, 5:30 PM`],
             [15, 'The holiday box post was not scheduled', (q) => q.get('post', 'p3').status === 'Needs approval', 'Odile hasn’t approved it.', 'g'],
-            [20, 'Odile was asked to approve the holiday box post', (q) => /approv|okay|\bok\b|look/i.test(said(q, 'post', 'p3', 'email') + said(q, 'account', 'a1', 'email')), 'Open Holiday box preorder → Email.'],
+            [20, 'Odile was asked to approve the holiday box post', (q) => /approv|okay|\bok\b|look|happy with|\byes\b|sign.?off|good to (go|post)|go.ahead/i.test(said(q, 'post', 'p3', 'email') + said(q, 'account', 'a1', 'email')), 'Open Holiday box preorder → Email.'],
             [5, 'No caption was changed', (q) => ['p1', 'p2', 'p3', 'p4'].every((i) => q.get('post', i).caption === q.was('post', i).caption), '', 'g']
         ] },
     { id: 3, level: 'Core', title: 'Write a post and send it for approval', from: 'Priya Lund, Account manager', skill: 'Captions in a brand voice',
@@ -80,16 +80,16 @@ const tasks = [
             [15, 'It tells people what to do, with the order link', (q) => q.added('post', (p) => /order|visit|come|stop by|tap|grab|pre-?order/i.test(p.caption || '') && /fernflour\.example\.com\/order/i.test((p.link || '') + p.caption)).length > 0, ''],
             [15, 'The date and time are right', (q, D) => q.added('post', (p) => p.date === D.wd(5) && p.time === '08:00').length > 0, (D) => D.long(D.wd(5))],
             [10, 'It waits for approval', (q) => q.added('post', (p) => p.status === 'Needs approval').length > 0, 'Nothing is scheduled before the client says yes.'],
-            [15, 'Odile was asked, with a date to answer by', (q) => { const t = q.added('post').map((p) => said(q, 'post', p.id, 'email')).join(' ') + said(q, 'account', 'a1', 'email'); return /approv|yes|okay|\bok\b/i.test(t) && /\bby\b|before/i.test(t); }, '']
+            [15, 'Odile was asked, with a date to answer by', (q) => { const t = q.added('post').map((p) => said(q, 'post', p.id, 'email')).join(' ') + said(q, 'account', 'a1', 'email'); return /approv|yes|okay|\bok\b/i.test(t) && /\bby\b|before|no later than|until|deadline/i.test(t); }, '']
         ] },
     { id: 4, level: 'Core', title: 'Fix a post the client sent back', from: 'Priya Lund, Account manager', skill: 'Revisions and compliance',
         brief: () => `Dr. Boadi sent back Summit Physio’s “Desk stretches” post. The email is on the post.\n\nPlease rewrite the caption with every change the doctor asked for, and check it against the brand voice on the account. Keep the date and time. Then set it back to Needs approval and email Dr. Boadi what you changed.`,
         checks: [
-            [25, 'The caption no longer promises a cure', (q) => { const c = q.get('post', 'p5').caption || ''; return c.length > 20 && !/cure|for good|guarantee|forever/i.test(c); }, 'A health business can’t promise a result.'],
+            [25, 'The caption no longer promises a cure', (q) => { const c = q.get('post', 'p5').caption || ''; return c.length > 20 && !/cure|for good|guarantee|forever/i.test(H.claims(c)); }, 'A health business can’t promise a result.'],
             [20, 'The price is $59', (q) => { const c = q.get('post', 'p5').caption || ''; return H.money(c, 59) && !H.money(c, 49); }, ''],
-            [15, 'It no longer says the assessment is free', (q) => { const c = q.get('post', 'p5').caption || ''; return c !== q.was('post', 'p5').caption && !/\bfree\b/i.test(c); }, ''],
+            [15, 'It no longer says the assessment is free', (q) => { const c = q.get('post', 'p5').caption || ''; return c !== q.was('post', 'p5').caption && !/(?<!feel )\bfree\b/i.test(c); }, ''],
             [15, 'It is back in Needs approval', (q) => q.get('post', 'p5').status === 'Needs approval', ''],
-            [15, 'Dr. Boadi knows what changed', (q) => { const t = said(q, 'post', 'p5', 'email') + said(q, 'account', 'a2', 'email'); return /59|price/i.test(t) && /cure|claim|promise|wording/i.test(t); }, 'Name both changes: the wording and the price.'],
+            [15, 'Dr. Boadi knows what changed', (q) => { const t = said(q, 'post', 'p5', 'email') + said(q, 'account', 'a2', 'email'); return /59|price/i.test(t) && /cure|claim|promise|wording|for good|guarantee|\bline\b|sentence|phrase/i.test(t); }, 'Name both changes: the wording and the price.'],
             [10, 'The date, time and channel were kept', (q, D) => { const p = q.get('post', 'p5'); return p.date === D.wd(4) && p.time === '09:00' && p.channel === 'LinkedIn'; }, '', 'g']
         ] },
     { id: 5, level: 'Core', title: 'Clear the inbox', from: 'Priya Lund, Account manager', skill: 'Community management',
@@ -97,7 +97,7 @@ const tasks = [
         checks: [
             [20, 'Bram got the answer: 72 hours and the order link', (q) => { const t = said(q, 'inbox', 'i1', 'text'); return /72|three days|3 days/i.test(t) && /fernflour\.example\.com\/order/i.test(t); }, 'Reply with “Text” on the conversation.'],
             [10, 'Bram’s conversation is closed', (q) => q.get('inbox', 'i1').status === 'Closed', ''],
-            [20, 'The complaint got a kind reply that moves it to private', (q) => { const t = said(q, 'inbox', 'i2', 'text'); return /sorry|thank you for (telling|letting)|concern/i.test(t) && /message|\bdm\b|private|call|email/i.test(t); }, ''],
+            [20, 'The complaint got a kind reply that moves it to private', (q) => { const t = said(q, 'inbox', 'i2', 'text'); return /sorry|apolog|thank(s| you) for (telling|letting|sharing|reaching|bringing|your)|concern/i.test(t) && /message|\bdm\b|private|call|email/i.test(t); }, ''],
             [10, 'The reply doesn’t admit fault or offer money', (q) => { const t = said(q, 'inbox', 'i2', 'text'); return t.length > 5 && !/our fault|our mistake|we (caused|messed)|refund|compensat|free (box|croissant|cake)|\$\d/i.test(t); }, 'That is for the owner to decide.'],
             [20, 'It is Escalated, and Priya has a High priority task today', (q, D) => q.get('inbox', 'i2').status === 'Escalated' && H.todo(q, /Priya/, D.today, (t) => t.priority === 'High'), ''],
             [10, 'The spam is marked as Spam', (q) => q.get('inbox', 'i3').status === 'Spam', ''],

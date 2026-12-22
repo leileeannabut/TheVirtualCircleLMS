@@ -1,4 +1,4 @@
-import { json, getCookie, verifySessionToken, clearSessionCookie, logActivity } from '../_utils.js';
+import { json, getCookie, verifySessionToken, clearSessionCookie, logActivity, endSession } from '../_utils.js';
 
 // Deliberately NOT using requireSession() — logout's whole job is to end a
 // session, and it should still succeed even if the heartbeat has already
@@ -11,6 +11,8 @@ export async function onRequestPost({ request, env }) {
     const session = await verifySessionToken(token, env.SESSION_SECRET);
 
     if (session) {
+        // This sign-in is over everywhere it was copied to, not only in this browser (sessionEnded in _utils.js).
+        await endSession(env.DB, session);
         // logActivity's 'logout' rows are what server-logs.js pairs against
         // 'login' rows to compute session duration — without this, that
         // pairing logic has nothing to pair with.

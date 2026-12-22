@@ -1,4 +1,4 @@
-import { json, getCookie, verifySessionToken, requireSession, upsertSessionHeartbeat, HEARTBEAT_GRACE_SECONDS, SESSION_IDLE_SECONDS, renewedSessionCookie, MASTER_USERNAME, sessionGoogleOk, googleNeededMessage } from '../_utils.js';
+import { json, getCookie, verifySessionToken, requireSession, sessionEnded, upsertSessionHeartbeat, HEARTBEAT_GRACE_SECONDS, SESSION_IDLE_SECONDS, renewedSessionCookie, MASTER_USERNAME, sessionGoogleOk, googleNeededMessage } from '../_utils.js';
 
 export async function onRequestGet({ request, env }) {
     // Who's currently online, their real name, and which case they're
@@ -34,6 +34,11 @@ export async function onRequestPost({ request, env }) {
     }
     if (!sessionGoogleOk(env, session)) {
         return json({ success: false, error: googleNeededMessage(env), code: 'GOOGLE_REQUIRED' }, 401);
+    }
+
+    // Signed out, or the password changed since: a tab left open can't bring that sign-in back.
+    if (await sessionEnded(env.DB, session)) {
+        return json({ success: false, error: 'Session expired.', code: 'SESSION_EXPIRED' }, 401);
     }
 
     // The Master Account has no users row by design (login.js): skip the

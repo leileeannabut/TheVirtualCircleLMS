@@ -211,10 +211,12 @@ export async function runBlog(env, settings, base) {
     if (!progs.suites.length) return { status: 'skipped', note: 'No Suites in the topics table to write about.' };
     progs.suites = featuredFirst(progs.suites);
     // the next (Suite, angle) not written about yet
-    const used = new Set((((await db.prepare(`SELECT topic FROM growth_blog`).all()).results) || []).map((r) => r.topic));
+    const written = ((await db.prepare(`SELECT topic FROM growth_blog`).all()).results) || [];
+    const used = new Set(written.map((r) => r.topic));
     let suite = null, angle = null;
     for (const a of BLOG_ANGLES) { for (const s of progs.suites) { if (!used.has(s.key + '|' + a.id)) { suite = s; angle = a; break; } } if (suite) break; }
-    if (!suite) { const c = used.size; suite = progs.suites[c % progs.suites.length]; angle = BLOG_ANGLES[c % BLOG_ANGLES.length]; }
+    // (every pair written about: go round them all again, in order)
+    if (!suite) { const S = progs.suites.length, c = written.length % (S * BLOG_ANGLES.length); suite = progs.suites[c % S]; angle = BLOG_ANGLES[Math.floor(c / S)]; }
     const niche = nicheOf(suite.name);
     let art = templateArticle(suite, angle), via = 'template';
     const ai = await aiJson(env, 'You write helpful, accurate SEO blog articles for an online virtual assistant training platform. Use only the facts given about the platform; no invented statistics, salaries, testimonials or guarantees. Plain English, practical, 700 to 1000 words. Answer with JSON only.',

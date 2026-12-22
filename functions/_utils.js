@@ -79,7 +79,8 @@ async function getHmacKey(secret) {
 }
 
 export async function createSessionToken(payload, secret, ttlSeconds = SESSION_MAX_SECONDS /* 30 days: the 8-hour idle rule ends a session first */) {
-    const body = { ...payload, iat: Math.floor(Date.now() / 1000), exp: Math.floor(Date.now() / 1000) + ttlSeconds };
+    // sid and since: which sign-in this is and when it began, kept when the cookie is renewed, so it can be ended (endSession below)
+    const body = { sid: crypto.randomUUID(), since: Date.now(), ...payload, iat: Math.floor(Date.now() / 1000), exp: Math.floor(Date.now() / 1000) + ttlSeconds };
     const encodedBody = toBase64Url(new TextEncoder().encode(JSON.stringify(body)));
     const key = await getHmacKey(secret);
     const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(encodedBody));
@@ -106,7 +107,8 @@ export async function verifySessionToken(token, secret) {
 export function getCookie(request, name) {
     const header = request.headers.get('Cookie') || '';
     const match = header.split(';').map(c => c.trim()).find(c => c.startsWith(name + '='));
-    return match ? decodeURIComponent(match.slice(name.length + 1)) : null;
+    if (!match) return null;
+    try { return decodeURIComponent(match.slice(name.length + 1)); } catch (e) { return null; }   // (a broken cookie is no cookie)
 }
 // SameSite=None, not Lax, because a course opens a simulator in a frame beside the lesson
 // (Case Management's ⧉ Side by side), and that frame is cross-site: the course is on
@@ -208,7 +210,31 @@ export async function renewedSessionCookie(env, session) {
     if (!session || !session.exp) return '';
     if (Number(session.exp) - Math.floor(Date.now() / 1000) >= SESSION_MAX_SECONDS - 24 * 3600) return '';
     const { iat, exp, ...keep } = session;
+    keep.sid = sessionId(session); keep.since = sessionSince(session);   // still the same sign-in
     return sessionCookie(await createSessionToken(keep, env.SESSION_SECRET), SESSION_MAX_SECONDS);
+}
+
+/* 🚪 A SIGN-IN THAT WAS ENDED STAYS ENDED. The session is a signed cookie, so clearing it from one browser doesn't stop a copy of it:
+   logging out records that one sign-in as ended, and a new password or username ends every sign-in the account had before it. Every
+   place that reads the cookie asks sessionEnded(). (A row is kept for as long as a cookie can last, then goes.) */
+const sessionId = (s) => s.sid ? String(s.sid) : `${s.username}@${s.iat}`;            // (a cookie from before sid existed)
+const sessionSince = (s) => Number(s.since) || (Number(s.iat) || 0) * 1000;
+async function endSessions(db, key) {
+    await db.prepare(`CREATE TABLE IF NOT EXISTS ended_sessions (k TEXT PRIMARY KEY, at INTEGER NOT NULL)`).run();
+    await db.prepare(`INSERT INTO ended_sessions (k, at) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET at = excluded.at`).bind(key, Date.now()).run();
+    await db.prepare(`DELETE FROM ended_sessions WHERE at < ?`).bind(Date.now() - (SESSION_MAX_SECONDS + 86400) * 1000).run();
+}
+export const endSession = (db, session) => endSessions(db, 'sid:' + sessionId(session));
+export const endUserSessions = (db, username) => endSessions(db, 'user:' + username);
+export async function sessionEnded(db, session) {
+    try {
+        const row = await db.prepare(`SELECT 1 AS ok FROM ended_sessions WHERE k = ? OR (k = ? AND at > ?) LIMIT 1`)
+            .bind('sid:' + sessionId(session), 'user:' + session.username, sessionSince(session)).first();
+        return !!row;
+    } catch (e) {
+        if (/no such table/i.test(String(e && e.message))) return false;   // (nobody has been signed out yet)
+        throw e;
+    }
 }
 
 /**
@@ -308,7 +334,7 @@ export async function requireSession(request, env, { adminOnly = false } = {}) {
         return { ok: false, response: json({ success: false, error: 'This page has been locked by an administrator.', code: 'SITE_LOCKED' }, 423) };
     }
     const alive = await isSessionHeartbeatAlive(env.DB, payload.username);
-    if (!alive) {
+    if (!alive || await sessionEnded(env.DB, payload)) {
         return { ok: false, response: json({ success: false, error: 'Session expired.', code: 'SESSION_EXPIRED' }, 401) };
     }
     // The Master Account logs in normally (login.js) but has no users row by
@@ -748,6 +774,16 @@ export async function isUsernameTombstoned(db, username) {
     const row = await db.prepare(`SELECT 1 AS ok FROM deleted_users WHERE lower(username) = lower(?) LIMIT 1`).bind(username).first();
     return !!row;
 }
+// A username someone gave up when theirs was changed (update-user.js) is kept for them: anyone else who took it could be mistaken for
+// them wherever the old name is still written. They themselves can have it back.
+export async function retireUsername(db, username, userId) {
+    await db.prepare(`CREATE TABLE IF NOT EXISTS retired_usernames (username TEXT PRIMARY KEY, user_id TEXT NOT NULL, at TEXT DEFAULT (datetime('now')))`).run();
+    await db.prepare(`INSERT INTO retired_usernames (username, user_id) VALUES (?, ?) ON CONFLICT(username) DO UPDATE SET user_id = excluded.user_id`).bind(String(username).toLowerCase(), String(userId)).run();
+}
+async function usernameRetired(db, username, exceptId) {
+    try { return !!(await db.prepare(`SELECT 1 AS ok FROM retired_usernames WHERE username = ? AND user_id != ?`).bind(String(username).toLowerCase(), String(exceptId == null ? '' : exceptId)).first()); }
+    catch (e) { if (/no such table/i.test(String(e && e.message))) return false; throw e; }
+}
 
 /* Usernames are matched without regard to capitals (the users table's own collation isn't relied on, and isn't changed):
    the account whose username is exactly what was typed, else the one account that matches it in any capitalisation.
@@ -768,7 +804,7 @@ export async function usernameTaken(db, username, exceptId = null) {
     const row = exceptId == null
         ? await db.prepare(`SELECT id FROM users WHERE lower(username) = lower(?) LIMIT 1`).bind(username).first()
         : await db.prepare(`SELECT id FROM users WHERE lower(username) = lower(?) AND id != ? LIMIT 1`).bind(username, exceptId).first();
-    return !!row;
+    return !!row || await usernameRetired(db, username, exceptId);
 }
 
 /* =====================================================================

@@ -20,8 +20,8 @@ npx wrangler d1 execute tvc-casevine-db --remote --file=schema.sql
 ```
 
 **Schema:** `schema.sql` creates the tables the code expects to exist (`users`, `case_repository`, `case_reviews`,
-`heartbeats`, `activity_log`, `alerts`, `announcements`, `site_state`, `pings`) and seeds row 1 of `site_state` and
-`announcements`. Every other table (calendar, time, drills, intake, live view, Drive, versions, counters, SSO
+`heartbeats`, `activity_log`, `alerts`, `announcements`, `site_state`, `pings`, `deleted_users`, `case_versions`, `cases` and the two counters) and seeds row 1 of `site_state` and
+`announcements`. Every other table (calendar, time, drills, intake, live view, Drive, SSO
 one-time use) is created by the code on first use.
 
 The **Migrate D1** workflow (`.github/workflows/migrate-d1.yml`) reads the account from the repository variable
