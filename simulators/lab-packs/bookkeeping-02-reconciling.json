@@ -1,0 +1,236 @@
+{
+ "title": "Close May for Fern and Oak",
+ "skill": "Matching a statement, timing differences, error tests and month-end notes",
+ "minutes": 30,
+ "brief": "It's June 2. You're reconciling May for Lila's flower shop. The books are on accrual, and Mr. Osei, the accountant, wants the month closed by Friday.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "The five steps",
+   "prompt": "Put the steps in order.",
+   "points": 10,
+   "steps": [
+    "Get the statement and check the account and dates",
+    "Check the opening balance against last month",
+    "Match each line, one by one",
+    "Add what's missing and list what's late",
+    "Reach zero and save the report"
+   ],
+   "why": "If the opening balance is wrong, nothing after it can work."
+  },
+  {
+   "type": "sort",
+   "title": "Add it or list it?",
+   "prompt": "These are left over after matching. What do you do?",
+   "points": 12,
+   "buckets": [
+    "Add or fix it in the books",
+    "List it: it's only late"
+   ],
+   "items": [
+    {
+     "text": "A $15 bank fee you never entered",
+     "bucket": 0,
+     "why": "The bank knows something true that you don't."
+    },
+    {
+     "text": "A $300 check, mailed May 30, not cashed",
+     "bucket": 1,
+     "why": "It should clear in June."
+    },
+    {
+     "text": "Saturday's $450 cash deposit",
+     "bucket": 1,
+     "why": "The bank will show it on Monday."
+    },
+    {
+     "text": "$2 of interest",
+     "bucket": 0,
+     "why": "Real income that isn't in the books yet."
+    },
+    {
+     "text": "A customer's $80 check that bounced",
+     "bucket": 0,
+     "why": "The money went back out."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Do the math",
+   "prompt": "Work out the adjusted bank balance.",
+   "points": 12,
+   "source": {
+    "title": "May 31",
+    "text": "Bank statement balance: $6,480.00\nOutstanding check to Green Stem: $640.00\nDeposit in transit (May 30): $275.00\nThe books say: $6,130.00\nNot in the books: bank fee $15.00"
+   },
+   "fields": [
+    {
+     "label": "Adjusted bank balance",
+     "kind": "money",
+     "accept": [
+      "6115"
+     ],
+     "why": "6,480 - 640 + 275 = 6,115."
+    },
+    {
+     "label": "The books after you add the fee",
+     "kind": "money",
+     "accept": [
+      "6115"
+     ],
+     "why": "6,130 - 15 = 6,115."
+    },
+    {
+     "label": "The difference now",
+     "kind": "money",
+     "accept": [
+      "0"
+     ],
+     "why": "Both sides say 6,115."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Hunt the difference",
+   "prompt": "You're off by $27. A payment of $85 is on the statement. The books show a payment of $58 on the same day to the same shop.",
+   "points": 12,
+   "source": {
+    "title": "The clue",
+    "text": "Statement: May 14, Paper & Twine, $85.00\nBooks: May 14, Paper & Twine, $58.00"
+   },
+   "fields": [
+    {
+     "label": "27 divided by 9",
+     "kind": "number",
+     "accept": [
+      "3"
+     ],
+     "why": "It divides evenly, so suspect swapped digits."
+    },
+    {
+     "label": "What should the entry in the books be?",
+     "kind": "money",
+     "accept": [
+      "85"
+     ],
+     "why": "The statement and receipt both show $85."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Name the problem",
+   "prompt": "Match what you see to what it means.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "The difference divides by 9",
+     "right": "Two digits were swapped"
+    },
+    {
+     "left": "The difference is exactly twice one entry",
+     "right": "It was entered on the wrong side"
+    },
+    {
+     "left": "The opening balance is wrong",
+     "right": "Someone changed an old month"
+    },
+    {
+     "left": "A check from March is still open",
+     "right": "Call and ask if it was received"
+    }
+   ],
+   "why": "Each clue points to a different first test."
+  },
+  {
+   "type": "choose",
+   "title": "The tempting button",
+   "prompt": "It's 5 PM. You're off by $12.40. The software offers to add an adjustment. What do you do?",
+   "points": 10,
+   "options": [
+    {
+     "text": "Tell Lila that the bank made a mistake",
+     "best": false,
+     "feedback": "You haven't shown that."
+    },
+    {
+     "text": "Note what you've tested and look again tomorrow",
+     "best": true,
+     "feedback": "A real difference has a real cause."
+    },
+    {
+     "text": "Delete an old entry of about that size",
+     "best": false,
+     "feedback": "Now last month is wrong as well."
+    },
+    {
+     "text": "Add the adjustment. It's only $12.40",
+     "best": false,
+     "feedback": "It can hide two bigger errors that nearly cancel out."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Read the month",
+   "prompt": "Mark the lines that need a question.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "May 3: Shop rent, $1,800 (the same each month)",
+     "bad": false,
+     "why": "Expected."
+    },
+    {
+     "text": "May 9 and May 11: Design app, $29.00 each",
+     "bad": true,
+     "why": "The same charge twice. Ask for a refund."
+    },
+    {
+     "text": "May 14: Paper & Twine, $85.00, receipt attached",
+     "bad": false,
+     "why": "Matched."
+    },
+    {
+     "text": "May 20: \"ELX DIGITAL\", $149.99, nobody knows it",
+     "bad": true,
+     "why": "It could be fraud. Tell Lila today."
+    },
+    {
+     "text": "Insurance: no payment this month (usually May 15)",
+     "bad": true,
+     "why": "A missing bill can mean that cover has lapsed."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "The month-end note",
+   "prompt": "Write to Lila: May is reconciled. You found a double charge of $29 from the design app, and an unknown charge, ELX DIGITAL, for $149.99. You need to know if it's hers.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says that May is reconciled",
+     "points": 5
+    },
+    {
+     "criterion": "Reports the double charge and what happens next",
+     "points": 5
+    },
+    {
+     "criterion": "Asks about the unknown charge clearly, and shows it's urgent",
+     "points": 6
+    },
+    {
+     "criterion": "Is short, calm and in plain words",
+     "points": 4
+    }
+   ],
+   "model": "Hi Lila, May is reconciled: checking, savings and the Visa.\nFound: the design app charged $29 twice. I've drafted the refund request.\nPlease check today: ELX DIGITAL, $149.99 on May 20. Is it yours? If not, please call the bank now, on the number on the back of your card, and block it.\nThank you!"
+  }
+ ],
+ "lesson": "bookkeeping-02-reconciling",
+ "pass": 80
+}

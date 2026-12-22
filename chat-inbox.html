@@ -94,8 +94,8 @@
 
     async function loadList() {
         try {
-            const d = await (await fetch('/api/chat?view=inbox', { credentials: 'include', cache: 'no-store' })).json();
-            if (!d.success) throw new Error(d.error);
+            const d = await (await fetch('/api/chat?view=inbox', { credentials: 'include', cache: 'no-store' })).json().catch(() => ({}));
+            if (!d.success) throw new Error(d.error || 'The chats did not load. Trying again soon.');
             threads = d.threads;
             const w = document.getElementById('ci-wait'); w.hidden = !d.waiting; w.textContent = d.waiting + ' waiting';
             drawList();
@@ -114,8 +114,8 @@
     async function openChat(id, keep) {
         if (!keep) { cur = id; lastId = 0; history.replaceState(null, '', '?thread=' + id); }
         try {
-            const d = await (await fetch(`/api/chat?view=inbox&thread=${cur}&since=${lastId}`, { credentials: 'include', cache: 'no-store' })).json();
-            if (!d.success) throw new Error(d.error);
+            const d = await (await fetch(`/api/chat?view=inbox&thread=${cur}&since=${lastId}`, { credentials: 'include', cache: 'no-store' })).json().catch(() => ({}));
+            if (!d.success) throw new Error(d.error || 'The chats did not load. Trying again soon.');
             curThread = d.thread;
             if (!keep || !document.getElementById('ci-log')) drawChat(d.record);
             addMsgs(d.messages); drawActs();

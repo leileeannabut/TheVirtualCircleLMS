@@ -89,13 +89,14 @@ async function gsList(only) {
     let me, rec = null;
     try {
         const r = await fetch('/api/calsim', { credentials: 'include' });
-        const d = await r.json();
-        if (!r.ok || !d.success) throw new Error(d.error || 'Sign in on the Portal first.');
+        const d = await r.json().catch(() => ({}));
+        if (r.status === 401) throw Object.assign(new Error(d.error || 'Sign in on the Portal first.'), { signIn: true });
+        if (!r.ok || !d.success) throw new Error(d.error || 'Your scores did not load. Please try again in a minute.');
         me = d.me; rec = d.data || null;
     } catch (e) {
         if (direct) { location.replace(go(want)); return; }     // (the simulator asks for a name itself)
         document.getElementById('topbar').innerHTML = Sim.topbar('calsim');
-        root.innerHTML = '<div style="padding:40px;text-align:center;">' + Sim.esc(e.message) + ' <a href="/trainee-login.html">Sign in</a></div>';
+        root.innerHTML = '<div style="padding:40px;text-align:center;">' + Sim.esc(e.message) + (e.signIn ? ' <a href="/trainee-login.html">Sign in</a>' : ' <a href="">Try again</a>') + '</div>';
         return;
     }
     if (!me.admin) Sim.setWho({ name: me.name, batch: me.batch });   // signed in on the Portal: no "who's practicing" box

@@ -1,0 +1,225 @@
+{
+ "title": "Open Rosa's Claim",
+ "skill": "PD and BI, evidence, storage, the first call and log notes",
+ "minutes": 25,
+ "brief": "You're a legal VA at Hale Law. Rosa Marin's sedan was hit at a red light on June 3. The other driver is insured by Northway. The attorney is Dana Hale. The car is at a tow yard.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "PD or BI?",
+   "prompt": "Sort Rosa's losses.",
+   "points": 12,
+   "buckets": [
+    "Property damage",
+    "Bodily injury"
+   ],
+   "items": [
+    {
+     "text": "Repairs to the sedan",
+     "bucket": 0,
+     "why": "A thing."
+    },
+    {
+     "text": "Physical therapy for her back",
+     "bucket": 1,
+     "why": "Her body."
+    },
+    {
+     "text": "The cracked child seat",
+     "bucket": 0,
+     "why": "A thing."
+    },
+    {
+     "text": "Two weeks of lost wages because of pain",
+     "bucket": 1,
+     "why": "It comes from the injury."
+    },
+    {
+     "text": "Tow and storage bills",
+     "bucket": 0,
+     "why": "Costs of the car."
+    },
+    {
+     "text": "A rental car",
+     "bucket": 0,
+     "why": "Loss of use of the car."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "You or the attorney?",
+   "prompt": "Who answers?",
+   "points": 12,
+   "buckets": [
+    "You",
+    "Dana, the attorney"
+   ],
+   "items": [
+    {
+     "text": "\"What's my claim number?\"",
+     "bucket": 0,
+     "why": "A fact in the file."
+    },
+    {
+     "text": "\"Should I use my own insurance?\"",
+     "bucket": 1,
+     "why": "A choice of strategy."
+    },
+    {
+     "text": "\"Is this offer fair?\"",
+     "bucket": 1,
+     "why": "Value is a legal judgment here."
+    },
+    {
+     "text": "\"Which papers do you still need?\"",
+     "bucket": 0,
+     "why": "Your checklist."
+    },
+    {
+     "text": "\"Can I sign this release?\"",
+     "bucket": 1,
+     "why": "It could end the injury claim."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "The storage clock",
+   "prompt": "Work out the cost.",
+   "points": 12,
+   "source": {
+    "title": "From the tow yard",
+    "text": "Tow: $185\nStorage: $50 a day, June 3 to June 12, both days counted"
+   },
+   "fields": [
+    {
+     "label": "How many days of storage?",
+     "kind": "number",
+     "accept": [
+      "10"
+     ],
+     "why": "June 3 through June 12, both counted."
+    },
+    {
+     "label": "Storage so far",
+     "kind": "money",
+     "accept": [
+      "500"
+     ],
+     "why": "10 x 50."
+    },
+    {
+     "label": "The whole bill",
+     "kind": "money",
+     "accept": [
+      "685"
+     ],
+     "why": "185 + 500."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The recorded statement",
+   "prompt": "Northway's adjuster says, \"It's only five minutes. I'll record Rosa now.\" You say…",
+   "points": 10,
+   "options": [
+    {
+     "text": "\"I can't agree to that. I'll pass it to the attorney today.\"",
+     "best": true,
+     "feedback": "The attorney decides on statements."
+    },
+    {
+     "text": "\"Call her yourself. Here's her number.\"",
+     "best": false,
+     "feedback": "She's represented. Contact goes through the firm."
+    },
+    {
+     "text": "\"You can record me instead.\"",
+     "best": false,
+     "feedback": "You weren't there, and you can't speak for her."
+    },
+    {
+     "text": "\"Sure, she has nothing to hide.\"",
+     "best": false,
+     "feedback": "It could hurt both claims."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "The first photos",
+   "prompt": "Rosa sends pictures. Mark what must be taken again or added.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "The back of the car, from a few steps away",
+     "bad": false,
+     "why": "Good."
+    },
+    {
+     "text": "No photos of the other three sides",
+     "bad": true,
+     "why": "All four sides are needed."
+    },
+    {
+     "text": "A dark, blurry photo of the bumper",
+     "bad": true,
+     "why": "Ask for a close-up in daylight."
+    },
+    {
+     "text": "The VIN on the driver's door",
+     "bad": false,
+     "why": "Readable. It identifies the car."
+    },
+    {
+     "text": "The child seat isn't in any picture",
+     "bad": true,
+     "why": "Photo, model and receipt."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Your first day",
+   "prompt": "Put the steps in a sensible order.",
+   "points": 10,
+   "steps": [
+    "Find where the car is and the daily storage rate",
+    "Ask Rosa for photos, before anything is moved or repaired",
+    "Collect the insurance cards and police report number",
+    "Open the claim, and get the number and adjuster",
+    "Log it, then call Rosa with the next step"
+   ],
+   "why": "The storage clock and the evidence come first."
+  },
+  {
+   "type": "write",
+   "title": "The log note",
+   "prompt": "You called Northway on June 5 at 10:20 AM. Claim 44-8127. Adjuster P. Lowell. They need the police report before they decide on fault. You'll send it today, and follow up on June 9. Write the note.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Has the date, time and who you spoke to",
+     "points": 5
+    },
+    {
+     "criterion": "Has the claim number and what they said",
+     "points": 5
+    },
+    {
+     "criterion": "Has what you'll do and when you'll follow up",
+     "points": 5
+    },
+    {
+     "criterion": "Is clear to a teammate who has never seen the file, with no opinion about fault",
+     "points": 5
+    }
+   ],
+   "model": "June 5, 10:20 AM. Called Northway (other driver's insurer) about Rosa Marin's car. Claim 44-8127. Adjuster: P. Lowell.\nThey said: fault is under review. They need the police report first.\nI will: email the report today.\nFollow up: June 9."
+  }
+ ],
+ "lesson": "property-damage-01-opening",
+ "pass": 80
+}

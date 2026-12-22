@@ -48,6 +48,85 @@
   {
    "layout": "content",
    "kicker": "Requesting Medical Records",
+   "title": "Consent Comes First",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Get the client's clear permission, and note the date in the file",
+      "Best way: the client signs in and shares the screen while you guide them",
+      "Never ask for a password by text, email or chat, and never write one down",
+      "Look only at what the case needs",
+      "Sign out at the end, and tell the client you've done it"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Follow your firm's written process. If there isn't one, ask your supervisor before the first login."
+    }
+   ],
+   "notes": "This is the client's own private health account. You only go in with the client's clear consent, and the safest way is with the client on the call, signing in themselves and sharing their screen. Never ask a client to text or email you their password. Write down that they agreed, and when. If your firm has its own written process for this, follow it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Requesting Medical Records",
+   "title": "What You Might Say to the Client",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "\"Hi Jane, this is Sam from Harper Law. Your hospital has an online account called MyChart, and we can use it to request your records faster. You'll sign in yourself and share your screen, and I'll tell you where to click. You won't need to tell me your password. Is that okay with you, and is now a good time?\""
+    },
+    {
+     "type": "list",
+     "items": [
+      "One step at a time: \"Tell me when you see the menu\"",
+      "No account yet? The hospital's website or front desk can help them sign up",
+      "If they say no, that's fine. Send a normal records request instead"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "A client who feels in control will help you again next month."
+    }
+   ],
+   "notes": "Many clients are nervous about this, and some aren't comfortable with technology. Tell them what you'll do, why it helps them, and that they stay in control. Go one step at a time, and wait for them to say they see the button before you go on."
+  },
+  {
+   "layout": "content",
+   "kicker": "Requesting Medical Records",
+   "title": "One Client, Several MyCharts",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "City hospital",
+       "text": "Its own MyChart: ER visit and CT"
+      },
+      {
+       "title": "University health system",
+       "text": "A separate MyChart: orthopedics and MRI"
+      },
+      {
+       "title": "Neighborhood chiropractor",
+       "text": "Probably no MyChart: send a normal request"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Make a list: each provider, whether it uses MyChart, and how you'll get the records if it doesn't."
+    },
+    {
+     "type": "callout",
+     "text": "\"All Records\" means all records from that health system, not from every doctor."
+    }
+   ],
+   "notes": "MyChart is used by many separate health systems, and each has its own account. If your client was taken to one hospital and then treated at another system, you may need to do these steps twice. Compare the providers in your chronology with the health systems the client can sign in to. Small clinics and chiropractors often don't use MyChart at all."
+  },
+  {
+   "layout": "content",
+   "kicker": "Requesting Medical Records",
    "title": "Open the Menu",
    "blocks": [
     {
@@ -56,7 +135,7 @@
     },
     {
      "type": "p",
-     "text": "Click the menu button at the upper left corner of the dashboard."
+     "text": "Click the menu button in the upper corner of the dashboard (often the upper left)."
     }
    ],
    "notes": "Once inside the dashboard, click the menu button located in the upper corner of the screen."
@@ -160,15 +239,75 @@
   },
   {
    "layout": "content",
+   "kicker": "Requesting Medical Records",
+   "title": "If the Screen Looks Different",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Use the menu's search box: \"records\", \"sharing\", \"documents\", \"billing\"",
+      "Look for \"Document Center\", \"Medical Records\" or \"Sharing\"",
+      "No formal copy option? Ask the hospital's medical records department (often called HIM)",
+      "Write down the path that worked, for the next person on your team"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The buttons move. The goal doesn't: a formal copy, the right dates, all records."
+    }
+   ],
+   "notes": "Each health system sets up MyChart in its own way, so a button may have a different name or sit in a different place. Don't panic, and don't click around at random. Use the search box in the menu, and look for the words records, sharing or documents. If you still can't find it, call the hospital's medical records department and ask how patients request a formal copy.",
+   "check": {
+    "q": "The portal's menu doesn't look like the guide. What do you do?",
+    "options": [
+     "Search it for \"records\" or \"sharing\"",
+     "Tell the client to give up",
+     "Ask the client for their password"
+    ],
+    "answer": 0,
+    "why": "The buttons move but the goal stays. Note the path that worked."
+   }
+  },
+  {
+   "layout": "content",
+   "kicker": "Requesting Medical Records",
+   "title": "Visit Summary or Formal Copy?",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "After-visit summary",
+       "text": "A short page for the patient. Good for dates and names. Not the full record"
+      },
+      {
+       "title": "Test results on screen",
+       "text": "Quick to read, but may lack the full report"
+      },
+      {
+       "title": "Formal copy",
+       "text": "The complete set for the dates you chose. This is what goes in the file"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Use the screen to plan. Use the formal copy as the record."
+    }
+   ],
+   "notes": "The visit notes and test results on the screen are useful for a quick look, but they aren't the whole record. A formal copy is the complete set the hospital releases, and it's what the file needs. Use the on-screen notes to learn dates and provider names while you wait. Don't send screenshots to the attorney as if they were the records."
+  },
+  {
+   "layout": "content",
    "kicker": "Checking Status and Downloading",
-   "title": "Open the Menu",
+   "title": "Open the Menu Again",
    "blocks": [
     {
      "type": "p",
-     "text": "Click the menu button at the upper right corner of the dashboard."
+     "text": "Click the menu button in the upper corner of the dashboard. Which corner depends on the health system."
     }
    ],
-   "notes": "After submitting the request, records are typically processed within 2–3 days depending on the provider system. At the appropriate follow-up date, log back into the MyChart account to verify whether the records are available for download. From the dashboard, click the menu button located at the upper-right corner of the screen."
+   "notes": "After submitting the request, records are typically processed within 2–3 days depending on the provider system. At the appropriate follow-up date, log back into the MyChart account to verify whether the records are available for download. From the dashboard, click the menu button in the upper corner of the screen. It can be on the left or the right, depending on the health system."
   },
   {
    "layout": "content",
@@ -205,49 +344,6 @@
     }
    ],
    "notes": "Always download the full folder rather than individual files whenever possible. Partial downloads can result in missing physician notes, imaging reports, encounter summaries, or billing records. After downloading, save the records into the case management system using the proper file naming convention and verify that the documents opened correctly."
-  },
-  {
-   "layout": "practice",
-   "kicker": "🧪 Practical",
-   "practice": {
-    "tool": "lab",
-    "pack": "mychart",
-    "title": "Records and Bills from MyChart",
-    "note": "4 tasks · about 10 minutes"
-   },
-   "title": "Practical: Records and Bills from MyChart",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "In the Skills Lab you'll request records and a bill through MyChart:"
-    },
-    {
-     "type": "list",
-     "items": [
-      "Put the formal-copy request steps in order",
-      "Put the itemized bill steps in order",
-      "Choose the right date range",
-      "Check an itemized bill"
-     ]
-    }
-   ],
-   "notes": "Open the Skills Lab for this lesson's Practical. You'll order the records and bill steps, choose the right date range, and check an itemized bill. Aim for eighty percent, then come back for the Knowledge Check."
-  },
-  {
-   "layout": "kc",
-   "kicker": "✅ Knowledge Check",
-   "title": "Knowledge Check",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "8 questions on everything in this lesson."
-    },
-    {
-     "type": "callout",
-     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
-    }
-   ],
-   "notes": "This is your Knowledge Check for MyChart. It has 8 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
    "layout": "content",
@@ -315,7 +411,7 @@
   },
   {
    "layout": "content",
-   "kicker": "Requesting Medical Records",
+   "kicker": "Downloading Itemized Billing",
    "title": "Checking the Itemized Bill",
    "blocks": [
     {
@@ -334,6 +430,96 @@
     }
    ],
    "notes": "When you get the itemized bill, check that every line has a date of service, a description or code, and a charge. The dates should fall within your range, and anything before the date of loss is flagged, not included. Payments and adjustments should be separate from charges. Save it with a clear name and update your itemization. Remember, a balance summary isn't an itemized bill; you need the line-by-line version for the demand."
+  },
+  {
+   "layout": "content",
+   "kicker": "Requesting Medical Records",
+   "title": "Worked Example: Reading an Itemized Bill",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Jane was hurt on 09/03/2026. Her bill shows:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "08/15/2026 office visit: $240.00",
+      "09/03/2026 emergency visit: $2,900.00",
+      "10/20/2026 MRI lumbar: $1,200.00",
+      "Total charges: $4,340.00",
+      "Insurance paid: $1,800.00 · Adjustment: $1,130.00",
+      "Balance: $1,410.00"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The 08/15 visit was before the accident. Flag it: accident-related charges are $4,100.00, not $4,340.00."
+    }
+   ],
+   "notes": "Let's add this one up. Three charges: twenty-nine hundred, twelve hundred and two hundred and forty, so the charges are four thousand three hundred and forty dollars. The insurance paid eighteen hundred and there was an adjustment of eleven hundred and thirty. That leaves a balance of fourteen hundred and ten. Three different numbers, and the attorney needs to know which is which. And one of those charges is dated before the accident, so flag it."
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "mychart",
+    "title": "Records and Bills from MyChart",
+    "note": "6 tasks · about 15 minutes"
+   },
+   "title": "Practical: Records and Bills from MyChart",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In the Skills Lab you'll request records and a bill through MyChart:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Put the formal-copy request steps in order",
+      "Put the itemized bill steps in order",
+      "Choose the right date range",
+      "Check an itemized bill",
+      "Work out charges and balance from a bill",
+      "Answer a client who offers their password"
+     ]
+    }
+   ],
+   "notes": "Open the Skills Lab for this lesson's Practical. You'll order the steps for a formal copy and for an itemized bill, choose the right date range, check a bill, work out the charges and the balance, and answer a client who offers you their password. Aim for eighty percent, then come back for the Knowledge Check."
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for MyChart. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
+  },
+  {
+   "layout": "content",
+   "kicker": "Wrap-Up",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Consent first, and never hold a client's password",
+      "Each health system has its own MyChart",
+      "Formal copy, right dates, all records",
+      "Come back for the download: a request isn't a record",
+      "Get the itemized bill, and flag charges from before the accident"
+     ]
+    }
+   ],
+   "notes": "Let's lock in the takeaways. Consent comes first, and you never hold a client's password. Each health system has its own MyChart. Ask for a formal copy, with the right dates and all records. Come back to download it, because a request isn't a record. And get the itemized bill, not just the balance, and flag anything from before the accident."
   }
  ]
 }

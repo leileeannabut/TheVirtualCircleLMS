@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Find your VA path — The Virtual Circle VA Bootcamp</title>
-<meta name="description" content="Become a legal virtual assistant at your own pace. Answer 3 quick questions and see which Suite of The Virtual Circle VA Bootcamp fits you: from ₱299 a Suite, instant AI feedback and a certificate for every Suite.">
+<meta name="description" content="Become a legal virtual assistant at your own pace. Answer 3 quick questions and see which Suite of The Virtual Circle VA Bootcamp fits you: from ₱199 a Suite, instant AI feedback and a certificate for every Suite.">
 <meta property="og:title" content="Which VA path fits you? · The Virtual Circle VA Bootcamp">
-<meta property="og:description" content="3 quick questions. A self-paced legal VA Suite picked for you, from ₱299, with instant AI feedback and a certificate.">
+<meta property="og:description" content="3 quick questions. A self-paced legal VA Suite picked for you, from ₱199, with instant AI feedback and a certificate.">
 <meta property="og:image" content="/img/virtual-circle-logo.jpg">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -194,7 +194,7 @@
         <p class="st-lede">Every Suite is one niche: lessons, recorded lectures and practice activities built on the files and calls a firm actually hands its VAs.</p>
         <div class="st-proof">
             <div class="st-tile"><span class="ic" aria-hidden="true">⚖️</span><b>15+ niches</b><p>Personal injury, medical records, liens, immigration, litigation, executive support and more.</p></div>
-            <div class="st-tile"><span class="ic" aria-hidden="true">🏷️</span><b><span id="st-tile-price">₱299</span> <s id="st-tile-was">₱499</s></b><p>per Suite. Or every niche in one pass with the Full Suite.</p></div>
+            <div class="st-tile"><span class="ic" aria-hidden="true">🏷️</span><b>From <span id="st-tile-price">₱199</span> <s id="st-tile-was"></s></b><p>per Suite. Or every niche in one pass with the Full Suite.</p></div>
             <div class="st-tile"><span class="ic" aria-hidden="true">⚡</span><b>Instant feedback</b><p>An AI review on every submission shows what to fix and how. No waiting for a trainer.</p></div>
             <div class="st-tile"><span class="ic" aria-hidden="true">🎓</span><b>A certificate</b><p>for every Suite you complete, with a public code clients can check.</p></div>
         </div>
@@ -261,10 +261,12 @@
     document.querySelectorAll('[data-carry]').forEach((a) => { a.href = F.carry(a.getAttribute('href')); });
 
     // ---- the Suites the quiz can recommend: the published list, replaced by the site's own names and prices when it answers
-    const DEF = { php: 29900, phpWas: 49900 }, DEF_FULL = { php: 299900, phpWas: 499900 };
+    const DEF = { php: 29900, phpWas: null }, DEF_FULL = { php: 599900, phpWas: null };
     const SUITES = {
         'VA FOUNDATIONS': { name: 'VA Foundational Suite', why: 'You want a strong start. This Suite gives you the habits, tools and client manners every VA is hired for, so your first client trusts you from day one.',
             learn: ['How a remote VA works with a law firm, day to day', 'Email, calls and tools firms expect you to know', 'Managing tasks, files and deadlines without reminders', 'Your first-client checklist'] },
+        'AGENTIC AI': { name: 'Agentic AI Suite', why: 'You like making work run by itself. Clients are asking who can set up AI agents and keep an eye on them. This Suite teaches you both, with no coding.',
+            learn: ['What an AI agent is, and which jobs suit one', 'Planning, building and testing an agent workflow', 'Daily checks, privacy and what to do when it goes wrong', 'Offering it to clients as a service'] },
         'CM TRAINING': { name: 'Case Management Suite', why: 'You like keeping people and cases moving. Case managers are the backbone of a personal injury firm, and the most hired legal VAs.',
             learn: ['A personal injury case from intake to settlement', 'Client updates, treatment tracking and follow-ups', 'Requesting records and bills the right way', 'Practice files and calls with instant AI feedback'] },
         'MEDSUM AND DEMAND': { name: 'Medsum & Demand Suite', why: 'You are careful with details and records. Medical summaries and demand packets are specialised, well-paid work that firms struggle to fill.',
@@ -295,7 +297,8 @@
             { e: '📞', t: 'Talking to clients and keeping cases moving', p: { 'CM TRAINING': 3, 'PROPERTY DAMAGE': 1 } },
             { e: '📑', t: 'Reading records and writing clear summaries', p: { 'MEDSUM AND DEMAND': 3 } },
             { e: '📅', t: 'Running a busy boss\'s inbox and calendar', p: { 'REVISED EA PA TRAINING': 3, 'CALENDAR MANAGEMENT TRAINING': 2 } },
-            { e: '📝', t: 'Getting forms, filings and deadlines exactly right', p: { 'IMMIGRATION LAW': 3, 'LITIGATION': 1, 'CALENDAR MANAGEMENT TRAINING': 1 } }] },
+            { e: '📝', t: 'Getting forms, filings and deadlines exactly right', p: { 'IMMIGRATION LAW': 3, 'LITIGATION': 1, 'CALENDAR MANAGEMENT TRAINING': 1 } },
+            { e: '💡', t: 'Setting up AI agents that do the routine work', p: { 'AGENTIC AI': 7 } }] },
         { q: 'What is your goal right now?', hint: 'We\'ll match the Suite to it.', opts: [
             { e: '🚀', t: 'Land my first VA client fast', p: { 'VA FOUNDATIONS': 2, 'CM TRAINING': 1 } },
             { e: '🎯', t: 'Specialise in one legal niche', p: { 'CM TRAINING': 1, 'MEDSUM AND DEMAND': 1, 'IMMIGRATION LAW': 1, 'LITIGATION': 1 } },
@@ -304,7 +307,9 @@
     ];
 
     let offers = null, launch = null, answers = [], step = 0;
-    const live = (key) => !offers || !offers.suites.length || offers.suites.some((s) => s.key === key);
+    const FREE = 'VA FOUNDATIONS';   // the free Suite the quiz can recommend (functions/_paywall.js FREE_TRACKS)
+    // a Suite the quiz may recommend: one the site lists and, once the site has prices, one that is on sale (or free)
+    const live = (key) => !offers || !offers.suites.length || offers.suites.some((s) => s.key === key && (s.php || key === FREE || !offers.suites.some((x) => x.php)));
     const info = (key) => {
         const real = offers && offers.suites.find((s) => s.key === key);
         return { item: 'topic:' + key, key, ...SUITES[key === EAPA[1] ? EAPA[0] : key], name: (real && real.name) || SUITES[key === EAPA[1] ? EAPA[0] : key].name,
@@ -337,25 +342,25 @@
     }
     function result() {
         const { full, best } = choose(), s = info(best);
-        const fp = (offers && offers.full && offers.full.php) ? { php: offers.full.php, phpWas: offers.full.phpWas } : DEF_FULL;
+        const fp = (offers && offers.full && offers.full.php) ? { php: offers.full.php, phpWas: offers.full.phpWas, sale: offers.full.sale } : DEF_FULL;
         const rec = full ? { item: 'suite', ...FULL, ...fp } : s;
-        const freeNow = !full && best === 'VA FOUNDATIONS' && launch && launch.on;
+        const freeNow = !full && best === FREE;
         $('st-r-name').textContent = rec.name;
         $('st-r-why').textContent = rec.why;
         $('st-r-learn').innerHTML = rec.learn.map((l) => `<li>${esc(l)}</li>`).join('');
         $('st-r-lab').textContent = full ? 'Every Suite, one payment' : 'Your Suite';
         const off = rec.phpWas && rec.phpWas > rec.php ? `<span class="off">${Math.round((1 - rec.php / rec.phpWas) * 100)}% off</span>` : '';
-        $('st-r-amt').innerHTML = freeNow ? `<b>Free</b><s>${peso(rec.phpWas || rec.php)}</s><span class="free">🚀 Free during the launch</span>`
+        $('st-r-amt').innerHTML = freeNow ? `<b>Free</b><span class="free">Free for every trainee</span>`
             : `<b>${peso(rec.php)}</b>${rec.phpWas && rec.phpWas > rec.php ? `<s>${peso(rec.phpWas)}</s>` : ''}${off}`;
-        $('st-r-note').textContent = freeNow ? `Free for the first ${launch.slots} members while the launch lasts (${launch.left} slot${launch.left === 1 ? '' : 's'} left). Register, then claim it on the Suites page.`
-            : full ? 'One payment unlocks every Suite and lesson. Self-paced, with a certificate for each Suite.' : 'One payment, the whole Suite: lessons, lectures, practice and its certificate. Self-paced, no batches.';
-        $('st-r-cta').textContent = freeNow ? 'Register and claim it free →' : 'Register and start →';
+        $('st-r-note').textContent = freeNow ? 'The whole Suite is free when you register: lessons, practice and its certificate. Self-paced, no batches.'
+            : full ? (rec.sale ? rec.sale.label + '. ' : '') + 'One payment unlocks every Suite and lesson. Self-paced, with a certificate for each Suite.' : 'One payment, the whole Suite: lessons, lectures, practice and its certificate. Self-paced, no batches.';
+        $('st-r-cta').textContent = freeNow ? 'Register and start free →' : 'Register and start →';
         $('st-r-cta').href = F.carry('/registration.html');
         $('st-friend').classList.toggle('on', !freeNow && !!(window.VCPromo && VCPromo.ref()));
         if (full) {
-            $('st-upsell').innerHTML = `<p>Not ready for everything? Start with the <b>${esc(s.name)}</b> for ${freeNow ? 'free' : peso(s.php)} and add more later.</p><a href="${esc(F.carry('/registration.html'))}">Start with one Suite</a>`;
+            $('st-upsell').innerHTML = `<p>Not ready for everything? Start with the <b>${esc(s.name)}</b> for ${best === FREE ? 'free' : peso(s.php)} and add more later.</p><a href="${esc(F.carry('/registration.html'))}">Start with one Suite</a>`;
         } else {
-            $('st-upsell').innerHTML = `<p>Want every niche? The <b>Full Suite</b> unlocks them all for ${peso(fp.php)}${fp.phpWas && fp.phpWas > fp.php ? ` <s style="opacity:.7">${peso(fp.phpWas)}</s>` : ''}.</p><a href="/index.html?stay=1#niches">See every niche</a>`;
+            $('st-upsell').innerHTML = `<p>Want every niche? The <b>Full Suite</b> unlocks them all for ${peso(fp.php)}${fp.phpWas && fp.phpWas > fp.php ? ` <s style="opacity:.7">${peso(fp.phpWas)}</s>` : ''}${fp.sale ? ` (${esc(fp.sale.label)})` : ''}.</p><a href="/index.html?stay=1#niches">See every niche</a>`;
         }
         $('st-quiz').style.display = 'none'; $('st-result').classList.add('on');
         $('st-result').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
