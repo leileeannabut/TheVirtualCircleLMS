@@ -1,7 +1,7 @@
 {
  "title": "Zantac Case Desk",
  "skill": "Mass tort process, evidence and accuracy",
- "minutes": 15,
+ "minutes": 20,
  "brief": "You're a legal assistant on ranitidine cases. Your client, Carol Diaz, took Zantac for heartburn for several years and was later diagnosed with cancer.",
  "tasks": [
   {
@@ -138,6 +138,76 @@
     }
    ],
    "why": "The vocabulary of mass torts."
+  },
+  {
+   "type": "sort",
+   "title": "How strong is the proof?",
+   "prompt": "Sort each item.",
+   "points": 20,
+   "buckets": [
+    "Written at the time",
+    "Remembered later"
+   ],
+   "items": [
+    {
+     "text": "Loyalty card history from 2016",
+     "bucket": 0,
+     "why": "Recorded when she bought it."
+    },
+    {
+     "text": "A 2014 doctor's note listing ranitidine",
+     "bucket": 0,
+     "why": "Written during treatment."
+    },
+    {
+     "text": "Her sister's statement from this month",
+     "bucket": 1,
+     "why": "A memory, not a record."
+    },
+    {
+     "text": "Pharmacy printout with fill dates",
+     "bucket": 0,
+     "why": "Made at each fill."
+    },
+    {
+     "text": "Carol's intake answers",
+     "bucket": 1,
+     "why": "Her statement today."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the update email",
+   "prompt": "This draft is going to a client after a bad ruling. Mark every line that's wrong or risky.",
+   "points": 20,
+   "segments": [
+    {
+     "text": "The judge has decided that certain experts can't testify in this group of cases.",
+     "bad": false,
+     "why": "Accurate and plain."
+    },
+    {
+     "text": "Don't worry, we're sure to win the appeal.",
+     "bad": true,
+     "why": "Never promise a result."
+    },
+    {
+     "text": "The attorney is reviewing what this means for your case.",
+     "bad": false,
+     "why": "True, and it sets the right expectation."
+    },
+    {
+     "text": "Your payment should still arrive this year.",
+     "bad": true,
+     "why": "You can't promise money or a date."
+    },
+    {
+     "text": "We'll call you by Friday to talk it through.",
+     "bad": false,
+     "why": "A clear next step, once the attorney has agreed to it."
+    }
+   ]
   }
  ],
  "lesson": "mass-tort-zantac-ranitidine",

@@ -1,7 +1,7 @@
 {
  "title": "Follow the Lawsuit",
  "skill": "Litigation stages, responses, ADR and deadlines",
- "minutes": 15,
+ "minutes": 20,
  "brief": "You're a litigation VA on Davies v. Northline Freight. Deadline rules here are examples; the attorney confirms the real ones.",
  "tasks": [
   {
@@ -140,6 +140,68 @@
      "text": "Wait another month",
      "best": false,
      "feedback": "Report it now."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Discovery tools",
+   "prompt": "Match each tool to its example.",
+   "points": 16,
+   "pairs": [
+    {
+     "left": "Interrogatories",
+     "right": "Written questions, answered in writing"
+    },
+    {
+     "left": "Request for production",
+     "right": "Asks the other side for documents"
+    },
+    {
+     "left": "Request for admission",
+     "right": "Asks the other side to agree that a fact is true"
+    },
+    {
+     "left": "Deposition",
+     "right": "Live questions under oath, with a reporter"
+    },
+    {
+     "left": "Subpoena",
+     "right": "Gets records or testimony from someone outside the case"
+    }
+   ],
+   "why": "Each tool gets a different kind of information, and each has its own deadline."
+  },
+  {
+   "type": "spot",
+   "title": "Check the proof of service",
+   "prompt": "The summons names Northline Freight, Inc., to be served through its registered agent at 400 Grand Ave, Los Angeles. Mark every line to flag.",
+   "points": 20,
+   "segments": [
+    {
+     "text": "Served: Northline Freight, Inc., by its registered agent",
+     "bad": false,
+     "why": "Matches the summons."
+    },
+    {
+     "text": "Date and time: 03/20/2026, 2:40 PM",
+     "bad": false,
+     "why": "Clear. The answer deadline runs from this date."
+    },
+    {
+     "text": "Address: 88 Dock Road (warehouse)",
+     "bad": true,
+     "why": "Not the registered agent's address. Tell the attorney."
+    },
+    {
+     "text": "Documents: summons only",
+     "bad": true,
+     "why": "The complaint must be served too."
+    },
+    {
+     "text": "Signed by the process server",
+     "bad": false,
+     "why": "The form needs the server's signature."
     }
    ]
   }

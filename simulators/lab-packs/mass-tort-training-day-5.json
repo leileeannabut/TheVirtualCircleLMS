@@ -1,7 +1,7 @@
 {
  "title": "Losses, Appeals and Updates",
  "skill": "Mass tort process, evidence and accuracy",
- "minutes": 15,
+ "minutes": 20,
  "brief": "You support a mass tort team handling many plaintiffs in several litigations.",
  "tasks": [
   {
@@ -138,6 +138,58 @@
     }
    ],
    "why": "The vocabulary of mass torts."
+  },
+  {
+   "type": "fields",
+   "title": "Appeal deadline",
+   "prompt": "Example rule: the notice of appeal is due 30 days after judgment is entered. Enter each date as YYYY-MM-DD.",
+   "points": 20,
+   "fields": [
+    {
+     "label": "Judgment entered 06/10/2026: last day to appeal",
+     "kind": "date",
+     "accept": [
+      "2026-07-10"
+     ],
+     "why": "June 10 + 30 days."
+    },
+    {
+     "label": "Judgment entered 08/03/2026: last day to appeal",
+     "kind": "date",
+     "accept": [
+      "2026-09-02"
+     ],
+     "why": "August 3 + 30 days."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "A daughter calls",
+   "prompt": "A caller says her father, your client, died last week. What do you do first?",
+   "points": 20,
+   "options": [
+    {
+     "text": "Ask her to sign his forms",
+     "best": false,
+     "feedback": "She may have no authority to sign."
+    },
+    {
+     "text": "Tell her where the case stands",
+     "best": false,
+     "feedback": "You can't share the case until her authority is confirmed."
+    },
+    {
+     "text": "Say you're sorry, take the date of death and her details, and tell the attorney today",
+     "best": true,
+     "feedback": "Deadlines may run from the date of death, so the attorney needs it today."
+    },
+    {
+     "text": "Close the file",
+     "best": false,
+     "feedback": "The claim may continue."
+    }
+   ]
   }
  ],
  "lesson": "mass-tort-training-day-5",
