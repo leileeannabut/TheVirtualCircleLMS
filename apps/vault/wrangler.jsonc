@@ -20,6 +20,9 @@
   ],
   // Hourly: course handouts kept in step with their source (src/sync.js, off unless COURSE_HANDOUTS_BASE is set).
   // Every 10 minutes: bundled pages kept in step (src/bundled.js).
+  // The portal Worker, called directly: Cloudflare refuses one Worker's fetch to another's workers.dev address on the same account
+  // (error 1042), so single sign-on and the admin password check go through this binding (src/index.js portalFetch).
+  "services": [ { "binding": "PORTAL", "service": "thevirtualcirclelms" } ],
   "triggers": { "crons": ["23 * * * *", "*/10 * * * *"] }
   // File storage (R2) is off for now: R2 needs a payment card on the Cloudflare account, even inside its free allowance.
   // Without it VAult runs with text pages, search and everything else; uploads, file downloads and imported pictures are off.
