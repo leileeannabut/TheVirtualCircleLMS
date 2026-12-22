@@ -61,7 +61,15 @@ async function oneViaGmail(env, msg, reserve) {
 }
 
 export const marketingConfigured = (env) => !!mailProvider(env);
-export async function sendMarketingEmail(env, { to, subject, text, html, unsubscribeUrl, tag }) {
+// 📬 Every follow-up, nurture, learner and Circle email is recorded in email_log too (kind = its tag), so Financials → 🛡 Monitor shows them
+// next to the payment emails: sent or not, and why not.
+export async function sendMarketingEmail(env, m) {
+    const out = await sendMarketingEmailRaw(env, m);
+    // (past Gmail's daily limit nothing was sent and it is tried again later: not a failure, so not logged)
+    if (!(out && out.quota)) await logEmail(env, { to: m.to, subject: m.subject, tag: m.tag || 'growth-nurture' }, out);
+    return out;
+}
+async function sendMarketingEmailRaw(env, { to, subject, text, html, unsubscribeUrl, tag }) {
     if (!marketingConfigured(env)) return { ok: false, error: NOT_SET_UP + '.' };
     if (mailProvider(env) === 'gmail') return oneViaGmail(env, { to, subject, text, html }, GMAIL_RESERVE);
     try {
