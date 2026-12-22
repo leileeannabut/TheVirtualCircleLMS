@@ -5,15 +5,9 @@
 // Run: node --no-warnings .github/scripts/certificates.mjs   (from the repository root)
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
-import { pathToFileURL } from 'node:url';
 
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cert-'));
-const put = (name, text) => { const p = path.join(tmp, name); fs.writeFileSync(p, text); return pathToFileURL(p).href; };
-const utilsUrl = put('_utils.mjs', fs.readFileSync('functions/_utils.js', 'utf8'));
-const api = await import(put('certificates.mjs', fs.readFileSync('functions/api/certificates.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`)));
-const u = await import(utilsUrl);
+const api = await import('../../functions/api/certificates.js'), u = await import('../../functions/_utils.js');
+const { SUITE_CHECKS, SUITE_NAMES } = await import('../../functions/_completion.js');
 
 const sql = new DatabaseSync(':memory:');
 sql.exec(`CREATE TABLE users (id TEXT, username TEXT, status TEXT, user_type TEXT, first_name TEXT, mi TEXT, last_name TEXT, suffix TEXT);
@@ -84,8 +78,25 @@ sql.exec(`UPDATE trainee_topic_access SET status = 'Suspended-Passed' WHERE trai
 r = await call(null, 'GET', '?code=' + c.code);
 check(r.status === 200, 'a Suite suspended after passing keeps its certificate');
 
+// automatic: every Knowledge Check of a Suite passed
+sql.exec(`CREATE TABLE kc_attempts (id INTEGER PRIMARY KEY, username TEXT, slug TEXT, score INTEGER, passed INTEGER, created_at TEXT)`);
+const pass = (who, slug, ok = 1, at = '2026-12-10 08:00:00') => sql.prepare(`INSERT INTO kc_attempts (username, slug, score, passed, created_at) VALUES (?, ?, ?, ?, ?)`).run(who, slug, ok ? 90 : 50, ok, at);
+const free = SUITE_CHECKS['VA FOUNDATIONS'], last = free[free.length - 1];
+free.slice(0, -1).forEach((s) => pass('bob', s)); pass('bob', last, 0);
+r = await call(bob, 'GET');
+check(r.body.certificates.length === 0, 'one check still failed: no certificate');
+pass('bob', last, 1, '2026-12-12 09:00:00');
+r = await call(bob, 'GET');
+check(r.body.certificates.length === 1 && r.body.certificates[0].suite === 'VA Foundational Suite' && r.body.certificates[0].issuedAt === '2026-12-12 09:00:00', 'the last check passed: the certificate is issued by itself, dated that day');
+check((await call(bob, 'GET')).body.certificates.length === 1, 'and only once');
+sql.exec(`INSERT INTO trainee_topic_access VALUES ('bob','FAMILY LAW','Denied',NULL,NULL,'boss')`); SUITE_CHECKS['FAMILY LAW'].forEach((s) => pass('bob', s));
+check((await call(bob, 'GET')).body.certificates.length === 1, 'a revoked Suite gets no new certificate');
+const index = JSON.parse(fs.readFileSync('decks/data/index.json', 'utf8')), tracks = [...new Set(index.map((l) => l.track))];
+check(tracks.every((t) => SUITE_NAMES[t] && (SUITE_CHECKS[t] || []).length === index.filter((l) => l.track === t).length), 'every Suite has a name, and every lesson in it a Knowledge Check to pass');
+
 const page = fs.readFileSync('certificate.html', 'utf8');
 check(/\/api\/certificates\?code=/.test(page) && /@page \{ size: A4 landscape/.test(page), 'the certificate page checks the code and prints on one landscape page');
+check(/coach-lei-signature\.svg/.test(page) && fs.existsSync('img/coach-lei-signature.svg'), 'it is signed by Coach Lei A.');
 const mw = fs.readFileSync('functions/_middleware.js', 'utf8');
 check(!/certificate/i.test(mw), 'the certificate page is public (not behind the sign-in)');
 

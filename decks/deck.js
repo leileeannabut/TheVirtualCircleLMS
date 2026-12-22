@@ -189,6 +189,7 @@
                 if (!r.ok || !d.success) throw new Error(d.error || 'Your answers could not be checked. Please try again.');
                 shell(`<div class="kc-result ${d.passed ? 'ok' : 'no'}"><b>${d.score}%</b><span>${d.correct} of ${d.total} correct · ${d.passed ? '✓ Passed' : 'Pass mark is ' + d.pass + '%: review and try again'}</span>
                     <small>${d.saved ? 'Saved to your record.' : 'Admin preview: not saved.'}${d.mine ? ' ' + esc(mineText(d.mine)) : ''}</small></div>
+                    ${d.certificate ? `<div class="kc-result ok"><span>🎓 You completed the ${esc(d.certificate.suite)}!</span><a class="kc-btn gold" style="text-decoration:none" href="/certificate.html?code=${encodeURIComponent(d.certificate.code)}" target="_blank" rel="noopener">View my certificate</a></div>` : ''}
                     <h3 class="kc-rev-h">Review</h3>
                     <ol class="kc-review">${d.review.map((x) => `<li class="${x.right ? 'ok' : 'no'}"><b>${esc(x.q)}</b>
                         <span>${x.right ? '✓' : '✕'} Your answer: ${esc(x.chosenText || '—')}</span>${x.right ? '' : `<span class="kc-right">Correct answer: ${esc(x.answerText)}</span>`}
