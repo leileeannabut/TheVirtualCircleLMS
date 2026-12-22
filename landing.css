@@ -452,6 +452,38 @@
 .lp-free-txt strong { font-size: 21px; }
 .lp-free .lp-ico { font-size: 20px; flex: none; }
 
+/* The reels: one tall video, with what it is about and the others beside it (landing-reels.js) */
+.lp-reels { background: linear-gradient(180deg, var(--lp-sky-1) 0%, #f7fbff 100%); }
+.lp-reel-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 680px); gap: clamp(28px, 6vw, 88px); align-items: center; justify-content: center; }
+.lp-reel-frame { position: relative; aspect-ratio: 9 / 16; border-radius: 28px; overflow: hidden; background: #0f1b4d; border: 6px solid #fff; box-shadow: 0 40px 80px -40px rgba(37, 69, 211, .6); }
+.lp-reel-frame video { width: 100%; height: 100%; display: block; object-fit: cover; }
+.lp-reel-play { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: transparent; cursor: pointer; display: grid; place-items: end center; }
+.lp-reel-play svg { width: 76px; height: 76px; margin-bottom: 26px; padding: 18px; border-radius: 50%; color: var(--tvc-ink); background: #fff; box-shadow: 0 14px 34px -10px rgba(0, 0, 0, .55); transition: transform .2s var(--ease); }
+.lp-reel-play:hover svg { transform: scale(1.07); }
+.lp-reel-play:focus-visible { outline: 4px solid var(--tvc-gold); outline-offset: -8px; border-radius: 22px; }
+.lp-reel-side { min-width: 0; }
+.lp-reel-now { margin: 26px 0 20px; }
+.lp-reel-tag { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--tvc-navy); color: #fff; font-weight: 800; font-size: 13px; }
+.lp-reel-title { font-family: var(--font-display); font-size: clamp(22px, 2.4vw, 30px); line-height: 1.15; letter-spacing: -.02em; color: var(--tvc-navy); margin: 12px 0 6px; }
+.lp-reel-text { font-size: 17px; line-height: 1.5; color: var(--lp-soft-text); margin: 0; }
+.lp-reel-list { list-style: none; display: flex; gap: 12px; margin: 28px 0 0; padding: 4px 4px 12px; overflow-x: auto; scroll-snap-type: x proximity; }
+.lp-reel-list li { flex: none; scroll-snap-align: start; }
+.lp-reel-list button { width: 84px; padding: 0; border: 0; background: none; font: inherit; font-size: 12.5px; font-weight: 700; line-height: 1.25; color: var(--tvc-navy); cursor: pointer; text-align: center; }
+.lp-reel-list img { display: block; width: 72px; height: 128px; margin: 0 auto 7px; object-fit: cover; border-radius: 12px; border: 3px solid #fff; box-shadow: 0 10px 22px -12px rgba(37, 69, 211, .6); }
+.lp-reel-list button:hover img { border-color: rgba(37, 69, 211, .4); }
+.lp-reel-list button[aria-pressed="true"] img { border-color: var(--tvc-gold); }
+.lp-reel-list button:focus-visible { outline: 3px solid var(--tvc-blue); outline-offset: 2px; border-radius: 12px; }
+.lp-reel-note { font-size: 13px; color: var(--lp-soft-text); margin: 14px 0 0; }
+@media (max-width: 820px) {
+    /* the heading, then the video, then what it is about */
+    .lp-reel-grid { display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
+    .lp-reel-side { display: contents; }
+    .lp-reel-side > .lp-kicker, .lp-reel-side > .lp-h2, .lp-reel-side > .lp-lede { order: -1; margin: 0; }
+    .lp-reel-frame { width: 100%; max-width: 330px; margin: 10px auto; }
+    .lp-reel-now, .lp-reel-list, .lp-reel-note { margin: 0; }
+    .lp-reel-list { margin-top: 10px; }
+}
+
 /* Full width with 1in (96px) side margins on desktop */
 @media (min-width: 981px) {
     body .wrap, body .nav-inner { max-width: none; padding-left: 1in; padding-right: 1in; }

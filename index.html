@@ -470,6 +470,31 @@
     </div>
 </section>
 
+<!-- ============================ THE REELS: one short video at a time (landing-reels.js) -->
+<section class="lp-reels lp-sec" id="reels" hidden>
+    <div class="wrap">
+        <div class="lp-reel-grid">
+            <div class="lp-reel-frame">
+                <video playsinline preload="none" width="720" height="1280"></video>
+                <button type="button" class="lp-reel-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+            </div>
+            <div class="lp-reel-side">
+                <span class="lp-kicker">Watch</span>
+                <h2 class="lp-h2">What would <span style="color:var(--tvc-blue)">you do?</span></h2>
+                <p class="lp-lede">Everyday VA moments in about 30 seconds. Pick your answer, then see what a trained VA does.</p>
+                <div class="lp-reel-now" aria-live="polite">
+                    <span class="lp-reel-tag"></span>
+                    <h3 class="lp-reel-title"></h3>
+                    <p class="lp-reel-text"></p>
+                </div>
+                <a class="lp-btn gold lp-reel-cta" href="/registration.html">Register free <svg class="lp-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <ul class="lp-reel-list" aria-label="All videos" hidden></ul>
+                <p class="lp-reel-note">Illustrated scenes with fictional people.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- ============================ HOW IT WORKS -->
 <section class="lp-how lp-sec" id="how">
     <div class="wrap">
@@ -802,6 +827,7 @@
 </script>
 <script src="/portal-nav.js"></script>
 <script src="/landing.js" defer></script>
+<script src="/landing-reels.js" defer></script>
 <script src="/promo.js"></script>
 <script>VCPromo.banner(document.getElementById('vp-banner'));</script>
 <!-- 📈 the sales funnel (funnel.js): this visit counts once as "landing"; the quiz link keeps the ad's ?ref= / utm_* tags -->
