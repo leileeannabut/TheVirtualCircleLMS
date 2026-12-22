@@ -1,0 +1,249 @@
+{
+ "title": "Run Tom's Pipeline",
+ "skill": "Stages, next steps, booking, handovers, funnel numbers and reports",
+ "minutes": 30,
+ "brief": "It's Tuesday, June 9. You run the pipeline for Clear Desk. Tom answers questions about prices and contracts. A leads should hear from him within one working day.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Which stage?",
+   "prompt": "Put each lead in the right stage.",
+   "points": 12,
+   "buckets": [
+    "Contacted",
+    "Replied",
+    "Call booked",
+    "Closed"
+   ],
+   "items": [
+    {
+     "text": "First email sent on Monday, no answer yet",
+     "bucket": 0,
+     "why": "Contacted."
+    },
+    {
+     "text": "\"Sounds good, let's talk sometime.\"",
+     "bucket": 1,
+     "why": "A reply, but no date."
+    },
+    {
+     "text": "Visit on Tuesday at 10, in both calendars",
+     "bucket": 2,
+     "why": "A real booking."
+    },
+    {
+     "text": "\"We've signed with somebody else.\"",
+     "bucket": 3,
+     "why": "Lost. Note the reason."
+    },
+    {
+     "text": "\"What areas do you cover?\"",
+     "bucket": 1,
+     "why": "A reply, so answer today."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Find the leaks",
+   "prompt": "It's June 9. Mark the leads that are leaking.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "Maria Chen: send visit times, June 9",
+     "bad": false,
+     "why": "Due today."
+    },
+    {
+     "text": "Beth Lowe: asked a question on June 2. No next step",
+     "bad": true,
+     "why": "A week without an answer."
+    },
+    {
+     "text": "Joel Park: write again, September 7",
+     "bad": false,
+     "why": "A date that he agreed to."
+    },
+    {
+     "text": "Ira Holt: next step \"follow up\", no date",
+     "bad": true,
+     "why": "When?"
+    },
+    {
+     "text": "Lumen: quote due June 5, still open",
+     "bad": true,
+     "why": "Overdue."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Book the visit",
+   "prompt": "Maria writes, \"Yes, please send me a price.\" What do you answer?",
+   "points": 10,
+   "options": [
+    {
+     "text": "\"When are you free?\"",
+     "best": false,
+     "feedback": "It makes her do the work."
+    },
+    {
+     "text": "\"Thank you, Tom will be in touch soon.\"",
+     "best": false,
+     "feedback": "No date. That's a leak."
+    },
+    {
+     "text": "\"It's $500 a month.\"",
+     "best": false,
+     "feedback": "You don't set prices."
+    },
+    {
+     "text": "\"Great! Tom can look at the space in 15 minutes. Tuesday at 10 or Wednesday at 2? You'll have a price the next day.\"",
+     "best": true,
+     "feedback": "Two times, how long, what for."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Which fix?",
+   "prompt": "Match the problem to where you look.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Many emails bounce",
+     "right": "Check the addresses on the list"
+    },
+    {
+     "left": "Few people reply",
+     "right": "Improve the fit and the first line"
+    },
+    {
+     "left": "Many reply, few book",
+     "right": "Answer faster, with a smaller ask"
+    },
+    {
+     "left": "Many calls, no customers",
+     "right": "Talk to Tom about price and fit"
+    }
+   ],
+   "why": "Fix the narrow place."
+  },
+  {
+   "type": "fields",
+   "title": "Read the funnel",
+   "prompt": "Work out May's rates.",
+   "points": 12,
+   "source": {
+    "title": "May",
+    "text": "Contacted: 150\nReplied: 18\nCalls: 9\nCustomers: 3"
+   },
+   "fields": [
+    {
+     "label": "Reply rate (percent, number only)",
+     "kind": "number",
+     "accept": [
+      "12"
+     ],
+     "why": "18 / 150."
+    },
+    {
+     "label": "Calls as a percent of replies",
+     "kind": "number",
+     "accept": [
+      "50"
+     ],
+     "why": "9 / 18."
+    },
+    {
+     "label": "How many people did you contact for each customer?",
+     "kind": "number",
+     "accept": [
+      "50"
+     ],
+     "why": "150 / 3."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The test",
+   "prompt": "Version A: 9 of 50 replied. Version B: 3 of 50 replied. Only the first line was different. What do you do?",
+   "points": 10,
+   "options": [
+    {
+     "text": "Use B, since it's newer",
+     "best": false,
+     "feedback": "It did worse."
+    },
+    {
+     "text": "Mix A and B in one email",
+     "best": false,
+     "feedback": "You've learned which is better. Use it."
+    },
+    {
+     "text": "Use A, and test the subject line next",
+     "best": true,
+     "feedback": "A clear difference, and one new test."
+    },
+    {
+     "text": "Change the line, the subject and the list together",
+     "best": false,
+     "feedback": "You won't know what helped."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "The handover note",
+   "prompt": "Write Tom's note for Maria Chen. Harbor Design, 35 desks. Wants evenings, three times a week. The last cleaners broke a monitor. She decides with her director by June 30. You promised a price the day after the visit.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says who she is, and what she needs",
+     "points": 5
+    },
+    {
+     "criterion": "Gives her worry, so that Tom can prepare",
+     "points": 5
+    },
+    {
+     "criterion": "Says who decides, and by when",
+     "points": 5
+    },
+    {
+     "criterion": "Says what's been promised, and takes less than a minute to read",
+     "points": 5
+    }
+   ],
+   "model": "Who: Maria Chen, office manager, Harbor Design, 35 desks.\nNeeds: evenings, three times a week.\nWorry: her last cleaners broke a monitor. Be ready to talk about insurance.\nDecides: with her director, by June 30.\nPromised: a price the day after the visit."
+  },
+  {
+   "type": "write",
+   "title": "The Friday report",
+   "prompt": "Write this week's report. 50 contacted, 9 replied, 4 calls booked. Best: Harbor Design, visit on Tuesday. Offices that have just moved reply three times as often. Two quotes have been waiting for Tom since Monday (Fox Media, Lumen).",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Gives the numbers and the best conversation",
+     "points": 5
+    },
+    {
+     "criterion": "Says what was learned",
+     "points": 5
+    },
+    {
+     "criterion": "Points out politely what's stuck with Tom",
+     "points": 5
+    },
+    {
+     "criterion": "Suggests one plan for next week, with a question",
+     "points": 5
+    }
+   ],
+   "model": "This week: 50 contacted, 9 replied, 4 calls booked.\nBest: Harbor Design. A visit on Tuesday at 10.\nLearned: offices that have just moved reply three times as often.\nStuck: Fox Media and Lumen have been waiting for a quote since Monday. Can they go out today?\nNext week: 40 offices that moved this quarter. Is that OK with you?"
+  }
+ ],
+ "lesson": "lead-generation-03-pipeline",
+ "pass": 80
+}

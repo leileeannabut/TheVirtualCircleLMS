@@ -1,0 +1,484 @@
+{
+ "title": "Automation 2: Build & Test a No-Code Workflow",
+ "course": "Automation",
+ "source": "tvc-original",
+ "track": "AUTOMATION UPSKILL",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Automation Upskill Suite",
+   "title": "Automation for VAs",
+   "subtitle": "Build & Test a No-Code Workflow",
+   "blocks": [],
+   "notes": "Welcome back. Priya said yes. Today we'll build the welcome workflow for Bright Path, and we'll do it in a way that works in any tool. Zapier, Make, Power Automate: the buttons move, but the ideas stay the same. And we'll spend as much time on testing as on building, because that's the part that saves your reputation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Automation for VAs",
+   "title": "What You'll Be Able to Do",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson, you can:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Build a workflow from trigger to action",
+      "Match fields correctly between two tools",
+      "Use filters and branches for simple decisions",
+      "Test with made-up cases before it goes live"
+     ]
+    }
+   ],
+   "notes": "By the end of this lesson, you'll be able to do the following. Build a workflow from trigger to action. Match fields correctly between two tools. Use filters and branches for simple decisions. Test with made-up cases before it goes live."
+  },
+  {
+   "layout": "content",
+   "kicker": "Automation for VAs",
+   "title": "Agenda",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Build the Simple Version",
+      "2. Add the Decisions",
+      "3. Test Like You Want It to Fail",
+      "4. Go Live Gently",
+      "Practical, Knowledge Check and Key Takeaways"
+     ]
+    }
+   ],
+   "notes": "There are 4 parts today. Build the Simple Version. Add the Decisions. Test Like You Want It to Fail. Go Live Gently. Then you'll practice, and check what you remember."
+  },
+  {
+   "layout": "section",
+   "title": "Part 1: Build the Simple Version",
+   "blocks": [],
+   "notes": "The first version should be so simple that it's almost boring.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The Parts of Any Tool",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Trigger and actions",
+       "text": "When this, do that"
+      },
+      {
+       "title": "Connection",
+       "text": "The permission to use an account"
+      },
+      {
+       "title": "Fields",
+       "text": "The pieces that move: name, email, subject"
+      },
+      {
+       "title": "History",
+       "text": "What ran, what failed, and why"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Find the history page before you build."
+    }
+   ],
+   "notes": "Whatever tool you use, you'll find the same parts. A trigger. Actions. A connection, which is your permission to use someone's account. Fields, the small pieces of information that move along. And a history, which shows what ran, and what failed. Learn where the history is before you build anything. It'll be your best friend.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Connect with Care",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Use the client's work account, never your personal one",
+      "Give only the access that it needs",
+      "Keep a list: which tool, which account, what for",
+      "Never paste passwords into notes or messages"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If you leave tomorrow, does it keep working?"
+    }
+   ],
+   "notes": "When you connect an account, a screen shows what the tool can do. Read it. Use a shared work account that belongs to the client, not your personal one. If you use yours, everything stops on the day that you leave. Give it as little as it needs. And write down each connection in one list, so that somebody can switch it off without you.",
+   "check": {
+    "q": "Whose account should the workflow use?",
+    "options": [
+     "A work account that belongs to the client",
+     "Your personal account",
+     "A friend's"
+    ],
+    "answer": 0,
+    "why": "The client must keep control when you leave."
+   },
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Match the Fields",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Form: Parent name",
+       "text": "List: Contact"
+      },
+      {
+       "title": "Form: Email",
+       "text": "List: Email"
+      },
+      {
+       "title": "Form: Child's year",
+       "text": "List: Year"
+      },
+      {
+       "title": "Form: Subject",
+       "text": "List: Subject"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check with a sample, or you'll write \"Hello 555-0142\"."
+    }
+   ],
+   "notes": "This is where most mistakes happen. The form says parent name. The list has a column called contact. You have to tell the tool which goes where. It's called mapping. Go one by one, slowly. And look at a real example while you do it, or you'll greet a mother with her phone number. Hello, five five five, zero one four two!",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Version One",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Version 1",
+       "text": "Form, then a row in the list. Test"
+      },
+      {
+       "title": "Version 2",
+       "text": "Add the welcome email. Test"
+      },
+      {
+       "title": "Version 3",
+       "text": "Add the duplicate check. Test"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "One step, one test. Then the next."
+    }
+   ],
+   "notes": "Here's version one. Trigger: a new form response. Action one: add a row to the list. That's it. No email yet. Mia sends a test form for a made-up parent, Test Parent, and looks at the list. The row is there, and each piece is in the right column. Only now does she add step two. If you build seven steps at once and it fails, you've got seven places to look.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "section",
+   "title": "Part 2: Add the Decisions",
+   "blocks": [],
+   "notes": "Real life has ifs. Two tools handle most of them.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Filters: Only Go On If",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The gate",
+       "text": "\"Go on only if Email is not empty\""
+      },
+      {
+       "title": "The trap",
+       "text": "It stops silently, and nobody knows"
+      },
+      {
+       "title": "The fix",
+       "text": "Send the rest to a \"Needs a person\" list, and tell me"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Behind each filter, ask: where do the others go?"
+    }
+   ],
+   "notes": "A filter is a gate. Only go on if the email isn't empty. Only go on if the subject is Math. If the answer's no, it stops there. Useful, but there's a trap. It stops quietly. A family without an email address would just disappear. So wherever you put a gate, decide where the others go.",
+   "check": {
+    "q": "You add a filter: only continue if there's a phone number. What else do you need?",
+    "options": [
+     "A place for the ones with no phone number",
+     "A second identical filter",
+     "A longer form"
+    ],
+    "answer": 0,
+    "why": "Otherwise they vanish, and nobody follows up."
+   },
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Branches: If This, Then That",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "If Math",
+       "text": "Send the Math welcome email"
+      },
+      {
+       "title": "If Reading",
+       "text": "Send the Reading welcome email"
+      },
+      {
+       "title": "Everything else",
+       "text": "Send the general one, and tell me"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Always add \"everything else\"."
+    }
+   ],
+   "notes": "A branch sends people down different roads. If the subject is Math, send the Math email. If it's Reading, send the Reading one. And always, always have a road called everything else. Because one day Priya adds Music to the form, and forgets to tell you. Without that last road, the Music families get nothing.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Stop the Doubles",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Search the list for the email address",
+      "2. Found? Update the row. Don't send the welcome again",
+      "3. Not found? Add it, and send the welcome"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Search by email, not by name."
+    }
+   ],
+   "notes": "The same family sends the form twice. It happens each week. So before you add a row, look: is this email already on the list? If yes, update that row. If no, add a new one. Use the email address, not the name. There are a lot of families called Lee, and only one with that address.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "section",
+   "title": "Part 3: Test Like You Want It to Fail",
+   "blocks": [],
+   "notes": "Now try to break it. It's better if you do it than Priya's customers.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Five Test Families",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "1. Normal",
+       "text": "Row added, Math email sent"
+      },
+      {
+       "title": "2. No email address",
+       "text": "Goes to \"Needs a person\""
+      },
+      {
+       "title": "3. The same family twice",
+       "text": "One row, one email"
+      },
+      {
+       "title": "4. \"José Núñez-O'Brien\"",
+       "text": "The name looks right in the email"
+      },
+      {
+       "title": "5. Subject: Other",
+       "text": "General email, and I'm told"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Write the expected result before you run the test."
+    }
+   ],
+   "notes": "Make up five families, and use your own test addresses. Never test with real customers. One normal. One with something missing. One who's sent it twice. One with strange text, like a very long name or an accent, José. And one with the choice that you nearly forgot, Other. Write down what should happen, before you run it. Then compare.",
+   "check": {
+    "q": "Why write the expected result first?",
+    "options": [
+     "So you can't talk yourself into a pass",
+     "It makes the test faster",
+     "The tool asks for it"
+    ],
+    "answer": 0,
+    "why": "When you see the result, it's easy to say \"that's probably fine\"."
+   },
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Read What Arrives",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Right name, and no strange codes like {{first_name}}",
+      "Links work, on a phone",
+      "Sent from the right address, and not in spam",
+      "The right email for the right subject"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Green means it ran. It doesn't mean it's right."
+    }
+   ],
+   "notes": "Don't just look for a green tick. Open the email, on your phone. Is the name right? Do the links work? Is it from Priya's address, and not from a robot name? Did it go to spam? Green only means that the tool did what you told it to. It doesn't mean that you told it the right thing.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: What Test Three Found",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Expected: 1 row, 1 email. Got: 2 rows, 2 emails."
+    },
+    {
+     "type": "p",
+     "text": "Cause: it searched by name. \"Ana Lee\" and \"Anna Lee\" didn't match."
+    },
+    {
+     "type": "p",
+     "text": "Fix: search by email. Then all five tests again: 5 out of 5."
+    },
+    {
+     "type": "callout",
+     "text": "After each fix, run all of the tests again."
+    }
+   ],
+   "notes": "Test three was the family who sent it twice. Expected: one row, one email. What happened? Two rows, two emails. Mia looked at the history. The search was looking for the name, and one form said Ana Lee and the other Anna Lee. She changed it to search by email. Then she ran all five tests again, not just the third. Because a fix can break something else.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "section",
+   "title": "Part 4: Go Live Gently",
+   "blocks": [],
+   "notes": "It works. Don't throw the switch on Monday morning and go on holiday.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The First Week",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Go live on a quiet day, and tell the client",
+      "Check each run in week one",
+      "Forms in = rows added = emails sent",
+      "Keep the old way ready. Know the off switch"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "24 forms, 23 rows? Find that family today."
+    }
+   ],
+   "notes": "Tell Priya the day and the time. For the first week, look at every single run. Compare the number of forms with the number of rows. Twenty-four forms, twenty-four rows? Good. Twenty-four and twenty-three? Find the missing family today. Keep the old way ready for a week or two. And know where the off switch is.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "automation-02-building",
+    "title": "Build the Welcome Workflow",
+    "note": "8 tasks · about 30 minutes"
+   },
+   "title": "Practical: Build the Welcome Workflow",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In the Skills Lab you'll work through these tasks:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Match the fields",
+      "Build it in steps",
+      "Where does it go?",
+      "Read the test email",
+      "Count them",
+      "The double",
+      "After the fix",
+      "The test plan"
+     ]
+    }
+   ],
+   "notes": "Now it's your turn. You're building the welcome workflow for Bright Path. The form asks for parent name, email, phone, child's year and subject. The list has columns: Contact, Email, Mobile, Year, Subject. Each task tells you what was right and why. You can do it again as often as you like."
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for Automation 2: Build & Test a No-Code Workflow. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Wrap-Up",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Same parts in every tool: trigger, actions, connection, fields, history",
+      "Use the client's work account",
+      "Check the field matching with a sample",
+      "Behind each filter: where do the others go?",
+      "Always add \"everything else\"",
+      "Five test families, expected results first",
+      "Green means it ran, not that it's right"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. Same parts in every tool: trigger, actions, connection, fields, history. Use the client's work account. Check the field matching with a sample. Behind each filter: where do the others go?. Always add \"everything else\". Five test families, expected results first. Green means it ran, not that it's right."
+  },
+  {
+   "layout": "section",
+   "kicker": "Automation for VAs",
+   "title": "Thank You",
+   "blocks": [],
+   "notes": "Excellent. It's live, and families hear from Bright Path within five minutes. In lesson three, we'll keep it running, handle the day when it breaks, and build the templates that make all your other work faster."
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+{
+ "title": "Find Bright Path's Best Automation",
+ "skill": "Spotting repeat work, time math, mapping and proposals",
+ "minutes": 25,
+ "brief": "You're the VA for Bright Path, a tutoring company run by Priya. About 25 families a week fill in the enquiry form. Everything after that is done by hand.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "This or that?",
+   "prompt": "Match each part to its example.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Trigger",
+     "right": "A family sends the form"
+    },
+    {
+     "left": "Action",
+     "right": "Add a row to the list"
+    },
+    {
+     "left": "Decision",
+     "right": "Is the family already on the list?"
+    },
+    {
+     "left": "Exception",
+     "right": "The email address is missing"
+    }
+   ],
+   "why": "When this happens, do that."
+  },
+  {
+   "type": "sort",
+   "title": "Automate it or not?",
+   "prompt": "Sort Priya's tasks.",
+   "points": 12,
+   "buckets": [
+    "Good to automate",
+    "Keep it with a person"
+   ],
+   "items": [
+    {
+     "text": "Send the welcome email after the form",
+     "bucket": 0,
+     "why": "Often, and always the same."
+    },
+    {
+     "text": "Tell a parent that a tutor has left",
+     "bucket": 1,
+     "why": "It needs care."
+    },
+    {
+     "text": "Remind families the day before a lesson",
+     "bucket": 0,
+     "why": "A clear rule."
+    },
+    {
+     "text": "Decide on a refund",
+     "bucket": 1,
+     "why": "Money and judgment."
+    },
+    {
+     "text": "Save form attachments in the right folder",
+     "bucket": 0,
+     "why": "Boring and regular."
+    },
+    {
+     "text": "Reply to a complaint",
+     "bucket": 1,
+     "why": "A person needs a person."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Do the math",
+   "prompt": "Welcome emails, by hand and automated.",
+   "points": 12,
+   "source": {
+    "title": "The numbers",
+    "text": "By hand: 4 minutes each, 25 a week\nAutomated: 10 minutes of checking a week\nTime to build: 180 minutes"
+   },
+   "fields": [
+    {
+     "label": "Minutes a week by hand",
+     "kind": "number",
+     "accept": [
+      "100"
+     ],
+     "why": "4 x 25."
+    },
+    {
+     "label": "Minutes saved a week",
+     "kind": "number",
+     "accept": [
+      "90"
+     ],
+     "why": "100 - 10."
+    },
+    {
+     "label": "Weeks until it pays for itself",
+     "kind": "number",
+     "accept": [
+      "2"
+     ],
+     "why": "180 / 90."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Draw the map",
+   "prompt": "Put the steps in order.",
+   "points": 10,
+   "steps": [
+    "A family sends the form",
+    "Check that there's an email address",
+    "Check if the family is already on the list",
+    "Add a row to the list",
+    "Send the welcome email for the right subject"
+   ],
+   "why": "The duplicate check comes before anything's added."
+  },
+  {
+   "type": "spot",
+   "title": "Will it break?",
+   "prompt": "Look at Bright Path's form. Mark what will cause trouble for an automation.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "Subject: an empty box",
+     "bad": true,
+     "why": "People write it in ten different ways. Use a list."
+    },
+    {
+     "text": "Email: required, and must look like an email address",
+     "bad": false,
+     "why": "Good."
+    },
+    {
+     "text": "Phone: \"optional, or whatever you prefer\"",
+     "bad": true,
+     "why": "The rule isn't clear."
+    },
+    {
+     "text": "Child's year: choose from a list",
+     "bad": false,
+     "why": "Clean information."
+    },
+    {
+     "text": "Message: \"Tell us if this is urgent\"",
+     "bad": true,
+     "why": "Nobody will see it. Add a yes or no question."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "What to do first?",
+   "prompt": "Which one do you build first?",
+   "points": 10,
+   "options": [
+    {
+     "text": "The yearly tax folder",
+     "best": false,
+     "feedback": "Once a year never pays back."
+    },
+    {
+     "text": "Refund decisions",
+     "best": false,
+     "feedback": "They depend on judgment."
+    },
+    {
+     "text": "Welcome emails: 25 a week, always the same, easy to correct",
+     "best": true,
+     "feedback": "Four yeses."
+    },
+    {
+     "text": "Everything at once",
+     "best": false,
+     "feedback": "You won't know what broke."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "The proposal",
+   "prompt": "Write to Priya. Propose the welcome email automation. It saves 90 minutes a week. It connects to the form, the list and her email. The free plan is enough.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says what it does, and what it won't do",
+     "points": 5
+    },
+    {
+     "criterion": "Gives the time saved and the cost",
+     "points": 5
+    },
+    {
+     "criterion": "Lists what it connects to, and how to turn it off",
+     "points": 5
+    },
+    {
+     "criterion": "Asks for a clear yes to a test",
+     "points": 5
+    }
+   ],
+   "model": "Hi Priya, I'd like to automate the welcome emails. When a family sends the form, it adds them to the list and sends the email for that subject. It won't answer questions or change bookings.\nIt saves about 90 minutes a week. The free plan is enough for now.\nIt connects to the form, the list and your email, and we can switch it off with one click.\nMay I build a test this week, using made-up families?"
+  }
+ ],
+ "lesson": "automation-01-spotting",
+ "pass": 80
+}

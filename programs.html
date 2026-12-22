@@ -889,7 +889,8 @@
     const TRACK_IMG_DIR = '/img/tracks/';
     const emblem = (e) => TRACK_IMG[e] ? `<img src="${TRACK_IMG_DIR + TRACK_IMG[e]}.svg" alt="" width="32" height="32" decoding="async">` : e;
     // Tracks taken off the Index (the trainer: "remove this"), even while the topics table still lists them.
-    const HIDDEN_TRACKS = ['LEAD GENERATION OUTREACH', 'AUTOMATION UPSKILL'];
+    // (Lead Generation and Automation came back when they got their lessons.)
+    const HIDDEN_TRACKS = [];
 
     // Programs shown on the index that aren't in the live topics table yet.
     // Added to the list only when the database doesn't already have the key,
@@ -903,10 +904,12 @@
         { key: 'LIEN NEGOTIATION', name: 'Lien Negotiator Suite', sort_order: 13 },
         { key: 'SETTLEMENTS CLOSING', name: 'Closing Specialist Suite', sort_order: 13 },
         { key: 'CLIENT INTERVIEW PREP', name: 'Client Matching Essentials Suite', sort_order: 0 },
-        // Beyond-Legal Skills, Coming Soon (no site yet, so not in functions/_programs.js)
+        // Business skills beyond legal work: their lessons are built in (decks/), so they have no site of their own (not in functions/_programs.js)
         { key: 'SOCIAL MEDIA MANAGEMENT', name: 'Social Media Management Suite', sort_order: 0 },
         { key: 'BOOKKEEPING', name: 'Bookkeeping Suite', sort_order: 0 },
         { key: 'WEBSITE MANAGEMENT', name: 'Website Management Suite', sort_order: 0 },
+        { key: 'LEAD GENERATION OUTREACH', name: 'Lead Generation & Outreach Suite', sort_order: 0 },
+        { key: 'AUTOMATION UPSKILL', name: 'Automation Upskill Suite', sort_order: 0 },
         { key: 'FLASH CARDS', name: 'Flash Cards', sort_order: 0 }
     ];
     // Portal pages anyone can open from a card, with no access request: they live on this site.
@@ -1501,7 +1504,7 @@
           keys: ['LITIGATION', 'MASS TORT', 'BUSINESS LAW', 'ESTATE PLANNING', 'FAMILY LAW', 'IMMIGRATION LAW', 'INTELLECTUAL PROPERTY LAW', 'REAL ESTATE LAW'] },
         { title: 'Multi-Niche Mastery', note: '',
           keys: ['AGENTIC AI', 'EA  PA TRAINING-OUTSOURCED MANP', 'FREE UPSKILL PROGRAMS', 'CLIENT INTERVIEW PREP',
-                 'FLASH CARDS', 'BOOKKEEPING', 'WEBSITE MANAGEMENT', 'SOCIAL MEDIA MANAGEMENT'] }   // (📬 Your Daily Digest in Social Media Management's old place, the trainer's swap)
+                 'FLASH CARDS', 'BOOKKEEPING', 'WEBSITE MANAGEMENT', 'SOCIAL MEDIA MANAGEMENT', 'LEAD GENERATION OUTREACH', 'AUTOMATION UPSKILL'] }   // (📬 Your Daily Digest in Social Media Management's old place, the trainer's swap)
     ];
     // How many across, so a group's last row is not a stub. Four is the default
     // and the widest the cards look right at; three when the count divides by

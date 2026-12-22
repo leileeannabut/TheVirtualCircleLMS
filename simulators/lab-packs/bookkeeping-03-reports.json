@@ -1,0 +1,253 @@
+{
+ "title": "Get Fern and Oak Paid",
+ "skill": "Invoices, late payments, bill approval and month-end reporting",
+ "minutes": 30,
+ "brief": "It's the first week of June. Lila wants customers to pay on time, bills checked before they're paid, and one page that tells her how May went.",
+ "tasks": [
+  {
+   "type": "spot",
+   "title": "Fix the invoice",
+   "prompt": "Mark the lines that will slow down the payment.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "Fern and Oak · Invoice 1043 · June 1",
+     "bad": false,
+     "why": "Name, number and date."
+    },
+    {
+     "text": "For: Services",
+     "bad": true,
+     "why": "Too vague. Say what and when."
+    },
+    {
+     "text": "Amount: $850.00 · Sales tax on its own line",
+     "bad": false,
+     "why": "Clear."
+    },
+    {
+     "text": "Terms: please pay when convenient",
+     "bad": true,
+     "why": "No date means no hurry."
+    },
+    {
+     "text": "Pay: contact us for details",
+     "bad": true,
+     "why": "Give a link or clear steps."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "When is it due?",
+   "prompt": "Work out the dates and the total.",
+   "points": 12,
+   "source": {
+    "title": "Invoice 1043",
+    "text": "Date: June 1, 2026 · Terms: Net 15\nTable flowers ....... $800.00\nDelivery ............ $50.00\nSales tax ........... $64.00"
+   },
+   "fields": [
+    {
+     "label": "Due date",
+     "kind": "date",
+     "accept": [
+      "2026-06-16",
+      "June 16, 2026",
+      "06/16/2026",
+      "June 16"
+     ],
+     "why": "Fifteen days after June 1."
+    },
+    {
+     "label": "Total to pay",
+     "kind": "money",
+     "accept": [
+      "914"
+     ],
+     "why": "800 + 50 + 64."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "The right next step",
+   "prompt": "Match how late it is to what you do.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Due in 3 days",
+     "right": "A friendly heads-up with the link"
+    },
+    {
+     "left": "2 days late",
+     "right": "A short reminder with the link"
+    },
+    {
+     "left": "2 weeks late",
+     "right": "A phone call to ask if anything's wrong"
+    },
+    {
+     "left": "45 days late",
+     "right": "The owner decides what happens next"
+    }
+   ],
+   "why": "Start friendly, and bring in the owner as it gets older."
+  },
+  {
+   "type": "sort",
+   "title": "Pay, hold or ask?",
+   "prompt": "Bills came in today. Sort them.",
+   "points": 12,
+   "buckets": [
+    "Ready for approval",
+    "Hold it and ask"
+   ],
+   "items": [
+    {
+     "text": "Green Stem, $640. Matches the order, and all of it arrived",
+     "bucket": 0,
+     "why": "Three yeses."
+    },
+    {
+     "text": "Web Listing Co., $95. Nobody ordered it",
+     "bucket": 1,
+     "why": "No order, no payment."
+    },
+    {
+     "text": "Paper & Twine, $210. The quote said $180",
+     "bucket": 1,
+     "why": "The price is wrong. Ask first."
+    },
+    {
+     "text": "Rent, $1,800. The same as each month, due Friday",
+     "bucket": 0,
+     "why": "Expected and correct."
+    },
+    {
+     "text": "Ribbon House, $75. The box never arrived",
+     "bucket": 1,
+     "why": "We don't pay for what we don't have."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Will it fit?",
+   "prompt": "Work out the balance for the payment list.",
+   "points": 12,
+   "source": {
+    "title": "This week",
+    "text": "In the bank: $6,115\nGreen Stem, due Thursday: $640\nRent, due Friday: $1,800\nWages, due next Tuesday: $2,900"
+   },
+   "fields": [
+    {
+     "label": "Balance after Friday's payments",
+     "kind": "money",
+     "accept": [
+      "3675"
+     ],
+     "why": "6,115 - 640 - 1,800."
+    },
+    {
+     "label": "Balance after wages",
+     "kind": "money",
+     "accept": [
+      "775"
+     ],
+     "why": "3,675 - 2,900."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Read the Profit and Loss",
+   "prompt": "Work out the profit.",
+   "points": 12,
+   "source": {
+    "title": "May",
+    "text": "Income: $12,000\nCost of flowers: $4,200\nRent, wages and other costs: $6,000"
+   },
+   "fields": [
+    {
+     "label": "Gross profit",
+     "kind": "money",
+     "accept": [
+      "7800"
+     ],
+     "why": "12,000 - 4,200."
+    },
+    {
+     "label": "Net profit",
+     "kind": "money",
+     "accept": [
+      "1800"
+     ],
+     "why": "7,800 - 6,000."
+    },
+    {
+     "label": "Net profit as a percent of income (number only)",
+     "kind": "number",
+     "accept": [
+      "15"
+     ],
+     "why": "1,800 / 12,000 = 0.15."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "What Lila should hear",
+   "prompt": "Cash will be $400 short next Tuesday. When and how do you tell her?",
+   "points": 10,
+   "options": [
+    {
+     "text": "On Tuesday, once you're sure",
+     "best": false,
+     "feedback": "Then it's a crisis."
+    },
+    {
+     "text": "Don't. Just pay the suppliers late",
+     "best": false,
+     "feedback": "It's her decision, not yours."
+    },
+    {
+     "text": "In the month-end report",
+     "best": false,
+     "feedback": "It will be over by then."
+    },
+    {
+     "text": "Today, with the numbers and two options",
+     "best": true,
+     "feedback": "She has time to choose."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "The one-page note",
+   "prompt": "Write Lila's May note. Sales $12,000. Profit $1,800, down from $2,300 last May. Flowers now cost 35% of sales, up from 30%. $1,450 of invoices are late. Wages of $2,900 are due Tuesday.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Starts with sales and profit, compared with last May",
+     "points": 5
+    },
+    {
+     "criterion": "Says why profit changed, in plain words",
+     "points": 5
+    },
+    {
+     "criterion": "Says what's coming up: wages and late invoices",
+     "points": 5
+    },
+    {
+     "criterion": "Ends with one clear decision for Lila, without telling her how to run the shop",
+     "points": 5
+    }
+   ],
+   "model": "Hi Lila, May in short: sales $12,000, profit $1,800 (15%). Last May it was $2,300.\nWhy: flowers cost 35% of sales, up from 30%.\nComing up: wages of $2,900 on Tuesday. $1,450 of invoices are late, and I'm calling the two biggest tomorrow.\nTo decide: would you like me to get quotes from two other wholesalers?"
+  }
+ ],
+ "lesson": "bookkeeping-03-reports",
+ "pass": 80
+}

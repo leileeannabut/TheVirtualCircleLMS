@@ -1,0 +1,246 @@
+{
+ "title": "Open the Ortiz File",
+ "skill": "Roles, contract facts, counting days, calendaring and first messages",
+ "minutes": 30,
+ "brief": "You're a legal VA at Hale Law. The firm represents Lena Ortiz, who is buying 18 Willow Lane from Sam Pruitt. In this contract, days are calendar days, day 1 is the day after the effective date, and deadlines do not move for weekends.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "Who does it?",
+   "prompt": "Match the job to the person.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Checks ownership and holds the deposit",
+     "right": "The title company"
+    },
+    {
+     "left": "Approves the mortgage",
+     "right": "The lender"
+    },
+    {
+     "left": "Checks the roof and the pipes",
+     "right": "The home inspector"
+    },
+    {
+     "left": "Says if Lena should cancel",
+     "right": "The attorney"
+    },
+    {
+     "left": "Keeps the dates and the file",
+     "right": "You"
+    }
+   ],
+   "why": "It can differ by state. These are the usual roles."
+  },
+  {
+   "type": "fields",
+   "title": "Pull the facts",
+   "prompt": "Fill in the summary.",
+   "points": 12,
+   "source": {
+    "title": "From the contract",
+    "text": "Buyer: Lena M. Ortiz. Seller: Samuel J. Pruitt\nPrice: $340,000. Earnest money: $5,000, held by Keystone Title\nBuyer signed June 1, 2026. Seller signed June 3, 2026\nEffective date: date of the last signature\nClosing: July 15, 2026"
+   },
+   "fields": [
+    {
+     "label": "Effective date",
+     "kind": "date",
+     "accept": [
+      "2026-06-03",
+      "June 3, 2026",
+      "06/03/2026",
+      "June 3"
+     ],
+     "why": "Sam signed last."
+    },
+    {
+     "label": "Who holds the deposit?",
+     "kind": "text",
+     "accept": [
+      "Keystone Title"
+     ],
+     "why": "The title company."
+    },
+    {
+     "label": "Seller's name, exactly as written",
+     "kind": "text",
+     "accept": [
+      "Samuel J. Pruitt"
+     ],
+     "why": "Not \"Sam\". Legal papers need the full name."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Count the days",
+   "prompt": "Work out the deadlines.",
+   "points": 12,
+   "source": {
+    "title": "Contract terms",
+    "text": "Effective date: June 3, 2026\nEarnest money: 3 days\nInspection: 10 days\nLoan approval: 30 days"
+   },
+   "fields": [
+    {
+     "label": "Earnest money is due on",
+     "kind": "date",
+     "accept": [
+      "2026-06-06",
+      "June 6, 2026",
+      "06/06/2026",
+      "June 6"
+     ],
+     "why": "Day 1 is June 4."
+    },
+    {
+     "label": "The inspection period ends on",
+     "kind": "date",
+     "accept": [
+      "2026-06-13",
+      "June 13, 2026",
+      "06/13/2026",
+      "June 13"
+     ],
+     "why": "It's a Saturday, and it doesn't move."
+    },
+    {
+     "label": "Loan approval is due by",
+     "kind": "date",
+     "accept": [
+      "2026-07-03",
+      "July 3, 2026",
+      "07/03/2026",
+      "July 3"
+     ],
+     "why": "June has 30 days: 27 days are left in June, then 3 in July."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Read it for gaps",
+   "prompt": "Mark what must be flagged to the attorney today.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "Page 1: the price is $340,000 in numbers and in words",
+     "bad": false,
+     "why": "They agree."
+    },
+    {
+     "text": "Page 3: Sam hasn't initialed the change to the closing date",
+     "bad": true,
+     "why": "It may not be agreed."
+    },
+    {
+     "text": "Page 2 says that the fridge stays. Page 6 says that it doesn't",
+     "bad": true,
+     "why": "Two pages disagree."
+    },
+    {
+     "text": "Page 5: Keystone Title holds the deposit",
+     "bad": false,
+     "why": "Clear."
+    },
+    {
+     "text": "Page 7: the box for the financing contingency is blank",
+     "bad": true,
+     "why": "Does she have it, or not?"
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Your question or the attorney's?",
+   "prompt": "Lena asks. Who answers?",
+   "points": 12,
+   "buckets": [
+    "You",
+    "The attorney"
+   ],
+   "items": [
+    {
+     "text": "\"When is the inspection?\"",
+     "bucket": 0,
+     "why": "A date in the file."
+    },
+    {
+     "text": "\"Can I still cancel?\"",
+     "bucket": 1,
+     "why": "It depends on the contract and the law."
+    },
+    {
+     "text": "\"Has my deposit arrived?\"",
+     "bucket": 0,
+     "why": "A fact that you can check."
+    },
+    {
+     "text": "\"What does 'as is' mean for me?\"",
+     "bucket": 1,
+     "why": "That's legal advice."
+    },
+    {
+     "text": "\"Is this a good neighborhood for families?\"",
+     "bucket": 1,
+     "why": "Fair housing rules. You don't answer it."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The best calendar entry",
+   "prompt": "Which entry would you make for the inspection deadline?",
+   "points": 10,
+   "options": [
+    {
+     "text": "June 13, 5 PM: ORTIZ, 18 Willow Lane. Inspection notice due. Attorney sends. Contract p. 4",
+     "best": true,
+     "feedback": "Who, what, when and where to check."
+    },
+    {
+     "text": "June 15: Ortiz deadline (moved from the weekend)",
+     "best": false,
+     "feedback": "This contract doesn't move it."
+    },
+    {
+     "text": "June: ask Lena about the house",
+     "best": false,
+     "feedback": "It isn't a deadline."
+    },
+    {
+     "text": "June 13: inspection",
+     "best": false,
+     "feedback": "Of what? For whom?"
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "The first message",
+   "prompt": "Write to Lena. The file is open. The $5,000 deposit is due at Keystone Title by June 6. The inspection must happen before June 11, to leave time for the notice.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says what she has to do, and by when",
+     "points": 5
+    },
+    {
+     "criterion": "Uses plain words, with no legal advice",
+     "points": 5
+    },
+    {
+     "criterion": "Tells her to call your known number before she sends any money",
+     "points": 5
+    },
+    {
+     "criterion": "Is friendly, and says when she'll hear from you next",
+     "points": 5
+    }
+   ],
+   "model": "Hi Lena, your file for 18 Willow Lane is open. Two things to do:\n1) Send the $5,000 deposit to Keystone Title by Saturday, June 6. Please call me on our office number first. We never change payment details by email.\n2) Have the inspection done before June 11, so that the attorney has time to act on it.\nI'll write again on Friday with an update."
+  }
+ ],
+ "lesson": "real-estate-law-01-contract",
+ "pass": 80
+}

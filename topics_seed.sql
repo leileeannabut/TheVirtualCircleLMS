@@ -60,3 +60,16 @@ SELECT column1, column2, 'first prices', datetime('now') FROM (VALUES
 INSERT INTO payment_settings (key, value, updated_by, updated_at)
 SELECT 'sale:suite', '{"pct":50,"until":"2027-03-01T00:00:00+08:00"}', 'first prices', datetime('now') WHERE NOT EXISTS (SELECT 1 FROM site_settings WHERE key = 'seed_prices_1');
 INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES ('seed_prices_1', 'done', 'deploy', datetime('now'));
+-- The eight Suites that got their lessons later: ₱399 each, from the deploy that brings the lessons. Set once, the same way, and never over
+-- a price already set in Financials.
+INSERT INTO prices (item, php, updated_by, updated_at)
+SELECT column1, column2, 'first prices', datetime('now') FROM (VALUES
+('topic:BOOKKEEPING', 39900),
+('topic:SOCIAL MEDIA MANAGEMENT', 39900),
+('topic:WEBSITE MANAGEMENT', 39900),
+('topic:AUTOMATION UPSKILL', 39900),
+('topic:LEAD GENERATION OUTREACH', 39900),
+('topic:CLIENT INTERVIEW PREP', 39900),
+('topic:PROPERTY DAMAGE', 39900),
+('topic:REAL ESTATE LAW', 39900)) WHERE NOT EXISTS (SELECT 1 FROM site_settings WHERE key = 'seed_prices_2');
+INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES ('seed_prices_2', 'done', 'deploy', datetime('now'));
