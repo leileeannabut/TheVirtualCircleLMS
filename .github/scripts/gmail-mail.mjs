@@ -29,8 +29,9 @@ const sandbox = {
 vm.createContext(sandbox);
 vm.runInContext(gs, sandbox);
 const SCRIPT = 'https://script.google.example/macros/s/abc/exec';
-let calls = 0, down = false;
+let calls = 0, down = false, google = null;
 globalThis.fetch = async (url, init) => {
+    if (google) { const r = new Response(google.html, { status: google.status || 200 }); Object.defineProperty(r, "url", { value: google.at || String(url) }); google.asked = String(url); return r; }
     if (String(url) !== SCRIPT) throw new Error('unexpected request to ' + url);
     calls++;
     if (down) throw new Error('network down');
@@ -124,6 +125,23 @@ check(JSON.parse(sandbox.doPost({ postData: { contents: 'not json' } }).text).er
 const big = JSON.parse(sandbox.doPost({ postData: { contents: JSON.stringify({ secret: env.GMAIL_SCRIPT_SECRET, messages: Array.from({ length: 50 }, (x, i) => msg(`z${i}@example.com`)) }) } }).text);
 check(big.results.length === 20, 'one request sends at most 20');
 check(!/—/.test(gs) && /checkSetUp/.test(gs) && /Anyone/.test(gs), 'the script carries its own set-up steps');
+
+// Google answers a wrong set-up with a web page and a 200: the status names the step to fix, never the address or the password
+const real = 'https://script.google.com/macros/s/AKfyTEST/exec';
+const err = (m) => `<html><head><title>Error</title><style>b{}</style></head><body><div>${m}</div></body></html>`;
+for (const [what, url, p, re] of [
+    ['old or empty script', real, { html: err('Script function not found: doPost') }, /no doPost.*New version/],
+    ['only signed-in people', real, { html: '<html><head><title>Sign in - Google Accounts</title></head><body>Sign in Use your Google Account</body></html>', at: 'https://accounts.google.com/v3/signin' }, /asks for a sign-in.*Anyone/],
+    ['no right to send', real, { html: err('Authorization is required to perform that action.') }, /Run checkSetUp/],
+    ['a wrong id', real, { html: err('Sorry, unable to open the file at this time.') }, /finds no script/],
+    ['the /dev address', real.replace('/exec', '/dev'), { html: 'Sign in', at: 'https://accounts.google.com/' }, /ends in \/dev/],
+    ['the editor address', 'https://script.google.com/home/projects/1abc/edit', { html: 'Sign in' }, /script editor/],
+    ['something else', real, { html: err('TypeError: Cannot read properties of undefined (line 9)') }, /TypeError: Cannot read/],
+    ['another script', real, { html: '{"ok":true,"about":"hello"}' }, /another script or an old version/]
+]) { google = p; const r = await em.sendMarketingEmail({ ...env, GMAIL_SCRIPT_URL: url }, msg('a@b.example')); check(!r.ok && !r.quota && !r.refused && re.test(r.error) && !/AKfy|1abc|a-long-secret/.test(r.error), `${what}: ${r.error}`); }
+google = { html: '{"results":[{"ok":true}]}' };
+check((await em.sendMarketingEmail({ ...env, GMAIL_SCRIPT_URL: ' "https://script.google.com/macros/u/1/s/AKfyTEST/exec"\n' }, msg('a@b.example'))).ok && google.asked === real, 'a pasted address with quotes, spaces or /u/1/ is put right');
+google = null;
 
 console.log(failed ? `\n${failed} check(s) FAILED` : '\nAll Gmail email checks passed.');
 process.exit(failed ? 1 : 0);
