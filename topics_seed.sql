@@ -1,5 +1,10 @@
+-- The Agentic AI Suite's launch price, ₱199 (stored in centavos). Set once, with the Suite itself: this line comes before the Suite is
+-- added below, so on every later deploy it does nothing, and a price the Master Account changes or clears stays as they left it.
+INSERT INTO prices (item, php, updated_by, updated_at)
+SELECT 'topic:AGENTIC AI', 19900, 'launch price', datetime('now') WHERE NOT EXISTS (SELECT 1 FROM topics WHERE key = 'AGENTIC AI');
 INSERT INTO topics (key, name, sort_order) VALUES
 ('VA FOUNDATIONS', 'VA Foundational Suite', 0),
+('AGENTIC AI', 'Agentic AI Suite', 0),
 ('FREE UPSKILL PROGRAMS', 'Communication Mastery Suite', 0),
 ('STANDARD TRAINING', 'Legal VA Foundational Suite', 1),
 ('EA  PA TRAINING-OUTSOURCED MANP', 'EA / PA Suite - Outsourced Manpower', 2),

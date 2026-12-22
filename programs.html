@@ -834,6 +834,7 @@
     // section badges above them say Playbooks.
     const PROGRAM_NAMES = {
         'VA FOUNDATIONS': 'VA Foundational Suite',   // the general beginner Suite (any niche); STANDARD TRAINING is the personal-injury one
+        'AGENTIC AI': 'Agentic AI Suite',
         'STANDARD TRAINING': 'Legal VA Foundational Suite',
         // The live topics table still carries the old "CM Training" / "Revised CM Training"
         // from before the rename; these put the full names on the cards without a migration.
@@ -878,7 +879,7 @@
         'EA  PA TRAINING-OUTSOURCED MANP': ['🗓', '#a16207'], 'REVISED EA PA TRAINING': ['🗓', '#a16207'],
         'FREE UPSKILL PROGRAMS': ['🚀', '#0e7490'], 'CLIENT INTERVIEW PREP': ['🎙', '#4338ca'], 'CALENDAR MANAGEMENT TRAINING': ['📅', '#1c37b4'],
         'SOCIAL MEDIA MANAGEMENT': ['📣', '#c026d3'], 'BOOKKEEPING': ['📒', '#4d7c0f'], 'LEAD GENERATION OUTREACH': ['🎯', '#dc2626'],
-        'AUTOMATION UPSKILL': ['⚡', '#ca8a04'], 'WEBSITE MANAGEMENT': ['🌐', '#2545d3']
+        'AUTOMATION UPSKILL': ['⚡', '#ca8a04'], 'AGENTIC AI': ['💡', '#6d28d9'], 'WEBSITE MANAGEMENT': ['🌐', '#2545d3']
     };
     // 🖼 Each emblem drawn from the site's own picture (img/tracks: Microsoft's Fluent emoji, MIT), not the computer's emoji
     // font: Windows 10, Windows 11, a Mac and a phone each draw 🧭 differently, so two trainees saw two different Indexes.
@@ -897,6 +898,7 @@
     // It opens once it is in functions/_programs.js and launch.js (its own site).
     const EXTRA_PROGRAMS = [
         { key: 'VA FOUNDATIONS', name: 'VA Foundational Suite', sort_order: 0 },
+        { key: 'AGENTIC AI', name: 'Agentic AI Suite', sort_order: 0 },
         { key: 'FREE UPSKILL PROGRAMS', name: 'Communication Mastery Suite', sort_order: 0 },
         { key: 'LIEN NEGOTIATION', name: 'Lien Negotiator Suite', sort_order: 13 },
         { key: 'SETTLEMENTS CLOSING', name: 'Closing Specialist Suite', sort_order: 13 },
@@ -953,7 +955,7 @@
     // Resources) is reference material, not a gated training — always
     // freely requestable regardless of progression.
     const TOPIC_SEQUENCE = [
-        'VA FOUNDATIONS', 'STANDARD TRAINING', 'LITIGATION', 'MEDSUM AND DEMAND', 'CM TRAINING',
+        'VA FOUNDATIONS', 'AGENTIC AI', 'STANDARD TRAINING', 'LITIGATION', 'MEDSUM AND DEMAND', 'CM TRAINING',
         'EA  PA TRAINING-OUTSOURCED MANP', 'REVISED EA PA TRAINING', 'REVISED CM TRAINING',
         'BUSINESS LAW', 'ESTATE PLANNING', 'FAMILY LAW',
         'HEALTH SUBRO', 'IMMIGRATION LAW', 'INTELLECTUAL PROPERTY LAW', 'LIEN VERIFICATION', 'LIEN NEGOTIATION', 'SETTLEMENTS CLOSING',
@@ -1246,6 +1248,9 @@
     const FREE_TRACKS = ['VA FOUNDATIONS', 'FREE UPSKILL PROGRAMS'];   // 🆓 whole Suites that are free (functions/_paywall.js FREE_TRACKS); other Suites keep a free lesson (index.json "free")
     let __pick = null;
     try { __pick = localStorage.getItem('tvc_pick') || null; } catch (e) { /* no storage: start on the first training */ }
+    // a link to one Suite (/programs.html?suite=AGENTIC%20AI, from the landing page) opens on it, and is remembered past the sign-in
+    const linkedSuite = new URLSearchParams(location.search).get('suite');
+    if (linkedSuite && PROGRAM_NAMES[linkedSuite]) { __pick = linkedSuite; try { localStorage.setItem('tvc_pick', __pick); } catch (e) { /* this visit only */ } }
     function pickerState(session, t) {
         const isAdmin = session.userType === 'Admin', isPublic = session.userType === 'Public';
         const row = isAdmin || isPublic ? null : __accessCache.find(a => a.topic_key === t.key);
@@ -1495,7 +1500,7 @@
         { title: 'Cross-Practice Legal VA Mastery', note: '',
           keys: ['LITIGATION', 'MASS TORT', 'BUSINESS LAW', 'ESTATE PLANNING', 'FAMILY LAW', 'IMMIGRATION LAW', 'INTELLECTUAL PROPERTY LAW', 'REAL ESTATE LAW'] },
         { title: 'Multi-Niche Mastery', note: '',
-          keys: ['EA  PA TRAINING-OUTSOURCED MANP', 'FREE UPSKILL PROGRAMS', 'CLIENT INTERVIEW PREP',
+          keys: ['AGENTIC AI', 'EA  PA TRAINING-OUTSOURCED MANP', 'FREE UPSKILL PROGRAMS', 'CLIENT INTERVIEW PREP',
                  'FLASH CARDS', 'BOOKKEEPING', 'WEBSITE MANAGEMENT', 'SOCIAL MEDIA MANAGEMENT'] }   // (📬 Your Daily Digest in Social Media Management's old place, the trainer's swap)
     ];
     // How many across, so a group's last row is not a stub. Four is the default
