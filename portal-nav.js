@@ -6,8 +6,8 @@
    The Home / Main Portal button is left out where the page's own Back button already
    goes to the landing page: two buttons for one destination is one too many.
    Signed-in admins get one admin bar on every main page instead (PortalNav.adminHtml):
-   Main Portal · Blueprint · System Management · Trainee Monitoring ·
-   More (Training Decks, Referrals, Growth for the Master Account, Switch view) · Logout. Everything else is on the System Management page (system.html).
+   Main Portal · Blueprint · Admin Dashboard ·
+   More (Training Decks, Referrals, Growth for the Master Account, Switch view) · Logout. Every admin tool is on the Admin Dashboard (core.html).
    Every link to the landing page carries ?stay=1 (.github/scripts/front-door.mjs checks it). The landing
    page itself is never redirected now: functions/_middleware.js sends a signed-in person on to the
    Virtual Circle Training Hub only from the two sign-in pages, and ?stay=1 is what keeps a sign-in page on
@@ -125,9 +125,8 @@ const PortalNav = {
         const back = backTo ? `<a class="pn-back${cls}" onclick="PortalNav.back('${backTo}')" title="Go back">← Back</a>` : '';
         return back + links.map(([id, href, label]) => `<a class="${active === id ? 'on' : ''}${cls}" href="${href}"${active === id ? ' aria-current="page"' : ''}>${label}</a>`).join('');
     },
-    // Everything an admin uses less often lives on ONE page, ⚙ System Management (system.html), reached from the admin bar's
-    // System Management pill. (The menu list that used to be kept here, SYSTEM_LINKS, was no longer drawn anywhere: a second
-    // copy of the same destinations, so it went. Add a new admin destination as a row on its card in system.html.)
+    // Every admin tool lives on ONE page, the Admin Dashboard (core.html), in four groups: Access Control, Growth, Finance and
+    // System Management. To add one, add a row to FEATURES in mc-directory.js.
     // 🧭 Blueprint: the Platform Blueprint, then (for an admin) every program's and tool's own blueprint.
     // Those decks have no link of their own, so this menu is the only way in — and it lives on the
     // Virtual Circle Training Hub alone, never on the landing page. /api/launch opens each one signed in.
@@ -180,21 +179,23 @@ const PortalNav = {
         // it goes on those pages, and the smoke test wants the Back button on every page.
         const tv = PortalNav.traineeView();
         const switchBtn = (cls) => `<button type="button" class="${cls}" onclick="PortalNav.switchView()" title="${tv ? 'Back to the admin view' : 'See Virtual Circle Training Hub as a trainee does'}"${tv ? ' aria-pressed="true"' : ''}>${cls ? '' : PortalNav.icon('eye')}${tv ? 'Admin view' : 'Switch view'}</button>`;
-        const moreOn = active === 'chat' || active === 'decks' || active === 'referrals' || active === 'community' || active === 'growth';
-        const more = `<button type="button" class="pn-pill pn-more${moreOn ? ' on' : ''}" aria-haspopup="true" aria-expanded="false" onclick="PortalNav.toggleMenu(this, event)" title="Chat Inbox, Training Decks, Referrals, The Circle, Switch view">More${PortalNav.icon('chevron-down', 'tvc-ico pn-caret')}</button>`
+        const moreOn = active === 'decks' || active === 'referrals' || active === 'community' || active === 'growth' || active === 'chat';
+        const master = PortalNav.isMasterView();
+        const more = `<button type="button" class="pn-pill pn-more${moreOn ? ' on' : ''}" aria-haspopup="true" aria-expanded="false" onclick="PortalNav.toggleMenu(this, event)" title="Access Control, Growth, Finance, System Management, Training Decks, The Circle, Switch view">More${PortalNav.icon('chevron-down', 'tvc-ico pn-caret')}</button>`
             + `<div class="pn-menu">`
+            + item('access', '/core.html#access-control', 'lock', 'Access Control', 'Log-ins, program access, accounts and the site lock')
+            + (master ? item('growth', '/growth.html', 'trend', 'Growth', 'Funnels, SEO, the Auto Marketer, follow-up emails and leads (Master Account)')
+                + item('finance', '/core.html#finance', 'landmark', 'Finance', 'Prices, payments, promos and the payment and email monitor (Master Account)') : '')
+            + item('system', '/core.html#system', 'sliders', 'System Management', 'Grades, who is online, broadcasts, the Chat Inbox, feedback and AI usage')
             + item('decks', '/decks/', 'slides', 'Training Decks', 'Every training deck, in The Virtual Circle look')
-            + item('chat', '/chat-inbox.html', 'message', 'Chat Inbox', 'Learners’ Help Chat conversations: take one over, reply, hand it back')
-            + item('referrals', '/referrals.html', 'user-plus', 'Referrals', 'People referred from “Got a referral?” on the home page')
             + item('community', '/community-admin.html', 'globe', 'The Circle', 'The free community: members, role briefs, verified jobs and scam reports')
-            + (PortalNav.isMasterView() || active === 'growth' ? item('growth', '/growth.html', 'trend', 'Growth', 'Funnels, SEO & AI search, the Auto Marketer and leads (Master Account)') : '')
             + (tv ? '' : switchBtn(''))
             + `</div>`;
         return back
             + (PortalNav.isMain(backTo) ? '' : pill('home', '/index.html?stay=1', PortalNav.icon('home') + 'Main Portal', 'The Virtual Circle VA Bootcamp landing page'))
             + (opts.blueprintMenu ? PortalNav.blueprintMenuHtml(active, '/blueprint.html?track=admin')
                 : pill('orient', '/blueprint.html?track=admin', 'Blueprint', 'The Platform Blueprint: how the portal works, for screen sharing'))
-            + pill('sys', '/system.html', 'System Management <b class="pn-reg-badge" id="idx-reg-badge"></b>', 'Master Control: access, AI usage, feedback, referrals, GitHub and Cloudflare, the Blueprint')
+            + pill('sys', '/core.html#master', 'Admin Dashboard <b class="pn-reg-badge" id="idx-reg-badge"></b>', 'Every admin tool: Access Control, Growth, Finance and System Management')
             // (no Attendance pill: the bootcamp is self-paced, with no live batch sessions; /attendance.html stays, by URL)
             + more
             + (tv ? switchBtn('pn-pill on') : '')
@@ -270,7 +271,7 @@ window.addEventListener('scroll', () => PortalNav.closeMenus(), true);
 // floating one is added. The Checks workflow also fails any page without one. The sign-in
 // and registration pages have their own "← Go to Main Portal" (.back-link), so they get none.
 (function () {
-    const PARENT = { '/core.html': '/programs.html', '/progress.html': '/core.html', '/registration.html': '/index.html?stay=1', '/blueprint.html': '/index.html?stay=1', '/orientation.html': '/index.html?stay=1', '/referrals.html': '/core.html', '/attendance.html': '/core.html', '/system.html': '/programs.html', '/growth.html': '/system.html' };
+    const PARENT = { '/core.html': '/programs.html', '/progress.html': '/core.html', '/registration.html': '/index.html?stay=1', '/blueprint.html': '/index.html?stay=1', '/orientation.html': '/index.html?stay=1', '/referrals.html': '/core.html', '/attendance.html': '/core.html', '/growth.html': '/core.html' };
     function ensureBack() {
         // Cloudflare serves pages without ".html" too (/, /index, /programs): the main page never gets one.
         const path = location.pathname.replace(/\/$/, '/index.html').replace(/^(\/[^.]*[^/.])$/, '$1.html');

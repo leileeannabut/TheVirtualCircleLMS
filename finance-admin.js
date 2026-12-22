@@ -1,4 +1,4 @@
-// 💰 Master Control → Program Access: Financials (functions/api/payments.js). The Master Account's only: revenue in pesos and
+// 💰 The admin dashboard → Finance: Financials (functions/api/payments.js). The Master Account's only: revenue in pesos and
 // dollars, payments waiting to be verified, the full ledger (verify, reject, refund, CSV export), a payment taken another way,
 // the price of every Suite and the Full Suite (payment is per Suite, never per day), and the four ways subscribers pay:
 // GCash, GoTyme, bank transfer, Wise and PayPal (subscribers only ever see these masked).
@@ -449,11 +449,14 @@
             if (!r || !r.success) { data = null; box.innerHTML = ''; return; }   // not the Master Account: nothing to show
             if (t && t.success) topics = (t.topics || []).filter((x) => !['FLASH CARDS', 'HANDOUTS'].includes(x.key));
             if (idx) lessons = (Array.isArray(idx) ? idx : []).slice().sort((a, b) => String(a.title).localeCompare(String(b.title), undefined, { numeric: true }));
-            data = r; render(); loadPromo();
+            data = r;
+            const bd = document.getElementById('fin-pending-badge'); if (bd) bd.textContent = data.summary && data.summary.pending ? data.summary.pending : '';
+            render(); loadPromo();
         } catch (e) { box.innerHTML = '<p class="fi-msg bad">' + esc(e.message) + '</p>'; }
     }
 
-    window.fiTab = (k) => { tab = k; render(); if (k === 'funnel') loadFunnel(); if (k === 'monitor') loadMonitor(); };
+    const markMenu = (k) => document.querySelectorAll('#admin-nav [data-open]').forEach((b) => { if (/^fin-/.test(b.dataset.open)) b.classList.toggle('active', b.dataset.open === 'fin-' + k); });
+    window.fiTab = (k) => { tab = k; render(); markMenu(k); if (k === 'funnel') loadFunnel(); if (k === 'monitor') loadMonitor(); };
     window.fiFilter = (v) => { filter = v; render(); };
     window.fiSearch = (v) => { search = v; render(); const el = document.querySelector('.fi-bar-row input[type=search]'); if (el) { el.focus(); el.setSelectionRange(v.length, v.length); } };
     window.fiAct = async (action, id) => {
@@ -501,8 +504,16 @@
         if (!document.getElementById('finance-panel')) return;
         const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
         const orig = window.loadProgramAccess;
-        if (typeof orig === 'function') window.loadProgramAccess = async function () { const r = await orig.apply(this, arguments); load(); return r; };
+        if (typeof orig === 'function') window.loadProgramAccess = async function () { const r = await orig.apply(this, arguments); if (data) load(); return r; };   // (an access change can change what is behind it here)
         window.loadFinancials = load;
+        // the Finance panel of the admin dashboard, on the tab asked for (mc-directory.js's Finance rows, /core.html#finance-monitor)
+        window.openFinance = (k) => {
+            if (typeof window.mcGo === 'function') window.mcGo('finance');
+            markMenu(k || 'overview');
+            if (data) window.fiTab(k || 'overview'); else { tab = k || 'overview'; load().then(() => { if (data && tab === (k || 'overview')) window.fiTab(tab); }); }
+        };
+        // the payments waiting to be checked, counted on the menu from the start (the Master Account only: nobody else is asked)
+        if (typeof PortalNav !== 'undefined' && PortalNav.isMasterView()) load();
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

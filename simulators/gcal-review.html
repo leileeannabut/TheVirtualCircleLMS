@@ -133,9 +133,9 @@ function paintBanner() {
     const el = $('#rv-banner'); if (!el) return;
     const e = R.errList || R.errRow || (authErr(R.errSave) ? R.errSave : null), s = e && e.status, bits = [];
     if (e) {
-        bits.push(s === 401 ? `<span><b>Your session has ended, so this page has stopped updating.</b> <a href="/system.html" target="_blank" rel="noopener">Sign in again</a> in a new tab${R.dirty ? '; what you typed stays here and is saved once you are in' : ''}.</span>`
+        bits.push(s === 401 ? `<span><b>Your session has ended, so this page has stopped updating.</b> <a href="/core.html" target="_blank" rel="noopener">Sign in again</a> in a new tab${R.dirty ? '; what you typed stays here and is saved once you are in' : ''}.</span>`
             : s === 423 ? '<span><b>This page has been locked by an administrator.</b> It updates again when it is unlocked.</span><button type="button" class="btn btn-ghost" data-a="reload">Reload</button>'
-            : s === 403 ? '<span><b>This page is for admins.</b> <a href="/system.html" target="_blank" rel="noopener">Sign in as an admin</a>, then reload.</span>'
+            : s === 403 ? '<span><b>This page is for admins.</b> <a href="/core.html" target="_blank" rel="noopener">Sign in as an admin</a>, then reload.</span>'
             : `<span><b>Not updating:</b> ${esc(e.message)}</span>`);
         bits.push('<button type="button" class="btn btn-ghost" data-a="refresh">Try again</button>');
     }

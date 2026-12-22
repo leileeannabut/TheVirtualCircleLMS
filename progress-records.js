@@ -84,7 +84,6 @@ function batchesOfProgram() {
     (P.data.traineeFeedback || []).forEach(x => set.add(x.batch || ''));
     return [...set].sort((a, b) => String(b).localeCompare(String(a), undefined, { numeric: true }));
 }
-const batchOptions = (cur) => `<option value="">All batches</option>${batchesOfProgram().map(b => `<option value="${esc(b || '__none')}" ${cur === (b || '__none') ? 'selected' : ''}>${esc(batchName(b))}</option>`).join('')}`;
 const inBatch = (want, b) => !want || (want === '__none' ? !b : b === want);
 function rows() {
     const q = P.q.trim().toLowerCase();
@@ -281,7 +280,6 @@ async function saveToDrive(batch) {
         load(true);
     } catch (e) { alert(e.message); }
 }
-function archiveBatch(b) { batchAction('ARCHIVE_BATCH', b, `Archive ${batchName(b)} in ${progLabel(P.program)}? It moves to “Archived batches”, trainees in it are archived in the course too, and its records are kept${P.data.driveConfigured ? ' (and saved to Google Drive)' : ''}. You can open or restore it any time.`); }
 function restoreBatch(b) { batchAction('RESTORE_BATCH', b, `Restore ${batchName(b)} in ${progLabel(P.program)}? Its trainees become active again, here and in the course.`); }
 
 // The table scrolls sideways; keep the open trainee's detail in the visible part.
@@ -501,7 +499,7 @@ async function load(force) {
     try {
         const res = await fetch('/api/program-progress?program=' + encodeURIComponent(id), { credentials: 'include' });
         const data = await res.json().catch(() => ({}));
-        if (res.status === 401 || res.status === 403) { window.location.replace('/system.html'); return; }   // (an admin page: the server sends a signed-out visitor on from it)
+        if (res.status === 401 || res.status === 403) { window.location.replace('/core.html#master'); return; }   // (an admin page: the server sends a signed-out visitor on from it)
         if (!res.ok || !data.success) throw new Error(data.error || `Couldn’t load the records (${res.status}).`);
         if (!(data.programs || []).some(p => p.id === id)) {   // the requested program is gone: switch to the first live one and fetch it
             const first = data.programs && data.programs[0] && data.programs[0].id;

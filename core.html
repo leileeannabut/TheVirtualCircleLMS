@@ -7,7 +7,8 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <!-- A link straight into Master Control (/core.html#registrations, #site-lock, …): hide the page from the first paint until that panel
      is open, so the workspace underneath never flashes for a moment first (the opener below shows it again; 6 s at most). -->
-<script>(function(){var h=(location.hash||'').slice(1);if(/^(master|registrations|users|access|access-requests|monitoring|announce|site-lock|people)$/.test(h)){document.documentElement.classList.add('mc-opening');setTimeout(function(){document.documentElement.classList.remove('mc-opening');},9000);}})();</script>
+<script src="/admin-session.js"></script>
+<script>(function(){var h=(location.hash||'').slice(1);if(/^(|finance(-[a-z]+)?|master|registrations|users|access|access-requests|monitoring|announce|site-lock|people)$/.test(h)){document.documentElement.classList.add('mc-opening');setTimeout(function(){document.documentElement.classList.remove('mc-opening');},9000);}})();</script>
 <style>html.mc-opening body{visibility:hidden;}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,20 +64,25 @@
     .ov-dir-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 8px; }
     #ov-dir-find { flex: 0 1 340px; padding: 7px 11px; border: 1.5px solid #94a3b8; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--tvc-ink, #0f1b4d); }
     .ov-dir-tip { font-size: 12.5px; color: #475569; }
-    .ov-dir { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; font-size: 13.5px; }
-    .ov-dir th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #475569; background: #f1f5f9; padding: 7px 12px; border-bottom: 1px solid #e2e8f0; }
-    .ov-dir td { padding: 6px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; color: var(--tvc-ink, #0f1b4d); }
-    .ov-dir tr.ov-grp td { background: var(--navy-deep, #102a78); color: #fff; font-size: 11.5px; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; padding: 6px 12px; }
-    .ov-dir tr.ov-grp td small { font-weight: 600; text-transform: none; letter-spacing: 0; color: #cbd5e1; margin-left: 8px; font-size: 12px; }
-    .ov-dir tr.ov-row:hover td { background: var(--tvc-lilac-50, #f6f3ff); }
-    .ov-dir .ov-feat { font-weight: 800; white-space: nowrap; }
-    .ov-dir .ov-what { color: #334155; }
-    .ov-dir .ov-stat { white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-weight: 700; color: var(--tvc-ink, #0f1b4d); }
-    .ov-dir .ov-stat .hot { background: var(--orange); color: #fff; border-radius: 999px; padding: 1px 8px; }
-    .ov-dir .ov-act { white-space: nowrap; text-align: right; }
+    #ov-directory { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+    @media (max-width: 1100px) { #ov-directory { grid-template-columns: minmax(0, 1fr); } }
+    .ov-card { background: #fff; border: 1px solid #e2e8f0; border-top: 4px solid var(--ac); border-radius: 14px; padding: 14px 14px 8px; box-shadow: 0 4px 18px rgba(15,27,77,.06); scroll-margin-top: 12px; }
+    .ov-card header { display: flex; align-items: center; gap: 12px; padding: 0 4px 10px; border-bottom: 1px solid #eef2f7; margin-bottom: 4px; }
+    .ov-card .ov-ic { flex: none; width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; color: #fff; background: var(--ac); font-size: 18px; }
+    .ov-card h3 { margin: 0; font-size: 19px; font-weight: 900; color: var(--tvc-ink, #0f1b4d); line-height: 1.2; }
+    .ov-card header p { margin: 1px 0 0; font-size: 13px; color: #475569; }
+    .ov-row { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #f1f5f9; }
+    .ov-row:last-child { border-bottom: 0; }
+    .ov-row .ov-stat { flex: none; font-size: 12px; font-weight: 700; color: #475569; white-space: nowrap; }
+    .ov-row .ov-stat .hot { background: var(--orange); color: #fff; border-radius: 999px; padding: 2px 9px; }
+    .ov-row .ov-tool { flex: 1 1 auto; min-width: 0; text-align: left; background: none; box-shadow: none; border: 0; border-radius: 10px; padding: 9px 8px; color: var(--tvc-ink, #0f1b4d); font: inherit; cursor: pointer; }
+    .ov-row .ov-tool:hover, .ov-row .ov-tool:focus-visible { background: var(--tvc-lilac-50, #f6f3ff); color: var(--tvc-ink, #0f1b4d); }
+    .ov-row .ov-tool b { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; }
+    .ov-row .ov-tool b .tvc-ico { color: var(--ac); }
+    .ov-row .ov-tool small { display: block; margin: 1px 0 0 26px; font-size: 12.5px; font-weight: 500; line-height: 1.4; color: #475569; }
+    #admin-nav .side-nav-btn { padding-top: 7px; padding-bottom: 7px; }
+    .ov-row .ov-info { flex: none; margin: 0; padding: 5px 10px; }
     .ov-open, .ov-info, .mc-howto, .mc-home { font: inherit; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 4px 12px; cursor: pointer; text-decoration: none; display: inline-block; }
-    .ov-open { background: var(--navy); color: var(--orange); border: 0; }
-    .ov-open:hover { background: var(--tvc-gold, #f5b915); color: var(--navy-deep, #102a78); }
     .ov-info, .mc-howto, .mc-home { background: #fff; color: var(--navy); border: 1.5px solid #94a3b8; margin-left: 6px; }
     .ov-info:hover, .mc-howto:hover, .mc-home:hover, .ov-info[aria-expanded="true"], .mc-howto[aria-expanded="true"] { border-color: var(--orange); color: var(--tvc-purple, #5b3fc4); }
     .mc-pane-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -4px 0 12px; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; }
@@ -186,21 +192,7 @@
                 </div>
             </div>
             <div class="p-6 flex-1 overflow-y-auto custom-scrollbar space-y-2" id="admin-nav">
-                <!-- Grouped by job, in the order an admin's day goes. The 🧭 Dashboard lists every one of these in a table with a ⓘ How to use pop-out (mc-directory.js). -->
-                <div class="admin-nav-group">1 · People &amp; Access</div>
-                <!-- 👥 Log-in Approvals, Program Access & Requests and Users & Accounts are one job, so one entry (people-access.js): it opens where
-                     something is waiting, and tabs across the top of the panel move between the three. Both waiting counts sit on it. -->
-                <button onclick="openPeople()" class="side-nav-btn mc-nav-btn" data-mc="people" title="The dashboard (live counts and the Control Directory), log-in approvals, program access with every account, and the site lock and admin password check: one place, four tabs"><span><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></svg></span> People &amp; Access <span id="reg-pending-badge-side" class="admin-nav-badge"></span><span id="access-req-badge-side" class="admin-nav-badge"></span></button>
-                <a class="side-nav-btn" href="/referrals.html" style="text-decoration:none" title="People referred from the home page, with their CVs"><span><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M19 8v6M16 11h6"/></svg></span> Referrals</a>
-                <div class="admin-nav-group">2 · Grading &amp; Progress</div>
-                <!-- 📊 Grades & Progress, one entry: the Grades Report (grades-report.js), with a tab across its top to 📈 Progress & Feedback (/progress.html) -->
-                <button onclick="switchView('admin-grades')" class="side-nav-btn active view-nav-btn" id="nav-admin-grades" title="Every grader’s scores across every program, and each trainee’s progress and feedback"><span><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6.5 16.5v-5M11 16.5V7M15.5 16.5v-7M20 16.5V4"/></svg></span> Grades &amp; Progress</button>
-                <!-- 🕘 Attendance is hidden: the bootcamp is self-paced, with no live batch sessions to take it for. /attendance.html and its API stay (reachable by URL). -->
-                <div class="admin-nav-group">3 · Monitoring &amp; Comms</div>
-                <!-- 🛰 Who's Online and Activity Logs are one job, so one entry (online-activity.js): tabs across the top move between them -->
-                <button onclick="openOnlineActivity()" class="side-nav-btn mc-nav-btn" data-mc="online-activity" title="Who is signed in right now, and the audit trail of uploads, gradings and submissions: one place, two tabs"><span><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13a6 6 0 0 0 6 6M5 9a10 10 0 0 1 10 10"/><circle cx="5.5" cy="18.5" r="1.5"/><path d="m13 11 6.5-6.5M16 4.5l3.5 3.5"/></svg></span> Online &amp; Activity</button>
-                <button onclick="mcGo('announce')" class="side-nav-btn mc-nav-btn" data-mc="announce" title="Ticker announcement, full-screen alert, ping"><span><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 10v4a1 1 0 0 0 1 1H7l6.5 4.5v-15L7 9H4.5a1 1 0 0 0-1 1z"/><path d="M17 9a4.5 4.5 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg></span> Broadcast &amp; Ping</button>
-                <a class="side-nav-btn" href="/api/ai-usage" style="text-decoration:none" title="Today's use of the shared AI budget, flow by flow"><span><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4.5V8M9 13.5h.01M15 13.5h.01M9.5 17h5"/><circle cx="12" cy="3.5" r="1"/></svg></span> AI Usage</a>
+                <!-- drawn by mc-directory.js: Dashboard, then Access Control, Growth, Finance and System Management -->
             </div>
             <div id="session-footer-admin" style="margin:16px;"></div>
         </aside>
@@ -652,25 +644,27 @@
                 <button class="portal-toggle-btn" style="background:rgba(185,28,28,0.35); border-color:#b91c1c;" onclick="logoutSession()">Log Out</button>
             </div>
         </div>
-        <div class="mc-tabs">
-            <button class="mc-tab active" onclick="showAdminDashTab('overview')">Overview</button>
-            <!-- 🕘 Attendance is hidden: the bootcamp is self-paced, with no live batch sessions to take it for. /attendance.html and its API stay (reachable by URL). -->
-            <a class="mc-tab" href="/api/launch?tool=kb" style="text-decoration:none;" title="Review VA posts and manage VAult"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5v-14A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M9 7.5h6"/></svg>VAult</a>
-            <a class="mc-tab" href="/referrals.html" style="text-decoration:none;" title="People referred from “Got a referral?” on the home page, with their CVs"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M19 8v6M16 11h6"/></svg>Referrals</a>
-            <a class="mc-tab" href="/feedback-admin.html" style="text-decoration:none;" title="Learners' ratings of the platform: approve what shows on the home page">⭐ Platform Feedback</a>
-            <button class="mc-tab" onclick="showAdminDashTab('registrations')">Log-in Approvals <span id="reg-pending-badge"></span></button>
-            <button class="mc-tab" onclick="showAdminDashTab('users')">Users</button>
-            <button class="mc-tab" onclick="showAdminDashTab('monitoring')">Monitoring</button>
-            <button class="mc-tab" onclick="showAdminDashTab('activity-logs')">Activity Logs</button>
-            <button class="mc-tab" onclick="showAdminDashTab('announce')">Broadcast &amp; Ping</button>
-            <button class="mc-tab" onclick="showAdminDashTab('access')">Access Control</button>
-        </div>
         <div class="mc-body">
 
-            <!-- OVERVIEW: the admin dashboard. A KPI strip (every live count on one line), then the Control Directory:
-                 every admin feature in one table, grouped by job, with its live status, an Open button and a
-                 ⓘ How to use pop-out (mc-directory.js). The ids on the KPI strip are the ones app.js fills. -->
+            <!-- OVERVIEW: the admin dashboard. The live counts (app.js fills them), then every tool in four groups (mc-directory.js). -->
             <div class="mc-pane active" id="admin-dash-overview">
+    <!-- 🚪 The administrators' private door (functions/_utils.js). Shown only while ADMIN_DOOR is not set (or its value
+         cannot be used); filled in below from GET /api/admin-door. The steps are also in HANDOVER-SETUP.md. -->
+    <div id="sy-door-note" hidden role="status" style="margin:0 0 18px;padding:16px 18px;border-radius:14px;background:#fff8e1;border:1.5px solid #f5b915;color:#3b2f00;font-size:14px;line-height:1.6;">
+        <div style="display:flex;gap:12px;align-items:flex-start;justify-content:space-between;">
+            <b id="sy-door-title" style="font-size:15px;">Your administrator sign-in is hidden but not locked. Set ADMIN_DOOR to lock it.</b>
+            <button type="button" id="sy-door-close" title="Hide this reminder on this browser" style="flex:none;border:1px solid #c9a227;background:#fff;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;cursor:pointer;color:#3b2f00;">Dismiss</button>
+        </div>
+        <p id="sy-door-why" style="margin:8px 0 6px;">No public page links to the administrator sign-in any more, but anyone who knows or guesses its address can still open it and try passwords. A private door address closes that.</p>
+        <ol style="margin:0 0 6px 20px;padding:0;list-style:decimal;">
+            <li>Choose a long private word: at least <span id="sy-door-min">20</span> characters with at least <span id="sy-door-diff">8</span> different ones, using only letters, numbers and <code>- _ . ~</code> (no spaces). Several unrelated words joined with dashes work well. Treat it like a password and do not reuse one.</li>
+            <li>In Cloudflare open <b>Workers &amp; Pages</b>, this project, <b>Settings</b>, <b>Variables and Secrets</b>. Press <b>Add</b>, choose type <b>Secret</b>, name it <code>ADMIN_DOOR</code>, paste your word as the value, and save.</li>
+            <li><b>Redeploy</b> the project (Deployments, the latest one, Retry deployment). The setting takes effect only after a deploy.</li>
+            <li>Bookmark your door address: <code><span id="sy-door-host">https://your-hub</span>/door/&lt;your-private-word&gt;</code>. From then on, open that bookmark to sign in. The usual sign-in address will look like a page that does not exist to everyone else.</li>
+            <li>Give the door address to each trainer who has an administrator account.</li>
+        </ol>
+        <p style="margin:0;">Forgot the word? Change or delete <code>ADMIN_DOOR</code> in Cloudflare and redeploy. You cannot be locked out: with the setting deleted, the sign-in works at its usual address again.</p>
+    </div>
                 <div class="ov-kpis" role="list" aria-label="Live counts">
                     <div class="ov-kpi" role="listitem" title="Published activities trainees can see"><span>Assigned Activities</span><b class="admin-stat" id="admin-stat-total-activities">0</b></div>
                     <div class="ov-kpi" role="listitem" title="Every trainee upload"><span>Submissions</span><b class="admin-stat" id="admin-stat-submissions">0</b></div>
@@ -683,9 +677,8 @@
                     <div class="ov-kpi" role="listitem" title="Manage from Broadcast &amp; Ping"><span>Current Alert</span><b class="admin-stat" id="ov-alert-state">None Active</b></div>
                 </div>
                 <div class="ov-dir-head">
-                    <div class="mc-section-title" style="margin:0"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/></svg>Control Directory</div>
-                    <input type="search" id="ov-dir-find" placeholder="Find a feature (e.g. grades, revoke, alert)…" aria-label="Find a feature" autocomplete="off">
-                    <span class="ov-dir-tip">Click <b>Open</b> to go there, or <b>ⓘ</b> for step-by-step instructions. Every panel has the same ⓘ How to use button at its top.</span>
+                    <input type="search" id="ov-dir-find" placeholder="Find a tool (e.g. grades, revoke, price)…" aria-label="Find a tool" autocomplete="off">
+                    <span class="ov-dir-tip">Click a tool to open it. <b>ⓘ</b> shows how to use it.</span>
                 </div>
                 <div id="ov-directory"></div>
             </div>
@@ -826,7 +819,6 @@
 
             <!-- ACCESS CONTROL (Pause vs Lock) -->
             <div class="mc-pane" id="admin-dash-program-access">
-                <div id="finance-panel"></div>
                 <div id="unlocks-panel"></div>
                 <div class="mc-section-sub"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Each trainee's programs, by name · 🧑‍🏫 admins on their own</div>
                 <input type="text" id="pa-search" placeholder="Search by name or username" oninput="paSearchSoon()" style="width:100%;max-width:460px;padding:12px 14px;border:1.5px solid #94a3b8;border-radius:8px;margin-bottom:12px;font-size:16px;font-weight:600;color:#0f1b4d;">
@@ -836,6 +828,11 @@
                     <span style="font-size:15px;font-weight:600;color:#0f1b4d;line-height:1.6;flex:1;min-width:240px;">Revoking or suspending a program here takes the trainee off <b>that program's</b> sheets and records (rankings, Trainee Audit…) at once, in every program, and granting or restoring it brings them back. This button does the same for anyone revoked <b>before</b>: a revoked account, or a program's access revoked or suspended. Nothing is deleted.</span>
                 </div>
                 <div id="access-requests-list"></div>
+            </div>
+
+            <!-- FINANCE (finance-admin.js; the Master Account only) -->
+            <div class="mc-pane" id="admin-dash-finance">
+                <div id="finance-panel"></div>
             </div>
 
             <div class="mc-pane" id="admin-dash-access">
@@ -1134,15 +1131,19 @@
 <script>
 // /core.html#master, #registrations, #users, #access, #access-requests, #people, #monitoring, #announce and #site-lock (🔒 Site Lock & Admin Password) (📢 Broadcast & Ping) open Master Control (the admin screen, not the trainee workspace) on that tab:
 // the admin bar's System Management menu (portal-nav.js) uses them.
-(function () {
-    const want = (location.hash || '').replace('#', '');
-    const tabs = { master: 'overview', registrations: 'registrations', users: 'users', access: 'program-access', 'access-requests': 'program-access', people: 'program-access', monitoring: 'monitoring', announce: 'announce', 'site-lock': 'access' };
+(function go() {
+    // (no #name: the dashboard. #access-control, #growth and #system: the dashboard, at that group. #finance-monitor: Finance, on that tab)
+    const asked = (location.hash || '').replace('#', '') || 'master';
+    const want = asked.startsWith('finance') && !(typeof PortalNav !== 'undefined' && PortalNav.isMasterView()) ? 'master' : asked.replace(/^finance-.*/, 'finance');
+    const tabs = { master: 'overview', 'access-control': 'overview', system: 'overview', finance: 'finance', registrations: 'registrations', users: 'users', access: 'program-access', 'access-requests': 'program-access', people: 'program-access', monitoring: 'monitoring', announce: 'announce', 'site-lock': 'access' };
+    if (!go.on) { go.on = true; window.addEventListener('hashchange', go); }   // a link to another panel, pressed while already here
     const show = () => document.documentElement.classList.remove('mc-opening');
     if (!tabs[want]) { show(); return; }
     function open() {
         if (typeof openAdminDashboard !== 'function' || typeof showAdminDashTab !== 'function' || !document.getElementById('admin-dash-' + tabs[want])) return false;
         openAdminDashboard();
-        showAdminDashTab(tabs[want]);
+        if (want === 'finance' && window.openFinance) window.openFinance(asked.slice(8) || 'overview'); else showAdminDashTab(tabs[want]);
+        if (want === 'access-control' || want === 'system') setTimeout(() => { const el = document.getElementById(want === 'system' ? 'ov-g-system' : 'ov-g-access'); if (el) el.scrollIntoView({ block: 'start' }); }, 700);
         // 🙋 Access Requests and 🔑 Program Access are one panel: #access-requests opens it at the requests, as the admin menu's entry does
         if (want === 'access-requests') setTimeout(() => { const el = document.getElementById('access-requests-list'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start' }); }, 900);
         return true;
@@ -1162,6 +1163,25 @@
 // 🙋 the number of access requests waiting, on the admin menu's Access Requests, once the page has its session
 (function () { let n = 0; const t = setInterval(() => { const s = typeof getSession === 'function' ? getSession() : null;
     if (s && s.userType === 'Admin' && typeof refreshAccessRequestBadge === 'function') { clearInterval(t); refreshAccessRequestBadge(); } else if (++n > 40) clearInterval(t); }, 500); })();
+</script>
+<script>
+    // 🚪 The reminder to set ADMIN_DOOR: shown while the server says it is not set (or cannot be used). Dismiss hides it on
+    // this browser only (kept per state, so a value that cannot be used is still pointed out after "not set" was dismissed).
+    fetch('/api/admin-door', { credentials: 'include', cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
+        const box = document.getElementById('sy-door-note');
+        if (!box || !d || !d.success || d.state === 'set') return;
+        const key = 'TVC_DOOR_NOTE_DISMISSED_' + d.state;
+        try { if (localStorage.getItem(key) === '1') return; } catch (e) { /* show it */ }
+        document.getElementById('sy-door-min').textContent = d.minLength || 20;
+        document.getElementById('sy-door-diff').textContent = d.minDifferent || 8;
+        document.getElementById('sy-door-host').textContent = location.origin;
+        if (d.state === 'invalid') {
+            document.getElementById('sy-door-title').textContent = 'ADMIN_DOOR is set, but its value cannot be used, so your administrator sign-in is still hidden but not locked.';
+            document.getElementById('sy-door-why').textContent = 'The value must be at least ' + (d.minLength || 20) + ' characters, with at least ' + (d.minDifferent || 8) + ' different ones, and use only letters, numbers and - _ . ~ (no spaces or other symbols), so it can be typed as an address. Until it is, the sign-in stays at its usual address, so you are not locked out. Change the value in Cloudflare and redeploy:';
+        }
+        box.hidden = false;
+        document.getElementById('sy-door-close').onclick = () => { box.hidden = true; try { localStorage.setItem(key, '1'); } catch (e) { /* this visit only */ } };
+    }).catch(() => {});
 </script>
 <script src="/show-password.js?v=1"></script>
 </body>

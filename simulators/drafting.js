@@ -726,35 +726,6 @@ function docBarHtml(t) {
 const PDF_MAX = 1400000;
 const fileKey = (t, kind) => t.id + ':' + kind;
 const MIME = { docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', pdf: 'application/pdf' };
-// The trainer's view (admins): every trainee's uploaded Word file and PDF, newest first, each opening from the platform.
-function letterLabel(id) {
-    const tid = id.replace(/:(pdf|docx)$/, ''), t = TEMPLATES.find(x => x.id === tid);
-    if (t) return t.title;
-    const m = tid.match(/^prov:(.+):(\w+)$/), p = m && PROVIDERS.find(x => x.id === m[1]);
-    return m ? (p ? p.name : m[1]) + ' — ' + (LETTER_KIND[m[2]] || m[2]) : tid;
-}
-function trainerHtml() {
-    return Sim.isAdmin() ? `<details class="dr-note" id="dr-trainer" open style="margin-bottom:14px;">
-        <summary style="cursor:pointer;"><h3 style="display:inline;">Trainees' uploaded letters (admin)</h3></summary>
-        <div data-list style="margin-top:10px;color:#64748b;">Loading…</div></details>` : '';
-}
-async function showTrainer() {
-    const box = document.querySelector('#dr-trainer [data-list]'); if (!box) return;
-    let rows = null;
-    try {
-        const res = await Sim.fetchRetry(CLOUD_API + '?pdfs=1', { credentials: 'include', cache: 'no-store' });
-        const d = await res.json().catch(() => null);
-        rows = d && d.success ? d.pdfs || [] : null;
-    } catch (e) { /* offline */ }
-    if (!document.body.contains(box)) return;
-    if (!rows) { box.textContent = 'The trainees\' uploads could not be loaded.'; return; }
-    box.innerHTML = rows.length ? `<table style="width:100%;border-collapse:collapse;font-size:12.5px;">
-        <tr style="text-align:left;"><th style="padding:4px;">Trainee</th><th style="padding:4px;">Document</th><th style="padding:4px;">Saved</th><th></th></tr>
-        ${rows.map(r => `<tr style="border-top:1px solid #e2e8f0;"><td style="padding:4px;">${esc(r.name || r.username)}</td><td style="padding:4px;">${esc(letterLabel(r.letter))}</td>
-            <td style="padding:4px;">${esc(new Date(r.updatedAt).toLocaleString())}</td>
-            <td style="padding:4px;"><a href="${CLOUD_API}?raw=1&letter=${encodeURIComponent(r.letter)}&user=${encodeURIComponent(r.username)}" target="_blank" rel="noopener">${/:docx$/.test(r.letter) ? 'Word file' : 'Open PDF'}</a></td></tr>`).join('')}
-    </table>` : 'No trainee has uploaded a letter yet.';
-}
 // What the trainee has uploaded for this letter, with a way to get it back.
 async function showSaved(t) {
     const box = document.querySelector('#dr-edit [data-saved]'); if (!box || !cloudOn()) return;

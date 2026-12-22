@@ -327,4 +327,4 @@ export function articleBody(ctx, a) {
 <div class="g-card" style="margin-top:30px;background:#f6f3ff"><h3>Train for it at your own pace</h3><p>Take the 3-question quiz to find the Suite that fits you, then start the same day.</p><p style="margin-top:12px"><a class="g-btn gold" href="/start" data-carry>Find my VA path</a></p></div></div></section>`;
 }
 
-export function knowledgeFacts() { return KEY_FACTS; }
+

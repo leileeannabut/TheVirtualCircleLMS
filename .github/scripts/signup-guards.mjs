@@ -102,7 +102,7 @@ try {
     }
     // every page that loads portal.js carries a version on the tag, so a browser holding the old copy (with the
     // pop-up that could not be closed) fetches the new one
-    for (const f of ['admin-login.html', 'attendance.html', 'community-admin.html', 'core.html', 'growth.html', 'programs.html', 'progress.html', 'referrals.html', 'registration.html', 'simulators.html', 'system.html', 'trainee-login.html']) {
+    for (const f of ['admin-login.html', 'attendance.html', 'community-admin.html', 'core.html', 'growth.html', 'programs.html', 'progress.html', 'referrals.html', 'registration.html', 'simulators.html', 'trainee-login.html']) {
         const h = readFileSync(new URL(f, ROOT), 'utf8');
         if (!/<script src="\/?portal\.js\?v=\d+"><\/script>/.test(h) || /<script src="\/?portal\.js"/.test(h)) fail(`${f} should load portal.js with a version (portal.js?v=...)`);
     }

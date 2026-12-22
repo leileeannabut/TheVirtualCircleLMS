@@ -425,6 +425,27 @@ check(one(`SELECT COUNT(*) AS n FROM signup_followup_sends`).n === rowsBefore &&
 check((await call(masterS, 'POST', '/api/follow-through', { action: 'TEST', to: 'nope' })).status === 400 && (await call(bossS, 'POST', '/api/follow-through', { action: 'TEST', to: 'x@example.com' })).status === 403
     && (await call(annS, 'POST', '/api/follow-through', { action: 'TEST', to: 'x@example.com' })).status === 403 && outbox.length === nT + 1, 'a bad address is refused, and nobody but the Master Account can send one');
 
+/* ---- 5a. one person by hand */
+{
+    const hand = (who, action, username, step) => call(who, 'POST', '/api/follow-through', { action, username, step });
+    add('handy', { email: 'handy@example.com' }); add('handy2', { email: 'handy2@example.com' }); add('handy3', { email: 'handy3@example.com' });
+    await ft.runFollowThrough(env, BASE, { manual: true });
+    const n0 = outbox.length;
+    let h = await hand(masterS, 'COMPOSE', 'handy');
+    check(h.status === 200 && h.body.to === 'handy@example.com' && h.body.step === 1 && /Unsubscribe: http/.test(h.body.text) && outbox.length === n0 && row('handy').step === 0, 'Open in Gmail gives the written email, and sends and records nothing');
+    check((await hand(bossS, 'SEND_ONE', 'handy')).status === 403 && (await hand(annS, 'COMPOSE', 'handy')).status === 403 && outbox.length === n0, 'only the Master Account can send by hand');
+    h = await hand(masterS, 'SEND_ONE', 'handy', 1);
+    check(h.status === 200 && outbox.length === n0 + 1 && outbox[n0].To === 'handy@example.com' && row('handy').step === 1 && row('handy').next_at, 'Send now sends that one email before its date and moves the person on');
+    h = await hand(masterS, 'SEND_ONE', 'handy', 1);
+    const h2 = await hand(masterS, 'SEND_ONE', 'handy', 2);
+    check(h.status === 400 && h2.status === 400 && outbox.length === n0 + 1, 'a second press, and a second email the same day, send nothing');
+    h = await hand(masterS, 'MARK_SENT', 'handy2', 1);
+    check(h.status === 200 && outbox.length === n0 + 1 && row('handy2').step === 1 && one(`SELECT done FROM signup_followup_sends WHERE username = 'handy2'`).done === 1, 'I sent it records the email without sending it');
+    trn.prepare(`INSERT INTO submissions (trainee_username, activity_id) VALUES ('handy3', 1)`).run();
+    check((await hand(masterS, 'SEND_ONE', 'handy3')).status === 400 && (await hand(masterS, 'SEND_ONE', 'nobody')).status === 400 && outbox.length === n0 + 1, 'someone who has started, or is unknown, gets nothing');
+    for (const n of ['handy', 'handy2', 'handy3']) { acc.prepare(`DELETE FROM users WHERE username = ?`).run(n); trn.prepare(`DELETE FROM signup_followup WHERE username = ?`).run(n); }
+}
+
 /* ---- 5b. by address, and one bad address (times well after everything above; 06:00 UTC so nothing straddles midnight) */
 const F = Math.floor((Date.now() + 100 * DAY) / DAY) * DAY + 6 * 3600000, later = (days, minutes = 0) => new Date(F + days * DAY + minutes * 60000);
 const runAt = (when, opts = {}) => ft.runFollowThrough(env, BASE, { manual: true, now: when, ...opts });

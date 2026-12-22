@@ -59,7 +59,7 @@ const waiting = (n) => Array.from({ length: n }, (_, i) => ({ id: 100 + i, fullN
     const admin = { username: 'trainer-ann', fullName: 'Ann Trainer', batchId: 'B1', userType: 'Admin' };
 
     // 1. an admin, with three registrations waiting, on two different admin pages
-    for (const url of ['/programs.html', '/system.html']) {
+    for (const url of ['/programs.html', '/referrals.html']) {
         const state = { log: [], pending: waiting(3) };
         const page = await open(url, admin, state);
         let s = await look(page);
@@ -101,7 +101,7 @@ const waiting = (n) => Array.from({ length: n }, (_, i) => ({ id: 100 + i, fullN
     }
     // on a phone, and in Master Control where a floating "← Back" button sits in a bottom corner: the note and the
     // button must not cover each other, and both controls on the note must be the thing a tap lands on
-    for (const [url, viewport] of [['/core.html', { width: 390, height: 844 }], ['/core.html#registrations', { width: 390, height: 844 }], ['/core.html', { width: 1280, height: 800 }], ['/system.html', { width: 390, height: 844 }], ['/programs.html', { width: 390, height: 844 }]]) {
+    for (const [url, viewport] of [['/core.html', { width: 390, height: 844 }], ['/core.html#registrations', { width: 390, height: 844 }], ['/core.html', { width: 1280, height: 800 }], ['/referrals.html', { width: 390, height: 844 }], ['/programs.html', { width: 390, height: 844 }]]) {
         const state = { log: [], pending: waiting(2) };
         const page = await open(url, admin, state, viewport);
         await page.waitForTimeout(1900);   // (portal-nav.js adds its floating Back button 1.5 s after load)
