@@ -1,7 +1,7 @@
 {
  "title": "CPAP Case Desk",
  "skill": "Mass tort process, evidence and accuracy",
- "minutes": 15,
+ "minutes": 20,
  "brief": "You're a mass tort legal assistant on recalled CPAP cases. Your client, Tom Baker, used a recalled device for several years.",
  "tasks": [
   {
@@ -138,6 +138,71 @@
     }
    ],
    "why": "The vocabulary of mass torts."
+  },
+  {
+   "type": "sort",
+   "title": "Which claim does it support?",
+   "prompt": "Sort each document.",
+   "points": 20,
+   "buckets": [
+    "Economic loss",
+    "Injury"
+   ],
+   "items": [
+    {
+     "text": "Receipt for a replacement machine",
+     "bucket": 0,
+     "why": "Money spent because of the device."
+    },
+    {
+     "text": "Lung specialist's report",
+     "bucket": 1,
+     "why": "Shows a health condition."
+    },
+    {
+     "text": "Invoice for renting the recalled device",
+     "bucket": 0,
+     "why": "Cost of the device."
+    },
+    {
+     "text": "Hospital discharge summary",
+     "bucket": 1,
+     "why": "Shows treatment for an illness."
+    },
+    {
+     "text": "Bill for a biopsy",
+     "bucket": 1,
+     "why": "A treatment cost linked to an injury."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "A worried client",
+   "prompt": "Tom calls: \"I found my old recalled machine and I've started using it again. Is that okay?\" What do you say?",
+   "points": 20,
+   "options": [
+    {
+     "text": "\"Stop using it right now.\"",
+     "best": false,
+     "feedback": "That's medical advice, and stopping treatment has risks."
+    },
+    {
+     "text": "\"If you feel fine, it should be okay.\"",
+     "best": false,
+     "feedback": "You can't judge that."
+    },
+    {
+     "text": "\"I can't advise on that. Please call your doctor today and tell them it was recalled. I'll let the attorney know too.\"",
+     "best": true,
+     "feedback": "Medical questions go to the doctor, and the attorney needs to know."
+    },
+    {
+     "text": "\"Please throw it away.\"",
+     "best": false,
+     "feedback": "The device is evidence. It must be kept."
+    }
+   ]
   }
  ],
  "lesson": "mass-tort-philips-recalled-cpap-bi-level-pap-and-mechanical-ventilator",

@@ -205,9 +205,9 @@ const WRONG = JSON.stringify({ success: false, error: 'Incorrect username or pas
     r = await ask(ON, boss);
     check(r.data.state === 'set' && !r.text.includes(DOOR), 'or that it is set, without the word');
     check((await ask(OFF, trainee)).status === 403 && (await ask(OFF, '')).status === 401, 'a trainee and a signed-out browser are told nothing');
-    const sys = fs.readFileSync(new URL('system.html', ROOT), 'utf8');
+    const sys = fs.readFileSync(new URL('core.html', ROOT), 'utf8');
     check(/Your administrator sign-in is hidden but not locked\. Set ADMIN_DOOR to lock it/.test(sys) && /\/api\/admin-door/.test(sys) && /id="sy-door-close"/.test(sys) && /Variables and Secrets/.test(sys) && /Redeploy/i.test(sys) && /\/door\/&lt;your-private-word&gt;/.test(sys),
-        'System Management has the reminder, the exact steps and a way to dismiss it');
+        'the admin dashboard has the reminder, the exact steps and a way to dismiss it');
     const guide = fs.readFileSync(new URL('HANDOVER-SETUP.md', ROOT), 'utf8');
     check(/ADMIN_DOOR/.test(guide) && /\/door\/<your-private-word>/.test(guide) && /forg[eo]t/i.test(guide), 'HANDOVER-SETUP.md says how to set the door, what to bookmark and what to do if it is forgotten');
     // the door address answers like any missing page while no door is set

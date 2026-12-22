@@ -1,4 +1,4 @@
-// 💰 Master Control → Program Access: Financials (functions/api/payments.js). The Master Account's only: revenue in pesos and
+// 💰 The admin dashboard → Finance: Financials (functions/api/payments.js). The Master Account's only: revenue in pesos and
 // dollars, payments waiting to be verified, the full ledger (verify, reject, refund, CSV export), a payment taken another way,
 // the price of every Suite and the Full Suite (payment is per Suite, never per day), and the four ways subscribers pay:
 // GCash, GoTyme, bank transfer, Wise and PayPal (subscribers only ever see these masked).
@@ -179,6 +179,7 @@
         const nLessons = (key) => lessons.filter((l) => l.track === key).length;
         return `<p class="fi-note">Payment is per Suite: one price opens every lesson (day) in it and its program. Leave a price blank to not sell it in that currency. Fill in an <b>original</b> price to show a discount: subscribers see it struck through (<s>₱499</s> ₱299). Pesos are paid by GCash, GoTyme or bank transfer, dollars by Wise or PayPal.</p>
           <div class="fi-scroll"><table class="fi-table">${head}<tbody>${priceRow('suite', '♛ Full Suite (everything)')}</tbody></table></div>
+          ${Object.entries(data.sales || {}).map(([item, s]) => `<p class="fi-note">🏷 <b>On sale: ${esc(s.label)}</b> (${item === 'suite' ? 'Full Suite' : esc(item.replace('topic:', ''))}). The price above is the regular one; the sale is taken off it, and ends by itself. <button class="fi-btn ghost" onclick="fiStopSale('${esc(item)}')">End the sale now</button></p>`).join('')}
           <div class="fi-h">Suites</div><div class="fi-scroll"><table class="fi-table">${head}<tbody>${topics.map((t) => priceRow('topic:' + t.key, t.name + (nLessons(t.key) ? ` · ${nLessons(t.key)} lessons` : ''))).join('')}</tbody></table></div>
           <div class="fi-msg" id="fi-p-msg"></div>`;
     }
@@ -227,6 +228,14 @@
         try { const d = await (await fetch('/api/promo?view=admin', { credentials: 'include', cache: 'no-store' })).json(); promo = d && d.success ? d : null; } catch (e) { promo = null; }
         if (tab === 'promo') render();
     }
+    window.fiStopSale = async (item) => {
+        if (!confirm('End this sale now? The regular price is charged from this moment.')) return;
+        try {
+            const d = await (await fetch('/api/payments', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'STOP_SALE', item }) })).json();
+            if (!d.success) throw new Error(d.error || 'Not saved.');
+            delete data.sales[item]; render();
+        } catch (e) { alert(e.message); }
+    };
     window.fiPromo = async (action) => {
         const body = { action };
         if (action === 'START') { body.slots = document.getElementById('fi-pr-slots').value; body.days = document.getElementById('fi-pr-days').value;
@@ -364,7 +373,7 @@
               <td>${e.ok ? '<span class="fi-pill Verified">✓ sent</span>' : `<span class="fi-pill Rejected">not sent</span><br><span class="fi-muted">${esc(e.error || '')}</span>`}</td></tr>`).join('')}</tbody></table></div>` : '<p class="fi-note">Nothing here.</p>'; })()}
 
           <div class="fi-h">🧹 Who holds access (${mon.access.length})</div>
-          <p class="fi-note">Every open Suite and Full Suite access, and what is behind it. <b>Remove</b> closes that Suite for them (the same as Program Access → Revoke: it also reaches the program's own records; the Full Suite is closed in Master Control's way). They can pay or ask again later.</p>
+          <p class="fi-note">Every open Suite and Full Suite access, and what is behind it. <b>Remove</b> closes that Suite for them (the same as Program Access → Revoke: it also reaches the program's own records; the Full Suite is closed in the Admin Dashboard's way). They can pay or ask again later.</p>
           <div class="fi-bar-row"><select onchange="fiAccFilter(this.value)">${[['review', `Needs a look (${new Set([...noBack, ...quiet, ...mailBad]).size})`], ['granted', `No payment behind it (${noBack.length})`], ['quiet', `Not seen in ${staleDays}+ days (${quiet.length})`], ['mail', `Paid, unlock email not sent (${mailBad.length})`], ['all', `All (${mon.access.length})`]].map(([k, l]) => `<option value="${k}"${k === accFilter ? ' selected' : ''}>${l}</option>`).join('')}</select>
             <label class="fi-muted">Not seen for <input type="number" min="1" max="365" value="${staleDays}" style="width:70px" onchange="fiStaleDays(this.value)"> days</label></div>
           ${(() => { const pick = { review: (a) => noBack.includes(a) || quiet.includes(a) || mailBad.includes(a), granted: (a) => noBack.includes(a), quiet: stale, mail: (a) => mailBad.includes(a), all: () => true }[accFilter] || (() => true);
@@ -406,7 +415,7 @@
         if (!box) return;
         if (!data) { box.innerHTML = ''; return; }
         const tabs = [['overview', 'Overview'], ['ledger', 'Ledger'], ['prices', 'Suite prices'], ['settings', 'Payment methods'], ['monitor', '🛡 Monitor'], ['promo', '🎁 Promo'], ['funnel', '📈 Funnel']];
-        box.innerHTML = `<div class="fi-wrap"><div class="fi-head"><div><h3>Financials</h3><p>GCash, GoTyme, bank, Wise and PayPal payments, verified by you. Master Account only.</p></div>
+        box.innerHTML = `<div class="fi-wrap"><div class="fi-head"><div><h3>Finance</h3><p>GCash, GoTyme, bank, Wise and PayPal payments, verified by you. Master Account only.</p></div>
             <div class="fi-tabs">${tabs.map(([k, n]) => `<button type="button" aria-pressed="${k === tab}" onclick="fiTab('${k}')">${n}${k === 'overview' && data.summary.pending ? ` (${data.summary.pending})` : ''}</button>`).join('')}</div></div>
           <div class="fi-body">${{ overview, ledger, prices, settings, monitor: monitorTab, promo: promoTab, funnel: funnelTab }[tab]()}</div></div>`;
         document.querySelectorAll('#finance-panel input[data-qr]').forEach((f) => f.onchange = () => readQr(f.dataset.qr, f.files[0]));
@@ -440,11 +449,14 @@
             if (!r || !r.success) { data = null; box.innerHTML = ''; return; }   // not the Master Account: nothing to show
             if (t && t.success) topics = (t.topics || []).filter((x) => !['FLASH CARDS', 'HANDOUTS'].includes(x.key));
             if (idx) lessons = (Array.isArray(idx) ? idx : []).slice().sort((a, b) => String(a.title).localeCompare(String(b.title), undefined, { numeric: true }));
-            data = r; render(); loadPromo();
+            data = r;
+            const bd = document.getElementById('fin-pending-badge'); if (bd) bd.textContent = data.summary && data.summary.pending ? data.summary.pending : '';
+            render(); loadPromo();
         } catch (e) { box.innerHTML = '<p class="fi-msg bad">' + esc(e.message) + '</p>'; }
     }
 
-    window.fiTab = (k) => { tab = k; render(); if (k === 'funnel') loadFunnel(); if (k === 'monitor') loadMonitor(); };
+    const markMenu = (k) => document.querySelectorAll('#admin-nav [data-open]').forEach((b) => { if (/^fin-/.test(b.dataset.open)) b.classList.toggle('active', b.dataset.open === 'fin-' + k); });
+    window.fiTab = (k) => { tab = k; render(); markMenu(k); if (k === 'funnel') loadFunnel(); if (k === 'monitor') loadMonitor(); };
     window.fiFilter = (v) => { filter = v; render(); };
     window.fiSearch = (v) => { search = v; render(); const el = document.querySelector('.fi-bar-row input[type=search]'); if (el) { el.focus(); el.setSelectionRange(v.length, v.length); } };
     window.fiAct = async (action, id) => {
@@ -492,8 +504,15 @@
         if (!document.getElementById('finance-panel')) return;
         const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
         const orig = window.loadProgramAccess;
-        if (typeof orig === 'function') window.loadProgramAccess = async function () { const r = await orig.apply(this, arguments); load(); return r; };
-        window.loadFinancials = load;
+        if (typeof orig === 'function') window.loadProgramAccess = async function () { const r = await orig.apply(this, arguments); if (data) load(); return r; };   // (an access change can change what is behind it here)
+        // the Finance panel of the admin dashboard, on the tab asked for (mc-directory.js's Finance rows, /core.html#finance-monitor)
+        window.openFinance = (k) => {
+            if (typeof window.mcGo === 'function') window.mcGo('finance');
+            markMenu(k || 'overview');
+            if (data) window.fiTab(k || 'overview'); else { tab = k || 'overview'; load().then(() => { if (data && tab === (k || 'overview')) window.fiTab(tab); }); }
+        };
+        // the payments waiting to be checked, counted on the menu from the start (the Master Account only: nobody else is asked)
+        if (typeof PortalNav !== 'undefined' && PortalNav.isMasterView()) load();
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

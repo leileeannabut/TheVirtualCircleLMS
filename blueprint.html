@@ -71,6 +71,7 @@
     @media (max-width: 640px) { .bp-contents { columns: 1; } }
 </style>
 <link rel="stylesheet" href="/simulators/sim.css">
+<script>if (/[?&]track=admin/.test(location.search)) document.write('<script src="/admin-session.js"><\/script>');</script>
 <script src="/portal-nav.js"></script>
 <link rel="stylesheet" href="/theme.css">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -209,7 +210,7 @@ admin: [
 { icon: '🔒', title: 'Running training from the Master Portal', points: [
     'Admins sign in to the Portal to run the course, monitor trainees, and review what they share.',
     'Sign in at the private administrator address your administrator gave you. It is not linked from any public page.',
-    'Every main page then has the same admin bar: Blueprint ▾ · System Management ▾ · Trainee Monitoring · Referrals · Switch view · Logout.',
+    'Every main page then has the same admin bar: Blueprint ▾ · Admin Dashboard · More ▾ · Logout.',
     'Blueprint ▾ also opens every Track’s own blueprint and the CASE CIRCLE, RING CIRCLE and VAult blueprints.',
     "The portal signs you in to each program's admin, VAult and REALeX: one admin password everywhere."],
   where: 'Your private administrator sign-in address (ask the site owner).',
@@ -217,24 +218,24 @@ admin: [
 { icon: '📚', title: 'Virtual Circle Training Hub, admin view', points: [
     'Every built program opens directly for you with Enter Program.',
     "Pending Topic Requests: approve or deny trainees' program requests. Approved programs turn into Enter Program for the trainee without a refresh.",
-    'Mark a program completed for a trainee in System Management → Program Access when they complete a program; they can then download its certificate from Virtual Circle Training Hub.',
+    'Mark a program completed for a trainee in the Admin Dashboard → Access Control → Program Access when they complete a program; they can then download its certificate from Virtual Circle Training Hub.',
     'Switch view shows Virtual Circle Training Hub exactly as a trainee sees it (this tab only); press it again to come back.'],
   where: 'Virtual Circle Training Hub (/programs.html), with the admin bar across the top.',
   tip: 'Press Switch view before a demo so you see Virtual Circle Training Hub as trainees will see it; press it again to get your admin view back.' },
-{ icon: '🛡', title: 'System Management: everything else in one menu', points: [
-    "🛡 Master Control: users, program access, who's online, activity logs, Broadcast & Ping, and pausing or locking the workspace.",
+{ icon: '🛡', title: 'Admin Dashboard: every tool in four groups', points: [
+    "🔒 Access Control: log-in approvals, program access and requests, accounts, and the site lock.",
     "📝 Registrations: new trainees are let in as soon as they sign up, so there is usually nothing to approve. An older sign-up still waiting, or one that was held back, is approved or declined here. Administrator accounts are made in Users, not by signing up.",
     '👥 Users and 🔑 Program Access: revoke access, or change which programs a trainee can open.',
-    '🛠 REALeX, 📚 VAult and ☎️ RING CIRCLE: open each tool already signed in as an admin.',
-    '🔐 Checks and 🤖 AI Usage: sign-in and admin password checks across platforms, and today’s use of the shared AI budget.'],
-  where: 'System Management ▾ in the admin bar (/system.html).',
+    '📈 Growth and 💳 Finance: for the Master Account only.',
+    '⚙ System Management: grades, who is online, broadcasts, the Chat Inbox, trainee feedback and AI usage.'],
+  where: 'Admin Dashboard in the admin bar (/core.html).',
   tip: "Trainees get in by themselves when they register. To stop someone, use Suspend or Revoke in Users." },
 { icon: '📈', title: 'Trainee Monitoring: every trainee on one page', points: [
     'A tab per program, with every trainee in one list.',
     'For each trainee: days completed, Knowledge Check and practice averages, Admin Feedback, their own feedback, Sim scores, and when they were last active.',
     'Click a trainee for the full record. Filter, sort by "furthest behind", search, and download a CSV.',
     '💬 Feedback from trainees shows ratings and comments; anonymous feedback stays anonymous.'],
-  where: 'Trainee Monitoring in the admin bar (/progress.html).',
+  where: 'Admin Dashboard → Grades & Progress, or /progress.html.',
   tip: 'Sort by "furthest behind" at the start of each day. It finds the people who need you faster than reading the whole table.' },
 { icon: '🖥', title: 'Program admin: running the day', points: [
     "Each program's own 🛡 Admin is where you run it day to day.",
@@ -246,18 +247,18 @@ admin: [
   tip: 'Open only the day you are teaching. Trainees read ahead, and a day you have opened cannot be un-seen.' },
 { icon: '🤝', title: 'VAult review, Referrals and Sim reviews', points: [
     '📚 VAult review: approve posts, comments and profile changes, or send a post back with a note. Feature, archive, mark obsolete, edit or delete articles.',
-    '🤝 Referrals: people referred with "Got a referral?" on the main page — contact details and CV. Set a status, keep a note, delete when done.',
+    '🤝 Referrals: people referred to us — contact details and CV. Set a status, keep a note, delete when done.',
     "📆 Trainee Evaluations: trainees' Google Calendar work, one block per trainee (a row per track) with Last saved and AI feedback status (feedback is automatic: trainees see it on My Feedback as soon as it is written).",
     "🛠 Sim Scores: every run is saved under the trainee's name, and shows in Trainee Monitoring."],
-  where: 'VAult review inside VAult; Referrals in the admin bar.',
+  where: 'VAult review inside VAult; Referrals under Growth (Master Account).',
   tip: 'Send a post back with a note rather than deleting it — every post carries its contributor’s profile, so the author can fix it themselves.' },
-{ icon: '🧭', title: 'Master Control Dashboard & Directory', points: [
+{ icon: '🧭', title: 'Finding your way around the dashboard', points: [
     'Dashboard comes first: a one-line KPI strip (registrations waiting, access requests, users, submissions, who’s online).',
-    'The Control Directory lists every admin feature in one table, with its live status, Open → and an ⓘ How to use pop-out with the steps.',
-    'Grouped by job, the same as the menu: 1 · People & Access, 2 · Grading & Progress, 3 · Monitoring & Comms, 4 · System.',
+    'Below it, every admin tool has one line in its group: click it to open it, or press ⓘ for the steps.',
+    'The menu on the left has the same groups in the same order.',
     '📊 Check & Release Grades: review submissions and give feedback, then release it to trainees when ready.',
     'Every panel has the same bar on top: its name, ⓘ How to use, and 🧭 Dashboard to get back.'],
-  where: 'System Management ▾ → 🛡 Master Control (/core.html), Dashboard & Directory.',
+  where: 'Admin Dashboard in the admin bar (/core.html).',
   tip: 'New to a panel? Press ⓘ How to use before you press anything else — the steps are written for that exact screen.' },
 { icon: '📋', title: 'Your daily checklist', points: [
     '1. Approve program requests, and check Registrations for any sign-up still waiting.',
@@ -265,8 +266,8 @@ admin: [
     '3. Post an announcement in Broadcast & Ping if trainees need it.',
     '4. Review activities (Check & Release Grades) and Trainee Evaluations, and write Admin Feedback.',
     '5. Check Trainee Monitoring for anyone falling behind.',
-    '6. Review new VAult posts and comments, and any new referrals.'],
-  where: 'The admin bar, left to right: System Management, Trainee Monitoring, Referrals.',
+    '6. Review new VAult posts and comments, and any referrals.'],
+  where: 'The Admin Dashboard.',
   tip: 'Keep this order: program requests first, so nobody is locked out of the day you are about to open.' }
 ]
 };

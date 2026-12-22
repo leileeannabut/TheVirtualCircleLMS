@@ -1,5 +1,10 @@
+-- The Agentic AI Suite launch price, ₱199 (stored in centavos). Set once, with the Suite itself: this line comes before the Suite is
+-- added below, so on every later deploy it does nothing, and a price the Master Account changes or clears stays as they left it.
+INSERT INTO prices (item, php, updated_by, updated_at)
+SELECT 'topic:AGENTIC AI', 19900, 'launch price', datetime('now') WHERE NOT EXISTS (SELECT 1 FROM topics WHERE key = 'AGENTIC AI');
 INSERT INTO topics (key, name, sort_order) VALUES
 ('VA FOUNDATIONS', 'VA Foundational Suite', 0),
+('AGENTIC AI', 'Agentic AI Suite', 0),
 ('FREE UPSKILL PROGRAMS', 'Communication Mastery Suite', 0),
 ('STANDARD TRAINING', 'Legal VA Foundational Suite', 1),
 ('EA  PA TRAINING-OUTSOURCED MANP', 'EA / PA Suite - Outsourced Manpower', 2),
@@ -31,3 +36,40 @@ INSERT INTO topics (key, name, sort_order) VALUES
 ('HANDOUTS', 'Handouts', 19),
 ('TRAINING TOOLS AND RESOURCES', 'Training Tools and Resources', 20),
 ('OTHER RESOURCES', 'Other Resources', 21);
+-- The first prices (in centavos): ₱299 for every paid Suite that has lessons, ₱5,999 for the Full Suite. Set once: the marker below makes
+-- every later deploy skip this, so prices changed or cleared in Financials stay. A Suite with no lessons yet gets no price (it cannot be sold empty).
+INSERT INTO prices (item, php, updated_by, updated_at)
+SELECT column1, column2, 'first prices', datetime('now') FROM (VALUES
+('topic:STANDARD TRAINING', 29900),
+('topic:EA  PA TRAINING-OUTSOURCED MANP', 29900),
+('topic:CM TRAINING', 29900),
+('topic:BUSINESS LAW', 29900),
+('topic:ESTATE PLANNING', 29900),
+('topic:FAMILY LAW', 29900),
+('topic:HEALTH SUBRO', 29900),
+('topic:IMMIGRATION LAW', 29900),
+('topic:INTELLECTUAL PROPERTY LAW', 29900),
+('topic:LIEN VERIFICATION', 29900),
+('topic:LIEN NEGOTIATION', 29900),
+('topic:SETTLEMENTS CLOSING', 29900),
+('topic:LITIGATION', 29900),
+('topic:MASS TORT', 29900),
+('topic:MEDSUM AND DEMAND', 29900),
+('suite', 599900)) WHERE NOT EXISTS (SELECT 1 FROM site_settings WHERE key = 'seed_prices_1');
+-- The Full Suite sale: 50% off through February 28, 2027 (Manila), then the regular price by itself (functions/_sales.js). Also set once.
+INSERT INTO payment_settings (key, value, updated_by, updated_at)
+SELECT 'sale:suite', '{"pct":50,"until":"2027-03-01T00:00:00+08:00"}', 'first prices', datetime('now') WHERE NOT EXISTS (SELECT 1 FROM site_settings WHERE key = 'seed_prices_1');
+INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES ('seed_prices_1', 'done', 'deploy', datetime('now'));
+-- The eight Suites that got their lessons later: ₱399 each, from the deploy that brings the lessons. Set once, the same way, and never over
+-- a price already set in Financials.
+INSERT INTO prices (item, php, updated_by, updated_at)
+SELECT column1, column2, 'first prices', datetime('now') FROM (VALUES
+('topic:BOOKKEEPING', 39900),
+('topic:SOCIAL MEDIA MANAGEMENT', 39900),
+('topic:WEBSITE MANAGEMENT', 39900),
+('topic:AUTOMATION UPSKILL', 39900),
+('topic:LEAD GENERATION OUTREACH', 39900),
+('topic:CLIENT INTERVIEW PREP', 39900),
+('topic:PROPERTY DAMAGE', 39900),
+('topic:REAL ESTATE LAW', 39900)) WHERE NOT EXISTS (SELECT 1 FROM site_settings WHERE key = 'seed_prices_2');
+INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES ('seed_prices_2', 'done', 'deploy', datetime('now'));

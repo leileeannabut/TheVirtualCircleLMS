@@ -278,10 +278,7 @@ body.portal-bg-dark {
 .tvc-ico:first-child { margin-right: .4em; }
 :where(h1, h2, h3, h4) > .tvc-ico:first-child { margin-right: .35em; vertical-align: -.14em; }
 :where(h1) > .tvc-ico:first-child { width: 1em; height: 1em; stroke-width: 2; }
-:where(.sim-hero, .idx-head, .dash-hero, .cr-hero, .gr-hero, .fc-band) :where(h1, h2) > .tvc-ico:first-child { color: var(--tvc-gold-text); }
 :is(.pn-pill, .pn-back, .pn-menu a, .pn-menu button, .cr-go) > .tvc-ico:first-child { margin-right: 0; }
-/* An icon in a tile's badge: the badge sets the size (font-size), the icon fills ~half of it. */
-:is(.cr-icon, .hc-icon, .sim-banner-ic, .stat-icon-badge, .ic) > .tvc-ico { width: 1em; height: 1em; margin: 0; vertical-align: middle; }
 .pn-trainee-view { background: var(--tvc-butter) !important; border-bottom: 1px solid #f3dc8a !important; color: var(--tvc-ink) !important; font-size: 14px !important; }
 .pn-trainee-view button { color: var(--tvc-blue) !important; }
 
@@ -304,7 +301,6 @@ body.portal-bg-dark {
 /* The big panel at the top of a page: a blue sweep into purple, with the brand's
    circles drawn in light behind the words. */
 .sim-hero,
-.idx-head,
 .dash-hero {
     position: relative; overflow: hidden; isolation: isolate;
     background: var(--tvc-grad-hero);
@@ -331,7 +327,6 @@ body.portal-bg-dark {
 .sim-hero p { color: #e4e9ff; font-size: var(--fs-md); line-height: 1.6; font-weight: 500; max-width: 980px; }
 .sim-hero p b, .sim-hero p strong { color: #fff; }
 .sim-hero .eyebrow,
-.idx-head .eyebrow,
 .dash-hero-copy .eyebrow {
     display: inline-flex; align-items: center; gap: 8px;
     font-family: var(--font-body); font-size: 12.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
@@ -349,7 +344,6 @@ body.portal-bg-dark {
 .btn-primary,
 .sim-btn.orange,
 .sim-banner-go,
-.topic-action-btn.request,
 .cs-wrap .btn-primary,
 .cr-go.gold {
     background: var(--tvc-grad-gold); color: var(--tvc-ink) !important;
@@ -359,13 +353,11 @@ body.portal-bg-dark {
 }
 .btn-primary:hover,
 .sim-btn.orange:hover,
-.topic-action-btn.request:hover,
 .cr-go.gold:hover { background: var(--tvc-grad-gold); filter: brightness(1.06) saturate(1.05); color: var(--tvc-ink) !important; }
 /* BLUE = every other confirming action. White words on blue: 7.3:1. */
 .btn-navy,
 .auth-submit,
 .sim-btn.primary,
-.topic-action-btn.primary,
 .cs-wrap .btn-navy,
 .cr-go:not(.gold),
 .hc-go {
@@ -377,7 +369,6 @@ body.portal-bg-dark {
 .btn-navy:hover,
 .auth-submit:hover,
 .sim-btn.primary:hover,
-.topic-action-btn.primary:hover,
 .cr-go:not(.gold):hover,
 .hc-go:hover { background: var(--tvc-grad-blue); filter: brightness(1.12); color: #fff !important; }
 .cr-go .arr, .hc-go .arr { color: var(--tvc-gold-text) !important; }
@@ -390,7 +381,6 @@ body.portal-bg-dark {
 }
 .sim-btn.ghost:hover, .btn-ghost:hover { border-color: var(--tvc-blue); background: var(--tvc-sky); }
 .sim-btn,
-.topic-action-btn,
 .queue-btn,
 .sim-banner-go,
 .cr-go,
@@ -411,14 +401,12 @@ body.portal-bg-dark {
 .topic-action-btn:not(.disabled):active,
 .queue-btn:active, .cr-go:active, .hc-go:active,
 .btn-navy:active, .btn-primary:active { transform: translateY(0) scale(.97); }
-.sim-btn:focus-visible, .topic-action-btn:focus-visible, .queue-btn:focus-visible, .cr-go:focus-visible, .hc-go:focus-visible,
-.btn-navy:focus-visible, .btn-primary:focus-visible, .auth-submit:focus-visible { outline: none; box-shadow: var(--ring); }
+.sim-btn:focus-visible, .queue-btn:focus-visible, .cr-go:focus-visible, .hc-go:focus-visible, .btn-navy:focus-visible, .btn-primary:focus-visible, .auth-submit:focus-visible { outline: none; box-shadow: var(--ring); }
 .sim-btn[disabled] { opacity: .5; cursor: not-allowed; }
 
 /* -------------------------------------------------------------- 6. surfaces */
 /* Cards: solid white, a soft lilac hairline, generous corners, a lift on hover. */
 .sim-card,
-.topic-card,
 .dash-card,
 .stat-card-v2,
 .pdf-card {
@@ -443,16 +431,12 @@ body.portal-bg-dark {
 .mc-body { background: var(--tvc-lilac-50); backdrop-filter: none; -webkit-backdrop-filter: none; }
 .admin-tile { border: 1px solid var(--tvc-line); border-radius: var(--r-md); }
 .admin-stat { font-family: var(--font-display); color: var(--tvc-navy); }
-.mc-tabs { background: var(--tvc-lilac-soft); backdrop-filter: none; -webkit-backdrop-filter: none; }
-.mc-tab { font-family: var(--font-body); font-weight: 800; }
-.mc-tab.active { background: #fff; color: var(--tvc-blue); border-bottom-color: var(--tvc-gold); }
 .queue-card { background: var(--tvc-grad-lilac); border: 1px solid var(--tvc-line-strong); border-radius: var(--r-lg); box-shadow: var(--sh-1); backdrop-filter: none; }
 .queue-card h3 { color: var(--tvc-purple); font-family: var(--font-display); font-size: 15px; }
 .queue-table { border: 1px solid var(--tvc-line); }
 
 /* Panels and feature cards (System Management, the REALeX hub): white, a hairline
    border, a 2px accent rule along the top in the card's own colour, quiet icon tiles. */
-.cr-card,
 .cr-panel,
 .hub-grid .hub-card {
     border: 1px solid var(--tvc-line) !important;
@@ -461,27 +445,22 @@ body.portal-bg-dark {
     box-shadow: var(--sh-1) !important;
 }
 .hub-grid .hub-card.locked { background: #fbfaff !important; }
-.cr-card:hover, .hub-grid .hub-card:not(.locked):hover { box-shadow: var(--sh-2) !important; transform: translateY(-2px); }
-.cr-card::before, .hub-grid .hub-card::before { height: 2px !important; left: 20px !important; right: 20px !important; background: var(--ac, var(--tvc-gold)) !important; }
-.cr-tag, .hc-tag { font-family: var(--font-body) !important; font-size: 11.5px !important; font-weight: 700; letter-spacing: .12em !important; color: var(--tvc-muted) !important; }
-.cr-tag b, .hc-tag b { display: none; }
-.cr-tag i, .hc-tag i { color: var(--tvc-muted) !important; }
-.cr-icon, .hc-icon {
+.hub-grid .hub-card:not(.locked):hover { box-shadow: var(--sh-2) !important; transform: translateY(-2px); }
+.hub-grid .hub-card::before { height: 2px !important; left: 20px !important; right: 20px !important; background: var(--ac, var(--tvc-gold)) !important; }
+.hc-tag { font-family: var(--font-body) !important; font-size: 11.5px !important; font-weight: 700; letter-spacing: .12em !important; color: var(--tvc-muted) !important; }
+.hc-tag b { display: none; }
+.hc-tag i { color: var(--tvc-muted) !important; }
+.hc-icon {
     width: 48px !important; height: 48px !important; border-radius: var(--r-md) !important; font-size: 22px !important;
     background: var(--tvc-lilac-50) !important; border: 1px solid var(--tvc-line) !important; box-shadow: none !important;
 }
-.cr-head h3, .hc-head h3 { font-family: var(--font-display); font-size: 21px; font-weight: 700; letter-spacing: -.02em; color: var(--tvc-navy); }
+.hc-head h3 { font-family: var(--font-display); font-size: 21px; font-weight: 700; letter-spacing: -.02em; color: var(--tvc-navy); }
 .hc-head h3 sup { color: var(--tvc-gold-deep); }
-.cr-desc, .hub-card .hc-desc { font-size: 15px; color: var(--tvc-muted); line-height: 1.55; }
-.cr-row { font-size: 14.5px; color: var(--tvc-navy); }
-.cr-row .lb small { font-size: 12.5px; color: var(--tvc-muted); }
-.cr-row:hover { background: var(--tvc-lilac-50); }
-.cr-row .go { color: var(--tvc-gold-deep); }
-.cr-rows { border-color: var(--tvc-line); background: #fff; }
-.cr-spec, .hc-spec { background: var(--tvc-lilac-50) !important; border-color: var(--tvc-line) !important; color: var(--tvc-navy) !important; font-size: 12px !important; }
-.cr-foot, .hc-foot { border-top-color: var(--tvc-line) !important; }
-.hc-live, .cr-state.live { background: var(--tvc-ok-soft) !important; border-color: #bbf7d0 !important; }
-.hc-live i, .cr-state.live i { animation: none !important; }
+.hub-card .hc-desc { font-size: 15px; color: var(--tvc-muted); line-height: 1.55; }
+.hc-spec { background: var(--tvc-lilac-50) !important; border-color: var(--tvc-line) !important; color: var(--tvc-navy) !important; font-size: 12px !important; }
+.hc-foot { border-top-color: var(--tvc-line) !important; }
+.hc-live { background: var(--tvc-ok-soft) !important; border-color: #bbf7d0 !important; }
+.hc-live i { animation: none !important; }
 .hc-go.lock { background: var(--tvc-lilac-50) !important; color: var(--tvc-muted) !important; border: 1px dashed var(--tvc-line-strong) !important; box-shadow: none !important; }
 
 /* Section headings (Training Hub pillars, System Management groups): left-aligned,
@@ -590,9 +569,7 @@ aside.custom-sidebar-panel {
 #master-control-page #ov-directory { border-width: 1px !important; border-color: var(--tvc-line) !important; border-style: solid !important; background: #fff !important; border-radius: var(--r-lg) !important; box-shadow: var(--sh-1); }
 #master-control-page .ov-kpi, .ov-kpi { border-radius: var(--r-md); border-color: var(--tvc-line); border-left-color: var(--tvc-blue); }
 .ov-kpi.warn { border-left-color: var(--tvc-gold); }
-.ov-dir tr.ov-grp td { background: var(--tvc-lilac-soft) !important; color: var(--tvc-navy) !important; }
-.ov-dir tr.ov-grp td small { color: var(--tvc-muted) !important; }
-#master-control-page .ov-open, .ov-open { background: var(--tvc-grad-blue) !important; color: #fff !important; box-shadow: none !important; border-radius: var(--r-pill) !important; }
+.ov-open { border: 0; background: var(--tvc-grad-blue) !important; color: #fff !important; box-shadow: none !important; border-radius: var(--r-pill) !important; }
 .ov-info, .mc-howto, .mc-home { border-color: #c9d3ff; color: var(--tvc-blue); }
 #master-control-page .mc-pane-bar .mc-howto, #master-control-page .mc-pane-bar .mc-home { background: rgba(255, 255, 255, .1); color: #fff; border-color: rgba(255, 255, 255, .5); }
 .portal-toggle-btn { border-radius: var(--r-pill); text-transform: none; font-size: 13.5px; letter-spacing: 0; }
@@ -601,11 +578,8 @@ body.cr-page .rf-item.sim-card { border: 1px solid var(--tvc-line) !important; b
 body.cr-page .pg-batch { border: 1px solid rgba(184, 165, 255, .35) !important; background: rgba(255, 255, 255, .06) !important; border-radius: var(--r-lg); }
 
 /* ----------------------------------------------------------------- 7. chips */
-.topic-status,
 .sim-chip,
-.topic-free,
 .sim-score,
-.cr-state,
 .mc-pill {
     display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     border-radius: var(--r-pill);
@@ -644,7 +618,6 @@ body.cr-page .pg-batch { border: 1px solid rgba(184, 165, 255, .35) !important; 
     .hub-grid { gap: 14px; }
     .hub-card .row { flex-wrap: wrap; row-gap: 8px; }
     .hub-card .row .sim-btn { margin-left: auto; }
-    .queue-row { flex-wrap: wrap; row-gap: 8px; }
     .queue-actions { margin-left: auto; }
 }
 @media (max-width: 640px) {
@@ -652,15 +625,12 @@ body.cr-page .pg-batch { border: 1px solid rgba(184, 165, 255, .35) !important; 
     .sim-banner-row { gap: 12px; margin-bottom: 14px; }
 }
 @media (max-width: 560px) {
-    .topic-grid, .topic-grid.cols-3 { gap: 14px; }
-    .topic-group { margin-bottom: 22px; }
+    .topic-grid { gap: 14px; }
     .topic-group-head { margin-bottom: 12px; gap: 8px; }
-    .topic-card { padding: 14px 16px; gap: 12px 10px; }
-    .topic-card .topic-action-btn { white-space: normal; text-align: center; }
     /* A pillar name stays on one line on a 360px phone. */
     .topic-group-head::before, .topic-group-head::after { min-width: 8px; }
     .topic-group-head h2 { white-space: nowrap; text-align: center; font-size: 12.5px; letter-spacing: .06em; padding: 5px 12px; gap: 6px; max-width: 100%; }
-    .sim-btn, .topic-action-btn, .queue-btn, .pn-pill, .pn-back { min-height: 38px; }
+    .sim-btn, .queue-btn, .pn-pill, .pn-back { min-height: 38px; }
 }
 /* Wide tables scroll sideways inside their own box (portal-nav.js wraps them). */
 .pn-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -678,18 +648,15 @@ body.auth-uni[data-role="register"] .auth-form-side { padding-bottom: 48px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .pn-pill, .pn-back, .sim-nav > a, .sim-btn, .topic-action-btn, .queue-btn, .cr-go, .hc-go,
-    .sim-card, .topic-card, .btn-navy, .btn-primary, .auth-submit { transition: none !important; }
-    .pn-pill:hover, .pn-back:hover, .sim-nav > a:hover, .sim-btn:hover, .topic-action-btn:hover,
-    .queue-btn:hover, .cr-go:hover, .hc-go:hover, .sim-card:hover, .topic-card:hover,
-    .btn-primary:hover, .btn-navy:hover { transform: none !important; }
+    .pn-pill, .pn-back, .sim-nav > a, .sim-btn, .queue-btn, .cr-go, .hc-go, .sim-card, .btn-navy, .btn-primary, .auth-submit { transition: none !important; }
+    .pn-pill:hover, .pn-back:hover, .sim-nav > a:hover, .sim-btn:hover, .queue-btn:hover, .cr-go:hover, .hc-go:hover, .sim-card:hover, .btn-primary:hover, .btn-navy:hover { transform: none !important; }
 }
 @media print {
     body, body.portal-bg-dark { background: #fff !important; color: #000; }
-    .idx-top, .sim-top, .sim-hero, .idx-head, .dash-hero, .sim-banner { background: #fff !important; color: #000 !important; box-shadow: none !important; }
+    .idx-top, .sim-top, .sim-hero, .dash-hero, .sim-banner { background: #fff !important; color: #000 !important; box-shadow: none !important; }
     .sim-hero h1, .sim-hero p { color: #000 !important; }
     .sim-hero::after, .dash-hero::after, .idx-top::after, .sim-top::after, .top-bar-modern::after, .tvc-footer::before { display: none; }
-    .sim-card, .topic-card, .dash-card, .cr-card, .cr-panel, .queue-card { box-shadow: none !important; }
+    .sim-card, .dash-card, .cr-panel, .queue-card { box-shadow: none !important; }
     .pn-scroll { overflow: visible; }
     .tvc-footer { background: none; color: #334155; border-top: 1px solid #cbd5e1; }
 }

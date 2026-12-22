@@ -36,7 +36,6 @@ import { ftBlockRevoked } from '../_ft-block.js';
 //   - Any Admin may revoke a Trainee or another Admin.
 //   - An Admin may not revoke their own currently-logged-in account.
 const COURSE_STEP = 300;
-const NEXT = { collect: 'account', account: 'course', course: 'block' };
 
 async function jobs(db) {
     await db.prepare(`CREATE TABLE IF NOT EXISTS revoke_jobs (user_id TEXT PRIMARY KEY, username TEXT, step TEXT, data TEXT,

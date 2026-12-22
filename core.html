@@ -7,7 +7,8 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <!-- A link straight into Master Control (/core.html#registrations, #site-lock, …): hide the page from the first paint until that panel
      is open, so the workspace underneath never flashes for a moment first (the opener below shows it again; 6 s at most). -->
-<script>(function(){var h=(location.hash||'').slice(1);if(/^(master|registrations|users|access|access-requests|monitoring|announce|site-lock|people)$/.test(h)){document.documentElement.classList.add('mc-opening');setTimeout(function(){document.documentElement.classList.remove('mc-opening');},9000);}})();</script>
+<script src="/admin-session.js"></script>
+<script>(function(){var h=(location.hash||'').slice(1);if(/^(|finance(-[a-z]+)?|master|registrations|users|access|access-control|system|growth|access-requests|monitoring|announce|site-lock|people)$/.test(h)){document.documentElement.classList.add('mc-opening');setTimeout(function(){document.documentElement.classList.remove('mc-opening');},9000);}})();</script>
 <style>html.mc-opening body{visibility:hidden;}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,6 +17,7 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="/theme.css">
 <style>
+    .portal-view-section.hidden { display: none; }   /* (also without the Tailwind script) */
     /* Check & Release Grades: the toolbar over the submissions table. */
     .grades-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 0 0 14px; }
     .grades-toolbar button { padding: 7px 14px; border-radius: 8px; font-size: 11.5px; font-weight: 800; cursor: pointer; border: none; }
@@ -50,7 +52,7 @@
         #app-shell > main { min-height: 0; }
     }
 
-    /* 🧭 Dashboard & Directory (Master Control → Overview) and the ⓘ How to use pop-outs (mc-directory.js).
+    /* 🧭 Dashboard & Directory (Admin Dashboard → Overview) and the ⓘ How to use pop-outs (mc-directory.js).
        Built to fit one wide screen: one line of live counts, then every admin feature in one table. */
     body.admin-merged .mc-body { padding: 16px 22px 72px; }   /* room under the last row, so the floating Back button never sits on its Open and ⓘ buttons */
     .ov-kpis { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
@@ -63,20 +65,25 @@
     .ov-dir-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 8px; }
     #ov-dir-find { flex: 0 1 340px; padding: 7px 11px; border: 1.5px solid #94a3b8; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--tvc-ink, #0f1b4d); }
     .ov-dir-tip { font-size: 12.5px; color: #475569; }
-    .ov-dir { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; font-size: 13.5px; }
-    .ov-dir th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #475569; background: #f1f5f9; padding: 7px 12px; border-bottom: 1px solid #e2e8f0; }
-    .ov-dir td { padding: 6px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; color: var(--tvc-ink, #0f1b4d); }
-    .ov-dir tr.ov-grp td { background: var(--navy-deep, #102a78); color: #fff; font-size: 11.5px; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; padding: 6px 12px; }
-    .ov-dir tr.ov-grp td small { font-weight: 600; text-transform: none; letter-spacing: 0; color: #cbd5e1; margin-left: 8px; font-size: 12px; }
-    .ov-dir tr.ov-row:hover td { background: var(--tvc-lilac-50, #f6f3ff); }
-    .ov-dir .ov-feat { font-weight: 800; white-space: nowrap; }
-    .ov-dir .ov-what { color: #334155; }
-    .ov-dir .ov-stat { white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-weight: 700; color: var(--tvc-ink, #0f1b4d); }
-    .ov-dir .ov-stat .hot { background: var(--orange); color: #fff; border-radius: 999px; padding: 1px 8px; }
-    .ov-dir .ov-act { white-space: nowrap; text-align: right; }
+    #ov-directory { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+    @media (max-width: 1100px) { #ov-directory { grid-template-columns: minmax(0, 1fr); } }
+    .ov-card { background: #fff; border: 1px solid #e2e8f0; border-top: 4px solid var(--ac); border-radius: 14px; padding: 14px 14px 8px; box-shadow: 0 4px 18px rgba(15,27,77,.06); scroll-margin-top: 12px; }
+    .ov-card header { display: flex; align-items: center; gap: 12px; padding: 0 4px 10px; border-bottom: 1px solid #eef2f7; margin-bottom: 4px; }
+    .ov-card .ov-ic { flex: none; width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; color: #fff; background: var(--ac); font-size: 18px; }
+    .ov-card h3 { margin: 0; font-size: 19px; font-weight: 900; color: var(--tvc-ink, #0f1b4d); line-height: 1.2; }
+    .ov-card header p { margin: 1px 0 0; font-size: 13px; color: #475569; }
+    .ov-row { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #f1f5f9; }
+    .ov-row:last-child { border-bottom: 0; }
+    .ov-row .ov-stat { flex: none; font-size: 12px; font-weight: 700; color: #475569; white-space: nowrap; }
+    .ov-row .ov-stat .hot { background: var(--orange); color: #fff; border-radius: 999px; padding: 2px 9px; }
+    .ov-row .ov-tool { flex: 1 1 auto; min-width: 0; text-align: left; background: none; box-shadow: none; border: 0; border-radius: 10px; padding: 9px 8px; color: var(--tvc-ink, #0f1b4d); font: inherit; cursor: pointer; }
+    .ov-row .ov-tool:hover, .ov-row .ov-tool:focus-visible { background: var(--tvc-lilac-50, #f6f3ff); color: var(--tvc-ink, #0f1b4d); }
+    .ov-row .ov-tool b { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; }
+    .ov-row .ov-tool b .tvc-ico { color: var(--ac); }
+    .ov-row .ov-tool small { display: block; margin: 1px 0 0 26px; font-size: 12.5px; font-weight: 500; line-height: 1.4; color: #475569; }
+    #admin-nav .side-nav-btn { padding-top: 7px; padding-bottom: 7px; }
+    .ov-row .ov-info { flex: none; margin: 0; padding: 5px 10px; }
     .ov-open, .ov-info, .mc-howto, .mc-home { font: inherit; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 4px 12px; cursor: pointer; text-decoration: none; display: inline-block; }
-    .ov-open { background: var(--navy); color: var(--orange); border: 0; }
-    .ov-open:hover { background: var(--tvc-gold, #f5b915); color: var(--navy-deep, #102a78); }
     .ov-info, .mc-howto, .mc-home { background: #fff; color: var(--navy); border: 1.5px solid #94a3b8; margin-left: 6px; }
     .ov-info:hover, .mc-howto:hover, .mc-home:hover, .ov-info[aria-expanded="true"], .mc-howto[aria-expanded="true"] { border-color: var(--orange); color: var(--tvc-purple, #5b3fc4); }
     .mc-pane-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -4px 0 12px; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; }
@@ -126,7 +133,7 @@
     <!-- CLASSIFICATION / TIME BAR -->
     <div class="top-bar-modern no-print" id="classification-bar">
         <div class="top-bar-right">
-            <!-- no announcement in Master Control: it is set here (📢 Broadcast & Ping) and shown to trainees elsewhere; the elements stay, hidden, for app.js -->
+            <!-- no announcement in the Admin Dashboard: it is set here (📢 Broadcast & Ping) and shown to trainees elsewhere; the elements stay, hidden, for app.js -->
             <div class="top-ticker-mini" id="announcement-ticker" hidden style="display:none" aria-hidden="true">
                 <span class="tag" id="announcement-tag">Announcement:</span>
                 <div class="ticker-viewport">
@@ -145,9 +152,11 @@
             <!-- ?stay=1: functions/_middleware.js sends a signed-in person who asks
                  for /index.html on to /programs.html, so without it this button would
                  land an admin back on Virtual Circle Training Hub, not the landing page. -->
+            <button type="button" class="pn-pill top-menu-btn" id="top-menu-btn" aria-expanded="false" aria-controls="sidebar-admin">Menu</button>
             <!-- the bar's links as orange pills (portal-nav.js .pn-pill: a white frame, orange words), as on every admin bar -->
             <a href="/index.html?stay=1" class="pn-pill" style="white-space:nowrap;" title="The Virtual Circle VA Bootcamp landing page"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11.5h13V9"/><path d="M10 20.5v-6h4v6"/></svg>Main Portal</a>
             <a href="/programs.html" class="pn-pill" style="white-space:nowrap;" title="Back to all programs">&larr; Virtual Circle Training Hub</a>
+            <span id="top-more"></span><!-- More (portal-nav.js): the pages that are not on the dashboard -->
             <div class="top-user">
                 <div class="top-user-avatar" id="top-user-avatar">--</div>
                 <div>
@@ -160,23 +169,6 @@
     <span id="portal-title" class="hidden"></span>
 
     <div id="app-shell">
-        <!-- TRAINEE SIDEBAR -->
-        <aside id="sidebar-trainee" class="no-print custom-sidebar-panel hidden" style="width:280px; background:var(--navy-deep); color:white; flex-direction:column; border-right:1px solid #0d1c3d;">
-            <div id="sidebar-header" style="padding:24px 26px 22px; border-bottom:1px solid #0d1c3d; display:flex; flex-direction:column; gap:14px; align-items:center; text-align:center;">
-                <div id="agency-seal" style="width:184px; height:114px; border-radius:0; padding:0; box-sizing:border-box; overflow:hidden; display:flex; align-items:center; justify-content:center; background:transparent;"></div>
-                <div>
-                    <div class="text-violet-500 mono" style="font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; margin-top:4px;">Trainee Workspace</div>
-                </div>
-            </div>
-            <div class="p-6 flex-1 overflow-y-auto custom-scrollbar space-y-2">
-                <button onclick="switchView('trainee-landing')" class="side-nav-btn active view-nav-btn" id="nav-trainee-landing"><span><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11.5h13V9"/><path d="M10 20.5v-6h4v6"/></svg></span> Landing Page</button>
-                <button onclick="switchView('trainee-activities')" class="side-nav-btn view-nav-btn" id="nav-trainee-activities"><span><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="4.5" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M9 11h6M9 15h4"/></svg></span> Lesson Decks &amp; Activities</button>
-                <button onclick="switchView('trainee-lectures')" class="side-nav-btn view-nav-btn" id="nav-trainee-lectures"><span><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="6" width="13.5" height="12" rx="2"/><path d="m16 10.5 5.5-3v9L16 13.5z"/></svg></span> Recorded Lectures</button>
-                <button onclick="switchView('trainee-grades')" class="side-nav-btn view-nav-btn" id="nav-trainee-grades"><span><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6.5 16.5v-5M11 16.5V7M15.5 16.5v-7M20 16.5V4"/></svg></span> Grades &amp; Submissions</button>
-            </div>
-            <div id="session-footer-trainee" style="margin:16px;"></div>
-        </aside>
-
         <!-- ADMIN SIDEBAR -->
         <aside id="sidebar-admin" class="no-print custom-sidebar-panel hidden" style="width:280px; background:var(--navy-deep); color:white; flex-direction:column; border-right:1px solid #0d1c3d;">
             <div id="sidebar-header-admin" style="padding:24px 26px 22px; border-bottom:1px solid #0d1c3d; display:flex; flex-direction:column; gap:14px; align-items:center; text-align:center;">
@@ -186,142 +178,250 @@
                 </div>
             </div>
             <div class="p-6 flex-1 overflow-y-auto custom-scrollbar space-y-2" id="admin-nav">
-                <!-- Grouped by job, in the order an admin's day goes. The 🧭 Dashboard lists every one of these in a table with a ⓘ How to use pop-out (mc-directory.js). -->
-                <div class="admin-nav-group">1 · People &amp; Access</div>
-                <!-- 👥 Log-in Approvals, Program Access & Requests and Users & Accounts are one job, so one entry (people-access.js): it opens where
-                     something is waiting, and tabs across the top of the panel move between the three. Both waiting counts sit on it. -->
-                <button onclick="openPeople()" class="side-nav-btn mc-nav-btn" data-mc="people" title="The dashboard (live counts and the Control Directory), log-in approvals, program access with every account, and the site lock and admin password check: one place, four tabs"><span><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></svg></span> People &amp; Access <span id="reg-pending-badge-side" class="admin-nav-badge"></span><span id="access-req-badge-side" class="admin-nav-badge"></span></button>
-                <a class="side-nav-btn" href="/referrals.html" style="text-decoration:none" title="People referred from the home page, with their CVs"><span><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M19 8v6M16 11h6"/></svg></span> Referrals</a>
-                <div class="admin-nav-group">2 · Grading &amp; Progress</div>
-                <!-- 📊 Grades & Progress, one entry: the Grades Report (grades-report.js), with a tab across its top to 📈 Progress & Feedback (/progress.html) -->
-                <button onclick="switchView('admin-grades')" class="side-nav-btn active view-nav-btn" id="nav-admin-grades" title="Every grader’s scores across every program, and each trainee’s progress and feedback"><span><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6.5 16.5v-5M11 16.5V7M15.5 16.5v-7M20 16.5V4"/></svg></span> Grades &amp; Progress</button>
-                <!-- 🕘 Attendance is hidden: the bootcamp is self-paced, with no live batch sessions to take it for. /attendance.html and its API stay (reachable by URL). -->
-                <div class="admin-nav-group">3 · Monitoring &amp; Comms</div>
-                <!-- 🛰 Who's Online and Activity Logs are one job, so one entry (online-activity.js): tabs across the top move between them -->
-                <button onclick="openOnlineActivity()" class="side-nav-btn mc-nav-btn" data-mc="online-activity" title="Who is signed in right now, and the audit trail of uploads, gradings and submissions: one place, two tabs"><span><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13a6 6 0 0 0 6 6M5 9a10 10 0 0 1 10 10"/><circle cx="5.5" cy="18.5" r="1.5"/><path d="m13 11 6.5-6.5M16 4.5l3.5 3.5"/></svg></span> Online &amp; Activity</button>
-                <button onclick="mcGo('announce')" class="side-nav-btn mc-nav-btn" data-mc="announce" title="Ticker announcement, full-screen alert, ping"><span><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 10v4a1 1 0 0 0 1 1H7l6.5 4.5v-15L7 9H4.5a1 1 0 0 0-1 1z"/><path d="M17 9a4.5 4.5 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg></span> Broadcast &amp; Ping</button>
-                <a class="side-nav-btn" href="/api/ai-usage" style="text-decoration:none" title="Today's use of the shared AI budget, flow by flow"><span><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4.5V8M9 13.5h.01M15 13.5h.01M9.5 17h5"/><circle cx="12" cy="3.5" r="1"/></svg></span> AI Usage</a>
+                <!-- drawn by mc-directory.js: Dashboard, then Access Control, Growth, Finance and System Management -->
             </div>
             <div id="session-footer-admin" style="margin:16px;"></div>
         </aside>
+
+    <!-- ===== MASTER CONTROL (Admin Control — Full Page) ===== -->
+    <div id="master-control-page" class="no-print">
+        <div class="mc-header">
+            <div>
+                <h2>Master Control</h2>
+                <div class="sub" id="admin-dash-session">Administrator Session</div>
+            </div>
+            <div style="display:flex; gap:10px;">
+                <button class="portal-toggle-btn" onclick="exitMasterControl()">Back to Workspace</button>
+                <button class="portal-toggle-btn" style="background:rgba(185,28,28,0.35); border-color:#b91c1c;" onclick="logoutSession()">Log Out</button>
+            </div>
+        </div>
+        <div class="mc-body">
+
+            <!-- OVERVIEW: the admin dashboard. The live counts (app.js fills them), then every tool in four groups (mc-directory.js). -->
+            <div class="mc-pane active" id="admin-dash-overview">
+    <!-- 🚪 The administrators' private door (functions/_utils.js). Shown only while ADMIN_DOOR is not set (or its value
+         cannot be used); filled in below from GET /api/admin-door. The steps are also in HANDOVER-SETUP.md. -->
+    <div id="sy-door-note" hidden role="status" style="margin:0 0 18px;padding:16px 18px;border-radius:14px;background:#fff8e1;border:1.5px solid #f5b915;color:#3b2f00;font-size:14px;line-height:1.6;">
+        <div style="display:flex;gap:12px;align-items:flex-start;justify-content:space-between;">
+            <b id="sy-door-title" style="font-size:15px;">Your administrator sign-in is hidden but not locked. Set ADMIN_DOOR to lock it.</b>
+            <button type="button" id="sy-door-close" title="Hide this reminder on this browser" style="flex:none;border:1px solid #c9a227;background:#fff;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;cursor:pointer;color:#3b2f00;">Dismiss</button>
+        </div>
+        <p id="sy-door-why" style="margin:8px 0 6px;">No public page links to the administrator sign-in any more, but anyone who knows or guesses its address can still open it and try passwords. A private door address closes that.</p>
+        <ol style="margin:0 0 6px 20px;padding:0;list-style:decimal;">
+            <li>Choose a long private word: at least <span id="sy-door-min">20</span> characters with at least <span id="sy-door-diff">8</span> different ones, using only letters, numbers and <code>- _ . ~</code> (no spaces). Several unrelated words joined with dashes work well. Treat it like a password and do not reuse one.</li>
+            <li>In Cloudflare open <b>Workers &amp; Pages</b>, this project, <b>Settings</b>, <b>Variables and Secrets</b>. Press <b>Add</b>, choose type <b>Secret</b>, name it <code>ADMIN_DOOR</code>, paste your word as the value, and save.</li>
+            <li><b>Redeploy</b> the project (Deployments, the latest one, Retry deployment). The setting takes effect only after a deploy.</li>
+            <li>Bookmark your door address: <code><span id="sy-door-host">https://your-hub</span>/door/&lt;your-private-word&gt;</code>. From then on, open that bookmark to sign in. The usual sign-in address will look like a page that does not exist to everyone else.</li>
+            <li>Give the door address to each trainer who has an administrator account.</li>
+        </ol>
+        <p style="margin:0;">Forgot the word? Change or delete <code>ADMIN_DOOR</code> in Cloudflare and redeploy. You cannot be locked out: with the setting deleted, the sign-in works at its usual address again.</p>
+    </div>
+                <div class="ov-kpis" role="list" aria-label="Live counts">
+                    <div class="ov-kpi" role="listitem" title="Published activities trainees can see"><span>Assigned Activities</span><b class="admin-stat" id="admin-stat-total-activities">0</b></div>
+                    <div class="ov-kpi" role="listitem" title="Every trainee upload"><span>Submissions</span><b class="admin-stat" id="admin-stat-submissions">0</b></div>
+                    <div class="ov-kpi" role="listitem" title="Approved admin + trainee accounts"><span>Total Users</span><b class="admin-stat" id="admin-stat-total-users">0</b></div>
+                    <div class="ov-kpi good" role="listitem" title="Active in the last 60 seconds"><span>Online</span><b class="admin-stat" id="admin-stat-online">0</b></div>
+                    <div class="ov-kpi" role="listitem" title="Approved accounts not currently active"><span>Offline</span><b class="admin-stat" id="admin-stat-offline">0</b></div>
+                    <div class="ov-kpi warn" role="listitem" title="Registrations still waiting for a decision (Log-in Approvals). New trainees are let in at sign-up, so this is usually 0."><span>Pending Registration</span><b class="admin-stat" id="admin-stat-pending">0</b></div>
+                    <div class="ov-kpi" role="listitem" title="Pause / Resume from Site Lock &amp; Access Control"><span>Activity State</span><b class="admin-stat" id="ov-pause-state">Active</b></div>
+                    <div class="ov-kpi" role="listitem" title="Lock / Unlock from Site Lock &amp; Access Control"><span>Access State</span><b class="admin-stat" id="ov-lock-state">Unlocked</b></div>
+                    <div class="ov-kpi" role="listitem" title="Manage from Broadcast &amp; Ping"><span>Current Alert</span><b class="admin-stat" id="ov-alert-state">None Active</b></div>
+                </div>
+                <div class="ov-dir-head">
+                    <input type="search" id="ov-dir-find" placeholder="Find a tool (e.g. grades, revoke, price)…" aria-label="Find a tool" autocomplete="off">
+                    <span class="ov-dir-tip">Click a tool to open it. <b>ⓘ</b> shows how to use it.</span>
+                </div>
+                <div id="ov-directory"></div>
+            </div>
+
+            <!-- REGISTRATIONS -->
+            <div class="mc-pane" id="admin-dash-registrations">
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;">
+                    <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin:0;">New trainees are let in as soon as they sign up, and an account you make with <b>+ Create account</b> works at once, so this list is usually empty. What can still wait here: an older registration, or a sign-up that was held back. (The public sign-up form makes trainee accounts only: make an administrator account with <b>+ Create account</b>. An older Admin registration here came from the old public form, so decline it unless you know this person: approving it makes a real administrator.) <b>Approve</b> turns the login on and moves the account into the <b>Users</b> tab; <b>Decline</b> keeps it out. To stop an account that is already in, use <b>Suspend</b> or <b>Revoke</b> in <b>Users</b>.</p>
+                    <button class="btn-primary" style="padding:10px 18px;font-size:15px;font-weight:900;border-radius:8px;flex-shrink:0;" onclick="openCreateUser()">+ Create account</button>
+                </div>
+                <div id="registrations-list"></div>
+            </div>
+
+            <!-- USERS -->
+            <div class="mc-pane" id="admin-dash-users">
+                <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin-bottom:16px;">All logins that are let in: the trainees in one table by name, 🧑‍🏫 admins on their own (click a section to open or close it). <b>Edit</b> changes a login's name, email, username or password; <b>Suspend</b>, <b>Restore</b> and <b>Revoke</b> (the whole account) are on each row. For one program at a time, use <b>Program Access</b>.</p>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fffdf0;">
+                    <button class="btn-primary" id="users-revoked-sweep-btn" style="padding:10px 18px;font-size:15px;font-weight:800;border-radius:8px;" onclick="usersRevokedSweep()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m19.5 3.5-7 7"/><path d="M9.6 9.6 14.4 14.4 11 20.5c-3.5-.6-6.4-3.5-7-7z"/><path d="M6 17.5l2.5-2.5"/></svg>Wipe revoked trainees from every program</button>
+                    <span style="font-size:15px;font-weight:600;color:#0f1b4d;line-height:1.6;flex:1;min-width:240px;"><b>Revoke</b> takes a trainee out of every training program (Foundational, EA / PA, Case Management, PD Claims, Medsum &amp; Demand, Lien Negotiator), so they leave every sheet, ranking and record there. This button does the same for anyone revoked <b>before</b> that: their records are filed to the records folder (or downloaded), then deleted.</span>
+                </div>
+                <div id="users-list"></div>
+            </div>
+
+            <!-- MONITORING -->
+            <div class="mc-pane" id="admin-dash-monitoring">
+                <div class="mc-section-title"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg>Users Online</div>
+                <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin-bottom:16px;">Who is signed in to this page: 🧑‍🏫 admins on their own, then the trainees in one table by name (click a section to open or close it). Each row shows what they are viewing and when their page last checked in. <b>Away</b> means no check-in for over 90 seconds: the tab was closed or went to sleep without logging out. <b>↻ Refresh</b> reloads the list.</p>
+                <div id="monitoring-online-list"></div>
+
+                <div class="mc-section-title"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="7" rx="1.5"/><rect x="3.5" y="13" width="17" height="7" rx="1.5"/><path d="M7.5 7.5h.01M7.5 16.5h.01"/></svg>Server Logs</div>
+                <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin-bottom:16px;">Timestamped log of log-ins, log-outs, and the functions used by Admins and Trainees on this page.</p>
+                <div class="admin-tile" style="cursor:pointer;" onclick="openServerLogs()" onkeydown="if(event.key==='Enter')openServerLogs()" tabindex="0" role="button">
+                    <h4>Server Logs</h4>
+                    <p style="font-size:15px;color:var(--navy);font-weight:800;margin:0;">Click to view the full activity record &rarr;</p>
+                </div>
+            </div>
+
+            <!-- ACTIVITY LOGS -->
+            <div class="mc-pane" id="admin-dash-activity-logs">
+                <div class="mc-section-title"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18"/></svg>Activity Logs</div>
+                <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin-bottom:16px;">Audit trail of activity and lecture uploads and gradings (by admins) and submissions (by trainees), each timestamped as it happens: 🧑‍🏫 admins on their own, then the trainees in one table (click a section to open or close it). Shows the latest 100; a search looks through all of them.</p>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;">
+                    <input type="text" id="activity-logs-search" oninput="activityLogsSearchSoon()" placeholder="Search name, username or activity title" autocomplete="off" style="flex:1;min-width:220px;max-width:460px;padding:12px 14px;border:1.5px solid #94a3b8;border-radius:8px;font-size:16px;font-weight:600;color:#0f1b4d;outline:none;">
+                    <div class="pa-toolbar" style="margin:0;"><button class="btn-primary" onclick="renderActivityLogs()">↻ Refresh</button><button class="btn-ghost" onclick="paExpandAll(true, 'activity-logs-list')">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false, 'activity-logs-list')">Collapse all</button></div>
+                </div>
+                <div id="activity-logs-list">
+                </div>
+            </div>
+
+            <!-- ANNOUNCEMENTS & ALERTS (Broadcast & Ping) -->
+            <div class="mc-pane" id="admin-dash-announce">
+                <div class="mc-section-title"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 10v4a1 1 0 0 0 1 1H7l6.5 4.5v-15L7 9H4.5a1 1 0 0 0-1 1z"/><path d="M17 9a4.5 4.5 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg>Announcement (shows in the scrolling ticker, top bar only)</div>
+                <div class="admin-tile">
+                    <p id="announce-current-preview" style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:14px;">Welcome to The Virtual Circle VA Bootcamp.</p>
+                    <textarea id="announce-text-input" placeholder="Type the message to broadcast in the ticker..." style="width:100%;min-height:70px;padding:10px;border:1px solid #e2e8f0;border-radius:6px;font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:13px;margin-bottom:12px;"></textarea>
+                    <!-- 📬 also emailed to every approved trainee who has not turned these emails off (functions/_learner-mail.js), in batches -->
+                    <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px;cursor:pointer;"><input type="checkbox" id="announce-email" checked style="width:18px;height:18px;"> Also email to learners</label>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button class="btn-primary" style="border-radius:6px;padding:10px 16px;font-size:11px;" onclick="makeAnnouncement()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 10v4a1 1 0 0 0 1 1H7l6.5 4.5v-15L7 9H4.5a1 1 0 0 0-1 1z"/><path d="M17 9a4.5 4.5 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg>Broadcast Announcement</button>
+                        <button class="btn-ghost" style="border-radius:6px;padding:10px 16px;" onclick="clearAnnouncement()">Clear Ticker</button>
+                    </div>
+                </div>
+
+                <div class="mc-section-title"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.3 3.9 2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5M12 17.5h.01"/></svg>Alert (covers the entire screen for every user of this page until stopped or expired)</div>
+                <div class="admin-tile">
+                    <div id="alert-status-line" style="font-size:12px; font-weight:800; color:var(--classified-red); margin-bottom:12px;">No alert is currently active.</div>
+
+                    <label style="font-size:10px;font-weight:800;text-transform:uppercase;color:#334155;">Alert Text</label>
+                    <textarea id="alert-text-input" placeholder="Type the full-screen alert message..." style="width:100%;min-height:60px;padding:10px;border:1px solid #e2e8f0;border-radius:6px;font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:13px;margin:6px 0 14px;"></textarea>
+
+                    <label style="font-size:10px;font-weight:800;text-transform:uppercase;color:#334155;">Attach Image (optional)</label>
+                    <div style="display:flex;align-items:center;gap:12px;margin:6px 0 14px;">
+                        <label class="btn-ghost" style="cursor:pointer;padding:8px 14px;border-radius:6px;font-size:10.5px;">
+                            Choose Image
+                            <input type="file" accept="image/*" class="hidden" id="alert-image-input" onchange="previewAlertImage(this)">
+                        </label>
+                        <img id="alert-image-preview" style="display:none;height:44px;border-radius:6px;">
+                        <button class="btn-ghost" style="border-radius:6px;padding:8px 14px;font-size:10.5px;" onclick="clearAlertImage()">Remove Image</button>
+                    </div>
+
+                    <label style="font-size:10px;font-weight:800;text-transform:uppercase;color:#334155;">Background Color</label>
+                    <div class="swatch-row" id="alert-bg-swatches" style="margin-top:6px;"></div>
+                    <input type="color" id="alert-bg-color" value="#b91c1c" style="width:60px;height:32px;border:none;border-radius:6px;cursor:pointer;margin-bottom:14px;">
+
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+                        <div>
+                            <label style="font-size:10px;font-weight:800;text-transform:uppercase;color:#334155;">Duration</label><br>
+                            <select id="alert-duration-select" style="width:100%;padding:9px;border-radius:6px;border:1px solid #e2e8f0;font-size:12px;margin-top:6px;">
+                                <option value="0">Until manually stopped</option>
+                                <option value="15">15 seconds</option>
+                                <option value="30">30 seconds</option>
+                                <option value="60">1 minute</option>
+                                <option value="300">5 minutes</option>
+                                <option value="900">15 minutes</option>
+                                <option value="3600">1 hour</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-size:10px;font-weight:800;text-transform:uppercase;color:#334155;">Set Alert Time (optional — leave blank to fire immediately)</label><br>
+                            <input type="datetime-local" id="alert-schedule-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #e2e8f0;font-size:12px;margin-top:6px;">
+                        </div>
+                    </div>
+
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button class="btn-primary" style="background:var(--classified-red);color:white;border-radius:6px;padding:10px 16px;font-size:11px;" onclick="setAlert()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.3 3.9 2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5M12 17.5h.01"/></svg>Set Alert</button>
+                        <button class="btn-ghost" style="border-radius:6px;padding:10px 16px;" onclick="stopAlert()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="13" height="13" rx="2"/></svg>Stop / Cancel Alert</button>
+                    </div>
+                </div>
+
+                <div class="mc-section-title"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 10v4a1 1 0 0 0 1 1H7l6.5 4.5v-15L7 9H4.5a1 1 0 0 0-1 1z"/><path d="M17 9a4.5 4.5 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg>Ping (instant toast notification with a loud, distinct alert tone)</div>
+                <div class="admin-tile">
+                    <p style="font-size:11px;color:#334155;margin-bottom:12px;">Sends an instant on-screen notification to one user or to everyone currently on this page. It uses its own louder, longer alert tone (not the login-confirmation sound) so it actually gets noticed, and shows who it's from — no full-screen takeover, no ticker change, just a quick attention-getter.</p>
+
+                    <div style="display:flex; gap:8px; margin-bottom:12px;">
+                        <button type="button" class="mini-btn" id="ping-mode-single-btn" style="background:var(--navy);color:white;padding:8px 14px;" onclick="setPingMode('single')"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>Specific User(s)</button>
+                        <button type="button" class="mini-btn" id="ping-mode-all-btn" style="background:#94a3b8;color:white;padding:8px 14px;" onclick="setPingMode('all')"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 10v4a1 1 0 0 0 1 1H7l6.5 4.5v-15L7 9H4.5a1 1 0 0 0-1 1z"/><path d="M17 9a4.5 4.5 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg>All Users</button>
+                    </div>
+
+                    <div id="ping-user-row" style="margin-bottom:12px;">
+                        <label style="font-size:10px;font-weight:800;text-transform:uppercase;color:#334155;">Recipient(s)</label><br>
+                        <div id="ping-user-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;"></div>
+                        <div style="position:relative;">
+                            <input type="text" id="ping-user-search" placeholder="Search by name, username, or type…" autocomplete="off"
+                                style="width:100%;padding:9px;border-radius:6px;border:1px solid #e2e8f0;font-size:12px;margin-top:6px;"
+                                oninput="filterPingUserList()" onfocus="openPingUserList()"
+                                onkeydown="if(event.key==='Escape'){closePingUserList();this.blur();}">
+                            <div id="ping-user-list" style="display:none;position:absolute;top:100%;left:0;right:0;max-height:230px;overflow-y:auto;background:white;border:1px solid #e2e8f0;border-radius:6px;box-shadow:0 10px 26px rgba(0,0,0,0.14);z-index:80;margin-top:4px;"></div>
+                        </div>
+                        <div style="font-size:10px;color:#334155;margin-top:4px;">Click a name to toggle it &middot; click outside or press Esc to close the list</div>
+                    </div>
+
+                    <label style="font-size:10px;font-weight:800;text-transform:uppercase;color:#334155;">Message</label>
+                    <textarea id="ping-text-input" placeholder="Type the ping message..." style="width:100%;min-height:56px;padding:10px;border:1px solid #e2e8f0;border-radius:6px;font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:13px;margin:6px 0 14px;"></textarea>
+
+                    <button class="btn-primary" style="border-radius:6px;padding:10px 16px;font-size:11px;" onclick="sendPing()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 10v4a1 1 0 0 0 1 1H7l6.5 4.5v-15L7 9H4.5a1 1 0 0 0-1 1z"/><path d="M17 9a4.5 4.5 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg>Send Ping</button>
+                </div>
+            </div>
+
+            <!-- ACCESS CONTROL (Pause vs Lock) -->
+            <div class="mc-pane" id="admin-dash-program-access">
+                <div id="unlocks-panel"></div>
+                <div class="mc-section-sub"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Each trainee's programs, by name · 🧑‍🏫 admins on their own</div>
+                <input type="text" id="pa-search" placeholder="Search by name or username" oninput="paSearchSoon()" style="width:100%;max-width:460px;padding:12px 14px;border:1.5px solid #94a3b8;border-radius:8px;margin-bottom:12px;font-size:16px;font-weight:600;color:#0f1b4d;">
+                <div id="program-access-list"></div>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 14px;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fffdf0;">
+                    <button class="btn-primary" id="pa-ft-sweep-btn" style="padding:10px 18px;font-size:15px;font-weight:800;border-radius:8px;" onclick="paFtSweep()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m19.5 3.5-7 7"/><path d="M9.6 9.6 14.4 14.4 11 20.5c-3.5-.6-6.4-3.5-7-7z"/><path d="M6 17.5l2.5-2.5"/></svg>Clear revoked trainees from every program's records</button>
+                    <span style="font-size:15px;font-weight:600;color:#0f1b4d;line-height:1.6;flex:1;min-width:240px;">Revoking or suspending a program here takes the trainee off <b>that program's</b> sheets and records (rankings, Trainee Audit…) at once, in every program, and granting or restoring it brings them back. This button does the same for anyone revoked <b>before</b>: a revoked account, or a program's access revoked or suspended. Nothing is deleted.</span>
+                </div>
+                <div id="access-requests-list"></div>
+            </div>
+
+            <!-- FINANCE (finance-admin.js; the Master Account only) -->
+            <div class="mc-pane" id="admin-dash-finance">
+                <div id="finance-panel"></div>
+            </div>
+
+            <div class="mc-pane" id="admin-dash-access">
+                <div class="mc-section-title"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>Site-Wide Access Control</div>
+                <div class="admin-tile">
+                    <p style="font-size:11px; color:#334155; margin-bottom:14px; line-height:1.6;">Pause and Lock now live on a dedicated, server-gated page rather than here in the main dashboard — the session check happens before that page is ever sent to your browser, so this content can't be revealed by anyone without a valid admin session, even via browser dev tools.</p>
+                    <a href="/access-control" class="btn-primary" style="display:inline-block;text-decoration:none;border-radius:6px;padding:10px 16px;font-size:11px;"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>Open Access Control &rarr;</a>
+                </div>
+                <!-- 🔄 Refresh everyone's Portal and programs (refresh-all.js; the programs' tvc-refresh.js): every open Portal and program page reloads the latest version -->
+                <div class="admin-tile" id="refresh-all" style="margin-top:16px;">
+                    <div class="mc-section-sub"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 12a8.5 8.5 0 0 1-14.6 5.9M3.5 12A8.5 8.5 0 0 1 18.1 6.1"/><path d="M18.5 2.5v4h-4M5.5 21.5v-4h4"/></svg>Refresh everyone's Portal and programs</div>
+                    <p style="font-size:13px; color:#334155; margin:6px 0 12px; line-height:1.6;">Someone seeing an older version? This reloads the latest version on every open Portal page within about 20 seconds, and on every open program page (each course, RING CIRCLE, CASE CIRCLE and the other Virtual Circle sites) within about 30. A copy opened from an old bookmark moves to the live site. Nobody is signed out. Someone on a call or typing gets a "Reload now" bar instead, and their page reloads once they finish.</p>
+                    <button type="button" class="btn-primary" id="refresh-all-btn" style="border-radius:6px;padding:10px 16px;font-size:12px;" onclick="refreshEveryone()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 12a8.5 8.5 0 0 1-14.6 5.9M3.5 12A8.5 8.5 0 0 1 18.1 6.1"/><path d="M18.5 2.5v4h-4M5.5 21.5v-4h4"/></svg>Refresh everyone's Portal and programs now</button>
+                    <span id="refresh-all-at" style="display:block;font-size:12px;color:#166534;font-weight:700;margin-top:8px;"></span>
+                </div>
+                    <!-- 🔐 Admin password check (pw-check.js): does every platform accept the admin password? It was a page of its own (/api/admin-password-check, still there). -->
+                <div class="admin-tile" id="pw-check" style="margin-top:16px;">
+                    <div class="mc-section-sub"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>Admin password check: does every platform accept it?</div>
+                    <p style="font-size:14px;font-weight:600;color:#0f1b4d;margin:4px 0 10px;line-height:1.5;">Type the admin password once; each platform is asked whether it accepts it, so you can see which has a different MASTER_ADMIN_PASSWORD. Nothing is stored.</p>
+                    <form id="pw-check-form" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0;" autocomplete="off">
+                        <input type="password" id="pw-check-input" placeholder="Admin password" required style="padding:10px 12px;border-radius:10px;border:1.5px solid #94a3b8;width:280px;max-width:100%;font-size:15px;font-weight:600;">
+                        <button type="submit" class="btn-primary" id="pw-check-btn" style="padding:10px 16px;border-radius:10px;font-weight:800;">Check every platform →</button>
+                    </form>
+                    <div id="pw-check-out" style="margin-top:12px;"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Lock Confirm modal moved to functions/access-control.js — that
+         page is the only place LOCK can actually be triggered from now,
+         so this modal has no reason to exist in a file trainees also load. -->
 
         <!-- MAIN CONTENT WORKSPACE -->
         <main class="flex-1 flex flex-col overflow-hidden" id="main-workspace">
             <div class="flex-1 overflow-y-auto p-8 custom-scrollbar" id="capture-area">
                 
-                <!-- 1. TRAINEE LANDING PAGE -->
-                <div id="view-trainee-landing" class="portal-view-section">
-                    <div class="dash-hero mb-6">
-                        <svg class="dash-hero-rings" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="130" cy="130" r="120" stroke="#5b3fc4" stroke-width="1.5"/>
-                            <circle cx="130" cy="130" r="95" stroke="#c06128" stroke-width="1.5"/>
-                            <circle cx="130" cy="130" r="70" stroke="#864e39" stroke-width="1.5"/>
-                            <circle cx="130" cy="130" r="45" stroke="#4c3c4a" stroke-width="1.5"/>
-                        </svg>
-                        <div class="dash-hero-copy">
-                            <div class="eyebrow">Welcome back</div>
-                            <h2>Let's keep your training moving.</h2>
-                            <p>Complete activities, watch lectures, and climb the leaderboard — your progress updates live below.</p>
-                        </div>
-                        <div class="dash-hero-stats">
-                            <div class="dash-hero-stat"><div class="num">Self-paced</div><div class="lbl">Pace</div></div>
-                            <div class="dash-hero-stat"><div class="num">Active</div><div class="lbl">Standing</div></div>
-                        </div>
-                    </div>
-
-                    <div class="stat-cards-row mb-6">
-                        <div class="stat-card-v2">
-                            <div class="stat-icon-badge navy"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5v-14A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M9 7.5h6"/></svg></div>
-                            <div><div class="val" id="trainee-completed-card">—</div><div class="lbl">Activities Done</div></div>
-                        </div>
-                        <div class="stat-card-v2">
-                            <div class="stat-icon-badge orange"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 17.5 9 12l4 4 7.5-8"/><path d="M15 8h5.5v5.5"/></svg></div>
-                            <div><div class="val" id="trainee-progress-pct-card">—</div><div class="lbl">Your Progress</div></div>
-                        </div>
-                        <div class="stat-card-v2">
-                            <div class="stat-icon-badge green"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 21V4M5 4.5h11.5l-2 4 2 4H5"/></svg></div>
-                            <div><div class="val">Any time</div><div class="lbl">Start &amp; Finish</div></div>
-                        </div>
-                        <div class="stat-card-v2">
-                            <div class="stat-icon-badge red"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 9.5-10-5-10 5 10 5z"/><path d="M6 11.5V16c3.5 2.4 8.5 2.4 12 0v-4.5M22 9.5v5"/></svg></div>
-                            <div><div class="val">Active</div><div class="lbl">Curriculum Phase</div></div>
-                        </div>
-                    </div>
-
-                    <div class="dash-card mb-6">
-                        <div class="dash-card-head"><h3>Your Training Progress</h3></div>
-                        <div class="flex justify-between items-center mb-2">
-                            <span class="text-xs font-bold text-slate-500 uppercase">Your Progress</span>
-                            <span class="font-bold" style="color:var(--orange);" id="trainee-progress-pct">—</span>
-                        </div>
-                        <div class="dash-progress-track mb-1"><div class="dash-progress-fill" style="width:0%; background:linear-gradient(90deg, var(--orange), #b8a5ff);" id="trainee-progress-bar"></div></div>
-                        <div class="text-[10px] text-slate-700" id="trainee-progress-detail">Loading your progress...</div>
-
-                    </div>
-
-                    <div class="dash-card">
-                        <div class="dash-card-head">
-                            <h3>Leaderboard</h3>
-                            <span class="dash-live-pill"><span class="dot"></span>Live<span id="leaderboard-updated" class="text-slate-700 font-normal normal-case" style="margin-left:4px;"></span></span>
-                        </div>
-                        <table class="treat-table w-full">
-                            <thead>
-                                <tr>
-                                    <th width="60">Rank</th>
-                                    <th>Trainee Name</th>
-                                    <th>Activities Completed</th>
-                                    <th>Current Rating</th>
-                                </tr>
-                            </thead>
-                            <tbody id="leaderboard-body">
-                                <tr><td colspan="4" class="text-xs text-slate-700 p-4">Loading leaderboard...</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- 2. TRAINEE ACTIVITIES & LESSON DECKS -->
-                <div id="view-trainee-activities" class="portal-view-section hidden">
-                    <div class="flex justify-between items-center mb-6">
-                        <h2 class="text-xl font-black uppercase tracking-wide text-navy">Lesson Decks &amp; Activities</h2>
-                        <span class="text-xs font-bold text-slate-500 uppercase">Organized by Training Day</span>
-                    </div>
-                    <div id="trainee-days-accordion" class="space-y-4">
-                        <div class="text-xs text-slate-500 p-4">Loading decks &amp; activities...</div>
-                    </div>
-                </div>
-
-                <!-- 3. TRAINEE LECTURES -->
-                <div id="view-trainee-lectures" class="portal-view-section hidden">
-                    <div class="mb-6">
-                        <h2 class="text-xl font-black uppercase tracking-wide text-navy">Recorded Lectures</h2>
-                        <p class="text-xs text-slate-500">Access video recordings embedded via Google Drive or YouTube.</p>
-                    </div>
-                    <div id="trainee-lectures-list" class="space-y-3"></div>
-                </div>
-
-                <!-- 4. TRAINEE GRADES & SUBMISSIONS -->
-                <div id="view-trainee-grades" class="portal-view-section hidden">
-                    <div class="pdf-card border-l-4 border-emerald-600">
-                        <div class="section-head" style="background:#f0fdf4; color:#166534;">My Grades &amp; Submissions</div>
-                        <table class="treat-table w-full">
-                            <thead>
-                                <tr>
-                                    <th>Activity Title</th>
-                                    <th>Date Submitted</th>
-                                    <th>Status</th>
-                                    <th>Grade Released</th>
-                                    <th>Feedback / Notes</th>
-                                    <th>Report</th>
-                                </tr>
-                            </thead>
-                            <tbody id="trainee-grades-body">
-                                <tr><td colspan="6" class="text-xs text-slate-700 p-4">Loading your submissions...</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
                 <!-- 6. ADMIN LESSON DECKS & ACTIVITIES -->
                 <div id="view-admin-activities" class="portal-view-section hidden">
                     <div class="admin-tile" role="note" style="text-align:left;margin-bottom:16px;border-left:4px solid #d97706;background:#fffbeb;font-size:12px;color:#78350f;">
@@ -591,22 +691,6 @@
         </div>
     </div>
 
-    <!-- ANSWER & SUBMIT ACTIVITY MODAL (Trainee) — answered, submitted, and auto-graded in-page -->
-    <div class="modal-overlay no-print" id="modal-answer-activity">
-        <div class="modal-box wide" style="max-height:88vh; overflow-y:auto;">
-            <h2>Answer Activity</h2>
-            <div class="sub" id="answer-activity-title">Activity Title</div>
-            <div id="answer-activity-meta" class="mb-4"></div>
-            <div id="answer-activity-questions" class="space-y-4 mb-4"></div>
-            <label>Notes / Remarks <span style="text-transform:none;">(optional)</span></label>
-            <input type="text" id="sub-notes-input" placeholder="Optional comments for your evaluator...">
-            <div class="modal-btn-row">
-                <button class="btn-ghost" onclick="closeModals()">Cancel</button>
-                <button class="btn-primary" onclick="confirmSubmission()">Submit for Grading</button>
-            </div>
-        </div>
-    </div>
-
     <!-- GRADE SUBMISSION MODAL (Admin) -->
     <div class="modal-overlay no-print" id="modal-grade-submission">
         <div class="modal-box wide" style="max-height:88vh; overflow-y:auto;">
@@ -624,251 +708,6 @@
             </div>
         </div>
     </div>
-
-    <!-- Trainee's own read-only view of a past submission — same rendering
-         as the admin grade modal above, minus the grading controls. -->
-    <div class="modal-overlay no-print" id="modal-my-submission">
-        <div class="modal-box wide" style="max-height:88vh; overflow-y:auto;">
-            <h2>Submission Details</h2>
-            <div class="sub" id="my-submission-subtitle">Activity Title</div>
-            <div id="my-submission-meta" style="font-size:12px; color:#334155; margin-bottom:14px;"></div>
-            <div id="my-submission-answers" class="mb-4"></div>
-            <div class="modal-btn-row">
-                <button class="btn-ghost" onclick="downloadSubmissionReport(Number(document.getElementById('modal-my-submission').dataset.submissionId))">Download Report</button>
-                <button class="btn-primary" onclick="closeModals()">Close</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===== MASTER CONTROL (Admin Control — Full Page) ===== -->
-    <div id="master-control-page" class="no-print">
-        <div class="mc-header">
-            <div>
-                <h2>Master Control</h2>
-                <div class="sub" id="admin-dash-session">Administrator Session</div>
-            </div>
-            <div style="display:flex; gap:10px;">
-                <button class="portal-toggle-btn" onclick="exitMasterControl()">Back to Workspace</button>
-                <button class="portal-toggle-btn" style="background:rgba(185,28,28,0.35); border-color:#b91c1c;" onclick="logoutSession()">Log Out</button>
-            </div>
-        </div>
-        <div class="mc-tabs">
-            <button class="mc-tab active" onclick="showAdminDashTab('overview')">Overview</button>
-            <!-- 🕘 Attendance is hidden: the bootcamp is self-paced, with no live batch sessions to take it for. /attendance.html and its API stay (reachable by URL). -->
-            <a class="mc-tab" href="/api/launch?tool=kb" style="text-decoration:none;" title="Review VA posts and manage VAult"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5v-14A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M9 7.5h6"/></svg>VAult</a>
-            <a class="mc-tab" href="/referrals.html" style="text-decoration:none;" title="People referred from “Got a referral?” on the home page, with their CVs"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M19 8v6M16 11h6"/></svg>Referrals</a>
-            <a class="mc-tab" href="/feedback-admin.html" style="text-decoration:none;" title="Learners' ratings of the platform: approve what shows on the home page">⭐ Platform Feedback</a>
-            <button class="mc-tab" onclick="showAdminDashTab('registrations')">Log-in Approvals <span id="reg-pending-badge"></span></button>
-            <button class="mc-tab" onclick="showAdminDashTab('users')">Users</button>
-            <button class="mc-tab" onclick="showAdminDashTab('monitoring')">Monitoring</button>
-            <button class="mc-tab" onclick="showAdminDashTab('activity-logs')">Activity Logs</button>
-            <button class="mc-tab" onclick="showAdminDashTab('announce')">Broadcast &amp; Ping</button>
-            <button class="mc-tab" onclick="showAdminDashTab('access')">Access Control</button>
-        </div>
-        <div class="mc-body">
-
-            <!-- OVERVIEW: the admin dashboard. A KPI strip (every live count on one line), then the Control Directory:
-                 every admin feature in one table, grouped by job, with its live status, an Open button and a
-                 ⓘ How to use pop-out (mc-directory.js). The ids on the KPI strip are the ones app.js fills. -->
-            <div class="mc-pane active" id="admin-dash-overview">
-                <div class="ov-kpis" role="list" aria-label="Live counts">
-                    <div class="ov-kpi" role="listitem" title="Published activities trainees can see"><span>Assigned Activities</span><b class="admin-stat" id="admin-stat-total-activities">0</b></div>
-                    <div class="ov-kpi" role="listitem" title="Every trainee upload"><span>Submissions</span><b class="admin-stat" id="admin-stat-submissions">0</b></div>
-                    <div class="ov-kpi" role="listitem" title="Approved admin + trainee accounts"><span>Total Users</span><b class="admin-stat" id="admin-stat-total-users">0</b></div>
-                    <div class="ov-kpi good" role="listitem" title="Active in the last 60 seconds"><span>Online</span><b class="admin-stat" id="admin-stat-online">0</b></div>
-                    <div class="ov-kpi" role="listitem" title="Approved accounts not currently active"><span>Offline</span><b class="admin-stat" id="admin-stat-offline">0</b></div>
-                    <div class="ov-kpi warn" role="listitem" title="Registrations still waiting for a decision (Log-in Approvals). New trainees are let in at sign-up, so this is usually 0."><span>Pending Registration</span><b class="admin-stat" id="admin-stat-pending">0</b></div>
-                    <div class="ov-kpi" role="listitem" title="Pause / Resume from Site Lock &amp; Access Control"><span>Activity State</span><b class="admin-stat" id="ov-pause-state">Active</b></div>
-                    <div class="ov-kpi" role="listitem" title="Lock / Unlock from Site Lock &amp; Access Control"><span>Access State</span><b class="admin-stat" id="ov-lock-state">Unlocked</b></div>
-                    <div class="ov-kpi" role="listitem" title="Manage from Broadcast &amp; Ping"><span>Current Alert</span><b class="admin-stat" id="ov-alert-state">None Active</b></div>
-                </div>
-                <div class="ov-dir-head">
-                    <div class="mc-section-title" style="margin:0"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/></svg>Control Directory</div>
-                    <input type="search" id="ov-dir-find" placeholder="Find a feature (e.g. grades, revoke, alert)…" aria-label="Find a feature" autocomplete="off">
-                    <span class="ov-dir-tip">Click <b>Open</b> to go there, or <b>ⓘ</b> for step-by-step instructions. Every panel has the same ⓘ How to use button at its top.</span>
-                </div>
-                <div id="ov-directory"></div>
-            </div>
-
-            <!-- REGISTRATIONS -->
-            <div class="mc-pane" id="admin-dash-registrations">
-                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;">
-                    <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin:0;">New trainees are let in as soon as they sign up, and an account you make with <b>+ Create account</b> works at once, so this list is usually empty. What can still wait here: an older registration, or a sign-up that was held back. (The public sign-up form makes trainee accounts only: make an administrator account with <b>+ Create account</b>. An older Admin registration here came from the old public form, so decline it unless you know this person: approving it makes a real administrator.) <b>Approve</b> turns the login on and moves the account into the <b>Users</b> tab; <b>Decline</b> keeps it out. To stop an account that is already in, use <b>Suspend</b> or <b>Revoke</b> in <b>Users</b>.</p>
-                    <button class="btn-primary" style="padding:10px 18px;font-size:15px;font-weight:900;border-radius:8px;flex-shrink:0;" onclick="openCreateUser()">+ Create account</button>
-                </div>
-                <div id="registrations-list"></div>
-            </div>
-
-            <!-- USERS -->
-            <div class="mc-pane" id="admin-dash-users">
-                <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin-bottom:16px;">All logins that are let in: the trainees in one table by name, 🧑‍🏫 admins on their own (click a section to open or close it). <b>Edit</b> changes a login's name, email, username or password; <b>Suspend</b>, <b>Restore</b> and <b>Revoke</b> (the whole account) are on each row. For one program at a time, use <b>Program Access</b>.</p>
-                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fffdf0;">
-                    <button class="btn-primary" id="users-revoked-sweep-btn" style="padding:10px 18px;font-size:15px;font-weight:800;border-radius:8px;" onclick="usersRevokedSweep()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m19.5 3.5-7 7"/><path d="M9.6 9.6 14.4 14.4 11 20.5c-3.5-.6-6.4-3.5-7-7z"/><path d="M6 17.5l2.5-2.5"/></svg>Wipe revoked trainees from every program</button>
-                    <span style="font-size:15px;font-weight:600;color:#0f1b4d;line-height:1.6;flex:1;min-width:240px;"><b>Revoke</b> takes a trainee out of every training program (Foundational, EA / PA, Case Management, PD Claims, Medsum &amp; Demand, Lien Negotiator), so they leave every sheet, ranking and record there. This button does the same for anyone revoked <b>before</b> that: their records are filed to the records folder (or downloaded), then deleted.</span>
-                </div>
-                <div id="users-list"></div>
-            </div>
-
-            <!-- MONITORING -->
-            <div class="mc-pane" id="admin-dash-monitoring">
-                <div class="mc-section-title"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg>Users Online</div>
-                <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin-bottom:16px;">Who is signed in to this page: 🧑‍🏫 admins on their own, then the trainees in one table by name (click a section to open or close it). Each row shows what they are viewing and when their page last checked in. <b>Away</b> means no check-in for over 90 seconds: the tab was closed or went to sleep without logging out. <b>↻ Refresh</b> reloads the list.</p>
-                <div id="monitoring-online-list"></div>
-
-                <div class="mc-section-title"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="7" rx="1.5"/><rect x="3.5" y="13" width="17" height="7" rx="1.5"/><path d="M7.5 7.5h.01M7.5 16.5h.01"/></svg>Server Logs</div>
-                <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin-bottom:16px;">Timestamped log of log-ins, log-outs, and the functions used by Admins and Trainees on this page.</p>
-                <div class="admin-tile" style="cursor:pointer;" onclick="openServerLogs()" onkeydown="if(event.key==='Enter')openServerLogs()" tabindex="0" role="button">
-                    <h4>Server Logs</h4>
-                    <p style="font-size:15px;color:var(--navy);font-weight:800;margin:0;">Click to view the full activity record &rarr;</p>
-                </div>
-            </div>
-
-            <!-- ACTIVITY LOGS -->
-            <div class="mc-pane" id="admin-dash-activity-logs">
-                <div class="mc-section-title"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18"/></svg>Activity Logs</div>
-                <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin-bottom:16px;">Audit trail of activity and lecture uploads and gradings (by admins) and submissions (by trainees), each timestamped as it happens: 🧑‍🏫 admins on their own, then the trainees in one table (click a section to open or close it). Shows the latest 100; a search looks through all of them.</p>
-                <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;">
-                    <input type="text" id="activity-logs-search" oninput="activityLogsSearchSoon()" placeholder="Search name, username or activity title" autocomplete="off" style="flex:1;min-width:220px;max-width:460px;padding:12px 14px;border:1.5px solid #94a3b8;border-radius:8px;font-size:16px;font-weight:600;color:#0f1b4d;outline:none;">
-                    <div class="pa-toolbar" style="margin:0;"><button class="btn-primary" onclick="renderActivityLogs()">↻ Refresh</button><button class="btn-ghost" onclick="paExpandAll(true, 'activity-logs-list')">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false, 'activity-logs-list')">Collapse all</button></div>
-                </div>
-                <div id="activity-logs-list">
-                </div>
-            </div>
-
-            <!-- ANNOUNCEMENTS & ALERTS (Broadcast & Ping) -->
-            <div class="mc-pane" id="admin-dash-announce">
-                <div class="mc-section-title"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 10v4a1 1 0 0 0 1 1H7l6.5 4.5v-15L7 9H4.5a1 1 0 0 0-1 1z"/><path d="M17 9a4.5 4.5 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg>Announcement (shows in the scrolling ticker, top bar only)</div>
-                <div class="admin-tile">
-                    <p id="announce-current-preview" style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:14px;">Welcome to The Virtual Circle VA Bootcamp.</p>
-                    <textarea id="announce-text-input" placeholder="Type the message to broadcast in the ticker..." style="width:100%;min-height:70px;padding:10px;border:1px solid #e2e8f0;border-radius:6px;font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:13px;margin-bottom:12px;"></textarea>
-                    <!-- 📬 also emailed to every approved trainee who has not turned these emails off (functions/_learner-mail.js), in batches -->
-                    <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px;cursor:pointer;"><input type="checkbox" id="announce-email" checked style="width:18px;height:18px;"> Also email to learners</label>
-                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                        <button class="btn-primary" style="border-radius:6px;padding:10px 16px;font-size:11px;" onclick="makeAnnouncement()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 10v4a1 1 0 0 0 1 1H7l6.5 4.5v-15L7 9H4.5a1 1 0 0 0-1 1z"/><path d="M17 9a4.5 4.5 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg>Broadcast Announcement</button>
-                        <button class="btn-ghost" style="border-radius:6px;padding:10px 16px;" onclick="clearAnnouncement()">Clear Ticker</button>
-                    </div>
-                </div>
-
-                <div class="mc-section-title"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.3 3.9 2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5M12 17.5h.01"/></svg>Alert (covers the entire screen for every user of this page until stopped or expired)</div>
-                <div class="admin-tile">
-                    <div id="alert-status-line" style="font-size:12px; font-weight:800; color:var(--classified-red); margin-bottom:12px;">No alert is currently active.</div>
-
-                    <label style="font-size:10px;font-weight:800;text-transform:uppercase;color:#334155;">Alert Text</label>
-                    <textarea id="alert-text-input" placeholder="Type the full-screen alert message..." style="width:100%;min-height:60px;padding:10px;border:1px solid #e2e8f0;border-radius:6px;font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:13px;margin:6px 0 14px;"></textarea>
-
-                    <label style="font-size:10px;font-weight:800;text-transform:uppercase;color:#334155;">Attach Image (optional)</label>
-                    <div style="display:flex;align-items:center;gap:12px;margin:6px 0 14px;">
-                        <label class="btn-ghost" style="cursor:pointer;padding:8px 14px;border-radius:6px;font-size:10.5px;">
-                            Choose Image
-                            <input type="file" accept="image/*" class="hidden" id="alert-image-input" onchange="previewAlertImage(this)">
-                        </label>
-                        <img id="alert-image-preview" style="display:none;height:44px;border-radius:6px;">
-                        <button class="btn-ghost" style="border-radius:6px;padding:8px 14px;font-size:10.5px;" onclick="clearAlertImage()">Remove Image</button>
-                    </div>
-
-                    <label style="font-size:10px;font-weight:800;text-transform:uppercase;color:#334155;">Background Color</label>
-                    <div class="swatch-row" id="alert-bg-swatches" style="margin-top:6px;"></div>
-                    <input type="color" id="alert-bg-color" value="#b91c1c" style="width:60px;height:32px;border:none;border-radius:6px;cursor:pointer;margin-bottom:14px;">
-
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
-                        <div>
-                            <label style="font-size:10px;font-weight:800;text-transform:uppercase;color:#334155;">Duration</label><br>
-                            <select id="alert-duration-select" style="width:100%;padding:9px;border-radius:6px;border:1px solid #e2e8f0;font-size:12px;margin-top:6px;">
-                                <option value="0">Until manually stopped</option>
-                                <option value="15">15 seconds</option>
-                                <option value="30">30 seconds</option>
-                                <option value="60">1 minute</option>
-                                <option value="300">5 minutes</option>
-                                <option value="900">15 minutes</option>
-                                <option value="3600">1 hour</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label style="font-size:10px;font-weight:800;text-transform:uppercase;color:#334155;">Set Alert Time (optional — leave blank to fire immediately)</label><br>
-                            <input type="datetime-local" id="alert-schedule-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #e2e8f0;font-size:12px;margin-top:6px;">
-                        </div>
-                    </div>
-
-                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                        <button class="btn-primary" style="background:var(--classified-red);color:white;border-radius:6px;padding:10px 16px;font-size:11px;" onclick="setAlert()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.3 3.9 2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5M12 17.5h.01"/></svg>Set Alert</button>
-                        <button class="btn-ghost" style="border-radius:6px;padding:10px 16px;" onclick="stopAlert()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="13" height="13" rx="2"/></svg>Stop / Cancel Alert</button>
-                    </div>
-                </div>
-
-                <div class="mc-section-title"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 10v4a1 1 0 0 0 1 1H7l6.5 4.5v-15L7 9H4.5a1 1 0 0 0-1 1z"/><path d="M17 9a4.5 4.5 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg>Ping (instant toast notification with a loud, distinct alert tone)</div>
-                <div class="admin-tile">
-                    <p style="font-size:11px;color:#334155;margin-bottom:12px;">Sends an instant on-screen notification to one user or to everyone currently on this page. It uses its own louder, longer alert tone (not the login-confirmation sound) so it actually gets noticed, and shows who it's from — no full-screen takeover, no ticker change, just a quick attention-getter.</p>
-
-                    <div style="display:flex; gap:8px; margin-bottom:12px;">
-                        <button type="button" class="mini-btn" id="ping-mode-single-btn" style="background:var(--navy);color:white;padding:8px 14px;" onclick="setPingMode('single')"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>Specific User(s)</button>
-                        <button type="button" class="mini-btn" id="ping-mode-all-btn" style="background:#94a3b8;color:white;padding:8px 14px;" onclick="setPingMode('all')"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 10v4a1 1 0 0 0 1 1H7l6.5 4.5v-15L7 9H4.5a1 1 0 0 0-1 1z"/><path d="M17 9a4.5 4.5 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg>All Users</button>
-                    </div>
-
-                    <div id="ping-user-row" style="margin-bottom:12px;">
-                        <label style="font-size:10px;font-weight:800;text-transform:uppercase;color:#334155;">Recipient(s)</label><br>
-                        <div id="ping-user-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;"></div>
-                        <div style="position:relative;">
-                            <input type="text" id="ping-user-search" placeholder="Search by name, username, or type…" autocomplete="off"
-                                style="width:100%;padding:9px;border-radius:6px;border:1px solid #e2e8f0;font-size:12px;margin-top:6px;"
-                                oninput="filterPingUserList()" onfocus="openPingUserList()"
-                                onkeydown="if(event.key==='Escape'){closePingUserList();this.blur();}">
-                            <div id="ping-user-list" style="display:none;position:absolute;top:100%;left:0;right:0;max-height:230px;overflow-y:auto;background:white;border:1px solid #e2e8f0;border-radius:6px;box-shadow:0 10px 26px rgba(0,0,0,0.14);z-index:80;margin-top:4px;"></div>
-                        </div>
-                        <div style="font-size:10px;color:#334155;margin-top:4px;">Click a name to toggle it &middot; click outside or press Esc to close the list</div>
-                    </div>
-
-                    <label style="font-size:10px;font-weight:800;text-transform:uppercase;color:#334155;">Message</label>
-                    <textarea id="ping-text-input" placeholder="Type the ping message..." style="width:100%;min-height:56px;padding:10px;border:1px solid #e2e8f0;border-radius:6px;font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:13px;margin:6px 0 14px;"></textarea>
-
-                    <button class="btn-primary" style="border-radius:6px;padding:10px 16px;font-size:11px;" onclick="sendPing()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 10v4a1 1 0 0 0 1 1H7l6.5 4.5v-15L7 9H4.5a1 1 0 0 0-1 1z"/><path d="M17 9a4.5 4.5 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg>Send Ping</button>
-                </div>
-            </div>
-
-            <!-- ACCESS CONTROL (Pause vs Lock) -->
-            <div class="mc-pane" id="admin-dash-program-access">
-                <div id="finance-panel"></div>
-                <div id="unlocks-panel"></div>
-                <div class="mc-section-sub"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Each trainee's programs, by name · 🧑‍🏫 admins on their own</div>
-                <input type="text" id="pa-search" placeholder="Search by name or username" oninput="paSearchSoon()" style="width:100%;max-width:460px;padding:12px 14px;border:1.5px solid #94a3b8;border-radius:8px;margin-bottom:12px;font-size:16px;font-weight:600;color:#0f1b4d;">
-                <div id="program-access-list"></div>
-                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 14px;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fffdf0;">
-                    <button class="btn-primary" id="pa-ft-sweep-btn" style="padding:10px 18px;font-size:15px;font-weight:800;border-radius:8px;" onclick="paFtSweep()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m19.5 3.5-7 7"/><path d="M9.6 9.6 14.4 14.4 11 20.5c-3.5-.6-6.4-3.5-7-7z"/><path d="M6 17.5l2.5-2.5"/></svg>Clear revoked trainees from every program's records</button>
-                    <span style="font-size:15px;font-weight:600;color:#0f1b4d;line-height:1.6;flex:1;min-width:240px;">Revoking or suspending a program here takes the trainee off <b>that program's</b> sheets and records (rankings, Trainee Audit…) at once, in every program, and granting or restoring it brings them back. This button does the same for anyone revoked <b>before</b>: a revoked account, or a program's access revoked or suspended. Nothing is deleted.</span>
-                </div>
-                <div id="access-requests-list"></div>
-            </div>
-
-            <div class="mc-pane" id="admin-dash-access">
-                <div class="mc-section-title"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>Site-Wide Access Control</div>
-                <div class="admin-tile">
-                    <p style="font-size:11px; color:#334155; margin-bottom:14px; line-height:1.6;">Pause and Lock now live on a dedicated, server-gated page rather than here in the main dashboard — the session check happens before that page is ever sent to your browser, so this content can't be revealed by anyone without a valid admin session, even via browser dev tools.</p>
-                    <a href="/access-control" class="btn-primary" style="display:inline-block;text-decoration:none;border-radius:6px;padding:10px 16px;font-size:11px;"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>Open Access Control &rarr;</a>
-                </div>
-                <!-- 🔄 Refresh everyone's Portal and programs (refresh-all.js; the programs' tvc-refresh.js): every open Portal and program page reloads the latest version -->
-                <div class="admin-tile" id="refresh-all" style="margin-top:16px;">
-                    <div class="mc-section-sub"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 12a8.5 8.5 0 0 1-14.6 5.9M3.5 12A8.5 8.5 0 0 1 18.1 6.1"/><path d="M18.5 2.5v4h-4M5.5 21.5v-4h4"/></svg>Refresh everyone's Portal and programs</div>
-                    <p style="font-size:13px; color:#334155; margin:6px 0 12px; line-height:1.6;">Someone seeing an older version? This reloads the latest version on every open Portal page within about 20 seconds, and on every open program page (each course, RING CIRCLE, CASE CIRCLE and the other Virtual Circle sites) within about 30. A copy opened from an old bookmark moves to the live site. Nobody is signed out. Someone on a call or typing gets a "Reload now" bar instead, and their page reloads once they finish.</p>
-                    <button type="button" class="btn-primary" id="refresh-all-btn" style="border-radius:6px;padding:10px 16px;font-size:12px;" onclick="refreshEveryone()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 12a8.5 8.5 0 0 1-14.6 5.9M3.5 12A8.5 8.5 0 0 1 18.1 6.1"/><path d="M18.5 2.5v4h-4M5.5 21.5v-4h4"/></svg>Refresh everyone's Portal and programs now</button>
-                    <span id="refresh-all-at" style="display:block;font-size:12px;color:#166534;font-weight:700;margin-top:8px;"></span>
-                </div>
-                    <!-- 🔐 Admin password check (pw-check.js): does every platform accept the admin password? It was a page of its own (/api/admin-password-check, still there). -->
-                <div class="admin-tile" id="pw-check" style="margin-top:16px;">
-                    <div class="mc-section-sub"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>Admin password check: does every platform accept it?</div>
-                    <p style="font-size:14px;font-weight:600;color:#0f1b4d;margin:4px 0 10px;line-height:1.5;">Type the admin password once; each platform is asked whether it accepts it, so you can see which has a different MASTER_ADMIN_PASSWORD. Nothing is stored.</p>
-                    <form id="pw-check-form" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0;" autocomplete="off">
-                        <input type="password" id="pw-check-input" placeholder="Admin password" required style="padding:10px 12px;border-radius:10px;border:1.5px solid #94a3b8;width:280px;max-width:100%;font-size:15px;font-weight:600;">
-                        <button type="submit" class="btn-primary" id="pw-check-btn" style="padding:10px 16px;border-radius:10px;font-weight:800;">Check every platform →</button>
-                    </form>
-                    <div id="pw-check-out" style="margin-top:12px;"></div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-
-    <!-- Lock Confirm modal moved to functions/access-control.js — that
-         page is the only place LOCK can actually be triggered from now,
-         so this modal has no reason to exist in a file trainees also load. -->
 
     <!-- ===== PAUSE OVERLAY (page frozen, nobody logged out) ===== -->
     <div id="pause-overlay">
@@ -1121,6 +960,15 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
     <script src="/portal-nav.js"></script>
+    <script>
+    document.getElementById('top-more').innerHTML = PortalNav.moreHtml();
+    (function () {
+        const b = document.getElementById('top-menu-btn'), set = (on) => { document.body.classList.toggle('menu-open', on); b.setAttribute('aria-expanded', on); b.textContent = on ? 'Close menu' : 'Menu'; };
+        b.addEventListener('click', () => set(!document.body.classList.contains('menu-open')));
+        document.getElementById('admin-nav').addEventListener('click', (e) => { if (e.target.closest('[data-open]')) set(false); });
+        window.addEventListener('hashchange', () => set(false));
+    })();
+    </script>
 <script src="app.js"></script>
     <script src="portal.js?v=20261218"></script>
     <script src="/mc-directory.js"></script>
@@ -1134,15 +982,19 @@
 <script>
 // /core.html#master, #registrations, #users, #access, #access-requests, #people, #monitoring, #announce and #site-lock (🔒 Site Lock & Admin Password) (📢 Broadcast & Ping) open Master Control (the admin screen, not the trainee workspace) on that tab:
 // the admin bar's System Management menu (portal-nav.js) uses them.
-(function () {
-    const want = (location.hash || '').replace('#', '');
-    const tabs = { master: 'overview', registrations: 'registrations', users: 'users', access: 'program-access', 'access-requests': 'program-access', people: 'program-access', monitoring: 'monitoring', announce: 'announce', 'site-lock': 'access' };
+(function go() {
+    // (no #name: the dashboard. #access-control, #growth and #system: the dashboard, at that group. #finance-monitor: Finance, on that tab)
+    const asked = (location.hash || '').replace('#', '') || 'master';
+    const want = asked.startsWith('finance') && !(typeof PortalNav !== 'undefined' && PortalNav.isMasterView()) ? 'master' : asked.replace(/^finance-.*/, 'finance');
+    const tabs = { master: 'overview', 'access-control': 'overview', growth: 'overview', system: 'overview', finance: 'finance', registrations: 'registrations', users: 'users', access: 'program-access', 'access-requests': 'program-access', people: 'program-access', monitoring: 'monitoring', announce: 'announce', 'site-lock': 'access' };
+    if (!go.on) { go.on = true; window.addEventListener('hashchange', go); }   // a link to another panel, pressed while already here
     const show = () => document.documentElement.classList.remove('mc-opening');
     if (!tabs[want]) { show(); return; }
     function open() {
         if (typeof openAdminDashboard !== 'function' || typeof showAdminDashTab !== 'function' || !document.getElementById('admin-dash-' + tabs[want])) return false;
         openAdminDashboard();
-        showAdminDashTab(tabs[want]);
+        if (want === 'finance' && window.openFinance) window.openFinance(asked.slice(8) || 'overview'); else showAdminDashTab(tabs[want]);
+        if (['access-control', 'growth', 'system'].includes(want)) setTimeout(() => { const el = document.getElementById(want === 'access-control' ? 'ov-g-access' : 'ov-g-' + want); if (el) el.scrollIntoView({ block: 'start' }); }, 700);
         // 🙋 Access Requests and 🔑 Program Access are one panel: #access-requests opens it at the requests, as the admin menu's entry does
         if (want === 'access-requests') setTimeout(() => { const el = document.getElementById('access-requests-list'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start' }); }, 900);
         return true;
@@ -1162,6 +1014,25 @@
 // 🙋 the number of access requests waiting, on the admin menu's Access Requests, once the page has its session
 (function () { let n = 0; const t = setInterval(() => { const s = typeof getSession === 'function' ? getSession() : null;
     if (s && s.userType === 'Admin' && typeof refreshAccessRequestBadge === 'function') { clearInterval(t); refreshAccessRequestBadge(); } else if (++n > 40) clearInterval(t); }, 500); })();
+</script>
+<script>
+    // 🚪 The reminder to set ADMIN_DOOR: shown while the server says it is not set (or cannot be used). Dismiss hides it on
+    // this browser only (kept per state, so a value that cannot be used is still pointed out after "not set" was dismissed).
+    fetch('/api/admin-door', { credentials: 'include', cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
+        const box = document.getElementById('sy-door-note');
+        if (!box || !d || !d.success || d.state === 'set') return;
+        const key = 'TVC_DOOR_NOTE_DISMISSED_' + d.state;
+        try { if (localStorage.getItem(key) === '1') return; } catch (e) { /* show it */ }
+        document.getElementById('sy-door-min').textContent = d.minLength || 20;
+        document.getElementById('sy-door-diff').textContent = d.minDifferent || 8;
+        document.getElementById('sy-door-host').textContent = location.origin;
+        if (d.state === 'invalid') {
+            document.getElementById('sy-door-title').textContent = 'ADMIN_DOOR is set, but its value cannot be used, so your administrator sign-in is still hidden but not locked.';
+            document.getElementById('sy-door-why').textContent = 'The value must be at least ' + (d.minLength || 20) + ' characters, with at least ' + (d.minDifferent || 8) + ' different ones, and use only letters, numbers and - _ . ~ (no spaces or other symbols), so it can be typed as an address. Until it is, the sign-in stays at its usual address, so you are not locked out. Change the value in Cloudflare and redeploy:';
+        }
+        box.hidden = false;
+        document.getElementById('sy-door-close').onclick = () => { box.hidden = true; try { localStorage.setItem(key, '1'); } catch (e) { /* this visit only */ } };
+    }).catch(() => {});
 </script>
 <script src="/show-password.js?v=1"></script>
 </body>

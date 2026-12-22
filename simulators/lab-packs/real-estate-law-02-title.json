@@ -1,0 +1,233 @@
+{
+ "title": "Clear the Title",
+ "skill": "Title terms, commitments, liens, payoffs and updates",
+ "minutes": 30,
+ "brief": "It's June 18. Keystone Title has sent the title commitment for 18 Willow Lane. Lena Ortiz closes on July 15, and she plans to build a pool. You chase the list. The attorney reads the exceptions.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "In plain words",
+   "prompt": "Match each word to its meaning.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Title",
+     "right": "The right to own the property"
+    },
+    {
+     "left": "Deed",
+     "right": "The paper that transfers ownership"
+    },
+    {
+     "left": "Lien",
+     "right": "A debt attached to the property"
+    },
+    {
+     "left": "Easement",
+     "right": "Someone else's right to use part of the land"
+    },
+    {
+     "left": "Requirement",
+     "right": "Something to finish before closing"
+    }
+   ],
+   "why": "You'll explain these to clients every week."
+  },
+  {
+   "type": "spot",
+   "title": "Check Schedule A",
+   "prompt": "THE CONTRACT: Lena M. Ortiz buys from Samuel J. Pruitt for $340,000. Lot 7, Block C, Willow Park. Mark the lines in Schedule A that don't match.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "Proposed insured: Lena N. Ortiz",
+     "bad": true,
+     "why": "It should be Lena M."
+    },
+    {
+     "text": "Current owner: Samuel J. Pruitt",
+     "bad": false,
+     "why": "Matches."
+    },
+    {
+     "text": "Amount: $340,000",
+     "bad": false,
+     "why": "Matches."
+    },
+    {
+     "text": "Legal description: Lot 1, Block C, Willow Park",
+     "bad": true,
+     "why": "Lot 1 is another piece of land."
+    },
+    {
+     "text": "Address: 18 Willow Lane",
+     "bad": false,
+     "why": "Matches, but the legal description is what counts."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Chase it or send it up?",
+   "prompt": "Sort the lines from the commitment.",
+   "points": 12,
+   "buckets": [
+    "You chase it",
+    "The attorney reads it"
+   ],
+   "items": [
+    {
+     "text": "Pay off the seller's mortgage: payoff letter needed",
+     "bucket": 0,
+     "why": "A requirement."
+    },
+    {
+     "text": "Release of the 2023 roofing lien",
+     "bucket": 0,
+     "why": "A requirement."
+    },
+    {
+     "text": "Utility easement across the back garden",
+     "bucket": 1,
+     "why": "It could affect the pool."
+    },
+    {
+     "text": "Association rule: no pools without approval",
+     "bucket": 1,
+     "why": "It touches her plans."
+    },
+    {
+     "text": "Proof that the 2025 property tax is paid",
+     "bucket": 0,
+     "why": "A requirement."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "The payoff",
+   "prompt": "The closing has moved to July 20.",
+   "points": 12,
+   "source": {
+    "title": "Payoff letter",
+    "text": "Balance: $182,400.00, good through July 15, 2026\nEach day after that: $24.00"
+   },
+   "fields": [
+    {
+     "label": "How many extra days?",
+     "kind": "number",
+     "accept": [
+      "5"
+     ],
+     "why": "July 16 to July 20."
+    },
+    {
+     "label": "The new payoff",
+     "kind": "money",
+     "accept": [
+      "182520"
+     ],
+     "why": "182,400 + (5 x 24)."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Clear the roof lien",
+   "prompt": "Put the steps in order.",
+   "points": 10,
+   "steps": [
+    "Find the lien on the requirements list",
+    "Ask the seller's side for proof of payment",
+    "Get the signed release from the roofer",
+    "Have the release recorded",
+    "Send the recorded copy to the title company",
+    "Mark it as cleared"
+   ],
+   "why": "Paid isn't enough. It has to be recorded."
+  },
+  {
+   "type": "choose",
+   "title": "Lena's new car",
+   "prompt": "Three weeks before closing, Lena says, \"I'm buying a car on Saturday!\" You say…",
+   "points": 10,
+   "options": [
+    {
+     "text": "\"You aren't allowed to.\"",
+     "best": false,
+     "feedback": "That isn't for you to say."
+    },
+    {
+     "text": "\"Congratulations!\"",
+     "best": false,
+     "feedback": "A new loan could stop the mortgage."
+    },
+    {
+     "text": "\"Please talk to your loan officer before you do. It could affect your loan.\"",
+     "best": true,
+     "feedback": "It sends her to the right person in time."
+    },
+    {
+     "text": "Nothing. It isn't about the house",
+     "best": false,
+     "feedback": "It may be the thing that stops it."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Reply all",
+   "prompt": "You want to tell the attorney that Lena may not have enough cash. The email chain includes Sam's agent. What do you do?",
+   "points": 10,
+   "options": [
+    {
+     "text": "Reply all, since everyone is working together",
+     "best": false,
+     "feedback": "The other side would know her weak point."
+    },
+    {
+     "text": "Start a new message to the attorney only",
+     "best": true,
+     "feedback": "It's private to our client."
+    },
+    {
+     "text": "Tell Sam's agent by phone",
+     "best": false,
+     "feedback": "It's worse, not better."
+    },
+    {
+     "text": "Reply all, but write \"private\"",
+     "best": false,
+     "feedback": "They can still read it."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "The Friday update",
+   "prompt": "Write an update to the working group. Closing July 15. Done: inspection and appraisal. Open: roof lien release (seller's attorney, due June 24), home insurance (Lena, due June 26). Next: closing papers in the week of July 6.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Sorts it into done, open and next",
+     "points": 6
+    },
+    {
+     "criterion": "Gives a name and a date for each open item",
+     "points": 6
+    },
+    {
+     "criterion": "Starts with the property and closing date",
+     "points": 4
+    },
+    {
+     "criterion": "Is short, with nothing private about the client",
+     "points": 4
+    }
+   ],
+   "model": "Ortiz, 18 Willow Lane. Closing: July 15.\nDone: inspection, appraisal.\nOpen: roof lien release (seller's attorney, June 24). Home insurance (Lena, June 26).\nNext: closing papers in the week of July 6.\nPlease reply by Tuesday if any date has changed."
+  }
+ ],
+ "lesson": "real-estate-law-02-title",
+ "pass": 80
+}

@@ -87,7 +87,7 @@
         blog: ['Auto SEO blog', 'A new article about one of the Suites every few days, at /blog (in the sitemap and llms.txt, IndexNow pinged).'],
         promo: ['Referral & promo pushes', 'Starts and ends the promo windows, and feeds the active offer into posts, emails and funnel banners.'],
         followup: ['Sign-up follow-through', 'Friendly reminder emails for people who signed up and have not started yet. Stops when they start or unsubscribe. The numbers are in the card below.'],
-        learner_mail: ['Learner emails', 'Automatic emails for trainees who have started: inactive reminders, a weekly summary, milestones and announcements. One switch a kind in the Learner emails card below.']
+        learner_mail: ['Learner emails', 'The welcome email to every new trainee, and automatic emails for trainees who have started: inactive reminders, a weekly summary, milestones and announcements. One switch a kind in the Learner emails card below.']
     };
     function renderJobs() {
         $('a-jobs').innerHTML = S.jobs.map((j) => `<div class="gr-job"><label class="gr-switch" title="Switch on or off"><input type="checkbox" data-job="${esc(j.job)}" ${j.enabled ? 'checked' : ''} aria-label="${esc(JOB_INFO[j.job][0])} on"><span></span></label>
@@ -137,13 +137,42 @@
         box.innerHTML = list.map((p) => {
             const mails = p.sends.length ? p.sends.map((x) => `<span title="${esc(x.state)} ${esc(when(x.at))} UTC">${FT_MARK[x.state] || ''} Email ${x.step} <small>${esc(when(x.at))}</small></span>`).join('<br>') : '<small>None yet</small>';
             const where = `${esc(FT_STATUS[p.status] || p.status)}${p.returnedAt ? '<br><small>came back ' + esc(when(p.returnedAt)) + '</small>' : ''}${p.failCount ? `<br><small>${p.failCount} failed tr${p.failCount === 1 ? 'y' : 'ies'}</small>` : ''}`;
-            const next = p.status === 'active' ? (p.nextAt ? 'Email ' + (p.step + 1) + ' due ' + esc(when(p.nextAt)) + ' UTC' : '—') : `${esc(p.stopReason || '')}${p.stoppedAt ? '<br><small>' + esc(when(p.stoppedAt)) + ' UTC</small>' : ''}`;
+            const next = p.status === 'active' ? (p.nextAt ? 'Email ' + (p.step + 1) + ' due ' + esc(when(p.nextAt)) + ' UTC' : '—') + `<div class="gr-row" data-who="${esc(p.username)}" data-step="${p.step + 1}" style="margin-top:6px;gap:6px"><button class="gr-btn ghost" type="button" data-hand="SEND_ONE">Send now</button><button class="gr-btn ghost" type="button" data-hand="COMPOSE">Open in Gmail</button></div>` : `${esc(p.stopReason || '')}${p.stoppedAt ? '<br><small>' + esc(when(p.stoppedAt)) + ' UTC</small>' : ''}`;
             return `<tr><td><b>${esc(p.username)}</b><br><small>${esc(p.email)}</small></td><td>${mails}</td><td>${where}</td><td>${next}</td></tr>`;
         }).join('');
     }
     if ($('ft-rows')) {
         $('ft-q').addEventListener('input', () => { clearTimeout(ftTimer); ftTimer = setTimeout(loadPeople, 300); });
         $('ft-st').addEventListener('change', loadPeople);
+        // one person's next email by hand: Send now (through the site), or Open in Gmail (written for you, sent from your own Gmail,
+        // so it works even when the site's own sending does not), then I sent it records it
+        $('ft-rows').addEventListener('click', async (e) => {
+            const b = e.target.closest('[data-hand]'); if (!b) return;
+            const at = b.parentElement, body = { action: b.dataset.hand, username: at.dataset.who, step: +at.dataset.step }, out = $('ft-hand');
+            if (body.action === 'SEND_ONE' && !confirm(`Send email ${body.step} to ${body.username} now?`)) return;
+            const tab = body.action === 'COMPOSE' ? window.open('', '_blank') : null;   // (opened on the click itself, or the browser blocks it)
+            b.disabled = true;
+            try {
+                const d = await api('/api/follow-through', body);
+                if (body.action === 'COMPOSE') {
+                    const url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(d.to) + '&su=' + encodeURIComponent(d.subject) + '&body=' + encodeURIComponent(d.text);
+                    if (tab) { tab.opener = null; tab.location.href = url; } else location.href = url;
+                    b.disabled = false;
+                    if (!at.querySelector('[data-hand="MARK_SENT"]')) at.insertAdjacentHTML('beforeend', '<button class="gr-btn" type="button" data-hand="MARK_SENT">I sent it</button>');
+                    say(out, 'Gmail opened with the email written for you. Press Send there, then press I sent it here.', true);
+                    return;
+                }
+                say(out, body.action === 'SEND_ONE' ? `Email ${d.step} sent to ${d.to}.` : `Recorded: email ${d.step} to ${d.to}. The site will not send it again.`, true);
+                loadPeople(); loadFollow();
+            } catch (err) { if (tab) tab.close(); say(out, err.message); b.disabled = false; }
+        });
+        $('ft-all').addEventListener('click', async () => {
+            if (!confirm('Send every email that is due now? Up to 10 go out at a time.')) return;
+            $('ft-all').disabled = true; say($('ft-hand'), 'Sending…', true);
+            try { const d = await api('/api/growth', { action: 'RUN', job: 'followup' }); say($('ft-hand'), d.result.note, d.result.status === 'ok'); loadPeople(); loadFollow(); }
+            catch (err) { say($('ft-hand'), err.message); }
+            $('ft-all').disabled = false;
+        });
     }
     if ($('ft-test')) {
         try { $('ft-to').value = localStorage.getItem('tvc_followup_test_to') || ''; } catch (e) { /* typed again */ }
@@ -160,7 +189,8 @@
         });
     }
     // ---- 📬 the learner emails: a switch a kind, the numbers, and a test email of each kind (/api/learner-mail)
-    const LM_KINDS = [['inactive', 'Inactive reminder', 'After 7, 14 and 30 days with no activity, naming their last lesson. Then it stops until they are back.'],
+    const LM_KINDS = [['welcome', 'Welcome email', 'The moment a trainee signs up: their username, the free Suites and the way in. Once an account; if it cannot go out then, it is tried again for two days.'],
+        ['inactive', 'Inactive reminder', 'After 7, 14 and 30 days with no activity, naming their last lesson. Then it stops until they are back.'],
         ['weekly', 'Weekly progress summary', 'Mondays from 9 AM Manila time: lessons opened, work handed in, scores, certificates and the next lesson. Skipped when there is nothing to report.'],
         ['milestone', 'Milestones', 'A Suite completed, a certificate earned, work graded. One email an event, grades released together go in one email.'],
         ['announce', 'Announcements', 'Broadcast announcements with "Also email to learners" ticked, to every approved trainee, in batches.']];
@@ -172,7 +202,7 @@
         $('lm-note').innerHTML = (f.on ? '' : '<div class="gr-note">Learner emails are switched off, so none go out. Switch them on with Learner emails in the Jobs list above.</div>')
             + (f.email ? '' : '<div class="gr-note">Email is not set up yet (add the Gmail script in Cloudflare: GMAIL_SCRIPT_URL and GMAIL_SCRIPT_SECRET), so no learner email goes out. Nothing else is needed: they start once it is.</div>');
         $('lm-kinds').innerHTML = LM_KINDS.map(([k, t, d]) => { const x = f.kinds[k]; return `<div class="gr-job"><label class="gr-switch" title="Switch on or off"><input type="checkbox" data-lm="${k}" ${x.on ? 'checked' : ''} aria-label="${esc(t)} on"><span></span></label>
-            <div><b class="t">${esc(t)}</b><p>${esc(d)}</p><p>Sent: ${n(x.sent)} in all, ${n(x.today)} today${k === 'announce' ? ` · ${n(x.queued)} announcement(s) still going out` : ''} · unsubscribed from this kind: ${n(f.unsubscribed[k])}</p></div></div>`; }).join('');
+            <div><b class="t">${esc(t)}</b><p>${esc(d)}</p><p>Sent: ${n(x.sent)} in all, ${n(x.today)} today${k === 'announce' ? ` · ${n(x.queued)} announcement(s) still going out` : ''} ${k in f.unsubscribed ? ` · unsubscribed from this kind: ${n(f.unsubscribed[k])}` : ''}</p></div></div>`; }).join('');
         $('lm-kinds').querySelectorAll('input[data-lm]').forEach((c) => c.addEventListener('change', async () => {
             try { await api('/api/learner-mail', { action: 'KIND', kind: c.dataset.lm, on: c.checked }); loadLearner(); } catch (e) { alert(e.message); c.checked = !c.checked; }
         }));
@@ -432,7 +462,12 @@
     // ---- start
     if (!document.body.classList.contains('gr-not-master')) {
         loadOverview(); loadFunnels();
-        const h = (location.hash || '').slice(1);
-        if (['seo', 'auto', 'leads', 'funnels'].includes(h)) showTab(h);
+        const go = () => {
+            const h = (location.hash || '').slice(1);
+            if (['seo', 'auto', 'leads', 'funnels'].includes(h)) showTab(h);
+            // Follow-up Emails (the dashboard's row): the Auto Marketer tab, at the card with Send me a test
+            if (h === 'followup') { showTab('auto'); setTimeout(() => $('ft-card').scrollIntoView({ block: 'start' }), 600); }
+        };
+        go(); window.addEventListener('hashchange', go);
     }
 })();

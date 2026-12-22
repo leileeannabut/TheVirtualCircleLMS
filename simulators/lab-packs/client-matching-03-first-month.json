@@ -1,0 +1,248 @@
+{
+ "title": "From Offer to First Month",
+ "skill": "Rates, negotiation, agreements, invoices and first-month habits",
+ "minutes": 30,
+ "brief": "Dana Hale wants to work with Joy: phone intake and calendar, 30 hours a week. Joy needs $700 a month, plus $200 for costs, taxes and savings.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Find the floor",
+   "prompt": "Joy can bill 120 hours a month.",
+   "points": 12,
+   "source": {
+    "title": "Joy's numbers",
+    "text": "Needs: $700 a month\nCosts, taxes and savings: $200 a month\nHours she can bill: 120"
+   },
+   "fields": [
+    {
+     "label": "Total needed each month",
+     "kind": "money",
+     "accept": [
+      "900"
+     ],
+     "why": "700 + 200."
+    },
+    {
+     "label": "Her floor per hour",
+     "kind": "money",
+     "accept": [
+      "7.50",
+      "7.5"
+     ],
+     "why": "900 / 120."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The number",
+   "prompt": "Dana asks, \"What's your rate?\" Joy's rate is $9. She says…",
+   "points": 10,
+   "options": [
+    {
+     "text": "\"Whatever you think is fair.\"",
+     "best": false,
+     "feedback": "You've given the decision away."
+    },
+    {
+     "text": "\"Why, what do others charge?\"",
+     "best": false,
+     "feedback": "It sounds unsure."
+    },
+    {
+     "text": "\"Nine, but I can do six.\"",
+     "best": false,
+     "feedback": "You've cut your own price."
+    },
+    {
+     "text": "\"For intake calls and calendar work, my rate is $9 an hour.\"",
+     "best": true,
+     "feedback": "A number, a reason, then silence."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "It's too much",
+   "prompt": "Dana says, \"I was thinking of $8.\" Joy's floor is $7.50. What's her best reply?",
+   "points": 10,
+   "options": [
+    {
+     "text": "\"OK, $8 for everything.\"",
+     "best": false,
+     "feedback": "The price fell, and the work didn't."
+    },
+    {
+     "text": "\"No. Goodbye.\"",
+     "best": false,
+     "feedback": "It's above her floor, so talk."
+    },
+    {
+     "text": "\"At $8 I could cover the calls, without the calendar. Or we start at $8.50, and review it on March 1.\"",
+     "best": true,
+     "feedback": "Something changes when the price does."
+    },
+    {
+     "text": "\"$8 is fine, and I'll add social media.\"",
+     "best": false,
+     "feedback": "More work for less money."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the agreement",
+   "prompt": "Mark what Joy should ask about before she says yes.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "Tasks: phone intake and calendar. 30 hours a week, 9 to 3 Eastern",
+     "bad": false,
+     "why": "Clear."
+    },
+    {
+     "text": "Rate: $9 an hour, in US dollars",
+     "bad": false,
+     "why": "Clear."
+    },
+    {
+     "text": "Payment: \"in due course\"",
+     "bad": true,
+     "why": "Ask for a date."
+    },
+    {
+     "text": "Trial: the first two weeks aren't paid",
+     "bad": true,
+     "why": "A trial should be short and paid."
+    },
+    {
+     "text": "\"The assistant may not work for anyone else, at any time\"",
+     "bad": true,
+     "why": "Ask. It's a part-time role."
+    },
+    {
+     "text": "Both sides give two weeks' notice",
+     "bad": false,
+     "why": "Fair."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "The first invoice",
+   "prompt": "Work out Joy's invoice.",
+   "points": 12,
+   "source": {
+    "title": "Hours, June 1 to 15",
+    "text": "Week 1: 28 hours\nWeek 2: 30 hours\nJune 15: 4 hours\nRate: $9.00"
+   },
+   "fields": [
+    {
+     "label": "Hours in total",
+     "kind": "number",
+     "accept": [
+      "62"
+     ],
+     "why": "28 + 30 + 4."
+    },
+    {
+     "label": "Amount to invoice",
+     "kind": "money",
+     "accept": [
+      "558"
+     ],
+     "why": "62 x 9."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Decide alone, or ask?",
+   "prompt": "Dana said: \"You may book consultations in open slots. Ask me about anything with money, courts or a conflict.\"",
+   "points": 12,
+   "buckets": [
+    "Decide alone",
+    "Ask Dana"
+   ],
+   "items": [
+    {
+     "text": "Book a new caller for Tuesday at 2, an open slot",
+     "bucket": 0,
+     "why": "It's in the rules."
+    },
+    {
+     "text": "A caller wants a discount on the fee",
+     "bucket": 1,
+     "why": "Money."
+    },
+    {
+     "text": "The court has moved a hearing",
+     "bucket": 1,
+     "why": "Courts."
+    },
+    {
+     "text": "Move a consultation to another open slot",
+     "bucket": 0,
+     "why": "It's in the rules."
+    },
+    {
+     "text": "The new caller is suing one of Dana's clients",
+     "bucket": 1,
+     "why": "It may be a conflict."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "End of day",
+   "prompt": "Write Joy's message for today. She logged 14 calls, booked 3 consultations, is waiting for Mr. Ellis to confirm Thursday, wants to know if she may offer 4:30 on Fridays, and has 2 people to call back tomorrow.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Covers done, waiting, need from you, and tomorrow",
+     "points": 5
+    },
+    {
+     "criterion": "The question can be answered with yes or no",
+     "points": 5
+    },
+    {
+     "criterion": "Is about four lines, with numbers",
+     "points": 5
+    },
+    {
+     "criterion": "Leaves out callers' private details",
+     "points": 5
+    }
+   ],
+   "model": "Done: 14 calls logged, 3 consultations booked.\nWaiting: Mr. Ellis to confirm Thursday.\nNeed from you: may I offer 4:30 on Fridays? Yes or no is fine.\nTomorrow: call back 2 people."
+  },
+  {
+   "type": "write",
+   "title": "The first mistake",
+   "prompt": "Joy told Mr. Ellis 2 PM, but the slot was 3 PM. She's called him, and 3 PM is fine. She'll now read each time back to callers. Write to Dana.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says plainly what happened, and that it was her mistake",
+     "points": 6
+    },
+    {
+     "criterion": "Says what she's already done",
+     "points": 5
+    },
+    {
+     "criterion": "Says what she's changed",
+     "points": 5
+    },
+    {
+     "criterion": "Is about three sentences, without drama",
+     "points": 4
+    }
+   ],
+   "model": "Hi Ms. Hale, I gave Mr. Ellis the wrong time for Thursday: 2 PM and not 3 PM. That was my mistake. I've called him, and 3 PM works for him. From now on I read each time back before I hang up."
+  }
+ ],
+ "lesson": "client-matching-03-first-month",
+ "pass": 80
+}

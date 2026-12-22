@@ -140,7 +140,7 @@ Administrator accounts are made by an administrator who is already signed in (Ma
 
 Without `ADMIN_DOOR` the administrator sign-in is **hidden but not locked**: it still opens at
 `https://<your hub>/admin-login.html` for anyone who knows or guesses that address. This is the state right after
-a deploy, so you can never be locked out by deploying. System Management shows a reminder until you set the door.
+a deploy, so you can never be locked out by deploying. The Admin Dashboard shows a reminder until you set the door.
 
 **To lock it**
 
@@ -204,7 +204,7 @@ but not locked. Access to your Cloudflare account is the master key, so protect 
 
 **If the word cannot be used** (under 20 characters, fewer than 8 different characters, or it has a space or a
 symbol such as `/ ? # %`), the door stays open
-rather than locking you out, and System Management says so. Fix the value and redeploy.
+rather than locking you out, and the Admin Dashboard says so. Fix the value and redeploy.
 
 ---
 
@@ -212,7 +212,7 @@ rather than locking you out, and System Management says so. Fix the value and re
 
 1. Open `https://<your hub>/admin-login.html` (or, once `ADMIN_DOOR` is set, your door address `https://<your hub>/door/<your-private-word>`), sign in with username **`MASTERLEI`** and your `MASTER_ADMIN_PASSWORD`.
    This address is not linked from any public page: keep it bookmarked.
-2. **Financials → Suite prices:** set each Suite's price and its "was" price (today: ₱299 was ₱499; Full Suite ₱2,999 was ₱4,999).
+2. **Financials → Suite prices:** set each Suite's price and its "was" price (the first deploy sets ₱299 a Suite, ₱199 for Agentic AI and ₱5,999 for the Full Suite; Suites with no lessons yet have no price).
 3. **Financials → Payment methods:** fill in GCash / bank / Wise / PayPal details shown at checkout.
 4. **Financials → 🎁 Promo:** when you're ready to launch, set the free slots (default **50**) and days (default 5) and
    press **Start**. The banner appears on the landing page.

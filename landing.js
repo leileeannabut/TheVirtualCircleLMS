@@ -50,6 +50,23 @@
     }
     var on = function (el) { var s = el && el.closest('[data-loop]'); return !document.hidden && (!s || visible.get(s) !== false); };
 
+    // Prices written on the page follow the site's own price list, so a new price set in Financials shows here too.
+    var priced = document.querySelectorAll('[data-price]');
+    if (priced.length && window.fetch) fetch('/api/funnel?view=offers').then(function (r) { return r.json(); }).then(function (o) {
+        var php = {};
+        (o.suites || []).forEach(function (s) { php[s.item] = s.php; });
+        Array.prototype.forEach.call(priced, function (el) {
+            var v = php[el.getAttribute('data-price')];
+            if (v) el.textContent = '₱' + (v / 100).toLocaleString('en-US');
+        });
+        // 🏷 the Full Suite's price, and its sale while one is running (it goes away by itself when the sale ends)
+        var f = o.full, p = function (v) { return '₱' + (v / 100).toLocaleString('en-US'); };
+        if (f && f.php) Array.prototype.forEach.call(document.querySelectorAll('[data-sale]'), function (el) {
+            el.innerHTML = '<b>' + p(f.php) + '</b>' + (f.phpWas ? ' <s>' + p(f.phpWas) + '</s>' : '') + (f.sale ? ' <span>' + f.sale.label + '</span>' : '');
+            el.hidden = false;
+        });
+    }).catch(function () { /* the written price stays */ });
+
     if (still) return;
 
     // "Train in: …" — one niche at a time.

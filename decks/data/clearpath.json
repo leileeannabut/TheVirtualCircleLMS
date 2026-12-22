@@ -18,6 +18,27 @@
   },
   {
    "layout": "content",
+   "kicker": "Your Goals",
+   "title": "What You'll Be Able to Do",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson, you can:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Choose between a report, the images and a bill",
+      "Prepare what a request needs before you log in",
+      "Submit a request and log it straight away",
+      "Fix the common reasons that a search finds nothing"
+     ]
+    }
+   ],
+   "notes": "By the end of this lesson, you'll be able to do the following. Choose between a report, the images and a bill. Prepare what a request needs before you log in. Submit a request and log it straight away. Fix the common reasons that a search finds nothing. Keep these in mind as you go. The Practical and the Knowledge Check at the end are built on them."
+  },
+  {
+   "layout": "content",
    "kicker": "Clearpath",
    "title": "What Clearpath Is For",
    "blocks": [
@@ -40,6 +61,102 @@
     }
    ],
    "notes": "Clearpath is a portal some imaging centers use for legal requests, like MRI reports, images and records. Instead of faxing, you submit the request online with the signed HIPAA attached and track it there. Before you start, have the signed HIPAA authorization, legible and within its valid dates, the patient's full name and date of birth, the imaging center, the dates of service, and the type of case."
+  },
+  {
+   "layout": "content",
+   "kicker": "Clearpath",
+   "title": "Where This Fits in the Case",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "The client is hurt and a doctor orders imaging",
+      "The imaging center does the scan; a radiologist writes the report",
+      "You request the report and images, and the bill",
+      "The report goes into the medical summary",
+      "The attorney uses it to prove the injury in the demand"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Request imaging as soon as you see it mentioned in a treatment note. Don't wait for treatment to end."
+    }
+   ],
+   "notes": "A Clearpath request is one small step in a much longer chain. The client has imaging done. You get the report and the images. The summary writer uses the report, and the attorney uses it in the demand. If the report is missing, everything after it waits. That is why you request imaging as soon as you see it in the records, not at the end of treatment."
+  },
+  {
+   "layout": "content",
+   "kicker": "Clearpath",
+   "title": "Report, Images or Bill?",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Report",
+       "text": "The radiologist's written findings. This is what the summary and the demand quote"
+      },
+      {
+       "title": "Images",
+       "text": "The pictures themselves, by download link or on a disc. Experts and surgeons may need them"
+      },
+      {
+       "title": "Itemized bill",
+       "text": "What the scan cost, line by line. The demand needs it to claim the charge"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "If your task only says \"get the MRI\", ask which of the three is needed. Often it's all of them."
+    },
+    {
+     "type": "callout",
+     "text": "Getting the report but not the bill means a second request and a second wait."
+    }
+   ],
+   "notes": "These are three different things, and people mix them up all the time. The report is the radiologist's written findings, usually one or two pages. The images are the pictures themselves, often sent as a download link or a disc. The bill shows what the scan cost. Read your assignment to see which ones the attorney wants. If it just says get the MRI, ask."
+  },
+  {
+   "layout": "content",
+   "kicker": "Clearpath",
+   "title": "Imaging Words You'll See",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "X-ray (XR)",
+       "text": "Bones and alignment; often done the same day"
+      },
+      {
+       "title": "CT",
+       "text": "Detailed slices; common in the emergency room"
+      },
+      {
+       "title": "MRI",
+       "text": "Soft tissue: discs, ligaments, nerves"
+      },
+      {
+       "title": "Ultrasound (US)",
+       "text": "Tendons and soft tissue, such as a shoulder"
+      },
+      {
+       "title": "With / without contrast",
+       "text": "Whether dye was used; it's part of the scan's name"
+      },
+      {
+       "title": "Body part and side",
+       "text": "Cervical, lumbar, left knee, right shoulder"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Copy the scan's name exactly from the treatment note: \"MRI lumbar spine without contrast\", not \"back scan\"."
+    }
+   ],
+   "notes": "You don't need to read scans, but you do need to match the right scan to the right request. X-rays show bones. CT gives detailed slices, and is common in the emergency room. MRI shows soft tissue such as discs and ligaments. Ultrasound is often used for shoulders and tendons. Then check the body part and side. A left knee MRI and a right knee MRI are two different records."
   },
   {
    "layout": "content",
@@ -83,7 +200,63 @@
   {
    "layout": "content",
    "kicker": "Clearpath",
-   "title": "Requesting Medical Records",
+   "title": "Reading the HIPAA Before You Attach It",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Patient's full name and date of birth",
+      "Who may release the records, and who may receive them (your firm)",
+      "What is being released: imaging reports, images, bills",
+      "The purpose, and an expiration date or event",
+      "Signature and date",
+      "If someone signed for the patient (a parent, a guardian): what gives them that authority"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "A HIPAA that names only one hospital can't be used at an imaging center. Check who it's addressed to."
+    }
+   ],
+   "notes": "Open the authorization and read it before you attach it. It should name the patient, say who may release the information, say who may receive it, describe what is being released, give the purpose, give an expiration date or event, and be signed and dated. If someone signed for the patient, such as a parent, the form should say what gives them that authority. If any piece is missing, get it fixed first."
+  },
+  {
+   "layout": "content",
+   "kicker": "Clearpath",
+   "title": "Worked Example: From Treatment Note to Request",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Client: Jane Rivera, DOB 04/12/1988. You need her lumbar MRI."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Ortho note, 10/06/2026",
+       "text": "\"Refer for MRI lumbar spine.\" This is the order date, not the scan date"
+      },
+      {
+       "title": "Ortho note, 10/27/2026",
+       "text": "\"MRI of 10/20/2026 reviewed.\" This gives you the date of service"
+      },
+      {
+       "title": "Billing statement",
+       "text": "\"Advanced Imaging, North Dallas.\" This gives you the exact location"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Date of service: 10/20/2026. Location: North Dallas. Not 10/06, and not \"Advanced Imaging\" on its own."
+    }
+   ],
+   "notes": "Here is how to find the details. The orthopedic note says the client was referred for a lumbar MRI. A later note says the MRI was done on October 20 and reviewed. The bill shows the exact company and address. Three documents, and together they give you everything the form asks for. Notice that the first note gives the order date, not the scan date. Using the order date is a very common mistake."
+  },
+  {
+   "layout": "content",
+   "kicker": "Clearpath",
+   "title": "Select the Center, Case Type and Date",
    "blocks": [
     {
      "type": "p",
@@ -95,7 +268,7 @@
   {
    "layout": "content",
    "kicker": "Clearpath",
-   "title": "Requesting Medical Records",
+   "title": "Attach the HIPAA and Submit",
    "blocks": [
     {
      "type": "p",
@@ -105,13 +278,119 @@
    "notes": "Upload the executed HIPAA authorization form before submission. Review the attachment to confirm it is signed, dated, legible, and properly authorizes release of diagnostic imaging records. Incomplete or expired HIPAA forms are immediate rejection triggers. A defective authorization can restart the request timeline entirely. After reviewing all entries for accuracy, click \"Submit Legal Request.\""
   },
   {
+   "layout": "content",
+   "kicker": "Clearpath",
+   "title": "Log It the Moment You Submit",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "One line in the tracker, filled in before you close the portal:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Client: Jane Rivera",
+      "Requested: MRI lumbar 10/20/2026, report + images + bill",
+      "From: Advanced Imaging, North Dallas, through Clearpath",
+      "Submitted: 11/30/2026 · Confirmation: (copy it from the portal)",
+      "Follow up: 12/07/2026 · Status: Pending"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If you were out sick tomorrow, could a teammate pick this up from your log alone?"
+    }
+   ],
+   "notes": "A request that isn't logged is a request nobody will chase. As soon as you submit, write down what you asked for, where, when, any confirmation number the portal shows, and the date you will follow up. Anyone on the team should be able to open the tracker and know exactly where things stand without asking you."
+  },
+  {
+   "layout": "content",
+   "kicker": "Clearpath",
+   "title": "When a Request Is Rejected or Stalls",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "\"No record found\"",
+       "text": "Recheck the date, the location and the name. Was the scan done under a maiden or hyphenated name?"
+      },
+      {
+       "title": "\"Authorization rejected\"",
+       "text": "Read the reason. Fix exactly that, then resubmit"
+      },
+      {
+       "title": "Invoice or fee",
+       "text": "Send it to your supervisor for approval. Never pay or agree on your own"
+      },
+      {
+       "title": "No movement",
+       "text": "Follow up on your tracker date, and log who you spoke to"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Fix the cause before you resubmit. The same request with the same mistake gets the same answer."
+    }
+   ],
+   "notes": "Most rejections have a simple cause. No record found usually means a wrong date, a wrong location, or a name that doesn't match, such as a maiden name. Authorization rejected means you read the reason and fix that exact problem. A fee notice goes to your supervisor before anything is paid. And if nothing happens, follow up on the date in your tracker rather than submitting again."
+  },
+  {
+   "layout": "content",
+   "kicker": "Clearpath",
+   "title": "Follow-Up Script",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "\"Hello, this is Sam calling from the Harper Law office about a records request submitted through Clearpath on November 30. The patient is Jane Rivera, date of birth April 12, 1988, for a lumbar MRI on October 20. Could you tell me the status, and whether you need anything else from us?\""
+    },
+    {
+     "type": "list",
+     "items": [
+      "Write down: who you spoke to, the date, what they said",
+      "Ask: \"When should I check back?\" and put that date in the tracker",
+      "Don't discuss the accident, the injury or the case"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Finish every follow-up with a next date. \"They'll get back to us\" is not a status."
+    }
+   ],
+   "notes": "Keep follow-ups short, polite and specific. Give the reference, say what you need, and ask one clear question. Then write down the name of the person, what they said and the next date. Don't share more about the case than the center needs to find the record."
+  },
+  {
+   "layout": "content",
+   "kicker": "Clearpath",
+   "title": "When the Report Arrives",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Right patient: name and date of birth",
+      "Right scan: body part, side and date of service",
+      "Final report, signed by the radiologist (not \"preliminary\")",
+      "All pages there, and the images open",
+      "Bill received too, if you asked for it",
+      "Saved as \"Rivera_AdvancedImaging_MRI-Lumbar_10-20-2026\", tracker updated"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Wrong patient's record? Don't save or forward it. Tell your supervisor right away."
+    }
+   ],
+   "notes": "The job isn't finished when the file lands. Open it. Is it the right patient, the right body part and the right date? Is it the final report, signed by the radiologist, or is it marked preliminary? Are there pages missing? Then save it with a clear name, update the tracker, and tell the person who asked for it."
+  },
+  {
    "layout": "practice",
    "kicker": "🧪 Practical",
    "practice": {
     "tool": "lab",
     "pack": "clearpath",
     "title": "Submit a Clearpath Request",
-    "note": "4 tasks · about 10 minutes"
+    "note": "6 tasks · about 15 minutes"
    },
    "title": "Practical: Submit a Clearpath Request",
    "blocks": [
@@ -125,11 +404,13 @@
       "Put the request steps in order",
       "Spot the errors before submitting",
       "Check whether a HIPAA is usable",
-      "Choose what to do when a request stalls"
+      "Choose what to do when a request stalls",
+      "Find the right date and location in the notes",
+      "Solve a \"No record found\" answer"
      ]
     }
    ],
-   "notes": "Open the Skills Lab for this lesson's Practical. You'll order the request steps, spot errors before submitting, check a HIPAA, and decide what to do when a request stalls. Aim for eighty percent, then come back for the Knowledge Check."
+   "notes": "Open the Skills Lab for this lesson's Practical. You'll order the request steps, spot errors before submitting, check a HIPAA, decide what to do when a request stalls, find the right details in the treatment notes, and solve a no record found answer. Aim for eighty percent, then come back for the Knowledge Check."
   },
   {
    "layout": "kc",
@@ -138,14 +419,32 @@
    "blocks": [
     {
      "type": "p",
-     "text": "8 questions on everything in this lesson."
+     "text": "12 questions on everything in this lesson."
     },
     {
      "type": "callout",
      "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
     }
    ],
-   "notes": "This is your Knowledge Check for Clearpath. It has 8 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
+   "notes": "This is your Knowledge Check for Clearpath. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
+  },
+  {
+   "layout": "content",
+   "kicker": "Wrap-Up",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Ask which you need: the report, the images, the bill, or all three",
+      "Take the date and location from the records, and use the day of the scan, not the day it was ordered",
+      "Read the HIPAA before you attach it",
+      "Log the request before you close the portal, with a follow-up date",
+      "Fix the cause before you resubmit"
+     ]
+    }
+   ],
+   "notes": "Let's lock in the takeaways. Know which of the three you need: report, images or bill. Take the date and location from the records, and use the day of the scan. Read the HIPAA before you attach it. Log every request with a follow-up date. And when something is rejected, fix the cause before you resubmit."
   }
  ]
 }

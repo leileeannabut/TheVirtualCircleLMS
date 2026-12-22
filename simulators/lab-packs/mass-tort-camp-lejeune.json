@@ -1,7 +1,7 @@
 {
  "title": "Camp Lejeune Case Desk",
  "skill": "Mass tort process, evidence and accuracy",
- "minutes": 15,
+ "minutes": 20,
  "brief": "You're a legal assistant on Camp Lejeune cases. Your client, Michael Ortiz, served at Camp Lejeune in the 1970s and was later diagnosed with an illness.",
  "tasks": [
   {
@@ -137,6 +137,71 @@
     }
    ],
    "why": "The vocabulary of mass torts."
+  },
+  {
+   "type": "fields",
+   "title": "Count the days",
+   "prompt": "Count both the first and the last day of each stay.",
+   "points": 24,
+   "fields": [
+    {
+     "label": "Stay 1: 06/01/1978 to 06/20/1978. How many days?",
+     "kind": "number",
+     "accept": [
+      "20"
+     ],
+     "why": "June 1 to June 20, counting both, is 20 days."
+    },
+    {
+     "label": "Stay 2: 02/10/1980 to 02/25/1980. How many days?",
+     "kind": "number",
+     "accept": [
+      "16"
+     ],
+     "why": "February 10 to 25, counting both, is 16 days."
+    },
+    {
+     "label": "Total days on base",
+     "kind": "number",
+     "accept": [
+      "36"
+     ],
+     "why": "20 + 16 = 36."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the chronology",
+   "prompt": "Mark every line that states a conclusion or has no source.",
+   "points": 20,
+   "segments": [
+    {
+     "text": "1974 to 1976: stationed at Camp Lejeune (assignment orders)",
+     "bad": false,
+     "why": "A fact with a source."
+    },
+    {
+     "text": "1975: became ill because of the water",
+     "bad": true,
+     "why": "That's a conclusion, and it has no source."
+    },
+    {
+     "text": "2015: diagnosis (pathology report, p. 1)",
+     "bad": false,
+     "why": "A fact with a source."
+    },
+    {
+     "text": "2016: VA claim filed (VA decision letter)",
+     "bad": false,
+     "why": "A fact with a source."
+    },
+    {
+     "text": "He clearly qualifies for the highest payment",
+     "bad": true,
+     "why": "The attorney decides that."
+    }
+   ]
   }
  ],
  "lesson": "mass-tort-camp-lejeune",

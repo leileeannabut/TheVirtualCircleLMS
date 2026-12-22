@@ -476,6 +476,53 @@ export async function runFollowThrough(env, base, { manual = false, now = new Da
     return { status, note, changed: sent + enrolled + nStopped + unsure, sent, stopped, enrolled, aside, waiting };
 }
 
+/* ------------------------------------------------------------------ one person, by hand (the Growth page, Master Account) */
+// The admin sends one person their next email now, without waiting for its date. The same rules as a run: only someone still in the
+// sequence who has not started, subscribed or said no; each email once; one automatic email an address a day.
+//   how 'compose': nothing is sent or recorded → { to, subject, text, step }, for the admin to send from their own Gmail
+//   how 'send':    goes out through the site's mail service, and is recorded
+//   how 'mark':    the admin sent it from their own Gmail: recorded as sent, so the site does not send it again
+export async function oneByHand(env, base, username, how, { step: asked = 0, now = new Date() } = {}) {
+    const db = env.TRAINING_DB, iso = now.toISOString(), day = iso.slice(0, 10), no = (error) => ({ ok: false, error });
+    await ensureFollowUpTables(db);
+    const row = await db.prepare(`SELECT * FROM signup_followup WHERE username = ?`).bind(String(username || '')).first();
+    if (!row) return no('That person is not in the follow-through.');
+    if (row.status !== 'active' || row.step >= STEPS) return no('That person gets no more of these emails.');
+    const user = (await accounts(env)).find((u) => u.username === row.username), email = user ? cleanEmail(user.email) : '', step = row.step + 1;
+    if (!allowedIn(user)) return no('That account is not active, or has no usable email address.');
+    if ((await withProgress(env, [user])).size) return no('They have started the training, so they need no reminder.');
+    if ((await subscribers(env, [user])).size) return no('They have subscribed, so they need no reminder.');
+    if (((await addressesOff(db, [email])).get(email) || []).some((o) => o.username !== row.username)) return no('That address has unsubscribed or cannot receive our email.');
+    if (!base) return no('No site address yet: set the canonical URL (SEO tab).');
+    if (asked && Number(asked) !== step) return no('That email is already recorded. Refresh the list.');
+    const had = await db.prepare(`SELECT COUNT(*) AS n FROM signup_followup_sends WHERE email = ?`).bind(email).first();
+    if (((had && had.n) || 0) >= STEPS) return no(`This address has had ${STEPS} emails already.`);
+    // checked before the text is handed over too, so an email is never sent from Gmail that may have gone out, or that could not be recorded
+    const been = await rows(db.prepare(`SELECT username, step, day FROM signup_followup_sends WHERE email = ? AND (day = ? OR (username = ? AND step = ?))`).bind(email, day, row.username, step));
+    if (been.some((x) => x.username === row.username && x.step === step)) return no('This email was already sent, or may have gone out. It is not sent twice.');
+    if (been.length) return no('This address already had one of these emails today. Try again tomorrow.');
+    const unsub = await followUnsubUrl(env, base, row), m = emailParts(step, user.first_name, `${base}/programs.html`, unsub);
+    if (how === 'compose') return { ok: true, to: email, subject: m.subject, text: m.text, step };
+    if (how === 'send' && !marketingConfigured(env)) return no('Email is not set up yet. Use Open in Gmail instead.');
+    // the claim, as in a run: nobody else can send this one now
+    const claim = await db.prepare(`INSERT OR IGNORE INTO signup_followup_sends (username, step, email, day, sent_at, done) VALUES (?, ?, ?, ?, ?, 0)`).bind(row.username, step, email, day, iso).run();
+    if (!(claim.meta && claim.meta.changes)) return no('This address already had one of these emails today, or it is being sent now. Try again tomorrow.');
+    if (!(await claimDay(db, row, step, email, day, iso)) && how === 'send') { await unclaim(db, row, step, iso); return no('This address already had an automatic email today. Try again tomorrow.'); }
+    if (how === 'send') {
+        const r = await inTime(sendMarketingEmail(env, { to: email, subject: m.subject, text: m.text, html: m.html, unsubscribeUrl: unsub, tag: 'followup-' + step, log: { kind: 'followup-' + step, username: row.username, ref: `email ${step} of ${STEPS}, sent by hand` } }), SEND_TIMEOUT_MS * 2);
+        if (r.timeout) return no('The mail service gave no answer, so it may have gone out. It will not be sent again.');   // (the claim stays, as in a run)
+        if (r.refused) {
+            await db.prepare(`UPDATE signup_followup_sends SET done = 2 WHERE username = ? AND step = ?`).bind(row.username, step).run();
+            await stop(db, row, 'refused', 'The mail service refuses this address', iso, false);
+            return no('The mail service refuses this address.');
+        }
+        if (!r.ok) { await unclaim(db, row, step, iso); return no((r.quota ? GMAIL_LIMIT_NOTE : r.error || 'The email could not be sent.') + ' You can use Open in Gmail instead.'); }
+    }
+    await db.prepare(`UPDATE signup_followup_sends SET done = 1 WHERE username = ? AND step = ?`).bind(row.username, step).run();
+    await afterSend(db, row, step, iso, now.getTime());
+    return { ok: true, to: email, step };
+}
+
 /* ------------------------------------------------------------------ the signed-in person's own nudge (the course menu) */
 // → { show, track, lesson, slugs, key } : show is true only for a trainee who is allowed in, has not started and is not a
 // subscriber. Opening the course menu after an email also counts as "came back". Kept cheap, since the course menu asks:

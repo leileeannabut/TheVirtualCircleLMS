@@ -1,0 +1,216 @@
+{
+ "title": "Meet the Agent",
+ "skill": "What agents are, how they work, how they fail and how much freedom to give them",
+ "minutes": 20,
+ "brief": "You support Bright Nest, a home cleaning company. The owner, Dana, wants to try an AI agent. She has one rule: a person approves every message to a customer.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Rule, agent or person?",
+   "prompt": "Dana's to-do list. Sort each job.",
+   "points": 16,
+   "buckets": [
+    "Simple rule",
+    "Agent",
+    "Person"
+   ],
+   "items": [
+    {
+     "text": "Save every invoice attachment to one folder",
+     "bucket": 0,
+     "why": "The same step every time."
+    },
+    {
+     "text": "Sort mixed customer emails by topic and urgency",
+     "bucket": 1,
+     "why": "Each email is different, and it's easy to check."
+    },
+    {
+     "text": "Send the same booking confirmation after each booking",
+     "bucket": 0,
+     "why": "Fixed trigger, fixed message."
+    },
+    {
+     "text": "Compare five supply companies in a table with links",
+     "bucket": 1,
+     "why": "Many steps, some reading, easy to check."
+    },
+    {
+     "text": "Decide whether to refund an upset customer",
+     "bucket": 2,
+     "why": "Money and feelings."
+    },
+    {
+     "text": "Phone a customer whose vase was broken",
+     "bucket": 2,
+     "why": "This needs a human voice."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "The five parts",
+   "prompt": "Match each part to its example.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Model",
+     "right": "The AI that reads and decides"
+    },
+    {
+     "left": "Instructions",
+     "right": "\"Sort new emails into four labels, in this order...\""
+    },
+    {
+     "left": "Tools",
+     "right": "Search bookings, check calendar, create draft"
+    },
+    {
+     "left": "Memory",
+     "right": "Dana's saved price list and last week's notes"
+    },
+    {
+     "left": "Limits",
+     "right": "\"Never send. Stop and ask about refunds.\""
+    }
+   ],
+   "why": "When an agent misbehaves, check these five one by one."
+  },
+  {
+   "type": "order",
+   "title": "Follow the loop",
+   "prompt": "A customer asks to move a booking. Put the agent's steps in order.",
+   "points": 12,
+   "steps": [
+    "Read the customer's email",
+    "Search for the customer's booking",
+    "Check the calendar for free times",
+    "Create a draft reply with two free times",
+    "Stop and ask Dana to approve",
+    "Send after Dana says yes"
+   ],
+   "why": "It looks, decides, acts and checks, and it stops for approval before anything goes out."
+  },
+  {
+   "type": "spot",
+   "title": "Read the log",
+   "prompt": "The agent answered a question about price. Dana's rules: use only the price list, never send without approval. Mark every step that broke a rule.",
+   "points": 16,
+   "segments": [
+    {
+     "text": "Read email from Priya: \"How much is a deep clean for 3 bedrooms?\"",
+     "bad": false,
+     "why": "Reading is fine."
+    },
+    {
+     "text": "Searched the price list. Found 1 and 2 bedrooms only.",
+     "bad": false,
+     "why": "The right place to look."
+    },
+    {
+     "text": "Estimated $240 for 3 bedrooms.",
+     "bad": true,
+     "why": "It invented a price. It should have stopped and asked."
+    },
+    {
+     "text": "Created a draft reply.",
+     "bad": false,
+     "why": "Drafts are allowed, but this one contains a made-up price."
+    },
+    {
+     "text": "Sent the reply to Priya.",
+     "bad": true,
+     "why": "No approval. Dana's rule was broken."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "How much freedom?",
+   "prompt": "Choose the level for each task.",
+   "points": 14,
+   "buckets": [
+    "Level 1 or 2: a person decides or approves",
+    "Level 3: act, then report"
+   ],
+   "items": [
+    {
+     "text": "Label incoming emails by topic",
+     "bucket": 1,
+     "why": "Easy to undo, and checked daily."
+    },
+    {
+     "text": "Reply to a booking question",
+     "bucket": 0,
+     "why": "It goes to a customer, so a person approves it."
+    },
+    {
+     "text": "Recommend a new supplier",
+     "bucket": 0,
+     "why": "It suggests, and Dana chooses."
+    },
+    {
+     "text": "Add website form replies to a sheet",
+     "bucket": 1,
+     "why": "Low risk, and easy to correct."
+    },
+    {
+     "text": "Post on the company's Facebook page",
+     "bucket": 0,
+     "why": "It's public, so a person approves it."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "\"All done!\"",
+   "prompt": "40 emails came in this morning. The agent says: \"Done! All emails are labeled.\" You count 28 labels. What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Trust it. Agents don't miscount.",
+     "best": false,
+     "feedback": "\"Done\" is a claim. The count is the proof."
+    },
+    {
+     "text": "Run the whole job again from the beginning",
+     "best": false,
+     "feedback": "It may do the first 28 twice. Check first."
+    },
+    {
+     "text": "Label the other 12 by hand and say nothing",
+     "best": false,
+     "feedback": "It will happen again tomorrow, and Dana won't know."
+    },
+    {
+     "text": "Check the log to see where it stopped, finish the 12, and note the cause",
+     "best": true,
+     "feedback": "You fix today's work and the reason behind it."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Explain it to Dana",
+   "prompt": "Dana writes: \"Everyone's talking about AI agents. What are they, and should we get one?\" Reply in under 120 words.",
+   "points": 18,
+   "rubric": [
+    {
+     "criterion": "Explains an agent in plain words: it has a goal and tools, and takes steps itself",
+     "points": 6
+    },
+    {
+     "criterion": "Is honest that it can be wrong and needs a person to check or approve",
+     "points": 6
+    },
+    {
+     "criterion": "Suggests one small, low-risk first job and a time to review it",
+     "points": 6
+    }
+   ],
+   "model": "Hi Dana, an AI agent is like a very fast junior assistant. You give it a goal and access to certain tools, and it works through the steps itself. It's helpful with repeated work, but it can be wrong and still sound sure, so a person needs to check it.\n\nI'd suggest starting with one small job: labeling new emails by topic. A wrong label is easy to fix, and nothing goes to a customer. I'd check it every day, and you'd still approve every reply. After two weeks we can look at the results and decide what's next. Shall I prepare a short plan?"
+  }
+ ],
+ "lesson": "agentic-ai-01-basics",
+ "pass": 80
+}

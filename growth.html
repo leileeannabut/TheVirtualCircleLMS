@@ -15,7 +15,8 @@
      /go/<slug>, with a live preview and views → leads → registered → paid), 🔎 SEO & AI search (titles, canonical URL, Search
      Console / Bing verification, robots / sitemap / llms.txt, IndexNow), 🤖 Auto Marketer (the scheduled jobs: daily posts, nurture
      emails, the SEO blog, promo windows; each with a switch, Run now and the log) and 📇 Leads. The page is growth-admin.js; the
-     server side is functions/api/growth*.js. Linked from the admin bar's More menu (portal-nav.js) and System Management. -->
+     server side is functions/api/growth*.js. Linked from the admin bar's More menu (portal-nav.js) and the admin dashboard. -->
+<script src="/admin-session.js"></script>
 <script src="/portal-nav.js"></script>
 <link rel="stylesheet" href="/theme.css">
 <link rel="stylesheet" href="/control-room.css">
@@ -115,7 +116,7 @@
 <div class="sim-top">
     <a class="sim-brand" href="/programs.html"><span>The Virtual Circle VA Bootcamp<small>Growth</small></span></a>
     <div class="sim-nav">
-        <script>document.write(PortalNav.adminHtml('growth', { back: '/system.html' }));</script>
+        <script>document.write(PortalNav.adminHtml('growth', { back: '/core.html#master' }));</script>
     </div>
 </div>
 <div class="gr-wrap">
@@ -223,7 +224,7 @@
             <!-- 🔔 the sign-up follow-through: read only (functions/_follow-through.js). Its on / off switch is the job above. -->
             <div class="gr-card" id="ft-card">
                 <h2>Sign-up follow-through</h2>
-                <p class="d">People who signed up and have not started yet get up to 4 friendly emails by themselves (about 2, 5, 10 and 21 days after signing up), and a small reminder on the course menu when they sign in. It stops the moment they open a lesson or a practice tool, do any activity, subscribe, or unsubscribe. One email address is only ever in it once, however many accounts use it. Switch it on or off with <b>Sign-up follow-through</b> in the Jobs list above. There is nothing to do per person.</p>
+                <p class="d">People who signed up and have not started yet get up to 4 friendly emails by themselves (about 2, 5, 10 and 21 days after signing up), and a small reminder on the course menu when they sign in. It stops the moment they open a lesson or a practice tool, do any activity, subscribe, or unsubscribe. One email address is only ever in it once, however many accounts use it. Switch it on or off with <b>Sign-up follow-through</b> in the Jobs list above. There is nothing to do per person, but you can send any of them by hand below.</p>
                 <div id="ft-note"></div>
                 <div class="gr-kv" id="ft-kv"><b>Loading</b><span>…</span></div>
                 <div class="gr-row" style="margin-top:12px">
@@ -233,23 +234,25 @@
                 </div>
                 <p class="gr-msg" id="ft-msg"></p>
                 <h3 style="margin:18px 0 6px;font-size:16px">👤 Person by person</h3>
-                <p class="d">Everyone the follow-through has seen, newest first: which emails reached them (✓ sent, ✕ refused by the mail service, ? not confirmed), when the next one is due, and why it stopped. Each email is also in Financials → 🛡 Monitor → Automated emails.</p>
+                <p class="d">Everyone the follow-through has seen, newest first: which emails reached them (✓ sent, ✕ refused by the mail service, ? not confirmed), when the next one is due, and why it stopped. Each email is also in Finance → Payment &amp; Email Monitor → Automated emails.</p>
                 <div class="gr-row">
                     <input class="gr-in" type="search" id="ft-q" placeholder="Search a username or email" aria-label="Search the follow-through" style="flex:1 1 220px;max-width:320px">
                     <select class="gr-in" id="ft-st" aria-label="Show" style="width:auto"><option value="">Everyone</option><option value="active">In the sequence</option><option value="progress">Started the training</option><option value="finished">All emails sent</option><option value="unsubscribed">Unsubscribed</option><option value="refused">Address refused</option><option value="subscribed">Subscribed</option><option value="gone">Account not active</option><option value="already">Had already started</option><option value="duplicate">Second account on an address</option></select>
                 </div>
+                <div class="gr-row" style="margin-top:10px"><button class="gr-btn" type="button" id="ft-all">Send all due emails now</button><span class="d" style="margin:0">Or one person at a time: <b>Send now</b> sends from the site. <b>Open in Gmail</b> opens the email already written, to send from your own Gmail.</span></div>
+                <p class="gr-msg" id="ft-hand" role="status"></p>
                 <div class="gr-table-wrap" style="margin-top:8px"><table class="gr-t"><thead><tr><th>Person</th><th>Emails</th><th>Where they are</th><th>Next / stopped</th></tr></thead><tbody id="ft-rows"><tr><td colspan="4">Loading…</td></tr></tbody></table></div>
             </div>
-            <!-- 📬 emails for current learners (functions/_learner-mail.js). The job above switches all four; each kind has its own switch here. -->
+            <!-- 📬 emails for current learners (functions/_learner-mail.js). The job above switches all of them; each kind has its own switch here. -->
             <div class="gr-card" id="lm-card">
                 <h2>Learner emails</h2>
-                <p class="d">Trainees who have started get these by themselves: a reminder when they have been away (7, 14 and 30 days, naming their last lesson), a weekly summary on Mondays (Manila time, only when there is something to report), an email when they complete a Suite, earn a certificate or have work graded, and your Broadcast announcements when "Also email to learners" is ticked. Never more than one a day (announcements excepted), and every email has an unsubscribe link. Switch all of them with <b>Learner emails</b> in the Jobs list above, or one kind here.</p>
+                <p class="d">Every new trainee gets a welcome email the moment they sign up. Trainees who have started get these by themselves: a reminder when they have been away (7, 14 and 30 days, naming their last lesson), a weekly summary on Mondays (Manila time, only when there is something to report), an email when they complete a Suite, earn a certificate or have work graded, and your Broadcast announcements when "Also email to learners" is ticked. Never more than one a day (announcements excepted), and every email has an unsubscribe link. Switch all of them with <b>Learner emails</b> in the Jobs list above, or one kind here.</p>
                 <div id="lm-note"></div>
                 <div id="lm-kinds"></div>
                 <div class="gr-kv" id="lm-kv" style="margin-top:12px"><b>Loading</b><span>…</span></div>
                 <div class="gr-row" style="margin-top:12px">
                     <input class="gr-in" type="email" id="lm-to" placeholder="Your email address" autocomplete="email" aria-label="Where to send the test" style="flex:1 1 220px;max-width:320px">
-                    <select class="gr-in" id="lm-kind" aria-label="Which email" style="width:auto"><option value="inactive">Inactive reminder</option><option value="weekly">Weekly summary</option><option value="milestone">Milestone</option><option value="announce">Announcement</option></select>
+                    <select class="gr-in" id="lm-kind" aria-label="Which email" style="width:auto"><option value="welcome">Welcome email</option><option value="inactive">Inactive reminder</option><option value="weekly">Weekly summary</option><option value="milestone">Milestone</option><option value="announce">Announcement</option></select>
                     <button class="gr-btn ghost" type="button" id="lm-test">Send me a test</button>
                 </div>
                 <p class="gr-msg" id="lm-msg"></p>

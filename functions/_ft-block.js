@@ -8,10 +8,6 @@
 // Standard Foundational Training access was revoked or suspended here (Program Access), or whose account was revoked
 // before the purge could find their course record, stayed on every sheet there.
 //
-//   ftBlock(env, user, reason, by)  a Program Access Revoke / Suspend: their course record(s) go on the list,
-//                                   marked by: 'portal' so the Portal can take them off again
-//   ftUnblock(env, user)            Grant / Approve / Restore / Mark Passed: the Portal's own entries come off; an
-//                                   entry the course's 🚫 Offboard made is left alone
 //   ftSweep(env, db, tdb)           🧹 every revoked account (deleted_users) and every Revoked / Suspended Standard
 //                                   Foundational Training access put on the list in one go: what was missed before
 //
@@ -186,7 +182,6 @@ export async function programSweepClosed(env, db, tdb) {
     return { blocked };
 }
 
-export const ftBlock = (env, user, reason, by) => programBlock(env, PREFIX, user, reason, by);
 // 🗑 an account revoked (Revoke & delete, revoke-user.js): every course record that is theirs goes on the block list, found
 // the loose way (revokedMatches), so they leave every sheet even when the purge found nothing of theirs to delete.
 // user = the deleted account (username, first_name, mi, last_name, suffix, batch_id, or full_name); db = the Portal's DB
@@ -204,7 +199,6 @@ export async function ftBlockRevoked(env, db, user, by) {
     if (blocked.length) await writeList(kv, ids);
     return { blocked };
 }
-export const ftUnblock = (env, user) => programUnblock(env, PREFIX, user);
 export async function ftSweep(env, db, tdb) {
     const kv = env.COURSE_KV;
     if (!kv) return { connected: false, blocked: [] };

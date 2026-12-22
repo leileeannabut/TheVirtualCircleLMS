@@ -49,6 +49,29 @@ check(cm.length > 1 && ea.length > 0 && free.length >= 1 && free.includes('keybo
 check(slugsOf('FREE UPSKILL PROGRAMS').every((s) => free.includes(s)) && slugsOf('VA FOUNDATIONS').every((s) => free.includes(s)) && (await pw.lessonUnlocked(env, ann, slugsOf('VA FOUNDATIONS')[5])), 'the free tier: the VA Foundational and Communication Mastery Suites, whole');
 check(!(await pw.lessonUnlocked(env, ann, cm[0])), 'a paid Suite stays locked');
 
+// the Agentic AI Suite is paid: its lessons are its own (not the free VA Foundational Suite's) and all locked until it is bought
+const agentic = slugsOf('AGENTIC AI');
+check(agentic.length === 3 && agentic.every((s) => !free.includes(s)) && slugsOf('VA FOUNDATIONS').length === 12, 'the Agentic AI Suite has 3 paid lessons, and the VA Foundational Suite its 12 free ones');
+for (const s of agentic) check(!(await pw.lessonUnlocked(env, ann, s)), `${s} is locked for a subscriber who has not bought the Suite`);
+{
+    // its launch price (topics_seed.sql, run on every deploy as INSERT OR IGNORE): set once, and never over the Master Account's own price
+    const { DatabaseSync } = await import('node:sqlite'), { readFileSync } = await import('node:fs');
+    const d = new DatabaseSync(':memory:'), root = new URL('../../', import.meta.url);
+    const seed = () => d.exec(readFileSync(new URL('topics_seed.sql', root), 'utf8').replace(/INSERT INTO/g, 'INSERT OR IGNORE INTO'));
+    const price = () => (d.prepare(`SELECT php FROM prices WHERE item = 'topic:AGENTIC AI'`).get() || {}).php;
+    d.exec(readFileSync(new URL('schema.sql', root), 'utf8'));
+    seed(); check(price() === 19900 && !!d.prepare(`SELECT 1 FROM topics WHERE key = 'AGENTIC AI'`).get(), 'the first deploy adds the Agentic AI Suite at ₱199');
+    // the first prices: ₱299 for each paid Suite with lessons (₱399 for the eight that got theirs later), ₱5,999 for the Full Suite, nothing for a free or an empty one
+    const php = Object.fromEntries(d.prepare('SELECT item, php FROM prices').all().map((p) => [p.item, p.php]));
+    const LATER = ['BOOKKEEPING', 'SOCIAL MEDIA MANAGEMENT', 'WEBSITE MANAGEMENT', 'AUTOMATION UPSKILL', 'LEAD GENERATION OUTREACH', 'CLIENT INTERVIEW PREP', 'PROPERTY DAMAGE', 'REAL ESTATE LAW'];
+    const paidTracks = [...new Set(Object.values(DECK_TRACKS))].filter((t) => t && !pw.FREE_TRACKS.includes(t));
+    check(php.suite === 599900 && paidTracks.every((t) => php['topic:' + t] === (t === 'AGENTIC AI' ? 19900 : LATER.includes(t) ? 39900 : 29900)) && LATER.every((t) => slugsOf(t).length >= 3) && Object.keys(php).length === paidTracks.length + 1, 'the first deploy prices every paid Suite that has lessons, and the Full Suite');
+    d.exec(`UPDATE prices SET php = 100 WHERE item = 'suite'; DELETE FROM prices WHERE item IN ('topic:LITIGATION', 'topic:BOOKKEEPING')`); seed();
+    check(d.prepare(`SELECT php FROM prices WHERE item = 'suite'`).get().php === 100 && !d.prepare(`SELECT 1 FROM prices WHERE item IN ('topic:LITIGATION', 'topic:BOOKKEEPING')`).get(), 'later deploys keep prices as the Master Account left them');
+    d.exec(`UPDATE prices SET php = 29900 WHERE item = 'topic:AGENTIC AI'`); seed(); check(price() === 29900, 'a later deploy keeps a changed price');
+    d.exec(`DELETE FROM prices`); seed(); check(price() === undefined, 'a later deploy keeps a cleared price cleared');
+}
+
 check(!(await pw.lessonUnlocked(env, ann, cm[0])), 'with nothing paid a lesson is locked');
 for (const f of free) check(await pw.lessonUnlocked(env, ann, f), `the free lesson ${f} is open`);
 check(await pw.lessonUnlocked(env, boss, cm[0]), 'an admin reads every lesson');

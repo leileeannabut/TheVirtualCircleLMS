@@ -1,0 +1,245 @@
+{
+ "title": "Keep It Running",
+ "skill": "Templates, weekly checks, incidents, privacy and savings reports",
+ "minutes": 30,
+ "brief": "The welcome workflow has run for two months at Bright Path. You look after it, and write the templates that the team uses. Priya gets a short note from you each month.",
+ "tasks": [
+  {
+   "type": "spot",
+   "title": "Fix the template",
+   "prompt": "This is the reply for changing a lesson time. Mark what must be better.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "Name: \"Template 4 FINAL new\"",
+     "bad": true,
+     "why": "Say when to use it."
+    },
+    {
+     "text": "Hi [NAME], [ONE PERSONAL LINE].",
+     "bad": false,
+     "why": "Good gaps."
+    },
+    {
+     "text": "We acknowledge receipt of your request.",
+     "bad": true,
+     "why": "It sounds like a machine."
+    },
+    {
+     "text": "You can move a lesson up to 24 hours before.",
+     "bad": false,
+     "why": "Clear rule."
+    },
+    {
+     "text": "Please choose from our available times.",
+     "bad": true,
+     "why": "Give two real times: [TIME 1] or [TIME 2]."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "What broke it?",
+   "prompt": "Match each clue to a cause.",
+   "points": 12,
+   "buckets": [
+    "A change by a person",
+    "A limit or a connection"
+   ],
+   "items": [
+    {
+     "text": "It stopped after a column was renamed",
+     "bucket": 0,
+     "why": "Connect it to the new name."
+    },
+    {
+     "text": "The history says \"Sign in again\"",
+     "bucket": 1,
+     "why": "The connection expired."
+    },
+    {
+     "text": "Families who choose \"Music\" get no email",
+     "bucket": 0,
+     "why": "A new choice, with no road."
+    },
+    {
+     "text": "It stopped on the 27th, and started again on the 1st",
+     "bucket": 1,
+     "why": "The monthly limit."
+    },
+    {
+     "text": "The form has a new required question",
+     "bucket": 0,
+     "why": "It needs a place to go."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "The weekly check",
+   "prompt": "Compare the counts.",
+   "points": 12,
+   "source": {
+    "title": "This week",
+    "text": "Forms: 27\nRows added: 24\n\"Needs a person\": 1\nErrors in the history: 0"
+   },
+   "fields": [
+    {
+     "label": "How many forms are missing?",
+     "kind": "number",
+     "accept": [
+      "2"
+     ],
+     "why": "27 - 24 - 1."
+    },
+    {
+     "label": "Do \"0 errors\" mean that all is well? Yes or no",
+     "kind": "text",
+     "accept": [
+      "No"
+     ],
+     "why": "Two forms never made it."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "When it breaks",
+   "prompt": "Put the steps in order.",
+   "points": 10,
+   "steps": [
+    "Stop it, if it's doing harm",
+    "List who's affected",
+    "Look after them by hand",
+    "Fix the cause, and run all of the tests",
+    "Tell Priya, and add a check"
+   ],
+   "why": "People first, then the machine."
+  },
+  {
+   "type": "sort",
+   "title": "Does the step need it?",
+   "prompt": "The step sends a welcome email about the right subject. Which information should it get?",
+   "points": 12,
+   "buckets": [
+    "Send it",
+    "Leave it out"
+   ],
+   "items": [
+    {
+     "text": "First name",
+     "bucket": 0,
+     "why": "For the greeting."
+    },
+    {
+     "text": "Email address",
+     "bucket": 0,
+     "why": "To send it."
+    },
+    {
+     "text": "Subject",
+     "bucket": 0,
+     "why": "To choose the right email."
+    },
+    {
+     "text": "Home address",
+     "bucket": 1,
+     "why": "Not needed."
+    },
+    {
+     "text": "A note about the child's health",
+     "bucket": 1,
+     "why": "Private, and not needed."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "The honest saving",
+   "prompt": "Work out April.",
+   "points": 12,
+   "source": {
+    "title": "April",
+    "text": "Forms: 90, at 4 minutes each by hand\nWeekly checks: 40 minutes in all\nOne repair: 20 minutes"
+   },
+   "fields": [
+    {
+     "label": "Minutes by hand",
+     "kind": "number",
+     "accept": [
+      "360"
+     ],
+     "why": "90 x 4."
+    },
+    {
+     "label": "Minutes spent on checks and repairs",
+     "kind": "number",
+     "accept": [
+      "60"
+     ],
+     "why": "40 + 20."
+    },
+    {
+     "label": "Hours saved",
+     "kind": "number",
+     "accept": [
+      "5"
+     ],
+     "why": "300 minutes / 60."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Tell Priya",
+   "prompt": "The welcome emails stopped on Monday because the connection expired. Nine families were affected. You've written to all nine, and it works again. You've added an alert.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says what happened, and since when",
+     "points": 5
+    },
+    {
+     "criterion": "Says who was affected, and that they've been looked after",
+     "points": 5
+    },
+    {
+     "criterion": "Says what was fixed, and what will prevent it",
+     "points": 5
+    },
+    {
+     "criterion": "Is short and calm, in plain words",
+     "points": 5
+    }
+   ],
+   "model": "Hi Priya, the welcome emails stopped on Monday because the connection to your email expired. Nine families were affected. I wrote to all nine this morning.\nIt's working again, and I've run all of the tests. I've also added an alert, so next time I'll know within an hour."
+  },
+  {
+   "type": "write",
+   "title": "The handover page",
+   "prompt": "Write a short handover for the welcome workflow, so that somebody could run it while you're away.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says what it does, from trigger to result",
+     "points": 6
+    },
+    {
+     "criterion": "Says which accounts and lists it uses, and where to look for errors",
+     "points": 5
+    },
+    {
+     "criterion": "Says what usually breaks, and what to do",
+     "points": 5
+    },
+    {
+     "criterion": "Says how to turn it off and do it by hand, with no passwords in it",
+     "points": 4
+    }
+   ],
+   "model": "What it does: when a family sends the enquiry form, it checks for a duplicate, adds a row to the list, and sends the welcome email for that subject.\nAccounts: the form, the list and the email all belong to Bright Path. Priya can give access.\nErrors: open the tool's History page each Friday. Forms should equal rows plus \"Needs a person\".\nUsually breaks: renamed columns, expired connections. Connect again, then run the five tests.\nTo stop it: switch it off on the workflow's page. By hand: add the family to the list, and send the right template from \"Welcome emails\"."
+  }
+ ],
+ "lesson": "automation-03-running",
+ "pass": 80
+}

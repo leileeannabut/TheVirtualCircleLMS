@@ -1,7 +1,7 @@
 {
  "title": "Draft the Filing Set",
  "skill": "Complaints, summonses, cover sheets and pre-filing checks",
- "minutes": 15,
+ "minutes": 25,
  "brief": "You're preparing the filing set for Davies v. Northline Freight, Inc. in Los Angeles Superior Court. The attorney reviews and signs everything.",
  "tasks": [
   {
@@ -136,6 +136,64 @@
     }
    ],
    "why": "The prayer for relief says what the plaintiff asks the court for."
+  },
+  {
+   "type": "sort",
+   "title": "Fact or conclusion?",
+   "prompt": "Sort each sentence.",
+   "points": 20,
+   "buckets": [
+    "Belongs in the facts",
+    "Not a plain fact"
+   ],
+   "items": [
+    {
+     "text": "\"The light facing Plaintiff was green.\"",
+     "bucket": 0,
+     "why": "Something that can be proved."
+    },
+    {
+     "text": "\"Defendant was obviously reckless.\"",
+     "bucket": 1,
+     "why": "An opinion, and a legal conclusion."
+    },
+    {
+     "text": "\"Plaintiff missed six weeks of work.\"",
+     "bucket": 0,
+     "why": "Can be proved with an employer's letter."
+    },
+    {
+     "text": "\"The truck struck the driver's side of Plaintiff's car.\"",
+     "bucket": 0,
+     "why": "A plain fact."
+    },
+    {
+     "text": "\"Defendant's awful behavior ruined everything.\"",
+     "bucket": 1,
+     "why": "Emotional, and can't be proved."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write the fact paragraphs",
+   "prompt": "Turn these notes into three numbered fact paragraphs, starting with paragraph 5. One fact in each, no opinions: \"Aug 14 2025, about 8:10 am. Jordan driving north on Main St. Light was green for Jordan. Northline truck went through the red and hit the driver's side.\"",
+   "points": 24,
+   "rubric": [
+    {
+     "criterion": "Three separate numbered paragraphs, in the order things happened",
+     "points": 8
+    },
+    {
+     "criterion": "Gives the date, time, place, the light and the impact correctly",
+     "points": 8
+    },
+    {
+     "criterion": "Uses plain facts, with no opinions or emotional words",
+     "points": 8
+    }
+   ],
+   "model": "5. On August 14, 2025, at about 8:10 a.m., Plaintiff Jordan Davies was driving north on Main Street.\n\n6. The traffic light facing Plaintiff was green.\n\n7. A truck owned by Defendant Northline Freight, Inc. entered the intersection against a red light and struck the driver's side of Plaintiff's car."
   }
  ],
  "lesson": "day-3-drafting-pleadings",

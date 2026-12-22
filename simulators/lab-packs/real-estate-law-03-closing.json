@@ -1,0 +1,218 @@
+{
+ "title": "Closing Week at Willow Lane",
+ "skill": "Countdown, settlement math, wire fraud, recording and final letters",
+ "minutes": 30,
+ "brief": "It's the week of July 13. Lena Ortiz closes on July 15 on 18 Willow Lane. Keystone Title runs the closing. You prepare and check. The attorney decides.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "The countdown",
+   "prompt": "Put the week in order.",
+   "points": 10,
+   "steps": [
+    "The title list is clear, and the insurance is in place",
+    "The lender sends the Closing Disclosure",
+    "You compare the numbers with the contract",
+    "Lena does the final walk-through",
+    "Everyone signs",
+    "The deed is recorded"
+   ],
+   "why": "Each step depends on the one before."
+  },
+  {
+   "type": "fields",
+   "title": "Cash to close",
+   "prompt": "Work it out.",
+   "points": 12,
+   "source": {
+    "title": "The numbers",
+    "text": "Price: $340,000\nLena's costs: $9,000\nLoan: $272,000\nDeposit already paid: $5,000\nSeller's credit after the inspection: $2,000"
+   },
+   "fields": [
+    {
+     "label": "Price plus costs",
+     "kind": "money",
+     "accept": [
+      "349000"
+     ],
+     "why": "340,000 + 9,000."
+    },
+    {
+     "label": "Cash to close",
+     "kind": "money",
+     "accept": [
+      "70000"
+     ],
+     "why": "349,000 - 272,000 - 5,000 - 2,000."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Share the tax",
+   "prompt": "Property tax is paid at the end of the year. Sam pays for his days.",
+   "points": 12,
+   "source": {
+    "title": "Tax",
+    "text": "Tax for the year: $3,650 (365 days)\nSam's days: 195"
+   },
+   "fields": [
+    {
+     "label": "Tax per day",
+     "kind": "money",
+     "accept": [
+      "10"
+     ],
+     "why": "3,650 / 365."
+    },
+    {
+     "label": "Sam's share",
+     "kind": "money",
+     "accept": [
+      "1950"
+     ],
+     "why": "195 x 10."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the statement",
+   "prompt": "THE CONTRACT: price $340,000, deposit $5,000, $2,000 credit agreed on June 12. Mark the lines to question.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "Price: $340,000",
+     "bad": false,
+     "why": "Matches."
+    },
+    {
+     "text": "Deposit: $0",
+     "bad": true,
+     "why": "Lena paid $5,000."
+    },
+    {
+     "text": "Seller credit: none",
+     "bad": true,
+     "why": "$2,000 was agreed in the June 12 amendment."
+    },
+    {
+     "text": "Loan: $272,000",
+     "bad": false,
+     "why": "Matches the lender's papers."
+    },
+    {
+     "text": "\"Document courier fee: $395\". Not on any earlier estimate",
+     "bad": true,
+     "why": "Ask what it is."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The new wire details",
+   "prompt": "Two days before closing: \"Hi Lena, Keystone has changed banks. Please wire $70,000 to the account below by noon.\" Lena forwards it to you. What do you do first?",
+   "points": 10,
+   "options": [
+    {
+     "text": "Reply to the email and ask Keystone to confirm",
+     "best": false,
+     "feedback": "The thief will confirm it."
+    },
+    {
+     "text": "Tell her to send half",
+     "best": false,
+     "feedback": "Half would be gone."
+    },
+    {
+     "text": "Call the phone number in the email",
+     "best": false,
+     "feedback": "It's theirs, too."
+    },
+    {
+     "text": "Call Lena and stop the wire, then call Keystone on the number from the first letter",
+     "best": true,
+     "feedback": "Stop, then check with a known number."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "The money has gone",
+   "prompt": "Another client has already sent a wire to a fake account, 20 minutes ago. What now?",
+   "points": 10,
+   "steps": [
+    "Tell the attorney immediately",
+    "The client calls her bank to recall the wire",
+    "The title company contacts the receiving bank",
+    "Report it at ic3.gov",
+    "Collect and save each email"
+   ],
+   "why": "Minutes matter."
+  },
+  {
+   "type": "sort",
+   "title": "Done or not?",
+   "prompt": "Which of these can you really mark as done?",
+   "points": 12,
+   "buckets": [
+    "Done",
+    "Not yet"
+   ],
+   "items": [
+    {
+     "text": "The deed was sent to the county",
+     "bucket": 1,
+     "why": "Wait for the recording number."
+    },
+    {
+     "text": "The deed was recorded: number and date in the file",
+     "bucket": 0,
+     "why": "Proof."
+    },
+    {
+     "text": "Sam's mortgage was paid. No release in the record yet",
+     "bucket": 1,
+     "why": "Follow up until it's released."
+    },
+    {
+     "text": "Lena confirmed that her copies arrived",
+     "bucket": 0,
+     "why": "Complete."
+    },
+    {
+     "text": "The title policy is \"on its way\"",
+     "bucket": 1,
+     "why": "It isn't here."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "The wire warning",
+   "prompt": "Write a short message to Lena in closing week. She'll wire $70,000 to Keystone Title. Tell her how to do it safely.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says that bank details never change by email",
+     "points": 6
+    },
+    {
+     "criterion": "Says to call on a number she already had, not one from an email",
+     "points": 6
+    },
+    {
+     "criterion": "Asks her to confirm when it's sent, and says you'll check that it arrived",
+     "points": 4
+    },
+    {
+     "criterion": "Is short, calm and in plain words",
+     "points": 4
+    }
+   ],
+   "model": "Hi Lena, one important step this week. Before you wire the $70,000, please call Keystone Title on the number from your first letter, and read the account details back to them.\nOur bank details and Keystone's never change by email. If you get an email that says they have, don't send anything. Call me.\nTell me when you've sent it, and I'll check that it arrived."
+  }
+ ],
+ "lesson": "real-estate-law-03-closing",
+ "pass": 80
+}

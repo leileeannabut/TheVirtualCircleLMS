@@ -1,0 +1,224 @@
+{
+ "title": "Joy's Interview",
+ "skill": "Preparation, STAR stories, hard questions and follow-up",
+ "minutes": 30,
+ "brief": "It's Thursday. Joy has an interview with Dana Hale of Hale Law, at 10 AM Eastern. The firm is missing calls from new clients during hearings. Help her prepare and answer.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "Tell a STAR story",
+   "prompt": "Put Joy's story in order.",
+   "points": 10,
+   "steps": [
+    "\"A family arrived at midnight, and their room was double-booked.\"",
+    "\"I was alone at the desk, and had to find them a bed.\"",
+    "\"I called two hotels, and arranged a taxi.\"",
+    "\"They had a room in 40 minutes, and came back the next year.\""
+   ],
+   "why": "Situation, task, action, result."
+  },
+  {
+   "type": "choose",
+   "title": "Tell me about yourself",
+   "prompt": "Which answer should Joy give?",
+   "points": 10,
+   "options": [
+    {
+     "text": "\"I'm hardworking, passionate and a fast learner.\"",
+     "best": false,
+     "feedback": "Words without proof."
+    },
+    {
+     "text": "\"I'm a VA trained in legal intake. I spent five years on a hotel front desk, with about 60 calls a shift. You're missing calls, and that's what I do well.\"",
+     "best": true,
+     "feedback": "Now, before, why here."
+    },
+    {
+     "text": "\"It's all in my profile.\"",
+     "best": false,
+     "feedback": "It sounds as if you don't care."
+    },
+    {
+     "text": "\"I was born in a small town, and I have two brothers…\"",
+     "best": false,
+     "feedback": "It isn't a life story."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Which story?",
+   "prompt": "Match the question to the story that answers it.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "\"Tell me about an upset customer.\"",
+     "right": "The double booking at midnight"
+    },
+    {
+     "left": "\"When did something go wrong because of you?\"",
+     "right": "The wake-up call she forgot, and her new checklist"
+    },
+    {
+     "left": "\"How do you handle pressure?\"",
+     "right": "The day when two people were ill"
+    },
+    {
+     "left": "\"Can you learn our software?\"",
+     "right": "The new booking system she learned in a week"
+    }
+   ],
+   "why": "Four stories cover most questions."
+  },
+  {
+   "type": "spot",
+   "title": "Check the set-up",
+   "prompt": "Ten minutes before the call. Mark what to fix.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "The window is behind her",
+     "bad": true,
+     "why": "Her face will be dark."
+    },
+    {
+     "text": "Headphones on, notifications off",
+     "bad": false,
+     "why": "Good."
+    },
+    {
+     "text": "A full script is taped to the screen",
+     "bad": true,
+     "why": "She'll sound as if she's reading. Use keywords."
+    },
+    {
+     "text": "Phone charged, with Ms. Hale's number",
+     "bad": false,
+     "why": "A good backup."
+    },
+    {
+     "text": "She plans to join at 10:00 exactly",
+     "bad": true,
+     "why": "Join five minutes early."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "No legal experience",
+   "prompt": "Dana says, \"You've never worked in a law firm.\" What does Joy say?",
+   "points": 10,
+   "options": [
+    {
+     "text": "\"That doesn't matter.\"",
+     "best": false,
+     "feedback": "It matters to Dana."
+    },
+    {
+     "text": "\"That's right. I've handled private information and upset people for five years, and I've trained on case files. Would a short paid trial help?\"",
+     "best": true,
+     "feedback": "Honest, with proof and an offer."
+    },
+    {
+     "text": "\"Yes I have, for two years.\"",
+     "best": false,
+     "feedback": "It isn't true."
+    },
+    {
+     "text": "\"I know. I'm sorry.\"",
+     "best": false,
+     "feedback": "It confirms the worry."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Ask or avoid?",
+   "prompt": "Which questions should Joy ask in the first interview?",
+   "points": 12,
+   "buckets": [
+    "Good to ask",
+    "Not now"
+   ],
+   "items": [
+    {
+     "text": "\"What would a good first month look like?\"",
+     "bucket": 0,
+     "why": "It shows that she's thinking about results."
+    },
+    {
+     "text": "\"How soon can I take time off?\"",
+     "bucket": 1,
+     "why": "Not as a first question."
+    },
+    {
+     "text": "\"How do you like to get updates?\"",
+     "bucket": 0,
+     "why": "Practical and useful."
+    },
+    {
+     "text": "\"What does your firm do?\"",
+     "bucket": 1,
+     "why": "It's on the website."
+    },
+    {
+     "text": "\"Is there anything that makes you unsure about me?\"",
+     "bucket": 0,
+     "why": "A chance to answer it."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "The mistake question",
+   "prompt": "Dana asks, \"Tell me about a mistake you made.\" Joy once forgot a guest's 5 AM wake-up call. The guest nearly missed a flight. She said sorry, called a taxi, and then made a checklist that the team used. Write her answer.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Owns the mistake, with no excuses or blame",
+     "points": 5
+    },
+    {
+     "criterion": "Says what she did to put it right",
+     "points": 5
+    },
+    {
+     "criterion": "Says what she changed, so that it didn't happen again",
+     "points": 5
+    },
+    {
+     "criterion": "Is short enough to say in about 45 seconds, using \"I\"",
+     "points": 5
+    }
+   ],
+   "model": "Once I forgot a guest's 5 AM wake-up call, and he nearly missed his flight. It was my mistake. I said sorry, called a taxi straight away, and phoned ahead for him. He made it. Afterward I made a checklist with all the wake-up calls for the night, and I set two alarms for each. The team started using it, and I never missed one again."
+  },
+  {
+   "type": "write",
+   "title": "The thank-you note",
+   "prompt": "Write Joy's note after the interview. Dana said that callers give up when she's in court, and that she'll decide by Tuesday. Joy has a simple message form to attach.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Thanks Dana, and mentions one thing that she said",
+     "points": 5
+    },
+    {
+     "criterion": "Offers something useful",
+     "points": 5
+    },
+    {
+     "criterion": "Mentions the next step or date",
+     "points": 5
+    },
+    {
+     "criterion": "Is about four or five lines, and doesn't beg",
+     "points": 5
+    }
+   ],
+   "model": "Hi Ms. Hale, thank you for your time today. You said that new callers give up when you're in court. I've attached a simple message form for those calls, so that each one gets a call back the same day.\nYou mentioned that you'd decide by Tuesday. I'm happy to do a short paid trial before then.\nBest, Joy"
+  }
+ ],
+ "lesson": "client-matching-02-interview",
+ "pass": 80
+}

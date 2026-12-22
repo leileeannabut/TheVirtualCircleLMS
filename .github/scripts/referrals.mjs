@@ -13,7 +13,8 @@ import { pathToFileURL } from 'node:url';
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'referrals-'));
 const put = (name, text) => { const p = path.join(tmp, name); fs.writeFileSync(p, text); return pathToFileURL(p).href; };
 const utilsUrl = put('_utils.mjs', fs.readFileSync('functions/_utils.js', 'utf8'));
-const promoUrl = put('_promo.mjs', fs.readFileSync('functions/_promo.js', 'utf8'));
+const salesUrl = put('_sales.mjs', fs.readFileSync('functions/_sales.js', 'utf8'));
+const promoUrl = put('_promo.mjs', fs.readFileSync('functions/_promo.js', 'utf8').replace("'./_sales.js'", `'${salesUrl}'`));
 const refUrl = put('referrals.mjs', fs.readFileSync('functions/api/referrals.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`));
 const api = await import(refUrl), u = await import(utilsUrl), promo = await import(promoUrl);
 

@@ -15,6 +15,7 @@
  * The site sends a few emails per request. A free Gmail account can send to about 100 people a day: when the day's
  * allowance is used up the rest are answered "unsent" and the site sends them the next day. Nothing is stored here.
  * If you change this file later: Deploy > Manage deployments > edit (pencil) > Version: New version > Deploy (the URL stays).
+ * Not sending? Open the /exec URL in a browser: it says Ready, or shows an Allow button.
  */
 
 var MAX_PER_REQUEST = 20;
@@ -53,15 +54,22 @@ function doPost(e) {
   return answer_({ results: results });
 }
 
-// Opening the /exec URL in a browser shows this: a quick way to check the deployment works.
+// Opening the /exec URL in a browser shows whether the script may send email. If it may not, the page has an Allow button:
+// press it signed in to the Gmail that made this script, tick every box, press Continue, then open the page again.
 function doGet() {
-  return answer_({ ok: true, about: 'The Virtual Circle mail sender is running. The site sends its emails here.' });
+  var info = ScriptApp.getAuthorizationInfo(ScriptApp.AuthMode.FULL), url = info.getAuthorizationUrl();
+  var needed = String(info.getAuthorizationStatus()) === 'REQUIRED' && url;
+  return HtmlService.createHtmlOutput('<div style="font:18px/1.5 Arial,sans-serif;max-width:560px;margin:40px auto;padding:0 20px;color:#0f1b4d">' + (needed
+    ? '<h2>One step left: allow this script to send email</h2><p>Use the Gmail that made this script. Tick <b>every</b> box Google shows, then press Continue.</p>'
+      + '<p><a target="_blank" style="display:inline-block;background:#5b3fc4;color:#fff;padding:14px 28px;border-radius:10px;text-decoration:none;font-weight:bold" href="' + url + '">Allow</a></p><p>Then open this page again. It should say Ready.</p>'
+    : '<h2>Ready: this script can send email</h2><p>The Virtual Circle site sends its emails from here. You can close this page.</p>') + '</div>').setTitle('The Virtual Circle mail sender');
 }
 
 // Run once from the editor: asks for permission to send email, checks SECRET, and emails you a test.
 function checkSetUp() {
   var secret = PropertiesService.getScriptProperties().getProperty('SECRET') || '';
   if (secret.length < 16) throw new Error('Add a script property SECRET of at least 16 characters first (Project Settings > Script properties).');
+  if (ScriptApp.requireAllScopes) ScriptApp.requireAllScopes(ScriptApp.AuthMode.FULL);   // asks again when a box was left unticked the first time
   var me = Session.getEffectiveUser().getEmail();
   MailApp.sendEmail({ to: me, subject: 'The Virtual Circle mail sender works', body: 'This script can send email. Emails left today: ' + MailApp.getRemainingDailyQuota() + '.', name: 'The Virtual Circle' });
   Logger.log('Test email sent to ' + me + '. Emails left today: ' + MailApp.getRemainingDailyQuota());

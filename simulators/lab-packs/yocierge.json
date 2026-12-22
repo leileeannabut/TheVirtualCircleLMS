@@ -1,7 +1,7 @@
 {
  "title": "Order Records in YoCierge",
  "skill": "Ordering and checking records through YoCierge",
- "minutes": 10,
+ "minutes": 15,
  "brief": "You need Core PT records for Jane Rivera (DOB 04/12/1988), dates of service 09/08/2026 to 11/24/2026. You have her signed HIPAA.",
  "tasks": [
   {
@@ -96,6 +96,71 @@
       "Rivera_CorePT_Records_09-08-2026_to_11-24-2026"
      ],
      "why": "Client, provider, type and the date range."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Who sent a bill?",
+   "prompt": "Jane rode in an ambulance to the ER, had a CT, and saw the ER doctor. Sort each bill.",
+   "points": 20,
+   "buckets": [
+    "Order it for this visit",
+    "Not from this visit"
+   ],
+   "items": [
+    {
+     "text": "Hospital facility charges, 09/03/2026",
+     "bucket": 0,
+     "why": "The room, supplies and tests."
+    },
+    {
+     "text": "Emergency physician group, 09/03/2026",
+     "bucket": 0,
+     "why": "Doctors often bill separately."
+    },
+    {
+     "text": "Radiology group: reading the CT, 09/03/2026",
+     "bucket": 0,
+     "why": "A separate company reads the scan."
+    },
+    {
+     "text": "Ambulance, 09/03/2026",
+     "bucket": 0,
+     "why": "Its own company and its own bill."
+    },
+    {
+     "text": "Dentist, cleaning, 03/2026",
+     "bucket": 1,
+     "why": "Before the accident and unrelated."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The missing visits",
+   "prompt": "The bill has 24 visits. The records have 19, with nothing from 10/14 to 10/26. What do you send Core PT?",
+   "points": 20,
+   "options": [
+    {
+     "text": "A message naming the patient, what you received and the exact missing dates",
+     "best": true,
+     "feedback": "Specific questions get specific answers."
+    },
+    {
+     "text": "\"The records are incomplete, please resend\"",
+     "best": false,
+     "feedback": "You'll likely get the same pages again."
+    },
+    {
+     "text": "Nothing: 19 visits is enough",
+     "best": false,
+     "feedback": "Unsupported charges weaken the demand."
+    },
+    {
+     "text": "A brand-new order for all dates",
+     "best": false,
+     "feedback": "It restarts the wait for records you already have."
     }
    ]
   }

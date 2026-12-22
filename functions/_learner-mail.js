@@ -1,6 +1,9 @@
 // 📬 Learner mail (not a routed endpoint). Automatic emails for CURRENT learners: trainees who have started (any progress
-// signal, the same list the sign-up follow-through uses: _follow-through.js PROBES). Four kinds, no admin work:
+// signal, the same list the sign-up follow-through uses: _follow-through.js PROBES), and the welcome to a new one. No admin work:
 //
+//   welcome    once an account, the moment a trainee signs up (api/register.js, { only: username }): their username, the free
+//              Suites and the way in. One that could not go out then, or an account an admin made, is sent by the next runs,
+//              up to WELCOME_HOURS after the sign-up. Nobody who signed up before this first ran (state.welcomeFrom) is written to.
 //   milestone  a Suite completed (access Passed, an admin's Mark passed), a certificate issued, work graded or released by an
 //              admin (graded_at later than submitted_at; the automatic grade given on hand-in is not an event). One email per
 //              event, never twice (the event's key is claimed). Everything one person has waiting goes in ONE email, and grades
@@ -39,16 +42,18 @@
 //   learner_inactive       (username PK, anchor, step, cycle_at, last_sent_at)
 //   learner_announcements  (id, text, by, created_at, state queued|done|expired, sent, done_at)
 //   learner_announce_sends (announcement_id, email, username, sent_at, done)                   PK (announcement_id, email)
-import { marketingConfigured, sendMarketingEmail, sendMarketingBatch, NOT_SET_UP, GMAIL_LIMIT_NOTE } from './_email.js';
+import { marketingConfigured, sendMarketingEmail, sendMarketingBatch, GMAIL_LIMIT_NOTE } from './_email.js';
 import { ensureGrowthTables, unsubToken, esc } from './_growth.js';
 import { ensureLessonOpens } from './_lesson-opens.js';
-import { accounts, allowedIn, cleanEmail, hello, PROBES, SITE } from './_follow-through.js';
+import { accounts, allowedIn, cleanEmail, hello, signedUpAt, PROBES, SITE } from './_follow-through.js';
 import { DECK_TRACKS } from './_deck-tracks.js';
 import { lessonUnlocked } from './_paywall.js';
 import { issueFor } from './api/certificates.js';
 
 export const KINDS = ['milestone', 'weekly', 'inactive', 'announce'];   // (the order a run looks at them in)
-export const KIND_LABEL = { milestone: 'Milestones', weekly: 'Weekly progress summary', inactive: 'Inactive reminder', announce: 'Announcements' };
+export const SWITCHES = ['welcome', ...KINDS];   // (each has its own switch; the welcome comes once, so it has no unsubscribe of its own, only "stop all")
+export const WELCOME_HOURS = 48;
+export const KIND_LABEL = { welcome: 'Welcome email', milestone: 'Milestones', weekly: 'Weekly progress summary', inactive: 'Inactive reminder', announce: 'Announcements' };
 const STOP_LABEL = { milestone: 'milestone emails', weekly: 'weekly summaries', inactive: 'reminders when you have been away', announce: 'announcement emails' };
 export const INACTIVE_DAYS = [7, 14, 30];
 export const CYCLE_DAYS = 45;
@@ -146,13 +151,13 @@ const suiteOf = (names, track) => names[track] || (track ? track.toLowerCase().r
 
 /* ------------------------------------------------------------------ switches and state */
 export async function kindSwitches(db) {
-    const on = Object.fromEntries(KINDS.map((k) => [k, true]));
+    const on = Object.fromEntries(SWITCHES.map((k) => [k, true]));
     try { const r = await db.prepare(`SELECT value FROM growth_settings WHERE key = ?`).bind(KINDS_KEY).first(); if (r && r.value) Object.assign(on, JSON.parse(r.value)); } catch (e) { /* all on */ }
-    for (const k of KINDS) on[k] = on[k] !== false;
+    for (const k of SWITCHES) on[k] = on[k] !== false;
     return on;
 }
 export async function setKind(db, kind, on) {
-    if (!KINDS.includes(kind)) return false;
+    if (!SWITCHES.includes(kind)) return false;
     await ensureLearnerTables(db);
     const cur = await kindSwitches(db);
     cur[kind] = !!on;
@@ -258,6 +263,15 @@ const WHY = `You are receiving this because you are training with ${SITE}.`;
 export function copyFor(kind, data, firstName) {
     const name = hello(firstName), hi = `Hi ${name || 'there'},`, menu = 'Open the course menu';
     const lessonLine = (l) => l ? `Your last lesson was ${l.title}${l.suite ? ` in the ${l.suite}` : ''}. It is waiting right where you left it.` : 'Your training is waiting right where you left it.';
+    if (kind === 'welcome') {
+        return { subject: name ? `${name}, welcome to ${SITE}` : `Welcome to ${SITE}`, paras: [hi,
+            `Welcome to ${SITE}! Your account is ready and you can start right away.`,
+            `Your username is ${data.username}. Sign in with it and your password.`, 'Here is a good way to begin:'],
+            list: ['Open the VA Foundational Suite first. It is free, and it covers the basics every virtual assistant needs.',
+                'Then try the Communication Mastery Suite. It is free too.',
+                'When you know which niche you want, open its Suite and learn it step by step.'],
+            button: 'Start my first lesson', after: ['There are no batches and no deadlines, so go at your own pace. Even ten minutes today is a good start.', 'Questions? Just reply to this email.'] };
+    }
     if (kind === 'inactive') {
         const step = data.step || 1, l = data.last;
         if (step === 1) return { subject: name ? `${name}, pick up where you left off` : 'Pick up where you left off', paras: [hi,
@@ -309,8 +323,9 @@ export function copyFor(kind, data, firstName) {
 // → { subject, text, html }. links: { all, kind } (unsubscribe URLs) or null for a test.
 export function render(kind, data, firstName, base, links, { test = false } = {}) {
     const c = copyFor(kind, data, firstName), sign = `${SITE} team`, link = base + (c.link || '/programs.html');
-    const foot = test ? `${WHY} (This is a test: a real email carries the person's own one-click unsubscribe links here.)`
-        : `${WHY} Stop ${STOP_LABEL[kind]}: ${links.kind} . Stop all emails from us: ${links.all}`;
+    const why = kind === 'welcome' ? `You are receiving this because an account was made with this address at ${SITE}. If that was not you, you can ignore this email.` : WHY;
+    const foot = test ? `${why} (This is a test: a real email carries the person's own one-click unsubscribe links here.)`
+        : `${why} ${STOP_LABEL[kind] ? `Stop ${STOP_LABEL[kind]}: ${links.kind} . ` : ''}Stop all emails from us: ${links.all}`;
     const text = [...c.paras, (c.list || []).map((x) => `- ${x}`).join('\n'), `${c.button}: ${link}`, ...(c.after || []), sign].filter(Boolean).join('\n\n') + `\n\n--\n${foot}`;
     const p = (t) => `<p style="margin:0 0 14px">${esc(t).replace(/\n/g, '<br>')}</p>`;
     const html = `<div style="background:#f6f3ff;padding:20px 10px;font-family:Arial,Helvetica,sans-serif">
@@ -321,13 +336,14 @@ ${c.paras.map(p).join('')}${c.list && c.list.length ? `<ul style="margin:0 0 14p
 <p style="margin:22px 0"><a href="${esc(link)}" style="display:inline-block;background:#f5b915;color:#0f1b4d;font-weight:bold;text-decoration:none;padding:13px 26px;border-radius:999px">${esc(c.button)}</a></p>
 ${(c.after || []).map(p).join('')}${p(sign)}
 </div>
-<div style="padding:12px 26px 20px;border-top:1px solid #e4e2f0;font-size:12px;line-height:1.5;color:#6b7394">${esc(WHY)} ${test ? 'This is a test: a real email carries the person\'s own one-click unsubscribe links here.'
-        : `<a href="${esc(links.kind)}" style="color:#2545d3">Stop ${esc(STOP_LABEL[kind])}</a> · <a href="${esc(links.all)}" style="color:#2545d3">Stop all emails from us</a>`}</div>
+<div style="padding:12px 26px 20px;border-top:1px solid #e4e2f0;font-size:12px;line-height:1.5;color:#6b7394">${esc(why)} ${test ? 'This is a test: a real email carries the person\'s own one-click unsubscribe links here.'
+        : `${STOP_LABEL[kind] ? `<a href="${esc(links.kind)}" style="color:#2545d3">Stop ${esc(STOP_LABEL[kind])}</a> · ` : ''}<a href="${esc(links.all)}" style="color:#2545d3">Stop all emails from us</a>`}</div>
 </div></div>`;
     return { subject: c.subject, text, html };
 }
 // Sample data for the admin's test email (nothing is read from or written to anyone's record).
 export const SAMPLE = {
+    welcome: { username: 'your_username' },
     inactive: { step: 1, last: { title: 'Case Management Training Day 2', suite: 'Case Management Suite' } },
     weekly: { range: 'Dec 7 to Dec 13', lessons: 3, tools: 1, handedIn: 2, scores: [{ title: 'Client Intake Quiz', score: 90 }, { title: 'Case Notes Activity', score: 85 }],
         certificates: [], next: { title: 'Case Management Training Day 3', suite: 'Case Management Suite' } },
@@ -335,7 +351,7 @@ export const SAMPLE = {
     announce: { text: 'New practice activities are now open in the Case Management Suite. Sign in to try them this week.' }
 };
 export async function sendTest(env, base, to, kind) {
-    const addr = cleanEmail(to), k = KINDS.includes(kind) ? kind : '';
+    const addr = cleanEmail(to), k = SWITCHES.includes(kind) ? kind : '';
     if (!k) return { ok: false, error: 'Choose which email to test.' };
     if (!addr) return { ok: false, error: 'Type the email address the test should go to.' };
     if (!marketingConfigured(env)) return { ok: false, error: 'Email is not set up yet (add the Gmail script in Cloudflare: GMAIL_SCRIPT_URL and GMAIL_SCRIPT_SECRET; or Postmark), so no test can be sent.' };
@@ -361,21 +377,27 @@ export async function queueAnnouncement(env, text, by) {
 /* ------------------------------------------------------------------ the run */
 // One run. → { status ok|skipped|error, note, changed, sent: { kind: n } }
 // manual: "Run now" (no MIN_GAP_MINUTES wait). now, budgetMs, sendTimeoutMs: for the checks.
-export async function runLearnerMail(env, base, { manual = false, now = new Date(), budgetMs = BUDGET_MS, sendTimeoutMs = SEND_TIMEOUT_MS } = {}) {
+// only: a username that just signed up: their welcome and nothing else, outside the schedule (its state is left alone).
+export async function runLearnerMail(env, base, { manual = false, only = '', now = new Date(), budgetMs = BUDGET_MS, sendTimeoutMs = SEND_TIMEOUT_MS } = {}) {
     const db = env.TRAINING_DB, began = Date.now();
     if (!db || !env.DB) return { status: 'skipped', note: 'No database.' };
     await ensureLearnerTables(db);
     const nowMs = now.getTime(), iso = now.toISOString(), day = iso.slice(0, 10);
     const before = await readState(db);
-    if (!manual && before.at && nowMs - Date.parse(before.at) < MIN_GAP_MINUTES * 60000) return { status: 'ok', note: 'Checked a short while ago.', changed: 0 };
+    if (!manual && !only && before.at && nowMs - Date.parse(before.at) < MIN_GAP_MINUTES * 60000) return { status: 'ok', note: 'Checked a short while ago.', changed: 0 };
     const state = { ...before, at: iso, by: manual ? 'run now' : 'schedule', fails: before.fails || {} };
     if (!state.milestonesFrom) state.milestonesFrom = iso;   // (milestones from before this first ran are never sent)
+    if (!state.welcomeFrom) state.welcomeFrom = iso.slice(0, 19) + 'Z';   // (nor a welcome to anyone who signed up before it; sign-up times are kept to the second)
     const on = await kindSwitches(db);
-    const sent = Object.fromEntries(KINDS.map((k) => [k, 0]));
+    const sent = Object.fromEntries(SWITCHES.map((k) => [k, 0]));
+    if (only) {
+        const job = await db.prepare(`SELECT enabled FROM growth_jobs WHERE job = 'learner_mail'`).first().catch(() => null);
+        if (!on.welcome || (job && !job.enabled) || !marketingConfigured(env) || !base) return { status: 'skipped', note: 'The welcome email is off, or email is not set up.', changed: 0, sent };
+    }
     const finish = async (status, note, changed = 0) => {
         state.status = status; state.note = note;
-        if (KINDS.some((k) => sent[k])) state.lastSentAt = iso;
-        await writeState(db, state).catch(() => {});
+        if (SWITCHES.some((k) => sent[k])) state.lastSentAt = iso;
+        if (!only) await writeState(db, state).catch(() => {});
         return { status, note, changed, sent };
     };
     // announcements older than ANNOUNCE_DAYS are dropped whatever else happens (old news)
@@ -385,7 +407,7 @@ export async function runLearnerMail(env, base, { manual = false, now = new Date
         return finish('skipped', `Email is not set up yet (add the Gmail script in Cloudflare: GMAIL_SCRIPT_URL and GMAIL_SCRIPT_SECRET; or Postmark), so nothing was sent.${q ? ` ${q} announcement(s) wait and go out once it is (within ${ANNOUNCE_DAYS} days of posting).` : ''}`);
     }
     if (!base) return finish('skipped', 'No site address yet: set the canonical URL (SEO tab) or open the Growth page once, so the emails can link back.');
-    if (!KINDS.some((k) => on[k])) return finish('ok', 'Every kind of learner email is switched off.');
+    if (!SWITCHES.some((k) => on[k])) return finish('ok', 'Every kind of learner email is switched off.');
 
     const P = await people(env);
     const names = await suiteNames(db);
@@ -450,6 +472,19 @@ export async function runLearnerMail(env, base, { manual = false, now = new Date
     };
     const may = (u, kind) => !done.has(low(u.username)) && !isOff(P.off, u, cleanEmail(u.email), kind) && (state.fails[u.username] || 0) < MAX_FAILS;
     const going = () => room > 0 && !halt.stop && !timeUp();
+
+    // 0. the welcome: accounts of the last WELCOME_HOURS that have not had it (only: the one that just signed up)
+    if (on.welcome && !capped) {
+        const fresh = P.allowed.filter((u) => (only ? u.username === only : signedUpAt(u) >= Date.parse(state.welcomeFrom) && nowMs - signedUpAt(u) < WELCOME_HOURS * 3600000) && may(u, 'welcome'));
+        if (fresh.length) {
+            const had = new Set((await rows(db.prepare(`SELECT username FROM learner_mail_sends WHERE kind = 'welcome' AND day >= ?`).bind(isoOf(nowMs - (WELCOME_HOURS + 24) * 3600000).slice(0, 10)))).map((r) => low(r.username)));
+            for (const u of fresh.reverse()) {   // (oldest first)
+                if (!going()) break;
+                if (!had.has(low(u.username))) outcome(u, 'welcome', await deliver(u, 'welcome', ['signup'], async () => ({ username: u.username })));
+            }
+        }
+    }
+    if (only) return finish(halt.failed ? 'error' : 'ok', halt.failed || (sent.welcome ? 'The welcome email was sent.' : 'No welcome email was due.'), sent.welcome);
 
     // 1. milestones
     if (on.milestone && !capped) {
@@ -623,7 +658,7 @@ export async function runLearnerMail(env, base, { manual = false, now = new Date
     }
 
     // a person whose sends failed MAX_FAILS times on runs where others went through is stopped, like a refused address
-    const total = KINDS.reduce((a, k) => a + sent[k], 0);
+    const total = SWITCHES.reduce((a, k) => a + sent[k], 0);
     for (const [name, n] of Object.entries(state.fails)) {
         if (n >= MAX_FAILS && total) {
             const u = P.allowed.find((x) => x.username === name);
@@ -632,8 +667,8 @@ export async function runLearnerMail(env, base, { manual = false, now = new Date
         }
     }
     if (halt.failed && !halt.stop && total) halt.failed = '';   // (one address's own trouble while the rest went through)
-    const bits = KINDS.filter((k) => sent[k]).map((k) => `${KIND_LABEL[k].toLowerCase()}: ${sent[k]}`);
-    const off = KINDS.filter((k) => !on[k]).map((k) => KIND_LABEL[k].toLowerCase());
+    const bits = SWITCHES.filter((k) => sent[k]).map((k) => `${KIND_LABEL[k].toLowerCase()}: ${sent[k]}`);
+    const off = SWITCHES.filter((k) => !on[k]).map((k) => KIND_LABEL[k].toLowerCase());
     let note = (total ? `${total} email(s) sent (${bits.join(', ')}).` : 'No learner emails due.')
         + (refusedN ? ` ${refusedN} address(es) refused and never written to again.` : '') + (own ? ` ${own} address(es) stopped after ${MAX_FAILS} failed tries.` : '')
         + (unsure ? ` ${unsure} earlier email(s) could not be confirmed and were not sent again.` : '')
@@ -655,7 +690,7 @@ export async function summary(env) {
     const job = await db.prepare(`SELECT enabled FROM growth_jobs WHERE job = 'learner_mail'`).first().catch(() => null);
     const state = await readState(db);
     const kinds = {};
-    for (const k of KINDS) {
+    for (const k of SWITCHES) {
         if (k === 'announce') kinds[k] = { on: on[k], sent: await count(`SELECT COUNT(*) AS n FROM learner_announce_sends WHERE done = 1`), today: await count(`SELECT COUNT(*) AS n FROM learner_announce_sends WHERE done = 1 AND sent_at >= ?`, day) };
         else kinds[k] = { on: on[k], sent: await emails(k), today: await emails(k, ' AND day = ?', day) };
     }

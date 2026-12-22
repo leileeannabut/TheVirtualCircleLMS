@@ -14,9 +14,6 @@ let __heartbeatVisibilityHandler = null;
 let liveDataIntervalId = null;
 let __activitiesCache = [];
 let __submissionsCache = [];
-let __mySubmissionsCache = [];
-let __currentAnswerActivity = null;
-let __activityStartTime = null;
 let __currentDetailActivity = null;
 // Fallback base64 seal if local favicon file fails to load
 const AGENCY_LOGO = "";   // no seal on this platform
@@ -36,10 +33,7 @@ function clearSession() {
 
 // 1. NAVIGATION & ROLE VIEW SWITCHING
 const VIEW_LABELS = {
-    'trainee-landing': 'Dashboard',
-    'trainee-activities': 'Activities & Practice', 'admin-activities': 'Manage Activities',
-    'trainee-grades': 'Grades & Submissions', 'admin-grades': 'Check & Release Grades',
-    'trainee-lectures': 'Recorded Lectures', 'admin-lectures': 'Manage Lectures'
+    'admin-activities': 'Manage Activities', 'admin-grades': 'Check & Release Grades', 'admin-lectures': 'Manage Lectures'
 };
 let __currentViewLabel = null;
 
@@ -64,23 +58,21 @@ function switchView(viewId) {
             target.classList.add('view-fade-in');
             target.addEventListener('animationend', () => target.classList.remove('view-fade-in'), { once: true });
         }
-        if (navBtn) navBtn.classList.add('active');
+        const over = document.getElementById('master-control-page');   // (a dashboard panel opened since: its own entry is lit)
+        if (navBtn && !(over && over.classList.contains('open'))) navBtn.classList.add('active');
 
-        if (viewId === 'admin-activities' || viewId === 'trainee-activities') {
+        if (viewId === 'admin-activities') {
             loadActivitiesData();
         }
-        if ((viewId === 'trainee-landing' || viewId === 'admin-grades') && Date.now() - __liveDataAt > 5000) {   // (not again if the live polling just did)
+        if (viewId === 'admin-grades' && Date.now() - __liveDataAt > 5000) {   // (not again if the live polling just did)
             __liveDataAt = Date.now();   // the live polling's next refresh is a minute from now
             loadProgressData();
             loadLeaderboardData();
         }
-        if (viewId === 'trainee-grades') {
-            loadTraineeGrades();
-        }
         if (viewId === 'admin-grades') {
             loadAdminSubmissions();
         }
-        if (viewId === 'trainee-lectures' || viewId === 'admin-lectures') {
+        if (viewId === 'admin-lectures') {
             loadLecturesData();
         }
     }
@@ -104,7 +96,6 @@ function applySessionUI() {
     const session = getSession();
     const gate = document.getElementById('auth-gate');
     const title = document.getElementById('portal-title');
-    const traineeSidebar = document.getElementById('sidebar-trainee');
     const adminSidebar = document.getElementById('sidebar-admin');
 
     // app.js/portal.js now run on multiple pages (dedicated login pages,
@@ -113,7 +104,6 @@ function applySessionUI() {
     // doesn't throw on a page that simply doesn't have a sidebar or title.
     if (!session) {
         if (gate) gate.classList.add('open');
-        if (traineeSidebar) traineeSidebar.classList.add('hidden');
         if (adminSidebar) adminSidebar.classList.add('hidden');
         if (title) title.innerText = 'THE VIRTUAL CIRCLE TRAINING AND RESOURCE CENTER';
         stopLiveDataPolling();
@@ -137,7 +127,6 @@ function applySessionUI() {
 
     if (session.userType === 'Admin') {
         if (adminSidebar) adminSidebar.classList.remove('hidden');
-        if (traineeSidebar) traineeSidebar.classList.add('hidden');
         document.body.classList.add('admin-merged');
         const adminFooter = document.getElementById('session-footer-admin');
         if (adminFooter) adminFooter.innerHTML = `
@@ -148,15 +137,6 @@ function applySessionUI() {
         // so the numbers, the Trainee Progress Tracker, the submissions and the standings are
         // all on the one screen now.
         if (typeof switchView === 'function' && document.getElementById('view-admin-grades')) switchView('admin-grades');
-    } else {
-        if (traineeSidebar) traineeSidebar.classList.remove('hidden');
-        if (adminSidebar) adminSidebar.classList.add('hidden');
-        const traineeFooter = document.getElementById('session-footer-trainee');
-        if (traineeFooter) traineeFooter.innerHTML = `
-            <div class="session-user-tag text-center mb-2">Signed in as: <b>${session.fullName || session.username}</b></div>
-            <button class="w-full border-2 border-red-200 text-red-700 bg-white hover:bg-red-50 py-2.5 rounded-full text-sm font-bold" onclick="logoutSession()">Log Out</button>
-        `;
-        if (typeof switchView === 'function' && document.getElementById('view-trainee-landing')) switchView('trainee-landing');
     }
 }
 
@@ -187,7 +167,7 @@ function logoutSession() {
 let __liveDataAt = 0, __liveDataVisibilityHandler = null;
 function startLiveDataPolling() {
     stopLiveDataPolling(); // idempotent
-    const shown = () => ['trainee-progress-bar', 'leaderboard-body', 'admin-leaderboard-body', 'admin-progress-tracker-body']
+    const shown = () => ['admin-leaderboard-body', 'admin-progress-tracker-body']
         .some(id => { const el = document.getElementById(id); return !!el && !el.closest('[hidden]'); });   // (a table kept in the page but hidden, like the old grading tools, needs no refresh)
     const tick = () => {
         if (document.hidden || !shown() || Date.now() - __liveDataAt < LIVE_DATA_INTERVAL_MS - 1000) return;   // (a second start right after the first doesn't ask again)
@@ -331,18 +311,13 @@ function exitMasterControl() {
     document.getElementById('master-control-page').classList.remove('open');
 }
 const MC_TAB_LABELS = {
-    overview: 'Master Control — Overview', registrations: 'Master Control — Registrations',
-    users: 'Master Control — Users', monitoring: 'Master Control — Monitoring',
-    'activity-logs': 'Master Control — Activity Logs', announce: 'Master Control — Announcements & Alerts',
-    access: 'Master Control — Access Control', 'program-access': 'Master Control — Program Access & Access Requests'
+    overview: 'Admin Dashboard — Overview', registrations: 'Admin Dashboard — Registrations',
+    users: 'Admin Dashboard — Users', monitoring: 'Admin Dashboard — Monitoring',
+    'activity-logs': 'Admin Dashboard — Activity Logs', announce: 'Admin Dashboard — Announcements & Alerts',
+    finance: 'Admin Dashboard — Finance', access: 'Admin Dashboard — Access Control', 'program-access': 'Admin Dashboard — Program Access & Access Requests'
 };
 function showAdminDashTab(tab) {
-    __currentViewLabel = MC_TAB_LABELS[tab] || ('Master Control — ' + tab);
-    // Each tab button names its own tab (the row also holds plain links, so counting positions picked the wrong one).
-    document.querySelectorAll('.mc-tab').forEach((t) => {
-        const m = (t.getAttribute('onclick') || '').match(/showAdminDashTab\('([^']+)'\)/);
-        t.classList.toggle('active', !!m && m[1] === tab);
-    });
+    __currentViewLabel = MC_TAB_LABELS[tab] || ('Admin Dashboard — ' + tab);
     document.querySelectorAll('.mc-pane').forEach(p => p.classList.remove('active'));
     // the admin menu on the left names the open panel too
     document.querySelectorAll('.view-nav-btn').forEach(b => b.classList.remove('active'));
@@ -1101,78 +1076,6 @@ function openAddActivityModal() {
 }
 function openAddLectureModal() { document.getElementById('modal-add-lecture').classList.add('open'); }
 
-// Opens the in-page answer form for an activity — questions are answered,
-// submitted, and (where objective) graded without ever leaving this modal.
-function openAnswerActivityModal(activityId) {
-    const activity = __activitiesCache.find(a => a.id === activityId);
-    if (!activity) { showToast('Activity not found.', 'error'); return; }
-
-    __currentAnswerActivity = activity;
-    __activityStartTime = Date.now();
-    document.getElementById('answer-activity-title').innerText = activity.title;
-    document.getElementById('sub-notes-input').value = '';
-
-    const metaEl = document.getElementById('answer-activity-meta');
-    if (metaEl) {
-        const deadlineText = activity.open_deadline
-            ? 'No deadline'
-            : (activity.deadline ? `Due ${formatDate(activity.deadline)}` : 'No deadline');
-        metaEl.innerHTML = `
-            ${activity.instructions ? `<div class="admin-tile" style="text-align:left;margin-bottom:10px;"><div style="font-weight:800;font-size:11px;color:var(--navy);margin-bottom:4px;">Instructions</div><div style="font-size:12px;white-space:pre-wrap;">${escapeHtml(activity.instructions)}</div></div>` : ''}
-            <div class="text-[10px] text-violet-600 font-bold uppercase mb-2">${escapeHtml(deadlineText)}</div>
-        `;
-    }
-
-    const container = document.getElementById('answer-activity-questions');
-    const questions = Array.isArray(activity.questions) ? activity.questions : [];
-
-    if (questions.length === 0) {
-        container.innerHTML = `
-            <div>
-                <label>Your Response</label>
-                <textarea class="q-answer-input" data-qid="general" rows="6" style="width:100%;" placeholder="Type your response here..."></textarea>
-            </div>
-        `;
-    } else {
-        container.innerHTML = questions.map((q, i) => {
-            let fieldHtml = '';
-            if (q.type === 'mcq') {
-                fieldHtml = (q.choices || []).map(c => `
-                    <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;text-transform:none;margin-bottom:6px;">
-                        <input type="radio" name="q-${q.id}" class="q-answer-input" data-qid="${q.id}" value="${escapeHtml(c)}">
-                        ${escapeHtml(c)}
-                    </label>
-                `).join('');
-            } else if (q.type === 'truefalse') {
-                fieldHtml = `
-                    <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;text-transform:none;margin-bottom:6px;">
-                        <input type="radio" name="q-${q.id}" class="q-answer-input" data-qid="${q.id}" value="true"> True
-                    </label>
-                    <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;text-transform:none;">
-                        <input type="radio" name="q-${q.id}" class="q-answer-input" data-qid="${q.id}" value="false"> False
-                    </label>
-                `;
-            } else if (q.type === 'short') {
-                fieldHtml = `<input type="text" class="q-answer-input" data-qid="${q.id}" style="width:100%;" placeholder="Your answer...">`;
-            } else {
-                fieldHtml = `<textarea class="q-answer-input" data-qid="${q.id}" rows="4" style="width:100%;" placeholder="Type your response here..."></textarea>`;
-            }
-            return `
-                <div class="admin-tile" style="text-align:left;">
-                    ${q.scenario ? `<div style="font-size:11px;color:#64748b;font-style:italic;white-space:pre-wrap;margin-bottom:8px;border-left:3px solid #cbd5e1;padding-left:8px;">${escapeHtml(q.scenario)}</div>` : ''}
-                    <div style="font-weight:800;font-size:12px;color:var(--navy);margin-bottom:8px;">
-                        ${i + 1}. ${escapeHtml(q.prompt)}
-                        <span style="font-weight:600;color:#94a3b8;font-size:10px;">(${q.points} pt${q.points === 1 ? '' : 's'})</span>
-                    </div>
-                    ${fieldHtml}
-                </div>
-            `;
-        }).join('');
-    }
-
-    document.getElementById('modal-answer-activity').classList.add('open');
-}
-
 // Was this objective answer right? An admin has the answer key (q.correctAnswer); a trainee doesn't (it is stripped from what
 // they get), so a graded submission carries the server's verdict per question (sub.question_results[id].correct).
 // null: not known (a trainee's submission not graded yet).
@@ -1362,8 +1265,7 @@ async function openGradeModal(submissionId) {
 // ACTIVITIES & LESSON DECKS (backed by /api/activities)
 async function loadActivitiesData() {
     const adminContainer = document.getElementById('admin-days-accordion');
-    const traineeContainer = document.getElementById('trainee-days-accordion');
-    if (!adminContainer && !traineeContainer) return;
+    if (!adminContainer) return;
 
     try {
         const res = await fetch('/api/activities', { credentials: 'include' });
@@ -1371,24 +1273,10 @@ async function loadActivitiesData() {
         if (!data.success) throw new Error(data.error || 'Failed to load activities.');
         __activitiesCache = data.activities || [];
 
-        if (adminContainer) renderAdminActivities(__activitiesCache);
-
-        if (traineeContainer) {
-            let mySubmissions = [];
-            const session = getSession();
-            if (session && session.userType !== 'Admin') {
-                try {
-                    const subRes = await fetch('/api/submissions', { credentials: 'include' });
-                    const subData = await subRes.json();
-                    if (subData.success) mySubmissions = subData.submissions;
-                } catch (e) { /* non-fatal — activities still render without submission status */ }
-            }
-            renderTraineeActivities(__activitiesCache, mySubmissions);
-        }
+        renderAdminActivities(__activitiesCache);
     } catch (e) {
         const msg = `<div class="text-xs text-red-500 p-4">Failed to load: ${escapeHtml(e.message)}</div>`;
-        if (adminContainer) adminContainer.innerHTML = msg;
-        if (traineeContainer) traineeContainer.innerHTML = msg;
+        adminContainer.innerHTML = msg;
     }
 }
 
@@ -1431,83 +1319,6 @@ function renderAdminActivities(activities) {
                                     </div>
                                 </div>
                                 ${isDeck ? '' : `<span class="status-pill ${statusClass} flex-shrink-0">${escapeHtml(item.status || 'Draft')}</span>`}
-                            </div>
-                        `;
-                    }).join('')}
-                </div>
-            </div>
-        `;
-    }
-    container.innerHTML = html;
-}
-
-function renderTraineeActivities(activities, mySubmissions) {
-    const container = document.getElementById('trainee-days-accordion');
-    if (!container) return;
-
-    if (!activities || activities.length === 0) {
-        container.innerHTML = `<div class="text-xs text-slate-500 p-4">No activities or lesson decks have been posted yet.</div>`;
-        return;
-    }
-
-    // submissions come back newest-first from the API, so the first match per activity is the latest attempt
-    const subByActivity = new Map();
-    (mySubmissions || []).forEach(s => {
-        if (!subByActivity.has(s.activity_id)) subByActivity.set(s.activity_id, s);
-    });
-
-    const groups = new Map();
-    activities.forEach(a => {
-        if (!groups.has(a.day_label)) groups.set(a.day_label, []);
-        groups.get(a.day_label).push(a);
-    });
-
-    let html = '';
-    for (const [day, items] of groups) {
-        html += `
-            <div class="pdf-card border-l-4 border-navy">
-                <div class="section-head">${escapeHtml(day)}</div>
-                <div class="space-y-3">
-                    ${items.map(item => {
-                        if (item.type === 'Deck') {
-                            // Preview card only — the actual deck opens in the draggable pane on click.
-                            return `
-                                <div class="flex justify-between items-center p-3 bg-slate-50 rounded border cursor-pointer hover:border-navy hover:bg-blue-50 transition" onclick="viewDeck(${item.id}, '${escapeJs(item.title)}', '${escapeJs(item.file_url || '')}')">
-                                    <div class="flex items-center gap-3">
-                                        <div style="width:34px;height:34px;border-radius:6px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;">\ud83d\udcd1</div>
-                                        <div>
-                                            <span class="text-xs font-bold text-navy block">${escapeHtml(item.title)}</span>
-                                            <span class="text-[10px] text-slate-500">Lesson Deck &middot; Click to preview</span>
-                                        </div>
-                                    </div>
-                                    <span class="text-blue-600 text-xs font-bold uppercase flex-shrink-0">Preview &rarr;</span>
-                                </div>
-                            `;
-                        }
-
-                        const sub = subByActivity.get(item.id);
-                        let actionHtml;
-                        if (sub && sub.status === 'Graded') {
-                            actionHtml = `<span class="status-pill status-approved">Graded &middot; ${sub.score}%</span>`;
-                        } else if (sub) {
-                            actionHtml = `<span class="status-pill status-pending">Submitted &middot; Awaiting Grade</span>`;
-                        } else if (item.status === 'Closed') {
-                            actionHtml = `<span class="status-pill status-closed">Closed</span>`;
-                        } else {
-                            actionHtml = `<button onclick="openAnswerActivityModal(${item.id})" class="bg-violet-500 hover:bg-violet-600 text-white px-3 py-1 rounded text-xs font-bold uppercase">Answer &amp; Submit</button>`;
-                        }
-
-                        const deadlineText = item.open_deadline
-                            ? 'No deadline'
-                            : (item.deadline ? `Due ${formatDate(item.deadline)}` : 'No deadline');
-
-                        return `
-                            <div class="flex justify-between items-center p-3 bg-slate-50 rounded border">
-                                <div>
-                                    <span class="text-xs font-bold text-navy block">${escapeHtml(item.title)}</span>
-                                    <span class="text-[10px] text-violet-600 font-bold">${escapeHtml(deadlineText)}</span>
-                                </div>
-                                ${actionHtml}
                             </div>
                         `;
                     }).join('')}
@@ -1645,7 +1456,6 @@ async function loadLecturesData() {
         const data = await res.json().catch(() => null);
         if (!data || !data.success) return;
         __lecturesCache = data.lectures || [];
-        renderLectureList('trainee-lectures-list', false);
         renderLectureList('admin-lectures-list', true);
     } catch (e) { /* leave whatever was last rendered */ }
 }
@@ -1955,28 +1765,12 @@ async function loadProgressData() {
         const data = await res.json();
         if (!res.ok || !data.success) return;
 
-        if (data.scope === 'trainee') {
-            renderTraineeProgress(data.trainee, data.batch);
-        } else if (data.scope === 'admin') {
+        if (data.scope === 'admin') {
             renderAdminProgress(data);
         }
     } catch (e) {
         console.warn('Failed to load progress data', e);
     }
-}
-
-function renderTraineeProgress(trainee, batch) {
-    const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-    const setWidth = (id, pct) => { const el = document.getElementById(id); if (el) el.style.width = pct + '%'; };
-
-    setText('trainee-progress-pct', trainee.pct + '%');
-    setWidth('trainee-progress-bar', trainee.pct);
-    setText('trainee-progress-detail', `${trainee.completed} of ${trainee.total} activities completed`);
-    setText('trainee-progress-pct-card', trainee.pct + '%'); // stat card mirror, same value
-
-    setText('trainee-completed-card', `${trainee.completed}/${trainee.total}`);
-    // (no batch progress: the course is self-paced, so a trainee's own progress is the one shown; the API's batch
-    // figures stay for compatibility and are not displayed)
 }
 
 function renderAdminProgress(data) {
@@ -2017,7 +1811,6 @@ async function loadLeaderboardData() {
         const res = await fetch('/api/leaderboard', { credentials: 'include' });
         const data = await res.json();
         if (!res.ok || !data.success) return;
-        renderLeaderboard(data.leaderboard, 'leaderboard-body', 'leaderboard-updated');
         renderLeaderboard(data.leaderboard, 'admin-leaderboard-body', 'admin-leaderboard-updated');
     } catch (e) {
         console.warn('Failed to load leaderboard', e);
@@ -2408,48 +2201,6 @@ async function saveNewLecture() {
     }
 }
 
-// Collects everything typed/selected in the answer modal and submits it —
-// answered, submitted, and (where objective) graded, all without a file upload.
-async function confirmSubmission() {
-    if (!__currentAnswerActivity) { closeModals(); return; }
-
-    const answers = [];
-    document.querySelectorAll('#answer-activity-questions .q-answer-input').forEach(input => {
-        if (input.type === 'radio') {
-            if (input.checked) answers.push({ questionId: input.dataset.qid, response: input.value });
-        } else {
-            const val = input.value.trim();
-            if (val) answers.push({ questionId: input.dataset.qid, response: val });
-        }
-    });
-
-    const notes = document.getElementById('sub-notes-input').value.trim();
-    const activity = __currentAnswerActivity;
-    // Sent regardless of whether the backend currently stores it — see the
-    // note in submissions.js about the pending time_spent_seconds column.
-    const timeSpentSeconds = __activityStartTime ? Math.round((Date.now() - __activityStartTime) / 1000) : null;
-
-    try {
-        await postJson('/api/submissions', {
-            action: 'SUBMIT',
-            activityId: activity.id,
-            activityTitle: activity.title,
-            answers,
-            notes,
-            timeSpentSeconds
-        });
-        closeModals();
-        __currentAnswerActivity = null;
-        __activityStartTime = null;
-        showToast('Submitted for grading!', 'success');
-        loadActivitiesData();
-        loadProgressData();
-        loadLeaderboardData();
-    } catch (e) {
-        showToast(e.message, 'error');
-    }
-}
-
 async function releaseGrade() {
     const modal = document.getElementById('modal-grade-submission');
     const submissionId = modal.dataset.submissionId;
@@ -2479,86 +2230,11 @@ async function releaseGrade() {
     }
 }
 
-// ===== TRAINEE: MY GRADES & SUBMISSIONS =====
-async function loadTraineeGrades() {
-    const body = document.getElementById('trainee-grades-body');
-    if (!body) return;
-
-    try {
-        const res = await fetch('/api/submissions', { credentials: 'include' });
-        const data = await res.json();
-        if (!data.success) throw new Error(data.error || 'Failed to load submissions.');
-        __mySubmissionsCache = data.submissions;
-
-        if (!data.submissions.length) {
-            body.innerHTML = `<tr><td colspan="6" class="text-xs text-slate-400 p-4">You haven't submitted anything yet.</td></tr>`;
-            return;
-        }
-
-        body.innerHTML = data.submissions.map(s => {
-            const statusPill = s.status === 'Graded'
-                ? `<span class="status-pill status-approved">Graded</span>`
-                : `<span class="status-pill status-pending">Needs Review</span>`;
-            const grade = (s.status === 'Graded' && s.score !== null && s.score !== undefined)
-                ? `<span class="font-mono font-bold text-emerald-700">${s.score} / 100</span>`
-                : `<span class="text-slate-400">&mdash;</span>`;
-            const feedbackText = s.feedback || (s.status === 'Graded' ? '' : 'Awaiting review');
-            return `
-                <tr>
-                    <td class="font-bold">${escapeHtml(s.activity_title)}</td>
-                    <td>${formatDate(s.submitted_at)}</td>
-                    <td>${statusPill}</td>
-                    <td>${grade}</td>
-                    <td class="text-xs text-slate-500 italic">${escapeHtml(feedbackText)}</td>
-                    <td style="white-space:nowrap;">
-                        <button class="mini-btn" onclick="viewMySubmissionDetail(${s.id})">Details</button>
-                        <button class="mini-btn approve" onclick="downloadSubmissionReport(${s.id})">PDF</button>
-                    </td>
-                </tr>
-            `;
-        }).join('');
-
-        const hasPerfectScore = data.submissions.some(s => s.status === 'Graded' && Number(s.score) === 100);
-        if (hasPerfectScore) celebratePerfectGrade();
-    } catch (e) {
-        body.innerHTML = `<tr><td colspan="6" class="text-xs text-red-500 p-4">Failed to load: ${escapeHtml(e.message)}</td></tr>`;
-    }
-}
-
-// Read-only detail view for a trainee's own past submission — same
-// per-question breakdown the admin sees, minus grading controls.
-async function viewMySubmissionDetail(submissionId) {
-    const sub = __mySubmissionsCache.find(s => s.id === submissionId);
-    if (!sub) { showToast('Submission not found.', 'error'); return; }
-
-    if (!__activitiesCache.length) {
-        try {
-            const res = await fetch('/api/activities', { credentials: 'include' });
-            const data = await res.json();
-            if (data.success) __activitiesCache = data.activities;
-        } catch (e) { /* detail view still works without the answer-key cross-reference */ }
-    }
-
-    document.getElementById('my-submission-subtitle').innerText = sub.activity_title;
-    const metaEl = document.getElementById('my-submission-meta');
-    const scoreText = (sub.status === 'Graded' && sub.score !== null && sub.score !== undefined)
-        ? `${sub.score} / 100`
-        : 'Awaiting review';
-    metaEl.innerHTML = `Submitted ${escapeHtml(formatDate(sub.submitted_at))} &middot; Status: ${escapeHtml(sub.status)} &middot; Score: ${escapeHtml(String(scoreText))}`;
-
-    const activity = __activitiesCache.find(a => a.id === sub.activity_id);
-    document.getElementById('my-submission-answers').innerHTML = renderAiReviewHtml(sub, false) + renderSubmissionAnswersHtml(sub, activity);
-    document.getElementById('modal-my-submission').dataset.submissionId = submissionId;
-    document.getElementById('modal-my-submission').classList.add('open');
-}
-
-// Generates a PDF report for a submission — works from either cache
-// (__submissionsCache for admins, __mySubmissionsCache for trainees),
-// whichever the calling context has populated. Same underlying content
+// Generates a PDF report for a submission. Same underlying content
 // as the on-screen detail views (renderSubmissionAnswersHtml /
 // buildSubmissionReportLines), just laid out for print.
 async function downloadSubmissionReport(submissionId) {
-    const sub = __submissionsCache.find(s => s.id === submissionId) || __mySubmissionsCache.find(s => s.id === submissionId);
+    const sub = __submissionsCache.find(s => s.id === submissionId);
     if (!sub) { showToast('Submission not found.', 'error'); return; }
 
     if (!window.jspdf || !window.jspdf.jsPDF) {
@@ -2682,210 +2358,6 @@ async function downloadSubmissionReport(submissionId) {
     const safeTitle = (sub.activity_title || 'activity').replace(/[^a-z0-9]+/gi, '_').toLowerCase();
     doc.save(`${safeTrainee}_${safeTitle}_report.pdf`);
     playSound('notification');
-}
-
-// ===== PERFECT SCORE CELEBRATION (confetti + 10s rock "Auld Lang Syne") =====
-// Fires every time the Grades & Submissions view is opened while at least
-// one graded submission is a perfect 100 — see loadTraineeGrades() above.
-function celebratePerfectGrade() {
-    showConfettiCelebration();
-    showPerfectScoreBanner();
-    playRockAuldLangSyne();
-}
-
-function showPerfectScoreBanner() {
-    const banner = document.createElement('div');
-    banner.textContent = '🎉 Perfect Score! 🎉';
-    banner.style.cssText = `
-        position: fixed; top: 90px; left: 50%; transform: translateX(-50%) scale(0.85);
-        background: linear-gradient(135deg, #5b3fc4, #dc2626);
-        color: #fff; font-family: 'Plus Jakarta Sans', Arial, sans-serif;
-        font-size: 22px; font-weight: 900; letter-spacing: 0.03em;
-        padding: 14px 32px; border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.35);
-        z-index: 9998; opacity: 0; transition: opacity 0.4s ease, transform 0.4s ease;
-        pointer-events: none;
-    `;
-    document.body.appendChild(banner);
-    requestAnimationFrame(() => {
-        banner.style.opacity = '1';
-        banner.style.transform = 'translateX(-50%) scale(1)';
-    });
-    setTimeout(() => {
-        banner.style.opacity = '0';
-        banner.style.transform = 'translateX(-50%) scale(0.9)';
-        setTimeout(() => banner.remove(), 450);
-    }, 3200);
-}
-
-function showConfettiCelebration() {
-    const canvas = document.createElement('canvas');
-    canvas.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:9997;';
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    document.body.appendChild(canvas);
-    const ctx2d = canvas.getContext('2d');
-
-    const colors = ['#5b3fc4', '#facc15', '#22c55e', '#3b82f6', '#ec4899', '#ffffff', '#dc2626'];
-    const particles = [];
-    const count = 180;
-    for (let i = 0; i < count; i++) {
-        particles.push({
-            x: Math.random() * canvas.width,
-            y: -20 - Math.random() * canvas.height * 0.5,
-            w: 6 + Math.random() * 6,
-            h: 10 + Math.random() * 8,
-            color: colors[Math.floor(Math.random() * colors.length)],
-            speedY: 2 + Math.random() * 3,
-            speedX: (Math.random() - 0.5) * 2,
-            rotation: Math.random() * 360,
-            rotSpeed: (Math.random() - 0.5) * 10
-        });
-    }
-
-    let frame = 0;
-    const maxFrames = 60 * 6; // ~6 seconds at 60fps
-    function animate() {
-        ctx2d.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach(p => {
-            p.y += p.speedY;
-            p.x += p.speedX;
-            p.rotation += p.rotSpeed;
-            ctx2d.save();
-            ctx2d.translate(p.x, p.y);
-            ctx2d.rotate(p.rotation * Math.PI / 180);
-            ctx2d.fillStyle = p.color;
-            ctx2d.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-            ctx2d.restore();
-        });
-        frame++;
-        if (frame < maxFrames) {
-            requestAnimationFrame(animate);
-        } else {
-            canvas.remove();
-        }
-    }
-    animate();
-}
-
-// Original rock-style arrangement of the traditional "Auld Lang Syne"
-// melody (public domain — Robert Burns, 1788) — not a reproduction of any
-// particular recording or copyrighted arrangement. ~10 seconds: drums,
-// bass power chords, and a distorted lead carrying the tune.
-function makeRockDistortionCurve(amount) {
-    const samples = 44100;
-    const curve = new Float32Array(samples);
-    const deg = Math.PI / 180;
-    for (let i = 0; i < samples; i++) {
-        const x = (i * 2) / samples - 1;
-        curve[i] = ((3 + amount) * x * 20 * deg) / (Math.PI + amount * Math.abs(x));
-    }
-    return curve;
-}
-
-function playRockAuldLangSyne() {
-    let c;
-    try {
-        c = new (window.AudioContext || window.webkitAudioContext)();
-    } catch (e) { return; }
-
-    const BPM = 150;
-    const beatSec = 60 / BPM;
-
-    const distortion = c.createWaveShaper();
-    distortion.curve = makeRockDistortionCurve(320);
-    distortion.oversample = '4x';
-
-    function leadNote(freq, beat, durBeats, gain) {
-        const t0 = c.currentTime + beat * beatSec;
-        const dur = durBeats * beatSec * 0.92;
-        const osc = c.createOscillator();
-        const g = c.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(freq, t0);
-        g.gain.setValueAtTime(0.0001, t0);
-        g.gain.exponentialRampToValueAtTime(gain, t0 + 0.015);
-        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-        osc.connect(distortion).connect(g).connect(c.destination);
-        osc.start(t0);
-        osc.stop(t0 + dur + 0.05);
-    }
-
-    function powerChordHit(freq, beat, durBeats, gain) {
-        const t0 = c.currentTime + beat * beatSec;
-        const dur = durBeats * beatSec * 0.9;
-        [freq, freq * 1.5].forEach(f => {
-            const osc = c.createOscillator();
-            const g = c.createGain();
-            osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(f, t0);
-            g.gain.setValueAtTime(0.0001, t0);
-            g.gain.exponentialRampToValueAtTime(gain, t0 + 0.01);
-            g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-            osc.connect(distortion).connect(g).connect(c.destination);
-            osc.start(t0);
-            osc.stop(t0 + dur + 0.05);
-        });
-    }
-
-    function kick(beat) {
-        const t0 = c.currentTime + beat * beatSec;
-        const osc = c.createOscillator();
-        const g = c.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(150, t0);
-        osc.frequency.exponentialRampToValueAtTime(45, t0 + 0.12);
-        g.gain.setValueAtTime(0.9, t0);
-        g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.15);
-        osc.connect(g).connect(c.destination);
-        osc.start(t0);
-        osc.stop(t0 + 0.2);
-    }
-
-    function noiseHit(beat, dur, gain, filterFreq, isHat) {
-        const t0 = c.currentTime + beat * beatSec;
-        const bufferSize = Math.max(1, Math.floor(c.sampleRate * dur));
-        const buffer = c.createBuffer(1, bufferSize, c.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
-        const noise = c.createBufferSource();
-        noise.buffer = buffer;
-        const filter = c.createBiquadFilter();
-        filter.type = isHat ? 'highpass' : 'bandpass';
-        filter.frequency.value = filterFreq;
-        const g = c.createGain();
-        g.gain.setValueAtTime(gain, t0);
-        g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
-        noise.connect(filter).connect(g).connect(c.destination);
-        noise.start(t0);
-    }
-    const snare = beat => noiseHit(beat, 0.15, 0.5, 1800, false);
-    const hihat = (beat, open) => noiseHit(beat, open ? 0.18 : 0.05, 0.18, 8000, true);
-
-    // Driving 4-beat drum pattern, looped across the whole piece.
-    for (let b = 0; b < 26; b += 4) {
-        kick(b); kick(b + 2);
-        snare(b + 1); snare(b + 3);
-        for (let h = 0; h < 4; h += 0.5) hihat(b + h, h === 3.5);
-    }
-
-    // Bass / power chords — simple I-IV-V-I progression under the melody.
-    const C3 = 130.81, F3 = 174.61, G3 = 196.00;
-    [
-        { f: C3, b: 0, d: 4 }, { f: F3, b: 4, d: 4 }, { f: G3, b: 8, d: 4 }, { f: C3, b: 12, d: 4 },
-        { f: C3, b: 16, d: 4 }, { f: F3, b: 20, d: 4 }, { f: C3, b: 24, d: 2 }
-    ].forEach(n => powerChordHit(n.f, n.b, n.d, 0.22));
-
-    // Lead melody — the traditional Auld Lang Syne tune, transposed to C major.
-    const C5 = 523.25, D5 = 587.33, E5 = 659.25, F5 = 698.46, G5 = 783.99, G4 = 392.00;
-    [
-        { f: G4, b: 0, d: 1 }, { f: C5, b: 1, d: 1 }, { f: C5, b: 2, d: 1 }, { f: D5, b: 3, d: 1 },
-        { f: C5, b: 4, d: 1 }, { f: F5, b: 5, d: 1 }, { f: E5, b: 6, d: 2 },
-        { f: C5, b: 8, d: 1 }, { f: C5, b: 9, d: 1 }, { f: D5, b: 10, d: 1 }, { f: C5, b: 11, d: 1 },
-        { f: G5, b: 12, d: 1 }, { f: F5, b: 13, d: 2 },
-        { f: C5, b: 16, d: 1 }, { f: E5, b: 17, d: 1 }, { f: D5, b: 18, d: 1 }, { f: C5, b: 19, d: 1 },
-        { f: D5, b: 20, d: 1 }, { f: C5, b: 21, d: 3 },
-        { f: C5, b: 24, d: 2 }
-    ].forEach(n => leadNote(n.f, n.b, n.d, 0.28));
 }
 
 // ===== ADMIN: SUBMITTED ACTIVITIES & GRADING =====
@@ -3098,7 +2570,7 @@ async function loadProgramAccess() {
 }
 const PA_HIDDEN = ['REVISED CM TRAINING', 'REVISED EA PA TRAINING', 'CALENDAR MANAGEMENT TRAINING'];   // keep in step with ARCHIVED_TOPICS in programs.html (same list; a different name because programs.html loads app.js into the same global scope)
 // the programs' names as Virtual Circle Training Hub shows them (PROGRAM_NAMES in programs.html)
-const PA_NAMES = { 'STANDARD TRAINING': 'Legal VA Foundational Suite', 'CM TRAINING': 'Case Management Suite', 'REVISED CM TRAINING': 'Revised Case Management Suite', 'PROPERTY DAMAGE': 'Property Damage Claims Suite', 'MEDSUM AND DEMAND': 'Medsum & Demand Suite', 'LIEN NEGOTIATION': 'Lien Negotiator Suite', 'SETTLEMENTS CLOSING': 'Closing Specialist Suite', 'HEALTH SUBRO': 'Health Subro Suite', 'LIEN VERIFICATION': 'Lien Verification Suite', 'IMMIGRATION LAW': 'Immigration Law Suite', 'EA  PA TRAINING-OUTSOURCED MANP': 'Executive/Personal Assistant Suite' };
+const PA_NAMES = { 'AGENTIC AI': 'Agentic AI Suite', 'STANDARD TRAINING': 'Legal VA Foundational Suite', 'CM TRAINING': 'Case Management Suite', 'REVISED CM TRAINING': 'Revised Case Management Suite', 'PROPERTY DAMAGE': 'Property Damage Claims Suite', 'MEDSUM AND DEMAND': 'Medsum & Demand Suite', 'LIEN NEGOTIATION': 'Lien Negotiator Suite', 'SETTLEMENTS CLOSING': 'Closing Specialist Suite', 'HEALTH SUBRO': 'Health Subro Suite', 'LIEN VERIFICATION': 'Lien Verification Suite', 'IMMIGRATION LAW': 'Immigration Law Suite', 'EA  PA TRAINING-OUTSOURCED MANP': 'Executive/Personal Assistant Suite', 'REAL ESTATE LAW': 'Real Estate Law Suite', 'CLIENT INTERVIEW PREP': 'Client Matching Essentials Suite', 'SOCIAL MEDIA MANAGEMENT': 'Social Media Management Suite', 'BOOKKEEPING': 'Bookkeeping Suite', 'WEBSITE MANAGEMENT': 'Website Management Suite', 'LEAD GENERATION OUTREACH': 'Lead Generation & Outreach Suite', 'AUTOMATION UPSKILL': 'Automation Upskill Suite' };
 const paName = (key) => PA_NAMES[key] || ((__paTopics.find(t => t.key === key) || {}).name) || key;
 const paIsSuspended = (st) => String(st || '').startsWith('Suspended');
 const paPillClass = (st) => paIsSuspended(st) ? 'suspended' : st === 'Free' ? 'approved' : String(st || '').toLowerCase();
@@ -3271,12 +2743,6 @@ function renderProgramAccess() {
                 <tbody>${first.map(traineeRows).join('')}</tbody></table></div>
             ${first.length < g.users.length ? `<p class="pa-more" style="margin:10px 12px 12px;font-size:14px;font-weight:600;color:#334155;"><button type="button" class="btn-ghost" id="pa-show-all" onclick="paShowAll()">Show all ${g.users.length} trainees</button> Showing the first ${first.length}. The search above finds anyone.</p>` : ''}</details>`;
     };
-    const trainerSection = trainers.length ? `<details class="pa-batch pa-trainers" data-key="trainers" ontoggle="paToggle(this)"${isOpen('trainers', false) ? ' open' : ''}>
-            <summary><span class="pa-caret" aria-hidden="true">▶</span><span class="pa-title">🧑‍🏫 Admins</span>
-                <span class="pa-chip">${trainers.length} ${trainers.length === 1 ? 'admin' : 'admins'}</span><span class="pa-chip sus">every program, no grant needed</span></summary>
-            <div class="mc-table-wrap pa-table-wrap"><table class="mc-table pa-table">
-                <thead><tr><th style="width:30%;">Admin</th><th>Username</th><th>Email</th><th>Program access</th></tr></thead>
-                <tbody>${trainers.map(u => `<tr><td class="pa-who"><div class="pa-name">${escapeHtml(u.fullName)}</div></td><td>${escapeHtml(u.username)}</td><td class="mc-sub">${escapeHtml(u.email || '')}</td><td>${u.status === 'Suspended' ? '<span class="mc-pill suspended">account suspended</span>' : '<span class="mc-pill approved">All programs</span>'}</td></tr>`).join('')}</tbody></table></div></details>` : '';
     box.innerHTML = toolbar + batches.map(batchSection).join('');   // no Trainers section here: trainers need no grants, and they are listed once, under 👥 Accounts (the Users list)
 }
 // typing in a search box waits a moment before the list is drawn again (it used to redraw on every letter)

@@ -1,0 +1,249 @@
+{
+ "title": "A Week at Fern and Oak",
+ "skill": "Sorting transactions, categories, records and safe payments",
+ "minutes": 25,
+ "brief": "You keep the books for Fern and Oak, a flower shop owned by Lila. She's on the accrual basis. You record and prepare. Lila approves payments, and her accountant, Mr. Osei, answers tax questions.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Which family?",
+   "prompt": "Put each item in its family.",
+   "points": 12,
+   "buckets": [
+    "Asset",
+    "Liability",
+    "Income",
+    "Expense"
+   ],
+   "items": [
+    {
+     "text": "$3,100 in the checking account",
+     "bucket": 0,
+     "why": "The business owns it."
+    },
+    {
+     "text": "A customer still owes $450 for table flowers",
+     "bucket": 0,
+     "why": "Money owed to the shop is an asset."
+    },
+    {
+     "text": "$1,900 on the business credit card",
+     "bucket": 1,
+     "why": "The shop has to pay it back."
+    },
+    {
+     "text": "Sales tax collected in May",
+     "bucket": 1,
+     "why": "It's held for the state."
+    },
+    {
+     "text": "A $90 bouquet, sold for cash",
+     "bucket": 2,
+     "why": "Earned from the shop's work."
+    },
+    {
+     "text": "Shop rent for May",
+     "bucket": 3,
+     "why": "A cost of running the shop."
+    },
+    {
+     "text": "A $20 bank fee",
+     "bucket": 3,
+     "why": "Small, but still a cost."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Who does it?",
+   "prompt": "Match each job to the right person.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Matches receipts to charges",
+     "right": "You, the bookkeeper"
+    },
+    {
+     "left": "Says if a cooler can be deducted",
+     "right": "Mr. Osei, the accountant"
+    },
+    {
+     "left": "Approves this week's payments",
+     "right": "Lila, the owner"
+    },
+    {
+     "left": "Sends an invoice that is late",
+     "right": "The supplier's billing clerk"
+    }
+   ],
+   "why": "You keep good records. You don't give tax advice or release payments alone."
+  },
+  {
+   "type": "fields",
+   "title": "Read the receipt",
+   "prompt": "Enter what the record needs.",
+   "points": 12,
+   "source": {
+    "title": "Receipt",
+    "text": "GREEN STEM WHOLESALE\nMay 6, 2026 · Order 2281\nFloral foam, 4 cases ... $72.00\nRibbon, 10 rolls ....... $38.50\nSales tax .............. $8.84\nTOTAL .................. $119.34\nPaid: Visa ending 0142"
+   },
+   "fields": [
+    {
+     "label": "Who was paid?",
+     "kind": "text",
+     "accept": [
+      "Green Stem Wholesale",
+      "Green Stem"
+     ],
+     "why": "Copy the name as it's printed."
+    },
+    {
+     "label": "Total amount",
+     "kind": "money",
+     "accept": [
+      "119.34"
+     ],
+     "why": "The total, with tax, is what the card was charged."
+    },
+    {
+     "label": "Which category: Supplies, Software or Advertising?",
+     "kind": "text",
+     "accept": [
+      "Supplies"
+     ],
+     "why": "Foam and ribbon are used up in the work."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Income or not?",
+   "prompt": "Money came in. Is it income?",
+   "points": 12,
+   "buckets": [
+    "Income",
+    "Not income"
+   ],
+   "items": [
+    {
+     "text": "A $1,200 wedding package, delivered and paid",
+     "bucket": 0,
+     "why": "Earned."
+    },
+    {
+     "text": "A $10,000 bank loan",
+     "bucket": 1,
+     "why": "It must be paid back."
+    },
+    {
+     "text": "$2,000 moved from savings to checking",
+     "bucket": 1,
+     "why": "A transfer between her own accounts."
+    },
+    {
+     "text": "$5,000 that Lila put in from her own money",
+     "bucket": 1,
+     "why": "It's her investment, so it's equity."
+    },
+    {
+     "text": "A $25 delivery fee",
+     "bucket": 0,
+     "why": "Earned from a service."
+    },
+    {
+     "text": "A $500 deposit for a wedding in October",
+     "bucket": 1,
+     "why": "Not earned until the flowers are delivered."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check a week's records",
+   "prompt": "A helper did these entries. Mark the ones that need fixing.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "May 2: Transfer to savings $800. Category: Expense",
+     "bad": true,
+     "why": "A transfer isn't an expense."
+    },
+    {
+     "text": "May 3: Instagram ads $60. Category: Advertising. Receipt attached",
+     "bad": false,
+     "why": "Clear and complete."
+    },
+    {
+     "text": "May 4: Lunch $41. Category: Meals. No note, no receipt",
+     "bad": true,
+     "why": "Who was it with, and what for? Get the receipt too."
+    },
+    {
+     "text": "May 5: Groceries for Lila's home $96. Category: Supplies",
+     "bad": true,
+     "why": "Personal spending is an owner's draw."
+    },
+    {
+     "text": "May 6: Green Stem Wholesale $119.34. Category: Supplies. Receipt attached",
+     "bad": false,
+     "why": "Matches the receipt."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The bank details email",
+   "prompt": "\"Hi, Green Stem here. We changed banks. Please send Friday's $640 to the new account below.\" What do you do?",
+   "points": 10,
+   "options": [
+    {
+     "text": "Update the details, since the amount is right",
+     "best": false,
+     "feedback": "Thieves often know the real amount."
+    },
+    {
+     "text": "Pay half now and half later",
+     "best": false,
+     "feedback": "You would lose half."
+    },
+    {
+     "text": "Call Green Stem on the number from an old invoice, and tell Lila",
+     "best": true,
+     "feedback": "The only safe check is a contact you already trust."
+    },
+    {
+     "text": "Reply and ask them to confirm",
+     "best": false,
+     "feedback": "If the email is fake, the reply goes to the thief."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "The weekly question list",
+   "prompt": "Write one short message to Lila about these charges: May 3, SQ*1147, $36.20. May 5, Amazon, $112.90. May 8, transfer to J. Reyes, $250.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Lists all three, with dates and amounts",
+     "points": 6
+    },
+    {
+     "criterion": "Asks one clear question about what each was for",
+     "points": 5
+    },
+    {
+     "criterion": "Is short, friendly and easy to answer on a phone",
+     "points": 5
+    },
+    {
+     "criterion": "Doesn't guess at the category or accuse anyone",
+     "points": 4
+    }
+   ],
+   "model": "Hi Lila, three charges I couldn't place this week:\n1) May 3, SQ*1147, $36.20\n2) May 5, Amazon, $112.90\n3) May 8, transfer to J. Reyes, $250\nWhat was each one for? A few words is plenty, and a photo of the receipt if you have it. Thank you!"
+  }
+ ],
+ "lesson": "bookkeeping-01-basics",
+ "pass": 80
+}
