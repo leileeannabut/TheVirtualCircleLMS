@@ -5,6 +5,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm';
 import keys2 from './cms-keys-2.mjs';
 import keys3 from './cms-keys-3.mjs';
+import { FAIR, WRONG } from './cms-wordings.mjs';
 const dir = path.join(process.cwd(), 'simulators', 'cms');
 const ctx = vm.createContext({ console }); ctx.window = ctx;
 for (const f of ['cms-core.js', 'petition.js', 'lead.js', 'matter.js', 'lien.js', 'client.js', 'campaign.js', 'ledger.js', 'realty.js', 'order.js', 'support.js', 'care.js', 'claimant.js', 'estate.js', 'decree.js', 'mark.js', 'closing.js', 'site.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f });
@@ -103,5 +104,16 @@ const MISTAKES = [
 ];
 for (const [id, t, spoil, re] of MISTAKES) { const sys = SYSTEMS[id], s = new Store(sys, { epoch: DATES[0] }); SOLVE[id][t](s, s.D); spoil(s, s.D); const g = grade(sys.tasks[t - 1], s), hit = g.items.find((i) => re.test(i.t)); if (!hit || hit.ok) fail(`${id} ${t}: the mistake "${re}" isn't caught`); }
 console.log(`${n} solved tasks, ${MISTAKES.length} mistakes checked.`);
+const worded = ([id, t, type, rid, body]) => {
+    const sys = SYSTEMS[id], s = new Store(sys, { epoch: '2026-12-21' }); SOLVE[id][t](s, s.D); let n = 0;
+    if (type === 'cap') { s.update('post', rid, { caption: body }); n = 1; } else if (type === 'addr') { s.update('order', rid, { address: body }); n = 1; }
+    else if (type === 'desc') s.added('product').forEach((p) => { s.update('product', p.id, { desc: body }); n++; });
+    else if (type === 'task') s.added('task').forEach((p) => { s.update('task', p.id, { notes: body }); n++; });
+    else s.all('activity').filter((a) => s.isNew('activity', a) && a.type === type && (!rid || a.rid === rid)).forEach((a) => { s.update('activity', a.id, { body, subject: '' }); n++; });
+    const g = grade(sys.tasks[t - 1], s); return { n, score: g.score, lost: g.items.filter((i) => !i.ok).map((i) => i.t).join('; ') };
+};
+for (const x of FAIR) { const r = worded(x); if (!r.n || r.score !== 100) fail(`${x[0]} ${x[1]}: a fair answer scored ${r.score} (${r.lost || 'nothing to reword'}): “${x[4]}”`); }
+for (const x of WRONG) { const r = worded(x); if (!r.n || r.score === 100) fail(`${x[0]} ${x[1]}: a mistake cost nothing: “${x[4]}”`); }
+console.log(`${FAIR.length} fair wordings and ${WRONG.length} mistakes in words graded.`);
 if (bad) { console.log(`${bad} failure(s).`); process.exit(1); }
 console.log('Client management simulators: every answer key holds.');

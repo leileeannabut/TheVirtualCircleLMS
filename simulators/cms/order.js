@@ -46,7 +46,7 @@ const tasks = [
             [15, 'Stock and reorder point are right', (q) => q.added('product', (p) => H.is(p.stock, 25) && H.is(p.reorder, 8)).length > 0, ''],
             [10, 'The collection and supplier are right', (q) => q.added('product', (p) => p.kind === 'Kitchen' && /loom/i.test(p.vendor || '')).length > 0, ''],
             [20, 'The description covers the linen, pockets, strap and washing', (q) => q.added('product', (p) => /linen/i.test(p.desc || '') && /pocket/i.test(p.desc) && /strap|adjust/i.test(p.desc) && /wash/i.test(p.desc)).length > 0, ''],
-            [10, 'It claims nothing extra', (q) => q.added('product', (p) => (p.desc || '').length > 30 && !/organic|handmade|hand-made|waterproof|100%|stain|eco|sustainab/i.test(p.desc)).length > 0, 'Only what Wren told you.'],
+            [10, 'It claims nothing extra', (q) => q.added('product', (p) => (p.desc || '').length > 30 && !/organic|handmade|hand-made|waterproof|100%|stain|\beco(\b|log|friend)|sustainab/i.test(p.desc)).length > 0, 'Only what Wren told you.'],
             [10, 'It is still a Draft', (q) => q.added('product', (p) => p.status === 'Draft').length > 0, ''],
             [15, 'Wren has a review task today, linked to it', (q, D) => H.todo(q, /Wren/, D.today, (t) => !!t.product && q.isNew('product', { id: t.product })), '']
         ] },
@@ -63,7 +63,7 @@ const tasks = [
     { id: 3, level: 'Core', title: 'Change an address before it ships', from: 'Wren Halloway, Store owner', skill: 'Order edits',
         brief: () => `Declan Moss wrote about order 1052. Please read the email on the order and take care of it.\n\n• Change the address on the order, and on Declan’s customer record too, so it’s right next time.\n• Don’t ship it yet: give Milo a High priority task for today, linked to the order, with the new address, so the label is printed again.\n• Email Declan to confirm the new address.`,
         checks: [
-            [25, 'The order goes to 316 Harbor St, Apt 2', (q) => /316 harbor st/i.test(q.get('order', 'o2').address) && /apt\.? ?2|#2|unit 2/i.test(q.get('order', 'o2').address) && /04008/.test(q.get('order', 'o2').address), 'Include the apartment and the ZIP code.'],
+            [25, 'The order goes to 316 Harbor St, Apt 2', (q) => /316 harbor st(reet)?\b/i.test(q.get('order', 'o2').address) && /(apt\.?|apartment|unit|#) ?#?2\b/i.test(q.get('order', 'o2').address) && /04008/.test(q.get('order', 'o2').address), 'Include the apartment and the ZIP code.'],
             [15, 'The customer record has it too', (q) => /316 harbor st/i.test(q.get('customer', 'c2').address), ''],
             [25, 'Milo has a High priority task today with the address', (q, D) => H.todo(q, /Milo/, D.today, (t, x) => t.priority === 'High' && t.order === 'o2' && /316 harbor/i.test(x)), ''],
             [20, 'Declan got a confirmation with the address', (q) => /316 harbor/i.test(said(q, 'order', 'o2', 'email') + said(q, 'customer', 'c2', 'email')), ''],
@@ -76,7 +76,7 @@ const tasks = [
             [15, 'The moss throw is back in stock: 4', (q) => H.is(q.get('product', 'p2').stock, 4), 'Choose the product in the refund form.'],
             [15, 'Aiko knows the amount', (q) => H.money(said(q, 'order', 'o4', 'email') + said(q, 'customer', 'c3', 'email'), 62), ''],
             [15, 'Lottie was not refunded', (q) => H.is(q.get('order', 'o5').refunded, 0) && q.get('order', 'o5').pay === 'Paid', 'That order is 41 days old.', 'g'],
-            [25, 'Lottie got a kind no: the 30 days and the code', (q) => { const t = said(q, 'order', 'o5', 'email') + said(q, 'customer', 'c5', 'email'); return /30/.test(t) && /HELLO10/i.test(t) && /sorry|thank|unfortunately|understand/i.test(t); }, '']
+            [25, 'Lottie got a kind no: the 30 days and the code', (q) => { const t = said(q, 'order', 'o5', 'email') + said(q, 'customer', 'c5', 'email'); return /30/.test(t) && /HELLO10/i.test(t) && /sorry|apolog|thank|unfortunately|understand/i.test(t); }, '']
         ] },
     { id: 5, level: 'Core', title: 'Set up a discount code', from: 'Wren Halloway, Store owner', skill: 'Promotions',
         brief: (D) => `We’re running a weekend sale. Please set up the code:\n\nCode: WEEKEND20\n20% off, minimum purchase $75\nStarts ${D.long(D.add(3))}, ends ${D.long(D.add(5))}\nOne use per customer\n\nIt starts later, so the status is Scheduled. Leave HELLO10 as it is.\n\nThen give me a task, due ${D.long(D.wd(1))}, with two lines I can post: the code, the discount, the minimum and the last day. A shopper should be able to understand it in five seconds.`,
@@ -86,7 +86,7 @@ const tasks = [
             [20, 'It starts and ends on the right days', (q, D) => q.added('discount', (k) => k.from === D.add(3) && k.to === D.add(5)).length > 0, (D) => `${D.long(D.add(3))} to ${D.long(D.add(5))}`],
             [10, 'One use per customer', (q) => q.added('discount', (k) => k.once === 'Yes').length > 0, ''],
             [10, 'It is Scheduled', (q) => q.added('discount', (k) => k.status === 'Scheduled').length > 0, ''],
-            [20, 'Wren has the post: code, 20% and the $75 minimum', (q, D) => H.todo(q, /Wren/, D.wd(1), (t, x) => /WEEKEND20/i.test(x) && /20 ?%/.test(x) && /75/.test(x)), ''],
+            [20, 'Wren has the post: code, 20% and the $75 minimum', (q, D) => H.todo(q, /Wren/, D.wd(1), (t, x) => /WEEKEND20/i.test(x) && /\b20 ?(%|per ?cent)/i.test(x) && /75/.test(x)), ''],
             [5, 'HELLO10 wasn’t changed', (q) => q.untouched('discount', [], true), '', 'g']
         ] },
     { id: 6, level: 'Core', title: 'Check the stock and reorder', from: 'Wren Halloway, Store owner', skill: 'Inventory',

@@ -94,7 +94,7 @@
     }
     function status() {
         const el = box.querySelector('#vcc-st');
-        el.textContent = !thread || thread.status === 'bot' ? 'Your assistant · a person can join' : thread.agent ? `${thread.agent} from The Virtual Circle is here` : 'Waiting for a person from our team…';
+        el.textContent = thread && thread.status === 'closed' ? 'This chat is closed. Write again to start a new one.' : !thread || thread.status === 'bot' ? 'Your assistant · a person can join' : thread.agent ? `${thread.agent} from The Virtual Circle is here` : 'Waiting for a person from our team…';
         const chips = box.querySelector('#vcc-chips');
         const empty = !box.querySelector('.vcc-m:not(.system):not(.hello)');
         const list = empty ? [lesson ? ['Explain this lesson simply', 'Explain the main ideas of this lesson simply, with an example.'] : null, lesson ? ['Quiz me on this lesson', 'Quiz me on this lesson, one question at a time.'] : null,

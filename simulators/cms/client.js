@@ -115,7 +115,7 @@ const tasks = [
             [20, 'No second ticket for the invoice logo', (q) => !q.added('ticket', (t) => t.contact === 'c12' || t.company === 'o7').length && !!q.get('ticket', 'k1'), 'It was already open.', 'g'],
             [15, 'Simone’s email is on the ticket that was there', (q) => q.logged('ticket', 'k1').length > 0, ''],
             [5, 'That ticket is still Waiting on us', (q) => q.get('ticket', 'k1').status === 'Waiting on us', '', 'g'],
-            [20, 'Astrid got a reply that says when they’ll hear next', (q) => q.added('ticket', (t) => t.contact === 'c1').some((t) => /minute|hour|\bby\b|\d\s?(am|pm)|within|shortly after/i.test(said(q, 'ticket', t.id, 'email'))), 'Give a time: “I’ll update you within 15 minutes.”']
+            [20, 'Astrid got a reply that says when they’ll hear next', (q) => q.added('ticket', (t) => t.contact === 'c1').some((t) => /minute|hour|\bby\b|\d\s?(am|pm)|within|before|shortly after/i.test(said(q, 'ticket', t.id, 'email'))), 'Give a time: “I’ll update you within 15 minutes.”']
         ] },
     { id: 7, level: 'Advanced', title: 'Clean up the pipeline', from: 'Jordan Ellis, CEO', skill: 'Pipeline hygiene',
         brief: (D) => `Our forecast is wrong because three open deals are past their close dates. Find them. Here’s what I know:\n\n• Slate & Co.: Winston signed this morning! Close it as won, dated today. Winston is a Customer now.\n• Juno Travel: Beau went with a cheaper agency. Close it as lost, dated today, with the right reason. Send Beau a gracious email that leaves the door open.\n• Pinecrest: still alive, but slow. Move the close date to ${D.long(D.add(30))} and note why on the deal.\n\nThen put a note on the Slate & Co. deal with the total of the open pipeline after your changes.`,
@@ -124,7 +124,7 @@ const tasks = [
             [7, 'Winston is a Customer', (q) => q.get('contact', 'c4').life === 'Customer', ''],
             [15, 'Juno Travel is Closed lost, dated today', (q, D) => { const d = q.get('deal', 'd4'); return d.stage === 'Closed lost' && d.close === D.today; }, ''],
             [10, 'The reason is right', (q) => ['Price', 'Chose a competitor'].includes(q.get('deal', 'd4').lost), 'A cheaper agency: Price or Chose a competitor.'],
-            [12, 'Beau got a gracious email', (q) => { const t = said(q, 'deal', 'd4', 'email') + said(q, 'contact', 'c7', 'email'); return /thank/i.test(t) && /future|again|touch|door|down the (road|line)|ever/i.test(t); }, 'Thank them, and leave the door open.'],
+            [12, 'Beau got a gracious email', (q) => { const t = said(q, 'deal', 'd4', 'email') + said(q, 'contact', 'c7', 'email'); return /thank/i.test(t) && /future|again|touch|door|down the (road|line)|ever\b|if (things|anything|that|this|your)[^.]{0,30}chang/i.test(t); }, 'Thank them, and leave the door open.'],
             [13, 'Pinecrest’s close date moved, with a note', (q, D) => q.get('deal', 'd1').close === D.add(30) && q.logged('deal', 'd1', 'note').length > 0, (D) => D.long(D.add(30))],
             [20, 'The open pipeline total is $72,850', (q) => H.money(said(q, 'deal', 'd3', 'note'), 72850), 'After the changes: 18,500 + 12,000 + 14,250 + 6,800 + 21,300 = $72,850.'],
             [5, 'No other deal was changed', (q) => q.untouched('deal', ['d1', 'd3', 'd4']), '', 'g']

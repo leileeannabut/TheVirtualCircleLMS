@@ -113,7 +113,7 @@ const tasks = [
             [20, 'The appointment is marked No-show', (q) => (q.get('appt', 'ap1') || {}).status === 'No-show', 'Deleting it would lose the history.'],
             [15, 'Imani is back at Contacted', (q) => q.get('lead', 'l3').stage === 'Contacted', ''],
             [15, 'The No-show follow-up sequence is on', (q) => /^No-show/.test(q.get('lead', 'l3').followup), ''],
-            [20, 'A text offers to rebook', (q) => /re-?book|re-?schedul|another time|new time|better time/i.test(talk(q, 'l3', 'text')), ''],
+            [20, 'A text offers to rebook', (q) => /re-?book|re-?schedul|(another|new|better|different) (time|date|day)/i.test(talk(q, 'l3', 'text')), ''],
             [10, 'The text doesn’t blame Imani', (q) => { const t = talk(q, 'l3', 'text'); return t.trim() && !/you failed|didn.?t bother|your fault|unacceptable|wasted/i.test(t); }, ''],
             [20, 'You have a call-back task for the next business day', (q, D) => q.added('task', (t) => t.lead === 'l3' && t.assignee === 'Me (VA)' && t.due === D.wd(1)).length > 0, (D) => D.long(D.wd(1))]
         ] },
@@ -143,7 +143,7 @@ const tasks = [
         checks: [
             [20, 'Paula is at Not hired', (q) => q.get('lead', 'l8').stage === 'Not hired', ''],
             [15, 'The reason is Outside our practice areas', (q) => q.get('lead', 'l8').lost === 'Outside our practice areas', ''],
-            [20, 'The email clearly says the firm can’t represent Paula', (q) => /(can.?t|cannot|unable to|not able to|won.?t be able to|do not|don.?t)\s[^.]{0,40}(represent|take|help|assist|handle)/i.test(talk(q, 'l8', 'email')), 'No “maybe later”: a vague answer can leave someone thinking they have a lawyer.'],
+            [20, 'The email clearly says the firm can’t represent Paula', (q) => /(can.?t|cannot|unable to|not (be )?able to|won.?t be able to|do not|don.?t)\s[^.]{0,40}(represent|take|help|assist|handle|(be|act as) your (lawyer|attorney))/i.test(talk(q, 'l8', 'email')), 'No “maybe later”: a vague answer can leave someone thinking they have a lawyer.'],
             [15, 'It warns about deadlines', (q) => /deadline|time limit/i.test(talk(q, 'l8', 'email')), ''],
             [15, 'It points to the Oregon State Bar', (q) => /oregon state bar/i.test(talk(q, 'l8', 'email')), ''],
             [10, 'A note records the decline', (q) => /declin|not hired|can.?t represent|cannot represent/i.test(talk(q, 'l8', 'note')), ''],

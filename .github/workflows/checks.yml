@@ -112,6 +112,8 @@ jobs:
         run: node --no-warnings .github/scripts/ringchannel.mjs
       - name: A sign-in ticket names the one program or tool it is for, and the tools' check refuses a program's ticket
         run: node --no-warnings .github/scripts/sso-audience.mjs
+      - name: Signing out, a new password and a new username (old cookies refused, work follows the name), submissions, Help Chat, app set-up
+        run: node --no-warnings .github/scripts/sessions-rename.mjs
       - name: A trainee's graded submission says which objective answers were right, never the answer key
         run: node --no-warnings .github/scripts/submission-marks.mjs
       - name: Completion and the leaderboard count only the activities a trainee can see

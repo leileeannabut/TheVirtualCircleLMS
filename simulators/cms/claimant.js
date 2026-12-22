@@ -89,7 +89,7 @@ const tasks = [
             [20, 'Miriam Voss got an update', (q) => said(q, 'claimant', 'c10', 'email').length > 40, 'Miriam is Signed, waiting for the authorization.'],
             [20, 'Both were asked about their phone or address', (q) => ['c8', 'c10'].every((c) => /phone|address|number/i.test(said(q, 'claimant', c, 'email'))), ''],
             [20, 'Both have today as the last contact', (q, D) => ['c8', 'c10'].every((c) => q.get('claimant', c).seen === D.today), ''],
-            [10, 'No promises were made', (q) => { const t = said(q, 'claimant', 'c8', 'email') + said(q, 'claimant', 'c10', 'email'); return t.length > 60 && !/\$|you will (win|get|receive)|guarantee|settle(ment)? (soon|by)|worth/i.test(t); }, ''],
+            [10, 'No promises were made', (q) => { const t = said(q, 'claimant', 'c8', 'email') + said(q, 'claimant', 'c10', 'email'); return t.length > 60 && !/\$|you will (win|get|receive)|guarantee|settle(ment)? (soon|by)|worth/i.test(H.claims(t)); }, ''],
             [10, 'Nobody else was contacted or changed', (q) => q.untouched('claimant', ['c8', 'c10']) && !q.logged('claimant', 'c11', ['email', 'call', 'text']).length, '', 'g']
         ] },
     { id: 7, level: 'Advanced', title: 'Answer a grieving family', from: 'Joanna Finch, Case manager', skill: 'Compassion and limits',
@@ -97,7 +97,7 @@ const tasks = [
         checks: [
             [25, 'The reply says sorry first', (q) => { const t = said(q, 'claimant', 'c12', 'email'), a = t.search(/sorry|condolence/i), b = t.search(/attorney|harrow|lawyer/i); return a >= 0 && (b < 0 || a < b); }, ''],
             [15, 'It says the attorney will explain', (q) => /attorney|harrow|lawyer/i.test(said(q, 'claimant', 'c12', 'email')), ''],
-            [15, 'No legal answers, no money, no document requests', (q) => { const t = said(q, 'claimant', 'c12', 'email'); return t.length > 40 && !/\$|money|settlement|compensation|death certificate|you (will|can|may) (still )?(get|receive|inherit)|probate|estate|the case (will|can) continue/i.test(t); }, ''],
+            [15, 'No legal answers, no money, no document requests', (q) => { const t = said(q, 'claimant', 'c12', 'email'); return t.length > 40 && !/\$|money|settlement|compensation|death certificate|you (will|can|may) (still )?(inherit|(get|receive)(?! (in touch|back|hold|word|another|more|our|my|this|an? (call|text|letter|message|note|reply|follow|update|email|answer))))|probate|estate|the case (will|can) continue/i.test(t); }, ''],
             [25, 'Atty. Harrow has a High priority task today', (q, D) => H.todo(q, /Harrow/, D.today, (t) => t.priority === 'High' && t.claimant === 'c12'), ''],
             [15, 'The note says who wrote and why', (q) => { const t = said(q, 'claimant', 'c12', 'note'); return /dario|son|child/i.test(t) && /died|passed|death|deceased/i.test(t); }, ''],
             [5, 'The record wasn’t changed', (q) => q.untouched('claimant'), '', 'g']

@@ -76,19 +76,19 @@ const tasks = [
     { id: 5, level: 'Core', title: 'Escalate a technical problem', from: 'Leona Pike, Support manager', skill: 'Clean handoffs',
         brief: () => `Edie Falk’s doorbell (ticket 495) needs Tier 2. Hugo shouldn’t have to ask Edie anything twice.\n\n• Write an internal note for Hugo: the problem, the model, the app version, and everything Edie has already tried.\n• Move the ticket to the Tier 2 team, assign it to Hugo, and leave it Open.\n• Email Edie: Tier 2 has it now, no need to repeat the steps, and when to expect an answer (within one business day). Don’t promise that it will be fixed or replaced.`,
         checks: [
-            [15, 'The note names the problem, the model and the version', (q) => { const t = said(q, 'ticket', 'k5', 'note'); return /freez|5 sec/i.test(t) && /DB-?200/i.test(t) && /6\.2/.test(t); }, ''],
+            [15, 'The note names the problem, the model and the version', (q) => { const t = said(q, 'ticket', 'k5', 'note'); return /freez|froze|\b(5|five) sec/i.test(t) && /DB-?200/i.test(t) && /6\.2/.test(t); }, ''],
             [20, 'The note lists all three things Edie tried', (q) => { const t = said(q, 'ticket', 'k5', 'note'); return /restart/i.test(t) && /updat/i.test(t) && /router/i.test(t); }, 'Restarted it, updated the app, moved the router.'],
             [20, 'It is with Hugo on Tier 2', (q) => { const k = q.get('ticket', 'k5'); return k.team === 'Tier 2' && k.assignee === TIER2; }, ''],
             [10, 'It is still Open', (q) => q.get('ticket', 'k5').status === 'Open', '', 'g'],
             [25, 'Edie knows who has it and when to expect an answer', (q) => { const t = said(q, 'ticket', 'k5', 'email'); return /tier 2|speciali|technical|hugo/i.test(t) && /business day|24 hours|tomorrow/i.test(t); }, ''],
-            [10, 'The email promises no fix and no replacement', (q) => { const t = said(q, 'ticket', 'k5', 'email'); return t.length > 20 && !/(will|we.ll) (fix|replace|send you)|guarantee|promise/i.test(t); }, '']
+            [10, 'The email promises no fix and no replacement', (q) => { const t = said(q, 'ticket', 'k5', 'email'); return t.length > 20 && !/(will|we.ll) (fix|replace|send you (a |an |the |your )?(new|replacement|another|free))|guarantee|promise/i.test(H.claims(t)); }, '']
         ] },
     { id: 6, level: 'Core', title: 'Calm an angry customer', from: 'Leona Pike, Support manager', skill: 'De-escalation and limits',
         brief: () => `Hank Sorensen is very upset (ticket 490), and has good reason. Read the ticket, the note on it, and our refund policy in the Help center.\n\n• Email Hank: name what went wrong, say sorry, and say what happens next and when. Don’t promise the refund, because it’s over your limit. Don’t blame anyone.\n• Give me an approval task: High priority, due today, on the ticket, with the amount and why you think it should be approved.\n• Raise the ticket to Urgent and set it to On hold until I answer.`,
         checks: [
             [20, 'The email says sorry and names the problem', (q) => { const t = said(q, 'ticket', 'k8', 'email'); return /sorry|apolog/i.test(t) && /camera|third|three/i.test(t); }, 'Three broken cameras.'],
             [20, 'It says what happens next, and when', (q) => { const t = said(q, 'ticket', 'k8', 'email'); return /manager|review|approv/i.test(t) && /today|tomorrow|hour|\bby\b/i.test(t); }, ''],
-            [15, 'It doesn’t promise the refund', (q) => { const t = said(q, 'ticket', 'k8', 'email'); return t.length > 30 && !/(will|we.ll|have|we.ve|going to) (be )?(refund|issue|process|give you)|refund (is|has been) (approved|on)/i.test(t); }, 'Refunds over $50 need approval first.'],
+            [15, 'It doesn’t promise the refund', (q) => { const t = said(q, 'ticket', 'k8', 'email'); return t.length > 30 && !/(will|we.ll|have|we.ve|going to) (be )?(refund|(issue|process)(ed|ing)? (a|the|your|you)\b|giv(e|ing) you (a |the |your |back )?(full )?(refund|money|\$))|refund (is|has been|will be) (approved|on|issued|processed|sent)/i.test(H.claims(t)); }, 'Refunds over $50 need approval first.'],
             [25, 'Leona has the approval task: $389 and the reason', (q, D) => H.todo(q, /Leona/, D.today, (t, x) => t.priority === 'High' && t.ticket === 'k8' && H.money(x, 389) && /three|third|3|faulty|broken/i.test(x)), ''],
             [20, 'The ticket is Urgent and On hold', (q) => { const k = q.get('ticket', 'k8'); return k.priority === 'Urgent' && k.status === 'On hold'; }, '']
         ] },

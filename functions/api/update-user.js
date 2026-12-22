@@ -1,16 +1,23 @@
-import { json, canonicalBatch, requireSession, hashPassword, isUsernameTombstoned, logActivity, MASTER_USERNAME, buildFullName, usernameTaken } from '../_utils.js';
+import { json, canonicalBatch, endUserSessions, retireUsername, requireSession, hashPassword, isUsernameTombstoned, logActivity, MASTER_USERNAME, buildFullName, usernameTaken } from '../_utils.js';
 
 // POST /api/update-user { userId, batchId?, username?, email?, firstName?, lastName?, password? }  (admins only)
 //
 // Lets an admin correct an account: its Batch ID, its name and email, its username and a new password. Only the fields sent are changed.
 //   - Any admin may edit any account, a Trainee's or another Admin's; nobody edits the Master Account here (its credentials are the admin password secret).
-//   - A new username moves the trainee's program access, submissions/grades and simulator results with it (they are keyed by username).
+//   - A new username moves everything filed under the old one with it (KEYED_BY_USERNAME), and the old one is kept for them: nobody else can take it.
 //   - A new username or password ends the account's open sessions, so the next sign-in uses the new one.
 //   - A new Batch ID is what the programs are told at launch: a program that already knows this trainee under the old Batch ID
 //     will see them as a new trainee under the new one. The admin screen warns about it before saving.
 const PASSWORD_RE = /^[\s\S]{8,128}$/;   // as at registration (api/register.js): 8+ characters, any of them
 const USERNAME_RE = /^[A-Za-z0-9_]{3,30}$/;
 const NAME_RE = /^[\p{L}][\p{L}\p{M} .'\-]{0,59}$/u;
+
+// Every table that names its person by username. rename-user.mjs checks that a table added anywhere in functions/ is on this list.
+export const KEYED_BY_USERNAME = [['trainee_topic_access', 'trainee_username'], ['submissions', 'trainee_username'], ['trainee_lesson_access', 'trainee_username'], ['suite_access', 'trainee_username'],
+    ...['simulator_results', 'payments', 'payment_intents', 'payment_flags', 'paymongo_checkouts', 'promo_claims', 'promo_claim_connections', 'referral_codes', 'referral_rewards', 'certificates', 'kc_attempts',
+        'calsim_records', 'gcal_drafts', 'gcal_reviews', 'gcal_activity_checks', 'drafting_drafts', 'drive_backups', 'chat_threads', 'lesson_opens', 'last_active', 'email_log', 'ai_free_account_day', 'platform_feedback',
+        'signup_followup', 'signup_followup_sends', 'learner_mail_sends', 'learner_mail_prefs', 'learner_inactive', 'learner_announce_sends', 'auto_mail_day', 'auto_mail_refused'].map((t) => [t, 'username']),
+    ['referrals', 'referred'], ['referrals', 'referrer'], ['activity_log', 'actor_username'], ['pings', 'target']];
 
 export async function onRequestPost({ request, env }) {
     const auth = await requireSession(request, env, { adminOnly: true });
@@ -70,14 +77,17 @@ export async function onRequestPost({ request, env }) {
     await db.prepare(`UPDATE users SET ${cols.map(c => c + ' = ?').join(', ')} WHERE id = ?`).bind(...cols.map(c => set[c]), user.id).run();
 
     if (usernameChanged) {
-        // everything keyed by username moves with it; a table that isn't there is skipped
-        const move = [['trainee_topic_access', 'trainee_username'], ['submissions', 'trainee_username'], ['simulator_results', 'username'],
-            ['trainee_lesson_access', 'trainee_username'], ['suite_access', 'trainee_username'], ['payments', 'username']];
-        for (const [table, col] of move) {
-            try { await env.TRAINING_DB.prepare(`UPDATE ${table} SET ${col} = ? WHERE ${col} = ?`).bind(set.username, user.username).run(); } catch (e) { /* table not in this database */ }
+        await retireUsername(db, user.username, user.id);
+        // (the accounts database and the training one: a table is in one or the other, or not made yet)
+        const failed = [];
+        for (const where of new Set([db, env.TRAINING_DB])) for (const [table, col] of KEYED_BY_USERNAME) {
+            try { await where.prepare(`UPDATE ${table} SET ${col} = ? WHERE ${col} = ?`).bind(set.username, user.username).run(); }
+            catch (e) { if (!/no such (table|column)/i.test(String(e && e.message))) failed.push(table); }
         }
+        if (failed.length) console.error('update-user: not moved to the new username:', failed.join(', '));
     }
     if (usernameChanged || passwordChanged) {
+        await endUserSessions(db, user.username);
         try { await db.prepare(`DELETE FROM heartbeats WHERE username = ?`).bind(user.username).run(); } catch (e) { /* none */ }
     }
     const fresh = await db.prepare(`SELECT * FROM users WHERE id = ?`).bind(user.id).first();

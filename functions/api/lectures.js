@@ -21,7 +21,7 @@ export async function onRequestPost({ request, env }) {
     if (!auth.ok) return auth.response;
 
     try {
-        const { title, embedUrl, summary } = await request.json();
+        const { title, embedUrl, summary } = (await request.json().catch(() => null)) || {};
 
         if (!title || !embedUrl) {
             return json({ success: false, error: "Title and Embed URL (YouTube/GDrive) are required." }, 400);
