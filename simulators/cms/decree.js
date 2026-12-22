@@ -18,10 +18,10 @@ function seed(D) {
         doc: [
             d('d1', 'c1', 'Pay stubs, last 3 months', 'Needed', { due: D.wd(6) }), d('d2', 'c1', 'Tax returns, last 2 years', 'Needed', { due: D.wd(6) }), d('d3', 'c1', 'Bank statements, last 6 months', 'Needed', { due: D.wd(6) }), d('d4', 'c1', 'Retirement account statement', 'Needed', { due: D.wd(6) }), d('d5', 'c1', 'Mortgage statement', 'Received'), d('d6', 'c3', 'Mediation statement', 'Draft', { due: D.wd(4) })
         ],
-        event: [e('e1', 'Hearing: Osborne child support', 'c4', 'Hearing', D.add(23), '09:30', 60, { notes: 'Courtroom 4B' }), e('e2', 'Mediation: Corrigan', 'c3', 'Mediation', D.wd(8), '10:00', 180, { notes: 'By video. Separate rooms.' })],
+        event: [e('e1', 'Hearing: Osborne child support', 'c4', 'Hearing', D.wd(15), '09:30', 60, { notes: 'Courtroom 4B' }), e('e2', 'Mediation: Corrigan', 'c3', 'Mediation', D.wd(8), '10:00', 180, { notes: 'By video. Separate rooms.' })],
         expense: [x('x1', 'c1', D.add(-40), 'Dentist, Ivy', 180, 'Naomi', 60, 'Unpaid'), x('x2', 'c1', D.add(-33), 'School trip, Owen', 95, 'Naomi', 60, 'Unpaid'), x('x3', 'c1', D.add(-26), 'Soccer fees, Ivy', 240, 'Naomi', 60, 'Unpaid'), x('x4', 'c1', D.add(-20), 'Eye exam, Owen', 120, 'Grant', 60, 'Unpaid'), x('x5', 'c1', D.add(-60), 'School supplies', 75, 'Naomi', 60, 'Paid')],
         task: [{ id: 't1', title: 'Order more case folders', kase: '', assignee: ME, due: D.wd(4), priority: 'Low', status: 'Open', notes: '' }],
-        activity: [{ id: 'a1', obj: 'kase', rid: 'c1', type: 'email', subject: 'Documents', body: 'Naomi: “Attached: pay stubs for the last 3 months, my tax return for last year, and my bank statements for the last 6 months. I’m still looking for the rest.” (3 files)', date: D.today }, { id: 'a2', obj: 'kase', rid: 'c2', type: 'email', subject: 'Notice from the court', body: `Court clerk: “In the matter of Whitlock, a custody hearing is set for ${D.long(D.add(37))} at 1:30 PM, Courtroom 2A, before Hon. P. Marsh. Parties must file their witness lists 14 days before the hearing.”`, date: D.today }, { id: 'a3', obj: 'kase', rid: 'c3', type: 'note', body: `Mediation moved. New time: ${D.long(D.wd(9))} at 1:00 PM, by video, separate rooms. The mediator’s office confirmed it.`, date: D.today }]
+        activity: [{ id: 'a1', obj: 'kase', rid: 'c1', type: 'email', subject: 'Documents', body: 'Naomi: “Attached: pay stubs for the last 3 months, my tax return for last year, and my bank statements for the last 6 months. I’m still looking for the rest.” (3 files)', date: D.today }, { id: 'a2', obj: 'kase', rid: 'c2', type: 'email', subject: 'Notice from the court', body: `Court clerk: “In the matter of Whitlock, a custody hearing is set for ${D.long(D.wd(26))} at 1:30 PM, Courtroom 2A, before Hon. P. Marsh. Parties must file their witness lists 14 days before the hearing.”`, date: D.today }, { id: 'a3', obj: 'kase', rid: 'c3', type: 'note', body: `Mediation moved. New time: ${D.long(D.wd(9))} at 1:00 PM, by video, separate rooms. The mediator’s office confirmed it.`, date: D.today }]
     };
 }
 
@@ -49,10 +49,10 @@ const tasks = [
     { id: 2, level: 'Starter', title: 'Calendar a court hearing', from: 'Marcus Bell, Paralegal', skill: 'Court dates',
         brief: () => `The court sent a notice about the Whitlock case. Please read it on the case.\n\n• Add the hearing with the right day, time and courtroom.\n• The notice has a second date hidden in it. Work it out and add it as a Deadline.\n• Move the case to Hearing set.\n• Give me a High priority task for the thing we have to file, due on that deadline.\n• Email Andre the hearing date, time and courtroom.`,
         checks: [
-            [25, 'The hearing is on the calendar', (q, D) => ev(q, 'c2', 'Hearing', D.add(37), (e) => e.time === '13:30' && /2A/i.test((e.notes || '') + e.title)), 'With the courtroom in the notes.'],
-            [25, 'The witness list deadline is 14 days before', (q, D) => ev(q, 'c2', 'Deadline', D.add(23), (e) => /witness/i.test(e.title + (e.notes || ''))), (D) => D.long(D.add(23))],
+            [25, 'The hearing is on the calendar', (q, D) => ev(q, 'c2', 'Hearing', D.wd(26), (e) => e.time === '13:30' && /2A/i.test((e.notes || '') + e.title)), 'With the courtroom in the notes.'],
+            [25, 'The witness list deadline is 14 days before', (q, D) => ev(q, 'c2', 'Deadline', D.wd(16), (e) => /witness/i.test(e.title + (e.notes || ''))), (D) => D.long(D.wd(16))],
             [10, 'The case is at Hearing set', (q) => q.get('kase', 'c2').stage === 'Hearing set', ''],
-            [20, 'Marcus has the High priority task', (q, D) => H.todo(q, /Marcus/, D.add(23), (t, x) => t.priority === 'High' && t.kase === 'c2' && /witness/i.test(x)), ''],
+            [20, 'Marcus has the High priority task', (q, D) => H.todo(q, /Marcus/, D.wd(16), (t, x) => t.priority === 'High' && t.kase === 'c2' && /witness/i.test(x)), ''],
             [20, 'Andre has the time and the courtroom', (q) => { const t = said(q, 'kase', 'c2', 'email'); return /1:30/.test(t) && /2A/i.test(t); }, '']
         ] },
     { id: 3, level: 'Core', title: 'Check in financial documents', from: 'Marcus Bell, Paralegal', skill: 'Financial disclosure',

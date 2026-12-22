@@ -115,7 +115,7 @@ const pill = s => `<span class="ca-pill ${PILL[s] || ''}">${esc(s)}</span>`;
 async function api(body) {
     const res = await fetch('/api/community', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     if (res.status === 401) { window.location.replace('/admin-login.html'); throw new Error('Signed out.'); }
-    const data = await res.json();
+    const data = await res.json().catch(() => ({}));
     if (!data.success) throw new Error(data.error || 'Not saved.');
     return data;
 }
@@ -123,7 +123,7 @@ async function load() {
     try {
         const res = await fetch('/api/community?view=admin', { credentials: 'include' });
         if (res.status === 401) { window.location.replace('/admin-login.html'); return; }
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
         if (!data.success) throw new Error(data.error || 'Could not load The Circle.');
         CA.data = data; render();
     } catch (e) {

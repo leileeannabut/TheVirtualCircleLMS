@@ -83,7 +83,7 @@ async function load() {
     try {
         const res = await fetch('/api/referrals', { credentials: 'include' });
         if (res.status === 401) { window.location.replace('/admin-login.html'); return; }
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
         if (!data.success) throw new Error(data.error || 'Could not load referrals.');
         RF.list = data.referrals; RF.statuses = data.statuses;
         render();
@@ -139,7 +139,7 @@ async function save(id, patch) {
     const el = document.getElementById('rfSaved' + id);
     try {
         const res = await fetch('/api/referrals', { method: 'PATCH', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ id }, patch)) });
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
         if (!data.success) throw new Error(data.error || 'Not saved.');
         const r = RF.list.find(x => x.id === id);
         if (r) { if (patch.status) r.status = patch.status; if (patch.note != null) r.admin_note = patch.note; }
@@ -151,7 +151,7 @@ async function del(id) {
     if (!r || !confirm(`Delete the referral for ${r.name}, including their CV? This can't be undone.`)) return;
     try {
         const res = await fetch('/api/referrals?id=' + id, { method: 'DELETE', credentials: 'include' });
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
         if (!data.success) throw new Error(data.error || 'Not deleted.');
         RF.list = RF.list.filter(x => x.id !== id); render();
     } catch (e) { alert(e.message); }
