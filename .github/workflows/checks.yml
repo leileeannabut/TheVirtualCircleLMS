@@ -64,6 +64,8 @@ jobs:
         run: node --no-warnings .github/scripts/paymongo.mjs
       - name: Launch promo and referrals (free slots, 50% off, rewards)
         run: node --no-warnings .github/scripts/promo.mjs
+      - name: Prices and sales (the first prices, a sale that ends by itself, no stacked discounts)
+        run: node --no-warnings .github/scripts/sales.mjs
       - name: Got a referral? (CV referrals alongside the friend-referral promo)
         run: node --no-warnings .github/scripts/referrals.mjs
       - name: Sales funnel (anonymous steps once per browser, Master-only report, paid from the ledger, /start.html quiz)

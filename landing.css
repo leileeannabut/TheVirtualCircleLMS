@@ -472,3 +472,10 @@
 .lp-price { font-family: var(--font-display); font-size: clamp(44px, 5vw, 60px); font-weight: 800; letter-spacing: -.03em; line-height: 1; color: var(--tvc-navy); }
 .lp-price-note { font-size: 14px; line-height: 1.45; color: #4a4470; }
 @media (max-width: 760px) { .lp-feature .lp-in { grid-template-columns: minmax(0, 1fr); } .lp-feature-buy .lp-btn { width: 100%; justify-content: center; } }
+
+/* The Full Suite's price and its sale (landing.js fills it in) */
+.lp-sale { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 14px 0; }
+.lp-sale[hidden] { display: none; }
+.lp-sale b { font-family: var(--font-display); font-size: 34px; font-weight: 800; letter-spacing: -.03em; line-height: 1; color: var(--tvc-navy); }
+.lp-sale s { font-size: 17px; font-weight: 600; color: #5b6178; }
+.lp-sale span { padding: 5px 11px; border-radius: 999px; background: #127a52; color: #fff; font-size: 13px; font-weight: 800; }

@@ -18,6 +18,7 @@
 // new learner message in a waiting chat at most every CHAT_EMAIL_MINUTES. Limits: MSG_LIMIT messages per learner per 10 minutes,
 // BOT_DAILY bot answers per learner per day, MAX_TEXT characters a message. Tables (TRAINING_DB, made on first use): chat_threads,
 // chat_messages.
+import { salesOf, withSales } from '../_sales.js';
 import { json, requireSession, logActivity, buildFullName } from '../_utils.js';
 import { runAi } from '../_ai-gateway.js';
 import { sendTransactionalEmail, mailProvider } from '../_email.js';
@@ -70,6 +71,7 @@ async function liveFacts(env, request) {
         const { results: topics } = await db.prepare(`SELECT key, name FROM topics ORDER BY sort_order, name`).all();
         let prices = {};
         try { prices = Object.fromEntries(((await db.prepare(`SELECT item, php, usd FROM prices`).all()).results || []).map((p) => [p.item, p])); } catch (e) { /* no prices yet */ }
+        prices = withSales(prices, await salesOf(db));
         const money = (p) => [p && p.php ? '₱' + (p.php / 100).toLocaleString('en-US') : '', p && p.usd ? '$' + (p.usd / 100).toFixed(2) : ''].filter(Boolean).join(' / ');
         let lessons = [];
         try { const r = env.ASSETS ? await env.ASSETS.fetch(new URL('/decks/data/index.json', request.url)) : null; if (r && r.ok) lessons = await r.json(); } catch (e) { /* the list is a courtesy */ }
@@ -80,7 +82,7 @@ async function liveFacts(env, request) {
             const ls = byTrack[t.key] || [];
             out.push(`- ${t.name} · ${money(prices['topic:' + t.key]) || 'price not set'} · ${ls.length ? ls.length + ' lessons: ' + ls.slice(0, 14).join('; ') + (ls.length > 14 ? '; …' : '') : 'lessons coming'}`);
         }
-        if (prices.suite) out.push(`- Full Suite (everything) · ${money(prices.suite)}`);
+        if (prices.suite) out.push(`- Full Suite (everything) · ${money(prices.suite)}${prices.suite.sale ? ` (${prices.suite.sale.label}; the regular price is ${money({ php: prices.suite.phpWas, usd: prices.suite.usdWas })})` : ''}`);
     } catch (e) { out.push('(The Suite list could not be read right now.)'); }
     return out.join('\n');
 }
