@@ -153,7 +153,7 @@ export async function runNurture(env, settings, base, { onlyLead } = {}) {
         const vars = { first_name: l.first_name || 'there', site_name: settings.site_name || SITE_NAME, link, offer: offer ? offer.text : '', programs: list, unsubscribe: unsub };
         const subject = fillTemplate(t.subject, vars).replace(/\s+/g, ' ').trim(), body = fillTemplate(t.body, vars).replace(/\n{3,}/g, '\n\n').trim();
         const text = `${body}\n\n--\nYou are receiving this because you asked ${vars.site_name} to email you. Unsubscribe: ${unsub}`;
-        const r = await sendMarketingEmail(env, { to: l.email, subject, text, html: emailHtml(body, unsub, vars.site_name), unsubscribeUrl: unsub });
+        const r = await sendMarketingEmail(env, { to: l.email, subject, text, html: emailHtml(body, unsub, vars.site_name), unsubscribeUrl: unsub, log: { kind: 'growth-nurture', ref: 'email ' + (step + 1) } });
         if (!r.ok && r.quota) { quotaFull = true; break; }   // (the Gmail script's day is used up: the rest wait, not an error)
         if (!r.ok) { failed = r.error; break; }
         const next = nextDue(l.created_at, n.days, step + 1);

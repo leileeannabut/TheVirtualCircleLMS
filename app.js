@@ -3101,8 +3101,8 @@ const PA_HIDDEN = ['REVISED CM TRAINING', 'REVISED EA PA TRAINING', 'CALENDAR MA
 const PA_NAMES = { 'STANDARD TRAINING': 'Legal VA Foundational Suite', 'CM TRAINING': 'Case Management Suite', 'REVISED CM TRAINING': 'Revised Case Management Suite', 'PROPERTY DAMAGE': 'Property Damage Claims Suite', 'MEDSUM AND DEMAND': 'Medsum & Demand Suite', 'LIEN NEGOTIATION': 'Lien Negotiator Suite', 'SETTLEMENTS CLOSING': 'Closing Specialist Suite', 'HEALTH SUBRO': 'Health Subro Suite', 'LIEN VERIFICATION': 'Lien Verification Suite', 'IMMIGRATION LAW': 'Immigration Law Suite', 'EA  PA TRAINING-OUTSOURCED MANP': 'Executive/Personal Assistant Suite' };
 const paName = (key) => PA_NAMES[key] || ((__paTopics.find(t => t.key === key) || {}).name) || key;
 const paIsSuspended = (st) => String(st || '').startsWith('Suspended');
-const paPillClass = (st) => paIsSuspended(st) ? 'suspended' : String(st || '').toLowerCase();
-const paPillText = (st) => st === 'Suspended-Passed' ? 'Suspended (completed)' : st === 'Passed' ? 'Completed' : st;
+const paPillClass = (st) => paIsSuspended(st) ? 'suspended' : st === 'Free' ? 'approved' : String(st || '').toLowerCase();
+const paPillText = (st) => st === 'Free' ? 'Free · open' : st === 'Suspended-Passed' ? 'Suspended (completed)' : st === 'Passed' ? 'Completed' : st;
 // how many requests are waiting, on the 🙋 Access Requests menu entry (and the System Management menu's)
 function updateAccessRequestBadge(n) {
     ['access-req-badge-side', 'idx-access-badge'].forEach(id => { const b = document.getElementById(id); if (!b) return; b.textContent = n > 0 ? n : ''; b.classList.toggle('has', n > 0); });
@@ -3233,7 +3233,7 @@ function renderProgramAccess() {
     const paBy = (u, key) => { const r = rowOf.get(u.username + '|' + key); const by = r && r.decided_by ? String(r.decided_by) : '';
         return by ? `<div class="mc-sub" style="margin-top:3px;">${/^PayMongo refund/.test(by) ? '↩ refunded online' : /^PayMongo/.test(by) ? '🌐 paid online, unlocked by itself' : /^Promo/.test(by) ? '🎁 promo' : 'by ' + escapeHtml(by)}${/^PayMongo/.test(by) ? `<br><span title="${escapeHtml(by)}">${escapeHtml(by.replace(/^PayMongo( refund)? \(auto: (.*)\)$/, '$2'))}</span>` : ''}</div>` : ''; };
     const btn = (cls, label, u, key, action) => `<button class="${cls}" onclick="paSet('${escapeHtml(u.username)}','${escapeHtml(key)}','${action}')">${label}</button>`;
-    const actionsFor = (u, key, st) => st === 'Approved' || st === 'Passed'
+    const actionsFor = (u, key, st) => st === 'Free' ? '' : st === 'Approved' || st === 'Passed'
         ? (st === 'Approved' ? btn('btn-primary', 'Mark completed', u, key, 'MARK_PASSED') : '')
           + btn('btn-ghost', '⏸ Suspend', u, key, 'SUSPEND') + btn('btn-ghost btn-danger-ghost', 'Revoke', u, key, 'DENY')
         : paIsSuspended(st)
@@ -3247,7 +3247,8 @@ function renderProgramAccess() {
     const chip = (n, label, cls) => n ? `<span class="pa-chip ${cls}">${n} ${label}</span>` : '';
 
     const traineeRows = (u) => {
-        const owned = topics.map(t => ({ t, st: status(u, t.key) })).filter(x => x.st);
+        const PA_FREE = ['VA FOUNDATIONS', 'FREE UPSKILL PROGRAMS'];   // free Suites: open to every registered trainee, so they show as "Free" even with no access row
+        const owned = topics.map(t => ({ t, st: status(u, t.key) || (PA_FREE.includes(t.key) ? 'Free' : '') })).filter(x => x.st);
         // (no Grant picker here: a paid Suite unlocks by itself. In its place, whether they are using the platform and what they are on.)
         const who = `<td class="pa-who" rowspan="${Math.max(owned.length, 1)}"><div class="pa-name">${escapeHtml(u.fullName)}</div><div class="pa-user">${escapeHtml(u.username)}${u.status === 'Suspended' ? ' <span class="mc-pill suspended">account suspended</span>' : ''}</div>${paUsageHtml(u)}</td>`;
         if (!owned.length) return `<tr class="pa-first">${who}<td colspan="3" class="pa-none">No program access yet.</td></tr>`;
