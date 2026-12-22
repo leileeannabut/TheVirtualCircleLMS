@@ -53,15 +53,29 @@
         }
         return out;
     }
+    const goesOn = (s) => /\(continued\)$/.test(s.title || '');
+    function whole(list, i) {
+        let a = i; while (a > 0 && goesOn(list[a])) a--;
+        if (a === i) return list[i];
+        const blocks = [];
+        for (const s of list.slice(a, i + 1)) for (const b of s.blocks || []) {
+            const last = blocks[blocks.length - 1];
+            if (b.type === 'h' && s !== list[a]) continue;   // the heading is only repeated on the next page
+            if (last && last.type === b.type && b.items) last.items = last.items.concat(b.items); else blocks.push(Object.assign({}, b));
+        }
+        return Object.assign({}, list[i], { title: list[a].title, blocks });
+    }
     function plan(slides) {
         const out = {}; let pool = [], last = 0;
         const list = slides || [];
         for (let i = 0; i < list.length; i++) {
             const s = list[i], layout = s.layout || 'content';
             if (layout === 'practice' || layout === 'kc') break;   // the Practical takes over from here
-            if (layout === 'content') pool.push(...fromSlide(s, i));
-            const next = list[i + 1], end = !next || next.layout === 'practice' || next.layout === 'kc';
-            const due = i - last >= EVERY || (next && next.layout === 'section' && i - last >= 5);
+            // a slide that runs on ("… (continued)") is asked about as one, once its last page is read
+            const next = list[i + 1], more = next && goesOn(next);
+            if (layout === 'content' && !more) pool.push(...fromSlide(whole(list, i), i));
+            const end = !next || next.layout === 'practice' || next.layout === 'kc';
+            const due = i - last >= EVERY || (next && (next.layout === 'section' || next.part) && i - last >= 4);
             if (!due || end || !pool.length) continue;
             // the most recent slides first, and never two questions from one slide when another has one
             const byHand = pool.filter((q) => q.byHand), seen = new Set(byHand.map((q) => q.from)), ask = byHand.slice(-ASK);

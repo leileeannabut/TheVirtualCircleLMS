@@ -1,6 +1,7 @@
 // 🎓 The lesson player as a learner uses it, on a computer and on an upright phone: the quick check between slides (asked once,
 // can't be passed over by a key, says what's right, can be skipped, the read-aloud waits for it), the saved place, and slides that
-// read at a normal size on a phone with nothing cut off sideways.
+// read at a normal size on a phone with nothing cut off sideways. Long lessons: the stop at the end of a part, the list of parts,
+// finished parts remembered, and the read-aloud waiting there. Pictures: drawn, and whole on both screens.
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '../..'), T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg' };
 let bad = 0, n = 0; const ok = (name, v) => { n++; if (!v) { bad++; console.error('✗ ' + name); } };
@@ -30,15 +31,31 @@ const srv = http.createServer((q, r) => fs.readFile(path.join(ROOT, path.normali
             await p.click('#dk-play-btn'); await p.waitForSelector('#dk-quick.open'); ok(`${name}: the read-aloud waits for the question`, await at() === i);
             await p.click('#dk-quick [data-q="skip"]'); await p.waitForFunction((x) => +new URL(location.href).searchParams.get('s') > x + 1, i); ok(`${name}: and then goes on by itself`, true);
         }
+        // 🧩 parts
+        const P = 'the-intake-specialist-role', S = JSON.parse(fs.readFileSync(path.join(ROOT, `decks/data/${P}.json`), 'utf8')).slides, end = S.findIndex((s, i) => i && s.part), stop = () => p.locator('#dk-part.open').count();
+        const past = async () => { if (await asks()) await p.click('#dk-quick [data-q="skip"]'); };
+        await open(P + `&s=${end}`); ok(`${name}: says which part this is`, /Part 1 of \d/.test(await p.textContent('#dk-count')));
+        await p.click('#dk-next'); await past(); ok(`${name}: stops at the end of a part`, await stop() && await at() === end);
+        await p.keyboard.press('ArrowRight'); ok(`${name}: a key doesn't pass over the stop`, await at() === end && await stop());
+        await p.click('#dk-part [data-p="next"]'); ok(`${name}: then the next part begins`, await at() === end + 1 && /Part 2 of/.test(await p.textContent('#dk-count')));
+        await p.click('#dk-prev'); await p.click('#dk-next'); ok(`${name}: it stops there once`, await at() === end + 1 && !await stop());
+        await open(P); await p.click('#dk-parts-btn'); ok(`${name}: the list shows the finished part`, await p.locator('#dk-part li.ok').count() === 1 && await p.locator('#dk-part li').count() === S.filter((s) => s.part).length);
+        await p.click('#dk-part [data-p="2"]'); ok(`${name}: the list opens a part`, /Part 3 of/.test(await p.textContent('#dk-count')) && !await stop());
+        await open(P + `&s=${end}`); await p.click('#dk-play-btn'); await p.waitForSelector('#dk-part.open, #dk-quick.open'); await past(); await p.waitForSelector('#dk-part.open');
+        await p.click('#dk-part [data-p="next"]'); await p.waitForFunction((x) => +new URL(location.href).searchParams.get('s') > x + 1, end); ok(`${name}: the read-aloud goes on after the stop`, true);
+        await open('mychart'); ok(`${name}: a short lesson has no parts`, !await p.locator('#dk-parts-btn').count());
+        // 🖼 pictures
+        const pic = JSON.parse(fs.readFileSync(path.join(ROOT, 'decks/data/mychart.json'), 'utf8')).slides.findIndex((s) => (s.blocks || []).some((b) => b.type === 'figure')) + 1;
+        await open(`mychart&s=${pic}`); ok(`${name}: the picture is drawn, whole`, await p.evaluate(() => { const f = document.querySelector('.fg'); return !!f && f.querySelectorAll('.fg-i > *').length > 3 && [...f.querySelectorAll('.fg-b,figcaption')].every((e) => { const r = e.getBoundingClientRect(); return r.width > 40 && r.right <= innerWidth + 1; }); }));
         if (name === 'phone') for (const slug of ['case-management-training-day-3', 'documents-and-spreadsheets', 'business-law-training-material', 'us-immigration-law-day-1', 'va-foundations-04-google-workspace-sheets-forms-meet', 'mychart']) {
             await open(slug + '&s=2');
             const out = await p.evaluate(async () => {
                 const wrong = [], N = +document.getElementById('dk-count').textContent.split('/')[1].match(/\d+/)[0];
                 for (let k = 2; k <= N; k++) {
-                    const sl = document.querySelector('.sl'), w = document.getElementById('dk-wrap'), small = [...sl.querySelectorAll('.sl-p,.sl-card,.sl-list li,.sl-callout')].filter((e) => parseFloat(getComputedStyle(e).fontSize) < 15).length;
+                    const sl = document.querySelector('.sl'), w = document.getElementById('dk-wrap'), small = [...sl.querySelectorAll('.sl-p,.sl-card,.sl-list li,.sl-callout,.fg-w b,.fg-t')].filter((e) => parseFloat(getComputedStyle(e).fontSize) < 15).length;
                     const wide = [...sl.querySelectorAll('.sl-body *,.sl-title')].some((e) => e.getBoundingClientRect().right > innerWidth + 1), hidden = sl.scrollHeight - sl.clientHeight > 2;
                     if (small || wide || hidden || w.scrollWidth > w.clientWidth) wrong.push([k, small && 'small', wide && 'wide', hidden && 'hidden'].filter(Boolean).join(' '));
-                    document.getElementById('dk-next').click(); document.querySelector('#dk-quick.open [data-q="skip"]')?.click();
+                    document.getElementById('dk-next').click(); document.querySelector('#dk-quick.open [data-q="skip"]')?.click(); document.querySelector('#dk-part.open [data-p="next"]')?.click();
                 }
                 return wrong;
             });
