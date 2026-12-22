@@ -118,6 +118,35 @@ for (const [key, url] of Object.entries(launch.SSO_PROGRAMS)) {
     if (!s || s.body.r !== 's' || s.body.p !== key) fail(`the Sign-in check's ticket for ${key} should name it: ${JSON.stringify(s)}`);
 }
 
+// 5b. The Virtual Circle's other sites (launch.js SSO_SITES): the person goes back with the state they came with; a ticket passes only
+// for the site it was made for, never at a tool or the Portal; the answer is the account as it is now; the Master Account has no row.
+{
+    const state = 'a'.repeat(64), at = async (token, q) => (await launch.onRequestGet({ request: new Request('https://portal.example/api/launch?' + q, { headers: { cookie: `tvc_session=${token}` } }), env })).headers.get('Location') || '';
+    const ask = async (body) => { const r = await vt.onRequestPost({ request: new Request('https://x/api/verify-ticket', { method: 'POST', body: JSON.stringify(body) }), env }); return { status: r.status, ...(await r.json()) }; };
+    const want = { bridgedesk: 'https://bridge-desk.courses.example/api/sso', circle: 'https://thevirtualcircle.pages.dev/api/portal', growthos: 'https://the-virtual-circle.courses.example/auth/portal' };
+    if (JSON.stringify(Object.keys(want).sort()) !== JSON.stringify([...vt.SITE_AUDIENCES].sort()) || JSON.stringify(Object.keys(launch.SSO_SITES).sort()) !== JSON.stringify(Object.keys(want).sort())) fail('SSO_SITES and SITE_AUDIENCES should name the same sites');
+    for (const [site, base] of Object.entries(want)) {
+        const begin = site === 'growthos' ? base : base + '/start';
+        for (const q of [`tool=${site}`, `tool=${site}&state=short`]) if (await at(trainee, q) !== begin) fail(`${site}: without a state the site should be asked for one (${await at(trainee, q)})`);
+        const to = await at(trainee, `tool=${site}&state=${state}`), ticket = to ? new URL(to).searchParams.get('ticket') : '';
+        if (!to.startsWith(base + '/callback?ticket=') || new URL(to).searchParams.get('state') !== state) fail(`${site}: goes back to ${to}`);
+        const good = await ask({ ticket, site });
+        if (!good.ok || good.uid !== '1' || good.admin || good.name !== 'Maria L. Santos, Jr') fail(`${site}: a trainee's ticket: ${JSON.stringify(good)}`);
+        for (const other of vt.SITE_AUDIENCES.filter((x) => x !== site)) if ((await ask({ ticket, site: other })).ok) fail(`${site}'s ticket passed at ${other}`);
+        if ((await ask({ ticket })).ok) fail(`${site}'s ticket passed as a tool's`);
+        const portalLogin = await tl.ticketSession(env, ticket, new Request('https://x/')); if (portalLogin.cookie) fail(`${site}'s ticket signed someone in to the Portal`);
+        const boss = await ask({ ticket: new URL(await at(admin, `tool=${site}&state=${state}`)).searchParams.get('ticket'), site });
+        if (!boss.ok || boss.uid !== '2' || !boss.admin) fail(`${site}: an administrator's ticket: ${JSON.stringify(boss)}`);
+    }
+    for (const who of [{ first: 'Maria', last: 'Santos', batch: 'B1', uid: '1' }, { system: true, aud: 'circle' }, { admin: true, uid: '1', aud: 'circle' }, { admin: true, name: 'Someone', aud: 'circle' }, { first: 'A', last: 'B', batch: 'B1', uid: '99', aud: 'circle' }])
+        if ((await ask({ ticket: await launch.makeTicket(env.PORTAL_SSO_SECRET, who), site: 'circle' })).ok) fail(`a site took this ticket: ${JSON.stringify(who)}`);
+    const master = await ask({ ticket: await launch.makeTicket(env.PORTAL_SSO_SECRET, { admin: true, aud: 'circle' }), site: 'circle' });
+    if (master.uid !== 'master' || !master.admin) fail(`the Master Account's ticket: ${JSON.stringify(master)}`);
+    sql.exec("UPDATE users SET status = 'Suspended' WHERE id = '1'");
+    if ((await ask({ ticket: await launch.makeTicket(env.PORTAL_SSO_SECRET, { first: 'Maria', last: 'Santos', batch: 'B1', uid: '1', aud: 'circle' }), site: 'circle' })).ok) fail('a suspended account passed at a site');
+    sql.exec("UPDATE users SET status = 'Approved' WHERE id = '1'");
+}
+
 // 6. one list of programs (code inventory 2026-10-16 #10): launch.js's addresses are for exactly the programs in _programs.js, which
 //    /api/topics hands the Training Directory (programs.html keeps no copy of its own)
 {
