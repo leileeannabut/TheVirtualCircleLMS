@@ -27,6 +27,20 @@ export function derivedPortal(request) {
         return m ? `https://${PORTAL_WORKER}.${m[1]}.workers.dev` : '';
     } catch (e) { return ''; }
 }
+// 🔗 Every call to the portal goes through the PORTAL service binding (wrangler.jsonc) when there is one. Cloudflare refuses a
+// Worker's fetch to another Worker's workers.dev address on the same account (error 1042, an HTML page instead of the portal's
+// answer), so without the binding single sign-on and the admin password check fail with "Couldn't reach the Virtual Circle
+// Portal". The binding talks to the portal Worker directly; the address still names the portal (the request's URL).
+export function portalFetch(env, path, init) {
+    const url = portalBase(env) + path;
+    if (env.PORTAL && typeof env.PORTAL.fetch === 'function') return env.PORTAL.fetch(new Request(url, init));
+    return fetch(url, init);
+}
+// The portal's answer as JSON, or null with why it wasn't (a status, an HTML error page such as Cloudflare's 1042).
+async function portalJson(r) {
+    const text = await r.text();
+    try { return { v: JSON.parse(text) }; } catch (e) { const code = /error code:?\s*(\d{4})/i.exec(text); return { v: null, why: `HTTP ${r.status}${code ? ', Cloudflare error ' + code[1] : ''}` }; }
+}
 const noPortal = () => fail('Single sign-on isn’t set up yet: this VAult has no portal address (PORTAL_URL). Ask an administrator.', 503, { code: 'NO_PORTAL' });
 // The team access code only works when KB_CODE_LOGIN is set to "on" (it is off: nobody signs in a second time here).
 const codeLoginOn = (env) => String(env.KB_CODE_LOGIN || '').toLowerCase() === 'on';
@@ -131,9 +145,11 @@ async function session(request, env) {
         if (await overLimit(request, db, 'ticket', 30)) return fail('Too many tries from this connection. Wait 10 minutes and try again.', 429);
         let v = null;
         try {
-            const r = await fetch(portalBase(env) + '/api/verify-ticket', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ticket: String(body.ticket || '') }) });
-            v = await r.json();
-        } catch (e) { return fail('Couldn’t reach the Virtual Circle Portal to check your sign-in. Try again in a moment.', 502); }
+            const r = await portalFetch(env, '/api/verify-ticket', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ticket: String(body.ticket || '') }) });
+            const got = await portalJson(r);
+            if (!got.v) { console.log('portal-ticket: the portal did not answer with JSON:', got.why); return fail(`Couldn’t reach the Virtual Circle Portal to check your sign-in (${got.why}). Try again in a moment; if it keeps happening, tell an administrator.`, 502, { code: 'PORTAL_UNREACHABLE', why: got.why }); }
+            v = got.v;
+        } catch (e) { console.log('portal-ticket: fetch failed:', String(e && e.message)); return fail('Couldn’t reach the Virtual Circle Portal to check your sign-in. Try again in a moment.', 502, { code: 'PORTAL_UNREACHABLE' }); }
         if (!v || !v.ok) return fail('That sign-in link has expired. Open VAult again from the Virtual Circle Portal.', 401, { code: 'TICKET' });
         if (v.system) return fail('This link can’t sign anyone in.', 403, { code: 'SYSTEM_TICKET' });
         // A trainer signed in to the Portal with their own admin account: an admin here, as themselves, no password.
@@ -186,7 +202,7 @@ async function session(request, env) {
         if (!portalBase(env)) return fail('Incorrect admin password.', 401);   // no portal: only a portal admin account's own password works
         let r;
         try {
-            r = await fetch(portalBase(env) + '/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ portalMode: 'Admin', username: MASTER_USERNAME, password }) });
+            r = await portalFetch(env, '/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ portalMode: 'Admin', username: MASTER_USERNAME, password }) });
         } catch (e) { return fail('Couldn’t reach the Virtual Circle Portal to check the admin password. Try again in a moment.', 502); }
         if (r.status === 429) return fail('Too many wrong passwords. Wait 10 minutes and try again.', 429);
         if (!r.ok) return fail('Incorrect admin password.', 401);
