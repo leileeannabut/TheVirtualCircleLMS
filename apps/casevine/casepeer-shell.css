@@ -737,3 +737,31 @@ html body #session-footer .session-btn { font-size: 13px !important; font-weight
 @media (max-width: 760px) { .cp-table { font-size: 13.5px; } .cp-table th { font-size: 12.5px; } }
 
 }   /* @media screen */
+
+/* =============== the case's sections in the sidebar, coloured by group (owner asked for clearer segregation) ===============
+   blue: the client and the accident · purple: injuries and money · gold: resolving the case · green: the work and the files */
+html body #sidebar .cp-sec { --g: #2545d3; --g-soft: #eef2ff; box-shadow: inset 4px 0 0 var(--g); background: var(--g-soft); border-bottom: 1px solid #fff; color: #16214f; }
+html body #sidebar .cp-sec:is([data-tab="profile"], [data-tab="parties"], [data-tab="police"], [data-tab="matrix"]) { --g: #2545d3; --g-soft: #eef2ff; }
+html body #sidebar .cp-sec:is([data-tab="medical"], [data-tab="wages"], [data-tab="finance"], [data-tab="liens"], [data-tab="pd"]) { --g: #5b3fc4; --g-soft: #f4f0ff; }
+html body #sidebar .cp-sec:is([data-tab="demand"], [data-tab="settlement"], [data-tab="adr"], [data-tab="litigation"]) { --g: #b98100; --g-soft: #fff8e1; }
+html body #sidebar .cp-sec:is([data-tab="docs"], [data-tab="notes"], [data-tab="tasks"], [data-tab="calendar"], [data-tab="time"]) { --g: #0f766e; --g-soft: #ecfdf5; }
+html body #sidebar .cp-sec:hover { background: color-mix(in srgb, var(--g) 14%, #fff); }
+html body #sidebar .cp-sec.on { background: var(--g); color: #fff; font-weight: 700; box-shadow: inset 4px 0 0 color-mix(in srgb, var(--g) 70%, #000); }
+html body #sidebar .cp-sec:focus-visible { outline-color: var(--g); }
+/* a small gap where the colour changes (the tabs keep the firm's order, so Liens and Property Damage come last, in purple) */
+html body #sidebar .cp-sec:is([data-tab="medical"], [data-tab="demand"], [data-tab="docs"], [data-tab="liens"]) { margin-top: 4px; }
+/* the sidebar's list scrolls inside the sidebar (the timer stays pinned at the bottom), so nothing below the case's sections is cut off */
+@media (min-width: 761px) { html body #sidebar #sidebar-actions { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; } }
+
+/* =============== the Training Library / Case File bar: a calm light strip under the navy case band (was a second navy row of
+   gold text and mixed white pills). Navy text, a gold label, matching white buttons, one gold Save. =============== */
+html body #app-shell #mock-banner { background: #f6f3ff !important; color: #16214f !important; border-bottom: 1px solid #e2dcf7 !important; box-shadow: none !important;
+    font-size: 13px !important; padding: 7px 20px !important; gap: 8px 10px !important; }
+html body #app-shell #mock-banner b { color: #182a7a !important; font-weight: 800; }
+html body #app-shell #mock-banner .mb-tag { background: #fff3c4 !important; color: #6b4a00 !important; border: 1px solid #f0cf6a !important; font-weight: 800; letter-spacing: .06em; }
+html body #app-shell #mock-banner .mb-ed { color: #5f6890 !important; }
+html body #app-shell #mock-banner button, html body #app-shell #mock-banner select { background: #fff !important; color: #182a7a !important; border: 1px solid #c9d3f5 !important; font-weight: 700; box-shadow: 0 1px 1px rgba(15,27,77,.05); }
+html body #app-shell #mock-banner button:hover { background: #eef2ff !important; border-color: #2545d3 !important; }
+html body #app-shell #mock-banner button.pri { background: linear-gradient(180deg,#f7c02e 0%,#f0b20d 100%) !important; color: #0f1b4d !important; border-color: #e0a90a !important; }
+html body #app-shell #mock-banner button.pri:hover { filter: brightness(1.05); }
+html body #app-shell #mock-banner button:focus-visible, html body #app-shell #mock-banner select:focus-visible { outline: 2px solid #2545d3; outline-offset: 2px; }
