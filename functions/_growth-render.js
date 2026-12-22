@@ -10,7 +10,7 @@
 //
 // ctx = { base, settings, programs: { suites, full }, offer (activeOffer), preview }
 import { esc, absUrl, peso, clip } from './_growth.js';
-import { SITE_NAME, TAGLINE, KEY_FACTS, FAQS } from './_growth-facts.js';
+import { SITE_NAME, TAGLINE, FAQS } from './_growth-facts.js';
 
 const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
 
@@ -243,6 +243,9 @@ function promoBlock(ctx, b) {
 }
 
 const btn = (label, href, cls) => label ? `<a class="g-btn ${cls}" href="${esc(href || '/registration.html')}" data-carry>${esc(label)}</a>` : '';
+// the Full Suite's regular price and until when, while it is on sale (as on the home page): " (regular price ₱5,999; 50% off until February 28)"
+export const fullWas = (f) => (f.phpWas && f.phpWas > f.php ? ` (regular price ${peso(f.phpWas)}${f.sale && f.sale.label ? `; ${f.sale.label}` : ''})` : '');
+
 function programsBlock(ctx, b) {
     const all = (ctx.programs && ctx.programs.suites) || [];
     const pick = b.keys && b.keys.length ? b.keys.map((k) => all.find((s) => s.key === k)).filter(Boolean) : all;

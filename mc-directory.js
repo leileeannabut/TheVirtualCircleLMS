@@ -26,7 +26,7 @@
         { g: 'access', id: 'program-access', icon: '🔑', name: 'Program Access & Requests', go: { fn: 'openAccessRequests' }, stat: () => count('access-req-badge-side', 'waiting', true),
           what: 'Approve requests; grant, suspend or revoke a program.',
           steps: ['Waiting requests are listed under 🙋 Access Requests: each row names the trainee and program; press Approve or Deny (their Virtual Circle Training Hub updates within seconds).',
-                  'Search for the trainee by name or username.', 'Grant opens a program; ⏸ Suspend pauses it (nothing removed); ▶ Restore gives back what they had; Revoke closes it (they can request again).', 'Suspending or revoking takes them off that program’s sheets and records; granting brings them back.', 'For the whole account at once, use Users & Accounts instead.'] },
+                  'Search for the trainee by name or username.', 'Grant opens a program; ⏸ Suspend pauses it (nothing removed); ▶ Restore gives back what they had; Revoke closes it (they can request again).', 'Suspending or revoking takes them off that program’s sheets and records; granting brings them back.', 'For the whole account at once, use Accounts instead.'] },
         { g: 'access', id: 'users', icon: '👥', name: 'Accounts', go: { mc: 'users' }, stat: () => count('admin-stat-total-users', 'accounts'),
           what: 'Edit, suspend, restore or revoke a whole account.',
           steps: ['Trainees are listed by name, admins in a section of their own (click a section to open it).', 'Edit changes name, email, username or password.', 'Suspend blocks sign-in for now; Restore undoes it.', 'Revoke removes the trainee from every program (records are filed to the records folder first).'] },
@@ -114,8 +114,8 @@
           what: 'Embed and manage recorded lectures.',
           steps: ['Open Manage Lectures.', 'Press Embed Recorded Lecture and paste the video link.', 'Give it a title; trainees see it under Recorded Lectures.'] },
         { g: 'system', id: 'overview', hidden: true, icon: '🧭', name: 'Dashboard', go: { mc: 'overview' }, stat: () => '',
-          what: 'Live counts and every admin feature in one table.',
-          steps: ['Read the live counts on the top line.', 'Find a feature in the table (or type in Find a feature).', 'Open goes there; ⓘ shows how to use it.'] }
+          what: 'Live counts and every admin tool, in four groups.',
+          steps: ['Read the live counts on the top line.', 'Find a tool in its group (or type in Find a tool).', 'Press its name to open it; ⓘ shows how to use it.'] }
     ];
     const byId = (id) => FEATURES.find(f => f.id === id);
     const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -127,7 +127,7 @@
         const go = f.go || {};
         if (go.run) { go.run(); return; }
         if (go.mc && typeof mcGo === 'function') mcGo(go.mc);
-        else if (go.view && typeof switchView === 'function') { if (typeof exitMasterControl === 'function') exitMasterControl(); switchView(go.view); }
+        else if (go.view && typeof switchView === 'function') switchView(go.view);
         else if (go.fn && typeof window[go.fn] === 'function') window[go.fn]();
         else if (go.href) location.href = go.href;
     }
@@ -164,7 +164,7 @@
         const g = GROUPS.find(x => x.id === f.g);
         pop.setAttribute('aria-label', 'How to use ' + f.name);
         pop.innerHTML = `<button type="button" class="x" data-guide-close aria-label="Close">×</button><h4>${ico(f.icon)}${esc(f.name)}</h4>
-            <div class="where">${g ? `Menu: ${esc(g.title)} → ${esc(f.name)}` : 'Not in the menu'}</div><p>${esc(f.what)}</p>
+            <div class="where">${g && !f.hidden ? `Menu: ${esc(g.title)} → ${esc(f.name)}` : ''}</div><p>${esc(f.what)}</p>
             <ol>${f.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
             ${f.id === currentPane() ? '' : `<button type="button" class="ov-open" data-open="${f.id}">Open ${esc(f.name)} →</button>`}`;
         pop.classList.add('open');
@@ -211,5 +211,4 @@
     }
     paintMenu();   // at once: app.js fills the counts in it as soon as the page is ready
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-    window.MCDirectory = { FEATURES, GROUPS, repaint: paintDirectory };
 })();

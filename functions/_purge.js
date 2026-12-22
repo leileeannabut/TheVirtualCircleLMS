@@ -18,7 +18,7 @@
 
 import { canonicalBatch } from './_utils.js';
 import { COURSE_PROGRAMS } from './_programs.js';
-import { directMatches, matches, liveAccounts, recEnds, batchForm as ftBatchForm, both } from './_ft-block.js';
+import { directMatches, matches, liveAccounts, recEnds, batchForm as ftBatchForm } from './_ft-block.js';
 
 // every program in the one list (_programs.js): a program added there is wiped on a revocation too
 const PROGRAMS = COURSE_PROGRAMS.map(({ id, label, prefix }) => ({ id, label, prefix }));

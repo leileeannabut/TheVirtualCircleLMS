@@ -164,7 +164,7 @@
                 }
                 say(out, body.action === 'SEND_ONE' ? `Email ${d.step} sent to ${d.to}.` : `Recorded: email ${d.step} to ${d.to}. The site will not send it again.`, true);
                 loadPeople(); loadFollow();
-            } catch (err) { if (tab) tab.close(); say(out, err.message + (body.action === 'SEND_ONE' ? ' You can use Open in Gmail instead.' : '')); b.disabled = false; }
+            } catch (err) { if (tab) tab.close(); say(out, err.message); b.disabled = false; }
         });
         $('ft-all').addEventListener('click', async () => {
             if (!confirm('Send every email that is due now? Up to 10 go out at a time.')) return;
@@ -461,10 +461,12 @@
     // ---- start
     if (!document.body.classList.contains('gr-not-master')) {
         loadOverview(); loadFunnels();
-        const h = (location.hash || '').slice(1);
-        if (['seo', 'auto', 'leads', 'funnels'].includes(h)) showTab(h);
-        // Follow-up Emails (the dashboard's row): the Auto Marketer tab, at the card with Send me a test
-        if (h === 'followup') { showTab('auto'); setTimeout(() => $('ft-card').scrollIntoView({ block: 'start' }), 600); }
-        window.addEventListener('hashchange', () => { const k = location.hash.slice(1); if (['seo', 'auto', 'leads', 'funnels'].includes(k)) showTab(k); });
+        const go = () => {
+            const h = (location.hash || '').slice(1);
+            if (['seo', 'auto', 'leads', 'funnels'].includes(h)) showTab(h);
+            // Follow-up Emails (the dashboard's row): the Auto Marketer tab, at the card with Send me a test
+            if (h === 'followup') { showTab('auto'); setTimeout(() => $('ft-card').scrollIntoView({ block: 'start' }), 600); }
+        };
+        go(); window.addEventListener('hashchange', go);
     }
 })();

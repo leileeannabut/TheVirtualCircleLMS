@@ -39,7 +39,7 @@
 //   learner_inactive       (username PK, anchor, step, cycle_at, last_sent_at)
 //   learner_announcements  (id, text, by, created_at, state queued|done|expired, sent, done_at)
 //   learner_announce_sends (announcement_id, email, username, sent_at, done)                   PK (announcement_id, email)
-import { marketingConfigured, sendMarketingEmail, sendMarketingBatch, NOT_SET_UP, GMAIL_LIMIT_NOTE } from './_email.js';
+import { marketingConfigured, sendMarketingEmail, sendMarketingBatch, GMAIL_LIMIT_NOTE } from './_email.js';
 import { ensureGrowthTables, unsubToken, esc } from './_growth.js';
 import { ensureLessonOpens } from './_lesson-opens.js';
 import { accounts, allowedIn, cleanEmail, hello, PROBES, SITE } from './_follow-through.js';

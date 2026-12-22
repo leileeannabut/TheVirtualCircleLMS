@@ -497,6 +497,10 @@ export async function oneByHand(env, base, username, how, { step: asked = 0, now
     if (asked && Number(asked) !== step) return no('That email is already recorded. Refresh the list.');
     const had = await db.prepare(`SELECT COUNT(*) AS n FROM signup_followup_sends WHERE email = ?`).bind(email).first();
     if (((had && had.n) || 0) >= STEPS) return no(`This address has had ${STEPS} emails already.`);
+    // checked before the text is handed over too, so an email is never sent from Gmail that may have gone out, or that could not be recorded
+    const been = await rows(db.prepare(`SELECT username, step, day FROM signup_followup_sends WHERE email = ? AND (day = ? OR (username = ? AND step = ?))`).bind(email, day, row.username, step));
+    if (been.some((x) => x.username === row.username && x.step === step)) return no('This email was already sent, or may have gone out. It is not sent twice.');
+    if (been.length) return no('This address already had one of these emails today. Try again tomorrow.');
     const unsub = await followUnsubUrl(env, base, row), m = emailParts(step, user.first_name, `${base}/programs.html`, unsub);
     if (how === 'compose') return { ok: true, to: email, subject: m.subject, text: m.text, step };
     if (how === 'send' && !marketingConfigured(env)) return no('Email is not set up yet. Use Open in Gmail instead.');
@@ -512,7 +516,7 @@ export async function oneByHand(env, base, username, how, { step: asked = 0, now
             await stop(db, row, 'refused', 'The mail service refuses this address', iso, false);
             return no('The mail service refuses this address.');
         }
-        if (!r.ok) { await unclaim(db, row, step, iso); return no(r.quota ? GMAIL_LIMIT_NOTE : r.error || 'The email could not be sent.'); }
+        if (!r.ok) { await unclaim(db, row, step, iso); return no((r.quota ? GMAIL_LIMIT_NOTE : r.error || 'The email could not be sent.') + ' You can use Open in Gmail instead.'); }
     }
     await db.prepare(`UPDATE signup_followup_sends SET done = 1 WHERE username = ? AND step = ?`).bind(row.username, step).run();
     await afterSend(db, row, step, iso, now.getTime());

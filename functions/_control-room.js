@@ -5,6 +5,7 @@ export const controlRoomPage = (title, eyebrow, h1, intro, body, tail = '') => `
 <link rel="icon" type="image/png" href="/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/simulators/sim.css">
+<script src="/admin-session.js"></script>
 <script src="/portal-nav.js"></script>
 <link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/control-room.css"></head>
 <body class="cr-page">

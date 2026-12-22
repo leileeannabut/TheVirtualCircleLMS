@@ -8,7 +8,7 @@
 //   articlePage(ctx, article)        /blog/<slug>
 //   rewriteHead(ctx, res, page)      the landing page and the quiz (static files) with the SEO head added on the way out
 import { ensureGrowthTables, getSettings, baseUrl, programs, activeOffer, esc, peso } from './_growth.js';
-import { shell, headTags, funnelBody, LEAD_SCRIPT, orgLd, siteLd, coursesLd, faqLd, articleLd, articleBody, suiteAnchor, fmtDate } from './_growth-render.js';
+import { shell, headTags, funnelBody, LEAD_SCRIPT, orgLd, siteLd, coursesLd, faqLd, articleLd, articleBody, suiteAnchor, fmtDate, fullWas } from './_growth-render.js';
 import { KEY_FACTS, FAQS, SITE_NAME, TAGLINE } from './_growth-facts.js';
 
 export async function pageContext(env, request) {
@@ -47,7 +47,7 @@ export function funnelPage(ctx, f) {
 
 export function aboutPage(ctx) {
     const s = ctx.settings, name = s.site_name || SITE_NAME, suites = ctx.programs.suites;
-    const full = ctx.programs.full && ctx.programs.full.php ? `<p><b>Full Suite</b> (every Suite with one payment): ${esc(peso(ctx.programs.full.php))}.</p>` : '';
+    const full = ctx.programs.full && ctx.programs.full.php ? `<p><b>Full Suite</b> (every Suite with one payment): ${esc(peso(ctx.programs.full.php))}${fullWas(ctx.programs.full)}.</p>` : '';
     const body = `<section class="g-hero"><div class="gw"><span class="g-kicker" style="color:#f5b915">About · Programs · FAQ</span><h1>${esc(name)}</h1><p class="sub">${esc(TAGLINE)}</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="g-btn gold" href="/start" data-carry>Find my VA path</a><a class="g-btn line" style="color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)" href="/registration.html" data-carry>Register</a></div></div></section>
 <section class="g-sec"><div class="gw"><h2 id="facts">Key facts</h2><ul class="g-facts">${KEY_FACTS.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></div></section>

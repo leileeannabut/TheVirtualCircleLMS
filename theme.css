@@ -344,7 +344,6 @@ body.portal-bg-dark {
 .btn-primary,
 .sim-btn.orange,
 .sim-banner-go,
-.topic-action-btn.request,
 .cs-wrap .btn-primary,
 .cr-go.gold {
     background: var(--tvc-grad-gold); color: var(--tvc-ink) !important;
@@ -354,13 +353,11 @@ body.portal-bg-dark {
 }
 .btn-primary:hover,
 .sim-btn.orange:hover,
-.topic-action-btn.request:hover,
 .cr-go.gold:hover { background: var(--tvc-grad-gold); filter: brightness(1.06) saturate(1.05); color: var(--tvc-ink) !important; }
 /* BLUE = every other confirming action. White words on blue: 7.3:1. */
 .btn-navy,
 .auth-submit,
 .sim-btn.primary,
-.topic-action-btn.primary,
 .cs-wrap .btn-navy,
 .cr-go:not(.gold),
 .hc-go {
@@ -372,7 +369,6 @@ body.portal-bg-dark {
 .btn-navy:hover,
 .auth-submit:hover,
 .sim-btn.primary:hover,
-.topic-action-btn.primary:hover,
 .cr-go:not(.gold):hover,
 .hc-go:hover { background: var(--tvc-grad-blue); filter: brightness(1.12); color: #fff !important; }
 .cr-go .arr, .hc-go .arr { color: var(--tvc-gold-text) !important; }
@@ -385,7 +381,6 @@ body.portal-bg-dark {
 }
 .sim-btn.ghost:hover, .btn-ghost:hover { border-color: var(--tvc-blue); background: var(--tvc-sky); }
 .sim-btn,
-.topic-action-btn,
 .queue-btn,
 .sim-banner-go,
 .cr-go,
@@ -406,14 +401,12 @@ body.portal-bg-dark {
 .topic-action-btn:not(.disabled):active,
 .queue-btn:active, .cr-go:active, .hc-go:active,
 .btn-navy:active, .btn-primary:active { transform: translateY(0) scale(.97); }
-.sim-btn:focus-visible, .topic-action-btn:focus-visible, .queue-btn:focus-visible, .cr-go:focus-visible, .hc-go:focus-visible,
-.btn-navy:focus-visible, .btn-primary:focus-visible, .auth-submit:focus-visible { outline: none; box-shadow: var(--ring); }
+.sim-btn:focus-visible, .queue-btn:focus-visible, .cr-go:focus-visible, .hc-go:focus-visible, .btn-navy:focus-visible, .btn-primary:focus-visible, .auth-submit:focus-visible { outline: none; box-shadow: var(--ring); }
 .sim-btn[disabled] { opacity: .5; cursor: not-allowed; }
 
 /* -------------------------------------------------------------- 6. surfaces */
 /* Cards: solid white, a soft lilac hairline, generous corners, a lift on hover. */
 .sim-card,
-.topic-card,
 .dash-card,
 .stat-card-v2,
 .pdf-card {
@@ -585,9 +578,7 @@ body.cr-page .rf-item.sim-card { border: 1px solid var(--tvc-line) !important; b
 body.cr-page .pg-batch { border: 1px solid rgba(184, 165, 255, .35) !important; background: rgba(255, 255, 255, .06) !important; border-radius: var(--r-lg); }
 
 /* ----------------------------------------------------------------- 7. chips */
-.topic-status,
 .sim-chip,
-.topic-free,
 .sim-score,
 .mc-pill {
     display: inline-flex; align-items: center; justify-content: center; gap: 5px;
@@ -634,15 +625,12 @@ body.cr-page .pg-batch { border: 1px solid rgba(184, 165, 255, .35) !important; 
     .sim-banner-row { gap: 12px; margin-bottom: 14px; }
 }
 @media (max-width: 560px) {
-    .topic-grid, .topic-grid.cols-3 { gap: 14px; }
-    .topic-group { margin-bottom: 22px; }
+    .topic-grid { gap: 14px; }
     .topic-group-head { margin-bottom: 12px; gap: 8px; }
-    .topic-card { padding: 14px 16px; gap: 12px 10px; }
-    .topic-card .topic-action-btn { white-space: normal; text-align: center; }
     /* A pillar name stays on one line on a 360px phone. */
     .topic-group-head::before, .topic-group-head::after { min-width: 8px; }
     .topic-group-head h2 { white-space: nowrap; text-align: center; font-size: 12.5px; letter-spacing: .06em; padding: 5px 12px; gap: 6px; max-width: 100%; }
-    .sim-btn, .topic-action-btn, .queue-btn, .pn-pill, .pn-back { min-height: 38px; }
+    .sim-btn, .queue-btn, .pn-pill, .pn-back { min-height: 38px; }
 }
 /* Wide tables scroll sideways inside their own box (portal-nav.js wraps them). */
 .pn-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -660,18 +648,15 @@ body.auth-uni[data-role="register"] .auth-form-side { padding-bottom: 48px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .pn-pill, .pn-back, .sim-nav > a, .sim-btn, .topic-action-btn, .queue-btn, .cr-go, .hc-go,
-    .sim-card, .topic-card, .btn-navy, .btn-primary, .auth-submit { transition: none !important; }
-    .pn-pill:hover, .pn-back:hover, .sim-nav > a:hover, .sim-btn:hover, .topic-action-btn:hover,
-    .queue-btn:hover, .cr-go:hover, .hc-go:hover, .sim-card:hover, .topic-card:hover,
-    .btn-primary:hover, .btn-navy:hover { transform: none !important; }
+    .pn-pill, .pn-back, .sim-nav > a, .sim-btn, .queue-btn, .cr-go, .hc-go, .sim-card, .btn-navy, .btn-primary, .auth-submit { transition: none !important; }
+    .pn-pill:hover, .pn-back:hover, .sim-nav > a:hover, .sim-btn:hover, .queue-btn:hover, .cr-go:hover, .hc-go:hover, .sim-card:hover, .btn-primary:hover, .btn-navy:hover { transform: none !important; }
 }
 @media print {
     body, body.portal-bg-dark { background: #fff !important; color: #000; }
     .idx-top, .sim-top, .sim-hero, .dash-hero, .sim-banner { background: #fff !important; color: #000 !important; box-shadow: none !important; }
     .sim-hero h1, .sim-hero p { color: #000 !important; }
     .sim-hero::after, .dash-hero::after, .idx-top::after, .sim-top::after, .top-bar-modern::after, .tvc-footer::before { display: none; }
-    .sim-card, .topic-card, .dash-card, .cr-panel, .queue-card { box-shadow: none !important; }
+    .sim-card, .dash-card, .cr-panel, .queue-card { box-shadow: none !important; }
     .pn-scroll { overflow: visible; }
     .tvc-footer { background: none; color: #334155; border-top: 1px solid #cbd5e1; }
 }
