@@ -1081,8 +1081,8 @@
 
         try {
             const res = await fetch('/api/topics', { credentials: 'include' });
-            const data = await res.json();
-            if (!data.success) throw new Error(data.error || 'Failed to load the training index.');
+            const data = await res.json().catch(() => ({}));
+            if (!data.success) throw new Error(data.error || 'The programs did not load. Please try again in a minute.');
             __topicsCache = (data.topics || []).map(t => PROGRAM_NAMES[t.key] ? { ...t, name: PROGRAM_NAMES[t.key] } : t);
             EXTRA_PROGRAMS.forEach(x => { if (!__topicsCache.some(t => t.key === x.key)) __topicsCache.push({ ...x }); });
             __accessCache = data.access || [];
@@ -1093,7 +1093,7 @@
             startLiveAccess(session);
         } catch (e) {
             const grid = document.getElementById('idx-topics');
-            if (grid) grid.innerHTML = `<div style="grid-column:1/-1; font-size:13px; color:#b91c1c; padding:20px; background:#fff; border-radius:12px;">${escapeHtml(e.message)}</div>`;
+            if (grid) grid.innerHTML = `<div style="grid-column:1/-1; font-size:13px; color:#b91c1c; padding:20px; background:#fff; border-radius:12px;">${escapeHtml(e.message)} <button type="button" onclick="location.reload()" style="margin-left:8px; font:inherit; font-weight:700; padding:5px 12px; border-radius:8px; border:1px solid currentColor; background:#fff; color:inherit; cursor:pointer;">Try again</button></div>`;
         }
     }
 

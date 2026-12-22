@@ -79,7 +79,7 @@ function render() {
 async function load() {
     try {
         const r = await fetch('/api/platform-feedback?all=1', { credentials: 'include' });
-        const d = await r.json();
+        const d = await r.json().catch(() => ({}));
         if (!d.success) throw new Error(d.error || 'Feedback could not be loaded.');
         PF = d.items; render();
     } catch (e) { document.getElementById('app').innerHTML = '<div class="sim-card">' + esc(e.message) + '</div>'; }
@@ -87,7 +87,7 @@ async function load() {
 async function setStatus(id, status) {
     try {
         const r = await fetch('/api/platform-feedback', { method: 'PATCH', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, status }) });
-        const d = await r.json();
+        const d = await r.json().catch(() => ({}));
         if (!d.success) throw new Error(d.error || 'Not saved.');
         const f = PF.find((x) => x.id === id); if (f) f.status = status; render();
     } catch (e) { alert(e.message); }
