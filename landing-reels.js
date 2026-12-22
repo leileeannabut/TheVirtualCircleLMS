@@ -6,15 +6,15 @@
 (function () {
     'use strict';
     var REELS = [
-        { file: 'three-pages', live: '2026-12-23T10:00:00+08:00', tag: 'The Virtual Circle', title: 'Three pages. One VA career.', text: 'Learn the work, find your people, then find your next role.', cta: 'Register free', href: '/registration.html' },
+        { file: 'three-pages', live: '2026-12-23T03:18:00+08:00', tag: 'The Virtual Circle', title: 'Three pages. One VA career.', text: 'Learn the work, find your people, then find your next role.', cta: 'Register free', href: '/registration.html' },
         { file: 'realistic-training', live: '2026-12-23T19:00:00+08:00', tag: 'Inside the Bootcamp', title: 'Your first client is calling.', text: 'Mock calls, mock case files and simulators, so your first mistakes happen in practice.', cta: 'Register free', href: '/registration.html' },
-        { file: 'family-law', live: '2026-12-24T10:00:00+08:00', tag: 'Family Law', title: 'Her husband is calling.', text: 'What can you say, and what stays private?', cta: 'See the Family Law Suite', href: '/about#suite-family-law' },
+        { file: 'family-law', live: '2026-12-24T07:00:00+08:00', tag: 'Family Law', title: 'Her husband is calling.', text: 'What can you say, and what stays private?', cta: 'See the Family Law Suite', href: '/about#suite-family-law' },
         { file: 'bookkeeping', live: '2026-12-24T19:00:00+08:00', tag: 'Bookkeeping', title: 'The books are off by $90.', text: 'One quick check to try before you go line by line.', cta: 'See the Bookkeeping Suite', href: '/about#suite-bookkeeping' },
-        { file: 'social-media', live: '2026-12-26T10:00:00+08:00', tag: 'Social Media', title: 'An angry comment.', text: '200 people are watching. Delete it, or reply?', cta: 'See the Social Media Suite', href: '/about#suite-social-media-management' },
+        { file: 'social-media', live: '2026-12-26T07:00:00+08:00', tag: 'Social Media', title: 'An angry comment.', text: '200 people are watching. Delete it, or reply?', cta: 'See the Social Media Suite', href: '/about#suite-social-media-management' },
         { file: 'immigration-law', live: '2026-12-26T19:00:00+08:00', tag: 'Immigration Law', title: 'One letter is wrong.', text: 'Can you spot it before the form is filed?', cta: 'See the Immigration Law Suite', href: '/about#suite-immigration-law' },
-        { file: 'estate-planning', live: '2026-12-27T10:00:00+08:00', tag: 'Estate Planning', title: 'The signing is in one hour.', text: 'And a witness just cancelled. What do you do?', cta: 'See the Estate Planning Suite', href: '/about#suite-estate-planning' },
+        { file: 'estate-planning', live: '2026-12-27T07:00:00+08:00', tag: 'Estate Planning', title: 'The signing is in one hour.', text: 'And a witness just cancelled. What do you do?', cta: 'See the Estate Planning Suite', href: '/about#suite-estate-planning' },
         { file: 'executive-assistant', live: '2026-12-27T19:00:00+08:00', tag: 'Executive Assistant', title: 'Your boss is double-booked.', text: 'Two meetings, both at 2 PM. Bring a fix, not just the problem.', cta: 'See the EA / PA Suite', href: '/about#suite-revised-ea-pa-training' },
-        { file: 'real-estate-law', live: '2026-12-28T10:00:00+08:00', tag: 'Real Estate Law', title: 'Closing day. New account?', text: 'An email says the bank details changed. Do you update the file?', cta: 'See the Real Estate Law Suite', href: '/about#suite-real-estate-law' },
+        { file: 'real-estate-law', live: '2026-12-28T07:00:00+08:00', tag: 'Real Estate Law', title: 'Closing day. New account?', text: 'An email says the bank details changed. Do you update the file?', cta: 'See the Real Estate Law Suite', href: '/about#suite-real-estate-law' },
         { file: 'lead-generation', live: '2026-12-28T19:00:00+08:00', tag: 'Lead Generation', title: '100 emails. 0 replies.', text: 'Should you send 100 more?', cta: 'See the Lead Generation Suite', href: '/about#suite-lead-generation-outreach' }
     ];
     var sec = document.getElementById('reels');
