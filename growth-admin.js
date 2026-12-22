@@ -137,13 +137,42 @@
         box.innerHTML = list.map((p) => {
             const mails = p.sends.length ? p.sends.map((x) => `<span title="${esc(x.state)} ${esc(when(x.at))} UTC">${FT_MARK[x.state] || ''} Email ${x.step} <small>${esc(when(x.at))}</small></span>`).join('<br>') : '<small>None yet</small>';
             const where = `${esc(FT_STATUS[p.status] || p.status)}${p.returnedAt ? '<br><small>came back ' + esc(when(p.returnedAt)) + '</small>' : ''}${p.failCount ? `<br><small>${p.failCount} failed tr${p.failCount === 1 ? 'y' : 'ies'}</small>` : ''}`;
-            const next = p.status === 'active' ? (p.nextAt ? 'Email ' + (p.step + 1) + ' due ' + esc(when(p.nextAt)) + ' UTC' : '—') : `${esc(p.stopReason || '')}${p.stoppedAt ? '<br><small>' + esc(when(p.stoppedAt)) + ' UTC</small>' : ''}`;
+            const next = p.status === 'active' ? (p.nextAt ? 'Email ' + (p.step + 1) + ' due ' + esc(when(p.nextAt)) + ' UTC' : '—') + `<div class="gr-row" data-who="${esc(p.username)}" data-step="${p.step + 1}" style="margin-top:6px;gap:6px"><button class="gr-btn ghost" type="button" data-hand="SEND_ONE">Send now</button><button class="gr-btn ghost" type="button" data-hand="COMPOSE">Open in Gmail</button></div>` : `${esc(p.stopReason || '')}${p.stoppedAt ? '<br><small>' + esc(when(p.stoppedAt)) + ' UTC</small>' : ''}`;
             return `<tr><td><b>${esc(p.username)}</b><br><small>${esc(p.email)}</small></td><td>${mails}</td><td>${where}</td><td>${next}</td></tr>`;
         }).join('');
     }
     if ($('ft-rows')) {
         $('ft-q').addEventListener('input', () => { clearTimeout(ftTimer); ftTimer = setTimeout(loadPeople, 300); });
         $('ft-st').addEventListener('change', loadPeople);
+        // one person's next email by hand: Send now (through the site), or Open in Gmail (written for you, sent from your own Gmail,
+        // so it works even when the site's own sending does not), then I sent it records it
+        $('ft-rows').addEventListener('click', async (e) => {
+            const b = e.target.closest('[data-hand]'); if (!b) return;
+            const at = b.parentElement, body = { action: b.dataset.hand, username: at.dataset.who, step: +at.dataset.step }, out = $('ft-hand');
+            if (body.action === 'SEND_ONE' && !confirm(`Send email ${body.step} to ${body.username} now?`)) return;
+            const tab = body.action === 'COMPOSE' ? window.open('', '_blank') : null;   // (opened on the click itself, or the browser blocks it)
+            b.disabled = true;
+            try {
+                const d = await api('/api/follow-through', body);
+                if (body.action === 'COMPOSE') {
+                    const url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(d.to) + '&su=' + encodeURIComponent(d.subject) + '&body=' + encodeURIComponent(d.text);
+                    if (tab) { tab.opener = null; tab.location.href = url; } else location.href = url;
+                    b.disabled = false;
+                    if (!at.querySelector('[data-hand="MARK_SENT"]')) at.insertAdjacentHTML('beforeend', '<button class="gr-btn" type="button" data-hand="MARK_SENT">I sent it</button>');
+                    say(out, 'Gmail opened with the email written for you. Press Send there, then press I sent it here.', true);
+                    return;
+                }
+                say(out, body.action === 'SEND_ONE' ? `Email ${d.step} sent to ${d.to}.` : `Recorded: email ${d.step} to ${d.to}. The site will not send it again.`, true);
+                loadPeople(); loadFollow();
+            } catch (err) { if (tab) tab.close(); say(out, err.message + (body.action === 'SEND_ONE' ? ' You can use Open in Gmail instead.' : '')); b.disabled = false; }
+        });
+        $('ft-all').addEventListener('click', async () => {
+            if (!confirm('Send every email that is due now? Up to 10 go out at a time.')) return;
+            $('ft-all').disabled = true; say($('ft-hand'), 'Sending…', true);
+            try { const d = await api('/api/growth', { action: 'RUN', job: 'followup' }); say($('ft-hand'), d.result.note, d.result.status === 'ok'); loadPeople(); loadFollow(); }
+            catch (err) { say($('ft-hand'), err.message); }
+            $('ft-all').disabled = false;
+        });
     }
     if ($('ft-test')) {
         try { $('ft-to').value = localStorage.getItem('tvc_followup_test_to') || ''; } catch (e) { /* typed again */ }
@@ -434,5 +463,8 @@
         loadOverview(); loadFunnels();
         const h = (location.hash || '').slice(1);
         if (['seo', 'auto', 'leads', 'funnels'].includes(h)) showTab(h);
+        // Follow-up Emails (the dashboard's row): the Auto Marketer tab, at the card with Send me a test
+        if (h === 'followup') { showTab('auto'); setTimeout(() => $('ft-card').scrollIntoView({ block: 'start' }), 600); }
+        window.addEventListener('hashchange', () => { const k = location.hash.slice(1); if (['seo', 'auto', 'leads', 'funnels'].includes(k)) showTab(k); });
     }
 })();

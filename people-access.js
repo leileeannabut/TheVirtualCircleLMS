@@ -1,13 +1,9 @@
-// 👥 People & Access, one entry: Master Control's menu used to list Log-in Approvals, Program Access & Requests and Users &
-// Accounts as three entries for one job. They are now one entry (core.html, data-mc="people") that opens where the work is
-// (access requests waiting first, then log-ins waiting, else the 🧭 Dashboard & Directory, which is its first tab), and each of the three panels carries the same
-// strip of tabs across its top to move between them. Users & Accounts is no longer a panel of its own: its list (every login,
-// with Edit, Suspend, Restore and Revoke for the whole account) and its wipe-revoked button sit at the foot of Program Access &
-// Requests as 👥 Accounts, so who can open what and the accounts themselves are on one page. #users and the Directory's Users
-// entry open that page at the Accounts section. Both waiting counts stay on the one entry (their badge ids are unchanged,
-// so app.js and the Control Directory keep filling them).
+// 👥 Access Control's panels (Log-in Approvals, Program Access & Accounts, Site Lock & Pause) carry the same strip of tabs across
+// their top. Accounts is not a panel of its own: its list (every login, with Edit, Suspend, Restore and Revoke) and both clean-up
+// buttons sit at the foot of Program Access, so who can open what and the accounts themselves are on one page. #users and the
+// dashboard's Accounts open that page at that section.
 (function () {
-    const TABS = [['overview', '🧭 Dashboard & Directory'], ['registrations', '📝 Log-in Approvals'], ['program-access', '🔑 Program Access & Accounts'], ['access', '🔒 Site Lock & Admin Password']];   // Site Lock & Admin Password is a tab here too (no menu entry of its own)   // the Dashboard is part of People & Access too (no menu entry of its own)
+    const TABS = [['registrations', '📝 Log-in Approvals'], ['program-access', '🔑 Program Access & Accounts'], ['access', '🔒 Site Lock & Pause']];
     const PANES = TABS.map(t => t[0]).concat('users');
 
     // 👥 Accounts: the Users panel's list and wipe button, moved to the foot of Program Access (their ids are unchanged, so
@@ -30,7 +26,6 @@
     }
     mergeAccounts(); document.addEventListener('DOMContentLoaded', mergeAccounts);
     function toAccounts() { setTimeout(() => { const el = document.getElementById('pa-accounts'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
-    const n = id => Number((document.getElementById(id) || {}).textContent) || 0;
 
     function strip(active) {
         return '<div class="pa-subtabs" role="tablist" aria-label="People & Access">' + TABS.map(([k, label]) =>
@@ -38,8 +33,6 @@
     }
     function decorate(tab) {
         const people = PANES.includes(tab);
-        const btn = document.querySelector('.mc-nav-btn[data-mc="people"]');
-        if (btn) btn.classList.toggle('active', people);
         if (!people) return;
         TABS.map(t => t[0]).forEach(k => {
             const pane = document.getElementById('admin-dash-' + k); if (!pane) return;
@@ -47,23 +40,12 @@
             pane.insertAdjacentHTML('afterbegin', strip(k === 'users' ? 'program-access' : k));
         });
     }
-    function openPeople() {
-        if (n('access-req-badge-side') && typeof window.openAccessRequests === 'function') return window.openAccessRequests();
-        if (typeof window.mcGo !== 'function') return;
-        if (n('reg-pending-badge-side')) return window.mcGo('registrations');
-        // nothing waiting: the Dashboard. Pressed from the Dashboard itself (its own Open → row, or the menu entry), that
-        // would change nothing and look like a dead button, so it goes on to the next tab, Log-in Approvals.
-        const mc = document.getElementById('master-control-page'), dash = document.getElementById('admin-dash-overview');
-        const onDash = !!(mc && mc.classList.contains('open') && dash && dash.classList.contains('active'));
-        window.mcGo(onDash ? 'registrations' : 'overview');
-    }
-
     // follow every pane change (the menu, the Control Directory, a #hash link) so the strip and the entry stay in step
     const wrap = () => {
         const orig = window.showAdminDashTab;
         if (typeof orig !== 'function' || orig.__people) return;
         const w = function (tab) {
-            if (tab === 'users') { mergeAccounts(); const r = orig.call(this, 'program-access'); decorate('program-access'); toAccounts(); return r; }   // Users lives in Program Access now
+            if (tab === 'users') { mergeAccounts(); const r = orig.call(this, 'program-access'); decorate('program-access'); toAccounts(); document.querySelectorAll('.mc-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.mc === 'users')); return r; }   // Users lives in Program Access now
             const r = orig.apply(this, arguments); decorate(tab); return r; };
         w.__people = true; window.showAdminDashTab = w;
     };
@@ -84,5 +66,4 @@
     .pa-subtab:focus-visible { outline: 3px solid #c9a227; outline-offset: 2px; }
     @media (max-width: 560px) { .pa-subtab { flex: 1 1 100%; text-align: left; } }`;
     document.head.appendChild(st);
-    window.openPeople = openPeople;
 })();

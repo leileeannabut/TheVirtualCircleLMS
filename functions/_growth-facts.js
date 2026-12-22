@@ -6,7 +6,6 @@
 // assistants. The Suites' names and prices come from the topics / prices tables (functions/api/funnel.js offers()); the notes
 // below only describe them.
 export const SITE_NAME = 'The Virtual Circle VA Bootcamp';
-export const SHORT_NAME = 'Virtual Circle VA Bootcamp';
 export const TAGLINE = 'The first multi-niche Legal VA Full Suite Bootcamp: self-paced virtual assistant training with practice simulators, instant AI feedback and a certificate for every Suite.';
 export const DEFAULT_DESCRIPTION = 'Self-paced virtual assistant (VA) training for law firms and executives: personal injury case management, medical records and demands, liens, immigration, EA / PA, calendaring and more. Practice simulators, instant AI feedback and a certificate for every Suite.';
 export const DEFAULT_KEYWORDS = 'virtual assistant training, legal VA bootcamp, VA course Philippines, legal virtual assistant course, case management VA, medical records VA, executive assistant training, online VA learning platform';

@@ -372,12 +372,10 @@
     .mc-pill.suspended { background:#e0e7ff; color:#3730a3; }
     .mc-section-sub { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:#334155; margin:4px 0 8px; display:flex; align-items:center; gap:8px; }
     .btn-danger-ghost { color:var(--classified-red) !important; border:1px solid var(--classified-red) !important; background:#fff !important; }
-    .admin-panel-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:6px; }
     .admin-tile { background:#fffdf0; border:1px solid #e2e8f0; border-radius:14px; padding:16px; transition: box-shadow 0.2s ease; }
     .admin-tile:hover { box-shadow: 0 8px 20px rgba(24, 42, 122, 0.06); }
     .admin-tile h4 { font-size:10px; text-transform:uppercase; letter-spacing:0.05em; color:#334155; font-weight:800; margin:0 0 10px; }
     .admin-stat { font-family:'IBM Plex Mono', 'Courier New', monospace; font-size:22px; font-weight:800; color:var(--navy); }
-    .admin-stat-label { font-size:10px; color:#334155; font-weight:700; text-transform:uppercase; }
 
     /* ===== AUTH GATE (Login / Register) ===== */
     #auth-gate {
@@ -428,7 +426,7 @@
     #master-control-page.open { display:flex; }
     /* One admin screen: Master Control opens beside the admin menu (it no longer covers it), and its own header and tab row give way to that menu. */
     body.admin-merged #master-control-page { inset: 0 0 0 280px; }
-    body.admin-merged #master-control-page .mc-header, body.admin-merged #master-control-page .mc-tabs { display:none; }
+    body.admin-merged #master-control-page .mc-header { display:none; }
     /* On the navy sidebar, not on paper: a muted grey here has to be lighter
        than the surface, not darker. #94a3b8 reads 7.0:1 on --navy-deep. */
     .admin-nav-group { font-size:9.5px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:#94a3b8; margin:14px 0 4px 4px; }
@@ -454,13 +452,6 @@
         font-weight:800; text-transform:uppercase; letter-spacing:0.04em; cursor:pointer; transition:background .2s ease;
     }
     .portal-toggle-btn:hover { background: rgba(184, 165, 255,0.25); border-color: var(--orange); }
-    .mc-tabs { display:flex; gap:2px; background:#e2e8f0; padding:0 20px; flex-shrink:0; overflow-x:auto; }
-    .mc-tab {
-        padding:13px 18px; font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em;
-        color:#334155; cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; background:none; border-left:none;border-right:none;border-top:none;
-        transition: color .2s ease, border-color .2s ease;
-    }
-    .mc-tab.active { color: var(--orange); border-bottom-color: var(--orange); background:#fffdf0; }
     .mc-body { flex:1; overflow-y:auto; padding:26px 30px; background:#fffdf0; }
     .mc-pane { display:none; }
     .mc-pane.active { display:block; animation: viewFadeInGlow .5s ease; }
@@ -621,11 +612,9 @@
 /* Master Control Overview: bigger, bolder tiles */
 #admin-dash-overview .admin-tile h4 { font-size:14px; font-weight:900; color:var(--tvc-ink, #0f1b4d); }
 #admin-dash-overview .admin-stat { font-size:30px; font-weight:900; }
-#admin-dash-overview .admin-stat-label { font-size:13px; font-weight:800; color:#334155; }
 #admin-dash-overview .mc-section-title { font-size:17px; font-weight:900; }
 .mc-header h2 { font-size:24px; font-weight:900; }
 .mc-header .sub { font-size:13.5px; font-weight:800; }
-.mc-tab { font-size:13px; font-weight:900; }
 #admin-dash-server-logs h2 { font-size:24px; font-weight:900; }
 #admin-dash-server-logs .sub { font-size:14px; font-weight:800; }
 #admin-dash-server-logs .modal-btn-row button { font-size:15px; font-weight:900; }

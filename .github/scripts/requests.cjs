@@ -27,7 +27,7 @@ const server = http.createServer((req, res) => {
     page.on('dialog', d => d.dismiss());
     await page.route('**/api/**', route => {
         const u = new URL(route.request().url());
-        log.push({ at: Date.now(), path: u.pathname, q: u.search });
+        log.push({ at: Date.now(), path: u.pathname, q: u.search, method: route.request().method() });
         if (u.pathname === '/api/live') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(live) });
         return route.fulfill({ status: 200, contentType: 'application/json', body: '{"success":false,"error":"offline test"}' });
     });
@@ -40,8 +40,11 @@ const server = http.createServer((req, res) => {
     if (count('/api/live') < 1 || count('/api/live') > 2) fail(`/api/live was asked ${count('/api/live')} times in 24 s (expected 2: on load and at 20 s)`);
     if (!/pings=1/.test((log.find(x => x.path === '/api/live') || {}).q || '')) fail('signed in, /api/live doesn\'t ask for pings');
     for (const p of ['/api/site-state', '/api/alert', '/api/pings']) if (count(p)) fail(`${p} is still polled on its own (${count(p)} times in 24 s)`);
-    if (count('/api/heartbeat') !== 1) fail(`${count('/api/heartbeat')} heartbeats in 24 s (expected 1: every 30 s)`);
-    if (count('/api/progress') > 1 || count('/api/leaderboard') > 1) fail(`progress/leaderboard asked ${count('/api/progress')}/${count('/api/leaderboard')} times in 24 s (expected once a minute)`);
+    // (the admin page opens on its dashboard, which reads who is online (GET /api/heartbeat) and the submissions count (/api/progress) once)
+    const beats = log.filter(x => x.path === '/api/heartbeat' && x.method === 'POST').length, onlineReads = log.filter(x => x.path === '/api/heartbeat' && x.method === 'GET').length;
+    if (onlineReads > 1) fail(`the dashboard read who is online ${onlineReads} times in 24 s (expected once, on opening)`);
+    if (beats !== 1) fail(`${beats} heartbeats in 24 s (expected 1: every 30 s)`);
+    if (count('/api/progress') > 2 || count('/api/leaderboard') > 1) fail(`progress/leaderboard asked ${count('/api/progress')}/${count('/api/leaderboard')} times in 24 s (expected once a minute, and once for the dashboard's count)`);
     const total = log.filter(x => x.at >= t0 + 3000).length;
     if (total > 3) fail(`${total} requests in the 21 s after loading: ${JSON.stringify(log.filter(x => x.at >= t0 + 3000).map(x => x.path))}`);
 

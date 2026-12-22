@@ -140,7 +140,7 @@ Administrator accounts are made by an administrator who is already signed in (Ma
 
 Without `ADMIN_DOOR` the administrator sign-in is **hidden but not locked**: it still opens at
 `https://<your hub>/admin-login.html` for anyone who knows or guesses that address. This is the state right after
-a deploy, so you can never be locked out by deploying. System Management shows a reminder until you set the door.
+a deploy, so you can never be locked out by deploying. The Admin Dashboard shows a reminder until you set the door.
 
 **To lock it**
 
@@ -204,7 +204,7 @@ but not locked. Access to your Cloudflare account is the master key, so protect 
 
 **If the word cannot be used** (under 20 characters, fewer than 8 different characters, or it has a space or a
 symbol such as `/ ? # %`), the door stays open
-rather than locking you out, and System Management says so. Fix the value and redeploy.
+rather than locking you out, and the Admin Dashboard says so. Fix the value and redeploy.
 
 ---
 

@@ -16,7 +16,7 @@ export async function onRequestGet({ request, env }) {
     const by = Object.fromEntries(u.today.map(r => [r.module, r]));
     const rows = MODULES.map(m => by[m] || { module: m, calls: 0, tokens: 0, errors: 0, refused: 0 });
     const top = Math.max(pct(u.total.calls, u.limits.dailyCalls), pct(u.total.tokens, u.limits.dailyTokens));
-    const html = controlRoomPage('AI usage', 'System Management · Control 03 · AI Usage Monitoring', `Shared AI budget: ${esc(u.day)}`,
+    const html = controlRoomPage('AI usage', 'System Management · AI usage', `Shared AI budget: ${esc(u.day)}`,
         `Every call flow draws from the same ${u.keys} Gemini key${u.keys === 1 ? '' : 's'} held on the Portal. One flow can use at most ${Math.round(u.limits.moduleShare * 100)}% of the day, so none starves the others. Limits: ${u.limits.dailyCalls.toLocaleString()} requests and ${u.limits.dailyTokens.toLocaleString()} tokens a day, ${u.limits.minuteCalls} requests a minute, ${u.limits.user10} per person every 10 minutes (change them with the AI_* variables on the Portal).`,
         `<div class="cr-kpis">
 <div class="cr-kpi"><span>Requests today</span><b>${u.total.calls.toLocaleString()}</b><small>of ${u.limits.dailyCalls.toLocaleString()}</small></div>
@@ -28,6 +28,6 @@ ${rows.map(r => `<tr><td class="nm">${esc(NAMES[r.module] || r.module)}</td><td>
 </tbody></table></div></div></section>
 <section class="cr-group"><div class="topic-group-head"><h2>Last 7 days</h2></div>
 <div class="cr-panel"><div class="cr-scroll"><table class="cr-table"><tbody>${u.week.map(w => `<tr><td class="nm">${esc(w.day)}</td><td>${(w.calls || 0).toLocaleString()} requests</td><td>${(w.tokens || 0).toLocaleString()} tokens</td></tr>`).join('') || '<tr><td>No calls yet.</td></tr>'}</tbody></table></div></div></section>
-<p class="cr-note"><a href="/system.html" style="color:#5b3fc4">&larr; Back to System Management</a></p>`);
+<p class="cr-note"><a href="/core.html#master" style="color:#5b3fc4">&larr; Back to the Admin Dashboard</a></p>`);
     return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=UTF-8', 'Cache-Control': 'no-store' } });
 }

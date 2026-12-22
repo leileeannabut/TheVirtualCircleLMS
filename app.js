@@ -334,15 +334,10 @@ const MC_TAB_LABELS = {
     overview: 'Master Control — Overview', registrations: 'Master Control — Registrations',
     users: 'Master Control — Users', monitoring: 'Master Control — Monitoring',
     'activity-logs': 'Master Control — Activity Logs', announce: 'Master Control — Announcements & Alerts',
-    access: 'Master Control — Access Control', 'program-access': 'Master Control — Program Access & Access Requests'
+    finance: 'Master Control — Finance', access: 'Master Control — Access Control', 'program-access': 'Master Control — Program Access & Access Requests'
 };
 function showAdminDashTab(tab) {
     __currentViewLabel = MC_TAB_LABELS[tab] || ('Master Control — ' + tab);
-    // Each tab button names its own tab (the row also holds plain links, so counting positions picked the wrong one).
-    document.querySelectorAll('.mc-tab').forEach((t) => {
-        const m = (t.getAttribute('onclick') || '').match(/showAdminDashTab\('([^']+)'\)/);
-        t.classList.toggle('active', !!m && m[1] === tab);
-    });
     document.querySelectorAll('.mc-pane').forEach(p => p.classList.remove('active'));
     // the admin menu on the left names the open panel too
     document.querySelectorAll('.view-nav-btn').forEach(b => b.classList.remove('active'));
