@@ -1,5 +1,5 @@
-/* The Virtual Circle VA Bootcamp — client management simulators: the screens, the same for all five systems (cms-core.js holds the data
-   and the grading; petition.js, lead.js, matter.js, lien.js and client.js each describe one system).
+/* The Virtual Circle VA Bootcamp — client management simulators: the screens, the same for every system (cms-core.js holds the data
+   and the grading; each other file here describes one system).
    The start page lists the graded tasks and the free-practice sandbox; a workspace is the system itself, with the task beside it.
    Work is saved in this browser under the signed-in person's name (tvc_cms:<system>:<person>:<task>), scores on their account (Sim.saveResult). */
 (function () {
@@ -14,11 +14,11 @@ const key = (s) => `tvc_cms:${sys.id}:${me}:${s}`;
 const read = (s) => { try { return JSON.parse(localStorage.getItem(key(s)) || 'null'); } catch (e) { return null; } };
 const write = (s, v) => { try { localStorage.setItem(key(s), JSON.stringify(v)); return true; } catch (e) { toast('This browser’s storage is full, so your work can’t be saved here.', true); return false; } };
 const keep = () => write(slot, Object.assign({}, store.S, { result }));
-const usd = (n) => '$' + H.num(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const usd = (n) => (H.num(n) < 0 ? '−$' : '$') + Math.abs(H.num(n)).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const clock = (t) => { const m = H.mins(t); if (isNaN(m)) return ''; const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
 
 // ---------- values ----------
-const TONES = [[/^(approved|hired|paid|received|signed|closed won|clear|confirmed|completed|done|agreed|customer|verified|ready to disburse|current client|deposit|reviewed|approved for filing)$/i, 'good'], [/^(rejected|denied|urgent|high|no-show|possible conflict|rfe|rfe received|rfe issued|rfe deadline|adverse party|declined|refused|closed lost|not hired|waiting on us)$/i, 'bad'], [/^(requested|sent|awaiting.*|verification requested|negotiating|normal|medium|draft|submitted|ready for review|attorney review|scheduled|agreement sent|contract sent|proposal sent|pending|asserted|waiting on contact|gathering documents)$/i, 'warn']];
+const TONES = [[/^(approved|hired|paid|received|signed|closed won|clear|confirmed|completed|done|agreed|customer|verified|ready to disburse|current client|deposit|reviewed|approved for filing|published|scheduled post|categorized|cleared|fulfilled|solved|active|in stock|released|registered|completed step|live|passed|yes)$/i, 'good'], [/^(rejected|denied|urgent|high|no-show|possible conflict|rfe|rfe received|rfe issued|rfe deadline|adverse party|declined|refused|closed lost|not hired|waiting on us|overdue|do not contact|on hold|missing|failed|expired|changes requested|high risk)$/i, 'bad'], [/^(requested|sent|awaiting.*|verification requested|negotiating|normal|medium|draft|submitted|ready for review|attorney review|scheduled|agreement sent|contract sent|proposal sent|pending|asserted|waiting on contact|gathering documents|needs approval|for review|ask the owner|partly paid|open|unfulfilled|ordered|in progress|waiting on client)$/i, 'warn']];
 const pill = (v) => v ? `<span class="cc-pill ${(TONES.find(([re]) => re.test(v)) || [0, ''])[1]}">${E(v)}</span>` : '<span class="cc-mute">—</span>';
 function val(f, v, o) {
     if (v == null || v === '') return '<span class="cc-mute">—</span>';
@@ -97,7 +97,7 @@ const rowsOf = () => {
 const th = (k, l) => { const on = (U.sort || [])[0] === k, dir = on ? U.sort[1] : 0; return `<th aria-sort="${on ? (dir > 0 ? 'ascending' : 'descending') : 'none'}"><button data-act="sort" data-k="${k}">${E(l)}${on ? (dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`; };
 function table(o, rs, sortable, skip) {   // skip: the column that would only repeat the record it is listed under
     const ob = sys.objects[o], cols = ob.cols.filter((k) => k !== skip).map((k) => ob.by[k]), num = (f) => f.type === '$' || f.type === 'n' ? ' class="num"' : '';
-    return `<div class="cc-scroll"><table class="cc-table"><thead><tr>${sortable ? th('_t', ob.one) + cols.map((f) => th(f.k, f.label)).join('') : `<th>${E(ob.one)}</th>${cols.map((f) => `<th${num(f)}>${E(f.label)}</th>`).join('')}`}</tr></thead><tbody>${rs.map((r) => `<tr><td class="cc-main"><a class="cc-link" href="#" data-act="open" data-obj="${o}" data-id="${E(r.id)}">${E(store.title(o, r)) || 'Untitled'}</a></td>${cols.map((f) => `<td${num(f)}>${val(f, r[f.k], ob)}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${cols.length + 1}" class="cc-empty">Nothing here.</td></tr>`}</tbody></table></div>`;
+    return `<div class="cc-scroll"><table class="cc-table"><thead><tr>${sortable ? th('_t', ob.one) + cols.map((f) => th(f.k, f.label)).join('') : `<th>${E(ob.one)}</th>${cols.map((f) => `<th${num(f)}>${E(f.label)}</th>`).join('')}`}</tr></thead><tbody>${rs.map((r) => `<tr><td class="cc-main"><a class="cc-link" href="#" data-act="open" data-obj="${o}" data-id="${E(r.id)}">${E(store.title(o, r)) || 'Untitled'}</a></td>${cols.map((f) => `<td${f.type === 'd' || f.type === 'h' ? ' class="when"' : num(f)}>${val(f, r[f.k], ob)}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${cols.length + 1}" class="cc-empty">Nothing here.</td></tr>`}</tbody></table></div>`;
 }
 function listView() {
     const o = sys.objects[U.obj], rs = rowsOf();

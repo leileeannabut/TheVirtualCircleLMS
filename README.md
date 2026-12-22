@@ -119,7 +119,7 @@ Every lesson ends the same way: its parts, then a **Practical** (hands-on, in a 
 
 ## Client management simulators
 
-Five practice systems on the Simulators page, under **Manage the clients**: Lead Circle (reception and intake), Petition Circle (immigration), Matter Circle (litigation and calendaring), Lien Circle (liens and medical records) and Client Circle (EA / PA). Each has 8 graded tasks scored out of 100, with what was missed, and a sandbox. Scores go to the trainee's account; unfinished work stays in their browser. How they are built: `SIMULATORS.md`.
+Practice systems on the Simulators page, under **Manage the clients**: Claimant Circle (mass tort), Estate Circle (estate planning), Decree Circle (family law), Mark Circle (intellectual property), Closing Circle (real estate law), Site Circle (website management), Campaign Circle (social media), Ledger Circle (bookkeeping), Realty Circle (real estate), Order Circle (e-commerce), Support Circle (customer support), Care Circle (medical VA), Lead Circle (reception and intake), Petition Circle (immigration), Matter Circle (litigation and calendaring), Lien Circle (liens and medical records) and Client Circle (EA / PA). Each has 8 graded tasks scored out of 100, with what was missed, and a sandbox. Scores go to the trainee's account; unfinished work stays in their browser. How they are built: `SIMULATORS.md`.
 
 ## 🤝 Got a referral?
 

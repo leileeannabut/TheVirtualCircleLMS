@@ -3,9 +3,11 @@
 // (weekends, holidays, the end of a year), because every date in a task moves with the day it was started.
 // Usage: node .github/scripts/cms-sims.mjs
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm';
+import keys2 from './cms-keys-2.mjs';
+import keys3 from './cms-keys-3.mjs';
 const dir = path.join(process.cwd(), 'simulators', 'cms');
 const ctx = vm.createContext({ console }); ctx.window = ctx;
-for (const f of ['cms-core.js', 'petition.js', 'lead.js', 'matter.js', 'lien.js', 'client.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f });
+for (const f of ['cms-core.js', 'petition.js', 'lead.js', 'matter.js', 'lien.js', 'client.js', 'campaign.js', 'ledger.js', 'realty.js', 'order.js', 'support.js', 'care.js', 'claimant.js', 'estate.js', 'decree.js', 'mark.js', 'closing.js', 'site.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f });
 const { SYSTEMS, Store, grade } = ctx.CMSCore;
 let bad = 0; const fail = (m) => { bad++; console.log('  FAIL ' + m); };
 const act = (sys, o, r, label) => { const a = sys.objects[o].actions.find((x) => x.label === label); if (!a) throw new Error('no action ' + label); if (a.when && !a.when(r.s.get(o, r.id))) throw new Error('action not offered: ' + label); let form = null; a.run({ store: r.s, D: r.s.D, toast() {}, open() {}, form: (f) => { form = f; } }, r.s.get(o, r.id)); return form; };
@@ -64,6 +66,7 @@ client: {
     8: (s, D) => { s.update('meeting', 'e5', { agenda: 'Ingrid Solberg, COO. Open deal: annual report, $14,250, Contract sent, closes soon. Fix first: wrong logo on the March invoice.' }); s.add('task', { title: 'Fix the logo on the invoice', assignee: EA, priority: 'High', due: D.today }); note(s, 'contact', 'c8', 'Contract sent, all clients: $61,550.'); }
 } };
 
+const MORE = [keys2, keys3].map((k) => k({ note, fail, act: (id, ...a) => act(SYSTEMS[id], ...a) })); MORE.forEach((m) => Object.assign(SOLVE, m.SOLVE));
 const DATES = ['2026-12-21', '2026-12-24', '2027-01-02', '2027-02-28', '2027-03-13', '2027-05-31', '2027-07-02', '2027-10-31', '2028-02-29'];
 let n = 0;
 for (const sys of Object.values(SYSTEMS)) {
@@ -81,6 +84,8 @@ for (const sys of Object.values(SYSTEMS)) {
     }
     // every reference in the sample data points at a record that exists, and every pick-one value is one of the choices
     const s = new Store(sys, { epoch: DATES[0] });
+    for (const o of Object.values(sys.objects)) if (new Set(o.fields.map((f) => f.k)).size !== o.fields.length) fail(`${sys.id}.${o.id}: two fields share a key`);
+    for (const o of Object.values(sys.objects)) for (const k of [...(o.cols || []), ...(o.card || []), ...(o.pills || []), ...(o.track || [])]) if (!o.by[k]) fail(`${sys.id}.${o.id}: no field called ${k}`);
     for (const o of Object.values(sys.objects)) for (const r of s.all(o.id)) for (const f of o.fields) {
         const v = r[f.k]; if (v == null || v === '') { if (f.req) fail(`${sys.id}.${o.id}.${r.id}: ${f.k} is required and blank`); continue; }
         if (f.of && !s.get(f.of, v)) fail(`${sys.id}.${o.id}.${r.id}: ${f.k} points at ${v}, which isn't there`);
@@ -93,7 +98,8 @@ const MISTAKES = [
     ['lead', 2, (s, D) => s.add('appt', { lead: 'l1', date: D.today }), /Nothing was booked/], ['lead', 3, (s) => s.update('appt', s.added('appt')[0].id, { time: '14:30' }), /clear of the attorney/], ['lead', 7, (s) => note(s, 'lead', 'l8', 'You should file a provisional.', 'email'), /no advice/],
     ['matter', 2, (s) => s.update('time', s.added('time')[1].id, { matter: 'm3' }), /right Torres/], ['matter', 4, (s, D) => s.add('event', { title: 'Hearing', date: D.wd(9) }), /only one hearing/], ['matter', 6, (s) => s.add('trust', { matter: 'm3', type: 'Deposit', amount: 900 }), /Elena/],
     ['lien', 5, (s) => s.update('lien', 'l2', { status: 'Agreed' }), /not Agreed/], ['lien', 7, (s) => s.update('project', 'p7', { phase: 'Ready to disburse' }), /not moved/], ['lien', 8, (s) => s.remove('lien', 'l8'), /Released/],
-    ['client', 4, (s) => s.update('meeting', s.added('meeting')[0].id, { time: '08:15' }), /works for both/], ['client', 6, (s) => s.add('ticket', { contact: 'c12', company: 'o7', owner: EA }), /No second ticket/], ['client', 7, (s) => s.update('deal', 'd5', { stage: 'Closed won' }), /No other deal/]
+    ['client', 4, (s) => s.update('meeting', s.added('meeting')[0].id, { time: '08:15' }), /works for both/], ['client', 6, (s) => s.add('ticket', { contact: 'c12', company: 'o7', owner: EA }), /No second ticket/], ['client', 7, (s) => s.update('deal', 'd5', { stage: 'Closed won' }), /No other deal/],
+    ...MORE.flatMap((m) => m.MISTAKES)
 ];
 for (const [id, t, spoil, re] of MISTAKES) { const sys = SYSTEMS[id], s = new Store(sys, { epoch: DATES[0] }); SOLVE[id][t](s, s.D); spoil(s, s.D); const g = grade(sys.tasks[t - 1], s), hit = g.items.find((i) => re.test(i.t)); if (!hit || hit.ok) fail(`${id} ${t}: the mistake "${re}" isn't caught`); }
 console.log(`${n} solved tasks, ${MISTAKES.length} mistakes checked.`);

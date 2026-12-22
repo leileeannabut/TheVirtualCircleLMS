@@ -1,6 +1,6 @@
 /* The Virtual Circle VA Bootcamp — client management simulators: the core (data, dates, grading). No screen code here, so
-   .github/scripts/cms-sims.cjs can load it in Node, solve every task and prove its answer key. The screens are cms-ui.js; each
-   system (its objects, sample clients and tasks) is one file beside this one: petition, lead, matter, lien, client.
+   .github/scripts/cms-sims.mjs can load it in Node, solve every task and prove its answer key. The screens are cms-ui.js; each
+   system (its objects, sample clients and tasks) is one file beside this one (SIMULATORS.md lists them).
 
    A system registers itself with CMSCore.define({ id, name, sim, objects, seed(D), tasks, … }).
    - Every graded task and the free-practice sandbox is a workspace of its own: the same sample clients plus what the trainee changed.
@@ -28,6 +28,7 @@ function dates(today) {
         // the nth business day after today (or `from`); wd(0) is today, or the next business day when today isn't one; wd(-n) looks back
         wd(n, from) { let s = from || today; const step = n < 0 ? -1 : 1; if (!n) { while (!business(s)) s = add(1, s); return s; } for (let i = 0; i < Math.abs(n);) { s = add(step, s); if (business(s)) i++; } return s; },
         diff: (a, b) => Math.round((parse(a) - parse(b)) / 864e5),
+        months(n, from) { const d = parse(from || today), day = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + n); d.setDate(Math.min(day, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); return iso(d); },
         years(n, from) { const d = parse(from || today); d.setFullYear(d.getFullYear() + n); return iso(d); },
         long: (s) => okDate(s) ? parse(s).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) : '',
         short: (s) => okDate(s) ? parse(s).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '',
@@ -41,6 +42,10 @@ function dates(today) {
 // options: the choices (s) or the object's name (r); flags '*' required
 const F = (k, label, type, opt, flags) => ({ k, label, type: type || 't', opts: type === 's' ? opt : null, of: type === 'r' ? opt : null, req: /\*/.test(flags || '') });
 const ACTIVITY = { one: 'Activity', many: 'Activity', title: (r) => r.subject || r.type, fields: [] };
+
+// The to-do list most systems share. links: the records a task can belong to, as [object, label]
+const todo = (staff, links) => ({ one: 'Task', many: 'Tasks', icon: 'check-circle', title: (r) => r.title, cols: [...links.map((l) => l[0]), 'assignee', 'due', 'priority', 'status'], pills: ['priority', 'status'], defaults: () => ({ status: 'Open', priority: 'Normal' }),
+    fields: [F('title', 'Task', 't', 0, '*'), ...links.map(([o, l]) => F(o, l, 'r', o)), F('assignee', 'Assigned to', 's', staff, '*'), F('due', 'Due', 'd', 0, '*'), F('priority', 'Priority', 's', ['Low', 'Normal', 'High']), F('status', 'Status', 's', ['Open', 'Done']), F('notes', 'Details', 'a')], views: [['Open', (r) => r.status !== 'Done'], ['All', () => true]] });
 
 const SYSTEMS = {};
 function define(sys) {
@@ -115,6 +120,9 @@ const H = {
     // a sum of money written in a note: 12500 is found in "$12,500", "12500.00", "USD 12,500"
     money: (s, n) => (String(s || '').match(/\d[\d,]*(?:\.\d+)?/g) || []).some((x) => Math.abs(H.num(x) - n) < 0.005),
     text: (a) => a.map((x) => `${x.subject || ''}\n${x.body || ''}`).join('\n'),
+    said: (q, o, id, type) => H.text(q.logged(o, id, type)),   // what the trainee wrote on a record
+    // a task the trainee added: who does it, by when, and what else must be true of it
+    todo: (q, who, due, more) => q.added('task', (t) => who.test(t.assignee || '') && (!due || t.due === due) && (!more || more(t, `${t.title} ${t.notes || ''}`))).length > 0,
     mins: (t) => { const m = /^(\d{1,2}):(\d{2})/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : NaN; },
     clash: (a, b) => { const s1 = H.mins(a.time), s2 = H.mins(b.time); return a.date === b.date && s1 < s2 + (+b.dur || 30) && s2 < s1 + (+a.dur || 30); }
 };
@@ -132,7 +140,7 @@ function grade(task, store) {
     return { score: Math.round(100 * pts / max), items };
 }
 
-const api = { define, F, H, Store, dates, grade, iso, parse, SYSTEMS };
+const api = { define, F, H, todo, Store, dates, grade, iso, parse, SYSTEMS };
 root.CMSCore = api;
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

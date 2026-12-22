@@ -76,3 +76,5 @@
   .cc-cal{display:block;} .cc-dow,.cc-day.none,.cc-day.out{display:none;} .cc-day{min-height:0;padding:10px;border-bottom:1px solid var(--ln);} .cc-day.today.none{display:block;} .cc-dn i{display:inline;} .cc-ev{padding:7px 9px;font-size:13.5px;} .cc-btn,.cc-btn.sm{min-height:40px;}
 }
 @media(prefers-reduced-motion:reduce){#cc-toast{transition:none;}}
+.cc-table td.when{white-space:nowrap;} .cc-task-in::after{content:'';display:block;height:64px;}   /* (room for the Help button) */
+@media(max-width:1060px){.cc-task-in::after{display:none;}}
