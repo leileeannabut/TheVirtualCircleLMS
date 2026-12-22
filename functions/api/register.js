@@ -86,7 +86,7 @@ export async function onRequestGet({ env }) {
     return json({ success: true, turnstileSiteKey: turnstileOn(env) ? String(env.TURNSTILE_SITE_KEY) : null }, 200, { 'Cache-Control': 'no-store' });
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
     const db = env.DB;
     if (!originAllowed(request)) {
         return json({ success: false, error: 'Please register on The Virtual Circle registration page.', code: 'BAD_ORIGIN' }, 403);
@@ -288,6 +288,15 @@ export async function onRequestPost({ request, env }) {
 
     const letIn = state.status === 'Approved';
     await logActivity(db, username, state.batchId, 'register', { userType, status: state.status, batchId: state.batchId, letIn, held: letIn ? undefined : why, flags: why.length ? why : undefined });
+    // 📬 the welcome email (_learner-mail.js), after the answer: signing up never waits for it or fails with it. If it cannot go
+    // out now, the site's own clock tries again.
+    if (letIn && env.TRAINING_DB && typeof waitUntil === 'function') {
+        waitUntil((async () => {
+            const [mail, growth] = await Promise.all([import('../_learner-mail.js'), import('../_growth.js')]);
+            await mail.runLearnerMail(env, growth.baseUrl(await growth.getSettings(env.TRAINING_DB), request), { only: username, sendTimeoutMs: 20000 });
+        })()
+            .catch((e) => console.error('welcome email', e)));
+    }
     // status tells the page what to say next: 'Approved' = sign in now; 'Pending' = an administrator checks it first.
     return json({ success: true, status: state.status, canSignIn: letIn });
 }
