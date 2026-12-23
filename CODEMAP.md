@@ -250,7 +250,7 @@ Sim results and reviews, program progress, attendance (hidden), the AI gateway a
 | `functions/_niche.js` | 65 | The work a trainee chose: which Suites can be chosen, the one free first lesson, the practice task that goes with it. |
 | `functions/api/niche.js` | 25 | Saves that choice (trainees only). |
 | `niche.js` | 100 | The choices, the path on the Training Hub, and the offer after a pass (lesson and simulator). |
-| `front-desk.js` | 190 | The Front Desk: what work do you want, then the tour of the Training Hub. |
+| `front-desk.js` | 150 | The Front Desk: the welcome video (`videos/welcome.mp4`), then what work do you want, then lesson 1. |
 | `functions/api/facilitated.js` | 125 | Facilitated sessions: request, cancel, accept, decline, link. Rules in functions/_facilitated.js; the fee is paid through payments.js (item session:<id>). |
 | `functions/_community.js` | 148 | The Circle's store: community_members / _briefs / _jobs / _reports (TRAINING_DB, made on first use), the $5 floor, Founding 50 and Circle Insider rules, input cleaning, what a public job / alert may show. Also community_sends, the emails_off / welcome_sent_at columns (added to an older table), COMMUNITY_URL. |
 | `functions/_community-mail.js` | 305 | The Circle's emails: the confirmation (a signed link to the join page, where a button confirms; nothing else is sent to an address until then), the welcome (once per member), the Job Drop and Radar email (items since the last send, 500 a request, resumable, locked), signed member unsubscribe links, the desk's mail state. |

@@ -24,7 +24,7 @@ THE VIRTUAL CIRCLE VA BOOTCAMP (the portal the learner is using)
 - Free Career Upskill lessons (Communication Mastery Suite): articulation, executive presence, interviews, landing a client.
 - One sign-in: learners sign in once at the portal and open every program and tool from it.
 - Choose your work: the Front Desk asks what work a trainee wants to do, and the first lesson of that one Suite opens free. It can be changed until that lesson is opened. After that, the rest of the Suite is unlocked by paying for it.
-- Front Desk: a one-minute tour of the Training Hub. It opens the first time; the "Show me around" button in the welcome box opens it again.
+- Welcome video: a five-minute video of how everything works. It opens the first time a trainee signs in, and stays in the welcome box at the top of the Training Hub.
 - Facilitated sessions (optional, extra fee): one hour with a facilitator, on Saturdays or Sundays only. On the Training Hub, under
   "Learn with a facilitator", the learner picks a weekend date and time and says what they want help with. The team accepts or declines
   by email; after that they pay the fee shown there, and the session is confirmed once the payment is checked. All lessons stay self-paced.

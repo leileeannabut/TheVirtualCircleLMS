@@ -17,7 +17,7 @@ const ADMIN_PAGES = [/^\/(core|facilitated|attendance|progress|referrals|chat-in
     /^\/attendance-sync\.gs$/i];
 // Virtual Circle Training Hub is for signed-in people: a visitor who opens it (or presses "Access Virtual Circle Training Hub" on the main
 // page) is sent to the trainee sign-in, and comes back here once signed in. The main page itself stays public.
-const MEMBER_PAGES = [/^\/programs(\.html)?\/?$/i, /^\/flashcards(\.html)?\/?$/i, /^\/decks(\/|$)/i];   // + the Virtual Circle training decks (/decks/, their slides in /decks/data/)   // 🃏 Flash Cards (Daily Digest) too
+const MEMBER_PAGES = [/^\/programs(\.html)?\/?$/i, /^\/flashcards(\.html)?\/?$/i, /^\/decks(\/|$)/i, /^\/videos\//i];   // (videos/: the welcome video)   // + the Virtual Circle training decks (/decks/, their slides in /decks/data/)   // 🃏 Flash Cards (Daily Digest) too
 const PROTECTED = [/^\/simulators(\.html)?\/?$/i, /^\/simulators\//i];
 // The Call Simulator is RING CIRCLE's (the training phone itself): a link to the Portal's opens it there, through the
 // Portal's sign-in (/api/launch?tool=ringchannel&to=calls), on the line the link names and with a graded call ringing at
@@ -155,7 +155,7 @@ async function gate(context) {
                 { status: 403, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
         }
         if (!slug && /^\/flashcards(\.html)?\/?$/i.test(path)) lessonOpened(context, who, 'tool:flashcards');
-        if (slug && /^\/decks\/video\//i.test(path)) {   // 🎬 a lesson's own video: its lesson was opened already, so it isn't counted again
+        if (/^\/(decks\/video|videos)\//i.test(path)) {   // 🎬 a lesson's own video (its lesson was opened already, so it isn't counted again), or the welcome video
             const whole = new Headers(request.headers); ['range', 'if-range', 'if-none-match', 'if-modified-since'].forEach((k) => whole.delete(k));
             const res = await next(new Request(request, { headers: whole }));
             return withRange(res, request, { 'Content-Type': /\.mp4$/i.test(path) ? 'video/mp4' : /\.vtt$/i.test(path) ? 'text/vtt; charset=utf-8' : 'image/jpeg', 'Cache-Control': 'private, max-age=3600' });
