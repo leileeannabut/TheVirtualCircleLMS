@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+<title>Community Chat — The Virtual Circle VA Bootcamp</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- 🗨 The community chat: one room for every signed-in trainee and the team (/api/room, functions/_room.js; the page's code: community-chat.js). -->
+<link rel="stylesheet" href="/community-chat.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0f1b4d">
+<link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png">
+<script src="/pwa.js" defer></script>
+</head>
+<body>
+<header class="cc-top">
+    <a class="cc-back pn-back" href="/programs.html" aria-label="Back to the Training Hub">← Back</a>
+    <div class="cc-tt"><h1>Community Chat</h1><p id="cc-sub">One room for everyone</p></div>
+    <button type="button" id="cc-me" class="cc-me" hidden></button>
+</header>
+<main class="cc-room">
+    <section id="cc-todo" class="cc-todo" aria-label="Waiting for you" hidden></section>
+    <div id="cc-pins" class="cc-pins" hidden></div>
+    <div id="cc-log" class="cc-log" role="log" aria-live="polite" aria-label="Messages" tabindex="0"><p class="cc-note">Opening the chat…</p></div>
+    <button type="button" id="cc-new" class="cc-new" hidden>New messages ↓</button>
+    <form id="cc-form" class="cc-form" hidden>
+        <div id="cc-re" class="cc-re" hidden></div>
+        <p id="cc-err" class="cc-err" role="alert" hidden></p>
+        <div class="cc-row"><textarea id="cc-text" rows="1" maxlength="600" placeholder="Write a message" aria-label="Your message"></textarea><button type="submit" id="cc-send" class="go">Send</button></div>
+    </form>
+</main>
+<script src="/community-chat.js"></script>
+</body>
+</html>

@@ -17,7 +17,7 @@ const ADMIN_PAGES = [/^\/(core|facilitated|attendance|progress|referrals|chat-in
     /^\/attendance-sync\.gs$/i];
 // Virtual Circle Training Hub is for signed-in people: a visitor who opens it (or presses "Access Virtual Circle Training Hub" on the main
 // page) is sent to the trainee sign-in, and comes back here once signed in. The main page itself stays public.
-const MEMBER_PAGES = [/^\/programs(\.html)?\/?$/i, /^\/flashcards(\.html)?\/?$/i, /^\/decks(\/|$)/i, /^\/videos\//i];   // (videos/: the welcome video)   // + the Virtual Circle training decks (/decks/, their slides in /decks/data/)   // 🃏 Flash Cards (Daily Digest) too
+const MEMBER_PAGES = [/^\/programs(\.html)?\/?$/i, /^\/flashcards(\.html)?\/?$/i, /^\/decks(\/|$)/i, /^\/videos\//i, /^\/community-chat(\.html)?\/?$/i];   // (videos/: the welcome video)   // + the Virtual Circle training decks (/decks/, their slides in /decks/data/)   // 🃏 Flash Cards (Daily Digest) too
 const PROTECTED = [/^\/simulators(\.html)?\/?$/i, /^\/simulators\//i];
 // The Call Simulator is RING CIRCLE's (the training phone itself): a link to the Portal's opens it there, through the
 // Portal's sign-in (/api/launch?tool=ringchannel&to=calls), on the line the link names and with a graded call ringing at

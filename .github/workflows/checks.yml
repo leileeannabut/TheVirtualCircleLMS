@@ -208,6 +208,10 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
         run: node --no-warnings .github/scripts/niche.mjs && node .github/scripts/niche-ui.cjs
+      - name: The community chat (nicknames, links that wait, reports, mutes, limits, privacy; the page on a phone and a desktop)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node --no-warnings .github/scripts/room.cjs
       - name: Law firm emails (the set-up, hours, limits, replies, bounces and the stop link; the tab on a phone and a desktop)
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules

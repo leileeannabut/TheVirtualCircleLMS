@@ -220,6 +220,7 @@ const PortalNav = {
             + pill('orient', '/blueprint.html', 'Blueprint', 'The Platform Blueprint: how the portal works')
             + (opts.signedIn
                 ? pill('decks', '/decks/', 'Training Decks', 'Every training deck, in The Virtual Circle look')
+                  + pill('room', '/community-chat.html', 'Community Chat', 'Talk with other trainees and our trainers')
                   + pill('mine', '/simulators/my-evaluations.html', 'My Feedback', 'Your calendars in progress and their AI feedback')
                   + `<button type="button" class="pn-pill" onclick="PortalNav.logout()">Logout</button>`
                 : pill('login', '/trainee-login.html', 'Log In', 'Log in once for every program'));

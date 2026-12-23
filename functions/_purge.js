@@ -239,6 +239,12 @@ export async function purgeUserRecords(env, user, collected, opts = {}) {
         try { const r = await t.prepare(`DELETE FROM ${table} WHERE ${col} = ?`).bind(user.username).run(); if (r && r.meta && r.meta.changes) gone[label] = r.meta.changes; }
         catch (e) { /* not made yet */ }
     }
+    // 🗨 the community chat (_room.js): their words go, and an empty row stays so that open pages drop the message too
+    if (t) try {
+        const r = await t.prepare(`UPDATE room_messages SET username = '', text = '', status = 'deleted', pinned = 0, rev = id + (SELECT COALESCE(MAX(rev), 0) FROM room_messages) WHERE username = ?`).bind(user.username).run();
+        if (r && r.meta && r.meta.changes) gone.communityChat = r.meta.changes;
+        await t.prepare(`DELETE FROM room_reports WHERE username = ?`).bind(user.username).run(); await t.prepare(`DELETE FROM room_members WHERE username = ?`).bind(user.username).run();
+    } catch (e) { /* not made yet */ }
     await run(t, 'draftingDrafts', `DELETE FROM drafting_drafts WHERE username = ?`, user.username);
     // the practice emails sent in their name (collected above: their name, their batch), by token
     const tokens = (collected.emailPractice || []).map(r => r.token).filter(Boolean);
