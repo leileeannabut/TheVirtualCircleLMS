@@ -1,10 +1,14 @@
 // 🧭 Where am I, and what is next? GET /api/my-path[?after=<lesson>] (signed in; reads only the person's own rows).
 // → { success, lessons: { <slug>: { opened, best, passed } },        lessons opened, and the best Knowledge Check score
-//     card: { kind: 'start'|'continue'|'next'|'done', slug, title, from } | null,   the one thing to do now, for the Training Hub
+//     card: { kind: 'start'|'continue'|'next'|'task'|'done', slug, title, from, href } | null,   the one thing to do now, for the Training Hub
+//     niche: null (never asked) | { track, slug, title, opened, passed, lessons, passedCount, unlocked, task: { title, href, done } | null },
+//            ('' as the track: not sure yet)   the work they chose and how far they are (functions/_niche.js)
+//     offer: { track, left: [titles], task } | null,   only once they passed the free lesson of a Suite they have not unlocked
 //     next: { slug, title, open } | null }                           with ?after=: the lesson that follows that one in its Suite
 // Nothing is written. The teaching order is decks/build-index.py's (DECK_ORDER in functions/_deck-tracks.js).
 import { json, requireSession } from '../_utils.js';
-import { lessonUnlocked } from '../_paywall.js';
+import { lessonUnlocked, trackUnlocked } from '../_paywall.js';
+import { nicheOf, lessonsOf, TASKS } from '../_niche.js';
 import { DECK_TRACKS, DECK_ORDER } from '../_deck-tracks.js';
 import { KC_BANK } from '../_kc-bank.js';
 import { ensureLessonOpens } from '../_lesson-opens.js';
@@ -40,16 +44,35 @@ export async function onRequestGet({ request, env }) {
     let next = null;
     if (has(DECK_TRACKS, after)) { const s = following(after); if (s) next = { slug: s, title: titleOf(s), open: await open(s) }; }
 
+    // 🎯 the work they chose: its free first lesson, one practice task, then the rest of the Suite
+    let niche = null, offer = null;
+    const mine = isAdmin ? null : await nicheOf(db, me).catch(() => null);
+    if (mine && !mine.track) niche = { track: '' };
+    else if (mine && has(DECK_TRACKS, mine.slug)) {
+        const list = lessonsOf(mine.track), t = TASKS[mine.track], l = lessons[mine.slug];
+        let done = false;
+        if (t) try { done = !!(await db.prepare(`SELECT 1 AS x FROM simulator_results WHERE username = ? AND simulator = ? AND scenario LIKE 'Task %' AND score >= 80 LIMIT 1`).bind(me, t.sim).first()); } catch (e) { /* no practice saved yet */ }
+        niche = { track: mine.track, slug: mine.slug, title: titleOf(mine.slug), opened: !!l, passed: !!(l && l.passed), lessons: list.length, passedCount: list.filter((s) => lessons[s] && lessons[s].passed).length,
+            unlocked: await trackUnlocked(env, auth.session, mine.track), task: t ? { title: t.title, href: `/simulators/${t.page}.html?task=${t.id}`, done } : null };
+        if (niche.passed && !niche.unlocked) offer = { track: mine.track, left: list.filter((s) => s !== mine.slug).map(titleOf), task: niche.task };
+    }
+    const sample = niche && niche.track && !niche.passed && await open(niche.slug) ? niche : null;
+    const task = niche && niche.passed && niche.task && !niche.task.done ? niche.task : null;
+
     let card = null;
-    if (!read.length) card = { kind: 'start', slug: FIRST_LESSON, title: titleOf(FIRST_LESSON) };
+    if (!read.length) { const s = sample ? sample.slug : FIRST_LESSON; card = { kind: 'start', slug: s, title: titleOf(s) }; }
     else {
         const last = read[0].slug;
         if (!lessons[last].passed) { if (await open(last)) card = { kind: 'continue', slug: last, title: titleOf(last) }; }
+        else if (sample) card = { kind: 'next', slug: sample.slug, title: sample.title, from: titleOf(last) };
+        else if (task) card = { kind: 'task', title: task.title, href: task.href, from: titleOf(last) };
         else {
-            const n = following(last, true) || suiteOf(last).find((s) => !(lessons[s] && lessons[s].passed));
-            if (n && await open(n)) card = { kind: 'next', slug: n, title: titleOf(n), from: titleOf(last) };
-            else if (!n) card = { kind: 'done', slug: last, title: titleOf(last) };
+            let n = following(last, true) || suiteOf(last).find((s) => !(lessons[s] && lessons[s].passed));
+            // the rest of that Suite is locked: the free Suite goes on
+            if (n && !(await open(n))) n = suiteOf(FIRST_LESSON).find((s) => !(lessons[s] && lessons[s].passed)) || null;
+            if (n) card = { kind: 'next', slug: n, title: titleOf(n), from: titleOf(last) };
+            else card = { kind: 'done', slug: last, title: titleOf(last) };
         }
     }
-    return json({ success: true, lessons, card, next }, 200, noStore);
+    return json({ success: true, lessons, card, next, niche, offer }, 200, noStore);
 }

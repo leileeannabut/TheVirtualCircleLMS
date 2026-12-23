@@ -48,6 +48,7 @@ import { ensureLessonOpens } from './_lesson-opens.js';
 import { accounts, allowedIn, cleanEmail, hello, signedUpAt, PROBES, SITE } from './_follow-through.js';
 import { DECK_TRACKS } from './_deck-tracks.js';
 import { lessonUnlocked } from './_paywall.js';
+import { nicheOf } from './_niche.js';
 import { issueFor } from './api/certificates.js';
 
 export const KINDS = ['milestone', 'weekly', 'inactive', 'announce'];   // (the order a run looks at them in)
@@ -247,6 +248,15 @@ async function lastLesson(env, base, username, names) {
     const l = list.find((x) => x.slug === decks[0].slug) || { slug: decks[0].slug, title: decks[0].slug, track: DECK_TRACKS[decks[0].slug] || '' };
     return { last: { ...l, suite: suiteOf(names, l.track) }, opened: new Set(opened.map((r) => r.slug)) };
 }
+// The free lesson of the work they chose (_niche.js), while they have not opened it → { title, suite } | null
+async function sampleWaiting(env, base, username, names) {
+    try {
+        const n = await nicheOf(env.TRAINING_DB, username);
+        if (!n || !n.slug || await env.TRAINING_DB.prepare(`SELECT 1 AS x FROM lesson_opens WHERE username = ? AND slug = ?`).bind(username, n.slug).first()) return null;
+        const l = (await lessons(env, base)).find((x) => x.slug === n.slug);
+        return l ? { title: l.title, suite: suiteOf(names, n.track) } : null;
+    } catch (e) { return null; }
+}
 async function nextLesson(env, base, username, names, info) {
     if (!info.last || !info.last.track) return null;
     const list = (await lessons(env, base)).filter((x) => x.track === info.last.track && !info.opened.has(x.slug)).sort((a, b) => (a.order || 0) - (b.order || 0) || natural(a.slug, b.slug));
@@ -262,14 +272,14 @@ const WHY = `You are receiving this because you are training with ${SITE}.`;
 // → { subject, paras, list, button, link, after }
 export function copyFor(kind, data, firstName) {
     const name = hello(firstName), hi = `Hi ${name || 'there'},`, menu = 'Open the course menu';
-    const lessonLine = (l) => l ? `Your last lesson was ${l.title}${l.suite ? ` in the ${l.suite}` : ''}. It is waiting right where you left it.` : 'Your training is waiting right where you left it.';
+    const lessonLine = (l) => data.waiting ? `Your free lesson in the ${data.waiting.suite} is open and waiting: ${data.waiting.title}.` : l ? `Your last lesson was ${l.title}${l.suite ? ` in the ${l.suite}` : ''}. It is waiting right where you left it.` : 'Your training is waiting right where you left it.';
     if (kind === 'welcome') {
         return { subject: name ? `${name}, welcome to ${SITE}` : `Welcome to ${SITE}`, paras: [hi,
             `Welcome to ${SITE}! Your account is ready and you can start right away.`,
             `Your username is ${data.username}. Sign in with it and your password.`, 'Here is a good way to begin:'],
             list: ['Open the VA Foundational Suite first. It is free, and it covers the basics every virtual assistant needs.',
                 'Then try the Communication Mastery Suite. It is free too.',
-                'When you know which niche you want, open its Suite and learn it step by step.'],
+                'Choose the work you want to do. The first lesson of that Suite opens free, so you can try it before you pay.'],
             button: 'Start my first lesson', after: ['There are no batches and no deadlines, so go at your own pace. Even ten minutes today is a good start.', 'Questions? Just reply to this email.'] };
     }
     if (kind === 'inactive') {
@@ -596,7 +606,7 @@ export async function runLearnerMail(env, base, { manual = false, only = '', now
             // claimed already (another run, or one that was cut off): taken as sent once it is old, never sent twice
             const mine = await db.prepare(`SELECT sent_at, done FROM learner_mail_sends WHERE username = ? AND kind = 'inactive' AND key = ?`).bind(u.username, key).first();
             if (mine) { if (mine.done === 1 || mine.done === 2 || mine.sent_at < stale) { await save(want, mine.sent_at); if (mine.done === 0) unsure++; } continue; }
-            const res = await deliver(u, 'inactive', [key], async () => ({ step: want, last: (await lastLesson(env, base, u.username, names)).last }));
+            const res = await deliver(u, 'inactive', [key], async () => ({ step: want, last: (await lastLesson(env, base, u.username, names)).last, waiting: await sampleWaiting(env, base, u.username, names) }));
             // (a send with no answer keeps its claim and is never sent again; once the claim is old it is taken as sent, above)
             if (res === 'sent' || res === 'refused') await save(want, iso);
             outcome(u, 'inactive', res);

@@ -304,8 +304,11 @@
     // ➡️ What comes after this lesson: the next one in its Suite, or the way back to the Training Hub (/api/my-path)
     const Next = (function () {
         let ask = null;
-        const link = (cls) => (ask = ask || fetch('/api/my-path?after=' + encodeURIComponent(slug), { credentials: 'include', cache: 'no-store' }).then((r) => r.json()).catch(() => ({})))
+        // (fresh: a check was just passed, so what comes next may have changed)
+        const link = (cls, fresh) => (ask = (!fresh && ask) || fetch('/api/my-path?after=' + encodeURIComponent(slug), { credentials: 'include', cache: 'no-store' }).then((r) => r.json()).catch(() => ({})))
             .then((d) => { const n = d && d.success && d.next && d.next.open ? d.next : null;
+                const g = d && d.niche && d.niche.slug === slug && d.niche.passed && !n && d.niche.task && !d.niche.task.done ? d.niche.task : null;   // the free lesson of the work they chose: now the real thing
+                if (g) return `<a class="${cls}" target="_top" data-act="1" href="${esc(g.href)}">Now try it for real: ${esc(g.title)} &rarr;</a>`;
                 return n ? `<a class="${cls}" target="_top" data-act="1" href="/decks/deck.html?d=${encodeURIComponent(n.slug)}&amp;from=hub">Next lesson: ${esc(n.title)} &rarr;</a>`
                     : `<a class="${cls}" target="_top" data-act="1" href="/programs.html">Back to the Training Hub &rarr;</a>`; });
         // the last slide says it too
@@ -368,7 +371,8 @@
                         <span>${x.right ? '✓' : '✕'} Your answer: ${esc(x.chosenText || '—')}</span>${x.right ? '' : `<span class="kc-right">Correct answer: ${esc(x.answerText)}</span>`}
                         ${x.why ? `<small>${esc(x.why)}</small>` : ''}</li>`).join('')}</ol>
                     <div class="kc-nav"><button type="button" class="kc-btn ghost" data-k="close">Back to the lesson</button><button type="button" class="kc-btn ${d.passed ? 'ghost' : 'gold'}" data-k="again">Try again</button></div>`);
-                if (d.passed) { const nav = box.querySelector('.kc-nav'); Next.link('kc-btn gold').then((h) => { if (h && nav.isConnected) nav.insertAdjacentHTML('beforeend', h); }); }
+                if (d.passed) { const nav = box.querySelector('.kc-nav'); Next.link('kc-btn gold', true).then((h) => { if (h && nav.isConnected) nav.insertAdjacentHTML('beforeend', h); });
+                    if (window.VCNiche && d.saved) VCNiche.offer(nav.parentElement, 'lesson'); }
             } catch (e) { shell(`<p class="kc-wait">${esc(e.message)}</p><div class="kc-nav"><button type="button" class="kc-btn" data-k="retry">Try again</button></div>`); }
         }
         function onClick(e) {

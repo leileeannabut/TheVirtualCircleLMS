@@ -1,7 +1,8 @@
 // 🛎 The Front Desk: a one-minute tour of the Training Hub (programs.html) for a trainee who has not opened a lesson yet, ending at
-// lesson 1. It opens by itself once (per person, in this browser) and again from "Show me around" in the welcome banner.
+// lesson 1. It first asks what work they want to do, which opens that Suite's first lesson free (niche.js). It opens by itself once (per person, in this browser) and again from "Show me around" in the welcome banner.
 // While they are new, the page is calmer too: the practice tools and extra "start here" boxes wait behind one button.
-// window.VCFrontDesk = { start({ card, name, user }), open() }   card: /api/my-path's one next step
+// window.VCFrontDesk = { start({ card, niche, name, user }), open(), choose() }   card: /api/my-path's one next step. Calling start
+// again brings the card and the niche up to date. onchosen(track, slug): the page's own refresh after a choice.
 (function () {
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const $ = (s) => document.querySelector(s);
@@ -10,7 +11,7 @@
     body.fd-new #idx-welcome:not([hidden]) ~ #idx-nudge{display:none!important}
     .fd-more,.fd-again{font:700 15px/1.2 var(--font-body,'Plus Jakarta Sans',sans-serif);min-height:44px;padding:11px 20px;border-radius:999px;cursor:pointer}
     .fd-more{display:none;margin:18px auto 6px;border:1.5px solid #0f1b4d;background:#fff;color:#0f1b4d}body.fd-new:not(.fd-all) .fd-more{display:block}
-    .fd-again{margin:12px 0 0 8px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff}
+    .fd-again[hidden]{display:none}.fd-again{margin:12px 0 0 8px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff}
     .fd-veil{position:fixed;inset:0;z-index:2147483100;background:rgba(15,27,77,.72)}.fd-veil.spot{background:transparent}
     .fd-hole{position:fixed;z-index:2147483101;border-radius:18px;box-shadow:0 0 0 4px #f5b915,0 0 0 9999px rgba(15,27,77,.72);pointer-events:none;transition:all .25s ease}
     .fd-card{position:fixed;z-index:2147483102;box-sizing:border-box;width:min(400px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;padding:20px 22px;border-radius:20px;background:#fff;color:#0f1b4d;box-shadow:0 24px 70px rgba(15,27,77,.45);font-family:var(--font-body,'Plus Jakarta Sans',sans-serif)}
@@ -18,6 +19,8 @@
     .fd-card h2{margin:0 0 8px;font:800 21px/1.25 var(--font-display,'Outfit',sans-serif)}.fd-card.mid h2{font-size:25px}
     .fd-card p{margin:0 0 14px;font-size:15.5px;line-height:1.55;color:#334155}.fd-card svg{width:120px;height:auto;margin:0 auto 10px;display:block}
     .fd-card ol{margin:0 0 14px;padding:0 0 0 22px;font-size:15.5px;line-height:1.6;color:#334155}
+    .fd-pick{display:grid;gap:8px;margin:0 0 14px}.fd-pick button{min-height:48px;padding:10px 16px;border:1.5px solid #cbd5e1;border-radius:14px;background:#fff;color:#0f1b4d;font:700 15.5px/1.3 var(--font-body,'Plus Jakarta Sans',sans-serif);text-align:left;cursor:pointer}
+    .fd-pick button:hover,.fd-pick button:focus-visible{border-color:#2545d3;background:#f3f5ff}.fd-pick small{display:block;font-weight:500;font-size:13.5px;color:#475569}.fd-pick.two{grid-template-columns:1fr 1fr}.fd-err{color:#b42318!important;font-weight:700}
     .fd-n{font-size:13px;font-weight:800;color:#5b6178;margin:0 0 6px!important}
     .fd-b{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.fd-card.mid .fd-b{justify-content:center}
     .fd-b button{font:800 15px/1.2 var(--font-body,'Plus Jakarta Sans',sans-serif);min-height:44px;padding:11px 20px;border-radius:999px;border:1.5px solid #cbd5e1;background:#fff;color:#0f1b4d;cursor:pointer}
@@ -31,7 +34,7 @@
     const STEPS = [
         { on: '#idx-go', t: 'Your next step is always here', h: '<p>Press the gold button to start. When you pass a lesson, it changes to the next one. If you ever feel lost, come back to this button.</p>' },
         { on: '#tp-detail', t: 'Every lesson works the same way', h: '<ol><li>Read it, or press play and listen.</li><li>Do the Practical: you try the job yourself.</li><li>Pass the Knowledge Check. You can take it again.</li></ol>' },
-        { on: '.tp-pick', t: 'Your Suites', h: '<p>A Suite is a set of lessons for one kind of work, like Immigration or Bookkeeping. <b>VA Foundations is free, so start there.</b> You can choose your niche later.</p>' },
+        { on: '.tp-pick', t: 'Your Suites', h: '<p>A Suite is a set of lessons for one kind of work, like Immigration or Bookkeeping. <b>VA Foundations is free, and so is the first lesson of the work you choose.</b></p>' },
         { on: '#facilitated', t: 'Want to learn with a person?', h: '<p>You can request a live session with a facilitator, on a Saturday or Sunday. There is an extra fee.</p>' },
         { on: '#practice-tools', row: true, t: 'Practice tools', h: '<p>These work like the systems real clients use. You don’t need to open them now. Each lesson takes you to the right one.</p>' },
         { on: '.vcc-btn, #vcc-btn', t: 'Stuck? Press Help', h: '<p>Ask anything, any time. A person from our team can join the chat too.</p>' }
@@ -75,9 +78,26 @@
     }
     const lesson = () => (who.card && who.card.kind !== 'done' ? who.card : null);
     const startWord = () => (lesson().kind === 'start' ? 'Start lesson 1' : 'Go to my lesson');
+    // what work do you want? Two small choices, never a long list
+    function ask(group, err) {
+        at = -1; const N = window.VCNiche, g = N.GROUPS[group];
+        draw(g ? `<h2 id="fd-h">${esc(g[0])}</h2><p>Pick one. Its first lesson opens free.</p>${err ? `<p class="fd-err" role="alert">${esc(err)}</p>` : ''}<div class="fd-pick two">${Object.entries(g[2]).map(([k, v]) => `<button type="button" data-track="${esc(k)}">${esc(v)}</button>`).join('')}</div><div class="fd-b"><button type="button" data-fd="ask">Back</button></div>`
+            : `${DESK}<h2 id="fd-h">Welcome${who.name ? ', ' + esc(who.name) : ''}!</h2><p>What kind of work do you want to do? We’ll open its first lesson for you, free.</p>${err ? `<p class="fd-err" role="alert">${esc(err)}</p>` : ''}<div class="fd-pick">${N.GROUPS.map((x, i) => `<button type="button" data-work="${i}">${esc(x[0])}<small>${esc(x[1])}</small></button>`).join('')}<button type="button" data-track="">I’m not sure yet<small>Start with the free basics</small></button></div><div class="fd-b"><button type="button" class="skip" data-fd="close">Not now</button></div>`);
+        const f = ui.querySelector('.fd-pick button'); if (f) f.focus({ preventScroll: true });
+    }
+    async function pick(track) {
+        if (who.saving) return; who.saving = true;
+        ui.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+        const r = await window.VCNiche.choose(track); who.saving = false;
+        if (!ui) return;
+        if (r.error) return ask(-1, r.error);
+        who.niche = { track, slug: r.slug }; if (who.onchosen) await who.onchosen(track, r.slug);
+        if (ui) hello();
+    }
+    const canAsk = () => !!window.VCNiche && (!who.niche || !who.niche.track);
     function hello() {
-        at = -1;
-        draw(`${DESK}<h2 id="fd-h">Welcome${who.name ? ', ' + esc(who.name) : ''}!</h2><p>You’re at the Front Desk. Let me show you around. It takes about a minute, and then we go to your ${lesson() && lesson().kind !== 'start' ? 'next' : 'first'} lesson.</p>
+        at = -1; const work = who.niche && who.niche.track && window.VCNiche ? window.VCNiche.name(who.niche.track) : '';
+        draw(`${DESK}<h2 id="fd-h">${work ? 'Good choice' : 'Welcome'}${who.name ? ', ' + esc(who.name) : ''}!</h2><p>${work ? `Your work: <b>${esc(work)}</b>. Its first lesson is open for you, free. ` : 'You’re at the Front Desk. '}Let me show you around. It takes about a minute, and then we go to your ${lesson() && lesson().kind !== 'start' ? 'next' : 'first'} lesson.</p>
             <div class="fd-b"><button type="button" class="go" data-fd="next">Show me around</button>${lesson() ? `<button type="button" data-fd="lesson">${startWord()}</button>` : ''}<button type="button" class="skip" data-fd="close">Not now</button></div>`);
     }
     function step(i, dir) {
@@ -97,26 +117,35 @@
             <div class="fd-b">${l ? `<button type="button" class="go" data-fd="lesson">${startWord()}</button>` : ''}<button type="button" class="${l ? 'skip' : 'go'}" data-fd="close">${l ? 'Look around first' : 'Done'}</button></div>`);
         window.scrollTo({ top: 0, behavior: 'instant' });
     }
-    function open() {
+    function open(toAsk) {
         if (ui) return;
         back = document.activeElement;
         const w = $('#idx-welcome'); if (w) w.hidden = false;   // (the gold button lives in it)
         ui = document.createElement('div'); ui.id = 'fd'; document.body.appendChild(ui);
         ui.addEventListener('click', (e) => {
+            const g = e.target.closest('[data-work]'), t = e.target.closest('[data-track]'); if (g) return ask(Number(g.dataset.work)); if (t) return pick(t.dataset.track);
             const b = e.target.closest('[data-fd]'); if (!b) return;
             const d = b.dataset.fd;
-            if (d === 'next') step(at + 1, 1); else if (d === 'back') step(at - 1, -1); else if (d === 'close') close();
-            else if (d === 'lesson') { const l = lesson(); close(); location.href = `/decks/deck.html?d=${encodeURIComponent(l.slug)}&from=hub${l.kind === 'continue' ? '' : '&play=1'}`; }
+            if (d === 'next') step(at + 1, 1); else if (d === 'back') step(at - 1, -1); else if (d === 'close') close(); else if (d === 'ask') ask(-1);
+            else if (d === 'lesson') { const l = lesson(); close(); location.href = l.href || `/decks/deck.html?d=${encodeURIComponent(l.slug)}&from=hub${l.kind === 'continue' ? '' : '&play=1'}`; }
         });
         document.addEventListener('keydown', keys); window.addEventListener('resize', place);
-        hello();
+        if (toAsk === true || (canAsk() && !who.niche)) ask(-1); else hello();
+    }
+    // the welcome box's second button: choose the work, until they have
+    function chooser() {
+        let b = $('#fd-choose'); const again = $('#fd-again');
+        if (!b && again && window.VCNiche) { b = document.createElement('button'); b.type = 'button'; b.className = 'fd-again'; b.id = 'fd-choose'; b.textContent = 'Choose my work'; b.onclick = () => open(true); again.insertAdjacentElement('afterend', b); }
+        if (b) b.hidden = !canAsk();
     }
     function start(o) {
+        if (who.user && o) { who.card = o.card; who.niche = o.niche; chooser(); return; }
         if (who.user || !o || !o.user) return;
         who = { ...o, all: false };
         const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
         const go = $('#idx-go'), isNew = !!(o.card && o.card.kind === 'start');
-        if (go) { const b = document.createElement('button'); b.type = 'button'; b.className = 'fd-again'; b.id = 'fd-again'; b.textContent = 'Show me around'; b.onclick = open; go.insertAdjacentElement('afterend', b); }
+        if (go) { const b = document.createElement('button'); b.type = 'button'; b.className = 'fd-again'; b.id = 'fd-again'; b.textContent = 'Show me around'; b.onclick = () => open(); go.insertAdjacentElement('afterend', b); }
+        chooser();
         if (!isNew) return;
         const tools = $('#practice-tools');
         if (tools) {
@@ -129,5 +158,5 @@
         let seen = false; try { seen = !!localStorage.getItem('tvc_front_desk:' + o.user); } catch (e) { /* no storage */ }
         if (!seen && !location.hash) open();
     }
-    window.VCFrontDesk = { start, open };
+    window.VCFrontDesk = { start, open, choose: () => open(true) };
 })();
