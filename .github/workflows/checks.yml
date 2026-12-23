@@ -204,6 +204,10 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
         run: node .github/scripts/front-desk.cjs
+      - name: Choosing the work, the path and the offer (phone and desktop)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node --no-warnings .github/scripts/niche.mjs && node .github/scripts/niche-ui.cjs
       - name: Email practice opens where the step needs it (?email= a scenario, ?inbox= an inbox)
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules

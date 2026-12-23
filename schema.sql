@@ -26,6 +26,8 @@ CREATE INDEX IF NOT EXISTS payments_ref ON payments (reference);
 -- When each person was last here, kept past sign-out (functions/_last-active.js): used in DB; also made by the code on first use.
 CREATE TABLE IF NOT EXISTS last_active (username TEXT PRIMARY KEY, last_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS certificates (code TEXT PRIMARY KEY, username TEXT, full_name TEXT, topic_key TEXT, suite_name TEXT, issued_at TEXT, UNIQUE (username, topic_key));
+-- The work a trainee wants to do, and the free first lesson that comes with it (functions/_niche.js)
+CREATE TABLE IF NOT EXISTS trainee_niche (username TEXT PRIMARY KEY, track TEXT NOT NULL DEFAULT '', slug TEXT NOT NULL DEFAULT '', chosen_at TEXT NOT NULL);
 -- Facilitated sessions, weekends only (functions/_facilitated.js): used in TRAINING_DB; also made by the code on first use.
 CREATE TABLE IF NOT EXISTS facilitated_sessions (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL, day TEXT NOT NULL, hour INTEGER NOT NULL, topic TEXT NOT NULL, note TEXT, status TEXT NOT NULL DEFAULT 'Requested', link TEXT, reason TEXT, pay_by TEXT, created_at TEXT DEFAULT (datetime('now')), decided_at TEXT, decided_by TEXT);
 CREATE UNIQUE INDEX IF NOT EXISTS facilitated_slot ON facilitated_sessions (day, hour) WHERE status IN ('Requested', 'Accepted', 'Confirmed');

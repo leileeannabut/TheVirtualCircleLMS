@@ -7,21 +7,24 @@ let bad = 0, n = 0; const ok = (m, v) => { n++; if (!v) { bad++; console.error('
 const L1 = 'va-foundations-01-welcome-to-the-va-world', ME = { username: 'nora', fullName: 'Nora Vale', userType: 'Trainee', batchId: 'B1' };
 const srv = http.createServer((q, r) => fs.readFile(path.join(ROOT, path.normalize(decodeURIComponent(q.url.split('?')[0]))), (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': T[path.extname(q.url.split('?')[0])] || 'text/plain' }); r.end(e ? '' : d); })).listen(0, async () => {
     const B = `http://localhost:${srv.address().port}`, b = await chromium.launch();
-    for (const [mode, viewport] of [['phone', { width: 390, height: 780 }], ['desktop', { width: 1366, height: 768 }]]) {
-        let kind = 'start';
+    await Promise.all([['phone', { width: 390, height: 780 }], ['desktop', { width: 1366, height: 768 }]].map(async ([mode, viewport]) => {
+        let kind = 'start', niche = null;
         const c = await b.newContext({ viewport, isMobile: mode === 'phone', hasTouch: mode === 'phone', deviceScaleFactor: SHOTS ? 2 : 1 }), p = await c.newPage(); p.setDefaultTimeout(10000);
         p.on('pageerror', (e) => ok(mode + ': no page error: ' + e.message, false));
         await c.route((u) => !u.href.startsWith(B), (r) => r.abort());
         await c.addInitScript((s) => { for (const k of [localStorage, sessionStorage]) k.setItem('TVC_SESSION_V1', JSON.stringify(s)); }, ME);
         await c.route('**/api/**', (r) => { const u = r.request().url(), J = (o) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(o) });
             if (/\/api\/me(\?|$)/.test(u)) return J({ success: true, user: ME });
-            if (/my-path/.test(u)) return J({ success: true, lessons: {}, card: { kind, slug: L1, title: 'VA Foundations 1: Welcome to the VA World' } });
+            if (/my-path/.test(u)) return J({ success: true, lessons: {}, niche, card: { kind, slug: L1, title: 'VA Foundations 1: Welcome to the VA World' } });
+            if (/api\/niche/.test(u)) { niche = { track: '' }; return J({ success: true, track: '', slug: '' }); }
             if (/api\/topics/.test(u)) return J({ success: true, topics: [{ key: 'VA FOUNDATIONS', name: 'VA Foundational Suite', sort_order: 1 }, { key: 'CM TRAINING', name: 'Case Management Suite', sort_order: 2 }], access: [], programs: [] });
             if (/api\/facilitated/.test(u)) return J({ success: true, fee: 100000, days: [], times: [], taken: [], mine: [] });
             if (/api\/follow-through/.test(u)) return J({ success: true, show: true, key: 'k', track: 'VA FOUNDATIONS', lesson: 'lesson 1', slugs: [L1] });
             return J({ success: true }); });
         const shot = async (x) => { if (SHOTS) { await p.waitForTimeout(350); await p.screenshot({ path: path.join(SHOTS, `${mode}-${x}.png`) }); } };
         await p.goto(B + '/programs.html'); await p.waitForSelector('#fd .fd-card'); await p.waitForSelector('#facilitated', { state: 'attached' });
+        ok(mode + ': it asks what work they want, in five choices', /Welcome, Nora![\s\S]*What kind of work/.test(await p.textContent('.fd-card')) && await p.locator('.fd-pick button').count() === 5); await shot('0-ask');
+        await p.click('[data-track=""]'); await p.waitForSelector('[data-fd=next]');
         ok(mode + ': the Front Desk greets a new trainee by name', /Welcome, Nora!/.test(await p.textContent('.fd-card')) && await p.evaluate(() => document.activeElement.dataset.fd === 'next')); await shot('0-hello');
         await p.keyboard.press('Shift+Tab'); ok(mode + ': the keyboard stays in the tour', await p.evaluate(() => !!document.activeElement.closest('#fd')));
         await p.click('[data-fd=next]'); const seen = [];
@@ -43,7 +46,7 @@ const srv = http.createServer((q, r) => fs.readFile(path.join(ROOT, path.normali
         kind = 'continue'; await p.goto(B + '/programs.html'); await p.evaluate(() => localStorage.removeItem('tvc_front_desk:nora')); await p.reload(); await p.waitForSelector('#fd-again'); await p.waitForTimeout(300);
         ok(mode + ': someone who has started sees every tool and is not interrupted', !await p.$('#fd') && (await vis())[3] && (await vis())[4]);
         await c.close();
-    }
+    }));
     await b.close(); srv.close();
     if (bad) { console.error(`${bad} of ${n} checks failed`); process.exit(1); } console.log(`✓ the Front Desk tour works on a phone and a desktop (${n} checks)`);
 });

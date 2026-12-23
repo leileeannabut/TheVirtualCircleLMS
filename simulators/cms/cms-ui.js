@@ -176,7 +176,12 @@ async function submit() {
     p[task.id] = { best: Math.max(was.best, g.score), last: g.score, tries: was.tries + 1 }; write('progress', p); keep(); render();
     const el = document.getElementById('cc-result'); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
     toast(`Scored ${g.score}%.`);
-    Sim.saveResult({ simulator: sys.sim, scenario: `Task ${task.id}: ${task.title}`, score: g.score, summary: `${g.items.filter((i) => i.ok).length}/${g.items.length} checks right · attempt ${p[task.id].tries}`, details: { system: sys.id, task: task.id, attempt: p[task.id].tries, checks: g.items.map((i) => ({ check: i.t, ok: i.ok, points: i.ok ? i.w : 0, max: i.w })) } });
+    const saved = Sim.saveResult({ simulator: sys.sim, scenario: `Task ${task.id}: ${task.title}`, score: g.score, summary: `${g.items.filter((i) => i.ok).length}/${g.items.length} checks right · attempt ${p[task.id].tries}`, details: { system: sys.id, task: task.id, attempt: p[task.id].tries, checks: g.items.map((i) => ({ check: i.t, ok: i.ok, points: i.ok ? i.w : 0, max: i.w })) } });
+    // 🎯 the work they chose, and this was its practice task: what the rest of the Suite holds (niche.js; it decides whether to show)
+    if (g.score >= 80) Promise.resolve(saved).then(async () => {
+        if (!window.VCNiche) await new Promise((ok) => { const s = document.createElement('script'); s.src = '/niche.js'; s.onload = s.onerror = ok; document.head.appendChild(s); });
+        const r = document.getElementById('cc-result'); if (window.VCNiche && r) VCNiche.offer(r, 'task');
+    }).catch(() => {});
 }
 
 // ---------- start page ----------

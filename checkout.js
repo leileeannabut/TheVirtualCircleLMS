@@ -62,7 +62,7 @@
     .co-n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--tvc-gold,#f5b915);color:#0f1b4d;font-weight:800;font-size:13px;display:grid;place-items:center}
     .co-step p{margin:2px 0 0;font-size:14px;line-height:1.55}
     .co-gcash{display:flex;gap:16px;align-items:center;padding:14px;border-radius:16px;background:#f5f7ff;border:1px solid #dfe5ff;margin:0 0 14px}
-    .co-gcash img{width:132px;height:132px;object-fit:contain;border-radius:10px;background:#fff;flex:none}
+    .co-gcash img{width:200px;height:200px;object-fit:contain;border-radius:10px;background:#fff;flex:none}
     .co-gcash dl{margin:0;font-size:13px}.co-gcash dt{color:var(--tvc-muted,#5b6178);font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
     .co-gcash dd{margin:0 0 8px;font-weight:800;font-size:16px}
     .co-copy{border:0;background:none;color:var(--tvc-blue,#2545d3);font:700 12px var(--font-body,'Plus Jakarta Sans',system-ui,sans-serif);cursor:pointer;padding:0 0 0 6px}
@@ -178,6 +178,7 @@
             <div class="co-exact code"><span>Your payment code</span><b>${esc(it.code)}</b>${copyBtn(it.code)}<small>Put it in the payment's <b>message / note / reference</b> field.${isNaN(exp) ? '' : ' It works until ' + exp.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '.'}</small></div>
             <div class="co-step"><span class="co-n">1</span><p>${m.qr ? `Scan the QR with your ${app} app and send` : link ? `Open the ${WAY_NAME[way]} link and send` : 'Send'} exactly <b>${amt}</b>${m.qr || link ? '' : ' to the account below'}, with <b>${esc(it.code)}</b> in the message.</p></div>
             <div class="co-gcash">${m.qr ? `<img src="${esc(m.qr)}" alt="${WAY_NAME[way]} QR code">` : ''}<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}<dt>Amount</dt><dd>${amt}</dd></dl></div>
+            ${m.qr ? `<p class="co-fine" style="margin:-4px 0 14px"><a class="co-link" href="${esc(m.qr)}" download="${way}-qr.${/^data:image\/jpeg/.test(m.qr) ? 'jpg' : /^data:image\/webp/.test(m.qr) ? 'webp' : 'png'}">Save QR</a> Paying on this same phone? Save the QR, open your ${app} app, choose to scan a QR, then upload the saved picture.</p>` : ''}
             ${link ? `<p style="margin:-4px 0 14px 38px"><a class="co-link" href="${esc(link)}" target="_blank" rel="noopener">Pay ${amt} with ${WAY_NAME[way]} &rarr;</a></p>` : ''}
             <span class="co-lock">🔒 Payments go to ${esc(s.payeeName || 'TVC Learning Suite')}. Account details are masked for your security</span>
             <div class="co-step"><span class="co-n">2</span><p>Fill in what your receipt shows and add a screenshot of it.</p></div>

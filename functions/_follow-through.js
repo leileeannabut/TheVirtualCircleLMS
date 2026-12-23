@@ -131,7 +131,8 @@ export const PROBES = [
 // Paid, or holding something unlocked (read only: the payments and unlock code is not touched).
 const GIVEN = [
     ['trainee_topic_access', 'trainee_username', ` AND lower(status) IN ('approved', 'suspended')`],
-    ['trainee_lesson_access', 'trainee_username', ` AND lower(status) = 'approved'`]
+    // (not the free lesson that comes with choosing a niche, functions/_niche.js: that is not a purchase)
+    ['trainee_lesson_access', 'trainee_username', ` AND lower(status) = 'approved' AND COALESCE(decided_by, '') <> 'free-sample'`]
 ];
 const PAID = [
     ['suite_access', 'trainee_username', ` AND lower(status) IN ('approved', 'passed')`],
@@ -218,8 +219,8 @@ export function emailCopy(step, firstName) {
     if (step === 1) return {
         subject: name ? `${name}, your free lesson is waiting` : 'Your free lesson is waiting',
         paras: [hi,
-            `Thank you for signing up with ${SITE}. Your account is ready, and two full lessons are open to you at no cost: ${FREE_LESSON} (Speak Clearly, Be Understood) and Keyboard Shortcuts.`,
-            `There is nothing to pay and nobody to ask. Sign in, open the course menu, and press "Read the free lesson".`],
+            `Thank you for signing up with ${SITE}. Your account is ready, and two full Suites are open to you at no cost: VA Foundations and Communication Mastery.`,
+            `You can also choose the work you want to do, such as immigration, bookkeeping or social media, and the first lesson of that Suite opens free too. Sign in and the Front Desk will ask you.`],
         button: 'Open my free lesson',
         after: [`If you have already started, well done, and you can ignore this note.`]
     };
@@ -227,8 +228,8 @@ export function emailCopy(step, firstName) {
         subject: 'Start in five minutes: three small steps',
         paras: [hi, `Getting started takes about five minutes. Here is all you need to do:`],
         steps: ['Sign in with the username and password you chose when you signed up.',
-            'On the course menu, open the Communication Mastery Suite. It is the one marked "1 free lesson".',
-            'Press "Read the free lesson" and go through the slides at your own pace.'],
+            'Tell the Front Desk what kind of work you want to do. The first lesson of that Suite opens free.',
+            'Press "Start lesson 1". You can read it or listen to it, at your own pace.'],
         button: 'Go to the course menu',
         after: [`You can stop at any slide and come back later. There is no deadline and no test at the door.`, `If you have already started, you can ignore this note.`]
     };

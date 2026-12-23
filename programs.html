@@ -526,6 +526,7 @@
 <script src="/lessons.js?v=20261221" defer></script>
 <script src="/checkout.js" defer></script>
 <script src="/facilitated.js" defer></script>
+<script src="/niche.js" defer></script>
 <script src="/front-desk.js" defer></script>
 <script src="/promo.js" defer></script>
 <script src="/funnel.js" defer></script>
@@ -920,15 +921,41 @@
             const p = document.getElementById('idx-welcome-p'), go = document.getElementById('idx-go'), c = d.card;
             if (c && c.kind !== 'done') {
                 p.textContent = c.kind === 'start' ? `Your first lesson is free and ready: ${c.title}. You can listen to it or read it, and stop any time.`
-                    : c.kind === 'next' ? `You passed ${c.from}. Next: ${c.title}.` : `You were in ${c.title}. Your place is saved.`;
-                go.textContent = c.kind === 'start' ? 'Start lesson 1 \u2192' : c.kind === 'next' ? 'Start the next lesson \u2192' : 'Continue the lesson \u2192';
-                go.href = `/decks/deck.html?d=${encodeURIComponent(c.slug)}&from=hub${c.kind === 'continue' ? '' : '&play=1'}`;
+                    : c.kind === 'next' ? `You passed ${c.from}. Next: ${c.title}.` : c.kind === 'task' ? `You passed ${c.from}. Now try it for real: ${c.title}.` : `You were in ${c.title}. Your place is saved.`;
+                go.textContent = c.kind === 'start' ? 'Start lesson 1 \u2192' : c.kind === 'next' ? 'Start the next lesson \u2192' : c.kind === 'task' ? 'Try the practice task \u2192' : 'Continue the lesson \u2192';
+                go.href = c.href || `/decks/deck.html?d=${encodeURIComponent(c.slug)}&from=hub${c.kind === 'continue' ? '' : '&play=1'}`;
                 go.hidden = false;
             } else if (c) p.textContent = 'You passed every Knowledge Check in this Suite. Press Help to ask for your certificate, or pick your next Suite below.';
+            MY_NICHE = d.niche || null;
             if (document.getElementById('tp-detail')) renderPickDetail(window.__pickSession || session0());
+            const tx = document.querySelector('#idx-welcome .idx-welcome-tx');
+            if (window.VCNiche && tx) { VCNiche.path(tx, MY_NICHE); const b = tx.querySelector('[data-nf="change"]'); if (b) b.onclick = () => VCFrontDesk.choose(); }
             // 🛎 the Front Desk (front-desk.js): the tour, and a calmer page until the first lesson is opened
-            const s = session0(); if (window.VCFrontDesk) VCFrontDesk.start({ card: c, user: s.username, name: String(s.fullName || s.username || '').trim().split(/\s+/)[0].slice(0, 40) });
+            const s = session0(); if (window.VCFrontDesk) VCFrontDesk.start({ card: c, niche: MY_NICHE, onchosen: nicheChosen, user: s.username, name: String(s.fullName || s.username || '').trim().split(/\s+/)[0].slice(0, 40) });
         } catch (e) { /* the banner keeps its plain words */ }
+    }
+    // 🎯 the work they chose (niche.js): its Suite is the one shown, with its first lesson open
+    let MY_NICHE = null;
+    async function nicheChosen(track, slug) {
+        if (track) { __pick = track; try { localStorage.setItem('tvc_pick', track); } catch (e) { /* this visit only */ } }
+        if (__ul && slug) { __ul.lessons = __ul.lessons || {}; __ul.lessons[slug] = 'Approved'; }
+        const g = document.getElementById('idx-topics'); if (g && g.classList.contains('tp')) renderPicker(window.__pickSession || session0(), g);
+        await loadMyPath();
+    }
+    async function trySample(track) {
+        const r = await VCNiche.choose(track);
+        if (r.error) return showToast(r.error, 'error');
+        location.href = `/decks/deck.html?d=${encodeURIComponent(r.slug)}&from=hub&play=1`;
+    }
+    // the free first lesson can still be this Suite's: nothing chosen yet, or the one chosen was never opened
+    const canSample = (key) => !!window.VCNiche && !!VCNiche.name(key) && (!MY_NICHE || !MY_NICHE.track || (MY_NICHE.track !== key && !MY_NICHE.opened));
+    // the offer's button lands here (?suite=…&unlock=1): the checkout opens, once
+    let __buy = new URLSearchParams(location.search).get('unlock') === '1';
+    function buyNow() {
+        const t = __buy && __topicsCache.find(x => x.key === linkedSuite); if (!t) return;
+        __buy = false; history.replaceState(null, '', '/programs.html?suite=' + encodeURIComponent(t.key));
+        const s = pickerState(window.__pickSession || session0(), t);
+        if (!s.unlocked && !s.isPublic && coPrice('topic:' + t.key) && !coPending('topic:' + t.key)) VCCheckout.open('topic:' + t.key, t.name, afterCheckout);
     }
     const session0 = () => getSession() || { userType: 'Public' };
     const pathChip = (slug) => { const m = MY_PATH[slug]; return !m ? '' : m.passed ? `<span class="tp-ls done">✓ Passed ${m.best}%</span>` : `<span class="tp-ls op">${m.best == null ? 'Opened' : `Best ${m.best}%`}</span>`; };
@@ -1115,7 +1142,7 @@
                 session.userType === 'Trainee' ? fetch('/api/certificates', { credentials: 'include', cache: 'no-store' }).then(x => x.json())
                     .then(c => { __certs = {}; ((c && c.certificates) || []).forEach(x => { __certs[x.suiteKey] = x.code; }); }).catch(() => {}) : null]);
             if (r && r.success) { __ul = r; const g = document.getElementById('idx-topics'); if (g && g.classList.contains('tp')) renderPicker(session, g); }
-            if (session.userType === 'Trainee' && window.VCCheckout) { const d = await VCCheckout.load(); announcePaid(d); __payWaiting = waitingPayments(d); startLiveAccess(session); }
+            if (session.userType === 'Trainee' && window.VCCheckout) { const d = await VCCheckout.load(); announcePaid(d); buyNow(); __payWaiting = waitingPayments(d); startLiveAccess(session); }
         } catch (e) { /* unlocks unknown: trainings show as before */ }
         __ulLoading = false;
     }
@@ -1229,7 +1256,8 @@
             window.__myLessons = mine;
             if (decks.length) actions.push(s.unlocked
                 ? `<button type="button" class="tp-btn gold" onclick="VCLessons.open('${k}', '${name}')">Read the lessons &rarr;</button>`
-                : mine.length ? `<button type="button" class="tp-btn gold" onclick="VCLessons.open('${k}', '${name}', window.__myLessons)">${mine.every(isFreeLesson) ? 'Read the free lesson' : `Read my ${mine.length} open lesson${mine.length > 1 ? 's' : ''}`} &rarr;</button>`
+                : mine.length ? `<button type="button" class="tp-btn gold" onclick="VCLessons.open('${k}', '${name}', window.__myLessons)">${mine.every(x => isFreeLesson(x) || (MY_NICHE && MY_NICHE.slug === x)) ? 'Read the free lesson' : `Read my ${mine.length} open lesson${mine.length > 1 ? 's' : ''}`} &rarr;</button>`
+                : canSample(t.key) && !s.st.startsWith('suspended') ? `<button type="button" class="tp-btn gold" onclick="trySample('${k}')">Try lesson 1 free</button>`
                 : `<span class="tp-btn off" aria-disabled="true">Lessons locked</span>`);
             if (built && !decks.length && s.unlocked && (s.isAdmin || s.suite || s.st === 'approved' || s.st === 'passed')) actions.push(`<a class="tp-btn blue" href="${programHref(t.key)}" target="_blank" rel="noopener">Enter program &rarr;</a>`);
             if (built && !decks.length && s.free && !s.isAdmin && s.st !== 'approved' && s.st !== 'passed' && s.st !== 'pending') actions.push(`<button type="button" class="tp-btn blue" onclick="requestTopicAccess('${k}')">Join the program (free)</button>`);
@@ -1251,7 +1279,7 @@
             : s.unlocked ? (s.free ? 'Free for every trainee.' : 'Unlocked for you.')
             : s.st === 'pending' ? 'Thanks! This payment is checked by hand. An admin matches it and opens the Suite for you.'
             : s.st === 'denied' ? (coPrice('topic:' + t.key) ? 'This Suite is locked for you right now. Unlock it below: paid online, it opens by itself.' : 'Your last unlock request was not approved. If you have paid, contact us and we will check it.')
-            : coPrice('topic:' + t.key) ? (decks.some(d => d.free) ? 'One lesson is free. Unlock the Suite once to read every lesson, at your own pace.' : 'Unlock the Suite once to read every lesson, at your own pace.')
+            : coPrice('topic:' + t.key) ? (decks.some(d => lessonStatus(d.slug) === 'approved') ? 'One lesson is free. Unlock the Suite once to read every lesson, at your own pace.' : 'Unlock the Suite once to read every lesson, at your own pace.')
             : pay ? 'Pay through the secure link, then press “I’ve paid”. This way of paying is checked by hand, so an admin opens it after matching your payment.' : 'This Suite is by subscription. Press Contact us to email us and subscribe.';
         box.innerHTML = `
             <div class="tp-head" style="${look ? `--tk:${escapeHtml(look[1])}` : ''}">
