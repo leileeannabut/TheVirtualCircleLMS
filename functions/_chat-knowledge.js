@@ -23,6 +23,10 @@ THE VIRTUAL CIRCLE VA BOOTCAMP (the portal the learner is using)
 - Blueprint (/blueprint.html): a short tour of the portal.
 - Free Career Upskill lessons (Communication Mastery Suite): articulation, executive presence, interviews, landing a client.
 - One sign-in: learners sign in once at the portal and open every program and tool from it.
+- Front Desk: a one-minute tour of the Training Hub. It opens the first time; the "Show me around" button in the welcome box opens it again.
+- Facilitated sessions (optional, extra fee): one hour with a facilitator, on Saturdays or Sundays only. On the Training Hub, under
+  "Learn with a facilitator", the learner picks a weekend date and time and says what they want help with. The team accepts or declines
+  by email; after that they pay the fee shown there, and the session is confirmed once the payment is checked. All lessons stay self-paced.
 - Certificates: given when a learner completes a program.
 `;
 

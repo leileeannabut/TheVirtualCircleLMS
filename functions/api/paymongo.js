@@ -331,7 +331,7 @@ export async function onRequestPost({ request, env }) {
             if (!onlineEnabled(env)) return json({ success: false, error: 'Online payment is not available right now. Please pay by GCash, GoTyme or Wise.' }, 503);
             if (me.userType !== 'Trainee') return json({ success: false, error: 'Only subscribers pay for Suites.' }, 403);
             const info = await itemInfo(db, body.item);
-            if (!info) return json({ success: false, error: 'Payment is per Suite: choose a Suite or the Full Suite.' }, 404);
+            if (!info || info.kind === 'fee' || info.kind === 'session') return json({ success: false, error: 'Payment is per Suite: choose a Suite or the Full Suite.' }, 404);
             // nothing to pay for: already open, paused by an admin, or a payment for it is being checked by hand
             const has = await holds(db, me.username, body.item);
             if (has === 'open') return json({ success: false, error: 'This Suite is already open for you. There is nothing to pay.' }, 409);

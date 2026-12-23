@@ -69,6 +69,7 @@ export const cleanCode = (v) => { const s = String(v || '').toUpperCase().replac
 // The offer a trainee has on an item right now (null = none): { kind: 'launch' | 'reward' | 'friend', pct, rewardId?, label }.
 // `prior`: whether they have a payment already (a friend's 50% is for their first Suite only).
 export async function offerFor(db, username, item, launch) {
+    if (/^session(:|$)/.test(String(item || ''))) return null;   // (a facilitated session's fee is never discounted)
     const topic = String(item || '').startsWith('topic:');
     if (item === LAUNCH_ITEM && launch && launch.on) {
         const mine = await db.prepare(`SELECT 1 FROM promo_claims WHERE username = ?`).bind(username).first();
@@ -85,7 +86,7 @@ export async function offerFor(db, username, item, launch) {
     // (an item already on sale for as much or more keeps its sale price: one offer per purchase, never both)
     const sale = ref ? (await salesOf(db))[item] : null;
     if (ref && !(sale && sale.pct >= FRIEND_PCT)) {
-        const paid = await db.prepare(`SELECT 1 FROM payments WHERE username = ? AND (status = 'Verified' AND amount > 0 OR status = 'Submitted' AND promo = 'friend')`).bind(username).first();
+        const paid = await db.prepare(`SELECT 1 FROM payments WHERE username = ? AND item NOT LIKE 'session:%' AND (status = 'Verified' AND amount > 0 OR status = 'Submitted' AND promo = 'friend')`).bind(username).first();
         if (!paid) return { kind: 'friend', pct: FRIEND_PCT, label: 'Referral: 50% off your first Suite' };
     }
     return null;
