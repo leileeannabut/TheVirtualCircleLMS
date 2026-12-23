@@ -1,5 +1,6 @@
-// 🛎 The Front Desk tour on the Training Hub: a new trainee is greeted once, shown each part (lit up and on the screen, on a phone and a
-// desktop), and taken to lesson 1; the page stays calm until then; a trainee who has started is not interrupted.
+// 🛎 The Front Desk on the Training Hub: a new trainee first sees the welcome video (it plays, with captions, and can be skipped), then
+// is asked what work they want, then taken to lesson 1; the page stays calm until then; a trainee who has started is not interrupted, and
+// anyone can watch the video again from the welcome box. The test's Chromium can't play H.264, so a stand-in answers play().
 // Run: node .github/scripts/front-desk.cjs [shots folder]
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '../..'), SHOTS = process.argv[2], T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png' };
@@ -22,31 +23,32 @@ const srv = http.createServer((q, r) => fs.readFile(path.join(ROOT, path.normali
             if (/api\/follow-through/.test(u)) return J({ success: true, show: true, key: 'k', track: 'VA FOUNDATIONS', lesson: 'lesson 1', slugs: [L1] });
             return J({ success: true }); });
         const shot = async (x) => { if (SHOTS) { await p.waitForTimeout(350); await p.screenshot({ path: path.join(SHOTS, `${mode}-${x}.png`) }); } };
-        await p.goto(B + '/programs.html'); await p.waitForSelector('#fd .fd-card'); await p.waitForSelector('#facilitated', { state: 'attached' });
-        ok(mode + ': it asks what work they want, in six choices', /Welcome, Nora![\s\S]*What kind of work/.test(await p.textContent('.fd-card')) && await p.locator('.fd-pick button').count() === 6); await shot('0-ask');
-        await p.click('[data-track=""]'); await p.waitForSelector('[data-fd=next]');
-        ok(mode + ': the Front Desk greets a new trainee by name', /Welcome, Nora!/.test(await p.textContent('.fd-card')) && await p.evaluate(() => document.activeElement.dataset.fd === 'next')); await shot('0-hello');
-        await p.keyboard.press('Shift+Tab'); ok(mode + ': the keyboard stays in the tour', await p.evaluate(() => !!document.activeElement.closest('#fd')));
-        await p.click('[data-fd=next]'); const seen = [];
-        for (let i = 0; i < 10 && await p.$('.fd-hole'); i++) {
-            await p.waitForTimeout(300); seen.push(await p.textContent('#fd-h'));
-            const g = await p.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(), h = r('.fd-hole'), k = r('.fd-card'); const v = document.querySelector('#vcc-btn'), hp = /Help/.test(document.querySelector('#fd-h').textContent) ? v.getBoundingClientRect() : null; return { on: (!hp || h.bottom >= hp.bottom) && h.top >= 0 && h.bottom <= innerHeight + 1 && h.height > 30 && h.width > 40, card: k.top >= 0 && k.bottom <= innerHeight + 1 && k.left >= 0 && k.right <= innerWidth + 1, over: Math.max(0, Math.min(h.bottom, k.bottom) - Math.max(h.top, k.top)) * Math.max(0, Math.min(h.right, k.right) - Math.max(h.left, k.left)) / (h.width * h.height) }; });
-            ok(`${mode}, "${seen.at(-1)}": the part and its words are both on the screen (${JSON.stringify(g)})`, g.on && g.card && g.over < 0.35); await shot(seen.length);
-            await p.click('[data-fd=next]');
-        }
-        ok(`${mode}: six stops (${seen.join(' | ')})`, seen.length === 6 && /Your next step/.test(seen[0]) && /Help/.test(seen[5]));
-        ok(mode + ': it ends at lesson 1', /all set[\s\S]*VA Foundations 1[\s\S]*Start lesson 1/.test(await p.textContent('.fd-card'))); await shot('7-end');
+        const fits = (sel) => p.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 1 && r.left >= 0 && r.right <= innerWidth + 1; }, sel), fire = (e) => p.evaluate((x) => document.querySelector('.fd-tv video').dispatchEvent(new Event(x)), e);
+        await c.addInitScript(() => { addEventListener('error', (e) => { if (e.isTrusted && e.target.tagName === 'VIDEO') e.stopImmediatePropagation(); }, true); HTMLMediaElement.prototype.play = function () { window.__played = (window.__played || 0) + 1; this.dispatchEvent(new Event('play')); return Promise.resolve(); }; });
+        await p.goto(B + '/programs.html'); await p.waitForSelector('#fd .fd-tv'); await p.waitForSelector('#facilitated', { state: 'attached' });
+        const v = await p.evaluate(() => { const v = document.querySelector('.fd-tv video'), t = v.querySelector('track'); return [v.getAttribute('src'), v.getAttribute('poster'), t.getAttribute('src'), t.default, v.controls, v.playsInline, v.autoplay, v.getBoundingClientRect().width / document.querySelector('.fd-card').clientWidth > 0.85]; });
+        ok(`${mode}: the first thing a new trainee sees is the welcome video, by name (${v})`, /Welcome, Nora!/.test(await p.textContent('.fd-card')) && String(v) === '/videos/welcome.mp4,/videos/welcome.jpg,/videos/welcome.vtt,true,false,true,false,true' && await fits('.fd-card')); await shot('0-video');
+        ok(mode + ': the play button is ready to press', await p.evaluate(() => document.activeElement.className === 'fd-play'));
+        await p.keyboard.press('Shift+Tab'); ok(mode + ': the keyboard stays in the window', await p.evaluate(() => !!document.activeElement.closest('#fd')));
+        await p.click('.fd-play'); ok(mode + ': one press plays it', await p.evaluate(() => window.__played === 1) && await p.isHidden('.fd-play') && await p.evaluate(() => document.querySelector('.fd-tv video').controls));
+        await fire('error'); ok(mode + ': if it can’t play, it says so and they can go on', /can’t play/.test(await p.innerText('.fd-err')) && await p.isVisible('[data-fd=on]'));
+        await fire('ended'); await p.waitForSelector('.fd-pick');
+        ok(mode + ': when it ends, it asks what work they want, in six choices', /What kind of work/.test(await p.textContent('.fd-card')) && await p.locator('.fd-pick button').count() === 6 && await fits('.fd-card')); await shot('1-ask');
+        await p.click('[data-track=""]'); await p.waitForSelector('[data-fd=lesson]');
+        ok(mode + ': then it takes them to lesson 1', /all set, Nora[\s\S]*VA Foundations 1[\s\S]*Start lesson 1/.test(await p.textContent('.fd-card')) && await p.evaluate(() => document.activeElement.dataset.fd === 'lesson')); await shot('2-end');
         await p.click('[data-fd=close]');
         const vis = () => p.evaluate(() => ['#idx-go', '#idx-nudge', '#idx-free', '#practice-tools', '#niche-tools', '#fd-more'].map((s) => { const e = document.querySelector(s); return !!e && e.getClientRects().length > 0; }));
         ok(mode + ': the page is calm: one start button, tools behind one button', String(await vis()) === 'true,false,false,false,false,true'); await shot('8-calm');
         await p.click('#fd-more'); ok(mode + ': all the tools, one press away', String((await vis()).slice(3)) === 'true,true,false');
-        await p.reload(); await p.waitForSelector('#fd-again'); await p.waitForTimeout(300); ok(mode + ': it does not open by itself twice', !await p.$('#fd'));
-        await p.click('#fd-again'); await p.keyboard.press('Escape'); ok(mode + ': it opens again when asked, and Esc closes it', !await p.$('#fd'));
-        await p.click('#fd-again'); await p.click('[data-fd=lesson]'); await p.waitForURL(/deck\.html/); ok(mode + ': its button opens lesson 1', p.url().includes(L1));
-        kind = 'continue'; await p.goto(B + '/programs.html'); await p.evaluate(() => localStorage.removeItem('tvc_front_desk:nora')); await p.reload(); await p.waitForSelector('#fd-again'); await p.waitForTimeout(300);
-        ok(mode + ': someone who has started sees every tool and is not interrupted', !await p.$('#fd') && (await vis())[3] && (await vis())[4]);
+        ok(mode + ': the video is in the welcome box', await p.isVisible('#idx-welcome #fd-film') && /Watch/.test(await p.textContent('#fd-film')) && await p.evaluate(() => { const i = document.querySelector('#fd-film img'); return i.complete && i.naturalWidth > 600; }));
+        await p.reload(); await p.waitForSelector('#fd-film'); await p.waitForSelector('#fd-choose', { state: 'attached' }); await p.waitForTimeout(300); ok(mode + ': it does not open by itself twice', !await p.$('#fd'));
+        await p.click('#fd-film'); ok(mode + ': one press on it plays it again', await p.evaluate(() => window.__played === 1) && await p.isVisible('.fd-tv')); await fire('ended'); ok(mode + ': and it stays, with the play button back', await p.isVisible('.fd-play'));
+        await p.keyboard.press('Escape'); ok(mode + ': Esc closes it', !await p.$('#fd'));
+        await p.evaluate(() => localStorage.removeItem('tvc_front_desk:nora')); niche = null; await p.reload(); await p.click('[data-fd=on]'); await p.click('[data-track=""]'); await p.click('[data-fd=lesson]'); await p.waitForURL(/deck\.html/); ok(mode + ': the video can be skipped, and its last button opens lesson 1', p.url().includes(L1));
+        kind = 'continue'; await p.goto(B + '/programs.html'); await p.evaluate(() => localStorage.removeItem('tvc_front_desk:nora')); await p.reload(); await p.waitForSelector('#fd-film'); await p.waitForFunction(() => /place is saved/.test(document.querySelector('#idx-welcome-p').textContent)); await p.waitForTimeout(300);
+        ok(mode + ': someone who has started sees every tool and is not interrupted', !await p.$('#fd') && (await vis())[3] && (await vis())[4]); await shot('3-started');
         await c.close();
     }));
     await b.close(); srv.close();
-    if (bad) { console.error(`${bad} of ${n} checks failed`); process.exit(1); } console.log(`✓ the Front Desk tour works on a phone and a desktop (${n} checks)`);
+    if (bad) { console.error(`${bad} of ${n} checks failed`); process.exit(1); } console.log(`✓ the Front Desk works on a phone and a desktop (${n} checks)`);
 });

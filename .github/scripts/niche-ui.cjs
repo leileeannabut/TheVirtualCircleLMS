@@ -29,7 +29,7 @@ const srv = http.createServer((q, r) => fs.readFile(path.join(ROOT, path.normali
         const shot = async (x) => { if (SHOTS) { await p.waitForTimeout(400); await p.screenshot({ path: path.join(SHOTS, `n-${mode}-${x}.png`) }); } };
         const fits = () => p.evaluate(() => { const r = document.querySelector('.fd-card').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 1 && r.left >= 0 && r.right <= innerWidth + 1; });
 
-        await p.goto(B + '/programs.html'); await p.waitForSelector('#fd .fd-pick'); ok(mode + ': the question fits the screen', await fits());
+        await p.goto(B + '/programs.html'); await p.click('[data-fd=on]'); await p.waitForSelector('#fd .fd-pick'); ok(mode + ': the question fits the screen', await fits());
         await p.click('[data-work="1"]'); ok(mode + ': then the kinds of law firm, on one screen', await p.locator('[data-track]').count() === 7 && await fits()); await shot('1-pick');
         await p.click(`[data-track="${IMM}"]`); await p.waitForSelector('[data-fd=lesson]');
         ok(mode + ': it says the first lesson is open, free', /Good choice, Nora![\s\S]*Immigration[\s\S]*free/.test(await p.textContent('.fd-card'))); await shot('2-chosen');

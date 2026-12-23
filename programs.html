@@ -915,6 +915,7 @@
             : session.userType === 'Admin' && !asTrainee ? 'Every Suite is open to you. Pick one below to see it as your trainees do.'
             : 'Pick a Suite below. Your practice tools are further down, under your lessons.';
         box.hidden = false;
+        if (window.VCFrontDesk && session.userType !== 'Public') VCFrontDesk.film(box);   // 🎬 the welcome video
         if (session.userType === 'Trainee') loadMyPath();
         document.getElementById('idx-welcome-x').onclick = () => { box.hidden = true; try { sessionStorage.setItem(key, '1'); } catch (e) { /* stays closed until the page is opened again */ } };
     }
@@ -937,7 +938,7 @@
             if (document.getElementById('tp-detail')) renderPickDetail(window.__pickSession || session0());
             const tx = document.querySelector('#idx-welcome .idx-welcome-tx');
             if (window.VCNiche && tx) { VCNiche.path(tx, MY_NICHE); const b = tx.querySelector('[data-nf="change"]'); if (b) b.onclick = () => VCFrontDesk.choose(); }
-            // 🛎 the Front Desk (front-desk.js): the tour, and a calmer page until the first lesson is opened
+            // 🛎 the Front Desk (front-desk.js): the welcome video, and a calmer page until the first lesson is opened
             const s = session0(); if (window.VCFrontDesk) VCFrontDesk.start({ card: c, niche: MY_NICHE, onchosen: nicheChosen, user: s.username, name: String(s.fullName || s.username || '').trim().split(/\s+/)[0].slice(0, 40) });
         } catch (e) { /* the banner keeps its plain words */ }
     }
