@@ -136,6 +136,7 @@ progress: Standard Training by lesson (Reception 4, Calendar Management 5, Intak
 | Decree Circle | Family Law | MyCase-type systems | `decree.js` |
 | Mark Circle | Intellectual Property | Alt Legal-type systems | `mark.js` |
 | Closing Circle | Real Estate Law | Qualia-type systems | `closing.js` |
+| Lemon Circle | Lemon Law | Lemon law case systems | `lemon.js` |
 | Site Circle | Website Management | monday.com-type systems | `site.js` |
 
 - Personal Injury stays on CASE CIRCLE. Same workflow as the originals, our own names, marks and colours; each start page says we aren't affiliated.

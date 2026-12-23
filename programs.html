@@ -255,7 +255,7 @@
     }
     @media (max-width: 1150px) { .sim-banner-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 620px) { .sim-banner-row { grid-template-columns: 1fr; } }
-    /* the niche systems: the same banner, its niche under the name, still (seventeen moving ones would be a lot) */
+    /* the niche systems: the same banner, its niche under the name, still (eighteen moving ones would be a lot) */
     .sim-banner-row.niche .sim-banner::before { display: none; }
     .sim-banner-row.niche .sim-banner-ic, .sim-banner-row.niche .sim-banner-go { animation: none; }
     .sim-banner-row.niche .sim-banner-tx { text-align: left; }
@@ -664,6 +664,11 @@
         <span class="sim-banner-tx" title="Take property files to the closing table: title items, payoffs, settlement figures and wire safety. Prepares you for Qualia-type systems."><b>CLOSING CIRCLE</b><span>Real Estate Law</span></span>
         <span class="sim-banner-go">Open →</span>
     </a>
+    <a class="sim-banner" href="/simulators/lemon-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></span>
+        <span class="sim-banner-tx" title="Run lemon law cases: intake calls, repair orders, days in the shop, timelines and buyback offers."><b>LEMON CIRCLE</b><span>Lemon Law</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
     <a class="sim-banner" href="/simulators/client-circle.html">
         <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span>
         <span class="sim-banner-tx" title="Keep an executive’s contacts, deals, tickets and meetings in order. Prepares you for HubSpot-type systems."><b>CLIENT CIRCLE</b><span>Executive &amp; Personal Assistant</span></span>
@@ -767,6 +772,7 @@
         'IMMIGRATION LAW': 'Immigration Law Suite',
         'INTELLECTUAL PROPERTY LAW': 'Intellectual Property Law Suite',
         'REAL ESTATE LAW': 'Real Estate Law Suite',
+        'LEMON LAW': 'Lemon Law Suite',
         'FREE UPSKILL PROGRAMS': 'Communication Mastery Suite',
         'SETTLEMENTS CLOSING': 'Closing Specialist Suite',
         'CLIENT INTERVIEW PREP': 'Client Matching Essentials Suite',
@@ -789,7 +795,7 @@
         'HEALTH SUBRO': ['💊', '#7e22ce'], 'LIEN VERIFICATION': ['🔎', '#0369a1'], 'SETTLEMENTS CLOSING': ['💰', '#15803d'],
         'LITIGATION': ['⚖️', '#334155'], 'MASS TORT': ['🏭', '#9f1239'], 'BUSINESS LAW': ['💼', '#1e40af'],
         'ESTATE PLANNING': ['📜', '#92400e'], 'FAMILY LAW': ['👪', '#be185d'], 'IMMIGRATION LAW': ['🌎', '#0e7490'],
-        'INTELLECTUAL PROPERTY LAW': ['💡', '#5b3fc4'], 'REAL ESTATE LAW': ['🏢', '#166534'],
+        'INTELLECTUAL PROPERTY LAW': ['💡', '#5b3fc4'], 'REAL ESTATE LAW': ['🏢', '#166534'], 'LEMON LAW': ['🍋', '#a16207'],
         'EA  PA TRAINING-OUTSOURCED MANP': ['🗓', '#a16207'], 'REVISED EA PA TRAINING': ['🗓', '#a16207'],
         'FREE UPSKILL PROGRAMS': ['🚀', '#0e7490'], 'CLIENT INTERVIEW PREP': ['🎙', '#4338ca'], 'CALENDAR MANAGEMENT TRAINING': ['📅', '#1c37b4'],
         'SOCIAL MEDIA MANAGEMENT': ['📣', '#c026d3'], 'BOOKKEEPING': ['📒', '#4d7c0f'], 'LEAD GENERATION OUTREACH': ['🎯', '#dc2626'],
@@ -825,6 +831,7 @@
         { key: 'WEBSITE MANAGEMENT', name: 'Website Management Suite', sort_order: 0 },
         { key: 'LEAD GENERATION OUTREACH', name: 'Lead Generation & Outreach Suite', sort_order: 0 },
         { key: 'AUTOMATION UPSKILL', name: 'Automation Upskill Suite', sort_order: 0 },
+        { key: 'LEMON LAW', name: 'Lemon Law Suite', sort_order: 0 },
         { key: 'CUSTOMER SUPPORT', name: 'Customer Support Suite', sort_order: 0 },
         { key: 'ECOMMERCE', name: 'E-commerce Suite', sort_order: 0 },
         { key: 'MEDICAL VA', name: 'Medical VA Suite', sort_order: 0 },
@@ -1341,7 +1348,7 @@
         { title: 'Personal Injury Mastery', note: '',
           keys: ['STANDARD TRAINING', 'LIEN NEGOTIATION', 'MEDSUM AND DEMAND', 'CM TRAINING', 'PROPERTY DAMAGE', 'HEALTH SUBRO', 'LIEN VERIFICATION', 'SETTLEMENTS CLOSING'] },
         { title: 'Cross-Practice Legal VA Mastery', note: '',
-          keys: ['LITIGATION', 'MASS TORT', 'BUSINESS LAW', 'ESTATE PLANNING', 'FAMILY LAW', 'IMMIGRATION LAW', 'INTELLECTUAL PROPERTY LAW', 'REAL ESTATE LAW'] },
+          keys: ['LITIGATION', 'MASS TORT', 'BUSINESS LAW', 'ESTATE PLANNING', 'FAMILY LAW', 'IMMIGRATION LAW', 'INTELLECTUAL PROPERTY LAW', 'REAL ESTATE LAW', 'LEMON LAW'] },
         { title: 'Multi-Niche Mastery', note: '',
           keys: ['AGENTIC AI', 'EA  PA TRAINING-OUTSOURCED MANP', 'FREE UPSKILL PROGRAMS', 'CLIENT INTERVIEW PREP',
                  'FLASH CARDS', 'BOOKKEEPING', 'WEBSITE MANAGEMENT', 'SOCIAL MEDIA MANAGEMENT', 'LEAD GENERATION OUTREACH', 'AUTOMATION UPSKILL', 'CUSTOMER SUPPORT', 'ECOMMERCE', 'MEDICAL VA'] }   // (📬 Your Daily Digest in Social Media Management's old place, the trainer's swap)
