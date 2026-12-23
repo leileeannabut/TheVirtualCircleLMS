@@ -217,19 +217,20 @@ export function hello(firstName) {
 export function emailCopy(step, firstName) {
     const name = hello(firstName), hi = `Hi ${name || 'there'},`;
     if (step === 1) return {
-        subject: name ? `${name}, your free lesson is waiting` : 'Your free lesson is waiting',
+        subject: name ? `${name}, your free foundational training is open` : 'Your free foundational training is open',
         paras: [hi,
-            `Thank you for signing up with ${SITE}. Your account is ready, and two full Suites are open to you at no cost: VA Foundations and Communication Mastery.`,
-            `You can also choose the work you want to do, such as immigration, bookkeeping or social media, and the first lesson of that Suite opens free too. Sign in and the Front Desk will ask you.`],
-        button: 'Open my free lesson',
+            `Thank you for signing up with ${SITE}. Your account is ready, and our foundational training is now open to you as a full free Suite: the VA Foundational Suite. Every lesson in it is free, from your first day as a VA to getting paid as a freelancer.`,
+            `The Communication Mastery Suite is free too. When you sign in, a five-minute video shows you how everything works.`,
+            `You can also choose the work you want to do, such as immigration, customer support, medical offices or lemon law, and try the first lesson of that Suite free.`],
+        button: 'Start my free Suite',
         after: [`If you have already started, well done, and you can ignore this note.`]
     };
     if (step === 2) return {
         subject: 'Start in five minutes: three small steps',
         paras: [hi, `Getting started takes about five minutes. Here is all you need to do:`],
-        steps: ['Sign in with the username and password you chose when you signed up.',
+        steps: ['Sign in with the username and password you chose when you signed up. The welcome video shows you around, or you can skip it.',
             'Tell the Front Desk what kind of work you want to do. The first lesson of that Suite opens free.',
-            'Press "Start lesson 1". You can read it or listen to it, at your own pace.'],
+            'Press "Start lesson 1". The whole VA Foundational Suite is free, and you can read it or listen to it at your own pace.'],
         button: 'Go to the course menu',
         after: [`You can stop at any slide and come back later. There is no deadline and no test at the door.`, `If you have already started, you can ignore this note.`]
     };
@@ -238,15 +239,15 @@ export function emailCopy(step, firstName) {
         paras: [hi,
             `A quick note on what is inside ${SITE}, in case it helps you decide where to begin.`,
             `You learn the real work of a virtual assistant, and then you practise it on the same kinds of tools a firm hands its VAs: an email inbox, calendars, mock calls and case files. Every practice activity gets feedback, and every Suite you finish earns a certificate.`,
-            `The best first step is still the free lesson. It is short, it costs nothing, and it shows you how the lessons work before you choose anything else.`],
-        button: 'Read the free lesson',
+            `The best first step is the VA Foundational Suite, our foundational training. The whole Suite is free: the lessons, the practice and the checks. Start with lesson 1 and see how it feels before you choose anything else.`],
+        button: 'Start the free Suite',
         after: [`If you have already started, you can ignore this note.`]
     };
     return {
         subject: name ? `${name}, a last note from us` : 'A last note from us',
         paras: [hi,
             `This is the last reminder we will send about getting started, so you will not hear about it from us again.`,
-            `Your account stays open and the free lesson stays free. Whenever the time is right for you, sign in and it will be there.`],
+            `Your account stays open, and our foundational training, the VA Foundational Suite, is open to you free. Whenever the time is right for you, sign in and it will be there.`],
         button: 'Open the course menu',
         after: [`We wish you the very best on your VA journey.`]
     };
