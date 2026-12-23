@@ -115,6 +115,9 @@ const worded = ([id, t, type, rid, body]) => {
 for (const x of FAIR) { const r = worded(x); if (!r.n || r.score !== 100) fail(`${x[0]} ${x[1]}: a fair answer scored ${r.score} (${r.lost || 'nothing to reword'}): “${x[4]}”`); }
 for (const x of WRONG) { const r = worded(x); if (!r.n || r.score === 100) fail(`${x[0]} ${x[1]}: a mistake cost nothing: “${x[4]}”`); }
 console.log(`${FAIR.length} fair wordings and ${WRONG.length} mistakes in words graded.`);
+// every task has both endings ("What happened next")
+{ const w = {}; new Function('window', fs.readFileSync(path.join(process.cwd(), 'simulators/cms/outcomes.js'), 'utf8'))(w);
+  for (const [id, s] of Object.entries(SYSTEMS)) s.tasks.forEach((t, i) => { const o = (w.CMS_OUTCOMES[id] || [])[i]; if (t.id !== i + 1 || !o || o.length !== 2 || !o.every((x) => x && x.length > 15)) fail(`${id} task ${t.id}: needs its two endings in simulators/cms/outcomes.js`); }); }
 // every system is a tool on the Training Hub (beside CASE CIRCLE and RING CIRCLE), on the landing page, and one a lesson can open
 const page = (f) => fs.readFileSync(path.join(process.cwd(), f), 'utf8'), hub = page('programs.html'), front = page('index.html'), tools = page('decks/practice-tools.js');
 for (const id of Object.keys(SYSTEMS)) {

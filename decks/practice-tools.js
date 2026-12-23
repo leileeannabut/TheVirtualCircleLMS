@@ -44,7 +44,7 @@
     // Only same-site paths: a value from a lesson file can never send a trainee to another site or run script.
     const safePath = (h) => typeof h === 'string' && /^\/(?!\/)[^\s"'<>\\]*$/.test(h);
     const clean = (v) => String(v || '').replace(/[^A-Za-z0-9_-]/g, '');
-    function hrefOf(p, track) {
+    function hrefOf(p, track, lesson) {
         if (!p) return '';
         let base = safePath(p.href) ? p.href : (TOOLS[p.tool] && TOOLS[p.tool].href);
         if (!base) return '';
@@ -53,6 +53,7 @@
         const prog = clean(p.program || TRACK_PROGRAM[track] || '');
         // (only the four courses with their own store take ?program=: FT, CM, PD, EA, and MD for the gated Packet Assembly)
         if (['FT', 'CM', 'PD', 'EA', 'MD'].includes(prog)) add('program', prog);
+        if (lesson && /^\/simulators\/(?!lab\.html)/.test(base)) add('lesson', clean(lesson));   // the way back to the Knowledge Check (a Skills Lab pack knows its own)
         return base;
     }
     const labelOf = (p) => (p && p.tool && TOOLS[p.tool] && TOOLS[p.tool].label) || (p && p.toolLabel) || 'Practice tool';

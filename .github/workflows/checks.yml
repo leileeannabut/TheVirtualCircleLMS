@@ -190,6 +190,10 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
         run: node .github/scripts/lesson-player.cjs
+      - name: The practice simulators on a phone in Manila (dates, exact answers, a refresh, marking offline, forms that fit, each person's own docket)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/lab-phone.cjs
       - name: Email practice opens where the step needs it (?email= a scenario, ?inbox= an inbox)
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules

@@ -161,12 +161,14 @@ function homeView() {
 }
 
 // ---------- the task beside the system ----------
+// what the work led to: the good ending only when everything checks out
+const next = (r) => { const o = ((window.CMS_OUTCOMES || {})[sys.id] || [])[task.id - 1]; return o ? `<div class="cc-next ${r.score === 100 ? 'good' : ''}"><b>${r.score === 100 ? 'What happened next' : 'What could happen if it went out like this'}</b><p>${E(o[r.score === 100 ? 0 : 1])}</p></div>` : ''; };
 function taskPanel() {
     if (!task) return `<div class="cc-task-in"><span class="cc-lv">Free practice</span><h2>Sandbox</h2><p>Try anything: nothing here is scored. Your changes stay in this browser until you start over.</p><div class="cc-row"><button class="cc-btn" data-act="restart">Start over</button></div></div>`;
     const r = result;
     return `<div class="cc-task-in"><span class="cc-lv">Task ${task.id} of ${sys.tasks.length} · ${E(task.level)}</span><h2>${E(task.title)}</h2><p class="cc-from">From ${E(task.from)}</p><div class="cc-brief">${E(task.brief(store.D)).replace(/\n/g, '<br>')}</div>
         <div class="cc-row"><button class="cc-btn primary" data-act="submit">${r ? 'Submit again' : 'Submit for scoring'}</button><button class="cc-btn" data-act="restart">Start over</button></div>
-        ${r ? `<div class="cc-result" id="cc-result"><div class="cc-score">${Sim.scoreChip(r.score)}<b>${r.score === 100 ? 'Everything checks out.' : r.score >= 80 ? 'Good work. A few things to fix.' : 'Not there yet. Fix these and submit again.'}</b></div><ul>${r.items.map((i) => `<li class="${i.ok ? 'ok' : 'no'}"><span aria-hidden="true">${i.ok ? '✓' : '✗'}</span><div>${i.ok ? '' : '<span class="cc-sr">Missed: </span>'}${E(i.t)}${!i.ok && i.hint ? `<small>${E(i.hint)}</small>` : ''}</div></li>`).join('')}</ul>${r.score >= 80 && sys.tasks[task.id] ? `<button class="cc-btn" data-act="start" data-t="${task.id + 1}">Next task: ${E(sys.tasks[task.id].title)}</button>` : ''}</div>` : ''}</div>`;
+        ${r ? `<div class="cc-result" id="cc-result"><div class="cc-score">${Sim.scoreChip(r.score)}<b>${r.score === 100 ? 'Everything checks out.' : r.score >= 80 ? 'Good work. A few things to fix.' : 'Not there yet. Fix these and submit again.'}</b></div><ul>${r.items.map((i) => `<li class="${i.ok ? 'ok' : 'no'}"><span aria-hidden="true">${i.ok ? '✓' : '✗'}</span><div>${i.ok ? '' : '<span class="cc-sr">Missed: </span>'}${E(i.t)}${!i.ok && i.hint ? `<small>${E(i.hint)}</small>` : ''}</div></li>`).join('')}</ul>${next(r)}${r.score >= 80 && sys.tasks[task.id] ? `<button class="cc-btn" data-act="start" data-t="${task.id + 1}">Next task: ${E(sys.tasks[task.id].title)}</button>` : ''}</div>` : ''}</div>`;
 }
 async function submit() {
     const g = grade(task, store), p = read('progress') || {}, was = p[task.id] || { best: 0, tries: 0 };

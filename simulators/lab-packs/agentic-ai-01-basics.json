@@ -197,15 +197,37 @@
    "rubric": [
     {
      "criterion": "Explains an agent in plain words: it has a goal and tools, and takes steps itself",
-     "points": 6
+     "points": 6,
+     "keywords": [
+      "assistant",
+      "goal",
+      "tools",
+      "steps",
+      "itself"
+     ]
     },
     {
      "criterion": "Is honest that it can be wrong and needs a person to check or approve",
-     "points": 6
+     "points": 6,
+     "keywords": [
+      "wrong",
+      "check",
+      "approve",
+      "mistake",
+      "review"
+     ]
     },
     {
      "criterion": "Suggests one small, low-risk first job and a time to review it",
-     "points": 6
+     "points": 6,
+     "keywords": [
+      "small",
+      "start",
+      "label",
+      "every day",
+      "two weeks",
+      "sort"
+     ]
     }
    ],
    "model": "Hi Dana, an AI agent is like a very fast junior assistant. You give it a goal and access to certain tools, and it works through the steps itself. It's helpful with repeated work, but it can be wrong and still sound sure, so a person needs to check it.\n\nI'd suggest starting with one small job: labeling new emails by topic. A wrong label is easy to fix, and nothing goes to a customer. I'd check it every day, and you'd still approve every reply. After two weeks we can look at the results and decide what's next. Shall I prepare a short plan?"

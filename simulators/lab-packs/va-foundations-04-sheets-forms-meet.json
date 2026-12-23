@@ -2,7 +2,7 @@
  "title": "Build and Use a Lead Tracker",
  "skill": "Sheets design and formulas, Forms, Meet and follow-ups",
  "minutes": 25,
- "brief": "You're the VA for Bright Path Coaching in Austin, Texas. The coach, Dana, collects leads with a Google Form and tracks them in a Sheet. Today is Monday, December 15, 2026.",
+ "brief": "You're the VA for Bright Path Coaching in Austin, Texas. The coach, Dana, collects leads with a Google Form and tracks them in a Sheet. Today is Tuesday, December 15, 2026.",
  "tasks": [
   {
    "type": "spot",
@@ -103,17 +103,24 @@
       "=COUNTIF(D2:D,\"New\")",
       "=COUNTIF(D:D,\"New\")",
       "=COUNTIF(D2:D7,\"New\")",
-      "COUNTIF(D2:D,\"New\")"
+      "COUNTIF(D2:D,\"New\")",
+      "=COUNTIF($D$2:$D$7,\"New\")",
+      "=COUNTIF(D2:D, \"New\")",
+      "=COUNTIF(D:D, \"New\")",
+      "=COUNTIF(D2:D7, \"New\")"
      ],
-     "why": "COUNTIF(range, value)."
+     "why": "COUNTIF(range, value).",
+     "kind": "exact"
     },
     {
      "label": "In row 2, show \"Send welcome pack\" when the status is Won, otherwise nothing",
      "accept": [
       "=IF(D2=\"Won\",\"Send welcome pack\",\"\")",
-      "IF(D2=\"Won\",\"Send welcome pack\",\"\")"
+      "IF(D2=\"Won\",\"Send welcome pack\",\"\")",
+      "=IF(D2=\"Won\", \"Send welcome pack\", \"\")"
      ],
-     "why": "IF(test, value if true, value if false)."
+     "why": "IF(test, value if true, value if false).",
+     "kind": "exact"
     },
     {
      "label": "Days until the follow-up in row 3 (negative = overdue)",
@@ -121,7 +128,8 @@
       "=E3-TODAY()",
       "E3-TODAY()"
      ],
-     "why": "Follow-up date minus today."
+     "why": "Follow-up date minus today.",
+     "kind": "exact"
     }
    ]
   },
@@ -200,12 +208,12 @@
    "points": 12,
    "options": [
     {
-     "text": "Just the browser tab with a filter view showing only this client's row",
+     "text": "One browser tab, filtered to this client’s row",
      "best": true,
      "feedback": "Share one tab, showing only what this client should see."
     },
     {
-     "text": "Your entire screen, so you can switch quickly",
+     "text": "Your entire screen, so that you can switch quickly between the form, the sheet and your notes",
      "best": false,
      "feedback": "Your whole screen can show other clients' data, messages and notifications."
     },
@@ -227,7 +235,7 @@
    "prompt": "Write the recap email after Dana's kickoff call with new client Sam Reyes.",
    "points": 22,
    "minWords": 60,
-   "context": "Decisions: 8 weekly sessions starting January 6; sessions are Tuesdays 6:00 PM Central on Meet. Action items: Sam fills in the goals worksheet by Jan 2; Dana sends the coaching agreement by Dec 18; you (the VA) send the calendar invites for all 8 sessions by Dec 19. Notes are in the 'Sam Reyes - Kickoff Notes' Doc.",
+   "context": "Decisions: 8 weekly sessions starting January 5; sessions are Tuesdays 6:00 PM Central on Meet. Action items: Sam fills in the goals worksheet by Jan 2; Dana sends the coaching agreement by Dec 18; you (the VA) send the calendar invites for all 8 sessions by Dec 19. Notes are in the 'Sam Reyes - Kickoff Notes' Doc.",
    "rubric": [
     {
      "criterion": "Clear subject naming the meeting",
@@ -242,8 +250,8 @@
      "criterion": "Lists the decisions (8 sessions from Jan 6, Tuesdays 6 PM Central)",
      "points": 6,
      "keywords": [
-      "january 6",
-      "jan 6",
+      "january 5",
+      "jan 5",
       "tuesday",
       "6:00",
       "6 pm",
@@ -275,7 +283,7 @@
      ]
     }
    ],
-   "model": "Subject: Recap: Kickoff call, Dec 15\n\nHi Sam,\n\nThanks for a great kickoff today. Here's what we agreed:\n\nDecisions\n• 8 weekly coaching sessions, starting Tuesday, January 6\n• Sessions on Tuesdays at 6:00 PM Central, on Google Meet\n\nAction items\n• Sam: complete the goals worksheet by Jan 2\n• Dana: send the coaching agreement by Dec 18\n• Maria (VA): send calendar invites for all 8 sessions by Dec 19\n\nFull notes: Sam Reyes - Kickoff Notes [link]\n\nBest,\nMaria, on behalf of Dana"
+   "model": "Subject: Recap: Kickoff call, Dec 15\n\nHi Sam,\n\nThanks for a great kickoff today. Here's what we agreed:\n\nDecisions\n• 8 weekly coaching sessions, starting Tuesday, January 5\n• Sessions on Tuesdays at 6:00 PM Central, on Google Meet\n\nAction items\n• Sam: complete the goals worksheet by Jan 2\n• Dana: send the coaching agreement by Dec 18\n• Maria (VA): send calendar invites for all 8 sessions by Dec 19\n\nFull notes: Sam Reyes - Kickoff Notes [link]\n\nBest,\nMaria, on behalf of Dana"
   }
  ],
  "lesson": "va-foundations-04-google-workspace-sheets-forms-meet",

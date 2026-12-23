@@ -222,14 +222,14 @@ Return ONLY JSON (no overall score — it is worked out from the metrics):
         E.debrief = Object.assign({ text, mode }, r, { metrics, total, score: total.pct });
         Sim.saveResult({ simulator: 'Email Replies', scenario: m.title, score: total.pct, summary: r.verdict, details: { emailId: m.id, program: m.program, mode, reply: text, metrics, average: total.average, goals: r.goals } });
         if (E.token) saveSent(sent().map(s => s.token === E.token ? Object.assign({}, s, { scored: total.pct }) : s));
-    } catch (e) { E.debrief = { error: 'Couldn’t score the reply: ' + e.message, text, mode }; }
+    } catch (e) { E.draft = text; E.debrief = { error: 'Couldn’t score the reply: ' + e.message, text, mode }; }
     render();
 }
 function renderDebrief() {
     const d = E.debrief || {}, m = E.cur;
     if (d.loading) { $app().innerHTML = `<div class="sim-card"><div class="sim-loading">Scoring your reply…</div></div>`; return; }
     const again = `<div class="actions" style="margin-top:18px;"><button class="sim-btn orange" onclick="openEmail('${m.id}')">↻ Try this email again</button><button class="sim-btn ghost" onclick="E.phase='list';render()">Back to the inbox</button><a class="sim-btn ghost" href="/simulators.html">All simulators</a></div>`;
-    if (d.error) { $app().innerHTML = `<div class="sim-card"><div class="sim-error">${Sim.esc(d.error)}</div>${again}</div>`; return; }
+    if (d.error) { $app().innerHTML = `<div class="sim-card"><div class="sim-error">${Sim.esc(d.error)}</div><p>Your reply is safe. Nothing was lost.</p><div class="reply" style="margin:10px 0;">${Sim.esc(d.text || '')}</div>${d.text ? '<button class="sim-btn primary" onclick="gradeReply(E.debrief.text, E.debrief.mode)">Score it again</button>' : ''}${again}</div>`; return; }
     $app().innerHTML = `<div class="sim-card">
         <div class="deb-top"><div class="ring">${Math.round(d.score || 0)}</div><div><div class="sim-kicker">Email debrief · ${d.mode === 'inbox' ? 'replied from your inbox' : 'answered here'}</div><h2 style="margin:0 0 4px;font-size:21px;">${Sim.esc(m.title)}</h2><div class="sim-muted" style="font-size:14px;">${Sim.esc(d.verdict || '')}</div></div></div>
         <div class="sim-kicker">Your score · ${d.total ? n1(d.total.average) : '0'} / 5 · practice feedback on five metrics</div>
