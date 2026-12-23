@@ -20,7 +20,7 @@
         { file: 'customer-support', live: '2026-12-30T19:00:00+08:00', tag: 'Customer Support', title: 'Angry customer. Your turn.', text: 'He wants $389 back, today. Promise it, or ask first?', cta: 'See the Customer Support Suite', href: '/about#suite-customer-support' },
         { file: 'online-store', live: '2026-12-31T07:00:00+08:00', tag: 'Online Store', title: '$692 order. Ship it?', text: 'Can you find the three red flags before it goes out?', cta: 'See the E-commerce Suite', href: '/about#suite-ecommerce' },
         { file: 'medical-va', live: '2026-12-31T19:00:00+08:00', tag: 'Medical VA', title: 'She sounds so worried.', text: 'Her sister might be a patient. What can you say?', cta: 'See the Medical VA Suite', href: '/about#suite-medical-va' },
-        { file: 'whole-circle', live: '2027-01-01T07:00:00+08:00', tag: 'The Virtual Circle', title: 'New VA? Now what?', text: 'Community, training and jobs, in one circle. More is on the way.', cta: 'Register free', href: '/registration.html' }
+        { file: 'whole-circle', live: '2027-01-01T07:00:00+08:00', tag: 'The Virtual Circle', title: 'New VA? Now what?', text: 'Community, training, jobs and business systems, in one circle. More is on the way.', cta: 'Register free', href: '/registration.html' }
     ];
     var sec = document.getElementById('reels');
     if (!sec) return;
