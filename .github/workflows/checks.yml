@@ -144,6 +144,8 @@ jobs:
         run: node --no-warnings .github/scripts/email-scorecard.mjs
       - name: Sign-up follow-through (who gets the reminder emails and who never does, the four emails at their gaps and once each, stops on progress / unsubscribe / a closed account, limits a run and a day, no mail set up is a quiet no-op, the switch, the test email)
         run: node --no-warnings .github/scripts/follow-through.mjs
+      - name: The next step for each trainee (start, continue or next lesson on the Training Hub and after a Knowledge Check; own rows only; a locked lesson is marked)
+        run: node --no-warnings .github/scripts/my-path.mjs
       - name: Learner emails (the away reminder at 7, 14 and 30 days, the weekly summary, milestones, announcements to everyone; one automatic email an address a day with the follow-through, unsubscribe by kind and for all, limits, outages, no mail set up is a quiet no-op)
         run: node --no-warnings .github/scripts/learner-mail.mjs
       - name: Email through the LMS Gmail (the Apps Script and the site's mail helper; which service, the password, the daily limit and its reserve for payment emails, batches given back, refused vs failed)

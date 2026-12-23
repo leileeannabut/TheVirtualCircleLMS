@@ -197,6 +197,79 @@
   },
   {
    "layout": "content",
+   "title": "The Date Trap",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Two ways to read it",
+       "text": "03/04/2026 is March 4 in the US, and 3 April in many other countries"
+      },
+      {
+       "title": "Write it so nobody can guess",
+       "text": "2026-03-04, or 4 March 2026"
+      },
+      {
+       "title": "Whose clock?",
+       "text": "Many tools keep time in UTC. A 2:00 PM UTC booking is 9:00 AM in New York in January, and 10:00 AM in July"
+      },
+      {
+       "title": "Numbers and phones",
+       "text": "\"$1,200\" can arrive as text, so it won't add up. A phone number can lose its first zero"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Find the time zone setting before you test. Set it to the client's city."
+    }
+   ],
+   "notes": "The fields match, and it's still wrong. Usually it's a date. Is oh three, oh four, March fourth or the third of April? Your tool will choose one, and it won't tell you. So use a format that nobody can mix up: year, month, day. Then the clock. Many tools use a world time called U T C. In New York, that's five hours ahead in winter, and four in summer. Set the client's city. Then test with a real date.",
+   "check": {
+    "q": "A tool shows a booking as 2:00 PM UTC on January 12. What time is it in New York?",
+    "options": [
+     "2:00 PM",
+     "9:00 AM",
+     "7:00 PM",
+     "10:00 AM"
+    ],
+    "answer": 1,
+    "why": "New York is five hours behind UTC in winter."
+   },
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: The Lesson at 4 AM",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A mother books a lesson for 9:00 AM. The reminder says 4:00 AM. What happened?"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The form saved 9:00 with no time zone",
+      "The tool read it as UTC",
+      "The email changed it to New York time: five hours back",
+      "9:00 became 4:00"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "The fix: set the form, the list and the email to New York. Then send yourself three tests: a morning, a late evening, and a day when the clocks change."
+    },
+    {
+     "type": "callout",
+     "text": "Read the reminder like a parent would. Does the time make sense?"
+    }
+   ],
+   "notes": "A mother books nine in the morning. The reminder says four. She thinks it's funny. The next family doesn't. The form saved nine o'clock, but not where. The tool guessed world time. The email then moved it five hours back. Set the same city in every step. Then test a morning, a late evening, and the day when the clocks change. Late evening matters, because the date can move too.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
    "title": "Worked Example: Version One",
    "blocks": [
     {

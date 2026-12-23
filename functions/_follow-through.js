@@ -10,7 +10,7 @@
 //      tool, a program or the flash cards was opened: _lesson-opens.js), submissions, simulator_results, calsim_records,
 //      gcal_reviews, gcal_drafts, gcal_activity_checks, drafting_drafts, certificates, a program marked Passed.
 //      Signing in alone is not progress (a person who signs in and leaves is exactly who this is for); it counts as "came back".
-// NOT FOR SUBSCRIBERS: an account that paid or holds an unlocked training, Suite or lesson is left out (status 'subscribed'). The
+// NOT FOR SUBSCRIBERS: an account that paid, has the Full Suite, or was given access AND has signed in is left out (status 'subscribed'). The
 //      emails are about the free lesson, which is the wrong note for a customer, and their course record is kept elsewhere.
 // ONE ADDRESS, ONE SEQUENCE: users.email is not unique and never confirmed, so every limit is kept by address too. Only the
 //      oldest account on an address is taken in (the others: 'duplicate'); an unsubscribe or a refused address stops every
@@ -129,10 +129,12 @@ export const PROBES = [
     ['certificates', 'username', ''], ['trainee_topic_access', 'trainee_username', ` AND lower(status) IN ('passed', 'suspended-passed')`]
 ];
 // Paid, or holding something unlocked (read only: the payments and unlock code is not touched).
-const HOLDS = [
+const GIVEN = [
     ['trainee_topic_access', 'trainee_username', ` AND lower(status) IN ('approved', 'suspended')`],
+    ['trainee_lesson_access', 'trainee_username', ` AND lower(status) = 'approved'`]
+];
+const PAID = [
     ['suite_access', 'trainee_username', ` AND lower(status) IN ('approved', 'passed')`],
-    ['trainee_lesson_access', 'trainee_username', ` AND lower(status) = 'approved'`],
     ['payments', 'username', ` AND status = 'Verified' AND amount > 0`]
 ];
 async function matching(db, probes, users) {
@@ -147,7 +149,14 @@ async function matching(db, probes, users) {
 // Of these accounts, the usernames (lower case) that have started. → Set
 export const withProgress = (env, users) => matching(env.TRAINING_DB, PROBES, users);
 // Of these accounts, the usernames (lower case) that paid or hold an unlocked training, Suite or lesson. → Set
-export const subscribers = (env, users) => matching(env.TRAINING_DB, HOLDS, users);
+// Access an admin gave by hand, with no payment, to someone who has never signed in is not a subscription: nobody told them it was
+// open, so they are exactly who the emails are for. Once they sign in, it counts.
+export async function subscribers(env, users) {
+    const set = await matching(env.TRAINING_DB, PAID, users);
+    const given = await matching(env.TRAINING_DB, GIVEN, users.filter((u) => u && !set.has(low(u.username))));
+    if (given.size) for (const n of await matching(env.DB, [['last_active', 'username', '']], users.filter((u) => u && given.has(low(u.username))))) set.add(n);
+    return set;
+}
 
 /* ------------------------------------------------------------------ the unsubscribe link (signed with the Growth suite's own key) */
 // Signed over the row id and the username, so the link keeps working if the person changes their email address.
@@ -342,6 +351,18 @@ export async function runFollowThrough(env, base, { manual = false, now = new Da
         if (r.meta && r.meta.changes) for (const { status } of placed) { if (status === 'active') enrolled++; else aside[status]++; }
     }
     const backlogDone = !!before.backlogDone || candidates.length <= ENROL_PER_RUN;
+
+    // (written down as a subscriber before, for access given by hand, but they have never signed in: they come in after all)
+    const aside0 = (await rows(db.prepare(`SELECT * FROM signup_followup WHERE status = 'subscribed' AND step = 0 AND last_sent_at IS NULL ORDER BY checked_at IS NOT NULL, checked_at, id LIMIT 30`))).filter((r) => allowedIn(byName.get(r.username)));
+    if (aside0.length) {
+        const who = aside0.map((r) => byName.get(r.username)), busy = await withProgress(env, who), pays = await subscribers(env, who);
+        for (const r of aside0) {
+            const n = low(r.username), back = !busy.has(n) && !pays.has(n) && owner.get(cleanEmail(byName.get(r.username).email)) === r.username;
+            await db.prepare(back ? `UPDATE signup_followup SET status = 'active', next_at = ?, stopped_at = NULL, stop_reason = NULL WHERE id = ? AND status = 'subscribed'`
+                : `UPDATE signup_followup SET checked_at = ? WHERE id = ?`).bind(iso, r.id).run();
+            if (back) enrolled++;
+        }
+    }
 
     // 2. who to look at this run: everyone whose next email is due, and the people not looked at for the longest
     const due = await rows(db.prepare(`SELECT * FROM signup_followup WHERE status = 'active' AND next_at IS NOT NULL AND next_at <= ? ORDER BY next_at, id LIMIT ?`).bind(iso, PER_RUN * 3));

@@ -8,7 +8,7 @@ let bad = 0, n = 0; const ok = (name, v) => { n++; if (!v) { bad++; console.erro
 const srv = http.createServer((q, r) => fs.readFile(path.join(ROOT, path.normalize(decodeURIComponent(q.url.split('?')[0]))), (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': T[path.extname(q.url.split('?')[0])] || 'text/plain' }); r.end(e ? '' : b); })).listen(0, async () => {
     const url = `http://localhost:${srv.address().port}/decks/deck.html?d=`, L = 'ea-pa-training-day-1', b = await chromium.launch();
     for (const [name, viewport] of [['computer', { width: 1280, height: 800 }], ['phone', { width: 390, height: 780 }]]) {
-        const c = await b.newContext({ viewport, hasTouch: name === 'phone' }), p = await c.newPage(); p.setDefaultTimeout(8000);
+        const c = await b.newContext({ viewport, hasTouch: name === 'phone', isMobile: name === 'phone' }), p = await c.newPage(); p.setDefaultTimeout(8000);
         p.on('pageerror', (e) => ok(`${name}: no page error (${e.message})`, false));
         await p.addInitScript(() => {   // a voice that finishes each sentence at once
             window.SpeechSynthesisUtterance = function (t) { this.text = t; };
@@ -61,6 +61,22 @@ const srv = http.createServer((q, r) => fs.readFile(path.join(ROOT, path.normali
             });
             ok(`phone: ${slug} reads well (${out.slice(0, 6).join('; ')})`, !out.length);
         }
+        await c.close();
+    }
+    {   // 📱 signed in on a phone, with the Help button on the page: a finger on Next / Submit reaches the button, to the end of the check
+        const c = await b.newContext({ viewport: { width: 390, height: 780 }, hasTouch: true, isMobile: true }), p = await c.newPage(), J = (o) => ({ contentType: 'application/json', body: JSON.stringify({ success: true, ...o }) }); p.setDefaultTimeout(8000);
+        const questions = [1, 2, 3].map((id) => ({ id, q: 'Which one is right for this client, and why does it matter to the firm?', options: [0, 1, 2, 3].map((k) => ({ id: k, text: 'An answer long enough to run over two lines on a phone ' + k })) }));
+        await p.route('**/api/**', (r) => { const u = r.request().url(), post = r.request().method() === 'POST';
+            if (/\/api\/me/.test(u)) return r.fulfill(J({ user: { username: 'nora', userType: 'Trainee' } }));
+            if (/\/api\/kc/.test(u)) return r.fulfill(J(post ? { score: 100, passed: true, pass: 80, correct: 3, total: 3, review: [], mine: { attempts: 1, best: 100, passed: true }, saved: true } : { title: 'Check', pass: 80, total: 3, questions, mine: { attempts: 0, best: null, passed: false, last: null } }));
+            if (/\/api\/my-path/.test(u)) return r.fulfill(J({ lessons: {}, card: null, next: { slug: 'ea-pa-training-day-2', title: 'Day 2', open: true } }));
+            return r.fulfill(J({ messages: [], unread: 0 })); });
+        await p.goto(url + L + '&at=kc'); await p.waitForSelector('[data-kc]'); await p.waitForSelector('#vcc-btn');
+        ok('phone: ?at=kc opens on the Knowledge Check', true); await p.click('[data-kc]');
+        const onTop = (sel) => p.evaluate((s) => { const e = document.querySelector(s); e.scrollIntoView({ block: 'nearest' }); const r = e.getBoundingClientRect(); return [0.15, 0.5, 0.85].every((f) => e.contains(document.elementFromPoint(r.x + r.width * f, r.y + r.height / 2))); }, sel);
+        for (let i = 0; i < 3; i++) { const go = i < 2 ? '#dk-kc [data-k="next"]' : '#dk-kc [data-k="submit"]'; await p.click('#dk-kc .kc-opt'); await p.waitForSelector(go); ok(`phone: nothing covers the button on question ${i + 1}`, await onTop(go)); await p.$eval(go, (e) => e.click()); }
+        await p.waitForSelector('#dk-kc .kc-result'); const nx = p.locator('#dk-kc a.gold, #dk-kc button.gold'); await nx.first().waitFor().catch(() => {});
+        ok('phone: after a pass, the gold button is the next lesson', /Next lesson/.test(await nx.first().textContent().catch(() => '')));
         await c.close();
     }
     await b.close(); srv.close();

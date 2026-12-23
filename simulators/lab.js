@@ -178,7 +178,7 @@
             <div class="lab-task lab-done"><div class="lab-score">${score}%</div><p class="lab-prompt"><b>${passed ? '✓ Well done: practical passed.' : 'Not yet at the ' + pass + '% mark: look at the tasks you missed and run it again.'}</b></p>
             <table class="lab-tbl"><tr><th>Task</th><th>Result</th><th class="n">Points</th></tr>${pack.tasks.map((t, i) => `<tr><td>${i + 1}. ${esc(t.title || KIND[t.type])}</td><td>${esc(results[i] ? results[i].detail : 'skipped')}</td><td class="n">${results[i] ? Math.round(results[i].frac * pts(t) * 10) / 10 : 0}/${pts(t)}</td></tr>`).join('')}</table>
             <p class="lab-meta" id="lab-saved">Saving to your record…</p>
-            <div class="lab-actions" style="justify-content:center">${pack.lesson ? `<a class="sim-btn orange" href="/decks/deck.html?d=${encodeURIComponent(pack.lesson)}&amp;from=hub">Back to the lesson: Knowledge Check &rarr;</a>` : ''}
+            <div class="lab-actions" style="justify-content:center">${pack.lesson ? `<a class="sim-btn orange" href="/decks/deck.html?d=${encodeURIComponent(pack.lesson)}&amp;from=hub&amp;at=kc">Back to the lesson: Knowledge Check &rarr;</a>` : ''}
               <button type="button" class="sim-btn ghost" onclick="location.reload()">Run it again</button></div></div>`;
         try {
             await Sim.saveResult({ simulator: 'Skills Lab', scenario: pack.title, score, program: program || undefined,
