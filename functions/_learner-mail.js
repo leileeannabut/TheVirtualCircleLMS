@@ -277,7 +277,8 @@ export function copyFor(kind, data, firstName) {
         return { subject: name ? `${name}, welcome to ${SITE}` : `Welcome to ${SITE}`, paras: [hi,
             `Welcome to ${SITE}! Your account is ready and you can start right away.`,
             `Your username is ${data.username}. Sign in with it and your password.`, 'Here is a good way to begin:'],
-            list: ['Open the VA Foundational Suite first. It is free, and it covers the basics every virtual assistant needs.',
+            list: ['Watch the five-minute welcome video. It opens when you sign in, and shows you how everything works.',
+                'Start with our foundational training, the VA Foundational Suite. The whole Suite is free, and it covers the basics every virtual assistant needs.',
                 'Then try the Communication Mastery Suite. It is free too.',
                 'Choose the work you want to do. The first lesson of that Suite opens free, so you can try it before you pay.'],
             button: 'Start my first lesson', after: ['There are no batches and no deadlines, so go at your own pace. Even ten minutes today is a good start.', 'Questions? Just reply to this email.'] };
