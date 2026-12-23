@@ -19,7 +19,8 @@
         { file: 'lead-generation', live: '2026-12-28T19:00:00+08:00', tag: 'Lead Generation', title: '100 emails. 0 replies.', text: 'Should you send 100 more?', cta: 'See the Lead Generation Suite', href: '/about#suite-lead-generation-outreach' },
         { file: 'customer-support', live: '2026-12-30T19:00:00+08:00', tag: 'Customer Support', title: 'Angry customer. Your turn.', text: 'He wants $389 back, today. Promise it, or ask first?', cta: 'Register free', href: '/registration.html' },
         { file: 'online-store', live: '2026-12-31T07:00:00+08:00', tag: 'Online Store', title: '$692 order. Ship it?', text: 'Can you find the three red flags before it goes out?', cta: 'Register free', href: '/registration.html' },
-        { file: 'medical-va', live: '2026-12-31T19:00:00+08:00', tag: 'Medical VA', title: 'She sounds so worried.', text: 'Her sister might be a patient. What can you say?', cta: 'Register free', href: '/registration.html' }
+        { file: 'medical-va', live: '2026-12-31T19:00:00+08:00', tag: 'Medical VA', title: 'She sounds so worried.', text: 'Her sister might be a patient. What can you say?', cta: 'Register free', href: '/registration.html' },
+        { file: 'whole-circle', live: '2027-01-01T07:00:00+08:00', tag: 'The Virtual Circle', title: 'New VA? Now what?', text: 'Community, training and jobs, in one circle. More is on the way.', cta: 'Register free', href: '/registration.html' }
     ];
     var sec = document.getElementById('reels');
     if (!sec) return;
