@@ -353,3 +353,10 @@ a.kc-btn { text-decoration: none; display: inline-flex; align-items: center; }
 
 /* a question window is open: the Help button steps aside (on a phone it sat on top of "Next", so nobody could get past question 1) */
 body:has(#dk-kc.open, #dk-quick.open, #dk-part.open) #vcc-btn { display: none !important; }
+
+/* phone: the next lesson is a full-width button, with the other two side by side under it */
+@media (max-width: 560px) {
+    #dk-kc .kc-nav:has(.gold) { flex-wrap: wrap; }
+    #dk-kc .kc-nav:has(.gold) > * { flex: 1 1 40%; border-radius: 16px; }
+    #dk-kc .kc-nav > .gold { order: -1; flex-basis: 100%; text-align: center; }
+}

@@ -77,6 +77,7 @@ const srv = http.createServer((q, r) => fs.readFile(path.join(ROOT, path.normali
         for (let i = 0; i < 3; i++) { const go = i < 2 ? '#dk-kc [data-k="next"]' : '#dk-kc [data-k="submit"]'; await p.click('#dk-kc .kc-opt'); await p.waitForSelector(go); ok(`phone: nothing covers the button on question ${i + 1}`, await onTop(go)); await p.$eval(go, (e) => e.click()); }
         await p.waitForSelector('#dk-kc .kc-result'); const nx = p.locator('#dk-kc a.gold, #dk-kc button.gold'); await nx.first().waitFor().catch(() => {});
         ok('phone: after a pass, the gold button is the next lesson', /Next lesson/.test(await nx.first().textContent().catch(() => '')));
+        ok('phone: that button is wide, not squeezed beside the others', await nx.first().evaluate((e) => { const r = e.getBoundingClientRect(); return r.width > 260 && r.height < 90; }).catch(() => false));
         await c.close();
     }
     await b.close(); srv.close();
