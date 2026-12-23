@@ -27,6 +27,7 @@
         document.querySelectorAll('.gr-panel').forEach((p) => p.classList.toggle('on', p.id === 'p-' + t));
         try { history.replaceState(null, '', '#' + t); } catch (e) { /* fine */ }
         if (t === 'leads') loadLeads();
+        if (t === 'firms' && window.loadFirms) window.loadFirms();
         if (t === 'auto') { loadPosts(); loadBlog(); }
     }
     document.querySelectorAll('.gr-tab').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
@@ -87,6 +88,7 @@
         blog: ['Auto SEO blog', 'A new article about one of the Suites every few days, at /blog (in the sitemap and llms.txt, IndexNow pinged).'],
         promo: ['Referral & promo pushes', 'Starts and ends the promo windows, and feeds the active offer into posts, emails and funnel banners.'],
         followup: ['Sign-up follow-through', 'Friendly reminder emails for people who signed up and have not started yet. Stops when they start or unsubscribe. The numbers are in the card below.'],
+        outreach: ['Law firm emails', 'Two short emails to each law firm you add, from the separate outreach Gmail. Stops on a reply. Set it up in the Law firms tab.'],
         learner_mail: ['Learner emails', 'The welcome email to every new trainee, and automatic emails for trainees who have started: inactive reminders, a weekly summary, milestones and announcements. One switch a kind in the Learner emails card below.']
     };
     function renderJobs() {
@@ -464,7 +466,7 @@
         loadOverview(); loadFunnels();
         const go = () => {
             const h = (location.hash || '').slice(1);
-            if (['seo', 'auto', 'leads', 'funnels'].includes(h)) showTab(h);
+            if (['seo', 'auto', 'leads', 'funnels', 'firms'].includes(h)) showTab(h);
             // Follow-up Emails (the dashboard's row): the Auto Marketer tab, at the card with Send me a test
             if (h === 'followup') { showTab('auto'); setTimeout(() => $('ft-card').scrollIntoView({ block: 'start' }), 600); }
         };

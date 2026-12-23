@@ -198,8 +198,8 @@ export async function unsubOk(env, lead, token) {
 export async function unsubUrl(env, base, lead) { return `${base}/api/unsubscribe?l=${lead.id}&t=${await unsubToken(env, lead)}`; }
 
 /* ------------------------------------------------------------------ the log and the jobs' switches */
-export const JOBS = ['social', 'nurture', 'blog', 'promo', 'followup', 'learner_mail'];   // (followup: the sign-up follow-through, _follow-through.js; learner_mail: emails for current learners, _learner-mail.js)
-export const JOB_DEFAULT_ON = { social: 1, nurture: 1, blog: 1, promo: 1, followup: 1, learner_mail: 1 };
+export const JOBS = ['social', 'nurture', 'blog', 'promo', 'followup', 'learner_mail', 'outreach'];   // (followup: the sign-up follow-through, _follow-through.js; learner_mail: emails for current learners, _learner-mail.js)
+export const JOB_DEFAULT_ON = { social: 1, nurture: 1, blog: 1, promo: 1, followup: 1, learner_mail: 1, outreach: 1 };   // (outreach: law firm emails, _outreach.js; nothing goes out until its mailbox, name and postal address are set)
 export async function logRun(db, job, status, note) {
     try {
         await ensureGrowthTables(db);

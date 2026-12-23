@@ -242,6 +242,10 @@ Sim results and reviews, program progress, attendance (hidden), the AI gateway a
 | `functions/api/program-progress.js` | 401 | Admin cross-program progress: reads course KV trainee/feedback/tfeedback under a 950-op budget, merges D1 simulator/calsim/gcal-review/submission summaries; restore/Save-to-Drive of groups archived before, with D1 snapshots. |
 | `functions/api/progress.js` | 112 | Portal activity progress: per-trainee completion %, pending checks and average score; admin gets everyone sorted by name, a trainee gets self + an average. |
 | `functions/api/referrals.js` | 197 | Public referral intake (honeypot, origin check, hourly per-IP limit, magic-byte CV validation, 1 MB D1 parts) plus admin list/download/status/delete. |
+| `functions/_outreach.js` | 235 | Law firm outreach: the list, the two emails, the rules and the run (Growth job `outreach`). |
+| `functions/api/outreach.js` | 40 | Its settings, list, test email (Master Account). |
+| `outreach-admin.js` | 55 | Growth > Law firms. |
+| `google/outreach-mail.gs` | 125 | The outreach Gmail's script: sends, and says which firms replied or bounced. |
 | `functions/_niche.js` | 65 | The work a trainee chose: which Suites can be chosen, the one free first lesson, the practice task that goes with it. |
 | `functions/api/niche.js` | 25 | Saves that choice (trainees only). |
 | `niche.js` | 100 | The choices, the path on the Training Hub, and the offer after a pass (lesson and simulator). |
