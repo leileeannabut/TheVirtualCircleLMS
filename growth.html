@@ -137,6 +137,7 @@
             <button class="gr-tab" role="tab" id="tab-seo" aria-controls="p-seo" aria-selected="false" data-tab="seo">SEO &amp; AI search</button>
             <button class="gr-tab" role="tab" id="tab-auto" aria-controls="p-auto" aria-selected="false" data-tab="auto">Auto Marketer</button>
             <button class="gr-tab" role="tab" id="tab-leads" aria-controls="p-leads" aria-selected="false" data-tab="leads">Leads</button>
+            <button class="gr-tab" role="tab" id="tab-firms" aria-controls="p-firms" aria-selected="false" data-tab="firms">Law firms</button>
         </div>
 
         <!-- 🧲 FUNNELS -->
@@ -343,11 +344,49 @@
                 <div class="gr-table-wrap"><table class="gr-t"><thead><tr><th>Lead</th><th>Status</th><th>Funnel / source</th><th>Emails</th><th>Signed up</th><th></th></tr></thead><tbody id="l-rows"></tbody></table></div>
             </div>
         </section>
+
+        <!-- 📨 LAW FIRMS: automatic outreach (outreach-admin.js, functions/_outreach.js) -->
+        <section class="gr-panel" id="p-firms" role="tabpanel" aria-labelledby="tab-firms">
+            <div class="gr-card">
+                <div class="gr-row" style="justify-content:space-between"><h2>Law firm emails</h2><label class="gr-check"><input type="checkbox" id="of-on"> Send automatically</label></div>
+                <p class="d">Each firm gets one email, and one more 5 days later if nobody answers. Nothing after that. Emails go out on weekdays, 9 am to 4 pm New York time. A reply, a bounced address or the stop link ends it for good.</p>
+                <div id="of-state" role="status"></div>
+                <div class="gr-row" id="of-counts" style="margin-top:10px"></div>
+            </div>
+            <div class="gr-card">
+                <h2>Your details</h2>
+                <p class="d">Every email shows your name and postal address. US law asks for a real address where you get mail; an address in the Philippines is fine. If it is your home, think about a post office box, because every firm sees it.</p>
+                <label class="gr-field">Your name<input type="text" id="of-sender" maxlength="80" autocomplete="name"></label>
+                <label class="gr-field">Postal address<small>Street or PO box, city, postal code, country</small><input type="text" id="of-address" maxlength="200" autocomplete="street-address"></label>
+                <label class="gr-field">Emails a day<small>Start with 5 in a new Gmail. 20 at most.</small><input type="number" id="of-perday" min="1" max="20" style="max-width:110px"></label>
+                <div class="gr-row"><button class="gr-btn blue" type="button" id="of-save">Save details</button></div>
+                <p class="gr-msg" id="of-msg" role="status"></p>
+            </div>
+            <div class="gr-card">
+                <h2>Add firms</h2>
+                <p class="d">One firm on each line: <b>firm, email, contact name, practice area, role they are hiring for</b>. Only the first two are needed. You can paste straight from Google Sheets or Excel. Add US firms only, with an address the firm shows on its own website. Do not buy lists.</p>
+                <textarea class="gr-in" id="of-list" rows="6" style="width:100%;box-sizing:border-box" aria-label="Firms to add" placeholder="Sample Law, office@samplelaw.example, Sam, personal injury, Intake VA"></textarea>
+                <div class="gr-row" style="margin-top:10px"><button class="gr-btn blue" type="button" id="of-add">Add firms</button></div>
+                <p class="gr-msg" id="of-add-msg" role="status"></p>
+                <div class="gr-table-wrap"><table class="gr-t"><thead><tr><th>Firm</th><th>Where it is</th><th>Emails</th><th></th></tr></thead><tbody id="of-rows"></tbody></table></div>
+            </div>
+            <div class="gr-card">
+                <h2>What they get</h2>
+                <div id="of-preview"></div>
+                <div class="gr-row" style="margin-top:12px">
+                    <input class="gr-in" type="email" id="of-to" placeholder="Your email address" autocomplete="email" aria-label="Where to send the test" style="flex:1 1 220px;max-width:320px">
+                    <select class="gr-in" id="of-step" aria-label="Which email" style="width:auto"><option value="1">Email 1</option><option value="2">Email 2</option></select>
+                    <button class="gr-btn ghost" type="button" id="of-test">Send me a test</button>
+                </div>
+                <p class="gr-msg" id="of-test-msg" role="status"></p>
+            </div>
+        </section>
     </div>
 </div>
 
 <script src="/app.js"></script>
 <script src="/portal.js?v=20261218"></script>
 <script src="/growth-admin.js"></script>
+<script src="/outreach-admin.js"></script>
 </body>
 </html>

@@ -132,3 +132,9 @@ used up the rest simply wait and go out the next day (the Growth page says so; i
 (`POSTMARK_SERVER_TOKEN` and `EMAIL_FROM`) is ever set, it is used instead. After editing the script, publish it again
 with **Deploy** > **Manage deployments** > edit > **New version** (the URL stays the same).
 
+### Law firm emails (a separate Gmail)
+
+Growth > **Law firms** writes to the law firms you add, from its own Gmail, so trainee emails keep their good name. Make a new Gmail,
+then follow the steps at the top of `google/outreach-mail.gs`: `OUTREACH_SCRIPT_URL` and `OUTREACH_SCRIPT_SECRET` in Cloudflare. In the LMS,
+save your name and postal address in the Law firms tab and press **Send me a test**. Nothing goes out before all of that is done.
+

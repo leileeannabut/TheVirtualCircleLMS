@@ -208,6 +208,10 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
         run: node --no-warnings .github/scripts/niche.mjs && node .github/scripts/niche-ui.cjs
+      - name: Law firm emails (the set-up, hours, limits, replies, bounces and the stop link; the tab on a phone and a desktop)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node --no-warnings .github/scripts/outreach.mjs && node .github/scripts/outreach-ui.cjs
       - name: Email practice opens where the step needs it (?email= a scenario, ?inbox= an inbox)
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
