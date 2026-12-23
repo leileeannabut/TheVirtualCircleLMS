@@ -92,6 +92,8 @@ const Sim = {
             if (prev === id) return false;
             if (prev) {
                 const drop = [];
+                // (docket and e-filing work kept before each person had their own key: it is the last person's, so it moves to theirs)
+                ['TVC_DOCKET_V1', 'TVC_EFILING_V1'].forEach(k => { const v = localStorage.getItem(k); if (v) { if (!localStorage.getItem(k + ':' + prev)) localStorage.setItem(k + ':' + prev, v); localStorage.removeItem(k); } });
                 for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i) || ''; if (k === 'TVC_SIM_WHO' || k === 'TVC_SIM_HISTORY' || k.indexOf('tvc_gcal') === 0) drop.push(k); }
                 drop.forEach(k => localStorage.removeItem(k));
             }
@@ -100,6 +102,16 @@ const Sim = {
             return !!prev;
         } catch (e) { return false; }
     },
+    // The key of one person's saved work in this browser. Work kept before this under the shared key goes to the person it belongs to
+    // (TVC_SIM_USER, set by claim() for whoever is signed in), once.
+    ownKey(base) {
+        const id = String(Sim.session().username || '').trim().toLowerCase(); if (!id) return base;
+        const own = base + ':' + id;
+        try { const old = localStorage.getItem(base); if (old && !localStorage.getItem(own)) localStorage.setItem(own, old); localStorage.removeItem(base); } catch (e) { /* private mode */ }
+        return own;
+    },
+    // "Back to the lesson" when a lesson's Practical opened this page (?lesson=<slug>)
+    lessonLink() { let l = ''; try { l = new URLSearchParams(location.search).get('lesson') || ''; } catch (e) {} return /^[a-z0-9-]{3,120}$/.test(l) ? `<a class="sim-lesson" href="/decks/deck.html?d=${l}&from=hub&at=kc">${PortalNav.icon('book')}Back to the lesson</a>` : ''; },
     embedded() { try { return window.self !== window.top; } catch (e) { return true; } },
     topbar(active) {
         Sim._active = active;
@@ -113,7 +125,7 @@ const Sim = {
         return `<div class="sim-top">
             <a class="sim-brand" href="/simulators.html"><span class="sim-title">${PortalNav.icon('wrench')}REALeX</span></a>
             <div class="sim-nav">
-                ${PortalNav.html(active === 'hub' ? 'sims' : '', { back: active === 'hub' ? '/programs.html' : '/simulators.html', blueprint: false })}
+                ${Sim.lessonLink()}${PortalNav.html(active === 'hub' ? 'sims' : '', { back: active === 'hub' ? '/programs.html' : '/simulators.html', blueprint: false })}
                 ${active === 'hub' ? `<a href="${admin ? '/simulators/gcal-review.html' : '/simulators/my-evaluations.html'}" title="${admin ? 'Each trainee\u2019s calendars with their AI feedback' : 'My calendars and their AI feedback'}">${PortalNav.icon(admin ? 'presenter' : 'clipboard')}${admin ? 'Trainee Evaluations' : 'My Feedback'}</a>` : ''}
                 ${me}
             </div></div>`;

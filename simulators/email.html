@@ -109,7 +109,7 @@
 .gm-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px;}
 .gm-tiles div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;} .gm-tiles b{display:block;font-size:24px;color:var(--navy);font-family:'Fraunces',Georgia,serif;} .gm-tiles span{font-size:12px;color:var(--ink-soft);font-weight:700;text-transform:uppercase;letter-spacing:.05em;}
 .gm-tiles div.all{background:var(--navy);border-color:var(--navy);} .gm-tiles div.all b, .gm-tiles div.all span{color:#fff;}
-@media(max-width:860px){.gm-lblhead, .gm-lbl{display:none;}}
+@media(max-width:860px){.gm-lblhead{display:none;} .gm-lbl{display:inline-flex;width:auto;white-space:nowrap;border-radius:16px;}}
 
 /* drag and drop: drag emails onto a folder or a label */
 .gm-row{-webkit-user-select:none;user-select:none;}

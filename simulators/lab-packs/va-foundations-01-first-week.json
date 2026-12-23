@@ -11,16 +11,52 @@
    "title": "Sort Dana's task list",
    "prompt": "Dana sent her first task list. For each item, decide: do it (inside your agreed admin scope), ask first (new, unclear or risky), or not yours (needs a license or authority you don't have).",
    "points": 16,
-   "buckets": ["Do it", "Ask first", "Not mine"],
+   "buckets": [
+    "Do it",
+    "Ask first",
+    "Not mine"
+   ],
    "items": [
-    { "text": "Book the three consultation calls she listed into her Google Calendar.", "bucket": 0, "why": "Scheduling is core admin work in your agreed scope." },
-    { "text": "A potential client asks you by email whether they have a strong case.", "bucket": 2, "why": "That is legal advice. Only the attorney answers it; you can book them a consultation." },
-    { "text": "Pay a court reporter's invoice using the firm card saved in the browser.", "bucket": 1, "why": "Money and a new kind of task: confirm with Dana before paying anything." },
-    { "text": "Rename and file last week's scanned intake forms into the client folders.", "bucket": 0, "why": "File organization is admin scope." },
-    { "text": "Sign Dana's name on a records authorization because she's in court.", "bucket": 2, "why": "You never sign for the client. Send it to her for signature." },
-    { "text": "Give the new paralegal access to the shared case drive.", "bucket": 1, "why": "Access to client data is always the client's decision. Ask first." },
-    { "text": "Send the standard welcome email template to two new clients.", "bucket": 0, "why": "A routine, approved template inside your scope." },
-    { "text": "Try a new AI tool to summarize client medical records faster.", "bucket": 1, "why": "Client data in a new tool needs the client's approval first, especially in law and healthcare." }
+    {
+     "text": "Book the three consultation calls she listed into her Google Calendar.",
+     "bucket": 0,
+     "why": "Scheduling is core admin work in your agreed scope."
+    },
+    {
+     "text": "A potential client asks you by email whether they have a strong case.",
+     "bucket": 2,
+     "why": "That is legal advice. Only the attorney answers it; you can book them a consultation."
+    },
+    {
+     "text": "Pay a court reporter's invoice using the firm card saved in the browser.",
+     "bucket": 1,
+     "why": "Money and a new kind of task: confirm with Dana before paying anything."
+    },
+    {
+     "text": "Rename and file last week's scanned intake forms into the client folders.",
+     "bucket": 0,
+     "why": "File organization is admin scope."
+    },
+    {
+     "text": "Sign Dana's name on a records authorization because she's in court.",
+     "bucket": 2,
+     "why": "You never sign for the client. Send it to her for signature."
+    },
+    {
+     "text": "Give the new paralegal access to the shared case drive.",
+     "bucket": 1,
+     "why": "Access to client data is always the client's decision. Ask first."
+    },
+    {
+     "text": "Send the standard welcome email template to two new clients.",
+     "bucket": 0,
+     "why": "A routine, approved template inside your scope."
+    },
+    {
+     "text": "Try a new AI tool to summarize client medical records faster.",
+     "bucket": 1,
+     "why": "Client data in a new tool needs the client's approval first, especially in law and healthcare."
+    }
    ]
   },
   {
@@ -29,12 +65,30 @@
    "prompt": "Match each VA role to the work it typically does.",
    "points": 12,
    "pairs": [
-    { "left": "Executive assistant", "right": "Protects one leader's time: calendar, priorities, meeting prep, travel" },
-    { "left": "Legal VA", "right": "Client intake, case files, records requests and deadlines for a law firm" },
-    { "left": "Real estate VA", "right": "Listings, CRM leads, showings and transaction paperwork for agents" },
-    { "left": "E-commerce VA", "right": "Products, prices, inventory, orders and returns for an online store" },
-    { "left": "Bookkeeping VA", "right": "Records transactions, reconciles accounts, sends invoices and reminders" },
-    { "left": "Social media VA", "right": "Schedules posts, writes captions, makes simple graphics, replies to comments" }
+    {
+     "left": "Executive assistant",
+     "right": "Protects one leader's time: calendar, priorities, meeting prep, travel"
+    },
+    {
+     "left": "Legal VA",
+     "right": "Client intake, case files, records requests and deadlines for a law firm"
+    },
+    {
+     "left": "Real estate VA",
+     "right": "Listings, CRM leads, showings and transaction paperwork for agents"
+    },
+    {
+     "left": "E-commerce VA",
+     "right": "Products, prices, inventory, orders and returns for an online store"
+    },
+    {
+     "left": "Bookkeeping VA",
+     "right": "Records transactions, reconciles accounts, sends invoices and reminders"
+    },
+    {
+     "left": "Social media VA",
+     "right": "Schedules posts, writes captions, makes simple graphics, replies to comments"
+    }
    ],
    "why": "Every role shares the same foundations: clear writing, organization, reliability and confidentiality."
   },
@@ -48,12 +102,79 @@
     "text": "EXECUTIVE ASSISTANT — Real estate team, Tampa, Florida\n\n• 20 hours per week, fixed monthly retainer, invoiced every Friday\n• Schedule: Monday to Friday, 9:00 AM to 1:00 PM Eastern time (live, on Slack)\n• Tools: Gmail, Google Calendar, Follow Up Boss (CRM)\n• Duties: inbox, showing schedule, lead follow-up, weekly report\n• Apply with a short intro and your availability"
    },
    "fields": [
-    { "label": "Pay model", "kind": "text", "accept": ["retainer", "monthly retainer", "fixed monthly retainer", "fixed retainer"], "why": "A fixed monthly fee for agreed hours is a retainer." },
-    { "label": "Hours per week", "kind": "number", "accept": ["20"], "why": "The post says 20 hours per week." },
-    { "label": "Shift start in Manila time", "kind": "text", "hint": "e.g. 9:00 PM", "accept": ["9:00 PM", "9 PM", "9PM", "9:00PM", "21:00", "2100", "9pm"], "why": "Manila is 12 hours ahead of EDT, so 9:00 AM EDT is 9:00 PM in Manila." },
-    { "label": "Shift end in Manila time", "kind": "text", "hint": "e.g. 1:00 AM", "accept": ["1:00 AM", "1 AM", "1AM", "1:00AM", "01:00", "0100", "1:00", "1am"], "why": "1:00 PM EDT is 1:00 AM in Manila, the next day." },
-    { "label": "Are these overlap hours or async hours?", "kind": "text", "accept": ["overlap", "overlap hours", "live", "live overlap"], "why": "\"Live, on Slack\" during the client's morning means overlap hours." },
-    { "label": "How often do you invoice?", "kind": "text", "accept": ["weekly", "every friday", "friday", "once a week", "every week"], "why": "\"Invoiced every Friday\": weekly." }
+    {
+     "label": "Pay model",
+     "kind": "text",
+     "accept": [
+      "retainer",
+      "monthly retainer",
+      "fixed monthly retainer",
+      "fixed retainer"
+     ],
+     "why": "A fixed monthly fee for agreed hours is a retainer."
+    },
+    {
+     "label": "Hours per week",
+     "kind": "number",
+     "accept": [
+      "20"
+     ],
+     "why": "The post says 20 hours per week."
+    },
+    {
+     "label": "Shift start in Manila time",
+     "kind": "text",
+     "hint": "e.g. 9:00 PM",
+     "accept": [
+      "9:00 PM",
+      "9 PM",
+      "9PM",
+      "9:00PM",
+      "21:00",
+      "2100",
+      "9pm"
+     ],
+     "why": "Manila is 12 hours ahead of EDT, so 9:00 AM EDT is 9:00 PM in Manila."
+    },
+    {
+     "label": "Shift end in Manila time",
+     "kind": "text",
+     "hint": "e.g. 1:00 AM",
+     "accept": [
+      "1:00 AM",
+      "1 AM",
+      "1AM",
+      "1:00AM",
+      "01:00",
+      "0100",
+      "1:00",
+      "1am"
+     ],
+     "why": "1:00 PM EDT is 1:00 AM in Manila, the next day."
+    },
+    {
+     "label": "Are these overlap hours or async hours?",
+     "kind": "text",
+     "accept": [
+      "overlap",
+      "overlap hours",
+      "live",
+      "live overlap"
+     ],
+     "why": "\"Live, on Slack\" during the client's morning means overlap hours."
+    },
+    {
+     "label": "How often do you invoice?",
+     "kind": "text",
+     "accept": [
+      "weekly",
+      "every friday",
+      "friday",
+      "once a week",
+      "every week"
+     ],
+     "why": "\"Invoiced every Friday\": weekly."
+    }
    ]
   },
   {
@@ -62,13 +183,41 @@
    "prompt": "You received this message. Mark every line that is a red flag. Leave the normal lines unmarked.",
    "points": 14,
    "segments": [
-    { "text": "Hi! We saw your profile and would love you to join our team as a remote admin assistant.", "bad": false, "why": "A friendly opener is normal on its own." },
-    { "text": "Pay is $45 per hour for about 5 hours a week of simple data entry.", "bad": true, "why": "Pay far above the market for very little work is a classic lure." },
-    { "text": "No interview needed: we already chose you.", "bad": true, "why": "Real clients interview or test before hiring." },
-    { "text": "To activate your account, please send a ₱1,500 registration fee by GCash today.", "bad": true, "why": "A real employer never asks you to pay to start." },
-    { "text": "We will also need your GCash MPIN and the OTP we send you, to set up your payroll.", "bad": true, "why": "Nobody needs your MPIN or OTP to pay you. Never share them." },
-    { "text": "Your tasks would include updating a spreadsheet of supplier contacts.", "bad": false, "why": "An ordinary task description." },
-    { "text": "This offer expires in 2 hours, so please decide now. Contact us only on Telegram.", "bad": true, "why": "Pressure to decide fast and chat-app-only contact are warning signs." }
+    {
+     "text": "Hi! We saw your profile and would love you to join our team as a remote admin assistant.",
+     "bad": false,
+     "why": "A friendly opener is normal on its own."
+    },
+    {
+     "text": "Pay is $45 per hour for about 5 hours a week of simple data entry.",
+     "bad": true,
+     "why": "Pay far above the market for very little work is a classic lure."
+    },
+    {
+     "text": "No interview needed: we already chose you.",
+     "bad": true,
+     "why": "Real clients interview or test before hiring."
+    },
+    {
+     "text": "To activate your account, please send a ₱1,500 registration fee by GCash today.",
+     "bad": true,
+     "why": "A real employer never asks you to pay to start."
+    },
+    {
+     "text": "We will also need your GCash MPIN and the OTP we send you, to set up your payroll.",
+     "bad": true,
+     "why": "Nobody needs your MPIN or OTP to pay you. Never share them."
+    },
+    {
+     "text": "Your tasks would include updating a spreadsheet of supplier contacts.",
+     "bad": false,
+     "why": "An ordinary task description."
+    },
+    {
+     "text": "This offer expires in 2 hours, so please decide now. Contact us only on Telegram.",
+     "bad": true,
+     "why": "Pressure to decide fast and chat-app-only contact are warning signs."
+    }
    ]
   },
   {
@@ -77,10 +226,26 @@
    "prompt": "Forty minutes into your shift, there's a brownout. Dana has a consultation that you need to confirm by 10:00 AM her time, in 30 minutes. What do you do first?",
    "points": 10,
    "options": [
-    { "text": "Message Dana from your phone right away: power outage, switching to mobile data, back within 15 minutes, and you'll confirm the 10 AM consultation first.", "best": true, "feedback": "Fast, specific, with a time and a plan. This is what reliability looks like." },
-    { "text": "Wait quietly for the power to come back so you don't worry her.", "best": false, "feedback": "Silence makes clients imagine the worst, and the 10 AM confirmation may be missed." },
-    { "text": "Log off for the day and explain tomorrow.", "best": false, "feedback": "You still have a backup and a deadline. Tell her now and switch to mobile data." },
-    { "text": "Ask a friend to log into your account and confirm the call for you.", "best": false, "feedback": "Never share client access. It breaks confidentiality and trust." }
+    {
+     "text": "Message Dana from your phone now: power’s out, you’re back on mobile data in 15 minutes, and the 10 AM comes first.",
+     "best": true,
+     "feedback": "Fast, specific, with a time and a plan. This is what reliability looks like."
+    },
+    {
+     "text": "Keep calm and wait for the power to come back, then confirm the consultation, so that you don’t worry her about something that may only last ten minutes.",
+     "best": false,
+     "feedback": "Silence makes clients imagine the worst, and the 10 AM confirmation may be missed."
+    },
+    {
+     "text": "Log off for the day and explain tomorrow.",
+     "best": false,
+     "feedback": "You still have a backup and a deadline. Tell her now and switch to mobile data."
+    },
+    {
+     "text": "Ask a friend to log into your account and confirm the call for you.",
+     "best": false,
+     "feedback": "Never share client access. It breaks confidentiality and trust."
+    }
    ]
   },
   {
@@ -89,10 +254,26 @@
    "prompt": "In your VA group chat, a friend writes: \"Haha my client sent the weirdest email today, screenshot pls if yours did too!\" Dana sent you a very unusual email yesterday. What do you do?",
    "points": 8,
    "options": [
-    { "text": "Don't share anything about Dana or her emails, and keep the conversation general.", "best": true, "feedback": "Client information stays private, even as a joke and even without names." },
-    { "text": "Share it, but blur Dana's name first.", "best": false, "feedback": "Details can still identify the client. It's still a breach of trust." },
-    { "text": "Describe the email in your own words instead of a screenshot.", "best": false, "feedback": "Retelling client content is still sharing it." },
-    { "text": "Ask Dana if you can post her email in the group chat.", "best": false, "feedback": "It's not a reasonable request to make of a client. Simply keep it private." }
+    {
+     "text": "Say nothing about Dana or her email, and change the subject.",
+     "best": true,
+     "feedback": "Client information stays private, even as a joke and even without names."
+    },
+    {
+     "text": "Share it, but blur Dana’s name and the firm’s name first, so that nobody can tell who it is.",
+     "best": false,
+     "feedback": "Details can still identify the client. It's still a breach of trust."
+    },
+    {
+     "text": "Describe the email in your own words instead of a screenshot.",
+     "best": false,
+     "feedback": "Retelling client content is still sharing it."
+    },
+    {
+     "text": "Ask Dana if you can post her email in the group chat.",
+     "best": false,
+     "feedback": "It's not a reasonable request to make of a client. Simply keep it private."
+    }
    ]
   },
   {
@@ -118,10 +299,51 @@
    "minWords": 50,
    "context": "Dana: solo personal injury attorney in Houston, Texas (Central time, CDT in July). Your hours: 9:00 AM to 1:00 PM her time. Today's list: book 3 consultations, file last week's intake forms, send the welcome email to 2 new clients.",
    "rubric": [
-    { "criterion": "Introduces the VA role in the client's terms (giving her time back, taking work off her plate)", "points": 4, "keywords": ["time", "take", "handle", "support", "off your plate", "focus"] },
-    { "criterion": "States availability in her time zone (9 AM to 1 PM Central)", "points": 4, "keywords": ["9", "1", "central", "your time", "cdt", "ct"] },
-    { "criterion": "Lists today's planned tasks clearly", "points": 4, "keywords": ["consultation", "intake", "welcome", "book", "file"] },
-    { "criterion": "Professional, warm, concise tone, ending with a question about her priorities", "points": 4, "keywords": ["?", "priority", "urgent", "first"] }
+    {
+     "criterion": "Introduces the VA role in the client's terms (giving her time back, taking work off her plate)",
+     "points": 4,
+     "keywords": [
+      "time",
+      "take",
+      "handle",
+      "support",
+      "off your plate",
+      "focus"
+     ]
+    },
+    {
+     "criterion": "States availability in her time zone (9 AM to 1 PM Central)",
+     "points": 4,
+     "keywords": [
+      "9",
+      "1",
+      "central",
+      "your time",
+      "cdt",
+      "ct"
+     ]
+    },
+    {
+     "criterion": "Lists today's planned tasks clearly",
+     "points": 4,
+     "keywords": [
+      "consultation",
+      "intake",
+      "welcome",
+      "book",
+      "file"
+     ]
+    },
+    {
+     "criterion": "Professional, warm, concise tone, ending with a question about her priorities",
+     "points": 4,
+     "keywords": [
+      "?",
+      "priority",
+      "urgent",
+      "first"
+     ]
+    }
    ],
    "model": "Good morning, Dana! I'm your new virtual assistant, here to take admin work off your plate so you can focus on your clients and cases. I'm online today from 9:00 AM to 1:00 PM your time (Central).\n\nToday I plan to:\n• Book the 3 consultations you listed\n• File last week's intake forms into the client folders\n• Send our welcome email to the 2 new clients\n\nIs there anything urgent you'd like me to handle first?"
   }

@@ -3,7 +3,7 @@
    a rules-based deadline calculator, and docketing assignments: an inbox of court notices
    and mail to docket and calendar, checked against the key. Saved in this browser. */
 (function () {
-const E = Sim.esc, KEY = 'TVC_DOCKET_V1';
+const E = Sim.esc; let KEY = 'TVC_DOCKET_V1';
 const CAT_COLOR = { PLEADING: '#262B45', NOTICE: '#2E6E7E', MOTION: '#C2621B', ORDER: '#B23B2E', STIPULATION: '#3E7A52', MINUTE: '#6B6E76' };
 const STATUS_CLS = { Active: 'ok', Stayed: 'warn', Closed: 'mute' };
 const REMINDERS = [30, 14, 7, 3, 2, 1];   // 2 = the 48-hour warning
@@ -225,7 +225,7 @@ window.DK = {
     tab(t) { S.tab = t; save(); render(); },
     set(k, v, keepFocus) { S[k] = v; save(); if (keepFocus && S.tab === 'records') { renderRecords(); const el = document.querySelector('.dk-filt input'); if (el) { el.focus(); el.setSelectionRange(v.length, v.length); } return; } render(); if (k === 'q') { const el = document.querySelector('.dk-cases input'); if (el) { el.focus(); el.setSelectionRange(v.length, v.length); } } },
     pick(id) { S.assign = id; S.item = null; save(); render(); },
-    open(id) { S.item = id; save(); render(); },
+    open(id) { S.item = id; save(); render(); if (innerWidth < 900) { const r = document.querySelector('.dk-read'); if (r) r.scrollIntoView({ block: 'start' }); } },
     entryForm(itemId) { document.getElementById('dk-form').innerHTML = entryFormHtml(assignment().caseId, itemId); document.getElementById('f-date').focus(); },
     deadlineForm(itemId) { document.getElementById('dk-form').innerHTML = deadlineFormHtml(assignment().caseId, itemId); document.getElementById('d-label').focus(); },
     recEntry(caseId) { document.getElementById('dk-form').innerHTML = entryFormHtml(caseId, ''); },
@@ -289,5 +289,10 @@ window.DK = {
 
 // A new tab (a course's link opens with noopener, or a bookmark) has the cookie but no copy of the session: ask who is
 // signed in before the first render, so the heartbeat starts and a signed-in trainee practices as their own account.
-Sim.restore().then(() => { document.getElementById('topbar').innerHTML = Sim.topbar('docket'); render(); });
+Sim.restore().then(() => { 
+    // (each signed-in person's own work, also on a shared computer; ?assign= opens that assignment)
+    KEY = Sim.ownKey(KEY); S = load();
+    const want = new URLSearchParams(location.search).get('assign'); if (DK_ASSIGNMENTS.some(a => a.id === want)) { S.assign = want; S.tab = 'inbox'; }
+    document.getElementById('topbar').innerHTML = Sim.topbar('docket'); render();
+});
 })();

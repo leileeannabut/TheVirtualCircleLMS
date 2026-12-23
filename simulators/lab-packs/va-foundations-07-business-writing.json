@@ -162,7 +162,7 @@
     },
     {
      "label": "Write one thousand two hundred fifty dollars",
-     "kind": "text",
+     "kind": "exact",
      "accept": [
       "$1,250.00",
       "$1,250"
@@ -193,12 +193,12 @@
    "points": 12,
    "options": [
     {
-     "text": "A short chat message she'll see right away: \"3 PM with Ana cancelled; I've freed the slot. Want me to offer it to the waitlist?\"",
+     "text": "A chat message: \"3 PM with Ana cancelled. Offer the slot to the waitlist?\"",
      "best": true,
      "feedback": "Time-sensitive and short: chat, with the bottom line first."
     },
     {
-     "text": "A detailed email for her to read later",
+     "text": "A detailed email that she can read after the session, with the reason, the history and three possible ways to fill the slot",
      "best": false,
      "feedback": "Too slow for something happening in 40 minutes."
     },

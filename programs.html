@@ -525,6 +525,8 @@
 <script src="/decks/practice-tools.js?v=20261221" defer></script>
 <script src="/lessons.js?v=20261221" defer></script>
 <script src="/checkout.js" defer></script>
+<script src="/facilitated.js" defer></script>
+<script src="/front-desk.js" defer></script>
 <script src="/promo.js" defer></script>
 <script src="/funnel.js" defer></script>
 <script src="/follow-through.js" defer></script>
@@ -588,6 +590,7 @@
     <div id="idx-topics" class="topic-grid">
         <div style="grid-column:1/-1; font-size:13px; color:#334155; padding:20px;">Loading programs...</div>
     </div>
+    <div id="idx-facilitated"></div>
     <h2 class="tools-h" id="practice-tools">Practice tools <span>REALeX simulators and resources to use alongside your Suites</span></h2>
     <div class="sim-banner-row">
     <a class="sim-banner" href="/kb.html">
@@ -888,7 +891,7 @@
         const box = document.getElementById('idx-welcome'), h = document.getElementById('idx-welcome-h'), p = document.getElementById('idx-welcome-p');
         if (!box || !h || !p) return;
         const key = 'tvc_welcome_off:' + (session.username || session.userType);
-        try { if (sessionStorage.getItem(key)) return; } catch (e) { /* no storage: it just shows */ }
+        try { if (sessionStorage.getItem(key)) { if (session.userType === 'Trainee') loadMyPath(); return; } } catch (e) { /* no storage: it just shows */ }
         const first = String(session.fullName || session.username || '').trim().split(/\s+/)[0].slice(0, 40);
         h.textContent = '';
         if (session.userType === 'Public' || !first) h.textContent = 'Welcome to The Virtual Circle';
@@ -916,6 +919,8 @@
                 go.hidden = false;
             } else if (c) p.textContent = 'You passed every Knowledge Check in this Suite. Press Help to ask for your certificate, or pick your next Suite below.';
             if (document.getElementById('tp-detail')) renderPickDetail(window.__pickSession || session0());
+            // 🛎 the Front Desk (front-desk.js): the tour, and a calmer page until the first lesson is opened
+            const s = session0(); if (window.VCFrontDesk) VCFrontDesk.start({ card: c, user: s.username, name: String(s.fullName || s.username || '').trim().split(/\s+/)[0].slice(0, 40) });
         } catch (e) { /* the banner keeps its plain words */ }
     }
     const session0 = () => getSession() || { userType: 'Public' };
@@ -956,6 +961,8 @@
         }
 
         welcomeBanner(session, asTrainee);
+        // 🧑‍🏫 a one-hour session with a facilitator, on a weekend (facilitated.js)
+        if (session.userType === 'Trainee') { const show = () => window.VCFacilitated && VCFacilitated.mount(document.getElementById('idx-facilitated')); if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show(); }
         // The hero bar is gone; the page's name lives in the top bar, so the admin view renames that.
         const headingEl = document.querySelector('.idx-title');
         if (session.userType === 'Admin' && !asTrainee) {
@@ -1121,7 +1128,7 @@
                 && Date.now() - Date.parse(String(p.decided_at || '').replace(' ', 'T') + 'Z') < 7 * 86400000);
             if (!fresh.length) return;
             localStorage.setItem('tvc_paid_seen', JSON.stringify(seen.concat(fresh.map(p => p.id)).slice(-50)));
-            showToast('Payment received: ' + fresh.map(p => p.item_label || 'your Suite').join(', ') + ' is unlocked.', 'success', 8000);
+            showToast('Payment received: ' + fresh.map(p => p.item_label || 'your Suite').join(', ') + (fresh.every(p => String(p.item).startsWith('session:')) ? ' is confirmed.' : ' is unlocked.'), 'success', 8000);
         } catch (e) { /* no storage: nothing to say twice */ }
     }
     async function ulAsk(body, done) {

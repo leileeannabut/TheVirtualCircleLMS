@@ -63,7 +63,7 @@
     // the extra row a Practical or Knowledge Check slide carries under its body
     function actionsHtml(s, layout) {
         if (layout === 'practice' && s.practice && PT) {
-            const href = PT.hrefOf(s.practice, deck.track);
+            const href = PT.hrefOf(s.practice, deck.track, slug);
             return href ? `<div class="sl-actions"><a class="sl-go" href="${esc(href)}" target="_blank" rel="noopener" data-act="1">Open ${esc(PT.labelOf(s.practice))} &rarr;</a>
                 <span class="sl-go-note">Opens in a new tab. Come back here for the Knowledge Check.</span></div>` : '';
         }
