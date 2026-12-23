@@ -144,6 +144,13 @@ check(r.status === 400, 'a role brief without the consent box is refused');
 r = await post(briefBody({ companyUrl: 'javascript:alert(1)' }));
 row = one(`SELECT * FROM community_briefs ORDER BY id DESC`);
 check(r.body.success && row.website === null && row.rate_min_cents === 800 && row.rate_max_cents === 1000 && row.hours_per_week === 20 && row.status === 'New', 'a role brief is saved in cents, New, and a link that is not a web address is dropped');
+// a law firm asking for training
+const firmBody = (x = {}) => ({ action: 'FIRM', name: 'Ada Counsel', email: 'ada@firm.example', company: 'Counsel Law', vas: '2', area: 'Immigration', details: 'Forms', consent: true, ...x });
+for (const [x, w] of [[{ consent: false }, 'consent'], [{ email: 'no' }, 'a real email'], [{ company: '' }, 'the firm'], [{ area: 'Magic' }, 'a listed practice area'], [{ vas: '0' }, 'at least one VA']]) { api._resetLimits(); r = await post(firmBody(x)); check(r.status === 400, `a law firm request needs ${w}`); }
+api._resetLimits(); r = await post(firmBody()); const fr = one(`SELECT * FROM community_briefs ORDER BY id DESC`);
+check(r.body.success && fr.role_title === 'Training: 2 VAs, Immigration' && fr.company === 'Counsel Law' && fr.rate_min_cents === null && fr.status === 'New', 'a law firm request is saved with the role briefs');
+r = await post({ action: 'BRIEF_TO_JOB', id: fr.id }, boss); check(r.status === 400, 'a law firm request cannot become a job');
+await post({ action: 'BRIEF_DELETE', id: fr.id }, boss);
 r = await post({ action: 'BRIEF_TO_JOB', id: row.id }, boss);
 const jobId = r.body.jobId;
 let job = one(`SELECT * FROM community_jobs WHERE id = ?`, jobId);
@@ -523,12 +530,12 @@ check(c.cleanUrl('example.com/x') === 'https://example.com/x' && c.cleanUrl('jav
 
 // ---------- the pages ----------
 const has = (f, s) => fs.readFileSync(f, 'utf8').includes(s);
-for (const p of ['community', 'join-circle', 'jobs', 'red-flags', 'hire']) {
+for (const p of ['community', 'join-circle', 'jobs', 'red-flags', 'hire', 'law-firms']) {
     const html = fs.readFileSync(p + '.html', 'utf8');
     check(html.includes('/community.css') && html.includes('/community.js') && html.includes('/theme.css') && html.includes('class="back-link"') && !/\son[a-z]+="/.test(html), `/${p}.html loads the shared look and script, has a Back link and no inline handlers`);
     check(has('functions/_growth-seo.js', `'/${p}.html'`), `/${p}.html is in the sitemap`);
 }
-for (const [f, id] of [['join-circle.html', 'c-join'], ['red-flags.html', 'c-report'], ['hire.html', 'c-brief']]) check(has(f, `id="${id}"`) && has(f, 'name="website"'), `${f} has its form and the trap field`);
+for (const [f, id] of [['join-circle.html', 'c-join'], ['red-flags.html', 'c-report'], ['hire.html', 'c-brief'], ['law-firms.html', 'c-firm']]) check(has(f, `id="${id}"`) && has(f, 'name="website"'), `${f} has its form and the trap field`);
 check(has('join-circle.html', 'name="consent"') && has('hire.html', 'name="consent"'), 'the join form and the role brief ask for consent');
 check(!/innerHTML\s*=[^;]*\+\s*(j|m|a)\.[a-zA-Z]+\s*[+;]/.test(fs.readFileSync('community.js', 'utf8').replace(/esc\([^)]*\)/g, 'E')), 'community.js writes server values through esc()');
 check(/\|community-admin(\|[a-z-]+)*\)\(\\\.html\)\?/.test(mw), '/community-admin.html is an admin page in the middleware');
