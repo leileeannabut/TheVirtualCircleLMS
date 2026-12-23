@@ -22,6 +22,7 @@ The landing page, sign-in, registration, claim and referral pages, and their sha
 | `join-circle.html` | 59 | The Circle's join form (JOIN); after joining, the invite link (?ref=CODE), badges and the 3-invite progress meter. |
 | `jobs.html` | 46 | The verified job board (published jobs only, $5 an hour floor), with a role filter. |
 | `red-flags.html` | 69 | The Red-Flag Radar: published alerts (an admin's summary only) and the anonymous report form (REPORT). |
+| `law-firms.html` | 95 | For law firms: train the VAs they hire, with a request form (FIRM). |
 | `hire.html` | 76 | A founder's role brief, "Post a direct role" (BRIEF). |
 | `community.css` | 99 | The look shared by The Circle's public pages (theme.css tokens). |
 | `community.js` | 181 | The Circle's public pages in the browser: forms → /api/community, the invite panel, the board and the Radar; server values go through esc(). |

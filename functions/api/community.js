@@ -12,6 +12,8 @@
 //      minutes, a daily cap. No IP address is stored. JOIN and BRIEF need the consent box; REPORT may be anonymous.
 //      JOIN answers { success, code } for a new member and { success, already: true } for an email that is already in
 //      (no code: the form can't be used to look anyone up).
+// POST { action: 'FIRM', name, email, company, vas, area, details, consent }   a law firm asking to have its VAs trained
+//      (/law-firms.html): kept with the role briefs as "Training: …" (no rate, so it can't become a job), and emailed to the owner. (public)
 // POST { action: 'MEMBER_SET' | 'MEMBER_DELETE' | 'BRIEF_SET' | 'BRIEF_DELETE' | 'BRIEF_TO_JOB' | 'JOB_SAVE' | 'JOB_SET'
 //                | 'JOB_DELETE' | 'REPORT_SET' | 'REPORT_DELETE', … }                                      (admins)
 // POST { action: 'MAIL_TEST', kind: 'jobs' | 'radar', to, subject?, intro? }      one copy to look at        (admins)
@@ -24,7 +26,8 @@ import {
     inviteCount, refreshInsider, pioneerSpotsUsed, PIONEER_SQL, publicJob, publicAlert,
 } from '../_community.js';
 import { sendWelcome, sendConfirm, sendAgain, confirmMember, sendOwed, sendTest, sendStep, mailState, cleanSubject, cleanIntro, KINDS } from '../_community-mail.js';
-import { marketingConfigured } from '../_email.js';
+import { marketingConfigured, sendTransactionalEmail } from '../_email.js';
+import { notifyAddress } from '../_payment-notify.js';
 
 const MAX_BODY = 8192, DAY_CAP = 1000, PER_ADDR = 6, WINDOW_MS = 10 * 60 * 1000;
 const noCache = { 'Cache-Control': 'no-store' };
@@ -93,11 +96,11 @@ export async function onRequestGet(context) {
 }
 
 // --------------------------------------------------------------------------------------------------------------- POST
-const PUBLIC = { JOIN: join, BRIEF: brief, REPORT: report };
+const PUBLIC = { JOIN: join, BRIEF: brief, FIRM: firm, REPORT: report };
 const ADMIN = { MEMBER_SET: memberSet, MEMBER_DELETE: del('community_members'), BRIEF_SET: briefSet, BRIEF_DELETE: del('community_briefs'), BRIEF_TO_JOB: briefToJob,
     JOB_SAVE: jobSave, JOB_SET: jobSet, JOB_DELETE: del('community_jobs'), REPORT_SET: reportSet, REPORT_DELETE: del('community_reports'),
     MAIL_TEST: mailTest, MAIL_SEND: mailSend, MEMBER_CONFIRM_SEND: memberConfirmSend, MAIL_CONFIRM_OWED: mailConfirmOwed };
-const DAY_TABLE = { JOIN: 'community_members', BRIEF: 'community_briefs', REPORT: 'community_reports' };
+const DAY_TABLE = { JOIN: 'community_members', BRIEF: 'community_briefs', FIRM: 'community_briefs', REPORT: 'community_reports' };
 
 export async function onRequestPost(context) {
     const { request, env } = context;
@@ -204,6 +207,23 @@ async function brief(db, b) {
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))`)
         .bind(name, email, line(b.company, 120) || null, cleanUrl(b.companyUrl) || null, role, clip(b.responsibilities, 2000) || null,
             Number.isInteger(hours) && hours > 0 && hours <= 80 ? hours : null, line(b.tools, 300) || null, min, max, line(b.timezone, 60) || null).run();
+    return ok({});
+}
+
+export const FIRM_AREAS = ['Personal injury', 'Immigration', 'Litigation', 'Family law', 'Estate planning', 'Real estate law', 'Intellectual property', 'Mass tort', 'Other'];
+async function firm(db, b, context) {
+    if (!consented(b)) return bad('Please tick the box to agree before you send this.');
+    const email = cleanEmail(b.email), name = line(b.name, 80), company = line(b.company, 120), area = pick(b.area, FIRM_AREAS), vas = parseInt(b.vas, 10);
+    if (!email) return bad('Please enter a valid email address.');
+    if (!name) return bad('Please enter your name.');
+    if (!company) return bad('Please enter the name of your law firm.');
+    if (!area) return bad('Please choose a practice area.');
+    if (!(vas >= 1 && vas <= 500)) return bad('Please enter how many VAs need training.');
+    const url = cleanUrl(b.companyUrl) || null, details = clip(b.details, 2000) || null, what = `Training: ${vas} VA${vas === 1 ? '' : 's'}, ${area}`;
+    await db.prepare(`INSERT INTO community_briefs (name, email, company, website, role_title, responsibilities, updated_at) VALUES (?, ?, ?, ?, ?, ?, datetime('now'))`)
+        .bind(name, email, company, url, what, details).run();
+    await mail(context, sendTransactionalEmail(context.env, { to: notifyAddress(context.env), tag: 'firm-request', log: { kind: 'firm-request', ref: company }, subject: `Law firm request: ${company} (${what.slice(10)})`,
+        text: [`${name} from ${company} asked about training.`, '', what, `Email: ${email}`, ...(url ? [`Website: ${url}`] : []), ...(details ? ['', details] : []), '', 'Reply to them at the email above. The request is also in Community, Role briefs:', site(context) + '/community-admin.html'].join('\n') }).catch(() => {}));
     return ok({});
 }
 
