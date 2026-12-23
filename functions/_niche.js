@@ -21,7 +21,7 @@ export const TASKS = {
     'LIEN NEGOTIATION': T('lien-circle', 'Lien Circle', 5, 'Record a negotiation'), 'HEALTH SUBRO': T('lien-circle', 'Lien Circle', 3, 'Log liens from the mail'),
     'IMMIGRATION LAW': T('petition-circle', 'Petition Circle', 1, 'Open a new naturalization file'), 'LITIGATION': T('matter-circle', 'Matter Circle', 1, 'Open a matter for a company'),
     'FAMILY LAW': T('decree-circle', 'Decree Circle', 1, 'Open a new case'), 'ESTATE PLANNING': T('estate-circle', 'Estate Circle', 1, 'Open a client file'),
-    'REAL ESTATE LAW': T('closing-circle', 'Closing Circle', 1, 'Open a closing file'), 'MASS TORT': T('claimant-circle', 'Claimant Circle', 1, 'Take in a new claimant'),
+    'LEMON LAW': T('lemon-circle', 'Lemon Circle', 1, 'Take in a new client'), 'REAL ESTATE LAW': T('closing-circle', 'Closing Circle', 1, 'Open a closing file'), 'MASS TORT': T('claimant-circle', 'Claimant Circle', 1, 'Take in a new claimant'),
     'INTELLECTUAL PROPERTY LAW': T('mark-circle', 'Mark Circle', 1, 'Docket a new filing'), 'EA  PA TRAINING-OUTSOURCED MANP': T('client-circle', 'Client Circle', 1, 'Add someone from a business card'),
     'BOOKKEEPING': T('ledger-circle', 'Ledger Circle', 2, 'Categorize the bank feed'), 'SOCIAL MEDIA MANAGEMENT': T('campaign-circle', 'Campaign Circle', 2, 'Schedule the approved posts'),
     'LEAD GENERATION OUTREACH': T('campaign-circle', 'Campaign Circle', 1, 'Add a lead from a Facebook ad'), 'WEBSITE MANAGEMENT': T('site-circle', 'Site Circle', 2, 'Proofread and send for approval'),

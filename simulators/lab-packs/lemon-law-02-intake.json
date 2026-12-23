@@ -1,0 +1,280 @@
+{
+ "title": "Take Nadia's Call",
+ "skill": "Intake questions, red flags, papers and the intake note",
+ "minutes": 35,
+ "brief": "It's January 2026. Nadia Flores is on the line about her SUV. You're the legal VA at Calloway Lemon Law, and Ruth Calloway is the attorney.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Pull the facts",
+   "prompt": "Read what Nadia said, and fill in the form.",
+   "points": 16,
+   "source": {
+    "title": "Nadia, on the phone",
+    "text": "\"I bought it new on March 3, 2025, at Pinecrest Corvane in San Diego. It's the 2025 Aster. It had 12 miles on it, and now it's at 14,205. I paid thirty-eight four. The loan is with Tidewater Bank, 598 a month.\""
+   },
+   "fields": [
+    {
+     "label": "Purchase date",
+     "kind": "text",
+     "accept": [
+      "March 3, 2025",
+      "3/3/2025",
+      "03/03/2025",
+      "2025-03-03",
+      "March 3 2025",
+      "Mar 3, 2025"
+     ],
+     "why": "The day she drove it home."
+    },
+    {
+     "label": "Miles when she got it",
+     "kind": "number",
+     "accept": [
+      "12"
+     ],
+     "why": "New cars always have a few."
+    },
+    {
+     "label": "Miles today",
+     "kind": "number",
+     "accept": [
+      "14205"
+     ],
+     "why": "The miles today."
+    },
+    {
+     "label": "Price",
+     "kind": "money",
+     "accept": [
+      "38400"
+     ],
+     "why": "Thirty-eight four is $38,400."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Today or tomorrow?",
+   "prompt": "Which facts go to the attorney today?",
+   "points": 14,
+   "buckets": [
+    "Today",
+    "Can wait for the file"
+   ],
+   "items": [
+    {
+     "text": "\"I sign the trade-in on Saturday.\"",
+     "bucket": 0,
+     "why": "It could change the case."
+    },
+    {
+     "text": "\"The color is a bit different from the photo.\"",
+     "bucket": 1,
+     "why": "A detail for the file."
+    },
+    {
+     "text": "\"The brakes failed with my kids in the car.\"",
+     "bucket": 0,
+     "why": "Danger."
+    },
+    {
+     "text": "\"I lost the first repair order.\"",
+     "bucket": 1,
+     "why": "You can ask the dealer for a copy."
+    },
+    {
+     "text": "\"The maker sent me a check with a paper to sign.\"",
+     "bucket": 0,
+     "why": "She may give up her rights by signing."
+    },
+    {
+     "text": "\"The warranty ended eleven months ago.\"",
+     "bucket": 0,
+     "why": "A deadline may be close."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Better questions",
+   "prompt": "Match each vague answer to the question that fixes it.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "\"It's acting weird.\"",
+     "right": "What did you see or hear?"
+    },
+    {
+     "left": "\"It happens all the time.\"",
+     "right": "How many times last week?"
+    },
+    {
+     "left": "\"They had it forever.\"",
+     "right": "What day did you drop it off and pick it up?"
+    },
+    {
+     "left": "\"I told them.\"",
+     "right": "The dealer, or the maker itself?"
+    }
+   ],
+   "why": "Ask for things that can be seen, heard or counted."
+  },
+  {
+   "type": "spot",
+   "title": "Check the VIN note",
+   "prompt": "Mark every part that has to be checked or fixed.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "VIN: 5CVAS2E4XS1O04417",
+     "bad": true,
+     "why": "It has the letter O. A VIN never does. It must be a zero."
+    },
+    {
+     "text": "Bought new on March 3, 2025",
+     "bad": false,
+     "why": "Clear."
+    },
+    {
+     "text": "Mileage: a lot",
+     "bad": true,
+     "why": "Get the number."
+    },
+    {
+     "text": "Client says: \"It drops to 30 on the freeway.\"",
+     "bad": false,
+     "why": "Her own words. Good."
+    },
+    {
+     "text": "The dealer is clearly lying",
+     "bad": true,
+     "why": "An opinion. Leave it out."
+    },
+    {
+     "text": "4 visits, by her memory; dates to check",
+     "bad": false,
+     "why": "Honest and useful."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "The call, in order",
+   "prompt": "Put the call in order.",
+   "points": 12,
+   "steps": [
+    "Say who you are, and that you aren't an attorney",
+    "Take the names for the conflict check",
+    "Ask what's been happening, and listen",
+    "Ask about the car, the visits and the money",
+    "Say which papers to send",
+    "Say what happens next, and when"
+   ],
+   "why": "The person first, the names early, and a promise at the end."
+  },
+  {
+   "type": "choose",
+   "title": "The brake call",
+   "prompt": "Oscar says that the pedal went to the floor twice this week. He asks, \"Is it safe to drive?\"",
+   "points": 10,
+   "options": [
+    {
+     "text": "\"I'm sure it's fine if you go slowly.\"",
+     "best": false,
+     "feedback": "You can't know that, and someone could get hurt."
+    },
+    {
+     "text": "\"That sounds serious. I'm getting the attorney now. What's your best number?\"",
+     "best": true,
+     "feedback": "No advice, and no delay."
+    },
+    {
+     "text": "\"I'll put it in your file.\"",
+     "best": false,
+     "feedback": "Too slow for a danger."
+    },
+    {
+     "text": "\"Stop paying the loan today.\"",
+     "best": false,
+     "feedback": "That's legal advice, and it isn't what he asked."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The missing papers",
+   "prompt": "Nadia has only two of her four repair orders. What do you do?",
+   "points": 10,
+   "options": [
+    {
+     "text": "Wait until she has all four",
+     "best": false,
+     "feedback": "You'd lose weeks."
+    },
+    {
+     "text": "Start with the two, and give her the exact words to ask the dealer for the rest",
+     "best": true,
+     "feedback": "You keep moving."
+    },
+    {
+     "text": "Write the missing two from her memory",
+     "best": false,
+     "feedback": "A repair order is evidence. You can't make one."
+    },
+    {
+     "text": "Close the inquiry",
+     "best": false,
+     "feedback": "The dealer keeps copies."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "The follow-up email",
+   "prompt": "Write the email that goes to Nadia an hour after the call.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Asks for the contract and the repair orders",
+     "points": 6,
+     "keywords": [
+      "contract",
+      "repair order"
+     ]
+    },
+    {
+     "criterion": "Helps her get the missing ones",
+     "points": 5,
+     "keywords": [
+      "dealer",
+      "print",
+      "ask",
+      "copies"
+     ]
+    },
+    {
+     "criterion": "Says what happens next, and when",
+     "points": 5,
+     "keywords": [
+      "thursday",
+      "by",
+      "call you",
+      "review"
+     ]
+    },
+    {
+     "criterion": "Gives no legal advice and no promise about money",
+     "points": 4,
+     "keywords": [
+      "attorney",
+      "calloway",
+      "review"
+     ]
+    }
+   ],
+   "model": "Hi Nadia, thank you for talking with me today. Please send us your purchase contract, every repair order you have (even the ones that say no problem found), and your towing or rental receipts. To get the missing ones, you can ask the dealer: \"Please print every repair order for my VIN, including warranty visits.\" Our attorney, Ruth Calloway, will review your file, and I'll call you by Thursday at noon, even if it's only an update. Mia"
+  }
+ ],
+ "lesson": "lemon-law-02-intake"
+}

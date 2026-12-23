@@ -73,6 +73,15 @@ mark: [
     ['Brightwheel picks another name before printing 10,000 boxes.', 'Six months later, a letter arrives about a name that sounds just the same.'],
     ['The next official letter reaches Saltmarsh at the new address.', 'The next official letter goes to an empty building.'],
     ['Atty. Calder plans the whole quarter from your one page.', 'A deadline is missing from the report, so it’s missing from everyone’s week.']],
+lemon: [
+    ['Bram sends his papers that night. Ruth opens the file and already has everything she needs to answer him.', 'Ruth calls Bram and has to ask it all again. She finds out about Nevada ten minutes into the call.'],
+    ['Ruth reads the brake line, sees the word “floor”, and moves Oscar’s file to the top.', 'The page says one thing and the file says another. The maker’s lawyer finds it first.'],
+    ['Wes finds his own copy of 70388. The dealer had typed 3 for 8. The mystery is solved, and nobody touched the paper.', 'The packet goes out with another person’s repair order in it. The maker’s lawyer asks what else is wrong.'],
+    ['Thirty-nine days. Ruth says the number on the phone, and nobody can argue with it.', 'Ruth says a number, and the maker’s lawyer reads the right one back to her.'],
+    ['Ruth reads your note in two minutes. “Four visits, one problem. Send me the demand.”', 'Ruth can’t see the pattern. The file goes back on the pile, and Nadia is still driving the car.'],
+    ['Ruth calls Oscar eleven minutes later. The kids go to school in a neighbor’s car, and he doesn’t sign anything until they’ve talked.', 'It’s Friday. Oscar has signed the paper, and nobody in the office knew.'],
+    ['Ruth sends one page back: the first repair order. The new offer is $4,725 higher.', 'Priya signs. Nobody noticed the $4,725.'],
+    ['The dealer emails pages 2 and 3 the next morning. Page 3 has the bulletin number on it.', 'Another three weeks go by. Greta calls to ask if anyone is still working on her case.']],
 closing: [
     ['The file opens clean, and the bank gets what it needs that day.', 'A typing mistake in the price will turn up at the worst time: closing day.'],
     ['Both items are gone two weeks early. No last-minute calls.', 'An old bill is still on the title. The buyer can’t get clear ownership.'],

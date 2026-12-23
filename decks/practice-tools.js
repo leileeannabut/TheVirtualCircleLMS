@@ -36,6 +36,7 @@
         decree:   { label: 'Decree Circle', href: '/simulators/decree-circle.html' },
         mark:     { label: 'Mark Circle', href: '/simulators/mark-circle.html' },
         closing:  { label: 'Closing Circle', href: '/simulators/closing-circle.html' },
+        lemon:    { label: 'Lemon Circle', href: '/simulators/lemon-circle.html' },
         site:     { label: 'Site Circle', href: '/simulators/site-circle.html' },
         hub:       { label: 'Simulators hub',           href: '/simulators.html' }
     };

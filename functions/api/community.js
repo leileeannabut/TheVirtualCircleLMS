@@ -210,7 +210,7 @@ async function brief(db, b) {
     return ok({});
 }
 
-export const FIRM_AREAS = ['Personal injury', 'Immigration', 'Litigation', 'Family law', 'Estate planning', 'Real estate law', 'Intellectual property', 'Mass tort', 'Other'];
+export const FIRM_AREAS = ['Personal injury', 'Immigration', 'Litigation', 'Family law', 'Estate planning', 'Real estate law', 'Intellectual property', 'Mass tort', 'Lemon law', 'Other'];
 async function firm(db, b, context) {
     if (!consented(b)) return bad('Please tick the box to agree before you send this.');
     const email = cleanEmail(b.email), name = line(b.name, 80), company = line(b.company, 120), area = pick(b.area, FIRM_AREAS), vas = parseInt(b.vas, 10);

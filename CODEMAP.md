@@ -165,6 +165,7 @@ One system per niche on one engine; see SIMULATORS.md.
 | `simulators/cms/mark.js` | 119 | Mark Circle (Intellectual Property): the same, with a deadline docket. |
 | `simulators/mark-circle.html` | 31 | Shell page for that system. |
 | `simulators/cms/closing.js` | 122 | Closing Circle (Real Estate Law): the same, with title items and settlement lines. |
+| `simulators/cms/lemon.js` | 168 | Lemon Circle (Lemon Law): the same, with repair orders (one line per problem), papers and buyback offers. |
 | `simulators/closing-circle.html` | 31 | Shell page for that system. |
 | `simulators/cms/site.js` | 119 | Site Circle (Website Management): the same, with plugins and a page check. |
 | `simulators/site-circle.html` | 31 | Shell page for that system. |

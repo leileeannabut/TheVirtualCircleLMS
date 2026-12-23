@@ -68,6 +68,7 @@ const PAGES = [
     ['Decree Circle', '/simulators/decree-circle.html'],
     ['Mark Circle', '/simulators/mark-circle.html'],
     ['Closing Circle', '/simulators/closing-circle.html'],
+    ['Lemon Circle', '/simulators/lemon-circle.html'],
     ['Site Circle', '/simulators/site-circle.html'],
     ['Campaign Circle', '/simulators/campaign-circle.html'],
     ['Ledger Circle', '/simulators/ledger-circle.html'],

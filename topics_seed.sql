@@ -36,6 +36,7 @@ INSERT INTO topics (key, name, sort_order) VALUES
 ('MEDSUM AND DEMAND', 'Medsum & Demand Suite', 16),
 ('PROPERTY DAMAGE', 'Property Damage Claims Suite', 17),
 ('REAL ESTATE LAW', 'Real Estate Law Suite', 18),
+('LEMON LAW', 'Lemon Law Suite', 0),
 ('HANDOUTS', 'Handouts', 19),
 ('TRAINING TOOLS AND RESOURCES', 'Training Tools and Resources', 20),
 ('OTHER RESOURCES', 'Other Resources', 21);
@@ -83,3 +84,7 @@ SELECT column1, column2, 'first prices', datetime('now') FROM (VALUES
 ('topic:ECOMMERCE', 39900),
 ('topic:MEDICAL VA', 39900)) WHERE NOT EXISTS (SELECT 1 FROM site_settings WHERE key = 'seed_prices_3');
 INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES ('seed_prices_3', 'done', 'deploy', datetime('now'));
+-- Lemon Law: ₱399 or $7, set once in the same way.
+INSERT INTO prices (item, php, usd, updated_by, updated_at)
+SELECT 'topic:LEMON LAW', 39900, 700, 'first prices', datetime('now') WHERE NOT EXISTS (SELECT 1 FROM site_settings WHERE key = 'seed_prices_4');
+INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES ('seed_prices_4', 'done', 'deploy', datetime('now'));

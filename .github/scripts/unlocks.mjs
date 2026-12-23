@@ -63,7 +63,7 @@ for (const s of agentic) check(!(await pw.lessonUnlocked(env, ann, s)), `${s} is
     seed(); check(price() === 19900 && !!d.prepare(`SELECT 1 FROM topics WHERE key = 'AGENTIC AI'`).get(), 'the first deploy adds the Agentic AI Suite at ₱199');
     // the first prices: ₱299 for each paid Suite with lessons (₱399 for the eight that got theirs later), ₱5,999 for the Full Suite, nothing for a free or an empty one
     const php = Object.fromEntries(d.prepare('SELECT item, php FROM prices').all().map((p) => [p.item, p.php]));
-    const LATER = ['BOOKKEEPING', 'SOCIAL MEDIA MANAGEMENT', 'WEBSITE MANAGEMENT', 'AUTOMATION UPSKILL', 'LEAD GENERATION OUTREACH', 'CLIENT INTERVIEW PREP', 'PROPERTY DAMAGE', 'REAL ESTATE LAW', 'CUSTOMER SUPPORT', 'ECOMMERCE', 'MEDICAL VA'];
+    const LATER = ['BOOKKEEPING', 'SOCIAL MEDIA MANAGEMENT', 'WEBSITE MANAGEMENT', 'AUTOMATION UPSKILL', 'LEAD GENERATION OUTREACH', 'CLIENT INTERVIEW PREP', 'PROPERTY DAMAGE', 'REAL ESTATE LAW', 'CUSTOMER SUPPORT', 'ECOMMERCE', 'MEDICAL VA', 'LEMON LAW'];
     const paidTracks = [...new Set(Object.values(DECK_TRACKS))].filter((t) => t && !pw.FREE_TRACKS.includes(t));
     check(php.suite === 599900 && paidTracks.every((t) => php['topic:' + t] === (t === 'AGENTIC AI' ? 19900 : LATER.includes(t) ? 39900 : 29900)) && LATER.every((t) => slugsOf(t).length >= 3) && Object.keys(php).length === paidTracks.length + 1, 'the first deploy prices every paid Suite that has lessons, and the Full Suite');
     d.exec(`UPDATE prices SET php = 100 WHERE item = 'suite'; DELETE FROM prices WHERE item IN ('topic:LITIGATION', 'topic:BOOKKEEPING')`); seed();

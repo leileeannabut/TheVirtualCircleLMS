@@ -8,7 +8,7 @@ import keys3 from './cms-keys-3.mjs';
 import { FAIR, WRONG } from './cms-wordings.mjs';
 const dir = path.join(process.cwd(), 'simulators', 'cms');
 const ctx = vm.createContext({ console }); ctx.window = ctx;
-for (const f of ['cms-core.js', 'petition.js', 'lead.js', 'matter.js', 'lien.js', 'client.js', 'campaign.js', 'ledger.js', 'realty.js', 'order.js', 'support.js', 'care.js', 'claimant.js', 'estate.js', 'decree.js', 'mark.js', 'closing.js', 'site.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f });
+for (const f of ['cms-core.js', 'petition.js', 'lead.js', 'matter.js', 'lien.js', 'client.js', 'campaign.js', 'ledger.js', 'realty.js', 'order.js', 'support.js', 'care.js', 'claimant.js', 'estate.js', 'decree.js', 'mark.js', 'closing.js', 'lemon.js', 'site.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f });
 const { SYSTEMS, Store, grade } = ctx.CMSCore;
 let bad = 0; const fail = (m) => { bad++; console.log('  FAIL ' + m); };
 const act = (sys, o, r, label) => { const a = sys.objects[o].actions.find((x) => x.label === label); if (!a) throw new Error('no action ' + label); if (a.when && !a.when(r.s.get(o, r.id))) throw new Error('action not offered: ' + label); let form = null; a.run({ store: r.s, D: r.s.D, toast() {}, open() {}, form: (f) => { form = f; } }, r.s.get(o, r.id)); return form; };

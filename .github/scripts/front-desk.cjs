@@ -23,7 +23,7 @@ const srv = http.createServer((q, r) => fs.readFile(path.join(ROOT, path.normali
             return J({ success: true }); });
         const shot = async (x) => { if (SHOTS) { await p.waitForTimeout(350); await p.screenshot({ path: path.join(SHOTS, `${mode}-${x}.png`) }); } };
         await p.goto(B + '/programs.html'); await p.waitForSelector('#fd .fd-card'); await p.waitForSelector('#facilitated', { state: 'attached' });
-        ok(mode + ': it asks what work they want, in five choices', /Welcome, Nora![\s\S]*What kind of work/.test(await p.textContent('.fd-card')) && await p.locator('.fd-pick button').count() === 5); await shot('0-ask');
+        ok(mode + ': it asks what work they want, in six choices', /Welcome, Nora![\s\S]*What kind of work/.test(await p.textContent('.fd-card')) && await p.locator('.fd-pick button').count() === 6); await shot('0-ask');
         await p.click('[data-track=""]'); await p.waitForSelector('[data-fd=next]');
         ok(mode + ': the Front Desk greets a new trainee by name', /Welcome, Nora!/.test(await p.textContent('.fd-card')) && await p.evaluate(() => document.activeElement.dataset.fd === 'next')); await shot('0-hello');
         await p.keyboard.press('Shift+Tab'); ok(mode + ': the keyboard stays in the tour', await p.evaluate(() => !!document.activeElement.closest('#fd')));
