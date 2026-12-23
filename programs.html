@@ -271,6 +271,9 @@
     .idx-title { flex: 0 1 auto; margin: 0 auto 0 0; font-size: clamp(16px, 2vw, 28px); font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: #fff; white-space: nowrap; }
     .idx-title span { background: linear-gradient(180deg, #fff3cf 0%, #f5c451 50%, #e0a43a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }   /* "Index" in Virtual Circle gold */
     .idx-user { gap: 6px; }
+    .idx-room { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; padding: 12px 18px; border-radius: 16px; background: #0f1b4d; color: #fff; text-decoration: none; font-size: 15px; line-height: 1.45; }
+    .idx-room[hidden] { display: none; } .idx-room > span { flex: 1; min-width: 0; } .idx-room b { display: block; font-size: 17px; } .idx-room i { flex: none; font-style: normal; font-weight: 800; padding: 8px 18px; border-radius: 99px; background: #f5b915; color: #0f1b4d; }
+    .idx-room:focus-visible { outline: 3px solid #2545d3; outline-offset: 3px; }
     .idx-user .pn-pill { font-size: 11.5px !important; padding: 5px 10px !important; }
     .idx-user .pn-back { font-size: 12px; font-weight: 700; padding: 5px 10px !important; }
     @media (max-width: 1400px) { .idx-title { white-space: normal; max-width: 11em; line-height: 1.1; } }
@@ -587,6 +590,8 @@
         <button type="button" class="idx-welcome-x" id="idx-welcome-x" aria-label="Close the welcome">✕</button>
     </div>
     <div id="idx-free" class="free-banner" hidden></div>
+    <!-- 🗨 the way into the community chat (community-chat.html): shown to anyone signed in, with how many messages are new to them -->
+    <a class="idx-room" id="idx-room" href="/community-chat.html" hidden><span><b>Community Chat</b> <span id="idx-room-p">Talk with other trainees and our trainers</span></span><i>Open</i></a>
     <div id="idx-queue-wrap"></div>
     <div id="idx-topics" class="topic-grid">
         <div style="grid-column:1/-1; font-size:13px; color:#334155; padding:20px;">Loading programs...</div>
@@ -1002,6 +1007,9 @@
             if (userEl) userEl.innerHTML = PortalNav.traineeHtml('', { back: '/index.html?stay=1', signedIn: true });
         }
 
+        if (session.userType !== 'Public') { document.getElementById('idx-room').hidden = false;
+            fetch('/api/room?count=1', { credentials: 'include', cache: 'no-store' }).then((r) => r.json()).then((d) => { const n = d.unread > 99 ? '99+' : d.unread, p = document.getElementById('idx-room-p');
+                if (d.waiting) p.textContent = `${d.waiting} waiting for your OK`; else if (d.unread) p.textContent = n === 1 ? '1 new message' : `${n} new messages`; }).catch(() => {}); }
         welcomeBanner(session, asTrainee);
         // 🧑‍🏫 a one-hour session with a facilitator, on a weekend (facilitated.js)
         if (session.userType === 'Trainee') { const show = () => window.VCFacilitated && VCFacilitated.mount(document.getElementById('idx-facilitated')); if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show(); }
