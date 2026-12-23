@@ -27,6 +27,9 @@ INSERT INTO topics (key, name, sort_order) VALUES
 ('LEAD GENERATION OUTREACH', 'Lead Generation & Outreach Suite', 0),
 ('AUTOMATION UPSKILL', 'Automation Upskill Suite', 0),
 ('WEBSITE MANAGEMENT', 'Website Management Suite', 0),
+('CUSTOMER SUPPORT', 'Customer Support Suite', 0),
+('ECOMMERCE', 'E-commerce Suite', 0),
+('MEDICAL VA', 'Medical VA Suite', 0),
 ('FLASH CARDS', 'Flash Cards', 0),
 ('LITIGATION', 'Litigation Suite', 14),
 ('MASS TORT', 'Mass Tort Suite', 15),
@@ -73,3 +76,10 @@ SELECT column1, column2, 'first prices', datetime('now') FROM (VALUES
 ('topic:PROPERTY DAMAGE', 39900),
 ('topic:REAL ESTATE LAW', 39900)) WHERE NOT EXISTS (SELECT 1 FROM site_settings WHERE key = 'seed_prices_2');
 INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES ('seed_prices_2', 'done', 'deploy', datetime('now'));
+-- Customer Support, E-commerce and Medical VA: ₱399 each, set once in the same way.
+INSERT INTO prices (item, php, updated_by, updated_at)
+SELECT column1, column2, 'first prices', datetime('now') FROM (VALUES
+('topic:CUSTOMER SUPPORT', 39900),
+('topic:ECOMMERCE', 39900),
+('topic:MEDICAL VA', 39900)) WHERE NOT EXISTS (SELECT 1 FROM site_settings WHERE key = 'seed_prices_3');
+INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES ('seed_prices_3', 'done', 'deploy', datetime('now'));
