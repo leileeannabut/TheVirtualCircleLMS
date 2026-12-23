@@ -15,7 +15,7 @@ const NAME_RE = /^[\p{L}][\p{L}\p{M} .'\-]{0,59}$/u;
 // Every table that names its person by username. rename-user.mjs checks that a table added anywhere in functions/ is on this list.
 export const KEYED_BY_USERNAME = [['trainee_topic_access', 'trainee_username'], ['submissions', 'trainee_username'], ['trainee_lesson_access', 'trainee_username'], ['suite_access', 'trainee_username'],
     ...['simulator_results', 'payments', 'payment_intents', 'payment_flags', 'paymongo_checkouts', 'promo_claims', 'promo_claim_connections', 'referral_codes', 'referral_rewards', 'certificates', 'kc_attempts',
-        'calsim_records', 'gcal_drafts', 'gcal_reviews', 'gcal_activity_checks', 'drafting_drafts', 'drive_backups', 'chat_threads', 'facilitated_sessions', 'trainee_niche', 'lesson_opens', 'last_active', 'email_log', 'ai_free_account_day', 'platform_feedback',
+        'calsim_records', 'gcal_drafts', 'gcal_reviews', 'gcal_activity_checks', 'drafting_drafts', 'drive_backups', 'chat_threads', 'room_members', 'room_messages', 'room_reports', 'facilitated_sessions', 'trainee_niche', 'lesson_opens', 'last_active', 'email_log', 'ai_free_account_day', 'platform_feedback',
         'signup_followup', 'signup_followup_sends', 'learner_mail_sends', 'learner_mail_prefs', 'learner_inactive', 'learner_announce_sends', 'auto_mail_day', 'auto_mail_refused'].map((t) => [t, 'username']),
     ['referrals', 'referred'], ['referrals', 'referrer'], ['activity_log', 'actor_username'], ['pings', 'target']];
 
