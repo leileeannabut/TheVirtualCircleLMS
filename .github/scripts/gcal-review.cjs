@@ -108,7 +108,7 @@ const server = http.createServer((req, res) => {
         return { h: r.querySelector('h1').textContent.trim(), cards: [...r.querySelectorAll('.card h3')].map(h => h.textContent.trim()),
             calls: r.querySelectorAll('.cs-calls').length, also: /Conflicts week/.test(r.textContent) }; });
     // (Standard Training has two cards: its Mock Calls calendar and the blank one for the offline Calendaring Activity)
-    if (cs.h !== '📅 Calendaring Sims' || cs.cards.join('|') !== '🎓 Standard Training - Mock Calls|📝 Standard Training - Calendaring Activity|⚖️ Litigation Week|🏢 Executive Week' || cs.calls || /Calendar Management Mock Calls/.test(cs.cards.join(' ')) || cs.also) fail('the Calendaring Sims page should be the tracks, without the Calendar Management Mock Calls: ' + JSON.stringify(cs));
+    if (cs.h !== '📅 Schedule Board' || cs.cards.join('|') !== '🎓 Standard Training - Mock Calls|📝 Standard Training - Calendaring Activity|⚖️ Litigation Week|🏢 Executive Week' || cs.calls || /Calendar Management Mock Calls/.test(cs.cards.join(' ')) || cs.also) fail('the Calendaring Sims page should be the tracks, without the Calendar Management Mock Calls: ' + JSON.stringify(cs));
     if (await page.$('.cs-review')) fail('an Admin\'s page shows a trainee\'s automated review');
     await page.close();
     // 6. a trainee's page: each track's 🤖 automated calendar review (the last Check my calendar in this browser) and what they

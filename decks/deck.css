@@ -344,3 +344,19 @@ body.embed .dk-bar { padding: 8px 12px; }
 .pt-list .ok i { color: #fff; background: #127a52; }
 .pt-list span { flex: 1; min-width: 0; } .pt-list small { flex: none; font-size: 13px; font-weight: 700; color: #5b6385; }
 @media (max-width: 640px) { .dk-tools { gap: 6px; } .dk-tools button { white-space: nowrap; } #dk-play-btn .dk-w { display: none; } .pt-list button { padding: 11px 12px; font-size: 15px; } }
+
+/* the bar must fit an upright phone, or the Help button lands on the Next arrow */
+@media (max-width: 640px) { .dk-back .dk-w { display: none; } .dk-name { min-width: 0; } }
+.dk-empty a { color: inherit; }
+body.reader .dk-empty { color: var(--ink); font-size: 20px; padding: 24px; }
+a.kc-btn { text-decoration: none; display: inline-flex; align-items: center; }
+
+/* a question window is open: the Help button steps aside (on a phone it sat on top of "Next", so nobody could get past question 1) */
+body:has(#dk-kc.open, #dk-quick.open, #dk-part.open) #vcc-btn { display: none !important; }
+
+/* phone: the next lesson is a full-width button, with the other two side by side under it */
+@media (max-width: 560px) {
+    #dk-kc .kc-nav:has(.gold) { flex-wrap: wrap; }
+    #dk-kc .kc-nav:has(.gold) > * { flex: 1 1 40%; border-radius: 16px; }
+    #dk-kc .kc-nav > .gold { order: -1; flex-basis: 100%; text-align: center; }
+}

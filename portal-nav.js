@@ -93,7 +93,7 @@ const PortalNav = {
     ],
     // Inside a course's frame, only the way back to the Simulators hub makes sense.
     EMBEDDED_LINKS: [
-        ['sims', '/simulators.html', 'Simulators']
+        ['sims', '/simulators.html', 'REALeX']
     ],
     embedded() { try { return window.self !== window.top; } catch (e) { return true; } },
     // Back to the previous portal page; a page opened fresh (new tab, bookmark) goes to its parent instead.

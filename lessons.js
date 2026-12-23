@@ -58,7 +58,7 @@
     }
     function lessonsFor(trackKey) {
         return (index || []).filter((d) => d.track === trackKey)
-            .sort((a, b) => String(a.title).localeCompare(String(b.title), undefined, { numeric: true }));
+            .sort((a, b) => (a.order || 0) - (b.order || 0) || String(a.title).localeCompare(String(b.title), undefined, { numeric: true }));
     }
     function countFor(trackKey) { return lessonsFor(trackKey).length; }
 
@@ -95,7 +95,7 @@
                 // 🧪 the Practical: what to do, and the tool it is worked in
                 const href = s.practice ? practiceHref(s.practice, d.track) : '';
                 out.push(`<section class="vl-point vl-practical"><h4>🧪 ${esc(s.title || 'Practical')}</h4>${body}${notes}${href
-                    ? `<p><a class="vl-btn gold" href="${esc(href)}">Open ${esc(toolLabel(s.practice))} &rarr;</a></p>` : ''}</section>`);
+                    ? `<p><a class="vl-btn gold" target="_blank" rel="noopener" href="${esc(href)}">Open ${esc(toolLabel(s.practice))} &rarr;</a></p>` : ''}</section>`);
             } else if (layout === 'kc') {
                 out.push(`<section class="vl-point vl-practical"><h4>✅ ${esc(s.title || 'Knowledge Check')}</h4>${body}<p class="vl-p">Take it from the slides: <b>Back to slides</b>, then <b>Start the Knowledge Check</b>. Your score is saved to your record.</p></section>`);
             } else {

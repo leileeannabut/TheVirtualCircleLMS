@@ -111,7 +111,7 @@ const Sim = {
             : s.userType === 'Trainee' ? `<span class="who" title="Your results are saved to your account">Practicing as ${Sim.esc(w.name)}</span>`
             : w.name ? `<span class="who" title="The link that opened this page says who is practicing">Practicing as ${Sim.esc(w.name)}</span>` : `<a class="who" href="/trainee-login.html">Sign in</a>`;
         return `<div class="sim-top">
-            <a class="sim-brand" href="/index.html?stay=1"><span class="sim-title">${PortalNav.icon('wrench')}REALeX</span></a>
+            <a class="sim-brand" href="/simulators.html"><span class="sim-title">${PortalNav.icon('wrench')}REALeX</span></a>
             <div class="sim-nav">
                 ${PortalNav.html(active === 'hub' ? 'sims' : '', { back: active === 'hub' ? '/programs.html' : '/simulators.html', blueprint: false })}
                 ${active === 'hub' ? `<a href="${admin ? '/simulators/gcal-review.html' : '/simulators/my-evaluations.html'}" title="${admin ? 'Each trainee\u2019s calendars with their AI feedback' : 'My calendars and their AI feedback'}">${PortalNav.icon(admin ? 'presenter' : 'clipboard')}${admin ? 'Trainee Evaluations' : 'My Feedback'}</a>` : ''}

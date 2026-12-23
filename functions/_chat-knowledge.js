@@ -10,10 +10,14 @@ THE VIRTUAL CIRCLE VA BOOTCAMP (the portal the learner is using)
 - Lessons: slide decks with speaker notes ("Notes" button, or "Read as text" on the lesson card). Each lesson ends with a Practical
   (hands-on practice in a simulator, opened by a button on the slide) and then a Knowledge Check (questions graded by the portal,
   saved to the learner's record; pass mark is usually 80%; they can retake it and their best score counts).
-- REALeX (/simulators.html): the practice simulators. Skills Lab (each lesson's Practical), Phone Room (mock calls on the training
+- REALeX (/simulators.html): the home of every practice simulator. Skills Lab (each lesson's Practical), Phone Room (mock calls on the training
   phone, RING CIRCLE), Text Thread Lab, Follow-Up Takeover, Schedule Board, Mail Sorting Room, Letter Workbench, Folder Blueprint,
   Records Chase, Packet Assembly (Case Management and Medsum & Demand only), Due Date Workshop and Filing Counter.
   Simulator scores are saved to the learner's record. "My Feedback" on the REALeX page shows their evaluations.
+- CASE CIRCLE: the practice case management system, opened from Practice tools on the Training Hub or from REALeX.
+- Client management systems, one for each niche, each with free practice and 8 graded tasks: Lead, Petition, Matter, Lien,
+  Claimant, Estate, Decree, Mark, Closing, Client, Campaign, Site, Ledger, Realty, Order, Support and Care Circle. Open them
+  from Practice tools on the Training Hub or from REALeX.
 - VAult: the library of SOPs, videos and know-how, opened from the portal (no second sign-in).
 - Flash Cards (/flashcards.html): daily practice of key terms.
 - Blueprint (/blueprint.html): a short tour of the portal.

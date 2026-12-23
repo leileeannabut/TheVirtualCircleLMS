@@ -154,7 +154,7 @@ function renderPage(){
   const trackTabs = C.TRACKS.map(x => `<button class="cs-tab ${x.id === tk.id ? "active" : ""}" onclick="FTCalSim.open('${x.id}')">${x.icon} ${e(x.title)} <i>${e(x.where)}</i></button>`).join("");
   // the week tabs are their own balanced row (splicing a bare </div> into the string left single-week tracks with a stray close)
   const weekTabs = C.SCENARIOS.filter(x => x.track === tk.id).length > 1 ? `<div class="cs-tabs cs-weeks">` + C.SCENARIOS.map((x, i) => x.track === tk.id ? `<button class="cs-tab cs-wk ${i === S.scn ? "active" : ""}" onclick="FTCalSim.pick(${i})">${e(x.title)} <i>${e(x.level)}</i></button>` : "").join("") + `</div>` : "";
-  return `<div class="cs-wrap"><div class="cs-top"><div><h1>📅 Calendaring Sims</h1>
+  return `<div class="cs-wrap"><div class="cs-top"><div><h1>📅 Schedule Board</h1>
       <p class="cs-lead">Build the week in a Google Calendar style, and run the automated review for instant feedback.</p></div>
       <div><button class="btn btn-ghost btn-sm" onclick="location.href='/simulators.html'">← REALeX</button></div></div>
     <div class="cs-tabs">${trackTabs}</div>${weekTabs}

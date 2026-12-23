@@ -82,7 +82,11 @@ function submitRegistration() {
             // the server held back is checked by an administrator first ('Pending').
             const ready = data.status !== 'Pending';
             const loginPage = '/trainee-login.html';
-            if (ready) {
+            if (data.signedIn && data.user) {   // signed in already: straight to the Training Hub, where lesson 1 is waiting
+                setSession(data.user);
+                say('success', "Your account is ready. Opening your first lesson page...");
+                setTimeout(() => { window.location.href = '/programs.html'; }, 900);
+            } else if (ready) {
                 say('success', "Your account is ready. Sign in now with the username and password you just chose. Taking you to the sign-in page...");
                 showToast("Your account is ready. You can sign in now.", 'success');
                 setTimeout(() => { window.location.href = loginPage; }, 2400);
@@ -338,7 +342,7 @@ function validateRegPassword(password) {
 }
 
 const DATA_ALLOW_PATTERNS = {
-    'name': /[^A-Za-z\s'-]/g,
+    'name': /[^\p{L}\p{M}\s.'\-]/gu,
     'alnum-upper': /[^A-Za-z0-9]/g,
     'email': /[^A-Za-z0-9@._+-]/g,
     'alnum-underscore': /[^A-Za-z0-9_]/g

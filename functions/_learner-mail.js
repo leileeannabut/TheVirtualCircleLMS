@@ -135,7 +135,7 @@ export async function lessons(env, base) {
     try {
         if (env.ASSETS && base) {
             const r = await env.ASSETS.fetch(new Request(base + '/decks/data/index.json'));
-            if (r.ok) { const d = await r.json(); if (Array.isArray(d)) list = d.filter((x) => x && x.slug).map((x) => ({ slug: x.slug, title: String(x.title || x.slug), track: x.track || DECK_TRACKS[x.slug] || '' })); }
+            if (r.ok) { const d = await r.json(); if (Array.isArray(d)) list = d.filter((x) => x && x.slug).map((x) => ({ slug: x.slug, title: String(x.title || x.slug), track: x.track || DECK_TRACKS[x.slug] || '', order: Number(x.order) || 0 })); }
         }
     } catch (e) { /* the fallback below */ }
     if (!list) list = Object.keys(DECK_TRACKS).map((slug) => ({ slug, title: slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()), track: DECK_TRACKS[slug] }));
@@ -249,7 +249,7 @@ async function lastLesson(env, base, username, names) {
 }
 async function nextLesson(env, base, username, names, info) {
     if (!info.last || !info.last.track) return null;
-    const list = (await lessons(env, base)).filter((x) => x.track === info.last.track && !info.opened.has(x.slug)).sort((a, b) => natural(a.slug, b.slug));
+    const list = (await lessons(env, base)).filter((x) => x.track === info.last.track && !info.opened.has(x.slug)).sort((a, b) => (a.order || 0) - (b.order || 0) || natural(a.slug, b.slug));
     const session = { username, userType: 'Trainee' };
     for (const l of list.slice(0, 12)) {
         try { if (await lessonUnlocked(env, session, l.slug)) return { ...l, suite: suiteOf(names, l.track) }; } catch (e) { return null; }

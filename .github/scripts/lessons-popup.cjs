@@ -81,7 +81,7 @@ const TRACK = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
             const res = await page.evaluate((track) => {
                 __topicsCache = [{ key: track, name: 'VA Foundational Suite' }]; __pick = track;
                 const decks = window.__lessonsForTest;
-                const box = document.createElement('div'); box.className = 'tp-lessons'; box.id = 'lp-test';
+                const box = document.createElement('div'); box.className = 'tp-lessons'; box.id = 'lp-test'; box.style.cssText = 'position:relative;z-index:9;background:#fff';   // (over the page, not under its banners)
                 box.innerHTML = '<ol class="tp-ll">' + decks.map((d) => lessonRow(d, { isAdmin: true, unlocked: true })).join('') + '</ol>'
                     + '<ol id="lp-public">' + lessonRow(decks[0], { isPublic: true }) + '</ol>';
                 document.body.appendChild(box);
