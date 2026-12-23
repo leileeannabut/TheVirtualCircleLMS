@@ -9,8 +9,8 @@
     const GROUPS = [
         ['Injury law firms', 'Intake, records, liens and claims', { 'STANDARD TRAINING': 'Legal VA basics', 'CM TRAINING': 'Case management', 'MEDSUM AND DEMAND': 'Medical records and demands', 'PROPERTY DAMAGE': 'Property damage', 'LIEN VERIFICATION': 'Checking liens', 'LIEN NEGOTIATION': 'Negotiating liens', 'HEALTH SUBRO': 'Health insurance claims' }],
         ['Other law firms', 'Immigration, family, court cases and more', { 'IMMIGRATION LAW': 'Immigration', 'FAMILY LAW': 'Family law', 'LITIGATION': 'Litigation', 'ESTATE PLANNING': 'Estate planning', 'REAL ESTATE LAW': 'Real estate law', 'MASS TORT': 'Mass tort', 'INTELLECTUAL PROPERTY LAW': 'Trademarks and patents' }],
-        ['Business support', 'Executives, books and systems', { 'EA  PA TRAINING-OUTSOURCED MANP': 'Executive assistant', 'BOOKKEEPING': 'Bookkeeping', 'AUTOMATION UPSKILL': 'Automation', 'AGENTIC AI': 'Agentic AI', 'CLIENT INTERVIEW PREP': 'Winning clients' }],
-        ['Marketing and websites', 'Social media, leads and sites', { 'SOCIAL MEDIA MANAGEMENT': 'Social media', 'LEAD GENERATION OUTREACH': 'Lead generation', 'WEBSITE MANAGEMENT': 'Websites' }]
+        ['Business support', 'Executives, books and systems', { 'EA  PA TRAINING-OUTSOURCED MANP': 'Executive assistant', 'BOOKKEEPING': 'Bookkeeping', 'AUTOMATION UPSKILL': 'Automation', 'AGENTIC AI': 'Agentic AI', 'CLIENT INTERVIEW PREP': 'Winning clients', 'CUSTOMER SUPPORT': 'Customer support', 'MEDICAL VA': 'Medical office' }],
+        ['Marketing and websites', 'Social media, online stores and sites', { 'SOCIAL MEDIA MANAGEMENT': 'Social media', 'LEAD GENERATION OUTREACH': 'Lead generation', 'WEBSITE MANAGEMENT': 'Websites', 'ECOMMERCE': 'Online stores' }]
     ];
     const name = (track) => { for (const g of GROUPS) if (Object.prototype.hasOwnProperty.call(g[2], track)) return g[2][track]; return ''; };
     const CSS = `

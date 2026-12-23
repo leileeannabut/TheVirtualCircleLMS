@@ -24,7 +24,9 @@ export const TASKS = {
     'REAL ESTATE LAW': T('closing-circle', 'Closing Circle', 1, 'Open a closing file'), 'MASS TORT': T('claimant-circle', 'Claimant Circle', 1, 'Take in a new claimant'),
     'INTELLECTUAL PROPERTY LAW': T('mark-circle', 'Mark Circle', 1, 'Docket a new filing'), 'EA  PA TRAINING-OUTSOURCED MANP': T('client-circle', 'Client Circle', 1, 'Add someone from a business card'),
     'BOOKKEEPING': T('ledger-circle', 'Ledger Circle', 2, 'Categorize the bank feed'), 'SOCIAL MEDIA MANAGEMENT': T('campaign-circle', 'Campaign Circle', 2, 'Schedule the approved posts'),
-    'LEAD GENERATION OUTREACH': T('campaign-circle', 'Campaign Circle', 1, 'Add a lead from a Facebook ad'), 'WEBSITE MANAGEMENT': T('site-circle', 'Site Circle', 2, 'Proofread and send for approval')
+    'LEAD GENERATION OUTREACH': T('campaign-circle', 'Campaign Circle', 1, 'Add a lead from a Facebook ad'), 'WEBSITE MANAGEMENT': T('site-circle', 'Site Circle', 2, 'Proofread and send for approval'),
+    'CUSTOMER SUPPORT': T('support-circle', 'Support Circle', 1, 'Turn a voicemail into a ticket'), 'ECOMMERCE': T('order-circle', 'Order Circle', 1, 'Add a new product'),
+    'MEDICAL VA': T('care-circle', 'Care Circle', 1, 'Add a new client')
 };
 export const lessonsOf = (track) => DECK_ORDER.filter((s) => DECK_TRACKS[s] === track);
 // the Suites that can be chosen: paid, and with more than one lesson (a one-lesson Suite's sample would be the whole Suite)
