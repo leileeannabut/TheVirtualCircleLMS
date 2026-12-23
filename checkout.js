@@ -25,7 +25,8 @@
             .catch(() => { loading = null; return null; });
         return loading;
     }
-    const priceOf = (item) => (data && data.prices && data.prices[item]) || null;
+    const isSession = (item) => String(item || '').startsWith('session:');   // a facilitated session's fee (facilitated.js): confirmed, not unlocked
+    const priceOf = (item) => (data && data.prices && data.prices[isSession(item) ? 'session' : item]) || null;
     const pendingFor = (item) => !!(data && (data.mine || []).some((p) => p.item === item && p.status === 'Submitted'));
     const label = (item) => { const p = priceOf(item); return p ? [money(p.php, 'PHP'), money(p.usd, 'USD')].filter(Boolean).join(' · ') : ''; };
     // the same, as HTML: a discounted price shows its original struck through (<s>₱499</s> ₱299)
@@ -95,12 +96,12 @@
 
     const WAYS = { PHP: ['online', 'gcash', 'gotyme', 'bank'], USD: ['wise', 'paypal'] };
     const WAY_NAME = { online: 'Pay online', gcash: 'GCash', gotyme: 'GoTyme', bank: 'Bank transfer', wise: 'Wise', paypal: 'PayPal' };
-    const ways = (cur) => WAYS[cur].filter((k) => data && data.settings && (k === 'online' ? data.settings.online : data.settings.methods && data.settings.methods[k]));
+    const ways = (cur) => WAYS[cur].filter((k) => data && data.settings && (k === 'online' ? data.settings.online && !(current && isSession(current.item)) : data.settings.methods && data.settings.methods[k]));
     // a PayPal.me link can carry the amount (paypal.me/name/49USD)
     const payLink = (k, m, amount) => k === 'paypal' && /^https:\/\/(www\.)?paypal\.me\/[^/?#]+\/?$/i.test(m.link) ? m.link.replace(/\/?$/, '/') + (amount / 100).toFixed(2) + 'USD' : m.link;
 
     function top(title) {
-        return `<div class="co-top"><small>Unlock the Suite</small><h2 id="co-title">${esc(title)}</h2><button type="button" class="co-x" aria-label="Close">✕</button></div>`;
+        return `<div class="co-top"><small>${current && isSession(current.item) ? 'Pay for your session' : 'Unlock the Suite'}</small><h2 id="co-title">${esc(title)}</h2><button type="button" class="co-x" aria-label="Close">✕</button></div>`;
     }
     function curButtons(p, cur) {
         return `<div class="co-cur" role="group" aria-label="Currency">
@@ -186,7 +187,7 @@
             <label class="co-field"><span>Name on the payment <small style="font-weight:600;color:#5b6178">(optional)</small></span><input id="co-name" autocomplete="name" maxlength="80"></label>
             <button type="button" class="co-go" id="co-go">I've paid: confirm my payment</button>
             <p class="co-msg" id="co-msg"></p>
-            <p class="co-fine">🛡 This way of paying is checked by hand: every payment is checked against our own ${WAY_NAME[way]} account by its exact amount and code. A screenshot alone never unlocks a Suite, and a payment we can't find is rejected and the account is flagged. ${cur === 'PHP' && s.online ? 'Want it open right away? Choose <b>Pay online</b> above: it unlocks by itself. ' : ''}${esc(s.paymentsNote || 'We usually confirm within the day. Every reference number can be used once.')}</p>
+            <p class="co-fine">🛡 This way of paying is checked by hand: every payment is checked against our own ${WAY_NAME[way]} account by its exact amount and code. A screenshot alone is not enough, and a payment we can't find is rejected and the account is flagged. ${cur === 'PHP' && s.online ? 'Want it open right away? Choose <b>Pay online</b> above: it unlocks by itself. ' : ''}${esc(s.paymentsNote || 'We usually confirm within the day. Every reference number can be used once.')}</p>
           </div></div>`;
         wire();
         sheet.querySelectorAll('[data-copy]').forEach((b) => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1500); } catch (e) { /* select it by hand */ } });
@@ -233,7 +234,7 @@
             current.intents = {};
             await load(true);
             sheet.querySelector('.co-body').innerHTML = `<div class="co-done"><div style="font-size:40px">✓</div><b>Thank you! Your payment is being checked</b>
-                <p class="co-fine" style="font-size:14px">We look for <b>${money(it.amount, it.currency)}</b> with code <b>${esc(it.code)}</b> in our ${WAY_NAME[current.way]} account. <b>${esc(current.title)}</b> opens once we find it, usually within the day, and we email you. Keep this page open if you like: you will see it unlock here.</p>
+                <p class="co-fine" style="font-size:14px">We look for <b>${money(it.amount, it.currency)}</b> with code <b>${esc(it.code)}</b> in our ${WAY_NAME[current.way]} account. ${isSession(current.item) ? 'Your session is confirmed once we find it, usually within the day, and we email you.' : `<b>${esc(current.title)}</b> opens once we find it, usually within the day, and we email you. Keep this page open if you like: you will see it unlock here.`}</p>
                 <button type="button" class="co-go" style="margin-top:12px" onclick="VCCheckout.close()">Done</button></div>`;
             if (typeof current.onDone === 'function') current.onDone();
         } catch (e) { bad(e.message); btn.disabled = false; }

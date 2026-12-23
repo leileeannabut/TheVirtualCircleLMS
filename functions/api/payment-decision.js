@@ -11,7 +11,7 @@
 // Every request counts toward a per-connection limit (DECISION_LIMIT in 10 minutes).
 import { connectionKey, originAllowed, buildFullName } from '../_utils.js';
 import { ensureTables, decidePayment, flagOf } from './payments.js';
-import { readDecisionLink, checkDecisionLink, DECISION_ACTIONS, EMAIL_DECIDER, money, manilaTime } from '../_payment-notify.js';
+import { readDecisionLink, checkDecisionLink, DECISION_ACTIONS, EMAIL_DECIDER, money, manilaTime, isSessionItem } from '../_payment-notify.js';
 
 export const DECISION_LIMIT = 30;           // requests per connection per 10 minutes
 const BUCKET_SECONDS = 600;
@@ -59,7 +59,7 @@ async function load(request, env) {
 async function details(env, p) {
     let name = '';
     try { name = buildFullName(env.DB ? await env.DB.prepare(`SELECT first_name, mi, last_name, suffix FROM users WHERE username = ?`).bind(p.username).first() : null); } catch (e) { /* the name is a courtesy */ }
-    const rows = [['Trainee', name || p.username], ['Username', p.username], ['Suite', p.item_label || p.item], ['Amount', money(p.amount, p.currency) + ' (' + p.currency + ')'],
+    const rows = [['Trainee', name || p.username], ['Username', p.username], [isSessionItem(p) ? 'For' : 'Suite', p.item_label || p.item], ['Amount', money(p.amount, p.currency) + ' (' + p.currency + ')'],
         ['Method', p.method], ...(p.intent_code ? [['Payment code', p.intent_code]] : []), ['Reference', p.reference], ...(p.sender_account ? [['Sent from', p.sender_account]] : []),
         ['Name on the payment', p.payer_name || '(not given)'], ['Submitted', manilaTime(p.submitted_at)]];
     // 🛡 the account's flag and the receipt screenshot (evidence only: the money must be in the Master Account's own history)
@@ -79,9 +79,9 @@ export async function onRequestGet({ request, env }) {
         const { p, link } = got, d = await details(env, p), u = new URL(request.url);
         const approve = link.action === 'approve';
         return page(approve ? 'Payment received?' : 'Payment not received?', `<p>${approve
-            ? `Check that this payment is in your ${esc(p.method)} account. Pressing the button unlocks <b>${esc(p.item_label || p.item)}</b> for ${esc(d.name)} at once.`
+            ? `Check that this payment is in your ${esc(p.method)} account. Pressing the button ${isSessionItem(p) ? 'confirms' : 'unlocks'} <b>${esc(p.item_label || p.item)}</b> for ${esc(d.name)} at once.`
             : `Pressing the button marks this payment as not received. Nothing is unlocked, ${esc(d.name)} sees that it could not be confirmed, and the account is flagged (a second rejection stops it paying).`}</p>${d.table}
-            <form method="POST" action="${esc(u.pathname + u.search)}"><button type="submit" class="${approve ? 'ok' : 'no'}">${approve ? 'Payment received: unlock' : 'Not received: reject'}</button></form>
+            <form method="POST" action="${esc(u.pathname + u.search)}"><button type="submit" class="${approve ? 'ok' : 'no'}">${approve ? (isSessionItem(p) ? 'Payment received: confirm the session' : 'Payment received: unlock') : 'Not received: reject'}</button></form>
             <p><small>Nothing has changed yet. This link works once and expires in 7 days.</small></p>`);
     } catch (e) { return msg('Please try again', 'Something went wrong on our side. Please open the link again in a minute. Nothing was changed.', 500); }
 }
@@ -97,7 +97,7 @@ export async function onRequestPost({ request, env }) {
             note: approve ? null : 'Not received (marked from the payment email)' });
         if (!out.ok) return msg('This payment was already decided', out.error + ' Nothing was changed.', 409);
         return approve
-            ? page('Unlocked', `<p><b>${esc(p.item_label || p.item)}</b> is now unlocked for ${esc(d.name)}. The payment is recorded as Verified in Finance.</p>${d.table}`)
+            ? page(isSessionItem(p) ? 'Confirmed' : 'Unlocked', `<p><b>${esc(p.item_label || p.item)}</b> is now ${isSessionItem(p) ? 'confirmed' : 'unlocked'} for ${esc(d.name)}. The payment is recorded as Verified in Finance.</p>${d.table}`)
             : page('Rejected', `<p>The payment is marked as not received. Nothing was unlocked. ${esc(d.name)} will see that it could not be confirmed.</p>${d.table}`);
     } catch (e) { return msg('Please try again', 'Something went wrong on our side. Please open the link again in a minute.', 500); }
 }

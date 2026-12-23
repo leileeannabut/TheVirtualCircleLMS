@@ -102,7 +102,7 @@ function signedIn() { return !!tvcSession(); }
 <main class="or-wrap">
     <div class="or-head">
         <div>
-            <div class="eyebrow">Platform Blueprint · for screen sharing</div>
+            <div class="eyebrow">Platform Blueprint</div>
             <h1><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/></svg>Welcome to The Virtual Circle VA Bootcamp</h1>
         </div>
         <div class="or-tools">
@@ -113,7 +113,7 @@ function signedIn() { return !!tvcSession(); }
             <button type="button" class="btn pri" id="orPdf" hidden onclick="downloadTrackPdf()" title="Download this track as a PDF, made from the live site">⬇ Download PDF</button>
         </div>
     </div>
-    <p class="or-tip" style="margin:-4px 0 14px;">Share this tab in Google Meet: nothing private is shown here. In the deck, ← → move between slides and Esc closes it.</p>
+    <p class="or-tip" style="margin:-4px 0 14px;">In the deck, ← → move between slides and Esc closes it.</p>
 
     <section class="bp-open">
         <h2 id="bpTitle">The Trainee blueprint</h2>
@@ -124,7 +124,7 @@ function signedIn() { return !!tvcSession(); }
 </main>
 
 <script>
-const PROGRAMS_LIVE = 'Legal VA Foundational Suite, Case Management Suite, Executive/Personal Assistant Suite, Property Damage Claims Suite, Medsum & Demand Suite and Lien Negotiator Suite';
+const PROGRAMS_LIVE = 'every Suite on the Training Hub has lessons you can start';
 
 /* The slides, in the Blueprint engine's own shape: { icon, title, points, where, tip }.
    The engine draws them, and builds the PDF from the same objects. */
@@ -139,7 +139,7 @@ trainee: [
   where: 'The main page of The Virtual Circle VA Bootcamp — Home on any section band brings you back to it.',
   tip: 'Bookmark the main page rather than a program: everything else opens from here, already signed in.' },
 { icon: '🔑', title: 'Register once, then log in once', points: [
-    'New to The Virtual Circle? Press Register on the log-in page and choose a username and password. Your account is ready straight away, so you can sign in as soon as you finish. The course is self-paced: start any time.',
+    'New to The Virtual Circle? Press Register on the log-in page and choose a username and password. You are signed in straight away. The course is self-paced: start any time.',
     'After that, press Log In on the main page and use your username and password. You land on Virtual Circle Training Hub.',
     "You won't be asked to sign in again inside a Program, REALeX or VAult: the portal signs you in for you.",
     'Your progress is saved to your account, not your browser, so you can pick up on any computer.',
@@ -147,15 +147,14 @@ trainee: [
   where: 'Log In on the main page (/trainee-login.html).',
   tip: 'Registered already but can’t sign in yet? Contact us — registering a second time makes a duplicate account that then has to be cleaned up.' },
 { icon: '📚', title: 'Find your program in Virtual Circle Training Hub', points: [
-    'Virtual Circle Training Hub lists every Virtual Circle program as a Track, with the training tools (🛠 REALeX, 📚 VAult, ☎️ RING CIRCLE, 🗂 CASE CIRCLE) on the banner above it.',
-    'Suites are grouped: Start Here: VA Foundations (the general beginner VA Foundational Suite, for any niche), Personal Injury Mastery, Cross-Practice Legal VA Mastery, and Multi-Niche Mastery (EA PA, Communication Mastery (marked Free Upskill), Client Matching Essentials Suite, the Coming Soon Social Media Management, Bookkeeping and Website Management Suites, and 📬 Your Daily Digest).',
-    'Request Access asks for a program; it shows Awaiting Admin Approval until an admin approves it.',
-    'Enter Program opens the program in a new tab, already signed in.',
-    'Completed: a program marked completed keeps Enter Program, so you can go back into it.',
-    'Coming Soon tracks are listed too, such as the new Closing Specialist Suite.',
+    'Virtual Circle Training Hub lists every Virtual Circle program as a Track, with the training tools (🛠 REALeX, 📚 VAult, ☎️ RING CIRCLE, 🗂 CASE CIRCLE) under Practice tools.',
+    'Suites are grouped: Start Here: VA Foundations (the general beginner VA Foundational Suite, for any niche), Personal Injury Mastery, Cross-Practice Legal VA Mastery, and Multi-Niche Mastery (EA PA, Communication Mastery (marked Free Upskill), Client Matching Essentials Suite, the Social Media Management, Bookkeeping and Website Management Suites, and 📬 Your Daily Digest).',
+    'The VA Foundational and Communication Mastery Suites are free: start there.',
+    'A locked Suite shows its price. Pay for it, or for the Full Suite, and it opens once your payment is confirmed.',
+    'Read the lessons opens the Suite. Each lesson shows what you have opened and passed.',
     'Programs open now: ' + PROGRAMS_LIVE + '.'],
   where: 'Virtual Circle Training Hub (/programs.html), straight after you log in.',
-  tip: 'A program you cannot open yet shows Request Access. Press it once and carry on; an admin sees the request.' },
+  tip: 'New here? Press Start lesson 1 in the banner at the top.' },
 { icon: '🎓', title: 'What you do inside your program', points: [
     '📚 Lessons: slides you move through one at a time, with Full screen. Work through each lesson at your own pace.',
     '▶ Videos and files: lecture videos and documents open right on the page, or in a new tab.',
@@ -163,7 +162,7 @@ trainee: [
     "🎯 Review Feedback: notes on your work — strengths, areas to build and what to focus on next.",
     '💬 Your feedback: rate the lessons and the training. You can send it anonymously.',
     '🎓 Certificate: unlocks when you complete the program.'],
-  where: 'Virtual Circle Training Hub → Enter Program, which opens in a new tab.',
+  where: 'Virtual Circle Training Hub → your Suite → Read the lessons.',
   tip: 'Leave the portal tab open. It is what signs you in to the Program, REALeX and VAult.' },
 { icon: '🛠', title: 'Practice on REALeX', points: [
     'REALeX lets you practice real work safely, with fictional cases, and save your scores to your record.',
@@ -171,9 +170,10 @@ trainee: [
     '📆 Calendaring Sims: Google Calendar for your program — book and manage the attorney’s week, then get instant AI feedback.',
     '✉️ Email Sims: triage a practice inbox, and answer emails like you would at work.',
     '⚖️ Docket, 🗂 Records and 🏛 E-Filing: docket court deadlines, request medical records and bills, and file with the court.',
+    'Client management systems: 17 practice systems, one for each niche, from LEAD CIRCLE to CARE CIRCLE. Practice freely, then try the 8 graded tasks.',
     "You're already signed in, so every run is saved under your name. My recent results shows your scores."],
   where: 'Virtual Circle Training Hub → REALeX (/simulators.html).',
-  tip: 'Put your name in when a Sim asks for it, or the run is practice only and the score is not saved.' },
+  tip: 'Not sure where to begin? Open the simulator that your lesson names.' },
 { icon: '🃏', title: 'Daily practice: Flash Cards, CASE CIRCLE and My Feedback', points: [
     '🃏 Flash Cards: the Daily Digest — one card a day from each deck: Rules, Trivia, Terminologies, Process and FAQs. Everyone gets the same card on the same day.',
     'Open a deck straight from its pill on the Flash Cards card in Virtual Circle Training Hub; Got it marks the cards you know (kept in this browser).',
@@ -199,9 +199,9 @@ trainee: [
   tip: "Do a day's activities on the day. Scores and AI feedback are far easier to act on while the lesson is fresh." },
 { icon: '🚀', title: "You're ready: your first steps", points: [
     '1. Bookmark The Virtual Circle VA Bootcamp.',
-    '2. Log In (or Register first: you can sign in right after).',
-    '3. In Virtual Circle Training Hub, request your program, then press Enter Program once it is approved.',
-    '4. Start your first open lesson.',
+    '2. Register, or Log In if you have an account.',
+    '3. In Virtual Circle Training Hub, press Start lesson 1.',
+    '4. Do its practice, then take the Knowledge Check.',
     '5. Try a Sim, and look around VAult.'],
   where: 'Log In on the main page, then pick your program in Virtual Circle Training Hub.',
   tip: 'Something not working? Contact us with your name, your username and a screenshot — that is everything we need to fix it.' }

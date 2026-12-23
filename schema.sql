@@ -26,6 +26,9 @@ CREATE INDEX IF NOT EXISTS payments_ref ON payments (reference);
 -- When each person was last here, kept past sign-out (functions/_last-active.js): used in DB; also made by the code on first use.
 CREATE TABLE IF NOT EXISTS last_active (username TEXT PRIMARY KEY, last_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS certificates (code TEXT PRIMARY KEY, username TEXT, full_name TEXT, topic_key TEXT, suite_name TEXT, issued_at TEXT, UNIQUE (username, topic_key));
+-- Facilitated sessions, weekends only (functions/_facilitated.js): used in TRAINING_DB; also made by the code on first use.
+CREATE TABLE IF NOT EXISTS facilitated_sessions (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL, day TEXT NOT NULL, hour INTEGER NOT NULL, topic TEXT NOT NULL, note TEXT, status TEXT NOT NULL DEFAULT 'Requested', link TEXT, reason TEXT, pay_by TEXT, created_at TEXT DEFAULT (datetime('now')), decided_at TEXT, decided_by TEXT);
+CREATE UNIQUE INDEX IF NOT EXISTS facilitated_slot ON facilitated_sessions (day, hour) WHERE status IN ('Requested', 'Accepted', 'Confirmed');
 CREATE TABLE IF NOT EXISTS prices (item TEXT PRIMARY KEY, php INTEGER, usd INTEGER, php_was INTEGER, usd_was INTEGER, updated_by TEXT, updated_at TEXT);
 CREATE TABLE IF NOT EXISTS payment_settings (key TEXT PRIMARY KEY, value TEXT, updated_by TEXT, updated_at TEXT);
 -- Sign-up follow-through (functions/_follow-through.js, functions/_lesson-opens.js): used in TRAINING_DB; also made by the code on first use.

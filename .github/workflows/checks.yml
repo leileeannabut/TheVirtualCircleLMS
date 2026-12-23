@@ -144,6 +144,10 @@ jobs:
         run: node --no-warnings .github/scripts/email-scorecard.mjs
       - name: Sign-up follow-through (who gets the reminder emails and who never does, the four emails at their gaps and once each, stops on progress / unsubscribe / a closed account, limits a run and a day, no mail set up is a quiet no-op, the switch, the test email)
         run: node --no-warnings .github/scripts/follow-through.mjs
+      - name: The next step for each trainee (start, continue or next lesson on the Training Hub and after a Knowledge Check; own rows only; a locked lesson is marked)
+        run: node --no-warnings .github/scripts/my-path.mjs
+      - name: Facilitated sessions (weekends only, one person an hour, the fee at checkout, the owner's emails)
+        run: node --no-warnings .github/scripts/facilitated.mjs
       - name: Learner emails (the away reminder at 7, 14 and 30 days, the weekly summary, milestones, announcements to everyone; one automatic email an address a day with the follow-through, unsubscribe by kind and for all, limits, outages, no mail set up is a quiet no-op)
         run: node --no-warnings .github/scripts/learner-mail.mjs
       - name: Email through the LMS Gmail (the Apps Script and the site's mail helper; which service, the password, the daily limit and its reserve for payment emails, batches given back, refused vs failed)
@@ -188,6 +192,18 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
         run: node .github/scripts/lesson-player.cjs
+      - name: The practice simulators on a phone in Manila (dates, exact answers, a refresh, marking offline, forms that fit, each person's own docket)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/lab-phone.cjs
+      - name: Facilitated sessions on a phone (pick a weekend hour, accept, pay, join)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node --no-warnings .github/scripts/facilitated-ui.cjs
+      - name: The Front Desk tour for a new trainee (phone and desktop)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/front-desk.cjs
       - name: Email practice opens where the step needs it (?email= a scenario, ?inbox= an inbox)
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules

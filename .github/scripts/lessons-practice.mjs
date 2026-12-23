@@ -47,6 +47,10 @@ for (const entry of index) {
             if (packs.includes(p.pack)) ok(read(`simulators/lab-packs/${p.pack}.json`).lesson === entry.slug, `${entry.slug}: pack ${p.pack} points back at this lesson`);
         }
         const href = PT.hrefOf(p, entry.track);
+        // a link to one graded task or one email opens something that is really there
+        const task = /^\/simulators\/([a-z]+)-circle\.html\?task=(\d+)/.exec(p.href || ''), mail = /email-replies\.html\?email=(\w+)/.exec(p.href || '');
+        if (task) ok(+task[2] >= 1 && +task[2] <= 8 && fs.existsSync(`simulators/${task[1]}-circle.html`) && task[1] === p.tool, `${entry.slug}: ${p.href} opens a task of ${p.tool}`);
+        if (mail) ok(read('simulators/reply-packs/emails.json').emails.some((m) => m.id === mail[1]), `${entry.slug}: the practice email ${mail[1]} exists`);
         ok(href.startsWith('/') && !href.startsWith('//'), `${entry.slug}: the Practical opens a same-site address (${href})`);
     }
     // ▶ YouTube "Watch" slides: a real 11-character id, a title and the official channel it's from
@@ -78,7 +82,7 @@ for (const slug of kcFiles) {
 const TYPES = {
     sort: (t) => Array.isArray(t.buckets) && t.buckets.length >= 2 && t.items.length >= 3 && t.items.every((i) => i.text && Number.isInteger(i.bucket) && i.bucket >= 0 && i.bucket < t.buckets.length),
     order: (t) => Array.isArray(t.steps) && t.steps.length >= 3 && t.steps.every((s) => typeof s === 'string' && s),
-    fields: (t) => Array.isArray(t.fields) && t.fields.length && t.fields.every((f) => f.label && Array.isArray(f.accept) && f.accept.length && (!f.kind || ['text', 'number', 'money', 'date'].includes(f.kind))),
+    fields: (t) => Array.isArray(t.fields) && t.fields.length && t.fields.every((f) => f.label && Array.isArray(f.accept) && f.accept.length && (!f.kind || ['text', 'exact', 'number', 'money', 'date'].includes(f.kind))),
     spot: (t) => Array.isArray(t.segments) && t.segments.length >= 3 && t.segments.some((s) => s.bad) && t.segments.some((s) => !s.bad),
     match: (t) => Array.isArray(t.pairs) && t.pairs.length >= 3 && t.pairs.every((p) => p.left && p.right) && new Set(t.pairs.map((p) => p.right)).size === t.pairs.length,
     choose: (t) => Array.isArray(t.options) && t.options.length >= 2 && t.options.filter((o) => o.best).length === 1 && t.options.every((o) => o.text && o.feedback),
@@ -90,6 +94,9 @@ for (const id of packs) {
     const pk = read(`simulators/lab-packs/${id}.json`);
     ok(/^[a-z0-9-]+$/.test(id) && pk.title && pk.lesson && Array.isArray(pk.tasks) && pk.tasks.length >= 3, `${id}: a title, its lesson and at least 3 tasks`);
     ok(index.some((e) => e.slug === pk.lesson), `${id}: its lesson exists (${pk.lesson})`);
+    // marking without the coach: every criterion has words to look for, and the sample answer earns full marks
+    for (const [n, t] of pk.tasks.entries()) if (t.type === 'write') for (const c of t.rubric) { const ks = c.keywords || [], hit = ks.filter((x) => t.model.toLowerCase().includes(String(x).toLowerCase())).length;
+        ok(ks.length && Math.round(c.points * Math.min(1, hit / Math.max(1, Math.ceil(ks.length / 2)))) === c.points, `${id} task ${n + 1}: "${c.criterion}" has key words, and the sample answer earns it`); }
     for (const [n, t] of pk.tasks.entries()) ok(TYPES[t.type] && TYPES[t.type](t) && t.title && t.prompt, `${id} task ${n + 1} (${t.type}): well formed`);
 }
 

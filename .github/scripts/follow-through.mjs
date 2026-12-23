@@ -85,7 +85,7 @@ const add = (username, { status = 'Approved', type = 'Trainee', email, first = '
     acc.prepare(`INSERT INTO users (username, first_name, last_name, email, status, user_type, batch_id, password, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
         .run(username, first, last, email === undefined ? `${username}@example.com` : email, status, type, batch, password, created ? sqlTime(created) : null);
 add('ann'); add('nulltype', { type: null }); add('olddate', { created: null });
-add('asker'); add('holder', { first: 'Hol', last: 'Der' }); add('suiteholder'); add('lessonholder'); add('paid');
+add('asker'); add('holder', { first: 'Hol', last: 'Der' }); add('suiteholder'); add('lessonholder'); add('paid'); add('gifted');
 add('late', { status: 'Pending' }); add('latepw', { password: 'set-password:abc' });
 add('cat', { status: 'Pending' }); add('dan', { status: 'Rejected' }); add('eve', { status: 'Suspended' }); add('rev', { status: 'Revoked' });
 add('boss', { type: 'Admin' }); add('nomail', { email: '' }); add('badmail', { email: 'not-an-email' }); add('newpw', { password: 'set-password:abc' });
@@ -114,6 +114,7 @@ INSERT INTO drafting_drafts VALUES ('p_drafting'); INSERT INTO certificates VALU
 INSERT INTO trainee_topic_access VALUES ('p_passed', 'CM TRAINING', 'Passed');
 INSERT INTO trainee_topic_access VALUES ('asker', 'CM TRAINING', 'Pending');
 INSERT INTO trainee_topic_access VALUES ('holder', 'CM TRAINING', 'Approved');
+INSERT INTO trainee_topic_access VALUES ('gifted', 'CM TRAINING', 'Approved');
 INSERT INTO suite_access VALUES ('suiteholder', 'Approved');
 CREATE TABLE trainee_lesson_access (trainee_username TEXT, lesson_slug TEXT, status TEXT);
 INSERT INTO trainee_lesson_access VALUES ('lessonholder', 'some-lesson', 'Approved');
@@ -121,13 +122,15 @@ CREATE TABLE payments (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT, item
 INSERT INTO payments (username, item, amount, method, status) VALUES ('paid', 'suite', 150000, 'GCash', 'Verified');
 INSERT INTO payments (username, item, amount, method, status) VALUES ('asker', 'suite', 150000, 'GCash', 'Submitted');
 INSERT INTO community_members (email, emails_off) VALUES ('CIRC@example.com', 1);`);
+// (given access by hand: these two have signed in since, 'gifted' never has)
+acc.exec(`CREATE TABLE last_active (username TEXT PRIMARY KEY, last_at TEXT NOT NULL); INSERT INTO last_active VALUES ('holder', '2026-01-01'), ('lessonholder', '2026-01-01');`);
 await g.ensureGrowthTables(env.TRAINING_DB);
 trn.prepare(`INSERT INTO growth_leads (email, status, consent_at) VALUES ('lead@example.com', 'unsubscribed', '2026-01-01')`).run();
 
 const BASE = 'https://portal.example';
 const run = (when, opts = {}) => ft.runFollowThrough(env, BASE, { manual: true, now: when, ...opts });
 // the people who should get the whole sequence if nothing changes
-const PLAIN = ['ann', 'nulltype', 'olddate', 'asker', 'odd', ...BACKLOG];
+const PLAIN = ['gifted', 'ann', 'nulltype', 'olddate', 'asker', 'odd', ...BACKLOG];
 const HOLDERS = ['holder', 'suiteholder', 'lessonholder', 'paid'];
 const NEVER = ['cat', 'dan', 'eve', 'rev', 'boss', 'nomail', 'badmail', 'newpw', 'lead', 'circ', ...HOLDERS, ...SIGNALS.map((s) => 'p_' + s)];
 
@@ -140,6 +143,9 @@ check(!row('cat') && !row('dan') && !row('eve') && !row('rev') && !row('boss') &
 check(!!row('nulltype') && !!row('olddate') && !!row('fresh'), 'taken in: an account with no user type (a trainee), one with no sign-up date, and a brand-new one');
 for (const s of SIGNALS) check(row('p_' + s).status === 'already' && row('p_' + s).next_at === null, `someone who had already started never enters the sequence: ${s}`);
 check(HOLDERS.every((n) => row(n).status === 'subscribed' && row(n).next_at === null), 'a subscriber never enters it: an unlocked training, the Full Suite, a single unlocked lesson, a confirmed payment');
+check(row('gifted').status === 'active', 'still in: someone given access by hand, with no payment, who has never signed in');
+trn.prepare(`UPDATE signup_followup SET status = 'subscribed', next_at = NULL, stopped_at = enrolled_at WHERE username = 'gifted'`).run();   // how older runs wrote them down
+{ const again = await run(at(0, 0)); check(row('gifted').status === 'active' && row('gifted').next_at && again.enrolled === 1 && row('holder').status === 'subscribed', 'and one set aside as a subscriber before comes back in, once; a real subscriber does not'); }
 check(row('asker').status === 'active', 'still in: someone who only asked for an unlock, or whose payment is not confirmed');
 check(row('twin1').status === 'active' && row('twin2').status === 'duplicate', 'two accounts with one email address: the older one is in, the other is set aside');
 check(r.enrolled === one(`SELECT COUNT(*) AS n FROM signup_followup WHERE status IN ('active', 'unsubscribed')`).n && r.aside.already === SIGNALS.length && r.aside.subscribed === HOLDERS.length && r.aside.duplicate === 1,

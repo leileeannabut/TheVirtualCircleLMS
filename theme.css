@@ -660,3 +660,7 @@ body.auth-uni[data-role="register"] .auth-form-side { padding-bottom: 48px; }
     .pn-scroll { overflow: visible; }
     .tvc-footer { background: none; color: #334155; border-top: 1px solid #cbd5e1; }
 }
+
+/* the picture sits in the middle of its tile */
+.hc-icon { display: grid !important; place-items: center; flex: none; }
+.hc-icon .tvc-ico { margin: 0 !important; }

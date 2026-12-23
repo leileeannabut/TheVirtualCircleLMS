@@ -93,7 +93,7 @@ const PortalNav = {
     ],
     // Inside a course's frame, only the way back to the Simulators hub makes sense.
     EMBEDDED_LINKS: [
-        ['sims', '/simulators.html', 'Simulators']
+        ['sims', '/simulators.html', 'REALeX']
     ],
     embedded() { try { return window.self !== window.top; } catch (e) { return true; } },
     // Back to the previous portal page; a page opened fresh (new tab, bookmark) goes to its parent instead.
@@ -278,7 +278,7 @@ window.addEventListener('scroll', () => PortalNav.closeMenus(), true);
 // floating one is added. The Checks workflow also fails any page without one. The sign-in
 // and registration pages have their own "← Go to Main Portal" (.back-link), so they get none.
 (function () {
-    const PARENT = { '/core.html': '/programs.html', '/progress.html': '/core.html', '/registration.html': '/index.html?stay=1', '/blueprint.html': '/index.html?stay=1', '/orientation.html': '/index.html?stay=1', '/referrals.html': '/core.html', '/attendance.html': '/core.html', '/growth.html': '/core.html' };
+    const PARENT = { '/core.html': '/programs.html', '/progress.html': '/core.html', '/registration.html': '/index.html?stay=1', '/blueprint.html': '/index.html?stay=1', '/orientation.html': '/index.html?stay=1', '/referrals.html': '/core.html', '/facilitated.html': '/core.html', '/attendance.html': '/core.html', '/growth.html': '/core.html' };
     function ensureBack() {
         // Cloudflare serves pages without ".html" too (/, /index, /programs): the main page never gets one.
         const path = location.pathname.replace(/\/$/, '/index.html').replace(/^(\/[^.]*[^/.])$/, '$1.html');

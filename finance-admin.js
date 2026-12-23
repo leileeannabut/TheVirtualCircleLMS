@@ -93,7 +93,7 @@
         return out;
     }
     const say = (id, t, good) => { const el = document.getElementById(id); if (el) { el.textContent = t; el.className = 'fi-msg ' + (good ? 'good' : 'bad'); } };
-    const itemName = (item) => item === 'suite' ? 'Full Suite' : item.startsWith('topic:') ? ((topics.find((t) => 'topic:' + t.key === item) || {}).name || item.slice(6))
+    const itemName = (item) => item === 'suite' ? 'Full Suite' : /^session/.test(item) ? 'Facilitated session' : item.startsWith('topic:') ? ((topics.find((t) => 'topic:' + t.key === item) || {}).name || item.slice(6))
         : ((lessons.find((l) => 'lesson:' + l.slug === item) || {}).title || item.slice(7));
 
     function overview() {
@@ -117,6 +117,7 @@
           <div class="fi-kpis">
             <div class="fi-kpi"><span>Full Suite sales</span><b>${both(s.byKind.suite)}</b></div>
             <div class="fi-kpi"><span>Suite sales</span><b>${both(s.byKind.topic)}</b></div>
+            <div class="fi-kpi"><span>Facilitated sessions</span><b>${both(s.byKind.session || { PHP: 0, USD: 0 })}</b></div>
           </div>
           ${months.length ? `<div class="fi-h">Peso revenue by month</div><div class="fi-bars">${months.map((m) => `<div class="fi-bar"><span>${money(s.byMonth[m].PHP, 'PHP')}</span><i style="height:${Math.round(s.byMonth[m].PHP / max * 100)}%"></i></div>`).join('')}</div>
             <div class="fi-axis">${months.map((m) => `<span>${new Date(m + '-01T00:00:00').toLocaleString([], { month: 'short', year: '2-digit' })}</span>`).join('')}</div>` : ''}
@@ -181,6 +182,7 @@
           <div class="fi-scroll"><table class="fi-table">${head}<tbody>${priceRow('suite', '♛ Full Suite (everything)')}</tbody></table></div>
           ${Object.entries(data.sales || {}).map(([item, s]) => `<p class="fi-note">🏷 <b>On sale: ${esc(s.label)}</b> (${item === 'suite' ? 'Full Suite' : esc(item.replace('topic:', ''))}). The price above is the regular one; the sale is taken off it, and ends by itself. <button class="fi-btn ghost" onclick="fiStopSale('${esc(item)}')">End the sale now</button></p>`).join('')}
           <div class="fi-h">Suites</div><div class="fi-scroll"><table class="fi-table">${head}<tbody>${topics.map((t) => priceRow('topic:' + t.key, t.name + (nLessons(t.key) ? ` · ${nLessons(t.key)} lessons` : ''))).join('')}</tbody></table></div>
+          <div class="fi-h">Extras</div><div class="fi-scroll"><table class="fi-table">${head}<tbody>${priceRow('session', 'Facilitated session (one hour, weekends)')}</tbody></table></div>
           <div class="fi-msg" id="fi-p-msg"></div>`;
     }
 

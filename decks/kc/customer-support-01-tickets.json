@@ -7,7 +7,7 @@
    "options": [
     "The record of one customer's problem, from start to finish",
     "A discount for a customer",
-    "A list of all customers",
+    "A list of every customer who has ever written to the company",
     "A message that needs no answer"
    ],
    "answer": 0,
@@ -20,7 +20,7 @@
     "On hold",
     "New",
     "Pending",
-    "Solved"
+    "Solved, because you've already sent an answer"
    ],
    "answer": 2,
    "why": "It's the customer's turn."
@@ -29,7 +29,7 @@
    "id": "q3",
    "q": "Your manager must approve a refund before you can answer. Which status?",
    "options": [
-    "Pending",
+    "Pending, because the customer still needs an answer",
     "On hold",
     "Solved",
     "New"
@@ -42,7 +42,7 @@
    "q": "Which message is Urgent at Nimbus Home?",
    "options": [
     "\"I was charged twice\"",
-    "\"WHERE IS MY ORDER???\"",
+    "\"WHERE IS MY ORDER??? I ordered it three days ago!\"",
     "\"Can the app be blue?\"",
     "\"My smoke alarm doesn't beep when I test it\""
    ],
@@ -54,7 +54,7 @@
    "q": "What makes a ticket High, not Normal?",
    "options": [
     "Money, or a device that doesn't work at all",
-    "The customer uses capital letters",
+    "The customer writes in capital letters and wants an answer today",
     "The customer is new",
     "It arrived on a Monday"
    ],
@@ -91,7 +91,7 @@
    "options": [
     "\"Customer is annoying\"",
     "\"Something is wrong with it\"",
-    "\"He called, call back\"",
+    "\"Customer called again, sounded very annoyed, please call back soon\"",
     "\"Screen shows 90 degrees, house is cold, since yesterday's update\""
    ],
    "answer": 3,
@@ -103,7 +103,7 @@
    "options": [
     "The steps, and the link for next time",
     "Only a link",
-    "Only an apology",
+    "A long apology and a promise that it won't happen again",
     "A discount code"
    ],
    "answer": 0,
@@ -113,7 +113,7 @@
    "id": "q10",
    "q": "You need the model, the app version and a photo. How do you ask?",
    "options": [
-    "One question a day",
+    "One question at a time, so the customer isn't confused",
     "\"Send more information\"",
     "All three in one message, with where to find them",
     "Ask only for the photo"
@@ -125,7 +125,7 @@
    "id": "q11",
    "q": "Before you send a saved reply, what do you do?",
    "options": [
-    "Send it as it is",
+    "Send it as it is, because the team has already approved every word",
     "Change the name and first line, and remove what doesn't apply",
     "Make it longer",
     "Add three exclamation marks"

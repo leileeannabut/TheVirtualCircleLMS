@@ -9,7 +9,7 @@ import { ticketSession } from './api/ticket-login.js';
 // The admin pages: only a signed-in Admin gets them. Everyone else (a trainee, a visitor) receives none of the page: they are sent to
 // the admin sign-in, or, once ADMIN_DOOR is set and their browser has not come through the door, get the answer for a page that does
 // not exist (_utils.js). (handover: the internal handover notes, which name the Master Account and the admin sign-in.)
-const ADMIN_PAGES = [/^\/(core|attendance|progress|referrals|chat-inbox|feedback-admin|system|growth|community-admin|handover)(\.html)?\/?$/i,   // (growth: the Growth suite, its APIs the Master Account's only)
+const ADMIN_PAGES = [/^\/(core|facilitated|attendance|progress|referrals|chat-inbox|feedback-admin|system|growth|community-admin|handover)(\.html)?\/?$/i,   // (growth: the Growth suite, its APIs the Master Account's only)
     // Trainer material (model answers, finished examples): trainers only. Trainees get only what they work from.
     /^\/simulators\/drafting\/trainers\//i,
     // The attendance Google Sheet's Apps Script (attendance.html's 📋 Copy the sheet script): for the trainers who set the sheet up.

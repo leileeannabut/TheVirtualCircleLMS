@@ -29,7 +29,7 @@
     if (params.get('embed') === '1') document.body.classList.add('embed');
     if (params.get('from') === 'hub') {   // opened from a lesson card: the way back is the Training Hub
         const back = document.querySelector('.dk-back');
-        if (back) { back.href = '/programs.html'; back.textContent = '\u2190 Back to Training Hub'; }
+        if (back) { back.href = '/programs.html'; back.innerHTML = '\u2190 Back<span class="dk-w"> to Training Hub</span>'; }
     }   // inside a Training Directory card's slide window
 
     function block(b) {
@@ -63,8 +63,8 @@
     // the extra row a Practical or Knowledge Check slide carries under its body
     function actionsHtml(s, layout) {
         if (layout === 'practice' && s.practice && PT) {
-            const href = PT.hrefOf(s.practice, deck.track);
-            return href ? `<div class="sl-actions"><a class="sl-go" href="${esc(href)}" data-act="1">Open ${esc(PT.labelOf(s.practice))} &rarr;</a>
+            const href = PT.hrefOf(s.practice, deck.track, slug);
+            return href ? `<div class="sl-actions"><a class="sl-go" href="${esc(href)}" target="_blank" rel="noopener" data-act="1">Open ${esc(PT.labelOf(s.practice))} &rarr;</a>
                 <span class="sl-go-note">Opens in a new tab. Come back here for the Knowledge Check.</span></div>` : '';
         }
         if (layout === 'kc') return `<div class="sl-actions"><button type="button" class="sl-go" data-kc="1" data-act="1">Start the Knowledge Check &rarr;</button><span class="sl-go-note" id="kc-mine"></span></div>`;
@@ -147,6 +147,7 @@
         const st = $('dk-stage');
         st.innerHTML = slideHtml(s, idx, total);
         fit(st);
+        if (idx === total - 1 && total > 1) Next.last(st, idx);
         $('dk-wrap').scrollTop = 0;
         const left = minutesLeft(idx);
         $('dk-count').innerHTML = `${idx + 1} / ${total}${Parts.label(idx) || (left ? `<small>about ${left} min left</small>` : '')}`;
@@ -300,6 +301,18 @@
     }
 
 
+    // ➡️ What comes after this lesson: the next one in its Suite, or the way back to the Training Hub (/api/my-path)
+    const Next = (function () {
+        let ask = null;
+        const link = (cls) => (ask = ask || fetch('/api/my-path?after=' + encodeURIComponent(slug), { credentials: 'include', cache: 'no-store' }).then((r) => r.json()).catch(() => ({})))
+            .then((d) => { const n = d && d.success && d.next && d.next.open ? d.next : null;
+                return n ? `<a class="${cls}" target="_top" data-act="1" href="/decks/deck.html?d=${encodeURIComponent(n.slug)}&amp;from=hub">Next lesson: ${esc(n.title)} &rarr;</a>`
+                    : `<a class="${cls}" target="_top" data-act="1" href="/programs.html">Back to the Training Hub &rarr;</a>`; });
+        // the last slide says it too
+        function last(st, i) { link('sl-go').then((h) => { if (idx === i && !st.querySelector('.sl-actions')) { const s = st.querySelector('.sl-num'); if (s) s.insertAdjacentHTML('beforebegin', `<div class="sl-actions">${h}</div>`); } }); }
+        return { link, last };
+    })();
+
     // ✅ The Knowledge Check, over the deck: questions from /api/kc (a new order each time, no answers), graded there and saved
     // to the learner's record; the review shows each answer with why.
     const KC = (function () {
@@ -354,7 +367,8 @@
                     <ol class="kc-review">${d.review.map((x) => `<li class="${x.right ? 'ok' : 'no'}"><b>${esc(x.q)}</b>
                         <span>${x.right ? '✓' : '✕'} Your answer: ${esc(x.chosenText || '—')}</span>${x.right ? '' : `<span class="kc-right">Correct answer: ${esc(x.answerText)}</span>`}
                         ${x.why ? `<small>${esc(x.why)}</small>` : ''}</li>`).join('')}</ol>
-                    <div class="kc-nav"><button type="button" class="kc-btn ghost" data-k="close">Back to the lesson</button><button type="button" class="kc-btn gold" data-k="again">Try again</button></div>`);
+                    <div class="kc-nav"><button type="button" class="kc-btn ghost" data-k="close">Back to the lesson</button><button type="button" class="kc-btn ${d.passed ? 'ghost' : 'gold'}" data-k="again">Try again</button></div>`);
+                if (d.passed) { const nav = box.querySelector('.kc-nav'); Next.link('kc-btn gold').then((h) => { if (h && nav.isConnected) nav.insertAdjacentHTML('beforeend', h); }); }
             } catch (e) { shell(`<p class="kc-wait">${esc(e.message)}</p><div class="kc-nav"><button type="button" class="kc-btn" data-k="retry">Try again</button></div>`); }
         }
         function onClick(e) {
@@ -494,16 +508,20 @@
 
     if (!slug) { $('dk-stage').innerHTML = '<div class="dk-empty">No deck chosen. Open one from All decks.</div>'; $('dk-name').textContent = 'Training Decks'; return; }
     fetch(`/decks/data/${slug}.json`, { credentials: 'include' })
-        .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then((r) => { if (!r.ok) throw new Error(r.status === 403 ? 'locked' : r.status); return r.json(); })
         .then((d) => {
             deck = d;
             if (!Array.isArray(deck.slides) || !deck.slides.length) throw new Error('empty');
             document.title = `${deck.title} · The Virtual Circle`;
             $('dk-name').textContent = deck.course ? `${deck.course} · ${deck.title}` : deck.title;
             Quick.load(deck.slides); timeSlides(); Parts.load(deck.slides); Narrator.mount();
+            const kcAt = params.get('at') === 'kc' ? deck.slides.findIndex((s) => s.layout === 'kc') : -1;   // back from the Practical: straight to the check
+            if (kcAt > 0) { show(kcAt); return; }
             show((parseInt(params.get('s'), 10) || 1) - 1);
             offerPlace();
             // (no download: the decks are watched here only, never handed out as files)
         })
-        .catch(() => { $('dk-stage').innerHTML = '<div class="dk-empty">This deck could not be loaded. Go back to All decks and try again.</div>'; $('dk-name').textContent = 'Training Decks'; });
+        .catch((e) => { $('dk-stage').innerHTML = e && e.message === 'locked'
+            ? '<div class="dk-empty"><div>🔒 This lesson is locked. Unlock its Suite on the <a href="/programs.html" target="_top">Training Hub</a> to open it.</div></div>'
+            : '<div class="dk-empty">This lesson could not be loaded. Go back and try again.</div>'; $('dk-name').textContent = 'Training Decks'; });
 })();
