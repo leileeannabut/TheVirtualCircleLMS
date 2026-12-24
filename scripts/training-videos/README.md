@@ -27,4 +27,4 @@ The short mystery that opens a story lesson. The people and rooms are drawn by `
 - `python voice.py 0 4 <lesson>.txt` (to `3 4`): records the lines, as above. Then `python3 plan.py <lesson>.txt` sets the timing.
 - `node scenes.cjs <lesson> 0 4 test`: one picture of each scene, to look at first. Without `test` (`0 4` to `3 4`): every frame.
 - `python3 join.py <lesson> ../../../decks/video/<lesson slug> <file name>`: the music and sounds (`audio.py`), captions (`caps.py`), video and first picture.
-- Needs `fonts/gabarito.woff2` and `fonts/figtree.woff2` (Google Fonts, Open Font License) and an empty `blank.html` beside the scripts.
+- Needs `fonts/gabarito.woff2` and `fonts/figtree.woff2` (Google Fonts, Open Font License) beside the scripts.
