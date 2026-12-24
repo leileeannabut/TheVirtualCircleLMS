@@ -38,7 +38,7 @@
 .vl *{box-sizing:border-box}.vl [role=status]{scroll-margin-top:120px;outline:none}.vl-wrap{padding:40px 16px;background:var(--tvc-cream,#fffdf3)}
 .vl h2{margin:0 0 6px;font:800 26px/1.2 var(--font-display,'Outfit',sans-serif);color:#0f1b4d;letter-spacing:0;text-align:left}.vl p{margin:0 0 16px;color:#434d74;font-size:16px;max-width:none}
 .vl form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0;padding:0;background:none;border:0;box-shadow:none}
-.vl.vl form label{display:grid;gap:5px;font-weight:700;font-size:14px;line-height:1.5;text-transform:none;letter-spacing:0;color:#0f1b4d;margin:0}.vl .full{grid-column:1/-1}
+.vl.vl form label{display:grid;gap:5px;font-weight:700;font-size:14px!important;line-height:1.5;text-transform:none;letter-spacing:0;color:#0f1b4d;margin:0}.vl .full{grid-column:1/-1}
 .vl input[type=text],.vl input[type=email],.vl textarea{width:100%;min-width:0;margin:0;padding:12px;border:1.5px solid #8f8bb3;border-radius:10px;background:#fff;color:#0f1b4d;font:500 16px/1.3 inherit;font-family:inherit}
 .vl textarea{min-height:76px;resize:vertical}.vl input:focus-visible,.vl textarea:focus-visible,.vl button:focus-visible,.vl a:focus-visible{outline:3px solid #f5b915;outline-offset:2px}
 .vl.vl form .ck{display:flex;gap:10px;align-items:flex-start;font-weight:500;color:#434d74}.vl .ck input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:#2545d3}
