@@ -39,9 +39,10 @@ const LEADS = { success: true, total: 2, counts: {}, sources: [], leads: [
         const shot = async (p, n, full) => { if (SHOTS) await p.screenshot({ path: `${SHOTS}/${name}-${n}.png`, fullPage: !!full }); };
         const leave = async (p) => { await p.evaluate(() => { const real = Date.now; Date.now = () => real() + 60000; }); await p.evaluate(() => document.dispatchEvent(new MouseEvent('mouseout', { bubbles: true, clientY: -1 }))); await p.waitForTimeout(150); };
 
-        for (const f of ['/index.html', '/start.html', '/bootcamp.html', '/community.html', '/jobs.html', '/red-flags.html', '/employers.html']) {
+        for (const f of ['/index.html', '/start.html', '/bootcamp.html', '/community.html', '/jobs.html', '/red-flags.html', '/employers.html', '/blueprint.html', '/certificate.html', '/trainee-login.html']) {
             const { p, sent, cx } = await open(f);
             check(sent.visits.length === 1 && sent.visits[0].sid && await p.locator('.vl-wrap form').count() === 1 && await wide(p) <= 0, `${name}: ${f} counts the visit and has the form, nothing wider than the screen (${await wide(p)})`);
+            check(await p.evaluate(() => [...document.querySelectorAll('.vl-wrap label:not(.trap *)')].every((l) => { const c = getComputedStyle(l); return c.textTransform === 'none' && c.fontSize === '14px'; })), `${name}: ${f} does not restyle the form's labels`);
             await p.locator('.vl-wrap').scrollIntoViewIfNeeded(); await shot(p, 'form-' + f.slice(1, -5)); await cx.close();
         }
         {   // the form
@@ -60,9 +61,13 @@ const LEADS = { success: true, total: 2, counts: {}, sources: [], leads: [
             check(await p.locator('dialog.vl-pop').count() === 0, `${name}: Escape closes it and it does not come back`);
             await p.reload(); await p.waitForTimeout(300); await leave(p); check(await p.locator('dialog.vl-pop').count() === 0, `${name}: nor on the next page`); await cx.close();
         }
-        for (const [f, who, what] of [['/hire.html', null, 'a page with its own form asks only in the pop-up'], ['/index.html', { username: 'ann', userType: 'Trainee', fullName: 'Ann' }, 'somebody signed in is counted but never asked']]) {
+        for (const [f, who, what] of [['/hire.html', null, 'a page with its own form asks only in the pop-up'], ['/registration.html', null, 'so does Register'], ['/index.html', { username: 'ann', userType: 'Trainee', fullName: 'Ann' }, 'somebody signed in is counted but never asked']]) {
             const { p, sent, cx } = await open(f, who); const none = await p.locator('.vl-wrap').count() === 0; await p.evaluate(() => scrollTo(0, 0)); await leave(p);
             check(sent.visits.length === 1 && none && await p.locator('dialog.vl-pop').count() === (who ? 0 : 1), `${name}: ${what}`); await cx.close();
+        }
+        {   // a signed-in page
+            const { p, sent, cx } = await open('/simulators.html'); const kept = await p.evaluate(() => Object.keys(localStorage).filter((k) => /^tvc_(f|lead)/.test(k)));
+            check(sent.visits.length === 1 && /^q/.test(sent.visits[0].sid) && !kept.length && await p.locator('.vl').count() === 0, `${name}: a simulator page is counted, keeps nothing in the browser and asks nothing`); await cx.close();
         }
         {   // the dashboard
             const { p, sent, cx } = await open('/visitors.html', { username: 'MASTERLEI', userType: 'Admin', fullName: 'Master', batchId: 'B1' });

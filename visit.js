@@ -5,14 +5,18 @@
 //   data-form="va"      wants to train: gets a free first lesson
 //   data-form="client"  wants to hire: tells us what they need
 //   data-form="none"    with data-popup="client": the pop-up only (the page has its own form)
-//   data-before="#id"   where the form goes (default: before the page's footer)
+//   data-before="#id"   where the form goes (default: before the page's footer, or after its <main>)
+//   data-quiet          a signed-in page (the simulators, the chat): counts it without funnel.js and keeps nothing in the browser
 // The pop-up opens at most once every 14 days, never for somebody signed in, never after a form on the page was sent or is being
 // filled in, and never twice on one page.
 (function () {
     'use strict';
-    const me = document.currentScript, F = window.VCFunnel;
-    if (window.VCVisit || !me || !F) return;
+    const me = document.currentScript;
+    if (window.VCVisit || !me) return;
     const ls = { get: (k) => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* blocked */ } } };
+    // (quiet: the id and source this browser already has from the public pages, or an id for this one visit; nothing is written)
+    const F = 'quiet' in me.dataset ? { sid: () => (/^[A-Za-z0-9_-]{12,40}$/.test(ls.get('tvc_fsid')) ? ls.get('tvc_fsid') : 'q' + Array.from({ length: 3 }, () => Math.random().toString(36).slice(2, 9).padEnd(7, '0')).join('')), src: () => ls.get('tvc_fsrc') || 'direct' } : window.VCFunnel;
+    if (!F) return;
     window.VCVisit = true;
     try {
         fetch('/api/visits', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, credentials: 'same-origin',
@@ -34,15 +38,16 @@
 .vl *{box-sizing:border-box}.vl [role=status]{scroll-margin-top:120px;outline:none}.vl-wrap{padding:40px 16px;background:var(--tvc-cream,#fffdf3)}
 .vl h2{margin:0 0 6px;font:800 26px/1.2 var(--font-display,'Outfit',sans-serif);color:#0f1b4d;letter-spacing:0;text-align:left}.vl p{margin:0 0 16px;color:#434d74;font-size:16px;max-width:none}
 .vl form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0;padding:0;background:none;border:0;box-shadow:none}
-.vl label{display:grid;gap:5px;font-weight:700;font-size:14px;color:#0f1b4d;margin:0}.vl .full{grid-column:1/-1}
+.vl.vl form label{display:grid;gap:5px;font-weight:700;font-size:14px;line-height:1.5;text-transform:none;letter-spacing:0;color:#0f1b4d;margin:0}.vl .full{grid-column:1/-1}
 .vl input[type=text],.vl input[type=email],.vl textarea{width:100%;min-width:0;margin:0;padding:12px;border:1.5px solid #8f8bb3;border-radius:10px;background:#fff;color:#0f1b4d;font:500 16px/1.3 inherit;font-family:inherit}
 .vl textarea{min-height:76px;resize:vertical}.vl input:focus-visible,.vl textarea:focus-visible,.vl button:focus-visible,.vl a:focus-visible{outline:3px solid #f5b915;outline-offset:2px}
-.vl .ck{display:flex;gap:10px;align-items:flex-start;font-weight:500;color:#434d74}.vl .ck input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:#2545d3}
+.vl.vl form .ck{display:flex;gap:10px;align-items:flex-start;font-weight:500;color:#434d74}.vl .ck input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:#2545d3}
 .vl .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .vl .go{display:inline-block;justify-self:start;padding:13px 22px;border:0;border-radius:12px;background:#f5b915;color:#0f1b4d;font:800 16px var(--font-body,'Plus Jakarta Sans',system-ui,sans-serif);text-decoration:none;cursor:pointer}.vl .go:hover{background:#ffc933}.vl .go:disabled{opacity:.6;cursor:default}
 .vl .msg{margin:0;font-weight:700;color:#b42318}.vl .msg:empty{display:none}
 dialog.vl-pop{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:18px;background:#fff;overflow:auto}dialog.vl-pop::backdrop{background:rgba(15,27,77,.6)}
 .vl-pop .vl{border:0;padding:26px}.vl-pop h2{padding-right:44px}.vl-x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:#f1eefb;color:#0f1b4d;font:700 22px/1 system-ui,sans-serif;cursor:pointer}
+@media print{.vl-wrap{display:none}}
 @media(max-width:560px){.vl{padding:22px 18px}.vl form{grid-template-columns:1fr}.vl .go{width:100%;text-align:center}}`;
     let styled = false, sent = false, n = 0;
     function box(kind) {
@@ -84,8 +89,8 @@ dialog.vl-pop{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px)
     }
     let inline = null;
     if (COPY[form]) {
-        const at = document.querySelector(before);
-        if (at) { inline = document.createElement('section'); inline.className = 'vl-wrap'; inline.setAttribute('aria-label', COPY[form].title); inline.appendChild(box(form)); at.parentNode.insertBefore(inline, at); }
+        const main = document.querySelector('main'), at = document.querySelector(before);
+        if (at || main) { inline = document.createElement('section'); inline.className = 'vl-wrap'; inline.setAttribute('aria-label', COPY[form].title); inline.appendChild(box(form)); if (at) at.parentNode.insertBefore(inline, at); else main.after(inline); }
     }
 
     // ---- the pop-up, when they are about to leave

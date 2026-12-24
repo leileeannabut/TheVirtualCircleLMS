@@ -105,11 +105,14 @@ check(!rows().some((x) => x.day === '2020-01-01'), 'visits older than 400 days a
 
 // ---- the pages
 const read = (f) => fs.readFileSync(f, 'utf8');
-for (const f of ['index', 'start', 'bootcamp', 'community', 'jobs', 'red-flags', 'join-circle', 'employers', 'hire', 'law-firms', 'registration', 'trainee-login', 'programs', 'flashcards', 'paid', 'decks/index', 'decks/deck']) {
-    const h = read(f + '.html');
-    if (!(h.includes('src="/visit.js"') && h.indexOf('src="/funnel.js"') > 0 && h.indexOf('src="/funnel.js"') < h.indexOf('src="/visit.js"') && h.split('/funnel.js"').length === 2)) check(false, f + '.html loads funnel.js once, then visit.js');
+const ADMIN = ['admin-login', 'attendance', 'chat-inbox', 'community-admin', 'core', 'facilitated', 'feedback-admin', 'growth', 'handover', 'progress', 'referrals', 'system', 'visitors'];
+const OTHER = ['offline', 'orientation'];   // (shown without a connection; sends straight on to the Blueprint)
+const every = [...fs.readdirSync('.'), ...fs.readdirSync('decks').map((f) => 'decks/' + f), ...fs.readdirSync('simulators').map((f) => 'simulators/' + f)].filter((f) => f.endsWith('.html')).map((f) => f.slice(0, -5));
+for (const f of every.filter((f) => !ADMIN.includes(f) && !OTHER.includes(f))) {   // (a new page without the counter fails here)
+    const h = read(f + '.html'), n = h.split('src="/visit.js"').length - 1, quiet = /visit\.js" defer data-quiet/.test(h), fun = h.indexOf('src="/funnel.js"');
+    if (n !== 1 || !v.cleanPath('/' + f) || (quiet ? false : !(fun > 0 && fun < h.indexOf('src="/visit.js"') && h.split('/funnel.js"').length === 2))) check(false, f + '.html is counted: visit.js once (after funnel.js, or quiet), and a name in PAGES');
 }
-check(['visitors.html', 'core.html', 'growth.html'].every((f) => !read(f).includes('visit.js"')), 'every public page counts its visitors; the admin pages do not');
+check(['visitors.html', 'core.html', 'growth.html'].every((f) => !read(f).includes('visit.js"')), `every page counts its visitors (${every.length - ADMIN.length - OTHER.length} pages); the admin pages do not`);
 check(/\|visitors\|/.test(read('functions/_middleware.js')) && read('functions/_growth-seo.js').includes("'/visitors'"), 'the dashboard is an admin page, kept out of search');
 console.log(failed ? `\n${failed} check(s) FAILED` : '\nAll visitor and lead checks passed.');
 process.exit(failed ? 1 : 0);

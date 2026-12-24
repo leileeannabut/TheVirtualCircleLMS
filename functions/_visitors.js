@@ -31,7 +31,17 @@ export const PAGES = {
     '/': 'Main page', '/start': 'Find your VA path (quiz)', '/bootcamp': 'Bootcamp', '/registration': 'Register', '/trainee-login': 'Trainee login',
     '/community': 'The Circle', '/join-circle': 'Join The Circle', '/jobs': 'Verified jobs', '/red-flags': 'Red-Flag Radar', '/about': 'About & FAQ', '/blog': 'Blog',
     '/employers': 'For employers', '/hire': 'Hire a VA', '/law-firms': 'For law firms',
-    '/programs': 'Training Hub (signed in)', '/flashcards': 'Flash cards (signed in)', '/decks': 'Lessons (signed in)', '/paid': 'Payment page'
+    '/blueprint': 'Blueprint', '/certificate': 'Certificate page', '/programs': 'Training Hub (signed in)', '/simulators': 'Simulators menu (signed in)', '/community-chat': 'Community Chat (signed in)', '/flashcards': 'Flash cards (signed in)', '/decks': 'Lessons (signed in)', '/paid': 'Payment page',
+    // the simulators (signed in): each by its page's own title
+    '/simulators/calendar': 'Calendaring', '/simulators/call': 'Call Sim', '/simulators/calsim': 'Schedule Board', '/simulators/campaign-circle': 'Campaign Circle',
+    '/simulators/care-circle': 'Care Circle', '/simulators/claimant-circle': 'Claimant Circle', '/simulators/client-circle': 'Client Circle', '/simulators/closing-circle': 'Closing Circle',
+    '/simulators/decree-circle': 'Decree Circle', '/simulators/demand-packet': 'Packet Assembly', '/simulators/docket': 'Due Date Workshop', '/simulators/drafting': 'Letter Workbench',
+    '/simulators/drive': 'Folder Blueprint', '/simulators/efiling': 'Filing Counter', '/simulators/email-replies': 'Email Replies', '/simulators/email': 'Mail Sorting Room',
+    '/simulators/estate-circle': 'Estate Circle', '/simulators/gcal-review': 'Trainee Evaluations', '/simulators/gcal': 'Basic Calendaring', '/simulators/lab': 'Skills Lab',
+    '/simulators/lead-circle': 'Lead Circle', '/simulators/ledger-circle': 'Ledger Circle', '/simulators/lemon-circle': 'Lemon Circle', '/simulators/lien-circle': 'Lien Circle',
+    '/simulators/mark-circle': 'Mark Circle', '/simulators/matter-circle': 'Matter Circle', '/simulators/my-evaluations': 'My Feedback', '/simulators/order-circle': 'Order Circle',
+    '/simulators/petition-circle': 'Petition Circle', '/simulators/realty-circle': 'Realty Circle', '/simulators/records': 'Records Chase', '/simulators/site-circle': 'Site Circle',
+    '/simulators/support-circle': 'Support Circle'
 };
 export function cleanPath(v) {
     let p = String(v || '').toLowerCase().split(/[?#]/)[0];
@@ -39,7 +49,7 @@ export function cleanPath(v) {
     p = p.replace(/\.html$/, '').replace(/\/+/g, '/').replace(/(.)\/$/, '$1');
     if (p === '/index') p = '/';
     if (p === '/decks/index' || p === '/decks/deck') p = '/decks';
-    if (p in PAGES) return p;
+    if (Object.hasOwn(PAGES, p)) return p;
     return /^\/(go|blog)\/[a-z0-9][a-z0-9-]{0,59}$/.test(p) ? p : '';
 }
 export const pageName = (p) => PAGES[p] || (p.startsWith('/go/') ? 'Funnel: ' + p.slice(4) : p.startsWith('/blog/') ? 'Blog: ' + p.slice(6).replace(/-/g, ' ') : p);
