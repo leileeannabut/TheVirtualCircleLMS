@@ -44,7 +44,11 @@
     .note { margin-top: .9cqw; font-size: 1.2cqw; color: #4a5a99; max-width: 70cqw; }
     .foot { margin-top: auto; width: 100%; display: flex; justify-content: space-between; align-items: flex-end; gap: 3cqw; font-size: 1.15cqw; color: #4a5a99; }
     .foot b { display: block; font-size: 1.5cqw; color: var(--tvc-ink); }
-    .foot .sig { border-top: .12cqw solid #9aa6d6; padding-top: .6cqw; min-width: 20cqw; }
+    .foot .sig { text-align: center; }
+    .foot .sig img { display: block; height: 4.6cqw; margin: 0 auto -.5cqw; }
+    .foot .sig .line { border-top: .12cqw solid #9aa6d6; padding-top: .6cqw; }
+    .foot > * { flex: 1 1 0; min-width: 0; } .foot > .seal { flex: none; }
+    .foot .code b.d { font-family: var(--font-body); margin-bottom: .5cqw; }
     .foot .code { font-family: var(--font-mono); text-align: right; }
     .seal { width: 9cqw; height: 9cqw; border-radius: 50%; display: grid; place-items: center; text-align: center; font-size: .95cqw; font-weight: 800; letter-spacing: .12em;
         color: var(--tvc-ink); background: radial-gradient(circle, #ffe38a, #f5b915 70%); box-shadow: 0 0 0 .4cqw #fff, 0 0 0 .55cqw #e9a908; text-transform: uppercase; line-height: 1.3; }
@@ -93,11 +97,11 @@
                 <div class="name">${esc(c.name)}</div>
                 <div class="for">has successfully completed the</div>
                 <div class="suite">${esc(c.suite)}</div>
-                <div class="note">including its lessons, hands-on practice and feedback, in the first multi-niche Legal VA Full Suite Bootcamp.</div>
+                <div class="note">including its lessons and Knowledge Checks, in the first multi-niche Legal VA Full Suite Bootcamp.</div>
                 <div class="foot">
-                    <div class="sig"><b>${esc(date(c.issuedAt))}</b>Date of completion</div>
+                    <div class="sig"><img src="/img/coach-lei-signature.svg" alt="Signature of Coach Lei A."><div class="line"><b>Coach Lei A.</b>The Virtual Circle VA Bootcamp</div></div>
                     <div class="seal" aria-hidden="true">Virtual<br>Circle<br>Certified</div>
-                    <div class="code">Certificate no.<b>${esc(c.code)}</b>Verify at ${esc(location.host)}/certificate.html</div>
+                    <div class="code"><span>Completed on</span><b class="d">${esc(date(c.issuedAt))}</b>Certificate no.<b>${esc(c.code)}</b>Verify at ${esc(location.host).replace(/\./g, '<wbr>.')}<wbr>/certificate.html</div>
                 </div>
             </div></article>
             <p class="check">&#10003; Verified: this certificate was issued by The Virtual Circle VA Bootcamp.</p>`;
