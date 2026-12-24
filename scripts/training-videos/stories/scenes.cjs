@@ -1,0 +1,8 @@
+// node scenes.cjs <name> part of [test] → fr/<name>/<i>/00000.jpg ("test": one picture a scene → look)
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),K=require('./kit.js');const [,,name,part,of,test]=process.argv,L=JSON.parse(fs.readFileSync(`plan-${name}.json`)),S=require(`./${name}.js`);
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1920,height:1080}});p.on('pageerror',e=>console.log(e.message));fs.writeFileSync('blank.html','<!doctype html><meta charset=utf-8>');await p.goto('file://'+path.resolve('blank.html'));await p.addStyleTag({content:K.CSS});let tot=0,acc=0;L.forEach(e=>tot+=e.n);
+for(const [i,e] of L.entries()){const mine=Math.min(of-1,Math.floor(acc*of/tot))==part;acc+=e.n;if(!mine||(process.env.ONLY&&!process.env.ONLY.split(',').includes(e.key)))continue;
+const [bg,html]=(e.chap?K.ch:S[e.key])({d:e.voice||e.dur,v:e.voice,kind:e.kind,title:e.title,n:e.clue,of:e.of});await p.evaluate(([bg,html])=>{document.body.innerHTML=`<div id="s" style="background:${bg}">${html}</div>`},[bg,html]);await p.evaluate(()=>{document.body.offsetWidth;return document.fonts.ready.then(()=>1)});await p.evaluate(()=>{window.AN=document.getAnimations();AN.forEach(a=>a.pause())});
+const dir=`fr/${name}/${i}`;fs.mkdirSync(dir,{recursive:true});const T=test?[Math.round(((e.voice||2)+(e.key==='guess'?1:0))*25*.97)]:Array.from({length:e.n},(_,x)=>x);
+for(const f of T){await p.evaluate(t=>{AN.forEach(a=>a.currentTime=t);return new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))},f*40);await p.screenshot({path:test?`look/${String(i).padStart(2,'0')}-${e.key}.jpg`:`${dir}/${String(f).padStart(5,'0')}.jpg`,type:'jpeg',quality:test?75:92})}}
+console.log('done',part);await b.close()})();
