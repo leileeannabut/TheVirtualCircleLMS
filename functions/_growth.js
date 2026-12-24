@@ -72,7 +72,7 @@ export const DEFAULTS = {
     canonical_url: '',          // e.g. https://www.yourdomain.com (blank: the address the request came in on)
     google_verification: '',    // the content="…" of Google Search Console's HTML-tag method
     bing_verification: '',      // the content="…" of Bing Webmaster Tools' msvalidate.01 tag
-    share_image: '/img/virtual-circle-logo.jpg',
+    share_image: '/img/share-card.jpg',   // 1200×630: what Messenger, Facebook, LinkedIn and WhatsApp show when a page's link is pasted
     ai_crawlers: true,          // allow GPTBot, ClaudeBot, PerplexityBot, Google-Extended, … in robots.txt
     indexnow: true,             // ping IndexNow (Bing, Yandex, Seznam, …) when a funnel or article is published
     default_funnel: '',         // the funnel the posts and emails link to (blank: /start, the quiz)
