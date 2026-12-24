@@ -69,7 +69,8 @@ export async function onRequestPost({ request, env }) {
 }
 
 // the Suites a visitor can buy (not the free programs and resources), with their list prices
-const NOT_SUITES = ['FREE UPSKILL PROGRAMS', 'FLASH CARDS', 'HANDOUTS', 'TRAINING TOOLS AND RESOURCES', 'OTHER RESOURCES'];
+const NOT_SUITES = ['FREE UPSKILL PROGRAMS', 'FLASH CARDS', 'HANDOUTS', 'TRAINING TOOLS AND RESOURCES', 'OTHER RESOURCES',
+    'REVISED CM TRAINING', 'REVISED EA PA TRAINING', 'CALENDAR MANAGEMENT TRAINING'];   // archived, with no lessons left in them: never advertised or sold (ARCHIVED_TOPICS in programs.html is the same three)
 export async function offers(db) {
     let topics = [], prices = [];
     try { topics = (await db.prepare(`SELECT key, name, sort_order FROM topics ORDER BY sort_order, name`).all()).results || []; } catch (e) { /* no topics table */ }

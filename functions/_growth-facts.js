@@ -87,7 +87,7 @@ export const FAQS = [
 // "a" or "an" before a word
 export const an = (w) => (/^[aeiou]/i.test(String(w || '').trim()) ? 'an ' : 'a ') + w;
 // The Suites the posts and articles feature first (the core legal VA niches), then every other Suite in the site's order
-export const FEATURED = ['AGENTIC AI', 'CM TRAINING', 'MEDSUM AND DEMAND', 'VA FOUNDATIONS', 'REVISED EA PA TRAINING', 'CALENDAR MANAGEMENT TRAINING', 'IMMIGRATION LAW', 'LITIGATION',
+export const FEATURED = ['AGENTIC AI', 'CM TRAINING', 'MEDSUM AND DEMAND', 'VA FOUNDATIONS', 'EA  PA TRAINING-OUTSOURCED MANP', 'IMMIGRATION LAW', 'LITIGATION',
     'PROPERTY DAMAGE', 'STANDARD TRAINING', 'LIEN NEGOTIATION', 'LIEN VERIFICATION', 'SETTLEMENTS CLOSING', 'HEALTH SUBRO', 'MASS TORT', 'FAMILY LAW', 'ESTATE PLANNING'];
 export const featuredFirst = (suites) => [...(suites || [])].sort((a, b) => {
     const i = FEATURED.indexOf(a.key), j = FEATURED.indexOf(b.key);
