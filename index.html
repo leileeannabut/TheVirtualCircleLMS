@@ -795,5 +795,7 @@ fetch('/api/me', { credentials: 'include', cache: 'no-store' }).then(r => r.json
     window.addEventListener('hashchange', function () { if (!location.hash && btn) btn.hidden = true; });
 })();
 </script>
+<!-- 👀 counts this page's visitors and asks for an email (visit.js) -->
+<script src="/visit.js" defer data-form="va" data-popup data-before="#feedback"></script>
 </body>
 </html>

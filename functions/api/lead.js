@@ -2,7 +2,11 @@
 // email, the funnel, the traffic source tag and the referral code it came with, and when consent was given. No IP address is
 // stored (a per-address limit is kept in this worker's memory only, for a few minutes).
 //
-// POST { email, firstName, consent: true, funnel: <slug>, src?, ref?, website (a trap field: must be empty) }   JSON, or the plain
+// Also the form and the pop-up on the site's own pages (/visit.js): page = the page it was sent from, kind = 'va' (someone who wants
+// to train) or 'client' (someone who wants to hire, with an optional note). A client never gets the VA emails: the owner is
+// emailed their request at once instead.
+//
+// POST { email, firstName, consent: true, funnel: <slug>, page?, kind?, note?, src?, ref?, website (a trap field: must be empty) }   JSON, or the plain
 //      form post (without JavaScript: answered with a redirect back to the page with ?thanks=1 / ?error=…)
 //   → { success } (also for an address already on the list, so the form can't be used to test who signed up)
 // Refused: another site's post (403), a body over 2 KB (413), no consent / a bad email (400), too many from one address (429),
@@ -10,9 +14,12 @@
 import { json, originAllowed } from '../_utils.js';
 import { ensureGrowthTables, getSettings, jobStates, cleanSlug, clip, nowIso } from '../_growth.js';
 import { cleanSrc } from './funnel.js';
+import { cleanPath, pageName } from '../_visitors.js';
+import { sendTransactionalEmail } from '../_email.js';
+import { notifyAddress } from '../_payment-notify.js';
 import { runNurture, nextDue, jobBase } from '../_growth-jobs.js';
 
-const MAX_BODY = 2048, DAY_CAP = 2000, PER_ADDR = 5, WINDOW_MS = 10 * 60 * 1000;
+const MAX_BODY = 2048, DAY_CAP = 2000, CLIENT_MAILS = 30, PER_ADDR = 5, WINDOW_MS = 10 * 60 * 1000;
 const noCache = { 'Cache-Control': 'no-store' };
 const recent = new Map();   // address → [times]: memory only, never written anywhere
 export const _resetLimits = () => recent.clear();   // (the checks)
@@ -60,11 +67,23 @@ export async function onRequestPost(context) {
         const c = await db.prepare(`SELECT COUNT(*) AS n FROM growth_leads WHERE substr(created_at, 1, 10) = ?`).bind(day).first();
         if (c && c.n >= DAY_CAP) return answer(false, 'Sign-ups are paused for today. Please try again tomorrow.', 429);
         const source = funnel && await db.prepare(`SELECT 1 FROM growth_funnels WHERE slug = ? AND status = 'published'`).bind(funnel).first() ? funnel : 'site';
+        const page = cleanPath(b.page) || null;
+        if (b.kind === 'client') {
+            const note = clip(b.note, 600) || null;
+            // (an address already on the list, e.g. as a VA, is not turned away: its request is kept and its VA emails stop)
+            await db.prepare(`INSERT INTO growth_leads (email, first_name, source, src, status, kind, page, note, consent_at, consent_text, updated_at) VALUES (?, ?, ?, ?, 'active', 'client', ?, ?, ?, ?, datetime('now'))
+                ON CONFLICT(email) DO UPDATE SET kind = 'client', page = excluded.page, note = COALESCE(excluded.note, note), next_send_at = NULL, contacted_at = NULL, updated_at = datetime('now')`)
+                .bind(email, first, source, cleanSrc(b.src), page, note, nowIso(), 'Client form: "Yes, email me about hiring a VA" ticked').run();
+            const sent = await db.prepare(`SELECT COUNT(*) AS n FROM growth_leads WHERE kind = 'client' AND substr(updated_at, 1, 10) = ?`).bind(day).first();
+            if (context.waitUntil && (!sent || sent.n <= CLIENT_MAILS)) context.waitUntil(sendTransactionalEmail(env, { to: notifyAddress(env), tag: 'client-lead', log: { kind: 'client-lead', ref: page || source },
+                subject: `New client lead: ${first}`, text: [`${first} asked about hiring a VA.`, '', `Email: ${email}`, ...(page ? [`Page: ${pageName(page)}`] : []), ...(note ? ['', note] : []), '', 'Reply to them at the email above. All your leads:', new URL(request.url).origin + '/visitors.html#leads'].join('\n') }).catch(() => {}));
+            return answer(true, '', 200);
+        }
         const settings = await getSettings(db), days = (settings.nurture && settings.nurture.days) || [0];
         const ref = String(b.ref || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
-        const r = await db.prepare(`INSERT OR IGNORE INTO growth_leads (email, first_name, source, src, ref, status, consent_at, consent_text, seq_step, next_send_at, updated_at)
-            VALUES (?, ?, ?, ?, ?, 'active', ?, ?, 0, ?, datetime('now'))`)
-            .bind(email, first, source, cleanSrc(b.src), ref.length === 6 ? ref : null, nowIso(), 'Funnel form: "Yes, email me about the bootcamp" ticked', nextDue(nowIso(), days, 0)).run();
+        const r = await db.prepare(`INSERT OR IGNORE INTO growth_leads (email, first_name, source, src, ref, status, consent_at, consent_text, seq_step, next_send_at, page, updated_at)
+            VALUES (?, ?, ?, ?, ?, 'active', ?, ?, 0, ?, ?, datetime('now'))`)
+            .bind(email, first, source, cleanSrc(b.src), ref.length === 6 ? ref : null, nowIso(), (page ? 'Page' : 'Funnel') + ' form: "Yes, email me about the bootcamp" ticked', nextDue(nowIso(), days, 0), page).run();
         // the first email at once (when email is set up and the nurture job is on)
         if (r.meta && r.meta.changes && context.waitUntil) {
             const on = (await jobStates(db)).find((j) => j.job === 'nurture');

@@ -174,6 +174,7 @@ document.querySelectorAll('[data-countdown]').forEach(function(el){var end=Date.
 })();
 </script>
 ${page.scripts || ''}
+${ctx.preview ? '' : `<script src="/visit.js" defer${page.src ? '' : ' data-form="va" data-popup'}></script>`}
 <script src="/pwa.js" defer></script>
 </body>
 </html>`;

@@ -12,7 +12,7 @@ import { plainText, suiteAnchor, fullWas } from './_growth-render.js';
 
 // the pages a crawler has no business in (member and admin pages, sign-in, the API). The administrators' sign-in is NOT listed:
 // robots.txt is public, and naming it here would point at it. It is kept out of search by a noindex header instead (_middleware.js).
-export const PRIVATE_PATHS = ['/api/', '/core', '/system', '/progress', '/attendance', '/referrals', '/growth', '/community-admin', '/programs', '/simulators', '/flashcards', '/decks/',
+export const PRIVATE_PATHS = ['/api/', '/core', '/system', '/progress', '/attendance', '/referrals', '/growth', '/visitors', '/community-admin', '/programs', '/simulators', '/flashcards', '/decks/',
     '/trainee-login', '/paid', '/certificate', '/attendance-sync.gs', '/offline.html'];
 // The AI and AI-search crawlers (OpenAI, Anthropic, Google's AI training, Perplexity, Microsoft, Apple, Meta, Amazon, Common Crawl, …)
 export const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'anthropic-ai', 'Google-Extended', 'GoogleOther',

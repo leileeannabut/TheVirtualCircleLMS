@@ -89,6 +89,7 @@
         promo: ['Referral & promo pushes', 'Starts and ends the promo windows, and feeds the active offer into posts, emails and funnel banners.'],
         followup: ['Sign-up follow-through', 'Friendly reminder emails for people who signed up and have not started yet. Stops when they start or unsubscribe. The numbers are in the card below.'],
         outreach: ['Law firm emails', 'Two short emails to each law firm you add, from the separate outreach Gmail. Stops on a reply. Set it up in the Law firms tab.'],
+        visitor_digest: ['Daily visitor summary', 'One email to you each morning with yesterday\'s visitors, top pages and new leads. The full numbers are on the Visitors & Leads page.'],
         learner_mail: ['Learner emails', 'The welcome email to every new trainee, and automatic emails for trainees who have started: inactive reminders, a weekly summary, milestones and announcements. One switch a kind in the Learner emails card below.']
     };
     function renderJobs() {
@@ -450,7 +451,7 @@
         $('l-source').innerHTML = '<option value="">Every funnel</option>' + d.sources.map((s) => `<option${s === cur ? ' selected' : ''}>${esc(s)}</option>`).join('');
         $('l-counts').innerHTML = Object.entries(d.counts).map(([k, n]) => `<span class="gr-pill ${esc(k)}">${esc(k)}: ${esc(n)}</span>`).join('');
         $('l-rows').innerHTML = d.leads.length ? d.leads.map((l) => `<tr><td><b>${esc(l.first_name || '')}</b><br><small>${esc(l.email)}</small></td><td><span class="gr-pill ${esc(l.status)}">${esc(l.status)}</span></td>
-            <td>${esc(l.source)}<br><small>${esc(l.src || '')}${l.ref ? ' · ref ' + esc(l.ref) : ''}</small></td><td class="n">${esc(l.seq_step)}</td><td style="white-space:nowrap">${esc(when(l.created_at))}</td>
+            <td>${esc(l.page || l.source)}${l.kind === 'client' ? ' <span class="gr-pill">client</span>' : ''}<br><small>${esc(l.src || '')}${l.ref ? ' · ref ' + esc(l.ref) : ''}</small></td><td class="n">${esc(l.seq_step)}</td><td style="white-space:nowrap">${esc(when(l.created_at))}</td>
             <td><div class="gr-row">${l.status === 'active' ? `<button class="gr-btn ghost" type="button" data-l="UNSUBSCRIBE" data-id="${l.id}">Stop emails</button>` : ''}<button class="gr-btn red" type="button" data-l="DELETE" data-id="${l.id}">Delete</button></div></td></tr>`).join('')
             : '<tr><td colspan="6">No leads yet. They come from the email form block on a published funnel.</td></tr>';
         $('l-rows').querySelectorAll('button[data-l]').forEach((b) => b.addEventListener('click', async () => {
