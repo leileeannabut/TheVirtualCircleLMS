@@ -6,6 +6,7 @@
 //                   src (optional) tags this one step with a source other than the browser's first one (a Growth funnel's
 //                   funnel-<slug>, so each funnel's views and emails count for it)
 //   src()           this browser's first source tag ('direct' when none)
+//   sid()           this browser's random id (visit.js counts pages by it)
 //   carry(href)     href with this page's ?ref= and utm_* added (so a CTA keeps the ad's tags)
 // }
 // <script src="/funnel.js" data-step="landing"></script> tracks that step as soon as it loads. data-src="funnel-<slug>" (a Growth
@@ -61,6 +62,6 @@
             return u.origin === location.origin ? u.pathname + u.search + u.hash : u.href;
         } catch (e) { return href; }
     }
-    window.VCFunnel = { track, src, carry };
+    window.VCFunnel = { track, src, carry, sid };
     try { const me = document.currentScript, step = me && me.dataset && me.dataset.step; if (step) track(step, me.dataset.src); } catch (e) { /* no step */ }
 })();

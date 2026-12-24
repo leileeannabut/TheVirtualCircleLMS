@@ -23,6 +23,7 @@ import { marketingConfigured, sendMarketingEmail, GMAIL_LIMIT_NOTE } from './_em
 import { setLaunch } from './_promo.js';
 import { runFollowThrough } from './_follow-through.js';
 import { runLearnerMail } from './_learner-mail.js';
+import { runVisitorDigest } from './_visitors.js';
 import { runOutreach } from './_outreach.js';
 
 export const aiAvailable = (env) => claudeOn(env) || keyNames(env).length > 0 || !!env.AI_RELAY_SECRET || workersAiOn(env);
@@ -130,7 +131,7 @@ export async function runNurture(env, settings, base, { onlyLead } = {}) {
     const n = settings.nurture && settings.nurture.templates ? settings.nurture : null;
     if (!n || !n.templates.length) return { status: 'skipped', note: 'No email templates.' };
     if (!marketingConfigured(env)) {
-        const w = await db.prepare(`SELECT COUNT(*) AS n FROM growth_leads WHERE status = 'active'`).first();
+        const w = await db.prepare(`SELECT COUNT(*) AS n FROM growth_leads WHERE status = 'active' AND next_send_at IS NOT NULL`).first();
         return { status: 'skipped', note: `Email is not configured (add the Gmail script in Cloudflare: GMAIL_SCRIPT_URL and GMAIL_SCRIPT_SECRET; or Postmark), so nothing was sent. ${(w && w.n) || 0} lead(s) are waiting and get the sequence once it is.` };
     }
     if (!base) return { status: 'skipped', note: 'No site address yet: set the canonical URL (SEO tab) or open the Growth page once, so the emails can link back.' };
@@ -270,6 +271,7 @@ export async function runJob(env, job, { manual = false, request } = {}) {
         else if (job === 'followup') out = await runFollowThrough(env, base, { manual });   // 🔔 sign-ups with no progress yet (_follow-through.js)
         else if (job === 'learner_mail') out = await runLearnerMail(env, base, { manual });   // 📬 current learners (_learner-mail.js)
         else if (job === 'outreach') out = await runOutreach(env, base, { manual });   // 📨 law firms (_outreach.js)
+        else if (job === 'visitor_digest') out = await runVisitorDigest(env, base);   // 👀 yesterday's visitors and leads, to the owner (_visitors.js)
         else return { status: 'error', note: 'Unknown job.' };
     } catch (e) { out = { status: 'error', note: e.message }; }
     // (a scheduled promo or nurture run that did nothing is not logged: the log keeps what happened)
@@ -299,6 +301,7 @@ export async function runScheduled(env, now = new Date()) {
     for (const s of [...states].sort((a, b) => first(a) - first(b))) {
         if (!s.enabled) continue;
         let due = s.job === 'promo' || s.job === 'nurture' || s.job === 'followup' || s.job === 'learner_mail' || s.job === 'outreach';   // (followup and learner_mail space their own runs)
+        if (s.job === 'visitor_digest') due = dayOf(s.lastRun) !== d;   // (a new UTC day is 8 AM in Manila)
         if (s.job === 'social') due = hour >= settings.social_hour && dayOf(s.lastRun) !== d;
         if (s.job === 'blog') {
             const last = await db.prepare(`SELECT MAX(created_at) AS t FROM growth_blog`).first();

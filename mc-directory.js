@@ -37,7 +37,10 @@
           what: 'Pause activity, lock the site, check the admin password.',
           steps: ['Open Site Lock & Pause, then 🔒 Open Access Control.', 'Pause stops activity for everyone; Resume brings it back.', 'Lock closes the site (Master Account only); Unlock opens it.',
                   '🔐 Admin password check (same panel): type the admin password once and press Check every platform. Any platform marked INCORRECT or NOT SET needs its MASTER_ADMIN_PASSWORD set to the same value.'] },
-        // ---- Growth (growth.html, Master Account)
+        // ---- Growth (visitors.html and growth.html, Master Account)
+        { g: 'growth', id: 'visitors', icon: '👀', name: 'Visitors & Leads', go: { href: '/visitors.html' }, stat: () => '',
+          what: 'How many people open each page, and who left their email.',
+          steps: ['Open Visitors & Leads.', 'Choose the period: see visitors, views and leads for every page.', 'Under Leads, email someone, then mark them as contacted.'] },
         { g: 'growth', id: 'funnels', icon: '🗂', name: 'Funnels', go: { href: '/growth.html#funnels' }, stat: () => '',
           what: 'Landing pages that collect sign-ups.',
           steps: ['Open Funnels.', 'Build a page from blocks, then Publish it.', 'Share its link; the people who sign up show under Leads.'] },

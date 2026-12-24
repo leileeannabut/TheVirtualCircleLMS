@@ -216,6 +216,10 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
         run: node --no-warnings .github/scripts/outreach.mjs && node .github/scripts/outreach-ui.cjs
+      - name: Page visitors and leads (what is counted and kept, the form, the pop-up, the daily summary; the pages and the dashboard on a phone and a desktop)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node --no-warnings .github/scripts/visitors.mjs && node .github/scripts/visitors-ui.cjs
       - name: Email practice opens where the step needs it (?email= a scenario, ?inbox= an inbox)
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules

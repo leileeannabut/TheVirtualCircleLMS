@@ -116,7 +116,7 @@ const WRONG = JSON.stringify({ success: false, error: 'Incorrect username or pas
 {
     const root = new URL('.', ROOT).pathname;
     // served only to a signed-in administrator (functions/_middleware.js ADMIN_PAGES), and the sign-in page itself
-    const ADMIN_ONLY = new Set(['admin-login.html', 'core.html', 'attendance.html', 'progress.html', 'referrals.html', 'facilitated.html', 'feedback-admin.html', 'system.html', 'growth.html', 'community-admin.html', 'handover.html', 'chat-inbox.html']);
+    const ADMIN_ONLY = new Set(['admin-login.html', 'core.html', 'attendance.html', 'progress.html', 'referrals.html', 'facilitated.html', 'feedback-admin.html', 'system.html', 'growth.html', 'visitors.html', 'visitors-admin.js', 'community-admin.html', 'handover.html', 'chat-inbox.html']);
     const SKIP_DIRS = new Set(['.git', '.github', '.claude', '.wrangler', 'functions', 'apps', 'scripts', 'programs', 'node_modules', 'crawl-report']);   // not served (.assetsignore)
     const TEXT = /\.(html?|js|mjs|css|json|webmanifest|txt|xml|svg)$/i;
     const hits = [];

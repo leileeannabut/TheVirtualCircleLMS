@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visitors & Leads — The Virtual Circle VA Bootcamp</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/simulators/sim.css">
+<!-- Admin (Master Account): how many people visit each page, where they come from, and the leads they became, with the actions to
+     follow them up. The page is visitors-admin.js; the server side is functions/api/visits.js and growth-leads.js. -->
+<script src="/admin-session.js"></script>
+<script src="/portal-nav.js"></script>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/control-room.css">
+<style>
+    .gr-wrap { width: 100%; min-width: 0; max-width: 1320px; margin: 0 auto; padding: 18px clamp(12px, 2.4vw, 28px) 40px; box-sizing: border-box; }   /* (min-width: the body is a flex column) */
+    .gr-hero { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; margin-bottom: 14px; }
+    .gr-hero h1 { margin: 0 0 4px; font: 800 26px var(--font-display, Outfit, sans-serif); color: #fff; }
+    .gr-hero p { margin: 0; color: #dfe5ff; font-weight: 600; font-size: 14px; max-width: 760px; }
+    .gr-card { background: #fff; border: 1px solid #e2dcf7; border-radius: 16px; padding: 16px 18px; margin: 0 0 14px; box-shadow: 0 1px 2px rgba(15,27,77,.05); min-width: 0; }
+    .gr-card h2 { margin: 0 0 4px; font: 800 18px var(--font-display, Outfit, sans-serif); color: #0f1b4d; }
+    .gr-card h3 { margin: 12px 0 6px; font: 800 15px var(--font-display, Outfit, sans-serif); color: #0f1b4d; }
+    .gr-card p.d { margin: 0 0 12px; color: #434d74; font-size: 13.5px; font-weight: 600; }
+    .gr-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .gr-btn { border: 0; border-radius: 10px; padding: 8px 13px; font: 800 13px var(--font-body, 'Plus Jakarta Sans', sans-serif); cursor: pointer; background: #0f1b4d; color: #fff; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .gr-btn.blue { background: #2545d3; } .gr-btn.gold { background: #f5b915; color: #0f1b4d; } .gr-btn.ghost { background: #f6f3ff; color: #0f1b4d; box-shadow: inset 0 0 0 1.5px #c9bff0; }
+    .gr-btn.red { background: #fee4e2; color: #b42318; } .gr-btn:disabled { opacity: .55; cursor: default; }
+    .gr-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+    table.gr-t { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .gr-t th { text-align: left; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: #5b3fc4; padding: 8px; border-bottom: 2px solid #e2dcf7; white-space: nowrap; }
+    .gr-t td { padding: 8px; border-bottom: 1px solid #eef2f7; vertical-align: top; color: #16214f; }
+    .gr-t td.n { font-variant-numeric: tabular-nums; font-weight: 800; text-align: right; white-space: nowrap; }
+    .gr-pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; background: #ece6ff; color: #5b3fc4; white-space: nowrap; }
+    .gr-pill.published, .gr-pill.posted, .gr-pill.paid, .gr-pill.ok, .gr-pill.active { background: #dcfce7; color: #15803d; }
+    .gr-pill.draft, .gr-pill.scheduled, .gr-pill.skipped, .gr-pill.registered { background: #fff0bf; color: #8a5a00; }
+    .gr-pill.error, .gr-pill.unsubscribed { background: #fee4e2; color: #b42318; }
+    .gr-msg { min-height: 1.3em; font-weight: 700; font-size: 13.5px; margin: 6px 0 0; } .gr-msg.ok { color: #15803d; } .gr-msg.err { color: #b42318; }
+    .gr-note { background: #fff6cf; border: 1px solid #f3dc8a; border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 700; color: #0f1b4d; margin: 0 0 12px; }
+    .gr-denied { display: none; }
+    body.gr-not-master .gr-main { display: none; } body.gr-not-master .gr-denied { display: block; }
+    .gr-in { width: 100%; box-sizing: border-box; padding: 9px 11px; border: 1.5px solid #8f8bb3; border-radius: 10px; font: 600 14px var(--font-body, 'Plus Jakarta Sans', sans-serif); color: #0f1b4d; background: #fff; min-width: 0; }
+    .vi-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; padding: 0; overflow: hidden; }
+    .vi-kpis > div { padding: 16px 18px; border-left: 1px solid #e2dcf7; min-width: 0; } .vi-kpis > div:first-child { border-left: 0; }
+    .vi-kpis span { display: block; font-size: 13px; font-weight: 700; color: #434d74; }
+    .vi-kpis b { display: block; font: 800 30px/1.15 var(--font-display, Outfit, sans-serif); color: #0f1b4d; font-variant-numeric: tabular-nums; margin: 4px 0 2px; }
+    .vi-kpis small { font-size: 12.5px; font-weight: 600; color: #5b6487; }
+    @media (max-width: 900px) { .vi-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vi-kpis > div { border-left: 0; border-top: 1px solid #e2dcf7; } .vi-kpis > div:first-child { grid-column: 1 / -1; border-top: 0; } }
+    .vi-chart { position: relative; } .vi-chart svg { display: block; width: 100%; height: 200px; }
+    .vi-axis { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #5b6487; margin-top: 6px; }
+    .vi-tip { min-height: 1.4em; font-size: 13.5px; font-weight: 700; color: #0f1b4d; margin: 0 0 8px; font-variant-numeric: tabular-nums; }
+    .vi-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px; }
+    .vi-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; } .vi-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; font-size: 14px; font-weight: 600; color: #16214f; }
+    .vi-list i { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: #ece6ff; overflow: hidden; } .vi-list i::before { content: ""; display: block; height: 100%; width: var(--w); background: #2545d3; border-radius: 3px; }
+    .vi-list span:nth-child(2) { font-weight: 800; font-variant-numeric: tabular-nums; } .vi-list span:first-child { overflow-wrap: anywhere; }
+    .gr-t th.n { text-align: right; } .gr-t td small { color: #5b6487; } .gr-t .note { max-width: 46ch; overflow-wrap: anywhere; }
+    .gr-pill.client { background: #dbe5ff; color: #1c37b4; }
+    .gr-in.auto { width: auto; }
+    @media (max-width: 640px) {
+        #l-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #l-table, #l-table tbody, #l-table tr, #l-table td { display: block; }
+        #l-table tr { padding: 10px 0; border-bottom: 1px solid #e2dcf7; } #l-table td { padding: 3px 0; border: 0; }
+    }
+</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0f1b4d">
+<link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png">
+<script src="/pwa.js" defer></script>
+</head>
+<body class="cr-page">
+<script>
+    // Admins only (the server sends everyone else to admin sign-in too: functions/_middleware.js); this page's numbers are the
+    // Master Account's (api/visits.js and api/growth-leads.js check it).
+    (function () {
+        try {
+            const raw = sessionStorage.getItem('TVC_SESSION_V1') || localStorage.getItem('TVC_SESSION_V1');
+            const s = raw && raw !== 'null' ? JSON.parse(raw) : null;
+            if (!s || s.userType !== 'Admin') window.location.replace('/admin-login.html');
+        } catch (e) { window.location.replace('/admin-login.html'); }
+    })();
+</script>
+<div class="sim-top">
+    <a class="sim-brand" href="/programs.html"><span>The Virtual Circle VA Bootcamp<small>Visitors &amp; Leads</small></span></a>
+    <div class="sim-nav">
+        <script>document.write(PortalNav.adminHtml('visitors', { back: '/core.html#master' }));</script>
+    </div>
+</div>
+<div class="gr-wrap">
+    <section class="sim-hero cr-hero gr-hero">
+        <div class="cr-hero-text">
+            <h1>Visitors &amp; Leads</h1>
+            <p>How many people open each page, and who left their email. Your own visits as an administrator are not counted.</p>
+        </div>
+        <select class="gr-in auto" id="v-days" aria-label="Period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 365 days</option></select>
+    </section>
+    <div class="gr-card gr-denied"><h2>For the Master Account</h2><p class="d">Sign in with the Master Account to see visitors and leads.</p></div>
+    <div class="gr-main">
+        <p class="gr-msg" id="v-msg" role="status"></p>
+        <div class="gr-card vi-kpis" id="v-kpis" aria-live="polite"></div>
+        <div class="gr-card">
+            <h2>Visitors each day</h2>
+            <p class="vi-tip" id="v-tip"></p>
+            <div class="vi-chart" id="v-chart"></div>
+        </div>
+        <div class="gr-card">
+            <h2>Pages</h2>
+            <p class="d">Visitors are different browsers. One person who opens three pages counts once on each page, and once in the total.</p>
+            <div class="gr-table-wrap"><table class="gr-t"><thead><tr><th>Page</th><th class="n">Visitors</th><th class="n">Views</th><th class="n">Leads</th><th class="n">Became leads</th><th class="n">Registered</th></tr></thead><tbody id="v-pages"></tbody></table></div>
+        </div>
+        <div class="vi-two">
+            <div class="gr-card"><h2>Where they came from</h2><ul class="vi-list" id="v-src"></ul></div>
+            <div class="gr-card"><h2>Countries</h2><ul class="vi-list" id="v-country"></ul></div>
+        </div>
+        <div class="gr-card" id="leads">
+            <div class="gr-row" style="justify-content:space-between"><div><h2>Leads</h2><p class="d">Everyone who left their email and agreed to be emailed, newest first.</p></div>
+                <a class="gr-btn gold" id="l-csv" href="/api/growth-leads?format=csv">Export CSV</a></div>
+            <div class="gr-row" style="margin:0 0 10px">
+                <input class="gr-in" type="search" id="l-q" placeholder="Search name or email" style="flex:1 1 220px;width:auto" aria-label="Search leads">
+                <select class="gr-in auto" id="l-kind" aria-label="Kind of lead"><option value="">VAs and clients</option><option value="va">VAs</option><option value="client">Clients</option></select>
+                <select class="gr-in auto" id="l-status" aria-label="Status"><option value="">Every status</option><option value="active">Not registered yet</option><option value="registered">Registered</option><option value="paid">Paid</option><option value="completed">All emails sent</option><option value="unsubscribed">Unsubscribed</option></select>
+            </div>
+            <table class="gr-t" id="l-table"><thead><tr><th>Lead</th><th>Kind</th><th>Signed up on</th><th>Status</th><th>Follow up</th></tr></thead><tbody id="l-rows"></tbody></table>
+        </div>
+    </div>
+</div>
+
+<script src="/app.js"></script>
+<script src="/portal.js?v=20261218"></script>
+<script src="/visitors-admin.js"></script>
+</body>
+</html>

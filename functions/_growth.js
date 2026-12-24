@@ -50,6 +50,9 @@ export async function ensureGrowthTables(db) {
             slots INTEGER, state TEXT NOT NULL DEFAULT 'scheduled', created_at TEXT DEFAULT (datetime('now')))`,
         `CREATE TABLE IF NOT EXISTS growth_sends (day TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0)`
     ]) await db.prepare(q).run();
+    // (added later: who the lead is, va or client; the page they signed up on; what a client wrote; when the owner got in touch)
+    try { await db.prepare(`SELECT kind, page, note, contacted_at FROM growth_leads LIMIT 1`).all(); }
+    catch (e) { for (const c of [`kind TEXT NOT NULL DEFAULT 'va'`, 'page TEXT', 'note TEXT', 'contacted_at TEXT']) { try { await db.prepare(`ALTER TABLE growth_leads ADD COLUMN ${c}`).run(); } catch (e2) { /* there */ } } }
     ok = true;
 }
 
@@ -198,8 +201,8 @@ export async function unsubOk(env, lead, token) {
 export async function unsubUrl(env, base, lead) { return `${base}/api/unsubscribe?l=${lead.id}&t=${await unsubToken(env, lead)}`; }
 
 /* ------------------------------------------------------------------ the log and the jobs' switches */
-export const JOBS = ['social', 'nurture', 'blog', 'promo', 'followup', 'learner_mail', 'outreach'];   // (followup: the sign-up follow-through, _follow-through.js; learner_mail: emails for current learners, _learner-mail.js)
-export const JOB_DEFAULT_ON = { social: 1, nurture: 1, blog: 1, promo: 1, followup: 1, learner_mail: 1, outreach: 1 };   // (outreach: law firm emails, _outreach.js; nothing goes out until its mailbox, name and postal address are set)
+export const JOBS = ['social', 'nurture', 'blog', 'promo', 'followup', 'learner_mail', 'outreach', 'visitor_digest'];   // (followup: the sign-up follow-through, _follow-through.js; learner_mail: emails for current learners, _learner-mail.js)
+export const JOB_DEFAULT_ON = { social: 1, nurture: 1, blog: 1, promo: 1, followup: 1, learner_mail: 1, outreach: 1, visitor_digest: 1 };   // (outreach: law firm emails, _outreach.js; nothing goes out until its mailbox, name and postal address are set)
 export async function logRun(db, job, status, note) {
     try {
         await ensureGrowthTables(db);
