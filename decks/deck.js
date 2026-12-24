@@ -16,6 +16,10 @@
       left in this one, and stops at the end of each, a good place for a break. Finished parts are remembered in this browser.
    Keys: arrows / space / PageUp-PageDown move, Home/End jump, N notes, F full screen.
    ?s=<n> opens slide n (1-based) and the address keeps up as you move.
+   🎭 "story" (beside "slides"): a moment from the job, met before the lesson and again just before its Practical:
+      { episode, of, name, hook, scene, q, options: [{ text, then }], best, why, next }. The first time, the learner sees what their
+      choice leads to; the second time, they choose again and see the best answer, why, and what the next episode is about.
+      Not graded, kept only in this browser, and it can always be skipped.
    ⚡ Every few slides, moving on opens a Quick check first (quick-check.js): not graded, and it can be skipped.
    📍 The place in each lesson is kept in this browser, so the next visit offers to carry on from there.
    📱 On an upright phone a slide becomes a page to scroll, with text at a normal reading size (body.reader). */
@@ -208,9 +212,14 @@
             panel(`${done.size} of ${list.length} parts done`, 'Parts of this lesson', `<ol class="pt-list">${list.map(row).join('')}</ol>`);
             const f = box.querySelector('[aria-current]'); if (f) f.focus({ preventScroll: true });
         }
+        // up to three things this part was about, from its own slide titles
+        function covered(p) {
+            const t = [...new Set(deck.slides.slice(p.at, p.end + 1).filter((s) => (s.layout || 'content') === 'content' && s.title && s.title !== p.title && !/^(watch|objective|agenda|worked example|scenario|example|part \d|common .*mistake)|\(continued\)/i.test(s.title)).map((s) => s.title))].slice(0, 3);
+            return t.length > 1 ? `<ul class="pt-got">${t.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+        }
         function open(i, after) {
             const k = partOf(i), p = list[k], n = list[k + 1]; seen.add(k); finish(k); then = after; keepPlace(i + 1, deck.slides.length);
-            panel(`Part ${k + 1} of ${list.length}`, p.title, `<p class="pt-done">✓ You've finished this part.</p>
+            panel(`Part ${k + 1} of ${list.length}`, p.title, `<p class="pt-done">✓ You've finished this part.</p>${covered(p)}
                 <p class="pt-next">Next: <b>${esc(n.title)}</b>${n.hands ? '' : `, ${mins(n.min)}`}. This is a good place for a break. Your place is saved on this device.</p>
                 <div class="kc-nav"><button type="button" class="kc-btn ghost" data-p="list">See all parts</button><button type="button" class="kc-btn gold" data-p="next">Start part ${k + 2} &rarr;</button></div>`);
             box.querySelector('[data-p="next"]').focus({ preventScroll: true });
@@ -246,7 +255,7 @@
 
     // ⚡ Quick check: opens between two slides, over the deck. Not graded, not saved, and "Skip" always works.
     const Quick = (function () {
-        let plan = {}, done = new Set(), box = null, qs = null, at = 0, picked = null, then = null, right = 0;
+        let plan = {}, done = new Set(), box = null, qs = null, at = 0, picked = null, then = null, right = 0, row = 0;
         const load = (slides) => { plan = window.VCQuickCheck ? window.VCQuickCheck.plan(slides) : {}; };
         const due = (i) => !!(plan[i] && !done.has(i));
         const isOpen = () => !!(box && box.classList.contains('open'));
@@ -262,7 +271,7 @@
         function close(go) { box.classList.remove('open'); const f = then; then = null; if (go && f) f(); }
         function draw() {
             const q = qs[at], last = at === qs.length - 1, ok = picked != null && q.mixed[picked].ok;
-            const say = picked == null ? '' : `<div class="qk-say ${ok ? 'ok' : 'no'}" role="status"><b>${ok ? '✓ Right.' : `Not quite. It's “${esc(q.mixed.find((o) => o.ok).t)}”.`}</b> ${esc(q.why || (q.topic ? `From “${q.topic}”.` : ''))}</div>`;
+            const say = picked == null ? '' : `<div class="qk-say ${ok ? 'ok' : 'no'}" role="status"><b>${ok ? (row > 1 ? `✓ Right. That’s ${row} in a row.` : '✓ Right.') : `Not quite. It's “${esc(q.mixed.find((o) => o.ok).t)}”.`}</b> ${esc(q.why || (q.topic ? `From “${q.topic}”.` : ''))}</div>`;
             box.innerHTML = `<div class="kc-panel"><header class="kc-top"><div><small>⚡ Quick check · not graded</small><h2 id="qk-h">${qs.length > 1 ? `Question ${at + 1} of ${qs.length}` : 'One question'}</h2></div>
                 <button type="button" class="kc-x" data-q="skip" aria-label="Skip the quick check">✕</button></header><div class="kc-body">
                 ${q.byHand ? '' : '<p class="kc-count">Which one is this?</p>'}<h3 class="kc-q">${esc(q.q)}</h3>
@@ -273,7 +282,7 @@
         }
         function onClick(e) {
             const o = e.target.closest('[data-o]');
-            if (o) { if (picked == null) { picked = Number(o.dataset.o); if (qs[at].mixed[picked].ok) right++; draw(); } return; }
+            if (o) { if (picked == null) { picked = Number(o.dataset.o); if (qs[at].mixed[picked].ok) { right++; row++; } else row = 0; draw(); } return; }
             const b = e.target.closest('[data-q]'); if (!b) return;
             if (b.dataset.q === 'skip') close(true);
             else if (b.dataset.q === 'back') { const from = qs[at].from; close(false); show(from); }
@@ -282,11 +291,56 @@
         document.addEventListener('keydown', (e) => { if (isOpen() && e.key === 'Escape') { e.stopPropagation(); close(true); } }, true);
         return { load, due, open, isOpen };
     })();
-    // moving on by one slide: through the quick check when one is due
+    // 🎭 the story: the same moment before the lesson and after it. Not graded, and "Skip" always works.
+    const Story = (function () {
+        const key = 'vc-deck-story:' + slug;
+        let s = null, end = -1, box = null, then = null, late = false, picked = null, seen = new Set(), first = null;
+        function load(d) {
+            const x = d.story; if (!x || !Array.isArray(x.options) || !x.options[x.best]) return;
+            s = x; end = d.slides.findIndex((y) => y.layout === 'practice' || y.layout === 'kc') - 1;
+            try { const v = localStorage.getItem(key); if (v !== null && x.options[v]) first = Number(v); } catch (e) { /* storage off */ }
+        }
+        const due = (i) => !!s && ((i === 0 && first === null && !seen.has(0)) || (i === end && end > 0 && !seen.has(end)));
+        const isOpen = () => !!(box && box.classList.contains('open'));
+        function open(i, after) {
+            seen.add(i); late = i === end; picked = null; then = after;
+            if (!box) {
+                box = document.createElement('div'); box.id = 'dk-story'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'st-h');
+                document.body.appendChild(box); box.addEventListener('click', onClick);
+            }
+            box.classList.add('open'); draw();
+        }
+        function close() { box.classList.remove('open'); const f = then; then = null; if (f) f(picked !== null); }
+        // a first visit opens on the story itself, before the cover is read; answering it starts the read-aloud when that was asked for
+        function greet() { if (due(0) && !document.getElementById('dk-resume')) open(0, (answered) => { if (answered && params.get('play') === '1') Narrator.play(); }); }
+        function result() {
+            const o = s.options[picked], best = s.options[s.best], ok = picked === s.best;
+            if (!late) return `<div class="st-then" role="status"><b>What happens next</b>${esc(o.then)}</div><p class="st-hint">Was there a better move? Keep it in mind. You get this moment again at the end of the lesson.</p>`;
+            return `<div class="qk-say ${ok ? 'ok' : 'no'}" role="status"><b>${ok ? (first !== null && first !== picked ? '✓ Yes. You chose differently this time, and this is the best move.' : '✓ Yes, that’s the best move.') : `There’s a better move: “${esc(best.text)}”`}</b> ${esc(best.then)}</div>
+                <p class="st-why"><b>Why it works:</b> ${esc(s.why)}</p>${s.next ? `<p class="st-next"><small>Next episode</small>${esc(s.next)}</p>` : s.episode && s.episode === s.of ? `<p class="st-next"><small>The end of the story</small>You've handled ${s.of} real moments. Now pick the kind of work you'd like to try next.</p>` : ''}`;
+        }
+        function draw() {
+            box.innerHTML = `<div class="kc-panel"><header class="kc-top"><div><small>${s.episode ? `Episode ${s.episode} of ${s.of} · ` : ''}${late ? 'the same moment, again' : 'you’re the VA'}</small><h2 id="st-h">${esc(s.name)}</h2></div>
+                <button type="button" class="kc-x" data-t="go" aria-label="${picked === null ? 'Skip the story' : 'Carry on'}">✕</button></header><div class="kc-body">
+                <p class="st-scene">${esc(s.scene)}</p><h3 class="kc-q">${late && picked === null ? 'You know more now. ' : ''}${esc(s.q)}</h3>
+                <div class="kc-opts">${s.options.map((o, i) => `<button type="button" class="kc-opt${picked === null ? '' : late && i === s.best ? ' right' : i === picked ? (late ? ' wrong' : ' mine') : ''}" data-o="${i}"${picked === null ? '' : ' disabled'}>${esc(o.text)}</button>`).join('')}</div>${picked === null ? '' : result()}
+                <div class="kc-nav">${picked === null ? '<button type="button" class="kc-btn ghost" data-t="go">Skip</button>' : `<span></span><button type="button" class="kc-btn gold" data-t="go">${late ? 'Go to the Practical' : 'Start the lesson'} &rarr;</button>`}</div></div></div>`;
+            const f = box.querySelector(picked === null ? '.kc-opt' : '.kc-btn.gold'); if (f) f.focus({ preventScroll: picked === null });
+        }
+        function onClick(e) {
+            const o = e.target.closest('[data-o]');
+            if (o) { if (picked !== null) return; picked = Number(o.dataset.o); draw(); if (!late) { first = picked; try { localStorage.setItem(key, String(picked)); } catch (x) { /* storage off */ } } return; }
+            if (e.target.closest('[data-t]')) close();
+        }
+        document.addEventListener('keydown', (e) => { if (isOpen() && e.key === 'Escape') { e.stopPropagation(); close(); } }, true);
+        return { load, due, open, isOpen, greet };
+    })();
+    // moving on by one slide: through the story or the quick check when one is due
     function forward() {
-        if (Quick.isOpen() || Parts.isOpen()) return;
+        if (Quick.isOpen() || Parts.isOpen() || Story.isOpen()) return;
         const i = idx, on = () => { Narrator.resume(); show(i + 1); };
-        const part = () => { if (Parts.due(i)) { Narrator.hush(); Parts.open(i, on); } else on(); };
+        const story = () => { if (Story.due(i)) { Narrator.hush(); Story.open(i, on); } else on(); };
+        const part = () => { if (Parts.due(i)) { Narrator.hush(); Parts.open(i, story); } else story(); };
         if (Quick.due(i)) { Narrator.hush(); Quick.open(i, part); } else part();
     }
 
@@ -464,7 +518,7 @@
                 o.innerHTML = '<span>▶</span><b>Start the video lesson</b><small>Narrated slides with captions · pauses at the Practical and Knowledge Check</small>';
                 o.onclick = play; document.getElementById('dk-wrap').appendChild(o);
             }
-            document.addEventListener('keydown', (e) => { if ((e.key === 'p' || e.key === 'P') && !(e.target.closest && e.target.closest('input,textarea,#dk-kc,#dk-quick,#dk-part,#vcc')) && !Quick.isOpen() && !Parts.isOpen()) { e.preventDefault(); playing ? pause() : play(); } });
+            document.addEventListener('keydown', (e) => { if ((e.key === 'p' || e.key === 'P') && !(e.target.closest && e.target.closest('input,textarea,#dk-kc,#dk-quick,#dk-part,#dk-story,#vcc')) && !Quick.isOpen() && !Parts.isOpen() && !Story.isOpen()) { e.preventDefault(); playing ? pause() : play(); } });
             window.addEventListener('pagehide', () => synth && synth.cancel());
         }
         // a page turn (by hand or by the narrator): read it if playing
@@ -487,8 +541,8 @@
         const r = e.currentTarget.getBoundingClientRect(); if (isReader()) return;   // on a phone a tap is for reading and scrolling: the arrows and a swipe turn the page
         if (e.clientX < r.left + r.width / 3) show(idx - 1); else forward(); };
     document.addEventListener('keydown', (e) => {
-        if (e.target.closest && e.target.closest('input,textarea,#dk-kc,#dk-quick,#dk-part')) return;
-        if (Quick.isOpen() || Parts.isOpen()) return;
+        if (e.target.closest && e.target.closest('input,textarea,#dk-kc,#dk-quick,#dk-part,#dk-story')) return;
+        if (Quick.isOpen() || Parts.isOpen() || Story.isOpen()) return;
         const k = e.key;
         if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); forward(); }
         else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); show(idx - 1); }
@@ -518,11 +572,12 @@
             if (!Array.isArray(deck.slides) || !deck.slides.length) throw new Error('empty');
             document.title = `${deck.title} · The Virtual Circle`;
             $('dk-name').textContent = deck.course ? `${deck.course} · ${deck.title}` : deck.title;
-            Quick.load(deck.slides); timeSlides(); Parts.load(deck.slides); Narrator.mount();
+            Quick.load(deck.slides); timeSlides(); Parts.load(deck.slides); Story.load(deck); Narrator.mount();
             const kcAt = params.get('at') === 'kc' ? deck.slides.findIndex((s) => s.layout === 'kc') : -1;   // back from the Practical: straight to the check
             if (kcAt > 0) { show(kcAt); return; }
             show((parseInt(params.get('s'), 10) || 1) - 1);
             offerPlace();
+            if (!params.get('s')) Story.greet();   // 🎭
             // (no download: the decks are watched here only, never handed out as files)
         })
         .catch((e) => { $('dk-stage').innerHTML = e && e.message === 'locked'

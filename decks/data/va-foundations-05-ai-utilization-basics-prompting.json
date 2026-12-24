@@ -3,6 +3,31 @@
  "course": "VA Foundations",
  "source": "tvc-original",
  "track": "VA FOUNDATIONS",
+ "story": {
+  "episode": 5,
+  "of": 12,
+  "name": "Ten seconds, one lie",
+  "hook": "AI wrote a perfect letter. One line isn't true. Would you notice?",
+  "scene": "You ask an AI tool to draft an update for a client. Ten seconds later it's done, and it's lovely. It says: “By law, the county must reply within 15 days.” You never told it that. Dana messages: “Is it ready? I want to send it in five minutes.”",
+  "q": "What do you do?",
+  "options": [
+   {
+    "text": "Send it to Dana. It reads better than most letters, and AI knows more law than you do.",
+    "then": "The client circles day 15 on the calendar. Day 15 comes, nothing happens, and Dana gets an angry call about a rule that doesn't exist."
+   },
+   {
+    "text": "Take the 15-day line out, and tell Dana why it's gone.",
+    "then": "Dana gets a letter she can send on time. “I've never heard of that rule,” she says. “Glad you caught it.”"
+   },
+   {
+    "text": "Ask the AI tool if it's sure.",
+    "then": "“Yes, I'm sure!” it says, and adds a link to a website that doesn't exist."
+   }
+  ],
+  "best": 1,
+  "why": "AI can invent facts, laws and links that sound completely real. If you didn't give it the fact, check it at the source or take it out. Once you send it, it's your work.",
+  "next": "AI could save Dana three hours today. But the notes are full of private details."
+ },
  "slides": [
   {
    "layout": "cover",

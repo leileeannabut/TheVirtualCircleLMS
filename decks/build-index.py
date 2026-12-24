@@ -61,6 +61,8 @@ for f in sorted(d.glob('*.json')):
         e['kc'] = len(json.loads(kcf.read_text(encoding='utf-8')).get('questions', []))
     if j.get('free') or e['track'] in FREE_TRACKS:
         e['free'] = True   # the free tier: open to every signed-in subscriber (functions/_paywall.js FREE_LESSONS)
+    if (j.get('story') or {}).get('hook'):
+        e['hook'] = j['story']['hook']   # 🎭 the question its story opens on, for the lesson cards and the Training Hub's next step
     out.append(e)
 suites = {}
 for e in out:

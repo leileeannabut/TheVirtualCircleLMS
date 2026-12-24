@@ -3,6 +3,31 @@
  "course": "VA Foundations",
  "source": "tvc-original",
  "track": "VA FOUNDATIONS",
+ "story": {
+  "episode": 4,
+  "of": 12,
+  "name": "The number that lied",
+  "hook": "The tracker says 3. Dana is sure it's 5. Who's right?",
+  "scene": "Dana asks how many new clients the office won this month. Your tracker's formula says 3. “That can't be right,” she says. “I signed five.” You look at the Status column: Won, Won, Won, Signed, Yes - won!",
+  "q": "How do you fix it?",
+  "options": [
+   {
+    "text": "Type 5 over the formula. It's the right number, and she needs it now.",
+    "then": "Dana is happy today. Next month the cell still says 5, and nobody knows why."
+   },
+   {
+    "text": "Add a note telling everybody to please spell the status the same way.",
+    "then": "It works for a week. Then a new teammate writes “closed!!” and the count is wrong again."
+   },
+   {
+    "text": "Change all five to “Won” and turn the column into a dropdown.",
+    "then": "The formula says 5 by itself. It is right next month too, and nobody has to remember a rule."
+   }
+  ],
+  "best": 2,
+  "why": "A tracker is only as good as what goes in it. When people choose from a dropdown, every row says the same thing and your formulas can be trusted.",
+  "next": "An AI tool writes Dana a perfect letter in ten seconds. One line in it isn't true."
+ },
  "slides": [
   {
    "layout": "cover",

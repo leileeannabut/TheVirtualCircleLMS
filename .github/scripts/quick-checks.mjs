@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const Q = createRequire(import.meta.url)('../../decks/quick-check.js');
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
-const bad = []; let checks = 0, asked = 0;
+const bad = [], stories = []; let checks = 0, asked = 0;
 for (const { slug } of read('decks/data/index.json')) {
     const slides = read(`decks/data/${slug}.json`).slides, plan = Q.plan(slides);
     const end = slides.findIndex((s) => s.layout === 'practice' || s.layout === 'kc');
@@ -22,9 +22,14 @@ for (const { slug } of read('decks/data/index.json')) {
             if (q.options.length < 3 || q.options.length > 4 || new Set(q.options.map((o) => o.toLowerCase())).size !== q.options.length || !q.options[q.answer] || !q.q || q.from > at) bad.push(`${slug} slide ${Number(at) + 1}: ${JSON.stringify(q).slice(0, 160)}`);
         }
     }
+    // 🎭 a story is whole, and its best answer isn't always the longest one
+    const st = read(`decks/data/${slug}.json`).story;
+    if (st) { stories.push(st); if (!st.hook || !st.scene || !st.q || !st.why || st.options.length !== 3 || !st.options[st.best] || st.options.some((o) => !o.text || !o.then) || (st.episode < st.of && !st.next)) bad.push(`${slug}: its story is incomplete`); }
     const kc = read(`decks/kc/${slug}.json`), n = kc.questions.length;
     const longest = kc.questions.filter((q) => q.options.every((o, j) => j === q.answer || o.length <= q.options[q.answer].length)).length;
     if (longest / n * 100 >= (kc.pass || 80)) bad.push(`${slug}: always choosing the longest answer gets ${longest} of ${n}. Make some wrong answers longer`);
 }
+const longStories = stories.filter((s) => s.options.every((o, i) => i === s.best || o.text.length <= s.options[s.best].text.length)).length;
+if (stories.length && longStories / stories.length > 0.5) bad.push(`the longest answer is the best one in ${longStories} of ${stories.length} stories`);
 if (bad.length) { console.error('✗ ' + bad.join('\n✗ ')); process.exit(1); }
 console.log(`✓ ${checks} quick checks with ${asked} questions, and no Knowledge Check can be passed by answer length`);

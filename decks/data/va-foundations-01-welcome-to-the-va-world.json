@@ -3,6 +3,31 @@
  "course": "VA Foundations",
  "source": "tvc-original",
  "track": "VA FOUNDATIONS",
+ "story": {
+  "episode": 1,
+  "of": 12,
+  "name": "The first message",
+  "hook": "Dana's first message has a trap in it. Would you spot it?",
+  "scene": "It's your first hour with your first client. Dana runs a small law office in Texas, and she writes: “Welcome! Please send Mr. Cole our welcome email and the intake form. He also keeps asking if he has a good case. Can you just tell him?”",
+  "q": "What do you do?",
+  "options": [
+   {
+    "text": "Do both. Mr. Cole is waiting, and Dana asked you to.",
+    "then": "Mr. Cole is thrilled: “So I'll win?” Now he is counting on an answer that only a lawyer can give, and it came from you."
+   },
+   {
+    "text": "Send the welcome email and form now, and tell Dana the case question needs to come from her.",
+    "then": "Mr. Cole has his form in five minutes. Dana writes back: “Good catch. I'll call him myself.”"
+   },
+   {
+    "text": "Do nothing yet. It's your first hour, so ask Dana to explain every step before you touch anything.",
+    "then": "An hour goes by. Mr. Cole has no email, and Dana has a list of questions instead of a finished task."
+   }
+  ],
+  "best": 1,
+  "why": "The email and form are clearly yours to do. Telling someone if they have a good case is legal advice, and that is never a VA's job. Sorting “do it”, “ask first” and “not mine” is the first thing clients trust you for.",
+  "next": "Dana gives you her inbox. There are 214 unread emails, and one of them can't wait."
+ },
  "slides": [
   {
    "layout": "cover",

@@ -3,6 +3,31 @@
  "course": "VA Foundations",
  "source": "tvc-original",
  "track": "VA FOUNDATIONS",
+ "story": {
+  "episode": 6,
+  "of": 12,
+  "name": "Three hours saved",
+  "hook": "AI could save Dana 3 hours today. So why should you stop first?",
+  "scene": "Dana drops 14 pages of meeting notes on you: “Summary by lunch?” An AI tool could do it in a minute. The notes have a client's full name, address, and what the doctor told him.",
+  "q": "What's your next move?",
+  "options": [
+   {
+    "text": "Paste it all in, then delete the chat when you're finished.",
+    "then": "You have the summary by 9:05. The client's medical details have also gone to a company that Dana never agreed to share them with."
+   },
+   {
+    "text": "Ask Dana which AI tool she has approved for this, and leave names and private details out until she answers.",
+    "then": "Dana replies: “Use the office account, never a personal one.” Lunch comes, the summary is ready, and the client's secrets are still secret."
+   },
+   {
+    "text": "Skip AI completely and type the whole summary by hand.",
+    "then": "It's safe, and it's 3 PM. Dana had her meeting without it."
+   }
+  ],
+  "best": 1,
+  "why": "Pasting into an AI tool is like handing the page to an outside company. Approved tool and approved information: go ahead. Not sure: remove the details, or don't use it.",
+  "next": "You find a clash in Dana's calendar. You have one email to fix it before she boards a plane."
+ },
  "slides": [
   {
    "layout": "cover",

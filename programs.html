@@ -524,9 +524,9 @@
         .tp-emblem { width: 52px; height: 52px; }
     }
 </style>
-<link rel="stylesheet" href="/lessons.css?v=20261218">
+<link rel="stylesheet" href="/lessons.css?v=20261224">
 <script src="/decks/practice-tools.js?v=20261221" defer></script>
-<script src="/lessons.js?v=20261221" defer></script>
+<script src="/lessons.js?v=20261224" defer></script>
 <script src="/checkout.js" defer></script>
 <script src="/facilitated.js" defer></script>
 <script src="/niche.js" defer></script>
@@ -938,6 +938,8 @@
                 go.textContent = c.kind === 'start' ? 'Start lesson 1 \u2192' : c.kind === 'next' ? 'Start the next lesson \u2192' : c.kind === 'task' ? 'Try the practice task \u2192' : 'Continue the lesson \u2192';
                 go.href = c.href || `/decks/deck.html?d=${encodeURIComponent(c.slug)}&from=hub${c.kind === 'continue' ? '' : '&play=1'}`;
                 go.hidden = false;
+                // 🎭 the question that lesson's story opens on
+                if (c.slug && (c.kind === 'start' || c.kind === 'next') && window.VCLessons) VCLessons.hookOf(c.slug).then((h) => { if (h) { const b = document.createElement('b'); b.textContent = ' ' + h; p.append(b); } }).catch(() => { /* the plain words are enough */ });
             } else if (c) p.textContent = 'You passed every Knowledge Check in this Suite. Press Help to ask for your certificate, or pick your next Suite below.';
             MY_NICHE = d.niche || null;
             if (document.getElementById('tp-detail')) renderPickDetail(window.__pickSession || session0());

@@ -352,7 +352,7 @@ body.reader .dk-empty { color: var(--ink); font-size: 20px; padding: 24px; }
 a.kc-btn { text-decoration: none; display: inline-flex; align-items: center; }
 
 /* a question window is open: the Help button steps aside (on a phone it sat on top of "Next", so nobody could get past question 1) */
-body:has(#dk-kc.open, #dk-quick.open, #dk-part.open) #vcc-btn { display: none !important; }
+body:has(#dk-kc.open, #dk-quick.open, #dk-part.open, #dk-story.open) #vcc-btn { display: none !important; }
 
 /* phone: the next lesson is a full-width button, with the other two side by side under it */
 @media (max-width: 560px) {
@@ -360,3 +360,21 @@ body:has(#dk-kc.open, #dk-quick.open, #dk-part.open) #vcc-btn { display: none !i
     #dk-kc .kc-nav:has(.gold) > * { flex: 1 1 40%; border-radius: 16px; }
     #dk-kc .kc-nav > .gold { order: -1; flex-basis: 100%; text-align: center; }
 }
+
+/* 🎭 the story before and after a lesson, and what a finished part covered */
+#dk-story { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(15,27,77,.82); backdrop-filter: blur(6px); }
+#dk-story.open { display: flex; }
+#dk-story .kc-panel { max-width: 680px; max-height: calc(100dvh - 32px); }
+#dk-story .kc-top h2 { font-size: 24px; }
+#dk-story .kc-opt:disabled { cursor: default; color: #5b6385; border-color: #ece8f8; }
+#dk-story .kc-opt.mine { border-color: var(--gold); background: #fff9e3; color: var(--ink); }
+#dk-story .kc-opt.right { border-color: #127a52; background: #dcf5e9; color: #0c5a3c; }
+#dk-story .kc-opt.wrong { border-color: #d97706; background: #fff1d6; color: #7a4f00; }
+.st-scene { margin: 0 0 16px; font-size: 18px; line-height: 1.6; font-weight: 500; }
+.st-then { margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: #f1f4ff; font-size: 16px; line-height: 1.55; font-weight: 600; }
+.st-then b { display: block; margin-bottom: 2px; font-size: 13px; color: var(--blue-mid); }
+.st-hint, .st-why { margin: 12px 0 0; font-size: 15px; line-height: 1.55; font-weight: 500; color: #414a73; }
+.st-next { margin: 14px 0 0; padding: 14px 16px; border-radius: 14px; background: var(--blue-deep); color: #fff; font-size: 17px; line-height: 1.5; font-weight: 700; }
+.st-next small { display: block; margin-bottom: 2px; font-size: 13px; font-weight: 700; color: var(--gold); }
+.pt-got { margin: 0 0 14px; padding-left: 20px; font-size: 15px; line-height: 1.6; font-weight: 600; color: #414a73; }
+@media (max-width: 640px) { .st-scene { font-size: 17px; } #dk-story .kc-body { padding: 16px 16px 20px; } }

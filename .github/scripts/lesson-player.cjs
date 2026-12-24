@@ -43,6 +43,21 @@ const srv = http.createServer((q, r) => fs.readFile(path.join(ROOT, path.normali
         await p.click('#dk-part [data-p="2"]'); ok(`${name}: the list opens a part`, /Part 3 of/.test(await p.textContent('#dk-count')) && !await stop());
         await open(P + `&s=${end}`); await p.click('#dk-play-btn'); await p.waitForSelector('#dk-part.open, #dk-quick.open'); await past(); await p.waitForSelector('#dk-part.open');
         await p.click('#dk-part [data-p="next"]'); await p.waitForFunction((x) => +new URL(location.href).searchParams.get('s') > x + 1, end); ok(`${name}: the read-aloud goes on after the stop`, true);
+        // 🎭 the story: first thing on a first visit, again just before the Practical, never twice, and never in the way
+        const V = 'va-foundations-01-welcome-to-the-va-world', D = JSON.parse(fs.readFileSync(path.join(ROOT, `decks/data/${V}.json`), 'utf8')), last = D.slides.findIndex((s) => s.layout === 'practice') - 1, tale = () => p.locator('#dk-story.open').count();
+        await open(V); ok(`${name}: a first visit opens on the story`, await tale() && (await p.textContent('#dk-story')).includes(D.story.q));
+        await p.keyboard.press('ArrowRight'); ok(`${name}: a key doesn't pass over the story`, await at() === 1 && await tale());
+        const wrong = (D.story.best + 1) % 3; await p.click(`#dk-story [data-o="${wrong}"]`);
+        ok(`${name}: it shows where the choice leads, and doesn't give the answer away`, (await p.textContent('#dk-story')).includes(D.story.options[wrong].then) && !await p.locator('#dk-story .right').count() && !(await p.textContent('#dk-story')).includes(D.story.why));
+        ok(`${name}: the story fits the screen`, await p.evaluate(() => { const k = document.querySelector('#dk-story .kc-panel').getBoundingClientRect(); return k.left >= 0 && k.right <= innerWidth && k.top >= 0 && k.bottom <= innerHeight; }));
+        await p.click('#dk-story .gold'); ok(`${name}: then the lesson`, !await tale() && await at() === 1);
+        await open(V); ok(`${name}: an answered story isn't asked again at the start`, !await tale());
+        await open(V + `&s=${last + 1}`); await p.click('#dk-next'); await past(); if (await stop()) await p.click('#dk-part [data-p="next"]');
+        ok(`${name}: the same moment comes back before the Practical`, await tale() && await at() === last + 1);
+        await p.click(`#dk-story [data-o="${D.story.best}"]`); const say = await p.textContent('#dk-story');
+        ok(`${name}: now with the best move, why, and the next episode`, /chose differently/.test(say) && say.includes(D.story.why) && say.includes(D.story.next));
+        await p.click('#dk-story .gold'); ok(`${name}: and on to the Practical`, !await tale() && await at() === last + 2);
+        await open('va-foundations-02-google-workspace-gmail-calendar&play=1'); await p.click('#dk-story [data-o="0"]'); await p.click('#dk-story .gold'); await p.waitForFunction(() => +new URL(location.href).searchParams.get('s') > 1); ok(`${name}: answering starts the read-aloud`, !await p.locator('#dk-play-start').count());
         await open('mychart'); ok(`${name}: a short lesson has no parts`, !await p.locator('#dk-parts-btn').count());
         // 🖼 pictures
         const pic = JSON.parse(fs.readFileSync(path.join(ROOT, 'decks/data/mychart.json'), 'utf8')).slides.findIndex((s) => (s.blocks || []).some((b) => b.type === 'figure')) + 1;
@@ -55,7 +70,7 @@ const srv = http.createServer((q, r) => fs.readFile(path.join(ROOT, path.normali
                     const sl = document.querySelector('.sl'), w = document.getElementById('dk-wrap'), small = [...sl.querySelectorAll('.sl-p,.sl-card,.sl-list li,.sl-callout,.fg-w b,.fg-t')].filter((e) => parseFloat(getComputedStyle(e).fontSize) < 15).length;
                     const wide = [...sl.querySelectorAll('.sl-body *,.sl-title')].some((e) => e.getBoundingClientRect().right > innerWidth + 1), hidden = sl.scrollHeight - sl.clientHeight > 2;
                     if (small || wide || hidden || w.scrollWidth > w.clientWidth) wrong.push([k, small && 'small', wide && 'wide', hidden && 'hidden'].filter(Boolean).join(' '));
-                    document.getElementById('dk-next').click(); document.querySelector('#dk-quick.open [data-q="skip"]')?.click(); document.querySelector('#dk-part.open [data-p="next"]')?.click();
+                    document.getElementById('dk-next').click(); document.querySelector('#dk-quick.open [data-q="skip"]')?.click(); document.querySelector('#dk-part.open [data-p="next"]')?.click(); document.querySelector('#dk-story.open [data-t="go"]')?.click();
                 }
                 return wrong;
             });
