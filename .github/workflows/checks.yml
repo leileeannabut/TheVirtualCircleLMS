@@ -62,6 +62,8 @@ jobs:
         run: node .github/scripts/lessons-practice.mjs
       - name: Quick checks inside the lessons, and no answer given away by its length
         run: node .github/scripts/quick-checks.mjs
+      - name: Story lessons (every clue found once, every choice replies, the message can be written)
+        run: node .github/scripts/story-lessons.mjs
       - name: The training videos (each has its captions, is locked, and plays on an iPhone), and no old outside files
         run: node --no-warnings .github/scripts/own-videos.mjs
       - name: Pictures and parts inside the lessons (every lesson has a picture, long lessons are in parts, no crowded slide)
@@ -192,6 +194,10 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
         run: node .github/scripts/lesson-player.cjs
+      - name: Story lessons played by a learner (choices, clue lights, the message, read-aloud), on a computer and a phone
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/story-player.cjs
       - name: The practice simulators on a phone in Manila (dates, exact answers, a refresh, marking offline, forms that fit, each person's own docket)
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules

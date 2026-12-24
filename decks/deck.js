@@ -14,6 +14,7 @@
    🖼 "figure" blocks are pictures (decks/figures.js), each on its own slide after the one it draws.
    🧩 A long lesson has parts: "part": "<name>" on the first slide of each. The player lists them (Parts), shows how much is
       left in this one, and stops at the end of each, a good place for a break. Finished parts are remembered in this browser.
+   🔎 A story lesson ("story" on the deck, layouts scene / choose / write, clue lights) is drawn by decks/story.js.
    Keys: arrows / space / PageUp-PageDown move, Home/End jump, N notes, F full screen.
    ?s=<n> opens slide n (1-based) and the address keeps up as you move.
    ⚡ Every few slides, moving on opens a Quick check first (quick-check.js): not graded, and it can be skipped.
@@ -37,7 +38,8 @@
             case 'h': return `<h3 class="sl-h">${esc(b.text)}</h3>`;
             case 'list': return `<ul class="sl-list">${(b.items || []).map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
             case 'callout': return `<p class="sl-callout">${esc(b.text)}</p>`;
-            case 'cards': return (b.items || []).map((c) => `<div class="sl-card">${c.title ? `<b>${esc(c.title)}</b>` : ''}${esc(c.text || '')}</div>`).join('');
+            case 'cards': if (b.tap) return (b.items || []).map((c) => `<button type="button" class="sl-card tap" data-act="1" aria-expanded="false"><b>${esc(c.title)}</b><span class="st-back">${esc(c.text || '')}</span></button>`).join('');
+                return (b.items || []).map((c) => `<div class="sl-card">${c.title ? `<b>${esc(c.title)}</b>` : ''}${esc(c.text || '')}</div>`).join('');
             // ▶ a YouTube video from an official channel: { type: 'video', youtube: '<11-character id>', title, channel, start (seconds) }
             // youtube-nocookie.com (privacy-enhanced mode), no related videos from other channels at the end
             // 🎬 or the lesson's own video, with captions: { type: 'video', file: '<name>', title } is /decks/video/<lesson>/<name>.mp4 (+ .vtt, .jpg)
@@ -59,6 +61,28 @@
         }
     }
 
+    // 🔎 story lessons: what was chosen or written on each slide, in this visit only
+    const ST = window.VCStory, story = {};
+    const isStory = (s) => !!(ST && ST.LAYOUTS.includes(s.layout));
+    const storyBody = (s, n) => (s.layout === 'scene' ? ST.sceneBody(s, block) : s.layout === 'choose' ? ST.chooseBody(s, story[n]) : ST.writeBody(s, story[n]));
+    function redraw() { const st = $('dk-stage'); st.innerHTML = slideHtml(deck.slides[idx], idx, deck.slides.length); st.firstElementChild.classList.add('still'); fit(st); }
+    // true when the tap was for a story slide or a card to turn over
+    function storyTap(e) {
+        const card = e.target.closest('.sl-card.tap'); if (card) { card.classList.add('open'); card.setAttribute('aria-expanded', 'true'); return true; }
+        const b = e.target.closest('[data-st]'); if (!b) return !!e.target.closest('.st-write, .st-opts');
+        const v = b.dataset.st;
+        if (v === 'on') forward();
+        else if (v === 'model') { const w = story[idx] = story[idx] || {}; w.model = !w.model; redraw(); $('dk-stage').querySelector('.st-model').focus({ preventScroll: true }); }
+        else { story[idx] = Number(v); if (Narrator.isPlaying()) Narrator.hush(); redraw(); const on = $('dk-stage').querySelector('.st-on'); on.focus({ preventScroll: true }); if (isReader()) on.scrollIntoView({ block: 'nearest' }); }
+        return true;
+    }
+    function storyType(e) {
+        const t = e.target.closest('[data-st-text]'); if (!t) return;
+        const w = story[idx] = story[idx] || {}, s = deck.slides[idx]; w.text = t.value;
+        const got = ST.test(s, w.text); $('dk-stage').querySelectorAll('.st-checks li').forEach((li, k) => li.classList.toggle('ok', got[k]));
+        const say = got.every(Boolean) ? 'Your client can go back to work. That is the whole job of this message.' : '', d = $('dk-stage').querySelector('.st-done'); if (d.textContent !== say) d.textContent = say;
+    }
+
     const PT = window.VC_PRACTICE_TOOLS;
     // the extra row a Practical or Knowledge Check slide carries under its body
     function actionsHtml(s, layout) {
@@ -74,8 +98,8 @@
     function slideHtml(s, n, total) {
         const layout = s.layout || (n === 0 ? 'cover' : 'content');
         if (layout === 'cover') {
-            return `<section class="sl cover">
-                <img class="sl-logo" src="/img/virtual-circle-logo.jpg" alt="The Virtual Circle">
+            return `<section class="sl cover${s.art && ST ? ' told' : ''}">
+                ${s.art && ST ? ST.room(s.art) : '<img class="sl-logo" src="/img/virtual-circle-logo.jpg" alt="The Virtual Circle">'}
                 <div class="sl-head">
                     ${s.kicker ? `<div class="sl-kicker">${esc(s.kicker)}</div>` : ''}
                     <h1 class="sl-title" data-fit="1">${esc(s.title || deck.title)}</h1>
@@ -84,17 +108,17 @@
                 </div>
             </section>`;
         }
-        const blocks = s.blocks || [];
+        const blocks = s.blocks || [], told = isStory(s), closed = s.layout === 'choose' && story[n] == null, foot = ST ? ST.lights(deck, n, closed) : '';
         const cards = blocks.length && blocks.every((b) => b.type === 'cards');
-        return `<section class="sl ${layout === 'section' ? 'section' : ''}${layout === 'practice' ? ' practice' : ''}${layout === 'kc' ? ' kc' : ''}">
+        return `<section class="sl ${layout === 'section' ? 'section' : ''}${layout === 'practice' ? ' practice' : ''}${layout === 'kc' ? ' kc' : ''}${told ? ' ' + layout + (s.mood ? ' ' + esc(s.mood) : '') : ''}">
             <img class="sl-mark" src="/img/virtual-circle-mark.png" alt="The Virtual Circle">
             <div class="sl-head">
                 ${s.kicker ? `<div class="sl-kicker">${esc(s.kicker)}</div>` : ''}
                 ${s.title ? `<h2 class="sl-title" data-fit="1">${esc(s.title)}</h2>` : ''}
                 ${s.subtitle ? `<div class="sl-h">${esc(s.subtitle)}</div>` : ''}
             </div>
-            ${layout === 'section' ? '' : `<div class="sl-rule"></div><div class="sl-body${cards ? ' cols' : ''}" data-body="1">${blocks.map(block).join('')}</div>${actionsHtml(s, layout)}`}
-            <div class="sl-num">${n + 1} / ${total}</div>
+            ${layout === 'section' ? '' : `<div class="sl-rule"></div><div class="sl-body${cards ? ' cols' : ''}" data-body="1">${told ? storyBody(s, n) : blocks.map(block).join('')}${ST && !closed ? ST.clue(deck, s) : ''}</div>${actionsHtml(s, layout)}`}
+            ${foot}            <div class="sl-num">${n + 1} / ${total}</div>
         </section>`;
     }
 
@@ -110,7 +134,7 @@
             const over = () => body.scrollHeight > body.clientHeight + 2 || [...body.querySelectorAll('.fg-w b,.fg-t')].some((e) => e.scrollWidth > e.clientWidth + 1);   // or a word wider than its picture box
             const size = (scale) => {
                 body.style.setProperty('--k', scale);   // the gaps and paddings shrink with the text
-                body.querySelectorAll('.sl-p,.sl-h,.sl-list li,.sl-callout,.sl-card').forEach((el) => {
+                body.querySelectorAll('.sl-p,.sl-h,.sl-list li,.sl-callout,.sl-card,.st-msg,.st-clue,.st-ask,.st-opt,.st-say,.st-sent,.st-checks li').forEach((el) => {
                     el.style.fontSize = '';
                     const base = parseFloat(getComputedStyle(el).fontSize);
                     el.style.fontSize = Math.round(base * scale) + 'px';
@@ -133,6 +157,7 @@
     let wasReader = false;
     function scaleStage() {
         const wrap = $('dk-wrap'), st = $('dk-stage'), reader = isReader();
+        if (wasReader && document.activeElement && document.activeElement.matches('[data-st-text]')) return;   // the phone's keyboard is up: keep the page as it is
         if (document.body.classList.toggle('reader', reader) !== wasReader) { wasReader = reader; if (deck) { st.innerHTML = slideHtml(deck.slides[idx], idx, deck.slides.length); fit(st); if (deck.slides[idx].layout === 'kc') KC.status(); } }
         if (reader) { st.style.transform = ''; return; }
         const k = Math.min(wrap.clientWidth / 1920, wrap.clientHeight / 1080);
@@ -414,7 +439,7 @@
             const t = String(s.notes || '').trim() || [s.title, ...(s.blocks || []).map((b) => b.text || (b.items || []).map((i) => typeof i === 'string' ? i : [i.title, i.text].filter(Boolean).join(': ')).join('. '))].filter(Boolean).join('. ');
             return (t.replace(/\s+/g, ' ').match(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g) || []).map((x) => x.trim()).filter(Boolean);
         }
-        const stopsAt = (s) => s.layout === 'practice' || s.layout === 'kc' || (s.blocks || []).some((b) => b.type === 'video');
+        const stopsAt = (s) => s.layout === 'practice' || s.layout === 'kc' || s.layout === 'choose' || s.layout === 'write' || (s.blocks || []).some((b) => b.type === 'video');
         function caption(t) { if (cap) { cap.textContent = t || ''; cap.hidden = !t; } }
         function setBtn() { if (btn) { btn.innerHTML = playing ? '❚❚ Pause' : '▶ Play<span class="dk-w"> lesson</span>'; btn.setAttribute('aria-pressed', String(playing)); } }
         function speakSlide(i) {
@@ -435,8 +460,8 @@
         function slideDone(i, my) {
             const s = deck.slides[i];
             if (stopsAt(s)) {
-                playing = false; setBtn();
-                caption(s.layout === 'kc' ? 'Paused: take the Knowledge Check, then press ▶ Play to finish the lesson.' : s.layout === 'practice' ? 'Paused: do the Practical, then press ▶ Play to continue.' : 'Paused: watch the video, then press ▶ Play to continue.');
+                playing = false; setBtn(); hushed = isStory(s);   // a choice made on a story slide goes on reading by itself
+                caption(isStory(s) ? (s.layout === 'choose' ? 'Your turn: choose one, then go on.' : 'Your turn: write your message, then press the arrow to go on.') : s.layout === 'kc' ? 'Paused: take the Knowledge Check, then press ▶ Play to finish the lesson.' : s.layout === 'practice' ? 'Paused: do the Practical, then press ▶ Play to continue.' : 'Paused: watch the video, then press ▶ Play to continue.');
                 return;
             }
             if (i >= deck.slides.length - 1) { playing = false; setBtn(); caption('That\u2019s the end of the lesson. Well done!'); return; }
@@ -446,7 +471,7 @@
             if (!synth) { caption('Your browser can\u2019t read aloud. Try Chrome, Edge or Safari, or read the Notes instead.'); return; }
             playing = true; setBtn(); hideStart();
             // at a stop it has already read, ▶ goes on to the next slide
-            if (cap && /^Paused/.test(cap.textContent) && idx < deck.slides.length - 1) show(idx + 1); else speakSlide(idx);
+            if (cap && /^(Paused|Your turn)/.test(cap.textContent) && idx < deck.slides.length - 1) show(idx + 1); else speakSlide(idx);
         }
         function pause() { playing = false; hushed = false; gen++; synth && synth.cancel(); setBtn(); caption(''); }
         function hideStart() { const o = document.getElementById('dk-play-start'); if (o) o.remove(); }
@@ -473,7 +498,7 @@
         let hushed = false;
         function hush() { hushed = hushed || playing; if (playing) { pause(); hushed = true; } }
         function resume() { if (hushed) { hushed = false; playing = true; setBtn(); } }
-        return { mount, onShow, play, pause, hush, resume };
+        return { mount, onShow, play, pause, hush, resume, isPlaying: () => playing };
     })();
     window.VCNarrator = Narrator;
 
@@ -483,10 +508,13 @@
     $('dk-full-btn').onclick = toggleFull;
     $('dk-stage').onclick = (e) => {
         if (e.target.closest && e.target.closest('[data-kc]')) { KC.open(); return; }
+        if (e.target.closest && storyTap(e)) return;
         if (e.target.closest && e.target.closest('[data-act],a,button')) return;   // a Practical's link or the check's button: not a page turn
         const r = e.currentTarget.getBoundingClientRect(); if (isReader()) return;   // on a phone a tap is for reading and scrolling: the arrows and a swipe turn the page
         if (e.clientX < r.left + r.width / 3) show(idx - 1); else forward(); };
+    $('dk-stage').addEventListener('input', storyType);
     document.addEventListener('keydown', (e) => {
+        if (e.key === ' ' && e.target.closest && e.target.closest('.st-opt,.st-on,.st-model,.sl-card.tap')) return;   // a space presses the button
         if (e.target.closest && e.target.closest('input,textarea,#dk-kc,#dk-quick,#dk-part')) return;
         if (Quick.isOpen() || Parts.isOpen()) return;
         const k = e.key;
