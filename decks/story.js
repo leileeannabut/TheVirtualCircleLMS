@@ -25,6 +25,8 @@
         tom: { name: 'Tom', skin: '#f2caa9', shade: '#d9ab88', hair: '#7a4a26', top: '#c9782e', long: 0, crop: 1, day: 1 },
         carol: { name: 'Carol', skin: '#dcaa82', shade: '#c28f68', hair: '#8c8794', top: '#7a5aa8', long: 0, day: 1 },
         elena: { name: 'Elena', skin: '#d3a077', shade: '#b98660', hair: '#2a1c1a', top: '#2f8f78', long: 1, day: 1 },
+        harper: { name: 'Ms. Harper', skin: '#c98e63', shade: '#ab744c', hair: '#3a2420', top: '#1f6f78', long: 1, glasses: 1, day: 1 },
+        jordan: { name: 'Jordan', skin: '#a8714a', shade: '#8d5b39', hair: '#201713', top: '#4a6fb0', long: 0, day: 1 },
     };
     // head and shoulders, 300 x 330
     function person(who, o) {
@@ -49,7 +51,7 @@
     }
     // the person at their desk, 900 x 760. dark: a brownout, with only the phone's light
     function room(a, uid) {
-        a = a || {}; const who = a.who || 'mia', law = ['dana', 'grace', 'voss'].includes(who), home = who === 'joan', office = law || home, day = a.day != null ? a.day : !!(PEOPLE[who] || {}).day, dark = !!a.dark, id = 'st' + (uid || Math.random().toString(36).slice(2, 7));
+        a = a || {}; const who = a.who || 'mia', law = ['dana', 'grace', 'voss', 'harper'].includes(who), home = who === 'joan', office = law || home, day = a.day != null ? a.day : !!(PEOPLE[who] || {}).day, dark = !!a.dark, id = 'st' + (uid || Math.random().toString(36).slice(2, 7));
         const wall = home ? '#d5ecdf' : day ? '#f7e3bd' : who === 'liza' ? '#3a2a5e' : '#27336f', low = home ? '#b5d9c5' : day ? '#edcf9a' : who === 'liza' ? '#2d1f4d' : '#1f2a5e', arm = a.arm || (dark ? 'phone' : '');
         const sky = day ? '<rect x="600" y="70" width="220" height="250" fill="#a9d8ff"/><circle cx="760" cy="130" r="30" fill="#ffe08a"/><path d="M600 320v-70h40v-50h46v80h44v-46h50v36h40v50z" fill="#7aa7d6"/>'
             : '<rect x="600" y="70" width="220" height="250" fill="#0b1238"/><path d="M778 112a30 30 0 1 0 14 48 36 36 0 0 1-14-48z" fill="#ffe9a8"/><g fill="#fff" class="st-stars"><circle cx="630" cy="110" r="3"/><circle cx="670" cy="150" r="2.5"/><circle cx="706" cy="96" r="3"/><circle cx="650" cy="200" r="2"/></g><path d="M600 320v-54h36v-40h50v60h40v-34h54v28h40v40z" fill="#1b265c"/>' + (dark ? '' : '<g fill="#ffd977"><rect x="646" y="240" width="9" height="11"/><rect x="664" y="258" width="9" height="11"/><rect x="742" y="268" width="9" height="11"/><rect x="790" y="292" width="9" height="11"/></g>');
