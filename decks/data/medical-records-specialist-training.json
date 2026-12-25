@@ -5,16 +5,105 @@
  "slides": [
   {
    "layout": "cover",
-   "kicker": "Medical Records Specialist",
-   "title": "Document Detectives",
-   "subtitle": "Medical Records Specialist Training game",
+   "kicker": "Legal VA Suite · Lesson 12",
+   "title": "The Stranger in the File",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "subtitle": "Records training: ten documents, one patient, and somebody else’s appendix",
+   "blocks": [],
+   "part": "The stranger in the file",
+   "notes": "Welcome to lesson twelve. A file has arrived from Waco. The name on it is M Lopez, and the date of birth is right. It's the ninth of May, nineteen sixty-six. There are ten documents. And one of them says that the patient had an appendix out, in 1998. Maria still has hers. She was quite definite about it. So there's a stranger in this file. By the end of this lesson, you'll be able to recognize the documents that you'll meet every day, and know what each of them is for. You'll know what to do when a page goes to the wrong place. And you'll know who the stranger is, and what he's got of Maria's."
+  },
+  {
+   "layout": "content",
+   "kicker": "The mystery",
+   "title": "Whose Appendix?",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "stranger-in-the-file",
+     "title": "How did a stranger get into Maria’s file?"
+    }
+   ],
+   "notes": "Watch the story first. It's about two minutes long. When it asks you how a stranger got in, stop and take a guess."
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "How Did a Stranger Get In?",
+   "ask": "The name says M. Lopez. The date of birth is right. But the appendix isn’t Maria’s.",
+   "options": [
+    {
+     "text": "Maria forgot about an operation",
+     "say": "Hold on to that. People do forget things. But there’s usually a scar to remind them."
+    },
+    {
+     "text": "It’s fraud: somebody is using her name",
+     "say": "Hold on to that. It happens. But what would they want with an appendix from 1998?"
+    },
+    {
+     "text": "There are two people who look the same on paper",
+     "say": "Hold on to that. If you’re right, there are two files. And what’s in the other one?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So how did a stranger get in? Did Maria forget about an operation? Is somebody using her name? Or are there two people, who look exactly the same on paper? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Records Specialist Training",
+   "title": "Your Case File",
    "blocks": [
     {
      "type": "p",
-     "text": "Start!"
+     "text": "Ten documents are on the table. Nine of them belong to Maria. Five clues will help you, and Grace has turned it into a game."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. What is this page?",
+      "2. Whose private life is it?",
+      "3. Who sent it, and why?",
+      "4. What did it cost, and what was done?",
+      "5. What isn’t here?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
     }
    ],
-   "notes": "Welcome to Document Detectives, a quick game to test how well you know the documents a medical records specialist handles every day. Get ready to decode some clues."
+   "notes": "Here's how you play. There are ten documents on the table. For each one, Grace will describe it, but she won't make it easy. You say what it is. There are five questions behind the game. What is this page? Whose private life is it? Who sent it, and why? What was done, and what did it cost? And the best question of all, the one that most people never ask. What isn't here?"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Medical Records Specialist Training",
+   "title": "Ten Pieces of Paper",
+   "place": "Texas · Tuesday, 10:30 AM",
+   "art": {
+    "who": "grace"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Don’t read them yet,” says Grace. “First, tell me what they ARE.”"
+    }
+   ],
+   "notes": "Mia wants to start reading straight away. Grace puts her hand on the pile. Don't read them yet, she says. First, tell me what they are. If you know what kind of page you're looking at, you know what it should say. And then you'll see it, when it says something strange.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "But the APPENDIX—"
+    },
+    {
+     "who": "grace",
+     "text": "The appendix has waited since 1998."
+    }
+   ],
+   "part": "Clue 1: What is this page?"
   },
   {
    "layout": "content",
@@ -72,352 +161,153 @@
    "notes": "Let's see the whole path at a glance. First: ER record: What happened first? Imaging report: What did it show? Visit notes: How is it healing? Last: Itemized bill: What did it cost? Know the question, and you'll know what to request."
   },
   {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "How to play?",
-   "blocks": [
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Document 1",
+   "ask": "“It’s the story of the first hour in the hospital: when she came in, what hurt, and what they did first.” What is it?",
+   "options": [
     {
-     "type": "list",
-     "items": [
-      "1. Each round, you'll receive a cryptic or indirect description of a type of document.",
-      "2. Your task is to decode the document being described.",
-      "3. Unscramble the letters to match your answer."
-     ]
+     "text": "Admission summary",
+     "say": "It sets the time on the clock. The whole timeline hangs on this one page.",
+     "ok": true
+    },
+    {
+     "text": "Discharge papers",
+     "say": "That’s the last hour. This is the first one."
+    },
+    {
+     "text": "Visitor’s pass",
+     "say": "It does have a time on it. But it’s mostly about parking."
     }
    ],
-   "notes": "Here is how the game works. Each round I will show a cryptic description of a type of document. Decode which document it describes, then unscramble the letters to confirm your answer."
-  },
-  {
-   "layout": "section",
-   "kicker": "Medical Records Specialist",
-   "title": "Let's go!",
    "blocks": [],
-   "notes": "Let's begin. Be ready to call out your answers as soon as you have unscrambled the letters."
+   "notes": "Document one. It's the story of the first hour in the hospital. When she came in, what hurt, and what they did first. What is it?",
+   "from": "grace"
   },
   {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "Round 1: decode the document",
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Document 2",
+   "ask": "“It’s a picture of something that nobody’s supposed to see, with a page of writing about it.” What is it?",
+   "options": [
+    {
+     "text": "X-ray report",
+     "say": "The writing is the important part. The report goes in the file. The picture usually stays with them.",
+     "ok": true
+    },
+    {
+     "text": "School photo",
+     "say": "It’s true that nobody was supposed to see that. But no."
+    },
+    {
+     "text": "Operative report",
+     "say": "That’s written after somebody has gone inside, with tools."
+    }
+   ],
+   "blocks": [],
+   "notes": "Document two. It's a picture of something that nobody's supposed to see, with a page of writing about it. What is it?",
+   "from": "grace",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Medical Records Specialist Training",
+   "title": "A Stranger’s Secret",
+   "place": "Texas · 10:45 AM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
    "blocks": [
     {
      "type": "p",
-     "text": "A detailed outline of hospital interventions given at the moment of entry, often critical for timeline verification in claims."
+     "text": "Mia has read half a page of somebody else’s life. It was an accident. She still feels as if she’s opened the wrong bathroom door."
+    }
+   ],
+   "notes": "Mia has read half a page about somebody else's operation. It was an accident. But she feels as if she's opened the wrong bathroom door. And that's exactly the right feeling. Keep it. Somewhere in Waco, there's a person who doesn't know that a stranger in Manila has seen their scar. They have the same rights as Maria. They just don't have anybody in the room.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "I saw it. I can’t UN-see it."
     },
     {
-     "type": "callout",
-     "text": "ISDANMOIS MYRUSMA"
+     "who": "grace",
+     "text": "Then let’s look after them."
     }
    ],
-   "notes": "Read the clue aloud: A detailed outline of hospital interventions given at the moment of entry, often critical for timeline verification in claims. Give the group a moment to work out the document, then unscramble the letters ISDANMOIS MYRUSMA to check the answer."
+   "part": "Clue 2: Whose private life?"
   },
   {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "Answer: Admission Summary",
-   "blocks": [
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Document 3",
+   "ask": "“It lets a hurt person see a doctor now, and pay later, out of the settlement.” What is it?",
+   "options": [
     {
-     "type": "callout",
-     "text": "Admission Summary"
-    }
-   ],
-   "notes": "The answer is Admission Summary. Ask the group where they have seen this document in their work and why it matters for a claim file."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "Round 2: decode the document",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "A visual diagnostic artifact that looks beneath the skin, used in both orthopedics and liability cases."
+     "text": "Letter of protection",
+     "say": "The firm promises that the provider gets paid from the settlement. It opens doors for people with empty pockets.",
+     "ok": true
     },
     {
-     "type": "callout",
-     "text": "YAXR TEOPRR"
-    }
-   ],
-   "notes": "Read the clue aloud: A visual diagnostic artifact that looks beneath the skin, used in both orthopedics and liability cases. Give the group a moment to work out the document, then unscramble the letters YAXR TEOPRR to check the answer."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "Answer: X-Ray Report",
-   "blocks": [
-    {
-     "type": "callout",
-     "text": "X-Ray Report"
-    }
-   ],
-   "notes": "The answer is X-Ray Report. Ask the group where they have seen this document in their work and why it matters for a claim file."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "Round 3: decode the document",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "It allows an injured person in a personal injury case to get medical treatment on credit, with payment for medical bills promised from any settlement or court award."
+     "text": "Credit card",
+     "say": "It’s a similar idea, with worse manners."
     },
     {
-     "type": "callout",
-     "text": "RTEETL FO PIOETRCON"
+     "text": "Gift certificate",
+     "say": "Nobody has ever been happy to unwrap one of these."
     }
    ],
-   "notes": "Read the clue aloud: It allows an injured person in a personal injury case to get medical treatment on credit, with payment for medical bills promised from any settlement or court award. Give the group a moment to work out the document, then unscramble the letters RTEETL FO PIOETRCON to check the answer."
+   "blocks": [],
+   "notes": "Document three. It lets a hurt person see a doctor now, and pay later, out of the settlement. What is it?",
+   "from": "grace"
   },
   {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "Answer: Letter of Protection",
-   "blocks": [
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Document 4",
+   "ask": "“It’s a law. It’s the reason that the clinic asked for a signature before they’d talk to you.” What is it?",
+   "options": [
     {
-     "type": "callout",
-     "text": "Letter of Protection"
-    }
-   ],
-   "notes": "The answer is Letter of Protection. Ask the group where they have seen this document in their work and why it matters for a claim file."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "Round 4: decode the document",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "An umbrella law that ensures the patient's health info isn't shared without consent, often cited in medical records requests."
+     "text": "HITECH",
+     "say": "That’s its younger cousin, and it’s good with computers. This is the one that everybody knows."
     },
     {
-     "type": "callout",
-     "text": "HAPAI"
-    }
-   ],
-   "notes": "Read the clue aloud: An umbrella law that ensures the patient's health info isn't shared without consent, often cited in medical records requests. Give the group a moment to work out the document, then unscramble the letters HAPAI to check the answer."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "Answer: HIPAA",
-   "blocks": [
-    {
-     "type": "callout",
-     "text": "HIPAA"
-    }
-   ],
-   "notes": "The answer is HIPAA. Ask the group where they have seen this document in their work and why it matters for a claim file."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "Round 5: decode the document",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Three-letter acronym that's practically sacred: it refers to the actual sensitive patient details under protection."
+     "text": "HIPAA",
+     "say": "No signature, no records. It protects Maria. And it protects the stranger too.",
+     "ok": true
     },
     {
-     "type": "callout",
-     "text": "IHP"
+     "text": "PIP",
+     "say": "That’s an insurance coverage. It pays. It doesn’t protect secrets."
     }
    ],
-   "notes": "Read the clue aloud: Three-letter acronym that's practically sacred: it refers to the actual sensitive patient details under protection. Give the group a moment to work out the document, then unscramble the letters IHP to check the answer."
+   "blocks": [],
+   "notes": "Document four. It's a law. It's the reason that the clinic asked for a signature, before they'd talk to you. What is it?",
+   "from": "grace"
   },
   {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "Answer: PHI",
-   "blocks": [
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Document 5",
+   "ask": "“Three letters. It’s the treasure that the law is guarding.” What is it?",
+   "options": [
     {
-     "type": "callout",
-     "text": "PHI"
-    }
-   ],
-   "notes": "The answer is PHI. Ask the group where they have seen this document in their work and why it matters for a claim file."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "Round 6: decode the document",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "A summary of treatment costs, medical bills, and the foundational record in any claim's file."
+     "text": "PDF",
+     "say": "That’s the box. What’s in the box?"
     },
     {
-     "type": "callout",
-     "text": "SIBLL NAD RRDCOSE"
-    }
-   ],
-   "notes": "Read the clue aloud: A summary of treatment costs, medical bills, and the foundational record in any claim's file. Give the group a moment to work out the document, then unscramble the letters SIBLL NAD RRDCOSE to check the answer."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "Answer: Bills and Records",
-   "blocks": [
-    {
-     "type": "callout",
-     "text": "Bills and Records"
-    }
-   ],
-   "notes": "The answer is Bills and Records. Ask the group where they have seen this document in their work and why it matters for a claim file."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "Round 7: decode the document",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "A notice from an attorney to a medical provider stating they represent the patient and requesting medical records for a legal or injury claim."
+     "text": "PHI",
+     "say": "Protected health information. A name with an appendix next to it is PHI. Even when it isn’t your client’s.",
+     "ok": true
     },
     {
-     "type": "callout",
-     "text": "RMLODE"
+     "text": "DOB",
+     "say": "That’s one piece of it. The treasure is bigger."
     }
    ],
-   "notes": "Read the clue aloud: A notice from an attorney to a medical provider stating they represent the patient and requesting medical records for a legal or injury claim. Give the group a moment to work out the document, then unscramble the letters RMLODE to check the answer."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "Answer: MEDLOR",
-   "blocks": [
-    {
-     "type": "callout",
-     "text": "MEDLOR"
-    }
-   ],
-   "notes": "The answer is MEDLOR. Ask the group where they have seen this document in their work and why it matters for a claim file."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "Round 8: decode the document",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Handed to the patient on the way out: the diagnosis, the medicines and who to see next."
-    },
-    {
-     "type": "callout",
-     "text": "IRGHDECSA AESPRP"
-    }
-   ],
-   "notes": "Round 8. Read the clue, think about where you'd see this document in a case, then unscramble the letters. Handed to the patient on the way out: the diagnosis, the medicines and who to see next. Take a moment before you go to the next slide."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "Answer: Discharge Papers",
-   "blocks": [
-    {
-     "type": "callout",
-     "text": "Discharge Papers"
-    },
-    {
-     "type": "p",
-     "text": "They often name the next provider, so they tell you who to request records from."
-    }
-   ],
-   "notes": "The answer is Discharge Papers. They often name the next provider, so they tell you who to request records from."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "Round 9: decode the document",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Written by a surgeon after the work is done: what was found, what was repaired and how."
-    },
-    {
-     "type": "callout",
-     "text": "ETAVEIRPO EPOTRR"
-    }
-   ],
-   "notes": "Round 9. Read the clue, think about where you'd see this document in a case, then unscramble the letters. Written by a surgeon after the work is done: what was found, what was repaired and how. Take a moment before you go to the next slide."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "Answer: Operative Report",
-   "blocks": [
-    {
-     "type": "callout",
-     "text": "Operative Report"
-    },
-    {
-     "type": "p",
-     "text": "It proves exactly what surgery took place. Request it whenever a file mentions a procedure."
-    }
-   ],
-   "notes": "The answer is Operative Report. It proves exactly what surgery took place. Request it whenever a file mentions a procedure."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "Round 10: decode the document",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Not the balance and not the total: every service on its own line, with a date, a code and a charge."
-    },
-    {
-     "type": "callout",
-     "text": "IEMZDTIE LBLI"
-    }
-   ],
-   "notes": "Round 10. Read the clue, think about where you'd see this document in a case, then unscramble the letters. Not the balance and not the total: every service on its own line, with a date, a code and a charge. Take a moment before you go to the next slide."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "Answer: Itemized Bill",
-   "blocks": [
-    {
-     "type": "callout",
-     "text": "Itemized Bill"
-    },
-    {
-     "type": "p",
-     "text": "A balance statement can't replace it. The demand needs every charge, line by line."
-    }
-   ],
-   "notes": "The answer is Itemized Bill. A balance statement can't replace it. The demand needs every charge, line by line."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "The Documents in Your Work",
-   "blocks": [
-    {
-     "type": "cards",
-     "items": [
-      {
-       "title": "Admission summary",
-       "text": "What happened when the patient arrived at the hospital: complaints, first treatment, times. Key for the timeline"
-      },
-      {
-       "title": "X-ray report",
-       "text": "The radiologist's written findings. The report, not the image, is what usually goes in the file"
-      },
-      {
-       "title": "Letter of protection (LOP)",
-       "text": "The firm promises the provider will be paid from the settlement, so the client can treat now"
-      },
-      {
-       "title": "Bills and records",
-       "text": "Itemized bills show charges; records show treatment. A claim needs both, from every provider"
-      },
-      {
-       "title": "MEDLOR",
-       "text": "Medical letter of representation: tells the provider the firm represents the patient and requests records and bills"
-      }
-     ]
-    }
-   ],
-   "notes": "Let's connect the game to the job. An admission summary records what happened when the patient arrived at the hospital: their complaints, the first treatment and the times. It's key for the timeline. An X-ray report is the radiologist's written findings; the report, not the image itself, is what usually goes in the file. A letter of protection is the firm's promise that the provider will be paid from the settlement, so the client can get treatment now. Bills and records go together: itemized bills show the charges, records show the treatment, and a claim needs both from every provider. And a MEDLOR, a medical letter of representation, tells the provider the firm represents the patient and requests the records and bills."
+   "blocks": [],
+   "notes": "Document five. Three letters. It's the treasure that the law is guarding. What is it?",
+   "from": "grace"
   },
   {
    "layout": "content",
@@ -442,6 +332,110 @@
    "notes": "HIPAA is the U.S. law that protects patients' health information, and PHI is the information it protects: any health detail that identifies a patient, like a name with a diagnosis, treatment dates, records and bills. Providers release records to the firm because the client signed a HIPAA authorization. For you, that means a few rules. Send PHI only through the firm's secure channels, never by personal email or chat. Share only what's needed, only with people working the case. And if records are lost or sent to the wrong place, tell your supervisor right away. Treat every medical record as if it were your own."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "The Wrong Page",
+   "ask": "You’re holding a stranger’s operation. What do you do first?",
+   "options": [
+    {
+     "text": "Read the rest, to find out whose it is",
+     "say": "You already know the only thing that matters. It isn’t Maria’s."
+    },
+    {
+     "text": "Delete it, and say nothing",
+     "say": "Then nobody knows that it happened. And the clinic does it again next week."
+    },
+    {
+     "text": "Stop reading, don’t forward it, and tell your supervisor right away",
+     "say": "It’s one minute of feeling embarrassed. Then somebody who knows the rules takes over.",
+     "ok": true
+    }
+   ],
+   "blocks": [],
+   "notes": "You're holding a stranger's operation. What do you do first?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Medical Records Specialist Training",
+   "title": "Two Ms",
+   "place": "Texas · 11:00 AM",
+   "art": {
+    "who": "grace",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Grace calls the clinic in Waco. “How many patients called M. Lopez do you have, with that birthday?”"
+    },
+    {
+     "type": "p",
+     "text": "There’s a long sound of typing. “…Oh,” says the clinic."
+    }
+   ],
+   "notes": "Grace calls the clinic in Waco. She doesn't say what was in the page. She just asks one question. How many patients do you have, called M Lopez, who were born on the ninth of May, nineteen sixty-six? There's a long sound of typing. And then the voice says, oh. There are two of them. One is Maria. And the other one is called Mario.",
+   "say": [
+    {
+     "who": "grace",
+     "text": "How many M. Lopezes?"
+    },
+    {
+     "who": "grace",
+     "text": "…TWO? With the same BIRTHDAY?"
+    }
+   ],
+   "part": "Clue 3: Who sent it, and why?"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Document 6",
+   "ask": "“Two things that always travel together. One says what happened, and the other says what it cost.” What are they?",
+   "options": [
+    {
+     "text": "Bills and records",
+     "say": "Ask for both, every time. One without the other is half a story.",
+     "ok": true
+    },
+    {
+     "text": "Salt and pepper",
+     "say": "They do travel together. They’re no help at all in a settlement."
+    },
+    {
+     "text": "Policy and limits",
+     "say": "That’s the insurance. This comes from the doctor."
+    }
+   ],
+   "blocks": [],
+   "notes": "Document six. Two things that always travel together. One of them says what happened, and the other says what it cost. What are they?",
+   "from": "grace"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Document 7",
+   "ask": "“The firm sends it to a doctor. It says: we’re her lawyers, and please send us everything.” What is it?",
+   "options": [
+    {
+     "text": "MedLOR",
+     "say": "It’s a letter of representation, for medical people. It goes out with the signature.",
+     "ok": true
+    },
+    {
+     "text": "Subpoena",
+     "say": "That’s an order. This one says please."
+    },
+    {
+     "text": "Referral",
+     "say": "That goes from one doctor to another one."
+    }
+   ],
+   "blocks": [],
+   "notes": "Document seven. The firm sends it to a doctor. It says, we're her lawyers, and please send us everything. What is it?",
+   "from": "grace"
+  },
+  {
    "layout": "content",
    "kicker": "Document Detectives",
    "title": "A Complete Records Request",
@@ -463,117 +457,6 @@
     }
    ],
    "notes": "Here's what goes into a complete records request. The MEDLOR or request letter on firm letterhead. The client's signed HIPAA authorization. The patient's name, date of birth and dates of treatment. Exactly what you need: records, itemized bills, or both, plus any imaging reports. Where and how to send them: fax, secure portal or mail. And a follow-up date on your calendar. Most delays come from a missing authorization or the wrong dates of treatment, so check those twice before you send."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "What One ER Visit Leaves Behind",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Ambulance run report",
-      "Triage and nursing notes",
-      "Emergency doctor's notes",
-      "Lab results and imaging reports",
-      "Discharge papers",
-      "Bills: hospital, emergency doctors, radiology, ambulance"
-     ]
-    },
-    {
-     "type": "callout",
-     "text": "Use it as a checklist. If the notes mention a CT and there's no CT report, that's your next request."
-    }
-   ],
-   "notes": "One emergency visit makes a surprising amount of paper. The ambulance has its own run report. The hospital has triage notes, the doctor's notes, test results and discharge papers. The radiologist has a report. And then there are the bills, often from separate companies. When you review an emergency file, use this list and ask what's missing."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "Two Bill Forms to Recognize",
-   "blocks": [
-    {
-     "type": "cards",
-     "items": [
-      {
-       "title": "UB-04 (also CMS-1450)",
-       "text": "From a hospital or facility: room, supplies, tests"
-      },
-      {
-       "title": "CMS-1500",
-       "text": "From a doctor, therapist or clinic: the professional's own service"
-      }
-     ]
-    },
-    {
-     "type": "p",
-     "text": "One surgery can create both: a UB-04 from the hospital and a CMS-1500 from the surgeon."
-    },
-    {
-     "type": "callout",
-     "text": "Got the hospital's bill for a surgery? Ask yourself where the surgeon's bill is."
-    }
-   ],
-   "notes": "You'll see two standard billing forms again and again in U.S. files. Hospitals use the UB-04, which is for the facility: the room, supplies and tests. Doctors and clinics use the CMS-1500, which is for the professional's own service. So one surgery can create both: a UB-04 from the hospital and a CMS-1500 from the surgeon. If you only have one, ask about the other."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "The Records Tracker",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Case: Rivera · Date of loss 09/03/2026"
-    },
-    {
-     "type": "cards",
-     "items": [
-      {
-       "title": "Metro ER",
-       "text": "Requested 09/20 · Records in 10/02 · Bill: waiting · Next: 12/08"
-      },
-      {
-       "title": "Core PT",
-       "text": "Requested 11/30 · Records: waiting · Bill: waiting · Next: 12/14"
-      },
-      {
-       "title": "City Radiology",
-       "text": "Not requested yet · Next: today"
-      }
-     ]
-    },
-    {
-     "type": "callout",
-     "text": "Every line needs a next date. A line without one is a request that will be forgotten."
-    }
-   ],
-   "notes": "This is the tool that separates a good records specialist from a busy one. Every provider gets a line. Records and bills are tracked apart. There's always a next date. Look at the third line. City Radiology has no request date. Somebody noticed the provider but never sent the request. The tracker makes that visible in one second."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "Finding the Providers Nobody Mentioned",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Referrals: \"refer to orthopedics\"",
-      "Results from elsewhere: \"MRI reviewed, City Radiology\"",
-      "Medicines from another doctor",
-      "A primary care doctor listed on the intake form",
-      "Company names on the bills"
-     ]
-    },
-    {
-     "type": "p",
-     "text": "Then ask the client: \"I see you were referred to an orthopedic doctor. Did you go?\""
-    },
-    {
-     "type": "callout",
-     "text": "Read every record twice: once for the treatment, once for the names."
-    }
-   ],
-   "notes": "Clients forget. They'll tell you about the hospital and the therapist, and forget the X-ray place completely. The records won't forget. Look for referrals, for results that came from somewhere else, for prescriptions from another doctor, and for names on the bills. Every new name goes on the tracker, and then you check with the client."
   },
   {
    "layout": "content",
@@ -651,6 +534,302 @@
    "notes": "Sometimes the attorney needs more than a copy. Certified records come with a signed statement from the provider that they're true and complete, and a court may require it. And when a provider has nothing, ask for that in writing too. A no records letter proves that you asked and closes the line on your tracker. Never decide on your own that a case needs certified copies. Ask the attorney."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Two M. Lopezes",
+   "ask": "How could this mix-up have been stopped?",
+   "options": [
+    {
+     "text": "A full first name, checked with the date of birth and the visit dates",
+     "say": "“M.” and a birthday weren’t enough. A whole name, and the days that she was there, would have been.",
+     "ok": true
+    },
+    {
+     "text": "A more expensive computer",
+     "say": "It would have mixed them up faster."
+    },
+    {
+     "text": "Nobody could have known",
+     "say": "One of them is called Mario. It was three letters away."
+    }
+   ],
+   "blocks": [],
+   "notes": "How could this mix-up have been stopped?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Medical Records Specialist Training",
+   "title": "The Man With No Appendix",
+   "place": "Texas · 11:30 AM",
+   "art": {
+    "who": "grace",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "So now we know who he is. He was born on the same day as Maria. He lives four streets from her daughter."
+    },
+    {
+     "type": "p",
+     "text": "He has no idea about any of this. The clinic will tell him."
+    }
+   ],
+   "notes": "So now we know who the stranger is. He was born on the same day as Maria. He lives four streets away from her daughter. And he has absolutely no idea about any of this. It's the clinic's job to tell him, and they will. Our job is to do exactly what they ask with the page, and to write down that we did it. And then, Grace says, there are three documents left. Shall we?",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Do you think that they’ve met?"
+    },
+    {
+     "who": "grace",
+     "text": "They probably share a dentist."
+    }
+   ],
+   "part": "Clue 4: What was done?"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Document 8",
+   "ask": "“You get it at the door, on your way home: what’s wrong, what to take, and who to see next.” What is it?",
+   "options": [
+    {
+     "text": "Admission summary",
+     "say": "That’s the door on the way in."
+    },
+    {
+     "text": "Discharge papers",
+     "say": "“Who to see next” is gold. It’s the name of your next request.",
+     "ok": true
+    },
+    {
+     "text": "Parking ticket",
+     "say": "You do often get one at the door. It never says who to see next."
+    }
+   ],
+   "blocks": [],
+   "notes": "Document eight. You get it at the door, on your way home. It says what's wrong, what to take, and who to see next. What is it?",
+   "from": "grace"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Document 9",
+   "ask": "“A surgeon wrote it afterwards: what I found, what I fixed, and how.” What is it?",
+   "options": [
+    {
+     "text": "Operative report",
+     "say": "This is the page about the appendix. It’s Mario’s, and it’s gone back to where it belongs.",
+     "ok": true
+    },
+    {
+     "text": "Diary entry",
+     "say": "It’s close. But there’s less about feelings."
+    },
+    {
+     "text": "Itemized bill",
+     "say": "That’s what it cost. This is what they did."
+    }
+   ],
+   "blocks": [],
+   "notes": "Document nine. A surgeon wrote it afterwards. What I found, what I fixed, and how. What is it?",
+   "from": "grace"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Document 10",
+   "ask": "“It isn’t the total. It’s every single thing on its own line, with a date, a code and a price.” What is it?",
+   "options": [
+    {
+     "text": "Balance statement",
+     "say": "That’s only the last number. Nobody can check a last number."
+    },
+    {
+     "text": "Itemized bill",
+     "say": "Line by line. It’s the only kind that the demand can use.",
+     "ok": true
+    },
+    {
+     "text": "Restaurant check",
+     "say": "It’s the same idea. The soup is cheaper."
+    }
+   ],
+   "blocks": [],
+   "notes": "Document ten. It isn't the total. It's every single thing, on its own line, with a date, a code, and a price. What is it?",
+   "from": "grace",
+   "clue": 4
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Detectives",
+   "title": "The Documents in Your Work",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Admission summary",
+       "text": "What happened when the patient arrived at the hospital: complaints, first treatment, times. Key for the timeline"
+      },
+      {
+       "title": "X-ray report",
+       "text": "The radiologist's written findings. The report, not the image, is what usually goes in the file"
+      },
+      {
+       "title": "Letter of protection (LOP)",
+       "text": "The firm promises the provider will be paid from the settlement, so the client can treat now"
+      },
+      {
+       "title": "Bills and records",
+       "text": "Itemized bills show charges; records show treatment. A claim needs both, from every provider"
+      },
+      {
+       "title": "MEDLOR",
+       "text": "Medical letter of representation: tells the provider the firm represents the patient and requests records and bills"
+      }
+     ]
+    }
+   ],
+   "notes": "Let's connect the game to the job. An admission summary records what happened when the patient arrived at the hospital: their complaints, the first treatment and the times. It's key for the timeline. An X-ray report is the radiologist's written findings; the report, not the image itself, is what usually goes in the file. A letter of protection is the firm's promise that the provider will be paid from the settlement, so the client can get treatment now. Bills and records go together: itemized bills show the charges, records show the treatment, and a claim needs both from every provider. And a MEDLOR, a medical letter of representation, tells the provider the firm represents the patient and requests the records and bills."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Detectives",
+   "title": "Two Bill Forms to Recognize",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "UB-04 (also CMS-1450)",
+       "text": "From a hospital or facility: room, supplies, tests"
+      },
+      {
+       "title": "CMS-1500",
+       "text": "From a doctor, therapist or clinic: the professional's own service"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "One surgery can create both: a UB-04 from the hospital and a CMS-1500 from the surgeon."
+    },
+    {
+     "type": "callout",
+     "text": "Got the hospital's bill for a surgery? Ask yourself where the surgeon's bill is."
+    }
+   ],
+   "notes": "You'll see two standard billing forms again and again in U.S. files. Hospitals use the UB-04, which is for the facility: the room, supplies and tests. Doctors and clinics use the CMS-1500, which is for the professional's own service. So one surgery can create both: a UB-04 from the hospital and a CMS-1500 from the surgeon. If you only have one, ask about the other."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Medical Records Specialist Training",
+   "title": "Nine",
+   "place": "Texas · Noon",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "They’ve sent the stranger’s page back. So there should be ten documents. But there are nine."
+    },
+    {
+     "type": "p",
+     "text": "Mia looks at the bill from Waco. Line 6: “X-ray, left wrist.”"
+    }
+   ],
+   "notes": "The stranger's page has gone. The table is tidy. And Mia is counting. There were ten documents, and one of them wasn't Maria's. So now there are nine. She looks at the bill from Waco again, and she runs her finger down the lines. Visit. Visit. Wrist brace. And then, line six. X-ray, left wrist. She looks at the table. There's an X-ray report from the hospital in March. But there isn't one from Waco. They charged her for a picture that isn't here. So, where is it?",
+   "say": [
+    {
+     "who": "mia",
+     "text": "We’ve got the BILL for an X-ray."
+    },
+    {
+     "who": "grace",
+     "text": "And where’s the X-ray?"
+    }
+   ],
+   "part": "Clue 5: What isn’t here?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Detectives",
+   "title": "What One ER Visit Leaves Behind",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Ambulance run report",
+      "Triage and nursing notes",
+      "Emergency doctor's notes",
+      "Lab results and imaging reports",
+      "Discharge papers",
+      "Bills: hospital, emergency doctors, radiology, ambulance"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Use it as a checklist. If the notes mention a CT and there's no CT report, that's your next request."
+    }
+   ],
+   "notes": "One emergency visit makes a surprising amount of paper. The ambulance has its own run report. The hospital has triage notes, the doctor's notes, test results and discharge papers. The radiologist has a report. And then there are the bills, often from separate companies. When you review an emergency file, use this list and ask what's missing."
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Where Is It?",
+   "ask": "Maria’s file had one of Mario’s pages in it. Maria’s X-ray report is missing. Where would you look?",
+   "options": [
+    {
+     "text": "In Mario’s file",
+     "say": "If his page is in hers, then maybe her page is in his. You can’t look. But you can ask the clinic to.",
+     "ok": true
+    },
+    {
+     "text": "In the bin",
+     "say": "Please don’t. There’s a much better idea, and it’s cleaner."
+    },
+    {
+     "text": "It doesn’t exist",
+     "say": "Somebody was charged for it on April 2. It exists."
+    }
+   ],
+   "blocks": [],
+   "notes": "Maria's file had one of Mario's pages in it. And Maria's own X-ray report is missing. Where would you look?",
+   "clue": 5
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Detectives",
+   "title": "Finding the Providers Nobody Mentioned",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Referrals: \"refer to orthopedics\"",
+      "Results from elsewhere: \"MRI reviewed, City Radiology\"",
+      "Medicines from another doctor",
+      "A primary care doctor listed on the intake form",
+      "Company names on the bills"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Then ask the client: \"I see you were referred to an orthopedic doctor. Did you go?\""
+    },
+    {
+     "type": "callout",
+     "text": "Read every record twice: once for the treatment, once for the names."
+    }
+   ],
+   "notes": "Clients forget. They'll tell you about the hospital and the therapist, and forget the X-ray place completely. The records won't forget. Look for referrals, for results that came from somewhere else, for prescriptions from another doctor, and for names on the bills. Every new name goes on the tracker, and then you check with the client."
+  },
+  {
    "layout": "content",
    "kicker": "Document Detectives",
    "title": "Worked Example: Is This File Complete?",
@@ -673,6 +852,120 @@
     }
    ],
    "notes": "Let's review one. The ER records say a CT was done, but there's no CT report. The ER discharge papers refer the client to orthopedics, and there's no orthopedic provider in the file. Therapy records run to November 24, but the therapy bill stops on October 31. That's three gaps, and each has a clear next step. This is exactly what a supervisor hopes you'll catch before they do."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Detectives",
+   "title": "The Records Tracker",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Case: Rivera · Date of loss 09/03/2026"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Metro ER",
+       "text": "Requested 09/20 · Records in 10/02 · Bill: waiting · Next: 12/08"
+      },
+      {
+       "title": "Core PT",
+       "text": "Requested 11/30 · Records: waiting · Bill: waiting · Next: 12/14"
+      },
+      {
+       "title": "City Radiology",
+       "text": "Not requested yet · Next: today"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Every line needs a next date. A line without one is a request that will be forgotten."
+    }
+   ],
+   "notes": "This is the tool that separates a good records specialist from a busy one. Every provider gets a line. Records and bills are tracked apart. There's always a next date. Look at the third line. City Radiology has no request date. Somebody noticed the provider but never sent the request. The tracker makes that visible in one second."
+  },
+  {
+   "layout": "write",
+   "kicker": "Your turn",
+   "title": "Write to the Clinic",
+   "ask": "Tell Waco what happened, and ask for the missing page. Don’t describe what was in the stranger’s page. Turn all four lights green.",
+   "to": "the clinic in Waco",
+   "start": "Hello, ",
+   "checks": [
+    {
+     "label": "Another person’s page came to us",
+     "any": "(another|other|different|wrong|not ours|someone else|somebody else)[\\s\\S]*(patient|person|page|record|file)|(page|record)[\\s\\S]*(belong|not (hers|our))"
+    },
+    {
+     "label": "What to do with it",
+     "any": "(return|destroy|delete|instruct|tell us|let us know|what (should|would)|send (it|this) back)"
+    },
+    {
+     "label": "What’s missing",
+     "any": "x-?ray|report|april 2"
+    },
+    {
+     "label": "Who and when",
+     "any": "maria[\\s\\S]*lopez"
+    }
+   ],
+   "model": "The file that you sent us for Maria Lopez has one page in it that belongs to another patient. We have stopped using it, and we haven’t shared it. Please tell us if we should return it or destroy it. Also, the X-ray report for Maria’s left wrist from April 2 is missing. Could you check if it was put in the other file, and send it through our secure portal?",
+   "blocks": [],
+   "notes": "Now it's your turn. Write to the clinic. Tell them that a page from another patient came to you. Don't say what was in it. Ask them what they want you to do with it. And then ask for the page that's missing. Nothing that you type here is sent or saved.",
+   "done": "You didn’t say a word about the appendix. Mario would thank you.",
+   "part": "What Mia did"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Medical Records Specialist Training",
+   "title": "The Answer",
+   "place": "Texas · Wednesday, 9:00 AM",
+   "art": {
+    "who": "dana",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Two people with the same first letter, the same last name, and the same birthday. Two files, four streets apart, and two pages that changed places."
+    },
+    {
+     "type": "p",
+     "text": "The X-ray report comes at 9 AM. “Left wrist: small fracture.”"
+    }
+   ],
+   "notes": "So here's the answer. There are two people who look the same on paper. If you said that, you were right. The same first letter, the same last name, and the same birthday. Two files, and one page from each had changed places. Maria's X-ray had been lying in Mario's file since April. It arrives on Wednesday, at nine in the morning. Dana reads the last line out loud. Left wrist. Small fracture. It wasn't sore from carrying a baby. It was broken, on the third of March. It had been broken all the time.",
+   "say": [
+    {
+     "who": "dana",
+     "text": "It’s broken. It’s been BROKEN since MARCH."
+    },
+    {
+     "who": "mia",
+     "text": "And nobody knew."
+    }
+   ],
+   "mood": "win"
+  },
+  {
+   "layout": "content",
+   "kicker": "Wrap-Up",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Records prove treatment, bills prove cost: you need both",
+      "Every provider gets a line on the tracker, with a next date",
+      "The records will show you the providers the client forgot",
+      "PHI goes only through secure channels",
+      "\"No records\" is an answer, so get it in writing"
+     ]
+    }
+   ],
+   "notes": "Let's lock in the takeaways. Records prove treatment and bills prove cost, and you need both. Every provider gets a line on the tracker with a next date. The records show you the providers the client forgot. Protected health information goes only through secure channels. And if a provider has nothing, get that in writing."
   },
   {
    "layout": "practice",
@@ -700,7 +993,8 @@
      ]
     }
    ],
-   "notes": "Open the Skills Lab for this lesson's first Practical. You'll match documents to their purposes, sort what counts as PHI, spot what's missing from a records request, choose how to send records safely, and put the records workflow in order. Aim for eighty percent."
+   "notes": "Open the Skills Lab for this lesson's first Practical. You'll match documents to their purposes, sort what counts as PHI, spot what's missing from a records request, choose how to send records safely, and put the records workflow in order. Aim for eighty percent.",
+   "part": "Practicals and Knowledge Check"
   },
   {
    "layout": "practice",
@@ -736,34 +1030,49 @@
    "notes": "This is your Knowledge Check for Medical Records Specialist Training. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
-   "layout": "content",
-   "kicker": "Wrap-Up",
-   "title": "Key Takeaways",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Records prove treatment, bills prove cost: you need both",
-      "Every provider gets a line on the tracker, with a next date",
-      "The records will show you the providers the client forgot",
-      "PHI goes only through secure channels",
-      "\"No records\" is an answer, so get it in writing"
-     ]
-    }
-   ],
-   "notes": "Let's lock in the takeaways. Records prove treatment and bills prove cost, and you need both. Every provider gets a line on the tracker with a next date. The records show you the providers the client forgot. Protected health information goes only through secure channels. And if a provider has nothing, get that in writing."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "Thank you",
+   "layout": "scene",
+   "kicker": "Medical Records Specialist Training",
+   "title": "Two Totals",
+   "place": "Manila · Thursday, 11:50 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
    "blocks": [
     {
      "type": "p",
-     "text": "End of the game."
+     "text": "Everything is here now. Tomorrow, Dana sends the demand. Mia’s spreadsheet says $27,500."
+    },
+    {
+     "type": "p",
+     "text": "Grace added up the paper bills by hand. She got $28,640."
     }
    ],
-   "notes": "That is the end of Document Detectives. Thank you for playing; review any document types you found tricky before the next session."
+   "notes": "Well done. You know your documents, and you know what to do with a page that isn't yours. And now, at last, everything is here. Tomorrow at noon, Dana sends the demand. One hundred and ninety pages, and one number at the end. Mia's spreadsheet says twenty-seven thousand, five hundred dollars. And Grace, who doesn't trust spreadsheets, has added up the paper bills by hand, with a pencil. She got twenty-eight thousand, six hundred and forty. That's the next lesson. And you've got one day.",
+   "say": [
+    {
+     "who": "grace",
+     "text": "28,640."
+    },
+    {
+     "who": "mia",
+     "text": "But the COMPUTER says…"
+    },
+    {
+     "who": "grace",
+     "text": "I have a pencil."
+    }
+   ]
   }
- ]
+ ],
+ "story": {
+  "question": "The name was right, and the birthday was right. So how did a stranger get into Maria’s file?",
+  "clues": [
+   "Know what a page is before you read it. Then you’ll see what’s strange.",
+   "A stranger’s page is private too. Stop, don’t share it, and tell your supervisor.",
+   "One letter and a birthday aren’t enough. Check the full name and the dates.",
+   "An itemized bill shows every line. A balance shows only the end.",
+   "Ask what isn’t here. The bill will tell you which page is missing."
+  ]
+ }
 }

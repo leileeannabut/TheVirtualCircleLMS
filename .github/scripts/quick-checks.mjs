@@ -12,7 +12,8 @@ for (const { slug } of read('decks/data/index.json')) {
     const slides = read(`decks/data/${slug}.json`).slides, plan = Q.plan(slides);
     const end = slides.findIndex((s) => s.layout === 'practice' || s.layout === 'kc');
     let last = 0;
-    for (const at of [...Object.keys(plan).map(Number), end]) { if (at - last > 40) bad.push(`${slug}: ${at - last} slides without a question (after slide ${last + 1})`); last = at; }
+    const own = slides.map((s, i) => ['guess', 'choose', 'tap', 'write'].includes(s.layout) ? i : -1).filter((i) => i >= 0 && i < end);   // a story lesson asks on its own slides too
+    for (const at of [...new Set([...Object.keys(plan).map(Number), ...own, end])].sort((a, b) => a - b)) { if (at - last > 40) bad.push(`${slug}: ${at - last} slides without a question (after slide ${last + 1})`); last = at; }
     if (!Object.keys(plan).length) bad.push(`${slug}: no quick check at all`);
     slides.forEach((s, i) => { if (s.check && (!s.check.q || !s.check.why || (s.check.options || []).length < 3 || !s.check.options[s.check.answer])) bad.push(`${slug} slide ${i + 1}: its check is incomplete`); });
     for (const [at, qs] of Object.entries(plan)) {

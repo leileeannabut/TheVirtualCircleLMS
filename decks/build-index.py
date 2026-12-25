@@ -34,6 +34,14 @@ TRACKS = {
 FREE_TRACKS = ['VA FOUNDATIONS', 'FREE UPSKILL PROGRAMS']
 # 📚 The teaching order inside a Suite: by title (Day 2 before Day 10), except these, whose titles don't sort the way they are taught.
 TEACH = [
+    # the Legal VA Foundational Suite: one story, from the first night to the courthouse
+    ['keyboard-shortcuts', 'virtual-assistant-essentials',
+     'day-1-crossword-puzzle-legal-terms', 'personal-injury-workflow',
+     'the-receptionist-role', 'personal-injury-workflow-and-reception-training',
+     'personal-injury-workflow-and-reception-training-pi-focused', 'the-intake-specialist-role',
+     'the-claims-specialist-role', 'claims-specialist-training',
+     'medical-records-specialist', 'medical-records-specialist-training',
+     'documents-and-spreadsheets', 'day-3-courtroom-clues-what-am-i'],
     ['lien-negotiator-role-part-1', 'lien-negotiator-role-part-2'],
     ['lien-balance-verification-day-1', 'medical-lien-balance-verification-day-2', 'lien-balance-verification-day-3'],
     ['health-insurance-subrogation-day-%d' % n for n in range(1, 6)],
