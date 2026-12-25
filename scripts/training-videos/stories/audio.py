@@ -12,7 +12,7 @@ def note(m,l,kind):
     if kind=='bass':return np.sin(2*np.pi*f*t)*np.exp(-t*2.2)*np.minimum(1,t/.01)*.5
     return (np.sin(2*np.pi*f*t)+.35*np.sin(4*np.pi*f*t)*np.exp(-t*8))*np.exp(-t*4.5)*np.minimum(1,t/.004)*.24
 CH={'calm':[[57,60,64],[53,57,60],[48,55,64],[55,59,62]],'tense':[[57,60,64],[57,60,65],[52,59,62],[52,56,62]],'up':[[48,55,64],[55,59,62],[57,60,64],[53,57,60]]}
-at={e['key']:e['at'] for e in L};mood=lambda t:'tense' if any(at.get(a,1e9)<=t<at.get(b,1e9) for a,b in(('h1','h2'),('dark','guess'),('c3','reveal'),('again','send'))) else 'up' if t>=at.get('calm',1e9) else 'calm'
+mood=lambda t:next((e.get('mood','calm') for e in L if e['at']<=t<e['at']+e['dur']),'calm')
 B=60/92;t=0;b=0;rng=np.random.default_rng(4)
 while t<D-1:
     c=CH[mood(t)][b%4];ten=mood(t)=='tense'
@@ -30,7 +30,6 @@ for e in L:
     if k[:2]=='ch':seq([60,64,67,72],e['at'],.5)
     if k=='guess':
         for i in range(3):add(fx,note(84,.2,'pl'),e['at']+d+.1+i,.6)
-    for key,q,ms in(('reveal',.72,[67,72,76,79]),('dark',.13,[40,39]),('again',.72,[40,39]),('fired',.3,[52,51]),('c3',.27,[79,84]),('c3',.48,[79,84]),('send',.22,[79,84]),('send',.38,[79,84]),('send',.54,[79,84]),('send',.73,[79,84,88]),('calm',.76,[72,76,79,84])):
-        if k==key:seq(ms,e['at']+q*d,.5)
+    for q,s in e.get('fx',[]):seq(dict(msg=[79,84],ding=[84],win=[67,72,76,79],low=[40,39])[s],e['at']+.1+q*d,.5)
 fade=np.clip((D-np.arange(N)/SR)/2.5,0,1);y=v*.95+(mu*duck*.17+fx*.32)*fade;y=y[:int(D*SR)];y/=max(1,abs(y).max()/.95)
 w=wave.open(sys.argv[2],'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((y*32000).astype(np.int16).tobytes());print(round(D,2))
