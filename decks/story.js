@@ -35,6 +35,13 @@
         // the Lien Verification Suite
         jane: { name: 'Jane', skin: '#dba67d', shade: '#c28b62', hair: '#6a2f2a', top: '#7b4fa3', long: 1, day: 1 },
         pike: { name: 'Mr. Pike', skin: '#f0c8a8', shade: '#d8ab89', hair: '#5b4633', top: '#56606e', long: 0, crop: 1, blazer: 1, day: 1 },
+        // the Case Management Suite
+        rosa: { name: 'Rosa', skin: '#c98f63', shade: '#ad7449', hair: '#2b1a12', top: '#d2553f', long: 1, day: 1 },
+        john: { name: 'John', skin: '#eebf9b', shade: '#d3a07a', hair: '#8a5a2b', top: '#2f7f6a', long: 0, crop: 1, day: 1 },
+        sloan: { name: 'Mr. Sloan', skin: '#f2cdb0', shade: '#d9ad8c', hair: '#3a3a42', top: '#8c2f39', long: 0, crop: 1, blazer: 1, day: 1 },
+        theo: { name: 'Theo', skin: '#7a4c30', shade: '#613a23', hair: '#c9c9cf', top: '#e0a52a', long: 0, crop: 1, day: 1 },
+        beck: { name: 'Mr. Beck', skin: '#e9b993', shade: '#cc9a73', hair: '#9b9ba3', top: '#3f5a8a', long: 0, crop: 1, day: 1 },
+        webb: { name: 'Mr. Webb', skin: '#f3d3ba', shade: '#d8b296', hair: '#c27a3a', top: '#6f7fb8', long: 0, crop: 1, day: 1 },
     };
     // head and shoulders, 300 x 330
     function person(who, o) {
