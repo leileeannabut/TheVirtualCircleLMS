@@ -49,6 +49,7 @@ TEACH = [
     ['day-1-litigation-overview', 'day-3-drafting-pleadings', 'day-8-calendaring-cmp-and-cmc'],
     # the Lien Negotiator Suite: one story, two clients who want to be paid
     ['lien-negotiator-role-part-1', 'lien-negotiator-role-part-2'],
+    # the Lien Verification Suite: one story, one client and her piano
     ['lien-balance-verification-day-1', 'medical-lien-balance-verification-day-2', 'lien-balance-verification-day-3'],
     ['health-insurance-subrogation-day-%d' % n for n in range(1, 6)],
     ['day-1-medical-summary-training', 'day-1-1-common-body-parts-injured-in-an-mva', 'day-1-2-common-medical-terminologies',
