@@ -18,6 +18,13 @@
         grace: { name: 'Grace', skin: '#8a5a3c', shade: '#74492f', hair: '#8f8d99', top: '#8c3f63', long: 0, glasses: 1, day: 1 },
         maria: { name: 'Maria', skin: '#d9a67c', shade: '#c18c62', hair: '#3a2016', top: '#e08a3c', long: 1, day: 1 },
         voss: { name: 'Mr. Voss', skin: '#eec4a6', shade: '#d6a384', hair: '#4b4f5e', top: '#3b4a63', long: 0, crop: 1, blazer: 1, day: 1 },
+        // the Mass Tort Suite: six boxes, six clients
+        lisa: { name: 'Lisa', skin: '#f0c9a8', shade: '#d8ac86', hair: '#a5512e', top: '#3f7fb5', long: 1, day: 1 },
+        reed: { name: 'Sgt. Reed', skin: '#c98d62', shade: '#ad744c', hair: '#6b6f78', top: '#5a6b3b', long: 0, crop: 1, day: 1 },
+        ortiz: { name: 'Mr. Ortiz', skin: '#d3a077', shade: '#b98660', hair: '#cfd1d8', top: '#2f6f8f', long: 0, crop: 1, glasses: 1, day: 1 },
+        tom: { name: 'Tom', skin: '#f2caa9', shade: '#d9ab88', hair: '#7a4a26', top: '#c9782e', long: 0, crop: 1, day: 1 },
+        carol: { name: 'Carol', skin: '#dcaa82', shade: '#c28f68', hair: '#8c8794', top: '#7a5aa8', long: 0, day: 1 },
+        elena: { name: 'Elena', skin: '#d3a077', shade: '#b98660', hair: '#2a1c1a', top: '#2f8f78', long: 1, day: 1 },
     };
     // head and shoulders, 300 x 330
     function person(who, o) {
