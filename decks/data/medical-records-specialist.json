@@ -5,12 +5,110 @@
  "slides": [
   {
    "layout": "cover",
-   "kicker": "Foundational",
-   "title": "Medical Records Specialist",
-   "subtitle": "The Role",
+   "kicker": "Legal VA Suite · Lesson 11",
+   "title": "Seventeen Missing Days",
+   "art": {
+    "who": "grace",
+    "mood": "worried"
+   },
+   "subtitle": "Medical records: a wall full of paper, with a hole in the middle",
    "blocks": [],
-   "notes": "Good day everyone, and welcome to the Medical Records Specialist training. Over this session we will cover what the role does, how to protect sensitive information, how to request and track medical records and bills, and how to organize what comes back.",
-   "part": "Privacy laws"
+   "part": "Seventeen missing days",
+   "notes": "Welcome to lesson eleven. Grace has put Maria's treatment up on the wall, one page for each visit, in the order that it happened. It starts at the emergency room, on the third of March. There's therapy, from the middle of the month. And then, after the twenty-first of March, there's nothing. For seventeen days, there isn't a single page. Then the therapy starts again, as if nothing had happened. An insurance company will love that hole. If she was in pain, they'll say, where was she? By the end of this lesson, you'll be able to protect health information, find every provider, request records the right way, build a timeline, and read a bill. And you'll know where Maria was."
+  },
+  {
+   "layout": "content",
+   "kicker": "The mystery",
+   "title": "The Hole in the Wall",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "seventeen-days",
+     "title": "Where was Maria for seventeen days?"
+    }
+   ],
+   "notes": "Watch the story first. It's about two minutes long. When it asks you where Maria was, stop and take a guess."
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Where Was Maria?",
+   "ask": "March 21: therapy. April 8: therapy. In between, there are 17 days without one page. Where was she?",
+   "options": [
+    {
+     "text": "She felt better, so she stopped going",
+     "say": "Hold on to that. It’s exactly what the insurance company will say. So we’d better be sure."
+    },
+    {
+     "text": "She was treated, but the records got lost",
+     "say": "Hold on to that. Lost by whom? You can check that with one phone call."
+    },
+    {
+     "text": "She saw somebody that she never told us about",
+     "say": "Hold on to that. Why wouldn’t she mention it? What would make a visit not count?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So where was Maria? Did she feel better, and stop going? Did somebody lose the records? Or did she see somebody that she never told anybody about? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Records Specialist",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "There’s a hole in the wall, 17 days wide. Five clues will help you fill it, without breaking a single rule."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Are you allowed to ask?",
+      "2. Who should you ask?",
+      "3. How do you ask?",
+      "4. What does the timeline show?",
+      "5. Whose name is hiding in the pages?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. The hole in the wall is seventeen days wide. You can't fill it by guessing, and you can't fill it by breaking the rules. So take it in order. First, are you allowed to ask at all? Who should you ask? How do you ask, so that somebody actually answers? When it all arrives, what does the timeline show you? And, last of all, whose name is hiding in the pages that you already have?"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Medical Records Specialist",
+   "title": "Not Without a Signature",
+   "place": "Manila · 9:40 PM",
+   "art": {
+    "who": "mia",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia is in a hurry. She calls the therapy office and asks for Maria’s file."
+    },
+    {
+     "type": "p",
+     "text": "“Of course,” says the office. “May I see the signature?”"
+    }
+   ],
+   "notes": "Mia is in a hurry. She picks up the phone, she calls the therapy office, and she asks for Maria's file. And the woman at the other end says, of course. May I see the signature? She isn't being difficult. She's doing exactly what you'd want somebody to do, if it were your file. A medical record isn't paperwork. It's the most private thing that most people own.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "I just need one little—"
+    },
+    {
+     "who": "grace",
+     "text": "Would you like somebody to say that about YOUR file?"
+    }
+   ],
+   "part": "Clue 1: Permission"
   },
   {
    "layout": "content",
@@ -236,6 +334,30 @@
    "notes": "While HIPAA is the federal baseline for protecting health information, many states have additional or stricter rules, especially around access, consent, and data handling. You are responsible for knowing and following both sets of laws.\n\nKey rule to remember: always follow the stricter law, whether it's federal or state. When in doubt, check with your supervisor or compliance team for state-specific guidance."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "The Quick Way",
+   "ask": "A provider is happy to send Maria’s records today. “What’s your personal email? It’s quicker.” What do you say?",
+   "options": [
+    {
+     "text": "Give it. It’s only once.",
+     "say": "Now her diagnosis lives between your electricity bill and a shoe sale. For ever."
+    },
+    {
+     "text": "“Thank you. Please use our secure portal. I’ll stay on the line while you do it.”",
+     "say": "It’s nearly as quick, and it’s allowed. And you were nice about it.",
+     "ok": true
+    },
+    {
+     "text": "“That’s illegal!”",
+     "say": "You’ve got the right idea. But she’s the one with the records, and now she’s upset."
+    }
+   ],
+   "blocks": [],
+   "notes": "A provider is happy to send Maria's records today. What's your personal email? she says. It's quicker. What do you say?",
+   "clue": 1
+  },
+  {
    "layout": "content",
    "kicker": "Legal Compliance",
    "title": "State Privacy Laws – What You Need to Know",
@@ -317,6 +439,33 @@
    "notes": "To stay compliant across jurisdictions, always check the state where the provider or client is located, since privacy laws vary by geography, not just by your firm's location. Follow the more restrictive law. Use firm-approved templates for all authorizations and release forms. And stay current on your firm's protocols, because state laws and policies change."
   },
   {
+   "layout": "scene",
+   "kicker": "Medical Records Specialist",
+   "title": "Who Has a Piece of Maria?",
+   "place": "Texas · Wednesday, 2:30 PM",
+   "art": {
+    "who": "grace"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Grace draws a small person in the middle of a page, and a lot of lines coming out. “Everybody who touched her has a piece of her story.”"
+    }
+   ],
+   "notes": "Grace draws a small person, in the middle of a big sheet of paper. Then she draws lines coming out of her, in every direction. Everybody who touched her has a piece of her story, she says. The two people in the ambulance. The doctor in the emergency room. The person who took the X-ray, in the dark. The therapist. Her own family doctor. Each of them wrote something down. And not one of them has ever met the others.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "It looks like a spider."
+    },
+    {
+     "who": "grace",
+     "text": "It’s a very sick spider. Who’s missing?"
+    }
+   ],
+   "part": "Clue 2: Every provider"
+  },
+  {
    "layout": "content",
    "kicker": "Medical Providers and Liens",
    "title": "Medical Providers and Liens",
@@ -326,8 +475,7 @@
      "text": "In Personal Injury Cases, when a client receives medical treatment but can't pay upfront, the provider may agree to treat on a lien. This means they will get paid from the client's settlement, not at the time of service."
     }
    ],
-   "notes": "In personal injury cases, clients often can't afford medical treatment upfront. A medical lien is an agreement where the provider treats the patient now and agrees to be paid later from the client's legal settlement. It helps ensure the client gets care without delay.\n\nAs a Medical Records Specialist, you may be responsible for tracking lien documents, communicating with providers, and ensuring the lien is honored during case resolution.",
-   "part": "Liens and letters of protection"
+   "notes": "In personal injury cases, clients often can't afford medical treatment upfront. A medical lien is an agreement where the provider treats the patient now and agrees to be paid later from the client's legal settlement. It helps ensure the client gets care without delay.\n\nAs a Medical Records Specialist, you may be responsible for tracking lien documents, communicating with providers, and ensuring the lien is honored during case resolution."
   },
   {
    "layout": "content",
@@ -477,18 +625,6 @@
   },
   {
    "layout": "content",
-   "kicker": "Letter of Protection",
-   "title": "Sample LOP",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "This slide showed an example of a signed Letter of Protection on law firm letterhead, addressed to a medical provider and referencing the client and date of loss."
-    }
-   ],
-   "notes": "Here is a sample Letter of Protection. Notice that it is on the law firm's letterhead, is addressed to the provider, identifies the client and the date of loss, and states the firm's promise to pay the provider from the settlement. When you see an LOP in a file, check for these elements and confirm it is signed."
-  },
-  {
-   "layout": "content",
    "kicker": "Medical Records Request",
    "title": "Timeline & Responsibility",
    "blocks": [
@@ -501,8 +637,7 @@
      "text": "Medical records requests may take up to 4 weeks (or longer) to be fulfilled by providers."
     }
    ],
-   "notes": "Once a representation agreement is signed, the firm is responsible for requesting the client's medical records and bills. Requests may take four or more weeks to be fulfilled by providers. Depending on the firm's process, this is handled by the VA, the case manager, or the records team.",
-   "part": "Requesting records"
+   "notes": "Once a representation agreement is signed, the firm is responsible for requesting the client's medical records and bills. Requests may take four or more weeks to be fulfilled by providers. Depending on the firm's process, this is handled by the VA, the case manager, or the records team."
   },
   {
    "layout": "content",
@@ -615,6 +750,62 @@
     }
    ],
    "notes": "To summarize: check for EMS involvement and request records accordingly, identify the client's PCP and any referred providers, consolidate requests when possible, and always verify treatment began within 14 days of the accident."
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Which One Gets Forgotten?",
+   "ask": "You have the hospital, the therapist, and the family doctor on your list. There was an ambulance. What about them?",
+   "options": [
+    {
+     "text": "It’s on the hospital’s bill",
+     "say": "Usually it isn’t. The ambulance is its own company, with its own record, and its own bill."
+    },
+    {
+     "text": "Request it separately. They wrote the first page of the whole story.",
+     "say": "They saw her four minutes after it happened. Nobody else can say that.",
+     "ok": true
+    },
+    {
+     "text": "Skip it. They only drove.",
+     "say": "They’d be very hurt. They also wrote down that she was holding her left wrist."
+    }
+   ],
+   "blocks": [],
+   "notes": "You have the hospital, the therapist, and the family doctor on your list. There was an ambulance too. What about them?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Medical Records Specialist",
+   "title": "The Letter That Comes Back",
+   "place": "Texas · Thursday",
+   "art": {
+    "who": "grace",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Grace has a drawer that’s full of requests that came back. One had no signature. One had the wrong dates. One went to a clinic with the same name, in Ohio."
+    }
+   ],
+   "notes": "Grace has a drawer. It's full of requests that came back. In one of them, there wasn't a signature. In another one, the dates were wrong. One of them went to a clinic with the same name, in Ohio, and they were very nice about it. Each of those letters cost the client about a month. So before you send anything, you check it. It takes three minutes.",
+   "say": [
+    {
+     "who": "grace",
+     "text": "Ohio sent us a Christmas card."
+    },
+    {
+     "who": "mia",
+     "text": "You’re joking."
+    },
+    {
+     "who": "grace",
+     "text": "Every year."
+    }
+   ],
+   "part": "Clue 3: Asking the right way"
   },
   {
    "layout": "content",
@@ -922,8 +1113,7 @@
      "text": "Draft your MedLOR and edit whatever is needed. Indicate if you are requesting for bills or records or both. Also specify if you are requesting for any specific information such as itemized bills or SOAP notes."
     }
    ],
-   "notes": "The MedLOR is a formal request for medical records and/or bills from providers. Make it clear and specific. Include the client's full name, date of birth, date of loss, and claim number. Specify what you're asking for: medical records, itemized bills, SOAP notes, and so on, and define the date range. Include the signed HIPAA authorization or the provider's own form if needed. State how documents should be sent and give the firm's contact information. Record when the request is sent and set a reminder to follow up.",
-   "part": "Sending and following up"
+   "notes": "The MedLOR is a formal request for medical records and/or bills from providers. Make it clear and specific. Include the client's full name, date of birth, date of loss, and claim number. Specify what you're asking for: medical records, itemized bills, SOAP notes, and so on, and define the date range. Include the signed HIPAA authorization or the provider's own form if needed. State how documents should be sent and give the firm's contact information. Record when the request is sent and set a reminder to follow up."
   },
   {
    "layout": "content",
@@ -1126,12 +1316,627 @@
    "notes": "When documents arrive, check that everything requested was received and is correct. Cross-check the dates of service against the treatment timeline. Save with the naming convention, back up the original before editing, and log the date received, the document type, and the sender."
   },
   {
-   "layout": "section",
-   "kicker": "Medical Records Specialist",
-   "title": "Medical Records Review",
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Three Minutes",
+   "ask": "The request is ready. It has Maria’s name, her birthday, the clinic, and the dates. You’re about to click send. What’s missing?",
+   "options": [
+    {
+     "text": "Nothing. Send it.",
+     "say": "Hello, drawer. Say hi to Ohio."
+    },
+    {
+     "text": "Her signed HIPAA authorization",
+     "say": "Without the signature, they can’t open the file. They can only send your letter back.",
+     "ok": true
+    },
+    {
+     "text": "A sentence about how urgent it is",
+     "say": "Everything that they get is urgent. The one that’s complete goes first."
+    }
+   ],
    "blocks": [],
-   "notes": "This next part is about medical records review: understanding how to review, organize, and summarize medical records in personal injury cases. Requesting records is only half the job; the value comes from knowing what is in them.",
-   "part": "Reviewing records"
+   "notes": "The request is ready. It has Maria's name, her birthday, the clinic, and the dates. You're about to click send. What's missing?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Medical Records Specialist",
+   "title": "Six Different Doors",
+   "place": "Manila · 11:15 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Every website that sends out records was designed by somebody who has never seen any of the others."
+    },
+    {
+     "type": "p",
+     "text": "They all want the same six things."
+    }
+   ],
+   "notes": "Many clinics don't send out their own records. A company does it for them, through a website. And there are a lot of these companies. Every one of their websites was designed by somebody who has clearly never seen any of the others. But don't panic. They all want the same few things. Who, where, which dates, which papers, the signature, and where to send it. Learn that, and you can walk through any of these doors.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Why is the button on the LEFT on this one?"
+    },
+    {
+     "who": "grace",
+     "text": "Breathe."
+    }
+   ],
+   "part": "The record websites"
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "ChartSwap — Step 1: Log In to ChartSwap",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Medical Bills & Records"
+    },
+    {
+     "type": "p",
+     "text": "Log In to ChartSwap: www.chartswap.com"
+    }
+   ],
+   "notes": "Here's a step-by-step guide on how we request records in ChartSwap, one of the e-portals many providers use. Step one is to log in to ChartSwap at chartswap.com with the firm's account."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "ChartSwap — Step 2: Search the Provider",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Search the Provider's Name and Location"
+    }
+   ],
+   "notes": "Search for the provider by name and location. Many providers have several branches, so make sure the location matches where the client was treated."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "ChartSwap — Step 3: Select Provider and Records Type",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Select a specific provider/facility, address & records type"
+    }
+   ],
+   "notes": "Select the specific provider or facility, the correct address, and the records type you need. Picking the wrong facility here is a common cause of delays."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "ChartSwap — Step 4: Click New Request",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Click New Request"
+    }
+   ],
+   "notes": "Click New Request to start the request for this provider."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "ChartSwap — Step 5: Choose Delivery and Fill Out the Form",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Choose the delivery option and click next",
+      "Fill out the form"
+     ]
+    }
+   ],
+   "notes": "Choose the delivery option and click next, then fill out the request form with the client's information. Take your time and check each field against the case file."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "ChartSwap — Step 6: Upload and Submit",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Upload the request letter with HIPAA, add comments and click Submit"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Make sure to double-check if the information is correct.",
+      "Take note of the request ID for future tracking."
+     ]
+    }
+   ],
+   "notes": "Upload the request letter together with the HIPAA authorization, add any comments, and click Submit. Double-check that everything is correct first, and write down the request ID so you can track it later."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CIOX — Step 1: Find Provider",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Click \"Add new Request for Records\"",
+      "Select the firm",
+      "Search Provider Name"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "www.cioxhealth.com"
+    }
+   ],
+   "notes": "Now CIOX, another common records portal. To find the provider, click Add new Request for Records, select the firm, and search for the provider name."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CIOX — Step 2: Select the Provider",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Select the Correct Provider and hit next."
+    }
+   ],
+   "notes": "Select the correct provider from the results and hit next. As with any portal, confirm the location matches where the client treated."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CIOX — Step 3: Patient Information and Date Range",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Fill in all Patient Information",
+      "Select Reason for Request",
+      "Select Date Range (DOI to date you are sending request on)"
+     ]
+    }
+   ],
+   "notes": "Fill in all the patient information, select the reason for the request, and set the date range from the date of injury to the date you are sending the request."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CIOX — Step 4: Select Document Type",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Select what type of document you are requesting."
+    }
+   ],
+   "notes": "Select what type of document you are requesting, such as medical records, bills, or both."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CIOX — Step 5: Attach Cover Letter and HIPAA",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Attach Cover Letter and HIPAA"
+    }
+   ],
+   "notes": "Attach the cover letter and the signed HIPAA authorization. Without them, the request will not be processed."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CIOX — Step 6: Submit Your Request",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Submit your request (Button in bottom right)"
+    },
+    {
+     "type": "list",
+     "items": [
+      "All the information you've provided will pop up, so make sure to DOUBLE CHECK EVERYTHING.",
+      "If you notice any errors, click \"Edit\" to make corrections.",
+      "Once everything looks good, confirm by clicking \"Submit.\""
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "A confirmation message will appear if the request is successfully submitted."
+    }
+   ],
+   "notes": "Click the Submit button in the bottom right corner. Before submitting, double-check all the information; if you spot an error, click Edit. Once everything is accurate, confirm by clicking Submit, and a confirmation message will tell you the request went through.",
+   "check": {
+    "q": "What do you do before pressing Submit in CIOX?",
+    "options": [
+     "Check every detail",
+     "Close the browser",
+     "Call the hospital"
+    ],
+    "answer": 0,
+    "why": "Use Edit to fix errors. The confirmation comes afterwards."
+   }
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CIOX — Paying for Documents",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Go to \"Invoices & Payments\" on the left hand column",
+      "Make sure \"Unpaid\" is selected and both types of invoices"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Records that have been paid for may take some time to appear on the \"Ready to Download\" page, sometimes requiring a day or two. Be sure to check CIOX regularly to see if the records are accessible."
+    }
+   ],
+   "notes": "To pay for documents, go to Invoices and Payments in the left column and make sure Unpaid is selected along with both types of invoices. Paid records can take a day or two to appear on the Ready to Download page, so check CIOX regularly."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CIOX — Retrieving Documents",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Go to \"Ready for Download\"",
+      "Make sure \"All Requests\" is selected instead of \"My Requests\""
+     ]
+    }
+   ],
+   "notes": "To retrieve documents, go to the Ready for Download section and make sure All Requests is selected instead of My Requests, so you can see requests submitted by everyone on the team."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CIOX — Retrieving Documents",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Find the client's name. (double check DOB)",
+      "Scroll the screen to the right to see download arrows."
+     ]
+    }
+   ],
+   "notes": "Find the client's name in the list and double-check the date of birth, since clients can share names. Then scroll to the right to find the download arrows."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CIOX — Retrieving Documents",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Click downloaded document",
+      "It will appear in Download drop button in the upper right corner, select \"Open File\"",
+      "Save into designated folder"
+     ]
+    }
+   ],
+   "notes": "Click the document to download it. It will appear in the Download dropdown in the upper right corner; select Open File, then save it into the designated case folder using the naming convention."
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Same Name, Same Town",
+   "ask": "You search for the patient. Two people come up with the same name. What do you check before you click?",
+   "options": [
+    {
+     "text": "The one at the top is usually right",
+     "say": "It’s usually in alphabetical order. That’s not quite the same thing."
+    },
+    {
+     "text": "The date of birth",
+     "say": "Name, and date of birth. Every time. You’ll see why sooner than you think.",
+     "ok": true
+    },
+    {
+     "text": "Download both, to be safe",
+     "say": "One of them is a stranger’s file. That isn’t safe. That’s a breach."
+    }
+   ],
+   "blocks": [],
+   "notes": "You search for the patient, and two people come up, with the same name. What do you check, before you click?"
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "MTBC — New Request",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Click \"New Request\" in upper right corner.",
+      "Fill out client's information."
+     ]
+    }
+   ],
+   "notes": "MTBC is another portal you'll use. Click New Request in the upper right corner and fill out the client's information. Double-check all the details before proceeding."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "MTBC — Provider and Date Range",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Select the provider accurately.",
+      "Set the date range from DOI to date you are sending the request on."
+     ]
+    }
+   ],
+   "notes": "Select the provider accurately, and set the date range from the date of injury to the date you are sending the request."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "MTBC — Itemized Statement and Upload",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Choose Itemized Statement",
+      "Upload Documents"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "You can't upload more than 1 document. COMBINE cover request and HIPAA into one PDF."
+    }
+   ],
+   "notes": "Choose Itemized Statement, then upload your documents. MTBC only accepts one upload, so combine the cover request and the HIPAA authorization into a single PDF before you start."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "American Retrieval — Log In",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Log in to the American Retrieval website: americanretrieval.com"
+    }
+   ],
+   "notes": "Next, American Retrieval. Start by logging in to the American Retrieval website with the firm's credentials."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "American Retrieval — Create New Request",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Select Create New Request under the Dashboard"
+    }
+   ],
+   "notes": "From the Dashboard, select Create New Request to begin."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "American Retrieval — Enter Information",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Follow the steps prompted in creating a request, enter all necessary information."
+    }
+   ],
+   "notes": "Follow the prompts to create the request and enter all the necessary information about the client and the case."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "American Retrieval — Select Facility",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Select the Facility and select correct address."
+    }
+   ],
+   "notes": "Select the facility and make sure you choose the correct address, since the same provider may have several locations."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "American Retrieval — Record Type",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Select the Type of Record you are requesting"
+    }
+   ],
+   "notes": "Select the type of record you are requesting, such as medical records, billing, or imaging."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "American Retrieval — Complete the Details",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Fill in the necessary information accurately to avoid delays."
+    }
+   ],
+   "notes": "Fill in the remaining information accurately. Errors here are one of the most common reasons a request is delayed or rejected."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "American Retrieval — Upload Documents",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Upload MedLOR and HIPAA"
+    }
+   ],
+   "notes": "Upload the MedLOR and the signed HIPAA authorization."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "American Retrieval — Confirmation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A confirmation and Work Order # will be generated. Keep this for tracking purposes."
+    }
+   ],
+   "notes": "Once submitted, a confirmation and a Work Order number are generated. Record the work order number in the case notes and tracker for follow-up."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CompleX (CPX) — Log In",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Log in to the CPX Website: cpxlegal.com"
+    }
+   ],
+   "notes": "Our last portal is CompleX, or CPX. Start by logging in to the CPX website with the firm's account."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CompleX (CPX) — Start a New Order",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Hover your cursor on Order Records and select Start a New Order"
+    }
+   ],
+   "notes": "Hover your cursor over Order Records and select Start a New Order."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CompleX (CPX) — Billing and Order Type",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Select Bill Me or Bill Carrier/Different Division",
+      "Select Order Type"
+     ]
+    }
+   ],
+   "notes": "Select who will be billed, either Bill Me or Bill Carrier or a different division, then select the order type. Check with your case manager if you're not sure which billing option applies."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CompleX (CPX) — Case Details and Counsels",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Provide Case Details and Counsels"
+    }
+   ],
+   "notes": "Provide the case details and the counsel information. Use the case file to make sure names and numbers are exact."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CompleX (CPX) — Record Information and Locations",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Enter Record Information and Locations"
+    }
+   ],
+   "notes": "Enter the record information and the locations where the client was treated."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CompleX (CPX) — Record Information and Locations (continued)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Enter Record Information and Locations"
+    }
+   ],
+   "notes": "Continue entering record information and locations for each provider you need. Confirm each address before moving on."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CompleX (CPX) — Select Delivery Mode",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Select Delivery Mode"
+    }
+   ],
+   "notes": "Select the delivery mode for the records, such as electronic delivery."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CompleX (CPX) — Records Summarization",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Select appropriate option under Records Summarization"
+    }
+   ],
+   "notes": "Select the appropriate option under Records Summarization, based on what the case team needs."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CompleX (CPX) — Order Review",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Order Review"
+    }
+   ],
+   "notes": "Finally, review the whole order before submitting. Check every field, then submit and record the order number in the tracker."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Medical Records Specialist",
+   "title": "What the Wall Shows",
+   "place": "Texas · Friday",
+   "art": {
+    "who": "grace"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The pages arrive, a few at a time. Grace pins them up by date, not by doctor."
+    },
+    {
+     "type": "p",
+     "text": "“When you sort by doctor, it’s a pile. When you sort by date, it’s a story.”"
+    }
+   ],
+   "notes": "The pages arrive, a few at a time, and Grace pins them up. She doesn't sort them by doctor. She sorts them by date. When you sort by doctor, she says, it's a pile. When you sort by date, it's a story. You can stand back, and you can watch Maria get hurt, and get help, and get better. And you can see the place where the story stops, for seventeen days, in the middle of a sentence.",
+   "say": [
+    {
+     "who": "grace",
+     "text": "Stand back here. Now what do you see?"
+    },
+    {
+     "who": "mia",
+     "text": "I see a hole."
+    }
+   ],
+   "part": "Clue 4: The timeline"
   },
   {
    "layout": "content",
@@ -1383,6 +2188,29 @@
    "notes": "Next we look at the key medical record types you will see in cases. For each one, you will learn what it contains and why it matters, where to find diagnoses and objective findings, how to spot specialist opinions and procedure details, which treatment recommendations need close attention, and how to prioritize records for an efficient review."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Where Do You Start?",
+   "ask": "A 214-page file lands on your desk. There’s an MRI report in it. Which part do you read first?",
+   "options": [
+    {
+     "text": "The “Impression” section",
+     "say": "It’s the doctor’s own short answer. Then go back, and read how they got there.",
+     "ok": true
+    },
+    {
+     "text": "Page 1, and then page 2",
+     "say": "You’ll get there on Thursday. Page 1 is about parking."
+    },
+    {
+     "text": "The pictures",
+     "say": "They’re beautiful. But unless you’re a radiologist, they’re mostly gray."
+    }
+   ],
+   "blocks": [],
+   "notes": "A two hundred and fourteen page file lands on your desk. There's an MRI report in it. Which part do you read first?"
+  },
+  {
    "layout": "content",
    "kicker": "ER Records",
    "title": "Emergency Room (ER) Records Review",
@@ -1578,8 +2406,7 @@
      ]
     }
    ],
-   "notes": "Diagnostic imaging gives objective evidence. MRI reports show disc herniations, bulges, nerve impingement, and tears. CT reports show fractures, acute trauma, and internal injuries.",
-   "part": "Records by type"
+   "notes": "Diagnostic imaging gives objective evidence. MRI reports show disc herniations, bulges, nerve impingement, and tears. CT reports show fractures, acute trauma, and internal injuries."
   },
   {
    "layout": "content",
@@ -1778,7 +2605,8 @@
      ]
     }
    ],
-   "notes": "Physical therapy records show how the injuries affect daily life. The initial evaluation documents functional limitations like difficulty driving, lifting, or sleeping, plus objective measurements such as reduced range of motion and strength deficits."
+   "notes": "Physical therapy records show how the injuries affect daily life. The initial evaluation documents functional limitations like difficulty driving, lifting, or sleeping, plus objective measurements such as reduced range of motion and strength deficits.",
+   "part": "Reading each kind of record"
   },
   {
    "layout": "content",
@@ -2259,8 +3087,7 @@
      ]
     }
    ],
-   "notes": "When a medical file is large, use this priority order. ER physician notes, imaging impressions, orthopedic and pain management consultations, procedure notes, surgical reports, and the initial and discharge notes from PT and chiropractic all get a thorough review. Routine progress notes get a moderate review for changes in condition.",
-   "part": "The timeline, red flags and summary"
+   "notes": "When a medical file is large, use this priority order. ER physician notes, imaging impressions, orthopedic and pain management consultations, procedure notes, surgical reports, and the initial and discharge notes from PT and chiropractic all get a thorough review. Routine progress notes get a moderate review for changes in condition."
   },
   {
    "layout": "content",
@@ -2303,7 +3130,8 @@
      ]
     }
    ],
-   "notes": "Step two is building a treatment timeline. We organize the medical visits, diagnoses, procedures, and treatment progression in chronological order, typically moving from initial treatment, to diagnostic imaging, to specialist care, to procedures, and then follow-up. A clear timeline makes it easy for the legal team to see the client's medical journey."
+   "notes": "Step two is building a treatment timeline. We organize the medical visits, diagnoses, procedures, and treatment progression in chronological order, typically moving from initial treatment, to diagnostic imaging, to specialist care, to procedures, and then follow-up. A clear timeline makes it easy for the legal team to see the client's medical journey.",
+   "part": "Finding the gaps"
   },
   {
    "layout": "content",
@@ -2385,6 +3213,30 @@
    "notes": "Here's what red flags look like in real records. A treatment gap, like no visits between September fifteenth and October thirtieth, which insurers use to argue the injury healed. An inconsistent history, like the ER saying no prior back problems while the orthopedist notes chronic low back pain since twenty twenty-two. A pre-existing condition: prior treatment for the same body part before the date of loss. Missing records, such as an MRI referenced in a note but no report in the file. And delayed first treatment, more than fourteen days after the accident. You don't judge these. You record them accurately, so the attorney can address them before the insurer does."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "The Hole",
+   "ask": "You see 17 days without a visit. What do you do?",
+   "options": [
+    {
+     "text": "Leave it. Maybe nobody will notice.",
+     "say": "It’s their job to notice. There’s somebody over there with a wall as well."
+    },
+    {
+     "text": "Write to Maria: “You stopped going. Why?”",
+     "say": "It’s a fair question, in a terrible tone. She’ll think that she’s in trouble."
+    },
+    {
+     "text": "Write it down exactly, dates and all, and tell the case manager and the attorney today",
+     "say": "You don’t judge a gap. You find it before the other side does.",
+     "ok": true
+    }
+   ],
+   "blocks": [],
+   "notes": "You see seventeen days without a visit. What do you do?",
+   "clue": 4
+  },
+  {
    "layout": "section",
    "kicker": "Medical Records Review Process",
    "title": "Step 4: Extract Key Information for Case Summary",
@@ -2445,13 +3297,32 @@
    "notes": "Here's a sample extract for the case summary. The patient's name, date of birth and date of loss. The diagnoses, including the MRI finding and its date. The treatment: ER, twenty-eight chiropractic visits, an orthopedic consult and one injection. Future care: a possible repeat injection, and a surgical consult if symptoms persist. Red flags: the gap and the prior low back complaint. And the bills from each provider, with the total of eighteen thousand five hundred twenty dollars. Every line should point to a page in the records, so the demand writer can cite it."
   },
   {
-   "layout": "section",
+   "layout": "scene",
    "kicker": "Medical Records Specialist",
-   "title": "Medical Bills Review",
-   "subtitle": "Understanding Charges, Payments, Adjustments, and Outstanding Balances in PI Cases",
-   "blocks": [],
-   "notes": "Next we turn to medical bills review. Records tell us what treatment happened; bills tell us what it cost. In personal injury cases you need to understand the charges, the payments, the adjustments, and the outstanding balances on every provider's account.",
-   "part": "Know your documents"
+   "title": "Shoebox",
+   "place": "Texas · Friday, 4:00 PM",
+   "art": {
+    "who": "maria",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Maria keeps every paper from the accident in a shoebox. “I don’t know what’s important,” she says, “so I kept it all.”"
+    }
+   ],
+   "notes": "Maria has a shoebox. It used to have her good shoes in it. Now it has every piece of paper from the accident. I don't know what's important, she says, so I kept it all. There are bills in it, and records, and letters, and a birthday card from her therapist. Records tell you what happened to her. Bills tell you what it cost. You need both. And you have to know which is which.",
+   "say": [
+    {
+     "who": "maria",
+     "text": "I kept it all. Is that silly?"
+    },
+    {
+     "who": "grace",
+     "text": "Maria, I could kiss you."
+    }
+   ],
+   "part": "The bills"
   },
   {
    "layout": "content",
@@ -2666,54 +3537,6 @@
   {
    "layout": "content",
    "kicker": "Document Familiarity",
-   "title": "Bills and Records (Sample 2)",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Provider Bills and Records refer to the financial and clinical documentation created by healthcare providers during patient care. These documents serve to track and bill for services provided, as well as to maintain a detailed record of a patient's medical treatment and history."
-    },
-    {
-     "type": "p",
-     "text": "This slide showed a sample patient day sheet (itemized billing ledger) listing dates, procedure codes, and charges."
-    }
-   ],
-   "notes": "Here is a sample patient day sheet, an itemized ledger listing each date of service, the procedure codes, and the charges, with totals for charges, payments, and adjustments. This is the kind of bill you'll use to verify balances before settlement."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Familiarity",
-   "title": "Bills and Records (Sample 3)",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Provider Bills and Records refer to the financial and clinical documentation created by healthcare providers during patient care. These documents serve to track and bill for services provided, as well as to maintain a detailed record of a patient's medical treatment and history."
-    },
-    {
-     "type": "p",
-     "text": "This slide showed another sample provider billing document."
-    }
-   ],
-   "notes": "Here is another sample of provider bills and records. Bills detail the charges for consultations, tests, treatments, and medications. Records contain the medical history, diagnoses, treatment plans, test results, and progress notes. Together they support billing and give a complete record of treatment for clinical and legal purposes."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Familiarity",
-   "title": "Bills and Records (Sample 4)",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Provider Bills and Records refer to the financial and clinical documentation created by healthcare providers during patient care. These documents serve to track and bill for services provided, as well as to maintain a detailed record of a patient's medical treatment and history."
-    },
-    {
-     "type": "p",
-     "text": "This slide showed another sample provider billing document."
-    }
-   ],
-   "notes": "One more sample of provider bills and records. As you review samples like these, practice spotting the provider name, dates of service, procedure codes, charges, payments, adjustments, and the outstanding balance."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Familiarity",
    "title": "Operative Report (Sample 1)",
    "blocks": [
     {
@@ -2726,38 +3549,6 @@
     }
    ],
    "notes": "An Operative Report is created by the surgeon to detail a surgical procedure. It includes the patient's condition before, during, and after surgery; the steps taken; any complications; and postoperative care instructions. In this sample, note the preoperative and postoperative diagnoses, the procedures performed, the indication for surgery, and the description of the procedure."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Familiarity",
-   "title": "Operative Report (Sample 2)",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "An Operative Report is a detailed medical document that provides a comprehensive record of a surgical procedure performed on a patient. It is created by the surgeon or operating physician and outlines the entire surgical process, including the patient's condition before, during, and after the procedure. The report is essential for documenting the surgery for medical, legal, and billing purposes."
-    },
-    {
-     "type": "p",
-     "text": "This slide showed another sample operative report."
-    }
-   ],
-   "notes": "Here is another operative report. It gives a step-by-step account of the procedure, any complications encountered, and postoperative care instructions. It is a vital record for medical, legal, and billing purposes."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Familiarity",
-   "title": "Operative Report (Sample 3)",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "An Operative Report is a detailed medical document that provides a comprehensive record of a surgical procedure performed on a patient. It is created by the surgeon or operating physician and outlines the entire surgical process, including the patient's condition before, during, and after the procedure. The report is essential for documenting the surgery for medical, legal, and billing purposes."
-    },
-    {
-     "type": "p",
-     "text": "This slide showed another sample operative report."
-    }
-   ],
-   "notes": "One more operative report sample. Practice finding the date of surgery, the procedure performed, the surgeon's findings, and any complications, since these are the details you'll extract for the case summary."
   },
   {
    "layout": "content",
@@ -2804,545 +3595,6 @@
     }
    ],
    "notes": "An ER Radiology Bill covers the imaging done during an ER visit, such as X-rays, CT scans, and MRIs ordered by the ER physician. Radiology is often billed by a separate group, so this is a third bill to request for an ER visit."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "ChartSwap — Step 1: Log In to ChartSwap",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Medical Bills & Records"
-    },
-    {
-     "type": "p",
-     "text": "Log In to ChartSwap: www.chartswap.com"
-    }
-   ],
-   "notes": "Here's a step-by-step guide on how we request records in ChartSwap, one of the e-portals many providers use. Step one is to log in to ChartSwap at chartswap.com with the firm's account.",
-   "part": "Records portals: ChartSwap and CIOX"
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "ChartSwap — Step 2: Search the Provider",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Search the Provider's Name and Location"
-    }
-   ],
-   "notes": "Search for the provider by name and location. Many providers have several branches, so make sure the location matches where the client was treated."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "ChartSwap — Step 3: Select Provider and Records Type",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Select a specific provider/facility, address & records type"
-    }
-   ],
-   "notes": "Select the specific provider or facility, the correct address, and the records type you need. Picking the wrong facility here is a common cause of delays."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "ChartSwap — Step 4: Click New Request",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Click New Request"
-    }
-   ],
-   "notes": "Click New Request to start the request for this provider."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "ChartSwap — Step 5: Choose Delivery and Fill Out the Form",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Choose the delivery option and click next",
-      "Fill out the form"
-     ]
-    }
-   ],
-   "notes": "Choose the delivery option and click next, then fill out the request form with the client's information. Take your time and check each field against the case file."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "ChartSwap — Step 6: Upload and Submit",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Upload the request letter with HIPAA, add comments and click Submit"
-    },
-    {
-     "type": "list",
-     "items": [
-      "Make sure to double-check if the information is correct.",
-      "Take note of the request ID for future tracking."
-     ]
-    }
-   ],
-   "notes": "Upload the request letter together with the HIPAA authorization, add any comments, and click Submit. Double-check that everything is correct first, and write down the request ID so you can track it later."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "CIOX — Step 1: Find Provider",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Click \"Add new Request for Records\"",
-      "Select the firm",
-      "Search Provider Name"
-     ]
-    },
-    {
-     "type": "p",
-     "text": "www.cioxhealth.com"
-    }
-   ],
-   "notes": "Now CIOX, another common records portal. To find the provider, click Add new Request for Records, select the firm, and search for the provider name."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "CIOX — Step 2: Select the Provider",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Select the Correct Provider and hit next."
-    }
-   ],
-   "notes": "Select the correct provider from the results and hit next. As with any portal, confirm the location matches where the client treated."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "CIOX — Step 3: Patient Information and Date Range",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Fill in all Patient Information",
-      "Select Reason for Request",
-      "Select Date Range (DOI to date you are sending request on)"
-     ]
-    }
-   ],
-   "notes": "Fill in all the patient information, select the reason for the request, and set the date range from the date of injury to the date you are sending the request."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "CIOX — Step 4: Select Document Type",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Select what type of document you are requesting."
-    }
-   ],
-   "notes": "Select what type of document you are requesting, such as medical records, bills, or both."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "CIOX — Step 5: Attach Cover Letter and HIPAA",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Attach Cover Letter and HIPAA"
-    }
-   ],
-   "notes": "Attach the cover letter and the signed HIPAA authorization. Without them, the request will not be processed."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "CIOX — Step 6: Submit Your Request",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Submit your request (Button in bottom right)"
-    },
-    {
-     "type": "list",
-     "items": [
-      "All the information you've provided will pop up, so make sure to DOUBLE CHECK EVERYTHING.",
-      "If you notice any errors, click \"Edit\" to make corrections.",
-      "Once everything looks good, confirm by clicking \"Submit.\""
-     ]
-    },
-    {
-     "type": "callout",
-     "text": "A confirmation message will appear if the request is successfully submitted."
-    }
-   ],
-   "notes": "Click the Submit button in the bottom right corner. Before submitting, double-check all the information; if you spot an error, click Edit. Once everything is accurate, confirm by clicking Submit, and a confirmation message will tell you the request went through.",
-   "check": {
-    "q": "What do you do before pressing Submit in CIOX?",
-    "options": [
-     "Check every detail",
-     "Close the browser",
-     "Call the hospital"
-    ],
-    "answer": 0,
-    "why": "Use Edit to fix errors. The confirmation comes afterwards."
-   }
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "CIOX — Paying for Documents",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Go to \"Invoices & Payments\" on the left hand column",
-      "Make sure \"Unpaid\" is selected and both types of invoices"
-     ]
-    },
-    {
-     "type": "callout",
-     "text": "Records that have been paid for may take some time to appear on the \"Ready to Download\" page, sometimes requiring a day or two. Be sure to check CIOX regularly to see if the records are accessible."
-    }
-   ],
-   "notes": "To pay for documents, go to Invoices and Payments in the left column and make sure Unpaid is selected along with both types of invoices. Paid records can take a day or two to appear on the Ready to Download page, so check CIOX regularly."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "CIOX — Retrieving Documents",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Go to \"Ready for Download\"",
-      "Make sure \"All Requests\" is selected instead of \"My Requests\""
-     ]
-    }
-   ],
-   "notes": "To retrieve documents, go to the Ready for Download section and make sure All Requests is selected instead of My Requests, so you can see requests submitted by everyone on the team."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "CIOX — Retrieving Documents",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Find the client's name. (double check DOB)",
-      "Scroll the screen to the right to see download arrows."
-     ]
-    }
-   ],
-   "notes": "Find the client's name in the list and double-check the date of birth, since clients can share names. Then scroll to the right to find the download arrows."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "CIOX — Retrieving Documents",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Click downloaded document",
-      "It will appear in Download drop button in the upper right corner, select \"Open File\"",
-      "Save into designated folder"
-     ]
-    }
-   ],
-   "notes": "Click the document to download it. It will appear in the Download dropdown in the upper right corner; select Open File, then save it into the designated case folder using the naming convention."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "MTBC — New Request",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Click \"New Request\" in upper right corner.",
-      "Fill out client's information."
-     ]
-    }
-   ],
-   "notes": "MTBC is another portal you'll use. Click New Request in the upper right corner and fill out the client's information. Double-check all the details before proceeding.",
-   "part": "Records portals: MTBC, American Retrieval and CompleX"
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "MTBC — Provider and Date Range",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Select the provider accurately.",
-      "Set the date range from DOI to date you are sending the request on."
-     ]
-    }
-   ],
-   "notes": "Select the provider accurately, and set the date range from the date of injury to the date you are sending the request."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "MTBC — Itemized Statement and Upload",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Choose Itemized Statement",
-      "Upload Documents"
-     ]
-    },
-    {
-     "type": "callout",
-     "text": "You can't upload more than 1 document. COMBINE cover request and HIPAA into one PDF."
-    }
-   ],
-   "notes": "Choose Itemized Statement, then upload your documents. MTBC only accepts one upload, so combine the cover request and the HIPAA authorization into a single PDF before you start."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "American Retrieval — Log In",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Log in to the American Retrieval website: americanretrieval.com"
-    }
-   ],
-   "notes": "Next, American Retrieval. Start by logging in to the American Retrieval website with the firm's credentials."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "American Retrieval — Create New Request",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Select Create New Request under the Dashboard"
-    }
-   ],
-   "notes": "From the Dashboard, select Create New Request to begin."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "American Retrieval — Enter Information",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Follow the steps prompted in creating a request, enter all necessary information."
-    }
-   ],
-   "notes": "Follow the prompts to create the request and enter all the necessary information about the client and the case."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "American Retrieval — Select Facility",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Select the Facility and select correct address."
-    }
-   ],
-   "notes": "Select the facility and make sure you choose the correct address, since the same provider may have several locations."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "American Retrieval — Record Type",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Select the Type of Record you are requesting"
-    }
-   ],
-   "notes": "Select the type of record you are requesting, such as medical records, billing, or imaging."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "American Retrieval — Complete the Details",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Fill in the necessary information accurately to avoid delays."
-    }
-   ],
-   "notes": "Fill in the remaining information accurately. Errors here are one of the most common reasons a request is delayed or rejected."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "American Retrieval — Upload Documents",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Upload MedLOR and HIPAA"
-    }
-   ],
-   "notes": "Upload the MedLOR and the signed HIPAA authorization."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "American Retrieval — Confirmation",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "A confirmation and Work Order # will be generated. Keep this for tracking purposes."
-    }
-   ],
-   "notes": "Once submitted, a confirmation and a Work Order number are generated. Record the work order number in the case notes and tracker for follow-up."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "American Retrieval — Checking the Status of the Request",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "This slide showed the portal screen where you check the status of a submitted request."
-    }
-   ],
-   "notes": "To check the status of a request, find it in the portal using the client's name or the work order number. Log the status in the tracker each time you check."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "American Retrieval — Checking the Status of the Request",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "This slide showed the request status details in the portal."
-    }
-   ],
-   "notes": "Here is the status detail view. Note whether the request is pending, in process, or complete, and whether any payment or additional authorization is required, then follow up accordingly."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "CompleX (CPX) — Log In",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Log in to the CPX Website: cpxlegal.com"
-    }
-   ],
-   "notes": "Our last portal is CompleX, or CPX. Start by logging in to the CPX website with the firm's account."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "CompleX (CPX) — Start a New Order",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Hover your cursor on Order Records and select Start a New Order"
-    }
-   ],
-   "notes": "Hover your cursor over Order Records and select Start a New Order."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "CompleX (CPX) — Billing and Order Type",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Select Bill Me or Bill Carrier/Different Division",
-      "Select Order Type"
-     ]
-    }
-   ],
-   "notes": "Select who will be billed, either Bill Me or Bill Carrier or a different division, then select the order type. Check with your case manager if you're not sure which billing option applies."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "CompleX (CPX) — Case Details and Counsels",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Provide Case Details and Counsels"
-    }
-   ],
-   "notes": "Provide the case details and the counsel information. Use the case file to make sure names and numbers are exact."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "CompleX (CPX) — Record Information and Locations",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Enter Record Information and Locations"
-    }
-   ],
-   "notes": "Enter the record information and the locations where the client was treated."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "CompleX (CPX) — Record Information and Locations (continued)",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Enter Record Information and Locations"
-    }
-   ],
-   "notes": "Continue entering record information and locations for each provider you need. Confirm each address before moving on."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "CompleX (CPX) — Select Delivery Mode",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Select Delivery Mode"
-    }
-   ],
-   "notes": "Select the delivery mode for the records, such as electronic delivery."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "CompleX (CPX) — Records Summarization",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Select appropriate option under Records Summarization"
-    }
-   ],
-   "notes": "Select the appropriate option under Records Summarization, based on what the case team needs."
-  },
-  {
-   "layout": "content",
-   "kicker": "E-Portal Requests",
-   "title": "CompleX (CPX) — Order Review",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Order Review"
-    }
-   ],
-   "notes": "Finally, review the whole order before submitting. Check every field, then submit and record the order number in the tracker."
   },
   {
    "layout": "content",
@@ -3412,6 +3664,191 @@
    "notes": "Here's how to do a lien balance check. List all active providers, including chiropractors, imaging centers, specialists, and EMS. Request current balances and confirm the last date of service and any upcoming treatment. Compare the totals with the bodily injury, MedPay, or PIP limits. Document the findings in the lien tracking sheet, and notify the case manager if balances are near or over the policy limits."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "The Balance",
+   "ask": "Maria’s bills are at $24,100, and the driver’s own policy stops at $25,000. She’s still in treatment. What do you do?",
+   "options": [
+    {
+     "text": "Tell her to stop going",
+     "say": "Never. Only her doctor decides that. She needs her neck more than we need a round number."
+    },
+    {
+     "text": "Flag it to the case manager now",
+     "say": "It gives them time to look for more coverage, before the bills climb over the wall.",
+     "ok": true
+    },
+    {
+     "text": "Wait for the final number",
+     "say": "It’s going to be a big one. And there won’t be any time left to do something about it."
+    }
+   ],
+   "blocks": [],
+   "notes": "Imagine that it's still May. Maria's bills are at twenty-four thousand, one hundred dollars, and the driver's own policy stops at twenty-five thousand. She's still in treatment. What do you do?"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Medical Records Specialist",
+   "title": "Page 88",
+   "place": "Manila · 1:20 AM",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia reads the therapy notes again. This time, she isn’t reading for the treatment. She’s reading for names."
+    },
+    {
+     "type": "p",
+     "text": "April 8. Line four. “Patient still wearing wrist brace from walk-in clinic, Waco.”"
+    }
+   ],
+   "notes": "It's twenty past one in the morning, and Mia reads the therapy notes for the second time. This time, she isn't reading about the treatment. She's only looking for names. Page eighty-six. Page eighty-seven. And then, page eighty-eight. The eighth of April, the first day back. Line four. Patient still wearing wrist brace, from walk-in clinic, Waco. Mia sits up. Nobody has ever said anything about a clinic. And nobody has ever said anything about Waco.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "WACO??"
+    },
+    {
+     "who": "mia",
+     "text": "Grace. Page 88. Line 4."
+    }
+   ],
+   "part": "Clue 5: The name in the notes"
+  },
+  {
+   "layout": "content",
+   "kicker": "Turn the cards over",
+   "title": "Four Names, Hiding",
+   "blocks": [
+    {
+     "type": "cards",
+     "tap": true,
+     "items": [
+      {
+       "title": "“Refer to orthopedics.”",
+       "text": "Did she go? Ask her which one. That’s a new request."
+      },
+      {
+       "title": "“MRI reviewed, City Radiology.”",
+       "text": "Somebody else took that picture. Their report, and their bill, are missing."
+      },
+      {
+       "title": "“Wrist brace from walk-in clinic.”",
+       "text": "A visit that nobody has told you about. There it is."
+      },
+      {
+       "title": "“Taking tablets from Dr. Hale.”",
+       "text": "Another doctor, and another record. Who’s Dr. Hale?"
+      }
+     ]
+    }
+   ],
+   "notes": "Here are four short lines, from four different records. In each of them, there's a provider that nobody has mentioned. Turn the cards over, and see who's hiding there. Read every record twice. Once for the treatment, and once for the names."
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Ask Her",
+   "ask": "You’ve found a clinic that Maria never mentioned. How do you ask her about it?",
+   "options": [
+    {
+     "text": "“Why didn’t you tell us about Waco?”",
+     "say": "She’ll say sorry eleven times, and you still won’t know what happened."
+    },
+    {
+     "text": "“I see a note about a wrist brace from a clinic in Waco. Can you tell me about that visit?”",
+     "say": "It’s kind, it’s open, and it’s about the visit. It isn’t about her memory.",
+     "ok": true
+    },
+    {
+     "text": "Don’t ask. Just request it.",
+     "say": "From which clinic? There are nine of them in Waco."
+    }
+   ],
+   "blocks": [],
+   "notes": "You've found a clinic that Maria never mentioned. How do you ask her about it?",
+   "from": "maria",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "Your turn",
+   "title": "Request the Waco Records",
+   "ask": "Now write the request. Everything that they need, in one go. Turn all four lights green.",
+   "to": "the records department",
+   "start": "Hello, ",
+   "checks": [
+    {
+     "label": "Who the patient is",
+     "any": "(maria|lopez)[\\s\\S]*(birth|dob|\\d{1,2}/\\d{1,2}/\\d{2,4})"
+    },
+    {
+     "label": "Which dates",
+     "any": "(march|april|03/|04/|3/|4/)"
+    },
+    {
+     "label": "Records and bills",
+     "any": "record[\\s\\S]*bill|bill[\\s\\S]*record"
+    },
+    {
+     "label": "The signed permission",
+     "any": "(signed|hipaa|authorization)"
+    }
+   ],
+   "model": "We represent Maria Lopez, date of birth May 9, 1966. Please send her complete medical records and itemized bills for all visits from March 21 to April 8. Her signed HIPAA authorization is attached. Please send them through our secure portal, and tell us if there is a fee.",
+   "blocks": [],
+   "notes": "Now it's your turn. Write to the records department in Waco. Say who the patient is, with a date of birth. Maria's is the ninth of May, nineteen sixty-six. Say which dates you need. Ask for the records, and for the bills. And tell them that the signed permission is attached. Nothing that you type here is sent or saved.",
+   "done": "It’s complete, first time. This one won’t end up in the drawer.",
+   "part": "What Mia did"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Medical Records Specialist",
+   "title": "The Answer",
+   "place": "Texas · Friday, 5:30 PM",
+   "art": {
+    "who": "maria",
+    "mood": "happy",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Oh, that little place?” says Maria. “My daughter had her baby, in Waco. I went to help. My wrist got so bad that I couldn’t hold him.”"
+    },
+    {
+     "type": "p",
+     "text": "“I paid them $40, in cash. I didn’t think that it counted.”"
+    }
+   ],
+   "notes": "So here's the answer. She hadn't stopped, and nothing was lost. Oh, that little place? says Maria. My daughter had her baby, in Waco, so I went to help. And my wrist got so bad, that I couldn't hold him. So she went to a walk-in clinic, three times. She paid forty dollars, in cash. It was a small place, and they were kind, and she didn't think that it counted. If you said that she saw somebody that she never told us about, you were right. The hole in the wall isn't a hole. It's the worst seventeen days of them all.",
+   "say": [
+    {
+     "who": "maria",
+     "text": "I couldn’t hold him. My new grandson."
+    },
+    {
+     "who": "dana",
+     "text": "Maria. It COUNTS."
+    }
+   ],
+   "mood": "win"
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Records Specialist",
+   "title": "A Final Note",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Your tasks or roles may vary depending on the client needs and requirements."
+    }
+   ],
+   "notes": "One final note: your tasks and role may vary depending on each client's needs and requirements. The principles stay the same, though: protect PHI, request and track records carefully, and keep the case team informed."
+  },
+  {
    "layout": "practice",
    "kicker": "🧪 Practical",
    "practice": {
@@ -3440,7 +3877,7 @@
     }
    ],
    "notes": "Open the Skills Lab for this lesson's first Practical. You'll sort HIPAA problems, check a request before it goes out, put the request workflow in order, build a treatment timeline, spot red flags, total the bills against a policy limit, and match record types to what to look for. Aim for eighty percent.",
-   "part": "Practice and Knowledge Check"
+   "part": "Practicals and Knowledge Check"
   },
   {
    "layout": "practice",
@@ -3476,23 +3913,41 @@
    "notes": "This is your Knowledge Check for Medical Records Specialist. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
-   "layout": "content",
+   "layout": "scene",
    "kicker": "Medical Records Specialist",
-   "title": "A Final Note",
+   "title": "Page Three",
+   "place": "Texas · Tuesday, August 5",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
    "blocks": [
     {
-     "type": "callout",
-     "text": "Your tasks or roles may vary depending on the client needs and requirements."
+     "type": "p",
+     "text": "The file from Waco arrives. M. Lopez. Ten documents. Mia opens it, smiling."
+    },
+    {
+     "type": "p",
+     "text": "Then she gets to page three. She reads it twice, and she closes it very fast."
     }
    ],
-   "notes": "One final note: your tasks and role may vary depending on each client's needs and requirements. The principles stay the same, though: protect PHI, request and track records carefully, and keep the case team informed."
-  },
-  {
-   "layout": "content",
-   "kicker": "Medical Records Specialist",
-   "title": "Thank You!",
-   "blocks": [],
-   "notes": "Thank you. That completes the Medical Records Specialist training. We covered the role, HIPAA and state privacy compliance, liens and LOPs, requesting and tracking records and bills, reviewing records, document familiarity, e-portal requests, and lien balance verification."
+   "notes": "Well done. You can take a stack of paper, and turn it into a story, and you know how to find the part that's missing. And on Tuesday, the file from Waco arrives. M Lopez, it says. Ten documents. Mia opens it, and she's smiling. Page one. Page two. And then she gets to page three. She reads it, and then she reads it again. And then she closes the file, very fast, as if it was hot. It says that Maria had her appendix out, in Waco, in 1998. Maria has never had her appendix out. That's the next lesson.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Grace? Whose appendix is this?"
+    }
+   ]
   }
- ]
+ ],
+ "story": {
+  "question": "Seventeen days, and not one page. Where was Maria?",
+  "clues": [
+   "No signature, no request. A record is somebody’s private life.",
+   "Everybody who treated her has their own record, and their own bill.",
+   "Check for three minutes before you send. It saves a month.",
+   "Sort by date. A gap is easy to see on a timeline.",
+   "Read every record twice: once for the treatment, once for the names."
+  ]
+ }
 }

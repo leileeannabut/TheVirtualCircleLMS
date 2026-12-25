@@ -5,19 +5,109 @@
  "slides": [
   {
    "layout": "cover",
-   "kicker": "Foundational",
-   "title": "Documents and Spreadsheets",
+   "kicker": "Legal VA Suite · Lesson 13",
+   "title": "It Looked Right",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "subtitle": "Documents and spreadsheets: a perfect page, a perfect total, and one day to find out",
    "blocks": [],
-   "notes": "Hello, welcome to your Documents and Spreadsheets Training.",
-   "subtitle": "Training",
-   "part": "Word: layout, spelling and finding text"
+   "part": "It looked right",
+   "notes": "Welcome to lesson thirteen. It's ten minutes to midnight, in Manila. Tomorrow at noon, the most important document in Maria's case goes out of the door. It's called the demand. It's a hundred and ninety pages long, and it looks beautiful. The headings are straight. The private numbers have neat black boxes over them. And at the very end, there's a total, in bold. And it's wrong. By the end of this lesson, you'll be able to format a document properly, hide private information so that it's really gone, and build a spreadsheet that you can trust. And you'll find two mistakes, that both looked right."
   },
   {
-   "layout": "section",
-   "kicker": "Documents and Spreadsheets",
-   "title": "Documents",
+   "layout": "content",
+   "kicker": "The mystery",
+   "title": "One Day Left",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "it-looked-right",
+     "title": "Which one is wrong: the computer or the pencil?"
+    }
+   ],
+   "notes": "Watch the story first. It's about two minutes long. When it asks you which one is wrong, stop and take a guess."
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "The Computer, or the Pencil?",
+   "ask": "The spreadsheet says $27,500. Grace’s pencil says $28,640. All of the bills are in both. Which one is wrong?",
+   "options": [
+    {
+     "text": "Grace. Nobody adds up 12 bills by hand without a mistake.",
+     "say": "Hold on to that. She has done it three times. She got the same number three times."
+    },
+    {
+     "text": "The spreadsheet. Somebody typed a wrong number.",
+     "say": "Hold on to that. Mia has checked every row against the paper. Every number is right."
+    },
+    {
+     "text": "The spreadsheet. Every number is right, but the total isn’t looking at all of them.",
+     "say": "Hold on to that. If you’re right, where do you click, to see what a total is looking at?"
+    }
+   ],
    "blocks": [],
-   "notes": "We start with documents: how to create, format and share them in Microsoft Word and Google Docs."
+   "notes": "So which one is wrong? Has Grace made a mistake with her pencil? Did somebody type a wrong number? Or is every number right, and the total just isn't looking at all of them? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "kicker": "Documents and Spreadsheets",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The demand goes out tomorrow at noon. It looks perfect. Five clues will show you what’s underneath."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Does it look right?",
+      "2. Does the document do its own work?",
+      "3. Is it really hidden?",
+      "4. What is the total looking at?",
+      "5. Can the sheet check itself?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. The demand goes out tomorrow at noon, Texas time. It looks perfect. But looking perfect and being right are two different things. So check them in order. Does it look right? Does the document do its own work, or did somebody type it all by hand? Is the private information really hidden? What's the total actually looking at? And can the spreadsheet check itself, so that you never have to go through this again?"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Documents and Spreadsheets",
+   "title": "The First Three Seconds",
+   "place": "Manila · Midnight",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The person who opens this has 60 others on their desk. They’ll decide in about three seconds if somebody careful made it."
+    }
+   ],
+   "notes": "Before we worry about the number, think about the person who's going to open this. They have sixty more of these on their desk. Nobody's going to read a hundred and ninety pages in one go. They'll look at the first page. And in about three seconds, they'll decide if somebody careful made this, or if somebody was in a hurry. That's what formatting is for. It isn't decoration. It's a way of saying, you can trust the rest.",
+   "say": [
+    {
+     "who": "grace",
+     "text": "Three seconds."
+    },
+    {
+     "who": "mia",
+     "text": "I spent three HOURS on the margins."
+    },
+    {
+     "who": "grace",
+     "text": "Good."
+    }
+   ],
+   "part": "Clue 1: Does it look right?"
   },
   {
    "layout": "content",
@@ -302,6 +392,58 @@
    "notes": "Spell and grammar check usually run automatically as you type. You can also run a full check at any time by pressing F7 or by clicking Spelling and Grammar in the Review tab. It is good practice to run it before sending any document."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Every Word Is a Real Word",
+   "ask": "Spell check says that there are no mistakes. The first line of the letter says, “This case is ready for trail.” What happened?",
+   "options": [
+    {
+     "text": "Spell check is broken",
+     "say": "It’s working perfectly. “Trail” is a lovely word. It’s for hiking."
+    },
+    {
+     "text": "“Trail” is a real word, so spell check left it alone",
+     "say": "It checks the spelling. It doesn’t know what you meant. Only a person reading it aloud does.",
+     "ok": true
+    },
+    {
+     "text": "Nothing. That’s correct.",
+     "say": "Then bring good boots, and a sandwich."
+    }
+   ],
+   "blocks": [],
+   "notes": "Spell check says that there are no mistakes. And the first line of the letter says, this case is ready for trail. What happened?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Documents and Spreadsheets",
+   "title": "Page 47",
+   "place": "Manila · 12:40 AM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia adds one page near the beginning. Now every number in the table of contents is wrong by one. She typed them all by hand."
+    }
+   ],
+   "notes": "Mia adds the X-ray report from Waco. It goes in at page forty-seven. So now, everything after it has moved down by one. And the table of contents, at the front, has sixty-one lines. She typed every one of those page numbers by hand, last Tuesday. She puts her forehead down on the desk, very gently. There's a better way. If you tell Word what a heading is, Word will count the pages for you. For ever.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Sixty-one. By HAND."
+    },
+    {
+     "who": "grace",
+     "text": "Oh, honey."
+    }
+   ],
+   "part": "Clue 2: Let it do the work"
+  },
+  {
    "layout": "content",
    "kicker": "Find and Replace",
    "title": "Find and Replace",
@@ -446,8 +588,7 @@
      "text": "There are two kinds of lists: bulleted and numbered lists. The buttons for both are found in the Paragraph group (bulleted to the left, numbered to the right)."
     }
    ],
-   "notes": "Word has two kinds of lists: bulleted and numbered. You will find both buttons in the Paragraph group on the Home tab, with bullets on the left and numbers on the right.",
-   "part": "Word: lists, contents and page tools"
+   "notes": "Word has two kinds of lists: bulleted and numbered. You will find both buttons in the Paragraph group on the Home tab, with bullets on the left and numbers on the right."
   },
   {
    "layout": "content",
@@ -496,6 +637,30 @@
     }
    ],
    "notes": "In the numbering options you choose the numbering style, such as letters or Roman numerals. Define New Number Format lets you customize the numbering even further."
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "One Page Later",
+   "ask": "You add a page to a long document. What’s the best way to fix the table of contents?",
+   "options": [
+    {
+     "text": "Type the new numbers, one by one",
+     "say": "You’ll finish at about 3 AM. Then Dana will add another page."
+    },
+    {
+     "text": "Right-click it, and choose Update Field",
+     "say": "It takes two seconds. It only works if your headings are real headings.",
+     "ok": true
+    },
+    {
+     "text": "Take out the table of contents",
+     "say": "Then the reader has 191 pages, and no map."
+    }
+   ],
+   "blocks": [],
+   "notes": "You add a page to a long document. What's the best way to fix the table of contents?",
+   "clue": 2
   },
   {
    "layout": "content",
@@ -721,6 +886,34 @@
    "notes": "Let's put the document tools together on a client letter. Use single line spacing with six to twelve points after each paragraph. Keep it left aligned, not justified. Put the firm letterhead in the header on the first page only, using Different First Page, and page numbers like page two of three in the footer from page two. Use bulleted lists for enclosures and numbered lists for steps. Run spell check, then read it again for words spell check can't catch, like trail instead of trial. And if the client's name is misspelled throughout, use Find and Replace with Control plus H to fix every instance at once."
   },
   {
+   "layout": "scene",
+   "kicker": "Documents and Spreadsheets",
+   "title": "Under the Black Box",
+   "place": "Texas · Noon",
+   "art": {
+    "who": "grace",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Page 112. Maria’s Social Security number is under a neat black box. Grace clicks on the box. She drags it a little to the left."
+    }
+   ],
+   "notes": "On page a hundred and twelve, there's Maria's Social Security number. Mia knew that nobody should see it. So she drew a neat black box over it. It looks very professional. It looks just like something in a spy film. Grace looks at the box, for a moment. Then she clicks on it, and she drags it, just a little bit, to the left. And there it is. All nine numbers. It had been there the whole time, under a little black blanket.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "But it’s BLACK!"
+    },
+    {
+     "who": "grace",
+     "text": "It’s a blanket."
+    }
+   ],
+   "part": "Clue 3: Is it really hidden?"
+  },
+  {
    "layout": "content",
    "kicker": "Redaction",
    "title": "Redaction: Save as PDF",
@@ -730,8 +923,7 @@
      "text": "Save the document as a PDF file, either by saving a copy or by printing to PDF."
     }
    ],
-   "notes": "Redaction permanently removes sensitive information from a document. The first step is to save the Word document as a PDF, either with Save as Adobe PDF or by printing to the Adobe PDF printer.",
-   "part": "Redaction"
+   "notes": "Redaction permanently removes sensitive information from a document. The first step is to save the Word document as a PDF, either with Save as Adobe PDF or by printing to the Adobe PDF printer."
   },
   {
    "layout": "content",
@@ -872,12 +1064,60 @@
    "notes": "Let's put them side by side. Only covered: A black box on top; The words are still underneath; Anyone can copy them. Properly redacted: The words are deleted; Hidden data is cleared; Checked by trying to copy. Test it: try to copy the text under the box."
   },
   {
-   "layout": "section",
-   "kicker": "Documents and Spreadsheets",
-   "title": "Spreadsheets",
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Real or Not?",
+   "ask": "Which of these really removes the number?",
+   "options": [
+    {
+     "text": "A black box, drawn over it in Word",
+     "say": "That’s a blanket. Anybody can lift it."
+    },
+    {
+     "text": "Black highlighting on black text",
+     "say": "Copy it, paste it somewhere else, and there it is. It’s only wearing dark clothes."
+    },
+    {
+     "text": "Acrobat’s Redact tool, then Apply, then Sanitize, and then try to copy it",
+     "say": "The number is gone. And you checked, by trying to steal it yourself.",
+     "ok": true
+    }
+   ],
    "blocks": [],
-   "notes": "Now we move on to spreadsheets, starting with Microsoft Excel.",
-   "part": "Excel: the basics and cell references"
+   "notes": "Which of these really removes the number?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Documents and Spreadsheets",
+   "title": "What Is It Looking At?",
+   "place": "Manila · 1:30 AM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia clicks on the total. The formula bar says =SUM(C2:C9)."
+    },
+    {
+     "type": "p",
+     "text": "There are twelve bills. The last one is in row 13."
+    }
+   ],
+   "notes": "It's half past one. Mia has checked every number in the sheet against the paper. They're all right. And then she does something that she's never thought of doing. She clicks on the total itself, and she looks up, at the thin white bar at the top. Equals, sum, C two, to C nine. She counts the rows. There are twelve bills. The last one is in row thirteen. She says something that we can't put in a lesson.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "C2 to C9."
+    },
+    {
+     "who": "mia",
+     "text": "It stops at row NINE."
+    }
+   ],
+   "part": "Clue 4: What is it looking at?"
   },
   {
    "layout": "content",
@@ -1219,8 +1459,7 @@
      "text": "The formula should be entered in the cell where you want the result of the calculation to appear. To do this, click on the desired cell and type in the formula directly."
     }
    ],
-   "notes": "Formulas let Excel do calculations such as adding, subtracting, multiplying and dividing. Click the cell where you want the result to appear and type the formula directly into it.",
-   "part": "Excel: first formulas"
+   "notes": "Formulas let Excel do calculations such as adding, subtracting, multiplying and dividing. Click the cell where you want the result to appear and type the formula directly into it."
   },
   {
    "layout": "content",
@@ -1394,6 +1633,30 @@
    "notes": "Excel follows the same order of operations as math, remembered as PEMDAS: parentheses, exponents, multiplication and division, then addition and subtraction. The example shows why it matters: the same numbers give 14 without parentheses and 30 with them. Use parentheses to make Excel calculate in the order you intend."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Row Nine",
+   "ask": "The total is =SUM(C2:C9). The bills go from row 2 to row 13. What’s wrong?",
+   "options": [
+    {
+     "text": "Excel can’t add that many numbers",
+     "say": "It can do about a million. It’s quite bored."
+    },
+    {
+     "text": "The total only looks at the first eight bills. The last four were added underneath it.",
+     "say": "Every number was right. The total just wasn’t looking at all of them.",
+     "ok": true
+    },
+    {
+     "text": "It needs a dollar sign",
+     "say": "That locks a cell in place. It would be locked on the wrong ones."
+    }
+   ],
+   "blocks": [],
+   "notes": "The total is, sum, C two, to C nine. The bills go from row two, down to row thirteen. What's wrong?",
+   "clue": 4
+  },
+  {
    "layout": "content",
    "kicker": "Range",
    "title": "Types of Ranges",
@@ -1420,7 +1683,8 @@
      ]
     }
    ],
-   "notes": "A range is any group of cells used in a formula, formatting or a function. A single cell range is one cell. A contiguous range is a connected block such as A1:C3. A non-contiguous range is separate blocks, selected by holding Ctrl while clicking."
+   "notes": "A range is any group of cells used in a formula, formatting or a function. A single cell range is one cell. A contiguous range is a connected block such as A1:C3. A non-contiguous range is separate blocks, selected by holding Ctrl while clicking.",
+   "part": "Functions you’ll use"
   },
   {
    "layout": "content",
@@ -1752,8 +2016,7 @@
      "text": "Sample Formula: =MOD(A2,3)"
     }
    ],
-   "notes": "MOD returns the remainder after division. =MOD(A2,3) divides the value in A2 by 3 and returns what is left over.",
-   "part": "Excel: numbers, text and dates"
+   "notes": "MOD returns the remainder after division. =MOD(A2,3) divides the value in A2 by 3 and returns what is left over."
   },
   {
    "layout": "content",
@@ -1944,30 +2207,6 @@
   {
    "layout": "content",
    "kicker": "Text Functions",
-   "title": "SUBSTITUTE: One Occurrence",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Next, we are substituting the second 2010 that occurs in the original text in cell A21 with 2016 by typing =SUBSTITUTE(A21,2010,2016,2)."
-    }
-   ],
-   "notes": "When the text appears more than once, the last argument chooses which one to replace. Here the 2 means only the second 2010 becomes 2016."
-  },
-  {
-   "layout": "content",
-   "kicker": "Text Functions",
-   "title": "SUBSTITUTE: One Occurrence (review)",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Next, we are substituting the second 2010 that occurs in the original text in cell A21 with 2016 by typing =SUBSTITUTE(A21,2010,2016,2)."
-    }
-   ],
-   "notes": "Let's look at that once more in the spreadsheet: only the second 2010 changes to 2016, and the first one stays the same."
-  },
-  {
-   "layout": "content",
-   "kicker": "Text Functions",
    "title": "SUBSTITUTE: All Occurrences",
    "blocks": [
     {
@@ -2063,7 +2302,8 @@
      "text": "Sample Formula: =LOWER(A6)"
     }
    ],
-   "notes": "In these examples, =UPPER(A6) turns the text in A6 into all capitals, and =LOWER(A6) turns it into all lowercase."
+   "notes": "In these examples, =UPPER(A6) turns the text in A6 into all capitals, and =LOWER(A6) turns it into all lowercase.",
+   "part": "Dates, lookups and conditions"
   },
   {
    "layout": "content",
@@ -2202,8 +2442,7 @@
     ],
     "answer": 0,
     "why": "Then it returns a value from the same row, in the column you choose."
-   },
-   "part": "Excel: lookups and logic"
+   }
   },
   {
    "layout": "content",
@@ -2563,6 +2802,34 @@
    "notes": "In this example we add the cases for France, but only on days when deaths were below 100. The condition is checked in one column and the values are added from another."
   },
   {
+   "layout": "scene",
+   "kicker": "Documents and Spreadsheets",
+   "title": "The Sheet That Checks Itself",
+   "place": "Texas · 2:10 PM",
+   "art": {
+    "who": "grace",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“I don’t want you to be more careful,” says Grace. “You were careful. I want a sheet that shouts when something’s wrong.”"
+    }
+   ],
+   "notes": "I don't want you to be more careful, says Grace. You were careful. You checked every row twice, and it was still wrong. Being careful gets tired at one in the morning. I want a sheet that shouts, when something's wrong. So Mia adds one more cell. It counts the bills in the sheet, and next to it, she types how many there are on the desk. If the two numbers aren't the same, it goes red. It takes her four minutes. It'll save her for the rest of her life.",
+   "say": [
+    {
+     "who": "grace",
+     "text": "Careful gets tired."
+    },
+    {
+     "who": "mia",
+     "text": "So make the SHEET be careful."
+    }
+   ],
+   "part": "Clue 5: Can it check itself?"
+  },
+  {
    "layout": "content",
    "kicker": "Conditional Functions",
    "title": "Worked Example: A Case Bills Tracker",
@@ -2603,8 +2870,7 @@
      "text": "The syntax of the Excel FIND function is as follows: FIND(find_text, within_text, [start_num])"
     }
    ],
-   "notes": "FIND tells you the position of a character or piece of text inside a longer text string. Its syntax takes the text to find, the text to search in, and an optional starting position.",
-   "part": "Excel: searching and cleaning text"
+   "notes": "FIND tells you the position of a character or piece of text inside a longer text string. Its syntax takes the text to find, the text to search in, and an optional starting position."
   },
   {
    "layout": "content",
@@ -2946,8 +3212,7 @@
     ],
     "answer": 0,
     "why": "You can also ask for items that occur only once."
-   },
-   "part": "Excel: sorting, copying and fixing"
+   }
   },
   {
    "layout": "content",
@@ -3063,6 +3328,30 @@
    "notes": "Here FILTER returns the scores for the subject typed in F2. If there are no matching rows, it shows No scores instead of an error."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Twelve on the Desk",
+   "ask": "There are 12 paper bills on the desk. How could the sheet tell you that it has all of them?",
+   "options": [
+    {
+     "text": "Count them by eye, every time",
+     "say": "At one in the morning, twelve looks a lot like eleven."
+    },
+    {
+     "text": "=COUNT(C2:C13), next to the number that you counted on the desk",
+     "say": "Two numbers, side by side. If they’re different, stop.",
+     "ok": true
+    },
+    {
+     "text": "Write “CHECKED” at the top",
+     "say": "It’s a good word. It doesn’t do anything."
+    }
+   ],
+   "blocks": [],
+   "notes": "There are twelve paper bills on the desk. How could the sheet tell you that it has all of them?",
+   "clue": 5
+  },
+  {
    "layout": "content",
    "kicker": "Working with Formulas",
    "title": "Using Cell and Range Names in Formulas (Click Method)",
@@ -3087,7 +3376,8 @@
      "text": "Excel will automatically insert the cell names into your formula."
     }
    ],
-   "notes": "You do not have to type cell addresses. Start the formula with an equal sign, then click the cells you want, typing operators in between. Excel fills in the references for you, which reduces typing mistakes."
+   "notes": "You do not have to type cell addresses. Start the formula with an equal sign, then click the cells you want, typing operators in between. Excel fills in the references for you, which reduces typing mistakes.",
+   "part": "Quick ways, and common errors"
   },
   {
    "layout": "content",
@@ -3440,6 +3730,69 @@
    "notes": "A formula showing as text needs an equal sign and a non-text cell format. #NAME! usually means a typo in a function name, #DIV/0! means dividing by zero or a blank cell, and #VALUE! means the wrong type of input."
   },
   {
+   "layout": "write",
+   "kicker": "Your turn",
+   "title": "Tell Dana",
+   "ask": "The demand goes out tomorrow. Tell Dana what you found, and what you did. Turn all four lights green.",
+   "to": "dana",
+   "start": "Hi Dana, ",
+   "checks": [
+    {
+     "label": "The number that was wrong",
+     "any": "27[, ]?500"
+    },
+    {
+     "label": "The right number",
+     "any": "28[, ]?640"
+    },
+    {
+     "label": "Why it happened",
+     "any": "row|range|formula|sum|c9|rows"
+    },
+    {
+     "label": "How it was checked",
+     "any": "(check|match|count|compar|by hand|grace|verif)"
+    }
+   ],
+   "model": "The total in the demand was wrong. It said $27,500, and it should be $28,640. The formula stopped at row 9, and there are 12 bills, down to row 13. I’ve fixed it, and it matches Grace’s total by hand. I also replaced the black box on page 112 with a real redaction, and checked that the number can’t be copied.",
+   "blocks": [],
+   "notes": "Now it's your turn. Write to Dana. Say what the wrong number was, and what the right one is. Say why it happened, in one line. And tell her how you checked it, so she doesn't have to wonder. Nothing that you type here is sent or saved.",
+   "done": "A mistake, a reason, and proof that it’s fixed. Dana can sleep.",
+   "part": "What Mia did"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Documents and Spreadsheets",
+   "title": "The Answer",
+   "place": "Texas · Friday, noon",
+   "art": {
+    "who": "dana",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The pencil was right. Every number in the sheet was right too, but the total stopped at row 9."
+    },
+    {
+     "type": "p",
+     "text": "At 12:00, the demand goes out. 191 pages, and one number that’s true."
+    }
+   ],
+   "notes": "So here's the answer. The pencil was right. And the funny thing is, every number in the spreadsheet was right too. The total just wasn't looking at all of them. If you chose that, well done. Eleven hundred and forty dollars were sitting there in plain sight, in rows ten to thirteen. That's Waco. That's the wrist. And at noon on Friday, the demand goes out. A hundred and ninety-one pages, and one number at the end, and it's true. Now, says Dana, we wait.",
+   "say": [
+    {
+     "who": "grace",
+     "text": "I’ll keep the pencil."
+    },
+    {
+     "who": "dana",
+     "text": "Please do."
+    }
+   ],
+   "mood": "win"
+  },
+  {
    "layout": "content",
    "kicker": "Before You Practice",
    "title": "Key Takeaways",
@@ -3455,8 +3808,7 @@
      ]
     }
    ],
-   "notes": "Before you practice, here are the points to remember. Let Word do the work: headers, page numbers, lists and the table of contents. Read the document after spell check. It misses correctly spelled wrong words. Redact with a real redaction tool, then sanitize the file. $ signs keep a cell reference fixed when you copy a formula. VLOOKUP looks in the first column and returns a value to its right. #N/A means no match.",
-   "part": "Practice and Knowledge Check"
+   "notes": "Before you practice, here are the points to remember. Let Word do the work: headers, page numbers, lists and the table of contents. Read the document after spell check. It misses correctly spelled wrong words. Redact with a real redaction tool, then sanitize the file. $ signs keep a cell reference fixed when you copy a formula. VLOOKUP looks in the first column and returns a value to its right. #N/A means no match."
   },
   {
    "layout": "practice",
@@ -3487,7 +3839,8 @@
      ]
     }
    ],
-   "notes": "Open the Skills Lab for this lesson's first Practical. You'll spot formatting problems in a letter, sort real and fake redaction, match document tools to jobs, predict formula results, write formulas, fix a cell reference, choose a lookup, and name Excel errors. Aim for eighty percent."
+   "notes": "Open the Skills Lab for this lesson's first Practical. You'll spot formatting problems in a letter, sort real and fake redaction, match document tools to jobs, predict formula results, write formulas, fix a cell reference, choose a lookup, and name Excel errors. Aim for eighty percent.",
+   "part": "Practicals and Knowledge Check"
   },
   {
    "layout": "practice",
@@ -3523,11 +3876,41 @@
    "notes": "This is your Knowledge Check for Documents and Spreadsheets. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
-   "layout": "content",
-   "kicker": "Wrap-Up",
-   "title": "Thank You!",
-   "blocks": [],
-   "notes": "Thank you for completing the Documents and Spreadsheets training. You now have the core skills to create and format documents and to work confidently with Excel formulas and functions."
+   "layout": "scene",
+   "kicker": "Documents and Spreadsheets",
+   "title": "The Red Circle",
+   "place": "Texas · Nineteen months later",
+   "art": {
+    "who": "grace",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The insurance company needed more time. Then they needed a little more. They were always very polite."
+    },
+    {
+     "type": "p",
+     "text": "This morning, a reminder popped up on Grace’s screen. It was the fifth one. It was red."
+    }
+   ],
+   "notes": "Well done. You can make a page that people trust, and a total that deserves it. And now, we have to jump. The insurance company needed some time, to look at everything. Then they needed a little more. There were new adjusters. There were lost emails. They were always so polite. Weeks turned into months, and months turned into a year, and then into more. And this morning, a reminder popped up on Grace's screen. It's the fifth one. It's red. Do you remember the circle on the calendar? It's today. That's the last lesson.",
+   "say": [
+    {
+     "who": "grace",
+     "text": "Dana. It’s TODAY."
+    }
+   ]
   }
- ]
+ ],
+ "story": {
+  "question": "Two totals for the same twelve bills. Which one is wrong?",
+  "clues": [
+   "It has three seconds to look careful. Then somebody has to read it aloud.",
+   "Use real headings, and let Word count the pages.",
+   "A black box is a blanket. Redact, sanitize, and try to copy it.",
+   "Click on the total. See what it’s really looking at.",
+   "Careful gets tired. Build a check that shouts."
+  ]
+ }
 }
