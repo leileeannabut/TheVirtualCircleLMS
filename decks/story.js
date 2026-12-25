@@ -27,6 +27,11 @@
         elena: { name: 'Elena', skin: '#d3a077', shade: '#b98660', hair: '#2a1c1a', top: '#2f8f78', long: 1, day: 1 },
         harper: { name: 'Ms. Harper', skin: '#c98e63', shade: '#ab744c', hair: '#3a2420', top: '#1f6f78', long: 1, glasses: 1, day: 1 },
         jordan: { name: 'Jordan', skin: '#a8714a', shade: '#8d5b39', hair: '#201713', top: '#4a6fb0', long: 0, day: 1 },
+        // the Lien Negotiator Suite
+        walter: { name: 'Walter', skin: '#eec3a0', shade: '#d5a480', hair: '#d6d6dc', top: '#b8562f', long: 0, crop: 1, day: 1 },
+        ben: { name: 'Ben', skin: '#9a6340', shade: '#7f4f31', hair: '#1c1615', top: '#d98b1f', long: 0, crop: 1, day: 1 },
+        robert: { name: 'Mr. Hayes', skin: '#7f5236', shade: '#684129', hair: '#e2e2e6', top: '#4b6a94', long: 0, crop: 1, glasses: 1, day: 1 },
+        marcy: { name: 'Marcy', skin: '#f1cbb0', shade: '#d9ad8f', hair: '#c2703a', top: '#3d9a8b', long: 0, day: 1 },
     };
     // head and shoulders, 300 x 330
     function person(who, o) {
