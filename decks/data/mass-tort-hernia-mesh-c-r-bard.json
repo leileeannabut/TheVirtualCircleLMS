@@ -5,11 +5,110 @@
  "slides": [
   {
    "layout": "cover",
-   "kicker": "Mass Tort · Case #8",
-   "title": "Hernia Mesh (C.R. Bard)",
-   "subtitle": "Mass Tort",
+   "kicker": "Mass Tort Suite · Lesson 1",
+   "title": "Six Boxes",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "subtitle": "Hernia mesh: one tiny sticker, and a hospital that says it doesn’t exist",
    "blocks": [],
-   "notes": "This module covers Case #8 in our mass tort series: the C.R. Bard hernia mesh litigation. We will look at the case itself, then walk through the process flow and what the legal assistant does at each stage."
+   "part": "The missing sticker",
+   "notes": "Welcome to the Mass Tort Suite. An old friend of Dana's has retired. His name is Mr Abel, and he's gone fishing. Dana has taken over his last six files, and this morning, six boxes arrived at Reyes Law. Five of them have a name on the lid. The sixth one doesn't. In this Suite, we'll open one box in each lesson. Today it's box one. Lisa Grant had an operation for a hernia, and a doctor put a piece of mesh inside her. She's been in pain for years. But there's a problem. Nobody can prove which mesh it was. By the end of this lesson, you'll know why one small sticker can decide a whole case, and you'll know how to find it."
+  },
+  {
+   "layout": "content",
+   "kicker": "The mystery",
+   "title": "Mesh Placed",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "six-boxes",
+     "title": "Where’s the proof of which mesh Lisa has?"
+    }
+   ],
+   "notes": "Watch the story first. It's about two minutes long. When it asks you where the proof is, stop and take a guess."
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Where’s the Proof?",
+   "ask": "The surgeon wrote two words: “Mesh placed.” The hospital says, “We have no implant log.”",
+   "options": [
+    {
+     "text": "It was thrown away years ago",
+     "say": "Hold on to that. Old papers do disappear. But hospitals are very bad at throwing things away."
+    },
+    {
+     "text": "Lisa has it at home",
+     "say": "Hold on to that. People keep surprising things in kitchen drawers. Did anybody ask her?"
+    },
+    {
+     "text": "The hospital has it, and doesn’t know",
+     "say": "Hold on to that. If you’re right, what did we say to them that they didn’t understand?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So where's the proof? Was it thrown away years ago? Is it in a drawer at Lisa's house? Or does the hospital have it, without knowing that they have it? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "kicker": "Hernia Mesh (C.R. Bard)",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Lisa’s box holds 412 pages. The one that matters is about the size of a stamp. Five clues will take you to it."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. What’s this case about?",
+      "2. Who’s the client, and what do we ask?",
+      "3. Which mesh was it?",
+      "4. Do the answers match the records?",
+      "5. What do we tell Lisa while she waits?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. Box one has four hundred and twelve pages in it. The thing that matters most is about the size of a stamp. There are five clues. What's this case about? Who's the client, and what do we ask her? Which mesh was it? Do her answers match the records? And what do we tell her, while she waits?"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Hernia Mesh (C.R. Bard)",
+   "title": "The Blue Dolly",
+   "place": "Texas · Monday, 9:00 AM",
+   "art": {
+    "who": "grace",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Six boxes come through the door. There’s a yellow note on the first one."
+    },
+    {
+     "type": "p",
+     "text": "“Dana, these are good people. Please call them. — Abel”"
+    }
+   ],
+   "notes": "It's Monday morning, and six boxes come through the door. There's a yellow note on top of the first one. Dana, it says, these are good people. Please call them. Grace knows what that means. It means that nobody has. In Manila, Mia is watching on a video call, with a cup of coffee. She has never worked on a mass tort before. So Grace starts at the beginning.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "What’s a mass tort?"
+    },
+    {
+     "who": "grace",
+     "text": "Thousands of people, one product. And each of them thinks that they’re the only one."
+    }
+   ],
+   "part": "Clue 1: What’s this case about?"
   },
   {
    "layout": "content",
@@ -170,6 +269,59 @@
    "notes": "Case status changes, so always look at the date on what you read. As of December 2026, news and law firm reports say the 2024 settlement is still being administered, and more than twenty-three thousand cases still show as pending. Here's the trap. A case can sit on the court's list even though its settlement is already in progress. So never tell a client their case is still open because of a number you saw online. Check the firm's file and the court docket."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "One of Thousands",
+   "ask": "More than 23,000 cases still show on this court’s list. What does that tell you about Lisa’s case?",
+   "options": [
+    {
+     "text": "It’s waiting in line behind the others",
+     "say": "It isn’t a line at the bakery. Nobody has a ticket with a number on it."
+    },
+    {
+     "text": "Not very much. I need to look at her own file",
+     "say": "The list shows cases, not people. Is she part of a settlement? Is she still waiting? Only her file and the attorney can tell you.",
+     "ok": true
+    },
+    {
+     "text": "She’ll be paid with everybody else",
+     "say": "We don’t know that, so we don’t say it. Not even to be kind."
+    }
+   ],
+   "blocks": [],
+   "notes": "More than twenty-three thousand cases still show on this court's list. What does that tell you about Lisa's case?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Hernia Mesh (C.R. Bard)",
+   "title": "Lisa Grant",
+   "place": "Manila · 11:10 PM",
+   "art": {
+    "who": "lisa",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The phone rings only once. “Is this about the mesh? I thought that you’d all forgotten me.”"
+    }
+   ],
+   "notes": "Mia calls Lisa Grant. It only rings once. Is this about the mesh, says a small voice. I thought that you'd all forgotten me. It's been five months since anybody called her. Mia doesn't make an excuse. She says that she's sorry, she tells Lisa her name, and she gives her a number that a person will answer. And then she asks her first question, and she's quiet while Lisa talks.",
+   "say": [
+    {
+     "who": "lisa",
+     "text": "I thought you’d all forgotten me."
+    },
+    {
+     "who": "mia",
+     "text": "I’m sorry. My name’s Mia. Let’s start with your surgery."
+    }
+   ],
+   "part": "Clue 2: Who’s the client?"
+  },
+  {
    "layout": "section",
    "kicker": "Mass Tort",
    "title": "The Process Flow and Legal Assistant's Role",
@@ -185,7 +337,7 @@
   {
    "layout": "content",
    "kicker": "Stage 1: Client Intake and Case Vetting",
-   "title": "Process Flow",
+   "title": "Stage 1: Screen the Client",
    "blocks": [
     {
      "type": "p",
@@ -234,7 +386,7 @@
   {
    "layout": "content",
    "kicker": "Stage 1: Client Intake and Case Vetting",
-   "title": "Legal Assistant's Role",
+   "title": "Stage 1: Your Role",
    "blocks": [
     {
      "type": "p",
@@ -247,7 +399,7 @@
   {
    "layout": "content",
    "kicker": "Stage 1: Client Intake and Case Vetting",
-   "title": "Key Duties",
+   "title": "Stage 1: Your Key Duties",
    "blocks": [
     {
      "type": "list",
@@ -259,6 +411,157 @@
     }
    ],
    "notes": "These are the first Stage 1 duties. Use the structured intake script so nothing is missed: surgery dates, facility, physicians, and complications. Record the full surgical history, and confirm the mesh is a qualifying C.R. Bard product using records, billing statements, or operative reports rather than memory alone.",
+   "subtitle": ""
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "“It Was Probably Bard”",
+   "ask": "Lisa says, “I think it was a Bard. It was probably a Bard.” What do you write?",
+   "options": [
+    {
+     "text": "Mesh: Bard",
+     "say": "You’ve just turned “probably” into a fact. The defense will turn it back."
+    },
+    {
+     "text": "Nothing. She isn’t sure",
+     "say": "It’s still worth writing down. You only have to say where it came from."
+    },
+    {
+     "text": "“Client thinks that it was Bard. Not confirmed. Need the record.”",
+     "say": "It’s her words, it’s labeled, and there’s a job next to it. Beautiful.",
+     "ok": true
+    }
+   ],
+   "blocks": [],
+   "notes": "Lisa says, I think it was a Bard. It was probably a Bard. What do you write down?",
+   "from": "lisa",
+   "clue": 2
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 1: Client Intake and Case Vetting",
+   "title": "Stage 1: Your Key Duties (continued)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Send and track completion of retainer agreement and HIPAA authorizations – Prepare, send, and follow up on execution of engagement documents, ensuring all signatures are obtained and forms are properly dated before proceeding.",
+      "Create a detailed case file in the firm's case management system – Set up a new matter in the firm's database, assigning the appropriate case number, linking related documents, and entering client contact details for future correspondence."
+     ]
+    }
+   ],
+   "notes": "The remaining Stage 1 duties are administrative but critical. Make sure the retainer and HIPAA forms are fully signed and dated before moving on.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 1: Client Intake and Case Vetting",
+   "title": "Enter It Carefully",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Accurately enter and organize all client and case data – Input all gathered information into the case management system with precision, using consistent naming conventions and document tags for easy retrieval and compliance with firm procedures."
+     ]
+    }
+   ],
+   "notes": "Then open the matter in the case management system with the right case number, linked documents, and contact details, using consistent naming and tags.",
+   "subtitle": ""
+  },
+  {
+   "layout": "scene",
+   "kicker": "Hernia Mesh (C.R. Bard)",
+   "title": "Two Words",
+   "place": "Texas · 11:30 AM",
+   "art": {
+    "who": "grace",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Grace finds the surgeon’s report. It’s four pages long. It describes everything except the thing that we need."
+    },
+    {
+     "type": "p",
+     "text": "Page 2, line 9: “Mesh placed.” That’s all."
+    }
+   ],
+   "notes": "Grace finds the surgeon's report. It's four pages long, and it's very detailed. It tells you what music was on. But on page two, on line nine, there are just two words. Mesh placed. It doesn't say which mesh. It doesn't say who made it. So Mia calls the hospital, and she asks for the implant log. And a cheerful voice says, sorry. We don't have one of those.",
+   "say": [
+    {
+     "who": "grace",
+     "text": "“Mesh placed.” It’s like writing “car parked.”"
+    },
+    {
+     "who": "mia",
+     "text": "And they say there’s no implant log."
+    }
+   ],
+   "part": "Clue 3: Which mesh was it?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 2: Evidence Gathering and Case Development",
+   "title": "Stage 2: Get the Records",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The legal team must obtain all medical records related to the client's hernia repair surgery, subsequent complications, and any revision surgeries."
+    },
+    {
+     "type": "callout",
+     "text": "The most critical piece of evidence is often the operative report from the initial surgery, which may contain a product identification sticker identifying the exact mesh used."
+    }
+   ],
+   "notes": "In Stage 2 the team collects every medical record tied to the hernia repair, the complications, and any revision surgeries. The single most important document is usually the operative report from the first surgery, because it may carry the product sticker that proves which mesh was implanted.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 2: Evidence Gathering and Case Development",
+   "title": "Stage 2: Your Role",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The legal assistant drives this entire logistical process. They systematically request, track, and organize all medical records, which can amount to thousands of pages per client. The assistant performs a detailed review of these records to create a comprehensive medical chronology, summarizing the key events from the initial surgery to the present day. They are responsible for locating the crucial product identification information within the records."
+    }
+   ],
+   "notes": "The legal assistant runs the records process from start to finish: requesting, tracking, and organizing what can be thousands of pages per client. From those records the assistant builds the medical chronology and finds the product identification information.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 2: Evidence Gathering and Case Development",
+   "title": "Stage 2: Your Key Duties",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Request relevant medical records, including operative and revision surgery documentation, by sending HIPAA-compliant requests to hospitals and physicians.",
+      "Track the status of records requests using a detailed log to ensure timely collection and avoid preparation delays.",
+      "Organize medical documentation with a structured filing system for quick reference, categorizing records by provider, date, and type."
+     ]
+    }
+   ],
+   "notes": "Send HIPAA-compliant requests for operative and revision surgery records, log every request so you can follow up on time, and file what comes back by provider, date, and type so anyone on the team can find it quickly.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 2: Evidence Gathering and Case Development",
+   "title": "Stage 2: Your Key Duties (continued)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Create a detailed medical chronology by reviewing records from the initial surgery to present, documenting key dates, events, diagnoses, and treatments.",
+      "Locate and document product identification details in medical records, including product stickers, lot numbers, or manufacturer references, to confirm the use of C.R. Bard polypropylene mesh."
+     ]
+    }
+   ],
+   "notes": "Build the medical chronology from the initial surgery to the present, capturing dates, diagnoses, and treatments. Then find and document the product identification details, such as stickers, lot numbers, or manufacturer references, that confirm a C.R. Bard polypropylene mesh was used.",
    "subtitle": ""
   },
   {
@@ -293,6 +596,51 @@
     }
    ],
    "notes": "In a hernia mesh case, the claim needs proof of which mesh was implanted: the maker, product name and lot or catalog number. That's usually in the operative report and the hospital's implant log or sticker sheet, which is often a separate request. Watch for records that say only mesh placed, with no product details, and request the implant log specifically. Also collect revision or removal surgery reports, and pathology if the mesh was removed. No product identification, no case, so request implant records by name."
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "“We Have No Implant Log”",
+   "ask": "The hospital says that it doesn’t have an implant log. What do you do next?",
+   "options": [
+    {
+     "text": "Tell Lisa that her case is over",
+     "say": "You asked one person for one thing, with one name. We’ve hardly started."
+    },
+    {
+     "text": "Ask again, with other names: implant record, device record, prosthesis log",
+     "say": "It’s the same book. Every hospital calls it something else, and nobody tells you.",
+     "ok": true
+    },
+    {
+     "text": "Send the same request again, in capital letters",
+     "say": "It’s very satisfying. It gets the same answer, but more slowly."
+    }
+   ],
+   "blocks": [],
+   "notes": "The hospital says that it doesn't have an implant log. What do you do next?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Hernia Mesh (C.R. Bard)",
+   "title": "When the Hospital Says \"No Implant Log\"",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Ask for the operating room record and the nurse's notes from the surgery",
+      "Ask for the implant or sticker page by its other names: implant record, device record, prosthesis log",
+      "Ask the billing office for the itemized bill. It may list the device",
+      "Ask the surgeon's own office, which may keep separate records",
+      "If the client had a revision surgery, ask for the pathology report on the removed mesh"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Write down every place you asked, the date, and the answer. The attorney needs that list if the proof can't be found."
+    }
+   ],
+   "notes": "This happens often, especially with older surgeries. A hospital writes back that it has no implant log. Don't close the request. The information may be sitting in another department under another name. Ask for each one by name, and write down who you spoke to. If everything comes back empty, give the attorney a clear list of what you tried."
   },
   {
    "layout": "content",
@@ -332,125 +680,65 @@
    "notes": "When a surgeon implants a device, the packaging has stickers on it. The nurse puts one in the hospital's record. That little sticker can carry the whole case. Read it slowly, and copy it exactly, letter by letter. A zero and the letter O look the same on a bad scan. If you can't read a character, don't guess. Write unreadable, and ask the hospital for a cleaner copy."
   },
   {
-   "layout": "content",
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Is It an 8?",
+   "ask": "You find the sticker! But one character in the lot number is smudged. It’s an 8, or perhaps a B.",
+   "options": [
+    {
+     "text": "Write 8. It looks more like an 8",
+     "say": "It’s a fifty-fifty guess, and Lisa’s case is standing on it."
+    },
+    {
+     "text": "Leave the lot number out, and hope that nobody asks",
+     "say": "They’ll ask. It’s the first thing that they’ll ask."
+    },
+    {
+     "text": "Write that it’s unreadable, and ask for a clearer copy",
+     "say": "Copy what you can see, and say what you can’t. It takes them two days to send a better picture.",
+     "ok": true
+    }
+   ],
+   "blocks": [],
+   "notes": "You've found the sticker. But one character in the lot number is smudged. It's an eight. Or perhaps it's a B. What do you do?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
    "kicker": "Hernia Mesh (C.R. Bard)",
-   "title": "When the Hospital Says \"No Implant Log\"",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Ask for the operating room record and the nurse's notes from the surgery",
-      "Ask for the implant or sticker page by its other names: implant record, device record, prosthesis log",
-      "Ask the billing office for the itemized bill. It may list the device",
-      "Ask the surgeon's own office, which may keep separate records",
-      "If the client had a revision surgery, ask for the pathology report on the removed mesh"
-     ]
-    },
-    {
-     "type": "callout",
-     "text": "Write down every place you asked, the date, and the answer. The attorney needs that list if the proof can't be found."
-    }
-   ],
-   "notes": "This happens often, especially with older surgeries. A hospital writes back that it has no implant log. Don't close the request. The information may be sitting in another department under another name. Ask for each one by name, and write down who you spoke to. If everything comes back empty, give the attorney a clear list of what you tried."
-  },
-  {
-   "layout": "content",
-   "kicker": "Stage 1: Client Intake and Case Vetting",
-   "title": "Key Duties",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Send and track completion of retainer agreement and HIPAA authorizations – Prepare, send, and follow up on execution of engagement documents, ensuring all signatures are obtained and forms are properly dated before proceeding.",
-      "Create a detailed case file in the firm's case management system – Set up a new matter in the firm's database, assigning the appropriate case number, linking related documents, and entering client contact details for future correspondence."
-     ]
-    }
-   ],
-   "notes": "The remaining Stage 1 duties are administrative but critical. Make sure the retainer and HIPAA forms are fully signed and dated before moving on.",
-   "subtitle": ""
-  },
-  {
-   "layout": "content",
-   "kicker": "Stage 1: Client Intake and Case Vetting",
-   "title": "Key Duties (continued)",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Accurately enter and organize all client and case data – Input all gathered information into the case management system with precision, using consistent naming conventions and document tags for easy retrieval and compliance with firm procedures."
-     ]
-    }
-   ],
-   "notes": "Then open the matter in the case management system with the right case number, linked documents, and contact details, using consistent naming and tags.",
-   "subtitle": ""
-  },
-  {
-   "layout": "content",
-   "kicker": "Stage 2: Evidence Gathering and Case Development",
-   "title": "Process Flow",
+   "title": "A Letter From the Other Side",
+   "place": "Texas · Tuesday, 10:00 AM",
+   "art": {
+    "who": "dana",
+    "mood": "worried"
+   },
    "blocks": [
     {
      "type": "p",
-     "text": "The legal team must obtain all medical records related to the client's hernia repair surgery, subsequent complications, and any revision surgeries."
+     "text": "There’s an envelope at the bottom of the box. It was never opened."
     },
     {
-     "type": "callout",
-     "text": "The most critical piece of evidence is often the operative report from the initial surgery, which may contain a product identification sticker identifying the exact mesh used."
-    }
-   ],
-   "notes": "In Stage 2 the team collects every medical record tied to the hernia repair, the complications, and any revision surgeries. The single most important document is usually the operative report from the first surgery, because it may carry the product sticker that proves which mesh was implanted.",
-   "subtitle": ""
-  },
-  {
-   "layout": "content",
-   "kicker": "Stage 2: Evidence Gathering and Case Development",
-   "title": "Legal Assistant's Role",
-   "blocks": [
-    {
      "type": "p",
-     "text": "The legal assistant drives this entire logistical process. They systematically request, track, and organize all medical records, which can amount to thousands of pages per client. The assistant performs a detailed review of these records to create a comprehensive medical chronology, summarizing the key events from the initial surgery to the present day. They are responsible for locating the crucial product identification information within the records."
+     "text": "“Your client’s fact sheet has two answers missing.” There’s a date to fix it by."
     }
    ],
-   "notes": "The legal assistant runs the records process from start to finish: requesting, tracking, and organizing what can be thousands of pages per client. From those records the assistant builds the medical chronology and finds the product identification information.",
-   "subtitle": ""
-  },
-  {
-   "layout": "content",
-   "kicker": "Stage 2: Evidence Gathering and Case Development",
-   "title": "Key Duties",
-   "blocks": [
+   "notes": "There's an envelope at the bottom of box one. It's still closed. Dana opens it. It's from the lawyers on the other side. Your client's fact sheet has two answers missing, it says. And there's a date to fix them by. Everybody in the room looks at the calendar. They still have time. But it isn't much, and nobody had written it down.",
+   "say": [
     {
-     "type": "list",
-     "items": [
-      "Request relevant medical records, including operative and revision surgery documentation, by sending HIPAA-compliant requests to hospitals and physicians.",
-      "Track the status of records requests using a detailed log to ensure timely collection and avoid preparation delays.",
-      "Organize medical documentation with a structured filing system for quick reference, categorizing records by provider, date, and type."
-     ]
-    }
-   ],
-   "notes": "Send HIPAA-compliant requests for operative and revision surgery records, log every request so you can follow up on time, and file what comes back by provider, date, and type so anyone on the team can find it quickly.",
-   "subtitle": ""
-  },
-  {
-   "layout": "content",
-   "kicker": "Stage 2: Evidence Gathering and Case Development",
-   "title": "Key Duties",
-   "blocks": [
+     "who": "dana",
+     "text": "Who puts a deadline UNDER the paper clips?"
+    },
     {
-     "type": "list",
-     "items": [
-      "Create a detailed medical chronology by reviewing records from the initial surgery to present, documenting key dates, events, diagnoses, and treatments.",
-      "Locate and document product identification details in medical records, including product stickers, lot numbers, or manufacturer references, to confirm the use of C.R. Bard polypropylene mesh."
-     ]
+     "who": "grace",
+     "text": "Abel was a lovely man. He was not a tidy one."
     }
    ],
-   "notes": "Build the medical chronology from the initial surgery to the present, capturing dates, diagnoses, and treatments. Then find and document the product identification details, such as stickers, lot numbers, or manufacturer references, that confirm a C.R. Bard polypropylene mesh was used.",
-   "subtitle": ""
+   "part": "Clue 4: Do the answers match?"
   },
   {
    "layout": "content",
    "kicker": "Stage 3: MDL Proceedings and Discovery",
-   "title": "Process Flow",
+   "title": "Stage 3: The Lawsuit and the Fact Sheet",
    "blocks": [
     {
      "type": "p",
@@ -463,7 +751,7 @@
   {
    "layout": "content",
    "kicker": "Stage 3: MDL Proceedings and Discovery",
-   "title": "Legal Assistant's Role",
+   "title": "Stage 3: Your Role",
    "blocks": [
     {
      "type": "p",
@@ -476,7 +764,7 @@
   {
    "layout": "content",
    "kicker": "Stage 3: MDL Proceedings and Discovery",
-   "title": "Key Duties",
+   "title": "Stage 3: Your Key Duties",
    "blocks": [
     {
      "type": "list",
@@ -503,7 +791,7 @@
   {
    "layout": "content",
    "kicker": "Stage 3: MDL Proceedings and Discovery",
-   "title": "Key Duties",
+   "title": "Stage 3: Your Key Duties (continued)",
    "blocks": [
     {
      "type": "list",
@@ -518,157 +806,29 @@
    "subtitle": ""
   },
   {
-   "layout": "content",
-   "kicker": "Stage 4: Bellwether Trials",
-   "title": "Process Flow",
-   "blocks": [
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "What’s First?",
+   "ask": "The letter says that two answers are missing. What do you do first?",
+   "options": [
     {
-     "type": "p",
-     "text": "The MDL court selects a small number of representative cases for bellwether trials to test legal arguments and evidence before a jury. The outcomes of these trials are used to inform settlement negotiations for the thousands of remaining cases."
-    }
-   ],
-   "notes": "In Stage 4 the MDL court picks a few representative cases for bellwether trials. These test the arguments and evidence in front of a jury, and their results shape settlement negotiations for all the remaining cases.",
-   "subtitle": ""
-  },
-  {
-   "layout": "content",
-   "kicker": "Stage 4: Bellwether Trials",
-   "title": "Legal Assistant's Role",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "The legal assistant monitors all MDL proceedings, including the outcomes of bellwether trials, and communicates updates to clients. If a client's case is selected for the bellwether pool, the assistant provides intensive trial support by organizing documents, coordinating with witnesses, and preparing trial binders."
-    }
-   ],
-   "notes": "The legal assistant follows all MDL proceedings and bellwether outcomes and keeps clients informed. If one of our clients is chosen for the bellwether pool, the workload becomes intensive trial support: documents, witnesses, and trial binders.",
-   "subtitle": ""
-  },
-  {
-   "layout": "content",
-   "kicker": "Stage 4: Bellwether Trials",
-   "title": "Key Duties",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Monitoring MDL proceedings and bellwether trial outcomes by tracking court filings and documenting key rulings and strategic implications.",
-      "Communicating trial updates to clients in plain language about bellwether trials and their potential impact on individual cases.",
-      "Providing trial support for bellwether cases, assisting with preparatory work and gathering necessary evidence for court presentation."
-     ]
-    }
-   ],
-   "notes": "Track court filings and record key rulings and what they mean for our cases. Explain bellwether results to clients in plain language, including how they may affect their own case. Support any bellwether case with preparation and evidence gathering.",
-   "subtitle": ""
-  },
-  {
-   "layout": "content",
-   "kicker": "Stage 4: Bellwether Trials",
-   "title": "Key Duties",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Organize trial documents and exhibits, ensuring compliance and accessibility.",
-      "Coordinate logistics for witnesses, including travel and scheduling.",
-      "Prepare trial binders for attorneys, updating them daily with new information."
-     ]
-    }
-   ],
-   "notes": "During trial, keep documents and exhibits organized and compliant, handle witness travel and scheduling, and keep the attorneys' trial binders current, updating them every day as new information comes in.",
-   "subtitle": ""
-  },
-  {
-   "layout": "content",
-   "kicker": "Stage 5: Settlement and Resolution",
-   "title": "Process Flow",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Based on the outcomes of bellwether trials and ongoing negotiations, a global settlement may be reached. While a significant settlement was announced in 2024, many cases remain. For these cases, the process continues toward potential future settlements or trials."
-    }
-   ],
-   "notes": "Stage 5 is resolution. Bellwether results and negotiations can lead to a global settlement. A major settlement was announced in 2024, but many cases remain and continue toward future settlements or trials.",
-   "subtitle": ""
-  },
-  {
-   "layout": "content",
-   "kicker": "Stage 5: Settlement and Resolution",
-   "title": "Legal Assistant's Role",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "The legal assistant helps clients in settlement cases by guiding them through the administrative process, which includes submitting claim forms and medical documentation. A key step is lien resolution, where the assistant works with health insurers to address claims on the settlement. Finally, they prepare the settlement statement and manage the fund disbursement to the client."
-    }
-   ],
-   "notes": "In settled cases the legal assistant guides clients through the settlement program's paperwork, submits claim forms with medical documentation, resolves liens with health insurers, prepares the settlement statement, and manages disbursement of funds to the client.",
-   "subtitle": ""
-  },
-  {
-   "layout": "content",
-   "kicker": "Stage 5: Settlement and Resolution",
-   "title": "Key Duties",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Guide clients through settlement program requirements, explaining eligibility, deadlines, forms, and documentation clearly while addressing questions.",
-      "Prepare and submit accurate claim forms with necessary medical documentation, including operative reports and medical chronologies.",
-      "Manage lien resolution by communicating with health insurers, Medicare, and Medicaid, identifying outstanding claims, gathering documentation, and keeping detailed records."
-     ]
-    }
-   ],
-   "notes": "Explain the settlement program's eligibility, deadlines, and forms clearly to each client. Submit accurate claim forms backed by operative reports and medical chronologies. Work with health insurers, Medicare, and Medicaid to identify and resolve liens, and keep detailed records.",
-   "subtitle": ""
-  },
-  {
-   "layout": "content",
-   "kicker": "Stage 5: Settlement and Resolution",
-   "title": "Key Duties",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Confirm all liens are resolved before disbursement, obtaining written confirmation from lienholders.",
-      "Prepare final settlement statements for client review, detailing total settlement, deductions, and net amount.",
-      "Coordinate disbursement of settlement funds, ensuring proper documentation and client receipt confirmation."
-     ]
-    }
-   ],
-   "notes": "Never disburse until every lien is resolved and confirmed in writing. Prepare a settlement statement showing the total, deductions, and net amount for the client to review, then coordinate disbursement and get confirmation that the client received the funds.",
-   "subtitle": ""
-  },
-  {
-   "layout": "content",
-   "kicker": "Hernia Mesh (C.R. Bard)",
-   "title": "Worked Example: Lisa's Chronology",
-   "blocks": [
-    {
-     "type": "cards",
-     "items": [
-      {
-       "title": "03/21/2019",
-       "text": "Hernia repair with mesh. Source: operative report, page 2; implant log, page 1"
-      },
-      {
-       "title": "2021",
-       "text": "Reports ongoing pain at the repair site. Source: pain clinic notes"
-      },
-      {
-       "title": "2023",
-       "text": "Revision surgery. Source: second operative report"
-      },
-      {
-       "title": "Gap to flag",
-       "text": "No records between the 2019 repair and the 2021 pain visits. Ask Lisa who she saw in that time"
-      }
-     ]
+     "text": "Call Lisa for the answers",
+     "say": "That’s second. If you call first, and she talks for an hour, who’s looking at the date?"
     },
     {
-     "type": "callout",
-     "text": "Date, event, source and page. A line with no source is only a story."
+     "text": "Put the deadline on the calendar",
+     "say": "Calendar first, fix second. Now nobody can forget it, and that includes you.",
+     "ok": true
+    },
+    {
+     "text": "Write a polite reply",
+     "say": "It’s always nice to be polite. It’s nicer to be on time."
     }
    ],
-   "notes": "Here's part of a chronology for Lisa Grant, the client you'll meet in the Practical. Look at what each line has: a date, what happened, and exactly where it came from. Look at the gap as well. There's nothing between the repair and the first pain complaint. You don't explain the gap, and you don't hide it. You flag it, because the defense will certainly find it."
+   "blocks": [],
+   "notes": "The letter says that two answers are missing. What do you do first?",
+   "from": "dana",
+   "clue": 4
   },
   {
    "layout": "content",
@@ -705,6 +865,183 @@
    "notes": "Calendar the date first, before you do anything else. Then make a small table: what they say is missing, what you have, and what you still need. The attorney reviews the answer before it goes out."
   },
   {
+   "layout": "scene",
+   "kicker": "Hernia Mesh (C.R. Bard)",
+   "title": "Any News?",
+   "place": "Manila · 11:45 PM",
+   "art": {
+    "who": "lisa",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Is it going to be soon?” asks Lisa. “My sister read that everybody’s getting paid.”"
+    },
+    {
+     "type": "p",
+     "text": "Mia wants to say yes. She really wants to."
+    }
+   ],
+   "notes": "Lisa calls back with the two answers. And then she asks. Is it going to be soon? My sister read that everybody's getting paid. Mia likes Lisa. She'd love to say yes. It's one word, and it would make somebody happy, for about a week. But she doesn't know. So she says the true thing, in a kind voice, and she gives Lisa a day when she'll call again.",
+   "say": [
+    {
+     "who": "lisa",
+     "text": "So… is it soon?"
+    },
+    {
+     "who": "mia",
+     "text": "I don’t know. And I won’t guess, because you’d believe me."
+    }
+   ],
+   "part": "Clue 5: What do we tell Lisa?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 4: Bellwether Trials",
+   "title": "Stage 4: Bellwether Trials",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The MDL court selects a small number of representative cases for bellwether trials to test legal arguments and evidence before a jury. The outcomes of these trials are used to inform settlement negotiations for the thousands of remaining cases."
+    }
+   ],
+   "notes": "In Stage 4 the MDL court picks a few representative cases for bellwether trials. These test the arguments and evidence in front of a jury, and their results shape settlement negotiations for all the remaining cases.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 4: Bellwether Trials",
+   "title": "Stage 4: Your Role",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The legal assistant monitors all MDL proceedings, including the outcomes of bellwether trials, and communicates updates to clients. If a client's case is selected for the bellwether pool, the assistant provides intensive trial support by organizing documents, coordinating with witnesses, and preparing trial binders."
+    }
+   ],
+   "notes": "The legal assistant follows all MDL proceedings and bellwether outcomes and keeps clients informed. If one of our clients is chosen for the bellwether pool, the workload becomes intensive trial support: documents, witnesses, and trial binders.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 4: Bellwether Trials",
+   "title": "Stage 4: Your Key Duties",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Monitoring MDL proceedings and bellwether trial outcomes by tracking court filings and documenting key rulings and strategic implications.",
+      "Communicating trial updates to clients in plain language about bellwether trials and their potential impact on individual cases.",
+      "Providing trial support for bellwether cases, assisting with preparatory work and gathering necessary evidence for court presentation."
+     ]
+    }
+   ],
+   "notes": "Track court filings and record key rulings and what they mean for our cases. Explain bellwether results to clients in plain language, including how they may affect their own case. Support any bellwether case with preparation and evidence gathering.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 4: Bellwether Trials",
+   "title": "Stage 4: Your Key Duties (continued)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Organize trial documents and exhibits, ensuring compliance and accessibility.",
+      "Coordinate logistics for witnesses, including travel and scheduling.",
+      "Prepare trial binders for attorneys, updating them daily with new information."
+     ]
+    }
+   ],
+   "notes": "During trial, keep documents and exhibits organized and compliant, handle witness travel and scheduling, and keep the attorneys' trial binders current, updating them every day as new information comes in.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 5: Settlement and Resolution",
+   "title": "Stage 5: Settlement",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Based on the outcomes of bellwether trials and ongoing negotiations, a global settlement may be reached. While a significant settlement was announced in 2024, many cases remain. For these cases, the process continues toward potential future settlements or trials."
+    }
+   ],
+   "notes": "Stage 5 is resolution. Bellwether results and negotiations can lead to a global settlement. A major settlement was announced in 2024, but many cases remain and continue toward future settlements or trials.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 5: Settlement and Resolution",
+   "title": "Stage 5: Your Role",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The legal assistant helps clients in settlement cases by guiding them through the administrative process, which includes submitting claim forms and medical documentation. A key step is lien resolution, where the assistant works with health insurers to address claims on the settlement. Finally, they prepare the settlement statement and manage the fund disbursement to the client."
+    }
+   ],
+   "notes": "In settled cases the legal assistant guides clients through the settlement program's paperwork, submits claim forms with medical documentation, resolves liens with health insurers, prepares the settlement statement, and manages disbursement of funds to the client.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 5: Settlement and Resolution",
+   "title": "Stage 5: Your Key Duties",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Guide clients through settlement program requirements, explaining eligibility, deadlines, forms, and documentation clearly while addressing questions.",
+      "Prepare and submit accurate claim forms with necessary medical documentation, including operative reports and medical chronologies.",
+      "Manage lien resolution by communicating with health insurers, Medicare, and Medicaid, identifying outstanding claims, gathering documentation, and keeping detailed records."
+     ]
+    }
+   ],
+   "notes": "Explain the settlement program's eligibility, deadlines, and forms clearly to each client. Submit accurate claim forms backed by operative reports and medical chronologies. Work with health insurers, Medicare, and Medicaid to identify and resolve liens, and keep detailed records.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 5: Settlement and Resolution",
+   "title": "Stage 5: Your Key Duties (continued)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Confirm all liens are resolved before disbursement, obtaining written confirmation from lienholders.",
+      "Prepare final settlement statements for client review, detailing total settlement, deductions, and net amount.",
+      "Coordinate disbursement of settlement funds, ensuring proper documentation and client receipt confirmation."
+     ]
+    }
+   ],
+   "notes": "Never disburse until every lien is resolved and confirmed in writing. Prepare a settlement statement showing the total, deductions, and net amount for the client to review, then coordinate disbursement and get confirmation that the client received the funds.",
+   "subtitle": ""
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "What Do You Say?",
+   "ask": "“My sister read that everybody’s getting paid. When’s my turn?”",
+   "options": [
+    {
+     "text": "“Very soon! Don’t worry.”",
+     "say": "She’ll go and look at kitchens. Please don’t."
+    },
+    {
+     "text": "“I can’t predict when, or how much. Here’s what we’ve done, and I’ll call you by the 30th.”",
+     "say": "What happened, what’s next, and a date. It’s the only promise here that you can keep.",
+     "ok": true
+    },
+    {
+     "text": "“You’ll have to ask the court.”",
+     "say": "She has a law firm. It’s you."
+    }
+   ],
+   "blocks": [],
+   "notes": "My sister read that everybody's getting paid, says Lisa. When's my turn? What do you say?",
+   "from": "lisa",
+   "clue": 5
+  },
+  {
    "layout": "content",
    "kicker": "Hernia Mesh (C.R. Bard)",
    "title": "Client Update Script",
@@ -727,6 +1064,40 @@
     }
    ],
    "notes": "Mass tort clients can wait for years. When they call, they aren't only asking about the case. They're asking whether you've forgotten them. Give them three things: what has happened, what you're doing now, and when they'll hear from you next. Don't guess at money or dates. If you don't know, say so, and tell them who does."
+  },
+  {
+   "layout": "content",
+   "kicker": "Hernia Mesh (C.R. Bard)",
+   "title": "Worked Example: Lisa's Chronology",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "03/21/2019",
+       "text": "Hernia repair with mesh. Source: operative report, page 2; implant log, page 1"
+      },
+      {
+       "title": "2021",
+       "text": "Reports ongoing pain at the repair site. Source: pain clinic notes"
+      },
+      {
+       "title": "2023",
+       "text": "Revision surgery. Source: second operative report"
+      },
+      {
+       "title": "Gap to flag",
+       "text": "No records between the 2019 repair and the 2021 pain visits. Ask Lisa who she saw in that time"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Date, event, source and page. A line with no source is only a story."
+    }
+   ],
+   "notes": "Here's part of a chronology for Lisa Grant, the client you'll meet in the Practical. Look at what each line has: a date, what happened, and exactly where it came from. Look at the gap as well. There's nothing between the repair and the first pain complaint. You don't explain the gap, and you don't hide it. You flag it, because the defense will certainly find it.",
+   "part": "What Mia did, and your turn"
   },
   {
    "layout": "content",
@@ -756,6 +1127,68 @@
     }
    ],
    "notes": "These are the mistakes that hurt mesh cases most. Writing the brand from the client's memory. Asking for the medical records and assuming the implant log will come with them. Leaving out an old surgery because it seems unimportant. And letting the cure deadline pass while you wait for one last page. Every one of them can be avoided with a checklist."
+  },
+  {
+   "layout": "write",
+   "kicker": "Your turn",
+   "title": "Ask the Hospital Again",
+   "ask": "Write to the hospital records department. Use more than one name for the page you need. Turn all four lights green.",
+   "to": "the hospital records department",
+   "start": "Hello, ",
+   "checks": [
+    {
+     "label": "Who and when",
+     "any": "(grant)[\\s\\S]*(2019|surgery|repair|operation)|(2019|surgery|repair|operation)[\\s\\S]*(grant)"
+    },
+    {
+     "label": "More than one name for the page",
+     "any": "(implant|device|prosthesis|sticker)[\\s\\S]*(record|log|page|sheet)[\\s\\S]*(or|,)[\\s\\S]*(implant|device|prosthesis|sticker)"
+    },
+    {
+     "label": "What it should show",
+     "any": "maker|manufacturer|lot|catalog|ref|product name"
+    },
+    {
+     "label": "What to do if they can’t find it",
+     "any": "if (you|it|there|that)[\\s\\S]*(tell|let|who|where|write|reply|department|billing)"
+    }
+   ],
+   "model": "I’m writing about Lisa Grant and her hernia repair on March 21, 2019. Her signed authorization is attached. Please send the page that identifies the mesh. You may call it an implant record, a device record or a prosthesis log. It should show the maker, the product name and the lot number. If you can’t find it, please tell me which department to ask next.",
+   "blocks": [],
+   "notes": "Now it's your turn. Write to the hospital records department. Tell them who the patient is, and when the surgery was. Ask for the page, and use more than one name for it. Say what it should show. And tell them what to do if they can't find it. Nothing that you type here is sent or saved.",
+   "done": "You asked for one page in three languages, and all of them were hospital."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Hernia Mesh (C.R. Bard)",
+   "title": "The Answer",
+   "place": "Texas · Friday, 2:00 PM",
+   "art": {
+    "who": "dana",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Oh, the PROSTHESIS log!” says the hospital. “Yes, of course we’ve got that.”"
+    },
+    {
+     "type": "p",
+     "text": "Page 1. March 21, 2019. A sticker, with a maker, a product name and a lot number."
+    }
+   ],
+   "notes": "So here's the answer. The hospital had it all the time. If you said that, you were right. They don't have an implant log. They've never had one. They have a prosthesis log. It's the same book, and it's on the same shelf, and nobody had ever asked for it by its name. Page one. The twenty-first of March, 2019. There's a sticker, with a maker, and a product name, and a lot number. Now Lisa's case has something to stand on. Mia calls her on the thirtieth, exactly as she promised.",
+   "say": [
+    {
+     "who": "grace",
+     "text": "Three phone calls, and one word."
+    },
+    {
+     "who": "mia",
+     "text": "I’m going to write that word on my WALL."
+    }
+   ],
+   "mood": "win"
   },
   {
    "layout": "content",
@@ -804,7 +1237,8 @@
      ]
     }
    ],
-   "notes": "Open the Skills Lab for this lesson's Practical. You'll order the process, sort evidence, check answers against the records, choose the next step, and match key terms. Aim for eighty percent, then come back for the Knowledge Check. Two more tasks follow: checking a chronology line by line, and deciding what to do when the hospital has no implant log."
+   "notes": "Open the Skills Lab for this lesson's Practical. You'll order the process, sort evidence, check answers against the records, choose the next step, and match key terms. Aim for eighty percent, then come back for the Knowledge Check. Two more tasks follow: checking a chronology line by line, and deciding what to do when the hospital has no implant log.",
+   "part": "Practicals and Knowledge Check"
   },
   {
    "layout": "practice",
@@ -849,12 +1283,50 @@
    "notes": "This is your Knowledge Check for Mass Tort: Hernia Mesh (C.R. Bard). It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
-   "layout": "content",
-   "kicker": "Wrap-Up",
-   "title": "Thank You!",
-   "blocks": [],
-   "notes": "Thank you. That completes the C.R. Bard hernia mesh case study. Remember the five stages: intake and vetting, evidence gathering, MDL proceedings and discovery, bellwether trials, and settlement and resolution.",
-   "subtitle": ""
+   "layout": "scene",
+   "kicker": "Hernia Mesh (C.R. Bard)",
+   "title": "Box Two",
+   "place": "Texas · Monday, 9:00 AM",
+   "art": {
+    "who": "reed",
+    "mood": "happy",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Box two belongs to Sergeant Reed. Mia asks if he’s ever made a claim about his hearing."
+    },
+    {
+     "type": "p",
+     "text": "“Never!” he shouts. “Lovely place, though!”"
+    }
+   ],
+   "notes": "Well done. You found the proof, and you kept your promise. One box is done, and there are five to go. Box two belongs to Sergeant Reed. He was in the army, and his ears have been ringing for years. He's cheerful, and he's very, very loud. Mia asks him, have you ever made a claim about your hearing before? Never, he shouts. But there's a letter in the box, and it says that he did. So why would an honest man say no? That's the next lesson.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Have you ever made a claim?"
+    },
+    {
+     "who": "reed",
+     "text": "NEVER! LOVELY PLACE, THOUGH!"
+    },
+    {
+     "who": "mia",
+     "text": "…What?"
+    }
+   ]
   }
- ]
+ ],
+ "story": {
+  "question": "The surgeon wrote “mesh placed”. The hospital says there’s no log. So where’s the proof?",
+  "clues": [
+   "Mass torts are many separate cases about one product. Look at the client’s own file.",
+   "Write the client’s words as the client’s words, until a record confirms them.",
+   "The sticker proves the product. Ask for it by every name that it has.",
+   "Calendar the deadline first. Then fix the answers.",
+   "Say what happened, what’s next, and when you’ll call. Never guess."
+  ]
+ }
 }
