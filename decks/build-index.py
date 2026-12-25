@@ -47,6 +47,7 @@ TEACH = [
      'mass-tort-philips-recalled-cpap-bi-level-pap-and-mechanical-ventilator', 'mass-tort-zantac-ranitidine', 'mass-tort-training-day-5'],
     # the Litigation Suite: one story, one lawsuit
     ['day-1-litigation-overview', 'day-3-drafting-pleadings', 'day-8-calendaring-cmp-and-cmc'],
+    # the Lien Negotiator Suite: one story, two clients who want to be paid
     ['lien-negotiator-role-part-1', 'lien-negotiator-role-part-2'],
     ['lien-balance-verification-day-1', 'medical-lien-balance-verification-day-2', 'lien-balance-verification-day-3'],
     ['health-insurance-subrogation-day-%d' % n for n in range(1, 6)],
