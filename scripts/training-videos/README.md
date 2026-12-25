@@ -23,7 +23,7 @@ The first thing a new trainee sees on the Training Hub (`front-desk.js`), made f
 
 The short mystery that opens a story lesson. The people and rooms are drawn by `decks/story.js`, so they look the same in the video and on the slides.
 
-- `<lesson>.txt`: the words. `# story|<file name>` names the video, `# Clue 1|Title` is a title card, then `scene|what is said`. `<lesson>.js`: what each scene shows. `kit.js`: the shared drawing kit.
+- `<lesson>.txt`: the words. `# story|<file name>` names the video, `# Clue 1|Title` is a title card, then `scene|what is said`. `scene~tense` or `scene~up` changes the music, and `{ding}`, `{msg}`, `{win}` or `{low}` puts a sound at that point in the line. `<lesson>.js`: what each scene shows. `kit.js`: the shared drawing kit.
 - `python voice.py 0 4 <lesson>.txt` (to `3 4`): records the lines, as above. Then `python3 plan.py <lesson>.txt` sets the timing.
 - `node scenes.cjs <lesson> 0 4 test`: one picture of each scene, to look at first. Without `test` (`0 4` to `3 4`): every frame.
 - `python3 join.py <lesson> ../../../decks/video/<lesson slug> <file name>`: the music and sounds (`audio.py`), captions (`caps.py`), video and first picture.

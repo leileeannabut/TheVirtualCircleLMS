@@ -4,7 +4,7 @@
    Three more slide layouts, each with its notes like any other slide:
      scene   { art: { who, dark, day, mood, arm, screen }, place: "Manila · 11:40 PM", say: [{ who, text }], blocks }
      choose  { ask: "...", from: "<who is asking>", options: [{ text, ok, say }], guess: true|false }   guess: no answer is given yet
-     write   { ask: "...", start: "...", checks: [{ label, any: "<pattern>" }], model: "..." }   nothing typed is sent or saved
+     write   { ask: "...", start: "...", done?: "<said when every light is green>", verb?: "sent|wrote", checks: [{ label, any: "<pattern>" }], model: "..." }   nothing typed is sent or saved
    and on any slide: "clue": <number> says which clue is found there. Its light turns green from that slide on.
    A list of cards with "tap": true shows the names first; a tap turns each card over. */
 (function (root) {
@@ -12,7 +12,9 @@
     const N = '#0f1b4d', Y = '#f5c451';
     const PEOPLE = {
         mia: { name: 'Mia', skin: '#d79f77', shade: '#c08760', hair: '#1f1a2b', top: '#5b3fc4', long: 1, headset: 1 },
-        dana: { name: 'Dana', skin: '#a8714c', shade: '#8f5b39', hair: '#4a2b1c', top: '#17806d', long: 0, blazer: 1 },
+        dana: { name: 'Dana', skin: '#a8714c', shade: '#8f5b39', hair: '#4a2b1c', top: '#17806d', long: 0, blazer: 1, day: 1 },
+        liza: { name: 'Liza', skin: '#e0ad85', shade: '#c98f68', hair: '#5a2f22', top: '#d0577b', long: 0 },
+        joan: { name: 'Joan', skin: '#f0c5a4', shade: '#d9a481', hair: '#b9803c', top: '#c2502f', long: 1, blazer: 1, day: 1 },
     };
     // head and shoulders, 300 x 330
     function person(who, o) {
@@ -36,14 +38,15 @@
     }
     // the person at their desk, 900 x 760. dark: a brownout, with only the phone's light
     function room(a, uid) {
-        a = a || {}; const who = a.who || 'mia', day = a.day != null ? a.day : who === 'dana', dark = !!a.dark, id = 'st' + (uid || Math.random().toString(36).slice(2, 7));
-        const wall = day ? '#f7e3bd' : '#27336f', low = day ? '#edcf9a' : '#1f2a5e', arm = a.arm || (dark ? 'phone' : '');
+        a = a || {}; const who = a.who || 'mia', law = who === 'dana', home = who === 'joan', office = law || home, day = a.day != null ? a.day : office, dark = !!a.dark, id = 'st' + (uid || Math.random().toString(36).slice(2, 7));
+        const wall = home ? '#d5ecdf' : day ? '#f7e3bd' : who === 'liza' ? '#3a2a5e' : '#27336f', low = home ? '#b5d9c5' : day ? '#edcf9a' : who === 'liza' ? '#2d1f4d' : '#1f2a5e', arm = a.arm || (dark ? 'phone' : '');
         const sky = day ? '<rect x="600" y="70" width="220" height="250" fill="#a9d8ff"/><circle cx="760" cy="130" r="30" fill="#ffe08a"/><path d="M600 320v-70h40v-50h46v80h44v-46h50v36h40v50z" fill="#7aa7d6"/>'
             : '<rect x="600" y="70" width="220" height="250" fill="#0b1238"/><path d="M778 112a30 30 0 1 0 14 48 36 36 0 0 1-14-48z" fill="#ffe9a8"/><g fill="#fff" class="st-stars"><circle cx="630" cy="110" r="3"/><circle cx="670" cy="150" r="2.5"/><circle cx="706" cy="96" r="3"/><circle cx="650" cy="200" r="2"/></g><path d="M600 320v-54h36v-40h50v60h40v-34h54v28h40v40z" fill="#1b265c"/>' + (dark ? '' : '<g fill="#ffd977"><rect x="646" y="240" width="9" height="11"/><rect x="664" y="258" width="9" height="11"/><rect x="742" y="268" width="9" height="11"/><rect x="790" y="292" width="9" height="11"/></g>');
-        const deco = who === 'dana' ? '<rect x="86" y="90" width="150" height="110" rx="6" fill="#fff" stroke="#b98a3d" stroke-width="10"/><path d="M116 126h90M116 146h90M136 166h50" stroke="#c9b58c" stroke-width="7" stroke-linecap="round"/><path d="M60 300h210" stroke="#b98a3d" stroke-width="14"/><path d="M76 224h22v70H76zM102 214h26v80h-26zM132 230h20v64h-20zM158 218h28v76h-28z" fill="#8c4a3a"/><path d="M102 214h26v80h-26zM190 236h22v58h-22z" fill="#2c5f8a"/>'
+        const deco = home ? '<rect x="86" y="90" width="170" height="130" rx="6" fill="#fff" stroke="#8a5a2b" stroke-width="10"/><path d="M112 196v-44l59-42 59 42v44z" fill="#f5c451"/><path d="M102 156l69-50 69 50" stroke="#c2502f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="158" y="162" width="26" height="34" fill="#8a5a2b"/><path d="M66 300h210" stroke="#8a5a2b" stroke-width="14"/><path d="M92 294v-40h44v40zM200 294l-8-34h50l-8 34z" fill="#c2502f"/><path d="M217 260q-24-24-16-48 20 12 16 48zM217 260q22-20 30-40-30 4-30 40z" fill="#3f8f63"/>'
+            : law ? '<rect x="86" y="90" width="150" height="110" rx="6" fill="#fff" stroke="#b98a3d" stroke-width="10"/><path d="M116 126h90M116 146h90M136 166h50" stroke="#c9b58c" stroke-width="7" stroke-linecap="round"/><path d="M60 300h210" stroke="#b98a3d" stroke-width="14"/><path d="M76 224h22v70H76zM102 214h26v80h-26zM132 230h20v64h-20zM158 218h28v76h-28z" fill="#8c4a3a"/><path d="M102 214h26v80h-26zM190 236h22v58h-22z" fill="#2c5f8a"/>'
             : '<path d="M66 280h210" stroke="#6f5bd6" stroke-width="14"/><rect x="86" y="206" width="52" height="68" rx="5" fill="#f5c451"/><rect x="92" y="212" width="40" height="56" fill="#fff"/><path d="M196 274l-8-36h46l-8 36z" fill="#d97757"/><path d="M211 238q-26-26-18-56 22 14 18 56zM211 238q24-22 34-46-34 4-34 46z" fill="#4aa574"/><path d="M80 130h150" stroke="#8f7bf0" stroke-width="5"/><path d="M96 130l10 24 10-24zM136 130l10 24 10-24zM176 130l10 24 10-24z" fill="#f5c451"/>';
-        const lamp = who === 'dana' ? '' : `<path d="M742 620v-128l-52-66" stroke="#c9b9ff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M650 438l38-44 40 34-26 34z" fill="${Y}"/>${dark ? '' : `<path d="M660 450l-90 170h230l-98-158z" fill="#ffe9a8" opacity=".18"/>`}<rect x="710" y="612" width="64" height="12" rx="6" fill="#c9b9ff"/>`;
-        const papers = who === 'dana' ? '<g><rect x="640" y="560" width="170" height="20" rx="3" fill="#fff"/><rect x="630" y="578" width="176" height="20" rx="3" fill="#f1e6cf"/><rect x="644" y="596" width="168" height="22" rx="3" fill="#fff"/><rect x="636" y="540" width="170" height="20" rx="3" fill="#f1e6cf"/></g>' : '';
+        const lamp = office ? '' : `<path d="M742 620v-128l-52-66" stroke="#c9b9ff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M650 438l38-44 40 34-26 34z" fill="${Y}"/>${dark ? '' : `<path d="M660 450l-90 170h230l-98-158z" fill="#ffe9a8" opacity=".18"/>`}<rect x="710" y="612" width="64" height="12" rx="6" fill="#c9b9ff"/>`;
+        const papers = law ? '<g><rect x="640" y="560" width="170" height="20" rx="3" fill="#fff"/><rect x="630" y="578" width="176" height="20" rx="3" fill="#f1e6cf"/><rect x="644" y="596" width="168" height="22" rx="3" fill="#fff"/><rect x="636" y="540" width="170" height="20" rx="3" fill="#f1e6cf"/></g>' : '';
         return `<svg class="st-room${dark ? ' dark' : ''}" viewBox="0 0 900 760" role="img" aria-label="${esc((PEOPLE[who] || PEOPLE.mia).name + (dark ? ' in the dark, lit by a phone' : ' at a desk'))}">
             <defs><clipPath id="${id}c"><rect width="900" height="760" rx="46"/></clipPath><radialGradient id="${id}g" gradientUnits="userSpaceOnUse" cx="585" cy="440" r="430"><stop offset="0" stop-color="#050a22" stop-opacity="0"/><stop offset=".35" stop-color="#050a22" stop-opacity=".35"/><stop offset="1" stop-color="#050a22" stop-opacity=".9"/></radialGradient></defs>
             <g clip-path="url(#${id}c)"><rect width="900" height="760" fill="${wall}"/><rect y="470" width="900" height="290" fill="${low}"/>
@@ -51,7 +54,7 @@
             <g transform="translate(228 186) scale(1.4)">${person(who, { mood: a.mood || (dark ? 'worried' : 'calm'), arm })}</g>
             <rect y="622" width="900" height="138" fill="${day ? '#a8703f' : '#4a3a9c'}"/><rect y="622" width="900" height="14" fill="${day ? '#c48a54' : '#6f5bd6'}"/>${papers}
             <g><path d="M300 520q0-14 14-14h250q14 0 14 14v132H300z" fill="${dark ? '#141b40' : '#dfe4f7'}"/><circle cx="439" cy="580" r="13" fill="${dark ? '#28315f' : '#a9b3da'}"/><path d="M272 650h334l14 22H258z" fill="${dark ? '#1c2450' : '#b9c2e4'}"/></g>
-            ${who === 'dana' ? '' : '<path d="M120 640v-40h56v40q0 12-12 12h-32q-12 0-12-12z" fill="#fff"/><path d="M176 608q20 0 20 14t-20 14" stroke="#fff" stroke-width="7" fill="none"/>'}
+            ${office ? '' : '<path d="M120 640v-40h56v40q0 12-12 12h-32q-12 0-12-12z" fill="#fff"/><path d="M176 608q20 0 20 14t-20 14" stroke="#fff" stroke-width="7" fill="none"/>'}
             ${dark ? `<rect width="900" height="760" fill="url(#${id}g)" class="st-dark"/>` : ''}</g></svg>`;
     }
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -83,10 +86,10 @@
     function writeBody(s, w) {
         w = w || {}; const got = test(s, w.text || ''), all = got.every(Boolean);
         return `<div class="st-write"><p class="st-ask">${esc(s.ask)}</p><div class="st-desk"><div class="st-phone"><small>To: ${esc(nameOf(s.to || 'dana'))}</small>
-            <textarea data-act="1" data-st-text="1" maxlength="400" aria-label="Your message" placeholder="${esc(s.start || 'Type your message')}">${esc(w.text || '')}</textarea></div>
+            <textarea data-act="1" data-st-text="1" maxlength="600" aria-label="Your message" placeholder="${esc(s.start || 'Type your message')}">${esc(w.text || '')}</textarea></div>
             <div class="st-checks"><ul>${(s.checks || []).map((c, k) => `<li class="${got[k] ? 'ok' : ''}">${esc(c.label)}</li>`).join('')}</ul>
-            <p class="st-done" role="status">${all ? 'Your client can go back to work. That is the whole job of this message.' : ''}</p>
-            <button type="button" class="st-model" data-act="1" data-st="model">${w.model ? 'Hide' : 'See'} the one Mia sent</button>${w.model ? `<p class="st-sent">${esc(s.model)}</p>` : ''}</div></div></div>`;
+            <p class="st-done" role="status">${all ? esc(s.done || 'Your client can go back to work. That is the whole job of this message.') : ''}</p>
+            <button type="button" class="st-model" data-act="1" data-st="model">${w.model ? 'Hide' : 'See'} the one Mia ${s.verb || 'sent'}</button>${w.model ? `<p class="st-sent">${esc(s.model)}</p>` : ''}</div></div></div>`;
     }
     const api = { PEOPLE, person, room, lights, clue, sceneBody, chooseBody, writeBody, test, LAYOUTS: ['scene', 'choose', 'write'] };
     if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.VCStory = api;

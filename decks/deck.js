@@ -80,7 +80,7 @@
         const t = e.target.closest('[data-st-text]'); if (!t) return;
         const w = story[idx] = story[idx] || {}, s = deck.slides[idx]; w.text = t.value;
         const got = ST.test(s, w.text); $('dk-stage').querySelectorAll('.st-checks li').forEach((li, k) => li.classList.toggle('ok', got[k]));
-        const say = got.every(Boolean) ? 'Your client can go back to work. That is the whole job of this message.' : '', d = $('dk-stage').querySelector('.st-done'); if (d.textContent !== say) d.textContent = say;
+        const say = got.every(Boolean) ? s.done || 'Your client can go back to work. That is the whole job of this message.' : '', d = $('dk-stage').querySelector('.st-done'); if (d.textContent !== say) d.textContent = say;
     }
 
     const PT = window.VC_PRACTICE_TOOLS;

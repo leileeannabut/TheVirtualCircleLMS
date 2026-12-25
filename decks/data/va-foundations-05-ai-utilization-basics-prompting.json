@@ -6,54 +6,106 @@
  "slides": [
   {
    "layout": "cover",
-   "kicker": "VA Foundations",
-   "title": "AI Utilization Mastery",
-   "subtitle": "AI Basics & Prompting",
+   "kicker": "VA Foundations · Lesson 5",
+   "title": "The Case That Never Happened",
+   "art": {
+    "who": "mia",
+    "mood": "happy"
+   },
+   "subtitle": "AI basics and prompting: a perfect letter, with one sentence that nobody can find",
    "blocks": [],
-   "notes": "Welcome to AI Utilization Mastery, part one: AI Basics and Prompting. Today many U.S. clients expect their virtual assistant to know how to use AI tools well, and to use them safely. That does not mean letting a chatbot do your job. It means using AI as a fast helper for first drafts, summaries and ideas, while you stay the careful professional who checks every word.\n\nIn this lesson you will learn what generative AI assistants are, what they do well and where they fail, and how to write prompts that get useful results on the first or second try. You will also build a small library of reusable prompt templates. In the next lesson, AI Workflows and Responsible Use, we go deeper into real client workflows and the confidentiality rules. Take your time, pause the lesson whenever you want to try something, and let's begin.",
-   "part": "What Generative AI Assistants Are"
+   "part": "The letter",
+   "notes": "Welcome to lesson five. Mia has just sent Dana the best letter of her life. An A I assistant helped her to write it, in twenty seconds. It's clear, it's polite, and it mentions an old court case that proves Dana's point. There's one problem. Nobody can find that case. By the end of this lesson you'll know what these assistants are, what they're good at, and where they'll let you down. You'll write prompts that get good work the first time. And you'll know how to catch the sentence that never happened."
   },
   {
    "layout": "content",
-   "kicker": "AI Utilization Mastery",
-   "title": "Objective",
+   "kicker": "The mystery",
+   "title": "Twenty Seconds",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "the-case-that-never-happened",
+     "title": "The best letter Mia ever sent"
+    }
+   ],
+   "notes": "Watch the story first. It's about two and a half minutes long. When it asks what's wrong with the letter, stop and take a guess."
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "What’s Wrong with the Letter?",
+   "ask": "It’s well written. There’s not one spelling mistake. Dana loves it, and she can’t send it. Why not?",
+   "options": [
+    {
+     "text": "It’s too good. People will know that AI wrote it.",
+     "say": "Hold on to that. Being honest about AI matters. But it isn’t what stopped Dana."
+    },
+    {
+     "text": "Something in it isn’t true",
+     "say": "Hold on to that. If so, where did it come from? Mia didn’t write it, and nobody told the AI."
+    },
+    {
+     "text": "Dana doesn’t like AI",
+     "say": "Hold on to that. She’s the one who said that Mia could try it."
+    }
+   ],
+   "blocks": [],
+   "notes": "So what's wrong with the letter? Is it too good? Is something in it not true? Or does Dana simply not like A I? Choose one. You'll know for sure in a few minutes.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "kicker": "AI Basics & Prompting",
+   "title": "Your Case File",
    "blocks": [
     {
      "type": "p",
-     "text": "Learn what generative AI assistants are, what they can and cannot do, and how to write clear prompts that produce useful, accurate first drafts for your client work."
+     "text": "Five clues will show you where that sentence came from."
     },
-    {
-     "type": "callout",
-     "text": "By the end, you can write a structured prompt, improve weak results by iterating, use six everyday prompt patterns, and verify every AI output before it reaches a client."
-    }
-   ],
-   "notes": "Here is what you will be able to do after this lesson. First, explain in simple words what an AI chat assistant is, so you are not intimidated by it and you are not overly impressed by it either. Second, recognize its strengths and its weak points, especially the problem of confident but wrong answers. Third, write a structured prompt using six ingredients: role, task, context, format, examples and constraints. Fourth, use the six prompt patterns a VA uses almost every day. And fifth, check AI output properly before anything is sent to a client.\n\nA common mistake new VAs make is thinking AI skill means knowing secret magic words. It does not. Good prompting is simply clear instructions, the same skill you use when you write a good email to a colleague."
-  },
-  {
-   "layout": "content",
-   "kicker": "AI Utilization Mastery",
-   "title": "Agenda",
-   "blocks": [
     {
      "type": "list",
      "items": [
-      "1. What Generative AI Assistants Are",
-      "2. Strengths and Limits (Including Hallucinations)",
-      "3. Writing a Good Prompt",
-      "4. Daily Prompt Patterns for VAs",
-      "5. Prompt Templates and Verifying Output",
-      "Practice Activity, Self-Check and Key Takeaways"
+      "1. What is an AI assistant really doing?",
+      "2. Why does it sound so sure?",
+      "3. What should you never paste into it?",
+      "4. How do you ask for good work?",
+      "5. Who is responsible for the answer?"
      ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
     }
    ],
-   "notes": "Here is our path for today. Part one explains what generative AI assistants are and how they produce answers. Part two covers what they are good at, what they are bad at, and the very important topic of hallucinations. Part three is the heart of the lesson: how to write a good prompt, with before and after examples. Part four gives you six prompt patterns you will use daily as a VA: rewrite, summarize, draft, extract into a table, brainstorm and checklist. Part five shows you how to turn good prompts into reusable templates and, most importantly, how to verify every output.\n\nAt the end you will do a hands-on practice activity on your own, answer a short self-check, and review the key takeaways. Keep a notes document open so you can save the prompts you like as you go."
+   "notes": "Here's your case file. What is an A I assistant really doing when it answers you? Why does it sound so sure? What should you never paste into it? How do you ask, so that you get good work? And who's responsible for the answer? Find the five clues, and the lights turn green."
   },
   {
-   "layout": "section",
-   "kicker": "AI Utilization Mastery",
-   "title": "What Generative AI Assistants Are",
-   "blocks": [],
-   "notes": "Let's start with the basics. Before you can use a tool well, you need a simple, honest picture of what it is. In this part we will define generative AI, look at the chat assistants you are most likely to meet in client work, and explain in plain language how they create their answers. Understanding how they work will also explain why they sometimes make mistakes, which we cover in part two. Do not worry if you have never used one before; we start from zero."
+   "layout": "scene",
+   "kicker": "AI Basics & Prompting",
+   "title": "The Best Letter She Ever Sent",
+   "place": "Manila · Tuesday, 11:30 PM",
+   "art": {
+    "who": "mia",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Dana needs a letter to an insurance company, today. She has approved one AI tool, so Mia tries it. Twenty seconds later, there it is."
+    }
+   ],
+   "notes": "It's half past eleven on a Tuesday night. Dana needs a letter to an insurance company, and she needs it today. She's approved one A I tool, so Mia gives it a try. She types one line. Twenty seconds later, there it is. Clear. Polite. Strong. Mia reads it once, and sends it to Dana. Can you already see the two mistakes in that? If not, don't worry. Let's look at what these tools are.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Here’s the letter! What do you think?"
+    },
+    {
+     "who": "dana",
+     "text": "Wow. This is beautifully written."
+    }
+   ],
+   "part": "Clue 1: What it’s really doing"
   },
   {
    "layout": "content",
@@ -139,6 +191,29 @@
    "notes": "Here is the simple version of how these tools work. They are built on what are called large language models. During training, the model studied enormous amounts of text and learned patterns of language. When you send a prompt, it predicts a likely next word, then the next, and the next, until it has a full reply.\n\nThis explains both the magic and the danger. Because it learned language patterns so well, the writing usually sounds polished and confident. But predicting likely words is not the same as looking up a verified fact. If the model does not have the right information, it can still produce a sentence that sounds right.\n\nSo remember this rule: fluent does not mean correct. A beautifully written answer about a deadline, a law or a price can be completely wrong. Your job is to check."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "What Is It Doing?",
+   "ask": "You ask an AI assistant for a phone number, and it gives you one at once. Where did that number come from?",
+   "options": [
+    {
+     "text": "It looked the number up in a list of facts",
+     "say": "That’s how it feels. Unless it searched the web and shows you the page, there was no list."
+    },
+    {
+     "text": "It wrote the digits that seemed likely to come next",
+     "say": "It’s very good at what an answer looks like. A phone number that looks right can still belong to nobody.",
+     "ok": true
+    },
+    {
+     "text": "A person at the company typed it",
+     "say": "Nobody is typing. It’s a program that builds the reply word by word."
+    }
+   ],
+   "blocks": [],
+   "notes": "You ask an A I assistant for a phone number, and it gives you one straight away. Where did that number come from?"
+  },
+  {
    "layout": "content",
    "kicker": "AI Utilization Mastery",
    "title": "Chats, Files and Settings",
@@ -158,15 +233,36 @@
      "text": "Never upload confidential client files to a tool your client has not approved. Full rules are in VA Foundations 6."
     }
    ],
-   "notes": "A few practical features are common across most assistants. First, chats. Start a new chat for each new task. If you keep using one long chat for everything, details from an earlier task can leak into a later answer and confuse it.\n\nSecond, uploads. Many tools let you attach a PDF, a document or a screenshot and ask questions about it. That is powerful, but it is also where VAs make the biggest mistake: uploading a client's confidential file into a personal account the client never approved.\n\nThird, some tools can search the web and show links, which helps with research. Fourth, chats are usually saved in your history. Fifth, some accounts have data controls that affect how your chats may be used. Check these settings, and always follow the client's AI policy. We cover confidentiality fully in the next lesson."
+   "notes": "A few practical features are common across most assistants. First, chats. Start a new chat for each new task. If you keep using one long chat for everything, details from an earlier task can leak into a later answer and confuse it.\n\nSecond, uploads. Many tools let you attach a PDF, a document or a screenshot and ask questions about it. That is powerful, but it is also where VAs make the biggest mistake: uploading a client's confidential file into a personal account the client never approved.\n\nThird, some tools can search the web and show links, which helps with research. Fourth, chats are usually saved in your history. Fifth, some accounts have data controls that affect how your chats may be used. Check these settings, and always follow the client's AI policy. We cover confidentiality fully in the next lesson.",
+   "clue": 1
   },
   {
-   "layout": "section",
-   "kicker": "AI Utilization Mastery",
-   "title": "Strengths and Limits",
-   "blocks": [],
-   "notes": "Now that you know what these tools are, let's be honest about what they are good at and what they are bad at. A skilled VA uses AI where it shines and avoids it, or checks it very carefully, where it is weak. In this part we will also cover hallucinations, the term for confident but false answers, and why they matter so much when you work for a U.S. law firm.",
-   "part": "Strengths and Limits"
+   "layout": "scene",
+   "kicker": "AI Basics & Prompting",
+   "title": "“Where Did You Find This?”",
+   "place": "Texas · 9:50 AM",
+   "art": {
+    "who": "dana",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "One sentence in the letter names an old court case. It has a name, a year and a number. It fits perfectly."
+    }
+   ],
+   "notes": "Dana reads the letter a second time. There's one sentence that names an old court case. It has a name, a year, and a number, and it fits perfectly. She'd like to read that case. So she goes to look for it.",
+   "say": [
+    {
+     "who": "dana",
+     "text": "I’ve looked in three places. Where did you find this court case?"
+    },
+    {
+     "who": "mia",
+     "text": "The assistant put it in. I thought it had looked it up…"
+    }
+   ],
+   "part": "Clue 2: Why it sounds so sure"
   },
   {
    "layout": "content",
@@ -263,7 +359,7 @@
      "text": "\"Your property tax appeal was filed on March 3. Under Florida Statute 194.011(9), the county must respond within 15 days. You can track it at www.flcountyappeals-portal.com.\""
     }
    ],
-   "notes": "Let's practise catching a hallucination. You asked an AI to draft an update to a client about a property tax appeal, and it wrote three confident sentences. Look at each fact."
+   "notes": "Dana's letter isn't the only one. Try this one yourself, before you go on. Let's practise catching a hallucination. You asked an AI to draft an update to a client about a property tax appeal, and it wrote three confident sentences. Look at each fact."
   },
   {
    "layout": "content",
@@ -295,6 +391,29 @@
    "notes": "The filing date: did you give the AI that date? If not, it may have invented it. Check the file. The statute number and the fifteen-day rule: this is exactly the kind of thing AI makes up, a real-sounding law with a real-looking number. You never send a legal rule that you didn't verify from the official source, and in a law firm, that's the attorney's call. The website: invented links are very common. Open it; if it doesn't exist or isn't official, it comes out. The lesson: the more confident and specific a sentence sounds, the more carefully you check it."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Which Sentence Do You Check First?",
+   "ask": "All three come from an AI draft. Which one is most likely to be made up?",
+   "options": [
+    {
+     "text": "“Thank you for your patience while we review your request.”",
+     "say": "It’s polite, and it claims nothing. There’s nothing here to be wrong."
+    },
+    {
+     "text": "“Under Section 412.7, you must reply within 21 days.”",
+     "say": "An exact number, an exact rule, and nobody gave them to the AI. The more exact it sounds, the more carefully you check.",
+     "ok": true
+    },
+    {
+     "text": "“Please call us if you have any questions.”",
+     "say": "It’s safe. Still, check that the phone number under it is the right one."
+    }
+   ],
+   "blocks": [],
+   "notes": "Here are three sentences from an A I draft. Which one would you check first?"
+  },
+  {
    "layout": "content",
    "kicker": "AI Utilization Mastery",
    "title": "Why This Matters in a Law Firm",
@@ -317,36 +436,40 @@
      "text": "In legal work, one hallucination can damage a case and the firm's reputation."
     }
    ],
-   "notes": "This matters even more when your client is a U.S. law firm. There have been widely reported cases in U.S. courts where lawyers filed briefs that included court cases an AI tool had simply made up. Judges have sanctioned lawyers for this, which means penalties and public embarrassment. The attorney who signs is responsible, but a careful support team helps prevent it.\n\nSo here are firm rules for you. Never trust a case name, citation or quotation that came from AI. Never use AI to figure out a deadline or a court rule; deadlines come from the attorney, the firm's calendar procedures and official sources. If anything legal shows up in AI output, flag it to your attorney instead of fixing it yourself.\n\nYour role with AI in a law firm is to draft, format and organize. Decisions and legal judgment belong to the attorney."
+   "notes": "This matters even more when your client is a U.S. law firm. There have been widely reported cases in U.S. courts where lawyers filed briefs that included court cases an AI tool had simply made up. Judges have sanctioned lawyers for this, which means penalties and public embarrassment. The attorney who signs is responsible, but a careful support team helps prevent it.\n\nSo here are firm rules for you. Never trust a case name, citation or quotation that came from AI. Never use AI to figure out a deadline or a court rule; deadlines come from the attorney, the firm's calendar procedures and official sources. If anything legal shows up in AI output, flag it to your attorney instead of fixing it yourself.\n\nYour role with AI in a law firm is to draft, format and organize. Decisions and legal judgment belong to the attorney.",
+   "clue": 2
   },
   {
-   "layout": "content",
-   "kicker": "AI Utilization Mastery",
-   "title": "You Are Responsible for the Output",
+   "layout": "scene",
+   "kicker": "AI Basics & Prompting",
+   "title": "What Did You Give It?",
+   "place": "Texas · 9:58 AM",
+   "art": {
+    "who": "dana",
+    "mood": "worried"
+   },
    "blocks": [
     {
-     "type": "cards",
-     "items": [
-      {
-       "title": "AI drafts",
-       "text": "It gives you a starting point, fast."
-      },
-      {
-       "title": "You decide",
-       "text": "You check facts, tone and fit for this client."
-      },
-      {
-       "title": "You own it",
-       "text": "Once you send it, it is your work, not the tool's."
-      }
-     ]
-    },
-    {
-     "type": "callout",
-     "text": "'The AI wrote it' is never an excuse a client will accept."
+     "type": "p",
+     "text": "Dana’s next question isn’t about the court case. It’s about Mrs. Cole."
     }
    ],
-   "notes": "Here is the mindset that separates a professional from a careless user. AI drafts. You decide. You own it.\n\nThe tool gives you a fast starting point. Then you read it carefully, check the facts, adjust the tone, remove anything that does not fit, and make sure it matches what the client actually wants. Once you hit send, it is your work. If there is a wrong date or an awkward sentence, the client will hold you responsible, not the software.\n\nImagine telling an e-commerce client: sorry, the AI promised your customer a full refund. That conversation will not go well. So build the habit now: nothing AI writes goes to a client, a customer, or the public until you have read every line. This habit is what makes clients trust you with more responsibility over time."
+   "notes": "Dana's next question isn't about the court case at all. It's quieter, and it's more serious. What did you type in, to get this letter? Did you use Mrs. Cole's name?",
+   "say": [
+    {
+     "who": "dana",
+     "text": "What did you type in to get this? Did you use her name?"
+    },
+    {
+     "who": "mia",
+     "text": "No. I wrote “a client”, and I left out her details."
+    },
+    {
+     "who": "dana",
+     "text": "Good. Thank you."
+    }
+   ],
+   "part": "Clue 3: What never goes in"
   },
   {
    "layout": "content",
@@ -387,12 +510,74 @@
    "notes": "Before you paste anything into an AI tool, think about where it goes. Never paste client names together with case, medical, financial or legal details; Social Security, bank, card or ID numbers; passwords, logins or one-time codes; or anything the client hasn't approved for AI use. Many free AI accounts may use what you type to improve their products, and law firms and healthcare businesses have strict confidentiality rules. Instead, remove or replace details: write Client A, or put brackets where a date or amount goes, and fill them in yourself afterwards. Ask your client which AI tools they allow and on which account; if they give you a business AI account, use that one. A simple test: if you wouldn't post it publicly, don't paste it into an AI tool without the client's approval."
   },
   {
-   "layout": "section",
-   "kicker": "AI Utilization Mastery",
-   "title": "Writing a Good Prompt",
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "What May You Paste?",
+   "ask": "You need help with a reply to a client. Your client has approved this AI tool for drafting. What do you paste in?",
+   "options": [
+    {
+     "text": "The whole email, with her name, phone number and injury",
+     "say": "Drafting was approved. Sharing her private life wasn’t. She trusted a law firm, not a website."
+    },
+    {
+     "text": "“[Client] would like to move her appointment. Offer Tuesday or Wednesday.”",
+     "say": "It’s everything the tool needs, and nothing that points to a real person. You add the real name yourself, at the end.",
+     "ok": true
+    },
+    {
+     "text": "Her name only. That’s not private.",
+     "say": "Her name, next to a law firm’s letter, tells a story. Use a placeholder instead."
+    }
+   ],
    "blocks": [],
-   "notes": "Now for the most practical part of the lesson. The quality of AI output depends heavily on the quality of your prompt. A vague prompt gives you a vague, generic answer. A clear, specific prompt gives you a draft you can almost use. In this part you will learn six ingredients of a good prompt, how to iterate when the first answer is not right, and you will see before and after examples.",
-   "part": "Writing a Good Prompt"
+   "notes": "You need help with a reply to a client, and this tool is approved for drafting. What do you paste in?"
+  },
+  {
+   "layout": "content",
+   "kicker": "AI Utilization Mastery",
+   "title": "You Are Responsible for the Output",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "AI drafts",
+       "text": "It gives you a starting point, fast."
+      },
+      {
+       "title": "You decide",
+       "text": "You check facts, tone and fit for this client."
+      },
+      {
+       "title": "You own it",
+       "text": "Once you send it, it is your work, not the tool's."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "'The AI wrote it' is never an excuse a client will accept."
+    }
+   ],
+   "notes": "Here is the mindset that separates a professional from a careless user. AI drafts. You decide. You own it.\n\nThe tool gives you a fast starting point. Then you read it carefully, check the facts, adjust the tone, remove anything that does not fit, and make sure it matches what the client actually wants. Once you hit send, it is your work. If there is a wrong date or an awkward sentence, the client will hold you responsible, not the software.\n\nImagine telling an e-commerce client: sorry, the AI promised your customer a full refund. That conversation will not go well. So build the habit now: nothing AI writes goes to a client, a customer, or the public until you have read every line. This habit is what makes clients trust you with more responsibility over time.",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "AI Basics & Prompting",
+   "title": "One Line In, One Guess Out",
+   "place": "Manila · Wednesday, 12:10 AM",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia looks again at what she typed: “Write a strong letter to an insurance company.” Eight words. So the assistant filled in the rest."
+    }
+   ],
+   "notes": "Mia scrolls up, and looks at what she typed. Write a strong letter to an insurance company. That was all. She never said who was writing, or why, or what to leave out. She asked for strong, and it gave her strong. When you leave a gap, it fills the gap. So let's close the gaps.",
+   "part": "Clue 4: How to ask"
   },
   {
    "layout": "content",
@@ -562,6 +747,29 @@
    "notes": "Sometimes describing a style is hard. What does friendly but professional really mean? Different people imagine different things. The easiest fix is to show an example.\n\nSuppose you manage email for a coaching business, and the coach writes in a short, upbeat, casual style. Paste a short sample of how the coach normally writes, with any private details removed, and ask the AI to match it. The result will sound much closer to your client.\n\nThe same works for formats. If the attorney likes case update notes in a particular layout, paste a blank version of that layout and ask the AI to fill it in from your notes.\n\nA common mistake is pasting a full real email with names, phone numbers and case details as the example. Strip those out first. The AI only needs the style, not the private information."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Which Prompt Would You Send?",
+   "ask": "You need an email to move a call. Which prompt gets you a draft that you can almost use?",
+   "options": [
+    {
+     "text": "“Write an email saying the meeting is moved.”",
+     "say": "Which meeting, to when, and who’s reading? It will have to guess, and you’ll have to fix it."
+    },
+    {
+     "text": "“Write a short, friendly email moving our Tuesday 2 PM Eastern call to Thursday, same time. Ask them to confirm. Under 90 words. Use [Client Name].”",
+     "say": "It says what, when, how long and how it should sound. There’s nothing left to guess.",
+     "ok": true
+    },
+    {
+     "text": "“Write the best, most professional email ever about a meeting.”",
+     "say": "Big words don’t give it any facts. It still doesn’t know which meeting."
+    }
+   ],
+   "blocks": [],
+   "notes": "You need an email to move a call. Three prompts. Which one gets you a draft that you can almost use?"
+  },
+  {
    "layout": "content",
    "kicker": "AI Utilization Mastery",
    "title": "Iterate: The Second Prompt Matters",
@@ -674,15 +882,8 @@
      "text": "'Only use information provided' and 'write not stated' reduce invented details."
     }
    ],
-   "notes": "Here is a second example. Summarize this will give you a paragraph that may skip what matters most. The after prompt tells the AI who the summary is for, a busy attorney, and exactly what structure to use: a two-sentence overview, decisions, open questions, and action items in a table with owners and due dates.\n\nLook at the last two sentences in particular. Only use information in the thread. If a due date is not stated, write not stated. These two lines are powerful protection against hallucinations. Without them, the AI may fill a gap by guessing a plausible date, and a guessed date in a law firm is dangerous.\n\nOf course, before pasting any email thread into an AI tool, make sure the tool is approved by the client for that kind of information, and remove or replace names and private details if required. You will learn the full rules in VA Foundations 6."
-  },
-  {
-   "layout": "section",
-   "kicker": "AI Utilization Mastery",
-   "title": "Daily Prompt Patterns for VAs",
-   "blocks": [],
-   "notes": "You now know how to build a good prompt. In this part we look at six prompt patterns you will use almost every day as a VA: rewrite, summarize, draft, extract into a table, brainstorm and checklist. For each one you will see when to use it and a sample prompt you can adapt. By the end of this part you should have six starter prompts saved in your notes.",
-   "part": "Daily Prompt Patterns for VAs"
+   "notes": "Here is a second example. Summarize this will give you a paragraph that may skip what matters most. The after prompt tells the AI who the summary is for, a busy attorney, and exactly what structure to use: a two-sentence overview, decisions, open questions, and action items in a table with owners and due dates.\n\nLook at the last two sentences in particular. Only use information in the thread. If a due date is not stated, write not stated. These two lines are powerful protection against hallucinations. Without them, the AI may fill a gap by guessing a plausible date, and a guessed date in a law firm is dangerous.\n\nOf course, before pasting any email thread into an AI tool, make sure the tool is approved by the client for that kind of information, and remove or replace names and private details if required. You will learn the full rules in VA Foundations 6.",
+   "clue": 4
   },
   {
    "layout": "content",
@@ -702,7 +903,8 @@
      "text": "Ask it to list the changes, so you learn and can reject anything that changes your meaning."
     }
    ],
-   "notes": "The rewrite pattern is probably the one you will use most. You write the message yourself, because you know the facts, and then ask the AI to polish it. This is safe and effective, since the content is yours and you only need help with wording.\n\nCommon uses are softening a message that sounds too blunt, making a long message shorter, fixing grammar, and making your English sound natural to an American reader. For example, a VA might write: kindly send the documents later. An American client may find kindly a bit stiff. The rewrite might suggest: could you send the documents when you have a moment?\n\nAsk the AI to list what it changed. That way you learn from it, and you can catch any change that altered your meaning, such as turning maybe into definitely."
+   "notes": "You know how to ask. Here are six kinds of work that you can hand over, every day. Decide which one you'd use tonight. The rewrite pattern is probably the one you will use most. You write the message yourself, because you know the facts, and then ask the AI to polish it. This is safe and effective, since the content is yours and you only need help with wording.\n\nCommon uses are softening a message that sounds too blunt, making a long message shorter, fixing grammar, and making your English sound natural to an American reader. For example, a VA might write: kindly send the documents later. An American client may find kindly a bit stiff. The rewrite might suggest: could you send the documents when you have a moment?\n\nAsk the AI to list what it changed. That way you learn from it, and you can catch any change that altered your meaning, such as turning maybe into definitely.",
+   "part": "Six patterns for every shift"
   },
   {
    "layout": "content",
@@ -859,66 +1061,22 @@
    "notes": "To wrap up the patterns, here are the mistakes to avoid. One-line prompts with no context, then blaming the tool for a generic answer. Asking the AI for facts it wasn't given, like prices, laws or phone numbers, and trusting what it invents. Pasting confidential client details. Sending the output without reading it line by line. And keeping one long chat for every task, so details from an old task leak into a new one; start a fresh chat for each task. Give context, give it the facts, protect the client, and read every word before it leaves your hands."
   },
   {
-   "layout": "section",
-   "kicker": "AI Utilization Mastery",
-   "title": "Prompt Templates and Verifying Output",
-   "blocks": [],
-   "notes": "In this last part we make your new skills fast and safe. First, you will learn to save good prompts as reusable templates, so you are not reinventing them every day. Then we focus on the most important habit of all: verifying every AI output before it reaches a client. Speed is only valuable if the work is correct.",
-   "part": "Prompt Templates and Verifying Output"
-  },
-  {
-   "layout": "content",
-   "kicker": "AI Utilization Mastery",
-   "title": "Build Your Prompt Library",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Keep a document called 'My Prompt Library' (in a client-approved location if it holds client-specific rules)",
-      "Save each prompt that worked well, with a short title",
-      "Mark the parts to change with [square brackets]",
-      "Add client-specific rules: tone, sign-off, words to avoid",
-      "Improve templates each time you fix the same issue"
-     ]
-    },
-    {
-     "type": "callout",
-     "text": "A good library turns a 10-minute task into a 2-minute task, every time."
-    }
-   ],
-   "notes": "Professional VAs do not type every prompt from scratch. They keep a prompt library: a simple document with their best prompts, each with a clear title like Email reply, friendly, or Thread summary for attorney.\n\nMark the parts that change with square brackets, such as client type, tone, or word limit. Then each time you use it, you just fill in the brackets and paste.\n\nAdd client-specific notes too. For example: Client B prefers Hi instead of Dear, never uses exclamation points, and signs as Best. If the library includes details about a specific client, store it where the client is comfortable, such as their shared drive, not a random personal notes app.\n\nWhenever you correct the same problem twice, update the template. Over a few weeks, your library becomes one of your most valuable work tools."
-  },
-  {
-   "layout": "content",
-   "kicker": "AI Utilization Mastery",
-   "title": "Template: Email Reply",
+   "layout": "scene",
+   "kicker": "AI Basics & Prompting",
+   "title": "The Second Mistake",
+   "place": "Manila · 12:40 AM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
    "blocks": [
     {
      "type": "p",
-     "text": "\"You are an experienced virtual assistant for a [type of business] in the U.S. Draft a reply to the email below.\nGoal: [what the reply should achieve].\nTone: [friendly / formal / apologetic].\nInclude: [key points].\nAvoid: promising dates, prices or outcomes not listed here.\nFormat: under [number] words, American English, [placeholders] for names.\nEmail: [paste anonymized email]\""
-    },
-    {
-     "type": "callout",
-     "text": "Fill the brackets, run it, then edit the draft yourself."
+     "text": "Typing one line was the first mistake. The second one took one second: she pressed Send."
     }
    ],
-   "notes": "Here is a complete email reply template you can copy into your library today. Read it slowly and notice the six ingredients. Role: an experienced virtual assistant for a type of business in the U.S. Task: draft a reply. Context: the goal and the email itself. Format: the word limit and American English. Constraints: avoid promising dates, prices or outcomes, and use placeholders.\n\nTo use it, fill in each bracket. For a real estate client, the goal might be: confirm the showing and ask whether the buyer is pre-approved. The include line might be: the address placeholder, parking instructions, and the agent's cell placeholder.\n\nNotice the words paste anonymized email. That reminds you to remove names, phone numbers and private details before pasting, unless your client's approved tool and policy say otherwise. Then edit the draft yourself before sending."
-  },
-  {
-   "layout": "content",
-   "kicker": "AI Utilization Mastery",
-   "title": "Template: Summarize and Extract",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "\"Read the text below. Audience: [who].\n1) Summary in [number] bullet points, most urgent first.\n2) Table of action items: Task | Owner | Due Date ([time zone]) | Notes.\n3) Open questions to ask the client.\nRules: use only the text provided; write 'not stated' for missing details; do not guess.\nText: [paste approved, anonymized text]\""
-    },
-    {
-     "type": "callout",
-     "text": "Two outputs in one: a summary to read and a table to act on."
-    }
-   ],
-   "notes": "This second template combines two patterns, summarize and extract. It gives you a short summary to read, a table of action items to act on, and a list of open questions, which is one of the most useful outputs for a VA. Open questions show your client that you are thinking ahead.\n\nThe rules line is the safety part: use only the text provided, write not stated for missing details, and do not guess. Keep this rule in every template that deals with facts.\n\nNote the time zone bracket. Because you work in Philippine time and your client is in a U.S. time zone, specify which zone the due dates are in. For example, a Friday five p.m. Pacific deadline is already Saturday morning in Manila. Getting that wrong can cause a missed deadline. Always check the time difference with a time zone converter."
+   "notes": "Typing one vague line was Mia's first mistake. The second one took only a second. She read the letter once, liked how it sounded, and pressed send. If Dana had been in a hurry too, a court case that never happened would be on its way to an insurance company. So what should happen between the draft, and the send?",
+   "part": "Clue 5: You own what you send"
   },
   {
    "layout": "content",
@@ -980,6 +1138,29 @@
    "notes": "Let's see the whole path at a glance. First: Facts: Names, dates, numbers. Tone: Does it sound like us? Privacy: Anything that shouldn't be there? Last: You: Your name is on it. The tool drafts. You're the one who's responsible."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "How Do You Check It?",
+   "ask": "The draft says that a clinic opens at 8 AM. How do you check?",
+   "options": [
+    {
+     "text": "Ask the AI, “Are you sure?”",
+     "say": "It may say yes and be wrong, or say sorry and change a right answer. Neither one is checking."
+    },
+    {
+     "text": "Look at the clinic’s own website, or call them",
+     "say": "Go to the source. It takes a minute, and then you know.",
+     "ok": true
+    },
+    {
+     "text": "Ask a different AI",
+     "say": "Two guesses that agree are still guesses."
+    }
+   ],
+   "blocks": [],
+   "notes": "The draft says that a clinic opens at eight in the morning. How do you check?"
+  },
+  {
    "layout": "content",
    "kicker": "AI Utilization Mastery",
    "title": "How to Fact-Check AI Output",
@@ -1010,7 +1191,129 @@
      "text": "Asking the same AI 'are you sure?' is not fact-checking."
     }
    ],
-   "notes": "How do you actually fact-check? First, go to the source. If the AI says the meeting is on the twelfth, look at the original email. If it says a store closes at six, check the store's official website. Do not ask another AI tool to confirm; it can be wrong in the same way.\n\nSecond, open every link. AI tools sometimes produce links that look real but lead nowhere, or lead to a page that says something different.\n\nThird, recalculate any numbers, like invoice totals, hours or percentages, with a calculator or a spreadsheet formula.\n\nFourth, when you cannot confirm something, remove it or ask your client. A common mistake is typing are you sure? into the chat. The AI may apologize and change its answer, or insist it is right, and neither proves anything. Only the real source does."
+   "notes": "How do you actually fact-check? First, go to the source. If the AI says the meeting is on the twelfth, look at the original email. If it says a store closes at six, check the store's official website. Do not ask another AI tool to confirm; it can be wrong in the same way.\n\nSecond, open every link. AI tools sometimes produce links that look real but lead nowhere, or lead to a page that says something different.\n\nThird, recalculate any numbers, like invoice totals, hours or percentages, with a calculator or a spreadsheet formula.\n\nFourth, when you cannot confirm something, remove it or ask your client. A common mistake is typing are you sure? into the chat. The AI may apologize and change its answer, or insist it is right, and neither proves anything. Only the real source does.",
+   "clue": 5
+  },
+  {
+   "layout": "content",
+   "kicker": "AI Utilization Mastery",
+   "title": "Build Your Prompt Library",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Keep a document called 'My Prompt Library' (in a client-approved location if it holds client-specific rules)",
+      "Save each prompt that worked well, with a short title",
+      "Mark the parts to change with [square brackets]",
+      "Add client-specific rules: tone, sign-off, words to avoid",
+      "Improve templates each time you fix the same issue"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "A good library turns a 10-minute task into a 2-minute task, every time."
+    }
+   ],
+   "notes": "Checking is easier when the prompt is good every time. So keep the ones that work. Professional VAs do not type every prompt from scratch. They keep a prompt library: a simple document with their best prompts, each with a clear title like Email reply, friendly, or Thread summary for attorney.\n\nMark the parts that change with square brackets, such as client type, tone, or word limit. Then each time you use it, you just fill in the brackets and paste.\n\nAdd client-specific notes too. For example: Client B prefers Hi instead of Dear, never uses exclamation points, and signs as Best. If the library includes details about a specific client, store it where the client is comfortable, such as their shared drive, not a random personal notes app.\n\nWhenever you correct the same problem twice, update the template. Over a few weeks, your library becomes one of your most valuable work tools."
+  },
+  {
+   "layout": "content",
+   "kicker": "AI Utilization Mastery",
+   "title": "Template: Email Reply",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "\"You are an experienced virtual assistant for a [type of business] in the U.S. Draft a reply to the email below.\nGoal: [what the reply should achieve].\nTone: [friendly / formal / apologetic].\nInclude: [key points].\nAvoid: promising dates, prices or outcomes not listed here.\nFormat: under [number] words, American English, [placeholders] for names.\nEmail: [paste anonymized email]\""
+    },
+    {
+     "type": "callout",
+     "text": "Fill the brackets, run it, then edit the draft yourself."
+    }
+   ],
+   "notes": "Here is a complete email reply template you can copy into your library today. Read it slowly and notice the six ingredients. Role: an experienced virtual assistant for a type of business in the U.S. Task: draft a reply. Context: the goal and the email itself. Format: the word limit and American English. Constraints: avoid promising dates, prices or outcomes, and use placeholders.\n\nTo use it, fill in each bracket. For a real estate client, the goal might be: confirm the showing and ask whether the buyer is pre-approved. The include line might be: the address placeholder, parking instructions, and the agent's cell placeholder.\n\nNotice the words paste anonymized email. That reminds you to remove names, phone numbers and private details before pasting, unless your client's approved tool and policy say otherwise. Then edit the draft yourself before sending."
+  },
+  {
+   "layout": "content",
+   "kicker": "AI Utilization Mastery",
+   "title": "Template: Summarize and Extract",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "\"Read the text below. Audience: [who].\n1) Summary in [number] bullet points, most urgent first.\n2) Table of action items: Task | Owner | Due Date ([time zone]) | Notes.\n3) Open questions to ask the client.\nRules: use only the text provided; write 'not stated' for missing details; do not guess.\nText: [paste approved, anonymized text]\""
+    },
+    {
+     "type": "callout",
+     "text": "Two outputs in one: a summary to read and a table to act on."
+    }
+   ],
+   "notes": "This second template combines two patterns, summarize and extract. It gives you a short summary to read, a table of action items to act on, and a list of open questions, which is one of the most useful outputs for a VA. Open questions show your client that you are thinking ahead.\n\nThe rules line is the safety part: use only the text provided, write not stated for missing details, and do not guess. Keep this rule in every template that deals with facts.\n\nNote the time zone bracket. Because you work in Philippine time and your client is in a U.S. time zone, specify which zone the due dates are in. For example, a Friday five p.m. Pacific deadline is already Saturday morning in Manila. Getting that wrong can cause a missed deadline. Always check the time difference with a time zone converter."
+  },
+  {
+   "layout": "write",
+   "kicker": "Your turn",
+   "title": "Write the Prompt",
+   "ask": "Dana’s Tuesday 2 PM call with a client has to move to Thursday, same time, Central. Ask the assistant for the email. Turn all four lights green.",
+   "to": "the AI assistant",
+   "start": "You are…",
+   "checks": [
+    {
+     "label": "Role: who it should be",
+     "any": "you are|you’re|you\\'re|act as|as an? (assistant|va|virtual|executive|legal)"
+    },
+    {
+     "label": "Task: what to write",
+     "any": "\\b(write|draft|rewrite|reply|create)\\b"
+    },
+    {
+     "label": "Context: the facts it needs",
+     "any": "(tuesday|tue)[\\s\\S]*(thursday|thu)|(thursday|thu)[\\s\\S]*(tuesday|tue)"
+    },
+    {
+     "label": "Format and limits",
+     "any": "under \\d+|\\d+ words|short|paragraph|friendly|formal|don.t|do not|avoid|\\[[^\\]]+\\]|only use|leave out"
+    }
+   ],
+   "model": "You are an assistant to a U.S. lawyer. Write a short, friendly email to a client. Her call has to move from Tuesday, 2 PM Central, to Thursday at the same time. Apologize once, and ask her to confirm. Under 90 words. Use [Client Name]. Don’t give legal advice, and don’t add any facts that aren’t here.",
+   "blocks": [],
+   "notes": "Your turn to ask. Dana's call with a client has to move from Tuesday to Thursday, at the same time. Write the prompt. Say who the assistant should be. Say what to write. Give the facts that it needs. And give the format, and the limits. Leave the client's real name out. Nothing that you type here is sent or saved, and there's no A I behind this box.",
+   "done": "There’s nothing left for it to guess. Now you check the draft, and then you send it.",
+   "verb": "wrote"
+  },
+  {
+   "layout": "scene",
+   "kicker": "AI Basics & Prompting",
+   "title": "The Answer",
+   "place": "Texas · Wednesday, 9:15 AM",
+   "art": {
+    "who": "dana",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The case had a name, a year and a number. It had never happened. The assistant wrote what a strong letter usually has."
+    },
+    {
+     "type": "p",
+     "text": "Mia took the sentence out, and checked every line that was left."
+    }
+   ],
+   "notes": "So here's the answer. That court case had a name, a year, and a number, and it had never happened. The assistant wasn't lying. Mia asked for a strong letter, and strong letters often mention a case, so it wrote one that looked right. If you guessed that something in it wasn't true, you were right. Mia took the sentence out. Then she checked every line that was left, and wrote down where she'd checked it. This time, Dana signed.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "New version. The case is out. I’ve checked every date and name against the file."
+    },
+    {
+     "who": "dana",
+     "text": "Signed and sent."
+    },
+    {
+     "who": "dana",
+     "text": "Fast AND careful. That’s rare. Keep using it."
+    }
+   ],
+   "mood": "win"
   },
   {
    "layout": "content",
@@ -1036,7 +1339,28 @@
      "text": "Done looks like: a 'My Prompt Library' document with 3+ templates, a before/after comparison, and a short list of errors you caught."
     }
    ],
-   "notes": "Now it is your turn. Use any AI chat assistant on your own personal account, and use only made-up practice details, never real client information.\n\nFirst, pick a scenario, such as a U.S. dental office customer asking to reschedule. Write a weak one-line prompt and a full six-ingredient prompt. Compare the two results side by side.\n\nSecond, try each of the six patterns once: rewrite, summarize, draft, extract into a table, brainstorm and checklist.\n\nThird, take one result and improve it with at least three specific follow-ups.\n\nFourth, save your three best prompts as templates with square-bracket placeholders.\n\nFifth, run one output through the verification checklist and write down what you fixed.\n\nYou are done when you have a My Prompt Library document with at least three templates, your before and after comparison, and a short list of the errors you caught."
+   "notes": "Now practise it yourself. Now it is your turn. Use any AI chat assistant on your own personal account, and use only made-up practice details, never real client information.\n\nFirst, pick a scenario, such as a U.S. dental office customer asking to reschedule. Write a weak one-line prompt and a full six-ingredient prompt. Compare the two results side by side.\n\nSecond, try each of the six patterns once: rewrite, summarize, draft, extract into a table, brainstorm and checklist.\n\nThird, take one result and improve it with at least three specific follow-ups.\n\nFourth, save your three best prompts as templates with square-bracket placeholders.\n\nFifth, run one output through the verification checklist and write down what you fixed.\n\nYou are done when you have a My Prompt Library document with at least three templates, your before and after comparison, and a short list of the errors you caught.",
+   "part": "Practice and Knowledge Check"
+  },
+  {
+   "layout": "content",
+   "kicker": "AI Utilization Mastery",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "AI assistants draft fast, but fluent does not mean correct",
+      "Hallucinations are real; never trust unchecked facts, links or legal citations",
+      "Good prompts use role, task, context, format, examples and constraints",
+      "Iterate with specific follow-ups, then improve your templates",
+      "Six daily patterns: rewrite, summarize, draft, extract, brainstorm, checklist",
+      "Use client-approved tools and anonymized details",
+      "Verify every output. You own what you send."
+     ]
+    }
+   ],
+   "notes": "Before the Practical, here's the whole case in seven lines. Let's wrap up. AI chat assistants are fast and helpful for drafting, rewriting, organizing and brainstorming. But remember that fluent does not mean correct. Hallucinations are real, so never trust an unchecked fact, link, number or legal citation.\n\nWrite prompts with the six ingredients, and improve results with specific follow-ups. Use the six daily patterns, and save your best prompts as templates so you get faster every week.\n\nAlways use tools your client approves and keep confidential details out. And verify every output, because you own everything you send.\n\nIn the next lesson, VA Foundations 6, you will apply these skills to real VA workflows and learn the responsible use rules in depth, including client confidentiality and when not to use AI at all."
   },
   {
    "layout": "practice",
@@ -1066,8 +1390,7 @@
      ]
     }
    ],
-   "notes": "Open the Skills Lab for this lesson's Practical. You'll sort tasks that AI is good and bad at, identify the six ingredients in a prompt, spot hallucinations in an AI draft, spot what must never be pasted into an AI tool, match daily tasks to prompt patterns, decide what to do with a legal citation an AI gave you, and write a complete prompt that our AI coach scores. Aim for eighty percent, then come back for the Knowledge Check.",
-   "part": "Practice and Knowledge Check"
+   "notes": "Open the Skills Lab for this lesson's Practical. You'll sort tasks that AI is good and bad at, identify the six ingredients in a prompt, spot hallucinations in an AI draft, spot what must never be pasted into an AI tool, match daily tasks to prompt patterns, decide what to do with a legal citation an AI gave you, and write a complete prompt that our AI coach scores. Aim for eighty percent, then come back for the Knowledge Check."
   },
   {
    "layout": "kc",
@@ -1086,31 +1409,46 @@
    "notes": "This is your Knowledge Check for VA Foundations 5: AI Utilization Mastery: AI Basics & Prompting. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
-   "layout": "content",
-   "kicker": "AI Utilization Mastery",
-   "title": "Key Takeaways",
+   "layout": "scene",
+   "kicker": "AI Basics & Prompting",
+   "title": "One More Thing: Liza",
+   "place": "Manila · Saturday afternoon",
+   "art": {
+    "who": "liza",
+    "mood": "happy",
+    "day": true
+   },
    "blocks": [
     {
-     "type": "list",
-     "items": [
-      "AI assistants draft fast, but fluent does not mean correct",
-      "Hallucinations are real; never trust unchecked facts, links or legal citations",
-      "Good prompts use role, task, context, format, examples and constraints",
-      "Iterate with specific follow-ups, then improve your templates",
-      "Six daily patterns: rewrite, summarize, draft, extract, brainstorm, checklist",
-      "Use client-approved tools and anonymized details",
-      "Verify every output. You own what you send."
-     ]
+     "type": "p",
+     "text": "Mia’s cousin Liza has her first client, and a free chatbot. She’s very fast."
+    },
+    {
+     "type": "p",
+     "text": "She’s about to press Enter, and Mia grabs the mouse. Why? That’s Lesson 6."
     }
    ],
-   "notes": "Let's wrap up. AI chat assistants are fast and helpful for drafting, rewriting, organizing and brainstorming. But remember that fluent does not mean correct. Hallucinations are real, so never trust an unchecked fact, link, number or legal citation.\n\nWrite prompts with the six ingredients, and improve results with specific follow-ups. Use the six daily patterns, and save your best prompts as templates so you get faster every week.\n\nAlways use tools your client approves and keep confidential details out. And verify every output, because you own everything you send.\n\nIn the next lesson, VA Foundations 6, you will apply these skills to real VA workflows and learn the responsible use rules in depth, including client confidentiality and when not to use AI at all."
-  },
-  {
-   "layout": "section",
-   "kicker": "AI Utilization Mastery",
-   "title": "Thank You",
-   "blocks": [],
-   "notes": "Thank you for completing AI Utilization Mastery, part one: AI Basics and Prompting. You now know what AI assistants are, where they help and where they fail, and how to write prompts that produce useful drafts. Before moving on, make sure your practice activity is done and your prompt library has at least three templates. Keep practicing a little every day, and when you are ready, continue to VA Foundations 6: AI Workflows and Responsible Use."
+   "notes": "Well done. You've finished lesson five. You know what these tools are doing, how to ask, and how to check. Make sure that you passed the Practical and the Knowledge Check. And Mia? On Saturday she visits her cousin, Liza. You met her briefly in lesson one, with two job offers in her hand. She chose the real one. Now she has her first client, and she's found a free chatbot that does everything. She's about to press enter, when Mia grabs the mouse. What did Mia see on that screen? That's where lesson six begins.",
+   "say": [
+    {
+     "who": "liza",
+     "text": "Look how fast this is! I just paste everything in."
+    },
+    {
+     "who": "mia",
+     "text": "Wait. Don’t press that."
+    }
+   ]
   }
- ]
+ ],
+ "story": {
+  "question": "The letter was perfect. So why couldn’t Dana send it?",
+  "clues": [
+   "It writes what’s likely to come next. It doesn’t look up what’s true.",
+   "It sounds just as sure when it’s wrong. Smooth isn’t the same as correct.",
+   "If you wouldn’t post it in public, don’t paste it in.",
+   "When you leave a gap, it fills the gap. So say who, what, why, how, and what to leave out.",
+   "The tool drafts. You check, you decide, and it’s your name on it."
+  ]
+ }
 }

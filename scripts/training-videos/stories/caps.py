@@ -19,5 +19,5 @@ def cues(p,mx,sk=()):
 f=lambda s,c:f'{int(s//3600):02}:{int(s%3600//60):02}:{int(s%60):02}{c}{int(round(s%1*1000))%1000:03}'
 import sys
 M=cues(sys.argv[1],84)
-open(sys.argv[2],'w').write('WEBVTT\n\n'+'\n'.join(f'{f(a,".")} --> {f(b,".")}\n{x}\n' for a,b,x in M).replace('V A','VA'))
+open(sys.argv[2],'w').write('WEBVTT\n\n'+'\n'.join(f'{f(a,".")} --> {f(b,".")}\n{x}\n' for a,b,x in M).replace('V A','VA').replace('A I','AI'))
 print(len(M),'captions')
