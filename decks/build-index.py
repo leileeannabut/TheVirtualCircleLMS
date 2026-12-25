@@ -51,6 +51,8 @@ TEACH = [
     ['lien-negotiator-role-part-1', 'lien-negotiator-role-part-2'],
     # the Lien Verification Suite: one story, one client and her piano
     ['lien-balance-verification-day-1', 'medical-lien-balance-verification-day-2', 'lien-balance-verification-day-3'],
+    # the Case Management Suite: one story, three clients
+    ['case-management-training-day-%d' % n for n in range(1, 6)],
     ['health-insurance-subrogation-day-%d' % n for n in range(1, 6)],
     ['day-1-medical-summary-training', 'day-1-1-common-body-parts-injured-in-an-mva', 'day-1-2-common-medical-terminologies',
      'medsum-and-demand-day-3-bills-itemization', 'medsum-and-demand-day-3-demand-overview', 'medsum-and-demand-day-4-demand-overview', 'demand-training-day-5'],
