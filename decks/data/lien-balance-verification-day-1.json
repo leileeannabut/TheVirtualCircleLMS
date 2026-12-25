@@ -5,50 +5,122 @@
  "slides": [
   {
    "layout": "cover",
-   "kicker": "Lien Verification · Day 1",
-   "title": "Medical Lien Balance Verification Training",
-   "subtitle": "Day 1",
+   "kicker": "Lien Verification Suite · Lesson 1",
+   "title": "The Piano in the Window",
+   "art": {
+    "who": "jane",
+    "mood": "worried"
+   },
+   "subtitle": "Checking liens, day 1: a red bill, and a client who says that it was paid",
    "blocks": [],
-   "notes": "Welcome to Day 1 of Medical Lien Balance Verification training. Over this course you will learn how to confirm exactly what our clients owe to the providers, insurers and other third parties who treated or covered them. This work sits right at the end of a personal injury case, just before the money goes out, so accuracy here protects the client, the firm and you. Let's begin with the outline for today.",
-   "part": "What a lien is"
+   "part": "The red bill",
+   "notes": "Welcome to the Lien Verification Suite. This is Jane Rivera. She teaches the piano. Last September, a car hit hers, and it hurt her wrist, and for three months she couldn't play. She couldn't teach, either. So she sold her piano, to pay the rent. It's in a shop window now, with a price on it. Eight thousand two hundred dollars. Today, her case has settled. And there's a red bill on Grace's desk. Four thousand, eight hundred and fifty dollars, it says. Final notice. Jane says that it's been paid. By the end of this lesson, you'll know how to find out what somebody really owes today. And you'll know if Jane is right."
+  },
+  {
+   "layout": "content",
+   "kicker": "The mystery",
+   "title": "Final Notice",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "piano-window",
+     "title": "What does Jane really owe the hospital?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you what Jane really owes, stop and take a guess."
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "What Does Jane Really Owe?",
+   "ask": "The hospital’s bill says $4,850, in red. Jane says, “My insurance paid that.”",
+   "options": [
+    {
+     "text": "$4,850. It’s on the bill",
+     "say": "Hold on to that. It’s in red, and it says “final”. What’s the date on it?"
+    },
+    {
+     "text": "A bit less",
+     "say": "Hold on to that. Something may have been paid since then. How much? Who’d know?"
+    },
+    {
+     "text": "Nothing",
+     "say": "Hold on to that. It’s what Jane thinks. Can you prove it to somebody who’s never met Jane?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So what does Jane really owe the hospital? Is it all of it, because it's on the bill? Is it a bit less? Or is it nothing? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "kicker": "Lien Verification, Day 1",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Three places say that Jane owes them $13,970. Before a dollar goes out, find out what’s true today."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. What’s a lien balance?",
+      "2. Why check it?",
+      "3. Where are we in the case?",
+      "4. What does the client take home?",
+      "5. How do you ask?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. Three places say that Jane owes them money. If you add them up, it's thirteen thousand, nine hundred and seventy dollars. Before one dollar goes out, you're going to find out what's true today. There are five clues. What's a lien balance? Why do we check it? Where are we in the case? What does the client take home? And how do you ask?"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lien Verification, Day 1",
+   "title": "An Old Bill",
+   "place": "Texas · Tuesday, March 2",
+   "art": {
+    "who": "grace"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Grace holds the red bill up to the light. “It’s a lovely color,” she says. “It’s also from September.”"
+    }
+   ],
+   "notes": "It's Tuesday, the second of March. Grace holds the red bill up to the light. It's a lovely color, she says. It's also from September. Six months ago, somebody at the hospital typed a number. Since then, Jane's insurance may have paid. The hospital may have taken something off. Or perhaps nothing has happened at all. A bill is like a photograph. It tells you what was true on the day that somebody took it. And we don't pay photographs.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "So how much is it TODAY?"
+    },
+    {
+     "who": "grace",
+     "text": "That’s your whole job, dear. That one question."
+    }
+   ],
+   "part": "Clue 1: What’s a lien balance?"
   },
   {
    "layout": "content",
    "kicker": "Course Outline",
-   "title": "Course Outline",
+   "title": "What You’ll Learn",
    "blocks": [
     {
      "type": "list",
      "items": [
       "1. Introduction and Overview",
-      "2. Types of Liens"
-     ]
-    }
-   ],
-   "notes": "Here is our path for today. We start with an introduction and overview, so everyone shares the same definitions. Then we look at the types of liens a specialist may run into. Next comes the framework we follow, and finally we cover how to identify potential medical liens in a file. Each part builds on the one before, so hold your questions on later topics until we get there."
-  },
-  {
-   "layout": "content",
-   "kicker": "Course Outline",
-   "title": "Course Outline (continued)",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
+      "2. Types of Liens",
       "3. Framework",
       "4. Identifying Potential Medical Liens"
      ]
     }
    ],
-   "notes": "Continuing the outline: after the overview and the types of liens, we cover the framework we follow, and finally how to identify potential medical liens in a file. Each part builds on the one before, so hold your questions on later topics until we get there."
-  },
-  {
-   "layout": "section",
-   "kicker": "Lien Verification",
-   "title": "Overview",
-   "subtitle": "Lien Balance Verification",
-   "blocks": [],
-   "notes": "Let's start with the overview. Before we touch any process or software, we need a clear picture of what lien balance verification is, who the lienholders are, and why getting the balance right matters so much to the client and to the firm. Everything later in the training rests on these basics."
+   "notes": "Here is our path for today. We start with an introduction and overview, so everyone shares the same definitions. Then we look at the types of liens a specialist may run into. Next comes the framework we follow, and finally we cover how to identify potential medical liens in a file. Each part builds on the one before, so hold your questions on later topics until we get there. Continuing the outline: after the overview and the types of liens, we cover the framework we follow, and finally how to identify potential medical liens in a file. Each part builds on the one before, so hold your questions on later topics until we get there."
   },
   {
    "layout": "content",
@@ -84,102 +156,32 @@
      "text": "A lien in the context of a personal injury case represents a claim by healthcare providers, insurers, or other third parties who have provided services or coverage to the injured party."
     },
     {
-     "type": "h",
-     "text": "How it works"
-    },
-    {
-     "type": "list",
-     "items": [
-      "1. A third party is owed for the injury",
-      "2. Its lien attaches to the settlement",
-      "3. It is paid before the client receives the rest"
-     ]
-    }
-   ],
-   "notes": "So what is a lien in our world? It is a claim by a healthcare provider, insurer or other third party that provided services or coverage to the injured client. Lienholders include hospitals, doctors and insurance companies, and that includes government programs like Medicare and Medicaid. They have a right to be reimbursed for what they spent treating or covering our client. As a Closing Specialist, you will deal with every one of these."
-  },
-  {
-   "layout": "content",
-   "kicker": "Overview",
-   "title": "What Is a Lien? (Lienholders)",
-   "blocks": [
-    {
      "type": "p",
      "text": "These lienholders, such as hospitals, doctors, or insurance companies (including government programs like Medicare or Medicaid), have a right to be reimbursed for the costs they incurred while treating or covering the injured client."
     }
    ],
-   "notes": "Lienholders include hospitals, doctors and insurance companies, and that includes government programs like Medicare and Medicaid. They have a right to be reimbursed for what they spent treating or covering our client. As a Closing Specialist, you will deal with every one of these."
+   "notes": "So what is a lien in our world? It is a claim by a healthcare provider, insurer or other third party that provided services or coverage to the injured client. Lienholders include hospitals, doctors and insurance companies, and that includes government programs like Medicare and Medicaid. They have a right to be reimbursed for what they spent treating or covering our client. As a Closing Specialist, you will deal with every one of these. Lienholders include hospitals, doctors and insurance companies, and that includes government programs like Medicare and Medicaid. They have a right to be reimbursed for what they spent treating or covering our client. As a Closing Specialist, you will deal with every one of these."
   },
   {
    "layout": "content",
    "kicker": "Overview",
-   "title": "How the Lien Works",
+   "title": "How a Lien Works",
    "blocks": [
     {
      "type": "p",
      "text": "The lien serves as a legal mechanism to ensure that these providers are paid from the settlement or judgment the client receives. The settlement effectively becomes the asset against which the lien is placed."
-    }
-   ],
-   "notes": "Here is how a lien actually works. It is a legal mechanism that makes sure providers are paid from the settlement or judgment the client receives. In effect, the settlement becomes the asset the lien is placed against."
-  },
-  {
-   "layout": "content",
-   "kicker": "Overview",
-   "title": "How the Lien Works (Payment Order)",
-   "blocks": [
+    },
     {
      "type": "p",
      "text": "Once the personal injury claim is settled, the funds from the settlement are used to pay off the lienholders before the remaining amount is disbursed to the client."
     }
    ],
-   "notes": "Once the case settles, the lienholders are paid from those funds first, and only then is the remaining amount disbursed to the client. That order is why verified balances must be ready before disbursement."
-  },
-  {
-   "layout": "content",
-   "kicker": "Overview",
-   "title": "What's in It for the Client?",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "In simple terms, settling liens plays a significant role in reducing the client's risk of accumulating bad credit. It guarantees that all medical expenses are covered once compensation is received for a personal injury."
-    }
-   ],
-   "notes": "Why does this matter to the client? Settling liens properly reduces the client's risk of building up bad credit from unpaid medical bills. It also means that once they receive compensation, all their medical expenses are covered. Think about a client who gets their check and then months later receives a collection notice. That is exactly what careful verification prevents, and it is something the client will remember about our firm."
-  },
-  {
-   "layout": "content",
-   "kicker": "Overview",
-   "title": "What's in It for Us (Law Firm)?",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Successfully resolving liens demonstrates thoroughness and dedication to the client's financial well-being. Clients appreciate receiving their maximum net settlement quickly, fostering trust and enhancing the firm's reputation."
-    }
-   ],
-   "notes": "And what is in it for the firm? When we resolve liens well, it shows thoroughness and real care for the client's financial well-being. Clients value getting their maximum net settlement quickly. That builds trust, and trust is what enhances the firm's reputation and brings referrals. So your accuracy and speed on lien verification directly shape how clients feel about the whole case, not just the closing.",
-   "check": {
-    "q": "Why do resolved liens help the firm?",
-    "options": [
-     "Clients get their money sooner",
-     "The firm can skip the closing",
-     "The insurer pays a bonus"
-    ],
-    "answer": 0,
-    "why": "Quick, correct payment builds trust and reputation."
-   }
-  },
-  {
-   "layout": "section",
-   "kicker": "Lien Verification",
-   "title": "Types of Liens",
-   "subtitle": "Lien Balance Verification",
-   "blocks": [],
-   "notes": "Now let's move to the types of liens. Not every lien comes from a doctor or hospital, and each type is handled a little differently. Knowing which kind you are looking at is the first step to verifying it correctly."
+   "notes": "Here is how a lien actually works. It is a legal mechanism that makes sure providers are paid from the settlement or judgment the client receives. In effect, the settlement becomes the asset the lien is placed against. Once the case settles, the lienholders are paid from those funds first, and only then is the remaining amount disbursed to the client. That order is why verified balances must be ready before disbursement."
   },
   {
    "layout": "content",
    "kicker": "Types of Liens",
-   "title": "Types of Liens",
+   "title": "Five Types of Liens",
    "blocks": [
     {
      "type": "p",
@@ -190,38 +192,13 @@
      "items": [
       "Medical Liens",
       "Attorney Liens",
-      "Pre-Settlement Liens"
-     ]
-    }
-   ],
-   "notes": "A specialist may encounter several types of liens: medical liens, attorney liens, pre-settlement liens, worker's compensation liens and miscellaneous liens. Medical liens will be most of your daily work, but the others can show up on the same file. A common mistake is focusing only on medical bills and missing, say, a pre-settlement funding lien. We will look at each type next, so keep this list in mind."
-  },
-  {
-   "layout": "content",
-   "kicker": "Types of Liens",
-   "title": "Types of Liens (continued)",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
+      "Pre-Settlement Liens",
       "Worker's Compensation Liens",
       "Miscellaneous Liens"
      ]
-    },
-    {
-     "type": "h",
-     "text": "How it works"
-    },
-    {
-     "type": "list",
-     "items": [
-      "1. A third party is owed for the injury",
-      "2. Its lien attaches to the settlement",
-      "3. It is paid before the client receives the rest"
-     ]
     }
    ],
-   "notes": "The list continues with worker's compensation liens and miscellaneous liens. Whatever the type, the mechanism is the same: a third party is owed for the injury, its lien attaches to the settlement, and it is paid before the client receives the rest. We will look at each type next."
+   "notes": "A specialist may encounter several types of liens: medical liens, attorney liens, pre-settlement liens, worker's compensation liens and miscellaneous liens. Medical liens will be most of your daily work, but the others can show up on the same file. A common mistake is focusing only on medical bills and missing, say, a pre-settlement funding lien. We will look at each type next, so keep this list in mind. The list continues with worker's compensation liens and miscellaneous liens. Whatever the type, the mechanism is the same: a third party is owed for the injury, its lien attaches to the settlement, and it is paid before the client receives the rest. We will look at each type next."
   },
   {
    "layout": "content",
@@ -255,19 +232,6 @@
     {
      "type": "p",
      "text": "Pre-settlement liens are claims made by funding companies that provide financial assistance to clients while their personal injury case is pending. These companies offer loans or advances based on the expectation that they will be repaid once the settlement is reached."
-    },
-    {
-     "type": "h",
-     "text": "How it works"
-    },
-    {
-     "type": "list",
-     "items": [
-      "Gross settlement",
-      "− Attorney fees and costs",
-      "− Liens and medical bills",
-      "= The client's net"
-     ]
     }
    ],
    "notes": "Pre-settlement liens come from funding companies. These companies give clients financial help, loans or advances, while the case is still pending, expecting to be repaid once the settlement is reached. Clients sometimes forget to mention these advances, or do not think of them as debts. So it is worth asking the client directly whether they took any funding while the case was open."
@@ -297,37 +261,107 @@
    "notes": "Miscellaneous liens cover any other claims against the settlement that do not fit the usual categories of medical, attorney or pre-settlement liens. Examples on the slide are unpaid debts, child support, and government claims such as Medicare or Medicaid. These are easy to miss because they do not come from treatment, so read the whole file and any notices carefully."
   },
   {
-   "layout": "section",
-   "kicker": "Lien Verification",
-   "title": "Purpose",
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Bill or Balance?",
+   "ask": "The red bill says $4,850. What is that number?",
+   "options": [
+    {
+     "text": "It’s what Jane owes the hospital",
+     "say": "It’s what she owed in September. A lot can happen in six months."
+    },
+    {
+     "text": "It’s where you start looking",
+     "say": "It tells you who to ask, and what about. The answer has to come from them, today.",
+     "ok": true
+    },
+    {
+     "text": "It’s a mistake",
+     "say": "It may have been perfectly right. In September."
+    }
+   ],
    "blocks": [],
-   "notes": "Next, the purpose. Why do we spend so much care verifying lien balances instead of just paying whatever number is on the bill? The next slides give the answers: accurate recovery, preventing overpayment, legal compliance, maximizing client recovery and preventing settlement delays.",
-   "subtitle": "Lien Balance Verification",
-   "part": "Why we verify, and how it flows"
+   "notes": "The red bill says four thousand, eight hundred and fifty. So what is that number?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lien Verification, Day 1",
+   "title": "Eight Thousand Two Hundred",
+   "place": "Texas · Tuesday, 11:00 AM",
+   "art": {
+    "who": "jane",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“There’s a man looking at my piano,” says Jane. She’s standing outside the shop. “He’s LEANING on it.”"
+    }
+   ],
+   "notes": "Jane calls from the street. She's standing outside the shop, and there's a man looking at her piano. He's leaning on it, she says, as if it were a car. Mia asks her what she'd need to get it back. It's eight thousand two hundred, says Jane. If I pay everybody what they say, then I can't. I need that for the rent. And Mia looks at the three bills. Thirteen thousand, nine hundred and seventy. If just one of those numbers is old, then it isn't a small mistake. It's somebody's piano.",
+   "say": [
+    {
+     "who": "jane",
+     "text": "He just played it. He can’t PLAY!"
+    },
+    {
+     "who": "mia",
+     "text": "Jane, give me two weeks."
+    }
+   ],
+   "part": "Clue 2: Why check it?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Overview",
+   "title": "What’s in It for the Client?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In simple terms, settling liens plays a significant role in reducing the client's risk of accumulating bad credit. It guarantees that all medical expenses are covered once compensation is received for a personal injury."
+    }
+   ],
+   "notes": "Why does this matter to the client? Settling liens properly reduces the client's risk of building up bad credit from unpaid medical bills. It also means that once they receive compensation, all their medical expenses are covered. Think about a client who gets their check and then months later receives a collection notice. That is exactly what careful verification prevents, and it is something the client will remember about our firm."
+  },
+  {
+   "layout": "content",
+   "kicker": "Overview",
+   "title": "What’s in It for the Firm?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Successfully resolving liens demonstrates thoroughness and dedication to the client's financial well-being. Clients appreciate receiving their maximum net settlement quickly, fostering trust and enhancing the firm's reputation."
+    }
+   ],
+   "notes": "And what is in it for the firm? When we resolve liens well, it shows thoroughness and real care for the client's financial well-being. Clients value getting their maximum net settlement quickly. That builds trust, and trust is what enhances the firm's reputation and brings referrals. So your accuracy and speed on lien verification directly shape how clients feel about the whole case, not just the closing.",
+   "check": {
+    "q": "Why do resolved liens help the firm?",
+    "options": [
+     "Clients get their money sooner",
+     "The firm can skip the closing",
+     "The insurer pays a bonus"
+    ],
+    "answer": 0,
+    "why": "Quick, correct payment builds trust and reputation."
+   }
   },
   {
    "layout": "content",
    "kicker": "Purpose",
-   "title": "Accurate Financial Recovery",
+   "title": "Get It Right, and Don’t Pay Too Much",
    "blocks": [
     {
      "type": "p",
      "text": "Ensuring accurate lien balance verification is crucial for achieving financial precision, adhering to legal standards, and fostering trust in subrogation and settlement procedures."
-    }
-   ],
-   "notes": "The first purpose is accurate financial recovery. Verifying lien balances correctly gives us financial precision, keeps us within legal standards, and builds trust in the subrogation and settlement process. Everyone involved, the client, the providers and the insurers, needs to be able to rely on our numbers. One wrong balance can undermine confidence in the entire closing statement."
-  },
-  {
-   "layout": "content",
-   "kicker": "Purpose",
-   "title": "Preventing Overpayment",
-   "blocks": [
+    },
     {
      "type": "p",
      "text": "Verifying the accuracy of the lien balance is essential to prevent overpayments to healthcare providers or other parties involved in the subrogation process."
     }
    ],
-   "notes": "The second purpose is preventing overpayment. If we pay a lien without verifying the balance, we may pay a provider or another party in the subrogation process more than they are actually owed. Every overpaid dollar comes out of the client's pocket, and getting it back afterwards is slow and difficult. Verification before payment is far easier than recovery after it."
+   "notes": "The first purpose is accurate financial recovery. Verifying lien balances correctly gives us financial precision, keeps us within legal standards, and builds trust in the subrogation and settlement process. Everyone involved, the client, the providers and the insurers, needs to be able to rely on our numbers. One wrong balance can undermine confidence in the entire closing statement. The second purpose is preventing overpayment. If we pay a lien without verifying the balance, we may pay a provider or another party in the subrogation process more than they are actually owed. Every overpaid dollar comes out of the client's pocket, and getting it back afterwards is slow and difficult. Verification before payment is far easier than recovery after it."
   },
   {
    "layout": "content",
@@ -349,18 +383,6 @@
     {
      "type": "p",
      "text": "By verifying lien balances, personal injury attorneys can negotiate lien reductions, if applicable, ensuring that the client receives the maximum amount possible from the settlement after all obligations are settled."
-    },
-    {
-     "type": "h",
-     "text": "How it works"
-    },
-    {
-     "type": "list",
-     "items": [
-      "1. A third party is owed for the injury",
-      "2. Its lien attaches to the settlement",
-      "3. It is paid before the client receives the rest"
-     ]
     }
    ],
    "notes": "The fourth purpose is maximizing client recovery. Once lien balances are verified, the attorneys can negotiate reductions where they apply. That is how the client ends up with the most money possible after every obligation is settled. You cannot negotiate a number you have not confirmed, so verification is the foundation for every reduction request that follows.",
@@ -383,35 +405,111 @@
     {
      "type": "p",
      "text": "Finalizing a settlement in a personal injury case often depends on resolving all liens. Accurate lien balance verification helps avoid delays in distributing settlement funds, as it ensures all parties receive the correct amount."
-    },
-    {
-     "type": "h",
-     "text": "How it works"
-    },
-    {
-     "type": "list",
-     "items": [
-      "Gross settlement",
-      "− Attorney fees and costs",
-      "− Liens and medical bills",
-      "= The client's net"
-     ]
     }
    ],
    "notes": "The last purpose is preventing settlement delays. Finalizing a settlement often depends on every lien being resolved. If a balance is wrong or unconfirmed, the funds sit in trust while we sort it out, and the client waits. Accurate verification up front means everyone receives the correct amount and the money moves on time. Delays are one of the most common client complaints, and this is how we avoid them."
   },
   {
-   "layout": "section",
-   "kicker": "Lien Verification",
-   "title": "Workflow",
+   "layout": "content",
+   "kicker": "Significance",
+   "title": "The Good Side of Liens: Care Now",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Liens enable clients to receive timely medical care for their injuries without the need for upfront payment. This ensures that individuals can focus on recovery rather than worrying about how to pay for necessary treatments."
+    },
+    {
+     "type": "p",
+     "text": "By allowing treatment without immediate costs, liens help alleviate the financial strain that often accompanies medical emergencies. This can be particularly crucial for clients who may not have health insurance or sufficient savings to cover medical expenses upfront."
+    }
+   ],
+   "notes": "First, liens give clients access to immediate medical treatment. Because of liens, clients can get timely care for their injuries without paying upfront. That lets them focus on recovering instead of worrying about how to pay for treatment. Remember this when you talk to providers. They took a risk by treating on a lien, and that is worth acknowledging in every conversation. Second, liens ease the financial burden. Treatment without immediate cost reduces the strain that usually comes with a medical emergency. That is especially important for clients who have no health insurance or not enough savings to pay medical expenses upfront. For many of our clients, a lien is the only reason they were able to get treated at all."
+  },
+  {
+   "layout": "content",
+   "kicker": "Significance",
+   "title": "The Good Side of Liens: Better Health",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Access to prompt medical care can lead to better health outcomes. Early treatment can prevent complications, reduce recovery time, and improve the overall prognosis, which is beneficial for both the client and the insurance providers involved."
+    }
+   ],
+   "notes": "Third, liens can improve health outcomes. Prompt care can prevent complications, shorten recovery time and improve the overall prognosis. That benefits the client, and it also benefits the insurance providers involved. So the lien system, when it works well, is good for everyone. Our part is to close it out accurately so providers keep trusting the process."
+  },
+  {
+   "layout": "content",
+   "kicker": "Significance",
+   "title": "The Good Side, in One Breath",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "While liens may initially appear burdensome, their significance lies in facilitating access to medical care, reducing financial stress, and improving health outcomes for clients without upfront out-of-pocket expenses. Understanding this importance can help clients navigate the complexities of medical liens with a more positive perspective."
+    }
+   ],
+   "notes": "To sum up significance: liens can look like a burden at first, especially when a client sees how much comes out of their settlement. But liens are what gave them access to care, reduced their financial stress and helped their health, all without upfront out-of-pocket costs. When you explain this to clients, it helps them see medical liens with a more positive perspective, and conversations go more smoothly.",
+   "check": {
+    "q": "What is the upside of a medical lien for a client?",
+    "options": [
+     "Care now, without paying up front",
+     "Care that is free forever",
+     "A larger police report"
+    ],
+    "answer": 0,
+    "why": "Explaining this makes liens easier to accept."
+   }
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Why Not Just Pay?",
+   "ask": "“Just pay what’s on the bills,” says somebody in the office. “It’s faster.” What do you say?",
+   "options": [
+    {
+     "text": "“If a bill’s already been paid, we’d be paying it twice, with Jane’s money.”",
+     "say": "And it’s hard to get it back. Nobody ever sends you a red letter that says “we owe YOU”.",
+     "ok": true
+    },
+    {
+     "text": "“All right. She’s waiting for her money.”",
+     "say": "She is. She’s also waiting for ALL of it."
+    },
+    {
+     "text": "“Hospitals always lie.”",
+     "say": "They don’t. They just forget to tell you when things change."
+    }
+   ],
    "blocks": [],
-   "notes": "Now let's look at the workflow. We will see where lien work sits in the life of a case, from the date of loss through disbursement, and then the specific steps a specialist follows when verifying liens. Keep the five stages of a case in mind as we go.",
-   "subtitle": "Lien Balance Verification"
+   "notes": "Just pay what's on the bills, says somebody in the office. It's faster. What do you say?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lien Verification, Day 1",
+   "title": "Where Are We?",
+   "place": "Manila · Tuesday, 11:40 PM",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia draws a line on a piece of paper. On the left, she writes “the crash”. On the right, she draws a piano."
+    }
+   ],
+   "notes": "It's almost midnight in Manila. Mia draws a line on a piece of paper. On the left, she writes, the crash. On the right, she draws a small piano. It looks like a cow, but she knows what it is. And between them, she writes everything that has to happen. The treatment. The settlement. The checking. The asking for less. The paying. She puts her finger on the place where Jane is today. It's just after the settlement. And there's one box between Jane and everybody who wants to be paid. It says, check.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Here’s Jane. Here’s the piano. And here’s ME."
+    }
+   ],
+   "part": "Clue 3: Where are we in the case?"
   },
   {
    "layout": "content",
    "kicker": "Workflow",
-   "title": "The Process",
+   "title": "The Five Stages of a Case",
    "blocks": [
     {
      "type": "p",
@@ -422,31 +520,18 @@
      "items": [
       "1. Case Set Up",
       "2. Treatment",
-      "3. Settlement"
-     ]
-    }
-   ],
-   "notes": "Here is the life of a case, starting from the date of loss, the day of the accident. From there the case is set up, the client goes through treatment, the case settles, liens are negotiated, and finally funds are disbursed. Our work in lien verification sits between settlement and disbursement, but it depends on everything recorded earlier, especially the treatment history and the date of loss itself."
-  },
-  {
-   "layout": "content",
-   "kicker": "Workflow",
-   "title": "The Process (continued)",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
+      "3. Settlement",
       "4. Lien Negotiation",
       "5. Disbursement"
      ]
     }
    ],
-   "notes": "After settlement come lien negotiation and then disbursement. Our work in lien verification sits between settlement and disbursement, but it depends on everything recorded earlier, especially the treatment history and the date of loss itself."
+   "notes": "Here is the life of a case, starting from the date of loss, the day of the accident. From there the case is set up, the client goes through treatment, the case settles, liens are negotiated, and finally funds are disbursed. Our work in lien verification sits between settlement and disbursement, but it depends on everything recorded earlier, especially the treatment history and the date of loss itself. After settlement come lien negotiation and then disbursement. Our work in lien verification sits between settlement and disbursement, but it depends on everything recorded earlier, especially the treatment history and the date of loss itself."
   },
   {
    "layout": "content",
    "kicker": "Workflow",
-   "title": "The Process: Lien Verification Steps",
+   "title": "Inside Lien Work: Six Steps",
    "blocks": [
     {
      "type": "p",
@@ -512,98 +597,62 @@
   {
    "layout": "content",
    "kicker": "Purpose",
-   "title": "Non-Negotiables",
+   "title": "Four Things That You Always Do",
    "blocks": [
     {
      "type": "list",
      "items": [
       "1. Accurately identify and compile liens.",
-      "2. Verify the liens."
-     ]
-    }
-   ],
-   "notes": "These are the non-negotiables, the four things that must happen on every file without exception. First, accurately identify and compile the liens. Second, verify them. Third, resolve any discrepancies you find. Fourth, conduct an accurate final review before anything is paid. Skipping any one of these is how overpayments, missed liens and delays happen. If you are short on time, these four still get done."
-  },
-  {
-   "layout": "content",
-   "kicker": "Purpose",
-   "title": "Non-Negotiables (continued)",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
+      "2. Verify the liens.",
       "3. Resolve any discrepancies.",
       "4. Conduct an accurate final review."
      ]
     }
    ],
-   "notes": "Continuing the non-negotiables: third, resolve any discrepancies you find, and fourth, conduct an accurate final review before anything is paid. Skipping any one of these is how overpayments, missed liens and delays happen. If you are short on time, these four still get done."
-  },
-  {
-   "layout": "section",
-   "kicker": "Framework",
-   "title": "Medical Liens",
-   "blocks": [],
-   "notes": "Let's turn to the framework for medical liens. This is the simple life cycle of a medical lien, from treatment through payment to the client's disbursement. Once you see the cycle, you will know where any lien in a file currently stands. Each stage gets its own slide.",
-   "subtitle": "Framework"
+   "notes": "These are the non-negotiables, the four things that must happen on every file without exception. First, accurately identify and compile the liens. Second, verify them. Third, resolve any discrepancies you find. Fourth, conduct an accurate final review before anything is paid. Skipping any one of these is how overpayments, missed liens and delays happen. If you are short on time, these four still get done. Continuing the non-negotiables: third, resolve any discrepancies you find, and fourth, conduct an accurate final review before anything is paid. Skipping any one of these is how overpayments, missed liens and delays happen. If you are short on time, these four still get done."
   },
   {
    "layout": "content",
    "kicker": "Framework",
-   "title": "1. Medical Treatment",
+   "title": "The Life of a Medical Lien",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Medical Treatment and Services Provided",
+      "2. Lien Established",
+      "3. Case Settlement",
+      "4. Lien Payment",
+      "5. Disbursement"
+     ]
+    }
+   ],
+   "notes": "Here is the whole framework in one view. Medical treatment and services are provided, the lien is established, the case settles, the liens are paid, and then the client's share is disbursed. Five stages, always in this order. When you open any file, ask yourself which stage it is in. That tells you what has already happened and what needs to happen next. The framework finishes with lien payment and then disbursement to the client. Five stages, always in this order. When you open any file, ask yourself which stage it is in."
+  },
+  {
+   "layout": "content",
+   "kicker": "Framework",
+   "title": "Treatment, and Then a Lien",
    "blocks": [
     {
      "type": "p",
      "text": "After an injury, the client receives medical care, which is often covered by health insurance, or the providers agree to delay payment until the personal injury case is resolved."
-    }
-   ],
-   "notes": "Stage one is medical treatment. After the injury, the client receives care. That care is often covered by health insurance, or the providers agree to delay payment until the personal injury case is resolved. Either way, someone has paid or is waiting to be paid, and that is where the lien begins. Knowing which of the two applies tells you who to contact later."
-  },
-  {
-   "layout": "content",
-   "kicker": "Framework",
-   "title": "2. Lien Established",
-   "blocks": [
+    },
     {
      "type": "p",
      "text": "The healthcare providers or insurers file a lien against the future settlement to ensure they are repaid once the client receives compensation for the injury."
-    },
-    {
-     "type": "h",
-     "text": "How it works"
-    },
-    {
-     "type": "list",
-     "items": [
-      "1. A third party is owed for the injury",
-      "2. Its lien attaches to the settlement",
-      "3. It is paid before the client receives the rest"
-     ]
     }
    ],
-   "notes": "Stage two is the lien being established. The healthcare providers or insurers file a lien against the future settlement, so they are repaid once the client receives compensation for the injury. At this point the lien is a claim on money that does not exist yet. Our job is to make sure every one of these claims is on our list."
+   "notes": "Stage one is medical treatment. After the injury, the client receives care. That care is often covered by health insurance, or the providers agree to delay payment until the personal injury case is resolved. Either way, someone has paid or is waiting to be paid, and that is where the lien begins. Knowing which of the two applies tells you who to contact later. Stage two is the lien being established. The healthcare providers or insurers file a lien against the future settlement, so they are repaid once the client receives compensation for the injury. At this point the lien is a claim on money that does not exist yet. Our job is to make sure every one of these claims is on our list."
   },
   {
    "layout": "content",
    "kicker": "Framework",
-   "title": "3. Case Settlement",
+   "title": "The Case Settles",
    "blocks": [
     {
      "type": "p",
      "text": "Once the personal injury case reaches a resolution, the settlement or court award is granted."
-    },
-    {
-     "type": "h",
-     "text": "How it works"
-    },
-    {
-     "type": "list",
-     "items": [
-      "Gross settlement",
-      "− Attorney fees and costs",
-      "− Liens and medical bills",
-      "= The client's net"
-     ]
     }
    ],
    "notes": "Stage three is case settlement. Once the personal injury case reaches a resolution, the settlement or court award is granted. Now there is a real sum of money that the liens attach to. This is the moment when verified balances become urgent, because the client is waiting for their share and lienholders are waiting for theirs."
@@ -611,71 +660,75 @@
   {
    "layout": "content",
    "kicker": "Framework",
-   "title": "4. Lien Payment",
+   "title": "The Liens Are Paid, and Then the Client",
    "blocks": [
     {
      "type": "p",
      "text": "Before the client receives their portion of the settlement, the lienholders must be reimbursed for the medical expenses or services they covered."
-    }
-   ],
-   "notes": "Stage four is lien payment. Before the client receives their portion of the settlement, the lienholders must be reimbursed for the medical expenses or services they covered. That order is fixed. The client is paid last, which is exactly why accurate, verified balances matter: every dollar we get right on the liens is a dollar the client can count on."
-  },
-  {
-   "layout": "content",
-   "kicker": "Framework",
-   "title": "5. Client Disbursement",
-   "blocks": [
+    },
     {
      "type": "p",
      "text": "After all liens are paid, the remaining funds from the settlement are disbursed to the client."
     }
    ],
-   "notes": "The final stage is client disbursement. After all liens are paid, the remaining funds from the settlement go to the client. This is the moment the client has been waiting for since the accident. If the earlier stages were done carefully, this step is simple and on time. If a lien was missed or misstated, this is where the problem surfaces, often with the client already expecting their check."
+   "notes": "Stage four is lien payment. Before the client receives their portion of the settlement, the lienholders must be reimbursed for the medical expenses or services they covered. That order is fixed. The client is paid last, which is exactly why accurate, verified balances matter: every dollar we get right on the liens is a dollar the client can count on. The final stage is client disbursement. After all liens are paid, the remaining funds from the settlement go to the client. This is the moment the client has been waiting for since the accident. If the earlier stages were done carefully, this step is simple and on time. If a lien was missed or misstated, this is where the problem surfaces, often with the client already expecting their check."
   },
   {
-   "layout": "content",
-   "kicker": "Framework",
-   "title": "Framework",
-   "blocks": [
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Too Early",
+   "ask": "A clinic tells you, “She owes $900.” Jane’s last visit there is next Thursday. Is $900 the final balance?",
+   "options": [
     {
-     "type": "list",
-     "items": [
-      "1. Medical Treatment and Services Provided",
-      "2. Lien Established",
-      "3. Case Settlement"
-     ]
+     "text": "Yes. They said so",
+     "say": "It’s true today. Then she’ll go again on Thursday."
+    },
+    {
+     "text": "No. Ask again after her last visit",
+     "say": "A balance from before the last visit isn’t the last balance. So always ask for the last day of treatment.",
+     "ok": true
+    },
+    {
+     "text": "Yes, if you’re quick",
+     "say": "You aren’t quicker than Thursday."
     }
    ],
-   "notes": "Here is the whole framework in one view. Medical treatment and services are provided, the lien is established, the case settles, the liens are paid, and then the client's share is disbursed. Five stages, always in this order. When you open any file, ask yourself which stage it is in. That tells you what has already happened and what needs to happen next."
-  },
-  {
-   "layout": "content",
-   "kicker": "Framework",
-   "title": "Framework (continued)",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "4. Lien Payment",
-      "5. Disbursement"
-     ]
-    }
-   ],
-   "notes": "The framework finishes with lien payment and then disbursement to the client. Five stages, always in this order. When you open any file, ask yourself which stage it is in."
-  },
-  {
-   "layout": "section",
-   "kicker": "Lien Verification",
-   "title": "How it Works",
    "blocks": [],
-   "notes": "Let's see how it works with real numbers. We will walk through a sample scenario and the settlement calculation, so you can see exactly how liens and fees come out of a settlement before the client's net is reached. Have a pen ready and follow along.",
-   "subtitle": "Lien Balance Verification",
-   "part": "The math and why it matters"
+   "notes": "A clinic tells you that she owes nine hundred dollars. But Jane's last visit there is next Thursday. So is that the final balance?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lien Verification, Day 1",
+   "title": "The Napkin",
+   "place": "Texas · Tuesday, 3:00 PM",
+   "art": {
+    "who": "jane",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Jane has done the sum on a napkin. Fifty thousand, take away everything. She’s done it four times. She doesn’t like the answer."
+    }
+   ],
+   "notes": "Jane has done the sum on a napkin, in a café across the street from her piano. She starts with fifty thousand. She takes away the lawyer's fee, and the costs. She takes away the three bills. She's done it four times, because she doesn't like the answer. Your sum is right, says Mia. It's a very good sum. It's just got old numbers in it. Let's look at how it works. And watch the third box. Because every dollar that comes out of that box goes straight to Jane.",
+   "say": [
+    {
+     "who": "jane",
+     "text": "I got $18,513. I had a CALCULATOR."
+    },
+    {
+     "who": "mia",
+     "text": "The sum’s right. The numbers are old."
+    }
+   ],
+   "part": "Clue 4: What does the client take home?"
   },
   {
    "layout": "content",
    "kicker": "Do the Math",
-   "title": "Sample Scenario",
+   "title": "An Example: A $25,000 Settlement",
    "blocks": [
     {
      "type": "p",
@@ -685,20 +738,7 @@
      "type": "list",
      "items": [
       "Medical Bills owed: $10,000.00",
-      "Miscellaneous Liens: $1,000.00"
-     ]
-    }
-   ],
-   "notes": "Let's do the math. The client's case settled for twenty-five thousand dollars. Medical bills owed are ten thousand, miscellaneous liens are one thousand, and attorney's fees are two thousand. Take all three from the settlement and the net proceeds for the client are twelve thousand dollars. Try it yourself: twenty-five thousand minus thirteen thousand. Notice how much the medical bills drive the result, which is why verifying them matters."
-  },
-  {
-   "layout": "content",
-   "kicker": "Do the Math",
-   "title": "Sample Scenario (continued)",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
+      "Miscellaneous Liens: $1,000.00",
       "Attorney's Fees: $2,000.00"
      ]
     },
@@ -707,44 +747,7 @@
      "text": "Net Proceeds for the Client: $12,000.00"
     }
    ],
-   "notes": "Add the attorney's fees of two thousand dollars to the ten thousand in medical bills and one thousand in miscellaneous liens. That is thirteen thousand dollars in deductions, leaving twelve thousand dollars in net proceeds for the client. Every deduction has to be a verified figure before this number is final."
-  },
-  {
-   "layout": "content",
-   "kicker": "Do the Math",
-   "title": "Settlement Calculation",
-   "blocks": [
-    {
-     "type": "h",
-     "text": "How it works"
-    },
-    {
-     "type": "list",
-     "items": [
-      "Gross settlement",
-      "− Attorney fees and costs",
-      "− Liens and medical bills",
-      "= The client's net"
-     ]
-    },
-    {
-     "type": "list",
-     "items": [
-      "1. Total Settlement Amount – This is the total amount awarded to the client after the settlement of their claim."
-     ]
-    }
-   ],
-   "notes": "Here is the settlement calculation step by step. Start with the total settlement amount. Subtract medical bills and expenses, the costs not covered under liens, such as out-of-pocket costs the client pays directly. Subtract liens, the amounts owed to lienholders like medical providers or financing companies. Then subtract attorney's fees, typically a percentage of the total settlement. What remains is the client's net, and every figure in it should be verified, not estimated.",
-   "check": {
-    "q": "What comes off the gross settlement to reach the client's net?",
-    "options": [
-     "Fees, costs, liens and bills",
-     "Only the attorney's fee",
-     "Only the medical bills"
-    ],
-    "answer": 0,
-    "why": "Miss one and the client's figure is wrong."
-   }
+   "notes": "Let's do the math. The client's case settled for twenty-five thousand dollars. Medical bills owed are ten thousand, miscellaneous liens are one thousand, and attorney's fees are two thousand. Take all three from the settlement and the net proceeds for the client are twelve thousand dollars. Try it yourself: twenty-five thousand minus thirteen thousand. Notice how much the medical bills drive the result, which is why verifying them matters. Add the attorney's fees of two thousand dollars to the ten thousand in medical bills and one thousand in miscellaneous liens. That is thirteen thousand dollars in deductions, leaving twelve thousand dollars in net proceeds for the client. Every deduction has to be a verified figure before this number is final."
   },
   {
    "layout": "content",
@@ -780,35 +783,349 @@
   {
    "layout": "content",
    "kicker": "Do the Math",
-   "title": "Settlement Calculation: Medical Bills and Expenses",
+   "title": "The Sum, Line by Line",
    "blocks": [
     {
      "type": "list",
      "items": [
-      "2. (−) Medical Bills and Expenses – The costs incurred for medical treatments that may not be covered under liens, such as out-of-pocket expenses or costs that must be paid directly by the client."
+      "1. Total Settlement Amount – This is the total amount awarded to the client after the settlement of their claim.",
+      "2. (−) Medical Bills and Expenses – The costs incurred for medical treatments that may not be covered under liens, such as out-of-pocket expenses or costs that must be paid directly by the client.",
+      "3. (−) Liens – The amounts owed to lienholders, such as medical providers or financing companies, which are deducted from the settlement before the client receives their portion.",
+      "4. (−) Attorney's Fees – The legal fees agreed upon, typically calculated as a percentage of the total settlement."
      ]
     }
    ],
-   "notes": "The second line of the calculation subtracts medical bills and expenses. These are costs not covered under liens, such as out-of-pocket expenses or costs the client must pay directly. Make sure these are not double-counted with the liens on the next line."
+   "notes": "Here is the settlement calculation step by step. Start with the total settlement amount. Subtract medical bills and expenses, the costs not covered under liens, such as out-of-pocket costs the client pays directly. Subtract liens, the amounts owed to lienholders like medical providers or financing companies. Then subtract attorney's fees, typically a percentage of the total settlement. What remains is the client's net, and every figure in it should be verified, not estimated. The second line of the calculation subtracts medical bills and expenses. These are costs not covered under liens, such as out-of-pocket expenses or costs the client must pay directly. Make sure these are not double-counted with the liens on the next line. The third line subtracts liens: the amounts owed to lienholders such as medical providers or financing companies. These are deducted before the client receives their portion, which is why every lien balance must be verified. The fourth line subtracts attorney's fees, the agreed legal fees, typically a percentage of the total settlement. What remains after all four lines is the client's net, and every figure in it should be verified, not estimated.",
+   "check": {
+    "q": "What comes off the gross settlement to reach the client's net?",
+    "options": [
+     "Fees, costs, liens and bills",
+     "Only the attorney's fee",
+     "Only the medical bills"
+    ],
+    "answer": 0,
+    "why": "Miss one and the client's figure is wrong."
+   }
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Where Does It Go?",
+   "ask": "You find out that one bill has already been paid. The liens go down by $4,850. Who gets that money?",
+   "options": [
+    {
+     "text": "The law firm",
+     "say": "The fee comes from the whole settlement. It doesn’t change."
+    },
+    {
+     "text": "The hospital",
+     "say": "They’ve had it once. They’d have to be very lucky."
+    },
+    {
+     "text": "The client",
+     "say": "Every dollar that leaves that box goes to Jane. That’s why you check each one.",
+     "ok": true
+    }
+   ],
+   "blocks": [],
+   "notes": "You find out that one of the bills has already been paid. So the liens go down by four thousand, eight hundred and fifty. Who gets that money?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lien Verification, Day 1",
+   "title": "Please Hold",
+   "place": "Manila · Wednesday, 12:15 AM",
+   "art": {
+    "who": "mia",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia calls the hospital. There’s music. It’s the same eleven seconds, again and again, on something like a flute."
+    },
+    {
+     "type": "p",
+     "text": "After forty minutes, a voice says, “Billing. We can’t tell you that.”"
+    }
+   ],
+   "notes": "Mia calls the hospital's billing department. There's music. It's the same eleven seconds, over and over, on something like a flute. After forty minutes, there's a voice. Billing, it says. And Mia asks about Jane Rivera. We can't tell you that, says the voice. And do you know what? The voice is right. It's Jane's private information. They don't know who Mia is. So this isn't somebody who's being difficult. It's somebody who's waiting for the right piece of paper. What do you need, asks Mia. And there's a small pause. Nobody usually asks that, says the voice.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "What would you need from me?"
+    },
+    {
+     "who": "mia",
+     "text": "…And who CHOSE that music?"
+    }
+   ],
+   "part": "Clue 5: How do you ask?"
   },
   {
    "layout": "content",
-   "kicker": "Do the Math",
-   "title": "Settlement Calculation: Liens",
+   "kicker": "The Process",
+   "title": "When Do You Start Checking?",
    "blocks": [
+    {
+     "type": "p",
+     "text": "Under the lien negotiation phase is when we initiate the lien balance verification process."
+    },
     {
      "type": "list",
      "items": [
-      "3. (−) Liens – The amounts owed to lienholders, such as medical providers or financing companies, which are deducted from the settlement before the client receives their portion."
+      "1. Settlement",
+      "2. Lien Verification",
+      "3. Lien Negotiation"
      ]
     }
    ],
-   "notes": "The third line subtracts liens: the amounts owed to lienholders such as medical providers or financing companies. These are deducted before the client receives their portion, which is why every lien balance must be verified."
+   "notes": "Here is where we start. The lien balance verification process is initiated under the lien negotiation phase. In other words, once the case has reached the point of negotiating liens, verifying the balances is the first thing we do. You cannot negotiate a lien until you know exactly what is owed, so verification always comes first within that phase. This slide shows the sequence. Settlement comes first, then lien verification, then lien negotiation. Verification sits right after the settlement and right before negotiation. That placement matters. If you skip verification and go straight to negotiating, you may be negotiating against the wrong number, and any reduction you win could still leave the client overpaying."
+  },
+  {
+   "layout": "content",
+   "kicker": "The Process",
+   "title": "Step 1: Collect the Records and the Coverage",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Ensure you receive all relevant medical records, including treatment details, procedures, and related bills for the injury. The documentation should be comprehensive."
+    },
+    {
+     "type": "p",
+     "text": "Collect information regarding the client's health insurance plan, paying particular attention to the coverage type, deductibles, and copayments."
+    },
+    {
+     "type": "callout",
+     "text": "If this information is not easily accessible, you may need to reach out to the insurance provider or to the client directly."
+    }
+   ],
+   "notes": "Step one is collecting coverage data. Start by making sure you have all the relevant medical records, including treatment details, procedures and related bills for the injury. The documentation should be comprehensive. A missing record often means a missing provider, and a missing provider means a lien that could surface after the client has been paid. Check the file against the treatment history. Next, collect information about the client's health insurance plan. Pay particular attention to the coverage type, the deductibles and the copayments, because these affect who paid what. If you cannot find this information easily in the file, reach out to the insurance provider or to the client directly. Do not guess at coverage. A wrong assumption here carries through every balance that follows."
+  },
+  {
+   "layout": "content",
+   "kicker": "The Process",
+   "title": "Identifying Potential Liens",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This would kick off the process of identifying any potential liens related to the medical treatment the client has received."
+    }
+   ],
+   "notes": "Once you have the medical records and the coverage information, you can start identifying any potential liens related to the client's medical treatment. Each provider who treated the client and each insurer that paid is a possible lienholder. This is where the list of liens for the file begins to take shape, and the next step is to confirm the details with each of them."
+  },
+  {
+   "layout": "content",
+   "kicker": "The Process",
+   "title": "Step 2: Ask for the Details",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Reach out to healthcare providers and insurers to request lien information. It's critical to contact them and obtain accurate and up-to-date balances, therefore all contact details of the facilities and insurances should always be verified and updated in your respective CMS."
+    },
+    {
+     "type": "p",
+     "text": "Providers may not readily share information with you over the phone. To gain access to the information you need, they might require additional documentation, such as a signed Release of Information form from the client in compliance with HIPAA."
+    }
+   ],
+   "notes": "Step two is obtaining lien details. Reach out to the healthcare providers and insurers and request lien information. You need accurate and up-to-date balances, not old figures from the intake file. That is why every facility's and insurer's contact details should always be verified and kept updated in your CMS. A wrong fax number or address can cost days on a closing. Be ready for this. Providers may not share information with you over the phone right away. To get what you need, they might ask for more documentation, such as a Release of Information form signed by the client, in compliance with HIPAA. This is normal and it protects the client's privacy. Having the signed form ready before you call saves a lot of back and forth."
+  },
+  {
+   "layout": "content",
+   "kicker": "The Process",
+   "title": "The Release of Information (ROI)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Release of Information (ROI) form is a legal document allowing a third party, like a healthcare provider or insurance company, to share personal information or records. In personal injury cases, it is used to obtain medical records and billing statements for claims processing, lien management, or settlement negotiations."
+    },
+    {
+     "type": "p",
+     "text": "When preparing the ROI, ensure that you accurately include the provider's information, the date of service, the client's index information, and their signature."
+    }
+   ],
+   "notes": "So what is a Release of Information form? It is a legal document that allows a third party, such as a healthcare provider or insurance company, to share personal information or records. In personal injury cases, we use it to obtain medical records and billing statements for claims processing, lien management and settlement negotiations. Make sure the one in the file is signed and current before you rely on it. When you prepare the ROI, four things must be accurate: the provider's information, the date of service, the client's index information, and the client's signature. If any of these is wrong or missing, the provider can reject the form, and you lose days waiting for a corrected one. Take a moment to check each item against the file before the form goes out."
+  },
+  {
+   "layout": "content",
+   "kicker": "The Process",
+   "title": "Send Both Forms, and Ask Who Handles It",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You should send both the Balance Verification Request Form and the ROI Form through email or fax, based on the provider's preferences."
+    },
+    {
+     "type": "p",
+     "text": "If a lien exists, ask if there is a third-party handler managing the balances. Get the name and contact information of the handler, if applicable."
+    }
+   ],
+   "notes": "Send the balance verification request form and the ROI form together, by email or by fax, whichever the provider prefers. Sending them together means the provider has everything needed to answer in one go. Ask which method they prefer when you call, and note it in the file so the next request goes the right way the first time. When a provider confirms that a lien exists, ask whether a third-party handler manages the balances. Some providers hand their lien accounts to outside companies. If so, get the handler's name and contact information. Otherwise you may send your request to the provider and wait, while the people who actually hold the balance never see it."
+  },
+  {
+   "layout": "content",
+   "kicker": "The Process",
+   "title": "The Balance Verification Request",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Following your conversation with the representative, you can now submit the Balance Verification Request via email or fax to the providers in order to confirm the clients' balances."
+    },
+    {
+     "type": "p",
+     "text": "Create the Balance Verification Form using the firm's CRM/CMS. If that option isn't available, you may need to draft the form from scratch. Additionally, consider requesting previously sent copies as references to assist you in preparing the request form."
+    }
+   ],
+   "notes": "Once you have spoken with the representative and know who handles the balance and how they want to receive requests, submit the balance verification request by email or fax to confirm the client's balance. The phone call sets things up. The written request is what produces the confirmed figure we rely on, so always follow the call with the request. Create the balance verification form using the firm's CRM or CMS. If that option is not available, you may need to draft the form from scratch. It also helps to ask for copies of previously sent forms to use as references. Using the system whenever you can keeps the format consistent and makes sure the request is saved with the case."
+  },
+  {
+   "layout": "content",
+   "kicker": "The Process",
+   "title": "Step 3: Follow Up",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Keeping track of your request's progress is a recommended practice to ensure you stay informed about your case."
+    },
+    {
+     "type": "p",
+     "text": "Maintaining regular communication with the lienholders enables you to assess costs and compare them against the policy limits of the party managing the liability."
+    }
+   ],
+   "notes": "Step three is follow up. Keep track of the progress of every request you send so you always know where your case stands. A request that goes out and is never chased is one of the most common reasons a closing stalls. Set yourself reminders, and when a provider has not answered, follow up rather than waiting. Regular communication with lienholders does more than chase answers. It lets you assess the costs as they build up and compare them against the policy limits of the party managing the liability. If the liens are approaching or exceeding those limits, the attorney needs to know early, because it affects settlement and any reductions we request."
+  },
+  {
+   "layout": "content",
+   "kicker": "The Process",
+   "title": "Get Confirmation and Save It",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Always make sure to get confirmation for every request you send, documents you received or any form of communication with the lienholders. Remember to save it on your CMS or drives for future references."
+    }
+   ],
+   "notes": "Always get confirmation for every request you send, every document you receive and any communication with lienholders. Then save it in your CMS or drives for future reference. If a lienholder later disputes what was agreed or when a request was sent, that saved confirmation is your proof. If it is not documented, assume it did not happen."
+  },
+  {
+   "layout": "content",
+   "kicker": "The Process",
+   "title": "Worked Example: The Request",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "\"Re: Patient Jane Rivera, DOB 04/12/1988, dates of service 09/08/2026 to 11/24/2026. Our office represents the patient for injuries from a 09/03/2026 accident. Please confirm in writing the current outstanding balance, any payments and adjustments applied, and whether a lien is asserted. A signed Release of Information is enclosed. Please reply by fax or email within 10 business days.\""
+    },
+    {
+     "type": "list",
+     "items": [
+      "Send to the provider's billing or lien department",
+      "Enclose the signed ROI (and LOR if they don't have it)",
+      "Log the date sent and calendar a follow-up",
+      "Save the written confirmation when it arrives"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "A phone confirmation is a start, but always ask for it in writing."
+    }
+   ],
+   "notes": "Here's a balance verification request. It identifies the patient, date of birth and dates of service, says the firm represents the patient for the accident, and asks for the current outstanding balance, payments and adjustments, and whether a lien is asserted, in writing. It encloses the signed release of information and asks for a reply within ten business days. Send it to the billing or lien department, log it, calendar a follow-up, and save the written confirmation. A phone confirmation is a start, but always ask for it in writing."
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Marcy Says",
+   "ask": "You call Core PT. “Marcy! It’s Mia.” She says, “For Jane? It’s $3,100. She’s paid some of it.” What do you do?",
+   "options": [
+    {
+     "text": "Write down $3,100. It’s Marcy!",
+     "say": "We love Marcy. But somebody else will read this file, and they’ve never met her."
+    },
+    {
+     "text": "Say thank you, and ask her to put it in writing, with the date",
+     "say": "“For you?” says Marcy. “Of course. How’s Sofia the oven?”",
+     "ok": true
+    },
+    {
+     "text": "Don’t believe her. The bill says $6,720",
+     "say": "The bill’s old. Marcy’s looking at the screen. She’s probably right, so let’s get it on paper."
+    }
+   ],
+   "blocks": [],
+   "notes": "You call Core PT, and it's your friend Marcy. For Jane, she says, it's three thousand one hundred. She's paid some of it. What do you do?",
+   "from": "marcy",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "Your turn",
+   "title": "Ask the Hospital",
+   "ask": "Write to the billing department at Metro ER. The patient is Jane Rivera, born 04/12/1988. The accident was on 09/03/2026. The signed release is attached. Turn all four lights green.",
+   "to": "Metro ER, Billing",
+   "start": "Hello, ",
+   "checks": [
+    {
+     "label": "Who the patient is, with the date of birth",
+     "any": "(rivera|jane)[\\s\\S]*(04/12/1988|4/12/1988|april 12|12 april)|(04/12/1988|4/12/1988|april 12|12 april)[\\s\\S]*(rivera|jane)"
+    },
+    {
+     "label": "The balance TODAY",
+     "any": "(current|today|outstanding|now|up.to.date)[\\s\\S]*(balance|owe)|(balance|owe)[\\s\\S]*(current|today|outstanding|now|up.to.date)"
+    },
+    {
+     "label": "Any payments or adjustments",
+     "any": "payment|adjust|paid"
+    },
+    {
+     "label": "In writing, and the release is attached",
+     "any": "(writing|written|by (email|fax))[\\s\\S]*(release|roi|attach|enclos)|(release|roi|attach|enclos)[\\s\\S]*(writing|written|by (email|fax))"
+    }
+   ],
+   "model": "Our office represents Jane Rivera, date of birth 04/12/1988, for injuries from an accident on 09/03/2026. Could you please confirm her current balance, with any payments and adjustments, and tell us if you’re claiming a lien? Her signed Release of Information is attached. Please reply in writing, by email or fax, within 10 business days. Thank you for your help.",
+   "blocks": [],
+   "notes": "Now it's your turn. Write to the billing department at the hospital. Tell them who the patient is, and give them her date of birth. Ask for the balance today, and not the one on the bill. Ask about payments and adjustments. And ask them to answer in writing. The signed release is attached, so tell them that. Nothing that you type here is sent or saved.",
+   "done": "They can answer that without calling you back. And you never have to hear the flute again.",
+   "part": "What Mia did, and your turn"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lien Verification, Day 1",
+   "title": "The Answer",
+   "place": "Texas · Wednesday, March 10",
+   "art": {
+    "who": "jane",
+    "mood": "happy",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The hospital’s letter is one line long. “Current balance: $0.00. Paid by insurance.”"
+    },
+    {
+     "type": "p",
+     "text": "“I TOLD you,” says Jane."
+    }
+   ],
+   "notes": "So here's the answer. Nothing. If you said that, you were right, and so was Jane. The hospital's letter comes on Wednesday, the tenth of March, and it's one line long. Current balance, zero dollars. Paid by insurance. They paid it in October. Nobody was lying. The red bill was just older than the payment. And in the next few days, the others come in too. Core PT, three thousand one hundred. The X-ray place, two thousand four hundred. It isn't thirteen thousand nine hundred and seventy any more. It's five thousand five hundred. Look at the next slide, and look at the last line. Eight thousand, four hundred and seventy dollars. That's a piano, and a taxi for the piano.",
+   "say": [
+    {
+     "who": "jane",
+     "text": "I told you! I TOLD everybody!"
+    },
+    {
+     "who": "mia",
+     "text": "You did. And now it’s on paper."
+    }
+   ],
+   "mood": "win"
   },
   {
    "layout": "content",
    "kicker": "Do the Math",
-   "title": "Worked Example: Why Verified Balances Matter",
+   "title": "The Same Settlement, With Today’s Numbers",
    "blocks": [
     {
      "type": "cards",
@@ -848,364 +1165,6 @@
   },
   {
    "layout": "content",
-   "kicker": "Do the Math",
-   "title": "Settlement Calculation: Attorney's Fees",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "4. (−) Attorney's Fees – The legal fees agreed upon, typically calculated as a percentage of the total settlement."
-     ]
-    }
-   ],
-   "notes": "The fourth line subtracts attorney's fees, the agreed legal fees, typically a percentage of the total settlement. What remains after all four lines is the client's net, and every figure in it should be verified, not estimated."
-  },
-  {
-   "layout": "content",
-   "kicker": "Do the Math",
-   "title": "Settlement to Total Net Disbursement",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "A diagram of the full calculation: the settlement, minus medical bills and expenses, minus liens, minus attorney's fees, equals the total net disbursement to the client."
-    }
-   ],
-   "notes": "This picture pulls the calculation together. Start with the settlement. Subtract medical bills and expenses, subtract liens, and subtract attorney's fees. What is left is the total net disbursement to the client. Keep this picture in your head whenever you prepare a net sheet. If any one of those three boxes is wrong, the client's number at the bottom is wrong too."
-  },
-  {
-   "layout": "section",
-   "kicker": "Lien Verification",
-   "title": "Significance",
-   "blocks": [],
-   "notes": "Now let's talk about significance. Liens are not only something we pay off at the end. They also do real good for clients during the case, and understanding that helps you speak with providers and clients with the right attitude.",
-   "subtitle": "Lien Balance Verification"
-  },
-  {
-   "layout": "content",
-   "kicker": "Significance",
-   "title": "Access to Immediate Medical Treatment",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Liens enable clients to receive timely medical care for their injuries without the need for upfront payment. This ensures that individuals can focus on recovery rather than worrying about how to pay for necessary treatments."
-    }
-   ],
-   "notes": "First, liens give clients access to immediate medical treatment. Because of liens, clients can get timely care for their injuries without paying upfront. That lets them focus on recovering instead of worrying about how to pay for treatment. Remember this when you talk to providers. They took a risk by treating on a lien, and that is worth acknowledging in every conversation."
-  },
-  {
-   "layout": "content",
-   "kicker": "Significance",
-   "title": "Mitigation of Financial Burden",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "By allowing treatment without immediate costs, liens help alleviate the financial strain that often accompanies medical emergencies. This can be particularly crucial for clients who may not have health insurance or sufficient savings to cover medical expenses upfront."
-    }
-   ],
-   "notes": "Second, liens ease the financial burden. Treatment without immediate cost reduces the strain that usually comes with a medical emergency. That is especially important for clients who have no health insurance or not enough savings to pay medical expenses upfront. For many of our clients, a lien is the only reason they were able to get treated at all."
-  },
-  {
-   "layout": "content",
-   "kicker": "Significance",
-   "title": "Improved Health Outcomes",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Access to prompt medical care can lead to better health outcomes. Early treatment can prevent complications, reduce recovery time, and improve the overall prognosis, which is beneficial for both the client and the insurance providers involved."
-    }
-   ],
-   "notes": "Third, liens can improve health outcomes. Prompt care can prevent complications, shorten recovery time and improve the overall prognosis. That benefits the client, and it also benefits the insurance providers involved. So the lien system, when it works well, is good for everyone. Our part is to close it out accurately so providers keep trusting the process."
-  },
-  {
-   "layout": "content",
-   "kicker": "Significance",
-   "title": "Significance",
-   "blocks": [
-    {
-     "type": "callout",
-     "text": "While liens may initially appear burdensome, their significance lies in facilitating access to medical care, reducing financial stress, and improving health outcomes for clients without upfront out-of-pocket expenses. Understanding this importance can help clients navigate the complexities of medical liens with a more positive perspective."
-    }
-   ],
-   "notes": "To sum up significance: liens can look like a burden at first, especially when a client sees how much comes out of their settlement. But liens are what gave them access to care, reduced their financial stress and helped their health, all without upfront out-of-pocket costs. When you explain this to clients, it helps them see medical liens with a more positive perspective, and conversations go more smoothly.",
-   "check": {
-    "q": "What is the upside of a medical lien for a client?",
-    "options": [
-     "Care now, without paying up front",
-     "Care that is free forever",
-     "A larger police report"
-    ],
-    "answer": 0,
-    "why": "Explaining this makes liens easier to accept."
-   }
-  },
-  {
-   "layout": "section",
-   "kicker": "Lien Verification",
-   "title": "Mainstream",
-   "blocks": [],
-   "notes": "Now we move into the mainstream of our work, the actual lien balance verification process. From here on, we go step by step through what you do on a file, starting with when the process begins. This is the heart of your daily work.",
-   "subtitle": "Lien Balance Verification",
-   "part": "The process, step by step"
-  },
-  {
-   "layout": "content",
-   "kicker": "The Process",
-   "title": "The Process",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Under the lien negotiation phase is when we initiate the lien balance verification process."
-    }
-   ],
-   "notes": "Here is where we start. The lien balance verification process is initiated under the lien negotiation phase. In other words, once the case has reached the point of negotiating liens, verifying the balances is the first thing we do. You cannot negotiate a lien until you know exactly what is owed, so verification always comes first within that phase."
-  },
-  {
-   "layout": "content",
-   "kicker": "The Process",
-   "title": "Settlement, Lien Verification, Lien Negotiation",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "1. Settlement",
-      "2. Lien Verification",
-      "3. Lien Negotiation"
-     ]
-    }
-   ],
-   "notes": "This slide shows the sequence. Settlement comes first, then lien verification, then lien negotiation. Verification sits right after the settlement and right before negotiation. That placement matters. If you skip verification and go straight to negotiating, you may be negotiating against the wrong number, and any reduction you win could still leave the client overpaying."
-  },
-  {
-   "layout": "content",
-   "kicker": "The Process",
-   "title": "Step 1: Collecting Coverage Data",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Ensure you receive all relevant medical records, including treatment details, procedures, and related bills for the injury. The documentation should be comprehensive."
-    }
-   ],
-   "notes": "Step one is collecting coverage data. Start by making sure you have all the relevant medical records, including treatment details, procedures and related bills for the injury. The documentation should be comprehensive. A missing record often means a missing provider, and a missing provider means a lien that could surface after the client has been paid. Check the file against the treatment history."
-  },
-  {
-   "layout": "content",
-   "kicker": "The Process",
-   "title": "Step 1: Collecting Coverage Data (continued)",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Collect information regarding the client's health insurance plan, paying particular attention to the coverage type, deductibles, and copayments."
-    },
-    {
-     "type": "callout",
-     "text": "If this information is not easily accessible, you may need to reach out to the insurance provider or to the client directly."
-    }
-   ],
-   "notes": "Next, collect information about the client's health insurance plan. Pay particular attention to the coverage type, the deductibles and the copayments, because these affect who paid what. If you cannot find this information easily in the file, reach out to the insurance provider or to the client directly. Do not guess at coverage. A wrong assumption here carries through every balance that follows."
-  },
-  {
-   "layout": "content",
-   "kicker": "The Process",
-   "title": "Identifying Potential Liens",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "This would kick off the process of identifying any potential liens related to the medical treatment the client has received."
-    },
-    {
-     "type": "h",
-     "text": "How it works"
-    },
-    {
-     "type": "list",
-     "items": [
-      "1. A third party is owed for the injury",
-      "2. Its lien attaches to the settlement",
-      "3. It is paid before the client receives the rest"
-     ]
-    }
-   ],
-   "notes": "Once you have the medical records and the coverage information, you can start identifying any potential liens related to the client's medical treatment. Each provider who treated the client and each insurer that paid is a possible lienholder. This is where the list of liens for the file begins to take shape, and the next step is to confirm the details with each of them."
-  },
-  {
-   "layout": "content",
-   "kicker": "The Process",
-   "title": "Step 2: Obtain Lien Details",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Reach out to healthcare providers and insurers to request lien information. It's critical to contact them and obtain accurate and up-to-date balances, therefore all contact details of the facilities and insurances should always be verified and updated in your respective CMS."
-    }
-   ],
-   "notes": "Step two is obtaining lien details. Reach out to the healthcare providers and insurers and request lien information. You need accurate and up-to-date balances, not old figures from the intake file. That is why every facility's and insurer's contact details should always be verified and kept updated in your CMS. A wrong fax number or address can cost days on a closing."
-  },
-  {
-   "layout": "content",
-   "kicker": "The Process",
-   "title": "Step 2: Obtain Lien Details (continued)",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Providers may not readily share information with you over the phone. To gain access to the information you need, they might require additional documentation, such as a signed Release of Information form from the client in compliance with HIPAA."
-    }
-   ],
-   "notes": "Be ready for this. Providers may not share information with you over the phone right away. To get what you need, they might ask for more documentation, such as a Release of Information form signed by the client, in compliance with HIPAA. This is normal and it protects the client's privacy. Having the signed form ready before you call saves a lot of back and forth."
-  },
-  {
-   "layout": "content",
-   "kicker": "The Process",
-   "title": "Release of Information (ROI) Form",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "A Release of Information (ROI) form is a legal document allowing a third party, like a healthcare provider or insurance company, to share personal information or records. In personal injury cases, it is used to obtain medical records and billing statements for claims processing, lien management, or settlement negotiations."
-    }
-   ],
-   "notes": "So what is a Release of Information form? It is a legal document that allows a third party, such as a healthcare provider or insurance company, to share personal information or records. In personal injury cases, we use it to obtain medical records and billing statements for claims processing, lien management and settlement negotiations. Make sure the one in the file is signed and current before you rely on it."
-  },
-  {
-   "layout": "content",
-   "kicker": "The Process",
-   "title": "Preparing the ROI",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "When preparing the ROI, ensure that you accurately include the provider's information, the date of service, the client's index information, and their signature."
-    }
-   ],
-   "notes": "When you prepare the ROI, four things must be accurate: the provider's information, the date of service, the client's index information, and the client's signature. If any of these is wrong or missing, the provider can reject the form, and you lose days waiting for a corrected one. Take a moment to check each item against the file before the form goes out."
-  },
-  {
-   "layout": "content",
-   "kicker": "The Process",
-   "title": "Sending the Request and ROI",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "You should send both the Balance Verification Request Form and the ROI Form through email or fax, based on the provider's preferences."
-    }
-   ],
-   "notes": "Send the balance verification request form and the ROI form together, by email or by fax, whichever the provider prefers. Sending them together means the provider has everything needed to answer in one go. Ask which method they prefer when you call, and note it in the file so the next request goes the right way the first time."
-  },
-  {
-   "layout": "content",
-   "kicker": "The Process",
-   "title": "Third-Party Handlers",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "If a lien exists, ask if there is a third-party handler managing the balances. Get the name and contact information of the handler, if applicable."
-    }
-   ],
-   "notes": "When a provider confirms that a lien exists, ask whether a third-party handler manages the balances. Some providers hand their lien accounts to outside companies. If so, get the handler's name and contact information. Otherwise you may send your request to the provider and wait, while the people who actually hold the balance never see it."
-  },
-  {
-   "layout": "content",
-   "kicker": "The Process",
-   "title": "Submitting the Balance Verification Request",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Following your conversation with the representative, you can now submit the Balance Verification Request via email or fax to the providers in order to confirm the clients' balances."
-    },
-    {
-     "type": "h",
-     "text": "How it works"
-    },
-    {
-     "type": "list",
-     "items": [
-      "1. Request the balance in writing",
-      "2. The lienholder confirms it",
-      "3. Record it in the CMS and tracker"
-     ]
-    }
-   ],
-   "notes": "Once you have spoken with the representative and know who handles the balance and how they want to receive requests, submit the balance verification request by email or fax to confirm the client's balance. The phone call sets things up. The written request is what produces the confirmed figure we rely on, so always follow the call with the request."
-  },
-  {
-   "layout": "content",
-   "kicker": "The Process",
-   "title": "Creating the Balance Verification Form",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Create the Balance Verification Form using the firm's CRM/CMS. If that option isn't available, you may need to draft the form from scratch. Additionally, consider requesting previously sent copies as references to assist you in preparing the request form."
-    }
-   ],
-   "notes": "Create the balance verification form using the firm's CRM or CMS. If that option is not available, you may need to draft the form from scratch. It also helps to ask for copies of previously sent forms to use as references. Using the system whenever you can keeps the format consistent and makes sure the request is saved with the case."
-  },
-  {
-   "layout": "content",
-   "kicker": "The Process",
-   "title": "Step 3: Follow Up",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Keeping track of your request's progress is a recommended practice to ensure you stay informed about your case."
-    }
-   ],
-   "notes": "Step three is follow up. Keep track of the progress of every request you send so you always know where your case stands. A request that goes out and is never chased is one of the most common reasons a closing stalls. Set yourself reminders, and when a provider has not answered, follow up rather than waiting."
-  },
-  {
-   "layout": "content",
-   "kicker": "The Process",
-   "title": "Regular Communication with Lienholders",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Maintaining regular communication with the lienholders enables you to assess costs and compare them against the policy limits of the party managing the liability."
-    }
-   ],
-   "notes": "Regular communication with lienholders does more than chase answers. It lets you assess the costs as they build up and compare them against the policy limits of the party managing the liability. If the liens are approaching or exceeding those limits, the attorney needs to know early, because it affects settlement and any reductions we request."
-  },
-  {
-   "layout": "content",
-   "kicker": "The Process",
-   "title": "Get Confirmation and Save It",
-   "blocks": [
-    {
-     "type": "callout",
-     "text": "Always make sure to get confirmation for every request you send, documents you received or any form of communication with the lienholders. Remember to save it on your CMS or drives for future references."
-    }
-   ],
-   "notes": "Always get confirmation for every request you send, every document you receive and any communication with lienholders. Then save it in your CMS or drives for future reference. If a lienholder later disputes what was agreed or when a request was sent, that saved confirmation is your proof. If it is not documented, assume it did not happen."
-  },
-  {
-   "layout": "content",
-   "kicker": "The Process",
-   "title": "Worked Example: A Balance Verification Request",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "\"Re: Patient Jane Rivera, DOB 04/12/1988, dates of service 09/08/2026 to 11/24/2026. Our office represents the patient for injuries from a 09/03/2026 accident. Please confirm in writing the current outstanding balance, any payments and adjustments applied, and whether a lien is asserted. A signed Release of Information is enclosed. Please reply by fax or email within 10 business days.\""
-    }
-   ],
-   "notes": "Here's a balance verification request. It identifies the patient, date of birth and dates of service, says the firm represents the patient for the accident, and asks for the current outstanding balance, payments and adjustments, and whether a lien is asserted, in writing. It encloses the signed release of information and asks for a reply within ten business days."
-  },
-  {
-   "layout": "content",
-   "kicker": "The Process",
-   "title": "Worked Example: A Balance Verification Request (continued)",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Send to the provider's billing or lien department",
-      "Enclose the signed ROI (and LOR if they don't have it)",
-      "Log the date sent and calendar a follow-up",
-      "Save the written confirmation when it arrives"
-     ]
-    },
-    {
-     "type": "callout",
-     "text": "A phone confirmation is a start, but always ask for it in writing."
-    }
-   ],
-   "notes": "Send it to the billing or lien department, log it, calendar a follow-up, and save the written confirmation. A phone confirmation is a start, but always ask for it in writing."
-  },
-  {
-   "layout": "content",
    "kicker": "Before You Practice",
    "title": "Key Takeaways",
    "blocks": [
@@ -1220,8 +1179,7 @@
      ]
     }
    ],
-   "notes": "Before you practice, here are the points to remember. Verify what is owed today. The original bill is only a starting point. Get a written, dated balance from the billing or lien department. Money goes to fees and costs, then verified liens, then the client. Send a signed release with each request. Update the tracker as soon as a confirmation arrives.",
-   "part": "Practice and Knowledge Check"
+   "notes": "Before you practice, here are the points to remember. Verify what is owed today. The original bill is only a starting point. Get a written, dated balance from the billing or lien department. Money goes to fees and costs, then verified liens, then the client. Send a signed release with each request. Update the tracker as soon as a confirmation arrives."
   },
   {
    "layout": "practice",
@@ -1250,7 +1208,8 @@
      ]
     }
    ],
-   "notes": "Open the Skills Lab for this lesson's Practical. You'll sort lien types, order the payment flow, calculate a net with verified balances, fix a verification request, order the steps, and decide what counts as confirmation. Aim for eighty percent, then come back for the Knowledge Check."
+   "notes": "Open the Skills Lab for this lesson's Practical. You'll sort lien types, order the payment flow, calculate a net with verified balances, fix a verification request, order the steps, and decide what counts as confirmation. Aim for eighty percent, then come back for the Knowledge Check.",
+   "part": "Practicals and Knowledge Check"
   },
   {
    "layout": "practice",
@@ -1295,11 +1254,46 @@
    "notes": "This is your Knowledge Check for Lien Balance Verification · Day 1. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
-   "layout": "section",
-   "kicker": "Lien Verification",
-   "title": "Thank You!",
-   "blocks": [],
-   "notes": "That brings us to the end of Day 1. We covered what lien balance verification is, the types of liens, the purpose and framework, the math, and the first three steps of the process. Take a moment to note your questions, and we will pick up from here next session."
+   "layout": "scene",
+   "kicker": "Lien Verification, Day 1",
+   "title": "Dinner Time",
+   "place": "Texas · Wednesday, 7:10 PM",
+   "art": {
+    "who": "jane",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Jane is eating soup when the phone rings. It’s a man called Mr. Pike. “You owe $1,223.21,” he says. “For the ambulance.”"
+    },
+    {
+     "type": "p",
+     "text": "But the ambulance company wrote to us today. Their letter says ZERO."
+    }
+   ],
+   "notes": "Well done. You asked one good question, and you found a piano. That evening, Jane's eating soup, and the phone rings. It's a man called Mr Pike. He's very polite. You owe one thousand, two hundred and twenty-three dollars, and twenty-one cents, he says. It's for the ambulance. And Jane puts down her spoon. Because the ambulance company wrote to us this morning. We've got their letter. It's signed, and it's dated. And it says, zero. So one of them must be wrong. Mustn't they? That's the next lesson.",
+   "say": [
+    {
+     "who": "jane",
+     "text": "He knew my NAME, Mia."
+    },
+    {
+     "who": "mia",
+     "text": "But I’ve got a letter. It says zero!"
+    }
+   ]
   }
- ]
+ ],
+ "story": {
+  "question": "The bill is red, and it says $4,850. Jane says that it’s been paid. So what does she really owe?",
+  "clues": [
+   "A bill is a photograph. Ask what’s owed today.",
+   "An old number costs the client real money. Check every one.",
+   "It isn’t final until the last visit is over.",
+   "Every dollar that comes off the liens goes to the client.",
+   "Send the release, ask in writing, and get the answer in writing."
+  ]
+ }
 }

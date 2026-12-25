@@ -5,54 +5,132 @@
  "slides": [
   {
    "layout": "cover",
-   "kicker": "Lien Verification · Day 2",
-   "title": "Medical Lien Balance Verification Training",
-   "subtitle": "Day 2",
+   "kicker": "Lien Verification Suite · Lesson 2",
+   "title": "Zero Dollars",
+   "art": {
+    "who": "jane",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "subtitle": "Checking liens, day 2: one ambulance, two answers, and both of them on paper",
    "blocks": [],
-   "notes": "Welcome to day two of Medical Lien Balance Verification training. Yesterday set the foundation, and today we get practical. We will walk through how a lien balance verification request is built and sent, how to create and save it in the case management system, the best practices that go with it, the Final Lien Ledger, and how we track every balance so nothing is missed before the case closes.",
-   "part": "Requesting a balance"
+   "part": "Mr. Pike",
+   "notes": "Welcome to lesson two. Jane Rivera owes the ambulance company nothing. We've got a letter that says so. It's signed, and it's dated the tenth of March. And Jane Rivera owes one thousand, two hundred and twenty-three dollars, and twenty-one cents, for the same ambulance. A man called Mr Pike says so. He's got the date, and he's got her name, and he's got a file number. By the end of this lesson, you'll know how to send a request that nobody can send back, how to save it where people can find it, and what a final balance has to show. And you'll know how two different numbers can both be true."
+  },
+  {
+   "layout": "content",
+   "kicker": "The mystery",
+   "title": "Two Answers",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "zero-dollars",
+     "title": "How can it be zero, and $1,223.21?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you who's right, stop and take a guess."
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Who’s Right?",
+   "ask": "The ambulance company’s letter says $0. Mr. Pike says $1,223.21. It’s the same ambulance, on the same day.",
+   "options": [
+    {
+     "text": "The letter. Mr. Pike is a thief",
+     "say": "Hold on to that. Some people do that, so never pay from a phone call. But how did he know the exact date?"
+    },
+    {
+     "text": "Mr. Pike. The letter is a mistake",
+     "say": "Hold on to that. Somebody signed that letter. What did they look at before they signed it?"
+    },
+    {
+     "text": "They’re both right",
+     "say": "Hold on to that. It sounds impossible. What would have to happen to the money?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So who's right? Is it the letter, and Mr Pike is a thief? Is it Mr Pike, and the letter's a mistake? Or are they both right? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "kicker": "Lien Verification, Day 2",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The ambulance is one line on a long tracker. To fill in that line, you need five clues."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. What do you ask for?",
+      "2. How do you send it?",
+      "3. Where do you save it?",
+      "4. What does a final balance show?",
+      "5. Where did the balance go?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. The ambulance is just one line on a long tracker. But the money can't go out until every line is right. There are five clues. What do you ask for? How do you send it, so that it doesn't come back? Where do you save it? What does a final balance have to show? And where did the balance go?"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lien Verification, Day 2",
+   "title": "Ask Him Nicely",
+   "place": "Texas · Thursday, March 11",
+   "art": {
+    "who": "grace"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Tell Jane not to pay him,” says Grace. “And tell her not to shout at him, either.”"
+    },
+    {
+     "type": "p",
+     "text": "“Because he may be a thief?” “Because he may be RIGHT, dear.”"
+    }
+   ],
+   "notes": "Mia tells Grace about Mr Pike. First, says Grace, tell Jane not to pay him anything. Not on the phone, and not ever. And second, tell her not to shout at him. Because he may be a thief, asks Mia. Because he may be right, says Grace. We don't know yet. So we'll do with him what we do with everybody else. We'll ask him to write it down. People who are telling the truth don't mind that at all.",
+   "say": [
+    {
+     "who": "jane",
+     "text": "I’d already shouted. A little."
+    },
+    {
+     "who": "mia",
+     "text": "That’s all right. I’ll be extra nice."
+    }
+   ],
+   "part": "Clue 1: What do you ask for?"
   },
   {
    "layout": "content",
    "kicker": "Day 2",
-   "title": "Course Outline",
+   "title": "What You’ll Learn",
    "blocks": [
     {
      "type": "list",
      "items": [
       "Lien Balance Verification Request",
-      "Creating and Saving LBV"
-     ]
-    }
-   ],
-   "notes": "Here is our outline for today. We start with the Lien Balance Verification Request itself, what goes into it and how it moves. Then we look at creating and saving the LBV, which is our short name for the lien balance verification. After that, CMS navigation and best practices, and we finish with tracking. Keep these four parts in mind, because each one builds on the one before it."
-  },
-  {
-   "layout": "content",
-   "kicker": "Day 2",
-   "title": "Course Outline",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
+      "Creating and Saving LBV",
       "CMS Navigation and Best Practices",
       "Tracking"
      ]
     }
    ],
-   "notes": "The second half of today covers CMS navigation and best practices, and then tracking. Once the request is drafted, saved and sent, these are the habits that keep the file accurate in the system and make sure every balance is followed up until it is confirmed."
-  },
-  {
-   "layout": "section",
-   "kicker": "Medical Lien Balance Verification",
-   "title": "Lien Balance Verification Request",
-   "blocks": [],
-   "notes": "Our first section is the Lien Balance Verification Request. This is the written request we send to a lienholder asking them to confirm exactly what is owed on our client's account. On a settlement team, this number feeds directly into the client's net, so getting it right matters. Let's look at why we do it and then walk the process step by step."
+   "notes": "Here is our outline for today. We start with the Lien Balance Verification Request itself, what goes into it and how it moves. Then we look at creating and saving the LBV, which is our short name for the lien balance verification. After that, CMS navigation and best practices, and we finish with tracking. Keep these four parts in mind, because each one builds on the one before it. The second half of today covers CMS navigation and best practices, and then tracking. Once the request is drafted, saved and sent, these are the habits that keep the file accurate in the system and make sure every balance is followed up until it is confirmed."
   },
   {
    "layout": "content",
    "kicker": "Lien Balance Verification Request",
-   "title": "Process Flow",
+   "title": "Why We Ask",
    "blocks": [
     {
      "type": "p",
@@ -108,7 +186,7 @@
   {
    "layout": "content",
    "kicker": "Lien Balance Verification Request",
-   "title": "Process Flow",
+   "title": "What Goes in the Request",
    "subtitle": "Step 1: Gather Relevant Information",
    "blocks": [
     {
@@ -134,22 +212,13 @@
   {
    "layout": "content",
    "kicker": "Lien Balance Verification Request",
-   "title": "Process Flow",
+   "title": "Keep It Short, and Fill It In",
    "subtitle": "Step 2: Draft the Lien Balance Verification Request",
    "blocks": [
     {
      "type": "p",
      "text": "The request should be formal, concise, and provide the essential information needed by the lienholder to process the verification."
-    }
-   ],
-   "notes": "Step two is drafting the Lien Balance Verification request. Keep it formal and concise. The lienholder's billing team should be able to read it quickly and know whose account we are asking about and what we need back. Include the essential information from step one so they can process the verification without having to come back to us with questions."
-  },
-  {
-   "layout": "content",
-   "kicker": "Lien Balance Verification Request",
-   "title": "Process Flow",
-   "subtitle": "Step 2: Draft the Lien Balance Verification Request",
-   "blocks": [
+    },
     {
      "type": "list",
      "items": [
@@ -159,25 +228,12 @@
      ]
     }
    ],
-   "notes": "When you draft, start by preparing the request form for the client's balance. Fill out the necessary fields before it goes anywhere: date of service, account number, fax number, email and phone. And where you have already been in touch with a provider, send a confirmation email that builds on that prior correspondence, so the request connects to the conversation you already had."
+   "notes": "Step two is drafting the Lien Balance Verification request. Keep it formal and concise. The lienholder's billing team should be able to read it quickly and know whose account we are asking about and what we need back. Include the essential information from step one so they can process the verification without having to come back to us with questions. When you draft, start by preparing the request form for the client's balance. Fill out the necessary fields before it goes anywhere: date of service, account number, fax number, email and phone. And where you have already been in touch with a provider, send a confirmation email that builds on that prior correspondence, so the request connects to the conversation you already had."
   },
   {
    "layout": "content",
    "kicker": "Lien Balance Verification Request",
-   "title": "Process Flow",
-   "subtitle": "Collections Agencies",
-   "blocks": [
-    {
-     "type": "callout",
-     "text": "When contacting collections agencies regarding liens that have been sent to them, be sure to inquire about the clients' balances. Additionally, request an email or fax confirmation that clearly displays the clients' balances."
-    }
-   ],
-   "notes": "Sometimes a provider has sent the account to a collections agency. When that happens, the agency is who you contact about the balance. Ask specifically for the client's balance, and do not settle for a verbal figure. Request an email or fax confirmation that clearly displays the balance, so the file has written proof of what the agency says is owed."
-  },
-  {
-   "layout": "content",
-   "kicker": "Lien Balance Verification Request",
-   "title": "Request Letter for Lien Verification",
+   "title": "Inside the Request Letter",
    "blocks": [
     {
      "type": "p",
@@ -197,310 +253,65 @@
    }
   },
   {
-   "layout": "content",
-   "kicker": "Lien Balance Verification Request",
-   "title": "Process Flow",
-   "subtitle": "Step 3: Send the Lien Balance Verification Request",
-   "blocks": [
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "What’s Missing?",
+   "ask": "You write, “How much does Jane Rivera owe? Please reply soon.” What’s missing?",
+   "options": [
     {
-     "type": "p",
-     "text": "Send the request via certified mail, email, or fax (depending on the entity's preference), ensuring you have a record of the request for tracking and follow-up."
+     "text": "Nothing. It’s nice and short",
+     "say": "There may be four people called Jane Rivera. One of them broke a toe."
+    },
+    {
+     "text": "Her date of birth, the dates of treatment, and the account number",
+     "say": "Now they can find her in one minute, and nobody has to call you back.",
+     "ok": true
+    },
+    {
+     "text": "A sad story about the piano",
+     "say": "It’s a very good story. But the billing department has only got one box, and it says “DOB”."
     }
    ],
-   "notes": "Step three is sending the request. Use whatever method the lienholder prefers, whether that is certified mail, email or fax. Whichever you use, make sure you keep a record that it went out. That record is what lets you follow up with confidence and show exactly when the request was made, for example the fax confirmation sheet or the sent email saved to the file."
-  },
-  {
-   "layout": "content",
-   "kicker": "Lien Balance Verification Request",
-   "title": "Process Flow",
-   "subtitle": "Step 4: Review the Lienholder's Response",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Once you receive the response, review the balance details and ensure all charges are accurate and consistent with what has been documented in your records."
-    },
-    {
-     "type": "h",
-     "text": "How it works"
-    },
-    {
-     "type": "list",
-     "items": [
-      "Request the balance in writing",
-      "The lienholder confirms it",
-      "Record it in the CMS and tracker"
-     ]
-    }
-   ],
-   "notes": "Step four is reviewing the lienholder's response. Do not just copy the balance into the file. Review the balance details and make sure every charge is accurate and consistent with what is already documented in our records, such as treatment dates and payments we know about. If something does not match, that is a discrepancy to raise before the number is relied on."
-  },
-  {
-   "layout": "content",
-   "kicker": "Lien Balance Verification Request",
-   "title": "Process Flow",
-   "subtitle": "Step 4: Review the Lienholder's Response",
-   "blocks": [
-    {
-     "type": "callout",
-     "text": "If you received verified information via phone, proceed to sending a confirmation letter or email for documentation purposes."
-    },
-    {
-     "type": "h",
-     "text": "How it works"
-    },
-    {
-     "type": "list",
-     "items": [
-      "Request the balance in writing",
-      "The lienholder confirms it",
-      "Record it in the CMS and tracker"
-     ]
-    }
-   ],
-   "notes": "Sometimes a billing representative will verify the balance over the phone. That is helpful, but a phone call is not documentation. Follow up by sending a confirmation letter or email that puts what you were told in writing. That way the file has a record if the number is ever questioned later. Let's look at an example of that confirmation email next."
-  },
-  {
-   "layout": "content",
-   "kicker": "Lien Balance Verification Request",
-   "title": "Process Flow",
-   "subtitle": "Step 4: Review the Lienholder's Response",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Example of a confirmation email after a phone call: it names the provider, confirms the conversation, and states the accident date, the client's name, the balance given (here $0) and the date of birth. It closes by stating that if we do not hear otherwise within ten business days, the balance is treated as correct and final. The boxed fields are what you change each time."
-    }
-   ],
-   "notes": "This is an example of a confirmation email after a phone call. It names the provider, confirms the conversation, states the accident date, the client's name and the balance given, here zero dollars, along with the date of birth. Notice the closing line: if we do not hear otherwise within ten business days, we treat this as the correct and final balance. The boxed fields are what you change each time."
-  },
-  {
-   "layout": "content",
-   "kicker": "Lien Balance Verification Request",
-   "title": "Process Flow",
-   "subtitle": "Step 5: Negotiate if Necessary",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "If discrepancies are found or if the lien amount is higher than expected, engage in negotiations with the lienholder to resolve any issues or disputes."
-    },
-    {
-     "type": "h",
-     "text": "How it works"
-    },
-    {
-     "type": "list",
-     "items": [
-      "Gather the bills, records and hardship",
-      "Ask, with a reason and the math",
-      "Get the agreed amount in writing"
-     ]
-    }
-   ],
-   "notes": "Step five is negotiating if necessary. If the response shows discrepancies, or the lien amount is higher than expected, we engage with the lienholder to resolve the issue or dispute. Sometimes that simply means correcting an error. Other times it means a reduction request, which is covered in the reductions training. Always follow the firm's approval process and get any agreed amount in writing."
-  },
-  {
-   "layout": "section",
-   "kicker": "Medical Lien Balance Verification",
-   "title": "CMS Navigation and Best Practices",
    "blocks": [],
-   "notes": "Now we move into the case management system, or CMS. This section shows where the request is actually built and saved, with steps from Litify and Filevine. Your firm's system may look different, but the steps are the same idea: find the provider, pull the template, fill it in, send it, save it and document what you did.",
-   "part": "Using the CMS"
+   "notes": "You write, how much does Jane Rivera owe? Please reply soon. What's missing?",
+   "clue": 1
   },
   {
-   "layout": "content",
-   "kicker": "CMS Navigation",
-   "title": "Process Flow",
-   "subtitle": "Step 1",
+   "layout": "scene",
+   "kicker": "Lien Verification, Day 2",
+   "title": "Half a Signature",
+   "place": "Manila · Thursday, 11:50 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
    "blocks": [
     {
      "type": "p",
-     "text": "Access your CMS and navigate to the Meds Tab to locate the provider to whom you will be sending the request."
-    }
-   ],
-   "notes": "Step one in the CMS is opening the client's matter and going to the Meds Tab, where the treating providers are listed. Find the provider you are sending the request to, and confirm it is the right entity and location. Picking the wrong provider entry means the request goes to the wrong place or carries the wrong contact details."
-  },
-  {
-   "layout": "content",
-   "kicker": "CMS Navigation",
-   "title": "Process Flow",
-   "subtitle": "Reference: Litify",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "In Litify: the Medical Records list for a matter, showing each record's number, created date and provider. The record number is what you click to open each provider's record."
-    }
-   ],
-   "notes": "In Litify, open the Medical Records list for the matter. It has a line for each record, with each record's number, the date it was created and the provider. The record number is what you click to open each provider's record. Before you go further, make sure the record you open matches the provider you are requesting the balance from."
-  },
-  {
-   "layout": "content",
-   "kicker": "CMS Navigation",
-   "title": "The Process",
-   "subtitle": "Reference: Litify",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Extract the contact information of the facility we are verifying with."
-    }
-   ],
-   "notes": "Once you open the provider, extract the contact information of the facility we are verifying with. In this Litify example, the phone number is boxed on the account details. Also watch for banners like the red one at the top, which here gives an updated billing number. Using current contact details means your request reaches the right billing office the first time."
-  },
-  {
-   "layout": "content",
-   "kicker": "CMS Navigation",
-   "title": "The Process",
-   "subtitle": "Reference: Litify",
-   "blocks": [
-    {
-     "type": "callout",
-     "text": "After each call, summarize the conversation and outcomes in the case notes within your CMS."
-    }
-   ],
-   "notes": "After every call, summarize the conversation and outcome in the case notes within your CMS. In this Litify example, the call log has a subject, a call type, and a comments box, and you save it when done. A good note says who you spoke with and what you learned, so anyone picking up the file later knows exactly where the balance stands."
-  },
-  {
-   "layout": "content",
-   "kicker": "CMS Navigation",
-   "title": "Process Flow",
-   "subtitle": "Step 2",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Navigate to the Medical LOR & Lien Balance Verification section within the Meds Tab.",
-      "Then, proceed to the Lien BV for Provider and Lien Holder, and select the \"Lien BV v2 – Provider and Lien Holder (Date)\" template."
-     ]
-    }
-   ],
-   "notes": "Step two is selecting the template. Within the Meds Tab, go to the Medical LOR and Lien Balance Verification section. Then open Lien BV for Provider and Lien Holder and select the template called Lien BV v2, Provider and Lien Holder, with the date. Using the current template keeps every letter consistent and makes sure it asks for all the right fields."
-  },
-  {
-   "layout": "content",
-   "kicker": "CMS Navigation",
-   "title": "Process Flow",
-   "subtitle": "Step 2",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "The Medical LOR & Lien Balance Verification section in the Meds tab, with the Lien BV for Provider and Lien Holder area highlighted where the generated template appears."
+     "text": "The X-ray place has sent Jane’s release back. “Signature not legible.”"
     },
     {
-     "type": "callout",
-     "text": "Illustrated using Filevine; may vary depending on the firm's CMS."
+     "type": "p",
+     "text": "Mia opens the scan. Half of the signature is missing. In its place, there’s a cat’s foot."
     }
    ],
-   "notes": "Here is what that looks like in Filevine. The Medical LOR and Lien Balance Verification section sits in the Meds tab, and on the right is Lien BV for Provider and Lien Holder, where the generated template appears. Remember this is illustrated in Filevine, so the layout may be different in your firm's CMS."
-  },
-  {
-   "layout": "content",
-   "kicker": "CMS Navigation",
-   "title": "Process Flow",
-   "subtitle": "Step 3",
-   "blocks": [
+   "notes": "There's an email from the X-ray place. They've sent Jane's release form back. Signature not legible, it says. That means that they can't read it. So Mia opens the scan. The top's perfect. The date's perfect. And then, where the signature should be, there's half a signature, and a cat's foot. Jane had scanned it at home. The form was sent on the second of March. It's the eleventh now. So nine days have gone, because of a cat. And if Mia had looked at it for ten seconds before she sent it, she'd have seen the foot.",
+   "say": [
     {
-     "type": "p",
-     "text": "To download the file, use the dropdown arrow to the right or open the file and click the Download button in the upper right corner of the pop-up page."
-    }
-   ],
-   "notes": "Step three is downloading the file. Use the dropdown arrow to the right of the document, or open the file and click the download button in the upper right corner of the pop-up page. Either way works. The point is to get the generated letter onto your computer so you can complete it."
-  },
-  {
-   "layout": "content",
-   "kicker": "CMS Navigation",
-   "title": "Process Flow",
-   "subtitle": "Step 3",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Hit the Download key to start the download process."
+     "who": "jane",
+     "text": "His name’s Mozart. He likes the scanner. It’s warm."
     },
     {
-     "type": "callout",
-     "text": "Illustrated using Filevine; may vary depending on the firm's CMS."
+     "who": "mia",
+     "text": "Could you sign it again… in another room?"
     }
    ],
-   "notes": "Click the dropdown arrow next to the lien document. Open the menu and hit Download to start the download. The other options, like preview, rename and move, are there too, but for now all you need is the download. Again, this is Filevine, so your system's menu may look different."
+   "part": "Clue 2: How do you send it?"
   },
   {
    "layout": "content",
    "kicker": "CMS Navigation",
-   "title": "Process Flow",
-   "subtitle": "Step 4",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Launch the file in MS Word and update the highlighted fields with the accurate information."
-    }
-   ],
-   "notes": "Step four is completing the letter. Launch the downloaded file in Microsoft Word and update the highlighted fields with accurate information for this client and this provider. Do not leave any template placeholders behind. A leftover fax number or name from the template is one of the most common mistakes on these letters."
-  },
-  {
-   "layout": "content",
-   "kicker": "CMS Navigation",
-   "title": "Process Flow",
-   "subtitle": "Step 4",
-   "blocks": [
-    {
-     "type": "callout",
-     "text": "Ensure that your request is clear, professional, and contains all necessary information for the lienholder to process your verification request efficiently."
-    },
-    {
-     "type": "h",
-     "text": "How it works"
-    },
-    {
-     "type": "list",
-     "items": [
-      "Request the balance in writing",
-      "The lienholder confirms it",
-      "Record it in the CMS and tracker"
-     ]
-    }
-   ],
-   "notes": "Before it goes out, read the letter one more time. Make sure the request is clear, professional, and contains everything the lienholder needs to process it efficiently. If the billing office has to call us back to ask whose account this is, we have lost time on the case."
-  },
-  {
-   "layout": "content",
-   "kicker": "CMS Navigation",
-   "title": "Process Flow",
-   "subtitle": "Step 4",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Annotated example of a returned verification letter, highlighting the name of the medical provider, the name of the client, the last date of treatment, the final lien balance amount, and the date the document was signed."
-    }
-   ],
-   "notes": "This annotated example shows the key fields on a returned verification letter: the name of the medical provider, the name of the client, the last date of treatment, the final lien balance amount, and the date the document was signed. These are exactly the details you will check when a response comes back, so learn where they sit on the page."
-  },
-  {
-   "layout": "content",
-   "kicker": "CMS Navigation",
-   "title": "Process Flow",
-   "subtitle": "Step 5",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Send the letter to the appropriate entity."
-    }
-   ],
-   "notes": "Step five is sending the letter to the appropriate entity. That means the right provider, the right billing office, or the collections agency if the account has been sent there. Use the method the entity prefers and keep your proof of sending in the file."
-  },
-  {
-   "layout": "content",
-   "kicker": "CMS Navigation",
-   "title": "Process Flow",
-   "subtitle": "Step 5",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Sample healthcare provider balance verification form. It is marked as not a medical records or bills request, names the facility and the client, the date of loss and dates of service, and asks for total charges, insurance available, any insurance not billed, the amount already paid, and the payors on the account."
-    }
-   ],
-   "notes": "Here is a sample healthcare provider balance verification form. It is clearly marked as not a medical records or bills request, so the provider does not route it to records. It names the facility and the client, the date of loss and dates of service, and asks for total charges, insurance available, whether any insurance has not been billed, the amount already paid, and the payors on the account."
-  },
-  {
-   "layout": "content",
-   "kicker": "CMS Navigation",
-   "title": "Sample ROI Form",
+   "title": "What a Release Form Looks Like",
    "blocks": [
     {
      "type": "p",
@@ -535,74 +346,222 @@
   {
    "layout": "content",
    "kicker": "CMS Navigation",
-   "title": "Sample ROI Form",
+   "title": "Signed, and Sent the Way They Like It",
    "subtitle": "Process Flow",
    "blocks": [
     {
      "type": "callout",
      "text": "Ensure that the request is duly signed in compliance with HIPAA."
+    },
+    {
+     "type": "p",
+     "text": "Send the request via certified mail, email, or fax (depending on the entity's preference), ensuring you have a record of the request for tracking and follow-up."
     }
    ],
-   "notes": "This is the bottom of the authorization. Make sure the request is properly signed in compliance with HIPAA. Check the date line, the patient's name, date of birth and the signature. An unsigned or incomplete authorization is a common reason a provider refuses to release information, which delays the balance we need."
+   "notes": "This is the bottom of the authorization. Make sure the request is properly signed in compliance with HIPAA. Check the date line, the patient's name, date of birth and the signature. An unsigned or incomplete authorization is a common reason a provider refuses to release information, which delays the balance we need. Step three is sending the request. Use whatever method the lienholder prefers, whether that is certified mail, email or fax. Whichever you use, make sure you keep a record that it went out. That record is what lets you follow up with confidence and show exactly when the request was made, for example the fax confirmation sheet or the sent email saved to the file."
   },
   {
    "layout": "content",
    "kicker": "CMS Navigation",
-   "title": "Process Flow",
+   "title": "In the System: Find the Provider",
+   "subtitle": "Step 1",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Access your CMS and navigate to the Meds Tab to locate the provider to whom you will be sending the request."
+    }
+   ],
+   "notes": "Step one in the CMS is opening the client's matter and going to the Meds Tab, where the treating providers are listed. Find the provider you are sending the request to, and confirm it is the right entity and location. Picking the wrong provider entry means the request goes to the wrong place or carries the wrong contact details."
+  },
+  {
+   "layout": "content",
+   "kicker": "CMS Navigation",
+   "title": "Get the Contact Details, and Note Every Call",
+   "subtitle": "Reference: Litify",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Extract the contact information of the facility we are verifying with."
+    },
+    {
+     "type": "callout",
+     "text": "After each call, summarize the conversation and outcomes in the case notes within your CMS."
+    }
+   ],
+   "notes": "Once you open the provider, extract the contact information of the facility we are verifying with. In this Litify example, the phone number is boxed on the account details. Also watch for banners like the red one at the top, which here gives an updated billing number. Using current contact details means your request reaches the right billing office the first time. After every call, summarize the conversation and outcome in the case notes within your CMS. In this Litify example, the call log has a subject, a call type, and a comments box, and you save it when done. A good note says who you spoke with and what you learned, so anyone picking up the file later knows exactly where the balance stands."
+  },
+  {
+   "layout": "content",
+   "kicker": "CMS Navigation",
+   "title": "In the System: Choose the Template",
+   "subtitle": "Step 2",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Navigate to the Medical LOR & Lien Balance Verification section within the Meds Tab.",
+      "Then, proceed to the Lien BV for Provider and Lien Holder, and select the \"Lien BV v2 – Provider and Lien Holder (Date)\" template."
+     ]
+    }
+   ],
+   "notes": "Step two is selecting the template. Within the Meds Tab, go to the Medical LOR and Lien Balance Verification section. Then open Lien BV for Provider and Lien Holder and select the template called Lien BV v2, Provider and Lien Holder, with the date. Using the current template keeps every letter consistent and makes sure it asks for all the right fields."
+  },
+  {
+   "layout": "content",
+   "kicker": "CMS Navigation",
+   "title": "Download It, and Fill It In",
+   "subtitle": "Step 3",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "To download the file, use the dropdown arrow to the right or open the file and click the Download button in the upper right corner of the pop-up page."
+    },
+    {
+     "type": "p",
+     "text": "Launch the file in MS Word and update the highlighted fields with the accurate information."
+    }
+   ],
+   "notes": "Step three is downloading the file. Use the dropdown arrow to the right of the document, or open the file and click the download button in the upper right corner of the pop-up page. Either way works. The point is to get the generated letter onto your computer so you can complete it. Step four is completing the letter. Launch the downloaded file in Microsoft Word and update the highlighted fields with accurate information for this client and this provider. Do not leave any template placeholders behind. A leftover fax number or name from the template is one of the most common mistakes on these letters."
+  },
+  {
+   "layout": "content",
+   "kicker": "CMS Navigation",
+   "title": "Read It Once More, Then Send It",
+   "subtitle": "Step 4",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Ensure that your request is clear, professional, and contains all necessary information for the lienholder to process your verification request efficiently."
+    },
+    {
+     "type": "p",
+     "text": "Send the letter to the appropriate entity."
+    }
+   ],
+   "notes": "Before it goes out, read the letter one more time. Make sure the request is clear, professional, and contains everything the lienholder needs to process it efficiently. If the billing office has to call us back to ask whose account this is, we have lost time on the case. Step five is sending the letter to the appropriate entity. That means the right provider, the right billing office, or the collections agency if the account has been sent there. Use the method the entity prefers and keep your proof of sending in the file."
+  },
+  {
+   "layout": "content",
+   "kicker": "CMS Navigation",
+   "title": "What the Provider Fills In",
+   "subtitle": "Step 5",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Sample healthcare provider balance verification form. It is marked as not a medical records or bills request, names the facility and the client, the date of loss and dates of service, and asks for total charges, insurance available, any insurance not billed, the amount already paid, and the payors on the account."
+    }
+   ],
+   "notes": "Here is a sample healthcare provider balance verification form. It is clearly marked as not a medical records or bills request, so the provider does not route it to records. It names the facility and the client, the date of loss and dates of service, and asks for total charges, insurance available, whether any insurance has not been billed, the amount already paid, and the payors on the account."
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Ten Seconds",
+   "ask": "The form is ready to go. What do you do with the last ten seconds?",
+   "options": [
+    {
+     "text": "Open it, and look at the name, the date of birth, the signature and the date",
+     "say": "Ten seconds now, or nine days later. Mozart has made this a very easy choice.",
+     "ok": true
+    },
+    {
+     "text": "Send it. They’ll tell you if something’s wrong",
+     "say": "They will. In nine days."
+    },
+    {
+     "text": "Print it, and scan it again, to be safe",
+     "say": "Is there a cat in the room?"
+    }
+   ],
+   "blocks": [],
+   "notes": "The form is ready to go. What do you do with the last ten seconds?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lien Verification, Day 2",
+   "title": "final_FINAL2",
+   "place": "Texas · Friday, 10:00 AM",
+   "art": {
+    "who": "grace",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Dana needs the ambulance letter. There are four files in the folder: “scan”, “scan1”, “letter final” and “final_FINAL2”."
+    },
+    {
+     "type": "p",
+     "text": "“Which one is it?” asks Dana. Nobody knows."
+    }
+   ],
+   "notes": "On Friday morning, Dana needs the letter from the ambulance company. She's got two minutes before a meeting. And in the folder, there are four files. One of them's called scan. One's called scan one. One's called letter final. And one's called final, FINAL two. Which one is it, asks Dana. And nobody knows. It's the third one. But it took eleven minutes to find that out, and the meeting had already started. The letter wasn't lost. It just didn't have a name.",
+   "say": [
+    {
+     "who": "dana",
+     "text": "Who names a file “final_FINAL2”?"
+    },
+    {
+     "who": "mia",
+     "text": "…It was very late at night."
+    }
+   ],
+   "part": "Clue 3: Where do you save it?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Lien Balance Verification Request",
+   "title": "Read the Answer When It Comes",
+   "subtitle": "Step 4: Review the Lienholder's Response",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Once you receive the response, review the balance details and ensure all charges are accurate and consistent with what has been documented in your records."
+    }
+   ],
+   "notes": "Step four is reviewing the lienholder's response. Do not just copy the balance into the file. Review the balance details and make sure every charge is accurate and consistent with what is already documented in our records, such as treatment dates and payments we know about. If something does not match, that is a discrepancy to raise before the number is relied on."
+  },
+  {
+   "layout": "content",
+   "kicker": "CMS Navigation",
+   "title": "Five Things to Find on the Letter",
+   "subtitle": "Step 4",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Annotated example of a returned verification letter, highlighting the name of the medical provider, the name of the client, the last date of treatment, the final lien balance amount, and the date the document was signed."
+    }
+   ],
+   "notes": "This annotated example shows the key fields on a returned verification letter: the name of the medical provider, the name of the client, the last date of treatment, the final lien balance amount, and the date the document was signed. These are exactly the details you will check when a response comes back, so learn where they sit on the page."
+  },
+  {
+   "layout": "content",
+   "kicker": "CMS Navigation",
+   "title": "Save It Where the Firm Saves It",
    "subtitle": "Step 6",
    "blocks": [
     {
      "type": "p",
      "text": "Save the letter in your CMS or Drive, adhering to your firm's established protocols."
-    }
-   ],
-   "notes": "Step six is saving. Save the letter in your CMS or Drive, following the firm's established protocols for naming and location. A saved letter is your proof of what was asked and when, and it lets anyone on the team pick up the file and follow up if you are out."
-  },
-  {
-   "layout": "content",
-   "kicker": "CMS Navigation",
-   "title": "Process Flow",
-   "subtitle": "Step 6",
-   "blocks": [
+    },
     {
      "type": "p",
      "text": "Click the Processing Documents tab and upload the document."
     }
    ],
-   "notes": "Here is where the letter goes in this example. Open the Processing Documents folder and use the upload button to add the document. Saving it in the agreed folder means the settlement team always knows where to look for verification requests and responses."
+   "notes": "Step six is saving. Save the letter in your CMS or Drive, following the firm's established protocols for naming and location. A saved letter is your proof of what was asked and when, and it lets anyone on the team pick up the file and follow up if you are out. Here is where the letter goes in this example. Open the Processing Documents folder and use the upload button to add the document. Saving it in the agreed folder means the settlement team always knows where to look for verification requests and responses."
   },
   {
    "layout": "content",
    "kicker": "CMS Navigation",
-   "title": "Process Flow",
-   "subtitle": "Step 6",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Take a look at all the highlighted parts. This will allow you to update your data accordingly."
-    }
-   ],
-   "notes": "Now update the medical record. Look at all the highlighted parts on this screen: the balance verification requested date, the balance verified checkbox, the BV date and the BV notes, here saying the BV was uploaded in the workup processing folder. Then save. Keeping these fields current is what lets everyone see the status at a glance."
-  },
-  {
-   "layout": "content",
-   "kicker": "CMS Navigation",
-   "title": "Process Flow",
+   "title": "Write Down What You Did",
    "subtitle": "Step 7",
    "blocks": [
     {
      "type": "p",
      "text": "Document all actions taken as well as the pertinent information acquired."
-    }
-   ],
-   "notes": "Step seven is documentation. Record every action you took and the pertinent information you acquired along the way: when you sent the request, who you spoke with, and what balance you were given. If it is not documented, the next person on the file has no way of knowing it happened."
-  },
-  {
-   "layout": "content",
-   "kicker": "CMS Navigation",
-   "title": "Process Flow",
-   "subtitle": "Step 7",
-   "blocks": [
+    },
     {
      "type": "p",
      "text": "Record all relevant details about the lien, including the amount, lienholder, and any associated documentation and requests made for the client."
@@ -610,39 +569,86 @@
     {
      "type": "callout",
      "text": "Illustrated using Filevine; may vary depending on the firm's CMS."
-    }
-   ],
-   "notes": "Here, the lienholder's record shows a notes field where key instructions are recorded, in this example where reduction requests should be sent. Record all relevant details about the lien: the amount, the lienholder, any associated documentation, and the requests made for the client. This is Filevine, so your screen may differ."
-  },
-  {
-   "layout": "content",
-   "kicker": "CMS Navigation",
-   "title": "Process Flow",
-   "subtitle": "Step 7",
-   "blocks": [
+    },
     {
      "type": "p",
      "text": "Ensure all case documents, including lien verifications and payments, are complete and accurate."
-    },
-    {
-     "type": "callout",
-     "text": "Illustrated using Filevine; may vary depending on the firm's CMS."
     }
    ],
-   "notes": "This example shows the Liens field filled in with the verified date, the balance and the last day of treatment, and below it the final lien document saved with a clear name. Make sure all case documents, including lien verifications and payments, are complete and accurate before the case moves on."
+   "notes": "Step seven is documentation. Record every action you took and the pertinent information you acquired along the way: when you sent the request, who you spoke with, and what balance you were given. If it is not documented, the next person on the file has no way of knowing it happened. Here, the lienholder's record shows a notes field where key instructions are recorded, in this example where reduction requests should be sent. Record all relevant details about the lien: the amount, the lienholder, any associated documentation, and the requests made for the client. This is Filevine, so your screen may differ. This example shows the Liens field filled in with the verified date, the balance and the last day of treatment, and below it the final lien document saved with a clear name. Make sure all case documents, including lien verifications and payments, are complete and accurate before the case moves on."
   },
   {
-   "layout": "section",
-   "kicker": "Medical Lien Balance Verification",
-   "title": "Final Lien Ledger",
+   "layout": "content",
+   "kicker": "Tracking",
+   "title": "The Processing Documents Folder",
+   "subtitle": "Tracking",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Processing Documents folder inside the Settlement Workup, where ledgers and lien documents (e.g., a PIP ledger and subrogation ledgers) are stored."
+    }
+   ],
+   "notes": "Here is the Processing Documents folder inside the Settlement Workup, where ledgers and lien documents are stored, for example a PIP ledger and subrogation ledgers. Storing confirmations here, with clear names, is how the team finds the right document at settlement time."
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Name It",
+   "ask": "The ambulance letter came on March 10. What do you call the file?",
+   "options": [
+    {
+     "text": "“ambulance letter”",
+     "say": "Whose? From when? There will be nineteen of those by summer."
+    },
+    {
+     "text": "“IMPORTANT!!!”",
+     "say": "They’re all important. That’s why they’re in the folder."
+    },
+    {
+     "text": "“Rivera_​MetroEMS_​Balance​Verification_​2027-03-10”",
+     "say": "Who, where, what, and when. Dana could find that with her eyes closed.",
+     "ok": true
+    }
+   ],
    "blocks": [],
-   "notes": "Our next section is the Final Lien Ledger, the document that closes the loop on a lien. Once a balance has been verified and any negotiation is done, the ledger is how we confirm that every charge, payment and adjustment has been accounted for before the final payment goes out.",
-   "part": "The final lien ledger"
+   "notes": "The ambulance letter came on the tenth of March. What do you call the file?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lien Verification, Day 2",
+   "title": "The Whole Letter",
+   "place": "Manila · Friday, 11:30 PM",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia reads the ambulance letter again. The name’s right. The date’s right. The balance is $0. It’s signed."
+    },
+    {
+     "type": "p",
+     "text": "And there’s one line that she didn’t read the first time. “Status: transferred.”"
+    }
+   ],
+   "notes": "It's late. Mia reads the ambulance letter one more time. She does it slowly, with a list. The client's name, yes. The provider's name, yes. The balance, zero. The date, yes. It's signed. It's got everything that a letter should have. And then she sees a box at the bottom. It's small, and it's grey, and she didn't read it on Wednesday, because she was so happy about the zero. It says, status. And beside it, there's one word. Transferred. It doesn't say paid. It says transferred.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "It doesn’t say “paid”."
+    },
+    {
+     "who": "mia",
+     "text": "Mozart, I’ve been an idiot too."
+    }
+   ],
+   "part": "Clue 4: What does a final balance show?"
   },
   {
    "layout": "content",
    "kicker": "Final Lien Ledger",
-   "title": "Process Flow",
+   "title": "The Final Lien Ledger",
    "subtitle": "Final Lien Ledger",
    "blocks": [
     {
@@ -665,7 +671,7 @@
   {
    "layout": "content",
    "kicker": "Final Lien Ledger",
-   "title": "Process Flow",
+   "title": "Check the Ledger Before You Save It",
    "subtitle": "Final Lien Ledger",
    "blocks": [
     {
@@ -677,39 +683,13 @@
      "items": [
       "Name of the client",
       "Name of the medical provider",
-      "LDT (Last Day of Treatment)"
-     ]
-    }
-   ],
-   "notes": "When the ledger arrives, verify it before you save it. Start with the name of the client, the name of the medical provider, and the last day of treatment. A ledger with the wrong client name or the wrong provider should never be filed as final."
-  },
-  {
-   "layout": "content",
-   "kicker": "Final Lien Ledger",
-   "title": "Process Flow",
-   "subtitle": "Final Lien Ledger",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
+      "LDT (Last Day of Treatment)",
       "Final lien balance amount",
       "Date signed"
      ]
-    },
-    {
-     "type": "h",
-     "text": "How it works"
-    },
-    {
-     "type": "list",
-     "items": [
-      "Request the balance in writing",
-      "The lienholder confirms it",
-      "Record it in the CMS and tracker"
-     ]
     }
    ],
-   "notes": "Continue checking the ledger: confirm the final lien balance amount and the date it was signed. Only once every one of these fields is correct should the ledger be saved as final. Remember the flow: request the balance in writing, the lienholder confirms it, and we record it in the CMS and tracker."
+   "notes": "When the ledger arrives, verify it before you save it. Start with the name of the client, the name of the medical provider, and the last day of treatment. A ledger with the wrong client name or the wrong provider should never be filed as final. Continue checking the ledger: confirm the final lien balance amount and the date it was signed. Only once every one of these fields is correct should the ledger be saved as final. Remember the flow: request the balance in writing, the lienholder confirms it, and we record it in the CMS and tracker."
   },
   {
    "layout": "content",
@@ -746,7 +726,7 @@
   {
    "layout": "content",
    "kicker": "Final Lien Ledger",
-   "title": "Key Points",
+   "title": "What’s in a Ledger",
    "blocks": [
     {
      "type": "cards",
@@ -758,11 +738,32 @@
       {
        "title": "Payments",
        "text": "Include all payments made to the lienholder, specifying dates and amounts."
+      },
+      {
+       "title": "Adjustments",
+       "text": "If any reductions or adjustments were applied to the lien (e.g., negotiated discounts), those should be documented."
+      },
+      {
+       "title": "Final Payment",
+       "text": "Once the lien has been fully paid, the balance should reflect $0, signifying that the lien has been satisfied."
       }
      ]
     }
    ],
-   "notes": "Here are the first key points a Final Lien Ledger should show. Outstanding charges, meaning the original charges that built the balance. And payments made to the lienholder, with the dates and amounts of each."
+   "notes": "Here are the first key points a Final Lien Ledger should show. Outstanding charges, meaning the original charges that built the balance. And payments made to the lienholder, with the dates and amounts of each. The ledger should also show adjustments, such as negotiated discounts, documented clearly. And once the lien is fully paid, the balance should show zero dollars, meaning the lien has been satisfied."
+  },
+  {
+   "layout": "content",
+   "kicker": "Final Lien Ledger",
+   "title": "No Loose Ends",
+   "subtitle": "Final Lien Ledger",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Ensure that the Final Lien Ledger is free of discrepancies, as it will serve as the partial reference for fully resolving the case. It is essential that all parties involved are fully informed of the final balance to maintain transparency."
+    }
+   ],
+   "notes": "The ledger must be free of discrepancies, because it serves as a reference for resolving the case. If something does not reconcile, such as a missing payment or a reduction that was not applied, resolve it before disbursement. Everyone involved should know the final balance, so the process stays transparent and there are no surprises."
   },
   {
    "layout": "content",
@@ -776,7 +777,7 @@
     {
      "type": "list",
      "items": [
-      "Metro EMS · billing@metroems.com · 03/02 · 03/09 · $0.00 · 03/10 · \"Rivera_MetroEMS_BalanceVerification_2026-03-10.pdf\" · Paid by health insurance",
+      "Metro EMS · billing@metroems.com · 03/02 · 03/09 · $0.00 · 03/10 · \"Rivera_MetroEMS_BalanceVerification_2027-03-10.pdf\" · Ask: who paid it?",
       "Core PT · fax 214-555-0188 · 03/02 · 03/09, 03/16 · $3,100.00 · 03/17 · saved · LOP on file",
       "Advanced Imaging · portal · 03/02 · 03/09 · pending · — · — · Escalate to supervisor 03/19"
      ]
@@ -789,51 +790,125 @@
    "notes": "Here's a balance verification tracker. Each row has the provider, contact, the date the request was sent, follow-ups, the confirmed balance and date, the saved document, and notes. Metro EMS confirmed zero, paid by health insurance, with the PDF saved. Core PT confirmed thirty-one hundred after two follow-ups, with a letter of protection on file. Advanced Imaging is still pending, with an escalation planned. And a zero balance still needs written confirmation, because paid on the phone isn't proof."
   },
   {
-   "layout": "content",
-   "kicker": "Final Lien Ledger",
-   "title": "Key Points",
-   "blocks": [
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "A Beautiful Zero",
+   "ask": "A letter says that the balance is $0. What do you ask next?",
+   "options": [
     {
-     "type": "cards",
-     "items": [
-      {
-       "title": "Adjustments",
-       "text": "If any reductions or adjustments were applied to the lien (e.g., negotiated discounts), those should be documented."
-      },
-      {
-       "title": "Final Payment",
-       "text": "Once the lien has been fully paid, the balance should reflect $0, signifying that the lien has been satisfied."
-      }
-     ]
+     "text": "Nothing. Zero is zero",
+     "say": "Zero is zero HERE. The money may have gone to live somewhere else."
+    },
+    {
+     "text": "“Is it zero because it was PAID, or because it was MOVED?”",
+     "say": "It’s nine or ten words, and it finds a missing $1,223.21.",
+     "ok": true
+    },
+    {
+     "text": "“Are you sure?”",
+     "say": "They’re sure. It’s zero. You’ve asked a question that has only one answer."
     }
    ],
-   "notes": "The ledger should also show adjustments, such as negotiated discounts, documented clearly. And once the lien is fully paid, the balance should show zero dollars, meaning the lien has been satisfied."
+   "blocks": [],
+   "notes": "A letter says that the balance is zero. What do you ask next?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lien Verification, Day 2",
+   "title": "Mr. Pike",
+   "place": "Pike Recovery · Monday, 9:00 AM",
+   "art": {
+    "who": "pike",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mr. Pike collects old bills for a living. People hang up on him forty times a day."
+    },
+    {
+     "type": "p",
+     "text": "“Good morning,” says Mia. “I think that you might be right.” He drops his pen."
+    }
+   ],
+   "notes": "Mr Pike collects old bills for a living. People hang up on him about forty times a day. One lady sings at him until he goes away. So when the phone rings on Monday, he isn't hoping for much. Good morning, says Mia. I'm calling about Jane Rivera. I think that you might be right. And Mr Pike drops his pen. I'm sorry, he says. Could you say that again? Mia tells him what she needs. The amount, and the date, and who sent it to him. In writing. He says that he'll do it before lunch. He says that he'll do it now.",
+   "say": [
+    {
+     "who": "pike",
+     "text": "Nobody’s EVER said that to me."
+    },
+    {
+     "who": "mia",
+     "text": "I’ll need it in writing, please."
+    }
+   ],
+   "part": "Clue 5: Where did the balance go?"
   },
   {
    "layout": "content",
-   "kicker": "Final Lien Ledger",
-   "title": "Process Flow",
-   "subtitle": "Final Lien Ledger",
+   "kicker": "Lien Balance Verification Request",
+   "title": "When an Account Moves, the Balance Moves",
+   "subtitle": "Collections Agencies",
    "blocks": [
     {
      "type": "callout",
-     "text": "Ensure that the Final Lien Ledger is free of discrepancies, as it will serve as the partial reference for fully resolving the case. It is essential that all parties involved are fully informed of the final balance to maintain transparency."
+     "text": "When contacting collections agencies regarding liens that have been sent to them, be sure to inquire about the clients' balances. Additionally, request an email or fax confirmation that clearly displays the clients' balances."
+    },
+    {
+     "type": "p",
+     "text": "Example: an ambulance provider shows a $0 balance because the account was sent to collections, while the collections agency now shows a balance of $1,223.21 for that bill. When an account moves to collections, the balance follows it, so the tracker must be updated with the new holder."
     }
    ],
-   "notes": "The ledger must be free of discrepancies, because it serves as a reference for resolving the case. If something does not reconcile, such as a missing payment or a reduction that was not applied, resolve it before disbursement. Everyone involved should know the final balance, so the process stays transparent and there are no surprises."
-  },
-  {
-   "layout": "section",
-   "kicker": "Medical Lien Balance Verification",
-   "title": "Tracking",
-   "blocks": [],
-   "notes": "Our last section is tracking. Verifying a balance only helps if the whole team can see it. Tracking is how we make sure every client and every provider has a request out, a response in, and a current verified number on file.",
-   "part": "Tracking"
+   "notes": "Sometimes a provider has sent the account to a collections agency. When that happens, the agency is who you contact about the balance. Ask specifically for the client's balance, and do not settle for a verbal figure. Request an email or fax confirmation that clearly displays the balance, so the file has written proof of what the agency says is owed. This example shows why tracking matters. Northwest Ambulance shows a zero balance because the account was sent to collections. Audit and Adjustment Company is now collecting for that ambulance bill, with a balance of one thousand two hundred twenty-three dollars and twenty-one cents. When an account moves to collections, the balance follows it, so update the tracker with the new holder."
   },
   {
    "layout": "content",
    "kicker": "Tracking",
-   "title": "Process Flow",
+   "title": "Find the Agency in Your System",
+   "subtitle": "Tracking",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Try searching the CMS for the collections agency by name, returning the matching accounts with phone, email and billing address."
+    }
+   ],
+   "notes": "To find the collections agency in the system, search for it by name. The search returns the matching accounts, with phone, email and billing address. That gives you the contact details to send the verification request to the right party."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lien Balance Verification Request",
+   "title": "After a Phone Call, Write",
+   "subtitle": "Step 4: Review the Lienholder's Response",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "If you received verified information via phone, proceed to sending a confirmation letter or email for documentation purposes."
+    },
+    {
+     "type": "p",
+     "text": "Example of a confirmation email after a phone call: it names the provider, confirms the conversation, and states the accident date, the client's name, the balance given (here $0) and the date of birth. It closes by stating that if we do not hear otherwise within ten business days, the balance is treated as correct and final. The boxed fields are what you change each time."
+    }
+   ],
+   "notes": "Sometimes a billing representative will verify the balance over the phone. That is helpful, but a phone call is not documentation. Follow up by sending a confirmation letter or email that puts what you were told in writing. That way the file has a record if the number is ever questioned later. Let's look at an example of that confirmation email next. This is an example of a confirmation email after a phone call. It names the provider, confirms the conversation, states the accident date, the client's name and the balance given, here zero dollars, along with the date of birth. Notice the closing line: if we do not hear otherwise within ten business days, we treat this as the correct and final balance. The boxed fields are what you change each time."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lien Balance Verification Request",
+   "title": "If the Number Looks Wrong",
+   "subtitle": "Step 5: Negotiate if Necessary",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If discrepancies are found or if the lien amount is higher than expected, engage in negotiations with the lienholder to resolve any issues or disputes."
+    }
+   ],
+   "notes": "Step five is negotiating if necessary. If the response shows discrepancies, or the lien amount is higher than expected, we engage with the lienholder to resolve the issue or dispute. Sometimes that simply means correcting an error. Other times it means a reduction request, which is covered in the reductions training. Always follow the firm's approval process and get any agreed amount in writing."
+  },
+  {
+   "layout": "content",
+   "kicker": "Tracking",
+   "title": "Update the Tracker, Save the Proof",
    "subtitle": "Tracking",
    "blocks": [
     {
@@ -849,59 +924,7 @@
   {
    "layout": "content",
    "kicker": "Tracking",
-   "title": "Process Flow",
-   "subtitle": "Tracking",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Example: an ambulance provider shows a $0 balance because the account was sent to collections, while the collections agency now shows a balance of $1,223.21 for that bill. When an account moves to collections, the balance follows it, so the tracker must be updated with the new holder."
-    }
-   ],
-   "notes": "This example shows why tracking matters. Northwest Ambulance shows a zero balance because the account was sent to collections. Audit and Adjustment Company is now collecting for that ambulance bill, with a balance of one thousand two hundred twenty-three dollars and twenty-one cents. When an account moves to collections, the balance follows it, so update the tracker with the new holder."
-  },
-  {
-   "layout": "content",
-   "kicker": "Tracking",
-   "title": "Process Flow",
-   "subtitle": "Tracking",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Try searching the CMS for the collections agency by name, returning the matching accounts with phone, email and billing address."
-    }
-   ],
-   "notes": "To find the collections agency in the system, search for it by name. The search returns the matching accounts, with phone, email and billing address. That gives you the contact details to send the verification request to the right party."
-  },
-  {
-   "layout": "content",
-   "kicker": "Tracking",
-   "title": "Process Flow",
-   "subtitle": "Tracking",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "The Processing Documents folder inside the Settlement Workup, where ledgers and lien documents (e.g., a PIP ledger and subrogation ledgers) are stored."
-    }
-   ],
-   "notes": "Here is the Processing Documents folder inside the Settlement Workup, where ledgers and lien documents are stored, for example a PIP ledger and subrogation ledgers. Storing confirmations here, with clear names, is how the team finds the right document at settlement time."
-  },
-  {
-   "layout": "content",
-   "kicker": "Tracking",
-   "title": "Process Flow",
-   "subtitle": "Tracking",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "The upload success message and the document now listed in Processing Documents."
-    }
-   ],
-   "notes": "After you upload, look for the success message confirming the file uploaded successfully, and check that the document now appears in the Processing Documents list. Do not assume an upload worked; confirm it on screen before you move on, then note it in the tracker."
-  },
-  {
-   "layout": "content",
-   "kicker": "Tracking",
-   "title": "Process Flow",
+   "title": "Every Client, Every Provider",
    "subtitle": "Tracking",
    "blocks": [
     {
@@ -914,24 +937,12 @@
   {
    "layout": "content",
    "kicker": "Tracking",
-   "title": "Process Flow",
+   "title": "Keep a Second Tracker",
    "subtitle": "Tracking",
    "blocks": [
     {
      "type": "callout",
      "text": "It is strongly advised to maintain your own separate tracker as a backup, just in case."
-    },
-    {
-     "type": "h",
-     "text": "How it works"
-    },
-    {
-     "type": "list",
-     "items": [
-      "Request the balance in writing",
-      "The lienholder confirms it",
-      "Record it in the CMS and tracker"
-     ]
     }
    ],
    "notes": "One more habit: keep your own separate tracker as a backup, just in case. Systems go down and shared files get changed. A personal backup means you can still see where every request stands and follow up without losing track."
@@ -939,28 +950,106 @@
   {
    "layout": "content",
    "kicker": "Tracking",
-   "title": "Process Flow",
+   "title": "What a Good Tracker Looks Like",
    "subtitle": "Tracking",
    "blocks": [
     {
      "type": "p",
      "text": "Example of a Balance Verification Tracker in Excel: each row is a provider for a client, with contact details, request dates and status columns, and highlighting to show what has been sent or verified."
-    }
-   ],
-   "notes": "Here is an example of a Balance Verification Tracker in Excel. Each row is a provider for a client, with contact details, request dates and status columns, and highlighting to show what has been sent or verified. Your tracker may be laid out differently, but it should let you see every request at a glance."
-  },
-  {
-   "layout": "content",
-   "kicker": "Tracking",
-   "title": "Process Flow",
-   "subtitle": "Tracking",
-   "blocks": [
+    },
     {
      "type": "p",
      "text": "Another tracker layout: a client tracker with one block per client, listing the providers, contact details, balances and detailed remarks for each."
     }
    ],
-   "notes": "This is another tracker layout, a client tracker with one block per client, listing the providers, contact details, balances and detailed remarks for each. Whatever format you use, the remarks should say what was sent, when, to whom, and what came back."
+   "notes": "Here is an example of a Balance Verification Tracker in Excel. Each row is a provider for a client, with contact details, request dates and status columns, and highlighting to show what has been sent or verified. Your tracker may be laid out differently, but it should let you see every request at a glance. This is another tracker layout, a client tracker with one block per client, listing the providers, contact details, balances and detailed remarks for each. Whatever format you use, the remarks should say what was sent, when, to whom, and what came back."
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "One Line or Two?",
+   "ask": "The ambulance company says $0. Mr. Pike says $1,223.21. How do you write it in the tracker?",
+   "options": [
+    {
+     "text": "Two debts: $0 and $1,223.21",
+     "say": "It’s one ambulance, and one ride. Jane didn’t go twice."
+    },
+    {
+     "text": "One debt, $1,223.21. Holder now: Pike Recovery. Before: Metro EMS",
+     "say": "It’s the same debt, with a new address. Write where it was, and where it is.",
+     "ok": true
+    },
+    {
+     "text": "$0. That letter came first",
+     "say": "And in June, Mr. Pike would call again. At dinner time."
+    }
+   ],
+   "blocks": [],
+   "notes": "The ambulance company says zero. Mr Pike says one thousand, two hundred and twenty-three. How do you write it in the tracker?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "Your turn",
+   "title": "The Email After the Call",
+   "ask": "You’ve just spoken to Mr. Pike. He says that the balance is $1,223.21, for Jane Rivera’s ambulance on 09/03/2026. Write to him, so that it’s on paper. Turn all four lights green.",
+   "to": "Mr. Pike",
+   "start": "Dear Mr. Pike, ",
+   "checks": [
+    {
+     "label": "Say that you spoke, and when",
+     "any": "(spoke|call|phone|talk|conversation|today|this morning)"
+    },
+    {
+     "label": "Who, and what it’s for",
+     "any": "(rivera|jane)[\\s\\S]*(ambulance|metro ems|09/03|9/3|september 3)|(ambulance|metro ems|09/03|9/3|september 3)[\\s\\S]*(rivera|jane)"
+    },
+    {
+     "label": "The amount",
+     "any": "1,?223\\.21"
+    },
+    {
+     "label": "Ask him to confirm it in writing",
+     "any": "(confirm|reply|write|send|let (me|us) know)[\\s\\S]*(writing|written|email|letter|correct|right|statement)|(writing|written|statement)[\\s\\S]*(confirm|reply|send)"
+    }
+   ],
+   "model": "Thank you for speaking with me this morning. You told me that the balance for Jane Rivera’s ambulance ride on 09/03/2026, first billed by Metro EMS, is $1,223.21, and that your agency holds the account now. Could you please confirm in writing that this is correct, and send me an itemized statement? Her signed release is attached.",
+   "blocks": [],
+   "notes": "Now it's your turn. You've just spoken to Mr Pike. If you don't write it down, it didn't happen. So write to him. Say that you spoke. Say who it's about, and what it's for. Say the exact amount. And ask him to confirm it in writing. Nothing that you type here is sent or saved.",
+   "done": "Now it isn’t something that he said. It’s something that he signed.",
+   "part": "What Mia did, and your turn"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lien Verification, Day 2",
+   "title": "The Answer",
+   "place": "Texas · Monday, March 15",
+   "art": {
+    "who": "pike",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mr. Pike’s letter comes at 9:22 AM. “Received from Metro EMS on January 8. Balance: $1,223.21.”"
+    },
+    {
+     "type": "p",
+     "text": "Metro EMS doesn’t have the debt. It has a zero, and an empty space."
+    }
+   ],
+   "notes": "So here's the answer. They're both right. If you said that, well done, because it sounds impossible. On the day of the crash, nobody asked Jane for her insurance card, because she was asleep in the ambulance. So the bill never went to her insurance. It sat there until January. And then the ambulance company gave it to Mr Pike. When a bill moves to a new place, the old place writes zero. It's true. They aren't owed anything any more. He is. Dana has sent the bill to Jane's insurance, to see if they'll pay some of it. But for now, it goes on the tracker. One debt. One holder. One number. And it's on paper.",
+   "say": [
+    {
+     "who": "jane",
+     "text": "So the zero was TRUE?"
+    },
+    {
+     "who": "mia",
+     "text": "It was true. It just wasn’t finished."
+    }
+   ],
+   "mood": "win"
   },
   {
    "layout": "content",
@@ -978,8 +1067,7 @@
      ]
     }
    ],
-   "notes": "Before you practice, here are the points to remember. Check the release form before sending. A rejected one can cost weeks. Send the request the way the provider prefers. A phone balance isn't enough: ask for it in writing. If a collections agency holds the account, verify with them. Every lien must be confirmed before money goes out.",
-   "part": "Practice and Knowledge Check"
+   "notes": "Before you practice, here are the points to remember. Check the release form before sending. A rejected one can cost weeks. Send the request the way the provider prefers. A phone balance isn't enough: ask for it in writing. If a collections agency holds the account, verify with them. Every lien must be confirmed before money goes out."
   },
   {
    "layout": "practice",
@@ -1007,7 +1095,8 @@
      ]
     }
    ],
-   "notes": "Open the Skills Lab for this lesson's Practical. You'll check an ROI, order the process, read a tracker, name a saved file, and decide what to do with a zero balance. Aim for eighty percent, then come back for the Knowledge Check."
+   "notes": "Open the Skills Lab for this lesson's Practical. You'll check an ROI, order the process, read a tracker, name a saved file, and decide what to do with a zero balance. Aim for eighty percent, then come back for the Knowledge Check.",
+   "part": "Practicals and Knowledge Check"
   },
   {
    "layout": "practice",
@@ -1052,11 +1141,46 @@
    "notes": "This is your Knowledge Check for Medical Lien Balance Verification Day 2. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
-   "layout": "content",
-   "kicker": "Medical Lien Balance Verification",
-   "title": "Thank you!",
-   "blocks": [],
-   "notes": "Thank you for your attention today. We covered the Lien Balance Verification request, creating and saving it in the CMS, the Final Lien Ledger, and tracking. Take a moment to review your notes, and ask your supervisor when a real file looks different."
+   "layout": "scene",
+   "kicker": "Lien Verification, Day 2",
+   "title": "Again",
+   "place": "Texas · Wednesday, March 24",
+   "art": {
+    "who": "marcy",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Every line on the tracker is green. Core PT: $3,100, in writing. The checks go out on Friday."
+    },
+    {
+     "type": "p",
+     "text": "And then a letter comes from MedRecovery Funding. They want $3,100. For Core PT."
+    }
+   ],
+   "notes": "Well done. Every line on the tracker is green. The X-ray place has answered, and there isn't a cat on it anywhere. Marcy at Core PT has sent her letter. It says three thousand one hundred. The checks go out on Friday, and the man in the piano shop has promised to wait. And then, on Wednesday, there's one more letter. It's from a company called MedRecovery Funding. They'd like three thousand one hundred dollars, please. It's for Jane's treatment, at Core PT. It's the same clinic. It's the same dates. It's the same number, to the dollar. Mia calls Marcy. And Marcy says, who? That's the last lesson.",
+   "say": [
+    {
+     "who": "marcy",
+     "text": "Med-WHO Funding?"
+    },
+    {
+     "who": "mia",
+     "text": "Marcy… have you sold something?"
+    }
+   ]
   }
- ]
+ ],
+ "story": {
+  "question": "The ambulance company says zero. A man on the phone says $1,223.21. How can they both have it on paper?",
+  "clues": [
+   "Give them everything they need to find her: name, birth date, dates, account.",
+   "Look at the release for ten seconds before you send it.",
+   "Name the file so that a stranger could find it.",
+   "A zero needs a reason. Was it paid, or was it moved?",
+   "When an account moves, the balance moves too. One debt, one holder."
+  ]
+ }
 }

@@ -32,6 +32,9 @@
         ben: { name: 'Ben', skin: '#9a6340', shade: '#7f4f31', hair: '#1c1615', top: '#d98b1f', long: 0, crop: 1, day: 1 },
         robert: { name: 'Mr. Hayes', skin: '#7f5236', shade: '#684129', hair: '#e2e2e6', top: '#4b6a94', long: 0, crop: 1, glasses: 1, day: 1 },
         marcy: { name: 'Marcy', skin: '#f1cbb0', shade: '#d9ad8f', hair: '#c2703a', top: '#3d9a8b', long: 0, day: 1 },
+        // the Lien Verification Suite
+        jane: { name: 'Jane', skin: '#dba67d', shade: '#c28b62', hair: '#6a2f2a', top: '#7b4fa3', long: 1, day: 1 },
+        pike: { name: 'Mr. Pike', skin: '#f0c8a8', shade: '#d8ab89', hair: '#5b4633', top: '#56606e', long: 0, crop: 1, blazer: 1, day: 1 },
     };
     // head and shoulders, 300 x 330
     function person(who, o) {
