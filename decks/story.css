@@ -21,6 +21,9 @@
 .st-scene { flex: 1; min-height: 0; display: grid; grid-template-columns: 850px 1fr; gap: 70px; align-items: center; }
 .st-art { position: relative; height: 100%; min-height: 0; max-height: 718px; } .st-room { display: block; width: 100%; height: 100%; filter: drop-shadow(0 24px 40px rgba(0,0,0,.3)); }
 .sl.cover .st-room { position: absolute; right: 120px; top: 50%; width: 860px; height: 726px; margin-top: -363px; } .sl.cover.told::before { display: none; } .sl.cover.told .sl-head { max-width: 760px; }
+/* the last slide also holds the button back to the Hub: tighter text, so there is room for both whatever font the device has */
+body:not(.reader) .sl:has(.sl-actions) .st-tell { gap: 18px; } body:not(.reader) .sl:has(.sl-actions) .st-tell p { font-size: 36px; line-height: 1.28; }
+body:not(.reader) .sl:has(.sl-actions) .st-chat { gap: 12px; } body:not(.reader) .sl:has(.sl-actions) .st-msg { padding: 12px 26px 15px; font-size: 32px; line-height: 1.25; } body:not(.reader) .sl:has(.sl-actions) .st-msg small { font-size: 22px; }
 .st-place { position: absolute; left: 34px; top: -26px; padding: 12px 28px; border-radius: 99px; background: var(--gold); color: var(--ink); font-size: 32px; font-weight: 800; }
 .st-tell { display: flex; flex-direction: column; gap: calc(28px * var(--k, 1)); min-width: 0; }
 .st-tell > * { animation: st-up .55s both; } .st-tell > :nth-child(2) { animation-delay: .2s; } .st-tell > :nth-child(3) { animation-delay: .4s; } .st-tell > :nth-child(4) { animation-delay: .6s; }
