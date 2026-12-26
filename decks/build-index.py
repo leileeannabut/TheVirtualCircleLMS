@@ -56,6 +56,7 @@ TEACH = [
     ['health-insurance-subrogation-day-%d' % n for n in range(1, 6)],
     ['day-1-medical-summary-training', 'day-1-1-common-body-parts-injured-in-an-mva', 'day-1-2-common-medical-terminologies',
      'medsum-and-demand-day-3-bills-itemization', 'medsum-and-demand-day-3-demand-overview', 'medsum-and-demand-day-4-demand-overview', 'demand-training-day-5'],
+    ['lemon-law-01-basics', 'lemon-law-02-intake', 'lemon-law-03-repair-orders', 'lemon-law-04-ro-timeline', 'lemon-law-05-demand-to-buyback'],
 ]
 taught = {slug: i for group in TEACH for i, slug in enumerate(group)}
 natural = lambda s: [(0, int(x), '') if x.isdigit() else (1, 0, x) for x in re.findall(r'\d+|\D+', s.lower())]

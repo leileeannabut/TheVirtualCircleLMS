@@ -234,6 +234,20 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
         run: node .github/scripts/sim-identity.cjs
+  # The browser tests are in two jobs that run side by side, so that neither gets near its time limit.
+  smoke2:
+    name: Smoke test in a browser, part 2
+    runs-on: ubuntu-24.04   # (Playwright 1.56 has no Chromium for ubuntu-latest, now 26.04)
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/pw" playwright@1.56.1 jspdf@4.2.1
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
       - name: Client management simulators in a browser (a task worked by hand in each system, work kept per person, every screen on a computer and a phone)
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
