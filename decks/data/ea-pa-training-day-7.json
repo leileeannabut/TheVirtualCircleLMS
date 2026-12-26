@@ -5,12 +5,105 @@
  "slides": [
   {
    "layout": "cover",
-   "kicker": "EA / PA · Day 7",
-   "title": "EA / PA Training",
-   "subtitle": "Day 7",
+   "kicker": "EA / PA Suite · Lesson 7",
+   "title": "Three O’Clock in the Morning",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "subtitle": "Somebody’s logging in as Maria. Every night. At 3:00 AM. She’s asleep",
    "blocks": [],
-   "notes": "Good day, all! Welcome to Day 7 of our EA and PA Training.",
-   "part": "Meetings and minutes"
+   "part": "3:00 AM",
+   "notes": "Welcome back. So I T's got a list, and it's of everybody who's logged in, and when. And there's one that they don't like. It's Maria's name. And it's three o'clock in the morning, Boston time. And it's last night, and it's the night before. It's every night, since the autumn. And Maria says, I'm asleep! I'm asleep at three in the morning! And they look at what this person's done. And they haven't taken anything. They haven't read an email. They come in at three, and they stay for an hour, and they go. And it's making everybody's skin crawl. By the end of this lesson, you'll know how to run a meeting. You'll know how to type up what was said. You'll know how to put in numbers. You'll know how to keep a password. You'll know how to keep a file. And you'll know who's up at three in the morning."
+  },
+  {
+   "layout": "content",
+   "kicker": "The mystery",
+   "title": "Somebody’s Awake",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "three-in-the-morning",
+     "title": "Who’s logging in?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you who's logging in, stop and take a guess."
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Who’s Logging In?",
+   "ask": "3:00 AM, every night. An hour. Nothing’s taken. Nothing’s even READ.",
+   "options": [
+    {
+     "text": "A hacker, having a look round",
+     "say": "Hold on to that. For three MONTHS? He’s very patient."
+    },
+    {
+     "text": "Maria, in her sleep",
+     "say": "Hold on to that. She did once order a canoe."
+    },
+    {
+     "text": "Somebody who isn’t in Boston",
+     "say": "Hold on to that. It isn’t 3:00 in the morning everywhere."
+    }
+   ],
+   "blocks": [],
+   "notes": "So who's logging in? Is it a hacker, having a look round? Is it Maria, in her sleep? Or is it somebody who isn't in Boston? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "kicker": "Executive and Personal Assistant",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "IT wants to shut everything down. Maria’s got a board meeting in two hours."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. What do we know?",
+      "2. What did they really say?",
+      "3. What do the numbers say?",
+      "4. Who’s got the password?",
+      "5. Who’s still got it?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. I T wants to shut everything down. And Maria's got a board meeting in two hours. There are five clues. What do we know? What did they really say? What do the numbers say? Who's got the password? And who's still got it?"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "Get Everybody In",
+   "place": "Manila · Thursday, 9:00 PM",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Everybody’s talking at once. “It’s the Russians!” “It’s Tom!” “It’s the PRINTER!”"
+    },
+    {
+     "type": "p",
+     "text": "“One page,” says Mia. “What we know. What we don’t. Who’s finding out. Twenty minutes.”"
+    }
+   ],
+   "notes": "So there's a meeting. And at first it's awful. There are six people, and they're all talking. And somebody says, it's the Russians. And somebody says, it's Tom. And Tom says, why would it be me? And somebody thinks that it's the printer. And Mia puts a page up on the screen. And it's got three lines on it. It says, what do we know? What don't we know? And who's going to find out? And there's a time next to each of them. And it's like somebody opened a window. And they go down it. And it takes twenty minutes. And what do they know? It's three o'clock, it's every night, and it's Maria's password. And they've each got one thing to do, and it's got their name next to it, and it's got a time. And Mia's is, look at the list.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "What we KNOW. What we don’t. Who’s finding out."
+    }
+   ],
+   "part": "Clue 1: What do we know?"
   },
   {
    "layout": "content",
@@ -318,12 +411,62 @@
    "notes": "Here's a follow-up email after a meeting. The subject line names the meeting and date. Then decisions: the launch date and the budget cap. Then actions, each with one owner and a due date. Then any open question, with who decides and by when. And the next meeting. Send it within twenty-four hours, while everyone still remembers what was agreed. Then check in a day before each action is due. That's how follow-up creates accountability."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "The Meeting’s Over",
+   "ask": "It was a good meeting. Everybody’s getting up. What’s the last thing that you say?",
+   "options": [
+    {
+     "text": "“Great meeting, everybody!”",
+     "say": "It was! What did we decide?"
+    },
+    {
+     "text": "“So: Tom, the list, by noon. Priya, the bank, by 3:00. Is that right?”",
+     "say": "Who, what, and when. Out loud, with everybody still there.",
+     "ok": true
+    },
+    {
+     "text": "“Who’s got the cake?”",
+     "say": "Also a good question."
+    }
+   ],
+   "blocks": [],
+   "notes": "It was a good meeting, and everybody's getting up. So what's the last thing that you say?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "Play It Again",
+   "place": "Manila · Thursday, 10:00 PM",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "IT’s left a voice message. It’s fast, and there’s a siren in it. Mia types it out. Every word."
+    },
+    {
+     "type": "p",
+     "text": "“…it’s three AM, that’s E, S, T, and it’s, um, it’s a tablet.” A TABLET?"
+    }
+   ],
+   "notes": "And I T's sent a voice message. And he talks very fast, and there's a siren going past. And Mia listens to it, and she thinks that she's got it. It's three in the morning, and it's Maria. And then she thinks about the chairs. So she plays it again, and she types it. And she does it properly, every word, and she puts in the ums. And when she doesn't catch a bit, she doesn't guess. She writes down the time, and she goes back. And on the third time, behind the siren, there's a word that she'd missed. It's, um, it's a tablet. And Maria hasn't got a tablet! She's got a phone, and she's got a laptop, and she's got a thumb. And so it isn't her. And it's a funny thing for a hacker to have. Mia's only known one tablet. And it was old.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "“It’s, um… it’s a TABLET.”"
+    }
+   ],
+   "part": "Clue 2: What did they really say?"
+  },
+  {
    "layout": "section",
    "kicker": "EA / PA",
    "title": "Video Transcription (Transcribing)",
    "blocks": [],
-   "notes": "Let's talk about video transcription, or transcribing.",
-   "part": "Transcription and productivity tools"
+   "notes": "Let's talk about video transcription, or transcribing."
   },
   {
    "layout": "content",
@@ -684,12 +827,63 @@
    "notes": "These apps help assistants gather feedback, conduct polls, and create surveys for clients or employees."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "You Can’t Hear It",
+   "ask": "You’re typing up a call. There’s a word that you can’t make out. What do you put?",
+   "options": [
+    {
+     "text": "What it probably was",
+     "say": "It was probably “fifteen”. It was “fifty”."
+    },
+    {
+     "text": "“[unclear 00:04:12]”, and then you ask",
+     "say": "You’re not hiding it. You’re showing them where to look.",
+     "ok": true
+    },
+    {
+     "text": "Nothing. Leave it out",
+     "say": "Now it says, “I did take the money.” There was a “not”."
+    }
+   ],
+   "blocks": [],
+   "notes": "You're typing up a call, and there's a word that you can't make out. So what do you put?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "Put It in Rows",
+   "place": "Manila · Friday, 2:00 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia types the list in. The day, the time, the device. 94 rows. It’s boring. And then it isn’t."
+    },
+    {
+     "type": "p",
+     "text": "It’s never on a Sunday. Not once. What sort of hacker takes SUNDAYS off?"
+    }
+   ],
+   "notes": "So Mia puts it all in a sheet. It's ninety four lines, and it's boring. It's the day, and it's the time, and it's the thing that they used. And she checks it, back against the list. And she doesn't skip any. And when you put it in rows, and you do it right, then it starts to talk to you. Because it's always three. It's never five to. It's three o'clock, on the dot, like a train. And it's an hour long. And it's Monday, and it's Tuesday, all the way to Saturday. And it's never Sunday. There isn't one. And Mia looks at that for a while. What sort of a thief takes Sundays off? Something's on at that time. Something that starts at three, and it lasts for an hour. And it isn't on, on a Sunday.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Never on a SUNDAY."
+    }
+   ],
+   "part": "Clue 3: What do the numbers say?"
+  },
+  {
    "layout": "section",
    "kicker": "EA / PA",
    "title": "Administrative and Data Management (Data Entry)",
    "blocks": [],
-   "notes": "Let us talk about Administrative and Data Management, specifically data entry.",
-   "part": "Data entry"
+   "notes": "Let us talk about Administrative and Data Management, specifically data entry."
   },
   {
    "layout": "content",
@@ -1015,12 +1209,64 @@
    "notes": "Finish your own sheets before you look here. If your totals are different, count your rows first: there should be fifteen. Then look for an expense that was entered as a plus instead of a minus."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Check the Batch",
+   "ask": "You’ve typed in 200 invoices. It’s 5:00. What do you do before you send it?",
+   "options": [
+    {
+     "text": "Send it. It’s 5:00",
+     "say": "Number 114’s for $1,200. You put $12,000."
+    },
+    {
+     "text": "Check the total against the real one, and look at a few again",
+     "say": "If the totals match, breathe. If they don’t, it’s in there somewhere.",
+     "ok": true
+    },
+    {
+     "text": "Check all 200, twice",
+     "say": "It’s very careful! It’s Tuesday."
+    }
+   ],
+   "blocks": [],
+   "notes": "You've typed in two hundred invoices, and it's five o'clock. So what do you do before you send it?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "Biscuit1",
+   "place": "Manila · Friday, 9:00 PM",
+   "art": {
+    "who": "mchen",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Who’s got your password?” says Mia. “Nobody!” says Maria. “Well. Bernard. And Tom. And the lady before you. And you.”"
+    },
+    {
+     "type": "p",
+     "text": "“When did you last change it?” “…It’s the dog’s name,” says Maria."
+    }
+   ],
+   "notes": "And so Mia asks her, who's got your password? And Maria says, nobody! And then she thinks. And she says, well. Bernard's got it. And Tom had it, for the board thing. And the lady before you had it. And you've got it. And there's the man who fixed the printer. And Mia says, and when did you last change it? And Maria says, it's the dog's name. And that's not a date. But it's an answer. So there are five people, and there's one password, and when somebody comes in, it always says, Maria. So how would you ever know who it was? If everybody's got their own, then you can look. And you can turn one off, and nobody else even notices. And there'd be a little number on her phone, that says, is this you? And she'd have been able to say, no. On the very first night.",
+   "say": [
+    {
+     "who": "mchen",
+     "text": "Nobody! Well… Bernard. And Tom. And the PRINTER man."
+    }
+   ],
+   "part": "Clue 4: Who’s got the password?"
+  },
+  {
    "layout": "section",
    "kicker": "EA / PA",
    "title": "Password Management - Company Tools",
    "blocks": [],
-   "notes": "Moving forward to password management for company tools.",
-   "part": "Passwords and accounts"
+   "notes": "Moving forward to password management for company tools."
   },
   {
    "layout": "content",
@@ -1490,12 +1736,63 @@
    "notes": "Enable Multi-Factor Authentication for all company accounts and regularly monitor login activity for unauthorized access. Always log out from shared devices after use and report any security breaches to IT immediately."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "“Just Text It to Me”",
+   "ask": "“I’m locked out!” says Tom. “Just text me your password. Quick!” What do you do?",
+   "options": [
+    {
+     "text": "Text it. It’s only Tom",
+     "say": "It’s in his phone for ever now. He left it in a taxi."
+    },
+    {
+     "text": "“I can’t share mine. I’ll get IT to open yours up. Two minutes.”",
+     "say": "It’s not about Tom. It’s about the taxi.",
+     "ok": true
+    },
+    {
+     "text": "Shout it across the office",
+     "say": "The plant knows it now."
+    }
+   ],
+   "blocks": [],
+   "notes": "I'm locked out, says Tom! Just text me your password. Quick! So what do you do?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "What Happens to Old Things",
+   "place": "Manila · Friday, 11:00 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia makes a list of everything that’s ever been signed in as Maria. Phone. Laptop. The old laptop."
+    },
+    {
+     "type": "p",
+     "text": "“Tablet: Mia. First week.” She’d used it for four days, until her computer came. So where IS it?"
+    }
+   ],
+   "notes": "And everything's got a life. A file gets made, and it gets used, and it gets put away, and then one day you throw it out. And you've got to do that last bit. And it's the same with a machine. So Mia writes them all down. It's everything that's ever been Maria. There's her phone, and there's her laptop. And there's the old laptop, and it's in a drawer, and Tom goes and looks, and it's there. And there's one more. And it says, tablet. Mia. First week. And she'd forgotten! Her computer hadn't come. So she'd used her own old tablet, for four days, and she'd signed in as Maria. And then the computer came, and she'd put the tablet down. And did she sign out? And she thinks. And it's gone very cold in here. Because she knows exactly where she put it down.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "“Tablet: MIA. First week.”"
+    }
+   ],
+   "part": "Clue 5: Who’s still got it?"
+  },
+  {
    "layout": "section",
    "kicker": "EA / PA",
    "title": "Records and Folder Management",
    "blocks": [],
-   "notes": "Next, let's move on to records and folder management: how we keep files organized, findable, and secure throughout their lifecycle.",
-   "part": "Records and folders"
+   "notes": "Next, let's move on to records and folder management: how we keep files organized, findable, and secure throughout their lifecycle."
   },
   {
    "layout": "content",
@@ -1755,6 +2052,93 @@
    "notes": "For this activity, organize your own drive. Use the activities from previous training sessions as your sample documents. Apply everything you learned today: build a logical folder structure, create secure folders, follow naming conventions, and use version control where needed."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "An Old Laptop",
+   "ask": "You’ve got a new laptop. What do you do with the old one?",
+   "options": [
+    {
+     "text": "Give it to your cousin",
+     "say": "Your cousin’s got 400 clients now."
+    },
+    {
+     "text": "Sign out of everything, tell IT, and let them wipe it",
+     "say": "It isn’t yours to give. It’s got a company in it.",
+     "ok": true
+    },
+    {
+     "text": "Put it in a drawer",
+     "say": "It’s still signed in. It’s only quiet."
+    }
+   ],
+   "blocks": [],
+   "notes": "You've got a new laptop. So what do you do with the old one?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "Your turn",
+   "title": "Tell IT",
+   "ask": "You’ve worked it out. Tell them who it is, before they shut the whole company down. Turn all four lights green.",
+   "to": "IT",
+   "start": "Hi, please don’t shut anything down. ",
+   "checks": [
+    {
+     "label": "Who, or what, it is",
+     "any": "(tablet|my mother|my mom|me\\b|mine)"
+    },
+    {
+     "label": "Why it’s 3:00 AM",
+     "any": "(4:00|4 ?pm|manila|philippines|time zone|hours ahead)"
+    },
+    {
+     "label": "What you’ve done",
+     "any": "(signed (it )?out|turned (it )?off|logged (it )?out|removed)"
+    },
+    {
+     "label": "What should change",
+     "any": "(own (account|login|password)|two.factor|2fa|mfa|change (the|her) password|new password)"
+    }
+   ],
+   "model": "It’s my old tablet. I signed in as Maria on it in my first week, and I never signed out. It’s 3:00 AM in Boston, but it’s 4:00 PM in Manila. I’ve signed it out now. Please change her password, and could I have my own account?",
+   "blocks": [],
+   "notes": "Now it's your turn. Tell I T. Say what it is. Say why it's three in the morning. Say what you've done. And say what should change. It isn't a nice email to write. Write it anyway. Nothing that you type here is sent or saved.",
+   "done": "There’s a long pause. “Is there any adobo left?” says the man from IT.",
+   "part": "What Mia did, and your turn"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "The Answer",
+   "place": "Manila · Saturday, 4:00 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "3:00 in the morning in Boston is 4:00 in the afternoon in Manila. And at 4:00, there’s a cooking show. Monday to Saturday."
+    },
+    {
+     "type": "p",
+     "text": "Mia’s mother’s got the tablet up against the rice. “What?” she says. “I’m WATCHING this.”"
+    }
+   ],
+   "notes": "So here's the answer. It's Mia's mother. When it's three in the morning in Boston, it's four in the afternoon, in Manila. And at four o'clock, there's a cooking show. And it's Monday to Saturday, and it isn't on, on a Sunday. And there was this old tablet, and nobody was using it. So she'd stood it up against the bag of rice. And every day, at four, she turns it on. And the tablet wakes up, and it stretches, and it says hello to everybody that it knows. And it still knew Maria. So every single day, for three months, it had logged into a company in Boston. And it had sat there for an hour, while somebody made a stew. And Mia'd been in all the meetings. She'd made the list. She'd been hunting for this person for two days. And it was her.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Ma. What’s that TABLET?"
+    },
+    {
+     "who": "mia",
+     "text": "…It’s ME. I’m the hacker."
+    }
+   ],
+   "mood": "win"
+  },
+  {
    "layout": "content",
    "kicker": "Before You Practice",
    "title": "Key Takeaways",
@@ -1770,8 +2154,7 @@
      ]
     }
    ],
-   "notes": "Before you practice, here are the points to remember. A good agenda has a purpose, topics, times and the decisions needed. Every action item needs one owner and a due date. Legal work usually needs full verbatim transcripts. Turn on 2FA, and change any password sent in a chat. Records end in the archive or in secure disposal.",
-   "part": "Practice and Knowledge Check"
+   "notes": "Before you practice, here are the points to remember. A good agenda has a purpose, topics, times and the decisions needed. Every action item needs one owner and a due date. Legal work usually needs full verbatim transcripts. Turn on 2FA, and change any password sent in a chat. Records end in the archive or in secure disposal."
   },
   {
    "layout": "practice",
@@ -1801,7 +2184,8 @@
      ]
     }
    ],
-   "notes": "Open the Skills Lab for this lesson's first Practical. You'll order an agenda, clean up a transcript line, rate passwords, sort password habits, share access safely, order the record lifecycle, and write a follow-up email that our AI coach scores. Aim for eighty percent."
+   "notes": "Open the Skills Lab for this lesson's first Practical. You'll order an agenda, clean up a transcript line, rate passwords, sort password habits, share access safely, order the record lifecycle, and write a follow-up email that our AI coach scores. Aim for eighty percent.",
+   "part": "Practicals and Knowledge Check"
   },
   {
    "layout": "practice",
@@ -1837,16 +2221,42 @@
    "notes": "This is your Knowledge Check for EA / PA Training Day 7. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
-   "layout": "content",
-   "kicker": "Wrap-Up",
-   "title": "Thank You!",
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "Everybody Gets a Key",
+   "place": "Boston · A week after",
+   "art": {
+    "who": "mchen",
+    "mood": "happy",
+    "arm": "phone"
+   },
    "blocks": [
     {
      "type": "p",
-     "text": "Thank you!"
+     "text": "Everybody’s got their own account now. There’s a little number on Maria’s phone. It says, “Is this you?”"
+    },
+    {
+     "type": "p",
+     "text": "And Mia’s mother’s got a new tablet. It’s from Maria. It only knows about FOOD."
     }
    ],
-   "notes": "Thank you, everyone. Today we covered meeting management, video transcription, productivity tools, data entry, password and account management, and records and folder management. See you in the next session."
+   "notes": "Well done. So nobody was fired. And Maria laughed for about a minute, and then she stopped, and she said, but it could've been anybody. And that's right. It was somebody's mother. And it might not have been. So now everybody's got their own account, and nobody knows anybody's password, and it isn't the dog. And there's a little number that comes up on her phone, and it says, is this you? And there's a list of every machine, and when one goes, it gets wiped. And there's a parcel for Mia's mother, from Boston, and it's a tablet, and it's only got the one thing on it. And she sent back a jar of something, and Tom ate it all. And it's Thursday, and it's twenty to eight in the morning. And two hundred people have just got an email from Maria. And it says, I'm leaving. And Maria's in the shower. And you'll find out in the next lesson.",
+   "say": [
+    {
+     "who": "mchen",
+     "text": "It could’ve been ANYBODY. It was somebody’s MOTHER."
+    }
+   ]
   }
- ]
+ ],
+ "story": {
+  "question": "Somebody logs in as Maria at 3:00 every morning. They stay for an hour. They don’t take a thing. And they never come on a Sunday. Who is it?",
+  "clues": [
+   "What we know. What we don’t. Who’s finding out.",
+   "Play it again. Don’t guess.",
+   "Put it in rows, and it talks.",
+   "One password, five people: that’s nobody.",
+   "Did you sign OUT?"
+  ]
+ }
 }

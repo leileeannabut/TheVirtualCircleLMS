@@ -5,12 +5,106 @@
  "slides": [
   {
    "layout": "cover",
-   "kicker": "EA / PA",
-   "title": "Executive Assistant / Personal Assistant Training Day 4",
-   "subtitle": "EA/PA General Skills Training",
+   "kicker": "EA / PA Suite · Lesson 4",
+   "title": "Forty-One Birthdays",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "subtitle": "It’s the first of January. 41 of Maria’s clients have a birthday. One of them’s 126",
    "blocks": [],
-   "notes": "Welcome to Day 4 of our Executive Assistant and Personal Assistant training. Today we focus on honing skills essential for success in these roles. You'll gain practical techniques to streamline tasks, prioritize effectively and enhance your overall efficiency as an assistant.",
-   "part": "Admin data and cyber security"
+   "part": "Happy birthday",
+   "notes": "Welcome back. And happy new year. So Maria's got a nice thing that she does. Every client gets a birthday card. And the computer does it, all by itself. And on the first of January, Mia gets to her desk, and it's sent forty one. And she thinks, that's a lot of birthdays. And then the phone rings. And it's a man called Walter Ashby, and he says, thank you so much for the card. It isn't my birthday. And there's another one, and she says the same. And there's one, and the card says, congratulations, you're a hundred and twenty six. And he's a dentist. By the end of this lesson, you'll know how to keep things safe. You'll know how to put data in. You'll know how to keep files. You'll know how to run an inbox. You'll know how to find things out. And you'll know why they were all born on the same day."
+  },
+  {
+   "layout": "content",
+   "kicker": "The mystery",
+   "title": "Many Happy Returns",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "forty-one-birthdays",
+     "title": "Why were they all born on January 1?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you why, stop and take a guess."
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Why January 1?",
+   "ask": "41 clients. One birthday. It’s right there in the system.",
+   "options": [
+    {
+     "text": "The computer’s broken",
+     "say": "Hold on to that. It’s never been wrong before. That you know of."
+    },
+    {
+     "text": "Somebody’s hacked it",
+     "say": "Hold on to that. To send BIRTHDAY CARDS?"
+    },
+    {
+     "text": "Somebody made them up",
+     "say": "Hold on to that. Forty-one times? Why?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So why were they all born on the first of January? Is the computer broken? Has somebody hacked it? Or did somebody make them up? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "kicker": "Executive and Personal Assistant",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "One of the 41 is Mrs. Osei. She’s about to sign for a policy. The price depends on her age."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Who could have changed it?",
+      "2. How did it get in there?",
+      "3. Where’s the real one?",
+      "4. Who already told us?",
+      "5. How do you find out?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. One of the forty one's a lady called Mrs. Osei. And she's about to sign for a policy, and the price depends on her age. So this isn't only about cards. There are five clues. Who could've changed it? How did it get in there? Where's the real one? Who already told us? And how do you find out?"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "Who’s Been In Here?",
+   "place": "Manila · Friday, 9:00 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Have we been HACKED?” says Tom. Mia doesn’t touch anything. She looks at who’s been in."
+    },
+    {
+     "type": "p",
+     "text": "There’s a log. Nobody strange. Nobody from anywhere odd. Only people who are supposed to be there."
+    }
+   ],
+   "notes": "And Tom comes running. And he says, have we been hacked? And it's a good question, and it's the first one to ask. Because there are names in there, and there are phone numbers, and there's where people live. So Mia doesn't start fixing it. She doesn't touch a thing. She calls I T, and they look at the log together. And it's a list of who's been in, and when, and what they did. And if there's a stranger, then you shut the door, and you tell everybody. But there isn't one. There isn't a login from the moon. There are eleven names, and they all work here. Or they did. And there's one that says, D. Pruitt. And she left in the spring. And everybody says that she was wonderful.",
+   "say": [
+    {
+     "who": "tomc",
+     "text": "Have we been HACKED?"
+    }
+   ],
+   "part": "Clue 1: Who could have changed it?"
   },
   {
    "layout": "content",
@@ -387,6 +481,57 @@
    "notes": "A strong incident response plan protects the organization against cyber threats. It covers containment, forensic investigation and notification in line with regulations. Tools like password managers, antivirus software, VPNs and secure file-sharing services significantly strengthen our defenses."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "It Says Urgent",
+   "ask": "“Your account will CLOSE today! Click here!” It’s got the bank’s logo on it. What do you do?",
+   "options": [
+    {
+     "text": "Click. It’s urgent",
+     "say": "Now somebody in a basement’s got a bank account. It’s yours."
+    },
+    {
+     "text": "Don’t click. Look at the sender, call the bank on a number that you know, and tell IT",
+     "say": "Real banks can wait four minutes.",
+     "ok": true
+    },
+    {
+     "text": "Forward it to the boss. “Is this real?”",
+     "say": "She clicked it. She’s got one thumb."
+    }
+   ],
+   "blocks": [],
+   "notes": "Your account will close today! Click here! And it's got the bank's logo on it. So what do you do?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "The Red Star",
+   "place": "Manila · Friday, 10:00 PM",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia adds a new client, to see what happens. Name. Phone. Birthday. She hasn’t got the birthday, so she leaves it blank."
+    },
+    {
+     "type": "p",
+     "text": "There’s a red star. “This field is REQUIRED.” It won’t let her save."
+    }
+   ],
+   "notes": "So Mia does something clever. She puts in a new client, a pretend one. And she does it slowly. There's the name. There's the phone. And there's the birthday, and she hasn't got it, so she leaves it, and she presses save. And there's a beep. And there's a little red star. And it says, this field is required. And it won't let her go on. And she looks at it. And you've been there. It's ten to five, and there's a stack of cards this high, and it wants a birthday. And you haven't got a birthday! And you can't leave it blank. And you can't go home. And Mia puts her fingers on the keys. And she thinks, what's the quickest thing that I could type? And her hand's already going to the one.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "“This field is REQUIRED.” Beep."
+    }
+   ],
+   "part": "Clue 2: How did it get in there?"
+  },
+  {
    "layout": "content",
    "kicker": "Data Entry",
    "title": "Data Entry: What VAs Do in Data Entry",
@@ -403,8 +548,7 @@
      ]
     }
    ],
-   "notes": "Data entry is a crucial task for virtual assistants, keeping information accurately entered and maintained across systems. It supports client decision-making and compliance.",
-   "part": "Data entry"
+   "notes": "Data entry is a crucial task for virtual assistants, keeping information accurately entered and maintained across systems. It supports client decision-making and compliance."
   },
   {
    "layout": "content",
@@ -864,6 +1008,58 @@
    "notes": "Typing speed and accuracy make data entry efficient and error-free, and attention to detail catches duplicates and typos. Tech proficiency means comfort with spreadsheets, CRMs and cloud drives. Time management matters with multiple clients, confidentiality keeps data secure, and communication keeps clients updated on tasks, errors and clarifications."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "You Haven’t Got It",
+   "ask": "The form wants a birthday. You haven’t got it. It won’t let you save. What do you do?",
+   "options": [
+    {
+     "text": "Type anything. You can fix it later",
+     "say": "It’s later. It’s ten years later. He’s 126."
+    },
+    {
+     "text": "Stop. Ask what to put when it isn’t known, and keep a list of what’s missing",
+     "say": "“I don’t know” is data. A guess is a lie with a number on.",
+     "ok": true
+    },
+    {
+     "text": "Use your own birthday",
+     "say": "You’ve got 41 friends who’ll never forget it."
+    }
+   ],
+   "blocks": [],
+   "notes": "The form wants a birthday. You haven't got it, and it won't let you save. So what do you do?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "Client List FINAL Final 2",
+   "place": "Manila · Saturday, 9:00 AM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The birthdays came from somewhere. There’s “Client list”. There’s “Client list FINAL”. There’s “Client list FINAL final 2 (USE THIS ONE)”."
+    },
+    {
+     "type": "p",
+     "text": "None of them have got the birthdays. One of them’s a recipe for soup."
+    }
+   ],
+   "notes": "So the real birthdays must be somewhere. And Mia goes to look in the files. And there's one that's called, client list. And there's one that's called, client list final. And there's client list, final, final, two, use this one. And there's another one, and it says, no, use this one. And she opens every one of them. And one of them's a recipe for soup. And if they'd all had a name, and a date, and a number for which one was newest, then it'd be two minutes. And it's two hours. And then she looks in the contracts. And every client signed a contract. And on page one, right under the name, there's a line. And it says, date of birth. And it's been there the whole time. It was only that nobody could find it.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "“FINAL final 2 (USE THIS ONE).” It’s SOUP."
+    }
+   ],
+   "part": "Clue 3: Where’s the real one?"
+  },
+  {
    "layout": "content",
    "kicker": "Files and Contract Management",
    "title": "File Management: Types of Files You May Handle",
@@ -881,8 +1077,7 @@
      ]
     }
    ],
-   "notes": "You'll handle many file types, such as contracts, client onboarding documents and financial records. HR documents, legal case files and medical records need extra care and compliance with regulations like HIPAA. Managing these well boosts efficiency and keeps sensitive information secure.",
-   "part": "Files and contracts"
+   "notes": "You'll handle many file types, such as contracts, client onboarding documents and financial records. HR documents, legal case files and medical records need extra care and compliance with regulations like HIPAA. Managing these well boosts efficiency and keeps sensitive information secure."
   },
   {
    "layout": "content",
@@ -1271,6 +1466,57 @@
    "notes": "Encrypt sensitive documents and use secure, view-only sharing links when needed. Follow GDPR and HIPAA when handling personal data, keep audit trails, and never send executed contracts over unsecured public Wi-Fi. Keep a Contract Master Tracker, run quarterly audits, flag high-risk clauses and communicate contract status clearly to leadership."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Name That File",
+   "ask": "You’ve got a signed contract from Mrs. Osei. What do you call the file?",
+   "options": [
+    {
+     "text": "“Scan0047”",
+     "say": "It’s next to Scan0046. That’s somebody’s foot."
+    },
+    {
+     "text": "“Osei_Contract_2025-12-08_v1”",
+     "say": "Who, what, when, and which one. You could find it in the dark.",
+     "ok": true
+    },
+    {
+     "text": "“Important!!”",
+     "say": "They’re ALL called that."
+    }
+   ],
+   "blocks": [],
+   "notes": "You've got a signed contract from Mrs. Osei. So what do you call the file?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "They DID Tell Us",
+   "place": "Manila · Saturday, 11:00 AM",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia searches the inbox for “birthday”. There are 63 emails. Three years of them."
+    },
+    {
+     "type": "p",
+     "text": "“Lovely card! But it’s not my birthday. — W. Ashby.” That was LAST January. And the one before."
+    }
+   ],
+   "notes": "And then Mia has an idea, and she's a bit afraid of it. She goes to the inbox, and she types in, birthday. And there are sixty three. And there's one from Walter Ashby, and it says, lovely card! It isn't my birthday, though. And it's from last January. And there's one from the January before that. And there's a lady who's written four times. And she's put, please could you fix this? And somebody had opened it. And they'd thought, oh, I must do that. And then they'd opened the next one. And if you open an email, and you don't do anything about it, then it's worse than if you'd never opened it at all. Because now it looks as if it's been read. So they'd told us. They'd told us sixty three times, and they'd been so nice about it.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "They told us. 63 TIMES."
+    }
+   ],
+   "part": "Clue 4: Who already told us?"
+  },
+  {
    "layout": "content",
    "kicker": "Email Management",
    "title": "Email Management: Purpose of Email Management",
@@ -1307,8 +1553,7 @@
      ]
     }
    ],
-   "notes": "Email management is a professional control system, not just inbox cleanup. It organizes incoming messages, prioritizes communications and protects sensitive information. It supports executive productivity and professional correspondence standards. A well-managed inbox protects time, revenue, compliance and reputation.",
-   "part": "Email management"
+   "notes": "Email management is a professional control system, not just inbox cleanup. It organizes incoming messages, prioritizes communications and protects sensitive information. It supports executive productivity and professional correspondence standards. A well-managed inbox protects time, revenue, compliance and reputation."
   },
   {
    "layout": "content",
@@ -2136,6 +2381,59 @@
    "notes": "High-performing email management means an inbox near zero by day's end, 80 to 90 percent of operational emails handled independently and no missed critical deadlines. It also means no confidentiality breaches and executive time freed for strategic work. Strategically, it protects revenue, compliance, executive focus and reputation, and prevents operational errors."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "You’ve Opened It",
+   "ask": "You’ve opened an email. It’ll take one minute to fix. What do you do?",
+   "options": [
+    {
+     "text": "Mark it as unread, and do it later",
+     "say": "You’ve now read it nine times. It’s still one minute."
+    },
+    {
+     "text": "Fix it now, and tell them that it’s done",
+     "say": "Touch it once. It’s gone. So’s that funny feeling.",
+     "ok": true
+    },
+    {
+     "text": "Put a flag on it",
+     "say": "There are 400 flags. It looks like the Olympics."
+    }
+   ],
+   "blocks": [],
+   "notes": "You've opened an email, and it'll take one minute to fix. So what do you do?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "Three Sources",
+   "place": "Manila · Sunday, 9:00 AM",
+   "art": {
+    "who": "bernard",
+    "mood": "happy",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“How do we know that the CONTRACT’s right?” says Mia. “You don’t,” says Bernard. “Not from one.”"
+    },
+    {
+     "type": "p",
+     "text": "So there’s the contract. There’s the ID. And there’s calling them up, and asking. “I like that one,” says Bernard."
+    }
+   ],
+   "notes": "And now she's got a birthday, from a contract. And is it right? Because she'd believed the computer. And before that, she'd believed a robot! So she says to Bernard, how do we know? And he says, you don't. Not from one. And so there's a way to find things out, and it's got a rule. You look in two places that don't know each other. And if they say the same, then you can start to believe it. So she's got the contract, and she's got the copy of the ID. And if they don't match, then she'll call. And Bernard says, oh, I'd just call them all. People like to be asked about their birthday. And he does. He sits there, with a cup of tea, and he calls eleven of them. And he's on with Mr. Ashby for an hour.",
+   "say": [
+    {
+     "who": "bernard",
+     "text": "You don’t. Not from ONE."
+    }
+   ],
+   "part": "Clue 5: How do you find out?"
+  },
+  {
    "layout": "content",
    "kicker": "Research & Presentations",
    "title": "Research for EAs/PAs: Key Responsibilities",
@@ -2153,8 +2451,7 @@
      ]
     }
    ],
-   "notes": "EAs and PAs distill complex information into concise formats so executives get actionable insights. This means multi-source research, competitor benchmarking and industry analysis. It also means tracking legal, regulatory and compliance updates, doing scenario-based research for planning, and preparing briefings with insights, not just facts.",
-   "part": "Research and presentations"
+   "notes": "EAs and PAs distill complex information into concise formats so executives get actionable insights. This means multi-source research, competitor benchmarking and industry analysis. It also means tracking legal, regulatory and compliance updates, doing scenario-based research for planning, and preparing briefings with insights, not just facts."
   },
   {
    "layout": "content",
@@ -2796,6 +3093,90 @@
    "notes": "For this evaluation, identify the top three competitors of your client's business and analyze their key strengths. Your deliverable is a mini presentation of no more than five slides: a company overview, one slide per competitor and your recommendations. Keep your insights concise and impactful."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "One Website Says So",
+   "ask": "The boss wants to know how big a market is. One website says $4 billion. What do you do?",
+   "options": [
+    {
+     "text": "Put it on the slide. BIG",
+     "say": "The website sells the thing. It’s $400 million."
+    },
+    {
+     "text": "Find two more that don’t copy each other, and say where each number’s from",
+     "say": "If they agree, use it. If they don’t, that’s the interesting bit.",
+     "ok": true
+    },
+    {
+     "text": "Say “about a lot”",
+     "say": "It’s honest! It isn’t a slide."
+    }
+   ],
+   "blocks": [],
+   "notes": "The boss wants to know how big a market is, and one website says four billion dollars. So what do you do?",
+   "clue": 5,
+   "part": "What Mia did, and your turn"
+  },
+  {
+   "layout": "write",
+   "kicker": "Your turn",
+   "title": "Tell Maria",
+   "ask": "41 dates were never real. Mrs. Osei signs on Tuesday, and her price depends on her age. Turn all four lights green.",
+   "to": "Maria Chen",
+   "start": "Hi Maria, please stop the birthday cards. ",
+   "checks": [
+    {
+     "label": "How many are wrong",
+     "any": "(41|forty.one)"
+    },
+    {
+     "label": "What’s wrong with them",
+     "any": "(january 1|jan 1|01/01|first of january|made up|not real|placeholder|required)"
+    },
+    {
+     "label": "The one that can’t wait",
+     "any": "(osei|tuesday|policy)"
+    },
+    {
+     "label": "What you’re doing about it",
+     "any": "(check|calling|call|contract|fix|correct)"
+    }
+   ],
+   "model": "41 clients have January 1 as their birthday, and it isn’t real. The form won’t save without a date, so somebody typed one in. Mrs. Osei signs on Tuesday, and her price depends on her age, so I’ve checked hers first. I’m checking the other 40 against their contracts this week.",
+   "blocks": [],
+   "notes": "Now it's your turn. Tell Maria. Say how many are wrong. Say what's wrong with them. Say which one can't wait. And say what you're doing about it. Nothing that you type here is sent or saved.",
+   "done": "She calls you straight away. She isn’t asking about the cards. She’s asking about Mrs. Osei."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "The Answer",
+   "place": "Boston · Monday, 9:00 AM",
+   "art": {
+    "who": "mchen",
+    "mood": "calm",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia calls D. Pruitt. She’s lovely. “Oh, the red star!” she says. “I put 1/1 if I didn’t know. I was going to TELL somebody.”"
+    },
+    {
+     "type": "p",
+     "text": "And for the year, she put 1900. It was the first one on the list."
+    }
+   ],
+   "notes": "So here's the answer. Somebody made them up. And it was the wonderful one. It was Miss Pruitt, and Mia calls her, and she's lovely about it. And she says, oh, the red star! It wouldn't let me save it. So if I didn't know, then I put, one, one. And I put nineteen hundred, because it was at the top of the list. And I was going to tell somebody. And then it was Christmas. And then she'd left. And she wasn't being lazy! She'd typed in two thousand clients, and she'd got nearly all of them right. But a made up date looks exactly like a real one. Nobody can see that it's a guess. It just sits there, for years, and it looks sure of itself. And so the computer had done just what it was told. It had looked at Walter Ashby, and it had thought, well, he's a hundred and twenty six. He deserves a card.",
+   "say": [
+    {
+     "who": "mchen",
+     "text": "“I was going to TELL somebody.”"
+    }
+   ],
+   "mood": "win"
+  },
+  {
    "layout": "content",
    "kicker": "Cold Calling & Lead Generation",
    "title": "Cold Calling (Outbound Prospecting)",
@@ -2806,7 +3187,7 @@
     }
    ],
    "notes": "Cold calling is a direct approach to potential clients who haven't shown prior interest. The aim is to start meaningful conversations, gauge interest and uncover opportunities. It's an essential part of outbound prospecting that creates new leads.",
-   "part": "Cold calling and leads"
+   "part": "Finding new clients"
   },
   {
    "layout": "content",
@@ -3501,8 +3882,7 @@
      ]
     }
    ],
-   "notes": "Before you practice, here are the points to remember. Spot-check a batch against its source before you call it done. Give access only to people whose role needs it. Sort the inbox by urgency. A moved court date goes to the executive at once. Forwarding a privileged email can waive the privilege. Track contract renewals, so none renews by surprise.",
-   "part": "Practice and Knowledge Check"
+   "notes": "Before you practice, here are the points to remember. Spot-check a batch against its source before you call it done. Give access only to people whose role needs it. Sort the inbox by urgency. A moved court date goes to the executive at once. Forwarding a privileged email can waive the privilege. Track contract renewals, so none renews by surprise."
   },
   {
    "layout": "practice",
@@ -3532,7 +3912,8 @@
      ]
     }
    ],
-   "notes": "Open the Skills Lab for this lesson's first Practical. You'll spot data entry errors, name files, triage an inbox, handle a privileged email, build Boolean searches, choose file access, and write a morning briefing that our AI coach scores. Aim for eighty percent."
+   "notes": "Open the Skills Lab for this lesson's first Practical. You'll spot data entry errors, name files, triage an inbox, handle a privileged email, build Boolean searches, choose file access, and write a morning briefing that our AI coach scores. Aim for eighty percent.",
+   "part": "Practicals and Knowledge Check"
   },
   {
    "layout": "practice",
@@ -3568,11 +3949,41 @@
    "notes": "This is your Knowledge Check for EA / PA Training Day 4. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
-   "layout": "section",
-   "kicker": "EA / PA",
-   "title": "Thank You!",
-   "blocks": [],
-   "notes": "Thank you for joining Day 4 of the EA/PA training. Today we covered administrative and data management, email management, research and presentations, and cold calling, appointment setting and lead generation. Complete the competency evaluations and bring your questions to the next session."
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "The Fourteenth of March",
+   "place": "Boston · January 9",
+   "art": {
+    "who": "bernard",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Now the form’s got a box that says “Not known yet”. There’s a list. It’s got nobody on it."
+    },
+    {
+     "type": "p",
+     "text": "Mr. Ashby’s birthday is March 14. Bernard’s going. There’s a cake."
+    }
+   ],
+   "notes": "Well done. So they changed the form, and it took four minutes. And now there's a little box, and it says, not known yet. And if you tick it, then it goes on a list. And there were forty one names on that list, and Mia and Bernard did them all, one at a time. And Mrs. Osei's price went down. And she sent Mia a scarf. And Walter Ashby's birthday's the fourteenth of March, and he's going to be sixty eight. And Bernard's going, and there's a cake. And talking of Bernard. There's something a bit funny. On Monday, he sent Maria a bill for the lake house, and it's for the water. And there's been nobody at the lake house since October. And the bill's three times what it should be. And in the kitchen, there's a bowl in the sink. And it's still warm. And you'll find out in the next lesson.",
+   "say": [
+    {
+     "who": "bernard",
+     "text": "March 14. I’m bringing the CAKE."
+    }
+   ]
   }
- ]
+ ],
+ "story": {
+  "question": "It’s the first of January, and 41 of Maria’s clients have a birthday. One’s 126. He’s a dentist. Why were they all born on the same day?",
+  "clues": [
+   "Look at who’s been in. Don’t touch anything.",
+   "“I don’t know” is data. A guess isn’t.",
+   "Who, what, when, and which one.",
+   "Touch it once. They told us 63 times.",
+   "Two places that don’t know each other."
+  ]
+ }
 }
