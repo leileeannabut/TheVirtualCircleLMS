@@ -6,11 +6,106 @@
  "slides": [
   {
    "layout": "cover",
-   "kicker": "Website Management Suite",
-   "title": "Website Management for VAs",
-   "subtitle": "Backups, Updates & When the Site Goes Down",
+   "kicker": "Website Suite · Lesson 2",
+   "title": "The Website’s Gone",
+   "art": {
+    "who": "nadiay",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "subtitle": "Looking after it: there’s nothing there, and somebody’s just booked a class on it",
    "blocks": [],
-   "notes": "Welcome back. A website is a bit like a car. It runs for months without a word, and then stops on the worst possible morning. Today you'll learn the quiet work that prevents that, and what to do in the first ten minutes when it happens anyway. We're still with Nadia at Harbor Yoga."
+   "part": "Just white",
+   "notes": "Welcome to lesson two. The website's gone. Nadia's looking at it, and it's just white. And she's tried it on the computer, and on the other computer. And she's told Mia, and she's told Theo, and she's told her mother. And while they're all talking, somebody books a class on it. And then somebody else does. By the end of this lesson, you'll know how to keep a copy, so that nothing's ever really lost. You'll know how to change things, and be able to go back. You'll know who's still got a key. You'll know about a letter that isn't what it looks like. You'll know what the page is trying to tell you, when it goes wrong. And you'll know where the website went."
+  },
+  {
+   "layout": "content",
+   "kicker": "The mystery",
+   "title": "Ping",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "just-white",
+     "title": "Where did it go?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you where the website went, stop and take a guess."
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Where Did It Go?",
+   "ask": "Nadia can’t see it, on two computers. But people are booking on it, right now.",
+   "options": [
+    {
+     "text": "Mia broke it last night",
+     "say": "Hold on to that. She’s sure that she did. She changed one thing, at ten."
+    },
+    {
+     "text": "Somebody’s broken in",
+     "say": "Hold on to that. It’s a good thing to check. Would they leave the bookings on?"
+    },
+    {
+     "text": "It hasn’t gone anywhere",
+     "say": "Hold on to that. Then what’s Nadia looking at?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So where did it go? Did Mia break it last night? Has somebody broken in? Or hasn't it gone anywhere? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "kicker": "Websites, Lesson 2",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Nadia’s about to pay a man $400 to “rescue” it. He’s on the other line."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Is there a copy?",
+      "2. How do you change something?",
+      "3. Who’s still got a key?",
+      "4. What’s in the mail?",
+      "5. What’s the page telling you?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. Nadia's about to pay a man four hundred dollars to rescue it. He's on the other line. There are five clues. Is there a copy? How do you change something? Who's still got a key? What's in the mail? And what's the page telling you?"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Websites, Lesson 2",
+   "title": "We Do Backups",
+   "place": "Manila · Tuesday, January 20, 9:00 PM",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Oh yes, we do backups,” says Nadia. “It’s all set up.” “Has anybody ever opened one?” asks Mia."
+    },
+    {
+     "type": "p",
+     "text": "She opens one. It’s empty. It’s been saving an empty box, every night, for two years."
+    }
+   ],
+   "notes": "Let's go back a few weeks. Oh yes, says Nadia. We do backups. It's all set up. And there's a green tick next to it, every single night. And Mia's seen a green tick before. So she says, has anybody ever opened one? And nobody has. So she takes last night's copy, and she opens it, in a safe place, where it can't hurt anything. And there's nothing in it. It's empty. For two years, every night, at three o'clock, it's been carefully saving an empty box. And putting a tick on it. And Nadia goes and sits down. So they mend it. And Mia opens the new one, and there's the plant. There are all eleven of them. And now, once a month, she opens the box. She doesn't look at the tick.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "It’s been saving an EMPTY BOX. For two years."
+    }
+   ],
+   "part": "Clue 1: Is there a copy?"
   },
   {
    "layout": "content",
@@ -32,31 +127,6 @@
     }
    ],
    "notes": "By the end of this lesson, you'll be able to do the following. Set up backups, and prove that they work. Update a site in a safe order. Spot common security risks. Handle an outage calmly, in the right order."
-  },
-  {
-   "layout": "content",
-   "kicker": "Website Management for VAs",
-   "title": "Agenda",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "1. Backups First",
-      "2. Updates Without Tears",
-      "3. Keep It Safe",
-      "4. When the Site Is Down",
-      "Practical, Knowledge Check and Key Takeaways"
-     ]
-    }
-   ],
-   "notes": "There are 4 parts today. Backups First. Updates Without Tears. Keep It Safe. When the Site Is Down. Then you'll practice, and check what you remember."
-  },
-  {
-   "layout": "section",
-   "title": "Part 1: Backups First",
-   "blocks": [],
-   "notes": "If you remember one thing from this lesson, let it be this. Never touch anything big without a backup.",
-   "kicker": "Website Management for VAs"
   },
   {
    "layout": "content",
@@ -118,11 +188,56 @@
    "kicker": "Website Management for VAs"
   },
   {
-   "layout": "section",
-   "title": "Part 2: Updates Without Tears",
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "How Often?",
+   "ask": "Harbor Yoga gets about ten bookings a day. How often do you make a copy?",
+   "options": [
+    {
+     "text": "Once a month",
+     "say": "You’d lose 300 bookings. And Ruth would be in the snow again."
+    },
+    {
+     "text": "Every day",
+     "say": "How much can you lose, and still smile? That’s how often.",
+     "ok": true
+    },
+    {
+     "text": "When you remember",
+     "say": "You’ll remember the day after."
+    }
+   ],
    "blocks": [],
-   "notes": "Updates close holes that attackers already know about. But an update can also break something. So we do them in order.",
-   "kicker": "Website Management for VAs"
+   "notes": "Harbor Yoga gets about ten bookings a day. So how often do you make a copy?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Websites, Lesson 2",
+   "title": "Ten at Once",
+   "place": "Manila · Tuesday, January 27, 5:52 AM there",
+   "art": {
+    "who": "theod",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "There are ten updates waiting. There’s a big blue button: “Update all.” “Please don’t,” says Theo."
+    },
+    {
+     "type": "p",
+     "text": "“If you do ten and it breaks, you’ve got ten suspects,” he says. “Do one, and you’ve got one.”"
+    }
+   ],
+   "notes": "There are ten updates waiting. And there's a big, beautiful, blue button, and it says, update all. And Mia's hand's moving. And Theo says, please don't. And he's so calm. If you do ten, he says, and something breaks, you've got ten suspects. If you do one, you've got one. So they do it at six in the morning, when nobody's doing yoga. And they make a copy. And they do one, and they test it. And it's fine. And they do the next one, and they test it. And the booking button's dead. It just lies there. And it's twenty past six. And they put the old one back, and it's alive again. And nobody in the world ever knew. And Theo says, that's the job. If you do it well, nobody'll ever thank you.",
+   "say": [
+    {
+     "who": "theod",
+     "text": "You’ve got TEN suspects."
+    }
+   ],
+   "part": "Clue 2: How do you change something?"
   },
   {
    "layout": "content",
@@ -256,11 +371,56 @@
    "kicker": "Website Management for VAs"
   },
   {
-   "layout": "section",
-   "title": "Part 3: Keep It Safe",
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "It’s Friday, 5:00 PM",
+   "ask": "There’s a big update. It’s Friday, at five. What do you do?",
+   "options": [
+    {
+     "text": "Do it now, and get it off the list",
+     "say": "And you’ll be thinking about it all weekend. So will Theo."
+    },
+    {
+     "text": "Wait for a quiet morning, when Theo’s awake",
+     "say": "If it breaks, you want somebody there, and you want nobody else.",
+     "ok": true
+    },
+    {
+     "text": "Never do it",
+     "say": "That’s how they get in. Do it within days."
+    }
+   ],
    "blocks": [],
-   "notes": "Most attacks on small websites aren't personal. They're robots trying every door on the street. So lock the doors.",
-   "kicker": "Website Management for VAs"
+   "notes": "There's a big update. And it's Friday, at five o'clock. So what do you do?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Websites, Lesson 2",
+   "title": "Who’s Kevin?",
+   "place": "Manila · Monday, February 2",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia’s looking at the list of people with a key. There’s Nadia. There’s Theo. There’s Mia. There’s Kevin."
+    },
+    {
+     "type": "p",
+     "text": "“Who’s Kevin?” asks Mia. “Kevin LEFT,” says Nadia. “In 2022.”"
+    }
+   ],
+   "notes": "And there's a list of everybody who's got a key. And Mia reads it out. There's you, and there's Theo, and there's me. And who's Kevin? And Nadia says, Kevin? Kevin left. When, says Mia? In twenty twenty-two. And he's still got the big key. He can open the roof! And he was nice, says Nadia. And I'm sure that he was. But what if somebody's found Kevin's password? It's his dog's name. So they take the key back, that same minute. And it isn't because he's bad. It's because he's gone. When somebody leaves, you say thank you, and you give them a cake, and you change the locks. It's the same day. And then Mia says, and what's your password, Nadia? No, don't tell me. Is it a dog?",
+   "say": [
+    {
+     "who": "nadiay",
+     "text": "Kevin LEFT. In 2022."
+    }
+   ],
+   "part": "Clue 3: Who’s still got a key?"
   },
   {
    "layout": "content",
@@ -283,6 +443,80 @@
    ],
    "notes": "Five simple locks stop most of it. Strong, different passwords in a password manager. Two-step sign-in. Updates on time. Fewer people with access. And the padlock, which means the site uses a secure connection. When someone leaves the team, take away their access that same day. Old accounts are open windows.",
    "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Signs of a Hacked Site",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Pages or links that nobody made",
+      "Visitors sent somewhere else",
+      "An administrator nobody knows",
+      "A red warning in the browser"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Screenshot, call, change passwords. Don't start deleting."
+    }
+   ],
+   "notes": "How can you tell? Strange pages that you didn't make. Visitors sent to another site. New administrators you don't know. A warning from the browser or from Google. If you see one, don't start deleting. You could destroy the clues, and leave the back door open. Call the developer and the host, take screenshots, and change the passwords from a clean computer.",
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "A Name That You Don’t Know",
+   "ask": "There’s a new administrator on the list. Nobody knows who it is. What do you do?",
+   "options": [
+    {
+     "text": "Delete it, and say nothing",
+     "say": "And now nobody can find out how they got in."
+    },
+    {
+     "text": "Take a picture, call Nadia and Theo, and change the passwords",
+     "say": "In that order. And don’t start clearing up. It’s a crime scene.",
+     "ok": true
+    },
+    {
+     "text": "Say hello",
+     "say": "They won’t say hello back."
+    }
+   ],
+   "blocks": [],
+   "notes": "There's a new administrator on the list, and nobody knows who it is. So what do you do?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Websites, Lesson 2",
+   "title": "URGENT",
+   "place": "Texas · Wednesday, February 4",
+   "art": {
+    "who": "nadiay",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It’s got a red stripe on it. “URGENT: your web address is ending. Pay $89 today.” Nadia’s got a pen out."
+    },
+    {
+     "type": "p",
+     "text": "“Yours is $15,” says Mia. “And it’s in November.” Nadia looks at the red stripe. She’s furious."
+    }
+   ],
+   "notes": "And on Wednesday, there's a letter. It's got a red stripe on it, and an eagle. Urgent! Your web address is ending. Pay eighty-nine dollars today. And Nadia's got her pen out. And Mia says, wait. Let me look at my list. And hers is with another company, and it's fifteen dollars, and it isn't until November. It isn't a bill at all! It's just dressed up as one. And Nadia's furious. She'd nearly paid it. I'm never opening one of those again, she says! And there's a pile of them on her desk, and they've all got something red on them. And she picks them all up, and she drops them in the bin, every one. And it feels wonderful. And Mia hears them go in. And she doesn't think about it again until Monday.",
+   "say": [
+    {
+     "who": "nadiay",
+     "text": "I’m never opening one of those AGAIN!"
+    }
+   ],
+   "part": "Clue 4: What’s in the mail?"
   },
   {
    "layout": "content",
@@ -324,53 +558,57 @@
    "kicker": "Website Management for VAs"
   },
   {
-   "layout": "content",
-   "title": "Signs of a Hacked Site",
-   "blocks": [
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Is It a Real Bill?",
+   "ask": "A letter says that you owe money for the website. How do you know if it’s real?",
+   "options": [
     {
-     "type": "list",
-     "items": [
-      "Pages or links that nobody made",
-      "Visitors sent somewhere else",
-      "An administrator nobody knows",
-      "A red warning in the browser"
-     ]
+     "text": "Call the number on the letter",
+     "say": "They’re very friendly. They’ll take your card."
     },
     {
-     "type": "callout",
-     "text": "Screenshot, call, change passwords. Don't start deleting."
+     "text": "Look at your own list, and sign in to the real account",
+     "say": "Never go in through their door. Go in through yours.",
+     "ok": true
+    },
+    {
+     "text": "It’s got an eagle on it",
+     "say": "Eagles are cheap."
     }
    ],
-   "notes": "How can you tell? Strange pages that you didn't make. Visitors sent to another site. New administrators you don't know. A warning from the browser or from Google. If you see one, don't start deleting. You could destroy the clues, and leave the back door open. Call the developer and the host, take screenshots, and change the passwords from a clean computer.",
-   "kicker": "Website Management for VAs"
-  },
-  {
-   "layout": "section",
-   "title": "Part 4: When the Site Is Down",
    "blocks": [],
-   "notes": "It's eight in the morning. Nadia calls. The website's gone! Take a breath. You have a list.",
-   "kicker": "Website Management for VAs"
+   "notes": "A letter says that you owe money for the website. So how do you know if it's real?",
+   "clue": 4
   },
   {
-   "layout": "content",
-   "title": "The First Ten Minutes",
+   "layout": "scene",
+   "kicker": "Websites, Lesson 2",
+   "title": "What Does It SAY?",
+   "place": "Texas · Monday, February 9, 7:45 AM",
+   "art": {
+    "who": "nadiay",
+    "mood": "worried",
+    "arm": "phone"
+   },
    "blocks": [
     {
-     "type": "list",
-     "items": [
-      "1. Is it down for everyone? Try a phone on mobile data",
-      "2. Read the message, and take a screenshot",
-      "3. Check the domain date, the host's status page and your log",
-      "4. Tell the client, and call the host or the developer"
-     ]
+     "type": "p",
+     "text": "“What does it say?” asks Mia. “It says that it’s GONE!” says Nadia. “No,” says Mia. “What are the words?”"
     },
     {
-     "type": "callout",
-     "text": "Everyone, or only you? Always start there."
+     "type": "p",
+     "text": "“It says…” Nadia puts on her glasses. “It says, ‘You’re not connected.’”"
     }
    ],
-   "notes": "First, is it down for everyone, or only for her? Open it on your phone, with wifi off. Second, read the error, and take a screenshot. Third, check the simple things. Did the domain expire? Is there a notice on the host's status page? Did someone change something? Fourth, tell the client what you know. Then call the person who can fix it.",
-   "kicker": "Website Management for VAs"
+   "notes": "And now it's Monday, and it's gone, and it's white, and Mia's own hands are cold. And she wants to say, it was me. And she stops. And she says, what does it say? It says that it's gone, says Nadia! No, says Mia, very gently. What are the words? Because the page is always trying to tell you. If it says four oh four, then it's only that one page, and the house is fine. If it says five hundred, then the land's on fire, and you call the people with the hose. If it can't find it at all, then you look at the address. And Nadia puts on her glasses. And she reads it out, slowly. It says, you're not connected. And there's a very small dinosaur.",
+   "say": [
+    {
+     "who": "nadiay",
+     "text": "It says… “You’re not CONNECTED.” And there’s a dinosaur."
+    }
+   ],
+   "part": "Clue 5: What’s the page telling you?"
   },
   {
    "layout": "content",
@@ -461,6 +699,130 @@
    "kicker": "Website Management for VAs"
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "404",
+   "ask": "A customer says, “Your website’s broken! It says 404.” What do you know?",
+   "options": [
+    {
+     "text": "The whole site’s down",
+     "say": "Then who told him that it’s a 404? That’s the house, talking."
+    },
+    {
+     "text": "One page is missing. The house is fine",
+     "say": "Find out which door he opened, and send that door to the right room.",
+     "ok": true
+    },
+    {
+     "text": "He’s typed 404",
+     "say": "He hasn’t."
+    }
+   ],
+   "blocks": [],
+   "notes": "A customer says, your website's broken, it says four oh four. So what do you know?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "Your turn",
+   "title": "Text Nadia",
+   "ask": "She’s got no internet, so it’s a text. The site’s fine: you’ve seen it, on your phone, and two people have booked. Tell her not to pay the man. Say what to do, and when you’ll write again. Turn all four lights green.",
+   "to": "Nadia",
+   "start": "Nadia, ",
+   "checks": [
+    {
+     "label": "The site’s fine",
+     "any": "(site|website)[\\s\\S]{0,40}(fine|up|working|ok|okay|there|isn.t (down|gone))"
+    },
+    {
+     "label": "How you know",
+     "any": "(phone|booked|booking|i can see|i.ve (seen|checked|looked))"
+    },
+    {
+     "label": "Don’t pay",
+     "any": "(don.t|do not) (pay|give)"
+    },
+    {
+     "label": "When you’ll write",
+     "any": "(\\d ?(am|pm)|\\d:\\d\\d|in (ten|\\d+|half|an) |minutes|hour)"
+    }
+   ],
+   "model": "the website’s fine! I can see it on my phone, and two people have booked since 7:40. Please don’t pay the man. It’s only your internet at the studio. Could you call the internet company? I’ll text you again at 8:15.",
+   "blocks": [],
+   "notes": "Now it's your turn. She's got no internet, so it's a text. Tell her that the website's fine. Tell her how you know. Tell her not to pay the man. And tell her when you'll write again. Nothing that you type here is sent or saved.",
+   "done": "“WHAT man?” writes Nadia. She’s hung up on him.",
+   "part": "What Mia did, and your turn"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Websites, Lesson 2",
+   "title": "The Answer",
+   "place": "Texas · Monday, February 9, 8:20 AM",
+   "art": {
+    "who": "nadiay",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Nadia goes through the bin. There’s an envelope, with a red stripe. It’s from her internet company. It’s REAL."
+    },
+    {
+     "type": "p",
+     "text": "She’d thrown away the bill. They’d turned off the studio. The website had never gone anywhere."
+    }
+   ],
+   "notes": "So here's the answer. It hadn't gone anywhere. It was there the whole time, in the big wide world, and people were booking on it, in their pajamas. It was only Nadia who couldn't see it. And why? She goes through the bin. And there, under a banana, there's an envelope, with a red stripe on it. And it's from her internet company, and it's real. It was the last one. And she'd thrown it away with all the others, because she was so cross about the eagle. So they'd turned off the studio. It's like shutting your eyes, and saying that the sun's gone out. So before you call Theo, and before you say that it was you, and before you pay a man on the phone, there's one question. Is it everyone? Or is it only me? You take out your phone, and you turn off the wifi, and you look.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Is it EVERYONE? Or is it only you?"
+    }
+   ],
+   "mood": "win"
+  },
+  {
+   "layout": "content",
+   "title": "The First Ten Minutes",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Is it down for everyone? Try a phone on mobile data",
+      "2. Read the message, and take a screenshot",
+      "3. Check the domain date, the host's status page and your log",
+      "4. Tell the client, and call the host or the developer"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Everyone, or only you? Always start there."
+    }
+   ],
+   "notes": "First, is it down for everyone, or only for her? Open it on your phone, with wifi off. Second, read the error, and take a screenshot. Third, check the simple things. Did the domain expire? Is there a notice on the host's status page? Did someone change something? Fourth, tell the client what you know. Then call the person who can fix it.",
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
+   "kicker": "Wrap-Up",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Backups: recent, somewhere else, complete, and tested",
+      "Quiet time, backup, one update, test, log",
+      "Remove what isn't used, and whoever has left",
+      "Never pay from a letter. Check the real account",
+      "Hacked? Screenshot, call, change passwords",
+      "Down? Everyone or only me? Then the error, the dates, the log",
+      "Update the client on time, even with no news"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. Backups: recent, somewhere else, complete, and tested. Quiet time, backup, one update, test, log. Remove what isn't used, and whoever has left. Never pay from a letter. Check the real account. Hacked? Screenshot, call, change passwords. Down? Everyone or only me? Then the error, the dates, the log. Update the client on time, even with no news."
+  },
+  {
    "layout": "practice",
    "kicker": "🧪 Practical",
    "practice": {
@@ -489,7 +851,8 @@
      ]
     }
    ],
-   "notes": "Now it's your turn. You maintain Harbor Yoga's website for Nadia. Bookings come in every day. Theo, the developer, handles code. You have a list of renewal dates and a change log. Each task tells you what was right and why. You can do it again as often as you like."
+   "notes": "Now it's your turn. You maintain Harbor Yoga's website for Nadia. Bookings come in every day. Theo, the developer, handles code. You have a list of renewal dates and a change log. Each task tells you what was right and why. You can do it again as often as you like.",
+   "part": "Practicals and Knowledge Check"
   },
   {
    "layout": "practice",
@@ -534,31 +897,42 @@
    "notes": "This is your Knowledge Check for Website 2: Backups, Updates & When the Site Goes Down. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
   },
   {
-   "layout": "content",
-   "kicker": "Wrap-Up",
-   "title": "Key Takeaways",
+   "layout": "scene",
+   "kicker": "Websites, Lesson 2",
+   "title": "A Very Quiet Inbox",
+   "place": "Texas · Monday, June 1",
+   "art": {
+    "who": "nadiay",
+    "mood": "calm",
+    "arm": "phone"
+   },
    "blocks": [
     {
-     "type": "list",
-     "items": [
-      "Backups: recent, somewhere else, complete, and tested",
-      "Quiet time, backup, one update, test, log",
-      "Remove what isn't used, and whoever has left",
-      "Never pay from a letter. Check the real account",
-      "Hacked? Screenshot, call, change passwords",
-      "Down? Everyone or only me? Then the error, the dates, the log",
-      "Update the client on time, even with no news"
-     ]
+     "type": "p",
+     "text": "Nadia’s got a tray now. It says, “Ask Mia first.” Everything with a red stripe goes in it."
+    },
+    {
+     "type": "p",
+     "text": "And in June, she says something odd. “Nobody writes to me any more,” she says."
     }
    ],
-   "notes": "Here is what to remember. Backups: recent, somewhere else, complete, and tested. Quiet time, backup, one update, test, log. Remove what isn't used, and whoever has left. Never pay from a letter. Check the real account. Hacked? Screenshot, call, change passwords. Down? Everyone or only me? Then the error, the dates, the log. Update the client on time, even with no news."
-  },
-  {
-   "layout": "section",
-   "kicker": "Website Management for VAs",
-   "title": "Thank You",
-   "blocks": [],
-   "notes": "Great work. You can now keep a site healthy, and stay calm when it isn't. In lesson three, you'll make it easier to find, easier to use, and show the client what your work is worth each month."
+   "notes": "Well done. The studio's back by ten o'clock. And Nadia's got a new tray on her desk, and it says, ask Mia first. And everything with a red stripe goes in it. And spring comes. And the website's lovely. It's fast, and it's clean, and Mia opens the box once a month. And then it's June, and they're talking about something else. And Nadia says, it's funny. Nobody writes to me any more. I used to get little notes. Can I bring my sister? Do you do weddings? And there hasn't been one for weeks. I suppose they're busy. And five hundred people came to the website in May. So why hasn't one of them said hello? That's the last lesson.",
+   "say": [
+    {
+     "who": "nadiay",
+     "text": "It’s funny. NOBODY writes to me any more."
+    }
+   ]
   }
- ]
+ ],
+ "story": {
+  "question": "The website’s gone. Nadia’s looking at it, and it’s just white. And somebody’s just booked a class on it. Where did it go?",
+  "clues": [
+   "Open the box. Don’t look at the tick.",
+   "One at a time, at six in the morning. One suspect.",
+   "When somebody leaves, there’s cake, and then you change the locks.",
+   "Never go in through their door. Go in through yours.",
+   "What are the WORDS? The page is trying to tell you."
+  ]
+ }
 }

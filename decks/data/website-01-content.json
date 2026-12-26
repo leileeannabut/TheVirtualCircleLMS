@@ -6,11 +6,107 @@
  "slides": [
   {
    "layout": "cover",
-   "kicker": "Website Management Suite",
-   "title": "Website Management for VAs",
-   "subtitle": "How Websites Work & Updating Content",
+   "kicker": "Website Suite · Lesson 1",
+   "title": "Six O’Clock",
+   "art": {
+    "who": "nadiay",
+    "mood": "worried"
+   },
+   "subtitle": "Changing a page: it says 6:30 everywhere, and she’s outside at 6:00, in the snow",
    "blocks": [],
-   "notes": "Welcome to Website Management for VAs. You don't need to write code for this job. You need to know how the pieces fit, how to change one thing without breaking three others, and when to call a developer. Our client is Harbor Yoga, a small studio owned by Nadia."
+   "part": "A lady in the snow",
+   "notes": "Welcome to the website lessons. You don't need to write code. You need to be careful, and you need to look twice. And this is Nadia. She's got a small yoga studio, called Harbor Yoga. And her Monday class used to be at six, and now it's at half past. And Mia's changed it on the website. She's changed it in three places. And on Monday, at six o'clock, there's a lady outside the door, in the snow, with a mat. And she's eighty-one. And she says, it says six. By the end of this lesson, you'll know what a website's really made of. You'll know how to change something, and not break it. You'll know how to write for people who don't read. You'll know what to leave alone. And you'll know where it still said six."
+  },
+  {
+   "layout": "content",
+   "kicker": "The mystery",
+   "title": "It Says Six",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "it-says-six",
+     "title": "Where does it still say six?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you where it still says six, stop and take a guess."
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Where Does It Still Say Six?",
+   "ask": "Mia changed the schedule, the banner, and the bottom of the page. She’s looked at them all. They say 6:30.",
+   "options": [
+    {
+     "text": "She’s looking at an old page",
+     "say": "Hold on to that. Her phone may have kept an old copy. But she booked it yesterday."
+    },
+    {
+     "text": "She got it wrong. She’s 81",
+     "say": "Hold on to that. Be careful! She was a judge. She’s got it in writing."
+    },
+    {
+     "text": "It’s somewhere that isn’t on the page",
+     "say": "Hold on to that. Where do you look for a thing that isn’t there?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So where does it still say six? Is she looking at an old page? Did she just get it wrong? Or is it somewhere that isn't on the page? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "kicker": "Websites, Lesson 1",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Eleven people have booked for next Monday. It’s going to be minus four."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. What’s it made of?",
+      "2. What’s behind the page?",
+      "3. How do you change it safely?",
+      "4. How do you write for people who don’t read?",
+      "5. What isn’t yours?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. Eleven people have booked for next Monday, and it's going to be minus four. There are five clues. What's it made of? What's behind the page? How do you change it safely? How do you write for people who don't read? And what isn't yours?"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Websites, Lesson 1",
+   "title": "Three Bills",
+   "place": "Texas · Monday, January 5",
+   "art": {
+    "who": "nadiay",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“I pay THREE companies for one website,” says Nadia. “Is somebody stealing from me?”"
+    },
+    {
+     "type": "p",
+     "text": "“It’s a house,” says Mia. “One’s for the address. One’s for the land. And one’s for the house.”"
+    }
+   ],
+   "notes": "It's Mia's first week, and Nadia's got three bills on her table. I pay three companies for one website, she says. Is somebody stealing from me? And nobody is! It's like a house, says Mia. This one's for the address. That's harbor yoga, dot something, and you rent the name, every year. And this one's for the land that it stands on. And this one's the house, with the rooms in it, and the pictures on the wall. And if you forget to pay for the address, the house is still there. It's just that nobody can find it. And Nadia looks at the smallest bill. It's fifteen dollars. So that's the one that I should be afraid of, she says. And Mia says, yes. And is it in your name?",
+   "say": [
+    {
+     "who": "nadiay",
+     "text": "Is somebody STEALING from me?"
+    }
+   ],
+   "part": "Clue 1: What’s it made of?"
   },
   {
    "layout": "content",
@@ -32,31 +128,6 @@
     }
    ],
    "notes": "By the end of this lesson, you'll be able to do the following. Explain domain, hosting and website in plain words. Update a page safely: draft, preview, publish, check. Prepare text and images for the web. Know which jobs to pass to a developer."
-  },
-  {
-   "layout": "content",
-   "kicker": "Website Management for VAs",
-   "title": "Agenda",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "1. How It Fits Together",
-      "2. Change a Page Safely",
-      "3. Words and Pictures for the Web",
-      "4. Know Your Limits",
-      "Practical, Knowledge Check and Key Takeaways"
-     ]
-    }
-   ],
-   "notes": "There are 4 parts today. How It Fits Together. Change a Page Safely. Words and Pictures for the Web. Know Your Limits. Then you'll practice, and check what you remember."
-  },
-  {
-   "layout": "section",
-   "title": "Part 1: How It Fits Together",
-   "blocks": [],
-   "notes": "Before you touch a website, know what's holding it up. Three words come up again and again.",
-   "kicker": "Website Management for VAs"
   },
   {
    "layout": "content",
@@ -128,6 +199,57 @@
    "notes": "Here they are next to each other. Domain: The address; Renewed yearly. Hosting: The land it stands on; Monthly or yearly. Website: The house itself; Pages and pictures. If the domain expires, the house is fine, but nobody can find it."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Whose Name?",
+   "ask": "You’re setting up a new address for a client. Whose name does it go in?",
+   "options": [
+    {
+     "text": "Yours. It’s quicker",
+     "say": "And if you fall out, you’ve got her front door in your pocket."
+    },
+    {
+     "text": "Hers. Her name, her email, her card",
+     "say": "You can hold the ladder. It’s her house.",
+     "ok": true
+    },
+    {
+     "text": "The web designer’s",
+     "say": "And then he moves to Portugal."
+    }
+   ],
+   "blocks": [],
+   "notes": "You're setting up a new address for a client. So whose name does it go in?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Websites, Lesson 1",
+   "title": "Behind the Wall",
+   "place": "Manila · Tuesday, January 6, 9:00 PM",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "There are two sorts of page. Some of them stay still. And some of them have got a date on."
+    },
+    {
+     "type": "p",
+     "text": "Mia’s got her own key now. It opens the kitchen. It doesn’t open the roof."
+    }
+   ],
+   "notes": "So Mia goes in through the back. And it's like being behind the wall at a theater. There are the pages, and they stay still. There's one for the prices, and there's one with Nadia's face. And there are the posts, and they've got a date on them, like letters. And there's a big box with every picture that anybody's ever put in it. There are eleven of the same plant. And Nadia's given her a key. It's Mia's own, with her own name on it. And it opens the kitchen, and it doesn't open the roof. And she's glad. And on the first day, she writes a list. Who's got a key? When do the bills come? And when did anybody last make a copy of all this? And that last one's got nothing next to it. Nobody knows.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "There are ELEVEN of the same plant."
+    }
+   ],
+   "part": "Clue 2: What’s behind the page?"
+  },
+  {
    "layout": "content",
    "title": "The Tool Behind the Page",
    "blocks": [
@@ -193,11 +315,56 @@
    "kicker": "Website Management for VAs"
   },
   {
-   "layout": "section",
-   "title": "Part 2: Change a Page Safely",
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Your Key",
+   "ask": "Nadia offers you the owner’s login. “It’s easier,” she says. What do you ask for?",
+   "options": [
+    {
+     "text": "That one. It opens everything",
+     "say": "So now everything that goes wrong could’ve been you."
+    },
+    {
+     "text": "Your own, as an editor",
+     "say": "It does your job, and it stops there. And you can hand it back.",
+     "ok": true
+    },
+    {
+     "text": "Both",
+     "say": "You’ve only got one pair of hands."
+    }
+   ],
    "blocks": [],
-   "notes": "Here's the routine that keeps you out of trouble. It's the same for a comma and for a whole new page.",
-   "kicker": "Website Management for VAs"
+   "notes": "Nadia offers you the owner's login. It's easier, she says. So what do you ask for?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Websites, Lesson 1",
+   "title": "One Small Change",
+   "place": "Texas · Thursday, January 8",
+   "art": {
+    "who": "nadiay",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Monday’s moving to 6:30,” says Nadia. “It’s just one little number.”"
+    },
+    {
+     "type": "p",
+     "text": "Mia makes a copy first. She changes it. She looks at it on her phone. She looks at it as if she’s a stranger."
+    }
+   ],
+   "notes": "Can you change Monday to half past six, says Nadia? It's just one little number. And Mia's good at this. She makes a copy of the page first, so she can always go back. And she changes the number, and she doesn't press the button yet. She looks at it on her computer, and she looks at it on her phone. And then she presses it. And then she does the thing that nobody does. She goes out of the back door, and she walks round, and she comes in at the front, like a stranger. And there it is. It says, half past six. And there's a banner, and she changes that. And there's a line at the bottom, and she changes that, too. That's three. And she's very pleased. And she tells Nadia, it's done. It's everywhere.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "It’s done! It’s EVERYWHERE."
+    }
+   ],
+   "part": "Clue 3: How do you change it safely?"
   },
   {
    "layout": "content",
@@ -219,53 +386,6 @@
     }
    ],
    "notes": "Five steps. Copy the old text somewhere first, so you can put it back. Make the change as a draft. Preview it on a computer and a phone. Publish. And then look at the live page as a visitor, in a private window. People skip that last one. But you may be looking at an old saved copy, and the change isn't really there.",
-   "kicker": "Website Management for VAs"
-  },
-  {
-   "layout": "content",
-   "title": "Worked Example: One Small Change",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "\"Please change Monday's class from 6:00 to 6:30.\""
-    },
-    {
-     "type": "cards",
-     "items": [
-      {
-       "title": "Schedule page",
-       "text": "Changed"
-      },
-      {
-       "title": "Home page banner",
-       "text": "Changed"
-      },
-      {
-       "title": "Footer",
-       "text": "Changed"
-      },
-      {
-       "title": "Booking confirmation email",
-       "text": "Found it, and asked Nadia to approve"
-      }
-     ]
-    },
-    {
-     "type": "callout",
-     "text": "Search for the old information first. It's rarely in only one place."
-    }
-   ],
-   "notes": "Nadia writes, please change the Monday class to six thirty. Easy? The time is on the schedule page. It's also on the home page, in the footer, and in the booking confirmation. If you change one, the site now disagrees with itself, and someone arrives at the wrong time. So search the site for the old time first. Then change them all, and tell her what you changed.",
-   "check": {
-    "q": "The studio's phone number changes. What do you do first?",
-    "options": [
-     "Search the whole site for the old number",
-     "Change it on the contact page only",
-     "Add the new one under the old one"
-    ],
-    "answer": 0,
-    "why": "It's likely in the footer, the header, the forms and old posts."
-   },
    "kicker": "Website Management for VAs"
   },
   {
@@ -293,11 +413,55 @@
    "kicker": "Website Management for VAs"
   },
   {
-   "layout": "section",
-   "title": "Part 3: Words and Pictures for the Web",
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Make It Pop",
+   "ask": "“Can you make the home page POP?” asks Nadia. What do you say?",
+   "options": [
+    {
+     "text": "“Sure!” And you make everything orange",
+     "say": "It pops. She cries."
+    },
+    {
+     "text": "“What do you want people to DO first, when they get there?”",
+     "say": "Now she says, “Book a class.” And you make that button bigger. THAT’S pop.",
+     "ok": true
+    },
+    {
+     "text": "“What does that mean?”",
+     "say": "It’s a fair question. She doesn’t know. Ask her about the people."
+    }
+   ],
    "blocks": [],
-   "notes": "People don't read websites. They scan them, on a phone, while waiting for a bus.",
-   "kicker": "Website Management for VAs"
+   "notes": "Can you make the home page pop, asks Nadia? So what do you say?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Websites, Lesson 1",
+   "title": "Welcome to Our Journey",
+   "place": "Manila · Friday, January 9",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Welcome to our journey of mindful movement.” It’s the first line on the page. Mia shows her mother."
+    },
+    {
+     "type": "p",
+     "text": "“How much is it?” asks her mother. Mia looks. It’s 400 words further down."
+    }
+   ],
+   "notes": "And while she's in there, Mia reads the home page. Welcome to our journey of mindful movement. And she shows it to her mother. And her mother looks at it for about four seconds. How much is it, she says? And Mia looks for it. And it's four hundred words further down. And can I come if I'm bad at it, says her mother? And that isn't there at all. And that's what everybody does. They don't read a page. They look for their thing, like somebody looking for their keys. So you put the keys by the door. Classes are eighteen dollars. Your first one's free. You don't have to be able to touch your toes. And there's a button, and it doesn't say, click here. It says, book a class.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "“How MUCH is it?”"
+    }
+   ],
+   "part": "Clue 4: How do you write for people who don’t read?"
   },
   {
    "layout": "content",
@@ -388,11 +552,56 @@
    "kicker": "Website Management for VAs"
   },
   {
-   "layout": "section",
-   "title": "Part 4: Know Your Limits",
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "The Summer Page",
+   "ask": "The summer class is over. People still visit its page. What do you do?",
+   "options": [
+    {
+     "text": "Delete it",
+     "say": "Now there’s a door with a wall behind it."
+    },
+    {
+     "text": "Send people on to the new class, by itself",
+     "say": "It’s called a redirect. They open the old door, and they’re in the new room.",
+     "ok": true
+    },
+    {
+     "text": "Leave it. It’s a nice photo",
+     "say": "Somebody’s going to book for July. It’s January."
+    }
+   ],
    "blocks": [],
-   "notes": "The best website VAs aren't the ones who can fix everything. They know what not to touch.",
-   "kicker": "Website Management for VAs"
+   "notes": "The summer class is over. And people still visit its page. So what do you do?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Websites, Lesson 1",
+   "title": "Don’t Touch the Red Box",
+   "place": "Texas · Monday, January 12",
+   "art": {
+    "who": "theod",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Theo’s the developer. “If you can undo it in a minute, it’s yours,” he says. “If you can’t, call me.”"
+    },
+    {
+     "type": "p",
+     "text": "“What’s the red box?” asks Mia. “I don’t know,” says Theo. “We don’t touch it.”"
+    }
+   ],
+   "notes": "And there's one more person, and it's Theo. He builds the thing. And he's got a very calm voice. And Mia says, how do I know what's mine? And he says, can you undo it in one minute? If you can, it's yours. That's the words, and the pictures, and the times. And if you can't, it's mine. That's the money, and the address, and anything with a red box. What's the red box, says Mia? And Theo's quiet for a bit. I don't know, he says. It was there when I came. We don't touch it. And then he says, and write it down. Everything that you change. It isn't because of me. It's because one day, something'll break, and the first thing that I'll ask is, what changed? And nobody ever knows.",
+   "say": [
+    {
+     "who": "theod",
+     "text": "Can you UNDO it in one minute?"
+    }
+   ],
+   "part": "Clue 5: What isn’t yours?"
   },
   {
    "layout": "content",
@@ -440,6 +649,156 @@
    "kicker": "Website Management for VAs"
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Mine, or Theo’s?",
+   "ask": "Nadia wants to take cards on the website. Is that you, or Theo?",
+   "options": [
+    {
+     "text": "You. There’s a button for it",
+     "say": "There is. It’s next to the red box."
+    },
+    {
+     "text": "Theo. It’s money, and you can’t undo it in a minute",
+     "say": "You write down what she needs, and you give it to him.",
+     "ok": true
+    },
+    {
+     "text": "Neither. Say no",
+     "say": "It’s a good idea! It just isn’t your ladder."
+    }
+   ],
+   "blocks": [],
+   "notes": "Nadia wants to take cards on the website. So is that you, or is it Theo?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "Your turn",
+   "title": "Tell Nadia Where It Was",
+   "ask": "You’ve found it: the email that people get when they book. Tell her where it was, that it’s fixed, that you’ve written to the 11 people, and how you’ll look next time. Turn all four lights green.",
+   "to": "Nadia",
+   "start": "Hi Nadia, I found it. ",
+   "checks": [
+    {
+     "label": "Where it was",
+     "any": "(email|e-mail|confirmation|message)"
+    },
+    {
+     "label": "What it says now",
+     "any": "(6:30|half past six|six.thirty)"
+    },
+    {
+     "label": "The 11 people",
+     "any": "(\\b11\\b|eleven|everyone|everybody|all of them)"
+    },
+    {
+     "label": "Next time",
+     "any": "(next time|from now on|search|first i)"
+    }
+   ],
+   "model": "It was in the email that people get when they book a class. It still said 6:00. It says 6:30 now, and I’ve written to all 11 people for Monday. Next time, I’ll search for the old time in everything we SEND, too, before I say that it’s done.",
+   "blocks": [],
+   "notes": "Now it's your turn. You've found it. It was in the email that people get when they book. So tell Nadia where it was. Tell her what it says now. Tell her what you've done about the eleven people. And say how you'll look, next time. Nothing that you type here is sent or saved.",
+   "done": "Nadia writes back. “I didn’t even know that we SENT an email.”",
+   "part": "What Mia did, and your turn"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Websites, Lesson 1",
+   "title": "The Answer",
+   "place": "Texas · Monday, January 19, 6:04 PM",
+   "art": {
+    "who": "nadiay",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The lady in the snow gives Nadia her phone. “Your class is confirmed! See you on Monday at 6:00.”"
+    },
+    {
+     "type": "p",
+     "text": "It wasn’t on the website. It was in the email that the website SENDS."
+    }
+   ],
+   "notes": "So here's the answer. It was somewhere that isn't on the page. Nadia opens the door, and she's so sorry, and she makes her some tea. And the lady gives her her phone. And there it is. Your class is confirmed! See you on Monday, at six. It's the email. When you book, the website sends you a letter, all by itself, in the night. And somebody wrote that letter three years ago, and nobody's looked at it since. And you can't see it when you walk round the house. It only exists when somebody books. So Mia had looked at every page. And she'd never once pressed the button, and booked a class. An old thing's never in only one place. So look for the old one, before you put in the new one. And then do what they do, all the way to the end.",
+   "say": [
+    {
+     "who": "nadiay",
+     "text": "I didn’t even know that we SENT an email."
+    }
+   ],
+   "mood": "win"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: One Small Change",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "\"Please change Monday's class from 6:00 to 6:30.\""
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Schedule page",
+       "text": "Changed"
+      },
+      {
+       "title": "Home page banner",
+       "text": "Changed"
+      },
+      {
+       "title": "Footer",
+       "text": "Changed"
+      },
+      {
+       "title": "Booking confirmation email",
+       "text": "Found it, and asked Nadia to approve"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Search for the old information first. It's rarely in only one place."
+    }
+   ],
+   "notes": "Nadia writes, please change the Monday class to six thirty. Easy? The time is on the schedule page. It's also on the home page, in the footer, and in the booking confirmation. If you change one, the site now disagrees with itself, and someone arrives at the wrong time. So search the site for the old time first. Then change them all, and tell her what you changed.",
+   "check": {
+    "q": "The studio's phone number changes. What do you do first?",
+    "options": [
+     "Search the whole site for the old number",
+     "Change it on the contact page only",
+     "Add the new one under the old one"
+    ],
+    "answer": 0,
+    "why": "It's likely in the footer, the header, the forms and old posts."
+   },
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
+   "kicker": "Wrap-Up",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Domain is the address, hosting is the building, the site is what's inside",
+      "Your own login, with the smallest role",
+      "Copy, draft, preview, publish, then check as a visitor",
+      "Search for the old information. It's never in only one place",
+      "Pictures: smaller, named, described, allowed",
+      "Redirect old pages",
+      "Can't undo it in a minute? Ask first"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. Domain is the address, hosting is the building, the site is what's inside. Your own login, with the smallest role. Copy, draft, preview, publish, then check as a visitor. Search for the old information. It's never in only one place. Pictures: smaller, named, described, allowed. Redirect old pages. Can't undo it in a minute? Ask first."
+  },
+  {
    "layout": "practice",
    "kicker": "🧪 Practical",
    "practice": {
@@ -468,7 +827,8 @@
      ]
     }
    ],
-   "notes": "Now it's your turn. Harbor Yoga is a small studio. Nadia owns it. You have an editor login. A developer, Theo, is available when something needs code. Each task tells you what was right and why. You can do it again as often as you like."
+   "notes": "Now it's your turn. Harbor Yoga is a small studio. Nadia owns it. You have an editor login. A developer, Theo, is available when something needs code. Each task tells you what was right and why. You can do it again as often as you like.",
+   "part": "Practicals and Knowledge Check"
   },
   {
    "layout": "practice",
@@ -513,31 +873,46 @@
    "notes": "This is your Knowledge Check for Website 1: How Websites Work & Updating Content. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
   },
   {
-   "layout": "content",
-   "kicker": "Wrap-Up",
-   "title": "Key Takeaways",
+   "layout": "scene",
+   "kicker": "Websites, Lesson 1",
+   "title": "Somebody’s Just Booked",
+   "place": "Texas · Monday, February 9, 7:40 AM",
+   "art": {
+    "who": "nadiay",
+    "mood": "worried",
+    "arm": "phone"
+   },
    "blocks": [
     {
-     "type": "list",
-     "items": [
-      "Domain is the address, hosting is the building, the site is what's inside",
-      "Your own login, with the smallest role",
-      "Copy, draft, preview, publish, then check as a visitor",
-      "Search for the old information. It's never in only one place",
-      "Pictures: smaller, named, described, allowed",
-      "Redirect old pages",
-      "Can't undo it in a minute? Ask first"
-     ]
+     "type": "p",
+     "text": "The lady’s called Ruth. She’s in the front row now, and she’s the only one who can touch her toes."
+    },
+    {
+     "type": "p",
+     "text": "And three weeks later, Nadia calls. “The website’s GONE!” she says. And then somebody books a class on it."
     }
    ],
-   "notes": "Here is what to remember. Domain is the address, hosting is the building, the site is what's inside. Your own login, with the smallest role. Copy, draft, preview, publish, then check as a visitor. Search for the old information. It's never in only one place. Pictures: smaller, named, described, allowed. Redirect old pages. Can't undo it in a minute? Ask first."
-  },
-  {
-   "layout": "section",
-   "kicker": "Website Management for VAs",
-   "title": "Thank You",
-   "blocks": [],
-   "notes": "Well done. You can now update a site without fear. In lesson two, you'll learn to keep it healthy: backups, updates, security, and what to do when it goes down."
+   "notes": "Well done. And the lady's called Ruth, and she comes every Monday now, at half past six. And she's in the front row, and she's the only one who can touch her toes. And three weeks go by. And it's twenty to eight in the morning, and Nadia calls, and she's nearly crying. The website's gone, she says! It's just white! There's nothing there! And Mia's heart stops, because she changed something last night. And she's just about to call Theo. And there's a little sound. Ping. It's an email. Somebody's just booked a class. They've booked it on the website. It's the website that isn't there. So how did they do that? That's the next lesson.",
+   "say": [
+    {
+     "who": "nadiay",
+     "text": "It’s GONE! It’s just white!"
+    },
+    {
+     "who": "mia",
+     "text": "…somebody’s just booked on it."
+    }
+   ]
   }
- ]
+ ],
+ "story": {
+  "question": "Mia changed the class to 6:30, in three places. She’s checked them all. So why’s there a lady outside at 6:00, in the snow?",
+  "clues": [
+   "The address, the land, and the house. And it’s all in HER name.",
+   "Your own key. It opens the kitchen, and not the roof.",
+   "Copy, change, look, press. And then walk in like a stranger.",
+   "They don’t read. They’re looking for their keys. Put them by the door.",
+   "Can you undo it in a minute? If not, it’s Theo’s."
+  ]
+ }
 }
