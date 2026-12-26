@@ -47,6 +47,11 @@
         norman: { name: 'Norman', skin: '#dba67d', shade: '#bf885f', hair: '#8d8d95', top: '#b5562f', long: 0, crop: 1, day: 1 },
         tess: { name: 'Tess', skin: '#f3d0b4', shade: '#d9b090', hair: '#e2b04a', top: '#5a3d8f', long: 0, blazer: 1, day: 1 },
         alvarez: { name: 'Mr. Alvarez', skin: '#b87b50', shade: '#9b623b', hair: '#e8e8ee', top: '#26466d', long: 0, crop: 1, day: 1 },
+        // the Medical Summary and Demand Suite
+        leo: { name: 'Leo', skin: '#e6b48f', shade: '#cb966f', hair: '#4a2c1c', top: '#e9e4da', long: 0, crop: 1, day: 1 },
+        poppy: { name: 'Poppy', skin: '#ebbd9a', shade: '#d09d78', hair: '#7a4526', top: '#f2b632', long: 1, day: 1 },
+        crane: { name: 'Mr. Crane', skin: '#efc9ac', shade: '#d3a888', hair: '#a9a9b2', top: '#4a5568', long: 0, crop: 1, glasses: 1, blazer: 1, day: 1 },
+        okoye: { name: 'Dr. Okoye', skin: '#8a5a3a', shade: '#70462b', hair: '#1d1513', top: '#f4f6fa', long: 0, glasses: 1, day: 1 },
     };
     // head and shoulders, 300 x 330
     function person(who, o) {
