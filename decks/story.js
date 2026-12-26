@@ -42,6 +42,11 @@
         theo: { name: 'Theo', skin: '#7a4c30', shade: '#613a23', hair: '#c9c9cf', top: '#e0a52a', long: 0, crop: 1, day: 1 },
         beck: { name: 'Mr. Beck', skin: '#e9b993', shade: '#cc9a73', hair: '#9b9ba3', top: '#3f5a8a', long: 0, crop: 1, day: 1 },
         webb: { name: 'Mr. Webb', skin: '#f3d3ba', shade: '#d8b296', hair: '#c27a3a', top: '#6f7fb8', long: 0, crop: 1, day: 1 },
+        // the Health Insurance Subrogation Suite
+        nina: { name: 'Nina', skin: '#e3b08a', shade: '#c89169', hair: '#6b2f1c', top: '#2f8f86', long: 1, day: 1 },
+        norman: { name: 'Norman', skin: '#dba67d', shade: '#bf885f', hair: '#8d8d95', top: '#b5562f', long: 0, crop: 1, day: 1 },
+        tess: { name: 'Tess', skin: '#f3d0b4', shade: '#d9b090', hair: '#e2b04a', top: '#5a3d8f', long: 0, blazer: 1, day: 1 },
+        alvarez: { name: 'Mr. Alvarez', skin: '#b87b50', shade: '#9b623b', hair: '#e8e8ee', top: '#26466d', long: 0, crop: 1, day: 1 },
     };
     // head and shoulders, 300 x 330
     function person(who, o) {

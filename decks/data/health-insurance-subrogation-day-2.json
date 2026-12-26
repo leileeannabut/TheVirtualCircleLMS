@@ -5,12 +5,110 @@
  "slides": [
   {
    "layout": "cover",
-   "kicker": "Health Subro · Day 2",
-   "title": "Health Insurance Subrogation Training",
-   "subtitle": "Day 2",
+   "kicker": "Health Insurance Subrogation Suite · Lesson 2",
+   "title": "The Stranger’s Letter",
+   "art": {
+    "who": "nina",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "subtitle": "Health insurance, day 2: a company that nobody knows, and it knows everything",
    "blocks": [],
-   "notes": "Welcome to Day 2 of Health Insurance Subrogation Training. Yesterday we built the foundation. Today we look at the players behind every health insurance lien: the providers who treat our clients, the health insurance companies that pay the bills, and the subrogation companies that come back to collect from the settlement. By the end of today you should be able to look at a file and say who paid, who is asking to be repaid, and who you need to call.",
-   "part": "How it all fits together"
+   "part": "The letter",
+   "notes": "Welcome to lesson two. Nina's got a letter, and she's put it in the fridge. She doesn't know why. She just didn't want it on the table. It's from a company called Halden Recovery. Nobody in her family's ever heard of them. And they know about her arm. They know the third of September. They know the name of her doctor. They've got a list of questions, and they want her to answer them in ten days. Is it a trick? Who are they? And how do they know? By the end of this lesson, you'll know who's who in health insurance, what kind of plan your client's got, and who's really asking for the money. And you'll know who told them."
+  },
+  {
+   "layout": "content",
+   "kicker": "The mystery",
+   "title": "How Do They Know?",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "strangers-letter",
+     "title": "Who told them about Nina?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you who told them, stop and take a guess."
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Who Told Them?",
+   "ask": "Halden Recovery knows the day, the arm, and the doctor. Nina’s never spoken to them.",
+   "options": [
+    {
+     "text": "It’s a trick. They’re fishing",
+     "say": "Hold on to that. There are tricks like that. So how would you check, without calling the number on the letter?"
+    },
+    {
+     "text": "The other driver",
+     "say": "Hold on to that. He knows the day. How would he know the name of her doctor?"
+    },
+    {
+     "text": "Somebody that her family pays",
+     "say": "Hold on to that. Whom do they pay? And who gets a copy of every bill?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So who told them about Nina? Is it a trick? Was it the other driver? Or was it somebody that her family pays? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "kicker": "Health Insurance, Day 2",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The letter says “10 days”. Nina wants to throw it away. Her dad wants to answer it. Don’t let either of them do that yet."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Who’s who?",
+      "2. What’s a network?",
+      "3. What kind of plan is it?",
+      "4. Who works for whom?",
+      "5. How do you check?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. The letter says ten days. Nina wants to throw it away. Her dad wants to answer it, all of it, tonight. Don't let either of them do that yet. There are five clues. Who's who? What's a network? What kind of plan is it? Who works for whom? And how do you check?"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Health Insurance, Day 2",
+   "title": "Three Hats",
+   "place": "Texas · Friday, January 8",
+   "art": {
+    "who": "grace"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Grace puts three hats on the table. “This one looks after you,” she says. “This one pays for it. And this one wants it back.”"
+    },
+    {
+     "type": "p",
+     "text": "“Which one wrote to Nina?” asks Mia. Grace smiles."
+    }
+   ],
+   "notes": "Grace has got three hats on her table. One's a white cap. One's a very smart gray one. And one's got a feather in it. The white one looks after you, she says. That's the hospital, and the doctors. The gray one pays for it. That's the health insurance. And the one with the feather wants it back. People mix them up, all the time. They shout at the gray hat about something that the white hat did. So before you pick up the phone, dear, you look at the letter, and you ask one thing. Which hat's this? And which one wrote to Nina, asks Mia. And Grace just puts on the one with the feather.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "WHY have you got a hat with a feather?"
+    },
+    {
+     "who": "grace",
+     "text": "I had a life before this, dear."
+    }
+   ],
+   "part": "Clue 1: Who’s who?"
   },
   {
    "layout": "content",
@@ -36,61 +134,40 @@
   {
    "layout": "content",
    "kicker": "Day 2",
-   "title": "Table of Contents",
+   "title": "What This Lesson Covers",
    "blocks": [
     {
      "type": "list",
      "items": [
       "Health Plan Providers",
-      "Health Insurances"
-     ]
-    }
-   ],
-   "notes": "Here is our road map for today. We start with health plan providers, meaning the doctors and hospitals who treat our clients. Then we cover health insurances and the different types of coverage. Next we look at in-network and out-of-network providers, because that affects what gets billed and paid. Finally we spend real time on subrogation companies, the outside vendors who usually send us the lien letters. Keep these four groups in mind as we go."
-  },
-  {
-   "layout": "content",
-   "kicker": "Day 2",
-   "title": "Table of Contents",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
+      "Health Insurances",
       "In and Out of Network Providers",
       "Subrogation Companies"
      ]
     }
    ],
-   "notes": "The second half of today's road map covers in-network and out-of-network providers, because network status affects what gets billed and paid, and then subrogation companies, the outside vendors who usually send us the lien letters. Keep these groups in mind as we go."
+   "notes": "Here is our road map for today. We start with health plan providers, meaning the doctors and hospitals who treat our clients. Then we cover health insurances and the different types of coverage. Next we look at in-network and out-of-network providers, because that affects what gets billed and paid. Finally we spend real time on subrogation companies, the outside vendors who usually send us the lien letters. Keep these four groups in mind as we go. The second half of today's road map covers in-network and out-of-network providers, because network status affects what gets billed and paid, and then subrogation companies, the outside vendors who usually send us the lien letters. Keep these groups in mind as we go."
   },
   {
    "layout": "content",
    "kicker": "How It Works",
-   "title": "Health Insurances",
+   "title": "The One That Pays: Health Insurance",
    "blocks": [
     {
      "type": "p",
      "text": "Health Insurance Companies provide Coverage for Medical Expenses. They often step in to pay Medical Bills initially but may seek Subrogation later to recover those Costs if a Third Party is liable for the Injury."
     },
     {
-     "type": "h",
-     "text": "How it works"
-    },
-    {
-     "type": "list",
-     "items": [
-      "The health plan pays the accident bills",
-      "The client settles with the at-fault party",
-      "The plan is repaid from the settlement"
-     ]
+     "type": "p",
+     "text": "In the U.S., Health Insurance is a Critical Component of the Healthcare System, providing Coverage for Medical Expenses and ensuring Access to Necessary Services."
     }
    ],
-   "notes": "Let's start with the health insurance company. Its job is to provide coverage for medical expenses. After an accident it often steps in and pays the medical bills first. But if a third party is liable for the injury, the insurer may later seek subrogation to recover what it paid. That is exactly why health insurance shows up on our closing files. When you see that the health plan paid bills, assume a reimbursement claim may follow and plan for it."
+   "notes": "Let's start with the health insurance company. Its job is to provide coverage for medical expenses. After an accident it often steps in and pays the medical bills first. But if a third party is liable for the injury, the insurer may later seek subrogation to recover what it paid. That is exactly why health insurance shows up on our closing files. When you see that the health plan paid bills, assume a reimbursement claim may follow and plan for it. In the United States, health insurance is a critical part of the healthcare system. It provides coverage for medical expenses and helps people get access to the services they need. For our clients, it is often the first source that pays for treatment after an accident. That is good for the client in the moment, but it also means the plan may come back later and ask to be repaid from the settlement. Next we will look at the types of coverage."
   },
   {
    "layout": "content",
    "kicker": "How It Works",
-   "title": "Health Providers",
+   "title": "The One That Treats: Health Providers",
    "blocks": [
     {
      "type": "p",
@@ -102,7 +179,139 @@
   {
    "layout": "content",
    "kicker": "How It Works",
-   "title": "In-Network Providers",
+   "title": "The One That Gets It Back",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Subrogation Companies act on Behalf of Insurance Providers to recover the Expenses that Insurers covered for the insured's Medical Treatment. They seek Claims against the Party responsible for the Incident or their Insurance Company to reclaim these Costs."
+    }
+   ],
+   "notes": "Subrogation companies act on behalf of insurance providers. Their job is to recover the expenses the insurer covered for the insured's medical treatment. They pursue claims against the party responsible for the incident, or that party's insurance company, to reclaim those costs. On our side of the table, this is usually who sends the lien letter and who we negotiate with, so learn the names. We will go through the common companies later today."
+  },
+  {
+   "layout": "content",
+   "kicker": "How It Works",
+   "title": "How the Three Work Together",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Connection among these Entities involves:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. A Healthcare Provider billing the Health Insurance Company Post-accident for Treatment.",
+      "2. The Health Insurance Company covers Expenses and may collaborate with a Subrogation Company to recover Costs from a Liable Third Party.",
+      "3. The Subrogation Company placing a Lien on any Settlement to ensure Reimbursement for the Insurance Payments."
+     ]
+    }
+   ],
+   "notes": "Now let's connect the three players. First, the healthcare provider bills the health insurance company for treatment after the accident. Second, the health insurance company covers those expenses and may work with a subrogation company to recover the costs from a liable third party. When you open a file, try to name all three: who treated, who paid, and who is collecting. The third link in the chain: the subrogation company places a lien on any settlement so the insurer is reimbursed for what it paid. That lien is what reaches our desk at closing. So for every file, be ready to name who treated, who paid, and who is collecting."
+  },
+  {
+   "layout": "content",
+   "kicker": "How It Works",
+   "title": "Why It Matters",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Understanding this Dynamic is critical in managing Personal Injury Claims, where Subrogation often comes into Play as Health Insurers seek Reimbursement from Settlements or Judgments while ensuring the Injured Party isn't overburdened with Unpaid Medical Bills."
+    }
+   ],
+   "notes": "This is why the relationship matters to us. In personal injury claims, subrogation often comes into play because health insurers seek reimbursement from settlements or judgments. At the same time, the goal is that the injured party is not left overburdened with unpaid medical bills. As Closing Specialists we sit right in the middle of that balance. We make sure valid claims are handled, and we work to protect the client's recovery."
+  },
+  {
+   "layout": "content",
+   "kicker": "How It Works",
+   "title": "Who Pays, and When",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "car-front",
+       "title": "Accident"
+      },
+      {
+       "icon": "shield",
+       "title": "Health plan pays",
+       "text": "The doctors"
+      },
+      {
+       "icon": "handshake",
+       "title": "Settlement",
+       "text": "From the at-fault side"
+      },
+      {
+       "icon": "undo-2",
+       "title": "The plan is repaid"
+      }
+     ],
+     "caption": "The plan paid early. The settlement evens it out."
+    }
+   ],
+   "notes": "Picture it as a line of boxes. First: Accident. Health plan pays: The doctors. Settlement: From the at-fault side. Last: The plan is repaid. The plan paid early. The settlement evens it out."
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Which Hat?",
+   "ask": "Core PT sends Nina a bill. Whom does it come from?",
+   "options": [
+    {
+     "text": "The one that treats",
+     "say": "White hat. They did the work, so they send the bill.",
+     "ok": true
+    },
+    {
+     "text": "The one that pays",
+     "say": "They pay the bills. They don’t usually send them."
+    },
+    {
+     "text": "The one that wants it back",
+     "say": "They never treated her. They’re the ones with the questions."
+    }
+   ],
+   "blocks": [],
+   "notes": "Core P T sends Nina a bill. So which hat are they wearing?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Health Insurance, Day 2",
+   "title": "The Doctor Down the Hall",
+   "place": "Nina’s kitchen · Friday, January 8",
+   "art": {
+    "who": "norman"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“It’s the same hospital!” says Norman. “The same hall! Why does this doctor cost more?”"
+    },
+    {
+     "type": "p",
+     "text": "“Because she isn’t on the list,” says Mia. “Nobody told you that there’s a list.”"
+    }
+   ],
+   "notes": "This is Norman, Nina's dad. He drives a crane at the port. It's his insurance. Nina's on it, because she's twenty-four, and she can stay until she's twenty-six. And Norman's got two bills in his hand, and he's shouting a little. It's the same hospital, he says. It's the same hall! Why does this doctor cost more than that doctor? And Mia says, because she isn't on the list. The insurance company's got a list of doctors, and they've agreed on a price. This one's on the list, and this one isn't. And Norman sits down. Who would know that, he says. Do they wear a badge?",
+   "say": [
+    {
+     "who": "norman",
+     "text": "She should wear a BADGE."
+    },
+    {
+     "who": "mia",
+     "text": "That’s… not a bad idea."
+    }
+   ],
+   "part": "Clue 2: What’s a network?"
+  },
+  {
+   "layout": "content",
+   "kicker": "How It Works",
+   "title": "On the List: In-Network",
    "blocks": [
     {
      "type": "p",
@@ -114,7 +323,7 @@
   {
    "layout": "content",
    "kicker": "How It Works",
-   "title": "Out of Network Providers",
+   "title": "Not on the List: Out-of-Network",
    "blocks": [
     {
      "type": "p",
@@ -126,7 +335,7 @@
   {
    "layout": "content",
    "kicker": "How It Works",
-   "title": "Out of Network Providers",
+   "title": "The Balance Bill",
    "blocks": [
     {
      "type": "p",
@@ -147,72 +356,19 @@
   },
   {
    "layout": "content",
-   "kicker": "How It Works",
-   "title": "Subrogation Companies",
+   "kicker": "Key Considerations",
+   "title": "What You Pay, and When",
    "blocks": [
     {
      "type": "p",
-     "text": "Subrogation Companies act on Behalf of Insurance Providers to recover the Expenses that Insurers covered for the insured's Medical Treatment. They seek Claims against the Party responsible for the Incident or their Insurance Company to reclaim these Costs."
-    }
-   ],
-   "notes": "Subrogation companies act on behalf of insurance providers. Their job is to recover the expenses the insurer covered for the insured's medical treatment. They pursue claims against the party responsible for the incident, or that party's insurance company, to reclaim those costs. On our side of the table, this is usually who sends the lien letter and who we negotiate with, so learn the names. We will go through the common companies later today."
-  },
-  {
-   "layout": "content",
-   "kicker": "How It Works",
-   "title": "Health Providers, Health Insurances and Subrogation Companies",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "The Connection among these Entities involves:"
+     "text": "Premiums are the Monthly Cost of Insurance, while Deductibles are the Amount you pay out-of-pocket before Insurance covers Costs."
     },
     {
-     "type": "list",
-     "items": [
-      "1. A Healthcare Provider billing the Health Insurance Company Post-accident for Treatment.",
-      "2. The Health Insurance Company covers Expenses and may collaborate with a Subrogation Company to recover Costs from a Liable Third Party."
-     ]
-    }
-   ],
-   "notes": "Now let's connect the three players. First, the healthcare provider bills the health insurance company for treatment after the accident. Second, the health insurance company covers those expenses and may work with a subrogation company to recover the costs from a liable third party. When you open a file, try to name all three: who treated, who paid, and who is collecting."
-  },
-  {
-   "layout": "content",
-   "kicker": "How It Works",
-   "title": "Health Providers, Health Insurances and Subrogation Companies",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "3. The Subrogation Company placing a Lien on any Settlement to ensure Reimbursement for the Insurance Payments."
-     ]
-    }
-   ],
-   "notes": "The third link in the chain: the subrogation company places a lien on any settlement so the insurer is reimbursed for what it paid. That lien is what reaches our desk at closing. So for every file, be ready to name who treated, who paid, and who is collecting."
-  },
-  {
-   "layout": "content",
-   "kicker": "How It Works",
-   "title": "Health Providers, Health Insurances and Subrogation Companies",
-   "blocks": [
-    {
      "type": "p",
-     "text": "Understanding this Dynamic is critical in managing Personal Injury Claims, where Subrogation often comes into Play as Health Insurers seek Reimbursement from Settlements or Judgments while ensuring the Injured Party isn't overburdened with Unpaid Medical Bills."
+     "text": "Ensure the Plan covers Necessary Services and has a Network of Healthcare Providers that meet your Needs."
     }
    ],
-   "notes": "This is why the relationship matters to us. In personal injury claims, subrogation often comes into play because health insurers seek reimbursement from settlements or judgments. At the same time, the goal is that the injured party is not left overburdened with unpaid medical bills. As Closing Specialists we sit right in the middle of that balance. We make sure valid claims are handled, and we work to protect the client's recovery."
-  },
-  {
-   "layout": "content",
-   "kicker": "How It Works",
-   "title": "How It Works",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "After a Car Accident, your Health Insurance covers Medical Costs, but if another Party is at Fault, your Insurer seeks Reimbursement through Subrogation. This means they recover Costs from the at-fault Party or their Insurance. When settling your Personal Injury Claim, any Recovery will first repay your Health Insurer before you receive Remaining Funds."
-    }
-   ],
-   "notes": "Here is the whole story in plain words, told from the client's side. After a car accident, health insurance covers the medical costs. If another party is at fault, the insurer seeks reimbursement through subrogation, recovering from the at-fault party or their insurance. When the injury claim settles, the recovery first repays the health insurer before the client receives the remaining funds. This is a good way to explain liens to a client who asks why they are not getting the full settlement."
+   "notes": "Two terms you must know. Premiums are the monthly cost of the insurance. Deductibles are the amount the person pays out of pocket before insurance starts covering costs. Why does this matter to us? Because what the client paid toward a deductible is money the insurer did not pay. So the insurer's lien should only reflect what the insurer actually paid, not the client's own out-of-pocket share. The second consideration is coverage and networks. A plan should cover the necessary services and have a network of healthcare providers that meets the person's needs. This ties back to what we covered on in-network and out-of-network providers. When a client treated outside their network, expect lower plan payments and possibly a balance bill from the provider, both of which you will need to account for at closing."
   },
   {
    "layout": "content",
@@ -254,8 +410,12 @@
   {
    "layout": "content",
    "kicker": "How It Works",
-   "title": "The Workflow",
+   "title": "How It Works, From the Crash to the End",
    "blocks": [
+    {
+     "type": "p",
+     "text": "After a Car Accident, your Health Insurance covers Medical Costs, but if another Party is at Fault, your Insurer seeks Reimbursement through Subrogation. This means they recover Costs from the at-fault Party or their Insurance. When settling your Personal Injury Claim, any Recovery will first repay your Health Insurer before you receive Remaining Funds."
+    },
     {
      "type": "list",
      "items": [
@@ -265,230 +425,80 @@
      ]
     }
    ],
-   "notes": "This is the workflow in three steps. There is a car accident. Health insurance pays, which the slide calls health insurance compensation. Then subrogation follows, where the plan seeks to be reimbursed. Notice the order: the lien is resolved after the case pays out, but our work on it should start long before. If we only discover the health plan at settlement, we lose time. Ask yourself: at which step should a Closing Specialist first think about the health insurance lien?"
+   "notes": "Here is the whole story in plain words, told from the client's side. After a car accident, health insurance covers the medical costs. If another party is at fault, the insurer seeks reimbursement through subrogation, recovering from the at-fault party or their insurance. When the injury claim settles, the recovery first repays the health insurer before the client receives the remaining funds. This is a good way to explain liens to a client who asks why they are not getting the full settlement. This is the workflow in three steps. There is a car accident. Health insurance pays, which the slide calls health insurance compensation. Then subrogation follows, where the plan seeks to be reimbursed. Notice the order: the lien is resolved after the case pays out, but our work on it should start long before. If we only discover the health plan at settlement, we lose time. Ask yourself: at which step should a Closing Specialist first think about the health insurance lien?"
   },
   {
-   "layout": "content",
-   "kicker": "How It Works",
-   "title": "Who Pays, and When",
-   "blocks": [
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "The Difference",
+   "ask": "A doctor who isn’t on the list charged $900. The insurance paid $500. Who may get a letter about the $400?",
+   "options": [
     {
-     "type": "figure",
-     "kind": "flow",
-     "items": [
-      {
-       "icon": "car-front",
-       "title": "Accident"
-      },
-      {
-       "icon": "shield",
-       "title": "Health plan pays",
-       "text": "The doctors"
-      },
-      {
-       "icon": "handshake",
-       "title": "Settlement",
-       "text": "From the at-fault side"
-      },
-      {
-       "icon": "undo-2",
-       "title": "The plan is repaid"
-      }
-     ],
-     "caption": "The plan paid early. The settlement evens it out."
+     "text": "The patient. It’s called a balance bill",
+     "say": "And before anybody pays it, ask the attorney. For an emergency, there are laws that may stop it.",
+     "ok": true
+    },
+    {
+     "text": "Nobody. It just goes away",
+     "say": "Four hundred dollars never just goes away. It gets a stamp."
+    },
+    {
+     "text": "The insurance company, again",
+     "say": "They’ve paid what they pay. They think that they’re finished."
     }
    ],
-   "notes": "Picture it as a line of boxes. First: Accident. Health plan pays: The doctors. Settlement: From the at-fault side. Last: The plan is repaid. The plan paid early. The settlement evens it out."
-  },
-  {
-   "layout": "section",
-   "kicker": "Health Insurance Subrogation",
-   "title": "Health Insurances",
    "blocks": [],
-   "notes": "Now we move into health insurances: the main types of coverage, the government programs, the major companies, and a few key terms. As we go, think about how each type of coverage might show up on a closing file, and what questions you would ask a client to identify it early.",
-   "part": "Types of health insurance"
+   "notes": "A doctor who isn't on the list charged nine hundred dollars. The insurance paid five hundred. So who may get a letter about the other four hundred?",
+   "clue": 2
   },
   {
-   "layout": "content",
-   "kicker": "Health Insurances",
-   "title": "Health Insurances",
+   "layout": "scene",
+   "kicker": "Health Insurance, Day 2",
+   "title": "Read Me the Card",
+   "place": "Manila · Saturday, 1:00 AM",
+   "art": {
+    "who": "mia",
+    "arm": "phone"
+   },
    "blocks": [
     {
      "type": "p",
-     "text": "In the U.S., Health Insurance is a Critical Component of the Healthcare System, providing Coverage for Medical Expenses and ensuring Access to Necessary Services."
+     "text": "“It’s blue,” says Norman. “It’s got a picture of a family. They’re on a beach.”"
     },
     {
-     "type": "h",
-     "text": "How it works"
-    },
-    {
-     "type": "list",
-     "items": [
-      "The health plan pays the accident bills",
-      "The client settles with the at-fault party",
-      "The plan is repaid from the settlement"
-     ]
+     "type": "p",
+     "text": "“And the small print?” Norman puts on his glasses. “‘Port Workers’ Health Plan.’ Is that important?”"
     }
    ],
-   "notes": "In the United States, health insurance is a critical part of the healthcare system. It provides coverage for medical expenses and helps people get access to the services they need. For our clients, it is often the first source that pays for treatment after an accident. That is good for the client in the moment, but it also means the plan may come back later and ask to be repaid from the settlement. Next we will look at the types of coverage."
+   "notes": "What kind of insurance is it, asks Mia. It's blue, says Norman. It's got a picture of a family on it, and they're on a beach. They look very healthy. And is there any small print? So Norman finds his glasses, and he turns the card over. Port Workers' Health Plan, he reads. Is that important? And Mia sits up, and she writes it down, twice. Because there's a famous name on the front of the card. But on the back, it's the port. The big company only does the paperwork. It's the port that pays. Mia doesn't know yet how important that is. She'll need it in the last lesson.",
+   "say": [
+    {
+     "who": "norman",
+     "text": "They look very healthy."
+    },
+    {
+     "who": "mia",
+     "text": "Norman, turn it OVER."
+    }
+   ],
+   "part": "Clue 3: What kind of plan is it?"
   },
   {
    "layout": "content",
    "kicker": "Types of Health Insurance",
-   "title": "Employer-Sponsored Insurance",
+   "title": "From a Job",
    "blocks": [
     {
      "type": "p",
      "text": "Provided by Employers as a Benefit to Employees. Often includes Coverage for the Employee and their Family, with the Employer covering a Portion of the Premium."
-    },
-    {
-     "type": "h",
-     "text": "How it works"
-    },
-    {
-     "type": "list",
-     "items": [
-      "The employer pays the claims",
-      "The plan documents set the rights",
-      "Federal ERISA rules govern the lien"
-     ]
     }
    ],
    "notes": "The first type is employer-sponsored insurance. It is provided by employers as a benefit to employees and often covers the employee and their family, with the employer paying a portion of the premium. This is one of the most common types you will see on injury files. When a client says their insurance is through work, write that down right away, because the kind of employer plan can affect the reimbursement rules that apply."
   },
   {
    "layout": "content",
-   "kicker": "Types of Health Insurance",
-   "title": "Individual and Family Plans",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Purchased directly by Individuals or Families through the Health Insurance Marketplace or Private Insurers. These Plans are often subsidized based on Income."
-    },
-    {
-     "type": "h",
-     "text": "How it works"
-    },
-    {
-     "type": "list",
-     "items": [
-      "The health plan pays the accident bills",
-      "The client settles with the at-fault party",
-      "The plan is repaid from the settlement"
-     ]
-    }
-   ],
-   "notes": "The second type is individual and family plans. These are purchased directly by individuals or families, either through the Health Insurance Marketplace or from private insurers. They are often subsidized based on income. When you collect insurance information, ask the client whether they bought the plan themselves or got it through a job, because that tells you which category you are dealing with and who to contact about a possible lien."
-  },
-  {
-   "layout": "content",
-   "kicker": "Types of Health Insurance",
-   "title": "Government Programs",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Medicare: Federal Program for People aged 65 and older, and some Younger Individuals with Disabilities.",
-      "Medicaid: Joint Federal and State Program providing Health Coverage to Low-income Individuals and Families."
-     ]
-    }
-   ],
-   "notes": "Here are the government programs. Medicare is the federal program for people sixty-five and older and some younger people with disabilities. Medicaid is a joint federal and state program for low-income individuals and families. A common mistake is mixing up Medicare and Medicaid when talking to clients, so be careful with those two names."
-  },
-  {
-   "layout": "content",
-   "kicker": "Types of Health Insurance",
-   "title": "Government Programs",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "CHIP (Children's Health Insurance Program): Covers Children in Low-income Families who do not qualify for Medicaid but need Affordable Coverage."
-     ]
-    }
-   ],
-   "notes": "The third government program is CHIP, the Children's Health Insurance Program. It covers children in low-income families who do not qualify for Medicaid but still need affordable coverage. If the injured client is a child, ask whether they are covered by Medicaid or CHIP, because either can mean a reimbursement claim on the settlement."
-  },
-  {
-   "layout": "content",
-   "kicker": "Types of Health Insurance",
-   "title": "Short-Term Health Insurance",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Temporary Plans that provide Coverage for a Limited Duration, are typically less comprehensive and less expensive than Standard Plans."
-    }
-   ],
-   "notes": "Short-term health insurance is a temporary plan that provides coverage for a limited duration. These plans are typically less comprehensive and less expensive than standard plans. On a file, that means you should check the coverage dates against the date of the accident and the dates of treatment. A client may have had coverage for some of their care but not all of it, which changes what was paid and by whom."
-  },
-  {
-   "layout": "content",
-   "kicker": "Types of Health Insurance",
-   "title": "Catastrophic Plans",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Low-premium, high-deductible Plans designed for Young and Healthy Individuals who want to protect against Major Health Events."
-    }
-   ],
-   "notes": "Catastrophic plans are low-premium, high-deductible plans. They are designed for young and healthy individuals who want protection against major health events. Because the deductible is high, the client may have paid a lot out of pocket before the plan paid anything. So when you review what the plan paid, do not be surprised if much of the smaller treatment shows as the client's responsibility rather than the insurer's."
-  },
-  {
-   "layout": "content",
    "kicker": "Government Administered Health Insurances",
-   "title": "Medicare",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Administered by Federal Government (Centers for Medicare & Medicaid Services - CMS) provided for Individuals aged 65 and older, Younger People with Disabilities and Individuals with End Stage Renal Disease."
-    },
-    {
-     "type": "h",
-     "text": "How it works"
-    },
-    {
-     "type": "list",
-     "items": [
-      "Report the claim to the BCRC",
-      "Review the Conditional Payment Letter",
-      "Pay the final demand; get it closed"
-     ]
-    }
-   ],
-   "notes": "Now the government-administered plans, starting with Medicare. It is administered by the federal government through the Centers for Medicare and Medicaid Services, known as CMS. It covers individuals aged sixty-five and older, younger people with disabilities, and individuals with end stage renal disease. You will hear CMS a lot on Medicare files. The process runs in three steps: report the claim to the BCRC, review the conditional payment letter, then pay the final demand and get it closed. If a client fits any of these groups, ask about Medicare early, because government liens are never something we can ignore."
-  },
-  {
-   "layout": "content",
-   "kicker": "Government Administered Health Insurances",
-   "title": "Medicaid",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Managed collaboratively by Federal and State Governments, Medicaid offers Support for Low-income Individuals and Families, including Pregnant Women, Children, the Elderly, and those with Disabilities."
-    },
-    {
-     "type": "callout",
-     "text": "Eligibility Criteria and Benefits can differ across States."
-    }
-   ],
-   "notes": "Medicaid is managed jointly by the federal and state governments. It supports low-income individuals and families, including pregnant women, children, the elderly and people with disabilities. The key point for us is the last line: eligibility criteria and benefits can differ across states. So a Medicaid file in one state may not work like a Medicaid file in another. Always confirm which state's program paid before you assume anything about the process."
-  },
-  {
-   "layout": "content",
-   "kicker": "Government Administered Health Insurances",
-   "title": "TRICARE",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Administered by the Department of Defense for Active-duty Service Members, Retired Military Personnel, and their Families."
-    }
-   ],
-   "notes": "TRICARE is the military health program. It is administered by the Department of Defense, and it serves active-duty service members, retired military personnel and their families. If a client or a family member is in the military or retired from it, ask whether TRICARE paid for any treatment. It is easy to miss if you only ask about a regular health insurance card, so make it part of your intake questions."
-  },
-  {
-   "layout": "content",
-   "kicker": "Government Administered Health Insurances",
-   "title": "ERISA",
+   "title": "ERISA: The Law About Plans From a Job",
    "blocks": [
     {
      "type": "p",
@@ -509,218 +519,216 @@
   },
   {
    "layout": "content",
+   "kicker": "Types of Health Insurance",
+   "title": "Bought by the Family",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Purchased directly by Individuals or Families through the Health Insurance Marketplace or Private Insurers. These Plans are often subsidized based on Income."
+    },
+    {
+     "type": "p",
+     "text": "The Federal Website where Individuals and Families can shop for and enroll in Health Insurance Plans, particularly if they don't have Employer-sponsored Coverage. State-specific Marketplaces also exist."
+    }
+   ],
+   "notes": "The second type is individual and family plans. These are purchased directly by individuals or families, either through the Health Insurance Marketplace or from private insurers. They are often subsidized based on income. When you collect insurance information, ask the client whether they bought the plan themselves or got it through a job, because that tells you which category you are dealing with and who to contact about a possible lien. Healthcare.gov is the federal website where individuals and families can shop for and enroll in health insurance plans, particularly when they do not have coverage through an employer. State-specific marketplaces also exist. If a client says they bought their plan online or through the marketplace, you know you are dealing with an individual or family plan, not an employer plan. That helps you sort out what kind of coverage paid."
+  },
+  {
+   "layout": "content",
+   "kicker": "Types of Health Insurance",
+   "title": "From the Government",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Medicare: Federal Program for People aged 65 and older, and some Younger Individuals with Disabilities.",
+      "Medicaid: Joint Federal and State Program providing Health Coverage to Low-income Individuals and Families.",
+      "CHIP (Children's Health Insurance Program): Covers Children in Low-income Families who do not qualify for Medicaid but need Affordable Coverage."
+     ]
+    }
+   ],
+   "notes": "Here are the government programs. Medicare is the federal program for people sixty-five and older and some younger people with disabilities. Medicaid is a joint federal and state program for low-income individuals and families. A common mistake is mixing up Medicare and Medicaid when talking to clients, so be careful with those two names. The third government program is CHIP, the Children's Health Insurance Program. It covers children in low-income families who do not qualify for Medicaid but still need affordable coverage. If the injured client is a child, ask whether they are covered by Medicaid or CHIP, because either can mean a reimbursement claim on the settlement."
+  },
+  {
+   "layout": "content",
+   "kicker": "Government Administered Health Insurances",
+   "title": "Medicare: Usually 65 and Over",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Administered by Federal Government (Centers for Medicare & Medicaid Services - CMS) provided for Individuals aged 65 and older, Younger People with Disabilities and Individuals with End Stage Renal Disease."
+    }
+   ],
+   "notes": "Now the government-administered plans, starting with Medicare. It is administered by the federal government through the Centers for Medicare and Medicaid Services, known as CMS. It covers individuals aged sixty-five and older, younger people with disabilities, and individuals with end stage renal disease. You will hear CMS a lot on Medicare files. The process runs in three steps: report the claim to the BCRC, review the conditional payment letter, then pay the final demand and get it closed. If a client fits any of these groups, ask about Medicare early, because government liens are never something we can ignore."
+  },
+  {
+   "layout": "content",
+   "kicker": "Government Administered Health Insurances",
+   "title": "Medicaid: For a Low Income",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Managed collaboratively by Federal and State Governments, Medicaid offers Support for Low-income Individuals and Families, including Pregnant Women, Children, the Elderly, and those with Disabilities."
+    },
+    {
+     "type": "callout",
+     "text": "Eligibility Criteria and Benefits can differ across States."
+    }
+   ],
+   "notes": "Medicaid is managed jointly by the federal and state governments. It supports low-income individuals and families, including pregnant women, children, the elderly and people with disabilities. The key point for us is the last line: eligibility criteria and benefits can differ across states. So a Medicaid file in one state may not work like a Medicaid file in another. Always confirm which state's program paid before you assume anything about the process."
+  },
+  {
+   "layout": "content",
+   "kicker": "Government Administered Health Insurances",
+   "title": "TRICARE: For Military Families",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Administered by the Department of Defense for Active-duty Service Members, Retired Military Personnel, and their Families."
+    }
+   ],
+   "notes": "TRICARE is the military health program. It is administered by the Department of Defense, and it serves active-duty service members, retired military personnel and their families. If a client or a family member is in the military or retired from it, ask whether TRICARE paid for any treatment. It is easy to miss if you only ask about a regular health insurance card, so make it part of your intake questions."
+  },
+  {
+   "layout": "content",
+   "kicker": "Types of Health Insurance",
+   "title": "Small Plans",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Temporary Plans that provide Coverage for a Limited Duration, are typically less comprehensive and less expensive than Standard Plans."
+    },
+    {
+     "type": "p",
+     "text": "Low-premium, high-deductible Plans designed for Young and Healthy Individuals who want to protect against Major Health Events."
+    }
+   ],
+   "notes": "Short-term health insurance is a temporary plan that provides coverage for a limited duration. These plans are typically less comprehensive and less expensive than standard plans. On a file, that means you should check the coverage dates against the date of the accident and the dates of treatment. A client may have had coverage for some of their care but not all of it, which changes what was paid and by whom. Catastrophic plans are low-premium, high-deductible plans. They are designed for young and healthy individuals who want protection against major health events. Because the deductible is high, the client may have paid a lot out of pocket before the plan paid anything. So when you review what the plan paid, do not be surprised if much of the smaller treatment shows as the client's responsibility rather than the insurer's."
+  },
+  {
+   "layout": "content",
    "kicker": "Major Health Insurance Companies in US",
-   "title": "UnitedHealthcare",
+   "title": "Big Names: UnitedHealthcare, Anthem, Cigna",
    "blocks": [
     {
      "type": "p",
      "text": "One of the Largest Providers, offering a Wide Range of Plans including Employer-sponsored, individual, and Medicare."
     },
     {
-     "type": "h",
-     "text": "How it works"
-    },
-    {
-     "type": "list",
-     "items": [
-      "The health plan pays the accident bills",
-      "The client settles with the at-fault party",
-      "The plan is repaid from the settlement"
-     ]
-    }
-   ],
-   "notes": "Now some major health insurance companies in the US. UnitedHealthcare is one of the largest providers, offering a wide range of plans, including employer-sponsored, individual and Medicare plans. Because it offers so many types, the name on the card does not tell you the whole story. Always find out which kind of plan the client has, since an employer plan and a Medicare plan from the same company can be handled very differently."
-  },
-  {
-   "layout": "content",
-   "kicker": "Major Health Insurance Companies in US",
-   "title": "Anthem",
-   "blocks": [
-    {
      "type": "p",
      "text": "Operates under Various Names nationwide and provides individual, Employer, and Medicare Plans."
-    }
-   ],
-   "notes": "Anthem operates under various names across the country and provides individual, employer and Medicare plans. The point to remember is the various names. A client may describe their insurance with a different brand name than the one on a lien letter, and it can still be the same company. When names do not match, confirm before you assume it is a separate lien or a mistake."
-  },
-  {
-   "layout": "content",
-   "kicker": "Major Health Insurance Companies in US",
-   "title": "Cigna",
-   "blocks": [
+    },
     {
      "type": "p",
      "text": "Offers Health Insurance for Individuals, Families, and Employers, along with Medicare and International Coverage."
     }
    ],
-   "notes": "Cigna offers health insurance for individuals, families and employers, along with Medicare and international coverage. As with the other large carriers, the company name alone does not tell you which rules apply. Note the plan type from the card or from the client, and keep it in the file, so whoever picks up the lien later knows exactly what kind of coverage paid the bills."
+   "notes": "Now some major health insurance companies in the US. UnitedHealthcare is one of the largest providers, offering a wide range of plans, including employer-sponsored, individual and Medicare plans. Because it offers so many types, the name on the card does not tell you the whole story. Always find out which kind of plan the client has, since an employer plan and a Medicare plan from the same company can be handled very differently. Anthem operates under various names across the country and provides individual, employer and Medicare plans. The point to remember is the various names. A client may describe their insurance with a different brand name than the one on a lien letter, and it can still be the same company. When names do not match, confirm before you assume it is a separate lien or a mistake. Cigna offers health insurance for individuals, families and employers, along with Medicare and international coverage. As with the other large carriers, the company name alone does not tell you which rules apply. Note the plan type from the card or from the client, and keep it in the file, so whoever picks up the lien later knows exactly what kind of coverage paid the bills."
   },
   {
    "layout": "content",
    "kicker": "Major Health Insurance Companies in US",
-   "title": "Humana",
+   "title": "Big Names: Humana, Blue Cross Blue Shield",
    "blocks": [
     {
      "type": "p",
      "text": "Provides individual, Family, and Medicare Plans with a Focus on Integrated Care."
-    }
-   ],
-   "notes": "Humana provides individual, family and Medicare plans, with a focus on integrated care. You will often see Humana on files for older clients because of its Medicare plans. When you see the name, ask whether the client's coverage is a Medicare plan, since that changes who you deal with and how the reimbursement is handled. Write the answer in the file so the team does not have to ask twice."
-  },
-  {
-   "layout": "content",
-   "kicker": "Major Health Insurance Companies in US",
-   "title": "Blue Cross Blue Shield (BCBS)",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "A Federation of 36 Independent Companies providing Coverage in Different Regions under the BCBS Brand."
-    }
-   ],
-   "notes": "Blue Cross Blue Shield, or BCBS, is described here as a federation of thirty-six independent companies providing coverage in different regions under the BCBS brand. The practical lesson is that BCBS is not one company. A client's Blue Cross plan in one state is run by a different company than in another state. Always note which regional BCBS company paid, because that is who you will be dealing with on the lien."
-  },
-  {
-   "layout": "content",
-   "kicker": "Health Insurance Marketplace",
-   "title": "Healthcare.gov",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "The Federal Website where Individuals and Families can shop for and enroll in Health Insurance Plans, particularly if they don't have Employer-sponsored Coverage. State-specific Marketplaces also exist."
     },
     {
-     "type": "h",
-     "text": "How it works"
+     "type": "p",
+     "text": "A Federation of more than 30 Independent Companies providing Coverage in Different Regions under the BCBS Brand."
+    }
+   ],
+   "notes": "Humana provides individual, family and Medicare plans, with a focus on integrated care. You will often see Humana on files for older clients because of its Medicare plans. When you see the name, ask whether the client's coverage is a Medicare plan, since that changes who you deal with and how the reimbursement is handled. Write the answer in the file so the team does not have to ask twice. Blue Cross Blue Shield, or BCBS, is described here as a federation of thirty-six independent companies providing coverage in different regions under the BCBS brand. The practical lesson is that BCBS is not one company. A client's Blue Cross plan in one state is run by a different company than in another state. Always note which regional BCBS company paid, because that is who you will be dealing with on the lien."
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Front and Back",
+   "ask": "A client sends you a photo of the front of the card. What do you ask for?",
+   "options": [
+    {
+     "text": "Nothing. You’ve got the name",
+     "say": "You’ve got the name of the people who do the paperwork. Who pays?"
     },
     {
-     "type": "list",
-     "items": [
-      "The health plan pays the accident bills",
-      "The client settles with the at-fault party",
-      "The plan is repaid from the settlement"
-     ]
-    }
-   ],
-   "notes": "Healthcare.gov is the federal website where individuals and families can shop for and enroll in health insurance plans, particularly when they do not have coverage through an employer. State-specific marketplaces also exist. If a client says they bought their plan online or through the marketplace, you know you are dealing with an individual or family plan, not an employer plan. That helps you sort out what kind of coverage paid."
-  },
-  {
-   "layout": "content",
-   "kicker": "Key Considerations",
-   "title": "Premiums and Deductibles",
-   "blocks": [
+     "text": "The back. And you ask, “Is it from a job?”",
+     "say": "The phone numbers are on the back. And very often, so is the truth.",
+     "ok": true
+    },
     {
-     "type": "p",
-     "text": "Premiums are the Monthly Cost of Insurance, while Deductibles are the Amount you pay out-of-pocket before Insurance covers Costs."
+     "text": "A better photo of the beach",
+     "say": "It’s a nice beach. Next time."
     }
    ],
-   "notes": "Two terms you must know. Premiums are the monthly cost of the insurance. Deductibles are the amount the person pays out of pocket before insurance starts covering costs. Why does this matter to us? Because what the client paid toward a deductible is money the insurer did not pay. So the insurer's lien should only reflect what the insurer actually paid, not the client's own out-of-pocket share."
-  },
-  {
-   "layout": "content",
-   "kicker": "Key Considerations",
-   "title": "Coverage and Networks",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Ensure the Plan covers Necessary Services and has a Network of Healthcare Providers that meet your Needs."
-    }
-   ],
-   "notes": "The second consideration is coverage and networks. A plan should cover the necessary services and have a network of healthcare providers that meets the person's needs. This ties back to what we covered on in-network and out-of-network providers. When a client treated outside their network, expect lower plan payments and possibly a balance bill from the provider, both of which you will need to account for at closing."
-  },
-  {
-   "layout": "section",
-   "kicker": "Health Insurance Subrogation",
-   "title": "Subrogation Companies",
    "blocks": [],
-   "notes": "Now the third player: subrogation companies. We will cover their role, how the process works, who the key players are, and the common names you will see on lien letters. These are the companies you will talk to most often when resolving health insurance liens, so this part is very practical.",
-   "part": "Subrogation companies"
+   "notes": "A client sends you a photo of the front of the card. What do you ask for?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Health Insurance, Day 2",
+   "title": "The Woman with the Feather",
+   "place": "Halden Recovery · Monday, January 11",
+   "art": {
+    "who": "tess",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Tess works at Halden Recovery. She’s got 400 files, and a cactus. Everybody thinks that she’s a thief."
+    },
+    {
+     "type": "p",
+     "text": "“I get shouted at before my first coffee,” she says."
+    }
+   ],
+   "notes": "Let me tell you about Tess. She works at Halden Recovery. She's got four hundred files, and one cactus. When she calls people, they shout at her. They say, who are you? They say, this is a trick. They say other things, too. And she has it with her first coffee, every day. She isn't a thief. She does one job. When a health plan pays for something, and it was somebody else's fault, she tries to get the money back. She's never met Nina. She's never seen her X-ray. She's got a day, and a doctor, and a number. But somebody gave them to her.",
+   "say": [
+    {
+     "who": "tess",
+     "text": "I’m not a THIEF. I’ve got a cactus."
+    }
+   ],
+   "part": "Clue 4: Who works for whom?"
   },
   {
    "layout": "content",
    "kicker": "Role of Subrogation Companies",
-   "title": "Subrogation Companies",
+   "title": "What a Subrogation Company Does",
    "blocks": [
     {
      "type": "p",
      "text": "Subrogation Companies are crucial in Managing and controlling Insurance Costs by recovering Funds that help Lower Premiums and reduce the Financial Impact on Insurers and Policyholders. Their Work ensures that the Responsible Parties are held financially accountable for Damages or Injuries they cause."
     },
     {
-     "type": "h",
-     "text": "How it works"
-    },
-    {
-     "type": "list",
-     "items": [
-      "The health plan pays the accident bills",
-      "The client settles with the at-fault party",
-      "The plan is repaid from the settlement"
-     ]
-    }
-   ],
-   "notes": "Subrogation companies play a big part in managing and controlling insurance costs. By recovering funds, they help lower premiums and reduce the financial impact on insurers and policyholders. Their work also makes sure the responsible parties are held financially accountable for the damages or injuries they cause. Understanding their motive helps you negotiate: they are measured on what they recover, so come prepared with documents and clear numbers."
-  },
-  {
-   "layout": "content",
-   "kicker": "Role of Subrogation Companies",
-   "title": "Recovering Costs",
-   "blocks": [
-    {
      "type": "p",
      "text": "After an Insurance Company pays out for a Claim (e.g., Medical Expenses or Property Damage), the Subrogation Company works to recover those Costs from the Responsible Party or their Insurance."
     }
    ],
-   "notes": "The first role is recovering costs. After an insurance company pays out for a claim, such as medical expenses or property damage, the subrogation company works to recover those costs from the responsible party or their insurance. On our files, the recovery usually comes from the client's settlement. So when a subrogation company contacts the firm, it is trying to get back what the plan already paid."
+   "notes": "Subrogation companies play a big part in managing and controlling insurance costs. By recovering funds, they help lower premiums and reduce the financial impact on insurers and policyholders. Their work also makes sure the responsible parties are held financially accountable for the damages or injuries they cause. Understanding their motive helps you negotiate: they are measured on what they recover, so come prepared with documents and clear numbers. The first role is recovering costs. After an insurance company pays out for a claim, such as medical expenses or property damage, the subrogation company works to recover those costs from the responsible party or their insurance. On our files, the recovery usually comes from the client's settlement. So when a subrogation company contacts the firm, it is trying to get back what the plan already paid."
   },
   {
    "layout": "content",
    "kicker": "Role of Subrogation Companies",
-   "title": "Handling Liens",
+   "title": "Liens, and Talking About Money",
    "blocks": [
     {
      "type": "p",
      "text": "They often place a Lien on any Settlement or Judgment the Injured Party receives to ensure the Insurance Company is reimbursed before any Remaining Funds are given to the Claimant."
-    }
-   ],
-   "notes": "The second role is handling liens. Subrogation companies often place a lien on any settlement or judgment the injured party receives. The purpose is to make sure the insurance company is reimbursed before any remaining funds go to the claimant. This is why we cannot disburse to the client until known liens are resolved. Missing a lien can leave the client, and the firm, facing a claim after the money is gone."
-  },
-  {
-   "layout": "content",
-   "kicker": "Role of Subrogation Companies",
-   "title": "Negotiation",
-   "blocks": [
+    },
     {
      "type": "p",
      "text": "Subrogation Companies negotiate with the at-fault Party's Insurer to recover the Amount paid by the Original Insurer, including any Legal Fees associated with the Recovery Process."
-    },
-    {
-     "type": "h",
-     "text": "How it works"
-    },
-    {
-     "type": "list",
-     "items": [
-      "Gather the bills, records and hardship",
-      "Ask, with a reason and the math",
-      "Get the agreed amount in writing"
-     ]
     }
    ],
-   "notes": "The third role is negotiation. Subrogation companies negotiate with the at-fault party's insurer to recover the amount the original insurer paid, including any legal fees associated with the recovery process. When the client has a lawyer, the negotiation often happens with us instead. Gather the bills, records and hardship, ask with a reason and the math, and get the agreed amount in writing.",
-   "check": {
-    "q": "What makes a lien negotiation stronger?",
-    "options": [
-     "A reason backed by the math",
-     "An angry phone call",
-     "A promise to pay later"
-    ],
-    "answer": 0,
-    "why": "Bring the bills, the records and the hardship, then get it in writing."
-   }
+   "notes": "The second role is handling liens. Subrogation companies often place a lien on any settlement or judgment the injured party receives. The purpose is to make sure the insurance company is reimbursed before any remaining funds go to the claimant. This is why we cannot disburse to the client until known liens are resolved. Missing a lien can leave the client, and the firm, facing a claim after the money is gone. The third role is negotiation. Subrogation companies negotiate with the at-fault party's insurer to recover the amount the original insurer paid, including any legal fees associated with the recovery process. When the client has a lawyer, the negotiation often happens with us instead. Gather the bills, records and hardship, ask with a reason and the math, and get the agreed amount in writing."
   },
   {
    "layout": "content",
    "kicker": "Role of Subrogation Companies",
-   "title": "Legal Coordination",
+   "title": "The Law, and the Lawyers",
    "blocks": [
     {
      "type": "p",
@@ -732,132 +740,63 @@
   {
    "layout": "content",
    "kicker": "How It Works",
-   "title": "1. Insurance Payment",
+   "title": "From the Bill to the Refund: 1 and 2",
    "blocks": [
     {
      "type": "p",
      "text": "An Insurance Company pays for Covered Expenses (Medical Costs, Property Repairs, etc.) after a Claim is filed."
-    }
-   ],
-   "notes": "Now how the process works, step by step. Step one is the insurance payment. An insurance company pays for covered expenses, such as medical costs or property repairs, after a claim is filed. On our files, this is the health plan paying the client's treatment bills. Everything that follows depends on this payment, so the first thing we always want is an itemized list of what the plan actually paid."
-  },
-  {
-   "layout": "content",
-   "kicker": "How It Works",
-   "title": "2. Subrogation Process",
-   "blocks": [
+    },
     {
      "type": "p",
      "text": "The Insurance Company's Subrogation Department Identifies if another Party is liable and then the Subrogation Company is tasked with recovering the Paid Amount from the Responsible Party or their Insurer."
     }
    ],
-   "notes": "Step two is the subrogation process. The insurance company's subrogation department identifies whether another party is liable. Then the subrogation company is given the task of recovering the paid amount from the responsible party or their insurer. This is often when the firm receives its first letter or questionnaire from the subrogation company. Respond promptly and log it, because that letter opens the lien file."
+   "notes": "Now how the process works, step by step. Step one is the insurance payment. An insurance company pays for covered expenses, such as medical costs or property repairs, after a claim is filed. On our files, this is the health plan paying the client's treatment bills. Everything that follows depends on this payment, so the first thing we always want is an itemized list of what the plan actually paid. Step two is the subrogation process. The insurance company's subrogation department identifies whether another party is liable. Then the subrogation company is given the task of recovering the paid amount from the responsible party or their insurer. This is often when the firm receives its first letter or questionnaire from the subrogation company. Respond promptly and log it, because that letter opens the lien file."
   },
   {
    "layout": "content",
    "kicker": "How It Works",
-   "title": "3. Claim Recovery",
+   "title": "From the Bill to the Refund: 3 and 4",
    "blocks": [
     {
      "type": "p",
      "text": "The Subrogation Company pursues the Claim, which may involve Negotiation or Litigation, to recover the Funds."
-    }
-   ],
-   "notes": "Step three is claim recovery. The subrogation company pursues the claim, which may involve negotiation or litigation, to recover the funds. In our world, this is usually a negotiation with the firm once the injury case settles. Your preparation makes the difference here. A clean, documented file gives the firm a better chance of a fair result for the client."
-  },
-  {
-   "layout": "content",
-   "kicker": "How It Works",
-   "title": "4. Settlement or Judgment",
-   "blocks": [
+    },
     {
      "type": "p",
      "text": "Once Recovery is achieved, the Funds are used to reimburse the Original Insurer, ensuring they are compensated for the Amount they initially paid out."
-    },
-    {
-     "type": "h",
-     "text": "How it works"
-    },
-    {
-     "type": "list",
-     "items": [
-      "Gross settlement",
-      "− Attorney fees and costs",
-      "− Liens and medical bills",
-      "= The client's net"
-     ]
     }
    ],
-   "notes": "Step four is settlement or judgment. Once recovery is achieved, the funds are used to reimburse the original insurer, so it is compensated for the amount it initially paid out. Remember the math: gross settlement, minus attorney fees and costs, minus liens and medical bills, equals the client's net. For the Closing Specialist, this means paying the agreed lien amount from the settlement and getting written confirmation that the lien is resolved. Do not close the file without that confirmation."
+   "notes": "Step three is claim recovery. The subrogation company pursues the claim, which may involve negotiation or litigation, to recover the funds. In our world, this is usually a negotiation with the firm once the injury case settles. Your preparation makes the difference here. A clean, documented file gives the firm a better chance of a fair result for the client. Step four is settlement or judgment. Once recovery is achieved, the funds are used to reimburse the original insurer, so it is compensated for the amount it initially paid out. Remember the math: gross settlement, minus attorney fees and costs, minus liens and medical bills, equals the client's net. For the Closing Specialist, this means paying the agreed lien amount from the settlement and getting written confirmation that the lien is resolved. Do not close the file without that confirmation."
   },
   {
    "layout": "content",
    "kicker": "Key Players in Subrogation",
-   "title": "Insurance Companies",
+   "title": "Who Does This Job?",
    "blocks": [
     {
      "type": "p",
      "text": "Many Large Insurers have their Own Subrogation Departments or Teams."
     },
     {
-     "type": "h",
-     "text": "How it works"
-    },
-    {
-     "type": "list",
-     "items": [
-      "The health plan pays the accident bills",
-      "The client settles with the at-fault party",
-      "The plan is repaid from the settlement"
-     ]
-    }
-   ],
-   "notes": "Now the key players in subrogation. First, insurance companies themselves. Many large insurers have their own subrogation departments or teams. So sometimes the lien letter really does come straight from the carrier. When that happens, you deal with the carrier's subrogation team directly, and you still need the same things: the itemized payments, a reference number, and the person handling the file."
-  },
-  {
-   "layout": "content",
-   "kicker": "Key Players in Subrogation",
-   "title": "Specialized Subrogation Firms",
-   "blocks": [
-    {
      "type": "p",
      "text": "These Companies focus solely on the Subrogation Process, often working with Multiple Insurers to recover Funds."
-    }
-   ],
-   "notes": "Second, specialized subrogation firms. These companies focus only on subrogation, often working for multiple insurers to recover funds. This is why the same vendor name can appear on files with very different health plans. Get to know the common vendors and how they like to receive requests, because you will see them again and again."
-  },
-  {
-   "layout": "content",
-   "kicker": "Key Players in Subrogation",
-   "title": "Law Firms",
-   "blocks": [
+    },
     {
      "type": "p",
      "text": "Some Law Firms have Expertise in Subrogation and handle Legal Aspects of recovering Funds for Insurers."
     }
    ],
-   "notes": "Third, law firms. Some law firms have expertise in subrogation and handle the legal side of recovering funds for insurers. When a lien is handled by a law firm on the insurer's side, our correspondence becomes lawyer to lawyer in tone. Keep it accurate and professional, and loop in the attorney on our file when the other side raises legal arguments."
+   "notes": "Now the key players in subrogation. First, insurance companies themselves. Many large insurers have their own subrogation departments or teams. So sometimes the lien letter really does come straight from the carrier. When that happens, you deal with the carrier's subrogation team directly, and you still need the same things: the itemized payments, a reference number, and the person handling the file. Second, specialized subrogation firms. These companies focus only on subrogation, often working for multiple insurers to recover funds. This is why the same vendor name can appear on files with very different health plans. Get to know the common vendors and how they like to receive requests, because you will see them again and again. Third, law firms. Some law firms have expertise in subrogation and handle the legal side of recovering funds for insurers. When a lien is handled by a law firm on the insurer's side, our correspondence becomes lawyer to lawyer in tone. Keep it accurate and professional, and loop in the attorney on our file when the other side raises legal arguments."
   },
   {
    "layout": "content",
    "kicker": "Subrogation Companies",
-   "title": "Outsourcing Subrogation",
+   "title": "Why Plans Send It Out",
    "blocks": [
     {
      "type": "p",
      "text": "By Outsourcing Subrogation, Health Insurance Companies can effectively manage their Financial Recoveries and ensure that Responsible Parties are held accountable for their Liabilities."
-    },
-    {
-     "type": "h",
-     "text": "How it works"
-    },
-    {
-     "type": "list",
-     "items": [
-      "The health plan pays the accident bills",
-      "The client settles with the at-fault party",
-      "The plan is repaid from the settlement"
-     ]
     }
    ],
    "notes": "This slide sums up why so many health insurers outsource. By using a subrogation company, health insurance companies can manage their financial recoveries effectively and make sure responsible parties are held accountable for their liabilities. For us, the takeaway is simple. The company you negotiate with is often not the insurer on the client's card. Always identify who is actually handling the recovery before you send anything."
@@ -885,103 +824,111 @@
   {
    "layout": "content",
    "kicker": "Most Common Subrogation Companies in the US",
-   "title": "The Rawlings Group",
+   "title": "Names You May See: Rawlings, Optum",
    "blocks": [
     {
      "type": "p",
      "text": "Specializes in Healthcare Subrogation and works with Health Plans to recover Costs."
     },
     {
-     "type": "h",
-     "text": "How it works"
-    },
-    {
-     "type": "list",
-     "items": [
-      "The health plan pays the accident bills",
-      "The client settles with the at-fault party",
-      "The plan is repaid from the settlement"
-     ]
-    }
-   ],
-   "notes": "Now the most common subrogation companies in the US, the names you will see on lien letters. The Rawlings Group specializes in healthcare subrogation and works with health plans to recover costs. When a Rawlings letter arrives, treat it as the health plan's lien, log the reference number, and request an itemized list of payments so you can check every charge against the accident."
-  },
-  {
-   "layout": "content",
-   "kicker": "Most Common Subrogation Companies in the US",
-   "title": "Optum",
-   "blocks": [
-    {
      "type": "p",
      "text": "Provides Subrogation Services, particularly in Healthcare and Workers' Compensation."
-    }
-   ],
-   "notes": "Optum provides subrogation services, particularly in healthcare and workers' compensation. You will see the Optum name often, and as the next slides show, several other vendor names are now part of the Optum group. That is why a single client file can sometimes involve correspondence under more than one name that leads back to the same organization."
-  },
-  {
-   "layout": "content",
-   "kicker": "Most Common Subrogation Companies in the US",
-   "title": "Equian (now Part of Optum)",
-   "blocks": [
+    },
     {
      "type": "p",
-     "text": "Focuses on Cost Containment Solutions, including Subrogation."
+     "text": "Focused on Cost Containment Solutions, including Subrogation."
     }
    ],
-   "notes": "Equian is noted here as now part of Optum. It focuses on cost containment solutions, including subrogation. If you see Equian on older correspondence and Optum on newer letters, do not assume there are two separate liens. Confirm with the vendor whether it is the same claim before you add anything to the net sheet."
+   "notes": "Now the most common subrogation companies in the US, the names you will see on lien letters. The Rawlings Group specializes in healthcare subrogation and works with health plans to recover costs. When a Rawlings letter arrives, treat it as the health plan's lien, log the reference number, and request an itemized list of payments so you can check every charge against the accident. Optum provides subrogation services, particularly in healthcare and workers' compensation. You will see the Optum name often, and as the next slides show, several other vendor names are now part of the Optum group. That is why a single client file can sometimes involve correspondence under more than one name that leads back to the same organization. Equian is noted here as now part of Optum. It focuses on cost containment solutions, including subrogation. If you see Equian on older correspondence and Optum on newer letters, do not assume there are two separate liens. Confirm with the vendor whether it is the same claim before you add anything to the net sheet."
   },
   {
    "layout": "content",
    "kicker": "Most Common Subrogation Companies in the US",
-   "title": "Trover Solutions",
+   "title": "Names You May See: Trover, Conduent",
    "blocks": [
     {
      "type": "p",
      "text": "A Leading Subrogation Provider, particularly in Healthcare Recovery."
-    }
-   ],
-   "notes": "Trover Solutions is described as a leading subrogation provider, particularly in healthcare recovery. Like the other vendors, it works on behalf of health plans. When a Trover letter comes in, the steps are the same: confirm which health plan it represents, get the reference number, and ask for the itemized payments."
-  },
-  {
-   "layout": "content",
-   "kicker": "Most Common Subrogation Companies in the US",
-   "title": "Conduent",
-   "blocks": [
+    },
     {
      "type": "p",
      "text": "Offers Subrogation Services across Multiple Industries, including Healthcare and Property & Casualty Insurance."
     }
    ],
-   "notes": "Conduent offers subrogation services across multiple industries, including healthcare and property and casualty insurance. Because it works in more than one line, read its letters carefully to see exactly which payments and which plan the claim covers. Do not assume it is a health insurance lien until the letter or a phone call confirms it."
+   "notes": "Trover Solutions is described as a leading subrogation provider, particularly in healthcare recovery. Like the other vendors, it works on behalf of health plans. When a Trover letter comes in, the steps are the same: confirm which health plan it represents, get the reference number, and ask for the itemized payments. Conduent offers subrogation services across multiple industries, including healthcare and property and casualty insurance. Because it works in more than one line, read its letters carefully to see exactly which payments and which plan the claim covers. Do not assume it is a health insurance lien until the letter or a phone call confirms it."
   },
   {
    "layout": "content",
    "kicker": "Most Common Subrogation Companies in the US",
-   "title": "Gould & Lamb",
+   "title": "Names You May See: Gould & Lamb, Ingenix",
    "blocks": [
     {
      "type": "p",
      "text": "Specializes in Subrogation, focusing on Medicare Secondary Payer Compliance."
-    }
-   ],
-   "notes": "Gould and Lamb specializes in subrogation, with a focus on Medicare Secondary Payer compliance. That phrase tells you it deals with Medicare-related issues. When you see this name on a file, treat it with the same care as any government-related lien, and make sure the right person on the team is aware of it before settlement funds move."
-  },
-  {
-   "layout": "content",
-   "kicker": "Most Common Subrogation Companies in the US",
-   "title": "Ingenix Subrogation Services",
-   "blocks": [
+    },
     {
      "type": "p",
      "text": "Part of the Optum Group, focusing on Healthcare Cost Recovery."
     }
    ],
-   "notes": "Ingenix Subrogation Services is listed as part of the Optum group, focusing on healthcare cost recovery. Again, notice how many of these names lead back to Optum. The lesson across all of these vendors is the same: know who you are dealing with, keep their reference numbers, and confirm the plan they represent."
+   "notes": "Gould and Lamb specializes in subrogation, with a focus on Medicare Secondary Payer compliance. That phrase tells you it deals with Medicare-related issues. When you see this name on a file, treat it with the same care as any government-related lien, and make sure the right person on the team is aware of it before settlement funds move. Ingenix Subrogation Services is listed as part of the Optum group, focusing on healthcare cost recovery. Again, notice how many of these names lead back to Optum. The lesson across all of these vendors is the same: know who you are dealing with, keep their reference numbers, and confirm the plan they represent."
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Be Kind to Tess",
+   "ask": "Tess calls. She’s polite, and she’s got a file number. What’s true about her?",
+   "options": [
+    {
+     "text": "She’s the enemy. Say as little as you can",
+     "say": "She isn’t. In a few months, you’ll be asking her for a favor."
+    },
+    {
+     "text": "She’s a friend. Tell her everything",
+     "say": "She works for the plan. Be warm, and be careful."
+    },
+    {
+     "text": "She’s doing her job, and we’ve got one, too",
+     "say": "Be polite, be exact, and write it down. She’ll remember who didn’t shout.",
+     "ok": true
+    }
+   ],
+   "blocks": [],
+   "notes": "Tess calls. She's polite, and she's got a file number. So what's true about her?",
+   "from": "tess",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Health Insurance, Day 2",
+   "title": "Don’t Call That Number",
+   "place": "Texas · Monday, January 11",
+   "art": {
+    "who": "dana"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia’s got the phone in her hand. She’s going to call the number on the letter."
+    },
+    {
+     "type": "p",
+     "text": "“If it’s a trick,” says Dana, “who’s going to answer?” Mia puts down the phone."
+    }
+   ],
+   "notes": "Mia's going to find out. She's got the letter, and there's a phone number at the top, and she starts to dial. And Dana says, wait. If it's a trick, who's going to answer that phone? And Mia stops. They would, she says. They'd say, oh yes, we're real. And Dana says, so who would you ask? And Mia thinks about it. She'd ask somebody who's got nothing to win. She'd ask somebody that Norman already knows. She turns the card over, past the family on the beach. And there's a phone number, on the back. It isn't in the letter. It's been in Nina's violin case all the time.",
+   "say": [
+    {
+     "who": "dana",
+     "text": "Never ask the letter if the letter’s REAL."
+    }
+   ],
+   "part": "Clue 5: How do you check?"
   },
   {
    "layout": "content",
    "kicker": "Subrogation Companies",
-   "title": "Finding the Subrogation Company",
+   "title": "Finding the Company",
    "blocks": [
     {
      "type": "p",
@@ -1052,6 +999,94 @@
    "notes": "How do you find who handles recovery for a plan? Check the back of the insurance card for a subrogation or third party liability line. Call member services and ask who handles subrogation. Check EOBs, which sometimes include an accident questionnaire or vendor letter. Watch for questionnaires the vendor mails to the client. And ask whether the plan is fully insured or self-funded under ERISA, because that affects the rules; note it for the attorney. Record the vendor's name, file number and contact, because the same plan may use a different vendor next year."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Which Number?",
+   "ask": "You want to know if Halden Recovery is real. Whom do you call?",
+   "options": [
+    {
+     "text": "The number on the letter",
+     "say": "“Hello, are you a trick?” “No!” “Oh, good.”"
+    },
+    {
+     "text": "The number on the back of the insurance card",
+     "say": "The plan knows whom it’s hired. If it’s never heard of them, neither have you.",
+     "ok": true
+    },
+    {
+     "text": "Nobody. Just answer the questions",
+     "say": "All of them? With her birth date? Let’s find out who’s asking first."
+    }
+   ],
+   "blocks": [],
+   "notes": "You want to know if Halden Recovery's real. So whom do you call?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "Your turn",
+   "title": "Tell Nina What to Do",
+   "ask": "Nina’s dad has a pen, and he’s started to fill in the questions. You’re going to check with the health plan. Turn all four lights green.",
+   "to": "Nina",
+   "start": "Hi Nina, ",
+   "checks": [
+    {
+     "label": "Don’t throw it away",
+     "any": "(keep|don.t throw|do not throw|save|hold on to)"
+    },
+    {
+     "label": "Don’t answer it yet",
+     "any": "(don.t|do not|please wait|not) (answer|fill|reply|sign|send it|call|write)|(wait)[\\s\\S]*(answer|fill|reply|send)|leave the questions"
+    },
+    {
+     "label": "Send us a picture",
+     "any": "(photo|picture|scan|copy|send (it|the letter|me|us))"
+    },
+    {
+     "label": "What you’ll do, and when",
+     "any": "(i.ll|we.ll|i will|we will|i.m going to)[\\s\\S]*(today|tomorrow|by |monday|tuesday|wednesday|this (morning|afternoon)|minutes|hour)"
+    }
+   ],
+   "model": "don’t worry about the letter. Please keep it, but don’t answer the questions yet, and don’t call the number on it. Could you send me a photo of every page? I’ll call your health plan today, on the number on your card, and ask if they know this company. I’ll call you back by 4 PM. Please tell your dad that he can put the pen down.",
+   "blocks": [],
+   "notes": "Now it's your turn. Nina's dad has started to fill in the questions. Write to Nina. Tell her to keep the letter, but not to answer it yet. Ask her for a picture. And tell her what you're going to do, and when. Nothing that you type here is sent or saved.",
+   "done": "“He’s put the pen down,” writes Nina. “He isn’t happy about it.”",
+   "part": "What Mia did, and your turn"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Health Insurance, Day 2",
+   "title": "The Answer",
+   "place": "Texas · Monday, January 11, 3:30 PM",
+   "art": {
+    "who": "tess",
+    "mood": "happy",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Halden? Yes, they work for us,” says the health plan. “Every bill has a code. Hers said ACCIDENT.”"
+    },
+    {
+     "type": "p",
+     "text": "Nobody was watching Nina. Her bill was."
+    }
+   ],
+   "notes": "So here's the answer. It was somebody that her family pays. Mia calls the number on the back of the card. And the health plan says, Halden? Oh yes. They work for us. You see, every bill has a code on it. A cold's got a code. A tooth's got a code. And in December, a bill came in for Nina, and the code said, accident. So a computer put up its hand, and it said, was this somebody else's fault? And it sent the day, and the arm, and the doctor's name to Halden. And Halden sent a letter. Nobody was watching Nina. When her family joined the plan, it said, on a page that nobody reads, that the plan can do this. So Mia calls Tess. She doesn't shout. She says, we represent Nina, so please write to us from now on. And Tess says, thank you. And then she says, you're the first nice one today.",
+   "say": [
+    {
+     "who": "tess",
+     "text": "You’re the first NICE one today."
+    },
+    {
+     "who": "nina",
+     "text": "Can I take the letter out of the fridge?"
+    }
+   ],
+   "mood": "win"
+  },
+  {
    "layout": "content",
    "kicker": "Before You Practice",
    "title": "Key Takeaways",
@@ -1067,8 +1102,7 @@
      ]
     }
    ],
-   "notes": "Before you practice, here are the points to remember. Medicare is federal. Medicaid is run by the federal and state governments together. An out-of-network provider may bill the patient for the difference. A self-funded plan can follow different recovery rules, so always ask. Check the card and call member services to find the subrogation vendor. Get every agreed amount in writing.",
-   "part": "Practice and Knowledge Check"
+   "notes": "Before you practice, here are the points to remember. Medicare is federal. Medicaid is run by the federal and state governments together. An out-of-network provider may bill the patient for the difference. A self-funded plan can follow different recovery rules, so always ask. Check the card and call member services to find the subrogation vendor. Get every agreed amount in writing."
   },
   {
    "layout": "practice",
@@ -1096,7 +1130,8 @@
      ]
     }
    ],
-   "notes": "Open the Skills Lab for this lesson's Practical. You'll match plan types, sort network situations, follow the money, find the subrogation company, and identify who you're talking to. Aim for eighty percent, then come back for the Knowledge Check."
+   "notes": "Open the Skills Lab for this lesson's Practical. You'll match plan types, sort network situations, follow the money, find the subrogation company, and identify who you're talking to. Aim for eighty percent, then come back for the Knowledge Check.",
+   "part": "Practicals and Knowledge Check"
   },
   {
    "layout": "practice",
@@ -1141,11 +1176,41 @@
    "notes": "This is your Knowledge Check for Day 2: Health Insurance Subrogation. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
-   "layout": "content",
-   "kicker": "Day 2",
-   "title": "Thank You!",
-   "blocks": [],
-   "notes": "Thank you, that wraps up Day 2. Today we covered the providers, the types of health insurance, in- and out-of-network billing, and the subrogation companies that collect on the plans' behalf. Before next session, review the common vendor names so you recognize them on a lien letter."
+   "layout": "scene",
+   "kicker": "Health Insurance, Day 2",
+   "title": "Whose Is This?",
+   "place": "Manila · Thursday, 12:30 AM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In February, Tess sends the list of everything that the plan has paid for Nina. The hospital. The arm. The X-ray."
+    },
+    {
+     "type": "p",
+     "text": "And line 9: “Hearing aid. $1,140.”"
+    }
+   ],
+   "notes": "Well done. You found out who was asking, and you were kind to her. And in February, Tess sends you a list. It's everything that the plan has paid for Nina since the accident. It's called a ledger. There's the hospital. There's the doctor. There's the X-ray, and the therapy for her arm. Mia goes down it with her finger. And at line nine, her finger stops. Hearing aid, it says. One thousand, one hundred and forty dollars. But Nina teaches the violin. She can hear a wrong note through two doors. So whose hearing aid is that? That's the next lesson.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "She can hear a wrong note through a WALL."
+    }
+   ]
   }
- ]
+ ],
+ "story": {
+  "question": "Halden Recovery knows the day, the arm and the doctor. Who told them about Nina?",
+  "clues": [
+   "One treats, one pays, and one gets the money back.",
+   "A doctor who isn’t on the list may bill the patient for the difference.",
+   "Ask for both sides of the card, and ask if the plan’s from a job.",
+   "The recovery company works for the plan. Be warm, and be careful.",
+   "Check with the number on the card, not the number in the letter."
+  ]
+ }
 }
