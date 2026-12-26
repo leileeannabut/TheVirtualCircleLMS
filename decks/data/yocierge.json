@@ -5,18 +5,105 @@
  "slides": [
   {
    "layout": "cover",
-   "kicker": "E-Portal Requests · Medical Bills & Records",
-   "title": "YoCierge",
-   "subtitle": "Requesting Bills and Records",
+   "kicker": "Getting the Records · YoCierge",
+   "title": "Five Tuesdays",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "subtitle": "YoCierge: it says “Complete”, and it’s green. Five days of Jane’s life aren’t in it",
+   "blocks": [],
+   "part": "Complete",
+   "notes": "Welcome to YoCierge. It's a website that asks for records for you. And Mia's asked for Jane's. Jane hurt her back, and she went to a place called Core P T, and she did her exercises. And she went twenty-four times. And today, there's a big green word on the screen. And it says, complete. And Mia's so happy, she does a little dance with her chair. And then she counts them. And there are nineteen. And in the middle of October, there's a hole. For two whole weeks, there's nothing. It's as if she'd stopped going. And that's just what somebody's going to say. By the end of this lesson, you'll know what to have ready. You'll know who else has sent a bill. You'll know how to choose the dates. You'll know which buttons to press. And you'll know where the five days went."
+  },
+  {
+   "layout": "content",
+   "kicker": "The mystery",
+   "title": "Nineteen",
    "blocks": [
+    {
+     "type": "video",
+     "file": "five-days-gone",
+     "title": "Where are the five days?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you where the five days are, stop and take a guess."
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Where Are the Five Days?",
+   "ask": "Jane went 24 times. There are 19 notes. From October 13 to October 27, there’s nothing.",
+   "options": [
+    {
+     "text": "She didn’t go",
+     "say": "Hold on to that. It’s what the insurance company’s going to say. Jane says that she never missed one."
+    },
+    {
+     "text": "Mia asked for the wrong dates",
+     "say": "Hold on to that. It’d be missing at the end, though. Would it be missing in the MIDDLE?"
+    },
+    {
+     "text": "They’re somewhere else",
+     "say": "Hold on to that. It’s one clinic. Where else is there?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So where are the five days? Did she not go? Did Mia ask for the wrong dates? Or are they somewhere else? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "kicker": "YoCierge",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If there’s a hole in it, they’ll say, “She stopped going. So it can’t have hurt.” And it hurt."
+    },
     {
      "type": "list",
      "items": [
-      "1. Log in to the YoCierge website (yocierge.com)."
+      "1. What do you need before you start?",
+      "2. Who else sent a bill?",
+      "3. How wide do you open it?",
+      "4. Which button?",
+      "5. Have you counted?"
      ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
     }
    ],
-   "notes": "Log in to the YoCierge website at yocierge.com. This is the e-portal we use to request medical bills and records from providers, and to check on the status of those requests."
+   "notes": "Here's your case file. If there's a hole in it, then they'll say, she stopped going. So it can't have hurt very much. And it did. There are five clues. What do you need, before you start? Who else sent a bill? How wide do you open it? Which button? And have you counted?"
+  },
+  {
+   "layout": "scene",
+   "kicker": "YoCierge",
+   "title": "Like Baking",
+   "place": "Manila · Monday, November 30",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Last time, Mia logged in first, and THEN looked for things. It logged her out four times."
+    },
+    {
+     "type": "p",
+     "text": "“You don’t switch on the oven and then go and buy eggs,” says her mother."
+    }
+   ],
+   "notes": "So the first time that Mia did this, she logged in, and then she started looking. Where's her birthday? Where's the paper? What's the clinic's phone number? And it logged her out. And it did it four times. And her mother's making a cake. And she says, you don't switch on the oven, and then go out and buy eggs. So now she puts it all on the desk. There's the name, and there's the birthday. There's the paper that Jane's signed. There's the clinic, and the first day, and the last day. And then she logs in. Because the website's quick, but it isn't clever. It'll send just what you type. And if you type the wrong clinic, it'll send that, and it'll say, sent! And it'll be ever so proud.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Eggs FIRST."
+    }
+   ],
+   "part": "Clue 1: What do you need before you start?"
   },
   {
    "layout": "content",
@@ -121,72 +208,57 @@
    "notes": "Gather everything first, and the order takes a few minutes. Start it without them and you'll stop halfway to look for a date of birth or an address, and that is when mistakes happen. The provider list comes from your chronology or the client's intake, not from memory."
   },
   {
-   "layout": "content",
-   "kicker": "Requesting Bills and Records",
-   "title": "Order Records",
-   "blocks": [
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Before You Log In",
+   "ask": "What do you do first?",
+   "options": [
     {
-     "type": "p",
-     "text": "Click \"Order Records\" and search for the client's name."
-    }
-   ],
-   "notes": "Search for the client's full name and select the correct profile. If multiple results appear, verify using date of birth or case reference to avoid cross-case contamination."
-  },
-  {
-   "layout": "content",
-   "kicker": "Requesting Bills and Records",
-   "title": "Uncheck the YIPAA Box",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Uncheck the box labeled \"Check if using YIPAA form.\""
-    }
-   ],
-   "notes": "Uncheck the box labeled \"Check if using YIPAA form.\" We upload our own signed HIPAA authorization instead, which comes in a later step."
-  },
-  {
-   "layout": "content",
-   "kicker": "Requesting Bills and Records",
-   "title": "Enter the Patient's Details",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Enter all the patient's details accurately."
-    }
-   ],
-   "notes": "Input all patient information accurately and completely as prompted. Even minor errors (middle initial, suffix, or spacing issues) may prevent provider systems from matching records correctly."
-  },
-  {
-   "layout": "content",
-   "kicker": "Requesting Bills and Records",
-   "title": "Upload the Signed HIPAA",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Upload the signed HIPAA."
+     "text": "Log in, and see what it asks for",
+     "say": "It asks. You look. It logs you out."
     },
     {
-     "type": "list",
-     "items": [
-      "Fully executed",
-      "Legible",
-      "Within valid authorization dates"
-     ]
+     "text": "Put it all on the desk: name, birthday, signed paper, clinic, dates",
+     "say": "Eggs first.",
+     "ok": true
+    },
+    {
+     "text": "Guess the clinic. You can change it later",
+     "say": "It’s already sent it. It’s ever so proud."
     }
    ],
-   "notes": "Upload the signed HIPAA authorization form. Ensure the document is fully executed, legible, and within valid authorization dates. Expired or incomplete HIPAA forms will halt processing."
+   "blocks": [],
+   "notes": "So what do you do first?",
+   "clue": 1
   },
   {
-   "layout": "content",
-   "kicker": "Requesting Bills and Records",
-   "title": "Select the Provider and Dates of Service",
+   "layout": "scene",
+   "kicker": "YoCierge",
+   "title": "Four Bills, One Night",
+   "place": "Texas · Tuesday, December 1",
+   "art": {
+    "who": "jane",
+    "mood": "worried",
+    "arm": "phone"
+   },
    "blocks": [
     {
      "type": "p",
-     "text": "Search for and select the correct provider and input the correct dates of service."
+     "text": "“I went to the hospital ONCE,” says Jane. “I’ve got four bills. Have they charged me four times?”"
+    },
+    {
+     "type": "p",
+     "text": "They’re from four different people. She only remembers one of them."
     }
    ],
-   "notes": "Search for and select the correct provider from the system database. Many providers operate under similar corporate names, so always confirm using location, specialty, or prior billing information when available. Enter the correct Date(s) of Service (DOS) for the request. Incorrect or overly broad date ranges may delay processing or result in incomplete production; precision improves turnaround time and reduces follow-up cycles."
+   "notes": "And Jane calls, and she's upset. I went to the hospital once, she says. One time! And I've got four bills! Have they charged me four times? And Mia gets her to read out the tops of them. And one's the ambulance. And one's the hospital, and that's for the bed. And one's the doctor, and she doesn't work for the hospital. She only works in it. And the last one's from somebody whom Jane never met. He was in another room, and he looked at her X-ray, and he had a sandwich. So it's one night, and it's four bills, and it's four orders. And if Mia had only asked the hospital, she'd have missed three of them. So now she always says, who else was there?",
+   "say": [
+    {
+     "who": "jane",
+     "text": "I only went ONCE!"
+    }
+   ],
+   "part": "Clue 2: Who else sent a bill?"
   },
   {
    "layout": "content",
@@ -255,6 +327,57 @@
    "notes": "Records show the treatment. Bills show the cost. A demand needs both, for every provider. At many offices they come from two different departments, so one can arrive weeks before the other. Order both at the start, then track them as two separate items, so nobody marks the order finished when only half has arrived."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Who Else Was There?",
+   "ask": "Jane went to the emergency room once. You’ve ordered the hospital’s records and bill. Are you done?",
+   "options": [
+    {
+     "text": "Yes. It was one visit",
+     "say": "And there’s a man with a sandwich, and he’d like $180."
+    },
+    {
+     "text": "No. The ambulance, the doctor, and whoever read the X-ray",
+     "say": "One night. Four orders.",
+     "ok": true
+    },
+    {
+     "text": "Jane will tell me",
+     "say": "She was lying down."
+    }
+   ],
+   "blocks": [],
+   "notes": "Jane went to the emergency room once. And you've ordered from the hospital. So are you done?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "YoCierge",
+   "title": "Open It Just Enough",
+   "place": "Manila · Tuesday, December 1",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Why not just ask for EVERYTHING?” says Mia. “Since 2015?” Ms. Harper looks at her."
+    },
+    {
+     "type": "p",
+     "text": "“Would you like them to read about YOU, since 2015?” she says."
+    }
+   ],
+   "notes": "And then it asks her for the dates. And Mia thinks, why don't I just ask for everything? Since twenty fifteen! Then I can't miss any. And Ms. Harper looks at her, over her glasses. And she says, would you like a stranger to read about you, since twenty fifteen? And Mia thinks about it. And she goes a bit pink. So you don't open the whole cupboard. You open it just enough. It's the first day that she went, and it's the last day. It's the eighth of September to the twenty-fourth of November. And you type it slowly, because if you press a zero for a one, then you've lost a month, and nobody'll tell you. So was it that? Did she press the wrong one? She checks. And it's right.",
+   "say": [
+    {
+     "who": "harper",
+     "text": "Would you like them to read about YOU?"
+    }
+   ],
+   "part": "Clue 3: How wide do you open it?"
+  },
+  {
    "layout": "content",
    "kicker": "Requesting Bills and Records",
    "title": "Worked Example: Choosing the Date Range",
@@ -272,20 +395,140 @@
       },
       {
        "title": "09/08/2026 to 10/24/2026",
-       "text": "One wrong digit, and a month of treatment is missing"
+       "text": "One wrong digit: a month is missing"
       },
       {
        "title": "01/01/2015 to today",
-       "text": "Too wide: asks for private history nobody has approved"
+       "text": "Too wide: private history"
       }
      ]
     },
     {
      "type": "callout",
-     "text": "Count the visits in your chronology. When the records arrive, count again. The numbers should match."
+     "text": "Count the visits now, and again when the records arrive."
     }
    ],
    "notes": "Jane started physical therapy on September 8 and her last visit was November 24. If you enter today as the end date, that's usually fine. If you enter the accident date as the start, that's fine too. The danger is a range that is too short. October 24 instead of November 24 loses a month of visits, and the file will look complete until somebody counts."
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Which Dates?",
+   "ask": "The first visit was September 8. The last one was November 24. What do you type?",
+   "options": [
+    {
+     "text": "From 2015 to today",
+     "say": "It’s her whole life. She only said yes to her back."
+    },
+    {
+     "text": "September 8 to November 24",
+     "say": "It’s every visit, and it isn’t anything else.",
+     "ok": true
+    },
+    {
+     "text": "September 8 to October 24",
+     "say": "It’s one little number. It’s a whole month."
+    }
+   ],
+   "blocks": [],
+   "notes": "The first visit was on the eighth of September. The last one was on the twenty-fourth of November. So what do you type?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "YoCierge",
+   "title": "The Little Box",
+   "place": "Manila · Tuesday, December 1, 11:00 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "There’s a box, and it’s already got a tick in it. It says, “Check if using YIPAA form.” Mia nearly goes past it."
+    },
+    {
+     "type": "p",
+     "text": "She isn’t using their form. She’s got her own. So the tick has to go."
+    }
+   ],
+   "notes": "And then there are the buttons. And they're easy, mostly. You press, order records, and you find Jane. And then there's a little box. And it's already ticked, and nobody ever looks at it. And it says, check if using YIPAA form. And that's their own form. And Mia isn't using theirs. She's got one that Jane's signed. So the tick has to come out! And if you leave it in, then it says that you're sending one thing, and you're sending another. And it just sits there. It doesn't go red. It doesn't go beep. It sits there, very quietly, for three weeks. So before she presses the last button, she stops, and she goes down the whole page, with her finger. It's one minute. And it's the best minute of the day.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Who TICKED that?"
+    }
+   ],
+   "part": "Clue 4: Which button?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Requesting Bills and Records",
+   "title": "Order Records",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Click \"Order Records\" and search for the client's name."
+    }
+   ],
+   "notes": "Search for the client's full name and select the correct profile. If multiple results appear, verify using date of birth or case reference to avoid cross-case contamination."
+  },
+  {
+   "layout": "content",
+   "kicker": "Requesting Bills and Records",
+   "title": "Uncheck the YIPAA Box",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Uncheck the box labeled \"Check if using YIPAA form.\""
+    }
+   ],
+   "notes": "Uncheck the box labeled \"Check if using YIPAA form.\" We upload our own signed HIPAA authorization instead, which comes in a later step."
+  },
+  {
+   "layout": "content",
+   "kicker": "Requesting Bills and Records",
+   "title": "Enter the Patient's Details",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Enter all the patient's details accurately."
+    }
+   ],
+   "notes": "Input all patient information accurately and completely as prompted. Even minor errors (middle initial, suffix, or spacing issues) may prevent provider systems from matching records correctly."
+  },
+  {
+   "layout": "content",
+   "kicker": "Requesting Bills and Records",
+   "title": "Upload the Signed HIPAA",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Upload the signed HIPAA."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Fully executed",
+      "Legible",
+      "Within valid authorization dates"
+     ]
+    }
+   ],
+   "notes": "Upload the signed HIPAA authorization form. Ensure the document is fully executed, legible, and within valid authorization dates. Expired or incomplete HIPAA forms will halt processing."
+  },
+  {
+   "layout": "content",
+   "kicker": "Requesting Bills and Records",
+   "title": "Select the Provider and Dates of Service",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Search for and select the correct provider and input the correct dates of service."
+    }
+   ],
+   "notes": "Search for and select the correct provider from the system database. Many providers operate under similar corporate names, so always confirm using location, specialty, or prior billing information when available. Enter the correct Date(s) of Service (DOS) for the request. Incorrect or overly broad date ranges may delay processing or result in incomplete production; precision improves turnaround time and reduces follow-up cycles."
   },
   {
    "layout": "content",
@@ -364,7 +607,7 @@
       },
       {
        "title": "Problem with the authorization",
-       "text": "Yours to fix today: read the reason, correct it, send it again"
+       "text": "Yours to fix today"
       },
       {
        "title": "Fee to approve",
@@ -372,11 +615,11 @@
       },
       {
        "title": "Some documents received",
-       "text": "Check what's still missing before you celebrate"
+       "text": "Check what's still missing"
       },
       {
        "title": "Complete",
-       "text": "Open and check everything, then mark it done"
+       "text": "Check everything, then mark it done"
       }
      ]
     },
@@ -386,6 +629,58 @@
     }
    ],
    "notes": "Looking at the status isn't the same as acting on it. For each order, ask three questions. What is it waiting for? Who has to do something? When will I check again? If it's waiting on you, such as a rejected authorization or a fee to approve, deal with it today. The exact words on the screen can change, so focus on what each status means."
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Which One First?",
+   "ask": "You’ve got four orders. Which do you do first?",
+   "options": [
+    {
+     "text": "“Sent. Waiting for the clinic.”",
+     "say": "You can’t make it go faster by looking."
+    },
+    {
+     "text": "“Problem with the authorization.”",
+     "say": "It’s waiting for YOU. It’s the only one that you can hurry.",
+     "ok": true
+    },
+    {
+     "text": "“Complete.”",
+     "say": "It’s green! It can wait. But don’t believe it yet."
+    }
+   ],
+   "blocks": [],
+   "notes": "You've got four orders. So which one do you do first?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "YoCierge",
+   "title": "She Did Her Exercises",
+   "place": "Manila · Friday, December 4",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It’s green. “COMPLETE.” Forty pages. Mia counts them. Nineteen visits."
+    },
+    {
+     "type": "p",
+     "text": "She counts the bill. It says twenty-four. Somebody was there. Somebody got PAID for it."
+    }
+   ],
+   "notes": "And on Friday, it goes green. Complete! And there are forty pages. And Mia does the dance with the chair. And then she counts. She doesn't have to. It says complete, and it's green, and it's Friday night. And she counts them anyway. One, two, three. And there are nineteen. And the days in October just stop, and then they start again. And then she gets out the bill, and she counts that. And it's twenty-four. So they've been paid for twenty-four. So Jane was there! Nobody sends you a bill for a day when you stayed in bed. So those five days happened. Somebody helped her with her back. And somebody wrote it down. So where did they put it?",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Nineteen. …And the bill says TWENTY-FOUR."
+    }
+   ],
+   "part": "Clue 5: Have you counted?"
   },
   {
    "layout": "content",
@@ -451,6 +746,90 @@
    "notes": "The order says complete and there are forty pages. It looks fine. But the chronology shows 24 visits and the records only have 19 visit notes, with nothing between October 13 and October 27. That's a gap. Maybe the client missed two weeks, or maybe a batch of pages didn't upload. You don't guess. You ask the provider about those exact dates."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "It’s Green",
+   "ask": "It says “Complete”. What do you do?",
+   "options": [
+    {
+     "text": "Mark it done!",
+     "say": "It’s green. So’s a frog."
+    },
+    {
+     "text": "Open it, and count: her visits, the notes, and the bill",
+     "say": "Three numbers. They should be the same.",
+     "ok": true
+    },
+    {
+     "text": "Print it",
+     "say": "Now it’s wrong on paper."
+    }
+   ],
+   "blocks": [],
+   "notes": "It says, complete. So what do you do?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "Your turn",
+   "title": "Ask Core PT",
+   "ask": "You’ve got notes up to October 13, and from October 27. The bill shows five visits in between. Ask for them. Turn all four lights green.",
+   "to": "Core PT, medical records",
+   "start": "Hello, thank you for Jane Rivera’s records. ",
+   "checks": [
+    {
+     "label": "What you’ve got",
+     "any": "(have|received|got)[\\s\\S]{0,60}(note|record|visit|19)"
+    },
+    {
+     "label": "What’s missing, with days",
+     "any": "(october|10/1|10/2|oct)"
+    },
+    {
+     "label": "How you know",
+     "any": "(bill|24)"
+    },
+    {
+     "label": "Send them, or say that there aren’t any",
+     "any": "(confirm|none|no notes|don.t exist|if (there|they))"
+    }
+   ],
+   "model": "We have visit notes up to October 13, and from October 27. The bill lists five visits in between: October 15, 16, 19, 21 and 23. Could you send us those notes, or confirm that there aren’t any?",
+   "blocks": [],
+   "notes": "Now it's your turn. Write to Core P T. Say thank you, and say what you've got. Say what's missing, and give them the days. Say how you know. And ask them to send the notes, or to say that there aren't any. Nothing that you type here is sent or saved.",
+   "done": "Somebody opens a drawer that isn’t theirs.",
+   "part": "What Mia did, and your turn"
+  },
+  {
+   "layout": "scene",
+   "kicker": "YoCierge",
+   "title": "The Answer",
+   "place": "Core PT · Monday, December 7",
+   "art": {
+    "who": "jane",
+    "mood": "happy",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“OH!” says Jane. “That was when Pete got MARRIED!” Pete’s her therapist. For two weeks, there was somebody else."
+    },
+    {
+     "type": "p",
+     "text": "His name was Gus. He wrote everything down. Under Gus."
+    }
+   ],
+   "notes": "So here's the answer. They were somewhere else. Jane's therapist is called Pete. And in October, Pete got married! He went to Hawaii, for two weeks. And there was a man called Gus, and he filled in. And Gus was very good, says Jane. He counted in Italian. And Gus wrote down every single visit, and he wrote them in his own folder. And when somebody pressed the button, and it said, send Pete's notes, it sent Pete's notes. And it said, complete. And it was! It was all of Pete. So nobody had lost anything, and nobody had lied. And if Mia had said, some notes are missing, they'd have looked in the same place, and they'd have said, no, that's all of them. But she gave them five days. And somebody looked at the days, and said, oh. That's Gus.",
+   "say": [
+    {
+     "who": "jane",
+     "text": "That was GUS! He counted in Italian."
+    }
+   ],
+   "mood": "win"
+  },
+  {
    "layout": "content",
    "kicker": "Requesting Bills and Records",
    "title": "Message to a Provider About Missing Records",
@@ -473,6 +852,24 @@
     }
    ],
    "notes": "When you ask for missing pages, make it easy to say yes. Give the patient, the date of birth, what you received, and exactly what's missing. A message that only says the records are incomplete will get you the same forty pages again."
+  },
+  {
+   "layout": "content",
+   "kicker": "Wrap-Up",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Gather the name, date of birth, HIPAA, provider and dates before you log in",
+      "One hospital visit can mean four or five separate orders",
+      "Order records and bills, and track them on separate lines",
+      "Orders waiting on you come first",
+      "Count the visits: chronology, records and bill should agree"
+     ]
+    }
+   ],
+   "notes": "Let's lock in the takeaways. Gather everything before you log in. Remember that one hospital visit can mean several separate orders. Order both records and bills, and track them separately. Clear the orders that are waiting on you first. And count the visits, because the chronology, the records and the bill should all agree."
   },
   {
    "layout": "practice",
@@ -501,7 +898,8 @@
      ]
     }
    ],
-   "notes": "Open the Skills Lab for this lesson's Practical. You'll order the steps, spot input errors, check the records that arrived, name the saved file, work out who sent a bill for one emergency visit, and ask for missing visits. Aim for eighty percent, then come back for the Knowledge Check."
+   "notes": "Open the Skills Lab for this lesson's Practical. You'll order the steps, spot input errors, check the records that arrived, name the saved file, work out who sent a bill for one emergency visit, and ask for missing visits. Aim for eighty percent, then come back for the Knowledge Check.",
+   "part": "Practicals and Knowledge Check"
   },
   {
    "layout": "kc",
@@ -520,22 +918,41 @@
    "notes": "This is your Knowledge Check for YoCierge. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
-   "layout": "content",
-   "kicker": "Wrap-Up",
-   "title": "Key Takeaways",
+   "layout": "scene",
+   "kicker": "YoCierge",
+   "title": "Uno, Due, Tre",
+   "place": "Manila · Monday, December 7, 10:00 PM",
+   "art": {
+    "who": "mia",
+    "mood": "happy"
+   },
    "blocks": [
     {
-     "type": "list",
-     "items": [
-      "Gather the name, date of birth, HIPAA, provider and dates before you log in",
-      "One hospital visit can mean four or five separate orders",
-      "Order records and bills, and track them on separate lines",
-      "Orders waiting on you come first",
-      "Count the visits: chronology, records and bill should agree"
-     ]
+     "type": "p",
+     "text": "Twenty-four visits. Twenty-four notes. Twenty-four on the bill."
+    },
+    {
+     "type": "p",
+     "text": "On October 21, Gus has written, “Patient says it still hurts to lift her daughter.”"
     }
    ],
-   "notes": "Let's lock in the takeaways. Gather everything before you log in. Remember that one hospital visit can mean several separate orders. Order both records and bills, and track them separately. Clear the orders that are waiting on you first. And count the visits, because the chronology, the records and the bill should all agree."
+   "notes": "Well done. So it's twenty-four, and it's twenty-four, and it's twenty-four. And now nobody can say that she stopped going. And Mia reads Gus's notes, because she's got to check the name on every page. And they're very neat. And on the twenty-first of October, he's written one line. The patient says that it still hurts to pick up her daughter. She did all of the exercises. She didn't complain. And Mia stops for a minute. Because that was in the hole. If she'd believed the green word, then nobody would ever have read that. And it's the truest line in the whole file. And she sends it to Ms. Harper. And she counts them once more. In Italian.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "…ventidue, ventitré, ventiquattro."
+    }
+   ]
   }
- ]
+ ],
+ "story": {
+  "question": "The website says “Complete”. Jane went to therapy 24 times, and there are 19 notes. For two weeks in October, there’s nothing. Where are the five days?",
+  "clues": [
+   "Eggs first. Put it all on the desk, and then log in.",
+   "One night, four bills. Who else was there?",
+   "Open it just enough. First visit to last visit.",
+   "The little box that’s already ticked. One minute, with your finger.",
+   "It’s green. So’s a frog. Count."
+  ]
+ }
 }

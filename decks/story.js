@@ -88,6 +88,17 @@
         tomc: { name: 'Tom', skin: '#e9be9b', shade: '#cda07b', hair: '#6d5a48', top: '#2f7fb0', long: 0, day: 1 },
         mchen: { name: 'Maria', skin: '#efcda8', shade: '#d4ad86', hair: '#171213', top: '#c2453f', long: 0, blazer: 1, day: 1 },
         beth: { name: 'Beth', skin: '#f2d2ba', shade: '#d8b196', hair: '#b5543a', top: '#5a8a4a', long: 1, day: 1 },
+        // Bookkeeping: Fern and Oak, a flower shop
+        lila: { name: 'Lila', skin: '#d8a37c', shade: '#ba8660', hair: '#7a3e22', top: '#6fa05a', long: 1, day: 1 },
+        sam: { name: 'Sam', skin: '#a56f4b', shade: '#89583a', hair: '#1b1411', top: '#e6b94a', long: 0, crop: 1, day: 1 },
+        mrshale: { name: 'Mrs. Hale', skin: '#ecc5a2', shade: '#cfa57f', hair: '#d9dbe2', top: '#a24a6c', long: 0, glasses: 1, day: 1 },
+        // Real Estate Law: 18 Willow Lane
+        lenao: { name: 'Lena', skin: '#c68b62', shade: '#a8724c', hair: '#2b1a12', top: '#e0785a', long: 1, day: 1 },
+        samk: { name: 'Sam', skin: '#e8bd98', shade: '#cb9b75', hair: '#b9bcc6', top: '#4c7a8a', long: 0, day: 1 },
+        mswebb: { name: 'Ms. Webb', skin: '#8d5a3b', shade: '#74472d', hair: '#1d1411', top: '#3d4b6e', long: 0, crop: 1, glasses: 1, day: 1 },
+        hankt: { name: 'Hank', skin: '#efc9a6', shade: '#d3a682', hair: '#8a6a4a', top: '#7f8f5a', long: 0, day: 1 },
+        // Getting the records
+        bernice: { name: 'Bernice', skin: '#7d4e33', shade: '#653d27', hair: '#c9cbd3', top: '#5b7fa8', long: 0, glasses: 1, day: 1 },
         arturo: { name: 'Mr. Reyes', skin: '#b98259', shade: '#9c6a45', hair: '#c9ccd3', top: '#5a7d4f', long: 0, day: 1 },
         nadia: { name: 'Nadia', skin: '#cf9a6e', shade: '#b27f55', hair: '#1f1512', top: '#c8506a', long: 1, day: 1 },
         calloway: { name: 'Ms. Calloway', skin: '#f0cdb2', shade: '#d6ae91', hair: '#a9552c', top: '#2b4a6f', long: 0, blazer: 1, glasses: 1, day: 1 },
