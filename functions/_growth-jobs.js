@@ -182,7 +182,7 @@ export function templateArticle(suite, angle, facts = KEY_FACTS) {
         `${facts[1]} ${facts[2]}`,
         `${facts[3]} ${facts[4]}`,
         `## A simple way to start`,
-        `- Pick the Suite that matches the work you want (the [3-question quiz](/start) helps)\n- Work through its lessons and recorded lectures\n- Practise until the feedback is clean, then earn the Suite's certificate\n- Add another Suite later, or unlock every niche with the Full Suite`,
+        `- Pick the Suite that matches the work you want (the [3-question quiz](/start) helps)\n- Work through its lessons and story videos\n- Practise until the feedback is clean, then earn the Suite's certificate\n- Add another Suite later, or unlock every niche with the Full Suite`,
         `## Frequently asked`,
         `**Do I need experience?** No. Beginners start with the foundations; people from admin, customer service or healthcare often move faster.`,
         `**How long does it take?** It is self-paced, with no batches or fixed schedules. Start any day.`,

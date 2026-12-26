@@ -16,7 +16,7 @@
        for the conversion to PDF and for the edits.
    The file name is part of the grade (attention to detail): a trainee's box starts empty, with only a reminder of the
    naming convention, and the name they give it (or the uploaded file's own name) is checked against the convention.
-   Trainers see the trainers' name filled in. A trainee sees only the case their trainer assigned them, never the list.
+   Trainers see the trainers' name filled in. A trainee sees only the case their trainer assigned them, or the practice case, never the list.
    The platform never combines files into one PDF: a MedLOR's packet with the HIPAA is put together outside it.
    A MedLOR's original comes with the client's signed HIPAA under it, drawn from the firm's PDF (pdf.js).
    What the trainee did is kept in their browser and on their account (TVC_DRAFTING_DOCS_V1: each uploaded Word
@@ -455,16 +455,12 @@ function caseHtml() {
         </div>`;
     }
     if (!CASES.length) return '';
-    // a trainee works only the case their trainer assigned (📄 Assign LORs in the course): no list of every case
-    if (S.assigned == null && !Sim.isAdmin()) return `<div class="dr-note" data-nocase>
-        <h3>Case notes · ${S.tab === 'lor3p' ? '3P' : '1P'}</h3>
-        <p style="margin:0;color:#64748b;">Your case hasn't been assigned yet. Once it is, your case and its notes show here — <a class="tvc-contact" href="mailto:thevirtualcirclevabootcamp@gmail.com?subject=I%20am%20ready%20to%20draft:%20please%20assign%20my%20case" style="color:inherit;font-weight:800;text-decoration:underline;">contact us</a> if you are ready to draft.</p>
-    </div>`;
+    // a trainee works one case, never a list of them: the one their trainer assigned (📄 Assign LORs in the course), or else the practice case
     const c = CASES[S.caseNo] || CASES[0], side = S.tab === 'lor3p' ? c.p3 : c.p1;
     const rows = Object.keys(side || {}).map(k => `<dt>${esc(k)}</dt><dd>${esc(side[k])}</dd>`).join('');
     return `<div class="dr-note">
         <h3>Case notes · ${S.tab === 'lor3p' ? '3P' : '1P'}</h3>
-        ${S.assigned != null ? `<p style="margin:0 0 10px;padding:6px 8px;border:1px solid #e2e8f0;border-radius:6px;font-size:12px;background:#fffdf0;"><b>Your assigned case: ${esc(caseLabel(c, S.assigned))}</b></p>`
+        ${S.assigned != null || !Sim.isAdmin() ? `<p style="margin:0 0 10px;padding:6px 8px;border:1px solid #e2e8f0;border-radius:6px;font-size:12px;background:#fffdf0;"><b>${S.assigned != null ? 'Your assigned case' : 'Your practice case'}: ${esc(caseLabel(c, S.caseNo))}</b></p>`
         : `<select onchange="TVCDrafting.pickCase(this.value)" style="width:100%;padding:6px;border:1px solid #e2e8f0;border-radius:6px;font:inherit;font-size:12px;margin-bottom:10px;">
             ${CASES.map((x, i) => `<option value="${i}" ${i === S.caseNo ? 'selected' : ''}>${esc(caseLabel(x, i))}</option>`).join('')}
         </select>`}
@@ -1012,7 +1008,7 @@ async function courseAssignment() {
         if (!d || !d.success || !d.found) return;
         const n = Number(d.case), was = S.assigned;
         if (Number.isInteger(n) && n >= 1 && n <= CASES.length) { S.assigned = n - 1; S.caseNo = n - 1; }
-        else S.assigned = null;
+        else { S.assigned = null; if (was != null) S.caseNo = 0; }
         if (was !== S.assigned) { save(); render(); }
     } catch (e) { /* signed out or offline: the saved choice stays */ }
 }

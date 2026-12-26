@@ -236,7 +236,7 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     check('a ?case=N link still wins', as4.txt === 'Your assigned case: John Doe · DOL April 2, 2023', JSON.stringify(as4));
     ASSIGNED = { success: true, case: null, found: true };
     const as5 = await shown();
-    check('taken off in the course: a trainee sees no case, and no list of cases', as5.sel === 0 && as5.txt === '' && !!(await page.$('[data-nocase]')), JSON.stringify(as5));
+    check('taken off in the course: a trainee works the practice case, with no list of cases', as5.sel === 0 && as5.txt === '' && /Your practice case: \S/.test(await page.evaluate(() => document.body.innerText)), JSON.stringify(as5));
     // (the tab keeps who is signed in: forgotten, so the page asks /api/me again)
     const asWho = async (who) => { ME = who; await page.evaluate(() => { sessionStorage.removeItem('TVC_SESSION_V1'); localStorage.removeItem('TVC_SESSION_V1'); }); };
     await asWho(Object.assign({}, ANN, { userType: 'Admin' }));        // a trainer has the list

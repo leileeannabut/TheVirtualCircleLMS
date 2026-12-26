@@ -26,6 +26,7 @@ export async function onRequestPost({ request, env }) {
     const db = env.DB;
     let body;
     try { body = await request.json(); } catch (e) { return json({ success: false, error: 'Invalid request body.' }, 400); }
+    if (!body || !body.userId) return json({ success: false, error: 'Choose a user first.' }, 400);
     const user = await db.prepare(`SELECT * FROM users WHERE id = ?`).bind(body.userId).first();
     if (!user) return json({ success: false, error: 'User not found.' }, 404);
     if (user.username === MASTER_USERNAME) return json({ success: false, error: 'The Master Account\'s credentials are set with the admin password secret, not here.' }, 403);
