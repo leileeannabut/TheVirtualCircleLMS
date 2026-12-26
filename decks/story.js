@@ -99,6 +99,14 @@
         hankt: { name: 'Hank', skin: '#efc9a6', shade: '#d3a682', hair: '#8a6a4a', top: '#7f8f5a', long: 0, day: 1 },
         // Getting the records
         bernice: { name: 'Bernice', skin: '#7d4e33', shade: '#653d27', hair: '#c9cbd3', top: '#5b7fa8', long: 0, glasses: 1, day: 1 },
+        // Career Upskill: Mia, before her first client
+        barlow: { name: 'Mr. Barlow', skin: '#f0cdb0', shade: '#d4a988', hair: '#a9adb8', top: '#54657e', long: 0, glasses: 1, day: 1 },
+        quinn: { name: 'Ms. Quinn', skin: '#7a4a30', shade: '#633a25', hair: '#1a1210', top: '#c9843a', long: 1, day: 1 },
+        markd: { name: 'Mark', skin: '#d9a47e', shade: '#bd8761', hair: '#3a2a20', top: '#3f6b57', long: 0, day: 1 },
+        // Calendar and Business Law
+        mariav: { name: 'Maria', skin: '#c98d63', shade: '#ab734b', hair: '#241612', top: '#2f5d7c', long: 1, glasses: 1, day: 1 },
+        oscar: { name: 'Oscar', skin: '#b87a52', shade: '#9b6340', hair: '#2a2422', top: '#e9e4d8', long: 0, day: 1 },
+        duarte: { name: 'Ms. Duarte', skin: '#dcab84', shade: '#c08f68', hair: '#4a2c20', top: '#5a3f73', long: 1, day: 1 },
         arturo: { name: 'Mr. Reyes', skin: '#b98259', shade: '#9c6a45', hair: '#c9ccd3', top: '#5a7d4f', long: 0, day: 1 },
         nadia: { name: 'Nadia', skin: '#cf9a6e', shade: '#b27f55', hair: '#1f1512', top: '#c8506a', long: 1, day: 1 },
         calloway: { name: 'Ms. Calloway', skin: '#f0cdb2', shade: '#d6ae91', hair: '#a9552c', top: '#2b4a6f', long: 0, blazer: 1, glasses: 1, day: 1 },
