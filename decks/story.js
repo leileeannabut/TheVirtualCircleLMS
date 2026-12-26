@@ -52,6 +52,12 @@
         poppy: { name: 'Poppy', skin: '#ebbd9a', shade: '#d09d78', hair: '#7a4526', top: '#f2b632', long: 1, day: 1 },
         crane: { name: 'Mr. Crane', skin: '#efc9ac', shade: '#d3a888', hair: '#a9a9b2', top: '#4a5568', long: 0, crop: 1, glasses: 1, blazer: 1, day: 1 },
         okoye: { name: 'Dr. Okoye', skin: '#8a5a3a', shade: '#70462b', hair: '#1d1513', top: '#f4f6fa', long: 0, glasses: 1, day: 1 },
+        // the Lemon Law Suite
+        arturo: { name: 'Mr. Reyes', skin: '#b98259', shade: '#9c6a45', hair: '#c9ccd3', top: '#5a7d4f', long: 0, day: 1 },
+        nadia: { name: 'Nadia', skin: '#cf9a6e', shade: '#b27f55', hair: '#1f1512', top: '#c8506a', long: 1, day: 1 },
+        calloway: { name: 'Ms. Calloway', skin: '#f0cdb2', shade: '#d6ae91', hair: '#a9552c', top: '#2b4a6f', long: 0, blazer: 1, glasses: 1, day: 1 },
+        hugo: { name: 'Hugo', skin: '#dca67c', shade: '#c08a61', hair: '#2d2320', top: '#3a6b52', long: 0, crop: 1, day: 1 },
+        luz: { name: 'Luz', skin: '#d3a077', shade: '#b8845c', hair: '#2a1a14', top: '#f3a53c', long: 1, day: 1 },
     };
     // head and shoulders, 300 x 330
     function person(who, o) {
