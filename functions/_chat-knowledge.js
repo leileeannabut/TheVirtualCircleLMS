@@ -10,7 +10,7 @@ THE VIRTUAL CIRCLE VA BOOTCAMP (the portal the learner is using)
 - Lessons: slide decks with speaker notes ("Notes" button, or "Read as text" on the lesson card). Each lesson ends with a Practical
   (hands-on practice in a simulator, opened by a button on the slide) and then a Knowledge Check (questions graded by the portal,
   saved to the learner's record; pass mark is usually 80%; they can retake it and their best score counts).
-- REALeX (/simulators.html): the home of every practice simulator. Skills Lab (each lesson's Practical), Phone Room (mock calls on the training
+- REALeX (/simulators.html): the home of every practice simulator. Skills Lab (each lesson's Practical; it opens when its lesson is unlocked), Phone Room (mock calls on the training
   phone, RING CIRCLE), Text Thread Lab, Follow-Up Takeover, Schedule Board, Mail Sorting Room, Letter Workbench, Folder Blueprint,
   Records Chase, Packet Assembly (Case Management and Medsum & Demand only), Due Date Workshop and Filing Counter.
   Simulator scores are saved to the learner's record. "My Feedback" on the REALeX page shows their evaluations.

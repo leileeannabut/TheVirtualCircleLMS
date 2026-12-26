@@ -1,4 +1,4 @@
-import { lessonUnlocked, lessonSlug } from './_paywall.js';
+import { lessonUnlocked, lessonSlug, lessonTrack, packName, packLesson, packUnlocked, markPacks } from './_paywall.js';
 import { withRange } from './_range.js';
 import { requireSession, getCookie, verifySessionToken, hardenSessionSecret, getSiteState, sessionEnded, upsertSessionHeartbeat, sessionGoogleOk, renewedSessionCookie, doorOpen, doorKnock, isDoorPath, missingPage } from './_utils.js';
 import { ticketSession } from './api/ticket-login.js';
@@ -203,8 +203,18 @@ async function gate(context) {
         const q = new URL(request.url).search.replace(/^\?/, '');
         return new Response(null, { status: 302, headers: { Location: '/api/launch?tool=ringchannel&to=calls' + (q ? '&' + q : ''), 'Cache-Control': 'no-store' } });
     }
+    // 💳 a Skills Lab pack is locked while its lesson is (_paywall.js)
+    const pack = packName(path);
+    if (auth.ok && pack && !(await packUnlocked(env, auth.session, pack).catch(() => false))) {
+        return new Response(JSON.stringify({ success: false, code: 'LOCKED', suite: lessonTrack(packLesson(pack)), error: 'This practice is locked. Unlock its Suite on the Training Hub to open it.' }),
+            { status: 403, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+    }
     if (auth.ok) {
-        const res = await next();
+        let res = await next();
+        if (request.method === 'GET' && res.ok && /^\/simulators\/lab-packs\/index\.json$/i.test(path)) {
+            const all = await res.json();
+            res = new Response(JSON.stringify(await markPacks(env, auth.session, all).catch(() => all)), { headers: { 'Content-Type': 'application/json' } });
+        }
         const out = new Response(res.body, res);
         out.headers.set('Cache-Control', 'private, no-store');
         out.headers.set('X-Robots-Tag', 'noindex');

@@ -47,5 +47,6 @@
 .lab-tbl td,.lab-tbl th{padding:8px;border-bottom:1px solid #eee}.lab-tbl td.n{text-align:right;font-weight:800}
 .lab-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .lab-list a{display:block;padding:16px;border-radius:16px;border:1px solid var(--tvc-line,#e2dcf7);background:#fff;text-decoration:none;color:var(--tvc-ink,#0f1b4d)}
+.lab-list a.locked{background:#f6f4fc;border-style:dashed}
 .lab-list a b{display:block;font-size:15px;margin-bottom:4px}.lab-list a small{color:#434d74;font-weight:600}
 @media (max-width:640px){.lab-row{grid-template-columns:minmax(0,1fr)}.lab-pills{justify-content:flex-start}.lab-task{padding:16px}}

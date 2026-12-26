@@ -255,6 +255,31 @@ check(!/\.auth-(submit|msg|switch)\s*\{/.test(fs.readFileSync('styles.css', 'utf
     check(mw.snapshotRedirect(new Request('https://1a2b3c4d.portal.example/programs.html?tab=x')) === null, 'no address is redirected while it is off');
 }
 
+// 🧪 A Skills Lab pack (its answers are in the file) opens with its lesson: shut to a trainee who has not unlocked it, in any spelling
+// of its address; the free ones and an admin's always open; the chooser's list marks the shut ones and names their Suite.
+{
+    const AT = '/simulators/lab-packs/', pack = (name, who) => hit(AT + name, who), list = JSON.parse(fs.readFileSync('simulators/lab-packs/index.json', 'utf8'));
+    const choose = async (cookie) => (await mw.onRequest({ request: new Request('https://p' + AT + 'index.json', { headers: { cookie } }), env, next: async () => new Response(JSON.stringify(list)) })).json();
+    const grant = (q, ...v) => sql.prepare(q).run(...v), wipe = () => { sql.exec("DELETE FROM trainee_topic_access"); sql.exec("DELETE FROM trainee_lesson_access"); sql.exec("DELETE FROM suite_access"); };
+    await pw.ensurePaywallTables(env.TRAINING_DB); wipe();
+    for (const alt of ['agentic-ai-02-building.json', '%61gentic-ai-02-building.json', 'agentic-ai-02-building%2Ejson', '/agentic-ai-02-building.json', 'AGENTIC-AI-02-BUILDING.JSON', 'agentic-ai-02-building', 'no-such-pack.json', 'x/../agentic-ai-02-building.json']) {
+        const r = await pack(alt, ann); check(!r.passed && r.status === 403, `a paid practice pack is shut to a trainee who has not unlocked it (${alt})`);
+    }
+    let r = await pack('va-foundations-01-first-week.json', ann); check(r.passed && r.status === 200, 'a free lesson\'s pack is open');
+    r = await pack('agentic-ai-02-building.json', boss); check(r.passed, 'an admin opens every pack');
+    r = await pack('agentic-ai-02-building.json', null); check(!r.passed && r.status === 302, 'a visitor is sent to sign in');
+    let l = await choose(ann); const shut = l.filter((p) => p.locked);
+    check(l.length === list.length && shut.length > 80 && shut.every((p) => p.suite) && shut.some((p) => p.pack === 'agentic-ai-02-building' && p.suite === 'AGENTIC AI') && !l.find((p) => p.pack === 'va-foundations-01-first-week').locked, `the list marks what is shut (${shut.length} of ${l.length})`);
+    for (const p of list) { const a = (await pack(p.pack + '.json', ann)).passed; if (a !== !l.find((x) => x.pack === p.pack).locked) check(false, `the list and the lock agree on ${p.pack}`); }
+    check(!(await choose(boss)).some((p) => p.locked), 'an admin\'s list has nothing shut');
+    grant("INSERT INTO trainee_lesson_access (trainee_username, lesson_slug, status) VALUES ('ann','agentic-ai-01-basics','Approved')");
+    check((await pack('agentic-ai-01-basics.json', ann)).passed && !(await pack('agentic-ai-02-building.json', ann)).passed, 'one unlocked lesson opens its own pack only');
+    grant("INSERT INTO trainee_topic_access (trainee_username, topic_key, status) VALUES ('ann','AGENTIC AI','Pending')"); check(!(await pack('agentic-ai-02-building.json', ann)).passed, 'a payment still waiting opens nothing');
+    sql.exec("UPDATE trainee_topic_access SET status = 'Approved'"); l = await choose(ann);
+    check((await pack('agentic-ai-02-building.json', ann)).passed && !l.find((p) => p.pack === 'agentic-ai-03-supervision').locked && !(await pack('lemon-law-01-basics.json', ann)).passed, 'a paid Suite opens its packs, and no other Suite\'s');
+    wipe(); grant("INSERT INTO suite_access (trainee_username, status) VALUES ('ann','Approved')"); check((await pack('lemon-law-01-basics.json', ann)).passed && !(await choose(ann)).some((p) => p.locked), 'the Full Suite opens them all'); wipe();
+}
+
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(failures.length ? `\n${failures.length} failed` : '\nall passed');
 process.exit(failures.length ? 1 : 0);

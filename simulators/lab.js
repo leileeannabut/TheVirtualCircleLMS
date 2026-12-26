@@ -213,11 +213,14 @@
         } catch (e) { say('Could not save right now.'); }
     }
 
+    const unlockAt = (suite) => '/programs.html' + (suite ? '?suite=' + encodeURIComponent(suite) : '');
     async function list() {
         let packs = [];
         try { packs = await (await fetch('/simulators/lab-packs/index.json', { cache: 'no-store' })).json(); } catch (e) { /* none */ }
-        app.innerHTML = `<div class="lab-top"><h2>Choose a practice pack</h2><span class="lab-meta">${packs.length} packs · each lesson's Practical opens its own pack</span></div>
-            <div class="lab-list">${packs.map((p) => `<a href="?pack=${encodeURIComponent(p.pack)}${program ? '&amp;program=' + encodeURIComponent(program) : ''}"><b>${esc(p.title)}</b><small>${esc(p.skill || '')} · ${p.tasks} tasks${p.minutes ? ` · ${p.minutes} min` : ''}</small></a>`).join('') || '<p>No packs yet.</p>'}</div>`;
+        const shut = packs.filter((p) => p.locked).length;
+        packs = packs.filter((p) => !p.locked).concat(packs.filter((p) => p.locked));   // what they can open comes first
+        app.innerHTML = `<div class="lab-top"><h2>Choose a practice pack</h2><span class="lab-meta">${shut ? `${packs.length - shut} open, ${shut} locked` : `${packs.length} packs`} · each lesson's Practical opens its own pack</span></div>
+            <div class="lab-list">${packs.map((p) => p.locked ? `<a class="locked" href="${unlockAt(p.suite)}"><b>🔒 ${esc(p.title)}</b><small>${esc(p.skill || '')} · ${p.tasks} tasks<br>Unlock its Suite to practise</small></a>` : `<a href="?pack=${encodeURIComponent(p.pack)}${program ? '&amp;program=' + encodeURIComponent(program) : ''}"><b>${esc(p.title)}</b><small>${esc(p.skill || '')} · ${p.tasks} tasks${p.minutes ? ` · ${p.minutes} min` : ''}</small></a>`).join('') || '<p>No packs yet.</p>'}</div>`;
         Sim.label('Skills Lab');
     }
 
@@ -226,6 +229,12 @@
         if (!packId) return list();
         try {
             const r = await fetch('/simulators/lab-packs/' + packId + '.json', { cache: 'no-store' });
+            if (r.status === 403) {
+                const d = await r.json().catch(() => ({}));
+                app.innerHTML = `<div class="lab-task"><h3>🔒 This practice is locked</h3><p class="lab-prompt">It belongs to a Suite you haven't unlocked yet. Unlock the Suite, and its lessons and practice open together.</p>
+                    <div class="lab-actions"><a class="sim-btn orange" href="${unlockAt(d.suite)}">See the Suite &rarr;</a><a class="sim-btn ghost" href="/simulators/lab.html">Practice you can open</a></div></div>`;
+                Sim.label('Skills Lab'); return;
+            }
             if (!r.ok) throw new Error('missing');
             pack = await r.json();
             pack.tasks = (pack.tasks || []).filter((t) => T[t.type]);
