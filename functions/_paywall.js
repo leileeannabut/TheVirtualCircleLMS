@@ -6,7 +6,7 @@
 // by typed reference is verified by the Master Account (functions/api/payments.js), and the old payment-link path
 // ("I've paid") is approved by an admin: neither can be confirmed by a machine. The free tier is a few lessons (a deck with "free": true, listed in
 // DECK_FREE by decks/build-index.py), open to every signed-in subscriber; everything else is paid. Admins see all.
-import { DECK_TRACKS, DECK_FREE } from './_deck-tracks.js';
+import { DECK_TRACKS, DECK_FREE, PACK_LESSONS } from './_deck-tracks.js';
 
 // 🆓 Whole Suites that are free for every signed-in subscriber (tagged Free on the Training Hub, the lesson cards and the landing
 // page). Keep in step with decks/build-index.py and programs.html. Other Suites keep their free lesson(s) below.
@@ -49,6 +49,31 @@ export async function lessonUnlocked(env, session, slug) {
     if (await trackUnlocked(env, session, lessonTrack(slug))) return true;
     return open(await env.TRAINING_DB.prepare(`SELECT status FROM trainee_lesson_access WHERE trainee_username = ? AND lesson_slug = ?`)
         .bind(session.username, slug).first());
+}
+
+// 🧪 A Skills Lab pack (/simulators/lab-packs/<pack>.json) holds the lesson's practice with its answers, so it opens with its lesson.
+// '' for a path that is no pack (the list index.json); a pack nobody listed belongs to no lesson, and stays shut to trainees.
+export function packName(path) {
+    const m = /^\/simulators\/lab-packs\/(.+)$/i.exec(path);
+    return m && !/^index\.json$/i.test(m[1]) ? m[1].toLowerCase().replace(/\.json$/, '') : '';
+}
+export const packLesson = (pack) => Object.prototype.hasOwnProperty.call(PACK_LESSONS, pack) ? PACK_LESSONS[pack] : '';
+export async function packUnlocked(env, session, pack) {
+    if (!session) return false;
+    if (session.userType === 'Admin') return true;
+    const slug = packLesson(pack);
+    return !!slug && lessonExists(slug) && lessonUnlocked(env, session, slug);
+}
+// the chooser's list, each pack a trainee can't open yet marked locked with its Suite (three reads, whatever the number of packs)
+export async function markPacks(env, session, packs) {
+    if (!session || session.userType === 'Admin' || await suiteUnlocked(env, session)) return packs;
+    const rows = async (q) => ((await env.TRAINING_DB.prepare(q).bind(session.username).all()).results || []).filter(open);
+    const tracks = (await rows(`SELECT topic_key, status FROM trainee_topic_access WHERE trainee_username = ?`)).map((r) => r.topic_key);
+    const own = (await rows(`SELECT lesson_slug, status FROM trainee_lesson_access WHERE trainee_username = ?`)).map((r) => r.lesson_slug);
+    return packs.map((p) => {
+        const slug = packLesson(p.pack), track = lessonTrack(slug);
+        return slug && lessonExists(slug) && (FREE_LESSONS.includes(slug) || own.includes(slug) || !track || FREE_TRACKS.includes(track) || tracks.includes(track)) ? p : { ...p, locked: true, suite: track };
+    });
 }
 
 // /decks/data/<slug>.json, /decks/pptx/<slug>.pptx and /decks/video/<slug>/<name>.mp4 (.vtt, .jpg) are one lesson each: the slug names it ('' for anything else,

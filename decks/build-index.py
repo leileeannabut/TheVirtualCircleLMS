@@ -107,12 +107,17 @@ for f in sorted((here / 'kc').glob('*.json')):
     '// Server-side only (functions/ is never served). Do not edit by hand.\n'
     'export const KC_BANK = ' + json.dumps(bank, ensure_ascii=False) + ';\n', encoding='utf-8')
 # 🧪 the Skills Lab's packs, for its chooser (simulators/lab.html with no ?pack=)
-packs = []
+packs, pack_lesson = [], {}
 for f in sorted((here.parent / 'simulators' / 'lab-packs').glob('*.json')):
     if f.name == 'index.json':
         continue
     pk = json.loads(f.read_text(encoding='utf-8'))
     packs.append({'pack': f.stem, 'title': pk['title'], 'skill': pk.get('skill', ''), 'tasks': len(pk.get('tasks', [])), 'minutes': pk.get('minutes')})
+    pack_lesson[f.stem] = pk.get('lesson', '')
 (here.parent / 'simulators' / 'lab-packs' / 'index.json').write_text(json.dumps(packs, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+# (a pack opens with its lesson: functions/_middleware.js)
+with (here.parent / 'functions' / '_deck-tracks.js').open('a', encoding='utf-8') as fh:
+    fh.write('// The lesson each Skills Lab pack belongs to: the pack is locked while its lesson is.\n'
+             'export const PACK_LESSONS = ' + json.dumps(pack_lesson, indent=1) + ';\n')
 (d / 'index.json').write_text(json.dumps(out, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
 print(len(out), 'decks;', len(bank), 'knowledge checks;', len(packs), 'lab packs;', sum(1 for o in out if not o['track']), 'with no track card')
