@@ -113,6 +113,10 @@
         celia: { name: 'Celia', skin: '#d09a70', shade: '#b27d55', hair: '#241712', top: '#d9822b', long: 1, day: 1 },
         marcus: { name: 'Marcus', skin: '#7d5138', shade: '#633d29', hair: '#17120f', top: '#35507a', long: 0, day: 1 },
         karim: { name: 'Karim', skin: '#c48d64', shade: '#a6724c', hair: '#201a17', top: '#5b6b3a', long: 0, glasses: 1, day: 1 },
+        // Estate Planning
+        estelle: { name: 'Estelle', skin: '#edc7a4', shade: '#d3a783', hair: '#dcdce0', top: '#8a3f5c', long: 0, glasses: 1, day: 1 },
+        prior: { name: 'Mr. Prior', skin: '#d8a47c', shade: '#ba8560', hair: '#5b5b60', top: '#2f3f52', long: 0, day: 1 },
+        dot: { name: 'Dot', skin: '#c08a60', shade: '#a26d47', hair: '#bdbdc4', top: '#3f7a74', long: 1, day: 1 },
         arturo: { name: 'Mr. Reyes', skin: '#b98259', shade: '#9c6a45', hair: '#c9ccd3', top: '#5a7d4f', long: 0, day: 1 },
         nadia: { name: 'Nadia', skin: '#cf9a6e', shade: '#b27f55', hair: '#1f1512', top: '#c8506a', long: 1, day: 1 },
         calloway: { name: 'Ms. Calloway', skin: '#f0cdb2', shade: '#d6ae91', hair: '#a9552c', top: '#2b4a6f', long: 0, blazer: 1, glasses: 1, day: 1 },
