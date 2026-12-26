@@ -117,6 +117,13 @@
         estelle: { name: 'Estelle', skin: '#edc7a4', shade: '#d3a783', hair: '#dcdce0', top: '#8a3f5c', long: 0, glasses: 1, day: 1 },
         prior: { name: 'Mr. Prior', skin: '#d8a47c', shade: '#ba8560', hair: '#5b5b60', top: '#2f3f52', long: 0, day: 1 },
         dot: { name: 'Dot', skin: '#c08a60', shade: '#a26d47', hair: '#bdbdc4', top: '#3f7a74', long: 1, day: 1 },
+        // Family Law
+        ferrer: { name: 'Ms. Ferrer', skin: '#d6a27a', shade: '#b8845e', hair: '#5a3526', top: '#2f6f6a', long: 1, day: 1 },
+        claire: { name: 'Claire', skin: '#edc6a5', shade: '#d2a684', hair: '#8a5a38', top: '#7f8fb0', long: 1, day: 1 },
+        otis: { name: 'Otis', skin: '#7a4e36', shade: '#603b28', hair: '#d0d0d4', top: '#4a6fa5', long: 0, glasses: 1, day: 1 },
+        neil: { name: 'Neil', skin: '#9a6748', shade: '#7d5037', hair: '#1f1816', top: '#6a6f78', long: 0, day: 1 },
+        nora: { name: 'Nora', skin: '#e8bd98', shade: '#cb9d79', hair: '#a34a2a', top: '#3d5c42', long: 1, day: 1 },
+        russ: { name: 'Russell', skin: '#e2b48d', shade: '#c4956f', hair: '#6b5a48', top: '#8a4b34', long: 0, day: 1 },
         arturo: { name: 'Mr. Reyes', skin: '#b98259', shade: '#9c6a45', hair: '#c9ccd3', top: '#5a7d4f', long: 0, day: 1 },
         nadia: { name: 'Nadia', skin: '#cf9a6e', shade: '#b27f55', hair: '#1f1512', top: '#c8506a', long: 1, day: 1 },
         calloway: { name: 'Ms. Calloway', skin: '#f0cdb2', shade: '#d6ae91', hair: '#a9552c', top: '#2b4a6f', long: 0, blazer: 1, glasses: 1, day: 1 },
