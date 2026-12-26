@@ -53,6 +53,13 @@
         crane: { name: 'Mr. Crane', skin: '#efc9ac', shade: '#d3a888', hair: '#a9a9b2', top: '#4a5568', long: 0, crop: 1, glasses: 1, blazer: 1, day: 1 },
         okoye: { name: 'Dr. Okoye', skin: '#8a5a3a', shade: '#70462b', hair: '#1d1513', top: '#f4f6fa', long: 0, glasses: 1, day: 1 },
         // the Lemon Law Suite
+        // Automation: Bright Path Tutoring
+        priya: { name: 'Priya', skin: '#a9714b', shade: '#8c5a39', hair: '#17110f', top: '#e2703a', long: 1, blazer: 1, day: 1 },
+        lee: { name: 'Mr. Lee', skin: '#efcfae', shade: '#d3ae8a', hair: '#14110f', top: '#7d8fb3', long: 0, day: 1 },
+        ana: { name: 'Ana', skin: '#efcfae', shade: '#d3ae8a', hair: '#1a1412', top: '#f28fb0', long: 1, day: 1 },
+        // Agentic AI: Bright Nest, a cleaning company
+        dina: { name: 'Dana', skin: '#8d5a3c', shade: '#74472d', hair: '#1b1210', top: '#37a3a5', long: 0, crop: 1, day: 1 },
+        whitlock: { name: 'Mrs. Whitlock', skin: '#f3d3bd', shade: '#d9b39b', hair: '#eceef2', top: '#9d86c9', long: 0, glasses: 1, day: 1 },
         arturo: { name: 'Mr. Reyes', skin: '#b98259', shade: '#9c6a45', hair: '#c9ccd3', top: '#5a7d4f', long: 0, day: 1 },
         nadia: { name: 'Nadia', skin: '#cf9a6e', shade: '#b27f55', hair: '#1f1512', top: '#c8506a', long: 1, day: 1 },
         calloway: { name: 'Ms. Calloway', skin: '#f0cdb2', shade: '#d6ae91', hair: '#a9552c', top: '#2b4a6f', long: 0, blazer: 1, glasses: 1, day: 1 },

@@ -6,11 +6,105 @@
  "slides": [
   {
    "layout": "cover",
-   "kicker": "Automation Upskill Suite",
-   "title": "Automation for VAs",
-   "subtitle": "Build & Test a No-Code Workflow",
+   "kicker": "Automation Suite · Lesson 2",
+   "title": "Math at 4 AM",
+   "art": {
+    "who": "ana"
+   },
+   "subtitle": "Building it: every light’s green, and there’s a child in pajamas",
    "blocks": [],
-   "notes": "Welcome back. Priya said yes. Today we'll build the welcome workflow for Bright Path, and we'll do it in a way that works in any tool. Zapier, Make, Power Automate: the buttons move, but the ideas stay the same. And we'll spend as much time on testing as on building, because that's the part that saves your reputation."
+   "part": "The kitchen light",
+   "notes": "Welcome to lesson two. Mia's built her first robot. She tested it five times, and every light was green. And at four o'clock on Saturday morning, a little girl called Ana got out of bed for a math lesson. It isn't until nine! The robot sent the email. But Mia didn't write four o'clock. Priya didn't write it. And Mr Lee certainly didn't. By the end of this lesson, you'll be able to build a small robot of your own. You'll know its parts, and how to match things up. You'll know what to do with the odd ones. You'll know how to test it, and I mean really test it. And you'll know who told Ana to get up."
+  },
+  {
+   "layout": "content",
+   "kicker": "The mystery",
+   "title": "Every Light’s Green",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "math-at-four",
+     "title": "Who wrote 4 AM?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you who wrote four A M, stop and take a guess."
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Who Wrote 4 AM?",
+   "ask": "Mr. Lee booked a lesson for 9:00 AM. The email said 4:00 AM. The robot says that everything went well.",
+   "options": [
+    {
+     "text": "Mr. Lee typed it wrong",
+     "say": "Hold on to that. It would be nice, wouldn’t it? Let’s look at the form."
+    },
+    {
+     "text": "The robot broke",
+     "say": "Hold on to that. It’s green. It did every step, in the right order. Can something work, and be wrong?"
+    },
+    {
+     "text": "Nobody did. It changed on the way",
+     "say": "Hold on to that. How does a nine turn into a four?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So who wrote four A M? Did Mr Lee type it wrong? Did the robot break? Or did nobody write it, and it changed on the way? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "kicker": "Automation, Lesson 2",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It’s live. There are eleven more families in the list. What time do THEIR emails say?"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. What’s inside it?",
+      "2. What goes where?",
+      "3. What about the odd ones?",
+      "4. How do you test it?",
+      "5. When’s it really finished?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. It's live, and there are eleven more families in the list. What time do their emails say? There are five clues. What's inside it? What goes where? What about the odd ones? How do you test it? And when's it really finished?"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 2",
+   "title": "Whose Account?",
+   "place": "Manila · Two weeks earlier, 9:00 PM",
+   "art": {
+    "who": "mia",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The tool asks, “Which account?” Mia’s own email’s already there. It’s just one click."
+    },
+    {
+     "type": "p",
+     "text": "She stops. “If I fall off a boat,” she thinks, “who’s got the keys?”"
+    }
+   ],
+   "notes": "Let's go back two weeks. Mia's got the map, and she's opened the tool, and it's all quite pretty. And it asks her, which account shall I use? And her own email's already there. It's just one click! And she's nearly clicked it. And then she thinks, if I fall off a boat, who's got the keys? It would all stop. And every parent in New York would get emails from Mia, in Manila. So she closes it, and she asks Priya for a work account. It takes a day. And it's boring. And it's the best thing that she does all week.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "If I fall off a BOAT, who’s got the keys?"
+    }
+   ],
+   "part": "Clue 1: What’s inside it?"
   },
   {
    "layout": "content",
@@ -32,31 +126,6 @@
     }
    ],
    "notes": "By the end of this lesson, you'll be able to do the following. Build a workflow from trigger to action. Match fields correctly between two tools. Use filters and branches for simple decisions. Test with made-up cases before it goes live."
-  },
-  {
-   "layout": "content",
-   "kicker": "Automation for VAs",
-   "title": "Agenda",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "1. Build the Simple Version",
-      "2. Add the Decisions",
-      "3. Test Like You Want It to Fail",
-      "4. Go Live Gently",
-      "Practical, Knowledge Check and Key Takeaways"
-     ]
-    }
-   ],
-   "notes": "There are 4 parts today. Build the Simple Version. Add the Decisions. Test Like You Want It to Fail. Go Live Gently. Then you'll practice, and check what you remember."
-  },
-  {
-   "layout": "section",
-   "title": "Part 1: Build the Simple Version",
-   "blocks": [],
-   "notes": "The first version should be so simple that it's almost boring.",
-   "kicker": "Automation for VAs"
   },
   {
    "layout": "content",
@@ -163,6 +232,57 @@
    "kicker": "Automation for VAs"
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "One Click",
+   "ask": "The tool wants to connect to Priya’s email. She’s at lunch. Your own account’s right there. What do you do?",
+   "options": [
+    {
+     "text": "Use yours. You’ll change it later",
+     "say": "Nobody’s ever changed it later. It’s a law of nature."
+    },
+    {
+     "text": "Wait, and connect it to Bright Path’s work account",
+     "say": "It’s her school, so it’s her keys. And it works when you’re on a boat.",
+     "ok": true
+    },
+    {
+     "text": "Ask her to text you her password",
+     "say": "Please don’t. She can sign in herself, and you never have to see it."
+    }
+   ],
+   "blocks": [],
+   "notes": "The tool wants to connect to Priya's email, and she's at lunch. Your own account's right there. So what do you do?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 2",
+   "title": "Hello, 555-0142",
+   "place": "Manila · Monday, February 16",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The first email goes to Mia, as a test. It’s very friendly."
+    },
+    {
+     "type": "p",
+     "text": "It says, “Hello, 555-0142! We’re so happy to have you.”"
+    }
+   ],
+   "notes": "Now she joins things up. This box goes to that box. And it's like putting letters into pigeonholes, and there's nobody to ask. And she sends the first one to herself. And it comes, and it's very friendly. Hello, five five five, oh one four two, it says! We're so happy to have you! And Mia laughs so much that her mother comes in. She'd put the phone number in the name box. The robot didn't mind. It doesn't know what a name is. You could call it anything. So she moves one line, and she sends it again. And now it says, hello, Mia. And it's a funny mistake. But remember it. The robot doesn't know what anything is.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "“Hello, 555-0142!”"
+    }
+   ],
+   "part": "Clue 2: What goes where?"
+  },
+  {
    "layout": "content",
    "title": "Match the Fields",
    "blocks": [
@@ -240,33 +360,56 @@
    "kicker": "Automation for VAs"
   },
   {
-   "layout": "content",
-   "title": "Worked Example: The Lesson at 4 AM",
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Two Boxes",
+   "ask": "The form’s got “Child’s year”. The list has got “Year”. What do you check before you join them?",
+   "options": [
+    {
+     "text": "Nothing. They’ve got the same word in them",
+     "say": "So have “date of birth” and “date of booking”. You’d be sending cards to nobody."
+    },
+    {
+     "text": "You send one sample through, and you look at what lands",
+     "say": "Ten seconds. If it says “4”, good. If it says “2017”, you’ve got the wrong year.",
+     "ok": true
+    },
+    {
+     "text": "That they’re the same color",
+     "say": "It would be lovely if that worked."
+    }
+   ],
+   "blocks": [],
+   "notes": "The form's got a box called child's year. The list's got one called year. So what do you check before you join them?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 2",
+   "title": "Everything Else",
+   "place": "Manila · Wednesday, February 18",
+   "art": {
+    "who": "priya",
+    "arm": "phone"
+   },
    "blocks": [
     {
      "type": "p",
-     "text": "A mother books a lesson for 9:00 AM. The reminder says 4:00 AM. What happened?"
-    },
-    {
-     "type": "list",
-     "items": [
-      "The form saved 9:00 with no time zone",
-      "The tool read it as UTC",
-      "The email changed it to New York time: five hours back",
-      "9:00 became 4:00"
-     ]
+     "text": "“If it’s math, send the math one. If it’s reading, send the reading one,” says Mia. “And if it’s something else?”"
     },
     {
      "type": "p",
-     "text": "The fix: set the form, the list and the email to New York. Then send yourself three tests: a morning, a late evening, and a day when the clocks change."
-    },
-    {
-     "type": "callout",
-     "text": "Read the reminder like a parent would. Does the time make sense?"
+     "text": "“Like what?” says Priya. “Somebody wrote TROMBONE,” says Mia."
     }
    ],
-   "notes": "A mother books nine in the morning. The reminder says four. She thinks it's funny. The next family doesn't. The form saved nine o'clock, but not where. The tool guessed world time. The email then moved it five hours back. Set the same city in every step. Then test a morning, a late evening, and the day when the clocks change. Late evening matters, because the date can move too.",
-   "kicker": "Automation for VAs"
+   "notes": "It's nearly easy now. If it's math, send the math email. If it's reading, send the reading one. And Mia asks, what if it's something else? Like what, says Priya. We don't do anything else. Somebody wrote trombone, says Mia. And there's a silence. We don't do trombone, says Priya. I know, says Mia. But what does the robot do with it? And that's the question. Because if she doesn't say, it won't do anything. It'll just stand there, very quietly, holding a trombone. And there's a family somewhere, waiting. So behind every gate, she draws another little road. It says, everything else. And it goes to a person.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Somebody wrote TROMBONE."
+    }
+   ],
+   "part": "Clue 3: What about the odd ones?"
   },
   {
    "layout": "content",
@@ -295,13 +438,6 @@
     }
    ],
    "notes": "Here's version one. Trigger: a new form response. Action one: add a row to the list. That's it. No email yet. Mia sends a test form for a made-up parent, Test Parent, and looks at the list. The row is there, and each piece is in the right column. Only now does she add step two. If you build seven steps at once and it fails, you've got seven places to look.",
-   "kicker": "Automation for VAs"
-  },
-  {
-   "layout": "section",
-   "title": "Part 2: Add the Decisions",
-   "blocks": [],
-   "notes": "Real life has ifs. Two tools handle most of them.",
    "kicker": "Automation for VAs"
   },
   {
@@ -393,11 +529,56 @@
    "kicker": "Automation for VAs"
   },
   {
-   "layout": "section",
-   "title": "Part 3: Test Like You Want It to Fail",
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Where Did They Go?",
+   "ask": "The filter says, “Only go on if there’s an email address.” 12 forms came in. 11 emails went out. What’s wrong?",
+   "options": [
+    {
+     "text": "Nothing. The filter worked!",
+     "say": "It did. And there’s a family standing behind it, in the rain."
+    },
+    {
+     "text": "One family’s been stopped. You find them today, and you add a “Needs a person” road",
+     "say": "Ask it behind every filter: where do the others go?",
+     "ok": true
+    },
+    {
+     "text": "The robot’s bad at counting",
+     "say": "It’s very good at counting. It just didn’t think that you wanted to know."
+    }
+   ],
    "blocks": [],
-   "notes": "Now try to break it. It's better if you do it than Priya's customers.",
-   "kicker": "Automation for VAs"
+   "notes": "Your filter says, only go on if there's an email address. Yesterday, twelve forms came in, and eleven emails went out. So what's wrong?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 2",
+   "title": "Five Families Who Don’t Exist",
+   "place": "Manila · Monday, February 23",
+   "art": {
+    "who": "mia",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia invents five families. One’s got no email. One’s called José Núñez-O’Brien. One signs up twice."
+    },
+    {
+     "type": "p",
+     "text": "The first try: “Ana Lee” and “Anna Lee” get two emails. Good! That’s what tests are for."
+    }
+   ],
+   "notes": "So now Mia tries to break it. She invents five families, who don't exist. One's quite normal. One's got no email address. One's got a beautiful, difficult name. One wants a trombone. And one of them signs up twice, and spells it differently. And that one breaks it! There are two rows, and there are two emails. And Mia's delighted. It's much better today than on Saturday. And she fixes it. She makes it look for the email address, and not for the name. And then she runs all five again, from the beginning. Because sometimes, when you mend one thing, you bend another. And it's five out of five. It's all green. She takes a picture of it.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "It BROKE! Good."
+    }
+   ],
+   "part": "Clue 4: How do you test it?"
   },
   {
    "layout": "content",
@@ -448,27 +629,6 @@
   },
   {
    "layout": "content",
-   "title": "Read What Arrives",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Right name, and no strange codes like {{first_name}}",
-      "Links work, on a phone",
-      "Sent from the right address, and not in spam",
-      "The right email for the right subject"
-     ]
-    },
-    {
-     "type": "callout",
-     "text": "Green means it ran. It doesn't mean it's right."
-    }
-   ],
-   "notes": "Don't just look for a green tick. Open the email, on your phone. Is the name right? Do the links work? Is it from Priya's address, and not from a robot name? Did it go to spam? Green only means that the tool did what you told it to. It doesn't mean that you told it the right thing.",
-   "kicker": "Automation for VAs"
-  },
-  {
-   "layout": "content",
    "title": "Worked Example: What Test Three Found",
    "blocks": [
     {
@@ -492,10 +652,76 @@
    "kicker": "Automation for VAs"
   },
   {
-   "layout": "section",
-   "title": "Part 4: Go Live Gently",
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "You Fixed One",
+   "ask": "Test 3 failed. You’ve fixed it. What do you run now?",
+   "options": [
+    {
+     "text": "Test 3",
+     "say": "It’ll pass. And test 1, which was fine this morning, is now broken."
+    },
+    {
+     "text": "All five, again",
+     "say": "It takes four minutes. You mended one thing. Did you bend another?",
+     "ok": true
+    },
+    {
+     "text": "Nothing. You know what you did",
+     "say": "So did everybody who’s ever broken anything."
+    }
+   ],
    "blocks": [],
-   "notes": "It works. Don't throw the switch on Monday morning and go on holiday.",
+   "notes": "Test three failed, and you've fixed it. So what do you run now?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 2",
+   "title": "Green",
+   "place": "New York · Thursday, February 26",
+   "art": {
+    "who": "priya",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It goes live. By dinner, eleven families have a welcome email. Priya goes home at SIX."
+    },
+    {
+     "type": "p",
+     "text": "“It’s perfect,” she writes. Mia looks at the picture of the five green lights. Something’s bothering her."
+    }
+   ],
+   "notes": "It goes live on Thursday. And by dinner, eleven families have got a lovely email, with the time of their first lesson in it. And Priya goes home at six o'clock. It's light! She sends Mia a photo of her front door. It's perfect, she writes. And Mia's so happy. And she looks at her picture, with the five green lights. And something's bothering her, just a bit, like a stone in a shoe. They're green. So it did every step. But what does green mean? It means that it ran. And it's Friday night before she opens one of the test emails, and she reads it. She doesn't check it. She reads it, as if she were somebody's mum.",
+   "say": [
+    {
+     "who": "priya",
+     "text": "I’m HOME. It’s still LIGHT!"
+    }
+   ],
+   "part": "Clue 5: When’s it really finished?"
+  },
+  {
+   "layout": "content",
+   "title": "Read What Arrives",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Right name, and no strange codes like {{first_name}}",
+      "Links work, on a phone",
+      "Sent from the right address, and not in spam",
+      "The right email for the right subject"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Green means it ran. It doesn't mean it's right."
+    }
+   ],
+   "notes": "Don't just look for a green tick. Open the email, on your phone. Is the name right? Do the links work? Is it from Priya's address, and not from a robot name? Did it go to spam? Green only means that the tool did what you told it to. It doesn't mean that you told it the right thing.",
    "kicker": "Automation for VAs"
   },
   {
@@ -518,6 +744,138 @@
    ],
    "notes": "Tell Priya the day and the time. For the first week, look at every single run. Compare the number of forms with the number of rows. Twenty-four forms, twenty-four rows? Good. Twenty-four and twenty-three? Find the missing family today. Keep the old way ready for a week or two. And know where the off switch is.",
    "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "It’s Green",
+   "ask": "The history page says “Success”, 11 times. What do you know?",
+   "options": [
+    {
+     "text": "That 11 families got the right email",
+     "say": "You know that they got AN email. Did you read one?"
+    },
+    {
+     "text": "That it ran 11 times. So now you open one, and you read it like a parent",
+     "say": "Green means that it did what you said. It doesn’t mean that you said the right thing.",
+     "ok": true
+    },
+    {
+     "text": "Nothing at all",
+     "say": "You know something! You know that it ran. It’s a good start."
+    }
+   ],
+   "blocks": [],
+   "notes": "The history page says success, eleven times. So what do you know?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "Your turn",
+   "title": "Write to Mr. Lee",
+   "ask": "He and Ana got up at 4:00 AM. The form had no time zone, and the tool changed 9:00 into 4:00. Say sorry, give the right time with the city, and say what you’ve fixed. Turn all four lights green.",
+   "to": "Mr. Lee",
+   "start": "Hi Mr. Lee, ",
+   "checks": [
+    {
+     "label": "You’re sorry",
+     "any": "(sorry (that|for|about|you|we|to)|(i.m|am|so|very|really) sorry|apolog)"
+    },
+    {
+     "label": "The right time",
+     "any": "(9:00|\\b9 ?am\\b|nine)"
+    },
+    {
+     "label": "Which city’s clock",
+     "any": "(new york|eastern)"
+    },
+    {
+     "label": "What you’ve fixed",
+     "any": "(fixed|corrected|changed|tested|won.t happen|checked)"
+    }
+   ],
+   "model": "I’m so sorry that you and Ana got up at 4:00 AM. Her lesson’s today at 9:00 AM, New York time. Our form didn’t say which clock it was using. I’ve fixed it, and I’ve tested it three times. Please tell Ana that she was the best student in the school this morning.",
+   "blocks": [],
+   "notes": "Now it's your turn. Write to Mr Lee. Say that you're sorry. Give him the right time, and say which city's clock it is. And tell him what you've fixed. Nothing that you type here is sent or saved.",
+   "done": "Mr. Lee sends a photo. Ana’s asleep, on her math book.",
+   "part": "What Mia did, and your turn"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 2",
+   "title": "The Answer",
+   "place": "Manila · Saturday, February 28",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Nobody wrote it. The form said 9:00, and it didn’t say WHERE. The tool thought that it was London time."
+    },
+    {
+     "type": "p",
+     "text": "And the worst part? It was in the test. It said 4:00 AM, five times. All five lights were green."
+    }
+   ],
+   "notes": "So here's the answer. Nobody wrote four A M. Mr Lee wrote nine, and he was right. But the form didn't say, nine o'clock where? And the tool keeps its own clock, and in the winter it's the same as London. So it thought that he meant nine o'clock over there. And when it's nine o'clock there, it's four in the morning in New York. So it was very helpful, and it changed it for him. It did a perfect sum, with something that nobody had told it. And here's the worst part. Mia opens her five test emails, and she looks. And it was there! Four A M. It was in every one. She'd checked the name. She'd checked the link. She'd even checked it on her phone. And she'd looked right at a math lesson at four o'clock in the morning, and she'd thought, good, it's green.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "It was in the TEST. All five."
+    }
+   ],
+   "mood": "win"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: The Lesson at 4 AM",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A mother books a lesson for 9:00 AM. The reminder says 4:00 AM. What happened?"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The form saved 9:00 with no time zone",
+      "The tool read it as UTC",
+      "The email changed it to New York time: five hours back",
+      "9:00 became 4:00"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "The fix: set the form, the list and the email to New York. Then send yourself three tests: a morning, a late evening, and a day when the clocks change."
+    },
+    {
+     "type": "callout",
+     "text": "Read the reminder like a parent would. Does the time make sense?"
+    }
+   ],
+   "notes": "A mother books nine in the morning. The reminder says four. She thinks it's funny. The next family doesn't. The form saved nine o'clock, but not where. The tool guessed world time. The email then moved it five hours back. Set the same city in every step. Then test a morning, a late evening, and the day when the clocks change. Late evening matters, because the date can move too.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "kicker": "Wrap-Up",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Same parts in every tool: trigger, actions, connection, fields, history",
+      "Use the client's work account",
+      "Check the field matching with a sample",
+      "Behind each filter: where do the others go?",
+      "Always add \"everything else\"",
+      "Five test families, expected results first",
+      "Green means it ran, not that it's right"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. Same parts in every tool: trigger, actions, connection, fields, history. Use the client's work account. Check the field matching with a sample. Behind each filter: where do the others go?. Always add \"everything else\". Five test families, expected results first. Green means it ran, not that it's right."
   },
   {
    "layout": "practice",
@@ -548,7 +906,8 @@
      ]
     }
    ],
-   "notes": "Now it's your turn. You're building the welcome workflow for Bright Path. The form asks for parent name, email, phone, child's year and subject. The list has columns: Contact, Email, Mobile, Year, Subject. Each task tells you what was right and why. You can do it again as often as you like."
+   "notes": "Now it's your turn. You're building the welcome workflow for Bright Path. The form asks for parent name, email, phone, child's year and subject. The list has columns: Contact, Email, Mobile, Year, Subject. Each task tells you what was right and why. You can do it again as often as you like.",
+   "part": "Practicals and Knowledge Check"
   },
   {
    "layout": "kc",
@@ -567,31 +926,42 @@
    "notes": "This is your Knowledge Check for Automation 2: Build & Test a No-Code Workflow. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
   },
   {
-   "layout": "content",
-   "kicker": "Wrap-Up",
-   "title": "Key Takeaways",
+   "layout": "scene",
+   "kicker": "Automation, Lesson 2",
+   "title": "Not One Error",
+   "place": "New York · Monday, March 16",
+   "art": {
+    "who": "priya",
+    "mood": "happy",
+    "arm": "phone"
+   },
    "blocks": [
     {
-     "type": "list",
-     "items": [
-      "Same parts in every tool: trigger, actions, connection, fields, history",
-      "Use the client's work account",
-      "Check the field matching with a sample",
-      "Behind each filter: where do the others go?",
-      "Always add \"everything else\"",
-      "Five test families, expected results first",
-      "Green means it ran, not that it's right"
-     ]
+     "type": "p",
+     "text": "It’s been running for two weeks. Mia looks at it every day. “Not one error!” she writes."
+    },
+    {
+     "type": "p",
+     "text": "Priya answers, “Wonderful! It’s very quiet today.” And then the phone rings."
     }
    ],
-   "notes": "Here is what to remember. Same parts in every tool: trigger, actions, connection, fields, history. Use the client's work account. Check the field matching with a sample. Behind each filter: where do the others go?. Always add \"everything else\". Five test families, expected results first. Green means it ran, not that it's right."
-  },
-  {
-   "layout": "section",
-   "kicker": "Automation for VAs",
-   "title": "Thank You",
-   "blocks": [],
-   "notes": "Excellent. It's live, and families hear from Bright Path within five minutes. In lesson three, we'll keep it running, handle the day when it breaks, and build the templates that make all your other work faster."
+   "notes": "Well done. Mia fixes all eleven, before breakfast. And after that, it just works. It works for two weeks. She looks at it every single day. And on Monday the sixteenth of March, there isn't one error. Not one! She writes to Priya. And Priya writes back, wonderful. It's very quiet today. And then the phone rings. And it's a mother. And she sounds a bit sad. Hello, she says. I filled in your form on Monday. I just wondered. Don't you want us? And there isn't one error on the page. So what's happened to her? That's the next lesson.",
+   "say": [
+    {
+     "who": "priya",
+     "text": "It’s very QUIET today."
+    }
+   ]
   }
- ]
+ ],
+ "story": {
+  "question": "Every light’s green. So why’s a nine-year-old waiting for a math lesson at 4:00 in the morning?",
+  "clues": [
+   "Trigger, action, connection, fields, history. And it’s the client’s keys.",
+   "The robot doesn’t know what a name is. Send one sample, and look.",
+   "Behind every gate: where do the others go?",
+   "Invent five odd families. After every fix, run all five again.",
+   "Green means that it ran. Read one, like a parent."
+  ]
+ }
 }

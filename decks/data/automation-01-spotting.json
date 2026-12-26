@@ -6,11 +6,111 @@
  "slides": [
   {
    "layout": "cover",
-   "kicker": "Automation Upskill Suite",
-   "title": "Automation for VAs",
-   "subtitle": "Spotting Repeat Work & Mapping It",
+   "kicker": "Automation Suite · Lesson 1",
+   "title": "Eleven O’Clock",
+   "art": {
+    "who": "priya",
+    "mood": "worried"
+   },
+   "subtitle": "Spotting repeat work: something’s eating Priya’s evenings, and it’s very small",
    "blocks": [],
-   "notes": "Welcome to Automation for VAs. You don't need to write code. You need to notice things. Every client has small jobs that somebody does by hand again and again: copying names, sending the same reply, saving files. Our client is Bright Path, a tutoring company run by Priya. She's drowning in small tasks. By the end of this module, you'll have given her back several hours a week."
+   "part": "The light’s still on",
+   "notes": "Welcome to the automation lessons. This is Priya. She's got a tutoring school, called Bright Path. It closes at five. And every night, at eleven o'clock, her light's still on. She knows why. It's the invoices, she says. They're horrible. Please make a robot that does the invoices. And Mia writes down everything that Priya does, for one week. And it isn't the invoices. It isn't even close! By the end of this lesson, you'll know what automation really is. You'll know how to find the right job for it, and how to do the math. You'll know what a robot should never touch. And you'll know what's been eating Priya's evenings."
+  },
+  {
+   "layout": "content",
+   "kicker": "The mystery",
+   "title": "What’s Eating Her Evenings?",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "eleven-oclock",
+     "title": "What’s keeping her until eleven?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you what's keeping her there, stop and take a guess."
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "What’s Keeping Her There?",
+   "ask": "The school closes at 5:00. Priya goes home at 11:00. She says that it’s the invoices.",
+   "options": [
+    {
+     "text": "It IS the invoices",
+     "say": "Hold on to that. She ought to know! It’s her own evening. But has she ever counted?"
+    },
+    {
+     "text": "The phone. It never stops",
+     "say": "Hold on to that. It rings a lot. How long is each call?"
+    },
+    {
+     "text": "Something so small that she hasn’t noticed it",
+     "say": "Hold on to that. How can something small take a whole evening?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So what's keeping her there? Is it the invoices? Is it the phone? Or is it something so small that she hasn't noticed it? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "kicker": "Automation, Lesson 1",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Priya’s son has started to say good night to her on the phone. She wants it to stop."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. What IS automation?",
+      "2. What do you look for?",
+      "3. What do you leave alone?",
+      "4. How do you draw it?",
+      "5. How do you ask?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. Priya's little boy has started to say good night to her on the phone. She wants it to stop. There are five clues. What is automation? What do you look for? What do you leave alone? How do you draw it? And how do you ask?"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 1",
+   "title": "A Robot",
+   "place": "New York · Monday, February 2, 10:50 PM",
+   "art": {
+    "who": "priya",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“I need a ROBOT,” says Priya. She’s eating cereal, for dinner, at her desk."
+    },
+    {
+     "type": "p",
+     "text": "“You’ve already got about six,” says Mia."
+    }
+   ],
+   "notes": "It's ten to eleven, and Priya's having her dinner. It's cereal, and she's having it at her desk. I need a robot, she says. My friend's got one. It does everything. And Mia smiles. You've already got about six, she says. When somebody books a lesson, they get an email, don't they? Did you send that? And Priya stops, with the spoon in the air. No, she says. That's a robot, says Mia. When this happens, do that. It's the whole idea. It hasn't got a face, and it doesn't think. It just never gets tired, and it never has to go home. And Priya looks at her cereal. I'd like to be one of those, she says.",
+   "say": [
+    {
+     "who": "priya",
+     "text": "I need a ROBOT."
+    },
+    {
+     "who": "mia",
+     "text": "You’ve already got about six."
+    }
+   ],
+   "part": "Clue 1: What IS automation?"
   },
   {
    "layout": "content",
@@ -32,31 +132,6 @@
     }
    ],
    "notes": "By the end of this lesson, you'll be able to do the following. Spot repeat work that's worth automating. Work out what a task really costs in time. Map a task as trigger, steps and result. Know which tasks to leave to a person."
-  },
-  {
-   "layout": "content",
-   "kicker": "Automation for VAs",
-   "title": "Agenda",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "1. What Automation Is",
-      "2. Find the Right Task",
-      "3. Map It Before You Build It",
-      "4. Ask Before You Touch",
-      "Practical, Knowledge Check and Key Takeaways"
-     ]
-    }
-   ],
-   "notes": "There are 4 parts today. What Automation Is. Find the Right Task. Map It Before You Build It. Ask Before You Touch. Then you'll practice, and check what you remember."
-  },
-  {
-   "layout": "section",
-   "title": "Part 1: What Automation Is",
-   "blocks": [],
-   "notes": "Let's take the mystery out of it.",
-   "kicker": "Automation for VAs"
   },
   {
    "layout": "content",
@@ -119,11 +194,59 @@
    "kicker": "Automation for VAs"
   },
   {
-   "layout": "section",
-   "title": "Part 2: Find the Right Task",
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Is It a Robot?",
+   "ask": "Which one’s an automation?",
+   "options": [
+    {
+     "text": "Priya checks her email every morning at eight",
+     "say": "It’s regular. But it’s Priya. If she’s ill, it doesn’t happen."
+    },
+    {
+     "text": "When a parent books, a “thank you” email goes out by itself",
+     "say": "When this happens, do that. And nobody got up.",
+     "ok": true
+    },
+    {
+     "text": "Mia has a very good list",
+     "say": "It’s a lovely list. It can’t press a button."
+    }
+   ],
    "blocks": [],
-   "notes": "Priya says, automate everything! Please don't. Some tasks are perfect for it. Some are traps.",
-   "kicker": "Automation for VAs"
+   "notes": "So which one of these is an automation?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 1",
+   "title": "The Little Notebook",
+   "place": "Manila · Friday, February 6",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Write down everything that you do,” says Mia. “For one week. Even the small things.”"
+    },
+    {
+     "type": "p",
+     "text": "“The small things don’t matter,” says Priya. Mia puts a star next to that."
+    }
+   ],
+   "notes": "Don't tell me, says Mia. Write it down. It's everything that you do, for one week, and how long it takes. Even the small things? Yes. The small things don't matter, says Priya. And Mia puts a little star next to that. And on Friday, the notebook comes back, and it's got jam on it. And Mia adds it up. The invoices took thirty minutes. In the whole week! It was one odd invoice, and it was horrible, so it felt like three hours. But there's another line. It says four minutes. And then it says it again. Four minutes. Four minutes. And Mia starts to count them, and she runs out of fingers.",
+   "say": [
+    {
+     "who": "priya",
+     "text": "The small things don’t MATTER."
+    },
+    {
+     "who": "mia",
+     "text": "I’ve run out of fingers."
+    }
+   ],
+   "part": "Clue 2: What do you look for?"
   },
   {
    "layout": "content",
@@ -257,6 +380,62 @@
    "kicker": "Automation for VAs"
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "The Horrible One",
+   "ask": "An invoice comes twice a year. It takes an hour, and it’s different every time. Do you automate it?",
+   "options": [
+    {
+     "text": "Yes! She hates it",
+     "say": "You’d spend a week on a robot that works for two hours a year. And then it gets it wrong."
+    },
+    {
+     "text": "No. It’s rare, and it’s never the same",
+     "say": "Hating it isn’t one of the four tests. Give her a checklist, and a nice cup of tea.",
+     "ok": true
+    },
+    {
+     "text": "Yes, but slowly",
+     "say": "It doesn’t matter how slowly you dig. It’s the wrong hole."
+    }
+   ],
+   "blocks": [],
+   "notes": "An invoice comes twice a year. It takes an hour, and it's different every time. So do you automate it?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 1",
+   "title": "Dear Parent",
+   "place": "Manila · Monday, February 9, 9:20 PM",
+   "art": {
+    "who": "priya",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Can it answer the angry ones, too?” asks Priya. “There’s one here. Her son failed his test.”"
+    },
+    {
+     "type": "p",
+     "text": "“What would YOU say to her?” asks Mia. Priya thinks about it for a long time."
+    }
+   ],
+   "notes": "Now Priya's excited, and she wants a robot for everything. Can it answer the angry ones, she says. There's one here. Her son failed his test. And Mia doesn't say no. She just asks, what would you say to her? And Priya thinks about it. I'd say that he was very brave to try, she says. I'd say that I failed that test, too. It's true! I failed it twice. And Mia waits. And Priya says, a robot can't say that. No, says Mia. So the robot does the boring part. It puts the message at the top of your list, and it rings a little bell. And then you do the bit that only you can do.",
+   "say": [
+    {
+     "who": "priya",
+     "text": "I’d say that I failed it, TOO."
+    },
+    {
+     "who": "mia",
+     "text": "A robot can’t say that."
+    }
+   ],
+   "part": "Clue 3: What do you leave alone?"
+  },
+  {
    "layout": "content",
    "title": "Leave These to a Person",
    "blocks": [
@@ -286,11 +465,59 @@
    "kicker": "Automation for VAs"
   },
   {
-   "layout": "section",
-   "title": "Part 3: Map It Before You Build It",
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Delete, Delete, Delete",
+   "ask": "“Make it delete old families from the list, every month,” says Priya. What do you build?",
+   "options": [
+    {
+     "text": "Exactly that. She asked for it",
+     "say": "One wrong rule, and in one second there are 400 families that you can’t get back."
+    },
+    {
+     "text": "It moves them to an archive, and it tells her. A person deletes",
+     "say": "The boring part’s done. And if it’s wrong, you can still open the box.",
+     "ok": true
+    },
+    {
+     "text": "Nothing. It’s too dangerous",
+     "say": "Half of it is. The other half is just moving things."
+    }
+   ],
    "blocks": [],
-   "notes": "If the process is a mess, automation only makes a faster mess. So first, draw it.",
-   "kicker": "Automation for VAs"
+   "notes": "Make it delete old families from the list, every month, says Priya. So what do you build?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 1",
+   "title": "She Sniffs",
+   "place": "New York · Tuesday, February 10",
+   "art": {
+    "who": "priya"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia watches Priya do one, on a video call. “Slowly,” says Mia. “As if I were five.”"
+    },
+    {
+     "type": "p",
+     "text": "Priya says that there are three steps. Mia counts nine. One of them’s a sniff."
+    }
+   ],
+   "notes": "So Mia's found it, and now she's got to draw it. Show me one, she says. Slowly. As if I were five. And Priya shares her screen. There are three steps, she says. It's easy. And she does it. And Mia counts nine! She opens the form. She looks to see if there's an email address. She looks up at the ceiling, because she's trying to remember if this child's on the list already. She changes numbers, with three exclamation marks, into Math. And there's a sniff in the middle. What was the sniff, says Mia. Oh, says Priya. That's when the address looks funny. And that isn't in anybody's instructions. It's just in Priya's nose. And a robot hasn't got one. So Mia writes it down. If it looks funny, ask a person.",
+   "say": [
+    {
+     "who": "priya",
+     "text": "There are THREE steps."
+    },
+    {
+     "who": "mia",
+     "text": "I counted nine. One was a SNIFF."
+    }
+   ],
+   "part": "Clue 4: How do you draw it?"
   },
   {
    "layout": "content",
@@ -407,11 +634,60 @@
    "kicker": "Automation for VAs"
   },
   {
-   "layout": "section",
-   "title": "Part 4: Ask Before You Touch",
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "No Address",
+   "ask": "Your map says, “When a form comes in, send an email.” A form comes in with no email address. What happens?",
+   "options": [
+    {
+     "text": "Nothing, probably",
+     "say": "And there’s a family somewhere who thinks that you’re rude."
+    },
+    {
+     "text": "It breaks. We’ll fix it then",
+     "say": "You’ll fix it on a Sunday. Fix it now, with a pencil."
+    },
+    {
+     "text": "It goes to the “Needs a person” list, and it’s on the map",
+     "say": "The map isn’t finished until it says what happens on a bad day.",
+     "ok": true
+    }
+   ],
    "blocks": [],
-   "notes": "You have a map. One more step before you build: permission.",
-   "kicker": "Automation for VAs"
+   "notes": "Your map says, when a form comes in, send an email. And a form comes in with no email address. So what happens?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 1",
+   "title": "Half a Page",
+   "place": "Manila · Wednesday, February 11",
+   "art": {
+    "who": "mia",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia could just build it. It would be a lovely surprise!"
+    },
+    {
+     "type": "p",
+     "text": "Then she thinks about somebody building a lovely surprise in HER email."
+    }
+   ],
+   "notes": "It's all on paper now, and Mia could just build it. It's only an evening's work. It would be a lovely surprise! And then she thinks about somebody going into her own email, and moving things about, and calling it a surprise. And she doesn't feel lovely about it. So she writes half a page. It's what it does, and what it doesn't do. It's how much time, and which accounts, and how much money. And it's how you turn it off. And Priya reads the last line first. There's a switch, she says? And Mia says, there's always a switch. And Priya breathes out. She didn't know that she was worried about that.",
+   "say": [
+    {
+     "who": "priya",
+     "text": "There’s a SWITCH?"
+    },
+    {
+     "who": "mia",
+     "text": "There’s always a switch."
+    }
+   ],
+   "part": "Clue 5: How do you ask?"
   },
   {
    "layout": "content",
@@ -432,6 +708,112 @@
    ],
    "notes": "Don't surprise a client with a robot. Send half a page. What it does. What it doesn't. The time it saves. Which accounts it has to connect to. The cost each month. And how to turn it off. Then wait for the yes. Privacy matters here. These are families' names. Before you connect a new tool, the client has to agree to it.",
    "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "The Last Line",
+   "ask": "Your half page has one thing that makes a nervous owner say yes. What is it?",
+   "options": [
+    {
+     "text": "The name of the tool",
+     "say": "She won’t remember it. She isn’t sure of yours."
+    },
+    {
+     "text": "“We can switch it off with one click”",
+     "say": "It’s easier to say yes to a door that opens both ways.",
+     "ok": true
+    },
+    {
+     "text": "“Everybody’s doing it”",
+     "say": "It’s true, and it’s never helped anybody."
+    }
+   ],
+   "blocks": [],
+   "notes": "Your half page has one thing that makes a nervous owner say yes. So what is it?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "Your turn",
+   "title": "What’s Eating Her Evenings?",
+   "ask": "The notebook says: welcome emails, 4 minutes each, 25 times this week. Odd invoice, 30 minutes, once. Tell Priya. Give her the count and the minutes, and tell her what you’d like to do. Turn all four lights green.",
+   "to": "Priya",
+   "start": "Hi Priya, it isn’t the invoices! ",
+   "checks": [
+    {
+     "label": "What it really is",
+     "any": "(welcome|email)"
+    },
+    {
+     "label": "How many times",
+     "any": "(\\b25\\b|twenty.?five)"
+    },
+    {
+     "label": "How long it takes",
+     "any": "(100|hundred|four minutes|4 min|hour)"
+    },
+    {
+     "label": "What you’d like to do",
+     "any": "(automat|build|test|i.d like|could i|shall i|may i|can i)"
+    }
+   ],
+   "model": "it’s the welcome emails. Each one takes 4 minutes, but you wrote 25 of them this week. That’s 100 minutes, one little piece at a time. The invoice was only 30. I’d like to automate the emails. Shall I build a test?",
+   "blocks": [],
+   "notes": "Now it's your turn. Look at the notebook. The welcome emails take four minutes each, and she did it twenty-five times. The odd invoice was thirty minutes, once. So write to Priya. Tell her what it really is. Give her the count, and the minutes. And say what you'd like to do. Nothing that you type here is sent or saved.",
+   "done": "Priya reads it. And then she counts them herself, on her fingers.",
+   "part": "What Mia did, and your turn"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 1",
+   "title": "The Answer",
+   "place": "New York · Wednesday, February 11",
+   "art": {
+    "who": "priya"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Four minutes. She’d never counted it, because it’s only four minutes."
+    },
+    {
+     "type": "p",
+     "text": "But it was 25 times a week. And every time, she’d put down what she was doing, and forgotten what it was."
+    }
+   ],
+   "notes": "So here's the answer. It was the welcome emails. When a new family writes, she sends them a nice hello. It's only four minutes. So she never counted it, because who counts four minutes? But she did it twenty-five times. And that's a hundred minutes. And that isn't even the worst part. Every time, she stopped what she was doing. And every time, she came back, and she said, now, where was I? The horrible invoice took her half an hour, and she talked about it for a week. And this took the whole evening, one little bite at a time, and she'd never even said its name. The big thing makes the noise, says Mia. It's the small thing that eats.",
+   "say": [
+    {
+     "who": "priya",
+     "text": "It’s only FOUR minutes!"
+    },
+    {
+     "who": "mia",
+     "text": "It’s the small thing that eats."
+    }
+   ],
+   "mood": "win"
+  },
+  {
+   "layout": "content",
+   "kicker": "Wrap-Up",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "When this happens, do that",
+      "Look first in the tools they already have",
+      "Log a week. Then four tests: often, same, clear, easy to fix",
+      "Count the time, and your checking time",
+      "Keep upset people, money and deleting with a person",
+      "Map it, with \"what if it's missing?\"",
+      "Half a page, then wait for the yes"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. When this happens, do that. Look first in the tools they already have. Log a week. Then four tests: often, same, clear, easy to fix. Count the time, and your checking time. Keep upset people, money and deleting with a person. Map it, with \"what if it's missing?\". Half a page, then wait for the yes."
   },
   {
    "layout": "practice",
@@ -461,7 +843,8 @@
      ]
     }
    ],
-   "notes": "Now it's your turn. You're the VA for Bright Path, a tutoring company run by Priya. About 25 families a week fill in the enquiry form. Everything after that is done by hand. Each task tells you what was right and why. You can do it again as often as you like."
+   "notes": "Now it's your turn. You're the VA for Bright Path, a tutoring company run by Priya. About 25 families a week fill in the enquiry form. Everything after that is done by hand. Each task tells you what was right and why. You can do it again as often as you like.",
+   "part": "Practicals and Knowledge Check"
   },
   {
    "layout": "kc",
@@ -480,31 +863,42 @@
    "notes": "This is your Knowledge Check for Automation 1: Spotting Repeat Work & Mapping It. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
   },
   {
-   "layout": "content",
-   "kicker": "Wrap-Up",
-   "title": "Key Takeaways",
+   "layout": "scene",
+   "kicker": "Automation, Lesson 1",
+   "title": "Pajamas",
+   "place": "New York · Saturday, February 28, 4:00 AM",
+   "art": {
+    "who": "lee",
+    "mood": "worried",
+    "arm": "phone"
+   },
    "blocks": [
     {
-     "type": "list",
-     "items": [
-      "When this happens, do that",
-      "Look first in the tools they already have",
-      "Log a week. Then four tests: often, same, clear, easy to fix",
-      "Count the time, and your checking time",
-      "Keep upset people, money and deleting with a person",
-      "Map it, with \"what if it's missing?\"",
-      "Half a page, then wait for the yes"
-     ]
+     "type": "p",
+     "text": "The robot’s built. Mia’s tested it five times. Every light’s green."
+    },
+    {
+     "type": "p",
+     "text": "It’s 4:00 in the morning. Mr. Lee and his daughter are at the kitchen table, in pajamas, waiting for math."
     }
    ],
-   "notes": "Here is what to remember. When this happens, do that. Look first in the tools they already have. Log a week. Then four tests: often, same, clear, easy to fix. Count the time, and your checking time. Keep upset people, money and deleting with a person. Map it, with \"what if it's missing?\". Half a page, then wait for the yes."
-  },
-  {
-   "layout": "section",
-   "kicker": "Automation for VAs",
-   "title": "Thank You",
-   "blocks": [],
-   "notes": "That's lesson one. You have a map, the math, and Priya's yes. In lesson two, we'll build it, and test it before any real family sees it."
+   "notes": "Well done. You found it. And Priya says yes, and Mia builds it, and she tests it five times, and every light's green. It's beautiful! It goes live on a Thursday. And on Saturday, in New York, it's four o'clock in the morning. It's black outside. And there's a light on in one kitchen. And Mr Lee's sitting at the table, in his pajamas, next to his daughter. She's nine. And she's got her pencil ready, and her hair's standing up. And they're looking at the laptop, and they're waiting for a math lesson. Daddy, she says. Are you sure? And he shows her the email. It says four A M. So who told them that? That's the next lesson.",
+   "say": [
+    {
+     "who": "ana",
+     "text": "Daddy, are you SURE?"
+    }
+   ]
   }
- ]
+ ],
+ "story": {
+  "question": "The school closes at 5:00. Priya’s there until 11:00, and she says it’s the invoices. What is it really?",
+  "clues": [
+   "When this happens, do that. She’s already got six of them.",
+   "Write it down for a week. Often, the same, clear, and easy to put right.",
+   "Upset people, money and deleting stay with a person.",
+   "Trigger, steps, result. And what happens on a bad day.",
+   "Half a page: what it does, what it touches, and how you switch it off."
+  ]
+ }
 }
