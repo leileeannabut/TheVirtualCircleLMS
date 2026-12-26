@@ -70,6 +70,15 @@
         milo: { name: 'Milo', skin: '#8d5a3c', shade: '#74472d', hair: '#1a1210', top: '#c98a2b', long: 0, crop: 1, day: 1 },
         selma: { name: 'Selma', skin: '#dca67c', shade: '#c08a61', hair: '#3a2218', top: '#5a57c9', long: 1, day: 1 },
         bea: { name: 'Bea', skin: '#cf9a6e', shade: '#b27f55', hair: '#2a1a14', top: '#efefef', long: 0, day: 1 },
+        // Medical VA: Willow Bend, a therapy office
+        drlin: { name: 'Dr. Lin', skin: '#efcfae', shade: '#d3ae8a', hair: '#16120f', top: '#7fb7a6', long: 0, blazer: 1, glasses: 1, day: 1 },
+        marta: { name: 'Marta', skin: '#d3a077', shade: '#b8845c', hair: '#5a3420', top: '#c86f98', long: 1, day: 1 },
+        gloria: { name: 'Gloria', skin: '#a9714b', shade: '#8c5a39', hair: '#cfd2da', top: '#3f6fb5', long: 0, day: 1 },
+        // Property Damage
+        sol: { name: 'Sol', skin: '#6f4630', shade: '#583523', hair: '#17110f', top: '#4f7fc0', long: 0, crop: 1, day: 1 },
+        joyb: { name: 'Joy', skin: '#d9a47e', shade: '#bd8762', hair: '#231712', top: '#e0a23c', long: 1, day: 1 },
+        hale: { name: 'Ms. Hale', skin: '#e8bd97', shade: '#cba07a', hair: '#4a4f5c', top: '#6b2f4f', long: 0, blazer: 1, day: 1 },
+        andre: { name: 'Andre', skin: '#8d5a3c', shade: '#74472d', hair: '#15100d', top: '#d96a3c', long: 0, crop: 1, glasses: 1, day: 1 },
         arturo: { name: 'Mr. Reyes', skin: '#b98259', shade: '#9c6a45', hair: '#c9ccd3', top: '#5a7d4f', long: 0, day: 1 },
         nadia: { name: 'Nadia', skin: '#cf9a6e', shade: '#b27f55', hair: '#1f1512', top: '#c8506a', long: 1, day: 1 },
         calloway: { name: 'Ms. Calloway', skin: '#f0cdb2', shade: '#d6ae91', hair: '#a9552c', top: '#2b4a6f', long: 0, blazer: 1, glasses: 1, day: 1 },

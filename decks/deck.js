@@ -337,7 +337,7 @@
                 return n ? `<a class="${cls}" target="_top" data-act="1" href="/decks/deck.html?d=${encodeURIComponent(n.slug)}&amp;from=hub">Next lesson: ${esc(n.title)} &rarr;</a>`
                     : `<a class="${cls}" target="_top" data-act="1" href="/programs.html">Back to the Training Hub &rarr;</a>`; });
         // the last slide says it too
-        function last(st, i) { link('sl-go').then((h) => { if (idx === i && !st.querySelector('.sl-actions')) { const s = st.querySelector('.sl-num'); if (s) s.insertAdjacentHTML('beforebegin', `<div class="sl-actions">${h}</div>`); } }); }
+        function last(st, i) { link('sl-go').then((h) => { if (idx === i && !st.querySelector('.sl-actions')) { const s = st.querySelector('.sl-num'); if (s) s.insertAdjacentHTML('beforebegin', `<div class="sl-actions">${h}</div>`); fit(st); } }); }   // the button takes room, so the slide is sized again
         return { link, last };
     })();
 

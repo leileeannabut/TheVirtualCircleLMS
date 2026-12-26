@@ -6,11 +6,107 @@
  "slides": [
   {
    "layout": "cover",
-   "kicker": "Medical VA Suite",
-   "title": "Medical Admin for VAs",
-   "subtitle": "Claims, Billing & the Daily Huddle",
+   "kicker": "Medical VA Suite · Lesson 3",
+   "title": "Perfect, and Wrong",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "subtitle": "Claims and billing: every number matches, and it’s come back three times",
    "blocks": [],
-   "notes": "Welcome to the last lesson. A practice can be full every day and still run out of money. How? Claims that came back, and nobody looked. Today you'll fix one, bill a visit from start to finish, and prepare a morning so well that Doctor Lin just has to walk in."
+   "part": "The third time",
+   "notes": "Welcome to the last medical lesson. It's only a bill. It's a hundred and sixty dollars, for one visit, in June. Mia's sent it to Marta's plan three times, and it's come back three times, and it says, rejected. And she's checked it. She's put her finger under every number, and she's read them out loud. And they're all the same as the ones on Marta's record. It's perfect. So what's wrong with it? By the end of this lesson, you'll know how the money travels, from a visit to the bank. You'll know the difference between rejected and denied. You'll know how to check a thing so that you really find it. You'll know how to bill a visit, and how to get a whole day ready in four lines. And you'll know what was wrong with a perfect bill."
+  },
+  {
+   "layout": "content",
+   "kicker": "The mystery",
+   "title": "Rejected",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "perfect-and-wrong",
+     "title": "What’s wrong with it?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you what's wrong with it, stop and take a guess."
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "What’s Wrong With It?",
+   "ask": "The bill matches Marta’s record, number by number. The plan’s sent it back three times.",
+   "options": [
+    {
+     "text": "The plan’s just being difficult",
+     "say": "Hold on to that. It happens! But this says “rejected”. It doesn’t say “denied”."
+    },
+    {
+     "text": "It’s the wrong code",
+     "say": "Hold on to that. Dr. Lin picked it. It’s the right one."
+    },
+    {
+     "text": "The record’s wrong, too",
+     "say": "Hold on to that. If you check a thing against a mistake, what do you find?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So what's wrong with it? Is the plan just being difficult? Is it the wrong code? Or is the record wrong, too? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical VA, Lesson 3",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If it isn’t fixed by the end of August, the plan won’t pay at all. And they’ll send the bill to Marta."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. How does the money travel?",
+      "2. Rejected, or denied?",
+      "3. How do you check it?",
+      "4. How do you bill a visit?",
+      "5. How do you get tomorrow ready?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. If it isn't fixed by the end of August, the plan won't pay at all. And then they'll send the whole bill to Marta. There are five clues. How does the money travel? Is it rejected, or denied? How do you check it? How do you bill a visit? And how do you get tomorrow ready?"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Medical VA, Lesson 3",
+   "title": "Where’s It Got To?",
+   "place": "Vermont · Monday, July 6",
+   "art": {
+    "who": "drlin",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“I saw eleven people last week,” says Dr. Lin. “I’ve been paid for four. Am I doing it wrong?”"
+    },
+    {
+     "type": "p",
+     "text": "“No,” says Mia. “It’s a long road. Some of them have sat down.”"
+    }
+   ],
+   "notes": "Doctor Lin's a very good doctor, and he can't do money. I saw eleven people, he says. And I've been paid for four. Am I doing it wrong? No, says Mia. You're doing it right. It's just a long road. You see somebody, and you write down what you did. And that turns into a claim, and it goes to their plan. And somebody there reads it. And if they like it, they pay you. And then the client pays a little bit. And everywhere on that road, there's a bench. And some of these claims have sat down. So that's my job, she says. I walk up and down the road, and I say, come on, get up.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Some of them have SAT DOWN."
+    }
+   ],
+   "part": "Clue 1: How does the money travel?"
   },
   {
    "layout": "content",
@@ -31,31 +127,6 @@
     }
    ],
    "notes": "By the end of this lesson, you'll be able to do the following. Follow a claim from visit to payment. Find and fix the reason for a rejection. Bill a finished visit correctly. Prepare the next day in one short note.",
-   "kicker": "Medical Admin for VAs"
-  },
-  {
-   "layout": "content",
-   "title": "Agenda",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "1. The Life of a Claim",
-      "2. Fix It Once, Fix It Right",
-      "3. Bill the Visit",
-      "4. The Morning Huddle",
-      "Practical, Knowledge Check and Key Takeaways"
-     ]
-    }
-   ],
-   "notes": "There are 4 parts today. The Life of a Claim. Fix It Once, Fix It Right. Bill the Visit. The Morning Huddle. Then you'll practice, and check what you remember.",
-   "kicker": "Medical Admin for VAs"
-  },
-  {
-   "layout": "section",
-   "title": "Part 1: The Life of a Claim",
-   "blocks": [],
-   "notes": "A claim is a letter to the insurance plan. It says, this happened, please pay.",
    "kicker": "Medical Admin for VAs"
   },
   {
@@ -139,6 +210,59 @@
    "kicker": "Medical Admin for VAs"
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Who Picks the Code?",
+   "ask": "You think that the visit was longer than the code says. What do you do?",
+   "options": [
+    {
+     "text": "Change it. It’s more money for Dr. Lin",
+     "say": "You weren’t in the room. And billing for the wrong thing is serious."
+    },
+    {
+     "text": "Ask Dr. Lin. He picks the code, and you copy it",
+     "say": "He was there. If it’s wrong, he’ll change it.",
+     "ok": true
+    },
+    {
+     "text": "Leave it, and say nothing",
+     "say": "You’re probably wrong. But if you aren’t, who’ll tell him?"
+    }
+   ],
+   "blocks": [],
+   "notes": "You think that the visit was longer than the code says. So what do you do?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Medical VA, Lesson 3",
+   "title": "A Wrong Stamp",
+   "place": "Texas · Monday, July 6",
+   "art": {
+    "who": "grace",
+    "mood": "happy",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“They’ve said no three times,” says Mia. “Have they?” says Grace. “Or have they sent it back?”"
+    },
+    {
+     "type": "p",
+     "text": "“If you forget the stamp, dear, the letter comes home. It doesn’t mean that they hated the letter.”"
+    }
+   ],
+   "notes": "They've said no three times, says Mia. And Grace is on the phone, and she's doing something with beans. Have they, says Grace? Or have they sent it back? It isn't the same. If you forget to put a stamp on it, the letter comes home. It doesn't mean that they read it, and they hated it, dear. Nobody's read it. And Mia looks at the page again. It doesn't say denied. Denied means that somebody read it, and they thought about it, and they said no. It says rejected. That's the stamp. There's something small on the outside of it, and it's never even got through the door.",
+   "say": [
+    {
+     "who": "grace",
+     "text": "It doesn’t mean that they HATED the letter."
+    }
+   ],
+   "part": "Clue 2: Rejected, or denied?"
+  },
+  {
    "layout": "content",
    "title": "Rejected or Denied?",
    "blocks": [
@@ -164,11 +288,59 @@
    "kicker": "Medical Admin for VAs"
   },
   {
-   "layout": "section",
-   "title": "Part 2: Fix It Once, Fix It Right",
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "It Says “Denied”",
+   "ask": "A different claim comes back. “DENIED: service not covered under plan.” What do you do?",
+   "options": [
+    {
+     "text": "Fix it, and send it again",
+     "say": "There’s nothing to fix. They read it, and they said no."
+    },
+    {
+     "text": "Take it to the manager, with the reason",
+     "say": "Somebody made a decision, so somebody’s got to decide what to say to them.",
+     "ok": true
+    },
+    {
+     "text": "Send the bill to the client today",
+     "say": "Not yet! There may be a way to ask again. Ask first."
+    }
+   ],
    "blocks": [],
-   "notes": "A claim has come back. Let's not panic, and let's not guess.",
-   "kicker": "Medical Admin for VAs"
+   "notes": "A different claim comes back. It says, denied, service not covered under plan. So what do you do?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Medical VA, Lesson 3",
+   "title": "Out Loud, and Backwards",
+   "place": "Manila · Tuesday, July 7, 10:00 PM",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia checks it again. Out loud. Backwards. WBH-4471902. It’s the same as the record. It’s perfect."
+    },
+    {
+     "type": "p",
+     "text": "“What are you checking it against?” asks Grace. “The record,” says Mia. “And who typed THAT?”"
+    }
+   ],
+   "notes": "So she looks for the stamp. And she does it properly. She reads it out loud. She reads it backwards. It's an old trick, and it's a good one, because backwards, you can't guess. W, B, H, four, four, seven, one, nine, oh, two. And it's just the same as the record. It's perfect! And she tells Grace. And Grace has stopped with the beans. What are you checking it against, dear? The record. And who typed the record? And Mia opens her mouth. And there's a very long quiet bit. I did, she says. In May. I read it back to her, too. And Grace says, and what did you read it from? And Mia says, from my own handwriting.",
+   "say": [
+    {
+     "who": "grace",
+     "text": "And who typed THAT, dear?"
+    },
+    {
+     "who": "mia",
+     "text": "…I did."
+    }
+   ],
+   "part": "Clue 3: How do you check it?"
   },
   {
    "layout": "content",
@@ -203,27 +375,6 @@
   },
   {
    "layout": "content",
-   "title": "Correct the Same Claim",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Correct the claim. Don't make a second one",
-      "Set it to Resubmitted, and clear the old message",
-      "Note what was wrong and what you changed",
-      "The mistake was on the record? Fix it there too"
-     ]
-    },
-    {
-     "type": "callout",
-     "text": "Two claims for one visit get both stuck."
-    }
-   ],
-   "notes": "Now fix the claim that's there. Don't make a new one, because the plan may see two claims for one visit, and then both are stuck. Set it to resubmitted. Clear the old message, so nobody thinks it's still a problem. And write a note: what was wrong, and what you changed.",
-   "kicker": "Medical Admin for VAs"
-  },
-  {
-   "layout": "content",
    "title": "Come Back to It",
    "blocks": [
     {
@@ -254,11 +405,56 @@
    "kicker": "Medical Admin for VAs"
   },
   {
-   "layout": "section",
-   "title": "Part 3: Bill the Visit",
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "What Do You Put Next to It?",
+   "ask": "The plan says, “Member not found.” What do you put next to the claim?",
+   "options": [
+    {
+     "text": "The last claim that you sent",
+     "say": "It’s got the same mistake in it. They’ll agree with each other beautifully."
+    },
+    {
+     "text": "A photo of the real card",
+     "say": "Go back to where the number was BORN. Everything else is a copy.",
+     "ok": true
+    },
+    {
+     "text": "The record. It’s official",
+     "say": "It’s official, and you typed it, on a Wednesday, at midnight."
+    }
+   ],
    "blocks": [],
-   "notes": "The session has ended. The client is putting on their coat. Three records to make, and they have to match.",
-   "kicker": "Medical Admin for VAs"
+   "notes": "The plan says, member not found. So what do you put next to the claim?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Medical VA, Lesson 3",
+   "title": "A Boring Bill",
+   "place": "Vermont · Wednesday, July 8",
+   "art": {
+    "who": "marta",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“My son opens the mail,” says Marta. “He’s twelve. He’s very proud of it.”"
+    },
+    {
+     "type": "p",
+     "text": "Mia looks at the bill that she’s about to send. It says, “Copay: $30.” Nothing else. She’s very glad."
+    }
+   ],
+   "notes": "While she's waiting for a photo of the card, Mia does the bills for this week's visits. And there are three papers for each one, and they've got to agree. There's the visit, and the claim, and the little bill for the client. It's the same person, and it's the same day, on all three. And then Marta says something on the phone. My son opens the mail, she says. He's twelve. He's very proud of it. And Mia looks at the bill that's on her screen. And she'd nearly put a bit more on it. She'd nearly written, therapy session, just to be helpful. And it says, copay, thirty dollars. And that's all it says. It's the most boring piece of paper in Vermont. And it's perfect.",
+   "say": [
+    {
+     "who": "marta",
+     "text": "My son opens the mail. He’s TWELVE."
+    }
+   ],
+   "part": "Clue 4: How do you bill a visit?"
   },
   {
    "layout": "content",
@@ -358,11 +554,56 @@
    "kicker": "Medical Admin for VAs"
   },
   {
-   "layout": "section",
-   "title": "Part 4: The Morning Huddle",
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "She Owes $60",
+   "ask": "Marta hasn’t paid for two visits. It’s $60. How do you begin?",
+   "options": [
+    {
+     "text": "“FINAL NOTICE”",
+     "say": "It’s the first one! And she nearly didn’t come here at all."
+    },
+    {
+     "text": "“A small reminder: two copays are still open.”",
+     "say": "She’s probably forgotten. Write as if she has. And tell her that there’s a way, if it’s hard.",
+     "ok": true
+    },
+    {
+     "text": "You don’t. It’s embarrassing",
+     "say": "By Christmas, it’s $400. THAT’S embarrassing."
+    }
+   ],
    "blocks": [],
-   "notes": "It's four o'clock. Tomorrow has three visits. What would Doctor Lin like to know, with one coffee in her hand?",
-   "kicker": "Medical Admin for VAs"
+   "notes": "Marta hasn't paid for two visits. It's sixty dollars. So how do you begin?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Medical VA, Lesson 3",
+   "title": "Before He Takes Off His Coat",
+   "place": "Vermont · Thursday, July 9, 8:40 AM",
+   "art": {
+    "who": "drlin",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Dr. Lin’s got one minute, between the door and the first chair. He reads Mia’s four lines."
+    },
+    {
+     "type": "p",
+     "text": "“Four visits. All confirmed. One’s new. She hasn’t signed the blue form.” He picks up the blue form."
+    }
+   ],
+   "notes": "And every night, before Mia goes to bed, she does one more thing. She gets tomorrow ready. And it's four lines, and it's there when Doctor Lin comes in. He's got one minute. It's between the door and the first chair, and he's still got his coat on. It says, four visits, nine till two, and they've all said yes. One of them's new, and she's at eleven. She hasn't signed the blue form. And Leo owes sixty dollars. And that's it. It doesn't say why anybody's coming. He knows why. And he reads it, and he picks up a blue form, and he puts it on the clipboard. And at eleven o'clock, nobody has to say, oh, I'm so sorry, could you just. And he says, how did I do this before?",
+   "say": [
+    {
+     "who": "drlin",
+     "text": "How did I DO this before?"
+    }
+   ],
+   "part": "Clue 5: How do you get tomorrow ready?"
   },
   {
    "layout": "content",
@@ -434,6 +675,130 @@
    "kicker": "Medical Admin for VAs"
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Which Line Helps?",
+   "ask": "You’re writing the note for tomorrow. Which line’s useful?",
+   "options": [
+    {
+     "text": "“Some paperwork’s missing.”",
+     "say": "Whose? Which? He’s got his coat on!"
+    },
+    {
+     "text": "“Marta V., 11:00: consent form not signed. I reminded her today.”",
+     "say": "Who, what, and what you’ve done. He can pick up the form.",
+     "ok": true
+    },
+    {
+     "text": "“Marta V., 11:00: very sad about her sister.”",
+     "say": "It isn’t yours to write, and this page gets left on desks."
+    }
+   ],
+   "blocks": [],
+   "notes": "You're writing the note for tomorrow. So which line's useful?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "Your turn",
+   "title": "Fix It Once",
+   "ask": "The card says WBH-4417902. The record AND the claim say WBH-4471902. Write the note on Marta’s claim. Turn all four lights green.",
+   "to": "Note on the claim",
+   "start": "Rejected: member not found. ",
+   "checks": [
+    {
+     "label": "The wrong number",
+     "any": "4471902"
+    },
+    {
+     "label": "The right one",
+     "any": "4417902"
+    },
+    {
+     "label": "Where you got it from",
+     "any": "card"
+    },
+    {
+     "label": "Fixed in both places",
+     "any": "(both|record[\\s\\S]*claim|claim[\\s\\S]*record)"
+    }
+   ],
+   "model": "the member ID had two digits switched: 4471902. The photo of her card says 4417902. I’ve corrected it on the claim AND on her record, and I’ve sent the same claim again. I’ll check it on July 23.",
+   "blocks": [],
+   "notes": "Now it's your turn. The card says, four four one seven. And the record and the claim both say, four four seven one. So write the note. Give the wrong number and the right one. Say where you got it from. And say that you've fixed it in both places. Nothing that you type here is sent or saved.",
+   "done": "On July 23, it says, “Paid.” Mia prints it. She puts it on the fridge.",
+   "part": "What Mia did, and your turn"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Medical VA, Lesson 3",
+   "title": "The Answer",
+   "place": "Manila · Thursday, July 9, 9:20 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Marta’s card says 4417. The record says 4471. Mia had switched two numbers, on that first night in May."
+    },
+    {
+     "type": "p",
+     "text": "The bill matched the record perfectly. They had the same MISTAKE."
+    }
+   ],
+   "notes": "So here's the answer. The record was wrong, too. Marta sends a photo of her card. And Mia puts it next to the screen, and she reads them both, one number at a time. Four, four. One. And on the screen, it's seven. Four four one seven. Four four seven one. She'd switched them. It was on that very first night, when Marta was talking fast, and Mia was so pleased that she'd called. And then she'd copied it, and she'd checked the copy against the copy. And of course they matched! They'd got the same mistake. It's like asking a man if he's telling the truth, and then asking him again. So now, when something won't go through, she asks where the number was born. And she goes all the way back there. And she fixes it once.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "I checked the copy against the COPY."
+    }
+   ],
+   "mood": "win"
+  },
+  {
+   "layout": "content",
+   "title": "Correct the Same Claim",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Correct the claim. Don't make a second one",
+      "Set it to Resubmitted, and clear the old message",
+      "Note what was wrong and what you changed",
+      "The mistake was on the record? Fix it there too"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Two claims for one visit get both stuck."
+    }
+   ],
+   "notes": "Now fix the claim that's there. Don't make a new one, because the plan may see two claims for one visit, and then both are stuck. Set it to resubmitted. Clear the old message, so nobody thinks it's still a problem. And write a note: what was wrong, and what you changed.",
+   "kicker": "Medical Admin for VAs"
+  },
+  {
+   "layout": "content",
+   "kicker": "Wrap-Up",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Know where each claim is, and which ones have stopped",
+      "The clinician chooses the code. You copy it",
+      "Rejected: fix it. Denied: ask",
+      "Correct the same claim, then check on it later",
+      "Appointment, claim, invoice: same person, same date",
+      "An invoice just says \"Copay\"",
+      "Huddle: how many, who is new, what is missing, who owes"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. Know where each claim is, and which ones have stopped. The clinician chooses the code. You copy it. Rejected: fix it. Denied: ask. Correct the same claim, then check on it later. Appointment, claim, invoice: same person, same date. An invoice just says \"Copay\". Huddle: how many, who is new, what is missing, who owes."
+  },
+  {
    "layout": "practice",
    "kicker": "🧪 Practical",
    "practice": {
@@ -457,7 +822,8 @@
      ]
     }
    ],
-   "notes": "This is the last Practical. In Care Circle, do task four first. Find out why Farid's claim came back. Then task seven: bill Adele's visit, with three records that match. And then task eight, the huddle for Doctor Lin. Look at each client before you write. When you're done, free practice has no grade and no clock."
+   "notes": "This is the last Practical. In Care Circle, do task four first. Find out why Farid's claim came back. Then task seven: bill Adele's visit, with three records that match. And then task eight, the huddle for Doctor Lin. Look at each client before you write. When you're done, free practice has no grade and no clock.",
+   "part": "Practicals and Knowledge Check"
   },
   {
    "layout": "kc",
@@ -476,31 +842,41 @@
    "notes": "This is your Knowledge Check for Medical VA 3: Claims, Billing & the Daily Huddle. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
   },
   {
-   "layout": "content",
-   "kicker": "Wrap-Up",
-   "title": "Key Takeaways",
+   "layout": "scene",
+   "kicker": "Medical VA, Lesson 3",
+   "title": "Two Chairs",
+   "place": "Vermont · Thursday, July 30, 10:50 AM",
+   "art": {
+    "who": "gloria",
+    "mood": "happy"
+   },
    "blocks": [
     {
-     "type": "list",
-     "items": [
-      "Know where each claim is, and which ones have stopped",
-      "The clinician chooses the code. You copy it",
-      "Rejected: fix it. Denied: ask",
-      "Correct the same claim, then check on it later",
-      "Appointment, claim, invoice: same person, same date",
-      "An invoice just says \"Copay\"",
-      "Huddle: how many, who is new, what is missing, who owes"
-     ]
+     "type": "p",
+     "text": "There’s somebody new at eleven. She’s ten minutes early. She’s sitting under the clock."
+    },
+    {
+     "type": "p",
+     "text": "“It’s Gloria,” she says to the lady at the desk. “My daughter says that you’re very good. And that you don’t say anything.”"
     }
    ],
-   "notes": "Here is what to remember. Know where each claim is, and which ones have stopped. The clinician chooses the code. You copy it. Rejected: fix it. Denied: ask. Correct the same claim, then check on it later. Appointment, claim, invoice: same person, same date. An invoice just says \"Copay\". Huddle: how many, who is new, what is missing, who owes."
-  },
-  {
-   "layout": "section",
-   "title": "Thank You",
-   "blocks": [],
-   "notes": "You've finished the Medical VA Suite. You can welcome somebody, protect them, and make sure the practice gets paid for looking after them. Practice in Care Circle until the steps feel calm. It's quiet work, and it matters a lot to people on a hard day.",
-   "kicker": "Medical Admin for VAs"
+   "notes": "Well done. That's the whole Suite. And it's the end of July, and there's a new name on Mia's list, for eleven o'clock on Thursday. And she's got it right. She's read it off the card. And at ten to eleven, there's a lady in the waiting room, sitting under the clock, with her bag on her knees. And she goes up to the desk. I'm a bit early, she says. It runs in the family. And then she says, very quietly, it's Gloria. My daughter says that you're very good here. She says that you don't say anything. And in Manila, there's a little green light next to a name. It says, arrived. And nobody in the world knows why Gloria's there. And at dinner, Mia's mother says, was there anything interesting at work? And Mia smiles at her soup.",
+   "say": [
+    {
+     "who": "gloria",
+     "text": "My daughter says that you don’t say ANYTHING."
+    }
+   ]
   }
- ]
+ ],
+ "story": {
+  "question": "Marta’s bill matches her record, number by number. It’s been rejected three times. What’s wrong with it?",
+  "clues": [
+   "It’s a long road, with benches. Know which ones have sat down.",
+   "Rejected’s the stamp. Denied’s the letter.",
+   "Don’t check a copy against a copy. Go back to the card.",
+   "Three papers, one person, one day. And a very boring bill.",
+   "Four lines, before he takes off his coat."
+  ]
+ }
 }
