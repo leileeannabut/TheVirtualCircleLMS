@@ -5,12 +5,107 @@
  "slides": [
   {
    "layout": "cover",
-   "kicker": "EA / PA · Day 1",
-   "title": "Executive Assistant / Personal Assistant Training",
-   "subtitle": "Day 1",
+   "kicker": "EA / PA Suite · Lesson 1",
+   "title": "Somebody Already Did That",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "subtitle": "Mia books the dentist. It’s booked. She sends the flowers. They’ve been sent. Who’s doing her job?",
    "blocks": [],
-   "notes": "Hi, welcome to Day 1 of Executive Assistant / Personal Assistant Training.",
-   "part": "Two roles, side by side"
+   "part": "Week one",
+   "notes": "Welcome to the Executive Assistant and Personal Assistant course. It's Mia's first week with Maria Chen. And Maria runs a company in Boston, and it's got two hundred people in it, and she never sits down. And Mia's got a list, and she's so ready. So she books the dentist. And the lady says, she's already booked, dear. So Mia sends the flowers for Maria's mother. And the shop says, they went this morning. So Mia thinks, I'll get her coat from the cleaner's. And the coat's gone. And Maria says, thank you, Mia, you're wonderful! And Mia hasn't done a thing. By the end of this lesson, you'll know the two jobs. You'll know where each one works. You'll know where one stops. You'll know how to think, when it all goes wrong. You'll know who's in charge. And you'll know who's doing Mia's job."
+  },
+  {
+   "layout": "content",
+   "kicker": "The mystery",
+   "title": "Already Done",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "already-done",
+     "title": "Who’s doing Mia’s job?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you who's doing Mia's job, stop and take a guess."
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Who’s Doing Mia’s Job?",
+   "ask": "The dentist. The flowers. The coat. It’s all been done, and nobody’s said a word.",
+   "options": [
+    {
+     "text": "Maria does it herself, at night",
+     "say": "Hold on to that. She does send emails at 2:00 in the morning."
+    },
+    {
+     "text": "Somebody who’s got into her account",
+     "say": "Hold on to that. A thief who picks up the dry cleaning?"
+    },
+    {
+     "text": "Somebody who’s always done it",
+     "say": "Hold on to that. Wouldn’t Maria have SAID?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So who's doing Mia's job? Does Maria do it herself, at night? Is it somebody who's got into her account? Or is it somebody who's always done it? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "kicker": "Executive and Personal Assistant",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Maria says, “You’re wonderful, Mia!” Mia’s been here for four days. She hasn’t done anything yet."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Which job is it?",
+      "2. Whose world is it?",
+      "3. Where does it stop?",
+      "4. What do you do first?",
+      "5. Who’s in charge?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. Maria says that Mia's wonderful. And Mia's been here for four days, and she hasn't done anything yet. There are five clues. Which job is it? Whose world is it? Where does it stop? What do you do first? And who's in charge?"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "Two Lists",
+   "place": "Manila · Monday, 9:00 PM",
+   "art": {
+    "who": "mchen",
+    "mood": "happy",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“I need the board report,” says Maria. “And a cake for my niece. And the flight. And the DOG’s got an appointment.”"
+    },
+    {
+     "type": "p",
+     "text": "Mia draws a line down the page. “That’s two jobs,” she says. “Is it?” says Maria."
+    }
+   ],
+   "notes": "So it's the first call, and Maria's walking. She's always walking. And she says, I need the board report by Thursday. And I need a cake for my niece, and she's seven. And there's the flight to Denver. And the dog's got an appointment. And Mia's writing as fast as she can. And then she draws a line, down the middle of the page. And on one side, there's the report, and Denver. And on the other side, there's the cake, and the dog. And she says, that's two jobs. One's for your company, and one's for you. And Maria stops walking! And she says, is it? I've never thought about it. It all just gets done. And Mia writes that down, too, because it's a funny thing to say. It all just gets done. Who by?",
+   "say": [
+    {
+     "who": "mchen",
+     "text": "It all just gets DONE."
+    }
+   ],
+   "part": "Clue 1: Which job is it?"
   },
   {
    "layout": "content",
@@ -541,7 +636,58 @@
    "notes": "Highlighting how Executive Assistants handle persistent callers, they prioritize by requesting written submissions for assessment. This ensures efficiency and proper follow-up. Similarly, taking a message and promising prompt action maintains professionalism and responsiveness.\n\nSuch strategies demonstrate adaptability in managing unexpected challenges."
   },
   {
-   "layout": "section",
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Which Side of the Line?",
+   "ask": "“Could you find a birthday present for my niece?” Which job is that?",
+   "options": [
+    {
+     "text": "Executive assistant. It came from an executive",
+     "say": "So did the dog."
+    },
+    {
+     "text": "Personal assistant. It’s for her life, and not for the company",
+     "say": "She isn’t a client. She’s seven. She wants a dinosaur.",
+     "ok": true
+    },
+    {
+     "text": "Nobody’s. It’s a cake AND a present now",
+     "say": "It’s somebody’s. That’s the trouble. Whose?"
+    }
+   ],
+   "blocks": [],
+   "notes": "Could you find a birthday present for my niece? Which job is that?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "The Dentist",
+   "place": "Manila · Tuesday, 9:00 PM",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“She’s booked in,” says the dentist. “The gentleman called on Friday.” “Which gentleman?” “The nice one.”"
+    },
+    {
+     "type": "p",
+     "text": "At the flower shop, they say, “He always gets the yellow ones.”"
+    }
+   ],
+   "notes": "And on Tuesday, Mia starts on the second list. And she calls the dentist. And the lady says, she's booked in, the gentleman called on Friday. And Mia says, which gentleman? And the lady says, well, the nice one. And Mia calls the flower shop. And they say, oh, they've gone, he always gets the yellow ones, because her mother doesn't like the red. And there's nothing like that in the notes! There are policies, and there's a chart with boxes on it, and there's a rule about who can sign for what. The company's written down everything. And nobody's written down one word about the yellow ones. Because the company runs on rules. And the other half runs on something else. It runs on somebody knowing.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Which GENTLEMAN?"
+    }
+   ],
+   "part": "Clue 2: Whose world is it?"
+  },
+  {
+   "layout": "content",
    "kicker": "EA / PA",
    "title": "Typical Work Environment",
    "blocks": [
@@ -550,8 +696,7 @@
      "text": "Executive Assistants (EAs), Personal Assistants (PAs), and Virtual Assistants (VAs) operate in fast-paced, high-responsibility environments that require discretion, adaptability, and strong organizational skills. The work setting may vary, but expectations remain consistently high."
     }
    ],
-   "notes": "In roles such as Executive, Personal, and Virtual Assistants, adaptability and discretion are essential. These positions require strong organizational skills to support high-responsibility environments. Key points include:\n\n- High expectations and a demand for excellence are consistent across settings.\n- Assistants ensure seamless operations and smooth workflows despite challenges.\n- Maintaining confidentiality and managing multiple priorities is crucial.",
-   "part": "Where EAs and PAs work"
+   "notes": "In roles such as Executive, Personal, and Virtual Assistants, adaptability and discretion are essential. These positions require strong organizational skills to support high-responsibility environments. Key points include:\n\n- High expectations and a demand for excellence are consistent across settings.\n- Assistants ensure seamless operations and smooth workflows despite challenges.\n- Maintaining confidentiality and managing multiple priorities is crucial."
   },
   {
    "layout": "content",
@@ -679,7 +824,7 @@
    }
   },
   {
-   "layout": "section",
+   "layout": "content",
    "kicker": "EA / PA",
    "title": "EA vs PA Work Context",
    "blocks": [
@@ -854,7 +999,60 @@
    }
   },
   {
-   "layout": "section",
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Two Worlds",
+   "ask": "The company’s got a rule for it. The family’s got a habit. You’ve got one of each. What do you do with the habit?",
+   "options": [
+    {
+     "text": "Nothing. It isn’t a rule",
+     "say": "And on Sunday, her mother gets red ones."
+    },
+    {
+     "text": "Ask about it, and write it down, and keep it private",
+     "say": "It isn’t written anywhere. It’s only in somebody’s head. Heads go on holiday.",
+     "ok": true
+    },
+    {
+     "text": "Put it in the staff handbook",
+     "say": "Now 200 people know about her mother."
+    }
+   ],
+   "blocks": [],
+   "notes": "The company's got a rule for it. The family's got a habit. So what do you do with the habit?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "Two Cakes",
+   "place": "Boston · Wednesday, 6:00 PM",
+   "art": {
+    "who": "mchen",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "There are TWO dinosaur cakes at the door. They’re both paid for. One’s on the company’s card."
+    },
+    {
+     "type": "p",
+     "text": "“Who said that I could use that card?” thinks Mia. Nobody did. Nobody said that she couldn’t."
+    }
+   ],
+   "notes": "And on Wednesday, there are two cakes. They're both dinosaurs, and they're both green, and they're both paid for. And Maria thinks that it's funny. And Mia doesn't. Because she'd used the card that she was given, and it's the company's card. And it's a cake for a seven year old. And it's eighty four dollars, and somebody's going to have to explain that to an accountant. And nobody had said, this card's for this. Nobody had said, ask me first, if it's more than that. There isn't a line. She'd drawn one on her page, but there isn't a real one. And that's how it goes wrong, when one person's got both jobs. It isn't that anybody's bad. It's that nobody's ever said where it stops. And there's a second cake. So somebody else hasn't got a line, either.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Who said that I could use that CARD?"
+    }
+   ],
+   "part": "Clue 3: Where does it stop?"
+  },
+  {
+   "layout": "content",
    "kicker": "EA / PA",
    "title": "The EA vs. PA Spectrum: Operational Boundaries",
    "blocks": [
@@ -866,8 +1064,7 @@
      ]
     }
    ],
-   "notes": "Let's dive into the spectrum of roles between Executive Assistants and Personal Assistants. They don't operate in isolated silos but along a continuum of support. Understanding these operational boundaries is pivotal for effective risk management, ensuring clarity in roles, and maintaining professional sustainability. By recognizing these nuances, we can better appreciate the dynamic interplay between responsibilities and enhance our strategic approach to delegation and support.",
-   "part": "Boundaries and ethics"
+   "notes": "Let's dive into the spectrum of roles between Executive Assistants and Personal Assistants. They don't operate in isolated silos but along a continuum of support. Understanding these operational boundaries is pivotal for effective risk management, ensuring clarity in roles, and maintaining professional sustainability. By recognizing these nuances, we can better appreciate the dynamic interplay between responsibilities and enhance our strategic approach to delegation and support."
   },
   {
    "layout": "content",
@@ -1546,6 +1743,58 @@
    "notes": "This scenario emphasizes the importance of adaptability and efficient time management in a dynamic work environment."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Whose Card?",
+   "ask": "“Just put my son’s birthday party on the company card,” says the boss. “It’s easier.” What do you do?",
+   "options": [
+    {
+     "text": "Do it. The boss said so",
+     "say": "The boss won’t remember. The auditor will."
+    },
+    {
+     "text": "“I’d like to keep those apart. Can I use your own card? If not, I’ll ask finance.”",
+     "say": "You’re not saying no. You’re keeping your boss out of trouble.",
+     "ok": true
+    },
+    {
+     "text": "Pay for it yourself",
+     "say": "That’s very sweet. Now you’ve bought a bouncy castle."
+    }
+   ],
+   "blocks": [],
+   "notes": "Just put my son's birthday party on the company card, says the boss. It's easier! So what do you do?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "Nine O’Clock, All at Once",
+   "place": "Manila · Thursday, 9:00 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The report won’t open. Denver’s moved. There’s a man in the lobby. It’s all at once."
+    },
+    {
+     "type": "p",
+     "text": "Mia breathes in. “What’s urgent? What MATTERS?” She does the report. And the man in the lobby’s gone. “It’s been dealt with,” says the front desk."
+    }
+   ],
+   "notes": "And on Thursday, it all goes off at once. The report won't open, and it's for the board. And the flight to Denver's moved. And there's a man in the lobby, and nobody knows who he's come to see. And Mia's heart's going like a drum. And so she stops, and she breathes in, and she gets out a piece of paper. And she says, what's urgent? And what matters? And they're not the same thing! The report matters, and it's now. So she does that. And the flight matters, and it's tonight, so she gives it a time. And the man in the lobby's only loud. And by the time that she gets to him, he's gone. And she calls the front desk. And they say, oh, it's been dealt with. And Mia says, who by? And they say, by Bernard. As if she'd know.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Dealt with? Who BY?"
+    }
+   ],
+   "part": "Clue 4: What do you do first?"
+  },
+  {
    "layout": "content",
    "kicker": "Boundary, Stress & Strategic Thinking",
    "title": "Worked Example: Re-planning the Day",
@@ -1568,8 +1817,7 @@
      ]
     }
    ],
-   "notes": "Here's one way to handle the curveballs in the day-in-the-life schedule. The IT issue at nine: report it, work from local copies or attachments, and warn your executive if the ten o'clock materials are at risk. The new stakeholder at ten: forward the invite, share the agenda and materials, and check the room or link has space. The vendor wanting urgent approval at eleven: don't approve anything outside your authority. Get the facts and the deadline, and send your executive a one-line decision request.",
-   "part": "Thinking and deciding under pressure"
+   "notes": "Here's one way to handle the curveballs in the day-in-the-life schedule. The IT issue at nine: report it, work from local copies or attachments, and warn your executive if the ten o'clock materials are at risk. The new stakeholder at ten: forward the invite, share the agenda and materials, and check the room or link has space. The vendor wanting urgent approval at eleven: don't approve anything outside your authority. Get the facts and the deadline, and send your executive a one-line decision request."
   },
   {
    "layout": "content",
@@ -2039,6 +2287,57 @@
    "notes": "Let's dive into evaluating decision outcomes. Monitoring is crucial; track results against your key performance indicators. Use feedback loops to refine strategies. Stakeholder input and data provide insights for adjustments. Embrace continuous improvement by fostering a learning culture. High-level decision-making is iterative, so be adaptable to drive success."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Four Things at Once",
+   "ask": "It’s 9:00. There’s a contract due at noon, a newsletter, a ringing phone, and a birthday next month. What’s first?",
+   "options": [
+    {
+     "text": "The phone. It’s the loudest",
+     "say": "It’s a man who’d like to sell you a pen."
+    },
+    {
+     "text": "The contract. It matters, AND it’s today",
+     "say": "Then give the birthday a date. And let the pen go.",
+     "ok": true
+    },
+    {
+     "text": "The newsletter. It’s the easiest",
+     "say": "It’s 11:55. It’s a lovely newsletter."
+    }
+   ],
+   "blocks": [],
+   "notes": "It's nine o'clock. There's a contract due at noon, and a newsletter, and a ringing phone, and a birthday next month. So what's first?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "Who’s Bernard?",
+   "place": "Manila · Friday, 9:00 PM",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia gets the company’s chart. There’s Maria at the top. There are 200 boxes. There’s no Bernard."
+    },
+    {
+     "type": "p",
+     "text": "There’s a box that says “Executive Assistant: Mia.” And next to it, there’s a gap."
+    }
+   ],
+   "notes": "So on Friday, Mia goes and finds the chart. And there's Maria, at the top, and there's a line down to finance, and there's a line down to sales. And there are two hundred little boxes. And she looks in every one. And there isn't a Bernard. And there's a box that says, Executive Assistant, and it's got her name in it. And next to it, there's a space. And it isn't a box with nobody in it. It's only a gap, where the paper's white. And a chart tells you who asks who. It tells you who can say yes. So who does Bernard ask? And who does she ask, if she wants to ask Bernard? And she thinks about the yellow flowers. And she thinks, somebody's been doing this for a very long time. And it isn't on the page.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "200 boxes. No BERNARD."
+    }
+   ],
+   "part": "Clue 5: Who’s in charge?"
+  },
+  {
    "layout": "content",
    "kicker": "Operational Excellence",
    "title": "Operational Excellence Across EA, PA, and Hybrid Roles",
@@ -2049,8 +2348,7 @@
      "text": "Executive Assistants (EAs) operate within formal organizational structures, where success relies on understanding company policies, legal obligations, and standardized processes. Their decisions must align with institutional rules and accountability frameworks."
     }
    ],
-   "notes": "Operational excellence in EA roles is about mastering governance and institutional accountability. EAs function within formal structures, where their success hinges on understanding policies and legal obligations. They ensure decisions align with institutional rules, enhancing overall accountability.",
-   "part": "Operations and the chain of command"
+   "notes": "Operational excellence in EA roles is about mastering governance and institutional accountability. EAs function within formal structures, where their success hinges on understanding policies and legal obligations. They ensure decisions align with institutional rules, enhancing overall accountability."
   },
   {
    "layout": "content",
@@ -2196,7 +2494,7 @@
    "notes": "Operational excellence in hybrid roles is crucial due to the inherent risks they present, such as legal, financial, reputational, and personal challenges. Success lies in setting clear boundaries and exercising ethical judgment while managing both professional and personal responsibilities effectively."
   },
   {
-   "layout": "section",
+   "layout": "content",
    "kicker": "EA / PA",
    "title": "Command Hierarchy for Legal / Executive Assistants",
    "subtitle": "Corporate / Executive Setting",
@@ -2500,6 +2798,90 @@
    "notes": "The key roles of Executive Assistants, Legal Executive Assistants, Personal Assistants, and Hybrid roles are essential to managing various aspects of an executive's life. Executive Assistants primarily focus on business operations, project management, and stakeholder management. Legal Executive Assistants dedicate themselves to case management, legal documentation, and providing attorney support. Personal Assistants concentrate on personal life, household management, and family priorities, ensuring a harmonious balance. Hybrid roles integrate these spheres with strategic gatekeeping, effectively managing both business and personal demands."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Two People Say “Now”",
+   "ask": "Your boss wants the slides. Her partner wants you to pick up a parcel. They both say “now”. What do you do?",
+   "options": [
+    {
+     "text": "The partner. They live together",
+     "say": "She’s in front of the board. The slides say “DRAFT”."
+    },
+    {
+     "text": "The slides. Then tell the partner when you can do it, or who else could",
+     "say": "You know who you work for. And nobody’s left wondering.",
+     "ok": true
+    },
+    {
+     "text": "Hide",
+     "say": "They’ve both got your number."
+    }
+   ],
+   "blocks": [],
+   "notes": "Your boss wants the slides. Her partner wants you to pick up a parcel. And they both say, now. So what do you do?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "Your turn",
+   "title": "Ask Maria",
+   "ask": "You think that you know who it is. Don’t complain. Say what’s happened, and ask for a line. Turn all four lights green.",
+   "to": "Maria Chen",
+   "start": "Hi Maria, I think that two of us are doing the same job. ",
+   "checks": [
+    {
+     "label": "One thing that happened twice",
+     "any": "(cake|dentist|flower|coat)"
+    },
+    {
+     "label": "The name",
+     "any": "bernard"
+    },
+    {
+     "label": "Who does what",
+     "any": "(business|company|personal|split|who does|which)"
+    },
+    {
+     "label": "What you’re asking",
+     "any": "(could (you|we|i|the)|can (you|we|i|the)|would you|should (we|i))"
+    }
+   ],
+   "model": "There were two cakes on Wednesday, and the dentist was already booked. I think that it’s Bernard. Could the three of us talk, so we know who does the company’s things and who does your personal things?",
+   "blocks": [],
+   "notes": "Now it's your turn. Ask Maria. Say one thing that got done twice. Say who you think it is. Say that you'd like to know who does what. And ask if you can all talk. And don't make it a complaint. Nothing that you type here is sent or saved.",
+   "done": "“Oh my goodness,” she writes. “Has nobody told you about BERNARD?”",
+   "part": "What Mia did, and your turn"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "The Answer",
+   "place": "Boston · Friday, 10:00 AM",
+   "art": {
+    "who": "bernard",
+    "mood": "calm",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "He’s 71. He used to drive for Maria’s father. When her father died, he just… didn’t stop."
+    },
+    {
+     "type": "p",
+     "text": "“I didn’t like to say,” says Bernard. “I thought that you were here instead of me.”"
+    }
+   ],
+   "notes": "So here's the answer. It's Bernard. And he's seventy one, and he's got a very good coat. And he used to drive the car, for Maria's father. And he picked her up from school. And when her father died, everybody went back to the office. And Bernard thought, well, who's going to do the flowers? So he did the flowers. And he did the dentist, and he did the coat, and he did the dog. And that was twenty years ago. And nobody ever gave him a job title. And nobody ever told him that he had a job! Maria thought that he knew. And he'd seen a new name on an email, and it said, assistant. And he thought that that was it. He thought that Mia had come instead of him. So he'd been getting up earlier, and earlier, to do it all before she did. So that they'd see that he still could.",
+   "say": [
+    {
+     "who": "bernard",
+     "text": "I thought that you were here INSTEAD of me."
+    }
+   ],
+   "mood": "win"
+  },
+  {
    "layout": "content",
    "kicker": "Competency Evaluation",
    "title": "Confidentiality Sorting Challenge",
@@ -2643,8 +3025,7 @@
      ]
     }
    ],
-   "notes": "Before you practice, here are the points to remember. An EA supports the business. A PA supports the person. Hybrid roles need a written scope. Keep personal and business systems apart. Know your authority. Above it, escalate with the facts and the deadline. When the day changes, re-plan and say what moved and why. In a crisis, don't comment. Route the call and log it.",
-   "part": "Practice and Knowledge Check"
+   "notes": "Before you practice, here are the points to remember. An EA supports the business. A PA supports the person. Hybrid roles need a written scope. Keep personal and business systems apart. Know your authority. Above it, escalate with the facts and the deadline. When the day changes, re-plan and say what moved and why. In a crisis, don't comment. Route the call and log it."
   },
   {
    "layout": "practice",
@@ -2673,7 +3054,8 @@
      ]
     }
    ],
-   "notes": "Open the Skills Lab for this lesson's Practical. You'll sort EA, PA and hybrid tasks, classify information, decide what to do outside your authority, prioritize with the Eisenhower matrix, match gatekeeper responses, and write a reply to a persistent vendor that our AI coach scores. Aim for eighty percent, then come back for the Knowledge Check."
+   "notes": "Open the Skills Lab for this lesson's Practical. You'll sort EA, PA and hybrid tasks, classify information, decide what to do outside your authority, prioritize with the Eisenhower matrix, match gatekeeper responses, and write a reply to a persistent vendor that our AI coach scores. Aim for eighty percent, then come back for the Knowledge Check.",
+   "part": "Practicals and Knowledge Check"
   },
   {
    "layout": "kc",
@@ -2692,11 +3074,42 @@
    "notes": "This is your Knowledge Check for EA / PA Training Day 1. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
-   "layout": "content",
-   "kicker": "EA / PA",
-   "title": "Thank You!",
-   "blocks": [],
-   "notes": "Thank you for completing Day 1 of Executive Assistant / Personal Assistant training. Today we covered the differences between EA and PA roles, communication principles, professional standards and confidentiality, work environments, boundary and stress management, strategic thinking, and the command hierarchy. Review your notes from the activities and bring any questions to the next session."
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "A Line Down the Middle",
+   "place": "Boston · Monday, 9:00 AM",
+   "art": {
+    "who": "bernard",
+    "mood": "happy",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "There’s a new box on the chart. “Personal Assistant: Bernard.” He’s asked for a copy, for the wall."
+    },
+    {
+     "type": "p",
+     "text": "“You take the company,” he says. “I’ll take the dog.”"
+    }
+   ],
+   "notes": "Well done. So they all talked, and Maria cried a bit, and she said, but you're Bernard. And he said, yes. And now there's a line, right down the middle of the page. And Mia's got the board, and Denver, and the company's card. And Bernard's got the flowers, and the dog, and a card of his own. And there's a bit in the middle that's both, and there's a list for that, and they talk every morning. And there's a new box on the chart, and it's got his name in it. And he asked for a copy, and he put it on his wall. And they ate the second cake. And so it's all fine. It's lovely. Except that Mia's sent Maria a question, on Monday, and she hasn't had an answer. And she sent another one on Tuesday. And it's Thursday now, and there are thirty one questions. And there isn't one reply. And you'll find out in the next lesson.",
+   "say": [
+    {
+     "who": "bernard",
+     "text": "You take the company. I’ll take the DOG."
+    }
+   ]
   }
- ]
+ ],
+ "story": {
+  "question": "The dentist’s booked. The flowers have gone. There are two dinosaur cakes. Somebody’s doing Mia’s job, and they’re very good at it. Who is it?",
+  "clues": [
+   "Is it for the company, or for her?",
+   "Rules on one side. Habits on the other. Write them both down.",
+   "Say where it stops BEFORE you get there.",
+   "Urgent’s loud. Important’s quiet.",
+   "Who asks who? And who isn’t on the page?"
+  ]
+ }
 }

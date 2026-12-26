@@ -5,12 +5,106 @@
  "slides": [
   {
    "layout": "cover",
-   "kicker": "EA / PA Training",
-   "title": "EA / PA Training Day 3",
-   "subtitle": "Executive Assistant / Personal Assistant Training",
+   "kicker": "EA / PA Suite · Lesson 3",
+   "title": "Two Hundred Chairs",
+   "art": {
+    "who": "tomc",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "subtitle": "There’s a truck outside with 200 chairs in it. Everybody was at the meeting. Nobody ordered any chairs",
    "blocks": [],
-   "notes": "Welcome to Day 3 of our Executive Assistant and Personal Assistant training. Today, we'll focus on enhancing your skills to effectively support executives. Our aim is to empower you with the necessary tools and strategies to excel in your role.",
-   "part": "Executive communication and gatekeeping"
+   "part": "The truck",
+   "notes": "Welcome back. So there was a big meeting on Friday. And there were seven people in it, and it was a good one, and everybody agreed. And everybody went home happy. And it's Monday, and there's a truck. And there's a man with a clipboard, and he says, where do you want them? And they're chairs. They're orange. There are two hundred of them. And Tom does the money, and Tom's gone gray. And he says, who said yes to this? And Maria says, not me. And Tom says, not me. And there are seven people, and you ask them all, and every one of them says, not me. And they were all in the room! By the end of this lesson, you'll know how to guard a door. You'll know how to bring people with you. You'll know how to run a call. You'll know how to write down what was said. You'll know where the time goes. You'll know how to see it coming. And you'll know who ordered the chairs."
+  },
+  {
+   "layout": "content",
+   "kicker": "The mystery",
+   "title": "Where Do You Want Them?",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "two-hundred-chairs",
+     "title": "Who ordered the chairs?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you who ordered the chairs, stop and take a guess."
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Who Ordered the Chairs?",
+   "ask": "Seven people. One meeting. Two hundred orange chairs.",
+   "options": [
+    {
+     "text": "One of them did, and won’t say",
+     "say": "Hold on to that. Somebody’s looking at the floor."
+    },
+    {
+     "text": "The chair company’s pulled a fast one",
+     "say": "Hold on to that. They’ve got an email. It says “approved”."
+    },
+    {
+     "text": "Nobody did. But something SAID that they did",
+     "say": "Hold on to that. SomeTHING?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So who ordered the chairs? Did one of them do it, and they won't say? Has the chair company pulled a fast one? Or did nobody do it, but something said that they did? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "kicker": "Executive and Personal Assistant",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The driver’s got an email. It says, “As agreed on Friday.” It’s from Maria’s office. Mia sent it."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Who gets in?",
+      "2. Who agreed?",
+      "3. Was it a good call?",
+      "4. What was really said?",
+      "5. What could you have seen coming?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. The driver's got an email, and it says, as agreed on Friday. And it's from Maria's office. And it's Mia who sent it. There are five clues. Who gets in? Who agreed? Was it a good call? What was really said? And what could you have seen coming?"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "Somebody Got In",
+   "place": "Manila · Friday, 9:00 PM",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The meeting’s for six people. There’s a seventh. “Hello!” he says. “I’m from the CHAIRS!”"
+    },
+    {
+     "type": "p",
+     "text": "“Who let him in?” says Mia. She did. He’d said that it’d only take two minutes."
+    }
+   ],
+   "notes": "So let's go back to Friday. The meeting's for six people. It's about moving the office. And there's somebody extra, and he's got a lovely smile. And he says, hello, I'm from the chairs! And that's Mia's fault, a bit. Because he'd called on Thursday, and he'd called on Wednesday. And he'd said, it'll only take two minutes. And she'd felt bad for him. And she's supposed to have asked. Is there money in it? Is it a risk? Has it got to be Maria? Has it got to be now? And if it's four noes, then it's a no, and it can be a nice one. And you can say, send it to me, and I'll make sure that the right person sees it. But she'd said, all right, then. Two minutes. And so there he is. And he's brought a chair.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "…I did. He said TWO MINUTES."
+    }
+   ],
+   "part": "Clue 1: Who gets in?"
   },
   {
    "layout": "content",
@@ -511,6 +605,59 @@
    "notes": "In executive meetings, identify action owners and record deadlines accurately. Flag any legal exposure statements and note dissenting positions, which are particularly important in board settings. Capturing decisions is more vital than recording the discussion. Use a structured note format with a decision log, action tracker, and risk notes."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Only Two Minutes",
+   "ask": "“I need two minutes with your boss,” he says. “It’s about an exciting opportunity.” What do you say?",
+   "options": [
+    {
+     "text": "“She’s free at 3:00!”",
+     "say": "It’s 3:40. He’s got SLIDES."
+    },
+    {
+     "text": "“Send me one paragraph. If it’s right for her, I’ll come back to you by Friday.”",
+     "say": "You didn’t slam it. You just didn’t open it.",
+     "ok": true
+    },
+    {
+     "text": "“No.” Click",
+     "say": "He was from the bank."
+    }
+   ],
+   "blocks": [],
+   "notes": "I need two minutes with your boss, he says. It's about an exciting opportunity! So what do you say?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "He’s Very Good",
+   "place": "Boston · Friday, 9:20 AM",
+   "art": {
+    "who": "tomc",
+    "mood": "calm",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "He’s GOOD. He gives everybody a biscuit. “All the best offices have got these,” he says. “It’s only until Friday.”"
+    },
+    {
+     "type": "p",
+     "text": "“It IS Friday,” says Tom. And everybody laughs. Tom likes him."
+    }
+   ],
+   "notes": "And he's so good at it. He gives everybody a biscuit, first. And now they owe him something, and they don't even know. And he says, all of the best offices have got these. And nobody wants to be the other sort of office. And he says, it's only at this price until Friday. And Tom says, it is Friday! And everybody laughs, and they like him. And there isn't one lie in it, not quite. And you can see it working! And Mia's writing down who nods. And Tom's nodding. And there's a lady called Priya, and she isn't. She's got her arms crossed. And nodding isn't yes. It's only nodding. It means, I'm listening. It means, that's a nice biscuit. And then Maria says something, and it's quite quiet, and Mia's looking at Priya.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Nodding isn’t YES."
+    }
+   ],
+   "part": "Clue 2: Who agreed?"
+  },
+  {
    "layout": "content",
    "kicker": "Influencing & Persuading",
    "title": "Influencing and Persuading Skills",
@@ -524,8 +671,7 @@
      "text": "Influencing others means aligning their decisions with your goals while maintaining positive relationships. The core of persuasion lies in creating mutual benefit by helping others see the value in your perspective."
     }
    ],
-   "notes": "Influencing and persuading are essential skills for aligning others' decisions with your goals while maintaining positive relationships. The essence of persuasion is creating mutual benefit by highlighting the value of your perspective, which builds consensus and cooperation.",
-   "part": "Influence and emotional intelligence"
+   "notes": "Influencing and persuading are essential skills for aligning others' decisions with your goals while maintaining positive relationships. The essence of persuasion is creating mutual benefit by highlighting the value of your perspective, which builds consensus and cooperation."
   },
   {
    "layout": "content",
@@ -832,6 +978,59 @@
    "notes": "Emotional intelligence helps with stress management and resilience. A positive mindset and stronger emotional awareness help us tackle challenges. Problem-solving, adaptability, physical health and self-care, strong relationships, and gratitude all turn stress into growth. Seeking professional help when needed is important to maintain balance and well-being."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "She’s Gone Quiet",
+   "ask": "You’re telling the team about a new system. Everybody’s nodding. One person’s gone very quiet. What do you do?",
+   "options": [
+    {
+     "text": "Carry on. It’s six against one",
+     "say": "She’s the one who has to USE it."
+    },
+    {
+     "text": "“You’ve gone quiet. What are you worried about?”",
+     "say": "It takes ten seconds. It saves a month.",
+     "ok": true
+    },
+    {
+     "text": "Say it again, louder",
+     "say": "She heard you. That’s why she’s quiet."
+    }
+   ],
+   "blocks": [],
+   "notes": "You're telling the team about a new system, and everybody's nodding. And one person's gone very quiet. So what do you do?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "You’re on Mute",
+   "place": "Boston · Friday, 9:31 AM",
+   "art": {
+    "who": "mchen",
+    "mood": "calm",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "There’s a leaf blower outside. Somebody’s eating crisps. And Maria’s got her back to the microphone."
+    },
+    {
+     "type": "p",
+     "text": "She says her sentence. It’s nine words. Mia hears about seven of them."
+    }
+   ],
+   "notes": "And now listen to that call. There's a man outside, with a leaf blower. And somebody's eating crisps, and they're not on mute, so it's like walking on gravel. And Maria's got up, to look at the chair. And so she's got her back to the microphone. And it's then that she says it. It's one sentence, and it's nine words long. And Mia hears about seven of them. And if she'd stopped them there, and said, sorry, Maria, could you say that again? Then there wouldn't be a truck. It's five seconds. And it's a bit embarrassing. And she thinks, well, it's all right. It's recording. And there's that little robot, in the corner of the screen, and it's writing everything down. It'll have got it. It always gets it.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "It’s all right. The ROBOT’s got it."
+    }
+   ],
+   "part": "Clue 3: Was it a good call?"
+  },
+  {
    "layout": "content",
    "kicker": "Productivity Tools",
    "title": "Core Systems Oversight",
@@ -850,8 +1049,7 @@
      ]
     }
    ],
-   "notes": "Core systems oversight means managing essential tasks for smooth operations: shared drives, SaaS subscription audits, password vaults, expense tracking, and renewals. Legal executive assistants also maintain case management software, track court e-filing accounts, and ensure document retention compliance.",
-   "part": "Productivity tools and virtual meetings"
+   "notes": "Core systems oversight means managing essential tasks for smooth operations: shared drives, SaaS subscription audits, password vaults, expense tracking, and renewals. Legal executive assistants also maintain case management software, track court e-filing accounts, and ensure document retention compliance."
   },
   {
    "layout": "content",
@@ -1391,6 +1589,57 @@
    "notes": "After the call, send a concise summary with action items and deadlines, update calendars and trackers, follow up with promised materials, and flag critical issues to the executive immediately. Legal EAs ensure notes are accurate and securely stored. Tracking recurring issues helps propose process improvements."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "You Didn’t Catch It",
+   "ask": "The boss says something important, and there’s a noise. You didn’t catch it. What do you do?",
+   "options": [
+    {
+     "text": "Nod",
+     "say": "You’ve just agreed to something. Would you like to know what?"
+    },
+    {
+     "text": "“Can I read that back? I’ve got: we’re NOT moving in May. Is that right?”",
+     "say": "It’s five seconds. Everybody’s glad. Nobody else heard it, either.",
+     "ok": true
+    },
+    {
+     "text": "Look at the recording next week",
+     "say": "It’s got a leaf blower on it, too."
+    }
+   ],
+   "blocks": [],
+   "notes": "The boss says something important, and there's a noise, and you didn't catch it. So what do you do?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "As Agreed",
+   "place": "Manila · Friday, 11:00 PM",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It’s late. The robot’s sent its notes. There are four pages. “Decision: ordering the 200 chairs.”"
+    },
+    {
+     "type": "p",
+     "text": "It’s so neat. It’s got bullet points. So she copies it, and she sends it. “As agreed on Friday.”"
+    }
+   ],
+   "notes": "And it's eleven o'clock on Friday night. And the robot's sent its notes, and they're beautiful. There are four pages, and there are headings. And it says, decision. And it says, we're now ordering the two hundred chairs. And Mia thinks, are we? Good. And it's got bullet points! And when a thing's got bullet points, you believe it. So she copies it out, and she puts, as agreed on Friday. And she sends it to all seven of them, and she sends it to the man with the biscuits. And nobody writes back. And you'd think that seven people would read it. But they'd all been there! They knew what they'd said. So why would you read it? And it's all in there. It's got who, and it's got what, and it's got when. It's a perfect set of minutes. It's only got one letter wrong.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "“As AGREED on Friday.” Send."
+    }
+   ],
+   "part": "Clue 4: What was really said?"
+  },
+  {
    "layout": "content",
    "kicker": "Executive Note Taking",
    "title": "Types of Meeting Documentation",
@@ -1413,8 +1662,7 @@
      ]
     }
    ],
-   "notes": "Executive-level note-taking has three main types. Informal notes are internal and capture quick actions. Formal minutes are a structured record for board meetings, legal matters, compliance, and governance. Executive brief summaries are a one-page strategic recap of objectives, key points, decisions, risks, and next steps.",
-   "part": "Notes, transcripts and minutes"
+   "notes": "Executive-level note-taking has three main types. Informal notes are internal and capture quick actions. Formal minutes are a structured record for board meetings, legal matters, compliance, and governance. Executive brief summaries are a one-page strategic recap of objectives, key points, decisions, risks, and next steps."
   },
   {
    "layout": "content",
@@ -1685,6 +1933,58 @@
    "notes": "Before using AI transcription, verify that company policy permits AI tools, ensure NDA compliance, and obtain client consent if necessary. Check data retention settings and whether storage is cloud or local. Legal EAs must take extra care with privileged communications, litigation strategy, and medical or financial data."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "The Robot’s Notes",
+   "ask": "The AI’s written up the meeting. It looks perfect. What do you do before you send it?",
+   "options": [
+    {
+     "text": "Change the font",
+     "say": "It’s a beautiful font. It’s a beautiful mistake."
+    },
+    {
+     "text": "Read it against your own notes. Check every name, number and DECISION",
+     "say": "It types faster than you. It wasn’t in the room.",
+     "ok": true
+    },
+    {
+     "text": "Send it. That’s what it’s for",
+     "say": "Where would you like the chairs?"
+    }
+   ],
+   "blocks": [],
+   "notes": "The A I's written up the meeting, and it looks perfect. So what do you do before you send it?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "Where Did the Time Go?",
+   "place": "Manila · Monday, 9:00 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "On Friday, Mia was awake for 19 hours. She’d written the notes at the END of it. She looks at her time log."
+    },
+    {
+     "type": "p",
+     "text": "“Check minutes: 0.1.” Six minutes. For seven people, and $46,000."
+    }
+   ],
+   "notes": "And so on Monday, Mia looks at her own Friday. She keeps a time log, now. You put down what you did, in little blocks of six minutes. And it's all there. There's an hour on the flights, and there's an hour on a color for the calendar. And she'd got up at four in the morning, and she did the notes at eleven at night. And it says, check minutes, point one. That's six minutes. And the chairs were forty six thousand dollars. And she'd spent an hour on a color! And that's the thing about time. It isn't that she hadn't got any. She'd given it to the wrong things. So she'd done the easy ones when she was fresh, and she'd done the one that mattered when she couldn't see straight.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Color for the calendar: 1 hour. Check minutes: 6 MINUTES."
+    }
+   ],
+   "part": "Where the time goes"
+  },
+  {
    "layout": "content",
    "kicker": "Time Management",
    "title": "Time Management",
@@ -1694,8 +1994,7 @@
      "text": "Time management boosts productivity, reduces stress, and helps achieve personal and professional goals through clear goal-setting, task prioritization, and effective strategies."
     }
    ],
-   "notes": "Time management is essential for enhancing productivity and minimizing stress, helping you reach personal and professional goals. Setting clear goals, prioritizing tasks, and using effective strategies all help you manage time more efficiently.",
-   "part": "Time management and tracking"
+   "notes": "Time management is essential for enhancing productivity and minimizing stress, helping you reach personal and professional goals. Setting clear goals, prioritizing tasks, and using effective strategies all help you manage time more efficiently."
   },
   {
    "layout": "content",
@@ -2771,6 +3070,35 @@
    "notes": "Standardize formatting and use consistent naming conventions such as 'Last Name, First Name – Company'. Use CRM tools like HubSpot or Zoho, include notes on last communication and preferred contact methods, and back up regularly so contacts aren't lost."
   },
   {
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "Who Would Have Known?",
+   "place": "Boston · Monday, 9:30 AM",
+   "art": {
+    "who": "tomc",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“If anybody’d ASKED me,” says Tom, “I’d have said that there’s no money for chairs.” Nobody asked him."
+    },
+    {
+     "type": "p",
+     "text": "“And if anybody’d asked ME,” says Priya, “the new office comes with chairs in it.”"
+    }
+   ],
+   "notes": "And they're all standing in the car park now, looking at the chairs. And Tom says, if anybody'd asked me, I'd have told them that there's no money for chairs. And Priya says, well, if anybody'd asked me, the new office has got chairs. It comes with them. And they look at each other. And every one of them had a little piece of it. And nobody had put it together. And that's the big job. It isn't doing what you're told, one thing after another. It's standing back, and it's saying, who's this going to touch? If somebody buys two hundred chairs, then who's got to pay? And where do they go? And who's going to be surprised? You don't have to know the answers. You've only got to ask who does. And Mia looks at the robot's notes again. And she gets out her own.",
+   "say": [
+    {
+     "who": "tomc",
+     "text": "If anybody’d ASKED me…"
+    }
+   ],
+   "part": "Clue 5: What could you have seen coming?"
+  },
+  {
    "layout": "content",
    "kicker": "Strategic Thinking",
    "title": "What Is Strategic Thinking?",
@@ -2784,8 +3112,7 @@
      "text": "For Executive, Personal, and Legal Executive Assistants, strategic thinking means you don’t just complete assignments — you understand why they matter."
     }
    ],
-   "notes": "Strategic thinking is understanding how today's actions affect future outcomes, looking beyond immediate tasks to see how decisions, timing, people, and resources connect to long-term goals. For assistants, it means not just completing tasks but understanding why they matter.",
-   "part": "Strategic thinking and team support"
+   "notes": "Strategic thinking is understanding how today's actions affect future outcomes, looking beyond immediate tasks to see how decisions, timing, people, and resources connect to long-term goals. For assistants, it means not just completing tasks but understanding why they matter."
   },
   {
    "layout": "content",
@@ -3356,6 +3683,89 @@
    "notes": "Strategic thinking in cross-functional support harmonizes people, priorities, and processes so departments move in the same direction. It minimizes friction and risk while protecting executive time."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "One Small Change",
+   "ask": "“Move the launch up by a week,” says the boss. “It’s only a week.” What do you do first?",
+   "options": [
+    {
+     "text": "Move it",
+     "say": "The boxes aren’t printed. The website isn’t built. Happy launch!"
+    },
+    {
+     "text": "Find out who it touches: the printer, the website, the money. Then go back with what it’d take",
+     "say": "She can still say yes. Now she’ll know what to.",
+     "ok": true
+    },
+    {
+     "text": "Say that it’s impossible",
+     "say": "It might not be. You haven’t asked anybody."
+    }
+   ],
+   "blocks": [],
+   "notes": "Move the launch up by a week, says the boss. It's only a week! So what do you do first?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "Your turn",
+   "title": "Own It",
+   "ask": "The minutes went out from you. Your own notes say something else. Tell Maria. The bottom line goes first. Turn all four lights green.",
+   "to": "Maria Chen",
+   "start": "Hi Maria, the chairs were my mistake. ",
+   "checks": [
+    {
+     "label": "What went wrong",
+     "any": "(transcript|minutes|notes|robot|recording|\\bai\\b)"
+    },
+    {
+     "label": "The word that was wrong",
+     "any": "\\bnot\\b.*|\\bnow\\b"
+    },
+    {
+     "label": "What you’ve done about it",
+     "any": "(called|asked|spoke|told|emailed|return|refund|take them back)"
+    },
+    {
+     "label": "What you’ll do from now on",
+     "any": "(from now on|next time|always|every|before i send)"
+    }
+   ],
+   "model": "The AI transcript wrote “now ordering” when you said “not ordering”, and I sent the minutes without checking them. I’ve called the chair company, and they’ll take them back for $300. From now on, I’ll check every decision against my own notes before I send anything.",
+   "blocks": [],
+   "notes": "Now it's your turn. Tell Maria, and put the bottom line first. Say what went wrong. Say which word it was. Say what you've already done about it. And say what you'll do from now on. And don't blame the robot. It never said that it was in the room. Nothing that you type here is sent or saved.",
+   "done": "“Three hundred dollars,” says Maria. “It’s the cheapest lesson that we’ve ever bought.”",
+   "part": "What Mia did, and your turn"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "The Answer",
+   "place": "Boston · Monday, 10:00 AM",
+   "art": {
+    "who": "mia",
+    "mood": "calm"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia plays the recording. There’s the leaf blower. There’s the crisps. And there’s Maria. “We’re NOT ordering the 200 chairs.”"
+    },
+    {
+     "type": "p",
+     "text": "And the robot wrote, “We’re NOW ordering the 200 chairs.” Not. Now. It’s ONE LETTER."
+    }
+   ],
+   "notes": "So here's the answer. Nobody ordered them. And Mia finds the recording, and she plays it, and they all stand round. And there's the leaf blower, and there's somebody's crisps. And there's Maria, a long way off, with her back to the microphone. And she says, we're not ordering the two hundred chairs. And there's the robot's page. And it says, we're now ordering the two hundred chairs. Not. Now. It's one letter! And it's the whole thing, turned upside down. And it had looked so neat. And in Mia's own notes, in her own terrible writing, at nine thirty one, it says, M C, no chairs, question mark. She'd known! She'd had it on the page the whole time. And she'd believed the one with the bullet points.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Not. Now. It’s ONE LETTER."
+    }
+   ],
+   "mood": "win"
+  },
+  {
    "layout": "content",
    "kicker": "Executive Decision Simulation",
    "title": "Executive Decision Simulation: Activity Instructions",
@@ -3505,7 +3915,7 @@
     }
    ],
    "notes": "Open the Skills Lab for this lesson's Practical. You'll choose the best BLUF email, sort what belongs in minutes, convert time into tenths, sort billable and non-billable work, spot video-call mistakes, match influence principles, and write meeting minutes that our AI coach scores. Aim for eighty percent, then come back for the Knowledge Check.",
-   "part": "Practice and Knowledge Check"
+   "part": "Practicals and Knowledge Check"
   },
   {
    "layout": "practice",
@@ -3550,11 +3960,42 @@
    "notes": "This is your Knowledge Check for EA / PA Training Day 3. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
-   "layout": "section",
-   "kicker": "EA / PA Training",
-   "title": "Thank You!",
-   "blocks": [],
-   "notes": "Thank you for your participation in Day 3. Today we covered communication and gatekeeping, virtual meetings and transcription, time management, travel and calendar management, and strategic thinking. Bring your simulation recommendations to the next session."
+   "layout": "scene",
+   "kicker": "Executive and Personal Assistant",
+   "title": "One Orange Chair",
+   "place": "Boston · A week after",
+   "art": {
+    "who": "tomc",
+    "mood": "happy",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The chairs went back. All but one. Tom’s kept it. It’s REALLY comfortable."
+    },
+    {
+     "type": "p",
+     "text": "And now every meeting ends the same way. “Mia, read us back what we’ve said.”"
+    }
+   ],
+   "notes": "Well done. So they took the chairs back, and it was three hundred dollars, and the man with the biscuits was very decent about it. And there's one that didn't go back. And it's in Tom's office, and he says that it's evidence. And it's really comfortable. And now, at the end of every meeting, there's a minute. And Maria says, Mia, read us back what we've decided. And she reads it out loud, and people say, no, no, it was June! And they fix it, there and then, while they're all still in the room. And the robot still does the typing. And Mia does the knowing. And then it's January, and it's the first day of the year, and the computer sends out birthday cards. And there are forty one clients who've got a birthday today. All of them. On the same day. And you'll find out in the next lesson.",
+   "say": [
+    {
+     "who": "tomc",
+     "text": "I’m keeping it. It’s EVIDENCE."
+    }
+   ]
   }
- ]
+ ],
+ "story": {
+  "question": "Seven people were in the meeting. Nobody ordered any chairs. And there’s a truck outside with 200 of them, and an email that says “as agreed”. Who ordered them?",
+  "clues": [
+   "Four questions. Four noes. One nice no.",
+   "Nodding isn’t yes.",
+   "“Can I read that back?”",
+   "It types faster than you. It wasn’t in the room.",
+   "Who’s this going to touch? Ask THEM."
+  ]
+ }
 }
