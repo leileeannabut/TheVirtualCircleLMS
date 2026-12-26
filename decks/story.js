@@ -124,6 +124,13 @@
         neil: { name: 'Neil', skin: '#9a6748', shade: '#7d5037', hair: '#1f1816', top: '#6a6f78', long: 0, day: 1 },
         nora: { name: 'Nora', skin: '#e8bd98', shade: '#cb9d79', hair: '#a34a2a', top: '#3d5c42', long: 1, day: 1 },
         russ: { name: 'Russell', skin: '#e2b48d', shade: '#c4956f', hair: '#6b5a48', top: '#8a4b34', long: 0, day: 1 },
+        // Intellectual Property Law
+        abara: { name: 'Mr. Abara', skin: '#6f4630', shade: '#573423', hair: '#181311', top: '#30475e', long: 0, glasses: 1, day: 1 },
+        juniper: { name: 'Juniper', skin: '#efc9a8', shade: '#d4aa87', hair: '#c0572f', top: '#4f8a5b', long: 1, day: 1 },
+        bo: { name: 'Bo', skin: '#d3a077', shade: '#b5825b', hair: '#3a2a22', top: '#c9a13b', long: 0, day: 1 },
+        wes: { name: 'Wes', skin: '#a8734f', shade: '#8b5c3d', hair: '#231a16', top: '#5a3d2b', long: 0, day: 1 },
+        gil: { name: 'Gil', skin: '#e3b792', shade: '#c5987a', hair: '#8c8c92', top: '#466d8f', long: 0, glasses: 1, day: 1 },
+        dumont: { name: 'Mrs. Dumont', skin: '#9c6a4a', shade: '#7f5338', hair: '#c9c9cf', top: '#b3372f', long: 0, day: 1 },
         arturo: { name: 'Mr. Reyes', skin: '#b98259', shade: '#9c6a45', hair: '#c9ccd3', top: '#5a7d4f', long: 0, day: 1 },
         nadia: { name: 'Nadia', skin: '#cf9a6e', shade: '#b27f55', hair: '#1f1512', top: '#c8506a', long: 1, day: 1 },
         calloway: { name: 'Ms. Calloway', skin: '#f0cdb2', shade: '#d6ae91', hair: '#a9552c', top: '#2b4a6f', long: 0, blazer: 1, glasses: 1, day: 1 },
