@@ -60,6 +60,16 @@
         // Agentic AI: Bright Nest, a cleaning company
         dina: { name: 'Dana', skin: '#8d5a3c', shade: '#74472d', hair: '#1b1210', top: '#37a3a5', long: 0, crop: 1, day: 1 },
         whitlock: { name: 'Mrs. Whitlock', skin: '#f3d3bd', shade: '#d9b39b', hair: '#eceef2', top: '#9d86c9', long: 0, glasses: 1, day: 1 },
+        // Customer Support: Nimbus, smart things for the home
+        leona: { name: 'Leona', skin: '#6f4630', shade: '#583523', hair: '#15100e', top: '#d9445f', long: 0, crop: 1, blazer: 1, glasses: 1, day: 1 },
+        bell: { name: 'Mr. Bell', skin: '#f0cdb2', shade: '#d6ae91', hair: '#dfe2e8', top: '#4c6b8a', long: 0, glasses: 1, day: 1 },
+        joy: { name: 'Joy', skin: '#f0cdb2', shade: '#d6ae91', hair: '#8a5a2b', top: '#f2b632', long: 1, day: 1 },
+        hank: { name: 'Hank', skin: '#e3b08c', shade: '#c79070', hair: '#6b6f7a', top: '#8c3b2e', long: 0, crop: 1, day: 1 },
+        // E-commerce: Linden & Loom
+        wren: { name: 'Wren', skin: '#f3d3bd', shade: '#d9b39b', hair: '#c0452b', top: '#6f8f5f', long: 1, day: 1 },
+        milo: { name: 'Milo', skin: '#8d5a3c', shade: '#74472d', hair: '#1a1210', top: '#c98a2b', long: 0, crop: 1, day: 1 },
+        selma: { name: 'Selma', skin: '#dca67c', shade: '#c08a61', hair: '#3a2218', top: '#5a57c9', long: 1, day: 1 },
+        bea: { name: 'Bea', skin: '#cf9a6e', shade: '#b27f55', hair: '#2a1a14', top: '#efefef', long: 0, day: 1 },
         arturo: { name: 'Mr. Reyes', skin: '#b98259', shade: '#9c6a45', hair: '#c9ccd3', top: '#5a7d4f', long: 0, day: 1 },
         nadia: { name: 'Nadia', skin: '#cf9a6e', shade: '#b27f55', hair: '#1f1512', top: '#c8506a', long: 1, day: 1 },
         calloway: { name: 'Ms. Calloway', skin: '#f0cdb2', shade: '#d6ae91', hair: '#a9552c', top: '#2b4a6f', long: 0, blazer: 1, glasses: 1, day: 1 },
