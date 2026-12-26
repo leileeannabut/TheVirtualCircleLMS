@@ -5,11 +5,107 @@
  "slides": [
   {
    "layout": "cover",
-   "kicker": "EA / PA",
-   "title": "Calendar Management Training",
+   "kicker": "Calendar Management · Story lesson",
+   "title": "Where Was Maria?",
+   "art": {
+    "who": "mia",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "subtitle": "Calendar management: two people are waiting for her at 2:00. She isn’t with either of them",
    "blocks": [],
-   "notes": "Welcome to Calendar Management Training. Today we will look at how to set up and run a calendar so that meetings, deadlines and personal commitments all fit together. By the end of the session you should be able to manage a calendar confidently on behalf of yourself and the people you support.",
-   "part": "Calendar basics and setup"
+   "part": "Two o’clock",
+   "notes": "Welcome to calendar management. This is a calendar, and it's beautiful. It belongs to a woman called Maria, and she runs a company. And Mia's been looking after it for a month. It's blue, and it's green, and there isn't one empty box. And it's Thursday, at two o'clock. And there's an investor waiting for Maria. And there's a man called Sam waiting for her, too. So somebody's booked her twice, and that's bad enough. But she isn't with the investor. And she isn't with Sam. And she isn't picking up her phone. And the calendar says that she's in both places. By the end of this lesson, you'll know what a calendar's really for. You'll know what goes in it, and what goes in first. You'll know what to do when two things want the same hour. You'll know how to look after it. And you'll know where Maria was."
+  },
+  {
+   "layout": "content",
+   "kicker": "The mystery",
+   "title": "Two People, One Chair",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "where-was-maria",
+     "title": "Where was Maria?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you where Maria was, stop and take a guess."
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Where Was Maria?",
+   "ask": "It’s Thursday, at 2:00. The calendar says that she’s in two meetings. She’s in neither.",
+   "options": [
+    {
+     "text": "She forgot",
+     "say": "Hold on to that. She got three reminders. They went ping, ping, ping."
+    },
+    {
+     "text": "She’s stuck in another meeting",
+     "say": "Hold on to that. The one before finished at 1:15."
+    },
+    {
+     "text": "She’s somewhere that isn’t on the calendar",
+     "say": "Hold on to that. But EVERYTHING’S on the calendar. That’s the whole point."
+    }
+   ],
+   "blocks": [],
+   "notes": "So where was Maria? Did she forget? Is she stuck in another meeting? Or is she somewhere that isn't on the calendar? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "kicker": "Calendar Management",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It’s the third Thursday that this has happened. The investor’s looking at his watch."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. What’s it for?",
+      "2. What goes in it?",
+      "3. What goes in first?",
+      "4. What if two things want one hour?",
+      "5. Who’s looking after it?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. It's the third Thursday that this has happened. And the investor's looking at his watch. There are five clues. What's it for? What goes in it? What goes in first? What if two things want the same hour? And who's looking after it?"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Calendar Management",
+   "title": "Full",
+   "place": "Manila · Monday, 9:00 PM",
+   "art": {
+    "who": "mia",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia shows her mother the calendar. There isn’t one white box. “Look! It’s FULL!”"
+    },
+    {
+     "type": "p",
+     "text": "“So’s my handbag,” says her mother. “I can never find anything in it.”"
+    }
+   ],
+   "notes": "So let's go back to Monday. And Mia shows her mother the calendar. And she's so proud of it. Look, she says! It's full! And her mother looks at it, and she says, so's my handbag. I can never find anything in it. And Mia thinks that she's missed the point. And she hasn't. Because a calendar isn't there to be full. It's a promise. Every little box says, I'll be here. And if there are too many of them, then some of them are lies. You can put a woman in two chairs, on a screen. The screen doesn't mind. It's only on Thursday, at two o'clock, that somebody finds out.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Look! It’s FULL!"
+    }
+   ],
+   "part": "Clue 1: What’s it for?"
   },
   {
    "layout": "content",
@@ -22,26 +118,6 @@
     }
    ],
    "notes": "The training aims to help participants master calendar management, enhancing productivity, organization, and time management skills. By the end, they will effectively use digital calendars, implement time-blocking strategies, manage recurring events, and overcome common workflow obstacles."
-  },
-  {
-   "layout": "content",
-   "kicker": "Calendar Management",
-   "title": "Training Agenda",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "The Basics of Calendar Management",
-      "Calendar Organization and Setup",
-      "Scheduling Best Practices",
-      "Managing Interruptions and Flexibility",
-      "Advanced Calendar Techniques",
-      "Time Management Strategies",
-      "Troubleshooting Common Challenges"
-     ]
-    }
-   ],
-   "notes": "Here is our agenda for today. We start with the basics of calendar management and how to organize and set up a calendar, then move into scheduling best practices and handling interruptions. We finish with advanced techniques, time management strategies and how to troubleshoot common challenges."
   },
   {
    "layout": "content",
@@ -168,12 +244,56 @@
    "notes": "To create an event in Google Calendar:\nOpen Google Calendar.\nClick the \"+\" button (Create) in the top-left corner.\nEnter event details:\n- Title (Meeting with Client, Team Training, etc.)\n- Date & Time (choose the correct date and duration)\n- Location (Office, Zoom link, Google Meet, etc.)\n- Guests (add email addresses to send invites)\n- Description (agenda, case details, notes, etc.)\nClick \"Save\" and send invitations if required."
   },
   {
-   "layout": "section",
-   "kicker": "EA / PA",
-   "title": "Calendar Organization and Setup",
-   "subtitle": "Setting up and organizing a calendar efficiently can help you stay on top of your tasks and make sure you don't miss any important deadlines or events.",
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "A Good Week",
+   "ask": "Which one’s a good calendar?",
+   "options": [
+    {
+     "text": "The one with no white boxes",
+     "say": "It’s a handbag."
+    },
+    {
+     "text": "The one where everything in it will really happen",
+     "say": "It’s a promise. You can lean on it.",
+     "ok": true
+    },
+    {
+     "text": "The one with the most colors",
+     "say": "It’s a very pretty handbag."
+    }
+   ],
    "blocks": [],
-   "notes": "Effectively setting up and organizing a calendar can keep you on track with your tasks, ensuring that you don't overlook any crucial deadlines or events."
+   "notes": "So which one's a good calendar?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Calendar Management",
+   "title": "Call J.",
+   "place": "Manila · Tuesday, 9:00 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "There’s a box on Wednesday, at ten. It says, “Call J.” Mia looks at it for a long time."
+    },
+    {
+     "type": "p",
+     "text": "Maria knows eleven people called J. One of them’s a dog."
+    }
+   ],
+   "notes": "And there's a box, on Wednesday, at ten. And it says, call J. And that's all. And Mia looks at it. Who's J? What's the number? Who's calling whom? And Maria knows eleven people whose names begin with J. And one of them's a dog. And whoever wrote it knew just what it meant, for about an hour. So now every box has to pass a test. Could a stranger do it? Who, and what, and where, and the link. And there are only four colors, and each one's got a job. And there's one more thing. When Mia started, she'd asked Maria, what goes in here? And Maria had said, oh, just work. And Mia had written that down. Just work.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "“Call J.” …Which J?"
+    }
+   ],
+   "part": "Clue 2: What goes in it?"
   },
   {
    "layout": "content",
@@ -296,30 +416,6 @@
   {
    "layout": "content",
    "kicker": "Organization and Setup",
-   "title": "Step-by-Step Guide",
-   "blocks": [
-    {
-     "type": "h",
-     "text": "7. Set Reminders"
-    },
-    {
-     "type": "p",
-     "text": "Setting reminders is an effective method for time management and organization, helping to ensure important tasks or events, such as appointments and deadlines, are not overlooked."
-    },
-    {
-     "type": "list",
-     "items": [
-      "Digital reminders are alerts set on electronic devices like smartphones, tablets, or computers.",
-      "Voice reminders allow you to create task notifications by speaking, using various apps and smart devices.",
-      "Physical Reminders: These can include sticky notes, written agendas, planners, or any tangible object you use to note important tasks."
-     ]
-    }
-   ],
-   "notes": "Establishing reminders is a powerful strategy for managing time and staying organized. It helps ensure that important tasks or events, including appointments and deadlines, are not missed."
-  },
-  {
-   "layout": "content",
-   "kicker": "Organization and Setup",
    "title": "Step-by-Step Guide (continued)",
    "blocks": [
     {
@@ -332,65 +428,6 @@
     }
    ],
    "notes": "Being adaptable in managing your calendar is vital for successful time management. It facilitates adjustments to evolving situations while ensuring organization and productivity are upheld. Although having a structure is important, an inflexible schedule can lead to stress when unforeseen events occur. Embracing flexibility enables you to handle interruptions with minimal effect on your overall objectives."
-  },
-  {
-   "layout": "content",
-   "kicker": "Organization and Setup",
-   "title": "Tips for Managing Reminders",
-   "blocks": [
-    {
-     "type": "cards",
-     "items": [
-      {
-       "title": "Avoid Overloading",
-       "text": "Too many reminders can become overwhelming, so prioritize and categorize them (e.g., work-related, personal, urgent)."
-      },
-      {
-       "title": "Use Multiple Platforms",
-       "text": "If necessary, use a combination of digital and physical reminders for added effectiveness."
-      },
-      {
-       "title": "Review Regularly",
-       "text": "Check your reminders often to ensure they're still relevant and accurate. Clear out completed or outdated tasks to keep your system efficient."
-      }
-     ]
-    }
-   ],
-   "notes": "Prevent overwhelm: excessive reminders can be daunting, so it's essential to prioritize and categorize them, such as by work-related, personal, or urgent matters.\n\nUtilize various platforms: when needed, employ a mix of digital and physical reminders to enhance effectiveness.\n\nConduct regular reviews: frequently review your reminders to verify their relevance and accuracy. Remove completed or outdated tasks to maintain the efficiency of your system."
-  },
-  {
-   "layout": "content",
-   "kicker": "Organization and Setup",
-   "title": "Tools for Setting Reminders",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Smartphone Apps: Apps like Google Keep, Apple Reminders, Microsoft To-Do, or Todoist allow for setting simple reminders, organizing tasks, and syncing across devices.",
-      "Virtual Assistant: Use Siri, Google Assistant, or Amazon Alexa to set voice-activated reminders.",
-      "Calendar Apps: Google Calendar, Apple Calendar, and Outlook Calendar can be used to set date-based reminders for events, appointments, or meetings.",
-      "Task Management Tools: For more complex projects, tools like Asana, Trello, or Notion can help with setting reminders within the context of larger tasks or projects."
-     ]
-    }
-   ],
-   "notes": "There are many tools for setting reminders. Smartphone apps such as Google Keep, Apple Reminders, Microsoft To-Do or Todoist handle simple reminders and sync across devices, while voice assistants like Siri, Google Assistant or Alexa let you set reminders by speaking. Calendar apps cover date-based reminders for meetings and appointments, and task tools like Asana, Trello or Notion keep reminders inside larger projects."
-  },
-  {
-   "layout": "content",
-   "kicker": "Organization and Setup",
-   "title": "Suggestions for Keeping Your Calendar Up to Date",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Consistency: Make it a habit to review and update your client's calendar regularly.",
-      "Color Coding: Use colors to categorize your client's tasks and events for easy identification.",
-      "Syncing: Sync your client's calendar across multiple devices so you can access it from anywhere.",
-      "Set Boundaries: Block out time for rest, breaks, and self-care to avoid burnout."
-     ]
-    }
-   ],
-   "notes": "Keeping a calendar current comes down to a few habits. Review and update your client's calendar consistently, use color coding so event types stand out, and sync the calendar across devices so you can reach it anywhere. Finally, block out time for rest and breaks to avoid burnout."
   },
   {
    "layout": "content",
@@ -476,6 +513,59 @@
    "notes": "Every event should carry a clear description so nobody has to guess what it is for. In the Google Calendar app, open or create the event, tap Edit, select the calendar color near the bottom, choose an existing color label and tap Save. On the desktop, the color labels are reached through Time insights and then More insights in the left side panel."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "The Box",
+   "ask": "What do you write in it?",
+   "options": [
+    {
+     "text": "“Call J.”",
+     "say": "Is it the dog?"
+    },
+    {
+     "text": "“Call: Maria and Jun Reyes, about the lease. Maria calls him. His number, and the file.”",
+     "say": "A stranger could do it.",
+     "ok": true
+    },
+    {
+     "text": "“IMPORTANT!!!”",
+     "say": "It’s in red, too. And nobody knows what it is."
+    }
+   ],
+   "blocks": [],
+   "notes": "So what do you write in the box?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Calendar Management",
+   "title": "Big Stones",
+   "place": "Manila · Tuesday, 10:00 PM",
+   "art": {
+    "who": "grace",
+    "mood": "calm",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Get a jar, dear,” says Grace. “Put the sand in first. Then try and get the big stones in.”"
+    },
+    {
+     "type": "p",
+     "text": "Mia tries it, with rice and eggs. There’s rice everywhere. There’s an egg that won’t fit."
+    }
+   ],
+   "notes": "And Mia calls Grace, because she can't fit it all in. And Grace says, get a jar, dear. Now put the sand in first. And then try to get the big stones in. And Mia hasn't got any stones, so she does it with rice, and some eggs. And there's rice everywhere. And there's one egg that won't go in. And Grace says, now take it all out. And put the eggs in first. And the rice goes in after, and it runs round the edges, and it all fits! And it's the same jar. So you don't ask, when's there a gap? You ask, what are the eggs? And Mia thinks, that's the board, and that's the quiet mornings. And Grace says, and what else, dear? And Mia says, that's all of them. She said, just work.",
+   "say": [
+    {
+     "who": "grace",
+     "text": "And what ELSE, dear?"
+    }
+   ],
+   "part": "Clue 3: What goes in first?"
+  },
+  {
    "layout": "content",
    "kicker": "Organization and Setup",
    "title": "Categorizing Events by Priority",
@@ -516,41 +606,7 @@
      "text": "Example: Block 9:00 AM - 11:00 AM for \"Deep Work\" and 2:00 PM - 3:00 PM for meetings."
     }
    ],
-   "notes": "Time blocking means reserving specific chunks of the day for particular kinds of work. For example, you might block 9:00 to 11:00 AM for deep work and 2:00 to 3:00 PM for meetings. Protecting those blocks keeps focused work from being swallowed by meetings.",
-   "part": "Scheduling and focus"
-  },
-  {
-   "layout": "content",
-   "kicker": "Scheduling Best Practices",
-   "title": "Worked Example: Building an Executive's Week",
-   "blocks": [
-    {
-     "type": "cards",
-     "items": [
-      {
-       "title": "Protect first",
-       "text": "Deep work Mon/Wed/Fri 8 to 10 AM; lunch daily 12 to 12:45; school pickup Thu 3 PM"
-      },
-      {
-       "title": "Then recurring",
-       "text": "Team stand-up Mon 10:15; 1:1s Tue afternoon; board prep every other Friday"
-      },
-      {
-       "title": "Then meetings",
-       "text": "External calls only Tue to Thu, 11 AM to 4 PM, with 15-minute buffers"
-      },
-      {
-       "title": "Then admin",
-       "text": "Email blocks 10 to 10:15 AM and 4:30 to 5 PM; Friday 4 PM weekly review"
-      }
-     ]
-    },
-    {
-     "type": "callout",
-     "text": "Put the client's priorities on the calendar first. Meetings fill the space that's left, not the other way round."
-    }
-   ],
-   "notes": "Here's how to build an executive's week. Protect the important things first: deep work blocks, lunch, and personal commitments like a school pickup. Then add the recurring meetings: stand-ups, one-on-ones and board prep. Then open windows for external meetings, for example Tuesday to Thursday from eleven to four, with fifteen-minute buffers. Then admin: short email blocks and a Friday weekly review. Notice the order. Put the client's priorities on the calendar first, and let meetings fill the space that's left, not the other way round."
+   "notes": "Time blocking means reserving specific chunks of the day for particular kinds of work. For example, you might block 9:00 to 11:00 AM for deep work and 2:00 to 3:00 PM for meetings. Protecting those blocks keeps focused work from being swallowed by meetings."
   },
   {
    "layout": "content",
@@ -642,6 +698,59 @@
    "notes": "Here's the Eisenhower matrix with real examples. Urgent and important, do it now: a court filing due today, or a client crisis call. Important but not urgent, schedule it: quarterly planning, a strategy session, or the executive's health appointment. Urgent but not important, delegate it: booking a courier or rescheduling a vendor call, which is often your job. Neither urgent nor important: drop it or batch it, like newsletters and optional webinars. Most of an executive's best work lives in important but not urgent, so protect it with time blocks."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "An Empty Week",
+   "ask": "You’ve got an empty week, and nineteen things to fit in. What goes in first?",
+   "options": [
+    {
+     "text": "Whoever asked first",
+     "say": "It’s all rice. And there’s an egg on the table."
+    },
+    {
+     "text": "The few things that matter most. And then the rest runs round them",
+     "say": "Eggs first.",
+     "ok": true
+    },
+    {
+     "text": "The short ones, to get them done",
+     "say": "You’ll feel wonderful until Wednesday."
+    }
+   ],
+   "blocks": [],
+   "notes": "You've got an empty week, and nineteen things to fit in. So what goes in first?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Calendar Management",
+   "title": "Two Yeses",
+   "place": "Texas · Wednesday, 4:00 PM",
+   "art": {
+    "who": "mariav",
+    "mood": "calm",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Maria said yes to the investor, on her phone, in a lift. Mia had already said yes to Sam."
+    },
+    {
+     "type": "p",
+     "text": "Nobody did anything wrong. There are two hands on one calendar."
+    }
+   ],
+   "notes": "So how did there come to be two? Well, Maria was in a lift. And the investor wrote, two o'clock on Thursday? And she pressed yes, with her thumb. And Mia had already said yes to Sam, on Monday. And neither of them did anything wrong! There were just two hands on one calendar. And when that happens, you don't panic, and you don't just cancel one. You ask, which one matters more? And you move the other one, and you're nice about it, and you give them two new times. And then you go back, and you mend all the bits. The link, and the notes, and the old box. So Mia could fix that. She could fix it in four minutes. It's the other thing that she couldn't understand. Maria had said yes to it. So where was she?",
+   "say": [
+    {
+     "who": "mariav",
+     "text": "I pressed yes. In a LIFT."
+    }
+   ],
+   "part": "Clue 4: What if two things want one hour?"
+  },
+  {
    "layout": "content",
    "kicker": "Scheduling Best Practices",
    "title": "Scheduling Meetings",
@@ -701,6 +810,222 @@
   },
   {
    "layout": "content",
+   "kicker": "Troubleshooting",
+   "title": "Dealing with Last-Minute Changes",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Stay Flexible: Set aside buffer time in your client's schedule to account for unexpected changes or urgent tasks.",
+      "Use Notifications: Set notifications for upcoming events and last-minute schedule updates."
+     ]
+    }
+   ],
+   "notes": "Last-minute changes are one of the most common calendar challenges. Keep buffer time in your client's schedule so unexpected changes or urgent tasks can be absorbed, and set notifications so you are alerted to upcoming events and late schedule updates."
+  },
+  {
+   "layout": "content",
+   "kicker": "Troubleshooting",
+   "title": "Scenario: The Double Booking",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Your executive accepted a 2:00 PM investor call on her phone. You'd already booked a 2:00 PM vendor demo. Both invites are \"Accepted\"."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "1. Decide the priority",
+       "text": "The investor call is likely higher priority, but confirm with your executive if unsure"
+      },
+      {
+       "title": "2. Move the other",
+       "text": "Offer the vendor two new times; never just cancel without a reason"
+      }
+     ]
+    }
+   ],
+   "notes": "Here's a common problem. Your executive accepted a two PM investor call on her phone, but you'd already booked a two PM vendor demo, and both are accepted. First, decide the priority. The investor call is probably higher, but confirm with your executive if you're unsure. Second, move the other meeting: offer the vendor two new times, politely."
+  },
+  {
+   "layout": "content",
+   "kicker": "Troubleshooting",
+   "title": "Scenario: The Double Booking (continued)",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "3. Update everything",
+       "text": "Move the event, update the meeting link and the notes, and remove the old one"
+      },
+      {
+       "title": "4. Prevent it",
+       "text": "Agree that she forwards invites to you, or that you get notified of changes"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "\"Hi Sam, something urgent came up for Maria at 2:00 PM ET today. Could we move the demo to Thursday at 11:00 AM or 3:00 PM ET? Sorry for the short notice.\""
+    }
+   ],
+   "notes": "Third, update everything: move the event, the link and the notes, and remove the old one. Fourth, prevent it next time: agree that she forwards invites to you, or that you get notified of changes. The message on the slide is short, gives two options with the time zone, and apologizes for the short notice."
+  },
+  {
+   "layout": "content",
+   "kicker": "Troubleshooting",
+   "title": "Preventing Over-Scheduling",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Realistic Scheduling: Be mindful of how long tasks and meetings typically take. Avoid stacking too many appointments in one day.",
+      "Leave White Space: Ensure your client's calendar has free time for flexibility and relaxation."
+     ]
+    }
+   ],
+   "notes": "To prevent over-scheduling, be realistic about how long tasks and meetings actually take and avoid stacking too many appointments into one day. Leave white space in your client's calendar so there is room for flexibility and rest."
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Two O’Clock, Twice",
+   "ask": "There’s an investor at 2:00, and there’s Sam at 2:00. What do you do?",
+   "options": [
+    {
+     "text": "Cancel Sam",
+     "say": "Just like that? He’s bought a tie."
+    },
+    {
+     "text": "Check which one matters more. Then offer the other one two new times",
+     "say": "And then fix the link, and take the old box out.",
+     "ok": true
+    },
+    {
+     "text": "Leave them both. She’ll choose",
+     "say": "She’ll choose at 2:00. In front of both of them."
+    }
+   ],
+   "blocks": [],
+   "notes": "There's an investor at two, and there's Sam at two. So what do you do?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Calendar Management",
+   "title": "Ping",
+   "place": "Manila · Thursday, 1:55 PM in Texas",
+   "art": {
+    "who": "mia",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Ping. Ping. Ping. Maria’s phone has gone off 31 times today. She’s stopped hearing it."
+    },
+    {
+     "type": "p",
+     "text": "On Sunday, Mia had looked at the whole week. Every Thursday, at 2:00, there’s something new. And every Thursday, it goes wrong."
+    }
+   ],
+   "notes": "And there were three reminders, for two o'clock. Ping, and ping, and ping. And Maria's phone had gone off thirty-one times that day. And when it's always pinging, you don't hear it. It's like living next to a church. So it isn't more reminders that she needs. It's fewer, and better ones. And somebody has to look at the whole thing, once a week. And that's what Mia does, on a Sunday. She gets some tea, and she looks at it all, from far away. And she'd noticed something. It goes wrong on Thursdays. It's only ever Thursdays! And it's always at about two. And there's nothing there. It's just a normal box. And she'd written on a sticky note, what happens on Thursdays? And she hadn't asked.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "It’s only ever THURSDAYS."
+    }
+   ],
+   "part": "Clue 5: Who’s looking after it?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Organization and Setup",
+   "title": "Step-by-Step Guide",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "7. Set Reminders"
+    },
+    {
+     "type": "p",
+     "text": "Setting reminders is an effective method for time management and organization, helping to ensure important tasks or events, such as appointments and deadlines, are not overlooked."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Digital reminders are alerts set on electronic devices like smartphones, tablets, or computers.",
+      "Voice reminders allow you to create task notifications by speaking, using various apps and smart devices.",
+      "Physical Reminders: These can include sticky notes, written agendas, planners, or any tangible object you use to note important tasks."
+     ]
+    }
+   ],
+   "notes": "Establishing reminders is a powerful strategy for managing time and staying organized. It helps ensure that important tasks or events, including appointments and deadlines, are not missed."
+  },
+  {
+   "layout": "content",
+   "kicker": "Organization and Setup",
+   "title": "Tips for Managing Reminders",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Avoid Overloading",
+       "text": "Too many reminders can become overwhelming, so prioritize and categorize them (e.g., work-related, personal, urgent)."
+      },
+      {
+       "title": "Use Multiple Platforms",
+       "text": "If necessary, use a combination of digital and physical reminders for added effectiveness."
+      },
+      {
+       "title": "Review Regularly",
+       "text": "Check your reminders often to ensure they're still relevant and accurate. Clear out completed or outdated tasks to keep your system efficient."
+      }
+     ]
+    }
+   ],
+   "notes": "Prevent overwhelm: excessive reminders can be daunting, so it's essential to prioritize and categorize them, such as by work-related, personal, or urgent matters.\n\nUtilize various platforms: when needed, employ a mix of digital and physical reminders to enhance effectiveness.\n\nConduct regular reviews: frequently review your reminders to verify their relevance and accuracy. Remove completed or outdated tasks to maintain the efficiency of your system."
+  },
+  {
+   "layout": "content",
+   "kicker": "Organization and Setup",
+   "title": "Tools for Setting Reminders",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Smartphone Apps: Apps like Google Keep, Apple Reminders, Microsoft To-Do, or Todoist allow for setting simple reminders, organizing tasks, and syncing across devices.",
+      "Virtual Assistant: Use Siri, Google Assistant, or Amazon Alexa to set voice-activated reminders.",
+      "Calendar Apps: Google Calendar, Apple Calendar, and Outlook Calendar can be used to set date-based reminders for events, appointments, or meetings.",
+      "Task Management Tools: For more complex projects, tools like Asana, Trello, or Notion can help with setting reminders within the context of larger tasks or projects."
+     ]
+    }
+   ],
+   "notes": "There are many tools for setting reminders. Smartphone apps such as Google Keep, Apple Reminders, Microsoft To-Do or Todoist handle simple reminders and sync across devices, while voice assistants like Siri, Google Assistant or Alexa let you set reminders by speaking. Calendar apps cover date-based reminders for meetings and appointments, and task tools like Asana, Trello or Notion keep reminders inside larger projects."
+  },
+  {
+   "layout": "content",
+   "kicker": "Organization and Setup",
+   "title": "Suggestions for Keeping Your Calendar Up to Date",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Consistency: Make it a habit to review and update your client's calendar regularly.",
+      "Color Coding: Use colors to categorize your client's tasks and events for easy identification.",
+      "Syncing: Sync your client's calendar across multiple devices so you can access it from anywhere.",
+      "Set Boundaries: Block out time for rest, breaks, and self-care to avoid burnout."
+     ]
+    }
+   ],
+   "notes": "Keeping a calendar current comes down to a few habits. Review and update your client's calendar consistently, use color coding so event types stand out, and sync the calendar across devices so you can reach it anywhere. Finally, block out time for rest and breaks to avoid burnout."
+  },
+  {
+   "layout": "content",
    "kicker": "Advanced Techniques",
    "title": "Multi-Calendar Management",
    "blocks": [
@@ -747,6 +1072,219 @@
    "notes": "Cloud-based calendars like Google Calendar and Outlook sync in real time across phone, tablet and desktop. Connect the calendar to your email and task apps such as Asana or Trello. If you use more than one platform, for example Google for work and Apple for personal events, make sure they sync so nothing is missed."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "The Sticky Note",
+   "ask": "You’ve noticed that it always goes wrong on Thursdays. What do you do?",
+   "options": [
+    {
+     "text": "Add another reminder",
+     "say": "Ping. That’s 32."
+    },
+    {
+     "text": "Ask her: “What happens on Thursdays?”",
+     "say": "It’s four words. It’s the whole mystery.",
+     "ok": true
+    },
+    {
+     "text": "Stop booking Thursdays, and don’t say why",
+     "say": "It might work! And you’ll never know what you’re protecting."
+    }
+   ],
+   "blocks": [],
+   "notes": "You've noticed that it always goes wrong on Thursdays. So what do you do?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "Your turn",
+   "title": "Move Sam",
+   "ask": "Sam’s waiting. Move him. Say that something came up, offer two times, and be kind. Don’t tell him what it was. Turn all four lights green.",
+   "to": "Sam",
+   "start": "Hi Sam, ",
+   "checks": [
+    {
+     "label": "Something’s come up for Maria",
+     "any": "(came up|come up|urgent|unexpected|can(’|\\')t make)"
+    },
+    {
+     "label": "Today, at two",
+     "any": "(2:00|2 ?pm|two|today|this afternoon)"
+    },
+    {
+     "label": "Two new times",
+     "any": "(\\d|tuesday|monday|friday|wednesday|thursday)[\\s\\S]{0,60}\\bor\\b"
+    },
+    {
+     "label": "Be kind",
+     "any": "(thank|apolog|short notice|patien|sorry (for|about))"
+    }
+   ],
+   "model": "something came up for Maria, and she can’t make our 2:00 PM today. Could we do Tuesday at 11:00 AM, or Wednesday at 3:00 PM Eastern? I’ll send a new link. Thank you, and I apologize for the short notice.",
+   "blocks": [],
+   "notes": "Now it's your turn. Sam's been waiting for ten minutes. Tell him that something's come up. Say which meeting it is. Give him two new times. And be kind. But don't tell him what it was, because that's Maria's. Nothing that you type here is sent or saved.",
+   "done": "“No problem!” says Sam. He loosens his tie.",
+   "part": "What Mia did, and your turn"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Calendar Management",
+   "title": "The Answer",
+   "place": "Texas · Thursday, 3:10 PM",
+   "art": {
+    "who": "mariav",
+    "mood": "happy",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "She calls back. There’s a LOT of noise. “I’m at school,” she says. “It’s Thursday. I pick up my son.”"
+    },
+    {
+     "type": "p",
+     "text": "“It isn’t on the calendar,” says Mia. “No,” says Maria. “You asked me for WORK.”"
+    }
+   ],
+   "notes": "So here's the answer. She was somewhere that isn't on the calendar. The phone rings, and it's Maria, and there's a lot of noise. And it's children. And she says, I'm at school. It's Thursday. On Thursdays, I pick up my son. I've got to leave at two. And Mia says, but it isn't on the calendar. And Maria says, no. I felt silly. It isn't work. And there's a small voice, and it says, is that the lady with the boxes? And Mia thinks about the jar. She'd asked, what goes in here? And Maria had said, just work. And so the biggest egg of all wasn't in it. And every week, the calendar had put something on top of it. And every week, Maria had gone to school anyway. She'd never been lost. It was the calendar that was wrong.",
+   "say": [
+    {
+     "who": "mariav",
+     "text": "I pick up my SON."
+    },
+    {
+     "who": "mia",
+     "text": "…That goes in FIRST."
+    }
+   ],
+   "mood": "win"
+  },
+  {
+   "layout": "content",
+   "kicker": "Scheduling Best Practices",
+   "title": "Worked Example: Building an Executive's Week",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Protect first",
+       "text": "Deep work Mon/Wed/Fri 8 to 10 AM; lunch daily 12 to 12:45; school pickup Thu 3 PM"
+      },
+      {
+       "title": "Then recurring",
+       "text": "Team stand-up Mon 10:15; 1:1s Tue afternoon; board prep every other Friday"
+      },
+      {
+       "title": "Then meetings",
+       "text": "External calls only Tue to Thu, 11 AM to 4 PM, with 15-minute buffers"
+      },
+      {
+       "title": "Then admin",
+       "text": "Email blocks 10 to 10:15 AM and 4:30 to 5 PM; Friday 4 PM weekly review"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Put the client's priorities on the calendar first. Meetings fill the space that's left, not the other way round."
+    }
+   ],
+   "notes": "Here's how to build an executive's week. Protect the important things first: deep work blocks, lunch, and personal commitments like a school pickup. Then add the recurring meetings: stand-ups, one-on-ones and board prep. Then open windows for external meetings, for example Tuesday to Thursday from eleven to four, with fifteen-minute buffers. Then admin: short email blocks and a Friday weekly review. Notice the order. Put the client's priorities on the calendar first, and let meetings fill the space that's left, not the other way round."
+  },
+  {
+   "layout": "content",
+   "kicker": "Troubleshooting",
+   "title": "Managing Work-Life Balance",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Avoid Overcommitment: Learn to say no when your client's calendar is too full. Reschedule or delegate when necessary.",
+      "Setting Boundaries: Block out time for personal activities (exercise, family time, etc.) to ensure your client has a balanced life. (This is the Attorney's prerogative.)"
+     ]
+    }
+   ],
+   "notes": "Part of managing a calendar is protecting balance. Learn to say no when your client's calendar is already full, and reschedule or delegate when needed. Block out time for personal activities such as exercise and family time, keeping in mind that these choices are ultimately the attorney's prerogative."
+  },
+  {
+   "layout": "content",
+   "kicker": "Advanced Schedule Management",
+   "title": "The Do/Build Method",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The do/build method involves scheduling dedicated time for 'doing' tasks, which include activities like responding to emails, participating in meetings, or drafting reports. Additionally, it emphasizes setting aside time for 'building' tasks, such as training, brainstorming, networking, and engaging in strategic thinking."
+    },
+    {
+     "type": "callout",
+     "text": "Each day, executives should allocate time for both execution and development. Ideally, this should occur at the same time every day."
+    }
+   ],
+   "notes": "The do/build method splits the day into doing and building. Doing tasks are things like answering emails, attending meetings and drafting reports; building tasks are training, brainstorming, networking and strategic thinking. Executives should have time for both every day, ideally at the same time each day."
+  },
+  {
+   "layout": "content",
+   "kicker": "Advanced Schedule Management",
+   "title": "Maintain a Routine",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It's evident that a degree of flexibility is essential in any routine. If a meeting needs to take place at a specific time, it might be necessary to modify the executive's schedule, but this should be viewed as an exception rather than the norm."
+    },
+    {
+     "type": "p",
+     "text": "Maintain your routine as consistently as you can. Numerous studies indicate that having a routine is essential for effective time management, and it will undoubtedly help keep executives focused and productive."
+    }
+   ],
+   "notes": "Some flexibility is always needed, and occasionally a meeting will force a change to the executive's schedule. Treat that as the exception, not the rule. Keep the routine as consistent as possible, because a steady routine keeps executives focused and productive."
+  },
+  {
+   "layout": "content",
+   "kicker": "Advanced Schedule Management",
+   "title": "E-mail Management",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "There's a saying that if you don't take charge of your emails, they will take charge of you. It's essential to take every possible step to minimize the number of emails your attorney receives right from the start."
+    },
+    {
+     "type": "p",
+     "text": "After gaining control of the inbox, you can arrange a time for your executive to address and respond to the messages."
+    }
+   ],
+   "notes": "If you don't take charge of email, it will take charge of you. Do everything you can to reduce the number of emails reaching your attorney in the first place. Once the inbox is under control, schedule a set time in the calendar for your executive to review and respond."
+  },
+  {
+   "layout": "content",
+   "kicker": "Advanced Schedule Management",
+   "title": "Work in Progress",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The schedule of your executive is continually evolving and should be assessed on a regular basis."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Can you adjust the schedule for specific activities or upcoming events?",
+      "Does your executive require additional time for extracurricular pursuits?",
+      "What's working well, and what needs improvement?",
+      "How can you assist them in saving even more time?"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "You are responsible for managing your executive's time, so ensure you schedule regular meetings in their calendar to assess how things are progressing."
+    },
+    {
+     "type": "callout",
+     "text": "Establishing a productive routine with your attorney takes time, but the effort is worthwhile. Your executive will excel in their role, and you'll truly shine in your own responsibilities."
+    }
+   ],
+   "notes": "An executive's schedule is never finished; it keeps changing and should be reviewed regularly. Ask whether the schedule can be adjusted for upcoming events, whether your executive needs more time for activities outside work, what is working and what is not, and how you can save them even more time. Because you are responsible for your executive's time, put regular check-in meetings in their calendar to review how things are going. Building a productive routine with your attorney takes time, but it pays off: they excel in their role and you shine in yours."
+  },
+  {
    "layout": "content",
    "kicker": "Time Management Strategies",
    "title": "The Pomodoro Technique",
@@ -754,15 +1292,7 @@
     {
      "type": "p",
      "text": "The Pomodoro® Technique is a time management strategy created by Francesco Cirillo in the late 1980s. This systematic approach consists of processes, tools, principles, and values designed to help individuals manage their time effectively, transforming it from a daunting opponent into a supportive ally that enhances productivity."
-    }
-   ],
-   "notes": "The Pomodoro Technique was created by Francesco Cirillo in the late 1980s. It is a simple system of processes, tools and principles that helps you treat time as an ally rather than an opponent."
-  },
-  {
-   "layout": "content",
-   "kicker": "Time Management Strategies",
-   "title": "The Pomodoro Technique (continued)",
-   "blocks": [
+    },
     {
      "type": "p",
      "text": "Rooted in self-observation and awareness, this technique fosters the development of skills that allow us to reshape our relationship with time, enabling us to achieve our goals with reduced effort and stress."
@@ -772,7 +1302,8 @@
      "text": "The Pomodoro® Technique is an easy and fun way to get the most out of time management. Turn time into a valuable ally to accomplish tasks while keeping track of your progress."
     }
    ],
-   "notes": "Built on self-observation and awareness, it helps you reach your goals with less effort and stress while keeping track of progress."
+   "notes": "The Pomodoro Technique was created by Francesco Cirillo in the late 1980s. It is a simple system of processes, tools and principles that helps you treat time as an ally rather than an opponent. Built on self-observation and awareness, it helps you reach your goals with less effort and stress while keeping track of progress.",
+   "part": "More ways to use your time"
   },
   {
    "layout": "content",
@@ -867,184 +1398,19 @@
   },
   {
    "layout": "content",
-   "kicker": "Troubleshooting",
-   "title": "Dealing with Last-Minute Changes",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Stay Flexible: Set aside buffer time in your client's schedule to account for unexpected changes or urgent tasks.",
-      "Use Notifications: Set notifications for upcoming events and last-minute schedule updates."
-     ]
-    }
-   ],
-   "notes": "Last-minute changes are one of the most common calendar challenges. Keep buffer time in your client's schedule so unexpected changes or urgent tasks can be absorbed, and set notifications so you are alerted to upcoming events and late schedule updates.",
-   "part": "Handling problems and advanced methods"
-  },
-  {
-   "layout": "content",
-   "kicker": "Troubleshooting",
-   "title": "Scenario: The Double Booking",
+   "kicker": "Conclusion",
+   "title": "Conclusion: Mastering Calendar Management",
    "blocks": [
     {
      "type": "p",
-     "text": "Your executive accepted a 2:00 PM investor call on her phone. You'd already booked a 2:00 PM vendor demo. Both invites are \"Accepted\"."
-    },
-    {
-     "type": "cards",
-     "items": [
-      {
-       "title": "1. Decide the priority",
-       "text": "The investor call is likely higher priority, but confirm with your executive if unsure"
-      },
-      {
-       "title": "2. Move the other",
-       "text": "Offer the vendor two new times; never just cancel without a reason"
-      }
-     ]
-    }
-   ],
-   "notes": "Here's a common problem. Your executive accepted a two PM investor call on her phone, but you'd already booked a two PM vendor demo, and both are accepted. First, decide the priority. The investor call is probably higher, but confirm with your executive if you're unsure. Second, move the other meeting: offer the vendor two new times, politely."
-  },
-  {
-   "layout": "content",
-   "kicker": "Troubleshooting",
-   "title": "Scenario: The Double Booking (continued)",
-   "blocks": [
-    {
-     "type": "cards",
-     "items": [
-      {
-       "title": "3. Update everything",
-       "text": "Move the event, update the meeting link and the notes, and remove the old one"
-      },
-      {
-       "title": "4. Prevent it",
-       "text": "Agree that she forwards invites to you, or that you get notified of changes"
-      }
-     ]
+     "text": "The tools and strategies outlined in this training will help you gain control of your time, reduce stress, and increase productivity. The key is consistency and fine-tuning your approach as your needs and goals evolve."
     },
     {
      "type": "p",
-     "text": "\"Hi Sam, something urgent came up for Maria at 2:00 PM ET today. Could we move the demo to Thursday at 11:00 AM or 3:00 PM ET? Sorry for the short notice.\""
+     "text": "By incorporating smart scheduling techniques, setting up recurring events, and using time-blocking methods, you'll be able to take full advantage of your calendar and manage your time effectively."
     }
    ],
-   "notes": "Third, update everything: move the event, the link and the notes, and remove the old one. Fourth, prevent it next time: agree that she forwards invites to you, or that you get notified of changes. The message on the slide is short, gives two options with the time zone, and apologizes for the short notice."
-  },
-  {
-   "layout": "content",
-   "kicker": "Troubleshooting",
-   "title": "Managing Work-Life Balance",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Avoid Overcommitment: Learn to say no when your client's calendar is too full. Reschedule or delegate when necessary.",
-      "Setting Boundaries: Block out time for personal activities (exercise, family time, etc.) to ensure your client has a balanced life. (This is the Attorney's prerogative.)"
-     ]
-    }
-   ],
-   "notes": "Part of managing a calendar is protecting balance. Learn to say no when your client's calendar is already full, and reschedule or delegate when needed. Block out time for personal activities such as exercise and family time, keeping in mind that these choices are ultimately the attorney's prerogative."
-  },
-  {
-   "layout": "content",
-   "kicker": "Troubleshooting",
-   "title": "Preventing Over-Scheduling",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Realistic Scheduling: Be mindful of how long tasks and meetings typically take. Avoid stacking too many appointments in one day.",
-      "Leave White Space: Ensure your client's calendar has free time for flexibility and relaxation."
-     ]
-    }
-   ],
-   "notes": "To prevent over-scheduling, be realistic about how long tasks and meetings actually take and avoid stacking too many appointments into one day. Leave white space in your client's calendar so there is room for flexibility and rest."
-  },
-  {
-   "layout": "content",
-   "kicker": "Advanced Schedule Management",
-   "title": "The Do/Build Method",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "The do/build method involves scheduling dedicated time for 'doing' tasks, which include activities like responding to emails, participating in meetings, or drafting reports. Additionally, it emphasizes setting aside time for 'building' tasks, such as training, brainstorming, networking, and engaging in strategic thinking."
-    },
-    {
-     "type": "callout",
-     "text": "Each day, executives should allocate time for both execution and development. Ideally, this should occur at the same time every day."
-    }
-   ],
-   "notes": "The do/build method splits the day into doing and building. Doing tasks are things like answering emails, attending meetings and drafting reports; building tasks are training, brainstorming, networking and strategic thinking. Executives should have time for both every day, ideally at the same time each day."
-  },
-  {
-   "layout": "content",
-   "kicker": "Advanced Schedule Management",
-   "title": "Maintain a Routine",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "It's evident that a degree of flexibility is essential in any routine. If a meeting needs to take place at a specific time, it might be necessary to modify the executive's schedule, but this should be viewed as an exception rather than the norm."
-    },
-    {
-     "type": "p",
-     "text": "Maintain your routine as consistently as you can. Numerous studies indicate that having a routine is essential for effective time management, and it will undoubtedly help keep executives focused and productive."
-    }
-   ],
-   "notes": "Some flexibility is always needed, and occasionally a meeting will force a change to the executive's schedule. Treat that as the exception, not the rule. Keep the routine as consistent as possible, because a steady routine keeps executives focused and productive."
-  },
-  {
-   "layout": "content",
-   "kicker": "Advanced Schedule Management",
-   "title": "E-mail Management",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "There's a saying that if you don't take charge of your emails, they will take charge of you. It's essential to take every possible step to minimize the number of emails your attorney receives right from the start."
-    },
-    {
-     "type": "p",
-     "text": "After gaining control of the inbox, you can arrange a time for your executive to address and respond to the messages."
-    }
-   ],
-   "notes": "If you don't take charge of email, it will take charge of you. Do everything you can to reduce the number of emails reaching your attorney in the first place. Once the inbox is under control, schedule a set time in the calendar for your executive to review and respond."
-  },
-  {
-   "layout": "content",
-   "kicker": "Advanced Schedule Management",
-   "title": "Work in Progress",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "The schedule of your executive is continually evolving and should be assessed on a regular basis."
-    },
-    {
-     "type": "list",
-     "items": [
-      "Can you adjust the schedule for specific activities or upcoming events?",
-      "Does your executive require additional time for extracurricular pursuits?",
-      "What's working well, and what needs improvement?",
-      "How can you assist them in saving even more time?"
-     ]
-    }
-   ],
-   "notes": "An executive's schedule is never finished; it keeps changing and should be reviewed regularly. Ask whether the schedule can be adjusted for upcoming events, whether your executive needs more time for activities outside work, what is working and what is not, and how you can save them even more time."
-  },
-  {
-   "layout": "content",
-   "kicker": "Advanced Schedule Management",
-   "title": "Work in Progress",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "You are responsible for managing your executive's time, so ensure you schedule regular meetings in their calendar to assess how things are progressing."
-    },
-    {
-     "type": "callout",
-     "text": "Establishing a productive routine with your attorney takes time, but the effort is worthwhile. Your executive will excel in their role, and you'll truly shine in your own responsibilities."
-    }
-   ],
-   "notes": "Because you are responsible for your executive's time, put regular check-in meetings in their calendar to review how things are going. Building a productive routine with your attorney takes time, but it pays off: they excel in their role and you shine in yours."
+   "notes": "To wrap up, the tools and strategies from today will help you take control of time, reduce stress and increase productivity. The key is consistency and adjusting your approach as needs change. Smart scheduling, recurring events and time blocking together let you get the most out of the calendar."
   },
   {
    "layout": "practice",
@@ -1074,7 +1440,7 @@
     }
    ],
    "notes": "Open the Skills Lab for this lesson's first Practical. You'll sort tasks into the Eisenhower matrix, order the steps for building a week, spot the problems in a calendar, fix a double booking, pick time management techniques, and write a reschedule message that our AI coach scores. Aim for eighty percent.",
-   "part": "Practice and Knowledge Check"
+   "part": "Practicals and Knowledge Check"
   },
   {
    "layout": "practice",
@@ -1110,28 +1476,46 @@
    "notes": "This is your Knowledge Check for Calendar Management Training. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
-   "layout": "content",
-   "kicker": "Conclusion",
-   "title": "Conclusion: Mastering Calendar Management",
+   "layout": "scene",
+   "kicker": "Calendar Management",
+   "title": "Thursday, 2:00 PM",
+   "place": "Texas · The next Thursday",
+   "art": {
+    "who": "mariav",
+    "mood": "happy",
+    "arm": "phone"
+   },
    "blocks": [
     {
      "type": "p",
-     "text": "The tools and strategies outlined in this training will help you gain control of your time, reduce stress, and increase productivity. The key is consistency and fine-tuning your approach as your needs and goals evolve."
+     "text": "There’s a yellow box, at two o’clock. It says, “School.” It repeats for ever. Nobody can book over it."
     },
     {
      "type": "p",
-     "text": "By incorporating smart scheduling techniques, setting up recurring events, and using time-blocking methods, you'll be able to take full advantage of your calendar and manage your time effectively."
+     "text": "There’s a white box next to it. “What’s that one for?” says Maria. “Nothing,” says Mia."
     }
    ],
-   "notes": "To wrap up, the tools and strategies from today will help you take control of time, reduce stress and increase productivity. The key is consistency and adjusting your approach as needs change. Smart scheduling, recurring events and time blocking together let you get the most out of the calendar."
-  },
-  {
-   "layout": "content",
-   "kicker": "Calendar Management",
-   "title": "Thank You",
-   "subtitle": "for your attention",
-   "blocks": [],
-   "notes": "Thank you for your attention. Take a moment to think about one change you will make to your client's calendar this week, and let's open the floor for any questions."
+   "notes": "Well done. So it's the next Thursday. And there's a yellow box, at two o'clock, and it says, school. And it comes back every week, for ever, and nobody can book on top of it. And the investor's on Tuesday now. And he says that Tuesday's much better, he's got a son too. And next to the yellow box, there's a white one. And Maria looks at it, and she can't work it out. What's that one for, she says? And Mia says, nothing. And there's a bit of a silence. And Maria says, for nothing? And Mia says, it's in case you want an ice cream. And on Sunday, she looks at the whole week, from far away. And it isn't full. And it's the best one that she's ever made.",
+   "say": [
+    {
+     "who": "mariav",
+     "text": "What’s that one FOR?"
+    },
+    {
+     "who": "mia",
+     "text": "Nothing. It’s in case of ice cream."
+    }
+   ]
   }
- ]
+ ],
+ "story": {
+  "question": "It’s Thursday, at two o’clock. Two people are waiting for Maria. The calendar says that she’s with both of them. She’s with neither. Where was she?",
+  "clues": [
+   "It’s a promise. It isn’t a handbag.",
+   "Could a stranger do it? Who, what, where, and the link.",
+   "Eggs first. The rice runs round them.",
+   "Which one matters more? Two new times for the other.",
+   "It’s always Thursdays. So ask."
+  ]
+ }
 }
