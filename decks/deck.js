@@ -123,7 +123,8 @@
     }
 
     // 📱 an upright phone would show the 1920-pixel slide with 8-pixel text: there it is a page to scroll instead
-    const phone = window.matchMedia('(max-width: 640px) and (orientation: portrait)');
+    // (and so would a phone lying on its side)
+    const phone = window.matchMedia('(max-width: 640px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) and (pointer: coarse)');
     const isReader = () => phone.matches && !document.fullscreenElement;
 
     // Shrink a slide's body text step by step until it fits (long slides from the source decks).
@@ -131,7 +132,8 @@
         if (isReader()) return;
         const body = stage.querySelector('[data-body]');
         if (body && !body.querySelector('.sl-video')) {
-            const over = () => body.scrollHeight > body.clientHeight + 2 || [...body.querySelectorAll('.fg-w b,.fg-t')].some((e) => e.scrollWidth > e.clientWidth + 1);   // or a word wider than its picture box
+            const over = () => body.scrollHeight > body.clientHeight + 2 || [...body.querySelectorAll('.fg-w b,.fg-t')].some((e) => e.scrollWidth > e.clientWidth + 1)   // or a word wider than its picture box
+                || [...body.querySelectorAll('.fg')].some((e) => e.scrollHeight > e.clientHeight + 2);   // or a picture taller than its place (it is centred, so it would climb over the title)
             const size = (scale) => {
                 body.style.setProperty('--k', scale);   // the gaps and paddings shrink with the text
                 body.querySelectorAll('.sl-p,.sl-h,.sl-list li,.sl-callout,.sl-card,.st-msg,.st-clue,.st-ask,.st-opt,.st-say,.st-sent,.st-checks li').forEach((el) => {
@@ -148,6 +150,8 @@
                 shrink(0.45);
             }
         }
+        const film = body && body.querySelector('.sl-video video');
+        if (film) for (let w = 1180; body.scrollHeight > body.clientHeight + 2 && w > 760; w -= 30) { film.style.width = w + 'px'; film.style.height = w * 9 / 16 + 'px'; }   // under a long title the video is a little smaller
         stage.querySelectorAll('[data-fit]').forEach((t) => {
             let size = parseFloat(getComputedStyle(t).fontSize);
             while (t.scrollHeight > size * 1.1 * 3 + 4 && size > 48) { size -= 4; t.style.fontSize = size + 'px'; }
@@ -155,10 +159,24 @@
     }
 
     let wasReader = false;
+    // the phone was turned: the same slide in its other shape, with the video where it was and the last slide's button
+    function redrawTurned(st) {
+        const film = st.querySelector('.sl-video video'), on = film && !film.paused;
+        st.innerHTML = slideHtml(deck.slides[idx], idx, deck.slides.length);
+        const spot = film && st.querySelector('.sl-video video');
+        if (spot) { film.removeAttribute('style'); spot.replaceWith(film); if (on) film.play().catch(() => {}); }
+        fit(st);
+        if (deck.slides[idx].layout === 'kc') KC.status();
+        if (idx === deck.slides.length - 1 && idx > 0) Next.last(st, idx);
+    }
     function scaleStage() {
         const wrap = $('dk-wrap'), st = $('dk-stage'), reader = isReader();
         if (wasReader && document.activeElement && document.activeElement.matches('[data-st-text]')) return;   // the phone's keyboard is up: keep the page as it is
-        if (document.body.classList.toggle('reader', reader) !== wasReader) { wasReader = reader; if (deck) { st.innerHTML = slideHtml(deck.slides[idx], idx, deck.slides.length); fit(st); if (deck.slides[idx].layout === 'kc') KC.status(); } }
+        if (document.fullscreenElement && document.fullscreenElement.matches('video')) return;   // a video fills the screen: the slide under it stays, or the video would close
+        if (document.body.classList.toggle('reader', reader) !== wasReader) {
+            wasReader = reader;
+            if (deck) redrawTurned(st);
+        }
         if (reader) { st.style.transform = ''; return; }
         const k = Math.min(wrap.clientWidth / 1920, wrap.clientHeight / 1080);
         st.style.transform = `translate(-50%, -50%) scale(${k})`;
@@ -181,7 +199,7 @@
         $('dk-notes-text').textContent = s.notes || 'No speaker notes for this slide.';
         if ((s.layout || '') === 'kc') KC.status();
         if (window.VCNarrator) window.VCNarrator.onShow(idx);
-        const u = new URL(location.href); u.searchParams.set('s', idx + 1); history.replaceState(null, '', u);
+        const u = new URL(location.href); u.searchParams.set('s', idx + 1); u.searchParams.delete('at'); history.replaceState(null, '', u);
     }
 
     // about how long is left, at the pace the lesson is read aloud (150 words a minute); quick checks and the Practicals not counted
@@ -382,6 +400,7 @@
                 <div class="kc-nav"><button type="button" class="kc-btn ghost" data-k="prev"${at ? '' : ' disabled'}>&larr; Back</button>
                 ${at < n - 1 ? `<button type="button" class="kc-btn" data-k="next"${picked[q.id] == null ? ' disabled' : ''}>Next &rarr;</button>`
                     : `<button type="button" class="kc-btn gold" data-k="submit"${Object.keys(picked).length < n ? ' disabled' : ''}>Submit my answers</button>`}</div>`);
+            const f = box.querySelector('[aria-checked="true"]') || box.querySelector('.kc-opt'); if (f) f.focus({ preventScroll: true });   // the keyboard stays with the question
         }
         async function submit() {
             shell('<p class="kc-wait">Checking your answers…</p>');
@@ -401,7 +420,7 @@
             } catch (e) { shell(`<p class="kc-wait">${esc(e.message)}</p><div class="kc-nav"><button type="button" class="kc-btn" data-k="retry">Try again</button></div>`); }
         }
         function onClick(e) {
-            if (e.target === box) return close();
+            if (e.target === box) { if (!box.querySelector('.kc-opts') || !Object.keys(picked).length) close(); return; }   // a stray click must not lose answers already given
             const o = e.target.closest('[data-o]');
             if (o) { picked[qs.questions[at].id] = Number(o.dataset.o); question(); return; }
             const k = e.target.closest('[data-k]');
@@ -414,7 +433,7 @@
             else if (a === 'again') open();
             else if (a === 'retry') submit();
         }
-        return { open, status };
+        return { open, status, isOpen: () => !!(box && box.classList.contains('open')) };
     })();
 
 
@@ -489,7 +508,7 @@
                 o.innerHTML = '<span>▶</span><b>Start the video lesson</b><small>Narrated slides with captions · pauses at the Practical and Knowledge Check</small>';
                 o.onclick = play; document.getElementById('dk-wrap').appendChild(o);
             }
-            document.addEventListener('keydown', (e) => { if ((e.key === 'p' || e.key === 'P') && !(e.target.closest && e.target.closest('input,textarea,#dk-kc,#dk-quick,#dk-part,#vcc')) && !Quick.isOpen() && !Parts.isOpen()) { e.preventDefault(); playing ? pause() : play(); } });
+            document.addEventListener('keydown', (e) => { if ((e.key === 'p' || e.key === 'P') && !(e.target.closest && e.target.closest('input,textarea,#dk-kc,#dk-quick,#dk-part,#vcc')) && !Quick.isOpen() && !Parts.isOpen() && !KC.isOpen()) { e.preventDefault(); playing ? pause() : play(); } });
             window.addEventListener('pagehide', () => synth && synth.cancel());
         }
         // a page turn (by hand or by the narrator): read it if playing
@@ -509,14 +528,16 @@
     $('dk-stage').onclick = (e) => {
         if (e.target.closest && e.target.closest('[data-kc]')) { KC.open(); return; }
         if (e.target.closest && storyTap(e)) return;
-        if (e.target.closest && e.target.closest('[data-act],a,button')) return;   // a Practical's link or the check's button: not a page turn
+        if (e.target.closest && e.target.closest('[data-act],a,button,.sl-video')) return;   // a Practical's link, the check's button or a video: not a page turn
         const r = e.currentTarget.getBoundingClientRect(); if (isReader()) return;   // on a phone a tap is for reading and scrolling: the arrows and a swipe turn the page
         if (e.clientX < r.left + r.width / 3) show(idx - 1); else forward(); };
     $('dk-stage').addEventListener('input', storyType);
+    $('dk-stage').addEventListener('play', () => { if (Narrator.isPlaying()) Narrator.hush(); }, true);   // one voice at a time
     document.addEventListener('keydown', (e) => {
-        if (e.key === ' ' && e.target.closest && e.target.closest('.st-opt,.st-on,.st-model,.sl-card.tap')) return;   // a space presses the button
+        if (e.key === ' ' && e.target.closest && e.target.closest('button,a,video,.sl-card.tap')) return;   // a space presses the button
+        if (/^Arrow/.test(e.key) && e.target.matches && e.target.matches('video')) return;   // the arrows move the video's own bar
         if (e.target.closest && e.target.closest('input,textarea,#dk-kc,#dk-quick,#dk-part')) return;
-        if (Quick.isOpen() || Parts.isOpen()) return;
+        if (Quick.isOpen() || Parts.isOpen() || KC.isOpen()) return;
         const k = e.key;
         if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); forward(); }
         else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); show(idx - 1); }

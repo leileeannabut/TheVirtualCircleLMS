@@ -6,7 +6,7 @@ h3:T.big(C.bad,[['“We need','We need',150],['to TALK.”','to talk',190,Y,'pop
 guess:T.guess('What does Ms. Hale want?',[['warn','To let Joy go','Is she going'],['cal','To talk about Mr. Ellis','Is it about'],['q','Joy’s forgotten something','Or has']]),
 c1:T.talk(C.blue,J('worried'),[['Joy','Um, maybe NINE?','Um, maybe'],['Joy','But I’m flexible! Or EIGHT!','But I'],['Mia','I haven’t said anything YET.',"I haven't"]],{z:84}),
 c2:T.talk(C.deep,H('calm',{arm:'phone'}),[['Ms. Hale','That’s a bit more than I’d planned.',"That's a bit"],['Joy','(She bites her lip.)','Joy bites'],['Joy','What did you have in MIND?','What did']],{z:80}),
-c3:T.talk(C.blue,M('calm'),[['Joy','Just sign it! She’s NICE!','Just sign'],['Mia','Nice people FORGET things, too.','Nice people'],['Mia','Read me page TWO.','Read me']],{z:84}),
+c3:T.talk(C.blue,M('calm'),[['Joy','Just sign it! She’s NICE!','Just sign'],['Mia','Nice people FORGET things, too.','Nice people'],['Mia','Read me page TWO.','Read me']],{z:72}),
 c4:T.talk(C.deep,H('happy'),[['Joy','What may I decide BY MYSELF?','What may'],['Ms. Hale','(She has to sit down.)','Miss Hale has']],{z:92}),
 c5:T.talk(C.blue,J('worried'),[['Joy','I gave Mr. Ellis the WRONG time.','I gave'],['Joy','I’ve called him.',"I've called"],['Ms. Hale','Thanks.','And there']],{z:86}),
 end:T.who(C.bad,J('worried'),[['Wednesday',"It's Wednesday",110],['Read it 11 times',"She's read",84],['Not sleeping',"She isn't",92,Y]]),
