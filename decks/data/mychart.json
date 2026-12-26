@@ -5,16 +5,112 @@
  "slides": [
   {
    "layout": "cover",
-   "kicker": "E-Portal Requests · Medical Bills & Records",
-   "title": "MyChart",
-   "subtitle": "Requesting Medical Records",
+   "kicker": "Getting the Records · MyChart",
+   "title": "Nineteen Days Before",
+   "art": {
+    "who": "jane",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "subtitle": "MyChart: Jane was hurt on September 3. So what’s she doing at the hospital on August 15?",
+   "blocks": [],
+   "part": "August 15",
+   "notes": "Welcome to MyChart. It's the website where lots of American patients can see their own records. This is Jane. And on the third of September, somebody drove into the back of her car, and she hurt her back. And everybody knows that date. It's on every page. And tonight, Mia's got the hospital's bill. And she's going down it with a ruler. And the first line says, the fifteenth of August. And that's nineteen days before. So Jane was at the hospital, before the accident. And she's never said a word about it. And if her back already hurt, then the whole case is in trouble. By the end of this lesson, you'll know how to use somebody's account, without ever touching their password. You'll know how to ask for the real records. You'll know how to get a bill, line by line. And you'll know what Jane was doing on the fifteenth of August."
+  },
+  {
+   "layout": "content",
+   "kicker": "The mystery",
+   "title": "She Never Said",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "nineteen-days-before",
+     "title": "What was she doing there?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you what she was doing there, stop and take a guess."
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "What Was Jane Doing There?",
+   "ask": "She was hurt on September 3. The hospital’s bill has a visit on August 15. She’s never mentioned it.",
+   "options": [
+    {
+     "text": "Her back already hurt",
+     "say": "Hold on to that. It’s what the other side’s going to say. They’ll say it first, and they’ll say it loudly."
+    },
+    {
+     "text": "It’s somebody else’s",
+     "say": "Hold on to that. It happens! But it’s got her birthday on it."
+    },
+    {
+     "text": "It’s about something else",
+     "say": "Hold on to that. Then why didn’t she say so?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So what was Jane doing there? Did her back already hurt? Is it somebody else's visit? Or was it about something else? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "kicker": "MyChart",
+   "title": "Your Case File",
    "blocks": [
     {
      "type": "p",
-     "text": "Go to mychart.org/LoginSignup and log in to the MyChart website."
+     "text": "The other side’s got the same bill. They’ll have a ruler, too."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Whose password is it?",
+      "2. How many doors?",
+      "3. What are you asking for?",
+      "4. Is it the real thing?",
+      "5. What’s on every line?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
     }
    ],
-   "notes": "Begin by logging into the client's MyChart account through the provider portal. Different providers may have slightly different dashboard layouts, but the workflow is generally the same across most MyChart systems."
+   "notes": "Here's your case file. The other side's got the same bill. And they've got a ruler, too. There are five clues. Whose password is it? How many doors are there? What are you asking for? Is it the real thing? And what's on every line?"
+  },
+  {
+   "layout": "scene",
+   "kicker": "MyChart",
+   "title": "It’s Biscuit",
+   "place": "Manila · Tuesday, December 1, 9:00 PM",
+   "art": {
+    "who": "jane",
+    "mood": "happy",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“I’ll just send you my password!” says Jane. “It’s Bis—”"
+    },
+    {
+     "type": "p",
+     "text": "“DON’T!” says Mia. She puts her hand over the screen. Her own screen."
+    }
+   ],
+   "notes": "I'll just send you my password, says Jane! It'll be quicker. It's Bis. And Mia says, don't! And she puts her hand over the screen, as if that'd help. And Jane laughs. And Mia says, it's your whole body, in there. It's everything that you've ever told a doctor. And I don't want to be able to get into it. Not even if you say so. So you sign in. And you show me your screen, and I'll tell you where to click. And it takes a bit longer, and it's a bit funny, because Jane calls everything the thingy. But she's the one with her hand on the mouse. And when they've finished, Mia says, now sign out. And she waits until she sees it.",
+   "say": [
+    {
+     "who": "jane",
+     "text": "It’s Bis—"
+    },
+    {
+     "who": "mia",
+     "text": "DON’T!"
+    }
+   ],
+   "part": "Clue 1: Whose password is it?"
   },
   {
    "layout": "content",
@@ -112,7 +208,7 @@
    "blocks": [
     {
      "type": "p",
-     "text": "\"Hi Jane, this is Sam from Harper Law. Your hospital has an online account called MyChart, and we can use it to request your records faster. You'll sign in yourself and share your screen, and I'll tell you where to click. You won't need to tell me your password. Is that okay with you, and is now a good time?\""
+     "text": "\"Hi Jane, this is Mia from Harper Law. Your hospital has an online account called MyChart, and we can use it to request your records faster. You'll sign in yourself and share your screen, and I'll tell you where to click. You won't need to tell me your password. Is that okay with you, and is now a good time?\""
     }
    ],
    "notes": "Many clients are nervous about this, and some aren't comfortable with technology."
@@ -136,6 +232,57 @@
     }
    ],
    "notes": "Tell them what you'll do, why it helps them, and that they stay in control. Go one step at a time, and wait for them to say they see the button before you go on."
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "She’s Texted It",
+   "ask": "You look down, and there it is. She’s texted you her password. What do you do?",
+   "options": [
+    {
+     "text": "Use it, just this once",
+     "say": "It’s everything that she’s ever told a doctor."
+    },
+    {
+     "text": "Delete it. Ask her to change it, and to sign in herself",
+     "say": "You never wanted it. So don’t have it.",
+     "ok": true
+    },
+    {
+     "text": "Save it in the notes, for next time",
+     "say": "Now everybody in the office has got it, too."
+    }
+   ],
+   "blocks": [],
+   "notes": "You look down, and there it is. She's texted you her password. So what do you do?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "MyChart",
+   "title": "That’s Only One Door",
+   "place": "Manila · Tuesday, December 1",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“So that’s EVERYTHING!” says Jane. It says “All Records”. Mia looks at her list."
+    },
+    {
+     "type": "p",
+     "text": "City Hospital’s there. The bone doctor isn’t. He’s got a MyChart, too. It’s a different one."
+    }
+   ],
+   "notes": "And there's a button, and it says, all records. And Jane says, so that's everything! And you'd think so. And Mia looks at her list. And City Hospital's there. And the bone doctor isn't. And he's got a MyChart. It's got the same name, and it's got the same little heart on it. And it's a different one! It's like two hotels. They've both got a key that says, two one four. And it doesn't open the other hotel. So every hospital's got its own. And the chiropractor hasn't got one at all. He's got a cupboard, and a lady called Fran. So she makes a list, of who's got a door, and who's got a Fran.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "It’s the same KEY. It’s another HOTEL."
+    }
+   ],
+   "part": "Clue 2: How many doors?"
   },
   {
    "layout": "content",
@@ -169,6 +316,58 @@
     }
    ],
    "notes": "MyChart is used by many separate health systems, and each has its own account. If your client was taken to one hospital and then treated at another system, you may need to do these steps twice. Compare the providers in your chronology with the health systems the client can sign in to. Small clinics and chiropractors often don't use MyChart at all."
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "“All Records”",
+   "ask": "You’ve got “All Records” from City Hospital’s MyChart. What’s in it?",
+   "options": [
+    {
+     "text": "Everything about Jane, from every doctor",
+     "say": "It’s everything in this hotel."
+    },
+    {
+     "text": "Everything from City Hospital. The others are somewhere else",
+     "say": "So who’s next on the list?",
+     "ok": true
+    },
+    {
+     "text": "Only her last visit",
+     "say": "It’s more than that. It’s still one hospital."
+    }
+   ],
+   "blocks": [],
+   "notes": "You've got, all records, from City Hospital's MyChart. So what's in it?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "MyChart",
+   "title": "Click the Thingy",
+   "place": "Texas · Tuesday, December 1",
+   "art": {
+    "who": "jane",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Click the menu,” says Mia. “The THINGY?” “The thingy.” “It’s moved!” says Jane."
+    },
+    {
+     "type": "p",
+     "text": "They change it every spring. Mia doesn’t learn where the button is. She learns what it’s CALLED."
+    }
+   ],
+   "notes": "And then it's the clicking. Click the menu, says Mia. And Jane says, the thingy? And Mia says, the thingy. And then she says, there should be something called, the sharing hub. And it isn't there! It's moved. They move it every spring, like furniture. So Mia doesn't try to remember where things are. She knows what she's after. She wants a formal copy, and she wants the right dates, and she wants all of it. And there's a search box, and you type, records, and there it is, behind the sofa. And you ask for it. And then nothing happens! And Jane says, it's broken. And it isn't. It says, not yet ready. It's somebody in an office, and they've got to find it.",
+   "say": [
+    {
+     "who": "jane",
+     "text": "The thingy’s MOVED!"
+    }
+   ],
+   "part": "Clue 3: What are you asking for?"
   },
   {
    "layout": "content",
@@ -315,6 +514,57 @@
    }
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Which Dates?",
+   "ask": "Jane was hurt on September 3, and she’s still going. Which dates do you ask for?",
+   "options": [
+    {
+     "text": "From when she was born",
+     "say": "She had chicken pox. It isn’t about the car."
+    },
+    {
+     "text": "From September 3 to today. And if you think that you need earlier, ask Ms. Harper first",
+     "say": "Remember that. You’re going to need it.",
+     "ok": true
+    },
+    {
+     "text": "Just September 3",
+     "say": "It hurt on the 4th, too."
+    }
+   ],
+   "blocks": [],
+   "notes": "Jane was hurt on the third of September, and she's still going. So which dates do you ask for?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "MyChart",
+   "title": "The Postcard",
+   "place": "Manila · Wednesday, December 2",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "There’s a page that Jane can see right now. “Your Visit.” It’s got a picture of a stethoscope on it."
+    },
+    {
+     "type": "p",
+     "text": "“That’s a postcard,” says Ms. Harper. “I need the letter.”"
+    }
+   ],
+   "notes": "And while they're waiting, there's a page that Jane can see already. And it says, your visit. And it's got a little stethoscope on it, and it's very friendly. You came to see us! Drink some water. And Mia sends it to Ms. Harper, and she's so quick. And Ms. Harper says, that's a postcard. I need the letter. And she's right. It's got the day on it, and the doctor's name, and that's handy. But it doesn't say what he saw. So you look at the postcard, and you wait for the letter. And the thing is, you've got to go back for it! It doesn't come to you. It just sits there, saying, ready. And lots of people forget. So Mia's put it in her calendar, and it's got an alarm on it, and it's a duck.",
+   "say": [
+    {
+     "who": "harper",
+     "text": "That’s a POSTCARD. I need the letter."
+    }
+   ],
+   "part": "Clue 4: Is it the real thing?"
+  },
+  {
    "layout": "content",
    "kicker": "Requesting Medical Records",
    "title": "Visit Summary or Formal Copy?",
@@ -417,6 +667,58 @@
    "notes": "Always download the full folder rather than individual files whenever possible. Partial downloads can result in missing physician notes, imaging reports, encounter summaries, or billing records. After downloading, save the records into the case management system using the proper file naming convention and verify that the documents opened correctly."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "It’s Asked For",
+   "ask": "You asked for the formal copy on Tuesday. When are you finished?",
+   "options": [
+    {
+     "text": "On Tuesday",
+     "say": "You’ve asked for a letter. You haven’t got a letter."
+    },
+    {
+     "text": "When you’ve gone back, downloaded it, and opened it",
+     "say": "It’ll sit there for ever, saying “Ready”.",
+     "ok": true
+    },
+    {
+     "text": "When Jane says so",
+     "say": "Jane thinks that it’s broken."
+    }
+   ],
+   "blocks": [],
+   "notes": "You asked for the formal copy on Tuesday. So when are you finished?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "MyChart",
+   "title": "With a Ruler",
+   "place": "Manila · Thursday, December 3, 11:00 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The bill’s come, line by line. Mia gets the ruler. The first line says, “August 15. Office visit. $240.”"
+    },
+    {
+     "type": "p",
+     "text": "She moves the ruler. She moves it back. It still says August."
+    }
+   ],
+   "notes": "And the bill's a different thingy. And it comes straight away. And there's a short one that only says what you owe. And that's no good. You need the long one, with every line on it. So Mia's got the long one, and she's got her ruler, and it's eleven at night. And the first line says, the fifteenth of August, office visit, two hundred and forty dollars. And she moves the ruler down. And she moves it back up again. And it still says August. And her stomach goes a bit cold. Because Jane's nice. She's so nice! And she'd said, I've never had any trouble with my back. And nobody's looked at this line but Mia. And she could just leave it off. Nobody would know. Until somebody did.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "…August?"
+    }
+   ],
+   "part": "Clue 5: What’s on every line?"
+  },
+  {
    "layout": "content",
    "kicker": "Downloading Itemized Billing",
    "title": "Billing Summary",
@@ -503,6 +805,94 @@
    "notes": "When you get the itemized bill, check that every line has a date of service, a description or code, and a charge. The dates should fall within your range, and anything before the date of loss is flagged, not included. Payments and adjustments should be separate from charges. Save it with a clear name and update your itemization. Remember, a balance summary isn't an itemized bill; you need the line-by-line version for the demand."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "The Line That You Don’t Like",
+   "ask": "There’s a visit from before the accident. What do you do?",
+   "options": [
+    {
+     "text": "Leave it off. It isn’t helping",
+     "say": "The other side’s got the same bill. They’ve got it in yellow."
+    },
+    {
+     "text": "Flag it, leave it out of the accident’s total, and tell Ms. Harper tonight",
+     "say": "You don’t hide it, and you don’t add it in. You put a light on it.",
+     "ok": true
+    },
+    {
+     "text": "Add it in. It’s a bigger number",
+     "say": "It’s a bigger number, for a thing that didn’t cause it."
+    }
+   ],
+   "blocks": [],
+   "notes": "There's a visit from before the accident. So what do you do?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "Your turn",
+   "title": "Tell Ms. Harper",
+   "ask": "You don’t know what the August visit was. Say what you see, what you don’t know, and what you haven’t done. Turn all four lights green.",
+   "to": "Ms. Harper",
+   "start": "Hi Ms. Harper, please look at this before anything goes out. ",
+   "checks": [
+    {
+     "label": "The day",
+     "any": "(august|aug|8/15|08/15)"
+    },
+    {
+     "label": "It’s before the accident",
+     "any": "(before|earlier|prior|19 days)"
+    },
+    {
+     "label": "How much",
+     "any": "240"
+    },
+    {
+     "label": "You haven’t counted it, and what do they want to do?",
+     "any": "(left (it|this) out|not (included|counted|added)|haven.t (added|counted|included)|flag|would you like|shall i|should i|do you want)"
+    }
+   ],
+   "model": "Jane’s hospital bill has an office visit on August 15, for $240. It’s 19 days before the accident. I don’t know what it was for. I’ve flagged it, and I’ve left it out of the total. Would you like to ask Jane, or shall I?",
+   "blocks": [],
+   "notes": "Now it's your turn. Write to Ms. Harper. Say which day it is, and that it's before the accident. Say how much it was. And say what you've done with it, and ask what she wants to do. Nothing that you type here is sent or saved.",
+   "done": "“Good,” writes Ms. Harper. “I’ll call her now.”",
+   "part": "What Mia did, and your turn"
+  },
+  {
+   "layout": "scene",
+   "kicker": "MyChart",
+   "title": "The Answer",
+   "place": "Texas · Friday, December 4",
+   "art": {
+    "who": "jane",
+    "mood": "happy",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Oh, THAT!” says Jane. “It was for my new job! They made me have a check-up. I had to touch my toes!”"
+    },
+    {
+     "type": "p",
+     "text": "And the doctor had written it down. “Back: normal. No pain.” Nineteen days before."
+    }
+   ],
+   "notes": "So here's the answer. It was about something else. Ms. Harper calls Jane, and she says, what happened on the fifteenth of August? And Jane says, oh, that! That was for my new job. It's a nursery. You've got to lift a lot of toddlers. So they'd sent her for a check-up, and a doctor had made her bend over, and touch her toes. And she'd forgotten all about it, because nothing had happened. And that's the thing. Nothing had happened! And the doctor wrote it down. Back, normal. No pain. Lifts without difficulty. And that's nineteen days before. So the line that Mia nearly didn't want to see may be the best line that they've got. And it's Ms. Harper who'll decide that. But she could only decide it because somebody put a light on it.",
+   "say": [
+    {
+     "who": "jane",
+     "text": "I had to touch my TOES!"
+    },
+    {
+     "who": "harper",
+     "text": "…Say that again."
+    }
+   ],
+   "mood": "win"
+  },
+  {
    "layout": "content",
    "kicker": "Downloading Itemized Billing",
    "title": "Worked Example: Reading an Itemized Bill",
@@ -528,6 +918,24 @@
     }
    ],
    "notes": "Let's add this one up. Three charges: twenty-nine hundred, twelve hundred and two hundred and forty, so the charges are four thousand three hundred and forty dollars. The insurance paid eighteen hundred and there was an adjustment of eleven hundred and thirty. That leaves a balance of fourteen hundred and ten. Three different numbers, and the attorney needs to know which is which. And one of those charges is dated before the accident, so flag it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Wrap-Up",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Consent first, and never hold a client's password",
+      "Each health system has its own MyChart",
+      "Formal copy, right dates, all records",
+      "Come back for the download: a request isn't a record",
+      "Get the itemized bill, and flag charges from before the accident"
+     ]
+    }
+   ],
+   "notes": "Let's lock in the takeaways. Consent comes first, and you never hold a client's password. Each health system has its own MyChart. Ask for a formal copy, with the right dates and all records. Come back to download it, because a request isn't a record. And get the itemized bill, not just the balance, and flag anything from before the accident."
   },
   {
    "layout": "practice",
@@ -556,7 +964,8 @@
      ]
     }
    ],
-   "notes": "Open the Skills Lab for this lesson's Practical. You'll order the steps for a formal copy and for an itemized bill, choose the right date range, check a bill, work out the charges and the balance, and answer a client who offers you their password. Aim for eighty percent, then come back for the Knowledge Check."
+   "notes": "Open the Skills Lab for this lesson's Practical. You'll order the steps for a formal copy and for an itemized bill, choose the right date range, check a bill, work out the charges and the balance, and answer a client who offers you their password. Aim for eighty percent, then come back for the Knowledge Check.",
+   "part": "Practicals and Knowledge Check"
   },
   {
    "layout": "kc",
@@ -575,22 +984,45 @@
    "notes": "This is your Knowledge Check for MyChart. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
-   "layout": "content",
-   "kicker": "Wrap-Up",
-   "title": "Key Takeaways",
+   "layout": "scene",
+   "kicker": "MyChart",
+   "title": "The Duck",
+   "place": "Manila · Monday, December 7",
+   "art": {
+    "who": "mia",
+    "mood": "happy"
+   },
    "blocks": [
     {
-     "type": "list",
-     "items": [
-      "Consent first, and never hold a client's password",
-      "Each health system has its own MyChart",
-      "Formal copy, right dates, all records",
-      "Come back for the download: a request isn't a record",
-      "Get the itemized bill, and flag charges from before the accident"
-     ]
+     "type": "p",
+     "text": "The duck goes off at nine. It says “Ready for download.” It’s the letter."
+    },
+    {
+     "type": "p",
+     "text": "And Jane picks up the phone. “I’m in the thingy,” she says. “I’ve signed OUT.”"
     }
    ],
-   "notes": "Let's lock in the takeaways. Consent comes first, and you never hold a client's password. Each health system has its own MyChart. Ask for a formal copy, with the right dates and all records. Come back to download it, because a request isn't a record. And get the itemized bill, not just the balance, and flag anything from before the accident."
+   "notes": "Well done. And on Monday, at nine o'clock, a duck goes off. And it's the letter. And it's sixty-one pages, and Mia opens it, and she checks the name on every one. And she goes along with her ruler. And it all adds up, and there's one line that's got a little flag on it. And she isn't afraid of it any more. And Jane calls. She's at the nursery, and you can hear them all. And she says, I went in the thingy. All by myself! And I got the bone doctor's one, too. And I've signed out. And Mia says, and your password? And Jane says, I've changed it. It isn't Biscuit now. And there's a little silence. And Mia says, please don't tell me. And Jane says, I wasn't going to.",
+   "say": [
+    {
+     "who": "jane",
+     "text": "It isn’t BISCUIT now."
+    },
+    {
+     "who": "mia",
+     "text": "Please don’t tell me."
+    }
+   ]
   }
- ]
+ ],
+ "story": {
+  "question": "Jane was hurt on September 3. The hospital’s bill starts on August 15. She’s never said a word about it. What was she doing there?",
+  "clues": [
+   "She signs in. You never touch the password.",
+   "It’s the same key, and it’s another hotel. Who’s next on the list?",
+   "The button moves. A formal copy, the right dates, all of it.",
+   "You look at the postcard. You go back for the letter.",
+   "A line that you don’t like? Put a light on it."
+  ]
+ }
 }
