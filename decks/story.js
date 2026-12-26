@@ -107,6 +107,12 @@
         mariav: { name: 'Maria', skin: '#c98d63', shade: '#ab734b', hair: '#241612', top: '#2f5d7c', long: 1, glasses: 1, day: 1 },
         oscar: { name: 'Oscar', skin: '#b87a52', shade: '#9b6340', hair: '#2a2422', top: '#e9e4d8', long: 0, day: 1 },
         duarte: { name: 'Ms. Duarte', skin: '#dcab84', shade: '#c08f68', hair: '#4a2c20', top: '#5a3f73', long: 1, day: 1 },
+        // US Immigration Law
+        amara: { name: 'Ms. Amara', skin: '#8a5a3c', shade: '#6f452c', hair: '#1d1613', top: '#7a2e3f', long: 1, glasses: 1, day: 1 },
+        danny: { name: 'Danny', skin: '#c4885e', shade: '#a66d46', hair: '#1f1a18', top: '#3f6b4f', long: 0, day: 1 },
+        celia: { name: 'Celia', skin: '#d09a70', shade: '#b27d55', hair: '#241712', top: '#d9822b', long: 1, day: 1 },
+        marcus: { name: 'Marcus', skin: '#7d5138', shade: '#633d29', hair: '#17120f', top: '#35507a', long: 0, day: 1 },
+        karim: { name: 'Karim', skin: '#c48d64', shade: '#a6724c', hair: '#201a17', top: '#5b6b3a', long: 0, glasses: 1, day: 1 },
         arturo: { name: 'Mr. Reyes', skin: '#b98259', shade: '#9c6a45', hair: '#c9ccd3', top: '#5a7d4f', long: 0, day: 1 },
         nadia: { name: 'Nadia', skin: '#cf9a6e', shade: '#b27f55', hair: '#1f1512', top: '#c8506a', long: 1, day: 1 },
         calloway: { name: 'Ms. Calloway', skin: '#f0cdb2', shade: '#d6ae91', hair: '#a9552c', top: '#2b4a6f', long: 0, blazer: 1, glasses: 1, day: 1 },
