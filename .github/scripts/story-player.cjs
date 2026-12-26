@@ -19,7 +19,8 @@ const srv = http.createServer((q, r) => fs.readFile(path.join(ROOT, path.normali
             return [!w && y && y.scrollHeight - y.clientHeight > 6 && 'cut off', over && 'one thing on top of another', [...s.querySelectorAll('.sl-body *,.sl-title')].some((e) => f(e).right > innerWidth + 1) && 'too wide'].filter(Boolean).join(', '); });
         for (const [i, s] of S.entries()) {
             if (!['scene', 'choose', 'write'].includes(s.layout) && !(s.blocks || []).some((x) => x.tap)) continue;
-            await go(i); let w = await cut(); ok(say(`slide ${i + 1} fits (${w})`), !w);
+            await go(i); if (i === S.length - 1) await p.waitForSelector('.sl-actions');   // the last slide's button comes a moment later, and takes room
+            let w = await cut(); ok(say(`slide ${i + 1} fits (${w})`), !w);
             if (s.layout === 'choose') {
                 ok(say(`slide ${i + 1}: no clue before the answer`), await green() === before(i) && !await p.locator('.st-clue,.st-say').count());
                 await p.click(`[data-st="${s.options.reduce((a, o, k) => (o.say.length > s.options[a].say.length && !o.ok ? k : a), 0)}"]`);   // the longest reply
