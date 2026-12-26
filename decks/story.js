@@ -131,6 +131,10 @@
         wes: { name: 'Wes', skin: '#a8734f', shade: '#8b5c3d', hair: '#231a16', top: '#5a3d2b', long: 0, day: 1 },
         gil: { name: 'Gil', skin: '#e3b792', shade: '#c5987a', hair: '#8c8c92', top: '#466d8f', long: 0, glasses: 1, day: 1 },
         dumont: { name: 'Mrs. Dumont', skin: '#9c6a4a', shade: '#7f5338', hair: '#c9c9cf', top: '#b3372f', long: 0, day: 1 },
+        // Law Firm Communication
+        halloran: { name: 'Ms. Halloran', skin: '#f0cfb0', shade: '#d5b08e', hair: '#5a2f22', top: '#2f5d62', long: 1, glasses: 1, day: 1 },
+        kowalski: { name: 'Mr. Kowalski', skin: '#ecc5a3', shade: '#cfa582', hair: '#d9d9de', top: '#7a3b3b', long: 0, day: 1 },
+        wanda: { name: 'Wanda', skin: '#efcaab', shade: '#d3ac8b', hair: '#c9a46a', top: '#6f8fbf', long: 0, day: 1 },
         arturo: { name: 'Mr. Reyes', skin: '#b98259', shade: '#9c6a45', hair: '#c9ccd3', top: '#5a7d4f', long: 0, day: 1 },
         nadia: { name: 'Nadia', skin: '#cf9a6e', shade: '#b27f55', hair: '#1f1512', top: '#c8506a', long: 1, day: 1 },
         calloway: { name: 'Ms. Calloway', skin: '#f0cdb2', shade: '#d6ae91', hair: '#a9552c', top: '#2b4a6f', long: 0, blazer: 1, glasses: 1, day: 1 },
