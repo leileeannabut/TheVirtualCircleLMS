@@ -194,6 +194,10 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
         run: node .github/scripts/lesson-player.cjs
+      - name: Videos on the full screen, a phone turned round, and the keyboard in the Knowledge Check
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/lesson-turning.cjs
       - name: Story lessons played by a learner (choices, clue lights, the message, read-aloud), on a computer and a phone
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules

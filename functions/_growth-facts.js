@@ -14,7 +14,7 @@ export const DEFAULT_KEYWORDS = 'virtual assistant training, legal VA bootcamp, 
 export const KEY_FACTS = [
     'The Virtual Circle VA Bootcamp is an online learning platform (LMS) that trains virtual assistants (VAs) for law firms and busy executives.',
     'It is self-paced: there are no batches or fixed schedules, so a trainee can start any day and learn from home.',
-    'Training is organised into Suites, one per niche (for example Case Management, Medsum & Demand, Immigration Law, EA / PA and Calendar Management). A trainee pays per Suite, or unlocks every Suite at once with the Full Suite.',
+    'Training is organised into Suites, one per niche (for example Case Management, Medsum & Demand, Immigration Law, EA / PA and Bookkeeping). A trainee pays per Suite, or unlocks every Suite at once with the Full Suite.',
     'Every activity gets instant feedback: automated checks plus an AI review that shows what to fix and how.',
     'Trainees practise on realistic simulators: REALeX (email, calendaring, docketing, records requests, e-filing and more), RING CIRCLE (AI mock phone calls) and CASE CIRCLE (a practice case management system with mock case files).',
     'A certificate is issued for every completed Suite, with a public code anyone can check.',
@@ -70,13 +70,13 @@ export const SUITE_NOTES = {
     'MEDICAL VA': { about: 'Front-office support for a health practice: intake, scheduling, insurance checks, claims and billing. Not medical advice or clinical training.', learn: ['Intake, scheduling and insurance checks', 'Privacy and urgent messages', 'Claims, billing and the daily huddle'] },
     'HEALTH SUBRO': { about: 'Health insurance subrogation claims and recoveries.', learn: ['How subrogation works', 'Claim files and correspondence', 'Following a recovery through'] }
 };
-export const noteFor = (key, name) => SUITE_NOTES[key] || { about: `${name}: lessons, recorded lectures and practice activities for this niche, with feedback as you go.`, learn: [] };
+export const noteFor = (key, name) => SUITE_NOTES[key] || { about: `${name}: lessons, story videos and practice activities for this niche, with feedback as you go.`, learn: [] };
 
 // Public FAQs (the funnels' FAQ block default, /about and llms.txt). Plain text answers.
 export const FAQS = [
     { q: 'What is The Virtual Circle VA Bootcamp?', a: 'An online, self-paced bootcamp that trains virtual assistants for law firms and executives, across many niches: personal injury case management, medical records and demands, liens, immigration, executive / personal assistant work, calendaring and more.' },
     { q: 'Who is it for?', a: 'Anyone who wants to work as a virtual assistant, especially a legal VA: beginners, people from admin, customer service or BPO work, healthcare workers moving into medical records, and law students or legal staff.' },
-    { q: 'What is a Suite, and what is the Full Suite?', a: 'Each niche is a Suite: its lessons, activities and recorded lectures. You pay per Suite and one payment opens every lesson in it. The Full Suite unlocks every Suite with one payment.' },
+    { q: 'What is a Suite, and what is the Full Suite?', a: 'Each niche is a Suite: its lessons, story videos and practice activities. You pay per Suite and one payment opens every lesson in it. The Full Suite unlocks every Suite with one payment.' },
     { q: 'How long does training take?', a: 'It is self-paced, so it takes as long as you need. There are no batches or fixed schedules: start any time.' },
     { q: 'How do I pay?', a: 'In pesos by GCash, GoTyme or bank transfer, or in dollars by Wise or PayPal. Once the payment is verified, the Suite unlocks.' },
     { q: 'Do I get feedback and a certificate?', a: 'Yes. Every activity gets instant feedback (automated checks plus an AI review), and every completed Suite earns a certificate with a public code anyone can check.' },
@@ -87,7 +87,7 @@ export const FAQS = [
 // "a" or "an" before a word
 export const an = (w) => (/^[aeiou]/i.test(String(w || '').trim()) ? 'an ' : 'a ') + w;
 // The Suites the posts and articles feature first (the core legal VA niches), then every other Suite in the site's order
-export const FEATURED = ['AGENTIC AI', 'CM TRAINING', 'MEDSUM AND DEMAND', 'VA FOUNDATIONS', 'REVISED EA PA TRAINING', 'CALENDAR MANAGEMENT TRAINING', 'IMMIGRATION LAW', 'LITIGATION',
+export const FEATURED = ['AGENTIC AI', 'CM TRAINING', 'MEDSUM AND DEMAND', 'VA FOUNDATIONS', 'EA  PA TRAINING-OUTSOURCED MANP', 'IMMIGRATION LAW', 'LITIGATION',
     'PROPERTY DAMAGE', 'STANDARD TRAINING', 'LIEN NEGOTIATION', 'LIEN VERIFICATION', 'SETTLEMENTS CLOSING', 'HEALTH SUBRO', 'MASS TORT', 'FAMILY LAW', 'ESTATE PLANNING'];
 export const featuredFirst = (suites) => [...(suites || [])].sort((a, b) => {
     const i = FEATURED.indexOf(a.key), j = FEATURED.indexOf(b.key);

@@ -239,15 +239,15 @@
      "type": "list",
      "items": [
       "Self-Funded (ERISA) — Employer directly · Federal ERISA · Hardest",
-      "Fully Insured (Non-ERISA) — Insurance Company · State Law · Easier"
+      "Fully Insured (ERISA, but state insurance law applies) — Insurance Company · State Law · Easier"
      ]
     },
     {
      "type": "callout",
-     "text": "Note: Logos like BCBS or UHC do not automatically mean non-ERISA."
+     "text": "Note: Logos like BCBS or UHC do not tell you if a plan is self-funded."
     }
    ],
-   "notes": "This table is the core distinction. A self-funded plan is paid directly by the employer, is governed by federal ERISA, and is the hardest lien to reduce. A fully insured plan is paid by an insurance company, is governed by state law, and is easier. Now the note: a logo like BCBS or UHC does not automatically mean non-ERISA. Big carriers often just administer self-funded employer plans, so never decide the plan type from the card alone.",
+   "notes": "This table is the core distinction. A self-funded plan is paid directly by the employer, is governed by federal ERISA, and is the hardest lien to reduce. A fully insured plan is paid by an insurance company, is easier. It's usually still an ERISA plan if it comes from a job, but state insurance law can apply to it. Now the note: a logo like BCBS or UHC does not tell you if a plan is self-funded. Big carriers often just administer self-funded employer plans, so never decide the plan type from the card alone.",
    "check": {
     "q": "Which plan is usually hardest to negotiate?",
     "options": [
@@ -594,11 +594,11 @@
      "items": [
       {
        "title": "If YES → ASO/Self-Funded",
-       "text": "✅ ERISA applies ➡️ Treat Carrier as TPA-equivalent"
+       "text": "✅ Self-funded: ERISA controls ➡️ Treat Carrier as TPA-equivalent"
       },
       {
        "title": "If NO → Fully Insured",
-       "text": "❌ Not ERISA (state-regulated) ➡️ Handle as Traditional Insurance Lien"
+       "text": "State insurance law applies ➡️ Handle as Traditional Insurance Lien"
       }
      ]
     },
@@ -607,7 +607,7 @@
      "text": "⚠️ If unclear: ➡️ Call Carrier and ask: \"Is this an ASO/Self-funded Employer Plan?\""
     }
    ],
-   "notes": "Step 3B is when a major carrier is listed: Aetna, Cigna, BCBS or UnitedHealthcare. Ask the critical question: is the plan fully insured, or is it ASO or self-funded? Look for the words ASO, administrative services only, self-funded or self-insured on the paperwork. Any of those tells you the carrier is only administering an employer's plan. If the answer is yes, it is ASO or self-funded, so ERISA applies and you treat the carrier like a TPA. If the answer is no, it is fully insured, not ERISA, and state-regulated, so you handle it as a traditional insurance lien. If it is unclear, do not guess. Call the carrier and ask the exact question on the slide: is this an ASO or self-funded employer plan?"
+   "notes": "Step 3B is when a major carrier is listed: Aetna, Cigna, BCBS or UnitedHealthcare. Ask the critical question: is the plan fully insured, or is it ASO or self-funded? Look for the words ASO, administrative services only, self-funded or self-insured on the paperwork. Any of those tells you the carrier is only administering an employer's plan. If the answer is yes, it is ASO or self-funded, so ERISA controls and you treat the carrier like a TPA. If the answer is no, it is fully insured, and state insurance law applies, so you handle it as a traditional insurance lien. If it is unclear, do not guess. Call the carrier and ask the exact question on the slide: is this an ASO or self-funded employer plan?"
   },
   {
    "layout": "content",
@@ -655,16 +655,16 @@
      "items": [
       {
        "title": "Employer Pays Claims",
-       "text": "Employer → Self-Funded · ✅ ERISA Plan"
+       "text": "Employer → Self-Funded · ✅ ERISA controls"
       },
       {
        "title": "Insurance Company Pays Claims",
-       "text": "Insurance Company → Fully Insured · ❌ Not ERISA"
+       "text": "Insurance Company → Fully Insured · State insurance law applies"
       }
      ]
     }
    ],
-   "notes": "Step four is identifying the plan sponsor, and it comes down to one question: who pays the claims? If the employer pays, the plan is self-funded, and it is an ERISA plan. If an insurance company pays, the plan is fully insured, and it is not ERISA. This is the same rule you will keep hearing: follow the money to find out who carries the risk."
+   "notes": "Step four is identifying the plan sponsor, and it comes down to one question: who pays the claims? If the employer pays, the plan is self-funded, and ERISA controls. If an insurance company pays, the plan is fully insured, and state insurance law applies. This is the same rule you will keep hearing: follow the money to find out who carries the risk."
   },
   {
    "layout": "content",
@@ -737,17 +737,17 @@
      "type": "cards",
      "items": [
       {
-       "title": "✅ ERISA Plan",
-       "text": "Self-funded · Employer is Plan Sponsor · Administered by TPA or ASO Carrier"
+       "title": "✅ Self-Funded ERISA Plan",
+       "text": "Employer pays the claims · Administered by TPA or ASO Carrier"
       },
       {
-       "title": "❌ Non-ERISA Plan",
-       "text": "Fully insured · Insurance Company bears Risk"
+       "title": "Fully Insured Plan",
+       "text": "Insurance Company pays the claims · State insurance law applies"
       }
      ]
     }
    ],
-   "notes": "Step six is the final classification. An ERISA plan is self-funded, the employer is the plan sponsor, and it is administered by a TPA or an ASO carrier."
+   "notes": "Step six is the final classification. In a self-funded ERISA plan, the employer pays the claims, and a T P A or an A S O carrier runs it. In a fully insured plan, the insurance company pays the claims, and state insurance law applies."
   },
   {
    "layout": "content",
@@ -778,15 +778,15 @@
     {
      "type": "list",
      "items": [
-      "TPA or ASO = usually ERISA",
-      "ASO ≠ Non-ERISA",
+      "TPA or ASO = usually self-funded ERISA",
+      "ASO ≠ fully insured",
       "Rawlings/Equian ≠ Administrator",
-      "Employer pays = ERISA",
-      "Carrier pays = not ERISA"
+      "Employer pays = self-funded",
+      "Carrier pays = state insurance law applies"
      ]
     }
    ],
-   "notes": "These quick decision rules help you classify a plan fast. A TPA or ASO arrangement usually means ERISA. ASO does not mean non-ERISA, because the carrier is administering, not insuring. Rawlings and Equian are not the administrator; they are recovery vendors. And the simplest test: if the employer pays, it is ERISA; if the carrier pays, it is not. Use these as starting rules and confirm with the plan documents."
+   "notes": "These quick decision rules help you classify a plan fast. A TPA or ASO arrangement usually means a self-funded ERISA plan. ASO does not mean fully insured, because the carrier is administering, not insuring. Rawlings and Equian are not the administrator; they are recovery vendors. And the simplest test: if the employer pays, it is self-funded; if the carrier pays, state insurance law applies. Use these as starting rules and confirm with the plan documents."
   },
   {
    "layout": "content",
@@ -1160,11 +1160,11 @@
      "items": [
       "Lien Type: Statutory Lien",
       "ERISA Relevant? No",
-      "Notes: Must be reimbursed under the Medicare Secondary Payer (MSP) Act; Strongest Lien, Non-negotiable"
+      "Notes: Strongest Lien. It must be repaid, but it can be reduced: unrelated charges come off, and Medicare takes a share of the attorney's fees and costs"
      ]
     }
    ],
-   "notes": "Now we compare ERISA with government health plans, starting with Medicare. Medicare covers people sixty-five and older, disabled people under sixty-five who have received SSDI for at least twenty-four months, and people with ESRD or ALS. It is a federal program with a statutory lien, and it is not ERISA. It must be reimbursed under the Medicare Secondary Payer Act. It is the strongest lien and non-negotiable."
+   "notes": "Now we compare ERISA with government health plans, starting with Medicare. Medicare covers people sixty-five and older, disabled people under sixty-five who have received SSDI for at least twenty-four months, and people with ESRD or ALS. It is a federal program with a statutory lien, and it is not ERISA. It must be reimbursed under the Medicare Secondary Payer Act. It's the strongest lien. But it can be reduced. Unrelated charges come off, and Medicare takes a share of the attorney's fees and costs."
   },
   {
    "layout": "content",
@@ -1275,10 +1275,10 @@
     },
     {
      "type": "p",
-     "text": "Statutory lien. Not ERISA. Subrogation via Humana Military; Process similar to ERISA in Documentation but Federal Statutory Rules apply"
+     "text": "Statutory lien. Not ERISA. Recovery is usually handled by a military legal office; Humana Military may send the first letter. Ask who has the file. The Process is similar to ERISA in Documentation but Federal Statutory Rules apply"
     }
    ],
-   "notes": "These next slides cover TRICARE and other rare government plans. TRICARE covers active duty service members, retired military, National Guard and Reserve members, eligible family members, and survivors of deceased service members. Subrogation runs through Humana Military. The documentation process is similar to ERISA, but federal statutory rules apply, so treat it as a priority lien. It is a statutory lien, managed by the Defense Health Agency, and it isn’t an ERISA plan."
+   "notes": "These next slides cover TRICARE and other rare government plans. TRICARE covers active duty service members, retired military, National Guard and Reserve members, eligible family members, and survivors of deceased service members. Recovery is usually handled by a military legal office, and Humana Military may send the first letter. Ask who has the file. The documentation process is similar to ERISA, but federal statutory rules apply, so treat it as a priority lien. It is a statutory lien, managed by the Defense Health Agency, and it isn’t an ERISA plan."
   },
   {
    "layout": "content",
@@ -1403,7 +1403,7 @@
       "Railroad Employees & Retirees",
       "Dependents",
       "Medicare Portion: follows MSP Rules",
-      "Private RRB Portion: may fall under ERISA"
+      "A railroad employer's own health plan: may fall under ERISA"
      ]
     },
     {
@@ -1413,13 +1413,13 @@
     {
      "type": "list",
      "items": [
-      "Lien Type: Statutory Lien (Medicare Portion) / Mandatory Reimbursement (Private Portion)",
-      "ERISA Relevant? Yes (if Private Plan)",
-      "Notes: Dual System: Medicare follows Statutory Rules, Private RRB Plans are ERISA governed"
+      "Lien Type: Statutory Lien (Railroad Medicare) / depends on the plan (employer's plan)",
+      "ERISA Relevant? Only the employer's own plan",
+      "Notes: Railroad Medicare follows Medicare's rules. A railroad employer's own health plan is separate: check if it's ERISA"
      ]
     }
    ],
-   "notes": "Railroad Medicare and RRB health benefits cover railroad employees, retirees and dependents. It is a dual system. The Medicare portion follows Medicare Secondary Payer rules and carries a statutory lien. The private RRB portion has mandatory reimbursement and may fall under ERISA. So you need to know which portion paid the bills before you decide how to handle the lien.",
+   "notes": "Railroad Medicare covers railroad employees, retirees and dependents. It follows Medicare's rules, and it carries a statutory lien. A railroad employer's own health plan is separate, and it may fall under ERISA. So find out which one paid the bills, before you decide how to handle the lien.",
    "check": {
     "q": "Who is covered by the Railroad Retirement Board program?",
     "options": [
@@ -1511,14 +1511,14 @@
     {
      "type": "list",
      "items": [
-      "1. Medicare: Federal, Non-negotiable Statutory Lien; covers Elderly, Disabled, ESRD, ALS.",
+      "1. Medicare: Federal Statutory Lien; covers Elderly, Disabled, ESRD, ALS.",
       "2. Medicaid: Income-based; EPSDT ensures Comprehensive Care for Children; Prenatal/Postpartum Coverage for Pregnant Women; Statutory Lien applies.",
-      "3. ERISA Relevance: Only a private RRB plan may be ERISA. FEHBP has its own federal law.",
+      "3. ERISA Relevance: A railroad employer's own health plan may be ERISA. FEHBP has its own federal law.",
       "4. Lien Strength: Statutory Lien = mandatory, very difficult to reduce · Mandatory Reimbursement / Subrogation = potentially Negotiable, especially ERISA Plans"
      ]
     }
    ],
-   "notes": "Here is the summary of section one. Medicare is a federal, non-negotiable statutory lien covering the elderly, disabled, ESRD and ALS. Medicaid is income-based and its statutory lien applies. Of all these, only a private railroad plan may be an ERISA plan. And lien strength: a statutory lien is mandatory and very difficult to reduce, while mandatory reimbursement or subrogation is potentially negotiable, especially for ERISA plans."
+   "notes": "Here is the summary of section one. Medicare is a federal statutory lien covering the elderly, disabled, ESRD and ALS. Medicaid is income-based and its statutory lien applies. Of all these, only a railroad employer's own health plan may be an ERISA plan. And lien strength: a statutory lien is mandatory and very difficult to reduce, while mandatory reimbursement or subrogation is potentially negotiable, especially for ERISA plans."
   },
   {
    "layout": "content",
@@ -1554,12 +1554,12 @@
     {
      "type": "list",
      "items": [
-      "Priority (Chase Immediately) — ERISA (Private), Medicare, VA, Tricare · Send Letter of Representation automatically, regardless of whether a Lien Notice is received · These Plans have Absolute Rights to recover. Early Action prevents Settlement Delays.",
-      "Non-Priority (Wait & Review) — Medicaid, PEBA (SC), Marketplace (Ambetter) · Do not proactively Chase. Wait for a Lien Notice from the Plan · These Plans may send Notices late. If no Notice comes, ask the attorney before any Money goes out. PEBA is SC-specific. Minor Settlements may require Early Attention"
+      "Priority (Chase Immediately) — ERISA (Private), Medicare, Medicaid, VA, Tricare · Send Letter of Representation automatically, regardless of whether a Lien Notice is received · These Plans have strong Rights to recover. Early Action prevents Settlement Delays.",
+      "Non-Priority (Wait & Review) — PEBA (SC), Marketplace (Ambetter) · Do not proactively Chase. Wait for a Lien Notice from the Plan · These Plans may send Notices late. If no Notice comes, ask the attorney before any Money goes out. PEBA is SC-specific. Minor Settlements may require Early Attention"
      ]
     }
    ],
-   "notes": "This slide tells you which plans to chase. The big four, private ERISA, Medicare, the VA and TRICARE, are priority: send a letter of representation automatically, whether or not a lien notice arrives, because they have absolute recovery rights. Medicaid, PEBA in South Carolina and Marketplace plans like Ambetter are non-priority: wait for a lien notice, and if none comes, ask the attorney before any money goes out. Minor settlements may still need early attention.",
+   "notes": "This slide tells you which plans to chase. The big five, private ERISA, Medicare, Medicaid, the VA and TRICARE, are priority: send a letter of representation automatically, whether or not a lien notice arrives, because they have strong recovery rights. PEBA in South Carolina and Marketplace plans like Ambetter are non-priority: wait for a lien notice, and if none comes, ask the attorney before any money goes out. Minor settlements may still need early attention.",
    "check": {
     "q": "A client has TRICARE. No lien notice has come. What do you do?",
     "options": [
