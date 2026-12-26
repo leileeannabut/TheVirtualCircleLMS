@@ -135,6 +135,9 @@
         halloran: { name: 'Ms. Halloran', skin: '#f0cfb0', shade: '#d5b08e', hair: '#5a2f22', top: '#2f5d62', long: 1, glasses: 1, day: 1 },
         kowalski: { name: 'Mr. Kowalski', skin: '#ecc5a3', shade: '#cfa582', hair: '#d9d9de', top: '#7a3b3b', long: 0, day: 1 },
         wanda: { name: 'Wanda', skin: '#efcaab', shade: '#d3ac8b', hair: '#c9a46a', top: '#6f8fbf', long: 0, day: 1 },
+        // Executive Assistant and Personal Assistant
+        bernard: { name: 'Bernard', skin: '#8a5a3e', shade: '#6e452e', hair: '#e6e6ea', top: '#37474f', long: 0, blazer: 1, day: 1 },
+        ruth: { name: 'Ruth', skin: '#f0cdaf', shade: '#d5ae8d', hair: '#8c8c92', top: '#5d7a4a', long: 1, glasses: 1, day: 1 },
         arturo: { name: 'Mr. Reyes', skin: '#b98259', shade: '#9c6a45', hair: '#c9ccd3', top: '#5a7d4f', long: 0, day: 1 },
         nadia: { name: 'Nadia', skin: '#cf9a6e', shade: '#b27f55', hair: '#1f1512', top: '#c8506a', long: 1, day: 1 },
         calloway: { name: 'Ms. Calloway', skin: '#f0cdb2', shade: '#d6ae91', hair: '#a9552c', top: '#2b4a6f', long: 0, blazer: 1, glasses: 1, day: 1 },
