@@ -27,6 +27,11 @@ const app = { AI_GATEWAY_SECRET: 'k', PORTAL_URL: 'https://portal.example' };
 for (const f of ['apps/ringcircle/src/portal.js', 'apps/casevine/functions/_still.js']) { const m = await load(f); calls.length = 0;
     ok(f + ': a revoked trainee is out, an approved one in, asked once in 5 minutes', (await m.stillAllowed(app, 'Rita Lim', 'B1')) === false && (await m.stillAllowed(app, 'Mary Ann Dela Cruz', 'B1')) && (await m.stillAllowed(app, 'Rita Lim', 'B1')) === false && calls.length === 2, calls);
     ok(f + ': with no key everyone stays', await m.stillAllowed({ PORTAL_URL: 'https://portal.example' }, 'Rita Lim', 'B1')); }
+// CASE CIRCLE has no AI_GATEWAY_SECRET on the live site: the key made from the shared sign-in secret works, and only that one
+{ const c = await load('apps/casevine/functions/_still.js'); env.PORTAL_SSO_SECRET = 'sso'; const k = await c.siteKey({ PORTAL_SSO_SECRET: 'sso' });
+  ok('both sides make the same key, and it is not the secret', k === await P.siteKey(env) && k.length === 64 && !k.includes('sso'));
+  ok('a graded call with it counts, on the right account', (await post(res, { first: 'Mary', last: 'Ann Dela Cruz', batch: 'B1', call: { id: 'c2', program: 'FT', line: 'L', title: 'T', score: 90 } }, k)).username === 'maryann');
+  ok('another secret does not pass', (await post(res, { first: 'A', last: 'B', call: {} }, await c.siteKey({ PORTAL_SSO_SECRET: 'other' }))).s === 401 && (await post(st, { name: 'x' }, '')).s === 401); }
 const rc = await load('apps/ringcircle/src/portal.js'), sc = await load('apps/ringcircle/src/scenarios.js');
 ok('Open CASE CIRCLE goes through the Portal with the case file', rc.portalCaseLink(app, 'MC-01') === 'https://portal.example/api/launch?tool=cms&to=casefile&mock=MC-01');
 ok('RING CIRCLE and the Portal name the same CASE CIRCLE address', new URL(sc.cmsUrl({ COURSE_DOMAIN: 'x.example' })).host === new URL(L.SSO_TOOLS.cms.replace('COURSE_DOMAIN', 'x.example')).host);
