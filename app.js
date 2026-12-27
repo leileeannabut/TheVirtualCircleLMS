@@ -362,11 +362,12 @@ async function loadOverviewStats() {
         const rows = await res.json().catch(() => null);
         if (Array.isArray(rows)) {
             const onlineEl = document.getElementById('admin-stat-online');
-            if (onlineEl) onlineEl.textContent = rows.length;
+            const here = rows.filter(r => { const ago = monSecondsAgo(r.last_seen); return ago !== null && ago <= MON_GRACE_SECONDS; }).length;   // (as Who's Online tells online from away)
+            if (onlineEl) onlineEl.textContent = here;
 
             const approvedCount = __usersCache.filter(u => u.status === 'Approved').length;
             const offlineEl = document.getElementById('admin-stat-offline');
-            if (offlineEl) offlineEl.textContent = Math.max(0, approvedCount - rows.length);
+            if (offlineEl) offlineEl.textContent = Math.max(0, approvedCount - here);
         }
     } catch (e) { /* leave whatever was last shown */ }
 

@@ -339,9 +339,30 @@ check(last.status === 429 && other.status === 409, `more than ${decision.DECISIO
 // mail set up but Postmark down: the submission still goes through and waits in Financials
 const realFetch = globalThis.fetch;
 globalThis.fetch = async () => { throw new Error('Postmark is down'); };
+await env.TRAINING_DB.prepare(`DELETE FROM trainee_topic_access WHERE trainee_username = 'bob'`).run(); await env.TRAINING_DB.prepare(`DELETE FROM suite_access WHERE trainee_username = 'bob'`).run();
 r = await pay(bob, { item: 'topic:CM TRAINING', method: 'GoTyme', reference: 'GT99887766' });
 globalThis.fetch = realFetch;
 check(r.status === 200 && payRow(r.body.id).status === 'Submitted', 'if the email cannot go out, the payment is still taken');
+// nothing is paid for a Suite that is already open, or that an admin paused; and a paused one is never called unlocked
+{
+    const set = (st) => env.TRAINING_DB.prepare(`INSERT INTO trainee_topic_access (trainee_username, topic_key, status) VALUES ('bob', 'CM TRAINING', ?) ON CONFLICT(trainee_username, topic_key) DO UPDATE SET status = excluded.status`).bind(st).run();
+    const id = r.body.id, start = () => call(bob, 'POST', { action: 'START', item: 'topic:CM TRAINING', method: 'GCash' });
+    await set('Approved'); let x = await start(); check(x.status === 409 && /already open/.test(x.body.error), 'a Suite already open cannot be paid for by reference');
+    await set('Suspended'); x = await start(); check(x.status === 409 && /paused/.test(x.body.error), 'nor one an admin paused');
+    const said = mail.length; globalThis.fetch = async (u, init) => { mail.push(JSON.parse(init.body)); return new Response('{"ErrorCode":0}', { status: 200 }); };
+    x = await call(master, 'POST', { action: 'VERIFY', id });
+    const news = mail.slice(said).map((m) => m.Subject + ' ' + m.TextBody).join(' ');
+    check(x.status === 200 && /still locked/.test(x.body.warning || '') && !/is now unlocked|is unlocked/.test(news), 'verified while paused: the Master Account is warned, and the trainee is not told it is unlocked');
+    x = await call(master, 'POST', { action: 'REFUND', id, note: 'Refunded' });
+    check(x.status === 200, 'and it can be refunded');
+    globalThis.fetch = realFetch;
+    // recorded by hand, pressed twice
+    const rec = { action: 'RECORD', username: 'bob', item: 'suite', currency: 'PHP', amount: '1,234', method: 'Other' };
+    const a1 = await call(master, 'POST', rec), a2 = await call(master, 'POST', rec);
+    check(a1.status === 200 && a2.status === 409 && /moment ago/.test(a2.body.error), 'Record payment pressed twice is one payment');
+    await env.TRAINING_DB.prepare(`DELETE FROM payments WHERE username = 'bob' AND amount = 123400`).run(); await env.TRAINING_DB.prepare(`DELETE FROM suite_access WHERE trainee_username = 'bob'`).run(); await env.TRAINING_DB.prepare(`DELETE FROM trainee_topic_access WHERE trainee_username = 'bob'`).run();
+    await env.TRAINING_DB.prepare(`UPDATE payments SET status = 'Submitted' WHERE id = ?`).bind(id).run();
+}
 // no mail set up: no email, and the payment waits under "Waiting to verify" as before
 delete env.POSTMARK_SERVER_TOKEN; delete env.EMAIL_FROM;
 const sent = mail.length;

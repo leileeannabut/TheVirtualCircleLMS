@@ -308,7 +308,7 @@
 
     // ---- promo windows
     function renderWindows() {
-        $('w-rows').innerHTML = S.windows.length ? S.windows.map((w) => `<tr><td><b>${w.kind === 'launch' ? 'Launch promo' : 'Referral code ' + esc(w.code)}</b>${w.slots ? ` · ${esc(w.slots)} slots` : ''}<br><small>${esc(w.label || '')}</small></td>
+        $('w-rows').innerHTML = S.windows.length ? S.windows.map((w) => `<tr><td><b>${w.kind === 'launch' ? 'Launch promo' + (w.code ? ': ' + esc((SUITES.find((x) => 'topic:' + x.key === w.code) || {}).name || w.code.replace('topic:', '')) : '') : 'Referral code ' + esc(w.code)}</b>${w.slots ? ` · ${esc(w.slots)} slots` : ''}<br><small>${esc(w.label || '')}</small></td>
             <td style="white-space:nowrap">${esc(when(w.starts_at))} → ${esc(when(w.ends_at))} UTC</td><td><span class="gr-pill ${esc(w.state)}">${esc(w.state)}</span></td><td><button class="gr-btn red" type="button" data-w="${w.id}">Remove</button></td></tr>`).join('')
             : '<tr><td colspan="4">No windows.</td></tr>';
         $('w-rows').querySelectorAll('button[data-w]').forEach((b) => b.addEventListener('click', async () => {
@@ -316,10 +316,14 @@
             try { await api('/api/growth', { action: 'WINDOW_DELETE', id: +b.dataset.w }); loadOverview(); } catch (e) { alert(e.message); }
         }));
     }
+    // a launch window gives away the Suite picked here; a referral window uses a member's code
+    const windowKind = () => { const launch = $('w-kind').value === 'launch'; $('w-item').closest('label').hidden = !launch; $('w-slots').closest('label').hidden = !launch; $('w-code').closest('label').hidden = launch; };
+    $('w-kind').addEventListener('change', windowKind); windowKind();
+    loadSuites().then(() => { $('w-item').innerHTML = '<option value="">Choose a paid Suite</option>' + SUITES.filter((s) => !['VA FOUNDATIONS', 'FREE UPSKILL PROGRAMS'].includes(s.key)).map((s) => `<option value="topic:${esc(s.key)}">${esc(s.name)}</option>`).join(''); if (S && S.windows) renderWindows(); });
     $('w-add').addEventListener('click', async () => {
         const local = (v) => v ? new Date(v).toISOString() : '';
         try {
-            const d = await api('/api/growth', { action: 'WINDOW_ADD', kind: $('w-kind').value, code: $('w-code').value, slots: $('w-slots').value, startsAt: local($('w-start').value), endsAt: local($('w-end').value), label: $('w-label').value });
+            const d = await api('/api/growth', { action: 'WINDOW_ADD', kind: $('w-kind').value, code: $('w-code').value, item: $('w-item').value, slots: $('w-slots').value, startsAt: local($('w-start').value), endsAt: local($('w-end').value), label: $('w-label').value });
             say($('w-msg'), 'Added. ' + d.result.note, true); loadOverview();
         } catch (e) { say($('w-msg'), e.message); }
     });
@@ -397,9 +401,10 @@
         F.title = $('gr-e-name').value; F.slug = $('gr-e-slug').value; F.seo_title = $('gr-e-st').value; F.seo_desc = $('gr-e-sd').value;
     }
     const schedulePreview = () => { clearTimeout(pvTimer); pvTimer = setTimeout(preview, 450); };
+    let pvError = false;
     async function preview() {
-        try { const d = await api('/api/growth-funnels', { action: 'PREVIEW', funnel: F }); $('gr-pv').srcdoc = d.html; say($('gr-e-msg'), '', true); }
-        catch (e) { say($('gr-e-msg'), e.message); }
+        try { const d = await api('/api/growth-funnels', { action: 'PREVIEW', funnel: F }); $('gr-pv').srcdoc = d.html; if (pvError) { say($('gr-e-msg'), '', true); pvError = false; } }   // (only its own message is cleared, never what Save just said)
+        catch (e) { say($('gr-e-msg'), e.message); pvError = true; }
     }
     async function openFunnel(id) {
         if (!SUITES.length) await loadSuites();

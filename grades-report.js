@@ -12,7 +12,7 @@
     const num = v => typeof v === 'number' && Number.isFinite(v);
     const avg = xs => { const v = xs.filter(num); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
     const nameKey = s => String(s || '').split(' · ')[0].trim().toLowerCase().replace(/\s+/g, ' ');
-    const SHORT = { ft: 'Foundational', eapa: 'EA / PA', cm: 'Case Mgmt', pd: 'PD Claims', md: 'Medsum', ln: 'Lien Neg.', cs: 'Closing' };
+    const SHORT = { hub: 'Hub', ft: 'Foundational', eapa: 'EA / PA', cm: 'Case Mgmt', pd: 'PD Claims', md: 'Medsum', ln: 'Lien Neg.', cs: 'Closing' };
     let state = null, loading = null;
 
     function score(t) {   // a trainee's grade in one program: the average of the graders' averages there

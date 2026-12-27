@@ -54,7 +54,7 @@
           what: 'People who left their email on a funnel.',
           steps: ['Open Leads.', 'Search, or filter by status and funnel.', 'Export CSV saves the list.'] },
         { g: 'growth', id: 'referrals', icon: '🤝', name: 'Referrals', go: { href: '/referrals.html' }, stat: () => '',
-          what: 'People referred on the home page, with their CVs.',
+          what: 'People referred with a CV before, kept here. The form is closed now: trainees share their own link instead (Finance, Promo).',
           steps: ['Open Referrals.', 'Read each referral and download the CV.', 'Follow up outside the portal, then mark it as handled.'] },
         // ---- Finance (finance-admin.js, Master Account). One panel; each row opens it on its own tab
         { g: 'finance', id: 'fin-overview', icon: '📊', name: 'Overview', go: { run: () => window.openFinance('overview') }, stat: () => count('fin-pending-badge', 'to check', true),

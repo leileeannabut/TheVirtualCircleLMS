@@ -1,7 +1,7 @@
 // 🎁 The launch promo and the referral ecosystem (shared by functions/api/payments.js, paymongo.js and promo.js).
 //
 //   🚀 Launch: when the Master Account switches it on (Finance → Promo), the first PROMO_SLOTS trainees (default 50) to claim it
-//      within PROMO_DAYS (default 5) get the VA Foundations Suite free. It ends after the days or the slots, whichever is first.
+//      within PROMO_DAYS (default 5) get the Suite the Master Account picked free. It ends after the days or the slots, whichever is first.
 //   🤝 Referrals: a trainee's referral link (/?ref=CODE) unlocks only once they have a confirmed payment (a paid Suite the Master
 //      Account verified, or paid online; a free launch or reward Suite doesn't count). Until then they have no link and earn nothing. Someone who joins through it gets 50% off their first Suite
 //      (a single Suite or the Full Suite). When they pay, it counts for the one who referred them:
@@ -12,7 +12,11 @@
 // payment used: 'friend' | 'reward:<id>' | 'launch'); paymongo_checkouts.promo. Settings in payment_settings: promo_start (ISO time,
 // '' = off), promo_slots, promo_days.
 import { salesOf } from './_sales.js';
-export const LAUNCH_ITEM = 'topic:VA FOUNDATIONS';
+// 🚀 the Suite the launch gives away: picked when it is started (payment_settings promo_item), always one that is sold.
+// A Suite that is already open to everyone is never offered: "50 free slots" of something free would not be true.
+// (the same Suites as FREE_TRACKS in _paywall.js; promo.mjs checks they agree)
+export const FREE_ITEMS = ['topic:VA FOUNDATIONS', 'topic:FREE UPSKILL PROGRAMS'];
+export const launchable = (item) => /^topic:./.test(String(item || '')) && !FREE_ITEMS.includes(String(item));
 export const FRIEND_PCT = 50;
 export const HALF_AT = 2, FREE_AT = 5;
 const DEF_SLOTS = 50, DEF_DAYS = 5;
@@ -41,16 +45,20 @@ export async function launchState(db) {
     const start = await setting(db, 'promo_start');
     const slots = Math.max(0, parseInt(await setting(db, 'promo_slots'), 10) || DEF_SLOTS);
     const days = Math.max(1, parseInt(await setting(db, 'promo_days'), 10) || DEF_DAYS);
-    const t = Date.parse(start), endsAt = Number.isFinite(t) ? new Date(t + days * 86400000).toISOString() : null;
-    const c = await db.prepare(`SELECT COUNT(*) AS n FROM promo_claims WHERE item = ?`).bind(LAUNCH_ITEM).first();
+    // (a launch window from the Growth page ends at its own minute: promo_ends)
+    const t = Date.parse(start), exact = Date.parse(await setting(db, 'promo_ends'));
+    const endsAt = Number.isFinite(t) ? new Date(exact > t ? exact : t + days * 86400000).toISOString() : null;
+    const picked = await setting(db, 'promo_item'), item = launchable(picked) ? picked : null;
+    const named = item ? await db.prepare(`SELECT name FROM topics WHERE key = ?`).bind(item.slice(6)).first().catch(() => null) : null;
+    const c = await db.prepare(`SELECT COUNT(*) AS n FROM promo_claims WHERE item = ?`).bind(item || '').first();
     const claimed = (c && c.n) || 0, left = Math.max(0, slots - claimed);
-    const on = !!endsAt && Date.now() < Date.parse(endsAt) && left > 0;
-    return { on, started: !!endsAt, startAt: endsAt ? start : null, endsAt, slots, days, claimed, left, item: LAUNCH_ITEM };
+    const on = !!endsAt && !!named && Date.now() < Date.parse(endsAt) && left > 0;
+    return { on, started: !!endsAt, startAt: endsAt ? start : null, endsAt, slots, days, claimed, left, item, name: named ? named.name || item.slice(6) : '' };
 }
 
-// 🔒 a paying client: at least one confirmed payment with money in it (free Promo Suites don't count)
+// 🔒 a paying client: at least one confirmed payment with money in it (free Promo Suites and a facilitated session's fee don't count)
 export async function isPaying(db, username) {
-    return !!(await db.prepare(`SELECT 1 FROM payments WHERE username = ? AND status = 'Verified' AND amount > 0 AND method <> 'Promo' LIMIT 1`).bind(username).first());
+    return !!(await db.prepare(`SELECT 1 FROM payments WHERE username = ? AND status = 'Verified' AND amount > 0 AND method <> 'Promo' AND item NOT LIKE 'session:%' LIMIT 1`).bind(username).first());
 }
 
 // 🤝 my referral code (made the first time it is asked for): 6 letters and digits, no look-alikes
@@ -71,7 +79,7 @@ export const cleanCode = (v) => { const s = String(v || '').toUpperCase().replac
 export async function offerFor(db, username, item, launch) {
     if (/^session(:|$)/.test(String(item || ''))) return null;   // (a facilitated session's fee is never discounted)
     const topic = String(item || '').startsWith('topic:');
-    if (item === LAUNCH_ITEM && launch && launch.on) {
+    if (launch && launch.on && item === launch.item) {
         const mine = await db.prepare(`SELECT 1 FROM promo_claims WHERE username = ?`).bind(username).first();
         if (!mine) return { kind: 'launch', pct: 100, label: 'Launch promo: free' };
     }
@@ -105,7 +113,7 @@ export async function personalPrices(db, username, prices) {
             promo: { kind: o.kind, pct: o.pct, label: o.label }, free: o.pct >= 100 };
     }
     // the launch Suite is free during the launch even with no price set
-    if (!out[LAUNCH_ITEM] && launch.on) { const o = await offerFor(db, username, LAUNCH_ITEM, launch); if (o) out[LAUNCH_ITEM] = { php: 0, usd: 0, promo: { kind: o.kind, pct: 100, label: o.label }, free: true }; }
+    if (launch.on && !out[launch.item]) { const o = await offerFor(db, username, launch.item, launch); if (o) out[launch.item] = { php: 0, usd: 0, promo: { kind: o.kind, pct: 100, label: o.label }, free: true }; }
     return out;
 }
 
@@ -149,9 +157,10 @@ export function nextMilestone(n) {
 
 // 🗓 The Growth suite's promo windows (functions/_growth-jobs.js) switch the launch promo on and off on a schedule, the same
 // settings Finance → Promo's Start / Stop write (functions/api/promo.js). on: the window counts from now, for `days`.
-export async function setLaunch(db, on, { slots, days } = {}, by = 'Growth') {
+export async function setLaunch(db, on, { slots, days, item, endsAt } = {}, by = 'Growth') {
     await db.prepare(`CREATE TABLE IF NOT EXISTS payment_settings (key TEXT PRIMARY KEY, value TEXT, updated_by TEXT, updated_at TEXT)`).run();
     const rows = [['promo_start', on ? new Date().toISOString() : '']];
+    if (on) { rows.push(['promo_ends', endsAt || '']); if (item) rows.push(['promo_item', item]); }
     if (on && slots >= 1 && slots <= 10000) rows.push(['promo_slots', String(Math.floor(slots))]);
     if (on && days >= 1 && days <= 365) rows.push(['promo_days', String(Math.floor(days))]);
     for (const [key, val] of rows) await db.prepare(`INSERT INTO payment_settings (key, value, updated_by, updated_at) VALUES (?, ?, ?, datetime('now'))

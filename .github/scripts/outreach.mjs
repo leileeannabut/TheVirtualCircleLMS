@@ -81,5 +81,7 @@ const ready = async (list) => { const x = fresh(); await o.saveSettings(x.env.TR
     const { env } = await ready('A, a@a.example'); const r = await jobs.runJob(env, 'outreach', { manual: true, request: new Request(B + '/api/growth') }); ok('it runs as a Growth job', ['ok', 'error'].includes(r.status) && !/Unknown job/.test(r.note));
     ok('nobody else can open it', (await api.onRequestGet({ request: new Request(B + '/api/outreach'), env })).status === 401 && (await api.onRequestPost({ request: new Request(B + '/api/outreach', { method: 'POST', body: '{}' }), env })).status === 401);
 }
+ok('nothing goes out on a US holiday or the weekday it is observed on', [[2027, 1, 1], [2026, 12, 25], [2026, 11, 26], [2026, 11, 27], [2027, 1, 18], [2027, 5, 31], [2027, 7, 5], [2027, 9, 6]].every((d) => o.usHoliday(...d)) && !o.openNow(new Date('2027-01-01T16:00:00Z')));
+ok('and ordinary weekdays stay open', ![[2027, 1, 4], [2026, 11, 19], [2027, 5, 24], [2026, 12, 28]].some((d) => o.usHoliday(...d)) && o.openNow(new Date('2027-01-04T16:00:00Z')));
 fs.rmSync(tmp, { recursive: true, force: true });
 if (bad) { console.error(`${bad} of ${n} outreach checks failed`); process.exit(1); } console.log(`outreach passed (${n} checks)`);
