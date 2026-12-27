@@ -72,7 +72,8 @@ const server = http.createServer(async (req, res) => {
     if (count('/api/heartbeat') < 1) fail('a trainee on the simulators hub sends no heartbeat at load');
     if (count('/api/me')) fail('a tab that already has its session asked /api/me');
     await page.clock.runFor(30000); await page.waitForTimeout(300); await page.clock.runFor(30000); await page.waitForTimeout(400);
-    if (count('/api/heartbeat') !== 3) fail(`${count('/api/heartbeat')} heartbeats after 60 s on the simulators hub (expected 3: at load, then every 30 s), so the Portal would call the trainee signed out after 90 s`);
+    // (presence.js adds one when the page has loaded, and one when a page is left)
+    if (count('/api/heartbeat') < 3 || count('/api/heartbeat') > 5) fail(`${count('/api/heartbeat')} heartbeats after 60 s on the simulators hub (expected 3 to 5: at load, then every 30 s), so the Portal would call the trainee signed out after 90 s`);
     let t = await hub(page);
     if (!/My Feedback/.test(t) || /My Evaluations/.test(t) || /Trainee Evaluations/.test(t)) fail('a trainee on the hub should see My Feedback, not Trainee Evaluations: ' + t.slice(-300));
     await page.context().close();

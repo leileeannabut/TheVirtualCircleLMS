@@ -196,6 +196,8 @@ function stopLiveDataPolling() {
 function startHeartbeat() {
     stopHeartbeat(); // idempotent — never run two intervals at once
 
+    // 🟢 which page, how far, and whether it is in use (presence.js), sent with this heartbeat
+    if (!document.getElementById('tvc-presence') && window.top === window) { const s = document.createElement('script'); s.id = 'tvc-presence'; s.src = '/presence.js'; document.head.appendChild(s); }
     const sendHeartbeat = () => {
         const session = getSession();
         if (!session) { stopHeartbeat(); return; }
@@ -204,7 +206,7 @@ function startHeartbeat() {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             credentials: 'include',
-            body: JSON.stringify({ fullName: session.fullName || session.username, currentCase: __currentViewLabel })
+            body: JSON.stringify({ fullName: session.fullName || session.username, currentCase: __currentViewLabel, ...(window.TVCPresence ? { presence: window.TVCPresence.now() } : {}) })
         })
         .then(response => {
             if (response.ok) return null;
@@ -232,6 +234,7 @@ function startHeartbeat() {
         });
     };
 
+    window.__sendHeartbeat = sendHeartbeat;
     sendHeartbeat(); // fire immediately so the row exists right after login/refresh
     heartbeatIntervalId = setInterval(sendHeartbeat, HEARTBEAT_INTERVAL_MS);
 
@@ -251,6 +254,7 @@ function stopHeartbeat() {
         clearInterval(heartbeatIntervalId);
         heartbeatIntervalId = null;
     }
+    delete window.__sendHeartbeat;
     if (__heartbeatVisibilityHandler) {
         document.removeEventListener('visibilitychange', __heartbeatVisibilityHandler);
         __heartbeatVisibilityHandler = null;
@@ -362,7 +366,7 @@ async function loadOverviewStats() {
         const rows = await res.json().catch(() => null);
         if (Array.isArray(rows)) {
             const onlineEl = document.getElementById('admin-stat-online');
-            const here = rows.filter(r => { const ago = monSecondsAgo(r.last_seen); return ago !== null && ago <= MON_GRACE_SECONDS; }).length;   // (as Who's Online tells online from away)
+            const here = rows.filter(r => r.status === 'online').length;   // (the server says who is using a page right now: functions/_presence.js)
             if (onlineEl) onlineEl.textContent = here;
 
             const approvedCount = __usersCache.filter(u => u.status === 'Approved').length;
@@ -634,13 +638,13 @@ async function loadMonitoringData() {
 function renderMonitoring(rows) {
     const container = document.getElementById('monitoring-online-list');
     if (!container) return;
-    const toolbar = `<div class="pa-toolbar"><button class="btn-primary" onclick="loadMonitoringData()">↻ Refresh</button><button class="btn-ghost" onclick="paExpandAll(true, 'monitoring-online-list')">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false, 'monitoring-online-list')">Collapse all</button></div>`;
+    const toolbar = `<div class="pa-toolbar"><button class="btn-primary" onclick="loadMonitoringData()">↻ Refresh</button><a class="btn-primary" href="/live.html">See what trainees are doing</a><button class="btn-ghost" onclick="paExpandAll(true, 'monitoring-online-list')">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false, 'monitoring-online-list')">Collapse all</button></div>`;
     if (rows.length === 0) { container.innerHTML = toolbar + '<p class="pa-empty">No one is currently online.</p>'; return; }
 
     const isOpen = (key) => __paOpen.has(key) ? __paOpen.get(key) : true;
     const byName = (a, b) => String(a.full_name || a.username).localeCompare(String(b.full_name || b.username));
-    const ago = r => monSecondsAgo(r.last_seen);
-    const live = r => { const s = ago(r); return s !== null && s <= MON_GRACE_SECONDS; };
+    const ago = r => r.ago == null ? monSecondsAgo(r.last_seen) : r.ago;
+    const live = r => r.status === 'online';
     const trainers = rows.filter(r => r.user_type === 'Admin').sort(byName);
     const trainees = rows.filter(r => r.user_type !== 'Admin').sort(byName);
 
@@ -649,8 +653,8 @@ function renderMonitoring(rows) {
         return `<tr>
             <td class="pa-who"><div class="pa-name">${escapeHtml(r.full_name || r.username)}</div></td>
             <td>${escapeHtml(r.username)}</td>
-            <td>${r.current_case ? `<span class="pa-prog">${escapeHtml(r.current_case)}</span>` : '<span class="pa-none">Nothing recorded</span>'}</td>
-            <td><span class="mc-pill ${on ? 'approved' : 'pending'}">${on ? '● Online' : 'Away'}</span></td>
+            <td>${r.label || r.current_case ? `<span class="pa-prog">${escapeHtml(r.label || r.current_case)}</span>${r.step ? `<div class="mc-sub">${escapeHtml(r.step)}</div>` : ''}` : '<span class="pa-none">Nothing recorded</span>'}</td>
+            <td><span class="mc-pill ${on ? 'approved' : 'pending'}">${on ? '● Online' : r.status === 'idle' ? 'Page open, not in use' : 'Away'}</span></td>
             <td class="mc-sub" title="${escapeHtml(r.last_seen || '')} UTC">${monAgoText(s)}</td>
         </tr>`;
     };

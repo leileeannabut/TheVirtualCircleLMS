@@ -1,3 +1,4 @@
+import { accountsNamed } from '../_people.js';
 import { json, requireSession, sameSecret, canonicalBatch } from '../_utils.js';
 
 // Graded calls from the Call Simulator, and graded text conversations from the CMS's 💬 Client Messaging (kind: 'message'),
@@ -83,8 +84,8 @@ export async function onRequestPost({ request, env }) {
     const db = env.DB, tdb = env.TRAINING_DB;
     let username = '', fullName = `${first} ${last}`;
     try {
-        const u = await db.prepare(`SELECT username, first_name, last_name FROM users WHERE lower(first_name) = lower(?) AND lower(last_name) = lower(?) AND (? = '' OR batch_id = ?) ORDER BY id DESC LIMIT 1`)
-            .bind(first, last, batch, batch).first();
+        // (the whole name: the apps can't tell where "Mary Ann Dela Cruz" splits into first and last)
+        const u = (await accountsNamed(db, `${first} ${last}`, batch))[0];
         if (u) username = u.username;
     } catch (e) { /* the account lookup is a nicety */ }
     if (!username) username = 'cms:' + clip(body.username || `${first} ${last}`, 80).toLowerCase();

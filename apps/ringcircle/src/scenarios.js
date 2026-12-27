@@ -34,11 +34,11 @@ import CMS from './cms/call-packs.js';
 import LIBRARY from './cms/mock-cases.js';
 import { cmsFile } from './cms-files.js';
 
-/* 🗂 CASE CIRCLE (the case-management training app) lives at https://tvc-casevine.<COURSE_DOMAIN>/ when the COURSE_DOMAIN
+/* 🗂 CASE CIRCLE (the case-management training app) lives at https://tvc-casecircle.<COURSE_DOMAIN>/ when the COURSE_DOMAIN
    variable is set (e.g. COURSE_DOMAIN=courses.example.com); blank: CASE CIRCLE isn't connected and its buttons say so. */
 export const CMS_URL = '';
 export const courseApp = (env, name) => { const d = String((env && env.COURSE_DOMAIN) || '').trim().replace(/^https?:\/\//, '').replace(/^\.+|\/+$/g, ''); return d ? `https://${name}.${d}/` : ''; };
-export const cmsUrl = (env) => courseApp(env, 'tvc-casevine') || CMS_URL;
+export const cmsUrl = (env) => courseApp(env, 'tvc-casecircle') || CMS_URL;
 
 /* 🎚 The voices an AI caller can speak with (Gemini Live's prebuilt voices).
    A call picks one by the caller's gender unless the trainer (or the trainee, on 🎧 Practice)
