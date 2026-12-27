@@ -13,6 +13,7 @@ import { DECK_TRACKS, DECK_FREE, PACK_LESSONS } from './_deck-tracks.js';
 export const FREE_TRACKS = ['VA FOUNDATIONS', 'FREE UPSKILL PROGRAMS'];
 export const FREE_LESSONS = DECK_FREE || [];
 const OPEN = ['approved', 'passed'];
+const stopped = (row) => !!row && /^suspended/i.test(String(row.status || ''));
 const open = (row) => !!row && OPEN.includes(String(row.status || '').toLowerCase());
 
 // The paywall's own tables, made the first time they are needed (an existing database has none of them).
@@ -38,9 +39,10 @@ export async function trackUnlocked(env, session, track) {
     if (!session) return false;
     if (session.userType === 'Admin') return true;
     if (!track || FREE_TRACKS.includes(track)) return true;
-    if (await suiteUnlocked(env, session)) return true;
-    return open(await env.TRAINING_DB.prepare(`SELECT status FROM trainee_topic_access WHERE trainee_username = ? AND topic_key = ?`)
-        .bind(session.username, track).first());
+    const full = await suiteUnlocked(env, session);
+    const own = await env.TRAINING_DB.prepare(`SELECT status FROM trainee_topic_access WHERE trainee_username = ? AND topic_key = ?`)
+        .bind(session.username, track).first();
+    return open(own) || (full && !stopped(own));   // (a Suite an admin suspended is shut to the Full Suite too, as the Hub says)
 }
 
 export async function lessonUnlocked(env, session, slug) {
@@ -66,13 +68,14 @@ export async function packUnlocked(env, session, pack) {
 }
 // the chooser's list, each pack a trainee can't open yet marked locked with its Suite (three reads, whatever the number of packs)
 export async function markPacks(env, session, packs) {
-    if (!session || session.userType === 'Admin' || await suiteUnlocked(env, session)) return packs;
-    const rows = async (q) => ((await env.TRAINING_DB.prepare(q).bind(session.username).all()).results || []).filter(open);
-    const tracks = (await rows(`SELECT topic_key, status FROM trainee_topic_access WHERE trainee_username = ?`)).map((r) => r.topic_key);
-    const own = (await rows(`SELECT lesson_slug, status FROM trainee_lesson_access WHERE trainee_username = ?`)).map((r) => r.lesson_slug);
+    if (!session || session.userType === 'Admin') return packs;
+    const full = await suiteUnlocked(env, session), rows = async (q) => (await env.TRAINING_DB.prepare(q).bind(session.username).all()).results || [];
+    const suites = await rows(`SELECT topic_key, status FROM trainee_topic_access WHERE trainee_username = ?`);
+    const tracks = suites.filter(open).map((r) => r.topic_key), shut = suites.filter(stopped).map((r) => r.topic_key);
+    const own = (await rows(`SELECT lesson_slug, status FROM trainee_lesson_access WHERE trainee_username = ?`)).filter(open).map((r) => r.lesson_slug);
     return packs.map((p) => {
         const slug = packLesson(p.pack), track = lessonTrack(slug);
-        return slug && lessonExists(slug) && (FREE_LESSONS.includes(slug) || own.includes(slug) || !track || FREE_TRACKS.includes(track) || tracks.includes(track)) ? p : { ...p, locked: true, suite: track };
+        return slug && lessonExists(slug) && (FREE_LESSONS.includes(slug) || own.includes(slug) || !track || FREE_TRACKS.includes(track) || tracks.includes(track) || (full && !shut.includes(track))) ? p : { ...p, locked: true, suite: track };
     });
 }
 

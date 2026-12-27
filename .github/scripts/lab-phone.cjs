@@ -28,7 +28,8 @@ const srv = http.createServer((q, r) => fs.readFile(path.join(ROOT, path.normali
     ok('in Manila, 07/16/2026 and July 16, 2026 are right, a day late is wrong, and quotation marks count', /2\/4/.test(await result()));
     await p.click('[data-go="1"]'); await p.click('[data-opt="1"]'); await p.click('#lab-check'); await p.waitForSelector('.lab-result');
     await p.reload(); await p.waitForSelector('.lab-task'); ok('a refresh keeps the place and the marks', /Task 2 of 3/.test(await p.textContent('.lab-kind')) && await p.locator('.lab-steps .part, .lab-steps .no').count() >= 1);
-    await p.click('[data-go="1"]'); await p.fill('[data-write]', 'banana '.repeat(20)); await p.click('#lab-check'); await p.waitForSelector('.lab-result'); ok('nonsense earns nothing when the coach is away', /0\/10/.test(await result()));
+    await p.click('[data-go="1"]'); await p.fill('[data-write]', 'half a letter'); await p.reload(); await p.waitForSelector('[data-write]'); ok('a refresh keeps an answer not checked yet', await p.inputValue('[data-write]') === 'half a letter');
+    await p.fill('[data-write]', 'banana '.repeat(20)); await p.click('#lab-check'); await p.waitForSelector('.lab-result'); ok('nonsense earns nothing when the coach is away', /0\/10/.test(await result()));
     await p.click('[data-go="1"]'); await p.waitForSelector('.lab-done'); await p.waitForFunction(() => /Saved/.test(document.getElementById('lab-saved').textContent)); const score = await p.textContent('.lab-score');
     ok('the score is saved once', saved.length === 1 && score === '17%');
     await p.click('[data-redo="1"]'); await p.click('[data-opt="0"]'); await p.click('#lab-check'); await p.waitForSelector('.lab-result'); ok('a task can be tried again', /10 of 10/.test(await result()));

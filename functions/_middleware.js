@@ -209,6 +209,10 @@ async function gate(context) {
         return new Response(JSON.stringify({ success: false, code: 'LOCKED', suite: lessonTrack(packLesson(pack)), error: 'This practice is locked. Unlock its Suite on the Training Hub to open it.' }),
             { status: 403, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
     }
+    // (practice from a lesson is that lesson used, for the one free lesson: _niche.js. Kept before the pack is sent, so it can't be outrun)
+    if (auth.ok && pack && request.method === 'GET' && auth.session.userType === 'Trainee') {
+        try { await (await import('./_lesson-opens.js')).recordLessonOpen(env, auth.session.username, packLesson(pack)); } catch (e) { /* never in the way of the practice */ }
+    }
     if (auth.ok) {
         let res = await next();
         if (request.method === 'GET' && res.ok && /^\/simulators\/lab-packs\/index\.json$/i.test(path)) {

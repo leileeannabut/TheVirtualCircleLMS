@@ -145,8 +145,11 @@ function render(){
 }
 function draw(){
   const z = document.getElementById('wsZone'); if(!z) return;
-  const hadFocus = document.activeElement && document.activeElement.id==='gmShell';
-  z.innerHTML = shellHtml();
+  const f = document.activeElement, hadFocus = f && f.id==='gmShell';
+  // (a reply being written survives the redraw: its words are in W.drafts, its caret is put back)
+  const typing = f && /^ws(To|Note)$/.test(f.id) && W.compose ? { id:f.id, a:f.selectionStart, b:f.selectionEnd, top:f.scrollTop, key:draftKey(), at:z.dataset.compose } : null;
+  z.innerHTML = shellHtml(); z.dataset.compose = W.compose ? draftKey() : '';
+  if(typing && typing.key===typing.at){ const el = document.getElementById(typing.id); if(el){ el.focus({preventScroll:true}); try{ el.setSelectionRange(typing.a, typing.b); }catch(e){} el.scrollTop = typing.top; } }
   if(hadFocus){ const s = document.getElementById('gmShell'); if(s) s.focus({preventScroll:true}); }
 }
 function shellHtml(){
@@ -234,12 +237,17 @@ function dialogHtml(){
     <select id="wsLblParent" disabled>${lblTree(null).map(({l,depth})=>`<option value="${l.id}">${'— '.repeat(depth)}${esc(l.name)}</option>`).join('')}</select>
     <div class="row"><button onclick="wsCloseDialog()">Cancel</button><button class="pri" onclick="wsCreateLabel()">Create</button></div></div></div>`;
 }
+// ✍️ what is typed in a reply or handoff, kept until it is sent (a refresh, a closed box, a message timing out never lose it)
+const draftKey = () => W.compose ? W.compose.mode+':'+W.compose.id : '';
+function wsDraft(){ const v = (id)=>(document.getElementById(id)||{}).value||''; if(!W.compose) return; (W.drafts = W.drafts||{})[draftKey()] = {to:v('wsTo'), note:v('wsNote')}; clearTimeout(wsDraft.t); wsDraft.t = setTimeout(wsSave, 300); }
+addEventListener('pagehide', ()=>{ if(W && W.phase==='ws') wsSave(); });
 function composeHtml(){
+  const kept = (W.drafts||{})[draftKey()] || {};
   const c = W.compose, e = W.emails.find(x=>x.id===c.id), n = nm(e.from), fwd = c.mode==='forward';
   return `<div class="gm-compose-win"><div class="gm-cw-h">${fwd?'Fwd: ':'Re: '}${esc(e.subject)}<button onclick="wsCloseCompose()" title="Close">✕</button></div>
-    <div class="gm-cw-row">To ${fwd ? `<input id="wsTo" placeholder="Who should handle this? (name / role)">` : `<input id="wsTo" value="${esc(n.name)}" readonly>`}</div>
+    <div class="gm-cw-row">To ${fwd ? `<input id="wsTo" value="${esc(kept.to||'')}" oninput="wsDraft()" placeholder="Who should handle this? (name / role)">` : `<input id="wsTo" value="${esc(n.name)}" readonly>`}</div>
     ${!fwd ? `<div class="gm-cw-row" style="font-size:12px;font-style:italic;">Reply in this sender’s style — acknowledge, clarify, give a timeline.</div>` : ''}
-    <textarea id="wsNote" placeholder="${fwd ? 'Short handoff note: what you need and by when…' : 'Write your reply…'}"></textarea>
+    <textarea id="wsNote" oninput="wsDraft()" placeholder="${fwd ? 'Short handoff note: what you need and by when…' : 'Write your reply…'}">${esc(kept.note||'')}</textarea>
     <div class="gm-cw-foot"><button class="gm-send" onclick="wsSendCompose()">Send</button><span style="font-size:12px;color:#5f6368;">${fwd ? 'Forwarding = Delegate' : 'Replying now = Do'}</span></div></div>`;
 }
 /* ---------- actions ---------- */
@@ -316,7 +324,7 @@ function wsSendCompose(){
   if(note.trim().length < 3){ alert(c.mode==='forward' ? 'Add a short handoff note.' : 'Write your reply first.'); return; }
   const e = W.emails.find(x=>x.id===c.id);
   if(e && e.phishing && WS_SENSITIVE.test(note)){ wsFail(e, `Your reply to "${e.subject}" included sensitive information (account details, a password or similar) — exactly what the attacker wanted.`); return; }
-  W.notes[c.id] = note.trim();
+  W.notes[c.id] = note.trim(); if(W.drafts) delete W.drafts[draftKey()];
   wsAct([c.id], c.mode==='forward' ? 'forward' : 'reply', c.mode==='forward' ? to.trim() : '');
 }
 function wsRestart(){ const p = W.pack.id==='gen' ? {id:'gen', program:W.pack.program, title:W.pack.title, role:W.pack.role, labels:W.labels.filter(l=>!l.parentId && !String(l.id).startsWith('U')).map(l=>({name:l.name, color:l.color})), emails:W.emails} : EMAIL_PACKS[W.pack.id]; wsStart(p); }

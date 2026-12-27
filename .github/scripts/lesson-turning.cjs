@@ -52,7 +52,11 @@ srv.listen(0, async () => {
         })(),
         (async () => { // the last slide's button, and a slide read on a phone lying on its side
             const p = await open(up, slides.length); await p.waitForSelector('.sl-actions .sl-go'); await p.setViewportSize(side); await p.waitForTimeout(500);
-            ok(await p.locator('.sl-actions .sl-go').count() === 1, 'the last button is there after a turn'); await shot(p, 'side-last');
+            ok(await p.locator('.sl-actions .sl-go').count() === 1, 'the last button is there after a turn');
+            for (const d of [D, 'family-law-training-day-4', 'us-immigration-law-day-1']) { await p.goto(`${base}/decks/deck.html?d=${d}&s=1`); await p.waitForSelector('.sl.cover');
+                const y = await p.evaluate(() => { const r = (q) => document.querySelector(q).getBoundingClientRect(), t = r('.sl-title'), a = r('.st-room'), f = document.querySelector('.dk-stage-wrap').getBoundingClientRect(); return { top: t.top, bottom: t.bottom, floor: f.bottom, art: a.height, side: a.left >= t.right - 2 }; });
+                ok(y.top > 0 && y.bottom <= y.floor && y.side && y.art > 80, 'the first slide shows its title and picture on a phone on its side', [d, y]); await shot(p, 'side-cover-' + d.slice(0, 6)); }
+            await p.goto(`${base}/decks/deck.html?d=${D}&s=${slides.length}`); await p.waitForSelector('.sl'); await shot(p, 'side-last');
             for (const [i, s] of slides.entries()) if (i && i < 14) { await p.goto(`${base}/decks/deck.html?d=${D}&s=${i + 1}`); await p.waitForSelector('.sl');
                 const px = await p.evaluate(() => Math.min(99, ...[...document.querySelectorAll('.sl-p,.sl-list li,.sl-card,.st-opt,.fg-t')].map((e) => parseFloat(getComputedStyle(e).fontSize) * (e.getBoundingClientRect().width / e.offsetWidth || 1))));
                 ok(px >= 14, 'text on a phone lying on its side is big enough', [i + 1, px]); if (i === 5 || s.layout === 'choose') await shot(p, 'side-' + (i + 1)); }

@@ -128,6 +128,7 @@
     // ---------- kept in this tab, so a refresh or a dropped connection doesn't lose the work ----------
     const keepKey = () => 'TVC_LAB:' + packId + ':' + (Sim.session().username || '');
     const keep = () => { try { sessionStorage.setItem(keepKey(), JSON.stringify({ n: pack.tasks.length, t: pack.tasks.map((x) => x.title).join('|'), at, state, results })); } catch (e) { /* storage off */ } };
+    const keepNow = () => { if (!redo && !saved) keep(); };   // an answer still being worked on (a task tried again, or a run already saved, isn't kept)
     const forget = () => { try { sessionStorage.removeItem(keepKey()); } catch (e) { /* storage off */ } };
     function restore() {
         try {
@@ -171,10 +172,10 @@
         if (el.dataset.redo) { const i = Number(el.dataset.redo); redo = { i, s: T[pack.tasks[i].type].init(pack.tasks[i]), r: null }; render(); top(); return; }
         if (el.dataset.back) { redo = null; finish(); top(); return; }
         if (el.dataset.again) { forget(); location.reload(); return; }
-        if (el.dataset.sort) { const [i, k] = el.dataset.sort.split(':').map(Number); s.pick[i] = k; document.getElementById('lab-body').innerHTML = T.sort.draw(t, s, false); refreshReady(); return; }
-        if (el.dataset.mv) { const [pos, d] = el.dataset.mv.split(':').map(Number); const o = s.order; [o[pos], o[pos + d]] = [o[pos + d], o[pos]]; document.getElementById('lab-body').innerHTML = T.order.draw(t, s, false); return; }
-        if (el.dataset.seg) { const i = Number(el.dataset.seg); s.marked[i] = !s.marked[i]; el.setAttribute('aria-pressed', String(!!s.marked[i])); return; }
-        if (el.dataset.opt) { s.pick = Number(el.dataset.opt); document.getElementById('lab-body').innerHTML = T.choose.draw(t, s, false); refreshReady(); return; }
+        if (el.dataset.sort) { const [i, k] = el.dataset.sort.split(':').map(Number); s.pick[i] = k; document.getElementById('lab-body').innerHTML = T.sort.draw(t, s, false); refreshReady(); keepNow(); return; }
+        if (el.dataset.mv) { const [pos, d] = el.dataset.mv.split(':').map(Number); const o = s.order; [o[pos], o[pos + d]] = [o[pos + d], o[pos]]; document.getElementById('lab-body').innerHTML = T.order.draw(t, s, false); keepNow(); return; }
+        if (el.dataset.seg) { const i = Number(el.dataset.seg); s.marked[i] = !s.marked[i]; el.setAttribute('aria-pressed', String(!!s.marked[i])); keepNow(); return; }
+        if (el.dataset.opt) { s.pick = Number(el.dataset.opt); document.getElementById('lab-body').innerHTML = T.choose.draw(t, s, false); refreshReady(); keepNow(); return; }
         if (el.dataset.go) { at = Math.max(0, Math.min(pack.tasks.length, at + Number(el.dataset.go))); render(); window.scrollTo({ top: app.offsetTop - 80, behavior: 'smooth' }); return; }
         if (el.id === 'lab-check') {
             el.disabled = true; el.textContent = t.type === 'write' ? 'Scoring your writing…' : 'Checking…';
@@ -188,9 +189,9 @@
         const { t, s } = cur(), el = e.target;
         if (el.dataset.field !== undefined) s.val[Number(el.dataset.field)] = el.value;
         if (el.dataset.write) { s.text = el.value; const wc = document.getElementById('lab-wc'); if (wc) wc.textContent = `${words(s.text)} words${t.minWords ? ` · at least ${t.minWords}` : ''}`; }
-        refreshReady();
+        refreshReady(); keepNow();
     });
-    app.addEventListener('change', (e) => { if (!pack) return; const el = e.target; if (el.dataset.match !== undefined) { cur().s.pick[Number(el.dataset.match)] = el.value; refreshReady(); } });
+    app.addEventListener('change', (e) => { if (!pack) return; const el = e.target; if (el.dataset.match !== undefined) { cur().s.pick[Number(el.dataset.match)] = el.value; refreshReady(); keepNow(); } });
 
     async function finish() {
         const max = pack.tasks.reduce((a, t) => a + pts(t), 0);

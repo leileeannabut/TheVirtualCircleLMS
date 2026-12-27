@@ -280,6 +280,14 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
         run: node .github/scripts/gcal-trainee-side.cjs
+      - name: Practice work kept (replies, drafts and Records Chase are each person's own and survive a refresh; one press saves one result; the calendar on a phone)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/sim-kept.cjs
+      - name: Pause and Alert (both cover a trainee's screen on every kind of page and go away by themselves)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/live-cover.cjs
       - name: Medical Records Requests (a produced request is a real records document and itemized bill, a PDF named the firm's way, filed into the case the trainee came from)
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules

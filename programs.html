@@ -1127,6 +1127,13 @@
     // a link to one Suite (/programs.html?suite=AGENTIC%20AI, from the landing page) opens on it, and is remembered past the sign-in
     const linkedSuite = new URLSearchParams(location.search).get('suite');
     if (linkedSuite && PROGRAM_NAMES[linkedSuite]) { __pick = linkedSuite; try { localStorage.setItem('tvc_pick', __pick); } catch (e) { /* this visit only */ } }
+    // a link to one Suite brings that Suite into view, until the visitor moves the page (what loads above it would push it down again)
+    let __moved = false;
+    if (linkedSuite) { ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(n => window.addEventListener(n, () => { __moved = true; }, { once: true, passive: true })); setTimeout(() => { __moved = true; }, 6000); }
+    function showPicked() {
+        const go = () => { const d = document.getElementById('tp-detail'); if (d && !__moved) d.scrollIntoView({ block: 'start' }); };
+        go(); if (!showPicked.on && window.ResizeObserver) { showPicked.on = new ResizeObserver(go); showPicked.on.observe(document.body); }
+    }
     function pickerState(session, t) {
         const isAdmin = session.userType === 'Admin', isPublic = session.userType === 'Public';
         const row = isAdmin || isPublic ? null : __accessCache.find(a => a.topic_key === t.key);
@@ -1247,6 +1254,7 @@
             <section class="tp-detail" id="tp-detail" aria-live="polite"></section>`;
         renderFreeBanner(session, all);
         renderPickDetail(session);
+        if (linkedSuite === __pick && !__moved) showPicked();
         loadUnlocks(session);
         // 🤝 Refer & earn (promo.js), once the trainee's own prices are in
         if (__ul && window.VCPromo && session && session.userType === 'Trainee') VCPromo.mount(document.getElementById('tp-refer'));
