@@ -1,5 +1,6 @@
 import { json, requireSession, buildFullName } from '../_utils.js';
-import { gatewayOn, portalPost } from '../_ai.js';
+import { portalPost } from '../_ai.js';
+import { siteKey } from '../_still.js';
 
 // Call Simulator results (front-desk-drill.js in the CMS). One row per completed
 // drill (mode 'drill') or Core callers practice call (mode 'practice'): which
@@ -139,13 +140,13 @@ async function sendGraded(env, session, userRow, body) {
     const where = { program: d.program, lesson: (d.course && d.course.lesson) || null, line: d.line };
     // (an Admin's own test calls don't count in a course, and say nothing about it)
     const cant = (reason) => session.userType === 'Admin' ? null : Object.assign({ counted: false, reason }, where);
-    if (!gatewayOn(env)) return cant('not-connected');
+    const key = await siteKey(env); if (!key) return cant('not-connected');
     if (!userRow || !userRow.first_name || !userRow.last_name) return cant('no-name');
     const payload = { first: userRow.first_name, last: userRow.last_name, batch: session.batchId || '', username: session.username,
         call: { id: d.id, program: d.program, line: d.line, lesson: d.course && d.course.lesson, title: d.title, score: pct(body.score), verdict: d.verdict,
             secs: Math.max(0, Math.min(3600, parseInt(body.avgSeconds, 10) || 0)), voice: d.voice, at: new Date().toISOString() } };
     try {
-        const r = await Promise.race([portalPost(env, '/api/call-results', payload), new Promise(res => setTimeout(() => res({ status: 504 }), 6000))]);
+        const r = await Promise.race([portalPost(env, '/api/call-results', payload, key), new Promise(res => setTimeout(() => res({ status: 504 }), 6000))]);
         if (r.data && r.data.success) return { counted: true, program: d.program, lesson: (d.course && d.course.lesson) || null, line: d.line, best: r.data.course ? r.data.course.best : null };
         console.error('drill-results: the Portal didn\'t take the graded call', r.status, r.data && r.data.error);
     } catch (e) { console.error('drill-results: the Portal is unreachable', e); }
