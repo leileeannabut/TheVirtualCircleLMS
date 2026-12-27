@@ -34,6 +34,8 @@ g = m.gradeLayout(S.map((p) => p.replace('03 Templates', '03 templates'))); ck(!
 g = m.gradeLayout(S.concat(['05 Misc'])); ck(!g.ok && g.problems.some((p) => /"05 Misc" isn't part/.test(p)), 'an invented folder is refused');
 const swapped = S.slice(); [swapped[14], swapped[15]] = [swapped[15], swapped[14]];
 g = m.gradeLayout(swapped); ck(!g.ok && g.problems.length === 1 && /out of order/.test(g.problems[0]), 'the right folders in the wrong order are refused');
+g = m.gradeLayout(S.map((p) => p.replace('01 Clients/Doe-John', '01 Clients/John Doe'))); ck(!g.ok && g.problems.length === 1 && /should be named/.test(g.problems[0]) && g.score > 90, 'one folder misnamed is one thing to fix, not everything inside it');
+g = m.gradeLayout(['Clients', 'Clients/John Doe', 'Clients/John Doe/Intake']); ck(g.score < 20, 'a guess is still a low score');
 ck(m.gradeLayout([]).score === 0 && m.gradeLayout(null).score === 0, 'nothing laid out scores 0');
 
 // ---- the endpoint, with Google stood in for

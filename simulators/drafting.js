@@ -361,6 +361,20 @@ async function profileOf(t) {
 }
 // a: the letter as uploaded — { from: 'word' | 'pdf', paras, highlighted (Word: the runs still highlighted), yellow (PDF: how
 // much yellow is left on its pages), checks (Word's tick boxes), fonts (Word: the fonts and sizes its runs set) }.
+// the words of the firm's template that every version of the letter keeps (its highlighted blanks and [notes] left out)
+const wordsOf = (s) => (String(s || '').toLowerCase().match(/[a-z]{4,}/g) || []);
+const FIXED = {};
+async function fixedWords(t) {
+    const k = srcOf(t);
+    if (!FIXED[k]) {
+        try {
+            const au = TVCDraftingDocx.auditXml(await TVCDraftingDocx.documentXml(await templateBytes(t)));
+            const blanks = new Set(wordsOf((au.highlighted || []).join(' ') + ' ' + (au.paras.join('\n').match(/\[[^\]\n]*\]/g) || []).join(' ')));
+            FIXED[k] = [...new Set(wordsOf(au.paras.join(' ')))].filter(w => !blanks.has(w));
+        } catch (e) { return []; }   // (the template could not be read: the letter is scored on the other checks)
+    }
+    return FIXED[k];
+}
 async function runChecks(t, a) {
     if (!a) return null;
     const text = a.paras.join('\n'), out = [];
@@ -408,7 +422,13 @@ async function runChecks(t, a) {
         const ticked = /☒|☑|✓|✔|\bX\b(?= ?(Medical|Itemized|Bills|Records))/.test(text) || (a.checks || []).some(Boolean);
         add(ticked, 'A box ticked for what you are requesting', ticked ? '' : 'Tick bills, records or both: double-click a ☐, or Insert › Symbol ☒.');
     }
-    const total = out.reduce((s, c) => s + c.weight, 0), got = out.reduce((s, c) => s + c.weight * c.part, 0);
+    // Is it this letter at all? "Nothing highlighted, no brackets left" is also true of a page that isn't the letter, so the
+    // template's own fixed wording has to be there first; without it the other checks count for nothing.
+    const mine = await fixedWords(t), seen = new Set(wordsOf(text)), share = mine.length ? mine.filter(w => seen.has(w)).length / mine.length : 1;
+    const is = share >= 0.6;
+    out.unshift({ ok: is, part: is ? 1 : 0, label: 'It is this letter, with the firm\'s wording', weight: 2,
+        detail: is ? '' : `Only ${Math.round(share * 100)}% of the template's own words are in it, so it can't be scored as this letter. Start from the firm's template and change only the details.` });
+    const total = out.reduce((s, c) => s + c.weight, 0), got = is ? out.reduce((s, c) => s + c.weight * c.part, 0) : 0;
     return { checks: out, score: total ? Math.round(got / total * 100) : 0, text: a.paras, fileName: given };
 }
 function checksHtml(res) {
@@ -779,21 +799,24 @@ function render() {
     return renderView(tpl());
 }
 
-function showChecks(res) {
+function showChecks(res, hip) {
     const box = document.getElementById('dr-check'); if (!box) return;
     box.hidden = false;
-    box.querySelector('[data-body]').innerHTML = checksHtml(res);
+    // (a MedLOR's score has the client's HIPAA in it: what is shown is what is saved, with each blank marked)
+    box.querySelector('[data-body]').innerHTML = (hip ? `<p class="dr-hipnote" style="margin:0 0 8px;"><b>Your score: ${withHipaa(res.score, hip)}%</b><br>The letter ${res.score}% (70% of the score) and the HIPAA ${hip.filter(h => h.correct).length} of ${hip.length} (30%).</p>
+        <ul style="margin:0 0 12px;padding-left:18px;">${hip.map(h => `<li>${h.correct ? '✓' : '✗'} HIPAA, ${esc(h.field)}: ${h.correct ? 'right' : !h.answer.trim() ? 'still blank' : /Relationship/.test(h.field) ? 'not right. The client signed it for themselves.' : 'not right. Use the date the client signed, at the bottom of the HIPAA.'}</li>`).join('')}</ul>` : '') + checksHtml(res);
 }
 // The score a checked letter reports to the trainee's progress (Sim.saveResult). A MedLOR is graded with its HIPAA:
 // 70% the letter, 30% the HIPAA's three done the firm's way.
+const hipaaMarks = (t) => isMedlor(t) ? HIPAA_FIELDS.map(f => ({ field: f.label, answer: hipaaVal(t, f.id), correct: f.ok(hipaaVal(t, f.id)) })) : null;
+const withHipaa = (score, hip) => Math.round(hip ? score * 0.7 + hip.filter(h => h.correct).length / hip.length * 30 : score);
 async function record(t, res, from) {
-    const hip = isMedlor(t) ? HIPAA_FIELDS.map(f => ({ field: f.label, answer: hipaaVal(t, f.id), correct: f.ok(hipaaVal(t, f.id)) })) : null;
-    const hipOk = hip ? hip.filter(h => h.correct).length : 0;
+    const hip = hipaaMarks(t), hipOk = hip ? hip.filter(h => h.correct).length : 0;
     const failed = res.checks.filter(c => !c.ok);
     const r = {
         simulator: S.tab === 'prov' ? 'Drafting — Medical Provider' : 'Drafting — LOR',
         scenario: S.tab === 'prov' ? `${t.title} · ${t.provider}` : t.title + (CASES.length ? ` · Case ${S.caseNo + 1}` : ''),
-        score: Math.round(hip ? (res.score * 0.7 + hipOk / hip.length * 30) : res.score),
+        score: withHipaa(res.score, hip),
         summary: `Edited in ${from === 'pdf' ? 'a PDF editor' : from === 'platform' ? 'the platform\'s editor' : 'Word'} · ${res.score}% · ${res.checks.length - failed.length} of ${res.checks.length} checks passed`
             + (hip ? ` · HIPAA ${hipOk} of ${hip.length} right` : ''),
         details: { template: t.id, editedIn: from, caseNo: S.tab === 'prov' ? null : S.caseNo + 1, provider: S.tab === 'prov' ? t.provider : null,
@@ -863,7 +886,7 @@ const API = {
         if (!letter.paras.join('').trim()) { say(''); alert('No text could be read from that file. If it is a scanned or flattened PDF, edit the downloaded one and save it from your editor.'); return; }
         letter.fileName = String(file.name || '').replace(/\.(docx?|pdf)$/i, '').replace(/\s\(\d+\)$/, '') || docName(t);
         const res = await runChecks(t, letter);
-        showChecks(res);
+        showChecks(res, hipaaMarks(t));
         say('Checking done · keeping your file on the platform…');
         const kept = await keepFile(t, kind, file, bytes);
         await record(t, res, kind === 'pdf' ? 'pdf' : 'word');
@@ -955,7 +978,7 @@ const API = {
         let fonts = null;
         try { fonts = CUR.ed.fonts ? fontsOfXml(xml) : null; } catch (e) { fonts = null; }
         const res = await runChecks(t, Object.assign({ from: 'platform', fonts, fileName: docName(t) }, au));
-        showChecks(res);
+        showChecks(res, hipaaMarks(t));
         await record(t, res, 'platform');
         const c = document.getElementById('dr-check'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         return res;
