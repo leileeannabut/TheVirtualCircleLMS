@@ -19,7 +19,7 @@
     function where() {
         const n = document.getElementById('dk-count');
         if (n) {   // a lesson: its name and the slide
-            const m = /^(\d+) \/ (\d+)/.exec(text(n)), h = document.querySelector('#dk-stage h1, #dk-stage h2');
+            const m = /^(\d+) \/ (\d+)/.exec(text(n)), h = [...document.querySelectorAll('#dk-stage h1, #dk-stage h2')].find((x) => x.getClientRects().length && getComputedStyle(x).visibility !== 'hidden' && !x.closest('[aria-hidden="true"], .kc, [hidden]'));
             return { label: text(document.getElementById('dk-name')) || document.title, step: m && m[2] !== '0' ? `Slide ${m[1]} of ${m[2]}` + (h ? ': ' + text(h).slice(0, 70) : '') : '' };
         }
         let view = ''; try { view = typeof __currentViewLabel === 'string' ? __currentViewLabel : ''; } catch (e) { /* no app.js here */ }
