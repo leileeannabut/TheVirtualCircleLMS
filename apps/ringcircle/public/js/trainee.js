@@ -479,17 +479,18 @@
         <div class="transcript" id="trLines">${p.lines.map((l) => `<div class="tl ${l.who}" data-line="${esc(l.id)}"><b>${l.who === 'caller' ? 'Caller' : 'You'}</b>${esc(l.text)}</div>`).join('')}</div>
         ${p.voice === 'text' && !ended ? `<div class="row" style="margin-top:10px"><input class="input" id="typeIn" placeholder="Type what you say…" style="flex:1" autocomplete="off"><button class="btn btn-primary" data-act="send">Send</button><span id="typeBusy" class="small muted hidden">Caller is typing…</span></div>` : ''}
       </div>`;
-    // The call is over and the note isn't in: Submit my note at the end of the tab row.
-    const submit = ended && !p.submitted ? `<span class="spacer"></span><button type="button" class="btn btn-orange btn-sm" id="submitNote" data-act="submit" title="The AI scores the call when you submit">Submit my note</button>` : '';
+    // The call is over and the note isn't in: Submit my note stays at the bottom of the screen, on every tab.
+    const submit = ended && !p.submitted ? `<div class="submit-bar"><span>The call has ended. Finish your note, then submit it to get your score.</span><button type="button" class="btn btn-orange" id="submitNote" data-act="submit">Submit my note</button></div>` : '';
 
-    el.innerHTML = `${wrap}<div class="work-tabs">${tabs.map(([k, l]) => `<button data-tab="${k}" class="${k === first ? 'on' : ''}"${k === 'lookup' && p.cmsOpen ? ` title="${p.lkOpen ? 'Click to fold the search away' : 'Click to search the case files'}"` : ''}>${l}${k === 'lookup' && p.cmsOpen ? ` <span class="lk-caret">${p.lkOpen ? '▲' : '▼'}</span>` : ''}</button>`).join('')}${submit}</div>
+    el.innerHTML = `${wrap}<div class="work-tabs">${tabs.map(([k, l]) => `<button data-tab="${k}" class="${k === first ? 'on' : ''}"${k === 'lookup' && p.cmsOpen ? ` title="${p.lkOpen ? 'Click to fold the search away' : 'Click to search the case files'}"` : ''}>${l}${k === 'lookup' && p.cmsOpen ? ` <span class="lk-caret">${p.lkOpen ? '▲' : '▼'}</span>` : ''}</button>`).join('')}</div>
       <div class="pane ${first === 'note' ? 'on' : ''}" data-pane="note">${p.cmsOpen || p.status === 'ringing' ? '' : `<div class="lk-cms note-cms"><button type="button" class="btn btn-sm btn-primary" data-act="cmsnote" title="CASE CIRCLE under your note, signed in as you: keep writing the note while you work the file">🗂 Open CASE CIRCLE</button><span class="small muted">Your note stays here, CASE CIRCLE opens under it.</span></div>`}${App.noteFormHTML(track, p.note, p.submitted, { bare: true })}</div>
       ${trPane.replace('class="pane"', `class="pane ${first === 'tr' ? 'on' : ''}"`)}
       <div class="pane ${first === 'lookup' ? 'on' : ''} ${p.cmsOpen && !p.lkOpen ? 'lk-folded' : ''}" data-pane="lookup">${p.cmsOpen && !p.lkOpen
         ? ''
         : `${p.cmsOpen ? '' : `<div class="lk-cms"><button type="button" class="btn btn-sm btn-primary" data-act="cmsopen" title="CASE CIRCLE beside the call, signed in as you">🗂 Open CASE CIRCLE</button></div>`}${App.lookupHTML(p)}${p.cmsOpen ? '<div class="row" style="margin-top:8px"><button type="button" class="btn btn-sm" data-act="lkopen">▲ Fold the search</button></div>' : ''}`}</div>
       <div class="pane" data-pane="dir">${App.directoryHTML(p.status === 'live')}</div>
-      <div class="pane" data-pane="rules">${App.rulesHTML(track)}</div>`;
+      <div class="pane" data-pane="rules">${App.rulesHTML(track)}</div>
+      ${submit}`;
     App.bindLookup(el, { hide: p.hideCases, live: !ended && p.status !== 'waiting',
       // 🔎 the file the trainee worked from goes on the call's record (graded: was it the right one?)
       onPick: (id) => { p.caseId = id; if (!App.trainer()) App.board.send({ t: 'case', callId: p.callId, caseId: id }); },

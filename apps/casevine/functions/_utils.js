@@ -1,5 +1,7 @@
 // Shared helpers for CASE CIRCLE Cloudflare Pages Functions.
 
+import { stillAllowed } from './_still.js';
+
 export function json(data, status = 200, extraHeaders = {}) {
     return new Response(JSON.stringify(data), {
         status,
@@ -219,6 +221,9 @@ export async function requireSession(request, env, { adminOnly = false, skipHear
     // an already-open session immediately instead of on next login.
     const liveUser = await env.DB.prepare(`SELECT status FROM users WHERE username = ?`).bind(payload.username).first();
     if (!liveUser || liveUser.status !== 'Approved') {
+        return { ok: false, response: json({ success: false, error: 'Your access has been revoked.', code: 'ACCESS_REVOKED' }, 401) };
+    }
+    if (payload.userType === 'Trainee' && !(await stillAllowed(env, payload.fullName, payload.batchId))) {   // (closed on the Portal since: _still.js)
         return { ok: false, response: json({ success: false, error: 'Your access has been revoked.', code: 'ACCESS_REVOKED' }, 401) };
     }
     if (adminOnly && payload.userType !== 'Admin') {

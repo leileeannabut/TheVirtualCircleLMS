@@ -54,6 +54,8 @@ jobs:
         run: node --no-warnings .github/scripts/ledger-mock.mjs
       - name: VAult finds the portal by itself (PORTAL_URL blank on workers.dev)
         run: node apps/vault/tests/portal-address.cjs
+      - name: People across the apps (a practice score reaches the right account, a revoked trainee is out everywhere)
+        run: node --no-warnings .github/scripts/people.mjs
       - name: Help Chat (bot with the learner's own record and lessons, payment hand-offs to a person, take over and hand back, privacy)
         run: node --no-warnings .github/scripts/chat.mjs
       - name: Knowledge Checks (server-side questions and grading, lesson locks, saved to the learner's record)

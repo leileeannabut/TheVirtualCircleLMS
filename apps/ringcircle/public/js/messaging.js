@@ -209,6 +209,8 @@
     const el = App.host();
     if (!el) return;
     if (!M) return;
+    // a reply half typed is kept while the page is drawn again (a message arrived, or they looked something up)
+    const was = U.$('#msgIn', el), draft = was ? { id: el.dataset.msg, v: was.value, a: was.selectionStart, b: was.selectionEnd } : null;
     const m = M, ended = m.status !== 'live';
     const tabs = [['chat', '💬 Thread'], ['lookup', '🔎 Case lookup'], ['dir', '📇 Directory'], ['policy', '📘 Policy']];
     if (ended) tabs.splice(1, 0, ['grade', '📋 Scorecard']);
@@ -232,7 +234,9 @@
       <div class="${pane('policy')}" data-pane="policy">${policyHTML()}</div>`;
     App.bindLookup(el, { hide: [], live: !ended, onPick: (id) => { M.caseId = id; } });
     const box = U.$('#msgLines', el); if (box) box.scrollTop = box.scrollHeight;
-    const input = U.$('#msgIn', el); if (input && !ended) input.focus();
+    const input = U.$('#msgIn', el); if (input && draft && draft.v && draft.id === String(m.id)) { input.value = draft.v; }
+    el.dataset.msg = String(m.id);
+    if (input && !ended && first === 'chat') { input.focus(); if (input.value) input.setSelectionRange(draft.a, draft.b); }
     paint();
   }
   // The parts that change without redrawing the page: whether the client is typing.
