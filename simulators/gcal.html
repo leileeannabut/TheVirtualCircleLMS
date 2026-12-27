@@ -304,9 +304,12 @@
         .gc { flex: 1 1 auto; height: auto; min-height: max(440px, 62vh); }
         /* 📊 the scores below the calendar (a trainer's forms; a trainee's with the sidebar hidden), past the first screen: the page scrolls to them */
         #app > .gc-scores { flex: none; margin-bottom: 16px; }
+        /* (the page grows with them, or the footer would lie over them) */
+        .sim-wrap:has(#app > .gc-scores) { height: auto; } .sim-wrap:has(#app > .gc-scores) .gc { flex: none; height: max(440px, 62vh); }
     }
     @media (min-width: 1400px) {
         .sim-wrap { flex-direction: row; align-items: stretch; gap: 18px; padding: 16px; }
+        .sim-wrap:has(#app > .gc-scores) .gc { height: max(440px, calc(100vh - var(--gc-top, 62px) - 32px)); }
         .sim-hero { flex: 0 0 264px; width: 264px; padding: 22px 18px; }
         .sim-hero h1 { font-size: 24px; margin-bottom: 8px; }
         .sim-hero p { font-size: 13.5px; line-height: 1.55; }

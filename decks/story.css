@@ -95,3 +95,8 @@ button.sl-card { display: block; width: 100%; border: 0; text-align: left; font-
 @keyframes st-wave { from { transform: rotate(-12deg); } to { transform: rotate(14deg); } }
 @media (prefers-reduced-motion: reduce) { .sl *, .sl { animation: none !important; } }
 .st-choose button { overflow-wrap: anywhere; }
+/* 📱 a phone on its side: the cover's title beside its picture, both in view */
+@media (orientation: landscape) {
+    .reader .sl.cover.told { flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 24px; } .reader .sl.cover.told .sl-head { flex: 1; min-width: 0; }
+    .reader .sl.cover.told .st-room { flex: none; width: 42%; height: auto; max-height: calc(100dvh - 190px); margin: 0; }
+}

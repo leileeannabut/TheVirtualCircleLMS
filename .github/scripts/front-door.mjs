@@ -15,6 +15,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fd-'));
+fs.writeFileSync(path.join(tmp, 'package.json'), '{"type":"module"}'); fs.copyFileSync('functions/_lesson-opens.js', path.join(tmp, '_lesson-opens.js'));   // (the middleware loads this one only when it is needed)
 const put = (name, text) => { const p = path.join(tmp, name); fs.writeFileSync(p, text); return pathToFileURL(p).href; };
 const utilsUrl = put('_utils.mjs', fs.readFileSync('functions/_utils.js', 'utf8'));
 const vtUrl = put('verify-ticket.mjs', fs.readFileSync('functions/api/verify-ticket.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`));
@@ -268,6 +269,8 @@ check(!/\.auth-(submit|msg|switch)\s*\{/.test(fs.readFileSync('styles.css', 'utf
     let r = await pack('va-foundations-01-first-week.json', ann); check(r.passed && r.status === 200, 'a free lesson\'s pack is open');
     r = await pack('agentic-ai-02-building.json', boss); check(r.passed, 'an admin opens every pack');
     r = await pack('agentic-ai-02-building.json', null); check(!r.passed && r.status === 302, 'a visitor is sent to sign in');
+    // (the pack of a lesson counts as that lesson opened: _niche.js keeps the one free lesson where it was used)
+    check(!!sql.prepare("SELECT 1 FROM lesson_opens WHERE username = 'ann' AND slug = 'va-foundations-01-welcome-to-the-va-world'").get() && !sql.prepare("SELECT 1 FROM lesson_opens WHERE username = 'boss' OR slug LIKE 'agentic%'").get(), 'a trainee who opens a pack has opened its lesson; a refused pack or an admin leaves no mark');
     let l = await choose(ann); const shut = l.filter((p) => p.locked);
     check(l.length === list.length && shut.length > 80 && shut.every((p) => p.suite) && shut.some((p) => p.pack === 'agentic-ai-02-building' && p.suite === 'AGENTIC AI') && !l.find((p) => p.pack === 'va-foundations-01-first-week').locked, `the list marks what is shut (${shut.length} of ${l.length})`);
     for (const p of list) { const a = (await pack(p.pack + '.json', ann)).passed; if (a !== !l.find((x) => x.pack === p.pack).locked) check(false, `the list and the lock agree on ${p.pack}`); }
@@ -277,7 +280,9 @@ check(!/\.auth-(submit|msg|switch)\s*\{/.test(fs.readFileSync('styles.css', 'utf
     grant("INSERT INTO trainee_topic_access (trainee_username, topic_key, status) VALUES ('ann','AGENTIC AI','Pending')"); check(!(await pack('agentic-ai-02-building.json', ann)).passed, 'a payment still waiting opens nothing');
     sql.exec("UPDATE trainee_topic_access SET status = 'Approved'"); l = await choose(ann);
     check((await pack('agentic-ai-02-building.json', ann)).passed && !l.find((p) => p.pack === 'agentic-ai-03-supervision').locked && !(await pack('lemon-law-01-basics.json', ann)).passed, 'a paid Suite opens its packs, and no other Suite\'s');
-    wipe(); grant("INSERT INTO suite_access (trainee_username, status) VALUES ('ann','Approved')"); check((await pack('lemon-law-01-basics.json', ann)).passed && !(await choose(ann)).some((p) => p.locked), 'the Full Suite opens them all'); wipe();
+    wipe(); grant("INSERT INTO suite_access (trainee_username, status) VALUES ('ann','Approved')"); check((await pack('lemon-law-01-basics.json', ann)).passed && !(await choose(ann)).some((p) => p.locked), 'the Full Suite opens them all');
+    grant("INSERT INTO trainee_topic_access (trainee_username, topic_key, status) VALUES ('ann','LEMON LAW','Suspended')"); l = await choose(ann);
+    check(!(await pack('lemon-law-01-basics.json', ann)).passed && l.find((p) => p.pack === 'lemon-law-01-basics').locked && l.filter((p) => p.locked).length === 5, 'but not a Suite an admin suspended'); wipe();
 }
 
 fs.rmSync(tmp, { recursive: true, force: true });
