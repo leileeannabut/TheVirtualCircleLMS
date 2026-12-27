@@ -288,6 +288,10 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
         run: node .github/scripts/live-cover.cjs
+      - name: Online now and trainee activity (who is really here, on which slide, and what they did after signing up)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node --no-warnings .github/scripts/online-now.cjs
       - name: Medical Records Requests (a produced request is a real records document and itemized bill, a PDF named the firm's way, filed into the case the trainee came from)
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules

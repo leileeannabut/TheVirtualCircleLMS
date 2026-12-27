@@ -1,4 +1,5 @@
 import { json, getCookie, verifySessionToken, requireSession, sessionEnded, upsertSessionHeartbeat, HEARTBEAT_GRACE_SECONDS, SESSION_IDLE_SECONDS, renewedSessionCookie, MASTER_USERNAME, sessionGoogleOk, googleNeededMessage } from '../_utils.js';
+import { keepPresence, presenceNow } from '../_presence.js';
 
 export async function onRequestGet({ request, env }) {
     // Who's currently online, their real name, and which case they're
@@ -11,7 +12,11 @@ export async function onRequestGet({ request, env }) {
         `SELECT username, full_name, batch_id, user_type, current_case, last_seen
          FROM heartbeats ORDER BY last_seen DESC`
     ).all();
-    return json(results || []);
+    // online, idle or away by the server's clock, with the page and the step (functions/_presence.js). A page loaded before
+    // presence.js existed sends no place: its heartbeat alone says it is here.
+    const place = await presenceNow(env.TRAINING_DB).catch(() => ({}));
+    return json((results || []).map((r) => { const ago = Math.max(0, Math.round((Date.now() - Date.parse(String(r.last_seen).replace(' ', 'T') + 'Z')) / 1000)), p = place[r.username];
+        return { ...r, ago, status: ago <= HEARTBEAT_GRACE_SECONDS ? 'online' : 'away', ...(p && p.ago <= ago + 60 ? p : {}) }; }));
 }
 
 export async function onRequestPost({ request, env }) {
@@ -71,6 +76,8 @@ export async function onRequestPost({ request, env }) {
         userType: session.userType,
         currentCase: currentCase || null
     });
+    // 🟢 where they are, and a trainee's visit (functions/_presence.js): never in the way of the heartbeat
+    try { await keepPresence(env.TRAINING_DB, session, body); } catch (e) { console.error('presence not kept', e); }
     // 🕒 the heartbeats row goes at sign-out, so "last here" is kept apart, moved at most every 10 minutes (functions/_last-active.js)
     try { await (await import('../_last-active.js')).touchLastActive(db, session.username); } catch (e) { /* not kept */ }
 
