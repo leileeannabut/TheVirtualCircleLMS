@@ -70,7 +70,7 @@
     <section class="sim-hero">
         <div class="eyebrow">System Management · Help Chat</div>
         <h1>Chat Inbox</h1>
-        <p>Every learner's conversation with TVC Help, the assistant. Chats it handed to a person (payments, problems, "talk to a person") are at the top, and you're emailed about each one. <b>Take over</b> any chat at any time: the assistant stays quiet while you have it, and the learner sees your replies in their chat. <b>Hand back</b> when you're done, or <b>Close</b> it.</p>
+        <p>Every learner's conversation with TVC Help, the assistant. Chats it handed to a person (payments, problems, "talk to a person") are at the top, and you're emailed about each one. <b>Take over</b> any chat at any time: the assistant stays quiet while you have it, and the learner sees your replies in their chat. <b>Hand back</b> when you're done, or <b>Close</b> it. <b>Website visitors</b> who start a live chat are here too: no assistant answers them, only you.</p>
     </section>
     <div class="ci">
         <div class="ci-list"><div class="ci-h"><b>Chats</b><span class="ci-n" id="ci-wait" hidden></span></div>
@@ -126,9 +126,9 @@
     }
     function drawChat(record) {
         const t = curThread;
-        document.getElementById('ci-main').innerHTML = `<div class="ci-h"><div><b>${esc(t.name)}</b> <span class="fi-muted" style="font-size:12px;color:#434d74">${esc(t.username)} · started ${when(t.created_at)}</span>${t.reason ? `<div style="font-size:12.5px;color:#b42318;font-weight:700">${esc(t.reason)}</div>` : ''}</div><div class="ci-acts" id="ci-acts"></div></div>
+        document.getElementById('ci-main').innerHTML = `<div class="ci-h"><div><b>${esc(t.name)}</b> <span class="fi-muted" style="font-size:12px;color:#434d74">${esc(t.visitor ? t.email || '' : t.username)} · started ${when(t.created_at)}</span>${t.reason ? `<div style="font-size:12.5px;color:#b42318;font-weight:700">${esc(t.reason)}</div>` : ''}</div><div class="ci-acts" id="ci-acts"></div></div>
             <div class="ci-log" id="ci-log"></div>
-            ${record ? `<pre class="ci-rec"><b>What the assistant knows about them</b>\n${esc(record)}</pre>` : ''}
+            ${record ? `<pre class="ci-rec"><b>${t.visitor ? 'About this visitor' : 'What the assistant knows about them'}</b>\n${esc(record)}</pre>` : ''}
             <form class="ci-in" id="ci-form"><textarea id="ci-text" maxlength="2000" placeholder="Reply as yourself. Sending takes over the chat."></textarea><button type="submit" class="sim-btn primary">Send</button></form>`;
         document.getElementById('ci-form').onsubmit = async (e) => {
             e.preventDefault(); const ta = document.getElementById('ci-text'), text = ta.value.trim(); if (!text) return;
@@ -138,7 +138,7 @@
     }
     function drawActs() {
         const t = curThread, a = document.getElementById('ci-acts'); if (!a) return;
-        a.innerHTML = (t.status === 'human' && t.agent ? `<button type="button" class="sim-btn ghost" data-a="HAND_BACK">Hand back to the assistant</button>` : t.status !== 'closed' ? `<button type="button" class="sim-btn orange" data-a="TAKE_OVER">Take over</button>` : '')
+        a.innerHTML = (t.status === 'human' && t.agent ? t.visitor ? '' : `<button type="button" class="sim-btn ghost" data-a="HAND_BACK">Hand back to the assistant</button>` : t.status !== 'closed' ? `<button type="button" class="sim-btn orange" data-a="TAKE_OVER">Take over</button>` : '')
             + (t.status !== 'closed' ? `<button type="button" class="sim-btn ghost" data-a="CLOSE">Close</button>` : '');
     }
     function addMsgs(msgs) {

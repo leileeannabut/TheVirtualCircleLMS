@@ -60,6 +60,8 @@ jobs:
         run: node --no-warnings .github/scripts/people.mjs
       - name: Help Chat (bot with the learner's own record and lessons, payment hand-offs to a person, take over and hand back, privacy)
         run: node --no-warnings .github/scripts/chat.mjs
+      - name: Live chat for visitors (name and email first, straight to a person with no AI, each browser sees only its own, limits)
+        run: node --no-warnings .github/scripts/visitor-chat.mjs
       - name: Knowledge Checks (server-side questions and grading, lesson locks, saved to the learner's record)
         run: node --no-warnings .github/scripts/kc.mjs
       - name: Lesson Practicals and Knowledge Checks (Practical right before the check, known tools, Skills Lab packs, answers kept server-side)

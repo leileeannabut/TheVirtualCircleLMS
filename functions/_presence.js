@@ -35,11 +35,12 @@ export async function keepPresence(db, session, body) {
     const label = clip(p.label, 120), step = clip(p.step, 120), device = p.device === 'Phone' ? 'Phone' : 'Computer';
     // a page that closes says so for itself only: the next page may already have reported
     if (state === 'left') await db.prepare(`UPDATE person_presence SET state = 'left', seen_at = ? WHERE username = ? AND visit = ?`).bind(now, session.username, visit).run();
-    // a tab in the background never takes the place of the one being used
+    // a tab in the background never takes the place of the one being used. A closing page sends 'left' and 'idle' at the same moment, in
+    // either order: once it has left, only being used again brings it back
     else await db.prepare(`INSERT INTO person_presence (username, visit, state, page, label, step, device, since, seen_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(username) DO UPDATE SET since = CASE WHEN person_presence.visit = excluded.visit THEN person_presence.since ELSE excluded.since END, visit = excluded.visit, state = excluded.state,
             page = excluded.page, label = excluded.label, step = excluded.step, device = excluded.device, seen_at = excluded.seen_at
-        WHERE excluded.state = 'active' OR person_presence.visit = excluded.visit OR person_presence.state <> 'active' OR person_presence.seen_at < ?`)
+        WHERE excluded.state = 'active' OR (person_presence.visit = excluded.visit AND person_presence.state <> 'left') OR (person_presence.visit <> excluded.visit AND (person_presence.state <> 'active' OR person_presence.seen_at < ?))`)
         .bind(session.username, visit, state, page, label, step, device, now, now, new Date(Date.now() - ONLINE_SECONDS * 1000).toISOString()).run();
     if (session.userType !== 'Trainee') return true;
     const secs = Math.max(0, Math.min(86400, Math.round(Number(p.secs) || 0)));

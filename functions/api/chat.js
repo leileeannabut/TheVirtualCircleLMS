@@ -13,6 +13,9 @@
 //   GET  ?view=inbox&thread=<id>&since=<id> → { thread, messages, record (the learner's record, as the bot sees it) }
 //   POST { action: 'TAKE_OVER' | 'HAND_BACK' | 'CLOSE', thread }    POST { action: 'REPLY', thread, text } (takes it over too)
 //
+// Visitors who are not signed in have the live chat (functions/api/visitor-chat.js): the same tables and inbox, username 'visitor:<id>',
+// always with a person (the bot never answers them, so HAND_BACK is refused).
+//
 // Statuses: bot (the bot answers) · human (a person has it, or it is waiting for one: needs_human) · closed.
 // Emails: CHAT_NOTIFY_EMAIL (default: PAYMENTS_NOTIFY_EMAIL / the LMS address) when a chat is handed to a person, and again for a
 // new learner message in a waiting chat at most every CHAT_EMAIL_MINUTES. Limits: MSG_LIMIT messages per learner per 10 minutes,
@@ -45,9 +48,9 @@ export async function ensureChatTables(db) {
     ]) await db.prepare(q).run();
     ok = true;
 }
-const clip = (s, n) => String(s == null ? '' : s).replace(/\u0000/g, '').trim().slice(0, n);
+export const clip = (s, n) => String(s == null ? '' : s).replace(/\u0000/g, '').trim().slice(0, n);
 
-async function openThread(db, username, make = true) {
+export async function openThread(db, username, make = true) {
     let t = await db.prepare(`SELECT * FROM chat_threads WHERE username = ? AND status != 'closed' ORDER BY id DESC LIMIT 1`).bind(username).first();
     if (!t && make) {
         const r = await db.prepare(`INSERT INTO chat_threads (username) VALUES (?)`).bind(username).run();
@@ -55,13 +58,19 @@ async function openThread(db, username, make = true) {
     }
     return t;
 }
-async function addMsg(db, thread, role, text, author, lesson) {
+export async function addMsg(db, thread, role, text, author, lesson) {
     const r = await db.prepare(`INSERT INTO chat_messages (thread_id, role, text, author, lesson) VALUES (?, ?, ?, ?, ?)`).bind(thread.id, role, text, author || null, lesson || null).run();
     await db.prepare(`UPDATE chat_threads SET updated_at = datetime('now') WHERE id = ?`).bind(thread.id).run();
     return { id: r.meta.last_row_id, role, text, author: author || null, created_at: new Date().toISOString().replace('T', ' ').slice(0, 19) };
 }
-const pub = (t) => t ? { id: t.id, status: t.status, waiting: !!t.needs_human && !t.agent, agent: t.agent_name || null } : null;
+export const pub = (t) => t ? { id: t.id, status: t.status, waiting: !!t.needs_human && !t.agent, agent: t.agent_name || null } : null;
+// a visitor's chat (functions/api/visitor-chat.js): who they said they are
+export const isVisitor = (username) => String(username || '').startsWith('visitor:');
+async function visitorOf(env, username) {
+    try { return await env.TRAINING_DB.prepare(`SELECT name, email, page FROM chat_visitors WHERE id = ?`).bind(username).first(); } catch (e) { return null; }
+}
 async function nameOf(env, username) {
+    if (isVisitor(username)) { const v = await visitorOf(env, username); return `${v ? v.name : 'Someone'} (website visitor)`; }
     try { return buildFullName(await env.DB.prepare(`SELECT first_name, mi, last_name, suffix FROM users WHERE username = ?`).bind(username).first()) || username; } catch (e) { return username; }
 }
 
@@ -89,6 +98,10 @@ async function liveFacts(env, request) {
 }
 // the learner's own record, as the bot (and the person who takes over) sees it
 export async function learnerRecord(env, username) {
+    if (isVisitor(username)) {
+        const v = await visitorOf(env, username);
+        return v ? `A visitor to the website, not signed in. The name and email are what they typed; nothing here is checked.\nEmail: ${v.email}\nStarted the chat on: ${v.page || '/'}` : 'A visitor to the website, not signed in.';
+    }
     const db = env.TRAINING_DB, q = async (sql, ...a) => { try { return (await db.prepare(sql).bind(...a).all()).results || []; } catch (e) { return []; } };
     const [topics, suite, pays, kc, sims] = await Promise.all([
         q(`SELECT a.topic_key, a.status, t.name FROM trainee_topic_access a LEFT JOIN topics t ON t.key = a.topic_key WHERE a.trainee_username = ?`, username),
@@ -143,7 +156,7 @@ async function handoff(env, request, thread, username, reason, lastText) {
     await tellTeam(env, request, { ...thread, reason }, username, lastText, true);
 }
 // an email to the team: on a handoff, and for a new message in a waiting chat at most every CHAT_EMAIL_MINUTES
-async function tellTeam(env, request, thread, username, lastText, force) {
+export async function tellTeam(env, request, thread, username, lastText, force) {
     try {
         const db = env.TRAINING_DB;
         if (!mailProvider(env)) return;
@@ -152,16 +165,17 @@ async function tellTeam(env, request, thread, username, lastText, force) {
             if (t) return;
         }
         await db.prepare(`UPDATE chat_threads SET emailed_at = datetime('now') WHERE id = ?`).bind(thread.id).run();
+        const v = isVisitor(username) ? await visitorOf(env, username) : null;
         const name = await nameOf(env, username), link = new URL('/chat-inbox.html?thread=' + thread.id, request.url).href;
         const to = String(env.CHAT_NOTIFY_EMAIL || '').trim() || notifyAddress(env);
-        const text = [`${name} (${username}) ${force ? 'needs a person in the Help Chat' : 'wrote again in a chat waiting for you'}.`, force && thread.reason ? `Why: ${thread.reason}` : '', '', `Their message: "${clip(lastText, 600)}"`, '',
-            `Open the chat and take it over: ${link}`, '', 'While you have the chat, the bot stays quiet. Hand it back when you are done.', '', 'The Virtual Circle VA Bootcamp'].filter((x) => x !== null).join('\n');
-        await sendTransactionalEmail(env, { to, subject: `💬 Help Chat: ${name} ${force ? 'needs a person' : 'is waiting'}`, text, tag: 'chat-handoff', log: { kind: 'chat-handoff', username, ref: 'chat #' + thread.id } });
+        const text = [`${name} (${v ? v.email : username}) ${force ? (v ? 'started a live chat on the website' : 'needs a person in the Help Chat') : 'wrote again in a chat waiting for you'}.`, force && thread.reason ? `Why: ${thread.reason}` : '', '', `Their message: "${clip(lastText, 600)}"`, '',
+            `Open the chat and take it over: ${link}`, '', v ? 'They see your reply in the chat on the website. If they have left, write to their email address instead.' : 'While you have the chat, the bot stays quiet. Hand it back when you are done.', '', 'The Virtual Circle VA Bootcamp'].filter((x) => x !== null).join('\n');
+        await sendTransactionalEmail(env, { to, subject: `💬 ${v ? 'Live chat' : 'Help Chat'}: ${name} ${force ? 'needs a person' : 'is waiting'}`, text, tag: 'chat-handoff', log: { kind: 'chat-handoff', username, ref: 'chat #' + thread.id } });
     } catch (e) { /* the inbox still shows it */ }
 }
 
 // ---------- the learner ----------
-async function learnerGet(env, session, url) {
+export async function learnerGet(env, session, url) {
     const db = env.TRAINING_DB;
     // A reply sent just before the team closed the chat still has to be read: that chat stays in view until it has been, and for a day after.
     const t = await openThread(db, session.username, false) || await db.prepare(`SELECT t.* FROM chat_threads t WHERE t.username = ? AND t.status = 'closed'
@@ -225,7 +239,7 @@ async function inboxGet(env, url) {
         const { results } = await db.prepare(`SELECT id, role, text, author, lesson, created_at FROM chat_messages WHERE thread_id = ? AND id > ? ORDER BY id LIMIT 500`).bind(id, since).all();
         const last = (results || []).length ? results[results.length - 1].id : since;
         if (last > t.admin_seen) await db.prepare(`UPDATE chat_threads SET admin_seen = ? WHERE id = ?`).bind(last, id).run();
-        return json({ success: true, thread: { ...pub(t), username: t.username, name: await nameOf(env, t.username), reason: t.reason, needs_human: !!t.needs_human, created_at: t.created_at },
+        return json({ success: true, thread: { ...pub(t), username: t.username, visitor: isVisitor(t.username), email: isVisitor(t.username) ? ((await visitorOf(env, t.username)) || {}).email : undefined, name: await nameOf(env, t.username), reason: t.reason, needs_human: !!t.needs_human, created_at: t.created_at },
             messages: results || [], record: since ? undefined : await learnerRecord(env, t.username) }, 200, noCache);
     }
     const { results } = await db.prepare(`SELECT t.*, (SELECT text FROM chat_messages m WHERE m.thread_id = t.id ORDER BY m.id DESC LIMIT 1) AS last,
@@ -254,6 +268,7 @@ async function inboxPost(env, session, body) {
         await take();
         out.push(await addMsg(db, t, 'admin', text, me));
     } else if (action === 'HAND_BACK') {
+        if (isVisitor(t.username)) return json({ success: false, error: 'The assistant only answers signed-in learners. Reply to this visitor, or close the chat.' }, 400);
         await db.prepare(`UPDATE chat_threads SET status = 'bot', needs_human = 0, agent = NULL, agent_name = NULL WHERE id = ?`).bind(id).run();
         out.push(await addMsg(db, t, 'system', `${me} handed the chat back to TVC Help (the assistant). Tap "Talk to a person" any time.`, session.username));
     } else if (action === 'CLOSE') {

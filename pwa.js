@@ -12,6 +12,11 @@
         });
     }
 
+    // 💬 Live chat for visitors, on the public pages (visitor-chat.js shows nothing to someone signed in).
+    if (/^\/(index|law-firms|hire|employers|jobs|start|community|bootcamp|registration|trainee-login)?(\.html)?\/?$/i.test(location.pathname)) {
+        var vc = document.createElement('script'); vc.src = '/visitor-chat.js?v=20261231'; vc.defer = true; document.head.appendChild(vc);
+    }
+
     var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
     if (standalone || /[?&]source=app/.test(location.search)) return;
 
