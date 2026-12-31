@@ -19,7 +19,7 @@
    "options": [
     "Photos",
     "Audiograms (hearing test results)",
-    "Receipts",
+    "Receipts for the earplugs they used",
     "Letters"
    ],
    "answer": 1,
@@ -55,7 +55,7 @@
    "options": [
     "Submit anyway",
     "Reconcile it with the client and attorney",
-    "Delete the notes",
+    "Delete the intake notes so that only one is left",
     "Guess"
    ],
    "answer": 1,
@@ -67,7 +67,7 @@
    "options": [
     "Nothing",
     "The case can face consequences; escalate early",
-    "It's automatically extended",
+    "The deadline is extended automatically for 30 days",
     "The court requests them"
    ],
    "answer": 1,
@@ -91,7 +91,7 @@
    "options": [
     "End all cases",
     "Test representative cases to inform settlement",
-    "Replace discovery",
+    "Replace the discovery stage in all of the other cases",
     "Pay liens"
    ],
    "answer": 1,
@@ -115,11 +115,35 @@
    "options": [
     "The client",
     "The case review team or attorney",
-    "The manufacturer",
+    "The manufacturer's claims department",
     "The court clerk"
    ],
    "answer": 1,
    "why": "Escalate; don't decide."
+  },
+  {
+   "id": "q11",
+   "q": "The audiogram's joining test from 2006 is missing. You…",
+   "options": [
+    "Write that his hearing was normal when he joined the service that year",
+    "Use the 2009 test as the joining test",
+    "Flag the gap and request it from the service medical records",
+    "Leave the hearing tests out"
+   ],
+   "answer": 2,
+   "why": "A missing record is a gap, not proof of normal hearing."
+  },
+  {
+   "id": "q12",
+   "q": "A client's wife offers to sign the release for him. You…",
+   "options": [
+    "Explain that only he can sign, or someone with legal authority, and tell the attorney",
+    "Accept it, as they're married",
+    "Ask her to sign his name",
+    "Sign it for him"
+   ],
+   "answer": 0,
+   "why": "Marriage alone doesn't give a person authority to sign for someone else."
   }
  ]
 }

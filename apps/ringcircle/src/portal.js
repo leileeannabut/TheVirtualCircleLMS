@@ -35,6 +35,26 @@ function same(a, b) {
   for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return d === 0;
 }
+// The Portal's own way into CASE CIRCLE: it signs them in there from their Portal sign-in, with the case file open.
+export const portalCaseLink = (env, caseId) => portalUrl(env) ? portalUrl(env) + '/api/launch?tool=cms&to=casefile' + (caseId ? '&mock=' + encodeURIComponent(caseId) : '') : '';
+// The audiences good here (a ticket made for a course or another site is not; one with none is taken, as the Portal does)
+const AUDIENCES = ['', 'kb', 'cms', 'ringchannel', 'ringcircle', 'portal', 'tool'];
+/* 🚪 May this trainee still come in? The Portal is asked again at most every 5 minutes for each trainee (its /api/account-status,
+   with AI_GATEWAY_SECRET). Only a clear "no" signs them out: with no secret, or no answer, they stay in. */
+const seen = new Map(), AGAIN_MS = 5 * 60 * 1000;
+export async function stillAllowed(env, name, batch, fresh) {
+  const key = String((env && env.AI_GATEWAY_SECRET) || '').trim(), id = name + '|' + (batch || '');
+  if (!key || !portalUrl(env)) return true;
+  const had = seen.get(id); if (!fresh && had && Date.now() - had.at < AGAIN_MS) return had.ok;
+  let ok = true;
+  try {
+    const r = await fetch(portalUrl(env) + '/api/account-status', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Gateway-Key': key }, body: JSON.stringify({ name, batch: batch || '' }), signal: AbortSignal.timeout(4000) });
+    const j = await r.json().catch(() => null); ok = !(j && j.success && j.ok === false);
+  } catch (e) { ok = had ? had.ok : true; }
+  if (seen.size > 5000) seen.clear();
+  seen.set(id, { ok, at: Date.now() });
+  return ok;
+}
 function who(t) {
   if (t.r === 's') return { ok: true, system: true };
   if (t.r === 'a') return { ok: true, admin: true, name: String(t.n || '').trim().replace(/\s+/g, ' ').slice(0, 60) };
@@ -53,6 +73,7 @@ export async function verifyLocal(secret, ticket, now = Date.now()) {
   try { t = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(parts[0].replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0)))); } catch (e) { return { ok: false, code: 'format' }; }
   const exp = Number(t && t.exp);
   if (!exp || now > exp || exp - now > MAX_AHEAD_MS) return { ok: false, code: 'expired' };
+  if (!AUDIENCES.includes(t.p == null ? '' : String(t.p))) return { ok: false, code: 'audience' };
   return Object.assign(who(t), { sig: parts[1], exp });
 }
 // The ticket's own expiry (to keep a used ticket on file until then), read without trusting it.

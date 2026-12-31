@@ -47,9 +47,6 @@
 .dr-upline { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: #64748b; border-top: 1px solid #f1f5f9; padding-top: 8px; }
 .dr-kept { margin-right: 10px; }
 .dr-linkbtn { border: 0; background: none; padding: 0 0 0 4px; color: #185abd; font: inherit; font-weight: 700; cursor: pointer; }
-.dr-how { margin: 4px 0 8px; }
-.dr-how summary { cursor: pointer; font-size: 12px; font-weight: 700; color: #475569; }
-.dr-waybtn { display: block !important; text-align: center; margin: 8px 0 4px; text-decoration: none; }
 
 /* the paper */
 .dr-paper { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; box-shadow: 0 18px 40px -28px rgba(24, 42, 122, .5);
@@ -77,7 +74,6 @@ textarea.dr-f { display: block; width: 100%; min-height: 72px; resize: vertical;
 .dr-auto { color: #0b3b8c; font-weight: 600; }
 
 /* the side panel */
-.dr-side { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 14px; }
 .dr-note { background: #fff; border: 1.5px solid var(--tvc-navy, #182a7a); border-top: 4px solid #d4a017; border-radius: 12px; padding: 16px 18px; font-size: 14px; font-weight: 600; box-shadow: 0 4px 14px -8px rgba(24, 42, 122, .45); }
 .dr-note h3 { margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1.5px solid #d4a017; font-size: 13.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--navy, var(--tvc-navy, #182a7a)); }
 .dr-note dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0; border: 1px solid var(--tvc-navy, #182a7a); border-radius: 8px; overflow: hidden; }
@@ -88,10 +84,7 @@ textarea.dr-f { display: block; width: 100%; min-height: 72px; resize: vertical;
 .dr-note dd { margin: 0; color: var(--tvc-ink, #0f1b4d); font-weight: 700; }
 .dr-prog { height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 8px 0 4px; }
 .dr-prog i { display: block; height: 100%; background: linear-gradient(90deg, var(--tvc-purple, #5b3fc4), #fbbf24); }
-.dr-actions { display: flex; flex-direction: column; gap: 8px; }
 .dr-saved { font-size: 11.5px; color: #64748b; }
-.dr-name { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--tvc-navy, #182a7a); background: #f1f5f9;
-    border-radius: 6px; padding: 7px 9px; word-break: break-word; }
 
 /* The letter drawn from the firm's own .docx (docx-preview): Word's layout, not the sketch's.
    The sketch's paper styles are switched off so they don't reach into the firm's paragraphs. */
@@ -102,11 +95,6 @@ textarea.dr-f { display: block; width: 100%; min-height: 72px; resize: vertical;
 .dr-paper.dr-docx .docx-wrapper > section.docx:last-child { margin-bottom: 0; }
 /* A blank in the Word layout: the firm's highlighted text, typed over in place (the portal's own
    contenteditable look — padding, border, full width — is switched off so the line stays Word's). */
-.dr-paper.dr-docx .dr-ce { display: inline; width: auto; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 0;
-    white-space: pre-wrap; font-weight: inherit; color: inherit; cursor: text; outline: none; box-shadow: none;
-    background: #ffff00; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.dr-paper.dr-docx .dr-ce.filled { background: #dbe8ff; box-shadow: inset 0 -1px 0 #6f97d9; }
-.dr-paper.dr-docx .dr-ce:focus { background: #fff6a8; box-shadow: 0 0 0 2px #e0a800; border: 0; }
 /* a tab inside a blank: retab() gives it its width */
 .dr-paper.dr-docx .dr-wtab { white-space: pre; background: inherit; }
 /* docx-preview gives every paragraph "background-color: inherit" (the page's white), which paints
@@ -177,15 +165,9 @@ textarea.dr-f { display: block; width: 100%; min-height: 72px; resize: vertical;
 .wd-doc.wd-wide { overflow-x: auto; }
 .wd-status { display: flex; align-items: center; gap: 14px; background: #f3f2f1; border-top: 1px solid #e1dfdd; padding: 4px 12px; font-size: 11.5px; color: #3b3a39; flex-wrap: wrap; }
 .wd-status [data-say] { color: #185abd; font-weight: 600; }
-.wd-status .wd-zs { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; }
-.wd-status .wd-zs button { border: 0; background: transparent; cursor: pointer; font-size: 14px; padding: 0 4px; }
-.wd.wd-off .wd-ribbon, .wd.wd-off .wd-status .wd-zs { display: none; }
+.wd.wd-off .wd-ribbon { display: none; }
 /* Edit it on your computer: the two ways, the one the trainee chose first. */
-.dr-way { border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; margin: 0 0 10px; }
-.dr-way.on { border-color: var(--tvc-purple, #5b3fc4); background: var(--tvc-lilac-50, #f6f3ff); }
-.dr-way ol { font-size: 13px; }
 /* A MedLOR's HIPAA, under the letter: the firm's PDF as an original, read-only. */
-.dr-main { min-width: 0; display: grid; gap: 18px; }
 .wd-pdf .wd-title { background: #b30b00; }
 .wd-pdf .wd-title .wd-logo { width: auto; padding: 0 4px; color: #b30b00; font-size: 10px; }
 .wd-pdfframe { display: block; width: 100%; height: 78vh; border: 0; background: #e6e6e6; }

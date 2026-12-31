@@ -33,7 +33,7 @@ th{color:var(--tvc-navy,#182a7a)}
 <script src="/pwa.js" defer></script>
 </head>
 <body>
-<div class="h-bar"><span>Platform handover (admins only)</span><a href="/system.html">System Management</a></div>
+<div class="h-bar"><span>Platform handover (admins only)</span><a href="/core.html#master">Admin Dashboard</a></div>
 <div class="h-lay">
 <nav class="h-nav" aria-label="Sections">
   <a href="#fix">Fix: Not set up yet</a><a href="#map">What lives where</a><a href="#settings">Settings</a><a href="#signin">Sign-in and tickets</a>
@@ -46,7 +46,7 @@ th{color:var(--tvc-navy,#182a7a)}
 <section id="fix"><h2>Fix: "Not set up yet" on Open / Enter Program</h2>
 <p>Every program and tool link is written as <code>https://&lt;name&gt;.COURSE_DOMAIN/</code> (<code>functions/api/launch.js</code>, <code>_utils.js courseUrl</code>). With <code>COURSE_DOMAIN</code> unset no link resolves and <code>/api/launch</code> shows that page.</p>
 <ol>
-<li>Deploy each tool's Worker so its address exists: <code>tvc-vault</code>, <code>tvc-ringcircle</code>, and <code>tvc-casevine</code> (a Pages project). Root directory <code>apps/vault</code>, <code>apps/ringcircle</code>, <code>apps/casevine</code>; each folder's <code>SETUP.md</code> lists its databases and secrets.</li>
+<li>Deploy each tool's Worker so its address exists: <code>tvc-vault</code>, <code>tvc-ringcircle</code>, and <code>tvc-casecircle</code> (a Pages project). Root directory <code>apps/vault</code>, <code>apps/ringcircle</code>, <code>apps/casevine</code>; each folder's <code>SETUP.md</code> lists its databases and secrets.</li>
 <li>In the portal: Cloudflare, this project, Settings, Variables and Secrets (Production). Add <code>COURSE_DOMAIN</code> as a plain variable holding the base domain only, for example <code>yourname.workers.dev</code>, with no https:// and no trailing slash. Redeploy.</li>
 <li>Set <code>PORTAL_SSO_SECRET</code> to the same value on the portal and on every program and tool.</li>
 <li>Signed in as Admin, open <code>/api/sso-check</code>. Each program shows OK, MISMATCH (secret differs) or NOT LOCKED YET.</li>
@@ -58,7 +58,7 @@ th{color:var(--tvc-navy,#182a7a)}
 <tr><th>Part</th><th>Folder / Worker</th><th>Address</th></tr>
 <tr><td>Portal, Training Hub, simulators, decks, admin</td><td>repo root, <code>thevirtualcirclelms</code></td><td>the site itself</td></tr>
 <tr><td>VAult</td><td><code>apps/vault</code>, <code>tvc-vault</code></td><td><code>tvc-vault.COURSE_DOMAIN</code></td></tr>
-<tr><td>CASE CIRCLE (CMS)</td><td><code>apps/casevine</code>, Pages project <code>tvc-casevine</code></td><td><code>tvc-casecircle.COURSE_DOMAIN</code></td></tr>
+<tr><td>CASE CIRCLE (CMS)</td><td><code>apps/casevine</code>, Pages project <code>tvc-casecircle</code></td><td><code>tvc-casecircle.COURSE_DOMAIN</code></td></tr>
 <tr><td>RING CIRCLE</td><td><code>apps/ringcircle</code>, <code>tvc-ringcircle</code></td><td><code>tvc-ringcircle.COURSE_DOMAIN</code></td></tr>
 <tr><td>Nine training programs</td><td>separate repos (not in this repo yet)</td><td><code>&lt;program&gt;.COURSE_DOMAIN</code></td></tr>
 </table></div>
@@ -90,10 +90,10 @@ th{color:var(--tvc-navy,#182a7a)}
 
 <section id="admin"><h2>Admin and access</h2>
 <ul>
-<li>A signed-in administrator makes a trainer's account in Master Control (live at once). The public sign-up form makes trainee accounts only. Trainers get no batch ID.</li>
+<li>A signed-in administrator makes a trainer's account in the Admin Dashboard (live at once). The public sign-up form makes trainee accounts only. Trainers get no batch ID.</li>
 <li>Program Access: Grant, Revoke, Suspend, Restore. Users, Revoke wipes a trainee everywhere after saving a backup to Drive; if Drive is not configured, nothing is deleted until the admin's browser downloads the record.</li>
 <li>Registrations still waiting (held sign-ups, older ones): a small note with a count in the corner of admin pages. Nothing blocks the page.</li>
-<li>Admin bar: Main Portal, Blueprint, System Management, Trainee Monitoring, Attendance (hidden while self-paced), More, Logout.</li>
+<li>Admin bar: Main Portal, Blueprint, Admin Dashboard, More, Logout.</li>
 </ul></section>
 
 <section id="tools"><h2>Tools and simulators</h2>

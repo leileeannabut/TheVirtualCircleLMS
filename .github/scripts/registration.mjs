@@ -59,6 +59,17 @@ let r = await post(register, signUp());
 if (r.status !== 200 || !r.data.success) fail(`a password with symbols in it was refused: ${r.status} ${JSON.stringify(r.data)}`);
 if (r.data.status !== 'Approved' || r.data.canSignIn !== true) fail(`the page should be told the account is ready to sign in: ${JSON.stringify(r.data)}`);
 const row = rowOf('nia');
+// 🔓 and signed in by the sign-up itself: the same session a sign-in gives, a trainee's, for this person only
+if (r.data.signedIn !== true || !/tvc_session=/.test(r.cookie) || !/HttpOnly/i.test(r.cookie)) fail(`a new trainee should be signed in by the sign-up: ${JSON.stringify(r.data)}`);
+else {
+    const s = await utils.verifySessionToken(r.cookie.match(/tvc_session=([^;]+)/)[1], env.SESSION_SECRET);
+    if (!s || s.username !== 'nia' || s.userType !== 'Trainee' || s.sub !== row.id) fail(`the sign-up session is wrong: ${JSON.stringify(s)}`);
+    if (/password|pbkdf2/i.test(JSON.stringify(r.data))) fail('the sign-up answer shows something of the password');
+}
+{   // where the site asks for a Google account first, the sign-up gives no session
+    const g = await post(register, signUp({ username: 'gwen', email: 'gwen@example.com' }), { env: { ...env, GOOGLE_CLIENT_ID: 'x.apps.googleusercontent.com' } });
+    if (g.status !== 200 || g.data.signedIn || /tvc_session=/.test(g.cookie)) fail(`with Google sign-in on, a sign-up must not start a session: ${JSON.stringify(g.data)}`);
+}
 if (!row) fail('the registration was not written');
 else {
     if (row.status !== 'Approved') fail(`a new trainee should be let in straight away, not be ${row.status}`);

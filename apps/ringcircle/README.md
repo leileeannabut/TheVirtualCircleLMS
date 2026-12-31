@@ -233,7 +233,7 @@ The **No Blueprint rule:** RING CIRCLE shows no 🧭 Blueprint button. The bluep
    | `AI_GATEWAY_SECRET` | **Recommended.** The Virtual Circle Portal's shared gateway secret (the same value as the Portal's): every graded call and thread here is then sent to the Portal's `/api/call-results` and counts in the trainee's course (see *On the Virtual Circle Portal*), and when the keys here run out the Portal's own Gemini keys take over (see *AI practice callers*). Without it, graded calls stay on RING CIRCLE. |
    | `ANTHROPIC_API_KEY` | Optional. Claude plays the typed caller's lines and grades, with Gemini as the backup (`src/claude.js`; `ANTHROPIC_MODEL` overrides the model). |
 
-   **Variables** (in `wrangler.json`): `PORTAL_URL` and `COURSE_DOMAIN` (the Portal's address, the tvclms Worker, and the domain the sibling apps live under: `https://tvc-casevine.<COURSE_DOMAIN>/` for 🗂 CASE CIRCLE; blank = not connected), `RECORDING_DAYS` (90) and `AI_MAX_MINUTES` (8). See SETUP.md.
+   **Variables** (in `wrangler.json`): `PORTAL_URL` and `COURSE_DOMAIN` (the Portal's address, the tvclms Worker, and the domain the sibling apps live under: `https://tvc-casecircle.<COURSE_DOMAIN>/` for 🗂 CASE CIRCLE; blank = not connected), `RECORDING_DAYS` (90) and `AI_MAX_MINUTES` (8). See SETUP.md.
 3. **Check the setup:** open RING CIRCLE from the Portal as an administrator and go to **🛡 Admin → ⚙️ Setup**. It shows today's numbers (AI calls on now, calls today, threads), whether the AI keys and the Portal are connected, the grading settings, and an audio check.
 
 **Browsers:** Chrome or Edge on a computer, with a headset (that's what the tests run on). Pages must be served over https, which Cloudflare does; browsers only allow the microphone on https.

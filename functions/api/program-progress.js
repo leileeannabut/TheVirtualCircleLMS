@@ -2,6 +2,7 @@ import { readList } from '../_ft-block.js';
 import { json, requireSession, logActivity } from '../_utils.js';
 import { driveConfigured, saveBatchToDrive } from '../_drive.js';
 import { personKeyOf } from './call-results.js';
+import { HUB, hubTrainees } from '../_hub-progress.js';
 
 // All-program trainee progress and feedback for admins (/progress.html).
 //
@@ -316,11 +317,11 @@ export async function onRequestGet({ request, env }) {
     const auth = await requireSession(request, env, { adminOnly: true });
     if (!auth.ok) return auth.response;
     const noStore = { 'Cache-Control': 'no-store' };
-    const programs = PROGRAMS.map(({ prefix, ...p }) => p);
+    const programs = [HUB, ...PROGRAMS.map(({ prefix, ...p }) => p)];
     const url = new URL(request.url);
     const only = url.searchParams.get('program');
     const scope = only ? PROGRAMS.filter(p => p.id === only) : PROGRAMS;
-    if (only && !scope.length) return json({ success: false, error: 'Unknown program.' }, 400, noStore);
+    if (only && only !== HUB.id && !scope.length) return json({ success: false, error: 'Unknown program.' }, 400, noStore);
     // An archived batch's snapshot (read from D1, no KV reads).
     const snapBatch = url.searchParams.get('archivedBatch');
     if (only && snapBatch != null) {
@@ -335,6 +336,11 @@ export async function onRequestGet({ request, env }) {
     const [sims, work, cal] = await Promise.all([simulatorSummary(env.TRAINING_DB, ids), portalWorkSummary(env.TRAINING_DB, ids), calsimSummary(env.TRAINING_DB, ids)]);
     const base = { success: true, programs, program: only || null, driveConfigured: driveConfigured(env), simulators: sims, portalWork: work, calsim: cal, accountNames: ids.names,
         archivedBatches: only ? await archivedBatches(env.TRAINING_DB, only) : [] };
+    // 🎓 the Hub's own learners: from the Portal's database alone, so they show even when the courses' store is not connected
+    if (only === HUB.id) {
+        try { return json({ ...base, connected: true, trainees: await hubTrainees(env), traineeFeedback: [], generatedAt: new Date().toISOString() }, 200, noStore); }
+        catch (err) { return json({ success: false, error: err.message }, 500, noStore); }
+    }
     const kv = env.COURSE_KV;
     if (!kv) {
         return json({ ...base, connected: false, trainees: [], traineeFeedback: [],

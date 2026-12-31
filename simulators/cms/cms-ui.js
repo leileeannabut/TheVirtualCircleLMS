@@ -161,12 +161,14 @@ function homeView() {
 }
 
 // ---------- the task beside the system ----------
+// what the work led to: the good ending only when everything checks out
+const next = (r) => { const o = ((window.CMS_OUTCOMES || {})[sys.id] || [])[task.id - 1]; return o ? `<div class="cc-next ${r.score === 100 ? 'good' : ''}"><b>${r.score === 100 ? 'What happened next' : 'What could happen if it went out like this'}</b><p>${E(o[r.score === 100 ? 0 : 1])}</p></div>` : ''; };
 function taskPanel() {
     if (!task) return `<div class="cc-task-in"><span class="cc-lv">Free practice</span><h2>Sandbox</h2><p>Try anything: nothing here is scored. Your changes stay in this browser until you start over.</p><div class="cc-row"><button class="cc-btn" data-act="restart">Start over</button></div></div>`;
     const r = result;
     return `<div class="cc-task-in"><span class="cc-lv">Task ${task.id} of ${sys.tasks.length} · ${E(task.level)}</span><h2>${E(task.title)}</h2><p class="cc-from">From ${E(task.from)}</p><div class="cc-brief">${E(task.brief(store.D)).replace(/\n/g, '<br>')}</div>
         <div class="cc-row"><button class="cc-btn primary" data-act="submit">${r ? 'Submit again' : 'Submit for scoring'}</button><button class="cc-btn" data-act="restart">Start over</button></div>
-        ${r ? `<div class="cc-result" id="cc-result"><div class="cc-score">${Sim.scoreChip(r.score)}<b>${r.score === 100 ? 'Everything checks out.' : r.score >= 80 ? 'Good work. A few things to fix.' : 'Not there yet. Fix these and submit again.'}</b></div><ul>${r.items.map((i) => `<li class="${i.ok ? 'ok' : 'no'}"><span aria-hidden="true">${i.ok ? '✓' : '✗'}</span><div>${i.ok ? '' : '<span class="cc-sr">Missed: </span>'}${E(i.t)}${!i.ok && i.hint ? `<small>${E(i.hint)}</small>` : ''}</div></li>`).join('')}</ul>${r.score >= 80 && sys.tasks[task.id] ? `<button class="cc-btn" data-act="start" data-t="${task.id + 1}">Next task: ${E(sys.tasks[task.id].title)}</button>` : ''}</div>` : ''}</div>`;
+        ${r ? `<div class="cc-result" id="cc-result"><div class="cc-score">${Sim.scoreChip(r.score)}<b>${r.score === 100 ? 'Everything checks out.' : r.score >= 80 ? 'Good work. A few things to fix.' : 'Not there yet. Fix these and submit again.'}</b></div><ul>${r.items.map((i) => `<li class="${i.ok ? 'ok' : 'no'}"><span aria-hidden="true">${i.ok ? '✓' : '✗'}</span><div>${i.ok ? '' : '<span class="cc-sr">Missed: </span>'}${E(i.t)}${!i.ok && i.hint ? `<small>${E(i.hint)}</small>` : ''}</div></li>`).join('')}</ul>${next(r)}${r.score >= 80 && sys.tasks[task.id] ? `<button class="cc-btn" data-act="start" data-t="${task.id + 1}">Next task: ${E(sys.tasks[task.id].title)}</button>` : ''}</div>` : ''}</div>`;
 }
 async function submit() {
     const g = grade(task, store), p = read('progress') || {}, was = p[task.id] || { best: 0, tries: 0 };
@@ -174,13 +176,18 @@ async function submit() {
     p[task.id] = { best: Math.max(was.best, g.score), last: g.score, tries: was.tries + 1 }; write('progress', p); keep(); render();
     const el = document.getElementById('cc-result'); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
     toast(`Scored ${g.score}%.`);
-    Sim.saveResult({ simulator: sys.sim, scenario: `Task ${task.id}: ${task.title}`, score: g.score, summary: `${g.items.filter((i) => i.ok).length}/${g.items.length} checks right · attempt ${p[task.id].tries}`, details: { system: sys.id, task: task.id, attempt: p[task.id].tries, checks: g.items.map((i) => ({ check: i.t, ok: i.ok, points: i.ok ? i.w : 0, max: i.w })) } });
+    const saved = Sim.saveResult({ simulator: sys.sim, scenario: `Task ${task.id}: ${task.title}`, score: g.score, summary: `${g.items.filter((i) => i.ok).length}/${g.items.length} checks right · attempt ${p[task.id].tries}`, details: { system: sys.id, task: task.id, attempt: p[task.id].tries, checks: g.items.map((i) => ({ check: i.t, ok: i.ok, points: i.ok ? i.w : 0, max: i.w })) } });
+    // 🎯 the work they chose, and this was its practice task: what the rest of the Suite holds (niche.js; it decides whether to show)
+    if (g.score >= 80) Promise.resolve(saved).then(async () => {
+        if (!window.VCNiche) await new Promise((ok) => { const s = document.createElement('script'); s.src = '/niche.js'; s.onload = s.onerror = ok; document.head.appendChild(s); });
+        const r = document.getElementById('cc-result'); if (window.VCNiche && r) VCNiche.offer(r, 'task');
+    }).catch(() => {});
 }
 
 // ---------- start page ----------
 function startView() {
     const p = read('progress') || {}, done = sys.tasks.filter((t) => score(p, t) >= 80).length;
-    return `<section class="sim-hero cc-hero"><div class="eyebrow">${E(sys.niche)} · Client management</div><h1>${icon(sys.icon)} ${E(sys.name)}</h1><p>${E(sys.intro)}</p><p class="cc-like">Prepares you for ${E(sys.like)}-type systems. The Virtual Circle isn’t affiliated with ${E(sys.like.replace(' and ', ' or '))}. Every person, firm and case here is made up.</p></section>
+    return `<section class="sim-hero cc-hero"><div class="eyebrow">${E(sys.niche)} · Client management</div><h1>${icon(sys.icon)} ${E(sys.name)}</h1><p>${E(sys.intro)}</p><p class="cc-like">${sys.like ? `Prepares you for ${E(sys.like)}-type systems. The Virtual Circle isn’t affiliated with ${E(sys.like.replace(' and ', ' or '))}.` : E(sys.prep)} Every person, firm and case here is made up.</p></section>
         <div class="cc-start"><section><div class="cc-head"><h2 class="cc-h">Graded tasks</h2><span class="cc-mute">${done} of ${sys.tasks.length} at 80% or higher</span></div>
         <ol class="cc-tasks">${sys.tasks.map((t) => { const s = score(p, t), open = !!read('t' + t.id); return `<li><span class="cc-tn">${t.id}</span><div class="cc-tt"><b>${E(t.title)}</b><span>${E(t.level)} · ${E(t.skill)}</span></div>${s == null ? '' : Sim.scoreChip(s)}<button class="cc-btn ${s == null ? 'primary' : ''}" data-act="start" data-t="${t.id}" aria-label="${open ? 'Open' : 'Start'} task ${t.id}: ${E(t.title)}">${open ? 'Open' : 'Start'}</button></li>`; }).join('')}</ol></section>
         <aside><section class="cc-box"><h2 class="cc-h3">How it works</h2><ol class="cc-how"><li>Read the message from the person you support. It stays beside the system while you work.</li><li>Do the work in the system: add, edit, link, send and log.</li><li>Press <b>Submit for scoring</b>. The system checks what you saved and shows what you missed.</li><li>Fix it and submit again as often as you like. Every score goes to your results.</li></ol><p class="cc-mute">Unfinished work stays in this browser only.</p></section>

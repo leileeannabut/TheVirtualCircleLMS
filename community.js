@@ -178,4 +178,5 @@
     var thanks = function (text) { return function (j, form, msg) { form.reset(); say(msg, text, true); }; };
     wire('c-report', 'REPORT', thanks('Thank you. Your report is with our team. We check every report before anything is published, and we never publish who sent it.'));
     wire('c-brief', 'BRIEF', thanks('Thank you. Your role brief is with our team. We will review it and reply by email.'));
+    wire('c-firm', 'FIRM', thanks('Thank you. Your request is with our team. We will reply by email.'));
 })();

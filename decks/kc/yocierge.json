@@ -32,7 +32,7 @@
     "Guesswork",
     "Your chronology and the records",
     "The adjuster",
-    "The client's calendar"
+    "The client's calendar and phone"
    ],
    "answer": 1,
    "why": "Cover every visit you need."
@@ -43,7 +43,7 @@
    "options": [
     "The weather",
     "Preventable input errors",
-    "Too many follow-ups",
+    "Following up on them too often",
     "The portal's colors"
    ],
    "answer": 1,
@@ -91,11 +91,59 @@
    "options": [
     "When you submit it",
     "When the documents are checked and saved",
-    "When the provider confirms receipt",
+    "When the provider confirms that it got the request",
     "After a week"
    ],
    "answer": 1,
    "why": "Check, then save, then close."
+  },
+  {
+   "id": "q9",
+   "q": "Jane had one emergency room visit. Whose bills might you need?",
+   "options": [
+    "Only the hospital's",
+    "The hospital, the emergency doctors, the radiologists and the ambulance",
+    "Only the ambulance's",
+    "None: emergency care is free"
+   ],
+   "answer": 1,
+   "why": "They're often separate companies, and each one sends its own bill."
+  },
+  {
+   "id": "q10",
+   "q": "The portal says \"complete\". The bill lists 24 visits and you have notes for 19. You…",
+   "options": [
+    "Mark the order complete",
+    "Ask the provider for the notes from the missing dates",
+    "Delete five of the charges so that the bill matches the notes",
+    "Assume the client skipped them"
+   ],
+   "answer": 1,
+   "why": "Never guess at a gap. Ask about the exact dates, and log it."
+  },
+  {
+   "id": "q11",
+   "q": "An order shows a problem with the authorization. Who acts next?",
+   "options": [
+    "The provider",
+    "The client's employer",
+    "You: read the reason, fix it and send it again",
+    "Nobody: the portal clears it by itself after a day"
+   ],
+   "answer": 2,
+   "why": "An order waiting on you is one you can move today."
+  },
+  {
+   "id": "q12",
+   "q": "Why track records and bills on separate lines?",
+   "options": [
+    "It looks more organized",
+    "They often come from different departments at different times",
+    "The portal requires it",
+    "Bills are optional"
+   ],
+   "answer": 1,
+   "why": "Otherwise the order gets marked finished when only half of it has arrived."
   }
  ]
 }

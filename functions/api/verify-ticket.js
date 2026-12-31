@@ -1,4 +1,4 @@
-import { b64url } from '../_utils.js';
+import { b64url, buildFullName } from '../_utils.js';
 
 // POST /api/verify-ticket { ticket }  → { ok:true, admin:true, name, p? } | { ok:true, first, last, batch, full?, p? } | { ok:false, code }
 // (code 'audience': the ticket was made for a training program, not for a tool or the Portal)
@@ -14,6 +14,10 @@ const MAX_AHEAD_MS = 10 * 60 * 1000;
 // turned into a Portal session or a CMS / KB / RING CIRCLE sign-in. A ticket with no p (made before the audience existed,
 // or by a course not yet updated) is still taken.
 export const TOOL_AUDIENCES = ['kb', 'cms', 'ringchannel', 'ringcircle', 'portal', 'tool'];
+// 🔗 The sites with accounts of their own (launch.js SSO_SITES). They ask with { ticket, site }, and only a ticket made for that very
+// site passes; without `site` such a ticket is refused, so it opens no tool, course or Portal session. The answer is always read
+// from the account as it is now: { ok, uid, name, admin }. uid 'master' is the Master Account, which has no row of its own.
+export const SITE_AUDIENCES = ['bridgedesk', 'circle', 'growthos'];
 const enc = new TextEncoder();
 const reply = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 
@@ -58,9 +62,22 @@ export async function traineeAccount(env, t) {
     return user;
 }
 
+async function siteAnswer(env, body) {
+    const site = String(body.site);
+    if (!SITE_AUDIENCES.includes(site)) return reply({ ok: false, code: 'audience' }, 401);
+    const t = await verifyTicket(String(env.PORTAL_SSO_SECRET || '').trim(), body.ticket, { audiences: [site] });
+    if (!t.ok) return reply({ ok: false, code: t.code }, t.code === 'not-configured' ? 501 : 401);
+    if (t.p !== site || t.system) return reply({ ok: false, code: 'audience' }, 401);   // (a ticket with no audience is never taken here)
+    if (t.admin && !t.u) return t.name ? reply({ ok: false, code: 'account' }, 401) : reply({ ok: true, uid: 'master', name: 'Master Account', admin: true });
+    const user = env.DB && t.u ? await env.DB.prepare(`SELECT * FROM users WHERE id = ?`).bind(t.u).first() : null;
+    if (!user || user.status !== 'Approved' || (user.user_type === 'Admin') !== !!t.admin) return reply({ ok: false, code: 'account' }, 401);
+    return reply({ ok: true, uid: String(user.id), name: buildFullName(user) || user.username, admin: !!t.admin });
+}
+
 export async function onRequestPost({ request, env }) {
     let body;
     try { body = await request.json(); } catch (e) { return reply({ ok: false, code: 'format' }, 400); }
+    if (body && body.site != null) return siteAnswer(env, body);
     const out = await verifyTicket(String(env.PORTAL_SSO_SECRET || '').trim(), body.ticket, { audiences: TOOL_AUDIENCES });
     if (out.ok && !out.admin && !out.system) {
         const user = await traineeAccount(env, out);

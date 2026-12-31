@@ -18,11 +18,12 @@ const put = (name, text) => { const p = path.join(tmp, name); fs.writeFileSync(p
 const utilsUrl = put('_utils.mjs', fs.readFileSync('functions/_utils.js', 'utf8'));
 const dtUrl = put('_deck-tracks.mjs', fs.readFileSync('functions/_deck-tracks.js', 'utf8'));
 const pwUrl = put('_paywall.mjs', fs.readFileSync('functions/_paywall.js', 'utf8').replace("'./_deck-tracks.js'", `'${dtUrl}'`));
-const promoUrl = put('_promo.mjs', fs.readFileSync('functions/_promo.js', 'utf8'));
-const fix = (t) => t.replace("'../_utils.js'", `'${utilsUrl}'`).replace("'../_paywall.js'", `'${pwUrl}'`).replace("'../_promo.js'", `'${promoUrl}'`);
+const salesUrl = put('_sales.mjs', fs.readFileSync('functions/_sales.js', 'utf8'));
+const promoUrl = put('_promo.mjs', fs.readFileSync('functions/_promo.js', 'utf8').replace("'./_sales.js'", `'${salesUrl}'`));
+const fix = (t) => t.replace("'../_utils.js'", `'${utilsUrl}'`).replace("'../_paywall.js'", `'${pwUrl}'`).replace("'../_promo.js'", `'${promoUrl}'`).replace("'../_sales.js'", `'${salesUrl}'`);
 const notifyUrl = put('_payment-notify.mjs', fs.readFileSync('functions/_payment-notify.js', 'utf8').replace("'./_utils.js'", `'${utilsUrl}'`).replace("'./_email.js'", `'${put('_email-n.mjs', fs.readFileSync('functions/_email.js', 'utf8'))}'`));
 const emailUrl = put('_email.mjs', fs.readFileSync('functions/_email.js', 'utf8'));
-const payUrl = put('payments.mjs', fix(fs.readFileSync('functions/api/payments.js', 'utf8')).replace("'../_payment-notify.js'", `'${notifyUrl}'`).replace("'../_email.js'", `'${emailUrl}'`));
+const payUrl = put('payments.mjs', fix(fs.readFileSync('functions/api/payments.js', 'utf8').replace("'../_facilitated.js'", `'${new URL('../../functions/_facilitated.js', import.meta.url).href}'`)).replace("'../_payment-notify.js'", `'${notifyUrl}'`).replace("'../_email.js'", `'${emailUrl}'`));
 put('_programs.js', fs.readFileSync('functions/_programs.js', 'utf8'));   // (_ft-block.js reads the program list from beside it)
 const ftbUrl = put('_ft-block.mjs', fs.readFileSync('functions/_ft-block.js', 'utf8').replace("'./_utils.js'", `'${utilsUrl}'`));
 const pmUrl = put('paymongo.mjs', fix(fs.readFileSync('functions/api/paymongo.js', 'utf8')).replace("'./payments.js'", `'${payUrl}'`).replace("'../_email.js'", `'${emailUrl}'`).replace("'../_ft-block.js'", `'${ftbUrl}'`));
@@ -38,7 +39,7 @@ CREATE TABLE activity_log (actor_username TEXT, actor_batch TEXT, action TEXT, d
 CREATE TABLE topics (key TEXT PRIMARY KEY, name TEXT, sort_order INTEGER, payment_url TEXT);
 CREATE TABLE trainee_topic_access (trainee_username TEXT, topic_key TEXT, status TEXT, requested_at TEXT, decided_at TEXT, decided_by TEXT, PRIMARY KEY (trainee_username, topic_key));
 CREATE TABLE suite_access (trainee_username TEXT PRIMARY KEY, status TEXT, requested_at TEXT, decided_at TEXT, decided_by TEXT);
-INSERT INTO topics VALUES ('VA FOUNDATIONS','VA Foundational Suite',0,NULL), ('CM TRAINING','Case Management Suite',4,NULL), ('LITIGATION','Litigation Suite',5,NULL), ('EXEC','Executive Suite',6,NULL);
+INSERT INTO topics VALUES ('VA FOUNDATIONS','VA Foundational Suite',0,NULL), ('CM TRAINING','Case Management Suite',4,NULL), ('LITIGATION','Litigation Suite',5,NULL), ('BOOKKEEPING','Bookkeeping Suite',6,NULL), ('EXEC','Executive Suite',6,NULL);
 INSERT INTO users VALUES ${people.map((p, i) => `('${i}','${p}','Approved','Trainee')`).join(',')}, ('99','boss','Approved','Admin');`);
 const stmt = (q) => { let a = []; const o = { bind: (...x) => { a = x; return o; }, run: async () => { const r = sql.prepare(q).run(...a); return { meta: { changes: r.changes, last_row_id: Number(r.lastInsertRowid) } }; }, first: async () => sql.prepare(q).get(...a) || null, all: async () => ({ results: sql.prepare(q).all(...a) }) }; return o; };
 const env = { DB: { prepare: stmt }, TRAINING_DB: { prepare: stmt }, SESSION_SECRET: 'test-secret' };
@@ -59,7 +60,7 @@ const call = async (mod, file, who, method, body, query = '', ip = '') => {
 const access = (who, key) => (sql.prepare(`SELECT status FROM trainee_topic_access WHERE trainee_username = ? AND topic_key = ?`).get(who, key) || {}).status;
 const price = async (who, item) => (await call(pay, 'payments', T[who], 'GET')).body.prices[item];
 const promo = (who) => call(pr, 'promo', T[who], 'GET');
-const LAUNCH = 'topic:VA FOUNDATIONS', CM = 'topic:CM TRAINING', LIT = 'topic:LITIGATION';
+const LAUNCH = 'topic:BOOKKEEPING', CM = 'topic:CM TRAINING', LIT = 'topic:LITIGATION';
 let ref = 1000000000000;
 // 🛡 START (this attempt's code and exact amount: the price after the offer, plus a few centavos), then SUBMIT with it
 const submit = async (who, item) => {
@@ -83,7 +84,7 @@ check(r.status === 200 && r.body.launch.on === false && !('me' in r.body), 'publ
 check((await price('ann', LAUNCH)).php === 29900 && !(await price('ann', LAUNCH)).free, 'before the launch, VA Foundations costs ₱299');
 r = await call(pr, 'promo', T.ann, 'POST', { action: 'START' });
 check(r.status === 403, 'a trainee cannot start the promo');
-r = await call(pr, 'promo', master, 'POST', { action: 'START', slots: 3, days: 5 });
+r = await call(pr, 'promo', master, 'POST', { action: 'START', item: LAUNCH, slots: 3, days: 5 });
 check(r.status === 200 && r.body.launch.on && r.body.launch.left === 3, 'the Master Account starts it: 3 slots, 5 days');
 r = await call(pr, 'promo', null, 'GET', null, '?public=1');
 check(r.body.launch.on && r.body.launch.left === 3 && r.body.launch.slots === 3 && Date.parse(r.body.launch.endsAt) > Date.now() + 4.9 * 86400000, 'public banner: on, 3 left, ends in 5 days');
@@ -93,7 +94,7 @@ check((await price('ann', CM)).php === 29900, '… and other Suites keep their p
 r = await submit('ann', LAUNCH);
 check(r.status === 409, 'paying for a Suite that is free for you is refused (claim it instead)');
 r = await call(pr, 'promo', T.ann, 'POST', { action: 'CLAIM', item: LAUNCH });
-check(r.status === 200 && access('ann', 'VA FOUNDATIONS') === 'Approved', 'ann claims a free slot: VA Foundations unlocks');
+check(r.status === 200 && access('ann', 'BOOKKEEPING') === 'Approved', 'ann claims a free slot: VA Foundations unlocks');
 check(lastPay().amount === 0 && lastPay().method === 'Promo' && lastPay().status === 'Verified' && lastPay().promo === 'launch', '… a ₱0 Promo line in the ledger');
 r = await call(pr, 'promo', T.ann, 'POST', { action: 'CLAIM', item: LAUNCH });
 check(r.status === 409, 'one free slot per trainee');
@@ -105,7 +106,7 @@ await call(pr, 'promo', T.cat, 'POST', { action: 'CLAIM', item: LAUNCH });
 r = await call(pr, 'promo', null, 'GET', null, '?public=1');
 check(r.body.launch.on === false && r.body.launch.left === 0, 'when the 3 slots are taken the launch ends by itself');
 r = await call(pr, 'promo', T.dan, 'POST', { action: 'CLAIM', item: LAUNCH });
-check(r.status === 409 && /ended|slots/i.test(r.body.error) && access('dan', 'VA FOUNDATIONS') === undefined, 'a 4th trainee is told the slots are gone');
+check(r.status === 409 && /ended|slots/i.test(r.body.error) && access('dan', 'BOOKKEEPING') === undefined, 'a 4th trainee is told the slots are gone');
 check((await price('dan', LAUNCH)).php === 29900, '… and sees the normal price again');
 // the days: a start 6 days ago has ended
 sql.prepare(`UPDATE payment_settings SET value = ? WHERE key = 'promo_start'`).run(new Date(Date.now() - 6 * 86400000).toISOString());
@@ -219,6 +220,29 @@ check(o2.state === 'review' && access('gus', 'LITIGATION') !== 'Approved' && sql
     && /discount was already used/.test(sql.prepare(`SELECT note FROM payments WHERE reference = ?`).get('pay_' + gus2).note), 'the second is under-paid: nothing unlocks, and it waits for the Master Account with the reason');
 check((await promo('bob')).body.me.paidReferrals === 5, 'and the referral counts once');
 
+// the same by typed reference: three checkouts opened at the friend price, and only the first one sent keeps it
+{
+    sql.exec(`INSERT INTO referrals (referred, referrer) VALUES ('ivy', 'bob'); DELETE FROM payment_receipts;`);
+    const items = [CM, LIT, 'topic:EXEC'], codes = [];
+    for (const item of items) codes.push(await call(pay, 'payments', T.ivy, 'POST', { action: 'START', item, method: 'GCash' }));
+    check(codes.every((c) => c.status === 200 && c.body.base === 14950), 'ivy (referred) opens three checkouts at half price');
+    const png = (n) => 'data:image/png;base64,' + Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 77, n]).toString('base64');
+    const send = (i) => call(pay, 'payments', T.ivy, 'POST', { action: 'SUBMIT', item: items[i], method: 'GCash', code: codes[i].body.code, sender: '0917 555 0009', receipt: png(i), reference: '700900000000' + i });
+    const s1 = await send(0), s2 = await send(1), s3 = await send(2);
+    check(s1.status === 200 && s2.status === 409 && s3.status === 409 && /already used on another Suite/.test(s2.body.error), 'only the first is taken; the others are told the discount is used');
+    const again = await call(pay, 'payments', T.ivy, 'POST', { action: 'START', item: LIT, method: 'GCash' });
+    check(again.status === 200 && again.body.base === 29900, '… and a new checkout shows the regular price');
+}
+// 🚀 the launch gives away a paid Suite only
+{
+    const { FREE_TRACKS } = await import('../../functions/_paywall.js'), pm2 = await import('../../functions/_promo.js');
+    check(pm2.FREE_ITEMS.join() === FREE_TRACKS.map((t) => 'topic:' + t).join(), 'the free Suites the promo knows are the ones the paywall opens to everyone');
+    for (const item of [undefined, 'topic:VA FOUNDATIONS', 'topic:FREE UPSKILL PROGRAMS', 'topic:NOPE', 'suite']) {
+        const x = await call(pr, 'promo', master, 'POST', { action: 'START', item, slots: 5, days: 5 });
+        check(x.status === 400, `the launch promo cannot start for ${item || 'no Suite'}`);
+    }
+}
+
 // the page side: the scripts are on the pages that need them
 const has = (f, t) => fs.readFileSync(f, 'utf8').includes(t);
 check(has('index.html', '/promo.js') && has('index.html', 'vp-banner'), 'the landing page has the launch banner');
@@ -230,13 +254,13 @@ check(has('checkout.js', 'renderFree') && has('finance-admin.js', 'promoTab'), '
 // signing up again and again must not take a slot each time.
 {
     sql.exec(`DELETE FROM promo_claims; DELETE FROM payments WHERE method = 'Promo'; DELETE FROM trainee_topic_access;`);
-    await call(pr, 'promo', master, 'POST', { action: 'START', slots: 10, days: 5 });
+    await call(pr, 'promo', master, 'POST', { action: 'START', item: LAUNCH, slots: 10, days: 5 });
     const claim = (who, ip) => call(pr, 'promo', T[who], 'POST', { action: 'CLAIM', item: LAUNCH }, '', ip);
     const slots = () => sql.prepare(`SELECT COUNT(*) AS n FROM promo_claims`).get().n;
     let a = await claim('eve', '198.51.100.7');
-    check(a.status === 200 && slots() === 1 && access('eve', 'VA FOUNDATIONS') === 'Approved', 'launch: the first account on a connection claims its free slot');
+    check(a.status === 200 && slots() === 1 && access('eve', 'BOOKKEEPING') === 'Approved', 'launch: the first account on a connection claims its free slot');
     a = await claim('fay', '198.51.100.7');
-    check(a.status === 429 && a.body.code === 'ONE_PER_CONNECTION' && slots() === 1 && !access('fay', 'VA FOUNDATIONS'), 'launch: a second account from the same connection cannot claim a slot that day');
+    check(a.status === 429 && a.body.code === 'ONE_PER_CONNECTION' && slots() === 1 && !access('fay', 'BOOKKEEPING'), 'launch: a second account from the same connection cannot claim a slot that day');
     check(!/—/.test(a.body.error || '') && /connection/.test(a.body.error || ''), 'launch: the refusal says why, in plain words');
     a = await claim('fay', '198.51.100.8');
     check(a.status === 200 && slots() === 2, 'launch: the same trainee claims from their own connection');
@@ -246,7 +270,7 @@ check(has('checkout.js', 'renderFree') && has('finance-admin.js', 'promoTab'), '
     a = await claim('ivy', '198.51.100.7');
     check(a.status === 200 && slots() === 4, 'launch: the next day the connection can claim again');
     // a claim that does not get a slot gives the connection's place back
-    await call(pr, 'promo', master, 'POST', { action: 'START', slots: 4, days: 5 });
+    await call(pr, 'promo', master, 'POST', { action: 'START', item: LAUNCH, slots: 4, days: 5 });
     a = await claim('jo', '198.51.100.9');
     check(a.status === 409 && !sql.prepare(`SELECT 1 AS ok FROM promo_claim_connections WHERE username = 'jo'`).get(), 'launch: a claim with no slot left does not use up the connection');
 }

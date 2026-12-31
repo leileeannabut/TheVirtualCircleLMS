@@ -123,6 +123,17 @@ const a = r.body.usage.ann;
 check(a.last_open && a.last_open.slug === 'tool:kb', 'the last thing opened is the newest one: ' + JSON.stringify(a.last_open));
 check(a.lessons_opened === 2 && a.tools_opened === 1 && a.programs_opened === 1, `lessons, tools and programs are counted apart (${a.lessons_opened} / ${a.tools_opened} / ${a.programs_opened})`);
 check(a.submissions === 2 && a.sim_runs === 3 && r.body.usage.bea.submissions === 1, `work handed in and simulator runs are counted (${a.submissions}, ${a.sim_runs})`);
+// a Knowledge Check is filed with the simulator results too (api/kc.js): it is its own count, never a simulator run
+check(a.checks === 0, 'someone who took no Knowledge Check has none');
+trn.exec(`CREATE TABLE kc_attempts (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT, slug TEXT, score INTEGER, passed INTEGER, created_at TEXT);
+INSERT INTO kc_attempts (username, slug, score, passed, created_at) VALUES ('ann', 'l1', 60, 0, '2026-01-04 01:00:00'), ('ann', 'l1', 90, 1, '2026-01-04 02:00:00'), ('ann', 'l2', 90, 1, '2026-01-04 03:00:00'), ('di', 'l1', 90, 1, '2026-02-04 03:00:00');
+INSERT INTO simulator_results (username, simulator, created_at) VALUES ('ann', 'Knowledge Check', '2026-01-04T01:00:00.000Z'), ('ann', 'Knowledge Check', '2026-01-04T02:00:00.000Z'), ('ann', 'Knowledge Check', '2026-01-04T03:00:00.000Z'), ('ed', 'Call Simulator', '2026-03-01T03:00:00.000Z');`);
+{
+    const now2 = (await getUsage(admin)).body.usage;
+    check(now2.ann.sim_runs === 3 && now2.ann.checks === 2, `Knowledge Checks are not simulator runs, and count once a lesson (${now2.ann.sim_runs} runs, ${now2.ann.checks} checks)`);
+    check(now2.di.last_active === '2026-02-04T03:00:00.000Z' && now2.di.sim_runs === 0 && now2.ed.last_active === '2026-03-01T03:00:00.000Z', 'a check or a graded practice call also counts as being here');
+    check(!Object.keys(now2.ann).some((k) => k.startsWith('_')), 'nothing internal is sent');
+}
 check(r.body.usage.bea.last_open && r.body.usage.bea.last_open.slug === 'tool:flashcards' && r.body.usage.bea.last_open.at === '2026-10-01T00:00:00.000Z', 'with no last_at the first open is the time');
 check(!r.body.usage.cy.last_open && r.body.usage.cy.lessons_opened === 0, 'someone who opened nothing has no last open');
 
@@ -183,7 +194,7 @@ check(/Now training on: <b>Case Management Training Day 2 \(Case Management Suit
 check(/Online now/.test(html) && /The Vault \(practice tool\)/.test(html), 'someone online now, on a practice tool, reads so');
 check(/Signed up 5 days ago, never active/.test(html) && /pa-act old/.test(html), 'someone who signed up and never came reads so');
 check(/Active 3 weeks ago/.test(html), 'someone away 20 days reads so');
-check(/4 lessons opened/.test(html) && /2 pieces of work handed in/.test(html) && /3 simulator runs/.test(html), 'the counts are shown');
+check(/4 lessons opened/.test(html) && /2 pieces of work handed in/.test(html) && /0 Knowledge Checks taken/.test(html) && /3 simulator runs/.test(html), 'the counts are shown');
 check(!/'GRANT'/.test(html) && />⏸ Suspend</.test(html) && />Revoke</.test(html) && />Mark completed</.test(html), 'an ordinary admin sees no way to grant; the rows keep Suspend, Revoke and Mark completed');
 check(/Not active in 7\+ days \(2\)/.test(html), 'the filter says how many are not active in 7+ days');
 ctx.__view('show', 'idle7');

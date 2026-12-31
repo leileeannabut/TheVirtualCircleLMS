@@ -151,7 +151,7 @@ export async function onRequestPost({ request, env }) {
                 const cur = row ? String(row.status) : '';
                 if (action === 'APPROVE' && cur !== 'Pending') return json({ success: false, error: 'There is no request waiting for that Suite.' }, 409);
                 if (action === 'GRANT' && !isMaster(auth.session)) return json({ success: false, error: 'Only the Master Account can undo a revoke.' }, 403);
-                if (action === 'GRANT' && cur !== 'Denied') return json({ success: false, error: 'A Suite opens when it is paid for. For a payment made outside the site, use Financials → Record a payment.' }, 409);
+                if (action === 'GRANT' && cur !== 'Denied') return json({ success: false, error: 'A Suite opens when it is paid for. For a payment made outside the site, use Finance → Record a payment.' }, 409);
             }
             const status = action === 'DENY' ? 'Denied' : 'Approved';
             await db.prepare(

@@ -4,7 +4,8 @@
 //   # / ## / ### headings, **bold**, *italic* / _italic_, ++underline++,
 //   {color:#D33}colored text{/color} (a #hex code or a CSS color name), `code`, [text](https://…),
 //   ```fenced code```, ![image](/img/<id>) (images the library has copied) and
-//   ![photo](/files/<id>/<name>) (photos uploaded to the library), - / * / 1. lists,
+//   ![photo](/files/<id>/<name>) (photos uploaded to the library), ![title](/videos/<name>.mp4) alone on its line
+//   (one of the library's own training videos, with its captions), - / * / 1. lists,
 //   - [ ] / - [x] checklists, > quotes, --- rules, | pipe | tables |
 (function () {
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -45,6 +46,10 @@
             if (!line.trim()) { i++; continue; }
             let m;
             if ((m = line.match(/^(#{1,4})\s+(.+)$/))) { const n = Math.min(4, m[1].length + 1); out.push(`<h${n}>${inline(m[2])}</h${n}>`); i++; continue; }
+            if ((m = line.match(/^\s*!\[([^\]\n]*)\]\(\/videos\/([a-z0-9-]+)\.mp4\)\s*$/))) {
+                const v = '/videos/' + m[2], t = esc(m[1]);
+                out.push(`<figure class="md-video" contenteditable="false" data-video="${v}.mp4" data-title="${t}"><video controls playsinline preload="metadata" poster="${v}.jpg" aria-label="${t}"><source src="${v}.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="${v}.vtt" default></video><figcaption>${t}</figcaption></figure>`); i++; continue;
+            }
             if (/^```/.test(line)) {
                 const code = []; i++;
                 while (i < lines.length && !/^```/.test(lines[i])) { code.push(lines[i]); i++; }
@@ -95,7 +100,7 @@
     // Plain text for search and snippets.
     function plain(md) {
         return String(md || '').replace(/`/g, '').replace(/\{color:[^}\n]{1,24}\}/g, '').replace(/\{\/color\}/g, '')
-            .replace(/\+\+/g, '').replace(/\[( |x|X)\]\s*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/^[#>\s-]+|\*\*|__|\|/gm, ' ').replace(/\s+/g, ' ').trim();
+            .replace(/\+\+/g, '').replace(/\[( |x|X)\]\s*/g, '').replace(/!?\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/^[#>\s-]+|\*\*|__|\|/gm, ' ').replace(/\s+/g, ' ').trim();
     }
 
     window.KBmd = { render, plain, esc };

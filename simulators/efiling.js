@@ -8,7 +8,7 @@
    Documents in the filing folder have properties to inspect and fix (OCR, signature,
    certificate of service, redaction, file size, password). Graded after submission. */
 (function () {
-const E = Sim.esc, KEY = 'TVC_EFILING_V1';
+const E = Sim.esc; let KEY = 'TVC_EFILING_V1';
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const money = (n) => '$' + Number(n || 0).toFixed(2);
 const STEPS = {
@@ -18,7 +18,8 @@ const STEPS = {
 };
 const PAY = ['Firm operating account — Visa ••4421', 'Client trust (IOLTA) account', 'My personal card'];
 
-let S = (() => { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.f) return s; } catch (e) {} return { sc: null, f: {} }; })();
+const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.f) return s; } catch (e) {} return { sc: null, f: {} }; };
+let S = load();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const sc = () => EF_SCENARIOS.find(x => x.id === S.sc);
 function F() {
@@ -239,7 +240,7 @@ ${s.recipients.join('\n')}</pre>`;
         <div class="lx-acts"><button class="sim-btn primary" onclick="EF.clerk()">Check Envelope Status (next business day) ▶</button></div>`;
     else head = g.reject.length
         ? `<h3>Envelope ${r.envelope}: <span class="bad">Rejected</span></h3><div class="sim-error">${g.reject.map(E).join('<br>')}</div><p class="sim-muted">Nothing was filed and no court fee was charged. Fix the problem and file a new envelope. If a deadline hangs on it, it's still running.</p>`
-        : `<h3>Envelope ${r.envelope}: <span class="ok">Accepted</span></h3><p>${s.system === 'state-new' ? `New case opened: <b class="mono">${r.newCase}</b>. Summons issued. File-stamped copies are ready to download.` : 'File-stamped copy of the First Amended Complaint is ready; service notifications were sent.'}</p>`;
+        : `<h3>Envelope ${r.envelope}: <span class="ok">Accepted</span></h3><p>${s.system === 'state-new' ? `New case opened: <b class="mono">${r.newCase}</b>. Summons issued. File-stamped copies are ready to download.` : `File-stamped copy of the First Amended Complaint is ready; ${f.a.contacts.length ? 'service notifications were sent' : 'nobody was selected for service, so no service notifications went out'}.`}</p>`;
     const showGrade = s.system === 'federal' || r.reviewed;
     return `<div class="sim-card">${head}</div>
     ${showGrade ? `<div class="sim-card dk-res"><div class="dk-res-top"><div class="ring">${g.total}%</div><div><h3 style="margin:0">Filing quality review</h3>
@@ -327,5 +328,10 @@ window.EF = {
 
 // A new tab (a course's link opens with noopener, or a bookmark) has the cookie but no copy of the session: ask who is
 // signed in before the first render, so the heartbeat starts and a signed-in trainee practices as their own account.
-Sim.restore().then(render);
+Sim.restore().then(() => {
+    // (each signed-in person's own work, also on a shared computer; ?scenario= opens that filing)
+    KEY = Sim.ownKey(KEY); S = load();
+    const want = new URLSearchParams(location.search).get('scenario'); if (EF_SCENARIOS.some(x => x.id === want)) S.sc = want;
+    render();
+});
 })();

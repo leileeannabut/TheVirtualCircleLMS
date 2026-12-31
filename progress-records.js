@@ -3,8 +3,8 @@
 // (/api/program-progress?program=<id>) and lists its trainees in one table (the course is self-paced: no batches,
 // so nothing here shows, filters or groups by one). Groups archived before (hidden, their records kept in a snapshot)
 // can still be opened or restored from the "Archived" list.
-const PROGRAM_ORDER = ['ft', 'eapa', 'cm', 'pd', 'md', 'ln', 'cs'];   // keep in step with PROGRAM_ORDER (and the label fallback) in attendance.html
-const P = { data: null, cache: {}, snaps: {}, tab: 'people', program: (() => { try { return localStorage.getItem('pg-program') || 'ft'; } catch (e) { return 'ft'; } })(),
+const PROGRAM_ORDER = ['hub', 'ft', 'eapa', 'cm', 'pd', 'md', 'ln', 'cs'];   // keep in step with PROGRAM_ORDER (and the label fallback) in attendance.html
+const P = { data: null, cache: {}, snaps: {}, tab: 'people', program: (() => { try { return localStorage.getItem('pg-program') || 'hub'; } catch (e) { return 'hub'; } })(),
     status: 'active', batch: '', q: '', sort: 'recent', open: {}, closed: {}, archOpen: false,
     fb: { day: '', status: '', batch: '', q: '' } };
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -84,7 +84,6 @@ function batchesOfProgram() {
     (P.data.traineeFeedback || []).forEach(x => set.add(x.batch || ''));
     return [...set].sort((a, b) => String(b).localeCompare(String(a), undefined, { numeric: true }));
 }
-const batchOptions = (cur) => `<option value="">All batches</option>${batchesOfProgram().map(b => `<option value="${esc(b || '__none')}" ${cur === (b || '__none') ? 'selected' : ''}>${esc(batchName(b))}</option>`).join('')}`;
 const inBatch = (want, b) => !want || (want === '__none' ? !b : b === want);
 function rows() {
     const q = P.q.trim().toLowerCase();
@@ -112,13 +111,13 @@ function cards() {
     return (P.data.programs || []).filter(p => p.id === P.program).map(p => {
         const ts = all.filter(t => t.program === p.id), act = ts.filter(t => t.status === 'Approved');
         const nArch = archivedList().length;
-        const done = act.length ? Math.round(act.reduce((a, t) => a + t.daysDone / t.daysTotal, 0) / act.length * 100) : null;
+        const done = act.length ? Math.round(act.reduce((a, t) => a + (t.daysTotal ? t.daysDone / t.daysTotal : 0), 0) / act.length * 100) : null;
         const recent = act.filter(t => t.lastActive && new Date(t.lastActive).getTime() > week).length;
         const pending = ts.filter(t => t.status === 'Pending').length;
         const drafts = act.reduce((a, t) => a + ((t.feedback || {}).drafts || 0), 0);
         const sentFb = act.reduce((a, t) => a + ((t.feedback || {}).sent || 0), 0);
         const theirs = tfb.filter(f => f.program === p.id), st = starAvg(theirs);
-        return `<div class="sim-card pg-card"><div class="k">${esc(TRACK_NAMES[p.id] || p.label)} · ${p.days} ${esc(p.unit || 'days')}</div><div class="v">${act.length}</div>
+        return `<div class="sim-card pg-card"><div class="k">${esc(TRACK_NAMES[p.id] || p.label)} ${p.days ? ` · ${p.days} ${esc(p.unit || 'days')}` : ''}</div><div class="v">${act.length}</div>
             <div class="s">${act.length === 1 ? 'approved trainee' : 'approved trainees'} · ${recent} active this week${pending ? ` · <b>${pending} pending approval</b>` : ''}${nArch ? ` · ${nArch} archived group${nArch === 1 ? '' : 's'}` : ''}</div>
             <div class="s" style="margin-top:6px;">Avg completion ${done == null ? '—' : done + '%'} · Knowledge Checks ${avg(act.map(t => t.kcAvg)) == null ? '—' : avg(act.map(t => t.kcAvg)) + '%'}</div>
             <div class="s" style="margin-top:6px;">Admin feedback: ${sentFb} sent${drafts ? ` · <b>${drafts} draft${drafts === 1 ? '' : 's'} to review</b>` : ''} · From trainees: ${theirs.length}${st != null ? ` (avg ${(st / 20).toFixed(1)}★)` : ''}</div>
@@ -138,13 +137,14 @@ function switchProgram(id) {
     if (P.cache[id]) { P.data = P.cache[id]; render(); } else { P.data = null; load(); }
 }
 function render() {
+    if (P.program === 'hub') P.tab = 'people';   // (each Hub learner's lessons are their own: they open from the row, not in one grid)
     const app = document.getElementById('app'), d = P.data;
     const nFb = (d.traineeFeedback || []).length;
     app.innerHTML = `
         ${programTabs()}
         ${d.connected && !d.partial ? '' : `<div class="pg-note">${esc(d.note || 'Course data isn’t connected yet.')}</div>`}
         <div class="pg-cards">${cards()}</div>
-        <div class="pg-tabs" role="tablist">
+        <div class="pg-tabs" role="tablist"${P.program === 'hub' ? ' hidden style="display:none"' : ''}>
             <button role="tab" class="${P.tab === 'people' ? 'on' : ''}" onclick="P.tab='people';render()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>Trainees <span class="n">${people().filter(p => !p.enrollments.every(t => t.status === 'Archived')).length}</span></button>
             <button role="tab" class="${P.tab === 'feedback' ? 'on' : ''}" onclick="P.tab='feedback';render()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.6A8.5 8.5 0 1 1 21 11.5z"/></svg>Feedback from Trainees <span class="n">${nFb}</span></button>
             <button role="tab" class="${P.tab === 'scores' ? 'on' : ''}" onclick="P.tab='scores';render()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6.5 16.5v-5M11 16.5V7M15.5 16.5v-7M20 16.5V4"/></svg>Scores by module <span class="n">${moduleCount()}</span></button>
@@ -159,7 +159,7 @@ function renderPeoplePane() {
         <div class="pg-filters">
             <select onchange="P.status=this.value;render()" aria-label="Status">${[['active', 'Approved'], ['Pending', 'Pending approval'], ['all', 'All statuses']].map(([k, l]) => `<option value="${k}" ${P.status === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
             <select onchange="P.sort=this.value;render()" aria-label="Sort">${[['recent', 'Last active'], ['behind', 'Furthest behind'], ['progress', 'Most progress'], ['kc', 'Knowledge Check avg'], ['drafts', 'Feedback drafts to review'], ['name', 'Name']].map(([k, l]) => `<option value="${k}" ${P.sort === k ? 'selected' : ''}>Sort: ${l}</option>`).join('')}</select>
-            <input type="search" placeholder="Search Trainee Name" value="${esc(P.q)}" oninput="P.q=this.value;renderTable()">
+            <input type="search" aria-label="Search" placeholder="Search Trainee Name" value="${esc(P.q)}" oninput="P.q=this.value;renderTable()">
             <button onclick="exportCsv()">⬇ CSV</button>
             <button onclick="load(true)">↻ Refresh</button>
         </div>
@@ -281,7 +281,6 @@ async function saveToDrive(batch) {
         load(true);
     } catch (e) { alert(e.message); }
 }
-function archiveBatch(b) { batchAction('ARCHIVE_BATCH', b, `Archive ${batchName(b)} in ${progLabel(P.program)}? It moves to “Archived batches”, trainees in it are archived in the course too, and its records are kept${P.data.driveConfigured ? ' (and saved to Google Drive)' : ''}. You can open or restore it any time.`); }
 function restoreBatch(b) { batchAction('RESTORE_BATCH', b, `Restore ${batchName(b)} in ${progLabel(P.program)}? Its trainees become active again, here and in the course.`); }
 
 // The table scrolls sideways; keep the open trainee's detail in the visible part.
@@ -317,9 +316,9 @@ function detail(p) {
         <h4><span class="pg-prog ${esc(t.program)}">${esc(progLabel(t.program))}</span><span class="pg-st ${esc(t.status)}">${esc(t.status)}</span>
             <span class="pg-muted">registered ${esc(date(t.registeredAt))} · last active ${esc(ago(t.lastActive))}</span></h4>
         <div class="pg-days">${Object.entries(t.days).map(([d, x]) => { const f = ((t.feedback || {}).days || {})[d];
-            return `<div class="pg-day ${x.done ? 'done' : ''}"><b>Day ${d}</b>${x.done ? '✓ done' : 'not yet'}${x.score != null ? ` · KC ${x.score}%` : ''}${x.task != null ? `<br><span class="pg-muted">Task ${x.task}%</span>` : ''}${f ? `<br>${f.status === 'sent' ? rating(f.rating) : '<span class="pg-muted">feedback draft</span>'}` : ''}</div>`; }).join('')}</div>
-        <span class="pg-muted">Knowledge Checks ${t.kcAvg ?? '—'}${t.kcAvg != null ? '%' : ''} · Practice ${t.practiceAvg ?? '—'}${t.practiceAvg != null ? '%' : ''} (${t.practiceDone} done, ${t.practiceRuns} run${t.practiceRuns === 1 ? '' : 's'}) · Roleplay ${t.roleplayAvg ?? '—'}${t.roleplayAvg != null ? `% (${t.roleplayRuns}×)` : ''}</span>
-        ${cal(t)}<h5>Admin feedback</h5>${dayFeedback(t)}
+            return `<div class="pg-day ${x.done ? 'done' : ''}"><b>${x.label ? esc(x.label) : 'Day ' + d}</b>${x.done ? (x.label ? '✓ passed' : '✓ done') : x.label ? (x.score != null ? 'not passed yet' : 'opened') : 'not yet'}${x.score != null ? ` · KC ${x.score}%` : ''}${x.task != null ? `<br><span class="pg-muted">Task ${x.task}%</span>` : ''}${f ? `<br>${f.status === 'sent' ? rating(f.rating) : '<span class="pg-muted">feedback draft</span>'}` : ''}</div>`; }).join('')}</div>
+        ${t.program === 'hub' && !t.daysTotal ? '<p class="pg-muted">No lesson opened yet.</p>' : ''}<span class="pg-muted">Knowledge Checks ${t.kcAvg ?? '—'}${t.kcAvg != null ? '%' : ''} · Practice ${t.practiceAvg ?? '—'}${t.practiceAvg != null ? '%' : ''} (${t.practiceDone} done, ${t.practiceRuns} run${t.practiceRuns === 1 ? '' : 's'}) · Roleplay ${t.roleplayAvg ?? '—'}${t.roleplayAvg != null ? `% (${t.roleplayRuns}×)` : ''}</span>
+        ${cal(t)}${t.program === 'hub' ? '' : `<h5>Admin feedback</h5>${dayFeedback(t)}`}
         ${p.sent.some(f => f.program === t.program) ? `<h5>Feedback they sent about ${esc(progLabel(t.program))}</h5>${p.sent.filter(f => f.program === t.program).map(f => tfbCard(f, false)).join('')}` : ''}
     </div>`).join('');
     const sim = p.sim ? `<div class="pg-enr"><h4><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.4-3.4a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg>Portal simulators</h4><span class="pg-muted">${p.sim.runs} run${p.sim.runs === 1 ? '' : 's'} · average ${p.sim.avg ?? '—'}${p.sim.avg != null ? '%' : ''} · last ${esc(ago(p.sim.last))}</span>
@@ -349,7 +348,7 @@ function renderFeedbackPane() {
         <div class="pg-filters">
             <select onchange="P.fb.day=this.value;render()" aria-label="Day"><option value="">All days</option><option value="overall" ${f.day === 'overall' ? 'selected' : ''}>Program overall</option>${Array.from({ length: maxDays }, (_, i) => `<option value="${i + 1}" ${f.day === String(i + 1) ? 'selected' : ''}>Day ${i + 1}</option>`).join('')}</select>
             <select onchange="P.fb.status=this.value;render()" aria-label="Status"><option value="">All statuses</option>${statuses.map(s => `<option ${f.status === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>
-            <input type="search" placeholder="Search names and comments…" value="${esc(f.q)}" oninput="P.fb.q=this.value;renderFeedbackList()">
+            <input type="search" aria-label="Search" placeholder="Search names and comments…" value="${esc(f.q)}" oninput="P.fb.q=this.value;renderFeedbackList()">
             <button onclick="exportFeedbackCsv()">⬇ CSV</button>
         </div>
         <div class="pg-cards"><div class="sim-card pg-card"><div class="k">Average rating by area</div><table class="pg-areas">${areaRows}</table></div>
@@ -410,7 +409,7 @@ function renderScoresPane() {
     document.getElementById('pane').innerHTML = `
         <div class="pg-filters">
             <select onchange="P.status=this.value;render()" aria-label="Status">${[['active', 'Approved'], ['Pending', 'Pending approval'], ['all', 'All statuses']].map(([k, l]) => `<option value="${k}" ${P.status === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
-            <input type="search" placeholder="Search Trainee Name" value="${esc(P.q)}" oninput="P.q=this.value;renderScoresTable()">
+            <input type="search" aria-label="Search" placeholder="Search Trainee Name" value="${esc(P.q)}" oninput="P.q=this.value;renderScoresTable()">
             <button onclick="exportScoresCsv()">⬇ CSV (per module)</button>
             <button onclick="load(true)">↻ Refresh</button>
         </div>
@@ -501,7 +500,7 @@ async function load(force) {
     try {
         const res = await fetch('/api/program-progress?program=' + encodeURIComponent(id), { credentials: 'include' });
         const data = await res.json().catch(() => ({}));
-        if (res.status === 401 || res.status === 403) { window.location.replace('/system.html'); return; }   // (an admin page: the server sends a signed-out visitor on from it)
+        if (res.status === 401 || res.status === 403) { window.location.replace('/core.html#master'); return; }   // (an admin page: the server sends a signed-out visitor on from it)
         if (!res.ok || !data.success) throw new Error(data.error || `Couldn’t load the records (${res.status}).`);
         if (!(data.programs || []).some(p => p.id === id)) {   // the requested program is gone: switch to the first live one and fetch it
             const first = data.programs && data.programs[0] && data.programs[0].id;

@@ -1,7 +1,7 @@
 {
  "title": "Records and Bills from MyChart",
  "skill": "Formal copies and itemized bills in MyChart",
- "minutes": 10,
+ "minutes": 15,
  "brief": "Your client, Jane Rivera, was hurt on 09/03/2026 and is still treating at a health system that uses MyChart. She's on a call with you and has given consent.",
  "tasks": [
   {
@@ -91,6 +91,73 @@
      "text": "Balance due: $1,410.00 (no line items)",
      "bad": true,
      "why": "A balance summary isn't an itemized bill."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Read the itemized bill",
+   "prompt": "Jane was hurt on 09/03/2026. Work out the numbers.",
+   "points": 25,
+   "source": {
+    "title": "From the file",
+    "text": "08/15/2026 Office visit: $240.00\n09/03/2026 Emergency visit: $2,900.00\n10/20/2026 MRI lumbar: $1,200.00\nInsurance paid: $1,800.00\nAdjustment: $1,130.00"
+   },
+   "fields": [
+    {
+     "label": "Total charges on the bill",
+     "kind": "money",
+     "accept": [
+      "4340",
+      "4340.00"
+     ],
+     "why": "240 + 2,900 + 1,200."
+    },
+    {
+     "label": "Charges on or after the date of loss",
+     "kind": "money",
+     "accept": [
+      "4100",
+      "4100.00"
+     ],
+     "why": "Leave out the 08/15 visit and flag it."
+    },
+    {
+     "label": "Balance after payment and adjustment",
+     "kind": "money",
+     "accept": [
+      "1410",
+      "1410.00"
+     ],
+     "why": "4,340 - 1,800 - 1,130."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "\"Can I just text you my password?\"",
+   "prompt": "Jane is busy and offers to text you her MyChart password. What do you say?",
+   "points": 20,
+   "options": [
+    {
+     "text": "\"Thanks, but please keep that private. Let's find ten minutes when you can sign in and share your screen.\"",
+     "best": true,
+     "feedback": "She stays in control and the password stays hers."
+    },
+    {
+     "text": "\"Sure, text it to me.\"",
+     "best": false,
+     "feedback": "Never collect a client's password."
+    },
+    {
+     "text": "\"Email it, that's safer.\"",
+     "best": false,
+     "feedback": "It isn't. Don't collect it at all."
+    },
+    {
+     "text": "\"Then we can't get your records.\"",
+     "best": false,
+     "feedback": "Find another time, or send a normal request."
     }
    ]
   }

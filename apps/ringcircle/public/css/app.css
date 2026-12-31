@@ -894,3 +894,8 @@ a { color: var(--blue); }
   .login-hero h1 { font-size: 30px; }
   .login-hero { border-radius: 22px; padding: 26px 18px; }
 }
+
+/* 📝 the call has ended: the button that sends it for scoring, always in view under the note */
+.submit-bar { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 14px; padding: 12px 14px; background: #fff7e6; border: 1px solid #f0c36d; border-radius: 10px; color: #3d2c00; font-weight: 600; }
+.submit-bar .btn { min-height: 44px; font-size: 16px; }
+@media (max-width: 640px) { .submit-bar .btn { width: 100%; } }

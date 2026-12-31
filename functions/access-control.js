@@ -159,6 +159,7 @@ const PAGE_HTML = `<!DOCTYPE html>
     </div>
 </div>
 
+<script src="/admin-session.js"></script>
 <script src="/app.js"></script>
 <script src="/portal.js"></script>
 <script>

@@ -1,8 +1,10 @@
+import { salesOf, withSales } from '../_sales.js';
 import { json, requireSession, logActivity, isMaster, buildFullName } from '../_utils.js';
 import { ensurePaywallTables, cleanPaymentUrl } from '../_paywall.js';
 import { ensurePromoTables, personalPrices, offerFor, launchState, promoTag, applyPct, onPaid, onRefund } from '../_promo.js';
 import { notifyOwnerOfPayment, notifyOwnerOfAttempt, money as fmtMoney } from '../_payment-notify.js';
 import { sendTransactionalEmail, ensureEmailLog, mailProvider } from '../_email.js';
+import { sessionItem, sessionPaid, confirmedLines, SESSION_FEE_PHP } from '../_facilitated.js';
 
 // 🛡 Against fake payments (a made-up reference or an edited receipt screenshot): nothing a subscriber sends can unlock a Suite.
 //   • Opening checkout on a way to pay (START) gives that attempt its own payment code (TVC-7K3Q) and its own exact amount: the
@@ -26,7 +28,8 @@ import { sendTransactionalEmail, ensureEmailLog, mailProvider } from '../_email.
 // account is shown as paid to the payee name (default 'TVC Learning Suite'), with its number masked. The one exception is
 // Wise: it is a bank transfer, so its account name, number, routing and SWIFT are shown as they are.
 //
-// Items: 'suite' (the Full Suite: everything) and 'topic:<KEY>' (one Suite of lessons and its program).
+// Items: 'suite' (the Full Suite: everything), 'topic:<KEY>' (one Suite of lessons and its program) and 'session:<id>' (one
+// facilitated session, functions/_facilitated.js: paying confirms it, it unlocks no lesson; 'session' is its price).
 // Amounts are whole centavos / cents. A payment is Submitted → Verified (unlocked) | Rejected; a Verified one can be Refunded
 // (locked again). The Master Account can also record a payment taken another way (cash, bank) as Verified.
 //
@@ -106,11 +109,15 @@ export async function itemInfo(db, item) {
         const t = await db.prepare(`SELECT key, name FROM topics WHERE key = ?`).bind(key).first();
         return t ? { kind: 'topic', key, label: t.name || key } : null;
     }
+    if (s === 'session') return { kind: 'fee', label: 'Facilitated session (one hour)' };   // (a price only, never paid for by itself)
+    if (s.startsWith('session:')) return sessionItem(db, s);
     return null;
 }
 
 // unlock (or lock again) what a payment paid for
 export async function setAccess(db, info, username, status, by) {
+    if (info.kind === 'fee') return;
+    if (info.kind === 'session') return sessionPaid(db, info.id, status === 'Approved', by);
     if (info.kind === 'suite') return db.prepare(`INSERT INTO suite_access (trainee_username, status, requested_at, decided_at, decided_by) VALUES (?, ?, datetime('now'), datetime('now'), ?)
         ON CONFLICT(trainee_username) DO UPDATE SET status = excluded.status, decided_at = excluded.decided_at, decided_by = excluded.decided_by`).bind(username, status, by).run();
     // a Suite of lessons: its program access (the same row Program Access shows); never over a suspension or a completion
@@ -121,10 +128,34 @@ export async function setAccess(db, info, username, status, by) {
         ON CONFLICT(trainee_username, topic_key) DO UPDATE SET status = excluded.status, decided_at = excluded.decided_at, decided_by = excluded.decided_by`).bind(username, info.key, st, by).run();
 }
 
+// What an account already holds of an item: 'open' (nothing to pay for), 'paused' (an admin suspended it) or ''.
+export async function holds(db, username, item) {
+    const isOpen = (r) => !!r && ['approved', 'passed'].includes(String(r.status || '').toLowerCase());
+    const suite = await db.prepare(`SELECT status FROM suite_access WHERE trainee_username = ?`).bind(username).first();
+    if (item === 'suite') return isOpen(suite) ? 'open' : '';
+    const row = await db.prepare(`SELECT status FROM trainee_topic_access WHERE trainee_username = ? AND topic_key = ?`).bind(username, String(item || '').slice(6)).first();
+    if (row && String(row.status).startsWith('Suspended')) return 'paused';
+    return isOpen(row) || isOpen(suite) ? 'open' : '';
+}
+
+// Is the discount a checkout was started with still theirs to use? (Two checkouts can be started on one offer; only the first paid gets it.)
+export async function promoStillGood(db, c) {
+    const tag = String(c.promo || '');
+    if (!tag) return true;
+    if (await db.prepare(`SELECT 1 FROM payments WHERE username = ? AND promo = ? AND status IN ('Verified', 'Submitted')`).bind(c.username, tag).first()) return false;
+    if (tag.startsWith('reward:')) return !!(await db.prepare(`SELECT 1 FROM referral_rewards WHERE id = ? AND username = ? AND used_at IS NULL`).bind(Number(tag.slice(7)) || 0, c.username).first());
+    if (tag === 'friend') {
+        const ref = await db.prepare(`SELECT 1 FROM referrals WHERE referred = ? AND paid_at IS NULL`).bind(c.username).first();
+        const paid = await db.prepare(`SELECT 1 FROM payments WHERE username = ? AND status = 'Verified' AND amount > 0 AND item NOT LIKE 'session:%'`).bind(c.username).first();
+        return !!ref && !paid;
+    }
+    return false;   // a free offer is claimed, never paid for
+}
+
 // Is this Suite still paid for by another confirmed payment (so refunding `row` must not lock it)? The same Suite paid
 // again, or the Full Suite, which covers every Suite.
 export async function stillPaid(db, row) {
-    const items = row.item === 'suite' ? ['suite'] : [row.item, 'suite'];
+    const items = row.item === 'suite' || row.item.startsWith('session:') ? [row.item] : [row.item, 'suite'];
     return !!(await db.prepare(`SELECT 1 FROM payments WHERE username = ? AND id != ? AND status = 'Verified' AND item IN (${items.map(() => '?').join(', ')})`).bind(row.username, row.id, ...items).first());
 }
 
@@ -195,7 +226,7 @@ const expireIntents = (db) => db.prepare(`UPDATE payment_intents SET status = 'E
 // in email_log like every automated email; an account with no email address is logged as not sent, with that reason.
 export async function tellSubscriber(env, p, status) {
     try {
-        const kind = status === 'Verified' ? 'payment-unlock' : 'payment-rejected';
+        const kind = status === 'Verified' ? 'payment-unlock' : status === 'Refunded' ? 'payment-refund' : 'payment-rejected';
         const user = env.DB ? await env.DB.prepare(`SELECT email, first_name FROM users WHERE username = ?`).bind(p.username).first().catch(() => null) : null;
         const to = user && String(user.email || '').trim();
         const label = p.item_label || p.item, ref = 'payment #' + p.id;
@@ -204,6 +235,27 @@ export async function tellSubscriber(env, p, status) {
             return;
         }
         const hi = user.first_name ? 'Hi ' + String(user.first_name).trim() + ',' : 'Hi,';
+        if (status === 'Refunded') {
+            await sendTransactionalEmail(env, { to, tag: kind, log: { kind, username: p.username, ref }, subject: `Your payment for ${label} was refunded`,
+                text: [hi, '', `We refunded your payment of ${fmtMoney(p.amount, p.currency)} by ${p.method}${p.reference ? ` (reference ${p.reference})` : ''} for ${label}.`,
+                    ...(String(p.item).startsWith('session:') ? [] : ['', (await holds(env.TRAINING_DB, p.username, p.item)) === 'open' ? 'It stays open on your account.' : 'It is locked on your account again. Your scores and progress are kept.']),
+                    '', 'If you did not expect this, reply to this email and we will check.', '', 'The Virtual Circle VA Bootcamp'].join('\n') });
+            return;
+        }
+        // (an admin paused this Suite: the payment is received, but saying "unlocked" would not be true)
+        if (status === 'Verified' && !String(p.item).startsWith('session:') && (await holds(env.TRAINING_DB, p.username, p.item)) === 'paused') {
+            await sendTransactionalEmail(env, { to, tag: kind, log: { kind, username: p.username, ref }, subject: `Payment received: ${label}`,
+                text: [hi, '', `We received your payment of ${fmtMoney(p.amount, p.currency)} for ${label}. Your access to this Suite is paused right now, so it is not open yet.`, '', 'Reply to this email and we will sort it out with you.', '', 'Payment reference: ' + p.reference, '', 'The Virtual Circle VA Bootcamp'].join('\n') });
+            return;
+        }
+        // 🧑‍🏫 a facilitated session: when it is and how to join, instead of "unlocked"
+        const ses = String(p.item).startsWith('session:') ? await env.TRAINING_DB.prepare(`SELECT * FROM facilitated_sessions WHERE id = ?`).bind(Number(p.item.slice(8))).first() : null;
+        if (ses && status === 'Verified') {
+            const on = ses.status === 'Confirmed';
+            await sendTransactionalEmail(env, { to, tag: kind, log: { kind, username: p.username, ref }, subject: on ? 'Your facilitated session is confirmed' : 'We received your payment for your session',
+                text: [hi, '', `We received your payment of ${fmtMoney(p.amount, p.currency)}.`, '', ...(on ? confirmedLines(ses) : ['The time you chose is no longer open. We will contact you to agree on another weekend time or return your payment.']), '', 'Payment reference: ' + p.reference, '', 'The Virtual Circle VA Bootcamp'].join('\n') });
+            return;
+        }
         const text = status === 'Verified'
             ? [hi, '', `We received your payment of ${fmtMoney(p.amount, p.currency)}. ${label} is now unlocked on your account. There is nothing more to do.`, '', 'Payment reference: ' + p.reference, '', 'Enjoy your training!', 'The Virtual Circle VA Bootcamp']
             : [hi, '', `We could not find your payment of ${fmtMoney(p.amount, p.currency)} by ${p.method} (reference ${p.reference}) for ${label}, so it was not confirmed and nothing was unlocked.`, '',
@@ -233,14 +285,15 @@ export async function decidePayment(env, p, action, { by, actor, batch, note, vi
     if (info && action === 'VERIFY') await setAccess(db, info, p.username, 'Approved', by);
     // (a refund locks the Suite again, unless another confirmed payment still pays for it)
     if (info && action === 'REFUND' && !(await stillPaid(db, p))) await setAccess(db, info, p.username, 'Revoked', by);
-    if (action === 'VERIFY') await onPaid(db, p);     // 🎁 its referral counts, its reward is used
+    if (action === 'VERIFY' && !(info && info.kind === 'session')) await onPaid(db, p);     // 🎁 its referral counts, its reward is used
     // 🛡 a rejection flags the account (BLOCK_AFTER of them stop it paying); a rejected payment verified after all is taken back
     if (action === 'REJECT') await bumpFlag(db, p.username, 1, clean || 'Payment not found');
     if (action === 'VERIFY' && p.status === 'Rejected') await bumpFlag(db, p.username, -1, null);
     if (action === 'REFUND') await onRefund(db, p);
-    if (action === 'VERIFY' || action === 'REJECT') await tellSubscriber(env, { ...p, status }, status);
+    await tellSubscriber(env, { ...p, status }, status);
+    const paused = action === 'VERIFY' && info && info.kind === 'topic' && (await holds(db, p.username, p.item)) === 'paused';
     await logActivity(db, actor, batch, 'PAYMENT_' + status.toUpperCase(), { id: p.id, username: p.username, item: p.item, currency: p.currency, amount: p.amount, ...(via ? { via, decidedBy: by } : {}) });
-    return { ok: true, status };
+    return { ok: true, status, ...(paused ? { warning: 'This Suite is suspended for this trainee, so it is still locked. Restore it in Program Access, or refund the payment.' } : {}) };
 }
 
 // '' clears; null = not a price
@@ -285,11 +338,14 @@ async function settingsOf(db, full) {
     }
     return { methods, payeeName, paymentsNote: m.payments_note || '' };
 }
-export async function pricesOf(db) {
+// what each item costs right now (a running sale included, functions/_sales.js); regular: the prices as Financials sets them
+export async function pricesOf(db, { regular } = {}) {
     const { results } = await db.prepare(`SELECT * FROM prices`).all();
     // an original price shows only when it is above the price (a discount)
     const was = (now, before) => before && now && before > now ? before : null;
-    return Object.fromEntries((results || []).map((r) => [r.item, { php: r.php, usd: r.usd, phpWas: was(r.php, r.php_was), usdWas: was(r.usd, r.usd_was) }]));
+    const list = Object.fromEntries((results || []).map((r) => [r.item, { php: r.php, usd: r.usd, phpWas: was(r.php, r.php_was), usdWas: was(r.usd, r.usd_was) }]));
+    if (!list.session) list.session = { php: SESSION_FEE_PHP, usd: null, phpWas: null, usdWas: null };   // (the facilitated session's fee)
+    return regular ? list : withSales(list, await salesOf(db));
 }
 
 // 📒 the day a stored UTC time falls on in Manila ('2026-12-18 17:30:00' → '2026-12-19'): the business runs on Manila time, so
@@ -314,7 +370,7 @@ export function ledgerDuplicates(rows) {
 export function summarize(rows, now = new Date()) {
     const today = manilaDay(now.toISOString()), month = today.slice(0, 7);
     const zero = () => ({ PHP: 0, USD: 0 });
-    const s = { all: zero(), month: zero(), today: zero(), refunded: zero(), rejected: zero(), pending: 0, pendingAmount: zero(), verifiedCount: 0, freeCount: 0, rejectedCount: 0, byKind: { suite: zero(), topic: zero() }, byMethod: {}, byMonth: {} };
+    const s = { all: zero(), month: zero(), today: zero(), refunded: zero(), rejected: zero(), pending: 0, pendingAmount: zero(), verifiedCount: 0, freeCount: 0, rejectedCount: 0, byKind: { suite: zero(), topic: zero(), session: zero() }, byMethod: {}, byMonth: {} };
     for (const p of rows) {
         const c = CURRENCIES.includes(p.currency) ? p.currency : 'PHP';
         let amt = Number(p.amount) || 0;
@@ -330,7 +386,7 @@ export function summarize(rows, now = new Date()) {
         s.verifiedCount++; s.all[c] += amt;
         if (day.slice(0, 7) === month) s.month[c] += amt;
         if (day === today) s.today[c] += amt;
-        const kind = p.item === 'suite' ? 'suite' : 'topic';
+        const kind = p.item === 'suite' ? 'suite' : String(p.item).startsWith('session:') ? 'session' : 'topic';
         s.byKind[kind][c] += amt;
         const mth = p.method || 'Other';
         (s.byMethod[mth] = s.byMethod[mth] || { count: 0, ...zero() }); s.byMethod[mth].count++; s.byMethod[mth][c] += amt;
@@ -355,11 +411,12 @@ export async function onRequestGet({ request, env }) {
             if (!m) return json({ success: false, error: 'No receipt for this payment.' }, 404, noCache);
             return new Response(Uint8Array.from(atob(m[2]), (c) => c.charCodeAt(0)), { headers: { 'Content-Type': m[1], 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'" } });
         }
-        const [settings, prices, mine] = await Promise.all([settingsOf(db, isMaster(me)), pricesOf(db),
+        const [settings, prices, mine] = await Promise.all([settingsOf(db, isMaster(me)), pricesOf(db, { regular: isMaster(me) }),
             db.prepare(`SELECT id, item, item_label, currency, amount, method, reference, status, note, submitted_at, decided_at FROM payments WHERE username = ? ORDER BY id DESC LIMIT 100`).bind(me.username).all()]);
         settings.online = onlineEnabled(env);   // 🌐 pay on the website through PayMongo (functions/api/paymongo.js): off until switched on
         const own = me.userType === 'Trainee' ? await personalPrices(db, me.username, prices) : prices;
         const out = { success: true, master: isMaster(me), settings, prices: own, listPrices: prices, mine: mine.results || [] };
+        if (isMaster(me)) out.sales = await salesOf(db);
         if (new URL(request.url).searchParams.get('view') === 'ledger') {
             if (!isMaster(me)) return json({ success: false, error: 'The financials are for the Master Account only.' }, 403, noCache);
             const { results } = await db.prepare(`SELECT * FROM payments ORDER BY id DESC LIMIT 5000`).all();
@@ -397,13 +454,18 @@ export async function onRequestPost(context) {
         const payable = async () => {
             if (me.userType !== 'Trainee') return { response: json({ success: false, error: 'Only subscribers pay for Suites.' }, 403) };
             const info = await itemInfo(db, body.item);
-            if (!info) return { response: json({ success: false, error: 'Payment is per Suite: choose a Suite or the Full Suite.' }, 404) };
+            if (!info || info.kind === 'fee' || (info.kind === 'session' && info.username !== me.username)) return { response: json({ success: false, error: 'Payment is per Suite: choose a Suite or the Full Suite.' }, 404) };
+            if (info.kind === 'session' && info.status !== 'Accepted') return { response: json({ success: false, error: info.status === 'Confirmed' ? 'This session is already paid for.' : info.status === 'Requested' ? 'We have not accepted this session yet. We will email you when you can pay.' : 'This session is closed. Please request another time.' }, 409) };
+            // nothing to pay for: already open, or paused by an admin (paying would not open it)
+            const has = info.kind === 'session' ? '' : await holds(db, me.username, body.item);
+            if (has === 'open') return { response: json({ success: false, error: 'This Suite is already open for you. There is nothing to pay.' }, 409) };
+            if (has === 'paused') return { response: json({ success: false, error: 'Your access to this Suite is paused. Please contact us before paying.' }, 409) };
             const mk = keyOfMethod(body.method), ways = (await settingsOf(db, true)).methods;
             if (!mk || !ways[mk].ready) return { response: json({ success: false, error: 'Choose one of the payment methods shown.' }, 400) };
             const flag = await flagOf(db, me.username);
             if (flag.blocked) return { response: json({ success: false, error: BLOCKED_MSG, code: 'payments-blocked' }, 403) };
             const currency = PAY[mk].currency;
-            const price = (await pricesOf(db))[body.item];
+            const price = (await pricesOf(db))[info.kind === 'session' ? 'session' : body.item];
             const list = price && price[currency.toLowerCase()];
             if (!list) return { response: json({ success: false, error: 'This Suite has no ' + (currency === 'PHP' ? 'peso' : 'dollar') + ' price yet. Please contact us.' }, 400) };
             // 🎁 their best offer (functions/_promo.js); a free one is claimed on /api/promo, not paid for
@@ -462,6 +524,12 @@ export async function onRequestPost(context) {
             if (!it || it.username !== me.username || it.item !== body.item || it.method !== method)
                 return json({ success: false, error: 'Start again from the payment button: this payment code is not yours or not for this Suite.' }, 400);
             if (it.status !== 'Open') return json({ success: false, error: it.status === 'Expired' ? `This payment code expired (codes last ${INTENT_HOURS} hours). Close this and press the payment button again for a new one.` : 'This payment code was already used.' }, 409);
+            // one discount, one payment: of several checkouts opened on the same offer, only the first one sent gets it
+            const spent = 'The discount on this payment code was already used on another Suite, so nothing was sent. If you already paid this amount, please contact us. Otherwise close this and press the payment button again for the current price.';
+            if (!(await promoStillGood(db, it))) {
+                await db.prepare(`UPDATE payment_intents SET status = 'Expired' WHERE code = ? AND status = 'Open'`).bind(it.code).run();
+                return json({ success: false, error: spent }, 409);
+            }
             const reference = cleanReference(method, body.reference);
             if (!reference) return json({ success: false, error: mk === 'gcash' ? 'Type the 13-digit GCash reference number from your receipt.'
                 : mk === 'gotyme' ? 'Type the GoTyme reference number from your receipt (8 to 30 letters and digits).'
@@ -484,14 +552,16 @@ export async function onRequestPost(context) {
             if (!(claim && claim.meta && claim.meta.changes)) return json({ success: false, error: 'This payment was already sent. Check My payments: it is being confirmed.' }, 409);
             let r;
             try {
-                r = await db.prepare(`INSERT INTO payments (username, item, item_label, currency, amount, method, reference, payer_name, status, promo, intent_code, sender_account, receipt_sha) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'Submitted', ?, ?, ?, ?)`)
-                    .bind(me.username, body.item, info.label, it.currency, it.amount, method, reference, payer, it.promo, it.code, sender, receipt.sha).run();
+                r = await db.prepare(`INSERT INTO payments (username, item, item_label, currency, amount, method, reference, payer_name, status, promo, intent_code, sender_account, receipt_sha) SELECT ?, ?, ?, ?, ?, ?, ?, ?, 'Submitted', ?, ?, ?, ?
+                    WHERE ? IS NULL OR NOT EXISTS (SELECT 1 FROM payments WHERE username = ? AND promo = ? AND status IN ('Verified', 'Submitted'))`)
+                    .bind(me.username, body.item, info.label, it.currency, it.amount, method, reference, payer, it.promo || null, it.code, sender, receipt.sha, it.promo || null, me.username, it.promo || null).run();
             } catch (e) {
                 // (someone else's payment took this reference a moment ago: the code is given back so this one can be corrected)
                 await db.prepare(`UPDATE payment_intents SET status = 'Open' WHERE code = ? AND status = 'Used' AND payment_id IS NULL`).bind(it.code).run();
                 if (/UNIQUE/i.test(String(e && e.message))) return json({ success: false, error: 'That reference number was already used. Check your receipt, or contact us.' }, 409);
                 throw e;
             }
+            if (!(r && r.meta && r.meta.changes)) return json({ success: false, error: spent }, 409);   // (two sent in the same moment)
             const id = r && r.meta && r.meta.last_row_id;
             await db.prepare(`INSERT OR REPLACE INTO payment_receipts (payment_id, data, sha) VALUES (?, ?, ?)`).bind(id, receipt.data, receipt.sha).run();
             await db.prepare(`UPDATE payment_intents SET payment_id = ? WHERE code = ?`).bind(id, it.code).run();
@@ -531,7 +601,7 @@ export async function onRequestPost(context) {
             if (!p) return json({ success: false, error: 'No such payment.' }, 404);
             const out = await decidePayment(env, p, action, { by: me.username, actor: me.username, batch: me.batchId, note: body.note });
             if (!out.ok) return json({ success: false, error: out.error }, 409);
-            return json({ success: true, status: out.status });
+            return json({ success: true, status: out.status, ...(out.warning ? { warning: out.warning } : {}) });
         }
 
         if (action === 'RECORD') {
@@ -539,7 +609,7 @@ export async function onRequestPost(context) {
             const user = await env.DB.prepare(`SELECT username FROM users WHERE username = ?`).bind(username).first();
             if (!user) return json({ success: false, error: 'Unknown subscriber.' }, 404);
             const info = await itemInfo(db, body.item);
-            if (!info) return json({ success: false, error: 'Unknown item.' }, 404);
+            if (!info || info.kind === 'fee' || (info.kind === 'session' && info.username !== username)) return json({ success: false, error: 'Unknown item.' }, 404);
             const currency = String(body.currency || '').toUpperCase();
             if (!CURRENCIES.includes(currency)) return json({ success: false, error: 'Choose pesos or dollars.' }, 400);
             const amount = toMinor(body.amount);
@@ -550,13 +620,16 @@ export async function onRequestPost(context) {
             const reference = typed ? (cleanReference(method, typed) || typed.replace(/\s+/g, '').toUpperCase()) : null;
             if (reference && await db.prepare(`SELECT id FROM payments WHERE reference = ? AND status != 'Rejected'`).bind(reference).first())
                 return json({ success: false, error: 'That reference number was already used.' }, 409);
+            // (pressed twice: the same payment, with no reference to tell the two apart, is taken once)
+            if (!reference && await db.prepare(`SELECT 1 FROM payments WHERE username = ? AND item = ? AND currency = ? AND amount = ? AND status = 'Verified' AND reference IS NULL AND decided_at > datetime('now', '-10 minutes')`).bind(username, body.item, currency, amount).first())
+                return json({ success: false, error: 'This payment was recorded a moment ago. If it really is a second one, type its reference number.' }, 409);
             let ins;
             try {
                 ins = await db.prepare(`INSERT INTO payments (username, item, item_label, currency, amount, method, reference, status, note, decided_at, decided_by) VALUES (?, ?, ?, ?, ?, ?, ?, 'Verified', ?, datetime('now'), ?)`)
                     .bind(username, body.item, info.label, currency, amount, method, reference, String(body.note || '').trim().slice(0, 300) || null, me.username).run();
             } catch (e) { if (/UNIQUE/i.test(String(e && e.message))) return json({ success: false, error: 'That reference number was already used.' }, 409); throw e; }
             await setAccess(db, info, username, 'Approved', me.username);
-            await onPaid(db, { id: ins && ins.meta && ins.meta.last_row_id, username, item: body.item, amount, promo: null });   // a referred client paying offline counts too
+            if (info.kind !== 'session') await onPaid(db, { id: ins && ins.meta && ins.meta.last_row_id, username, item: body.item, amount, promo: null });   // a referred client paying offline counts too
             await log('PAYMENT_RECORDED', { username, item: body.item, currency, amount, method });
             return json({ success: true });
         }
@@ -577,8 +650,16 @@ export async function onRequestPost(context) {
                 try { closed = await closeCheckouts(env, db, (await db.prepare(`SELECT id FROM paymongo_checkouts WHERE item = ? AND status = 'Open'`).bind(body.item).all()).results); } catch (e) { /* no online payments yet */ }
             }
             await log('PRICE_SET', { item: body.item, php, usd, phpWas, usdWas, closedCheckouts: closed });
-            const p = (await pricesOf(db))[body.item] || { php: null, usd: null, phpWas: null, usdWas: null };
+            const p = (await pricesOf(db, { regular: true }))[body.item] || { php: null, usd: null, phpWas: null, usdWas: null };
             return json({ success: true, ...p });
+        }
+
+        // 🏷 end a running sale now: the regular price is back, and the online payment pages opened at the sale price are closed
+        if (action === 'STOP_SALE') {
+            await db.prepare(`DELETE FROM payment_settings WHERE key = ?`).bind('sale:' + String(body.item || '')).run();
+            try { await closeCheckouts(env, db, (await db.prepare(`SELECT id FROM paymongo_checkouts WHERE item = ? AND status = 'Open'`).bind(body.item).all()).results); } catch (e) { /* no online payments yet */ }
+            await log('SALE_STOPPED', { item: body.item });
+            return json({ success: true });
         }
 
         if (action === 'SET_SETTINGS') {

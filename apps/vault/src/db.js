@@ -1,3 +1,4 @@
+import { VIDEO_LINK } from './video.js';
 import { getCookie, readToken, personKey, nowIso } from './util.js';
 
 // Storage for VAult.
@@ -285,7 +286,7 @@ export async function makeLive(db, entryId, revId, { publish = true, reviewer = 
         db.prepare(`UPDATE lib_entries SET live_rev = ?, status = ?, collection = ?, section = ?, type = ?, title = ?, summary = ?, tags = ?,
             official = ?, has_video = ?, file_count = ?, updated_at = ?, published_at = COALESCE(published_at, ?) WHERE id = ?`)
             .bind(revId, status, d.collection, d.section || '', d.type, d.title, d.summary || '', (d.tags || []).join(','),
-                d.official ? 1 : 0, files.some(f => f.kind === 'video') ? 1 : 0, files.length, now, status === 'published' ? now : null, entryId),
+                d.official ? 1 : 0, files.some(f => f.kind === 'video') || VIDEO_LINK.test(String(d.body || '')) ? 1 : 0, files.length, now, status === 'published' ? now : null, entryId),
         db.prepare(`DELETE FROM lib_entry_files WHERE entry_id = ?`).bind(entryId),
         ...files.map(f => db.prepare(`INSERT OR IGNORE INTO lib_entry_files (entry_id, file_id) VALUES (?, ?)`).bind(entryId, f.id))
     ];

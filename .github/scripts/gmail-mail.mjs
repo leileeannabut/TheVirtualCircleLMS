@@ -23,6 +23,8 @@ const sandbox = {
     },
     PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => G.props[k] ?? null }) },
     ContentService: { MimeType: { JSON: 'json' }, createTextOutput: (t) => ({ setMimeType: () => ({ text: t }) }) },
+    HtmlService: { createHtmlOutput: (t) => ({ text: t, setTitle() { return this; } }) },
+    ScriptApp: { AuthMode: { FULL: 'FULL' }, getAuthorizationInfo: () => ({ getAuthorizationStatus: () => G.needsAllow ? 'REQUIRED' : 'NOT_REQUIRED', getAuthorizationUrl: () => G.needsAllow ? 'https://google.example/allow' : null }), requireAllScopes: () => { G.asked = true; } },
     Session: { getEffectiveUser: () => ({ getEmail: () => 'lms@gmail.example' }) },
     Logger: { log: () => {} }
 };
@@ -119,8 +121,11 @@ r = await pn.notifyOwnerOfPayment(signing, 'https://portal.example', { id: 7, us
 check(r && r.ok && G.sent.length === 1 && G.sent[0].to === 'owner@example.com', 'the payment email to the owner is sent through the Gmail script');
 
 /* 6. the script itself */
-const page = JSON.parse(sandbox.doGet().text);
-check(page.ok === true && !/SECRET|quota/i.test(JSON.stringify(page)), 'opening the script in a browser says it runs, and shows nothing private');
+let page = sandbox.doGet().text;
+check(/Ready/.test(page) && !/Allow</.test(page) && !/SECRET|quota/i.test(page), 'opening the script in a browser says it is ready, and shows nothing private');
+G.needsAllow = true; page = sandbox.doGet().text;
+check(/href="https:\/\/google\.example\/allow">Allow</.test(page) && !/Ready:/.test(page), 'a script not yet allowed to send shows the Allow button instead');
+G.needsAllow = false;
 check(JSON.parse(sandbox.doPost({ postData: { contents: 'not json' } }).text).error, 'a request that is not JSON is turned away');
 const big = JSON.parse(sandbox.doPost({ postData: { contents: JSON.stringify({ secret: env.GMAIL_SCRIPT_SECRET, messages: Array.from({ length: 50 }, (x, i) => msg(`z${i}@example.com`)) }) } }).text);
 check(big.results.length === 20, 'one request sends at most 20');

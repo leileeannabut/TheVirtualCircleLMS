@@ -459,6 +459,9 @@ table.t th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:va
 @media (prefers-reduced-motion:reduce){*{transition:none!important;}.top-nav .cta{animation:none;}}
 .gate [hidden]{display:none !important;}
 
+.md-video{margin:14px 0 18px;max-width:860px;}
+.md-video video{display:block;width:100%;aspect-ratio:16/9;background:#0b1440;border:1px solid var(--line);border-radius:12px;}
+.md-video figcaption{margin-top:6px;font-size:14px;font-weight:600;}
 .md-img{display:block;max-width:100%;height:auto;margin:10px 0;border:1px solid var(--line);border-radius:8px;}
 .md-code{background:#f6f4ff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow:auto;font-family:var(--mono);font-size:14.5px;}
 

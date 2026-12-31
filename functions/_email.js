@@ -50,7 +50,7 @@ export function gmailPageMeans(url, finalUrl, page) {
     if (/script\.google\.com/.test(url) && !/\/exec\/?(\?|$)/.test(url)) return 'GMAIL_SCRIPT_URL is not a Web app address. It must be the one that ends in /exec (Deploy > Manage deployments).';
     if (/function not found:? ?doPost/i.test(said)) return `the deployed script has no doPost. Paste the whole of google/send-mail.gs, save, then ${redeploy}.`;
     if (/accounts\.google\.com|ServiceLogin/i.test(finalUrl + ' ' + String(page || '').slice(0, 4000)) || /^sign in\b|need (permission|access)|access denied/i.test(said)) return `Google asks for a sign-in. Set "Who has access" to Anyone (not "Anyone with Google account") and "Execute as" to Me: ${redeploy}.`;
-    if (/authoriz|permission/i.test(said)) return `the script is not allowed to send email yet. Run checkSetUp once in the editor and allow it, then ${redeploy}.`;
+    if (/authoriz|permission|権限|MailApp/i.test(said)) return `the script is not allowed to send email yet. Open the script's /exec address in a browser and press Allow (or Run checkSetUp in the editor), tick every box, then ${redeploy}.`;
     if (/unable to open the file|does not exist|not found/i.test(said)) return 'Google finds no script at GMAIL_SCRIPT_URL (deleted, archived or a character is missing). Copy the Web app URL again (Deploy > Manage deployments).';
     return `Google showed a page instead of the script's answer${said ? `: "${said.slice(0, 160)}"` : ''}. Check that it is deployed as a Web app that "Anyone" can open, and that GMAIL_SCRIPT_URL is its /exec address.`;
 }

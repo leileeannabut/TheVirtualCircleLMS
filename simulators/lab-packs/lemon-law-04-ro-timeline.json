@@ -1,0 +1,249 @@
+{
+ "title": "Put Nadia's Visits Together",
+ "skill": "Grouping repairs, counting tries and days, and finding what's missing",
+ "minutes": 40,
+ "brief": "All of Nadia's repair orders are in. Ruth Calloway wants a one-page timeline this afternoon. The office counts the day in and the day out.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Count the days",
+   "prompt": "Count both the first and the last day of each visit.",
+   "points": 18,
+   "source": {
+    "title": "Four visits",
+    "text": "RO 41207   IN 06/09/25   OUT 06/11/25\nRO 42118   IN 07/21/25   OUT 07/29/25\nRO 43590   IN 09/15/25   OUT 10/02/25\nRO 44871   IN 11/10/25   OUT 11/14/25"
+   },
+   "fields": [
+    {
+     "label": "RO 42118: days",
+     "kind": "number",
+     "accept": [
+      "9"
+     ],
+     "why": "July 21 to 29, both days counted."
+    },
+    {
+     "label": "RO 43590: days",
+     "kind": "number",
+     "accept": [
+      "18"
+     ],
+     "why": "16 in September and 2 in October."
+    },
+    {
+     "label": "RO 44871: days",
+     "kind": "number",
+     "accept": [
+      "5"
+     ],
+     "why": "November 10 to 14."
+    },
+    {
+     "label": "All four together",
+     "kind": "number",
+     "accept": [
+      "35"
+     ],
+     "why": "3 + 9 + 18 + 5."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Which problem is it?",
+   "prompt": "Group the complaints.",
+   "points": 14,
+   "buckets": [
+    "Loses power",
+    "Black screen",
+    "Not a repair of a problem"
+   ],
+   "items": [
+    {
+     "text": "\"C/S hesitates when merging\"",
+     "bucket": 0,
+     "why": "The same problem, in other words."
+    },
+    {
+     "text": "\"C/S touch screen goes black\"",
+     "bucket": 1,
+     "why": "The second problem."
+    },
+    {
+     "text": "\"Oil and filter change\"",
+     "bucket": 2,
+     "why": "Normal service."
+    },
+    {
+     "text": "\"C/S engine stalled on freeway\"",
+     "bucket": 0,
+     "why": "It loses power at speed."
+    },
+    {
+     "text": "\"Rotate tires\"",
+     "bucket": 2,
+     "why": "Normal service."
+    },
+    {
+     "text": "\"C/S display dead at start\"",
+     "bucket": 1,
+     "why": "The screen again."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "On one line",
+   "prompt": "Put the visits in date order.",
+   "points": 10,
+   "steps": [
+    "06/09/25: could not duplicate",
+    "07/21/25: new sensor",
+    "09/15/25: new fuel pump",
+    "11/10/25: new software"
+   ],
+   "why": "Oldest first. American dates: month, day, year."
+  },
+  {
+   "type": "choose",
+   "title": "The two numbers",
+   "prompt": "For the power problem there are 4 visits. In one of them, nothing was repaired. What do you write?",
+   "points": 10,
+   "options": [
+    {
+     "text": "\"4 repairs\"",
+     "best": false,
+     "feedback": "One of them had no repair, and the maker will notice."
+    },
+    {
+     "text": "\"3 visits\"",
+     "best": false,
+     "feedback": "She went in four times."
+    },
+    {
+     "text": "\"4 visits, 3 with a repair, 1 'could not duplicate'\"",
+     "best": true,
+     "feedback": "Both numbers, and the attorney decides."
+    },
+    {
+     "text": "\"Many visits\"",
+     "best": false,
+     "feedback": "Count them."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the timeline",
+   "prompt": "A new VA wrote this summary. Mark what's wrong.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Bought new 3 Mar 2025, at 12 miles",
+     "bad": false,
+     "why": "Right."
+    },
+    {
+     "text": "First visit: 6 Sep 2025",
+     "bad": true,
+     "why": "06/09/25 is June 9."
+    },
+    {
+     "text": "Loses power: 5 visits, counting the black screen",
+     "bad": true,
+     "why": "The screen is a different problem."
+    },
+    {
+     "text": "35 days in the shop, both days counted",
+     "bad": false,
+     "why": "Right, and it says how."
+    },
+    {
+     "text": "The dealer was careless",
+     "bad": true,
+     "why": "An opinion."
+    },
+    {
+     "text": "RO 42903 requested today",
+     "bad": false,
+     "why": "Useful."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "The line on the calendar",
+   "prompt": "Nadia got the car on March 3, 2025.",
+   "points": 10,
+   "source": {
+    "title": "The rule",
+    "text": "18 months from delivery, or 18,000 miles, whichever comes first.\nLast visit: November 10, 2025, at 12,390 miles."
+   },
+   "fields": [
+    {
+     "label": "How many miles were left before 18,000?",
+     "kind": "number",
+     "accept": [
+      "5610"
+     ],
+     "why": "18,000 - 12,390."
+    },
+    {
+     "label": "How many of the four visits are before the line?",
+     "kind": "number",
+     "accept": [
+      "4"
+     ],
+     "why": "All four."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Ask for the missing visit",
+   "prompt": "RO 43590 says \"See RO 42903\", and you don't have it. Write to the dealer's service desk.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Gives the RO number",
+     "points": 6,
+     "keywords": [
+      "42903"
+     ]
+    },
+    {
+     "criterion": "Says which car or client",
+     "points": 4,
+     "keywords": [
+      "flores",
+      "vin",
+      "04417",
+      "nadia"
+     ]
+    },
+    {
+     "criterion": "Asks for the full copy",
+     "points": 5,
+     "keywords": [
+      "full",
+      "copy",
+      "all pages",
+      "complete"
+     ]
+    },
+    {
+     "criterion": "Gives a day",
+     "points": 5,
+     "keywords": [
+      "friday",
+      "by ",
+      "monday",
+      "tomorrow"
+     ]
+    }
+   ],
+   "model": "Hello, I'm writing from Calloway Lemon Law for our client, Nadia Flores. Please send us a full copy of repair order 42903, from August 2025, for VIN ending 04417. We'd also like any page that goes with it. Could you email it by Friday? Her signed permission is attached. Thank you, Mia"
+  }
+ ],
+ "lesson": "lemon-law-04-ro-timeline"
+}

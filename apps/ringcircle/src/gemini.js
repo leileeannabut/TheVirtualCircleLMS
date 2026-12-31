@@ -143,7 +143,7 @@ export async function liveToken(env, setupFor, maxMinutes, skip, user) {
     last = g;
     if (g.status === 429) break;   // the shared budget says wait: another model won't help
   }
-  return here || { ok: false, code: last && last.status === 429 ? 'BUSY' : 'TOKEN_FAILED', error: last ? 'Live voice couldn\'t start: ' + last.error : 'Live voice couldn\'t start.' };
+  return here || { ok: false, code: last && last.status === 429 ? 'BUSY' : 'TOKEN_FAILED', error: 'The caller\'s voice couldn\'t start.', why: last ? last.error : '' };
 }
 
 async function liveTokenHere(env, setupFor, maxMinutes, skip) {
@@ -171,5 +171,5 @@ async function liveTokenHere(env, setupFor, maxMinutes, skip) {
       break;   // anything else: the next model
     }
   }
-  return { ok: false, code: last && last.status === 429 ? 'BUSY' : 'TOKEN_FAILED', error: last ? (last.status === 429 ? 'The voice service is busy right now.' : 'Live voice couldn\'t start: ' + last.error) : 'Every AI key is resting; try again in a minute.' };
+  return { ok: false, code: last && last.status === 429 ? 'BUSY' : 'TOKEN_FAILED', error: last ? (last.status === 429 ? 'The voice service is busy right now.' : 'The caller\'s voice couldn\'t start.') : 'Every AI key is resting; try again in a minute.' };
 }

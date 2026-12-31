@@ -46,6 +46,24 @@ export const SSO_TOOLS = {
     kb: 'https://tvc-vault.COURSE_DOMAIN/',
     ringchannel: 'https://tvc-ringcircle.COURSE_DOMAIN/'
 };
+// 🔗 The Virtual Circle's other sites, which keep accounts of their own (BridgeDesk, the community site, the Freelance Growth
+// OS). Each has "Sign in with The Virtual Circle": it sends the person here with a random state it also keeps in a cookie, and
+// the ticket goes back with that state, so a ticket only ever signs in the browser that asked for it. Opened from here without
+// a state, the launch goes to the site's own start address first. The site links its account to the Portal account (u) once,
+// after the person has signed in there the usual way; an email address is never proof (the Portal doesn't confirm them).
+// Their tickets are good at no tool, course or the Portal itself (verify-ticket.js SITE_AUDIENCES).
+// COMMUNITY_SITE_URL, GROWTH_OS_URL (plain variables, optional): another address for that site.
+export const SSO_SITES = {
+    bridgedesk: { url: () => 'https://bridge-desk.COURSE_DOMAIN', start: '/api/sso/start', back: '/api/sso/callback' },
+    circle: { url: (env) => env.COMMUNITY_SITE_URL || 'https://thevirtualcircle.pages.dev', start: '/api/portal/start', back: '/api/portal/callback' },
+    growthos: { url: (env) => env.GROWTH_OS_URL || 'https://thevirtualcircle-freelancegrowthos.COURSE_DOMAIN', start: '/auth/portal', back: '/auth/portal/callback' }
+};
+export function siteAddress(env, id) {
+    if (!Object.prototype.hasOwnProperty.call(SSO_SITES, id)) return '';
+    const raw = String(SSO_SITES[id].url(env)).trim().replace(/\/+$/, '');
+    const url = raw.includes('COURSE_DOMAIN') ? courseUrl(env, raw) : raw;
+    return /^https:\/\/[a-z0-9.-]+$/i.test(url) ? url : '';
+}
 // Administrators sign in once, here on the Portal, with their own admin account. Every training program and the
 // tools listed here open signed in as that trainer from a ticket { r: 'a', n: their name }, which each accepts only once
 // (the Master Account's ticket has no name: it opens as the Master Account there). No platform asks for a password again.
@@ -62,7 +80,7 @@ const TICKET_TTL_MS = 5 * 60 * 1000;
 // 📚 Knowledge Base link).
 // blueprint: a program's (or a tool's) own Blueprint, the only way in: the No Blueprint rule keeps every Blueprint
 // button and link out of the programs and tools, and the Main Portal's 🧭 Blueprint menu links here instead.
-const LANDINGS = { roleplay: { hash: '#/crisisroleplay' }, drill: { query: '&drill=1', tool: 'cms' }, messages: { tool: 'ringchannel' }, calls: { hash: '#/practice', tool: 'ringchannel' },
+const LANDINGS = { roleplay: { hash: '#/crisisroleplay' }, drill: { query: '&drill=1', tool: 'cms' }, casefile: { tool: 'cms' }, messages: { tool: 'ringchannel' }, calls: { hash: '#/practice', tool: 'ringchannel' },
     aicall: { hash: '#/practice', tool: 'ringchannel' }, console: { hash: '#/console', tool: 'ringchannel' }, automessages: { tool: 'ringchannel' },
     cmkb: { hash: '#/c/case-management', tool: 'kb' }, blueprint: { hash: '#/blueprint', also: ['kb', 'cms', 'ringchannel'] } };
 function landing(to, isTool, params, tool) {
@@ -71,6 +89,8 @@ function landing(to, isTool, params, tool) {
     if (to === 'calls') { const q = callsQuery(params); return { query: q ? '&' + q : '', hash: l.hash }; }
     if (to === 'messages') return { query: '&' + messagesQuery(params), hash: '' };
     if (to === 'automessages') return { query: '&' + autoMessagesQuery(params), hash: '' };
+    // 🗂 RING CIRCLE's "Open CASE CIRCLE" during a call: the case file the call is about (&mock=MC-01)
+    if (to === 'casefile') { const m = String(params.get('mock') || '').trim().toUpperCase(); return { query: '&program=reception' + (/^[A-Z]{2,4}-\d{2,3}$/.test(m) ? '&mock=' + m : '') + '&from=ringcircle', hash: '' }; }
     return { query: l.query || '', hash: l.hash || '' };
 }
 /* 💬 Client Messaging on RING CIRCLE (to=messages): its conversations on the Training Library files, by program. What a link
@@ -173,9 +193,13 @@ async function launch(ctx) {
     const tool = (params.get('tool') || '') === 'ringcircle' ? 'ringchannel' : (params.get('tool') || '');
     const program = params.get('program') || '';
     const isTool = Object.prototype.hasOwnProperty.call(SSO_TOOLS, tool);
-    const target = isTool ? SSO_TOOLS[tool] : (Object.prototype.hasOwnProperty.call(SSO_PROGRAMS, program) ? SSO_PROGRAMS[program] : null);
-    if (!target) return page(400, 'Unknown program', 'That program can\'t be opened this way.');
-    const targetUrl = courseUrl(env, target);
+    const site = Object.prototype.hasOwnProperty.call(SSO_SITES, tool) ? SSO_SITES[tool] : null;
+    const target = site ? siteAddress(env, tool) : isTool ? SSO_TOOLS[tool] : (Object.prototype.hasOwnProperty.call(SSO_PROGRAMS, program) ? SSO_PROGRAMS[program] : null);
+    if (!target && !site) return page(400, 'Unknown program', 'That program can\'t be opened this way.');
+    const targetUrl = site ? target : courseUrl(env, target);
+    // (no state: the person clicked a link here. The site makes one and sends them straight back)
+    const state = params.get('state') || '';
+    if (site && targetUrl && !/^[A-Za-z0-9_-]{32,64}$/.test(state)) return Response.redirect(targetUrl + site.start, 302);
     if (!targetUrl) return page(503, 'Not set up yet', 'This program isn\'t connected to the Portal yet. An administrator sets COURSE_DOMAIN in the Portal\'s settings.');
 
     const auth = await requireSession(request, env);
@@ -183,16 +207,31 @@ async function launch(ctx) {
         // Say why, instead of silently sending people back to the login page (which looked like a loop).
         const info = await auth.response.json().catch(() => ({}));
         const why = {
-            NOT_AUTHENTICATED: ['Please log in', 'The Portal doesn\'t see you as logged in on this browser. Log in again, then open the program from Virtual Circle Training Hub.'],
+            NOT_AUTHENTICATED: ['Please log in', 'The Portal doesn\'t see you as logged in on this browser. Log in with your Virtual Circle username and password: the page you asked for opens by itself.'],
             SESSION_EXPIRED: ['Your Portal session timed out', 'The Portal stays signed in only while a Portal page is open and active. Log in again, then open the program from Virtual Circle Training Hub.'],
             ACCESS_REVOKED: ['Your account isn\'t approved', 'Your account has been revoked or isn\'t approved yet. Please tell your trainer.'],
             SITE_LOCKED: ['The Portal is locked', 'An administrator has locked the Portal for now. Please try again later.']
         }[info.code] || ['Please log in', 'The Portal couldn\'t confirm your session. Log in again, then open the program from Virtual Circle Training Hub.'];
-        return page(401, why[0], why[1] + ` <span style="opacity:.6">(code: ${info.code || 'unknown'})</span>`, '/trainee-login.html', 'Go to Trainee Log In');
+        // After the log-in they land back here, so the site or program they asked for opens by itself. (Not with the old state:
+        // without one the site is asked for a fresh one, see above.)
+        const again = new URLSearchParams(params); again.delete('state');
+        const canLogIn = info.code !== 'ACCESS_REVOKED' && info.code !== 'SITE_LOCKED';
+        return page(401, why[0], why[1] + ` <span style="opacity:.6">(code: ${info.code || 'unknown'})</span>`,
+            canLogIn ? '/trainee-login.html?next=' + encodeURIComponent('/api/launch?' + again) : '/trainee-login.html', site && canLogIn ? 'Log in and continue' : 'Go to Trainee Log In');
     }
     // Ignore any space or line break pasted around the secret (the programs do the same).
     const secret = String(env.PORTAL_SSO_SECRET || '').trim();
     if (!secret) return page(503, 'Not available yet', 'Single sign-in isn\'t set up yet. Please tell your trainer.');
+
+    if (site) {
+        const isAdmin = auth.session.userType === 'Admin', master = isMaster(auth.session);
+        if (!isAdmin && auth.session.userType !== 'Trainee') return page(403, 'Not available', 'This account can\'t open this site.');
+        const u = master ? null : await env.DB.prepare(`SELECT id, first_name, last_name, batch_id, mi, suffix FROM users WHERE username = ?`).bind(auth.session.username).first();
+        if (!master && (!u || u.id == null || !u.first_name || !u.last_name)) return page(403, 'Account incomplete', 'Your account has no name on record. Please tell your trainer.');
+        const ticket = await makeTicket(secret, isAdmin ? { admin: true, name: master ? '' : buildFullName(u), uid: master ? '' : String(u.id), aud: tool }
+            : { first: u.first_name.trim(), last: u.last_name.trim(), batch: String(u.batch_id || '').trim(), uid: String(u.id), full: buildFullName(u), aud: tool });
+        return Response.redirect(`${targetUrl}${site.back}?ticket=${ticket}&state=${state}`, 302);
+    }
 
     // Administrators signed in here with their own admin account: single sign-on, so no program asks again.
     if (auth.session.userType === 'Admin') {

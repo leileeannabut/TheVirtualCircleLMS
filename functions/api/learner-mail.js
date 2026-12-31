@@ -2,12 +2,12 @@
 //
 // GET ?view=summary                     → { summary }: read only. Each kind's switch, emails sent (in all and today), queued
 //                                         announcements, unsubscribes, refused addresses, whether email is set up, the last run.
-// POST { action: 'KIND', kind, on }     switch one kind on or off (milestone | weekly | inactive | announce)
+// POST { action: 'KIND', kind, on }     switch one kind on or off (welcome | milestone | weekly | inactive | announce)
 // POST { action: 'TEST', kind, to }     one test email of that kind, with sample data, to the address typed. Nothing is recorded.
-// The job's own switch (all four at once) is the Growth page's Jobs list (POST /api/growth { action: 'JOB', job: 'learner_mail' }).
+// The job's own switch (all of them at once) is the Growth page's Jobs list (POST /api/growth { action: 'JOB', job: 'learner_mail' }).
 import { json, requireSession, isMaster, logActivity } from '../_utils.js';
 import { getSettings, baseUrl } from '../_growth.js';
-import { summary, sendTest, setKind, KINDS } from '../_learner-mail.js';
+import { summary, sendTest, setKind, SWITCHES } from '../_learner-mail.js';
 
 const noCache = { 'Cache-Control': 'no-store' };
 const master = (auth) => auth.ok && isMaster(auth.session);
@@ -28,7 +28,7 @@ export async function onRequestPost({ request, env }) {
     if (!body || typeof body !== 'object') return json({ success: false, error: 'Invalid request body.' }, 400, noCache);
     try {
         if (body.action === 'KIND') {
-            if (!KINDS.includes(body.kind)) return json({ success: false, error: 'Unknown kind of email.' }, 400, noCache);
+            if (!SWITCHES.includes(body.kind)) return json({ success: false, error: 'Unknown kind of email.' }, 400, noCache);
             await setKind(env.TRAINING_DB, body.kind, !!body.on);
             await logActivity(env.TRAINING_DB, auth.session.username, auth.session.batchId, 'LEARNER_MAIL_KIND', { kind: body.kind, on: !!body.on });
             return json({ success: true }, 200, noCache);

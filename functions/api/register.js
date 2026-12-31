@@ -1,4 +1,4 @@
-import { json, logActivity, hashPassword, isUsernameTombstoned, MASTER_USERNAME, usernameTaken, originAllowed, getSiteState, newAccountState, connectionKey, nameKey, emailKey } from '../_utils.js';
+import { json, logActivity, SESSION_MAX_SECONDS, hashPassword, isUsernameTombstoned, MASTER_USERNAME, usernameTaken, originAllowed, getSiteState, newAccountState, createSessionToken, sessionCookie, upsertSessionHeartbeat, buildFullName, googleRequired, connectionKey, nameKey, emailKey } from '../_utils.js';
 import { notifyOwnerOfSignup } from '../_signup-notify.js';
 
 // Eight characters or more, and whatever characters they want. The rule used to be letters and digits ONLY
@@ -292,6 +292,29 @@ export async function onRequestPost({ request, env, waitUntil }) {
     // 🆕 tell the owner, after the answer has gone out (functions/_signup-notify.js)
     const told = notifyOwnerOfSignup(env, new URL(request.url).origin, { name: [firstName, lastName].filter(Boolean).join(' '), username, email, letIn });
     if (typeof waitUntil === 'function') waitUntil(told); else await told;
+    // 📬 the welcome email (_learner-mail.js), after the answer: signing up never waits for it or fails with it. If it cannot go
+    // out now, the site's own clock tries again.
+    if (letIn && env.TRAINING_DB && typeof waitUntil === 'function') {
+        waitUntil((async () => {
+            const [mail, growth] = await Promise.all([import('../_learner-mail.js'), import('../_growth.js')]);
+            await mail.runLearnerMail(env, growth.baseUrl(await growth.getSettings(env.TRAINING_DB), request), { only: username, sendTimeoutMs: 20000 });
+        })()
+            .catch((e) => console.error('welcome email', e)));
+    }
+    // 🔓 Signed in at once: the password was typed twice a moment ago, so asking for it a third time only loses people (sign-ups
+    // that never came back). The same session a sign-in gives (api/login.js). If anything here fails, or the site asks for a
+    // Google account first, the page sends them to the sign-in page as before.
+    if (letIn && env.SESSION_SECRET && !googleRequired(env)) {
+        try {
+            const made = await db.prepare(`SELECT * FROM users WHERE username = ?`).bind(username).first();
+            const fullName = buildFullName(made);
+            const cookie = sessionCookie(await createSessionToken({ sub: made.id, username, batchId: made.batch_id, userType, fullName }, env.SESSION_SECRET), SESSION_MAX_SECONDS);
+            await upsertSessionHeartbeat(db, { username, fullName, batchId: made.batch_id, userType });
+            await logActivity(db, username, made.batch_id, 'login', 'at sign-up');
+            await (await import('../_last-active.js')).touchLastActive(db, username, { force: true });
+            return json({ success: true, status: state.status, canSignIn: true, signedIn: true, user: { username, fullName, userType, batchId: made.batch_id } }, 200, { 'Set-Cookie': cookie });
+        } catch (e) { console.error('signed in at sign-up', e); }
+    }
     // status tells the page what to say next: 'Approved' = sign in now; 'Pending' = an administrator checks it first.
     return json({ success: true, status: state.status, canSignIn: letIn });
 }

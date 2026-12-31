@@ -23,6 +23,7 @@ import { marketingConfigured, sendMarketingEmail, GMAIL_LIMIT_NOTE } from './_em
 import { setLaunch } from './_promo.js';
 import { runFollowThrough } from './_follow-through.js';
 import { runLearnerMail } from './_learner-mail.js';
+import { runOutreach } from './_outreach.js';
 
 export const aiAvailable = (env) => claudeOn(env) || keyNames(env).length > 0 || !!env.AI_RELAY_SECRET || workersAiOn(env);
 const dayNo = (iso) => Math.floor(Date.parse(iso || today()) / 86400000);
@@ -143,26 +144,35 @@ export async function runNurture(env, settings, base, { onlyLead } = {}) {
     await syncLeadStatuses(env, due);   // registered or paid since: the sequence stops
     const progs = await programs(db), offer = await activeOffer(db);
     const list = progs.suites.slice(0, 5).map((s) => `- ${s.name}: ${s.about}`).join('\n');
-    let ok = 0, stopped = 0, failed = '', quotaFull = false;
+    let ok = 0, stopped = 0, refused = 0, failed = '', inARow = 0, quotaFull = false;
     for (const l of due) {
         if (l.status !== 'active') { stopped++; continue; }
         const step = l.seq_step || 0, t = n.templates[step];
         if (!t) { await db.prepare(`UPDATE growth_leads SET status = 'completed', next_send_at = NULL, updated_at = datetime('now') WHERE id = ?`).bind(l.id).run(); continue; }
+        // the step is taken before the email goes, so two runs at once can never send it twice; it is given back if the send fails.
+        // The next one waits its full gap from this send, so a late email is never followed by another in the same minute.
+        const gap = step + 1 < n.days.length ? new Date(Date.now() + Math.max(0, n.days[step + 1] - n.days[step]) * 86400000).toISOString() : null;
+        const planned = nextDue(l.created_at, n.days, step + 1), next = planned && gap && gap > planned ? gap : planned;
+        const took = await db.prepare(`UPDATE growth_leads SET seq_step = ?, next_send_at = ?, updated_at = datetime('now') WHERE id = ? AND status = 'active' AND COALESCE(seq_step, 0) = ? AND next_send_at = ?`)
+            .bind(step + 1, next, l.id, step, l.next_send_at).run();
+        if (!(took && took.meta && took.meta.changes)) continue;
+        const giveBack = (at) => db.prepare(`UPDATE growth_leads SET seq_step = ?, next_send_at = ? WHERE id = ? AND status = 'active'`).bind(step, at, l.id).run();
         const unsub = await unsubUrl(env, base, l);
         const link = `${base}${settings.default_funnel ? '/go/' + settings.default_funnel : '/start'}?utm_source=email&utm_medium=nurture&utm_campaign=nurture-${step + 1}${l.ref ? '&ref=' + encodeURIComponent(l.ref) : offer && offer.code ? '&ref=' + offer.code : ''}`;
         const vars = { first_name: l.first_name || 'there', site_name: settings.site_name || SITE_NAME, link, offer: offer ? offer.text : '', programs: list, unsubscribe: unsub };
         const subject = fillTemplate(t.subject, vars).replace(/\s+/g, ' ').trim(), body = fillTemplate(t.body, vars).replace(/\n{3,}/g, '\n\n').trim();
         const text = `${body}\n\n--\nYou are receiving this because you asked ${vars.site_name} to email you. Unsubscribe: ${unsub}`;
         const r = await sendMarketingEmail(env, { to: l.email, subject, text, html: emailHtml(body, unsub, vars.site_name), unsubscribeUrl: unsub, log: { kind: 'growth-nurture', ref: 'email ' + (step + 1) } });
-        if (!r.ok && r.quota) { quotaFull = true; break; }   // (the Gmail script's day is used up: the rest wait, not an error)
-        if (!r.ok) { failed = r.error; break; }
-        const next = nextDue(l.created_at, n.days, step + 1);
-        await db.prepare(`UPDATE growth_leads SET seq_step = ?, last_sent_at = datetime('now'), next_send_at = ?, status = CASE WHEN ? IS NULL THEN 'completed' ELSE status END,
-            updated_at = datetime('now') WHERE id = ?`).bind(step + 1, next, next, l.id).run();
+        if (!r.ok && r.quota) { await giveBack(l.next_send_at); quotaFull = true; break; }   // (the Gmail script's day is used up: the rest wait, not an error)
+        // one address the mail service refuses is stopped and the rest go on; three failures in a row means the service itself is down
+        if (!r.ok && r.refused) { await db.prepare(`UPDATE growth_leads SET status = 'refused', seq_step = ?, next_send_at = NULL, updated_at = datetime('now') WHERE id = ?`).bind(step, l.id).run(); refused++; inARow = 0; continue; }
+        if (!r.ok) { await giveBack(new Date(Date.now() + 6 * 3600000).toISOString()); failed = r.error; if (++inARow >= 3) break; continue; }
+        inARow = 0;
+        await db.prepare(`UPDATE growth_leads SET last_sent_at = datetime('now'), status = CASE WHEN ? IS NULL AND status = 'active' THEN 'completed' ELSE status END, updated_at = datetime('now') WHERE id = ?`).bind(next, l.id).run();
         await db.prepare(`INSERT INTO growth_sends (day, n) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET n = n + 1`).bind(day).run();
         ok++;
     }
-    const note = `${ok} email(s) sent${stopped ? `, ${stopped} stopped (registered or paid)` : ''}${failed ? `. Stopped on an error: ${failed}` : ''}.${quotaFull ? ' ' + GMAIL_LIMIT_NOTE : ''}`;
+    const note = `${ok} email(s) sent${stopped ? `, ${stopped} stopped (registered or paid)` : ''}${refused ? `, ${refused} address(es) refused by the mail service and stopped` : ''}${failed ? `. ${inARow >= 3 ? 'Stopped on an error' : 'Some could not be sent and are tried again later'}: ${failed}` : ''}.${quotaFull ? ' ' + GMAIL_LIMIT_NOTE : ''}`;
     return { status: failed ? 'error' : 'ok', note };
 }
 
@@ -181,7 +191,7 @@ export function templateArticle(suite, angle, facts = KEY_FACTS) {
         `${facts[1]} ${facts[2]}`,
         `${facts[3]} ${facts[4]}`,
         `## A simple way to start`,
-        `- Pick the Suite that matches the work you want (the [3-question quiz](/start) helps)\n- Work through its lessons and recorded lectures\n- Practise until the feedback is clean, then earn the Suite's certificate\n- Add another Suite later, or unlock every niche with the Full Suite`,
+        `- Pick the Suite that matches the work you want (the [3-question quiz](/start) helps)\n- Work through its lessons and story videos\n- Practise until the feedback is clean, then earn the Suite's certificate\n- Add another Suite later, or unlock every niche with the Full Suite`,
         `## Frequently asked`,
         `**Do I need experience?** No. Beginners start with the foundations; people from admin, customer service or healthcare often move faster.`,
         `**How long does it take?** It is self-paced, with no batches or fixed schedules. Start any day.`,
@@ -245,9 +255,9 @@ export async function runPromo(env) {
             await db.prepare(`UPDATE growth_windows SET state = 'done' WHERE id = ?`).bind(w.id).run();
             notes.push(`${w.state === 'active' ? 'Ended' : 'Skipped (its time passed)'}: ${w.label || w.kind}`);
         } else if (w.state === 'scheduled' && w.starts_at <= now) {
-            if (w.kind === 'launch') await setLaunch(db, true, { slots: w.slots || undefined, days: Math.max(1, Math.ceil((Date.parse(w.ends_at) - Date.now()) / 86400000)) });
+            if (w.kind === 'launch') await setLaunch(db, true, { slots: w.slots || undefined, days: Math.max(1, Math.ceil((Date.parse(w.ends_at) - Date.now()) / 86400000)), item: w.code || undefined, endsAt: w.ends_at });
             await db.prepare(`UPDATE growth_windows SET state = 'active' WHERE id = ?`).bind(w.id).run();
-            notes.push(`Started: ${w.label || w.kind}${w.code ? ' (' + w.code + ')' : ''}`);
+            notes.push(`Started: ${w.label || w.kind}${w.code ? ' (' + w.code.replace(/^topic:/, '') + ')' : ''}`);
         }
     }
     return { status: 'ok', note: notes.length ? notes.join('; ') : 'No promo window starts or ends now.', changed: notes.length };
@@ -268,14 +278,15 @@ export async function runJob(env, job, { manual = false, request } = {}) {
         else if (job === 'promo') out = await runPromo(env);
         else if (job === 'followup') out = await runFollowThrough(env, base, { manual });   // 🔔 sign-ups with no progress yet (_follow-through.js)
         else if (job === 'learner_mail') out = await runLearnerMail(env, base, { manual });   // 📬 current learners (_learner-mail.js)
+        else if (job === 'outreach') out = await runOutreach(env, base, { manual });   // 📨 law firms (_outreach.js)
         else return { status: 'error', note: 'Unknown job.' };
     } catch (e) { out = { status: 'error', note: e.message }; }
     // (a scheduled promo or nurture run that did nothing is not logged: the log keeps what happened)
     // (and a skip that says the same as the last run today, e.g. "Email is not configured", is logged once a day, not every hour)
     let quiet = !manual && ((job === 'promo' && !out.changed) || (job === 'nurture' && /^No emails due|^Today's cap/.test(out.note))
-        || ((job === 'followup' || job === 'learner_mail') && out.status === 'ok' && !out.changed));
+        || ((job === 'followup' || job === 'learner_mail' || job === 'outreach') && out.status === 'ok' && !out.changed));
     // (the same for the follow-through's errors: a mail service that stays down is one line a day, not one every half hour)
-    if (!manual && !quiet && (out.status === 'skipped' || ((job === 'followup' || job === 'learner_mail') && out.status === 'error'))) {
+    if (!manual && !quiet && (out.status === 'skipped' || ((job === 'followup' || job === 'learner_mail' || job === 'outreach') && out.status === 'error'))) {
         const last = (await jobStates(db)).find((j) => j.job === job);
         quiet = !!last && String(last.lastRun || '').slice(0, 10) === today() && String(last.lastNote || '').replace(/^\[Run now\] /, '') === out.note;
     }
@@ -293,10 +304,10 @@ export async function runScheduled(env, now = new Date()) {
     const out = [];
     // (the sign-up follow-through goes first and the learner emails second: they are short and send email, so they must not
     // wait behind the AI jobs in a tick that the host may cut off: _follow-through.js, _learner-mail.js)
-    const first = (s) => (s.job === 'followup' ? 0 : s.job === 'learner_mail' ? 1 : 2);
+    const first = (s) => (s.job === 'followup' ? 0 : s.job === 'learner_mail' ? 1 : s.job === 'outreach' ? 2 : 3);
     for (const s of [...states].sort((a, b) => first(a) - first(b))) {
         if (!s.enabled) continue;
-        let due = s.job === 'promo' || s.job === 'nurture' || s.job === 'followup' || s.job === 'learner_mail';   // (followup and learner_mail space their own runs)
+        let due = s.job === 'promo' || s.job === 'nurture' || s.job === 'followup' || s.job === 'learner_mail' || s.job === 'outreach';   // (followup and learner_mail space their own runs)
         if (s.job === 'social') due = hour >= settings.social_hour && dayOf(s.lastRun) !== d;
         if (s.job === 'blog') {
             const last = await db.prepare(`SELECT MAX(created_at) AS t FROM growth_blog`).first();

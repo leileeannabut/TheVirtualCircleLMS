@@ -1,0 +1,149 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "id": "q1",
+   "q": "What do you do right after choosing the job?",
+   "options": [
+    "Connect every tool",
+    "Map how a person does it today",
+    "Launch it",
+    "Ask the agent to write its own rules"
+   ],
+   "answer": 1,
+   "why": "Map the steps and the hidden decisions first. If you can't explain a step, it isn't ready."
+  },
+  {
+   "id": "q2",
+   "q": "Which job scores best on the four questions?",
+   "options": [
+    "Refunds, twice a month",
+    "Answering upset customers",
+    "Labeling 60 emails a day",
+    "Paying suppliers"
+   ],
+   "answer": 2,
+   "why": "It's frequent, patterned, quick to check, and easy to undo."
+  },
+  {
+   "id": "q3",
+   "q": "Which two parts of a brief do people most often forget?",
+   "options": [
+    "Limits and stop rules",
+    "Role and goal",
+    "Steps and sources",
+    "Name and logo"
+   ],
+   "answer": 0,
+   "why": "They're the two that keep you out of trouble."
+  },
+  {
+   "id": "q4",
+   "q": "Which goal is written best?",
+   "options": [
+    "\"Handle the inbox.\"",
+    "\"Be helpful with email.\"",
+    "\"Try to keep things tidy.\"",
+    "\"Every new email has a single label by the end of each hour.\""
+   ],
+   "answer": 3,
+   "why": "It says exactly what's true when the job is finished."
+  },
+  {
+   "id": "q5",
+   "q": "The agent only writes drafts. Which permission should it not have?",
+   "options": [
+    "Read email",
+    "Send email",
+    "Create drafts",
+    "Add labels"
+   ],
+   "answer": 1,
+   "why": "Give it the fewest tools. It can't misuse a key it was never given."
+  },
+  {
+   "id": "q6",
+   "q": "When do you write the right answers for your test set?",
+   "options": [
+    "After you see the agent's answers",
+    "Only if it fails",
+    "Before you run the agent",
+    "You don't need them"
+   ],
+   "answer": 2,
+   "why": "If you see its answers first, you'll be tempted to agree with them."
+  },
+  {
+   "id": "q7",
+   "q": "It got 85%, but missed a complaint. What do you decide?",
+   "options": [
+    "Launch. 85% is a good score",
+    "Not ready. Fix the complaint rule and run the whole set again",
+    "Delete the complaint from the test",
+    "Turn on sending"
+   ],
+   "answer": 1,
+   "why": "Weigh the mistakes. One serious miss can cost a customer."
+  },
+  {
+   "id": "q8",
+   "q": "You changed one rule. What do you test?",
+   "options": [
+    "The whole set again",
+    "Only the email that failed",
+    "Nothing",
+    "Only the easy ones"
+   ],
+   "answer": 0,
+   "why": "A new rule can fix one case and break another."
+  },
+  {
+   "id": "q9",
+   "q": "Before: 180 minutes a day. Now: 60 minutes of checking and 15 on the log. How much is saved?",
+   "options": [
+    "180 minutes",
+    "120 minutes",
+    "75 minutes",
+    "105 minutes"
+   ],
+   "answer": 3,
+   "why": "180 - 75 = 105. Always count your checking time."
+  },
+  {
+   "id": "q10",
+   "q": "Where must a person say yes first?",
+   "options": [
+    "Before it reads an email",
+    "Before it adds a label",
+    "Before anything is sent to a customer",
+    "Before it adds a line to the log"
+   ],
+   "answer": 2,
+   "why": "Approve anything that goes out, costs money, or can't be undone."
+  },
+  {
+   "id": "q11",
+   "q": "The agent keeps giving last year's prices. What's the likely cause?",
+   "options": [
+    "The price list it uses is out of date",
+    "The customer is wrong",
+    "It dislikes the new prices",
+    "It has too few tools"
+   ],
+   "answer": 0,
+   "why": "It follows its sources. Check them every month."
+  },
+  {
+   "id": "q12",
+   "q": "What belongs in the weekly report?",
+   "options": [
+    "Only the good news",
+    "The problem, the fix, and what it saved",
+    "A list of every email",
+    "Nothing, unless the client asks"
+   ],
+   "answer": 1,
+   "why": "One problem with its fix shows that someone's in charge."
+  }
+ ]
+}

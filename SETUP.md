@@ -28,8 +28,8 @@ table is created by the Pages Functions the first time it is needed. To set up a
 
 Deploying:
 
-1. It deploys as a **Worker** (Workers & Pages → Create → Import a repository → `team-litigation-lab/TVCLMS`,
-   branch `main`). Project name **`tvclms`** (it must match `name` in `wrangler.toml`).
+1. It deploys as a **Worker** (Workers & Pages → Create → Import a repository → `leileeannabut/TheVirtualCircleLMS`,
+   branch `main`). Project name **`thevirtualcirclelms`** (it must match `name` in `wrangler.toml`).
    Build command: *(empty)*. Deploy command: `npx wrangler deploy`.
    `wrangler deploy` first runs the `[build]` step in `wrangler.toml`, which compiles `functions/` into
    `.wrangler/pages-functions/index.js` (the Worker, started through `scripts/worker-entry.js`, which adds its schedule); the site's files are served as static assets, and
@@ -118,16 +118,23 @@ can go out from the LMS Gmail through a small Google Apps Script, `google/send-m
    (at least 16 letters and numbers).
 3. Back in the editor, choose `checkSetUp` and press **Run**. Allow it to send email as you. A test email arrives.
 4. **Deploy** > **New deployment** > type **Web app**. Execute as **Me**, who has access **Anyone**. Deploy and copy the
-   Web app URL (it ends in `/exec`). Opening it in a browser should say the mail sender is running.
+   Web app URL (it ends in `/exec`). Opening it in a browser says **Ready**, or shows an
+   **Allow** button: press it signed in to the LMS Gmail and tick every box.
 5. In Cloudflare (the `thevirtualcirclelms` Worker > Settings > Variables and Secrets) add two **Secrets**:
    `GMAIL_SCRIPT_URL` (the `/exec` URL) and `GMAIL_SCRIPT_SECRET` (the same password as `SECRET`).
    Optional: `EMAIL_FROM_NAME` (the name people see; default "The Virtual Circle") and `EMAIL_REPLY_TO`.
 
 If an email shows **not sent** in Financials > Monitor, its status says which step to fix. To check the address yourself, open
-`GMAIL_SCRIPT_URL` in a private browser window: it must show "The Virtual Circle mail sender is running" without a sign-in.
+`GMAIL_SCRIPT_URL` in a browser: it must say **Ready** without a sign-in (an **Allow** button means Google still needs your permission).
 
 A free Gmail account sends to about 100 people a day. The site keeps 15 of them for payment emails; when the day is
 used up the rest simply wait and go out the next day (the Growth page says so; it is not an error). If Postmark
 (`POSTMARK_SERVER_TOKEN` and `EMAIL_FROM`) is ever set, it is used instead. After editing the script, publish it again
 with **Deploy** > **Manage deployments** > edit > **New version** (the URL stays the same).
+
+### Law firm emails (a separate Gmail)
+
+Growth > **Law firms** writes to the law firms you add, from its own Gmail, so trainee emails keep their good name. Make a new Gmail,
+then follow the steps at the top of `google/outreach-mail.gs`: `OUTREACH_SCRIPT_URL` and `OUTREACH_SCRIPT_SECRET` in Cloudflare. In the LMS,
+save your name and postal address in the Law firms tab and press **Send me a test**. Nothing goes out before all of that is done.
 
