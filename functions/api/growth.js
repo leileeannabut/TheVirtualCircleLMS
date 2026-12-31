@@ -17,7 +17,7 @@ import { ensureGrowthTables, getSettings, putSetting, cleanSettings, jobStates, 
 import { tickMinutes } from '../_growth-tick.js';
 import { runJob, aiAvailable } from '../_growth-jobs.js';
 import { marketingConfigured } from '../_email.js';
-import { cleanCode, isPaying, setLaunch } from '../_promo.js';
+import { cleanCode, isPaying, setLaunch, launchable } from '../_promo.js';
 
 const noCache = { 'Cache-Control': 'no-store' };
 
@@ -93,6 +93,9 @@ export async function onRequestPost({ request, env }) {
                 const owner = code && await db.prepare(`SELECT username FROM referral_codes WHERE code = ?`).bind(code).first().catch(() => null);
                 if (!owner || !(await isPaying(db, owner.username).catch(() => false))) return json({ success: false, error: 'That is not a working referral code (it must belong to a paying member).' }, 400, noCache);
             } else {
+                code = String(body.item || '');   // (for a launch window: the Suite it gives away)
+                if (!launchable(code) || !(await db.prepare(`SELECT 1 FROM topics WHERE key = ?`).bind(code.slice(6)).first().catch(() => null)))
+                    return json({ success: false, error: 'Choose the paid Suite to give away in this window.' }, 400, noCache);
                 slots = body.slots == null || body.slots === '' ? null : parseInt(body.slots, 10);
                 if (slots != null && !(slots >= 1 && slots <= 10000)) return json({ success: false, error: 'Slots is a number from 1 to 10000.' }, 400, noCache);
                 const clash = await db.prepare(`SELECT 1 FROM growth_windows WHERE kind = 'launch' AND state <> 'done' AND starts_at < ? AND ends_at > ?`).bind(new Date(e).toISOString(), new Date(s).toISOString()).first();

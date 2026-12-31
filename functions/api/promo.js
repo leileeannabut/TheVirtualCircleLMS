@@ -10,10 +10,10 @@
 //   START { slots, days } / STOP     Master: switch the launch promo on (the window counts from now) or off
 import { json, requireSession, logActivity, isMaster, connectionKey } from '../_utils.js';
 import { ensureTables, itemInfo, setAccess } from './payments.js';
-import { ensurePromoTables, launchState, isPaying, codeOf, cleanCode, offerFor, nextMilestone, LAUNCH_ITEM, HALF_AT, FREE_AT, FRIEND_PCT } from '../_promo.js';
+import { ensurePromoTables, launchState, isPaying, codeOf, cleanCode, offerFor, nextMilestone, launchable,  HALF_AT, FREE_AT, FRIEND_PCT } from '../_promo.js';
 
 const noCache = { 'Cache-Control': 'no-store' };
-const pub = (l) => ({ on: l.on, endsAt: l.endsAt, left: l.left, slots: l.slots, days: l.days });
+const pub = (l) => ({ on: l.on, endsAt: l.endsAt, left: l.left, slots: l.slots, days: l.days, name: l.name });
 
 async function mine(db, username) {
     const paying = await isPaying(db, username);
@@ -70,7 +70,7 @@ export async function onRequestPost({ request, env }) {
             if (!owner || !(await isPaying(db, owner.username))) return json({ success: false, error: 'That referral link is not valid.' }, 404);
             if (owner.username === me.username) return json({ success: false, error: 'That is your own referral link.' }, 409);
             if (await db.prepare(`SELECT 1 FROM referrals WHERE referred = ?`).bind(me.username).first()) return json({ success: true, already: true });
-            if (await db.prepare(`SELECT 1 FROM payments WHERE username = ? AND status = 'Verified' AND amount > 0`).bind(me.username).first())
+            if (await db.prepare(`SELECT 1 FROM payments WHERE username = ? AND status = 'Verified' AND amount > 0 AND item NOT LIKE 'session:%'`).bind(me.username).first())
                 return json({ success: false, error: 'Referral links are for new members, before their first paid Suite.' }, 409);
             // no referral loops: someone you referred can't refer you
             if (await db.prepare(`SELECT 1 FROM referrals WHERE referred = ? AND referrer = ?`).bind(owner.username, me.username).first())
@@ -85,7 +85,7 @@ export async function onRequestPost({ request, env }) {
             const item = String(body.item || ''), info = await itemInfo(db, item);
             if (!info) return json({ success: false, error: 'Choose a Suite.' }, 404);
             const launch = await launchState(db), offer = await offerFor(db, me.username, item, launch);
-            if (!offer || offer.pct < 100) return json({ success: false, error: launch.started && item === LAUNCH_ITEM && !launch.on ? 'The launch promo has ended: all free slots are taken.' : 'This Suite is not free for you.' }, 409);
+            if (!offer || offer.pct < 100) return json({ success: false, error: launch.started && item === launch.item && !launch.on ? 'The launch promo has ended: all free slots are taken.' : 'This Suite is not free for you.' }, 409);
             if (offer.kind === 'launch') {
                 // One free launch slot per connection a day (PROMO_CLAIMS_PER_CONNECTION, default 1). Anyone can make a
                 // trainee account now with no approval step, so without this one person could sign up again and again
@@ -126,6 +126,9 @@ export async function onRequestPost({ request, env }) {
         if (body.action === 'START' || body.action === 'STOP') {
             const rows = [['promo_start', body.action === 'START' ? new Date().toISOString() : '']];
             if (body.action === 'START') {
+                const item = String(body.item || ''), info = launchable(item) ? await itemInfo(db, item) : null;
+                if (!info) return json({ success: false, error: 'Choose a paid Suite to give away. (A Suite that is already free for everyone cannot be the offer.)' }, 400);
+                rows.push(['promo_item', item], ['promo_ends', '']);
                 const slots = parseInt(body.slots, 10), days = parseInt(body.days, 10);
                 if (body.slots != null && !(slots >= 1 && slots <= 10000)) return json({ success: false, error: 'Slots is a number from 1 to 10000.' }, 400);
                 if (body.days != null && !(days >= 1 && days <= 365)) return json({ success: false, error: 'Days is a number from 1 to 365.' }, 400);

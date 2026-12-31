@@ -14,6 +14,7 @@ import { json, logActivity, createSessionToken, sessionCookie, SESSION_MAX_SECON
 import { ensureGuestTables, recordGuestAccount, cleanGuestBatch, cleanGuestName, guestUsername, parseFullName } from '../_guest.js';
 import { readPortalTicket, portalOnly, portalSecret, adminPasswordsSet, useTicketOnce } from '../_portal.js';
 import { trainerUser, adminPortalUser } from './login.js';
+import { stillAllowed } from '../_still.js';
 
 const normName = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[.,]/g, ' ').replace(/\s+/g, ' ').trim();
 function nameVariants(u) {
@@ -88,6 +89,7 @@ export async function onRequestPost({ request, env }) {
         if (admin.user_type !== 'Admin' || admin.status !== 'Approved') return json({ success: false, error: BLOCKED[admin.status] || 'This trainer account isn\'t available. Please contact the Master Account.' }, 403);
         return signIn(env, admin, { viaPortal: true, admin: true });
     }
+    if (!(await stillAllowed(env, `${who.first} ${who.last}`, who.batch, true))) return json({ success: false, error: BLOCKED.Revoked }, 403);
     await shortenOldBatchIds(db);
 
     let user, guest = false;

@@ -10,18 +10,19 @@ THE VIRTUAL CIRCLE VA BOOTCAMP (the portal the learner is using)
 - Lessons: slide decks with speaker notes ("Notes" button, or "Read as text" on the lesson card). Each lesson ends with a Practical
   (hands-on practice in a simulator, opened by a button on the slide) and then a Knowledge Check (questions graded by the portal,
   saved to the learner's record; pass mark is usually 80%; they can retake it and their best score counts).
-- REALeX (/simulators.html): the home of every practice simulator. Skills Lab (each lesson's Practical), Phone Room (mock calls on the training
+- REALeX (/simulators.html): the home of every practice simulator. Skills Lab (each lesson's Practical; it opens when its lesson is unlocked), Phone Room (mock calls on the training
   phone, RING CIRCLE), Text Thread Lab, Follow-Up Takeover, Schedule Board, Mail Sorting Room, Letter Workbench, Folder Blueprint,
   Records Chase, Packet Assembly (Case Management and Medsum & Demand only), Due Date Workshop and Filing Counter.
   Simulator scores are saved to the learner's record. "My Feedback" on the REALeX page shows their evaluations.
 - CASE CIRCLE: the practice case management system, opened from Practice tools on the Training Hub or from REALeX.
 - Client management systems, one for each niche, each with free practice and 8 graded tasks: Lead, Petition, Matter, Lien,
-  Claimant, Estate, Decree, Mark, Closing, Client, Campaign, Site, Ledger, Realty, Order, Support and Care Circle. Open them
+  Claimant, Estate, Decree, Mark, Closing, Client, Campaign, Site, Ledger, Realty, Order, Support, Care, Lemon and Talent Circle. Open them
   from Practice tools on the Training Hub or from REALeX.
 - VAult: the library of SOPs, videos and know-how, opened from the portal (no second sign-in).
 - Flash Cards (/flashcards.html): daily practice of key terms.
 - Blueprint (/blueprint.html): a short tour of the portal.
-- Free Career Upskill lessons (Communication Mastery Suite): articulation, executive presence, interviews, landing a client.
+- Free for every trainee: the VA Foundational Suite (12 lessons for beginners) and the Communication Mastery Suite (articulation, executive
+  presence, interviews, landing a client).
 - One sign-in: learners sign in once at the portal and open every program and tool from it.
 - Choose your work: the Front Desk asks what work a trainee wants to do, and the first lesson of that one Suite opens free. It can be changed until that lesson is opened. After that, the rest of the Suite is unlocked by paying for it.
 - Welcome video: a five-minute video of how everything works. It opens the first time a trainee signs in, and stays in the welcome box at the top of the Training Hub.

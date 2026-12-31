@@ -25,7 +25,8 @@
    away), because those are the training content rather than a delay. Turned off, the business-day
    clock behaves as it always did. */
 (function () {
-const E = Sim.esc, KEY = 'TVC_RECORDS_V1', SC = MR_SCENARIO;
+let KEY = 'TVC_RECORDS_V1';
+const E = Sim.esc, SC = MR_SCENARIO;
 // The case file this collection belongs to: the platform the trainee opened the simulator from.
 let DEST = MRDocs.dest();
 (function styles() { const s = document.createElement('style'); s.textContent = MRDocs.css; document.head.appendChild(s); })();
@@ -44,11 +45,12 @@ const hadTime = (from, n) => S.sameDay || S.today >= bd(from, n);
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
 function fresh() {
-    return { today: SC.start, startedOn: SC.start, goal: SC.goal, sameDay: true, seq: 0, requests: [], tab: 'requests', open: null,
+    return { today: SC.start, startedOn: SC.start, shift: MR_CLOCK.pinned ? null : MR_CLOCK.today, goal: SC.goal, sameDay: true, seq: 0, requests: [], tab: 'requests', open: null,
         auth: { signed: false, sentOn: null, signedOn: null, reviewed: null }, psychAuth: { exists: false, sentOn: null, signedOn: null },
         revealed: {}, log: [], finished: null, draft: null };
 }
-let S = (() => { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.requests) return Object.assign(fresh(), s); } catch (e) {} return fresh(); })();
+const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.requests) return Object.assign(fresh(), s, { shift: MR_CLOCK.shiftOf(s) }); } catch (e) {} return fresh(); };
+let S = fresh();   // (whose work this is, is known once the session is: see the foot of this file)
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const req = (no) => S.requests.find(r => r.no === no);
 const note = (r, text, kind) => r.events.push({ date: S.today, text, kind: kind || 'info' });
@@ -215,6 +217,8 @@ function score() {
     const flagged = new Set(S.requests.flatMap(r => r.flags || []));
     const real = MR_FINDINGS.filter(f => f.real), hits = real.filter(f => flagged.has(f.id)).length, decoys = MR_FINDINGS.filter(f => !f.real && flagged.has(f.id)).length;
     add('Problems spotted in the records', 15 * hits / real.length - 2 * decoys, 15, `${hits} of ${real.length} real problems flagged${decoys ? `; ${decoys} false alarm(s)` : ''}.` + (hits < real.length ? ' Missed: ' + real.filter(f => !flagged.has(f.id)).map(f => f.text).join(' ') : ''));
+    // nothing sent yet: "no mistakes made" isn't work done
+    if (!firstSub) out.forEach(x => { if (x.got && x.label !== 'HIPAA authorization fixed before sending requests') { x.got = 0; x.detail = 'No request has gone out yet.'; } });
     const total = Math.round(out.reduce((a, x) => a + x.got, 0));
     return { total, items: out };
 }
@@ -478,10 +482,14 @@ window.MR = {
                                              : 'Same-day receipt off: the providers answer over the following business days again.' });
         settle(); save(); render();
     },
-    restart() { if (!confirm(`Start the records collection over from ${LR.fmt(SC.start)}?`)) return; const keep = S.sameDay; S = fresh(); S.sameDay = keep; save(); render(); }
+    restart() { if (!confirm(`Start the records collection over from ${LR.fmt(SC.start)}?`)) return; const keep = S.sameDay; S = Object.assign(fresh(), { sameDay: keep }); save(); if (!MR_CLOCK.pinned && MR_CLOCK.today !== MR_CLOCK.shift) { location.reload(); return; } render(); }
 };
 
 // A new tab (a course's link opens with noopener, or a bookmark) has the cookie but no copy of the session: ask who is
 // signed in before the first render, so the heartbeat starts and a signed-in trainee practices as their own account.
-Sim.restore().then(() => { document.getElementById('topbar').innerHTML = Sim.topbar('records'); catchUp(); settle(); save(); render(); });
+Sim.restore().then(() => {
+    KEY = Sim.ownKey(KEY); S = load();   // (each person's own collection on a shared browser)
+    // the case file is drawn from the dates of the collection it belongs to: if this page read another one's (someone else's, or none), read again
+    if (!MR_CLOCK.pinned && S.shift != null && S.shift !== MR_CLOCK.shift && sessionStorage.getItem('TVC_RECORDS_AGAIN') !== KEY + S.shift) { try { sessionStorage.setItem('TVC_RECORDS_AGAIN', KEY + S.shift); } catch (e) { /* no storage: as it is */ } save(); location.reload(); return; }
+    document.getElementById('topbar').innerHTML = Sim.topbar('records'); catchUp(); settle(); save(); render(); });
 })();

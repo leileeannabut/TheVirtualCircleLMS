@@ -30,7 +30,7 @@ const DK_CASES = [
                  { role: 'Defendant', name: 'Robert W. Smith', counsel: 'Defense counsel for Aggressive Casualty (insurer)' } ],
       entries: [
         { seq: 1, date: '2026-05-04', type: 'Complaint', filedBy: 'Plaintiff', desc: 'COMPLAINT for Damages (Motor Vehicle — Personal Injury) filed by John Doe. Summons issued. (SUPERSEDED by the First Amended Complaint)' },
-        { seq: 2, date: '2026-05-26', type: 'Answer', filedBy: 'Defendants', desc: 'ANSWER and Affirmative Defenses filed by Apex Delivery Services, Inc. and Robert W. Smith. No seatbelt defense pleaded.' }
+        { seq: 2, date: '2026-05-26', type: 'Answer', filedBy: 'Defendant Apex', desc: 'ANSWER and Affirmative Defenses filed by Apex Delivery Services, Inc. (Robert W. Smith not yet served.) No seatbelt defense pleaded.' }
       ] },
     // The five cases from the Virtual Circle docket registry prototype (practice records).
     { id: 'c1', caseNumber: '2:26-cv-01452-PI', court: 'U.S. District Court — District of Metro State (Training)', caption: 'Renfield Holdings LLC v. Marsh & Doyle Logistics, Inc.', type: 'Civil — Contract', nature: '190 Contract: Other', cause: '28:1332 Diversity — Breach of Contract', jury: 'Plaintiff', judge: 'Hon. P. Ibarra', filed: '2026-02-03', status: 'Active', method: 'frcp',
@@ -86,7 +86,7 @@ const DK_ASSIGNMENTS = [
           docket: { type: 'Return of Service', date: '2026-03-03' },
           deadlines: [ { key: 'answer', label: "Defendant's answer due (watch for default)", rule: 'answer', trigger: '2026-03-02', service: 'personal' } ] },
         { id: 'h2', kind: 'NEF', received: '2026-04-03', from: 'cmecf@metro.uscourts.training', subject: 'Activity in Case 2:26-cv-00318-PI — Motion to Dismiss',
-          body: 'Notice of Electronic Filing\n\nThe following transaction was entered by Lee, Morgan on 4/3/2026 at 4:52 PM CDT and filed on 4/3/2026.\nDocument Number: 4\n\nDocket Text:\nMOTION to Dismiss for Failure to State a Claim by Tri-County Transit Authority. (Attachments: # 1 Memorandum in Support, # 2 Proposed Order)(Lee, Morgan)\n\nNotice has been electronically mailed to: A. Rivera, Morgan Lee',
+          body: 'Notice of Electronic Filing\n\nThe following transaction was entered by Lee, Morgan on 4/3/2026 at 4:52 PM CDT and filed on 4/3/2026.\nDocument Number: 4\n\nDocket Text:\nMOTION to Dismiss for Failure to State a Claim by Tri-County Transit Authority, within the parties\' stipulated extension of its time to respond. (Attachments: # 1 Memorandum in Support, # 2 Proposed Order)(Lee, Morgan)\n\nNotice has been electronically mailed to: A. Rivera, Morgan Lee',
           docket: { type: 'Motion to Dismiss', date: '2026-04-03' },
           deadlines: [ { key: 'opp', label: 'Our opposition to the Motion to Dismiss', rule: 'opposition', trigger: '2026-04-03', service: 'electronic' } ] },
         { id: 'h3', kind: 'NEF', received: '2026-04-10', from: 'cmecf@metro.uscourts.training', subject: 'Activity in Case 2:26-cv-00318-PI — Notice of Hearing on Motion',

@@ -12,6 +12,7 @@
 // no run holds the lock (or its lock has gone stale after LOCK_MINUTES) and the last run is old enough.
 import { runScheduled } from './_growth-jobs.js';
 import { getSettings, putSetting } from './_growth.js';
+import { relinkResults } from './_people.js';
 
 const LOCK_MINUTES = 10;
 
@@ -46,6 +47,7 @@ export async function maybeTick(env, { by = 'site', minMinutes, origin = '' } = 
             const s = await getSettings(db);
             if (!s.canonical_url && !s.seen_origin) await putSetting(db, 'seen_origin', origin);
         }
+        await relinkResults(env).catch((e) => console.error('practice results not re-linked', e));   // (practice scores filed under a name instead of an account)
         return { ran: true, jobs: await runScheduled(env) };
     }
     finally { await releaseTick(db).catch(() => {}); }

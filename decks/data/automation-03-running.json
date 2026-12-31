@@ -6,11 +6,108 @@
  "slides": [
   {
    "layout": "cover",
-   "kicker": "Automation Upskill Suite",
-   "title": "Automation for VAs",
-   "subtitle": "Templates, Upkeep & Showing the Savings",
+   "kicker": "Automation Suite · Lesson 3",
+   "title": "A Very Quiet Monday",
+   "art": {
+    "who": "priya"
+   },
+   "subtitle": "Looking after it: no errors, no alarms, and nine families waiting",
    "blocks": [],
-   "notes": "Welcome to lesson three. A workflow isn't a painting that you hang on a wall. It's more like a plant. Today you'll learn to look after it, to stay calm when it breaks, and to use templates for the work that can't be automated. And we'll finish by showing Priya what it's worth."
+   "part": "It’s so quiet",
+   "notes": "Welcome to the last automation lesson. It's Monday, and it's lovely and quiet at Bright Path. The robot's running. There isn't one error. And nine families have filled in the form, and they're sitting at home, and they're wondering why nobody's written to them. By the end of this lesson, you'll know how to write a template that sounds like a person. You'll know how to look after a robot in ten minutes a week. You'll know what to do first when it breaks. You'll know how to keep it safe, and how to hand it over. You'll know how to tell a client what it's really worth. And you'll know how nine families disappeared without one error."
+  },
+  {
+   "layout": "content",
+   "kicker": "The mystery",
+   "title": "Not One Error",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "a-very-quiet-monday",
+     "title": "Where did nine families go?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you where the families went, stop and take a guess."
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Where Did They Go?",
+   "ask": "Nine families filled in the form on Monday. There’s no email, no row, and no error.",
+   "options": [
+    {
+     "text": "The emails went to spam",
+     "say": "Hold on to that. It happens a lot. But then there’d be nine rows in the list. Are there?"
+    },
+    {
+     "text": "The robot made a mistake",
+     "say": "Hold on to that. It writes down all its mistakes. There aren’t any!"
+    },
+    {
+     "text": "The robot didn’t do anything",
+     "say": "Hold on to that. Then wouldn’t it say so? Who tells you that nothing’s happened?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So where did they go? Did the emails go to spam? Did the robot make a mistake? Or did it not do anything? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "kicker": "Automation, Lesson 3",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "One mother’s called. There are eight more who haven’t. Some of them are filling in somebody else’s form."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. How do you sound like a person?",
+      "2. Why do they break?",
+      "3. What do you do first?",
+      "4. What does it need to know?",
+      "5. What’s it worth?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. One mother's called. There are eight more who haven't. And some of them are filling in somebody else's form. There are five clues. How do you sound like a person? Why do they break? What do you do first? What does it need to know? And what's it worth?"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 3",
+   "title": "Dear Valued Parent",
+   "place": "Manila · Tuesday, March 3",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Priya’s old template says, “Dear Valued Parent.” Mia reads it to her mother."
+    },
+    {
+     "type": "p",
+     "text": "“Who’s it for?” asks her mother. “Everybody,” says Mia. “Then it isn’t for me,” says her mother."
+    }
+   ],
+   "notes": "It's two weeks earlier, and Mia's tidying Priya's templates. And the first one starts, Dear Valued Parent. And she reads it out loud to her mother, who's peeling something. Who's it for, says her mother. It's for everybody, says Mia. Then it isn't for me, says her mother. And she goes on peeling. And she's right! So Mia keeps the part that's always the same. And at the top, she leaves a hole. It's only one line, and it says, one personal line, in big letters, so that nobody can miss it. How did the science fair go? Is his arm better? It takes ten seconds. And it's the only line that anybody ever remembers.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Dear Valued PARENT…"
+    },
+    {
+     "who": "mia",
+     "text": "“Then it isn’t for me,” says my mother."
+    }
+   ],
+   "part": "Clue 1: How do you sound like a person?"
   },
   {
    "layout": "content",
@@ -32,31 +129,6 @@
     }
    ],
    "notes": "By the end of this lesson, you'll be able to do the following. Write templates that don't sound like templates. Check your automations in ten minutes a week. Handle a failure in the right order. Report the savings honestly, and hand it over."
-  },
-  {
-   "layout": "content",
-   "kicker": "Automation for VAs",
-   "title": "Agenda",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "1. Templates: The Other Half",
-      "2. Look After It",
-      "3. Privacy, and the Exit",
-      "4. Show What It's Worth",
-      "Practical, Knowledge Check and Key Takeaways"
-     ]
-    }
-   ],
-   "notes": "There are 4 parts today. Templates: The Other Half. Look After It. Privacy, and the Exit. Show What It's Worth. Then you'll practice, and check what you remember."
-  },
-  {
-   "layout": "section",
-   "title": "Part 1: Templates: The Other Half",
-   "blocks": [],
-   "notes": "Not everything can run by itself. But hardly anything has to start from a blank page.",
-   "kicker": "Automation for VAs"
   },
   {
    "layout": "content",
@@ -143,11 +215,57 @@
    "kicker": "Automation for VAs"
   },
   {
-   "layout": "section",
-   "title": "Part 2: Look After It",
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "The Hole",
+   "ask": "You send a template. The parent gets, “Hi [NAME], I hope that [ONE PERSONAL LINE].” What do you change?",
+   "options": [
+    {
+     "text": "Stop using templates",
+     "say": "And spend four minutes on each one again? No! Fix the hole."
+    },
+    {
+     "text": "Keep the gaps in CAPITALS, and read it once before you press send",
+     "say": "Capitals shout at you. That’s what they’re for.",
+     "ok": true
+    },
+    {
+     "text": "Take out the gaps",
+     "say": "Then nobody’s name is wrong. And nobody’s name is there."
+    }
+   ],
    "blocks": [],
-   "notes": "Automations fail quietly. That's what makes them dangerous.",
-   "kicker": "Automation for VAs"
+   "notes": "You send a template. And the parent gets, hi, name, I hope that, one personal line. So what do you change?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 3",
+   "title": "The Mother on the Phone",
+   "place": "New York · Wednesday, March 18, 9:30 AM",
+   "art": {
+    "who": "priya",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“I filled it in on Monday,” says the mother. “Don’t you want us?”"
+    },
+    {
+     "type": "p",
+     "text": "Mia looks at the page. No errors. She looks again. When did it last DO anything? SUNDAY."
+    }
+   ],
+   "notes": "And now it's Wednesday, and there's a mother on the phone. I filled it in on Monday, she says. Don't you want us? And Priya says, of course we do! And she calls Mia. And Mia opens the page, and there are no errors. It's as clean as a plate. And she nearly says, it's fine. And then she stops, and she thinks about her uncle's old dog. It was a wonderful guard dog. It never barked. And one day they found out why. It was asleep. So she doesn't look at the errors. She looks at the last time that it did anything at all. And it was Sunday.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "It NEVER barked. It was ASLEEP."
+    }
+   ],
+   "part": "Clue 2: Why do they break?"
   },
   {
    "layout": "content",
@@ -214,6 +332,58 @@
    "kicker": "Automation for VAs"
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "No Errors",
+   "ask": "It’s your weekly check. There are no errors. Are you finished?",
+   "options": [
+    {
+     "text": "Yes. No errors, no problem",
+     "say": "It’s what the dog’s owner said."
+    },
+    {
+     "text": "No. You count: forms in, rows added, emails sent. Do they match?",
+     "say": "Silence isn’t proof. Counting is.",
+     "ok": true
+    },
+    {
+     "text": "Yes, but you feel a bit worried",
+     "say": "That’s a good feeling. Now do something with it."
+    }
+   ],
+   "blocks": [],
+   "notes": "It's your weekly check, and there are no errors. So are you finished?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 3",
+   "title": "Don’t Touch It",
+   "place": "Manila · Wednesday, March 18, 9:45 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia knows how to fix it. It’s one button. Her hand’s already moving."
+    },
+    {
+     "type": "p",
+     "text": "“Who’s waiting?” asks Grace, on the phone. Mia’s hand stops."
+    }
+   ],
+   "notes": "Mia knows what's wrong now. And it's one button! Her hand's already on its way. And she's got Grace on the phone, just by chance. Who's waiting, says Grace. And Mia's hand stops. When I was a girl, says Grace, the bus broke down, in the snow. And the driver got out, and he looked at the engine for an hour. And he was a very good driver. And we were all still on the bus. So Mia takes her hand away. And she makes a list of nine names. And she writes to all nine of them herself, with one personal line. And then she presses the button.",
+   "say": [
+    {
+     "who": "grace",
+     "text": "We were all still ON the bus, dear."
+    }
+   ],
+   "part": "Clue 3: What do you do first?"
+  },
+  {
    "layout": "content",
    "title": "When It Breaks: Five Steps",
    "blocks": [
@@ -274,37 +444,59 @@
    "notes": "Picture it as a line of boxes. First: Stop it: If it's doing harm. List who's affected. Help them by hand. Fix the cause: Run every test again. Last: Tell the client: Add a check. People first, then the machine."
   },
   {
-   "layout": "content",
-   "title": "Worked Example: The Quiet Monday",
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "It’s Sending Doubles",
+   "ask": "It’s sending every family the same email, again and again. What’s first?",
+   "options": [
+    {
+     "text": "Find out why",
+     "say": "While you’re finding out, Mr. Lee’s had fourteen."
+    },
+    {
+     "text": "Switch it off. Then see who’s got them",
+     "say": "If it’s hurting people, stop it first. That’s why there’s a switch.",
+     "ok": true
+    },
+    {
+     "text": "Write to everybody to say sorry",
+     "say": "Now they’ve got fifteen. Stop it first!"
+    }
+   ],
+   "blocks": [],
+   "notes": "It's sending every family the same email, again and again. So what do you do first?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 3",
+   "title": "Everything, Just in Case",
+   "place": "Manila · Thursday, March 19",
+   "art": {
+    "who": "mia"
+   },
    "blocks": [
     {
      "type": "p",
-     "text": "\"Hi Priya, the welcome emails stopped on Monday, because the connection expired. Nine families were affected. I've written to all nine this morning, and it's working again. I've added an alert, so I'll know within an hour next time.\""
+     "text": "The form asks for the child’s medicines. The robot carries that to the list, and to the email, and to a chart that nobody opens."
     },
     {
-     "type": "callout",
-     "text": "What, who, fixed, prevented."
+     "type": "p",
+     "text": "“Why?” asks Mia. “Just in case,” says Priya."
     }
    ],
-   "notes": "Let's walk through it. Forms since Monday: nine. Emails sent: zero. The history says, connection expired. Mia writes nine emails by hand in half an hour. Then she connects the account again, and runs the five tests. Then she tells Priya. Nine families waited up to two days. All of them have their welcome now. The connection had expired. I'll get a message next time. Three minutes to read, and no panic.",
-   "check": {
-    "q": "Emails have failed for two days, and 9 families are waiting. What's first?",
-    "options": [
-     "Write to the nine families",
-     "Redesign the workflow",
-     "Find out who changed the password"
-    ],
-    "answer": 0,
-    "why": "People come first. The machine can wait half an hour."
-   },
-   "kicker": "Automation for VAs"
-  },
-  {
-   "layout": "section",
-   "title": "Part 3: Privacy, and the Exit",
-   "blocks": [],
-   "notes": "Two things that make you look like a professional, and that almost nobody does.",
-   "kicker": "Automation for VAs"
+   "notes": "While she's in there, Mia finds something else. The form asks if the child takes any medicine. It's a good question, and the tutor needs to know. But the robot takes that answer, and it carries it to the list. And then to the email tool. And then to a chart, that nobody's opened since January. Why, asks Mia. Just in case, says Priya. And Mia thinks about it. In case of what? If somebody opened that chart by mistake, they'd know something about a little boy that his friends don't know. So she takes it out of three places, and she leaves it in one. And she writes a page that says where everything is. In case of boats.",
+   "say": [
+    {
+     "who": "priya",
+     "text": "Just in CASE."
+    },
+    {
+     "who": "mia",
+     "text": "In case of WHAT?"
+    }
+   ],
+   "part": "Clue 4: What does it need to know?"
   },
   {
    "layout": "content",
@@ -361,11 +553,56 @@
    "kicker": "Automation for VAs"
   },
   {
-   "layout": "section",
-   "title": "Part 4: Show What It's Worth",
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "What Does the Email Need?",
+   "ask": "The step sends a welcome email. Which fields does it need?",
+   "options": [
+    {
+     "text": "All of them. It’s easier",
+     "say": "It’s easier today. It’s a very hard phone call later."
+    },
+    {
+     "text": "Name, email address, subject, and the lesson time",
+     "say": "It’s all that’s in the email. So it’s all that it gets.",
+     "ok": true
+    },
+    {
+     "text": "Just the email address",
+     "say": "“Dear Valued Parent.” We’ve talked about this."
+    }
+   ],
    "blocks": [],
-   "notes": "You've saved hours. Say so, in a way that Priya can feel.",
-   "kicker": "Automation for VAs"
+   "notes": "The step sends a welcome email. So which fields does it need?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 3",
+   "title": "Seven Hours",
+   "place": "Manila · Tuesday, March 31",
+   "art": {
+    "who": "mia",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It’s the monthly note. 108 emails, 4 minutes each. “Seven hours!” writes Mia."
+    },
+    {
+     "type": "p",
+     "text": "She looks at it. She thinks about that Wednesday. She takes a bit off."
+    }
+   ],
+   "notes": "It's the last day of March, and Mia's writing her note. It was a hundred and eight emails, and it's four minutes each. That's over seven hours! And she writes it down, and it looks wonderful. And then she thinks about that Wednesday. And the ten minutes that she spends on it each week. That's time, too. Nobody would ever know. But she'd know. So she takes off fifty-two minutes, and she writes, about six. And it's a smaller number, and it's a better one, because it's true. And then she thinks, six hours of what? What did Priya do with them? And that's the line that she puts first.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Nobody would know. But I’D know."
+    }
+   ],
+   "part": "Clue 5: What’s it worth?"
   },
   {
    "layout": "content",
@@ -421,6 +658,134 @@
    "kicker": "Automation for VAs"
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Which One Would You Read?",
+   "ask": "It’s the first line of your monthly note. Which one?",
+   "options": [
+    {
+     "text": "“The workflow executed 108 times with a 100% success rate.”",
+     "say": "It didn’t. And Priya’s fallen asleep."
+    },
+    {
+     "text": "“108 families heard from you in 5 minutes. It used to be the next day.”",
+     "say": "It’s about them, and not about the robot. Now she’ll read line two.",
+     "ok": true
+    },
+    {
+     "text": "“I worked very hard this month.”",
+     "say": "You did! Show her what changed."
+    }
+   ],
+   "blocks": [],
+   "notes": "It's the first line of your monthly note. So which one do you choose?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "Your turn",
+   "title": "Tell Priya",
+   "ask": "On Sunday night, the connection to the email account expired. So since Monday, nothing’s run. Nine families were waiting. You’ve written to all nine, it’s working, and you’ve added an alert. Turn all four lights green.",
+   "to": "Priya",
+   "start": "Hi Priya, ",
+   "checks": [
+    {
+     "label": "What happened",
+     "any": "(connection|expired|stopped|didn.t run|nothing ran|not running)"
+    },
+    {
+     "label": "Who it touched",
+     "any": "(nine|\\b9\\b)"
+    },
+    {
+     "label": "They’ve been looked after",
+     "any": "(written|wrote|emailed|called|contacted|replied)"
+    },
+    {
+     "label": "It won’t be quiet next time",
+     "any": "(alert|alarm|warn|next time|check|tell me|count)"
+    }
+   ],
+   "model": "the welcome emails stopped on Sunday night, because the connection expired. So nothing ran, and that’s why there weren’t any errors. Nine families were waiting. I’ve written to all nine myself, and it’s working again. I’ve added an alert, so next time I’ll know in an hour.",
+   "blocks": [],
+   "notes": "Now it's your turn. Tell Priya. Say what happened, and who it touched. Say that they've been looked after. And say what's different now, so that it won't be quiet next time. Nothing that you type here is sent or saved.",
+   "done": "“Thank you for telling me ALL of it,” writes Priya.",
+   "part": "What Mia did, and your turn"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 3",
+   "title": "The Answer",
+   "place": "Manila · Wednesday, March 18",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The robot didn’t make a mistake. It didn’t do ANYTHING. On Sunday night, its key stopped working."
+    },
+    {
+     "type": "p",
+     "text": "To have an error, you have to try. It was asleep, like the dog."
+    }
+   ],
+   "notes": "So here's the answer. The robot didn't do anything at all. The connection's like a key, and keys run out. And on Sunday night, that one did. So on Monday, a form came in, and nobody opened the door. And another one. And there were nine of them, by Wednesday. And there wasn't one error, because to make a mistake, you've got to try. It wasn't broken. It was asleep. And the page was as clean as a plate, because nobody had eaten. So now there's a new line in Mia's ten minutes. She doesn't only look for errors. She counts. How many came in? How many went out? And if it's quiet, she asks it, are you awake?",
+   "say": [
+    {
+     "who": "mia",
+     "text": "To make a mistake, you’ve got to TRY."
+    }
+   ],
+   "mood": "win"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: The Quiet Monday",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "\"Hi Priya, the welcome emails stopped on Monday, because the connection expired. Nine families were affected. I've written to all nine this morning, and it's working again. I've added an alert, so I'll know within an hour next time.\""
+    },
+    {
+     "type": "callout",
+     "text": "What, who, fixed, prevented."
+    }
+   ],
+   "notes": "Let's walk through it. Forms since Monday: nine. Emails sent: zero. The history says, connection expired. Mia writes nine emails by hand in half an hour. Then she connects the account again, and runs the five tests. Then she tells Priya. Nine families waited up to two days. All of them have their welcome now. The connection had expired. I'll get a message next time. Three minutes to read, and no panic.",
+   "check": {
+    "q": "Emails have failed for two days, and 9 families are waiting. What's first?",
+    "options": [
+     "Write to the nine families",
+     "Redesign the workflow",
+     "Find out who changed the password"
+    ],
+    "answer": 0,
+    "why": "People come first. The machine can wait half an hour."
+   },
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "kicker": "Wrap-Up",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Three times? Make a template, with one personal line",
+      "Checklists: one action per line, better after each use",
+      "Ten minutes a week: errors, counts, one real email, the limit",
+      "No errors can mean that nothing ran",
+      "It breaks: people first, then the machine",
+      "Move only the data that a step needs",
+      "Report honest savings, and what they were used for"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. Three times? Make a template, with one personal line. Checklists: one action per line, better after each use. Ten minutes a week: errors, counts, one real email, the limit. No errors can mean that nothing ran. It breaks: people first, then the machine. Move only the data that a step needs. Report honest savings, and what they were used for."
+  },
+  {
    "layout": "practice",
    "kicker": "🧪 Practical",
    "practice": {
@@ -449,7 +814,8 @@
      ]
     }
    ],
-   "notes": "Now it's your turn. The welcome workflow has run for two months at Bright Path. You look after it, and write the templates that the team uses. Priya gets a short note from you each month. Each task tells you what was right and why. You can do it again as often as you like."
+   "notes": "Now it's your turn. The welcome workflow has run for two months at Bright Path. You look after it, and write the templates that the team uses. Priya gets a short note from you each month. Each task tells you what was right and why. You can do it again as often as you like.",
+   "part": "Practicals and Knowledge Check"
   },
   {
    "layout": "kc",
@@ -468,31 +834,41 @@
    "notes": "This is your Knowledge Check for Automation 3: Templates, Upkeep & Showing the Savings. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
   },
   {
-   "layout": "content",
-   "kicker": "Wrap-Up",
-   "title": "Key Takeaways",
+   "layout": "scene",
+   "kicker": "Automation, Lesson 3",
+   "title": "Six O’Clock",
+   "place": "New York · Tuesday, March 31, 6:10 PM",
+   "art": {
+    "who": "priya",
+    "mood": "happy"
+   },
    "blocks": [
     {
-     "type": "list",
-     "items": [
-      "Three times? Make a template, with one personal line",
-      "Checklists: one action per line, better after each use",
-      "Ten minutes a week: errors, counts, one real email, the limit",
-      "No errors can mean that nothing ran",
-      "It breaks: people first, then the machine",
-      "Move only the data that a step needs",
-      "Report honest savings, and what they were used for"
-     ]
+     "type": "p",
+     "text": "Six hours. So Priya used them. She called 30 families who’d never booked. Eight of them did."
+    },
+    {
+     "type": "p",
+     "text": "And one of them was the mother from Monday."
     }
    ],
-   "notes": "Here is what to remember. Three times? Make a template, with one personal line. Checklists: one action per line, better after each use. Ten minutes a week: errors, counts, one real email, the limit. No errors can mean that nothing ran. It breaks: people first, then the machine. Move only the data that a step needs. Report honest savings, and what they were used for."
-  },
-  {
-   "layout": "section",
-   "kicker": "Automation for VAs",
-   "title": "Thank You",
-   "blocks": [],
-   "notes": "Congratulations. You've finished the Automation module. You can find repeat work, map it, build it, test it, look after it, and prove what it saved. Keep your map, your test plan and your handover page. They're samples that very few VAs can show."
+   "notes": "Well done. That's the whole Suite. So what did she do with the six hours? She called people. There were thirty families, who'd filled in the form, and who'd never booked. And she just talked to them. A robot can't do that. And eight of them said yes. And one of those was the mother from that Monday. I thought that you didn't want us, she said. And Priya told her all about the dog. And it's ten past six now, on the last day of March, and the school's dark. There isn't a light on. And Mia's phone buzzes, and it's a photo. There's a little boy in bed, and there's a book, and there's half of Priya's face. And under it, she's written, he asked me who the robot was. I said, she's called Mia. I hope that you don't mind.",
+   "say": [
+    {
+     "who": "priya",
+     "text": "He asked me who the ROBOT was."
+    }
+   ]
   }
- ]
+ ],
+ "story": {
+  "question": "Nine families filled in the form on Monday. No email, no row, and not one error. Where did they go?",
+  "clues": [
+   "Keep the part that’s the same. Always leave a hole for one personal line.",
+   "Silence isn’t proof. Count what came in, and what went out.",
+   "People first. Then the machine. If it’s hurting somebody, switch it off.",
+   "If the step doesn’t need it, don’t send it.",
+   "Count your own time, too. Say what changed for the people."
+  ]
+ }
 }

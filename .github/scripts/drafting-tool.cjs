@@ -123,6 +123,7 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     // the highlight taken off: that check passes
     r = await upload('docx', await docxWith('<w:highlight w:val="[a-zA-Z]+"/>', ''), 'INS – 1P.docx');
     cs = await checks();
+    check('the firm\'s own letter is known as itself', cs.some(c => /^✓ It is this letter/.test(c)), cs.join(' | '));
     check('with the highlight taken off, that check passes', cs.some(c => c === '✓ No highlighted text left') && r && r.score > 0, cs.join(' | '));
     // LibreOffice and Google Docs save a highlight as the run's shading: still a highlight
     r = await upload('docx', await docxWith('<w:highlight w:val="[a-zA-Z]+"/>', '<w:shd w:val="clear" w:color="auto" w:fill="FFFF00"/>'), 'INS – 1P.docx');
@@ -159,8 +160,9 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
         [today, 'SENT VIA E-MAIL', 'Our Client: Jane Doe'].forEach((t, i) => pg.drawText(t, { x: 72, y: 700 - i * 20, size: 11, font: f }));
         return btoa(String.fromCharCode.apply(null, await d.save()));
     }).then(b => Buffer.from(b, 'base64'));
-    await upload('pdf', clean, 'clean.pdf');
+    r = await upload('pdf', clean, 'clean.pdf');
     cs = await checks();
+    check('a page that isn\'t the letter scores nothing, and says why', r && r.score === 0 && cs.some(c => /^✗ It is this letter/.test(c)), JSON.stringify([r && r.score, cs]));
     check('a PDF with no yellow left, dated today, passes those checks (converted to PDF too)', cs.some(c => c === '✓ Converted to PDF') && cs.some(c => c === '✓ No highlighted text left') && cs.some(c => /^✓ The letter is dated today/.test(c)), cs.join(' | '));
     n = RESULTS.length;
     await page.setInputFiles('[data-upload] input', { name: 'notes.pdf', mimeType: 'application/pdf', buffer: Buffer.from('not a pdf') });
@@ -183,6 +185,9 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     check('the MedLOR\'s original shows the client\'s signed HIPAA, the firm\'s own PDF, its two pages drawn',
         fs.existsSync(path.join(ROOT, decodeURIComponent(hipSrc))) && hipPages === 2, hipSrc + ', ' + hipPages + ' pages drawn');
     check('and the HIPAA\'s blanks are there', /The client's signed HIPAA/.test(await page.textContent('.dr-left')) && !!(await page.$('.dr-left .dr-hip')), 'no HIPAA blanks');
+    r = await upload('pdf', clean, 'medlor.pdf');
+    const hipNote = await page.textContent('#dr-check .dr-hipnote').catch(() => '');
+    check('a MedLOR shows the score it saves, with the HIPAA\'s blanks marked', r && hipNote.includes('Your score: ' + r.score + '%') && /still blank/.test(await page.textContent('#dr-check')), JSON.stringify([hipNote, r && r.score]));
     const merge = await page.evaluate(() => ({ input: !!document.querySelector('#dr-medpdf'), button: /Build the packet/.test(document.body.textContent), api: typeof TVCDrafting.packet, lib: typeof window.PDFLib }));
     check('no way to combine files into a PDF on the page', !merge.input && !merge.button && merge.api === 'undefined' && merge.lib === 'undefined', JSON.stringify(merge));
 
@@ -236,7 +241,7 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     check('a ?case=N link still wins', as4.txt === 'Your assigned case: John Doe · DOL April 2, 2023', JSON.stringify(as4));
     ASSIGNED = { success: true, case: null, found: true };
     const as5 = await shown();
-    check('taken off in the course: a trainee sees no case, and no list of cases', as5.sel === 0 && as5.txt === '' && !!(await page.$('[data-nocase]')), JSON.stringify(as5));
+    check('taken off in the course: a trainee works the practice case, with no list of cases', as5.sel === 0 && as5.txt === '' && /Your practice case: \S/.test(await page.evaluate(() => document.body.innerText)), JSON.stringify(as5));
     // (the tab keeps who is signed in: forgotten, so the page asks /api/me again)
     const asWho = async (who) => { ME = who; await page.evaluate(() => { sessionStorage.removeItem('TVC_SESSION_V1'); localStorage.removeItem('TVC_SESSION_V1'); }); };
     await asWho(Object.assign({}, ANN, { userType: 'Admin' }));        // a trainer has the list

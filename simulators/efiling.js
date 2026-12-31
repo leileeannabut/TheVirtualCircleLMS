@@ -240,7 +240,7 @@ ${s.recipients.join('\n')}</pre>`;
         <div class="lx-acts"><button class="sim-btn primary" onclick="EF.clerk()">Check Envelope Status (next business day) ▶</button></div>`;
     else head = g.reject.length
         ? `<h3>Envelope ${r.envelope}: <span class="bad">Rejected</span></h3><div class="sim-error">${g.reject.map(E).join('<br>')}</div><p class="sim-muted">Nothing was filed and no court fee was charged. Fix the problem and file a new envelope. If a deadline hangs on it, it's still running.</p>`
-        : `<h3>Envelope ${r.envelope}: <span class="ok">Accepted</span></h3><p>${s.system === 'state-new' ? `New case opened: <b class="mono">${r.newCase}</b>. Summons issued. File-stamped copies are ready to download.` : 'File-stamped copy of the First Amended Complaint is ready; service notifications were sent.'}</p>`;
+        : `<h3>Envelope ${r.envelope}: <span class="ok">Accepted</span></h3><p>${s.system === 'state-new' ? `New case opened: <b class="mono">${r.newCase}</b>. Summons issued. File-stamped copies are ready to download.` : `File-stamped copy of the First Amended Complaint is ready; ${f.a.contacts.length ? 'service notifications were sent' : 'nobody was selected for service, so no service notifications went out'}.`}</p>`;
     const showGrade = s.system === 'federal' || r.reviewed;
     return `<div class="sim-card">${head}</div>
     ${showGrade ? `<div class="sim-card dk-res"><div class="dk-res-top"><div class="ring">${g.total}%</div><div><h3 style="margin:0">Filing quality review</h3>

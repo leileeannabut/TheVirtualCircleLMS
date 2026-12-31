@@ -84,7 +84,7 @@
     }
     async function poll() {
         if (document.hidden || !me || !me.nick || $('cc-join')) return;
-        if (Date.now() - beat > 60000) { beat = Date.now(); fetch('/api/heartbeat', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ currentCase: 'Community chat' }) }).catch(() => {}); }
+        if (!window.TVCPresence && Date.now() - beat > 60000) { beat = Date.now(); fetch('/api/heartbeat', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ currentCase: 'Community chat' }) }).catch(() => {}); }
         if (!busy) {
             busy = true; const d = await api('?rev=' + rev); busy = false;
             if (d.success && !$('cc-join')) {

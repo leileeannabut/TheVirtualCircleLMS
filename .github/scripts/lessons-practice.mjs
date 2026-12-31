@@ -100,6 +100,15 @@ for (const id of packs) {
     for (const [n, t] of pk.tasks.entries()) ok(TYPES[t.type] && TYPES[t.type](t) && t.title && t.prompt, `${id} task ${n + 1} (${t.type}): well formed`);
 }
 
+// a practice button opens something the lesson is about: the executive's week for the calendar, never the Backup Drive (it needs Google keys and
+// is graded on injury cases); and a retired Suite is hidden on the Hub and never advertised, from the same list
+for (const s of index.map((d) => d.slug)) for (const x of read(`decks/data/${s}.json`).slides) if (x.practice) {
+    ok(x.practice.tool !== 'drive', `${s}: no lesson sends a trainee to the Folder Blueprint`);
+    if (x.practice.tool === 'gcal') ok(/track=/.test(x.practice.href || ''), `${s}: the Calendar Sim opens on a named week`);
+}
+const listIn = (f, name) => (fs.readFileSync(f, 'utf8').match(new RegExp(name + ' = \\[([^\\]]*)\\]')) || ['', ''])[1].replace(/\s/g, '');
+ok(listIn('functions/api/funnel.js', 'RETIRED') && listIn('functions/api/funnel.js', 'RETIRED') === listIn('programs.html', 'ARCHIVED_TOPICS'), 'the retired Suites are the same on the Hub and in the adverts');
+
 // the answers stay server-side
 ok(/^\/decks\/kc\/\* \/ 302$/m.test(fs.readFileSync('_redirects', 'utf8')), '_redirects keeps /decks/kc/* off the web');
 ok(/^decks\/kc$/m.test(fs.readFileSync('.assetsignore', 'utf8')), '.assetsignore keeps decks/kc out of the deployed files');

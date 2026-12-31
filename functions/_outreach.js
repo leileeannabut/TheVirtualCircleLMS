@@ -134,9 +134,19 @@ export async function stopFirm(db, id) {
 }
 
 /* ------------------------------------------------------------------ the run */
+// US federal holidays (and the weekday a weekend one is observed on): law offices are closed, so nothing is sent
+export function usHoliday(y, m, d) {
+    const wd = new Date(Date.UTC(y, m - 1, d)).getUTCDay(), nth = Math.ceil(d / 7), last = d + 7 > new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const fixed = [[1, 1], [6, 19], [7, 4], [11, 11], [12, 25]];
+    const on = (yy, mm, dd) => fixed.some(([a, b]) => a === mm && b === dd);
+    const near = (n) => { const x = new Date(Date.UTC(y, m - 1, d + n)); return on(x.getUTCFullYear(), x.getUTCMonth() + 1, x.getUTCDate()); };
+    if (on(y, m, d) || (wd === 5 && near(1)) || (wd === 1 && near(-1))) return true;
+    if (wd === 1) return (m === 1 && nth === 3) || (m === 2 && nth === 3) || (m === 5 && last) || (m === 9 && nth === 1) || (m === 10 && nth === 2);
+    return m === 11 && ((wd === 4 && nth === 4) || (wd === 5 && d >= 23 && d <= 29));   // (Thanksgiving, and the Friday after)
+}
 export function openNow(now) {
-    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', hourCycle: 'h23' }).formatToParts(now).map((x) => [x.type, x.value]));
-    return !/Sat|Sun/.test(p.weekday) && +p.hour >= 9 && +p.hour < 16;
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'short', hour: 'numeric', hourCycle: 'h23' }).formatToParts(now).map((x) => [x.type, x.value]));
+    return !/Sat|Sun/.test(p.weekday) && !usHoliday(+p.year, +p.month, +p.day) && +p.hour >= 9 && +p.hour < 16;
 }
 const sentToday = async (db, day) => (await db.prepare(`SELECT COALESCE(SUM((substr(sent1_at, 1, 10) = ?) + (sent2_at IS NOT NULL AND substr(sent2_at, 1, 10) = ?)), 0) AS n FROM outreach_firms WHERE sent1_at IS NOT NULL`).bind(day, day).first()).n;
 
@@ -145,7 +155,7 @@ export async function runOutreach(env, base, { manual = false, now = new Date() 
     if (gaps.length) return { status: 'skipped', note: 'Not sending yet: ' + gaps.join(' ') };
     if (!/^https:\/\//.test(base || '')) return { status: 'skipped', note: 'No site address yet: open the Growth page once.' };
     await ensureGrowthTables(db);   // (the stop links' key is kept there)
-    if (!openNow(now)) return { status: 'ok', note: 'Outside sending hours (weekdays, 9 am to 4 pm New York time).' };
+    if (!openNow(now)) return { status: 'ok', note: 'Outside sending hours (weekdays, 9 am to 4 pm New York time, US holidays left out).' };
     const at = now.toISOString();
     let changed = 0;
     // 1. who wrote back, asked on the law firm page, or cannot be reached: before anything is sent

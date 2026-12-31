@@ -13,7 +13,8 @@ async function getActiveAlert(db) {
         return { pending: true, ...alert };
     }
     if (alert.duration_seconds && alert.duration_seconds > 0) {
-        const endAt = startAt + alert.duration_seconds * 1000;
+        // (each open page asks every 20 to 60 seconds and then shows it for its full time: a short one waits for them all)
+        const endAt = startAt + (alert.duration_seconds + 60) * 1000;
         if (now >= endAt) return null; // expired
     }
     return { active: true, ...alert };
@@ -21,7 +22,7 @@ async function getActiveAlert(db) {
 
 export async function onRequestGet({ env }) {
     const result = await getActiveAlert(env.DB);
-    if (!result || result.pending) return json({ active: false });
+    if (!result || result.pending) return json({ active: false, ...(result ? { scheduledFor: result.start_at } : {}) });
     return json({
         active: true,
         id: result.id,
@@ -43,6 +44,10 @@ export async function onRequestPost({ request, env }) {
     try { body = await request.json(); } catch (e) { return json({ success: false, error: 'Invalid request body.' }, 400); }
     const { text, bgColor, image, durationSeconds, startAt } = body;
     if (!text || !String(text).trim()) return json({ success: false, error: 'Alert text is required.' }, 400);
+
+    const at = startAt ? Date.parse(startAt) : Date.now();
+    if (!Number.isFinite(at)) return json({ success: false, error: 'That start time is not a date.' }, 400);
+    if (at < Date.now() - 5 * 60000) return json({ success: false, error: 'That start time has already passed. Choose a later one, or leave it blank to show the alert now.' }, 400);
 
     await db.prepare(`UPDATE alerts SET stopped = 1 WHERE stopped = 0`).run();
 

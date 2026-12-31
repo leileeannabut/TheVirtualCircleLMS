@@ -162,5 +162,14 @@ care: [
     ['Celia never learns how close it was. That is what privacy looks like.', '“Yes, Celia’s doing well” sounds kind. It’s also a privacy breach, even to a sister.'],
     ['Dr. Lin is on the phone with Bruno within minutes. You followed each step.', 'A message like this can’t wait for the end of the list. Minutes matter.'],
     ['The visit is billed once, and Adele’s balance makes sense.', 'Adele is billed twice for one afternoon.'],
-    ['Dr. Lin starts at eight with a full, calm day.', 'A client turns up with papers missing, and the whole morning runs late.']]
+    ['Dr. Lin starts at eight with a full, calm day.', 'A client turns up with papers missing, and the whole morning runs late.']],
+talent: [
+    ['Gus reads it twice. “That’s the job. That’s just what it is.” Thirty-one people apply, aged nineteen to sixty-four.', 'Someone who’d have been perfect reads “young and energetic”, and closes the page. Nobody ever finds out.'],
+    ['Noor gets an answer the same day. “You’re the first ones who wrote back.”', 'Months later, somebody asks why that note was in the file. There isn’t a good answer.'],
+    ['Odette can explain every yes and every no in one line each. That’s how you know it was fair.', 'Two people gave the same answer, and one got a yes. Nobody can say why.'],
+    ['Rex joins at eleven and Ines at noon. Nobody had to get up at five.', 'Ines joins an empty call. It was the right time, in the wrong city.'],
+    ['Odette talks to Rex that afternoon, with two pieces of paper and no shouting. Now she knows.', 'The word “liar” is in an email now, with your name on it. Nobody had asked Rex anything yet.'],
+    ['Gus signs it at lunch. Rex writes back, “Thanks for telling me. Most of them don’t.”', 'Ines hears a number that Gus hasn’t agreed to. Now somebody has to take it back.'],
+    ['At 8:29, Tansy’s at the door with a name badge. It’s spelled right.', 'It’s 8:30. The door’s locked, the login doesn’t work, and Ines is wondering about the last job.'],
+    ['On payday, Pilar’s money is where it always is. Arlo dances at the wedding.', 'Pilar’s pay goes to a stranger on Friday, and it doesn’t come back.']]
 };

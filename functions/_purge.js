@@ -255,6 +255,8 @@ export async function purgeUserRecords(env, user, collected, opts = {}) {
     await run(d, 'heartbeats', `DELETE FROM heartbeats WHERE username = ?`, user.username);
     // (🕒 and when they were last here: _last-active.js; made the first time it is used)
     if (d) { try { const r = await d.prepare(`DELETE FROM last_active WHERE username = ?`).bind(user.username).run(); if (r && r.meta && r.meta.changes) gone.lastActive = r.meta.changes; } catch (e) { /* not made yet */ } }
+    // (🟢 where they were and the pages they opened: _presence.js, made on first use)
+    for (const table of ['person_presence', 'trainee_visits']) if (t) { try { const r = await t.prepare(`DELETE FROM ${table} WHERE username = ?`).bind(user.username).run(); if (r && r.meta && r.meta.changes) gone[table] = r.meta.changes; } catch (e) { /* not made yet */ } }
     await run(d, 'pings', `DELETE FROM pings WHERE target = ?`, user.username);
     await run(d, 'activityLog', `DELETE FROM activity_log WHERE actor_username = ?`, user.username);
     await run(t, 'trainingActivityLog', `DELETE FROM activity_log WHERE actor_username = ?`, user.username);
@@ -291,7 +293,7 @@ export async function purgeRevokedLeftovers(env) {
         [t, 'calsim_records', 'username'], [t, 'gcal_drafts', 'username'], [t, 'gcal_reviews', 'username'],
         [t, 'trainee_topic_access', 'trainee_username'], [t, 'drafting_drafts', 'username'],
         [t, 'trainee_lesson_access', 'trainee_username'], [t, 'suite_access', 'trainee_username'], [t, 'certificates', 'username'],
-        [t, 'facilitated_sessions', 'username'], [t, 'trainee_niche', 'username'], [t, 'lesson_opens', 'username'], [t, 'signup_followup', 'username'], [t, 'signup_followup_sends', 'username'],
+        [t, 'facilitated_sessions', 'username'], [t, 'trainee_niche', 'username'], [t, 'lesson_opens', 'username'], [t, 'person_presence', 'username'], [t, 'trainee_visits', 'username'], [t, 'signup_followup', 'username'], [t, 'signup_followup_sends', 'username'],
         [t, 'learner_mail_sends', 'username'], [t, 'learner_mail_prefs', 'username'], [t, 'learner_inactive', 'username'],
         [t, 'learner_announce_sends', 'username'], [t, 'auto_mail_day', 'username'], [t, 'auto_mail_refused', 'username']
     ];

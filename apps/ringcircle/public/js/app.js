@@ -165,7 +165,7 @@
     const nav = document.getElementById('nav'), who = document.getElementById('who');
     if (!App.me) { nav.innerHTML = ''; who.innerHTML = ''; return; }
     const here = App.screenOf(App.route.name);
-    const portal = App.trainer() && App.cfg && App.cfg.portal
+    const portal = App.cfg && App.cfg.portal
       ? `<a href="${esc(App.cfg.portal)}" title="The Virtual Circle Portal: its 🎓 Training Hub">🏠 Main Portal</a>` : '';
     nav.innerHTML = App.navItems().map(([k, l]) => k === 'admin' && App.adminTabs ? adminMenu(here === k) : `<a href="#/${k}" class="${here === k ? 'on' : ''}">${l}${k === 'logs' && App.unread ? '<span class="dot"></span>' : ''}</a>`).join('') + portal;
     const install = App.installPrompt && !App.installed() ? '<button type="button" class="hdr-install" onclick="App.install()" title="Install RING CIRCLE as an app: its own window and icon">⬇ Install</button>' : '';
