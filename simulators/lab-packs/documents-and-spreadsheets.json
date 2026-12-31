@@ -172,7 +172,8 @@
       "=SUM(C2:C40)",
       "SUM(C2:C40)"
      ],
-     "why": "SUM adds the range."
+     "why": "SUM adds the range.",
+     "kind": "exact"
     },
     {
      "label": "Number of bills with status Pending",
@@ -181,7 +182,8 @@
       "COUNTIF(F2:F40,\"Pending\")",
       "=COUNTIF(F2:F40, \"Pending\")"
      ],
-     "why": "COUNTIF counts cells that match."
+     "why": "COUNTIF counts cells that match.",
+     "kind": "exact"
     },
     {
      "label": "Total balance for Pending bills",
@@ -190,7 +192,8 @@
       "SUMIF(F2:F40,\"Pending\",E2:E40)",
       "=SUMIF(F2:F40, \"Pending\", E2:E40)"
      ],
-     "why": "SUMIF: range to check, criteria, range to add."
+     "why": "SUMIF: range to check, criteria, range to add.",
+     "kind": "exact"
     }
    ]
   },

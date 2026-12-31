@@ -269,7 +269,7 @@
                 'The Master Account (MASTERLEI) is made the first time and can never be suspended or revoked.',
                 'A trainer\'s first sign-in creates their own account. A permanently revoked name is refused for good.',
                 'Sessions last 12 hours. A page unheard from for 2 minutes is signed out (a closed tab); an open page is never signed out for being idle. A suspension takes effect on their next click.'],
-              where: 'Cloudflare → Workers & Pages → tvc-casevine → Settings → Variables and Secrets.',
+              where: 'Cloudflare → Workers & Pages → tvc-casecircle → Settings → Variables and Secrets.',
               tip: 'Anyone with the admin password can sign in as the Master Account. When a trainer leaves, revoke them and change the password.' },
             { icon: '👥', title: 'Accounts and batches', points: [
                 'Trainees register: full name, Batch ID (B + the start date, MMDDYY) and a username. They start as Pending.',
@@ -304,10 +304,10 @@
                 'A change merged on GitHub goes live by itself a minute or two later.',
                 'Open pages notice and reload at a quiet moment: never while someone is typing, on a call, or with unsaved library edits.',
                 'Nobody needs to tell trainees to refresh; Ctrl+Shift+R gets the new version at once.'],
-              where: 'GitHub → team-litigation-lab/CaseManagementTraining.',
+              where: 'GitHub → leileeannabut/TheVirtualCircleLMS.',
               tip: 'Merge changes outside class hours when you can.' },
             { icon: '🗄', title: 'Data and records', points: [
-                'One Cloudflare D1 database (tvc-casevine-db): accounts, saved cases and every earlier version, results, library edits, reviews, time, calendar, intakes and the activity log.',
+                'One Cloudflare D1 database (tvc-casecircle-db): accounts, saved cases and every earlier version, results, library edits, reviews, time, calendar, intakes and the activity log.',
                 'One R2 bucket (tvctraining): Doc Hub and intake documents, alert images and clients\' uploaded IDs, 2 MB each.',
                 'Deleting a case keeps its earlier versions and its files.',
                 'Backups: Cloudflare → D1 → the database → Time Travel restores any minute in the last 30 days.'],
@@ -325,7 +325,7 @@
                 'SESSION_SECRET: signs everyone\'s sign-in. Changing it signs everyone out and disconnects Google Calendars.',
                 'GEMINI_API_KEY and the numbered keys: the practice caller, the debriefs and live voice.',
                 'ANTHROPIC_API_KEY: AI reviews of documents and intakes. GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET: Google Calendar.'],
-              where: 'Cloudflare → Workers & Pages → tvc-casevine → Settings → Variables and Secrets (Production).',
+              where: 'Cloudflare → Workers & Pages → tvc-casecircle → Settings → Variables and Secrets (Production).',
               tip: 'A change takes effect on the next deploy.' },
             { icon: '🎚', title: 'Settings: limits and bindings', points: [
                 'CALL_AI_LIMIT: AI requests per person per 10 minutes (150 if not set).',

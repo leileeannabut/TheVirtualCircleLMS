@@ -6,7 +6,6 @@
 // assistants. The Suites' names and prices come from the topics / prices tables (functions/api/funnel.js offers()); the notes
 // below only describe them.
 export const SITE_NAME = 'The Virtual Circle VA Bootcamp';
-export const SHORT_NAME = 'Virtual Circle VA Bootcamp';
 export const TAGLINE = 'The first multi-niche Legal VA Full Suite Bootcamp: self-paced virtual assistant training with practice simulators, instant AI feedback and a certificate for every Suite.';
 export const DEFAULT_DESCRIPTION = 'Self-paced virtual assistant (VA) training for law firms and executives: personal injury case management, medical records and demands, liens, immigration, EA / PA, calendaring and more. Practice simulators, instant AI feedback and a certificate for every Suite.';
 export const DEFAULT_KEYWORDS = 'virtual assistant training, legal VA bootcamp, VA course Philippines, legal virtual assistant course, case management VA, medical records VA, executive assistant training, online VA learning platform';
@@ -15,13 +14,13 @@ export const DEFAULT_KEYWORDS = 'virtual assistant training, legal VA bootcamp, 
 export const KEY_FACTS = [
     'The Virtual Circle VA Bootcamp is an online learning platform (LMS) that trains virtual assistants (VAs) for law firms and busy executives.',
     'It is self-paced: there are no batches or fixed schedules, so a trainee can start any day and learn from home.',
-    'Training is organised into Suites, one per niche (for example Case Management, Medsum & Demand, Immigration Law, EA / PA and Calendar Management). A trainee pays per Suite, or unlocks every Suite at once with the Full Suite.',
+    'Training is organised into Suites, one per niche (for example Case Management, Medsum & Demand, Immigration Law, EA / PA and Bookkeeping). A trainee pays per Suite, or unlocks every Suite at once with the Full Suite.',
     'Every activity gets instant feedback: automated checks plus an AI review that shows what to fix and how.',
     'Trainees practise on realistic simulators: REALeX (email, calendaring, docketing, records requests, e-filing and more), RING CIRCLE (AI mock phone calls) and CASE CIRCLE (a practice case management system with mock case files).',
     'A certificate is issued for every completed Suite, with a public code anyone can check.',
-    'Payment is per Suite in pesos by GCash, GoTyme or bank transfer, or in dollars by Wise or PayPal.',
+    'Payment is per Suite in pesos by GCash, GoTyme or bank transfer, or by Wise or PayPal where a Suite shows a dollar price.',
     'Everything runs in a web browser and works on a phone; it can also be installed as an app.',
-    'Free upskill programs are open to every registered trainee.'
+    'Two Suites are free for every registered trainee: the VA Foundational Suite, for beginners, and the Communication Mastery Suite.'
 ];
 
 // What each Suite is about, by topic key (only the Suites the site actually lists are shown: the names come from the database)
@@ -65,17 +64,22 @@ export const SUITE_NOTES = {
     'LEAD GENERATION OUTREACH': { about: 'Lead generation and outreach: finding prospects, building lists and writing outreach that gets replies.', learn: ['Prospect research', 'Building clean lead lists', 'Outreach messages and follow-ups'] },
     'AUTOMATION UPSKILL': { about: 'Automation for VAs: using no-code tools and templates to save time on repeat tasks.', learn: ['Spotting repeat work', 'No-code automation basics', 'Templates that save time'] },
     'WEBSITE MANAGEMENT': { about: 'Website management: updating pages, keeping content fresh and handling basic site maintenance.', learn: ['Updating site content', 'Basic maintenance', 'Keeping a site tidy'] },
+    'LEMON LAW': { about: 'Supporting a lemon law practice: intake calls, reading repair orders, repair timelines and buyback offers. US basics, with California in detail. Not legal advice.', learn: ['Intake and case screening', 'Reading repair orders', 'Repair timelines and days in the shop'] },
+    'CUSTOMER SUPPORT': { about: 'Customer support by email and chat: answering tickets, calming upset customers and following refund rules.', learn: ['Sorting and answering tickets', 'Upset customers and refund limits', 'Help articles and weekly numbers'] },
+    'ECOMMERCE': { about: 'Running an online store behind the scenes: products, orders, shipping, returns and stock.', learn: ['Listings, orders and shipping', 'Returns, discounts and stock', 'Risky orders and sales reports'] },
+    'MEDICAL VA': { about: 'Front-office support for a health practice: intake, scheduling, insurance checks, claims and billing. Not medical advice or clinical training.', learn: ['Intake, scheduling and insurance checks', 'Privacy and urgent messages', 'Claims, billing and the daily huddle'] },
+    'RECRUITMENT AND HR': { about: 'Hiring and HR support for a small company: job ads, fair screening, interviews, references, offers, onboarding, staff records and time off. US basics, with notes on the Philippines. Not legal advice.', learn: ['Job ads and fair screening', 'Interviews, references and offers', 'First days, staff records and time off'] },
     'HEALTH SUBRO': { about: 'Health insurance subrogation claims and recoveries.', learn: ['How subrogation works', 'Claim files and correspondence', 'Following a recovery through'] }
 };
-export const noteFor = (key, name) => SUITE_NOTES[key] || { about: `${name}: lessons, recorded lectures and practice activities for this niche, with feedback as you go.`, learn: [] };
+export const noteFor = (key, name) => SUITE_NOTES[key] || { about: `${name}: lessons, story videos and practice activities for this niche, with feedback as you go.`, learn: [] };
 
 // Public FAQs (the funnels' FAQ block default, /about and llms.txt). Plain text answers.
 export const FAQS = [
     { q: 'What is The Virtual Circle VA Bootcamp?', a: 'An online, self-paced bootcamp that trains virtual assistants for law firms and executives, across many niches: personal injury case management, medical records and demands, liens, immigration, executive / personal assistant work, calendaring and more.' },
     { q: 'Who is it for?', a: 'Anyone who wants to work as a virtual assistant, especially a legal VA: beginners, people from admin, customer service or BPO work, healthcare workers moving into medical records, and law students or legal staff.' },
-    { q: 'What is a Suite, and what is the Full Suite?', a: 'Each niche is a Suite: its lessons, activities and recorded lectures. You pay per Suite and one payment opens every lesson in it. The Full Suite unlocks every Suite with one payment.' },
+    { q: 'What is a Suite, and what is the Full Suite?', a: 'Each niche is a Suite: its lessons, story videos and practice activities. You pay per Suite and one payment opens every lesson in it. The Full Suite unlocks every Suite with one payment.' },
     { q: 'How long does training take?', a: 'It is self-paced, so it takes as long as you need. There are no batches or fixed schedules: start any time.' },
-    { q: 'How do I pay?', a: 'In pesos by GCash, GoTyme or bank transfer, or in dollars by Wise or PayPal. Once the payment is verified, the Suite unlocks.' },
+    { q: 'How do I pay?', a: 'In pesos by GCash, GoTyme or bank transfer, or by Wise or PayPal where a Suite shows a dollar price. Once the payment is verified, the Suite unlocks.' },
     { q: 'Do I get feedback and a certificate?', a: 'Yes. Every activity gets instant feedback (automated checks plus an AI review), and every completed Suite earns a certificate with a public code anyone can check.' },
     { q: 'Do I need special software?', a: 'No. Everything runs in a web browser, including on a phone. You only need a stable internet connection.' },
     { q: 'Where do I practise?', a: 'On the platform\'s simulators: REALeX for job tools like email, calendaring and e-filing, RING CIRCLE for AI mock calls, and CASE CIRCLE for mock case files.' }
@@ -84,7 +88,7 @@ export const FAQS = [
 // "a" or "an" before a word
 export const an = (w) => (/^[aeiou]/i.test(String(w || '').trim()) ? 'an ' : 'a ') + w;
 // The Suites the posts and articles feature first (the core legal VA niches), then every other Suite in the site's order
-export const FEATURED = ['AGENTIC AI', 'CM TRAINING', 'MEDSUM AND DEMAND', 'VA FOUNDATIONS', 'REVISED EA PA TRAINING', 'CALENDAR MANAGEMENT TRAINING', 'IMMIGRATION LAW', 'LITIGATION',
+export const FEATURED = ['AGENTIC AI', 'CM TRAINING', 'MEDSUM AND DEMAND', 'VA FOUNDATIONS', 'EA  PA TRAINING-OUTSOURCED MANP', 'IMMIGRATION LAW', 'LITIGATION',
     'PROPERTY DAMAGE', 'STANDARD TRAINING', 'LIEN NEGOTIATION', 'LIEN VERIFICATION', 'SETTLEMENTS CLOSING', 'HEALTH SUBRO', 'MASS TORT', 'FAMILY LAW', 'ESTATE PLANNING'];
 export const featuredFirst = (suites) => [...(suites || [])].sort((a, b) => {
     const i = FEATURED.indexOf(a.key), j = FEATURED.indexOf(b.key);

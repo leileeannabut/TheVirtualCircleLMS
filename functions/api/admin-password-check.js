@@ -34,7 +34,7 @@ const verdict = (r, okTest, notSetStatuses) => {
 };
 
 function page(rows, note) {
-    return controlRoomPage('Admin password check', 'System Management · Control 01 · Access', 'Admin password check',
+    return controlRoomPage('Admin password check', 'Access Control', 'Admin password check',
         'Type the admin password once. Each platform is asked whether it accepts it, so you can see which one has a different <b>MASTER_ADMIN_PASSWORD</b>. Nothing is stored and the password is not shown again.',
         `<div class="cr-panel"><form method="POST" class="cr-pw-form" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0"><input type="password" name="password" autocomplete="off" placeholder="Admin password" required style="padding:10px 12px;border-radius:10px;border:1.5px solid #94a3b8;width:280px;max-width:100%;font:inherit;font-size:15px">
 <button type="submit" class="cr-go">Check every platform <span class="arr">→</span></button></form>
@@ -43,7 +43,7 @@ ${rows.length ? `<section class="cr-group"><div class="topic-group-head"><h2>Eve
 ${rows.map(r => `<div class="cr-panel" style="box-shadow:inset 6px 0 0 ${COLOR[r.v[1]]};padding-left:22px;margin-bottom:12px">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-weight:800;color:#182a7a"><span>${esc(r.name)}</span><span style="color:${COLOR[r.v[1]]}">${esc(r.v[0])}</span></div>
 <div style="font-size:12.5px;color:#475569;margin-top:4px;overflow-wrap:anywhere">${esc(r.url)}<br>${esc(r.v[2])}</div></div>`).join('')}</section>` : ''}
-<p class="cr-note"><a href="/system.html" style="color:#5b3fc4">&larr; Back to System Management</a></p>`,
+<p class="cr-note"><a href="/core.html#master" style="color:#5b3fc4">&larr; Back to the Admin Dashboard</a></p>`,
         '<script src="/show-password.js?v=1"></script>');
 }
 const html = (body) => new Response(body, { status: 200, headers: { 'Content-Type': 'text/html; charset=UTF-8', 'Cache-Control': 'no-store' } });

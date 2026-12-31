@@ -36,7 +36,7 @@
         height: auto; overflow: visible;
     }
 
-    /* Announcement ticker — the same broadcast an admin sets in Master Control
+    /* Announcement ticker — the same broadcast an admin sets in the Admin Dashboard
        (Broadcast & Ping → /api/announcement). It used to show only on the admin
        screen (core.html's classification bar), so trainees never saw it; the
        Virtual Circle Training Hub is the first page they land on, so it belongs here.
@@ -55,24 +55,14 @@
     @media (max-width: 640px) { .idx-ticker-bar { padding: 8px 16px; gap: 8px 14px; } }
 
     .idx-top { display: flex; align-items: center; justify-content: space-between; padding: 16px 28px; background: var(--navy-deep); }
-    .idx-brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 800; font-size: 14px; }
-    .idx-brand-mark { width: 34px; height: 34px; border-radius: 0; background: #fff; padding: 3px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
-    .idx-brand-mark img { width: 100%; height: 100%; object-fit: contain; }
     .idx-user { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
     @media (max-width: 640px) { .idx-top { flex-wrap: wrap; gap: 10px; padding: 14px 16px; } .idx-user { justify-content: flex-start; gap: 6px 14px; } }
-    .idx-user-name { color: rgba(255,255,255,0.85); font-size: 12.5px; font-weight: 700; }
-    .idx-logout { color: rgba(255,255,255,0.5); font-size: 12px; font-weight: 600; text-decoration: none; cursor: pointer; }
-    .idx-logout:hover, .idx-logout.on { color: #fff; }
-    .idx-logout.on { font-weight: 800; }
     @media (max-width: 760px) { .idx-top { flex-wrap: wrap; gap: 10px; padding: 14px 16px; } .idx-user { flex-wrap: wrap; gap: 10px 14px; } }
 
     .idx-wrap { max-width: 1880px; margin: 0 auto; padding: 12px 32px 12px; width: 100%; box-sizing: border-box; }   /* (a flex item with auto margins is only as narrow as its content: a wide table, the access requests, then pushed a phone sideways) */
 
     .queue-card { background: var(--tvc-lilac-50, #f6f3ff); border: 1px solid #ddd6fe; border-radius: 16px; padding: 18px 20px; margin-bottom: 28px; }
-    .topic-free { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #dcfce7; color: #166534; font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; vertical-align: middle; }
     .queue-card h3 { font-size: 13px; font-weight: 800; color: var(--tvc-purple, #5b3fc4); margin: 0 0 12px; text-transform: uppercase; letter-spacing: 0.03em; }
-    .queue-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #ddd6fe; font-size: 12.5px; }
-    .queue-row:first-of-type { border-top: none; }
     .queue-actions { display: flex; gap: 6px; flex-shrink: 0; }
     .queue-btn { padding: 5px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; border: none; cursor: pointer; }
     .queue-btn.approve { background: #166534; color: #fff; }
@@ -93,11 +83,9 @@
        that divides the group evenly (see cols-3) rather than this being a
        one-off for that one section. */
     .topic-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 1.1vh, 15px) 15px; }
-    .topic-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
     /* A group of nine (Beyond-Legal Skills): five across, then four, with 📬 Your Daily Digest taking the last row's two slots. */
     @media (min-width: 1001px) { .topic-grid[style*="--cols:5"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
         .topic-grid[style*="--cols:5"] > .tool-card:nth-child(9):last-child { grid-column: span 2; } }
-    .topic-group { margin-bottom: clamp(8px, 1.1vh, 12px); }
     .topic-group-head { display: flex; align-items: center; justify-content: center; text-align: center; gap: 14px; flex-wrap: nowrap; margin: 0 0 7px; }
     /* The group's name sits in a dark pill, and a thin muted orange rule runs out from both sides of it. */
     /* the line either side of a section's name: 2px, solid orange where it meets the name and fading out, with a soft glow */
@@ -120,165 +108,62 @@
        note takes the heading's colour and separates itself by weight and
        size instead of by being a lighter grey. */
     .topic-group-head span { font-size: 12px; color: var(--navy); font-weight: 600; }
-    @media (max-width: 1000px) { .topic-grid, .topic-grid.cols-3 { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 560px) { .topic-grid, .topic-grid.cols-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 1000px) { .topic-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .topic-grid { grid-template-columns: 1fr; } }
     /* The cards keep their gridlines: the navy frame around the card and around its title,
        so they read as a grid over the page's photo backdrop. */
-    .topic-card { background: #fff; border-radius: 14px; padding: clamp(7px, 1.2vh - 2px, 15px) 16px; border: 2px solid rgba(24, 42, 122,.35); box-shadow: 0 14px 28px -18px rgba(24, 42, 122,.35);
-        display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "title title" "status action"; align-items: center; gap: clamp(5px, 1vh - 2px, 11px) 10px; }
-    .topic-card h3 { grid-area: title; }
-    .topic-card .topic-status { grid-area: status; }
     /* The action is a compact pill at the card's right, not a full-width bar: the track's title is what the eye should land on. */
-    .topic-card .topic-action-btn { grid-area: action; margin-top: 0; justify-self: end; width: fit-content; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     /* Centered, so the title reads as the card's headline rather than being pinned to one side. */
-    .topic-card h3 { font-size: calc(16px + 1pt); font-weight: 800; margin: 0; color: var(--navy); border: 2px solid var(--navy); border-radius: 10px; padding: clamp(6px, 0.9vh - 1px, 10px) 11px; line-height: 1.25; text-align: center; }
     /* 🎨 Track identity: the card's top edge, its title frame and its name take the track's colour (--tk); the emblem
        sits before the name. A light shimmer passes over every name; an available track's frame also glows softly and
        its emblem bobs, so open programs are easy to spot. Nothing here changes a card's size; all motion stops for
        anyone whose system asks for reduced motion. */
-    .topic-card.tk { box-shadow: inset 0 4px 0 var(--tk), 0 14px 28px -18px rgba(24, 42, 122,.35); }
     /* The name is the track's colour, deeper (--tk-ink: 72% of it with 28% navy), in the boldest weight with its shine: on the
-       light frame below it reads well above WCAG AA. */
-    .topic-card h3 { background: color-mix(in srgb, var(--navy) 9%, #fff); }
-    .topic-card.tk { --tk-ink: color-mix(in srgb, var(--tk) 72%, var(--tvc-ink, #0f1b4d)); }   /* the name's ink: the track's colour, deeper, so it reads at WCAG AA (5.0:1 or better) on the wash */
+       light frame below it reads well above WCAG AA. */   /* the name's ink: the track's colour, deeper, so it reads at WCAG AA (5.0:1 or better) on the wash */
     /* ✨ The title frame, lighter and glossy: a pale wash of the track's colour that brightens to near-white at the top-left (a soft
        sheen), inside a gradient border of that colour (deep, light, deep), with a thin white highlight along its top edge. */
-    .topic-card.tk h3 { border-color: transparent;
-        background: linear-gradient(135deg, rgba(255,255,255,.95) 0%, color-mix(in srgb, var(--tk) 7%, #fff) 38%, color-mix(in srgb, var(--tk) 14%, #fff) 100%) padding-box,
-            linear-gradient(120deg, var(--tk) 0%, color-mix(in srgb, var(--tk) 35%, #fff) 50%, var(--tk) 100%) border-box;
-        box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 6px 14px -10px color-mix(in srgb, var(--tk) 55%, transparent); }
     /* ★ The tracks are the stars of the Index: every track's name sits in a framed badge — a 3px border of the track's colour
-       (deep, light, deep), a richer sheen of it, and a soft glow — so the eye lands on the programs first. */
-    .topic-card.tk h3 { border-width: 3px;
-        background: linear-gradient(135deg, #fff 0%, color-mix(in srgb, var(--tk) 10%, #fff) 40%, color-mix(in srgb, var(--tk) 20%, #fff) 100%) padding-box,
-            linear-gradient(120deg, color-mix(in srgb, var(--tk) 80%, #000) 0%, color-mix(in srgb, var(--tk) 40%, #fff) 50%, color-mix(in srgb, var(--tk) 80%, #000) 100%) border-box;
-        box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 1px color-mix(in srgb, var(--tk) 22%, transparent), 0 8px 18px -10px color-mix(in srgb, var(--tk) 70%, transparent); }
-    .topic-card.tk.live h3 .tk-name { font-weight: 900; letter-spacing: .005em; animation-duration: 4.5s; }   /* an open track's name: the boldest weight, and its shine passes a little more often */
-    .tk-ic { display: inline-block; margin-right: .32em; }
+       (deep, light, deep), a richer sheen of it, and a soft glow — so the eye lands on the programs first. */   /* an open track's name: the boldest weight, and its shine passes a little more often */
     /* Every track's name is one size, on one line (an open track and a Coming Soon one alike). A name that would not fit
        its card on one line goes onto two at the same size (.two-line, Beyond-Legal Skills only); otherwise it is drawn smaller,
        just enough to fit (fitTrackTitles below). */
-    .topic-card h3 { white-space: nowrap; }
-    .topic-card h3.two-line { white-space: normal; text-wrap: balance; line-height: 1.15; }
     /* A Free Upskill track: its badge sits in the card's bottom row, centred between the status and the action, not in the title. */
-    .topic-card.has-free { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "title title title" "status free action"; column-gap: 4px; }
-    .topic-card.has-free .topic-free { grid-area: free; justify-self: center; margin: 0; white-space: nowrap; }
     /* three labels on one row: on a narrow card they get a size smaller and less air, so all three fit */
-    .topic-card.has-free { container-type: inline-size; }
     @container (max-width: 300px) {
-        #idx-topics .topic-card.has-free .topic-status, #idx-topics .topic-card.has-free .topic-action-btn, .topic-card.has-free .topic-free { font-size: 9px; padding-left: 6px; padding-right: 6px; letter-spacing: 0; }
     }
-    .topic-card.has-free .topic-status { justify-self: start; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     /* room below the letters: the name is painted with background-clip:text, which only paints inside its box, so at the pill's 1.1 line height
        the tails of g, y and p (Legal, Negotiator, Property) were cut off. The padding gives them room; the negative margin keeps the pill's height. */
-    .tk-name { display: inline-block; line-height: 1.2; padding: .06em 0 .2em; margin: -.06em 0 -.2em; }
-    .tk-name { background: linear-gradient(100deg, var(--tk-ink) 0%, var(--tk-ink) 38%, color-mix(in srgb, var(--tk) 45%, #fff) 50%, var(--tk-ink) 62%, var(--tk-ink) 100%);
-        background-size: 260% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent;
-        animation: tkShine 6s ease-in-out infinite; animation-delay: var(--tkd, 0s); }
     @keyframes tkShine { 0%, 45% { background-position: 100% 0; } 85%, 100% { background-position: 0 0; } }
-    .topic-card.tk.live h3 { animation: tkGlow 3.2s ease-in-out infinite; animation-delay: var(--tkd, 0s); }
     @keyframes tkGlow { 0%, 100% { box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 1px color-mix(in srgb, var(--tk) 22%, transparent), 0 8px 18px -10px color-mix(in srgb, var(--tk) 70%, transparent); } 50% { box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 4px color-mix(in srgb, var(--tk) 22%, transparent), 0 0 20px color-mix(in srgb, var(--tk) 42%, transparent); } }
-    .topic-card.tk.live .tk-ic { animation: tkBob 3.2s ease-in-out infinite; animation-delay: var(--tkd, 0s); }
     @keyframes tkBob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-2px) rotate(-6deg); } }
     .topic-card.tk:not(.live) .tk-name { animation-duration: 9s; }
     /* ⏳ A Coming Soon track steps back so the open programs lead: the card draws smaller inside its grid slot (the grid
        doesn't move), on a softer white with no shadow, a smaller title in a thinner, muted frame, and no shimmer.
-       The words keep their full colour, so they still read at WCAG AA. */
-    .topic-card.soon { background: rgba(255,255,255,.84); box-shadow: none; border-color: rgba(24, 42, 122,.18); }   /* the same size as an open track's card: it steps back by its softer white, not by shrinking */
-    .topic-card.tk.soon { box-shadow: inset 0 3px 0 color-mix(in srgb, var(--tk) 45%, transparent); }
-    .topic-card.soon h3 { border-width: 2px; border-color: color-mix(in srgb, var(--tk, var(--navy)) 40%, #fff); background: color-mix(in srgb, var(--tk, var(--navy)) 11%, #fff); }
-    .topic-card.tk.soon h3 { border-color: transparent; box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
-        background: linear-gradient(135deg, rgba(255,255,255,.95) 0%, color-mix(in srgb, var(--tk) 5%, #fff) 45%, color-mix(in srgb, var(--tk) 9%, #fff) 100%) padding-box,
-            linear-gradient(120deg, color-mix(in srgb, var(--tk) 45%, #fff), color-mix(in srgb, var(--tk) 18%, #fff) 50%, color-mix(in srgb, var(--tk) 45%, #fff)) border-box; }
-    .topic-card.soon .tk-name { animation: none; background-position: 0 0; }
-    .topic-card.soon .tk-ic { filter: grayscale(.45); opacity: .85; }
+       The words keep their full colour, so they still read at WCAG AA. */   /* the same size as an open track's card: it steps back by its softer white, not by shrinking */
     /* The Legal VA Foundational and Executive/Personal Assistant Suites' cards stand still: no glow, no bobbing emblem, no shine over its name (.still, STILL_TRACKS). */
     /* ... and so does every card in Personal Injury Playbooks (.tg-still, groupedTopicsHtml). */
-    .topic-card.tk.still h3, .topic-card.tk.still .tk-ic, .topic-card.tk.still .tk-name,
-    .tg-still .topic-card.tk h3, .tg-still .topic-card.tk .tk-ic, .tg-still .topic-card.tk .tk-name { animation: none; }
-    .topic-card.tk.still .tk-name, .tg-still .topic-card.tk .tk-name { background-position: 0 0; }
     /* Every track's name looks embossed, raised off its pill (a light edge above, a soft shadow below), and the pill is gently
        bevelled (a highlight along its top, a shade along its foot). (It was the Legal VA Foundational Suite's alone.) */
-    .topic-card.tk .tk-name { filter: drop-shadow(0 -1px 0 rgba(255,255,255,.95)) drop-shadow(0 1.5px 0 rgba(24, 42, 122,.28)) drop-shadow(0 3px 3px rgba(24, 42, 122,.22)); }
-    .topic-card.tk h3, .topic-card.tk.soon h3 { box-shadow: inset 0 2px 0 rgba(255,255,255,.95), inset 0 -3px 6px rgba(24, 42, 122,.12), 0 4px 10px -4px rgba(24, 42, 122,.35) !important; }
     /* 🎨 One colour per set of playbooks, so the Index reads calm (each track had its own): Personal Injury in Virtual Circle navy-blue,
        Cross-Practice in deep teal, Beyond-Legal Skills in bronze. The name's ink (--tk-ink) follows from it. */
-    .tg-pi .topic-card.tk { --tk: var(--tvc-blue, #2545d3) !important; }
-    .tg-cross .topic-card.tk { --tk: #0f5f66 !important; }
-    .tg-beyond .topic-card.tk { --tk: #8a4b12 !important; }
     /* ✨ each title a shiny metallic gradient in its set's colour (one hue per set, so the page isn't a fiesta): light at the
-       top, the set's ink through the middle, deeper at the foot, with a bright band across it; still, no animation */
-    .topic-card.tk .tk-name { background: linear-gradient(180deg, color-mix(in srgb, var(--tk) 82%, #fff) 0%, var(--tk-ink) 45%, color-mix(in srgb, var(--tk-ink) 70%, #000) 100%) !important;
-        background-size: 100% 100% !important; background-position: 0 0 !important; -webkit-background-clip: text !important; background-clip: text !important;
-        color: transparent !important; -webkit-text-fill-color: transparent !important; animation: none !important;
-        filter: none !important; }   /* no emboss shadow behind the gradient: it showed through the letters as a faded double */
+       top, the set's ink through the middle, deeper at the foot, with a bright band across it; still, no animation */   /* no emboss shadow behind the gradient: it showed through the letters as a faded double */
     /* ▪ The track-name pill, simplified: a plain black frame on white, no coloured border, sheen or glow (the name keeps its colour) */
-    .topic-card h3, .topic-card.tk h3, .topic-card.soon h3, .topic-card.tk.soon h3 { border: 2px solid #111827; background: #fff; box-shadow: none; animation: none; }
     /* ▬ No pill inside the card: the track's name sits straight on the card, whose outer frame is the only border, with one
        subtle line under it between the title and the status / action row. */
-    #idx-topics .topic-card h3 { border: 0 !important; border-bottom: 1px solid rgba(24, 42, 122,.16) !important; border-radius: 0 !important;
-        background: none !important; box-shadow: none !important; padding: 2px 4px clamp(6px, .9vh, 10px) !important; }
     /* the line under the name, clearer: 2px Virtual Circle navy (it was gold, and a faint 1px grey before that) */
-    #idx-topics .topic-card h3 { border-bottom: 2px solid var(--tvc-navy, #182a7a) !important; }
     /* 🎨 The emblem, big, on the card's left the full height of the card (in a soft tile of the set's colour); the name beside it,
        left-aligned; Available / Coming Soon moved aside to the right, beside Enter Program (Free Upskill just before them). */
-    #idx-topics .topic-card.tk { grid-template-columns: auto minmax(0, 1fr) auto auto auto !important; grid-template-rows: minmax(0, 1fr) auto !important;
-        grid-template-areas: "icon title title title title" "icon . free status action" !important; column-gap: 10px !important; }
-    #idx-topics .topic-card.tk .tk-big { grid-area: icon; align-self: stretch; display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1;
-        height: 100%; min-height: 0; font-size: clamp(26px, 4.2vh, 46px); line-height: 1; border-radius: 12px;
-        background: linear-gradient(160deg, #fff, color-mix(in srgb, var(--tk, var(--tvc-navy, #182a7a)) 12%, #fff)); border: 1.5px solid color-mix(in srgb, var(--tk, var(--tvc-navy, #182a7a)) 30%, #fff);
-        box-shadow: inset 0 1px 0 #fff, 0 4px 10px -6px color-mix(in srgb, var(--tk, var(--tvc-navy, #182a7a)) 50%, transparent); }
-    #idx-topics .topic-card.tk .tk-big img { display: block; width: 1.1em; height: 1.1em; }
-    #idx-topics .topic-card.tk h3 { justify-content: flex-start !important; text-align: left; padding-left: 2px !important; }
-    #idx-topics .topic-card.tk .topic-status { grid-area: status; justify-self: end; }
-    #idx-topics .topic-card.tk .topic-action-btn { grid-area: action; justify-self: end; }
-    #idx-topics .topic-card.tk .topic-free { grid-area: free; justify-self: end; }
-    /* Beyond-Legal Skills' cards are five across (narrower): their chips and Enter Program a little tighter so they never clip */
-    #idx-topics .tg-beyond .topic-card.tk { column-gap: 6px !important; }
-    #idx-topics .tg-beyond .topic-card .topic-action-btn, #idx-topics .tg-beyond .topic-card .topic-status, #idx-topics .tg-beyond .topic-card .topic-free {
-        letter-spacing: .01em !important; padding-left: 8px !important; padding-right: 8px !important; }
-    #idx-topics .topic-card .topic-action-btn, #idx-topics .topic-card .topic-status, #idx-topics .topic-card .topic-free { min-width: max-content; max-width: none; }   /* never clipped */
+    /* Beyond-Legal Skills' cards are five across (narrower): their chips and Enter Program a little tighter so they never clip */   /* never clipped */
     @media (max-width: 1700px) { #idx-topics .tg-beyond .topic-card.tk:has(.topic-action-btn.primary) .topic-status { display: none; } }   /* a laptop: an open track's gold frame and Enter Program say it's available */
     /* ▬ the chips and Enter Program never ride up over the line under the name: the name's row never shrinks below the name
        (on a short window, or with a font a little taller, the squeezed row let the name push the line down onto them), and
        the chips keep a clear gap under the line */
-    #idx-topics .topic-card.tk { grid-template-rows: minmax(0, 1fr) max-content !important; row-gap: 7px !important; }
     /* (the name sits at the foot of its row: a font that sets a little taller grows the name up into the card's top padding,
        never down onto the chips, so the line under it always keeps the gap above them) */
-    #idx-topics .topic-card.tk h3 { padding-bottom: 4px !important; align-self: end; }
-    #idx-topics .topic-card.tk .topic-status, #idx-topics .topic-card.tk .topic-action-btn, #idx-topics .topic-card.tk .topic-free { margin-top: 0 !important; min-height: max-content; align-self: end; }
     /* a laptop-height window: Beyond-Legal's two-line names a little tighter, so the name, its line and the chips all fit */
-    @media (max-height: 860px) {
-        #idx-topics .tg-beyond .topic-card.tk .tk-name { line-height: 1.08 !important; padding-top: 0 !important; padding-bottom: .08em !important; margin: 0 !important; }
-        #idx-topics .tg-beyond .topic-card.tk h3 { padding-top: 0 !important; padding-bottom: 3px !important; }
-        #idx-topics .tg-beyond .topic-card.tk { row-gap: 6px !important; }
-    }
-    @media (max-height: 760px) {
-        #idx-topics .tg-beyond .topic-card.tk h3 { font-size: 13px !important; }
-        #idx-topics .topic-card.tk h3 { padding-bottom: 3px !important; }
-    }
-    .topic-card.soon .tk-big { filter: grayscale(.35); }
-    @media (prefers-reduced-motion: reduce) { .tk-name, .topic-card.tk.live h3, .topic-card.tk.live .tk-ic { animation: none; } .tk-name { background-position: 0 0; } }
-    .topic-status { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 3px 9px; border-radius: 999px; display: inline-block; width: fit-content; }
-    .topic-status.approved { background: #f0fdf4; color: #166534; }
-    .topic-status.passed { background: var(--tvc-lilac-50, #f6f3ff); color: var(--tvc-purple, #5b3fc4); }
-    .topic-status.pending { background: #fffbeb; color: #b45309; }
-    .topic-status.locked { background: #f1f5f9; color: #334155; }
-    .topic-status.denied { background: #fef2f2; color: #b91c1c; }
     /* ✨ The card's outline, as on the Virtual Circle course cards: a thick rounded frame, navy along the top fading to gold at the bottom.
-       Nothing inside the card changes. A Coming Soon card's frame is the same, softer. */
-    #idx-topics .topic-card { border: 4px solid transparent; border-radius: 18px;
-        background: linear-gradient(#fff, #fff) padding-box, linear-gradient(180deg, var(--tvc-navy, #182a7a) 0%, #2c3360 30%, #a8692f 78%, #c9a227 100%) border-box;
-        box-shadow: 0 16px 30px -16px rgba(24, 42, 122,.45), 0 4px 10px -6px rgba(24, 42, 122,.2); }
-    #idx-topics .topic-card.soon { background: linear-gradient(rgba(255,255,255,.9), rgba(255,255,255,.9)) padding-box, linear-gradient(180deg, rgba(24, 42, 122,.55) 0%, rgba(201, 162, 39,.55) 100%) border-box; box-shadow: none; }
-    .topic-status.suspended, .topic-status.suspended-passed { background: #eef2ff; color: #3730a3; }
-    .topic-action-btn {
-        margin-top: auto; padding: 5px 14px; border-radius: 999px; border: none; font-weight: 700; font-size: 10.5px;
-        text-transform: uppercase; letter-spacing: 0.03em; text-align: center; text-decoration: none; cursor: pointer;
-    }
-    .topic-action-btn.primary { background: var(--navy); color: #f5c451; }   /* Enter Program: navy with gold words (the Index's accents are gold) */
-    .topic-action-btn.request { background: var(--orange); color: var(--tvc-ink, #0f1b4d); }
-    .topic-action-btn.disabled { background: #f1f5f9; color: #334155; cursor: default; }
+       Nothing inside the card changes. A Coming Soon card's frame is the same, softer. */   /* Enter Program: navy with gold words (the Index's accents are gold) */
     /* 📬 Your Daily Digest: the Flash Cards card is one button that opens today's card in a popup (the popup's styles are below). */
     .tool-card { padding: clamp(6px, 1vh - 2px, 12px); }
     .tool-card .dd-open { grid-column: 1 / -1; grid-row: 1 / -1; align-self: stretch; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(4px, .8vh, 9px);
@@ -370,17 +255,25 @@
     }
     @media (max-width: 1150px) { .sim-banner-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 620px) { .sim-banner-row { grid-template-columns: 1fr; } }
+    /* the niche systems: the same banner, its niche under the name, still (nineteen moving ones would be a lot) */
+    .sim-banner-row.niche .sim-banner::before { display: none; }
+    .sim-banner-row.niche .sim-banner-ic, .sim-banner-row.niche .sim-banner-go { animation: none; }
+    .sim-banner-row.niche .sim-banner-tx { text-align: left; }
+    .sim-banner-row.niche .sim-banner-tx b { font-size: 15.5px; letter-spacing: .05em; }
+    .sim-banner-row.niche .sim-banner-tx span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.3; color: var(--tvc-muted, #434d74) !important; }
+    .sim-banner-row.niche .sim-banner-go { font-size: 11.5px; padding: 5px 9px; }
     .sim-banner-ic { width: 48px; height: 48px; border-radius: 14px; background: rgba(184, 165, 255,.18); border: 1px solid rgba(196, 181, 253,.45); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
     .sim-banner-tx { flex: 1; min-width: 0; text-align: center; } .sim-banner-tx b { display: block; font-size: 16px; text-transform: uppercase; letter-spacing: .06em; } .sim-banner-tx span { font-size: 13px; color: #c7d2fe; }
     .sim-banner-go { background: linear-gradient(180deg, #fde7b0 0%, #f5c451 50%, #e0a43a 100%); color: var(--tvc-navy, #182a7a); font-weight: 800; font-size: 12px; border-radius: 999px; padding: 8px 16px; white-space: nowrap; }
 
     /* The top bar: the Virtual Circle logo, the page's name, and the pill bar (trainees, visitors, or the admin bar). */
-    .idx-top { --brand-panel: 200px; --brand-panel-sm: 162px; position: relative; z-index: 5; gap: 20px; padding: 8px 28px; background: var(--navy); border-bottom: 2px solid #e0a43a; }   /* a gold rule under the bar */
-    .idx-brand { flex-shrink: 0; margin-right: 72px; }
-    body .idx-top .idx-logo { height: 84px; width: auto; aspect-ratio: 646 / 397; display: block; }   /* the vector logo (sharp at any size), a size bigger */
+    .idx-top { --brand-panel: 200px; --brand-panel-sm: 162px; position: relative; z-index: 5; gap: 20px; padding: 8px 28px; background: var(--navy); border-bottom: 2px solid #e0a43a; }   /* a gold rule under the bar */   /* the vector logo (sharp at any size), a size bigger */
     .idx-title { flex: 0 1 auto; margin: 0 auto 0 0; font-size: clamp(16px, 2vw, 28px); font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: #fff; white-space: nowrap; }
     .idx-title span { background: linear-gradient(180deg, #fff3cf 0%, #f5c451 50%, #e0a43a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }   /* "Index" in Virtual Circle gold */
     .idx-user { gap: 6px; }
+    .idx-room { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; padding: 12px 18px; border-radius: 16px; background: #0f1b4d; color: #fff; text-decoration: none; font-size: 15px; line-height: 1.45; }
+    .idx-room[hidden] { display: none; } .idx-room > span { flex: 1; min-width: 0; } .idx-room b { display: block; font-size: 17px; } .idx-room i { flex: none; font-style: normal; font-weight: 800; padding: 8px 18px; border-radius: 99px; background: #f5b915; color: #0f1b4d; }
+    .idx-room:focus-visible { outline: 3px solid #2545d3; outline-offset: 3px; }
     .idx-user .pn-pill { font-size: 11.5px !important; padding: 5px 10px !important; }
     .idx-user .pn-back { font-size: 12px; font-weight: 700; padding: 5px 10px !important; }
     @media (max-width: 1400px) { .idx-title { white-space: normal; max-width: 11em; line-height: 1.1; } }
@@ -394,34 +287,20 @@
         body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         .idx-wrap { flex: 1 1 auto; min-height: 0; width: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
         #idx-topics { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
-        #idx-topics .topic-group:last-child { margin-bottom: 0; }
-        #idx-topics .topic-group { flex: var(--rows, 1) 1 auto; min-height: 0; display: flex; flex-direction: column; }
         /* Beyond-Legal Skills' cards shorter (their group is only as tall as its cards need), and the room goes to a bigger
            top bar: more air above and below, the page's name a size up */
         /* every card the same height in all three sets (each set is two rows of cards): the groups share the height equally,
            so Beyond-Legal's cards are no taller than the others and the Personal Injury and Cross-Practice cards get their room */
-        #idx-topics .topic-group, #idx-topics .topic-group.tg-beyond { flex: var(--rows, 1) 1 0 !important; }
         body .idx-top { padding-top: 14px; padding-bottom: 14px; }
         body .idx-title { font-size: clamp(20px, 2.35vw, 36px); }
         @media (max-width: 1400px) { body .idx-title { font-size: clamp(18px, 1.75vw, 24px); white-space: nowrap; max-width: none; } }   /* a laptop: one line, beside the admin bar */
-        #idx-topics .topic-group .topic-grid { flex: 1 1 auto; min-height: 0; grid-auto-rows: minmax(0, 1fr); }
         /* min-height:0 on the card and its title: without it a row can never shrink below the
            card's own content, so on a screen that is a little too short the last group was
-           clipped by the body's overflow:hidden instead of the rows giving up their spare air. */
-        #idx-topics .topic-card { grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; min-height: 0; overflow: hidden; padding-top: 6px; padding-bottom: 6px; row-gap: 5px; }   /* ★ the card's spare height goes to the name's pill, not to padding */
-        #idx-topics .topic-card h3 { align-self: stretch; display: flex; align-items: center; justify-content: center; min-height: 0; font-size: calc(clamp(13px, 1.95vh, 21px) + 1pt); padding: .45em 1em; line-height: 1.1; }   /* the pill's air in step with the name, so it never looks crammed */
+           clipped by the body's overflow:hidden instead of the rows giving up their spare air. */   /* ★ the card's spare height goes to the name's pill, not to padding */   /* the pill's air in step with the name, so it never looks crammed */
         /* ✦ Beyond-Legal Skills, the highlight lessons: their names a size down, with room either side, so that row doesn't look crammed */
-        #idx-topics .tg-beyond .topic-card h3 { font-size: calc(clamp(13px, 1.55vh, 17px) + 1pt); padding-left: 14px; padding-right: 14px; }
-        #idx-topics .topic-action-btn { font-size: clamp(9.5px, 1.05vh, 11.5px); padding: clamp(4px, 0.6vh, 7px) clamp(11px, 1vw, 16px); }
-        #idx-topics .topic-status { font-size: clamp(9.5px, 1.1vh, 12px); padding: 3px 10px; }
     }
     /* A shorter screen (desktop, under 940px tall): the card's height is what limits the name's pill, so the card gives it
        the room: less padding top and bottom, a gap of 4px, and a slimmer Available / Enter Program row. */
-    @media (min-width: 1001px) and (min-height: 700px) and (max-height: 940px) {
-        #idx-topics .topic-card { padding-top: 5px; padding-bottom: 5px; row-gap: 4px; }
-        #idx-topics .topic-action-btn { padding-top: 3px; padding-bottom: 3px; line-height: 1.15; }
-        #idx-topics .topic-status { padding-top: 2px; padding-bottom: 2px; line-height: 1.15; }
-    }
 
     /* Short screens. The target now is the whole directory on one screen: the top bar, the
        four tools and all three groups of programs, with nothing cut off and nothing overlapping.
@@ -432,48 +311,29 @@
     @media (max-height: 940px) {
         .idx-wrap { padding: 10px 24px 10px; }
         .idx-top { padding: 6px 24px; }
-        body .idx-top .idx-logo { height: 70px; }
         .sim-banner-row { gap: 9px; margin-bottom: 9px; }
         .sim-banner-row .sim-banner { padding: 9px 11px; }
-        .topic-card { padding: 8px 10px; gap: 6px; }
     }
     @media (max-height: 800px) {
         .idx-top { padding: 5px 22px; gap: 16px; }
-        body .idx-top .idx-logo { height: 60px; }
         .idx-user .pn-pill { font-size: 10.5px !important; padding: 4px 8px !important; }
         .sim-banner-row { gap: 8px; margin-bottom: 8px; }
         .sim-banner-row .sim-banner { padding: 7px 10px; gap: 9px; }
         .sim-banner-row .sim-banner-ic { width: 32px; height: 32px; font-size: 16px; }
         .sim-banner-row .sim-banner-tx b { font-size: 18px; }
         .sim-banner-row .sim-banner-go { font-size: 11.5px; padding: 5px 10px; }
-        .topic-group { margin-bottom: 9px; }
         .topic-group-head { margin-bottom: 5px; }
         .topic-group-head h2 { font-size: 14px; padding: 3px 16px; }
         .topic-grid { gap: 8px; }
-        .topic-card { padding: 7px 9px; gap: 5px; }
-        .topic-card h3 { font-size: 12px; padding: 5px 7px; }
-        .topic-action-btn { padding: 4px 11px; font-size: 9.5px; }
-        .topic-status { font-size: 9.5px; padding: 3px 8px; }
     }
     @media (max-height: 730px) {
         .idx-wrap { padding: 8px 20px 8px; }
         .idx-top { padding: 8px 20px; }
-        body .idx-top .idx-logo { height: 52px; }
         .sim-banner-row { gap: 7px; margin-bottom: 7px; }
         .sim-banner-row .sim-banner { padding: 6px 9px; }
         .topic-grid { gap: 7px; }
-        .topic-group { margin-bottom: 7px; }
-        .topic-card { padding: 6px 8px; gap: 4px; }
-        .topic-card h3 { font-size: 11.5px; padding: 4px 6px; }
     }
     /* Every track's name pill: square-cornered, and never squeezed thinner than 34px when a short screen makes the cards give up height. */
-    .topic-card h3 { border-radius: 6px; }
-    #idx-topics .topic-card h3 { min-height: 34px; }
-    @media (min-width: 1001px) and (min-height: 700px) {
-        /* a row of cards is never shorter than a 34px pill, its status row and the card's own frame need (34 + 17 + 4 + 10 + 8),
-           so the pill can't cover the status */
-        #idx-topics .topic-group .topic-grid { grid-auto-rows: minmax(73px, 1fr); }
-    }
     /* A short desktop screen: the footer, the tool banners and the gaps between the groups give up a little height,
        so the cards keep their 34px pills and the page still fits one screen. */
     @media (min-width: 1001px) and (min-height: 700px) and (max-height: 800px) {
@@ -481,26 +341,12 @@
         .sim-banner-row { margin-bottom: 5px; }
         .sim-banner-row .sim-banner { padding-top: 4px; padding-bottom: 4px; }
         .sim-banner-row .sim-banner-ic { width: 28px; height: 28px; }
-        .topic-group { margin-bottom: 8px; }
         .topic-group-head { margin-bottom: 3px; }
         .topic-grid { row-gap: 5px; }
     }
     /* 📑 The Virtual Circle training slides on a track's card (decks/data/index.json "track"): plays them right here in #vc-slides-pop */
     /* it sits on the bottom edge of the track's emblem tile (same grid cell, drawn over it), so the card's bottom row keeps its room */
-    .topic-slides { grid-area: icon; z-index: 1; justify-self: center; align-self: end; margin-bottom: 6px; font: inherit; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em;
-        padding: 3px 10px; border-radius: 999px; border: 0; cursor: pointer; white-space: nowrap; color: var(--tvc-ink, #0f1b4d); background: var(--tvc-lilac-soft, #ece6ff); box-shadow: inset 0 0 0 1.5px var(--tvc-lilac, #b8a5ff), 0 3px 8px -3px rgba(11,31,94,.45); }
     .topic-card:not(.tk) .topic-slides { grid-area: auto; grid-column: 1 / -1; justify-self: start; margin: 0; }
-    .topic-slides:hover, .topic-slides:focus-visible { background: #f5c451; box-shadow: inset 0 0 0 1.5px #e0a43a; outline: none; }
-    #vc-slides-pop { position: fixed; inset: 0; z-index: 2147483000; display: none; align-items: center; justify-content: center; background: rgba(6,10,22,.7); padding: 16px; }
-    #vc-slides-pop.open { display: flex; }
-    #vc-slides-pop .vs-box { width: min(1280px, 100%); height: min(860px, 100%); display: flex; flex-direction: column; border-radius: 16px; overflow: hidden;
-        background: var(--tvc-ink, #0f1b4d); border: 3px solid #f5c451; box-shadow: 0 30px 80px -20px rgba(0,0,0,.7); }
-    #vc-slides-pop .vs-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; background: linear-gradient(90deg, var(--tvc-ink, #0f1b4d), var(--tvc-navy, #182a7a)); }
-    #vc-slides-pop .vs-head img { width: 36px; height: 36px; border-radius: 50%; border: 2px solid #f5c451; }
-    #vc-slides-pop h2 { margin: 0; font-size: 17px; font-weight: 900; color: #fef9c3; flex: 1; min-width: 160px; }
-    #vc-slides-pop select { font: inherit; font-weight: 700; font-size: 14px; max-width: 100%; padding: 6px 10px; border-radius: 8px; border: 2px solid var(--tvc-lilac, #b8a5ff); background: #fffdf0; color: var(--tvc-ink, #0f1b4d); }
-    #vc-slides-pop .vs-x { font: inherit; font-weight: 900; font-size: 16px; width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer; background: #f5c451; color: var(--tvc-ink, #0f1b4d); }
-    #vc-slides-pop iframe { flex: 1; width: 100%; border: 0; background: var(--tvc-ink, #0f1b4d); }
 </style>
 <script src="/portal-nav.js"></script>
 <script src="/flashcards-data.js"></script>
@@ -540,36 +386,12 @@
     .sim-banner-row .sim-banner-go { font-size: 13.5px; padding: 8px 16px; }
 
     .topic-group-head span { color: var(--tvc-muted); font-size: 13px; }
-    .tg-pi { --tg: var(--tvc-blue); }
-    .tg-cross { --tg: var(--tvc-purple); }
-    .tg-beyond { --tg: var(--tvc-gold-deep); }
 
     /* the track cards */
-    .tg-pi .topic-card.tk { --tk: #2545d3 !important; --tk-ink: #2545d3 !important; }
-    .tg-cross .topic-card.tk { --tk: #5b3fc4 !important; --tk-ink: #5b3fc4 !important; }
-    .tg-beyond .topic-card.tk { --tk: #d99a00 !important; --tk-ink: #7a5300 !important; }
-    #idx-topics .topic-card {
-        border: 1px solid var(--tvc-line) !important; border-radius: var(--r-lg) !important;
-        background: #fff !important;
-        box-shadow: var(--sh-1), inset 3px 0 0 var(--tk, var(--tvc-blue)) !important;
-        padding-left: 18px !important;
-    }
-    #idx-topics .topic-card:hover { box-shadow: var(--sh-2), inset 3px 0 0 var(--tk, var(--tvc-blue)) !important; }
-    #idx-topics .topic-card.soon { background: #fffefa !important; box-shadow: inset 3px 0 0 color-mix(in srgb, var(--tk, var(--tvc-blue)) 35%, #fff), 0 1px 2px rgba(15, 27, 77, .05) !important; }
-    #idx-topics .topic-card.tk .tk-big {
-        border-radius: var(--r-md) !important; border: 1px solid color-mix(in srgb, var(--tk) 30%, #fff) !important;
-        background: color-mix(in srgb, var(--tk) 6%, #fff) !important; box-shadow: none !important;
-    }
-    #idx-topics .topic-card h3, #idx-topics .topic-card.tk h3 { border-bottom: 0 !important; font-family: var(--font-display) !important; font-weight: 700 !important; letter-spacing: -.02em; }
-    .topic-card.tk .tk-name { background: none !important; color: var(--tk-ink) !important; -webkit-text-fill-color: currentColor !important; }
-    #idx-topics .topic-status { font-weight: 800; }
-    .topic-status.locked { background: var(--tvc-lilac-50); color: var(--tvc-muted); }
-    .topic-action-btn.primary { background: var(--tvc-navy); color: #fff !important; border-radius: var(--r-sm); }
     /* Room for what comes next: a select and one detail panel can sit in a single viewport (.idx-wrap is a flex column). */
     .idx-wrap select { font: inherit; font-size: 16px; font-weight: 600; color: var(--tvc-ink); background: #fff; border: 1px solid var(--tvc-line-strong); border-radius: var(--r-md); padding: 12px 14px; }
     .tool-card .dd-open .dd-t { font-family: var(--font-display); color: var(--tvc-navy); }
     .tool-card .dd-open .dd-c { background: var(--tvc-grad-gold); color: var(--tvc-ink); }
-    .topic-slides { background: var(--tvc-lilac-soft); color: var(--tvc-ink); box-shadow: inset 0 0 0 1.5px var(--tvc-lilac); }
 
     /* Daily Digest pop-up and the slides player in the new palette */
     #dd-pop .dd-box { border-radius: var(--r-xl); border: 0; box-shadow: 0 40px 80px -30px rgba(15, 27, 77, .7); background: #fff; }
@@ -579,8 +401,6 @@
     #dd-pop .dd-q { font-family: var(--font-display); font-size: 22px; color: var(--tvc-navy); }
     #dd-pop .dd-a { border-left-color: var(--tvc-gold); background: var(--tvc-butter); border-color: #f3dc8a; color: var(--tvc-ink); font-size: 16.5px; }
     #dd-pop .dd-deck { background: var(--tvc-lilac-soft); color: var(--tvc-purple); border-color: var(--tvc-line-strong); }
-    #vc-slides-pop .vs-box { border: 0; border-radius: var(--r-xl); background: var(--tvc-ink); }
-    #vc-slides-pop .vs-head { background: var(--tvc-grad-chrome); }
     /* 💳 The Training Picker (renderPicker): dropdowns on the left, the chosen training in one panel; one screen, no scrolling. */
 
     /* 🆓 Free banner (top of the page) and the Practice tools row (bottom) */
@@ -623,6 +443,12 @@
     .idx-welcome h2 { margin: 0 0 4px; font-family: var(--font-display, inherit); font-size: clamp(20px, 2.4vw, 26px); font-weight: 700; letter-spacing: -.01em; color: #fff; overflow-wrap: anywhere; }
     .idx-welcome h2 b { color: var(--tvc-gold-text, #ffd24d); font-weight: inherit; }
     .idx-welcome p { margin: 0; font-size: 15px; line-height: 1.5; color: #e6e9f7; }
+    .idx-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 12px 20px; border-radius: 999px; background: var(--tvc-gold, #f5b915); color: #0f1b4d; font-weight: 800; font-size: 16px; text-decoration: none; }
+    .idx-go:hover, .idx-go:focus-visible { background: #ffd24d; }
+    .idx-go[hidden] { display: none; }
+    .idx-welcome p a { color: #ffd24d; }
+    .tp-ls.op, .tp-ls.done { margin-left: 8px; font-size: 12px; font-weight: 700; white-space: nowrap; color: #434d74; }
+    .tp-ls.done { color: #166534; }
     .idx-welcome-x { flex: none; width: 34px; height: 34px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; font-size: 14px; cursor: pointer; }
     .idx-welcome-x:hover, .idx-welcome-x:focus-visible { background: rgba(255,255,255,.14); }
     @media (max-width: 480px) { .idx-welcome { padding: 16px; } }
@@ -648,8 +474,8 @@
     .tp-btn.ghost { background: #fff; color: var(--tvc-ink, #0f1b4d); box-shadow: inset 0 0 0 1.5px var(--tvc-ink, #0f1b4d); }
     .tp-btn.off { background: var(--tvc-lilac-50, #f6f3ff); color: var(--tvc-muted, #434d74); box-shadow: inset 0 0 0 1px var(--tvc-line, #e2dcf7); cursor: default; }
     .tp-btn:focus-visible { outline: none; box-shadow: var(--ring); }
-    a.tp-btn.tvc-contact, a.topic-action-btn.tvc-contact { cursor: pointer; text-decoration: none; }   /* "Contact us" looks as it did, and now opens an email */
-    a.tp-btn.tvc-contact:hover, a.topic-action-btn.tvc-contact:hover { text-decoration: underline; }
+    a.tp-btn.tvc-contact { cursor: pointer; text-decoration: none; }   /* "Contact us" looks as it did, and now opens an email */
+    a.tp-btn.tvc-contact:hover { text-decoration: underline; }
     .tp-lessons { margin: 24px 30px 0; padding-top: 18px; border-top: 1px solid var(--tvc-line, #e2dcf7); }
     .tp-sub { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--tvc-navy, #182a7a); margin-bottom: 10px; }
     .tp-lessons button.tp-lo { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: var(--tvc-blue, #2545d3); text-align: left; cursor: pointer; border-radius: 4px; text-decoration: underline; text-underline-offset: 3px; }
@@ -660,14 +486,11 @@
     .tp-lessons li::before { content: counter(l, decimal-leading-zero); font-family: var(--font-mono, monospace); font-size: 12px; font-weight: 600; color: var(--tvc-gold-deep, #b98100); }
     .tp-lessons li.lk { color: var(--tvc-muted, #434d74); }
     .tp-lessons li.more::before { content: ''; }
-    .tp-ll { grid-template-columns: 1fr !important; gap: 0 !important; max-height: 34vh; overflow: auto; padding-right: 4px !important; }
+    .tp-ll { grid-template-columns: 1fr !important; gap: 0 !important; max-height: none; overflow: visible; padding-right: 4px !important; }
     .tp-ll li { align-items: center !important; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--tvc-line, #e2dcf7); }
     .tp-ll li:last-child { border-bottom: 0; }
     .tp-lt { flex: 1; min-width: 0; }
     .tp-ll li.lk .tp-lt::after { content: ' 🔒'; font-size: 12px; }
-    .tp-la { display: inline-flex; gap: 6px; flex-shrink: 0; }
-    .tp-mini { border: 0; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; text-decoration: none; background: #fff; color: var(--tvc-ink, #0f1b4d); box-shadow: inset 0 0 0 1.5px var(--tvc-ink, #0f1b4d); }
-    .tp-mini.gold { background: var(--tvc-gold, #f5b915); box-shadow: none; }
     .tp-ls { font-size: 12px; font-weight: 800; color: var(--tvc-muted, #434d74); flex-shrink: 0; }
     .tp-ls.ok { color: #127a52; }
     .tp-btn.sm { padding: 9px 14px; font-size: 13px; }
@@ -705,6 +528,9 @@
 <script src="/decks/practice-tools.js?v=20261221" defer></script>
 <script src="/lessons.js?v=20261221" defer></script>
 <script src="/checkout.js" defer></script>
+<script src="/facilitated.js" defer></script>
+<script src="/niche.js" defer></script>
+<script src="/front-desk.js" defer></script>
 <script src="/promo.js" defer></script>
 <script src="/funnel.js" defer></script>
 <script src="/follow-through.js" defer></script>
@@ -760,15 +586,18 @@
 <div class="idx-wrap">
     <!-- 👋 the welcome banner: filled in once we know who is here (loadTrainingIndex); ✕ puts it away until the next sign-in -->
     <div class="idx-welcome" id="idx-welcome" hidden>
-        <div class="idx-welcome-tx"><h2 id="idx-welcome-h"></h2><p id="idx-welcome-p"></p></div>
+        <div class="idx-welcome-tx"><h2 id="idx-welcome-h"></h2><p id="idx-welcome-p"></p><a class="idx-go" id="idx-go" hidden></a></div>
         <button type="button" class="idx-welcome-x" id="idx-welcome-x" aria-label="Close the welcome">✕</button>
     </div>
     <div id="idx-free" class="free-banner" hidden></div>
+    <!-- 🗨 the way into the community chat (community-chat.html): shown to anyone signed in, with how many messages are new to them -->
+    <a class="idx-room" id="idx-room" href="/community-chat.html" hidden><span><b>Community Chat</b> <span id="idx-room-p">Talk with other trainees and our trainers</span></span><i>Open</i></a>
     <div id="idx-queue-wrap"></div>
     <div id="idx-topics" class="topic-grid">
         <div style="grid-column:1/-1; font-size:13px; color:#334155; padding:20px;">Loading programs...</div>
     </div>
-    <h2 class="tools-h">Practice tools <span>Simulators and resources to use alongside your Suites</span></h2>
+    <div id="idx-facilitated"></div>
+    <h2 class="tools-h" id="practice-tools">Practice tools <span>REALeX simulators and resources to use alongside your Suites</span></h2>
     <div class="sim-banner-row">
     <a class="sim-banner" href="/kb.html">
         <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5v-14A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M9 7.5h6"/></svg></span>
@@ -777,7 +606,7 @@
     </a>
     <a class="sim-banner" href="/simulators.html">
         <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.4-3.4a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg></span>
-        <span class="sim-banner-tx" title="Calls, live mock calls, calendaring, email, docketing, medical records requests and court e-filing: live and shared by every program. Chat is on the way."><b>Simulators</b></span>
+        <span class="sim-banner-tx" title="Calls, texts, calendaring, email, docketing, medical records requests and court e-filing: live and shared by every program. Every simulator is here."><b>REALeX</b></span>
         <span class="sim-banner-go">Open →</span>
     </a>
     <a class="sim-banner" id="ring-banner" href="/api/launch?tool=ringchannel" target="_blank" rel="noopener">
@@ -787,19 +616,117 @@
     </a>
     <a class="sim-banner" id="cms-banner" href="/api/launch?tool=cms" target="_blank" rel="noopener">
         <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18"/></svg></span>
-        <span class="sim-banner-tx" title="CASE CIRCLE, the practice CMS every program uses: mock case files, the scored Front Desk Drill and your own practice cases. You are signed in from the Portal; your work is saved to your account."><b>CASE CIRCLE</b></span>
+        <span class="sim-banner-tx" title="CASE CIRCLE, the practice CMS every program uses: mock case files, practice calls and your own practice cases. You are signed in from the Portal; your work is saved to your account."><b>CASE CIRCLE</b></span>
         <span class="sim-banner-go">Open →</span>
     </a>
     </div>
+    <!-- One client management system for each niche (simulators/cms/), beside CASE CIRCLE and RING CIRCLE. Keep in step with
+         decks/practice-tools.js: .github/scripts/cms-sims.mjs fails if one is missing here. -->
+    <h2 class="tools-h" id="niche-tools">Client management systems <span>One for each niche: free practice, plus 8 graded tasks</span></h2>
+    <div class="sim-banner-row niche">
+    <a class="sim-banner" href="/simulators/lead-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 2v6h6"/><path d="m22 2-6 6"/><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg></span>
+        <span class="sim-banner-tx" title="Run a law firm’s intake pipeline: log leads, check conflicts, book consultations and send agreements. Prepares you for Lawmatics and Clio Grow-type systems."><b>LEAD CIRCLE</b><span>Reception &amp; Intake</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/petition-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>
+        <span class="sim-banner-tx" title="Keep immigration files moving: families, questionnaires, forms, receipts and evidence deadlines. Prepares you for Docketwise-type systems."><b>PETITION CIRCLE</b><span>Immigration Law</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/matter-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="m9 15 2 2 4-4"/></svg></span>
+        <span class="sim-banner-tx" title="Look after a law office’s matters: court dates, time entries, bills, trust money and documents. Prepares you for Clio Manage-type systems."><b>MATTER CIRCLE</b><span>Litigation &amp; Calendaring</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/lien-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></svg></span>
+        <span class="sim-banner-tx" title="Request records, chase providers, verify liens and log negotiations before a settlement is paid out. Prepares you for Filevine-type systems."><b>LIEN CIRCLE</b><span>Liens &amp; Records</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/claimant-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></span>
+        <span class="sim-banner-tx" title="Work a mass tort docket: screen claimants, order records, fix fact sheets and keep everyone informed. Prepares you for Litify-type systems."><b>CLAIMANT CIRCLE</b><span>Mass Tort</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/estate-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></svg></span>
+        <span class="sim-banner-tx" title="Support an estate planning office: client files, roles, property lists, proofreading and signings. Prepares you for WealthCounsel-type systems."><b>ESTATE CIRCLE</b><span>Estate Planning</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/decree-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3l8.384-8.381"/><path d="m16 16 6-6"/><path d="m21.5 10.5-8-8"/><path d="m8 8 6-6"/><path d="m8.5 7.5 8 8"/></svg></span>
+        <span class="sim-banner-tx" title="Run a family law office’s cases: court dates, documents, parenting calendars and client safety. Prepares you for MyCase-type systems."><b>DECREE CIRCLE</b><span>Family Law</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/mark-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span>
+        <span class="sim-banner-tx" title="Keep a trademark docket: filings, office actions, renewals, specimens and scam letters. Prepares you for Alt Legal-type systems."><b>MARK CIRCLE</b><span>Intellectual Property</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/closing-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></span>
+        <span class="sim-banner-tx" title="Take property files to the closing table: title items, payoffs, settlement figures and wire safety. Prepares you for Qualia-type systems."><b>CLOSING CIRCLE</b><span>Real Estate Law</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/lemon-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></span>
+        <span class="sim-banner-tx" title="Run lemon law cases: intake calls, repair orders, days in the shop, timelines and buyback offers."><b>LEMON CIRCLE</b><span>Lemon Law</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/client-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span>
+        <span class="sim-banner-tx" title="Keep an executive’s contacts, deals, tickets and meetings in order. Prepares you for HubSpot-type systems."><b>CLIENT CIRCLE</b><span>Executive &amp; Personal Assistant</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/campaign-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg></span>
+        <span class="sim-banner-tx" title="Run an agency’s client accounts: leads, posts and approvals, the shared inbox, follow-ups and reports. Prepares you for GoHighLevel-type systems."><b>CAMPAIGN CIRCLE</b><span>Social Media</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/site-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></span>
+        <span class="sim-banner-tx" title="Look after client websites: requests, updates, renewals, outages, quotes and reports. Prepares you for monday.com-type systems."><b>SITE CIRCLE</b><span>Website Management</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/ledger-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></span>
+        <span class="sim-banner-tx" title="Keep a small business’s books: invoices, payments, bills, the bank feed and the month-end summary. Prepares you for QuickBooks Online-type systems."><b>LEDGER CIRCLE</b><span>Bookkeeping</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/realty-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+        <span class="sim-banner-tx" title="Support a real estate team: route leads, book showings and track contract deadlines. Prepares you for Follow Up Boss-type systems."><b>REALTY CIRCLE</b><span>Real Estate</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/order-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg></span>
+        <span class="sim-banner-tx" title="Run an online store’s back office: products, orders, returns, discounts and stock. Prepares you for Shopify-type systems."><b>ORDER CIRCLE</b><span>E-commerce</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/support-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 18v-2a4 4 0 0 0-4-4H4"/><path d="m9 17-5-5 5-5"/></svg></span>
+        <span class="sim-banner-tx" title="Work a help desk: sort tickets, write answers, hand off problems and calm upset customers. Prepares you for Zendesk-type systems."><b>SUPPORT CIRCLE</b><span>Customer Support</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/care-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></span>
+        <span class="sim-banner-tx" title="Run a small practice’s front office: intake, scheduling, insurance, claims and privacy. Prepares you for SimplePractice-type systems."><b>CARE CIRCLE</b><span>Medical Office</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators/talent-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="m16 11.5 2 2 4-4.5"/></svg></span>
+        <span class="sim-banner-tx" title="Help a small company hire and look after its people: job ads, fair screening, interviews, offers, first days and time off. Prepares you for BambooHR-type systems."><b>TALENT CIRCLE</b><span>Recruitment &amp; HR</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    </div>
+    <p class="more-sites">To help you train, our admins can see which pages, lessons and steps you open here, the buttons you press and for how long you use them. They cannot see what you type or your device screen.</p>
     <p class="more-sites">Your login also opens: <a href="/api/launch?tool=circle" target="_blank" rel="noopener" title="The Virtual Circle VA community. The first time, you connect your account there once.">Community</a> · <a href="/api/launch?tool=bridgedesk" target="_blank" rel="noopener" title="Bridge Desk, the job board. The first time, you connect your account there once.">Bridge Desk</a></p>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
 <script src="app.js"></script>
 <script src="portal.js?v=20261218"></script>
 <script src="/refresh-all.js"></script>
-<script src="/name-fit.js"></script>
-<script src="/tool-tips.js"></script>
 <script>
     // The programs with their own site, which open through this portal's single sign-in (/api/launch): their own site has
     // no trainee sign-in, and trainees come in with a signed ticket. The list comes with /api/topics (programs), from the
@@ -856,6 +783,7 @@
         'IMMIGRATION LAW': 'Immigration Law Suite',
         'INTELLECTUAL PROPERTY LAW': 'Intellectual Property Law Suite',
         'REAL ESTATE LAW': 'Real Estate Law Suite',
+        'LEMON LAW': 'Lemon Law Suite',
         'FREE UPSKILL PROGRAMS': 'Communication Mastery Suite',
         'SETTLEMENTS CLOSING': 'Closing Specialist Suite',
         'CLIENT INTERVIEW PREP': 'Client Matching Essentials Suite',
@@ -864,6 +792,10 @@
         'LEAD GENERATION OUTREACH': 'Lead Generation & Outreach Suite',
         'AUTOMATION UPSKILL': 'Automation Upskill Suite',
         'WEBSITE MANAGEMENT': 'Website Management Suite',
+        'CUSTOMER SUPPORT': 'Customer Support Suite',
+        'ECOMMERCE': 'E-commerce Suite',
+        'MEDICAL VA': 'Medical VA Suite',
+        'RECRUITMENT AND HR': 'Recruitment & HR Suite',
         'FLASH CARDS': 'Flash Cards'
     };
 
@@ -875,11 +807,12 @@
         'HEALTH SUBRO': ['💊', '#7e22ce'], 'LIEN VERIFICATION': ['🔎', '#0369a1'], 'SETTLEMENTS CLOSING': ['💰', '#15803d'],
         'LITIGATION': ['⚖️', '#334155'], 'MASS TORT': ['🏭', '#9f1239'], 'BUSINESS LAW': ['💼', '#1e40af'],
         'ESTATE PLANNING': ['📜', '#92400e'], 'FAMILY LAW': ['👪', '#be185d'], 'IMMIGRATION LAW': ['🌎', '#0e7490'],
-        'INTELLECTUAL PROPERTY LAW': ['💡', '#5b3fc4'], 'REAL ESTATE LAW': ['🏢', '#166534'],
+        'INTELLECTUAL PROPERTY LAW': ['💡', '#5b3fc4'], 'REAL ESTATE LAW': ['🏢', '#166534'], 'LEMON LAW': ['🍋', '#a16207'],
         'EA  PA TRAINING-OUTSOURCED MANP': ['🗓', '#a16207'], 'REVISED EA PA TRAINING': ['🗓', '#a16207'],
         'FREE UPSKILL PROGRAMS': ['🚀', '#0e7490'], 'CLIENT INTERVIEW PREP': ['🎙', '#4338ca'], 'CALENDAR MANAGEMENT TRAINING': ['📅', '#1c37b4'],
         'SOCIAL MEDIA MANAGEMENT': ['📣', '#c026d3'], 'BOOKKEEPING': ['📒', '#4d7c0f'], 'LEAD GENERATION OUTREACH': ['🎯', '#dc2626'],
-        'AUTOMATION UPSKILL': ['⚡', '#ca8a04'], 'AGENTIC AI': ['💡', '#6d28d9'], 'WEBSITE MANAGEMENT': ['🌐', '#2545d3']
+        'AUTOMATION UPSKILL': ['⚡', '#ca8a04'], 'AGENTIC AI': ['💡', '#6d28d9'], 'WEBSITE MANAGEMENT': ['🌐', '#2545d3'],
+        'CUSTOMER SUPPORT': ['🎧', '#0369a1'], 'ECOMMERCE': ['🛒', '#b45309'], 'MEDICAL VA': ['🏥', '#0f766e'], 'RECRUITMENT AND HR': ['📋', '#9d2f5f']
     };
     // 🖼 Each emblem drawn from the site's own picture (img/tracks: Microsoft's Fluent emoji, MIT), not the computer's emoji
     // font: Windows 10, Windows 11, a Mac and a phone each draw 🧭 differently, so two trainees saw two different Indexes.
@@ -910,17 +843,16 @@
         { key: 'WEBSITE MANAGEMENT', name: 'Website Management Suite', sort_order: 0 },
         { key: 'LEAD GENERATION OUTREACH', name: 'Lead Generation & Outreach Suite', sort_order: 0 },
         { key: 'AUTOMATION UPSKILL', name: 'Automation Upskill Suite', sort_order: 0 },
+        { key: 'LEMON LAW', name: 'Lemon Law Suite', sort_order: 0 },
+        { key: 'CUSTOMER SUPPORT', name: 'Customer Support Suite', sort_order: 0 },
+        { key: 'ECOMMERCE', name: 'E-commerce Suite', sort_order: 0 },
+        { key: 'MEDICAL VA', name: 'Medical VA Suite', sort_order: 0 },
+        { key: 'RECRUITMENT AND HR', name: 'Recruitment & HR Suite', sort_order: 0 },
         { key: 'FLASH CARDS', name: 'Flash Cards', sort_order: 0 }
     ];
     // Portal pages anyone can open from a card, with no access request: they live on this site.
     // 🃏 Flash Cards: one flash card a day on its own card (decks in flashcards-data.js); flashcards.html has the full digest.
     const PORTAL_TOOLS = { 'FLASH CARDS': '/flashcards.html' };
-    const toolCard = (t) => `
-                <div class="topic-card tool-card">
-                    <button type="button" class="dd-open" onclick="openDailyDigest()" aria-haspopup="dialog" title="Today's flash card: one a day, a few minutes of the legal industry">
-                        <span class="dd-t"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13.5 5.6 5.4A2 2 0 0 1 7.5 4h9a2 2 0 0 1 1.9 1.4L21 13.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 13.5h5l1.5 2.5h5l1.5-2.5h5"/></svg>Your Daily Digest</span><span class="dd-c">Click Here</span>
-                    </button>
-                </div>`;
     // 📬 Your Daily Digest: a daily dose, not a stack. One card a day (flashcards-data.js one(): the same card for everyone
     // today, from the next deck in turn: Rules, Trivia, Terminologies, Process, FAQs), so trainees get familiar with the
     // legal industry a little at a time without leaving their training. A Terminologies card asks what its term means;
@@ -949,8 +881,6 @@
     function closeDailyDigest() { const pop = document.getElementById('dd-pop'); if (pop) pop.classList.remove('open'); const b = document.querySelector('.tool-card .dd-open'); if (b) b.focus(); }
     // Shown first on the index, ahead of the progression, with a "Free" badge.
     const PINNED_PROGRAMS = ['FREE UPSKILL PROGRAMS'];
-    // Tracks whose card has no animation (the glow, the bobbing emblem and the shine over the name)
-    const STILL_TRACKS = ['STANDARD TRAINING', 'EA  PA TRAINING-OUTSOURCED MANP'];
 
     // Fixed VA progression order — display order only now: the topics API
     // no longer gates by sequence (its old gated copy is gone). Anything
@@ -965,19 +895,6 @@
         'MASS TORT', 'PROPERTY DAMAGE', 'REAL ESTATE LAW'
     ];
 
-    // The number of registrations still waiting for a decision (a trainee is let in at sign-up, so usually none), on the 📝 Registrations link (admins only).
-    async function showPendingRegistrations() {
-        try {
-            const res = await fetch('/api/users', { credentials: 'include' });
-            if (!res.ok) return;
-            const users = await res.json();
-            const n = (Array.isArray(users) ? users : []).filter(u => u.status === 'Pending').length;
-            const b = document.getElementById('idx-reg-badge');
-            if (b && n > 0) { b.textContent = n; b.classList.add('has'); }
-        } catch (e) { /* no badge */ }
-    }
-    window.showPendingRegistrations = showPendingRegistrations;
-    setInterval(() => { if (document.getElementById('idx-reg-badge') && !document.getElementById('idx-reg-badge').dataset.done) { document.getElementById('idx-reg-badge').dataset.done = '1'; showPendingRegistrations(); } }, 800);
 
     // 📑 The Virtual Circle training slides, by track key (decks/data/index.json, built by decks/build-index.py).
     // A track's card gets a Slides button that plays them in a window over this page (decks/deck.html?embed=1),
@@ -990,37 +907,9 @@
             const list = await r.json();
             TRACK_DECKS = {};
             (Array.isArray(list) ? list : []).forEach((d) => { if (d && d.track) (TRACK_DECKS[d.track] = TRACK_DECKS[d.track] || []).push(d); });
-            Object.values(TRACK_DECKS).forEach((a) => a.sort((x, y) => String(x.title).localeCompare(String(y.title), undefined, { numeric: true })));
+            Object.values(TRACK_DECKS).forEach((a) => a.sort((x, y) => (x.order || 0) - (y.order || 0) || String(x.title).localeCompare(String(y.title), undefined, { numeric: true })));
         } catch (e) { /* no slides on the cards */ }
     }
-    function openTrackDecks(key, slug) {
-        const decks = TRACK_DECKS[key] || [];
-        if (!decks.length) return;
-        const pick = decks.find((d) => d.slug === slug) || decks[0];
-        let pop = document.getElementById('vc-slides-pop');
-        if (!pop) {
-            pop = document.createElement('div'); pop.id = 'vc-slides-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-modal', 'true'); pop.setAttribute('aria-labelledby', 'vs-title');
-            document.body.appendChild(pop);
-            pop.addEventListener('click', (ev) => { if (ev.target === pop || ev.target.closest('.vs-x')) closeTrackDecks(); });
-            pop.addEventListener('change', (ev) => { if (ev.target.matches('select')) openTrackDecks(pop.dataset.key, ev.target.value); });
-            document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && pop.classList.contains('open')) closeTrackDecks(); });
-        }
-        const name = ((__topicsCache.find((t) => t.key === key) || {}).name) || key;
-        pop.dataset.key = key;
-        pop.innerHTML = `<div class="vs-box"><div class="vs-head"><img src="/img/virtual-circle-mark.png" alt="">
-                <h2 id="vs-title"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4.5M8 20.5h8"/></svg>${escapeHtml(name)}: Training Slides</h2>
-                ${decks.length > 1 ? `<select aria-label="Choose a deck">${decks.map((d) => `<option value="${escapeHtml(d.slug)}"${d === pick ? ' selected' : ''}>${escapeHtml(d.title)} (${d.slides} slides)</option>`).join('')}</select>` : ''}
-                <button type="button" class="vs-x" aria-label="Close">✕</button></div>
-            <iframe src="/decks/deck.html?d=${encodeURIComponent(pick.slug)}&amp;embed=1" title="${escapeHtml(pick.title)}" allow="fullscreen" allowfullscreen></iframe></div>`;
-        pop.classList.add('open');
-        const f = pop.querySelector('iframe'); if (f) f.addEventListener('load', () => { try { f.contentWindow.focus(); } catch (e) { /* fine */ } }, { once: true });
-    }
-    function closeTrackDecks() {
-        const pop = document.getElementById('vc-slides-pop'); if (!pop) return;
-        const key = pop.dataset.key; pop.classList.remove('open'); pop.innerHTML = '';
-        const b = [...document.querySelectorAll('.topic-slides')].find((x) => (x.getAttribute('onclick') || '').includes(key)); if (b) b.focus();
-    }
-    window.openTrackDecks = openTrackDecks; window.closeTrackDecks = closeTrackDecks;
 
     let __topicsCache = [];
     let __accessCache = [];
@@ -1030,20 +919,70 @@
         const box = document.getElementById('idx-welcome'), h = document.getElementById('idx-welcome-h'), p = document.getElementById('idx-welcome-p');
         if (!box || !h || !p) return;
         const key = 'tvc_welcome_off:' + (session.username || session.userType);
-        try { if (sessionStorage.getItem(key)) return; } catch (e) { /* no storage: it just shows */ }
+        try { if (sessionStorage.getItem(key)) { if (session.userType === 'Trainee') loadMyPath(); return; } } catch (e) { /* no storage: it just shows */ }
         const first = String(session.fullName || session.username || '').trim().split(/\s+/)[0].slice(0, 40);
         h.textContent = '';
         if (session.userType === 'Public' || !first) h.textContent = 'Welcome to The Virtual Circle';
         else { h.append('Welcome, '); const b = document.createElement('b'); b.textContent = first; h.append(b, '!'); }
         p.textContent = session.userType === 'Public' ? 'Sign in to open your Suites. Every training program is listed below.'
             : session.userType === 'Admin' && !asTrainee ? 'Every Suite is open to you. Pick one below to see it as your trainees do.'
-            : 'Pick a Suite below to carry on where you left off. Your practice tools are one tap away, just under this banner.';
+            : 'Pick a Suite below. Your practice tools are further down, under your lessons.';
         box.hidden = false;
+        if (window.VCFrontDesk && session.userType !== 'Public') VCFrontDesk.film(box);   // 🎬 the welcome video
+        if (session.userType === 'Trainee') loadMyPath();
         document.getElementById('idx-welcome-x').onclick = () => { box.hidden = true; try { sessionStorage.setItem(key, '1'); } catch (e) { /* stays closed until the page is opened again */ } };
     }
+    // 🧭 The one next step, in the banner, and how far each lesson has got (/api/my-path)
+    let MY_PATH = {};
+    async function loadMyPath() {
+        try {
+            const r = await fetch('/api/my-path', { credentials: 'include', cache: 'no-store' }), d = await r.json();
+            if (!r.ok || !d.success) return;
+            MY_PATH = d.lessons || {};
+            const p = document.getElementById('idx-welcome-p'), go = document.getElementById('idx-go'), c = d.card;
+            if (c && c.kind !== 'done') {
+                p.textContent = c.kind === 'start' ? `Your first lesson is free and ready: ${c.title}. You can listen to it or read it, and stop any time.`
+                    : c.kind === 'next' ? `You passed ${c.from}. Next: ${c.title}.` : c.kind === 'task' ? `You passed ${c.from}. Now try it for real: ${c.title}.` : `You were in ${c.title}. Your place is saved.`;
+                go.textContent = c.kind === 'start' ? 'Start lesson 1 \u2192' : c.kind === 'next' ? 'Start the next lesson \u2192' : c.kind === 'task' ? 'Try the practice task \u2192' : 'Continue the lesson \u2192';
+                go.href = c.href || `/decks/deck.html?d=${encodeURIComponent(c.slug)}&from=hub${c.kind === 'continue' ? '' : '&play=1'}`;
+                go.hidden = false;
+            } else if (c) p.textContent = 'You passed every Knowledge Check in this Suite. Press Help to ask for your certificate, or pick your next Suite below.';
+            MY_NICHE = d.niche || null;
+            if (document.getElementById('tp-detail')) renderPickDetail(window.__pickSession || session0());
+            const tx = document.querySelector('#idx-welcome .idx-welcome-tx');
+            if (window.VCNiche && tx) { VCNiche.path(tx, MY_NICHE); const b = tx.querySelector('[data-nf="change"]'); if (b) b.onclick = () => VCFrontDesk.choose(); }
+            // 🛎 the Front Desk (front-desk.js): the welcome video, and a calmer page until the first lesson is opened
+            const s = session0(); if (window.VCFrontDesk) VCFrontDesk.start({ card: c, niche: MY_NICHE, onchosen: nicheChosen, user: s.username, name: String(s.fullName || s.username || '').trim().split(/\s+/)[0].slice(0, 40) });
+        } catch (e) { /* the banner keeps its plain words */ }
+    }
+    // 🎯 the work they chose (niche.js): its Suite is the one shown, with its first lesson open
+    let MY_NICHE = null;
+    async function nicheChosen(track, slug) {
+        if (track) { __pick = track; try { localStorage.setItem('tvc_pick', track); } catch (e) { /* this visit only */ } }
+        if (__ul && slug) { __ul.lessons = __ul.lessons || {}; __ul.lessons[slug] = 'Approved'; }
+        const g = document.getElementById('idx-topics'); if (g && g.classList.contains('tp')) renderPicker(window.__pickSession || session0(), g);
+        await loadMyPath();
+    }
+    async function trySample(track) {
+        const r = await VCNiche.choose(track);
+        if (r.error) return showToast(r.error, 'error');
+        location.href = `/decks/deck.html?d=${encodeURIComponent(r.slug)}&from=hub&play=1`;
+    }
+    // the free first lesson can still be this Suite's: nothing chosen yet, or the one chosen was never opened
+    const canSample = (key) => !!window.VCNiche && !!VCNiche.name(key) && (!MY_NICHE || !MY_NICHE.track || (MY_NICHE.track !== key && !MY_NICHE.opened));
+    // the offer's button lands here (?suite=…&unlock=1): the checkout opens, once
+    let __buy = new URLSearchParams(location.search).get('unlock') === '1';
+    function buyNow() {
+        const t = __buy && __topicsCache.find(x => x.key === linkedSuite); if (!t) return;
+        __buy = false; history.replaceState(null, '', '/programs.html?suite=' + encodeURIComponent(t.key));
+        const s = pickerState(window.__pickSession || session0(), t);
+        if (!s.unlocked && !s.isPublic && coPrice('topic:' + t.key) && !coPending('topic:' + t.key)) VCCheckout.open('topic:' + t.key, t.name, afterCheckout);
+    }
+    const session0 = () => getSession() || { userType: 'Public' };
+    const pathChip = (slug) => { const m = MY_PATH[slug]; return !m ? '' : m.passed ? `<span class="tp-ls done">✓ Passed ${m.best}%</span>` : `<span class="tp-ls op">${m.best == null ? 'Opened' : `Best ${m.best}%`}</span>`; };
     async function loadTrainingIndex() {
         // Trainees and admins sign in on this portal. A trainee's session opens the programs from here
-        // (no second sign-in inside them); an admin's adds the approval queue and Master Control link.
+        // (no second sign-in inside them); an admin's adds the approval queue and the Admin Dashboard link.
         let stored = getSession();
         if (!stored) {   // a new tab (back from a program, a bookmark): the cookie says who is signed in even though this tab has no copy yet
             try {
@@ -1059,11 +998,11 @@
             const userEl = document.getElementById('idx-user');
             // One admin bar on every main page (portal-nav.js); everything else is under System Management.
             if (userEl) userEl.innerHTML = PortalNav.adminHtml('', { back: '/index.html?stay=1', blueprintMenu: true });
-            // 📢 the announcement is edited in Master Control → Broadcast & Ping: ✏️ Edit on the ticker goes straight there
+            // 📢 the announcement is edited in the Admin Dashboard → Broadcast & Ping: ✏️ Edit on the ticker goes straight there
             // (no ✏️ Edit button: a trainer clicks the Announcement pill itself to open the editor; a trainee's pill does nothing)
             if (!asTrainee) { const tk = document.getElementById('announcement-ticker'), tag = document.getElementById('announcement-tag');
                 if (tag && !tag.dataset.edit) { tag.dataset.edit = '1'; tag.classList.add('idx-ann-tag-edit'); tag.setAttribute('role', 'link'); tag.tabIndex = 0;
-                    tag.title = 'Edit the announcement (Master Control → Broadcast & Ping)';
+                    tag.title = 'Edit the announcement (Admin Dashboard → Broadcast & Ping)';
                     const go = () => { location.href = '/core.html#announce'; };
                     tag.addEventListener('click', go); tag.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); }
                 if (tk && window.OnlineNow) OnlineNow.mount(tk); }
@@ -1076,14 +1015,16 @@
             if (userEl) userEl.innerHTML = PortalNav.traineeHtml('', { back: '/index.html?stay=1', signedIn: true });
         }
 
+        if (session.userType !== 'Public') { document.getElementById('idx-room').hidden = false;
+            fetch('/api/room?count=1', { credentials: 'include', cache: 'no-store' }).then((r) => r.json()).then((d) => { const n = d.unread > 99 ? '99+' : d.unread, p = document.getElementById('idx-room-p');
+                if (d.waiting) p.textContent = `${d.waiting} waiting for your OK`; else if (d.unread) p.textContent = n === 1 ? '1 new message' : `${n} new messages`; }).catch(() => {}); }
         welcomeBanner(session, asTrainee);
+        // 🧑‍🏫 a one-hour session with a facilitator, on a weekend (facilitated.js)
+        if (session.userType === 'Trainee') { const show = () => window.VCFacilitated && VCFacilitated.mount(document.getElementById('idx-facilitated')); if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show(); }
         // The hero bar is gone; the page's name lives in the top bar, so the admin view renames that.
         const headingEl = document.querySelector('.idx-title');
-        const subheadEl = document.getElementById('idx-subhead');
-        if ((session.userType !== 'Admin' || asTrainee) && subheadEl) subheadEl.textContent = 'Every Virtual Circle training program in one place. Trainees log in once here, then open each program from this page: no separate sign-in inside it.';
         if (session.userType === 'Admin' && !asTrainee) {
             if (headingEl) headingEl.innerHTML = 'Virtual Circle Training <span>Hub</span> — Admin View';
-            if (subheadEl) subheadEl.style.display = 'none';
         }
 
         try {
@@ -1122,15 +1063,13 @@
         const topicName = key => (__topicsCache.find(t => t.key === key) || {}).name || key;
         const pending = __accessCache.filter(a => a.status === 'Pending')
             .sort((a, b) => String(a.requested_at || '').localeCompare(String(b.requested_at || '')));
-        const badge = document.getElementById('idx-access-badge');
-        if (badge) { badge.textContent = pending.length || ''; badge.classList.toggle('has', pending.length > 0); }
         // (Marking a program as completed, suspending and restoring live in the admin screen: Program Access.)
         if (!pending.length) { wrap.innerHTML = ''; return; }
         const users = await queueUsers();
         const when = v => { if (!v) return ''; const d = new Date(String(v).replace(' ', 'T') + (/[zZ]$/.test(String(v)) ? '' : 'Z')); return isNaN(d) ? escapeHtml(v) : d.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); };
         wrap.innerHTML = `
             <div class="queue-card" id="access-requests">
-                <div class="queue-head"><h3><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="m16 11.5 2 2 4-4.5"/></svg>Access Requests waiting (${pending.length})</h3><a href="/core.html#access-requests">Open in Master Control &rarr;</a></div>
+                <div class="queue-head"><h3><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="m16 11.5 2 2 4-4.5"/></svg>Access Requests waiting (${pending.length})</h3><a href="/core.html#access-requests">Open in the Admin Dashboard &rarr;</a></div>
                 <div class="queue-wrap"><table class="queue-table">
                     <thead><tr><th>Trainee</th><th>Program / tool</th><th>Requested</th><th style="text-align:right;">Decision</th></tr></thead>
                     <tbody>${pending.map(a => {
@@ -1183,64 +1122,6 @@
     function renderTopics(session) {
         const grid = document.getElementById('idx-topics');
         if (!grid) return;
-        const isAdmin = session.userType === 'Admin';
-
-        // 🎨 Each track's own identity on its card: an emblem and a colour, with the name in that colour (TRACK_LOOK).
-        const tkOpen = (t, live) => { const k = TRACK_LOOK[t.key], free = (FREE_TRACKS.includes(t.key) || (TRACK_DECKS[t.key] || []).some(d => d.free) ? ' has-free' : '') + (STILL_TRACKS.includes(t.key) ? ' still' : ''); return k ? `<div class="topic-card tk${live ? ' live' : ' soon'}${free}${t.key === 'STANDARD TRAINING' ? ' tk-ft' : ''}" style="--tk:${k[1]};--tkd:${(t.key.length * 0.37) % 3}s">` : `<div class="topic-card${live ? '' : ' soon'}${free}">`; };
-        const tkTitle = (t) => { const k = TRACK_LOOK[t.key];
-            // the track's emblem is a big tile on the card's left, the full height of the card (.tk-big); the name sits beside it
-            const big = k ? `<span class="tk-big" aria-hidden="true">${emblem(k[0])}</span>` : '';
-            const line = k ? `<span class="tk-name">${escapeHtml(t.name)}</span>` : escapeHtml(t.name);
-            // the Free Upskill badge goes in the bottom row (.has-free), just before the status and the action
-            return big + `<h3>${line}</h3>` + (FREE_TRACKS.includes(t.key) ? '<span class="topic-free">Free</span>' : (TRACK_DECKS[t.key] || []).some(d => d.free) ? '<span class="topic-free">1 free lesson</span>' : ''); };
-        const cardFor = (t) => {
-            if (PORTAL_TOOLS[t.key]) return toolCard(t);
-            const built = SSO_PROGRAMS.includes(t.key);
-            const myAccess = isAdmin ? null : __accessCache.find(a => a.topic_key === t.key);
-            const status = isAdmin ? 'approved' : (myAccess ? myAccess.status.toLowerCase() : 'locked');
-
-            if (session.userType === 'Public') {
-                return `
-                ${tkOpen(t, !!built)}
-                    ${tkTitle(t)}
-                    ${built ? `<span class="topic-status approved">Available</span>` : ''}
-                    ${built ? `<a class="topic-action-btn primary" href="/trainee-login.html">Log in to open &rarr;</a>` : `<span class="topic-action-btn disabled">Coming Soon</span>`}
-                </div>`;
-            }
-
-            let statusLabel = { approved: 'Approved', passed: 'Completed', pending: 'Pending Approval', denied: 'Access Denied', locked: 'Not Yet Requested', suspended: 'Access Suspended', 'suspended-passed': 'Access Suspended' }[status];
-            let actionHtml;
-
-            // No required order: any built program can be requested at any time, and an admin approves it.
-
-            if (!built) {
-                actionHtml = `<span class="topic-action-btn disabled">Coming Soon</span>`;
-            } else if (isAdmin || status === 'approved' || status === 'passed') {   // finished: the program stays open
-                actionHtml = (TRACK_DECKS[t.key] || []).length   // built-in lessons first; the separate course site only when there are none
-                    ? `<button type="button" class="topic-action-btn primary" onclick="openTrackDecks('${escapeHtml(t.key)}')">Enter Program &rarr;</button>`
-                    : `<a class="topic-action-btn primary" href="${programHref(t.key)}" target="_blank" rel="noopener">Enter Program &rarr;</a>`;
-            } else if (status === 'pending') {
-                actionHtml = `<span class="topic-action-btn disabled">Awaiting Admin Approval</span>`;
-            } else if (status.startsWith('suspended')) {   // ⏸ an admin paused it (Program Access → Suspend): no asking again until restored
-                actionHtml = `<a class="topic-action-btn disabled tvc-contact" href="${contactHref('My access to ' + t.name + ' is paused')}" title="Your access is paused for now. Email us about it.">Paused: contact us</a>`;
-            } else {
-                // not requested yet, or denied: (re)request it
-                actionHtml = `<button class="topic-action-btn request" onclick="requestTopicAccess('${escapeHtml(t.key)}')">Request Access</button>`;
-            }
-
-            // 📑 the track's training slides, for an admin and for a trainee the track is open to
-            const decks = TRACK_DECKS[t.key] || [];
-            const slidesHtml = decks.length && (isAdmin || status === 'approved' || status === 'passed')
-                ? `<button type="button" class="topic-slides" onclick="openTrackDecks('${escapeJs(t.key)}')" aria-haspopup="dialog" title="Play this track's training slides here, or download them as PowerPoint"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4.5M8 20.5h8"/></svg>Slides${decks.length > 1 ? ' (' + decks.length + ')' : ''}</button>` : '';
-            return `
-                ${tkOpen(t, !!built)}
-                    ${tkTitle(t)}
-                    ${slidesHtml}
-                    ${built ? `<span class="topic-status ${status}">${isAdmin ? 'Available' : statusLabel}</span>` : ''}
-                    ${actionHtml}
-                </div>
-            `;
-        };
         window.__pickSession = session;
         renderPicker(session, grid);
     }
@@ -1254,6 +1135,13 @@
     // a link to one Suite (/programs.html?suite=AGENTIC%20AI, from the landing page) opens on it, and is remembered past the sign-in
     const linkedSuite = new URLSearchParams(location.search).get('suite');
     if (linkedSuite && PROGRAM_NAMES[linkedSuite]) { __pick = linkedSuite; try { localStorage.setItem('tvc_pick', __pick); } catch (e) { /* this visit only */ } }
+    // a link to one Suite brings that Suite into view, until the visitor moves the page (what loads above it would push it down again)
+    let __moved = false;
+    if (linkedSuite) { ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(n => window.addEventListener(n, () => { __moved = true; }, { once: true, passive: true })); setTimeout(() => { __moved = true; }, 6000); }
+    function showPicked() {
+        const go = () => { const d = document.getElementById('tp-detail'); if (d && !__moved) d.scrollIntoView({ block: 'start' }); };
+        go(); if (!showPicked.on && window.ResizeObserver) { showPicked.on = new ResizeObserver(go); showPicked.on.observe(document.body); }
+    }
     function pickerState(session, t) {
         const isAdmin = session.userType === 'Admin', isPublic = session.userType === 'Public';
         const row = isAdmin || isPublic ? null : __accessCache.find(a => a.topic_key === t.key);
@@ -1285,12 +1173,12 @@
                 session.userType === 'Trainee' ? fetch('/api/certificates', { credentials: 'include', cache: 'no-store' }).then(x => x.json())
                     .then(c => { __certs = {}; ((c && c.certificates) || []).forEach(x => { __certs[x.suiteKey] = x.code; }); }).catch(() => {}) : null]);
             if (r && r.success) { __ul = r; const g = document.getElementById('idx-topics'); if (g && g.classList.contains('tp')) renderPicker(session, g); }
-            if (session.userType === 'Trainee' && window.VCCheckout) { const d = await VCCheckout.load(); announcePaid(d); __payWaiting = waitingPayments(d); startLiveAccess(session); }
+            if (session.userType === 'Trainee' && window.VCCheckout) { const d = await VCCheckout.load(); announcePaid(d); buyNow(); __payWaiting = waitingPayments(d); startLiveAccess(session); }
         } catch (e) { /* unlocks unknown: trainings show as before */ }
         __ulLoading = false;
     }
     // 🌐 A Suite paid online unlocks by itself (functions/api/paymongo.js); one paid by typed reference (GCash, GoTyme, bank,
-    // Wise, PayPal) unlocks once the Master Account confirms it (Financials or the payment email). Say so once on this page too,
+    // Wise, PayPal) unlocks once the Master Account confirms it (Finance or the payment email). Say so once on this page too,
     // so someone whose payment was confirmed after they closed the tab still hears about it. (Only tells; the server did the unlocking.)
     let __payWaiting = [];
     const waitingPayments = (d) => ((d && d.mine) || []).filter(p => p.status === 'Submitted').map(p => p.id);
@@ -1305,7 +1193,7 @@
                 && Date.now() - Date.parse(String(p.decided_at || '').replace(' ', 'T') + 'Z') < 7 * 86400000);
             if (!fresh.length) return;
             localStorage.setItem('tvc_paid_seen', JSON.stringify(seen.concat(fresh.map(p => p.id)).slice(-50)));
-            showToast('Payment received: ' + fresh.map(p => p.item_label || 'your Suite').join(', ') + ' is unlocked.', 'success', 8000);
+            showToast('Payment received: ' + fresh.map(p => p.item_label || 'your Suite').join(', ') + (fresh.every(p => String(p.item).startsWith('session:')) ? ' is confirmed.' : ' is unlocked.'), 'success', 8000);
         } catch (e) { /* no storage: nothing to say twice */ }
     }
     async function ulAsk(body, done) {
@@ -1374,6 +1262,7 @@
             <section class="tp-detail" id="tp-detail" aria-live="polite"></section>`;
         renderFreeBanner(session, all);
         renderPickDetail(session);
+        if (linkedSuite === __pick && !__moved) showPicked();
         loadUnlocks(session);
         // 🤝 Refer & earn (promo.js), once the trainee's own prices are in
         if (__ul && window.VCPromo && session && session.userType === 'Trainee') VCPromo.mount(document.getElementById('tp-refer'));
@@ -1399,12 +1288,11 @@
             window.__myLessons = mine;
             if (decks.length) actions.push(s.unlocked
                 ? `<button type="button" class="tp-btn gold" onclick="VCLessons.open('${k}', '${name}')">Read the lessons &rarr;</button>`
-                : mine.length ? `<button type="button" class="tp-btn gold" onclick="VCLessons.open('${k}', '${name}', window.__myLessons)">${mine.every(isFreeLesson) ? 'Read the free lesson' : `Read my ${mine.length} open lesson${mine.length > 1 ? 's' : ''}`} &rarr;</button>`
+                : mine.length ? `<button type="button" class="tp-btn gold" onclick="VCLessons.open('${k}', '${name}', window.__myLessons)">${mine.every(x => isFreeLesson(x) || (MY_NICHE && MY_NICHE.slug === x)) ? 'Read the free lesson' : `Read my ${mine.length} open lesson${mine.length > 1 ? 's' : ''}`} &rarr;</button>`
+                : canSample(t.key) && !s.st.startsWith('suspended') ? `<button type="button" class="tp-btn gold" onclick="trySample('${k}')">Try lesson 1 free</button>`
                 : `<span class="tp-btn off" aria-disabled="true">Lessons locked</span>`);
-            if (built && s.unlocked && (s.isAdmin || s.suite || s.st === 'approved' || s.st === 'passed')) actions.push(decks.length
-                ? `<button type="button" class="tp-btn blue" onclick="VCLessons.open('${k}', '${name}')">Enter program &rarr;</button>`
-                : `<a class="tp-btn blue" href="${programHref(t.key)}" target="_blank" rel="noopener">Enter program &rarr;</a>`);
-            if (built && s.free && !s.isAdmin && s.st !== 'approved' && s.st !== 'passed' && s.st !== 'pending') actions.push(`<button type="button" class="tp-btn blue" onclick="requestTopicAccess('${k}')">Join the program (free)</button>`);
+            if (built && !decks.length && s.unlocked && (s.isAdmin || s.suite || s.st === 'approved' || s.st === 'passed')) actions.push(`<a class="tp-btn blue" href="${programHref(t.key)}" target="_blank" rel="noopener">Enter program &rarr;</a>`);
+            if (built && !decks.length && s.free && !s.isAdmin && s.st !== 'approved' && s.st !== 'passed' && s.st !== 'pending') actions.push(`<button type="button" class="tp-btn blue" onclick="requestTopicAccess('${k}')">Join the program (free)</button>`);
             if (!s.unlocked && !s.free) {
                 if (s.st === 'pending') actions.push(`<span class="tp-btn off">Payment being confirmed</span>`);
                 else if (s.st.startsWith('suspended')) actions.push(`<a class="tp-btn off tvc-contact" href="${contactHref('My access to ' + t.name + ' is paused')}">Paused: contact us</a>`);
@@ -1419,11 +1307,11 @@
             if (!decks.length && !built) actions.push(`<span class="tp-btn off">Coming soon</span>`);
         }
         const note = s.isPublic ? 'Sign in to see what is unlocked for you.'
-            : s.isAdmin ? 'You see every training open. Subscribers see it locked until they pay online (it then unlocks by itself), or you verify their payment in Financials, or you grant it in Program Access.'
-            : s.unlocked ? (s.free ? 'Free for every subscriber.' : 'Unlocked for you.')
+            : s.isAdmin ? 'You see every training open. Subscribers see it locked until they pay online (it then unlocks by itself), or you verify their payment in Finance, or you grant it in Program Access.'
+            : s.unlocked ? (s.free ? 'Free for every trainee.' : 'Unlocked for you.')
             : s.st === 'pending' ? 'Thanks! This payment is checked by hand. An admin matches it and opens the Suite for you.'
             : s.st === 'denied' ? (coPrice('topic:' + t.key) ? 'This Suite is locked for you right now. Unlock it below: paid online, it opens by itself.' : 'Your last unlock request was not approved. If you have paid, contact us and we will check it.')
-            : coPrice('topic:' + t.key) ? (decks.some(d => d.free) ? 'One lesson is free. Unlock the Suite once to read every lesson, at your own pace.' : 'Unlock the Suite once to read every lesson, at your own pace.')
+            : coPrice('topic:' + t.key) ? (decks.some(d => lessonStatus(d.slug) === 'approved') ? 'One lesson is free. Unlock the Suite once to read every lesson, at your own pace.' : 'Unlock the Suite once to read every lesson, at your own pace.')
             : pay ? 'Pay through the secure link, then press “I’ve paid”. This way of paying is checked by hand, so an admin opens it after matching your payment.' : 'This Suite is by subscription. Press Contact us to email us and subscribe.';
         box.innerHTML = `
             <div class="tp-head" style="${look ? `--tk:${escapeHtml(look[1])}` : ''}">
@@ -1446,9 +1334,9 @@
         const t = escapeHtml(d.title);
         const go = `<button type="button" class="tp-lt tp-lo" data-slug="${escapeHtml(d.slug)}" onclick="openPickLesson(this.dataset.slug)" title="Open this lesson">${t}</button>`;
         if (s.isPublic) return `<li><span class="tp-lt">${t}</span></li>`;
-        if (s.free) return `<li class="op">${go}<span class="tp-ls ok">Free</span></li>`;
-        if (s.isAdmin || s.unlocked) return `<li>${go}</li>`;
-        if (lessonStatus(d.slug) === 'approved') return `<li class="op">${go}<span class="tp-ls ok">Free preview</span></li>`;
+        if (s.free) return `<li class="op">${go}${pathChip(d.slug) || '<span class="tp-ls ok">Free</span>'}</li>`;
+        if (s.isAdmin || s.unlocked) return `<li>${go}${pathChip(d.slug)}</li>`;
+        if (lessonStatus(d.slug) === 'approved') return `<li class="op">${go}${pathChip(d.slug) || '<span class="tp-ls ok">Free preview</span>'}</li>`;
         return `<li class="lk"><span class="tp-lt">${t}</span></li>`;
     }
     function openPickLesson(slug) {
@@ -1478,22 +1366,6 @@
     }
     window.pickTraining = pickTraining; window.savePaymentLink = savePaymentLink;
 
-    // One size for every track name; a name too long for its card on one line steps down (half a pixel at a time, to 9px at
-    // the least) until it fits, and only that name.
-    function fitTrackTitles() {
-        document.querySelectorAll('#idx-topics .topic-card h3').forEach(h => {
-            h.style.fontSize = ''; h.classList.remove('two-line');
-            // a long name (Executive/Personal Assistant Suite) goes onto two lines at the same size, if the card has the height
-            if (h.scrollWidth > h.clientWidth + 1 && h.closest('.tg-beyond')) {
-                h.classList.add('two-line');
-                if (h.scrollHeight > h.clientHeight + 1 || h.scrollWidth > h.clientWidth + 1) h.classList.remove('two-line');
-            }
-            let px = parseFloat(getComputedStyle(h).fontSize);
-            while (h.scrollWidth > h.clientWidth + 1 && px > 9) { px -= 0.5; h.style.fontSize = px + 'px'; }
-        });
-    }
-    window.addEventListener('resize', () => { clearTimeout(window.__fitTitlesT); window.__fitTitlesT = setTimeout(fitTrackTitles, 120); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitTrackTitles());
 
     // The cards are grouped by practice area: everything personal injury is in one place.
     const TOPIC_GROUPS = [
@@ -1501,33 +1373,11 @@
         { title: 'Personal Injury Mastery', note: '',
           keys: ['STANDARD TRAINING', 'LIEN NEGOTIATION', 'MEDSUM AND DEMAND', 'CM TRAINING', 'PROPERTY DAMAGE', 'HEALTH SUBRO', 'LIEN VERIFICATION', 'SETTLEMENTS CLOSING'] },
         { title: 'Cross-Practice Legal VA Mastery', note: '',
-          keys: ['LITIGATION', 'MASS TORT', 'BUSINESS LAW', 'ESTATE PLANNING', 'FAMILY LAW', 'IMMIGRATION LAW', 'INTELLECTUAL PROPERTY LAW', 'REAL ESTATE LAW'] },
+          keys: ['LITIGATION', 'MASS TORT', 'BUSINESS LAW', 'ESTATE PLANNING', 'FAMILY LAW', 'IMMIGRATION LAW', 'INTELLECTUAL PROPERTY LAW', 'REAL ESTATE LAW', 'LEMON LAW'] },
         { title: 'Multi-Niche Mastery', note: '',
           keys: ['AGENTIC AI', 'EA  PA TRAINING-OUTSOURCED MANP', 'FREE UPSKILL PROGRAMS', 'CLIENT INTERVIEW PREP',
-                 'FLASH CARDS', 'BOOKKEEPING', 'WEBSITE MANAGEMENT', 'SOCIAL MEDIA MANAGEMENT', 'LEAD GENERATION OUTREACH', 'AUTOMATION UPSKILL'] }   // (📬 Your Daily Digest in Social Media Management's old place, the trainer's swap)
+                 'FLASH CARDS', 'BOOKKEEPING', 'WEBSITE MANAGEMENT', 'SOCIAL MEDIA MANAGEMENT', 'LEAD GENERATION OUTREACH', 'AUTOMATION UPSKILL', 'CUSTOMER SUPPORT', 'ECOMMERCE', 'MEDICAL VA', 'RECRUITMENT AND HR'] }   // (📬 Your Daily Digest in Social Media Management's old place, the trainer's swap)
     ];
-    // How many across, so a group's last row is not a stub. Four is the default
-    // and the widest the cards look right at; three when the count divides by
-    // three and not by four. Personal Injury Playbooks' eight reads 4 + 4;
-    // Cross-Practice Playbooks' eight stays 4 + 4; Beyond-Legal Skills' seven reads 4 + 3. A group of more than eight
-    // takes two rows, five + four, so the directory still fits one screen.
-    const columnsFor = (n) => (n > 8 ? Math.ceil(n / 2) : n % 4 === 0 ? 4 : n % 3 === 0 ? 3 : 4);
-
-    function groupedTopicsHtml(cardFor) {
-        const all = orderedTopics().filter(t => !HIDDEN_TRACKS.includes(t.key));
-        const used = new Set();
-        const sections = TOPIC_GROUPS.map(g => {
-            const cards = g.keys.map(k => all.find(t => t.key === k)).filter(Boolean);
-            cards.forEach(t => used.add(t.key));
-            return { title: g.title, note: g.note, cards };
-        });
-        // anything not named above (new programs, reference material) goes last, so nothing disappears
-        const rest = all.filter(t => !used.has(t.key));
-        if (rest.length) sections.push({ title: 'More Training & Resources', note: '', cards: rest });
-        return sections.filter(sec => sec.cards.length).map(sec =>
-            `<section class="topic-group${sec.title === 'Multi-Niche Mastery' ? ' tg-beyond' : ''}${sec.title === 'Personal Injury Mastery' ? ' tg-still tg-pi' : ''}${sec.title === 'Cross-Practice Legal VA Mastery' ? ' tg-cross' : ''}" style="--rows:${Math.ceil(sec.cards.length / columnsFor(sec.cards.length))}"><div class="topic-group-head"><h2>${escapeHtml(sec.title)}</h2>${sec.note ? `<span>${escapeHtml(sec.note)}</span>` : ''}</div>`
-            + `<div class="topic-grid${columnsFor(sec.cards.length) === 3 ? ' cols-3' : ''}" style="--cols:${columnsFor(sec.cards.length)}">${sec.cards.map(cardFor).join('')}</div></section>`).join('');
-    }
 
     // Live access: while a trainee has a request or a payment being checked, the page asks for the latest every 12 seconds (only while the
     // tab is in view, and again the moment they come back to it), so an unlocked program turns into "Enter Program" without a refresh.

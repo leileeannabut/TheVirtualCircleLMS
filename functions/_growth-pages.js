@@ -8,7 +8,7 @@
 //   articlePage(ctx, article)        /blog/<slug>
 //   rewriteHead(ctx, res, page)      the landing page and the quiz (static files) with the SEO head added on the way out
 import { ensureGrowthTables, getSettings, baseUrl, programs, activeOffer, esc, peso } from './_growth.js';
-import { shell, headTags, funnelBody, LEAD_SCRIPT, orgLd, siteLd, coursesLd, faqLd, articleLd, articleBody, suiteAnchor, fmtDate } from './_growth-render.js';
+import { shell, headTags, funnelBody, LEAD_SCRIPT, orgLd, siteLd, coursesLd, faqLd, articleLd, articleBody, suiteAnchor, fmtDate, fullWas } from './_growth-render.js';
 import { KEY_FACTS, FAQS, SITE_NAME, TAGLINE } from './_growth-facts.js';
 
 export async function pageContext(env, request) {
@@ -47,11 +47,11 @@ export function funnelPage(ctx, f) {
 
 export function aboutPage(ctx) {
     const s = ctx.settings, name = s.site_name || SITE_NAME, suites = ctx.programs.suites;
-    const full = ctx.programs.full && ctx.programs.full.php ? `<p><b>Full Suite</b> (every Suite with one payment): ${esc(peso(ctx.programs.full.php))}.</p>` : '';
+    const full = ctx.programs.full && ctx.programs.full.php ? `<p><b>Full Suite</b> (every Suite with one payment): ${esc(peso(ctx.programs.full.php))}${fullWas(ctx.programs.full)}.</p>` : '';
     const body = `<section class="g-hero"><div class="gw"><span class="g-kicker" style="color:#f5b915">About · Programs · FAQ</span><h1>${esc(name)}</h1><p class="sub">${esc(TAGLINE)}</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="g-btn gold" href="/start" data-carry>Find my VA path</a><a class="g-btn line" style="color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)" href="/registration.html" data-carry>Register</a></div></div></section>
 <section class="g-sec"><div class="gw"><h2 id="facts">Key facts</h2><ul class="g-facts">${KEY_FACTS.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></div></section>
-<section class="g-sec alt"><div class="gw"><h2 id="programs">Programs (Suites)</h2><p>Each niche is a Suite: lessons, recorded lectures and practice activities with instant feedback. Pay per Suite, or unlock them all with the Full Suite.</p>
+<section class="g-sec alt"><div class="gw"><h2 id="programs">Programs (Suites)</h2><p>Each niche is a Suite: lessons, story videos and practice activities with instant feedback. Pay per Suite, or unlock them all with the Full Suite.</p>
 <div class="g-grid">${suites.map((x) => `<article class="g-card" id="${esc(suiteAnchor(x.key))}"><h3>${esc(x.name)}</h3><p>${esc(x.about)}</p>${x.learn && x.learn.length ? `<ul style="margin:10px 0 0;padding-left:18px;color:#434d74;font-size:14.5px">${x.learn.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}${x.php ? `<div class="g-price">${esc(peso(x.php))}${x.phpWas ? ` <s>${esc(peso(x.phpWas))}</s>` : ''}</div>` : ''}</article>`).join('')}</div>${full}</div></section>
 <section class="g-sec"><div class="gw"><h2 id="faq">Frequently asked questions</h2><div class="g-faq">${FAQS.map((f) => `<details open><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</div></div></section>
 <section class="g-sec g-final"><div class="gw"><h2>Start your VA career at your own pace</h2><p>Answer 3 quick questions and see the Suite that fits you.</p><a class="g-btn gold" href="/start" data-carry>Take the quiz</a></div></section>`;

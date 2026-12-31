@@ -23,7 +23,8 @@ import { json, requireSession, logActivity, buildFullName } from '../_utils.js';
 import { runAi } from '../_ai-gateway.js';
 import { sendTransactionalEmail, mailProvider } from '../_email.js';
 import { notifyAddress } from '../_payment-notify.js';
-import { lessonUnlocked } from '../_paywall.js';
+import { lessonUnlocked, FREE_TRACKS } from '../_paywall.js';
+import { RETIRED } from './funnel.js';
 import { PORTAL_GUIDE, BOT_RULES } from '../_chat-knowledge.js';
 
 export const MAX_TEXT = 1000, MSG_LIMIT = 20, BOT_DAILY = 120, CHAT_EMAIL_MINUTES = 30, HISTORY = 16, LESSON_CHARS = 14000;
@@ -78,9 +79,9 @@ async function liveFacts(env, request) {
         const byTrack = {}; for (const l of lessons) (byTrack[l.track] = byTrack[l.track] || []).push(l.title);
         out.push('SUITES (name · price · lessons):');
         for (const t of topics || []) {
-            if (['FLASH CARDS', 'HANDOUTS', 'OTHER RESOURCES', 'TRAINING TOOLS AND RESOURCES'].includes(t.key)) continue;
+            if (['FLASH CARDS', 'HANDOUTS', 'OTHER RESOURCES', 'TRAINING TOOLS AND RESOURCES', ...RETIRED].includes(t.key)) continue;
             const ls = byTrack[t.key] || [];
-            out.push(`- ${t.name} · ${money(prices['topic:' + t.key]) || 'price not set'} · ${ls.length ? ls.length + ' lessons: ' + ls.slice(0, 14).join('; ') + (ls.length > 14 ? '; …' : '') : 'lessons coming'}`);
+            out.push(`- ${t.name} · ${FREE_TRACKS.includes(t.key) ? 'free' : money(prices['topic:' + t.key]) || 'price not set'} · ${ls.length ? ls.length + ' lessons: ' + ls.slice(0, 14).join('; ') + (ls.length > 14 ? '; …' : '') : 'lessons coming'}`);
         }
         if (prices.suite) out.push(`- Full Suite (everything) · ${money(prices.suite)}${prices.suite.sale ? ` (${prices.suite.sale.label}; the regular price is ${money({ php: prices.suite.phpWas, usd: prices.suite.usdWas })})` : ''}`);
     } catch (e) { out.push('(The Suite list could not be read right now.)'); }

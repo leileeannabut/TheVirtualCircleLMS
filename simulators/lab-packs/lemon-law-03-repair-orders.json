@@ -1,0 +1,306 @@
+{
+ "title": "Read Nadia's Repair Orders",
+ "skill": "Finding the seven facts, the three Cs and the dealer's short words",
+ "minutes": 40,
+ "brief": "Nadia's envelope has arrived. You're the legal VA at Calloway Lemon Law. Her VIN ends in 04417.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "The seven facts",
+   "prompt": "Read the top of the page.",
+   "points": 16,
+   "source": {
+    "title": "Pinecrest Corvane, repair order",
+    "text": "RO 43590        VIN …04417\nIN: 09/15/25    OUT: 10/02/25\nMILES IN: 9,744    MILES OUT: 9,761\nLINE A   PAY: W"
+   },
+   "fields": [
+    {
+     "label": "RO number",
+     "kind": "number",
+     "accept": [
+      "43590"
+     ],
+     "why": "At the top left."
+    },
+    {
+     "label": "Miles in",
+     "kind": "number",
+     "accept": [
+      "9744"
+     ],
+     "why": "The miles when she dropped it off."
+    },
+    {
+     "label": "How many miles did the mechanic drive it?",
+     "kind": "number",
+     "accept": [
+      "17"
+     ],
+     "why": "9,761 - 9,744."
+    },
+    {
+     "label": "Who paid? (one letter)",
+     "kind": "text",
+     "accept": [
+      "W",
+      "warranty"
+     ],
+     "why": "W is warranty."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Complaint, cause or correction?",
+   "prompt": "Sort each line from the repair orders.",
+   "points": 14,
+   "buckets": [
+    "Complaint",
+    "Cause",
+    "Correction"
+   ],
+   "items": [
+    {
+     "text": "\"C/S loses power when merging\"",
+     "bucket": 0,
+     "why": "C/S: customer states."
+    },
+    {
+     "text": "\"Fuel pump output below spec\"",
+     "bucket": 1,
+     "why": "What they found."
+    },
+    {
+     "text": "\"R&R fuel pump\"",
+     "bucket": 2,
+     "why": "What they did."
+    },
+    {
+     "text": "\"C/S screen goes black\"",
+     "bucket": 0,
+     "why": "What she said."
+    },
+    {
+     "text": "\"DTC P0087 stored\"",
+     "bucket": 1,
+     "why": "A code they found."
+    },
+    {
+     "text": "\"Reflash per TSB 25-118\"",
+     "bucket": 2,
+     "why": "New software was loaded."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "The short words",
+   "prompt": "Match each short word to its meaning.",
+   "points": 14,
+   "pairs": [
+    {
+     "left": "C/S",
+     "right": "Customer states"
+    },
+    {
+     "left": "CND",
+     "right": "Could not duplicate"
+    },
+    {
+     "left": "R&R",
+     "right": "Removed and replaced"
+    },
+    {
+     "left": "TSB",
+     "right": "The maker's note about a known problem"
+    },
+    {
+     "left": "INT",
+     "right": "Comes and goes"
+    },
+    {
+     "left": "B/O",
+     "right": "Part on back order"
+    }
+   ],
+   "why": "You'll see all of these in your first week."
+  },
+  {
+   "type": "fields",
+   "title": "Count by line",
+   "prompt": "How many repair tries does this page show for each problem?",
+   "points": 12,
+   "source": {
+    "title": "RO 44871",
+    "text": "LINE A: C/S engine stalled on freeway. Cause: software. Correction: reflash per TSB 25-118. PAY W\nLINE B: C/S touch screen goes black. Cause: CND. Correction: none. PAY W\nLINE C: Oil and filter change. PAY C"
+   },
+   "fields": [
+    {
+     "label": "Tries for the power problem",
+     "kind": "number",
+     "accept": [
+      "1"
+     ],
+     "why": "Line A."
+    },
+    {
+     "label": "Visits for the screen problem",
+     "kind": "number",
+     "accept": [
+      "1"
+     ],
+     "why": "Line B. No repair was made, but the visit counts on our list."
+    },
+    {
+     "label": "How many lines did the client pay for?",
+     "kind": "number",
+     "accept": [
+      "1"
+     ],
+     "why": "Line C, the oil change."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check this RO summary",
+   "prompt": "A new VA wrote this about RO 41207. The RO says: \"C/S vehicle loses power on freeway, CEL on. CND. No codes. Returned to customer.\" Mark what's wrong.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "RO 41207, in 06/09/25, out 06/11/25",
+     "bad": false,
+     "why": "The facts."
+    },
+    {
+     "text": "The problem was fixed",
+     "bad": true,
+     "why": "Nothing was repaired. It says CND."
+    },
+    {
+     "text": "Complaint: \"C/S vehicle loses power on freeway, CEL on\"",
+     "bad": false,
+     "why": "Exact words, in quotes."
+    },
+    {
+     "text": "This visit doesn't count, so I left it off the list",
+     "bad": true,
+     "why": "Every visit goes on the list."
+    },
+    {
+     "text": "No repair made; could not duplicate",
+     "bad": false,
+     "why": "Right, and useful."
+    },
+    {
+     "text": "The mechanic didn't really try",
+     "bad": true,
+     "why": "An opinion. The page doesn't say that."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Two different stories",
+   "prompt": "The RO says \"feels slow\". Nadia says that she told them it stalled. What goes in the file?",
+   "points": 10,
+   "options": [
+    {
+     "text": "Only what the RO says",
+     "best": false,
+     "feedback": "You'd lose what she remembers."
+    },
+    {
+     "text": "Change \"slow\" to \"stalled\"",
+     "best": false,
+     "feedback": "Never change what a paper says."
+    },
+    {
+     "text": "Both, with who said each, and a note to look for her texts to the dealer",
+     "best": true,
+     "feedback": "Write both. Change neither."
+    },
+    {
+     "text": "Only what Nadia says",
+     "best": false,
+     "feedback": "The maker has the same RO."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Whose car?",
+   "prompt": "One page in the envelope has a VIN that ends in 88210. What do you do?",
+   "points": 10,
+   "options": [
+    {
+     "text": "Add it, the more visits the better",
+     "best": false,
+     "feedback": "It would hurt the whole file."
+    },
+    {
+     "text": "Keep it off the list, and tell the attorney that it isn't our car",
+     "best": true,
+     "feedback": "It may be a dealer mistake. And it's another person's private paper."
+    },
+    {
+     "text": "Change the VIN",
+     "best": false,
+     "feedback": "Never."
+    },
+    {
+     "text": "Throw it away and say nothing",
+     "best": false,
+     "feedback": "The attorney should know that it was there."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Explain it simply",
+   "prompt": "Write two or three sentences to the attorney about RO 42118: \"C/S engine lost power on freeway again. DTC P0087, fuel pressure low. R&R fuel pressure sensor.\" In 07/21/25, out 07/29/25.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Has the RO number and the dates",
+     "points": 5,
+     "keywords": [
+      "42118",
+      "7/21",
+      "07/21",
+      "july 21"
+     ]
+    },
+    {
+     "criterion": "Quotes the complaint",
+     "points": 5,
+     "keywords": [
+      "again",
+      "lost power"
+     ]
+    },
+    {
+     "criterion": "Says what they found and what they did, in plain words",
+     "points": 6,
+     "keywords": [
+      "fuel pressure",
+      "sensor",
+      "replaced"
+     ]
+    },
+    {
+     "criterion": "Points out that it came back",
+     "points": 4,
+     "keywords": [
+      "again",
+      "came back",
+      "come back",
+      "returned"
+     ]
+    }
+   ],
+   "model": "RO 42118, in 7/21/25 and out 7/29/25: \"C/S engine lost power on freeway again.\" They found code P0087, low fuel pressure, and replaced the fuel pressure sensor. Note the word \"again\": the dealer wrote that the problem had come back."
+  }
+ ],
+ "lesson": "lemon-law-03-repair-orders"
+}

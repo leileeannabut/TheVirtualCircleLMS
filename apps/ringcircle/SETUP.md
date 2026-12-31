@@ -24,7 +24,7 @@ recordings live in KV under `voip:` (they expire after `RECORDING_DAYS`).
 | Variable | Default | What it does |
 |---|---|---|
 | `PORTAL_URL` | *(blank)* | The Virtual Circle Portal: the **tvclms** Worker's address, e.g. `https://tvclms.<subdomain>.workers.dev`. Used for the sign-in ticket check (`/api/verify-ticket`), the "Go to the Portal" button (`/programs.html`), graded-call results (`/api/call-results`), and the AI gateway (`/api/ai-gateway`). Blank: no Portal is connected. |
-| `COURSE_DOMAIN` | *(blank)* | The domain the sibling apps live under, as `https://<name>.<COURSE_DOMAIN>/`. RING CIRCLE uses `https://tvc-casevine.<COURSE_DOMAIN>/` for 🗂 CASE CIRCLE (case files beside the call). Blank: the CASE CIRCLE buttons say it isn't connected. |
+| `COURSE_DOMAIN` | *(blank)* | The domain the sibling apps live under, as `https://<name>.<COURSE_DOMAIN>/`. RING CIRCLE uses `https://tvc-casecircle.<COURSE_DOMAIN>/` for 🗂 CASE CIRCLE (case files beside the call). Blank: the CASE CIRCLE buttons say it isn't connected. |
 | `RECORDING_DAYS` | `90` | How long an AI call's recording is kept. |
 | `AI_MAX_MINUTES` | `8` | The longest an AI call may run. |
 | `GEMINI_MODEL`, `LIVE_MODEL`, `ANTHROPIC_MODEL` | *(built in)* | Optional model overrides. |

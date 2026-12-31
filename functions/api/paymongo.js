@@ -34,7 +34,7 @@
 // Without both, the online option is hidden and checkout works as before (exact amount + code + reference + receipt).
 // 📧 With POSTMARK_SERVER_TOKEN and EMAIL_FROM set, the subscriber also gets a short "your Suite is unlocked" email.
 import { json, requireSession, logActivity } from '../_utils.js';
-import { ensureTables, itemInfo, setAccess, pricesOf, closeCheckouts, stillPaid, onlineEnabled } from './payments.js';
+import { ensureTables, itemInfo, setAccess, pricesOf, closeCheckouts, stillPaid, onlineEnabled, holds, promoStillGood } from './payments.js';
 import { offerFor, launchState, promoTag, applyPct, onPaid, onRefund, FRIEND_PCT } from '../_promo.js';
 import { sendTransactionalEmail } from '../_email.js';
 import { PROGRAM_PREFIX, programUnblock } from '../_ft-block.js';
@@ -114,30 +114,6 @@ async function priceNow(db, c) {
         pct = rw && rw.kind === 'free' ? 100 : 50;
     } else if (tag) pct = 100;   // a free offer is claimed, never paid for
     return applyPct(price.php, pct);
-}
-
-// What a subscriber already holds of an item: 'open' (unlocked, or covered by the Full Suite), 'paused' (an admin suspended it) or ''.
-export async function holds(db, username, item) {
-    const isOpen = (r) => !!r && ['approved', 'passed'].includes(String(r.status || '').toLowerCase());
-    const suite = await db.prepare(`SELECT status FROM suite_access WHERE trainee_username = ?`).bind(username).first();
-    if (item === 'suite') return isOpen(suite) ? 'open' : '';
-    const row = await db.prepare(`SELECT status FROM trainee_topic_access WHERE trainee_username = ? AND topic_key = ?`).bind(username, String(item || '').slice(6)).first();
-    if (row && String(row.status).startsWith('Suspended')) return 'paused';
-    return isOpen(row) || isOpen(suite) ? 'open' : '';
-}
-
-// Is the discount a checkout was started with still theirs to use? (Two checkouts can be started on one offer; only the first paid gets it.)
-async function promoStillGood(db, c) {
-    const tag = String(c.promo || '');
-    if (!tag) return true;
-    if (await db.prepare(`SELECT 1 FROM payments WHERE username = ? AND promo = ? AND status IN ('Verified', 'Submitted')`).bind(c.username, tag).first()) return false;
-    if (tag.startsWith('reward:')) return !!(await db.prepare(`SELECT 1 FROM referral_rewards WHERE id = ? AND username = ? AND used_at IS NULL`).bind(Number(tag.slice(7)) || 0, c.username).first());
-    if (tag === 'friend') {
-        const ref = await db.prepare(`SELECT 1 FROM referrals WHERE referred = ? AND paid_at IS NULL`).bind(c.username).first();
-        const paid = await db.prepare(`SELECT 1 FROM payments WHERE username = ? AND status = 'Verified' AND amount > 0`).bind(c.username).first();
-        return !!ref && !paid;
-    }
-    return false;   // a free offer is claimed, never paid for
 }
 
 // 🚫 A paid Suite that is also a program with its own site: take the subscriber off that program's block list (they were
@@ -331,7 +307,7 @@ export async function onRequestPost({ request, env }) {
             if (!onlineEnabled(env)) return json({ success: false, error: 'Online payment is not available right now. Please pay by GCash, GoTyme or Wise.' }, 503);
             if (me.userType !== 'Trainee') return json({ success: false, error: 'Only subscribers pay for Suites.' }, 403);
             const info = await itemInfo(db, body.item);
-            if (!info) return json({ success: false, error: 'Payment is per Suite: choose a Suite or the Full Suite.' }, 404);
+            if (!info || info.kind === 'fee' || info.kind === 'session') return json({ success: false, error: 'Payment is per Suite: choose a Suite or the Full Suite.' }, 404);
             // nothing to pay for: already open, paused by an admin, or a payment for it is being checked by hand
             const has = await holds(db, me.username, body.item);
             if (has === 'open') return json({ success: false, error: 'This Suite is already open for you. There is nothing to pay.' }, 409);

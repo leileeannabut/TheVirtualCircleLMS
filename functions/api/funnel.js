@@ -70,13 +70,15 @@ export async function onRequestPost({ request, env }) {
 
 // the Suites a visitor can buy (not the free programs and resources), with their list prices
 const NOT_SUITES = ['FREE UPSKILL PROGRAMS', 'FLASH CARDS', 'HANDOUTS', 'TRAINING TOOLS AND RESOURCES', 'OTHER RESOURCES'];
+// replaced by newer Suites and hidden on the Training Hub (ARCHIVED_TOPICS in programs.html): never advertised
+export const RETIRED = ['REVISED CM TRAINING', 'REVISED EA PA TRAINING', 'CALENDAR MANAGEMENT TRAINING'];
 export async function offers(db) {
     let topics = [], prices = [];
     try { topics = (await db.prepare(`SELECT key, name, sort_order FROM topics ORDER BY sort_order, name`).all()).results || []; } catch (e) { /* no topics table */ }
     try { prices = (await db.prepare(`SELECT item, php, php_was FROM prices`).all()).results || []; } catch (e) { /* no prices yet */ }
     const p = Object.fromEntries(prices.map((r) => [r.item, { php: r.php || null, phpWas: r.php_was && r.php && r.php_was > r.php ? r.php_was : null }]));
     const sales = await salesOf(db), now = withSales(p, sales);
-    const suites = topics.filter((t) => !NOT_SUITES.includes(t.key)).map((t) => ({ item: 'topic:' + t.key, key: t.key, name: t.name,
+    const suites = topics.filter((t) => !NOT_SUITES.includes(t.key) && !RETIRED.includes(t.key)).map((t) => ({ item: 'topic:' + t.key, key: t.key, name: t.name,
         php: (now['topic:' + t.key] || {}).php || null, phpWas: (now['topic:' + t.key] || {}).phpWas || null }));
     const f = now.suite;
     return { suites, full: f ? { php: f.php, phpWas: f.phpWas, ...(f.sale ? { sale: f.sale } : {}) } : null };

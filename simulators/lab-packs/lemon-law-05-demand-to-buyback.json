@@ -1,0 +1,242 @@
+{
+ "title": "Check Nadia's Offer",
+ "skill": "The packet, the dates, the deduction and the buyback day",
+ "minutes": 30,
+ "brief": "The attorney has sent Nadia's notice, and Corvane Motors has answered. You're the legal VA, and the offer is on your desk.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "What goes in the packet?",
+   "prompt": "Sort the papers.",
+   "points": 12,
+   "buckets": [
+    "In the packet",
+    "Leave it out"
+   ],
+   "items": [
+    {
+     "text": "The purchase contract",
+     "bucket": 0,
+     "why": "It proves the price and the date."
+    },
+    {
+     "text": "All four repair orders",
+     "bucket": 0,
+     "why": "The heart of the case."
+    },
+    {
+     "text": "Your private notes about the call",
+     "bucket": 1,
+     "why": "Office notes stay in the office."
+    },
+    {
+     "text": "The timeline, approved by the attorney",
+     "bucket": 0,
+     "why": "It ties it all together."
+    },
+    {
+     "text": "A repair order for another car",
+     "bucket": 1,
+     "why": "Not her car, and someone else's private paper."
+    },
+    {
+     "text": "Tow and rental receipts",
+     "bucket": 0,
+     "why": "They show what it cost her."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "The deduction",
+   "prompt": "Work out the mileage deduction.",
+   "points": 16,
+   "source": {
+    "title": "The facts",
+    "text": "Price: $38,400\nFirst visit for this problem: 4,812 miles\nToday: 14,205 miles\nMath: miles / 120,000 x price"
+   },
+   "fields": [
+    {
+     "label": "The right deduction",
+     "kind": "money",
+     "accept": [
+      "1539.84",
+      "1540"
+     ],
+     "why": "4,812 / 120,000 x 38,400."
+    },
+    {
+     "label": "The maker took $4,545.60. How much too much?",
+     "kind": "money",
+     "accept": [
+      "3005.76",
+      "3006",
+      "3005.60",
+      "3005.6"
+     ],
+     "why": "4,545.60 - 1,539.84."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "What comes back to Nadia",
+   "prompt": "Use the right deduction, $1,539.84.",
+   "points": 16,
+   "source": {
+    "title": "What she paid",
+    "text": "Down payment: $6,000\n9 payments of $598\nTow: $185\nRental cars: $412"
+   },
+   "fields": [
+    {
+     "label": "What she has paid on the car",
+     "kind": "money",
+     "accept": [
+      "11382"
+     ],
+     "why": "6,000 + 5,382."
+    },
+    {
+     "label": "Tow and rentals",
+     "kind": "money",
+     "accept": [
+      "597"
+     ],
+     "why": "185 + 412."
+    },
+    {
+     "label": "Total to Nadia",
+     "kind": "money",
+     "accept": [
+      "10439.16",
+      "10439"
+     ],
+     "why": "11,382 - 1,539.84 + 597."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The wrong miles",
+   "prompt": "You find that the maker used today's miles. What do you do?",
+   "points": 10,
+   "options": [
+    {
+     "text": "Call the maker and tell them they're cheating",
+     "best": false,
+     "feedback": "You don't argue for the client. The attorney does."
+    },
+    {
+     "text": "Show the attorney both sums, with the page of the first RO",
+     "best": true,
+     "feedback": "Clear, fast and easy to check."
+    },
+    {
+     "text": "Tell Nadia to say no",
+     "best": false,
+     "feedback": "That's legal advice."
+    },
+    {
+     "text": "Leave it, the offer is still a lot of money",
+     "best": false,
+     "feedback": "It's $3,005.76 of her money."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "After the offer",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Save the offer, and write down the last day to answer",
+    "Check the math against the file",
+    "The attorney talks to Nadia",
+    "Nadia and the attorney sign",
+    "The car goes back",
+    "The bank confirms that the loan is zero"
+   ],
+   "why": "First check, then advice, then sign, then the car, then the loan."
+  },
+  {
+   "type": "spot",
+   "title": "The message to Nadia",
+   "prompt": "A new VA wrote this. Mark what shouldn't be there.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "\"Hi Nadia, the maker has sent an offer.\"",
+     "bad": false,
+     "why": "True and clear."
+    },
+    {
+     "text": "\"It's a great offer, you should take it.\"",
+     "bad": true,
+     "why": "Legal advice."
+    },
+    {
+     "text": "\"Ruth would like to go through it with you today at 3.\"",
+     "bad": false,
+     "why": "The right next step."
+    },
+    {
+     "text": "\"You can stop paying the bank now.\"",
+     "bad": true,
+     "why": "Legal advice, and it could hurt her credit."
+    },
+    {
+     "text": "\"Please don't sign anything before the call.\"",
+     "bad": false,
+     "why": "If the attorney has asked you to say it, it protects her."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "The buyback checklist",
+   "prompt": "Write to Nadia two days before she gives the car back.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says what to bring",
+     "points": 6,
+     "keywords": [
+      "keys",
+      "registration",
+      "id"
+     ]
+    },
+    {
+     "criterion": "Reminds her of her things and her data",
+     "points": 5,
+     "keywords": [
+      "phone",
+      "address",
+      "things",
+      "delete"
+     ]
+    },
+    {
+     "criterion": "Asks for a photo of the miles",
+     "points": 4,
+     "keywords": [
+      "photo",
+      "miles",
+      "odometer"
+     ]
+    },
+    {
+     "criterion": "Tells her to call before signing anything different",
+     "points": 5,
+     "keywords": [
+      "call",
+      "before you sign",
+      "sign"
+     ]
+    }
+   ],
+   "model": "Hi Nadia, your appointment is on Thursday at 10. Please bring the car, all the keys, the registration, your photo ID and your loan number. Before you come, take out your things, and delete your phone and home address from the car's system. When you hand it over, take a photo of the miles. Afterward, please send me the bank's letter when the loan shows zero. If anything on the papers looks different from what we talked about, call us before you sign. Mia"
+  }
+ ],
+ "lesson": "lemon-law-05-demand-to-buyback"
+}

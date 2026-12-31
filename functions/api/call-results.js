@@ -1,4 +1,5 @@
-import { json, requireSession, sameSecret, canonicalBatch } from '../_utils.js';
+import { accountsNamed, fromOurSite } from '../_people.js';
+import { json, requireSession, canonicalBatch } from '../_utils.js';
 
 // Graded calls from the Call Simulator, and graded text conversations from the CMS's 💬 Client Messaging (kind: 'message'),
 // so they count in the trainee's course. Every Call Simulator is RING CIRCLE's
@@ -65,8 +66,8 @@ export async function ensureSimResultsTable(db) {   // the one copy of the simul
 
 export async function onRequestPost({ request, env }) {
     const want = String(env.AI_GATEWAY_SECRET || '').trim();
-    if (!want) return json({ success: false, error: 'The Portal has no AI_GATEWAY_SECRET yet.' }, 501);
-    if (!sameSecret(String(request.headers.get('X-Gateway-Key') || '').trim(), want)) return json({ success: false, error: 'Not allowed.' }, 401);
+    if (!want && !String(env.PORTAL_SSO_SECRET || '').trim()) return json({ success: false, error: 'The Portal has no AI_GATEWAY_SECRET yet.' }, 501);
+    if (!(await fromOurSite(env, request))) return json({ success: false, error: 'Not allowed.' }, 401);
     let body;
     try { body = await request.json(); } catch (e) { return json({ success: false, error: 'Invalid request body.' }, 400); }
     const c = (body && body.call) || {};
@@ -83,8 +84,8 @@ export async function onRequestPost({ request, env }) {
     const db = env.DB, tdb = env.TRAINING_DB;
     let username = '', fullName = `${first} ${last}`;
     try {
-        const u = await db.prepare(`SELECT username, first_name, last_name FROM users WHERE lower(first_name) = lower(?) AND lower(last_name) = lower(?) AND (? = '' OR batch_id = ?) ORDER BY id DESC LIMIT 1`)
-            .bind(first, last, batch, batch).first();
+        // (the whole name: the apps can't tell where "Mary Ann Dela Cruz" splits into first and last)
+        const u = (await accountsNamed(db, `${first} ${last}`, batch))[0];
         if (u) username = u.username;
     } catch (e) { /* the account lookup is a nicety */ }
     if (!username) username = 'cms:' + clip(body.username || `${first} ${last}`, 80).toLowerCase();

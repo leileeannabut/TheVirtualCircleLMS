@@ -6,7 +6,7 @@ const EMAIL_PACKS = {
   "id": "cm",
   "program": "Case Management",
   "title": "John Doe v. Robert Smith — Monday inbox",
-  "role": "You are the Case Manager on John Doe v. Robert Smith (Virtual Circle matter TVC-2026-MVA-770412) at Harbor & Pine Injury Law. John Doe was the front-seat passenger in the host vehicle that Robert Smith hit on 02/06/2026. You handle client, provider, lienholder and carrier correspondence; legal advice, settlement authority and case valuation belong to the handling attorney, Atty. Elijah Thorne. This is the same case file you work in the CMS, the Email Replies, Medical Records and Docket simulators. File every email under a label, give each one decision, and reply where a reply is needed.",
+  "role": "You are the Case Manager on John Doe v. Robert Smith (Virtual Circle matter TVC-2026-MVA-770412) at Harbor & Pine Injury Law. John Doe was the front-seat passenger in the host vehicle that Robert Smith hit on 02/06/2026. You handle client, provider, lienholder and carrier correspondence; legal advice, settlement authority and case valuation belong to the handling attorney, Atty. Elijah Thorne. This is the same client you write for in Email Replies. File every email under a label, give each one decision, and reply where a reply is needed.",
   "labels": [
    {
     "name": "Clients",

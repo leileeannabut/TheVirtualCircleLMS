@@ -59,7 +59,7 @@ const waiting = (n) => Array.from({ length: n }, (_, i) => ({ id: 100 + i, fullN
     const admin = { username: 'trainer-ann', fullName: 'Ann Trainer', batchId: 'B1', userType: 'Admin' };
 
     // 1. an admin, with three registrations waiting, on two different admin pages
-    for (const url of ['/programs.html', '/system.html']) {
+    for (const url of ['/programs.html', '/referrals.html']) {
         const state = { log: [], pending: waiting(3) };
         const page = await open(url, admin, state);
         let s = await look(page);
@@ -71,7 +71,7 @@ const waiting = (n) => Array.from({ length: n }, (_, i) => ({ id: 100 + i, fullN
         if (state.log.some(x => x.path === '/api/update-status')) fail(`${url}: the page decided a registration by itself`);
         // the page under it works: Esc does nothing odd, focus is free, and a click on the page is not swallowed
         await page.keyboard.press('Escape');
-        const free = await page.evaluate(() => { let hit = 0; const h = () => { hit++; }; document.body.addEventListener('click', h, true); document.elementFromPoint(innerWidth / 2, innerHeight / 2).dispatchEvent(new MouseEvent('click', { bubbles: true })); document.body.removeEventListener('click', h, true); return hit === 1 && !(document.getElementById('tvcPendingNote') || {}).contains?.(document.activeElement); });
+        const free = await page.evaluate(() => { let hit = 0; const h = (e) => { hit++; e.preventDefault(); }; document.body.addEventListener('click', h, true); document.elementFromPoint(innerWidth / 2, innerHeight / 2).dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); document.body.removeEventListener('click', h, true); return hit === 1 && !(document.getElementById('tvcPendingNote') || {}).contains?.(document.activeElement); });
         if (!free) fail(`${url}: the page under the note is not free to use`);
         // one waiting: said in the singular
         state.pending = waiting(1); await page.evaluate(() => pollLive()); await page.waitForTimeout(300);
@@ -101,7 +101,7 @@ const waiting = (n) => Array.from({ length: n }, (_, i) => ({ id: 100 + i, fullN
     }
     // on a phone, and in Master Control where a floating "← Back" button sits in a bottom corner: the note and the
     // button must not cover each other, and both controls on the note must be the thing a tap lands on
-    for (const [url, viewport] of [['/core.html', { width: 390, height: 844 }], ['/core.html#registrations', { width: 390, height: 844 }], ['/core.html', { width: 1280, height: 800 }], ['/system.html', { width: 390, height: 844 }], ['/programs.html', { width: 390, height: 844 }]]) {
+    for (const [url, viewport] of [['/core.html', { width: 390, height: 844 }], ['/core.html#registrations', { width: 390, height: 844 }], ['/core.html', { width: 1280, height: 800 }], ['/referrals.html', { width: 390, height: 844 }], ['/programs.html', { width: 390, height: 844 }]]) {
         const state = { log: [], pending: waiting(2) };
         const page = await open(url, admin, state, viewport);
         await page.waitForTimeout(1900);   // (portal-nav.js adds its floating Back button 1.5 s after load)
