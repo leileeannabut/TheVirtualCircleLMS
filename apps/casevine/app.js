@@ -3727,6 +3727,10 @@
            DOWNLOAD CONFIRMATION
            ========================================================= */
         function requestDownload() {
+            if (window.mockIsViewOnly && window.mockIsViewOnly()) {   // a firm file: nothing to save, so no "use Save Case"
+                showToast('Summaries are for the cases you build yourself.', 'info', 6000, 'This is one of the firm\'s practice files. Start a New Intake, save it, and you can download its summary.');
+                return;
+            }
             if (currentCaseIsDraft || currentCaseId === null) {
                 showToast('This case doesn\'t have a permanent Case ID yet.', 'error', 6000, 'Use "Save Case" to finalize it before downloading the summary.');
                 return;

@@ -15,6 +15,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fd-'));
+fs.writeFileSync(path.join(tmp, 'package.json'), '{"type":"module"}'); fs.copyFileSync('functions/_lesson-opens.js', path.join(tmp, '_lesson-opens.js'));   // (the middleware loads this one only when it is needed)
 const put = (name, text) => { const p = path.join(tmp, name); fs.writeFileSync(p, text); return pathToFileURL(p).href; };
 const utilsUrl = put('_utils.mjs', fs.readFileSync('functions/_utils.js', 'utf8'));
 const vtUrl = put('verify-ticket.mjs', fs.readFileSync('functions/api/verify-ticket.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`));
@@ -22,7 +23,7 @@ const tlUrl = put('ticket-login.mjs', fs.readFileSync('functions/api/ticket-logi
 const dtUrl = put('_deck-tracks.mjs', fs.readFileSync('functions/_deck-tracks.js', 'utf8'));
 const pwUrl = put('_paywall.mjs', fs.readFileSync('functions/_paywall.js', 'utf8').replace("'./_deck-tracks.js'", `'${dtUrl}'`));
 const pw = await import(pwUrl);
-const mw = await import(put('_middleware.mjs', fs.readFileSync('functions/_middleware.js', 'utf8').replace("'./_paywall.js'", `'${pwUrl}'`).replace("'./_utils.js'", `'${utilsUrl}'`).replace("'./api/ticket-login.js'", `'${tlUrl}'`)));
+const mw = await import(put('_middleware.mjs', fs.readFileSync('functions/_middleware.js', 'utf8').replace("'./_range.js'", `'${put('_range.mjs', fs.readFileSync('functions/_range.js', 'utf8'))}'`).replace("'./_paywall.js'", `'${pwUrl}'`).replace("'./_utils.js'", `'${utilsUrl}'`).replace("'./api/ticket-login.js'", `'${tlUrl}'`)));
 const me = await import(put('me.mjs', fs.readFileSync('functions/api/me.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`)));
 const u = await import(utilsUrl);
 
@@ -77,6 +78,10 @@ tr = await hit('/simulators/drafting/hipaa/INTAKE%20-%20HIPAA%202.0%20for%20trai
 check(pw.lessonTrack('case-management-training-day-1') === 'CM TRAINING' && pw.lessonTrack('mychart') === 'FREE UPSKILL PROGRAMS' && pw.FREE_TRACKS.join() === 'VA FOUNDATIONS,FREE UPSKILL PROGRAMS', 'every lesson knows its track');
 tr = await hit('/decks/data/case-management-training-day-1.json', ann); check(tr.status === 403 && !tr.passed, 'a locked training\'s lesson is not served to a subscriber');
 tr = await hit('/decks/pptx/case-management-training-day-1.pptx', ann); check(tr.status === 403 && !tr.passed, 'nor its PowerPoint');
+const VID = '/decks/video/business-law-training-material/zoom-meetings';
+for (const x of ['mp4', 'vtt', 'jpg']) { tr = await hit(`${VID}.${x}`, ann); check(tr.status === 403 && !tr.passed, `nor its video (.${x})`); }
+tr = await hit(VID + '.mp4', ''); check(tr.status === 302 && !tr.passed, 'and a visitor who isn\'t signed in gets no video');
+tr = await hit(VID + '.mp4', boss); check(tr.passed && tr.status === 200, 'an admin can watch it');
 tr = await hit('/decks/data/index.json', ann); check(tr.passed, 'the lesson list is served (it names the lessons, not their content)');
 tr = await hit('/decks/data/career-upskill-01-articulation-training.json', ann); check(tr.passed, 'the free lesson is served');
 tr = await hit('/decks/data/mychart.json', ann); check(tr.passed, 'the whole Communication Mastery Suite is free (FREE_TRACKS)');
@@ -249,6 +254,35 @@ check(!/\.auth-(submit|msg|switch)\s*\{/.test(fs.readFileSync('styles.css', 'utf
     // (off on this site, LIVE_HOST = '': a Worker has no per-deployment addresses, so nothing is redirected)
     check(mw.LIVE_HOST === '', 'the snapshot redirect is off (no live host set)');
     check(mw.snapshotRedirect(new Request('https://1a2b3c4d.portal.example/programs.html?tab=x')) === null, 'no address is redirected while it is off');
+}
+
+// 🧪 A Skills Lab pack (its answers are in the file) opens with its lesson: shut to a trainee who has not unlocked it, in any spelling
+// of its address; the free ones and an admin's always open; the chooser's list marks the shut ones and names their Suite.
+{
+    const AT = '/simulators/lab-packs/', pack = (name, who) => hit(AT + name, who), list = JSON.parse(fs.readFileSync('simulators/lab-packs/index.json', 'utf8'));
+    const choose = async (cookie) => (await mw.onRequest({ request: new Request('https://p' + AT + 'index.json', { headers: { cookie } }), env, next: async () => new Response(JSON.stringify(list)) })).json();
+    const grant = (q, ...v) => sql.prepare(q).run(...v), wipe = () => { sql.exec("DELETE FROM trainee_topic_access"); sql.exec("DELETE FROM trainee_lesson_access"); sql.exec("DELETE FROM suite_access"); };
+    await pw.ensurePaywallTables(env.TRAINING_DB); wipe();
+    for (const alt of ['agentic-ai-02-building.json', '%61gentic-ai-02-building.json', 'agentic-ai-02-building%2Ejson', '/agentic-ai-02-building.json', 'AGENTIC-AI-02-BUILDING.JSON', 'agentic-ai-02-building', 'no-such-pack.json', 'x/../agentic-ai-02-building.json']) {
+        const r = await pack(alt, ann); check(!r.passed && r.status === 403, `a paid practice pack is shut to a trainee who has not unlocked it (${alt})`);
+    }
+    let r = await pack('va-foundations-01-first-week.json', ann); check(r.passed && r.status === 200, 'a free lesson\'s pack is open');
+    r = await pack('agentic-ai-02-building.json', boss); check(r.passed, 'an admin opens every pack');
+    r = await pack('agentic-ai-02-building.json', null); check(!r.passed && r.status === 302, 'a visitor is sent to sign in');
+    // (the pack of a lesson counts as that lesson opened: _niche.js keeps the one free lesson where it was used)
+    check(!!sql.prepare("SELECT 1 FROM lesson_opens WHERE username = 'ann' AND slug = 'va-foundations-01-welcome-to-the-va-world'").get() && !sql.prepare("SELECT 1 FROM lesson_opens WHERE username = 'boss' OR slug LIKE 'agentic%'").get(), 'a trainee who opens a pack has opened its lesson; a refused pack or an admin leaves no mark');
+    let l = await choose(ann); const shut = l.filter((p) => p.locked);
+    check(l.length === list.length && shut.length > 80 && shut.every((p) => p.suite) && shut.some((p) => p.pack === 'agentic-ai-02-building' && p.suite === 'AGENTIC AI') && !l.find((p) => p.pack === 'va-foundations-01-first-week').locked, `the list marks what is shut (${shut.length} of ${l.length})`);
+    for (const p of list) { const a = (await pack(p.pack + '.json', ann)).passed; if (a !== !l.find((x) => x.pack === p.pack).locked) check(false, `the list and the lock agree on ${p.pack}`); }
+    check(!(await choose(boss)).some((p) => p.locked), 'an admin\'s list has nothing shut');
+    grant("INSERT INTO trainee_lesson_access (trainee_username, lesson_slug, status) VALUES ('ann','agentic-ai-01-basics','Approved')");
+    check((await pack('agentic-ai-01-basics.json', ann)).passed && !(await pack('agentic-ai-02-building.json', ann)).passed, 'one unlocked lesson opens its own pack only');
+    grant("INSERT INTO trainee_topic_access (trainee_username, topic_key, status) VALUES ('ann','AGENTIC AI','Pending')"); check(!(await pack('agentic-ai-02-building.json', ann)).passed, 'a payment still waiting opens nothing');
+    sql.exec("UPDATE trainee_topic_access SET status = 'Approved'"); l = await choose(ann);
+    check((await pack('agentic-ai-02-building.json', ann)).passed && !l.find((p) => p.pack === 'agentic-ai-03-supervision').locked && !(await pack('lemon-law-01-basics.json', ann)).passed, 'a paid Suite opens its packs, and no other Suite\'s');
+    wipe(); grant("INSERT INTO suite_access (trainee_username, status) VALUES ('ann','Approved')"); check((await pack('lemon-law-01-basics.json', ann)).passed && !(await choose(ann)).some((p) => p.locked), 'the Full Suite opens them all');
+    grant("INSERT INTO trainee_topic_access (trainee_username, topic_key, status) VALUES ('ann','LEMON LAW','Suspended')"); l = await choose(ann);
+    check(!(await pack('lemon-law-01-basics.json', ann)).passed && l.find((p) => p.pack === 'lemon-law-01-basics').locked && l.filter((p) => p.locked).length === 5, 'but not a Suite an admin suspended'); wipe();
 }
 
 fs.rmSync(tmp, { recursive: true, force: true });

@@ -41,7 +41,7 @@ function api(method, p) {
     if (p === '/api/program-progress') return { success: true, programs: [], trainees: [] };
     if (p === '/api/revoke-user') return { success: true, jobs: [] };
     if (p === '/api/unlocks') return { success: true, unlocks: [], requests: [] };
-    if (p === '/api/payments') return { success: true, payments: [], ledger: [] };
+    if (p === '/api/payments') return { success: true, payments: [], ledger: [], summary: { pending: 0 }, settings: {}, prices: {} };
     return { success: false, error: 'offline test' };
 }
 const server = http.createServer((req, res) => {
@@ -59,7 +59,7 @@ const server = http.createServer((req, res) => {
     const failures = []; let passed = 0;
     const check = (ok, m) => { if (ok) passed++; else { failures.push(m); console.log('FAIL ' + m); } };
 
-    async function open(vp, hash) {
+    async function open(vp, hash, who) {
         const ctx = await browser.newContext({ viewport: vp, serviceWorkers: 'block' });
         await ctx.addInitScript((s) => {
             sessionStorage.setItem('TVC_SESSION_V1', JSON.stringify(s));
@@ -68,14 +68,14 @@ const server = http.createServer((req, res) => {
             window.setInterval = function () { const id = si.apply(this, arguments); live.add(id); return id; };
             window.clearInterval = function (id) { live.delete(id); return ci.apply(this, arguments); };
             window.__timers = () => live.size;
-        }, { username: 'ADMIN1', fullName: 'System Administrator', userType: 'Admin' });
+        }, { username: who || 'ADMIN1', fullName: 'System Administrator', userType: 'Admin' });
         const page = await ctx.newPage(); page.api = [];
         page.on('request', r => { const u = new URL(r.url()); if (u.pathname.startsWith('/api/')) page.api.push(r.method() + ' ' + u.pathname); });
         page.on('pageerror', e => check(false, `page error at ${page.url().replace(base, '')}: ${e.message}`));
         page.on('dialog', d => d.dismiss().catch(() => {}));
-        await page.goto(base + '/core.html' + (hash || '#master'), { waitUntil: 'load' });
+        await page.goto(base + '/core.html' + (hash === undefined ? '#master' : hash), { waitUntil: 'load' });
         await page.waitForFunction(() => { const mc = document.getElementById('master-control-page'); return mc && mc.classList.contains('open') && document.querySelector('.mc-pane.active') && !document.documentElement.classList.contains('mc-opening'); }, null, { timeout: 15000 });
-        await page.waitForSelector('#ov-directory .ov-open', { timeout: 15000 });
+        await page.waitForSelector('#ov-directory .ov-tool', { timeout: 15000 });
         await page.waitForTimeout(1500);
         return { ctx, page };
     }
@@ -86,12 +86,12 @@ const server = http.createServer((req, res) => {
     // ---------- 1. Open →, ⓘ, tabs, the menu ----------
     {
         let { ctx, page } = await open({ width: 1885, height: 945 });
-        const rows = await page.evaluate(() => [...document.querySelectorAll('#ov-directory .ov-open')].map(b => b.dataset.open));
+        const rows = await page.evaluate(() => [...document.querySelectorAll('#ov-directory .ov-tool')].map(b => b.dataset.open));
         check(rows.length >= 6, `the Control Directory lists its features (found ${rows.length})`);
         for (const id of rows) {
             if (new URL(page.url()).pathname !== '/core.html' || await pane(page) !== 'mc:admin-dash-overview') { await ctx.close(); ({ ctx, page } = await open({ width: 1885, height: 945 })); }
             const before = await pane(page), url = page.url();
-            await page.locator(`#ov-directory .ov-open[data-open="${id}"]`).click();
+            await page.locator(`#ov-directory .ov-tool[data-open="${id}"]`).click();
             await page.waitForTimeout(700);
             const after = new URL(page.url()).pathname === '/core.html' ? await pane(page) : 'page:' + new URL(page.url()).pathname;
             check(after !== before, `Control Directory: "Open →" on "${id}" goes somewhere (stayed on ${before})`);
@@ -104,20 +104,34 @@ const server = http.createServer((req, res) => {
             check(!!g && g.on && g.steps > 0, `Control Directory: ⓘ on "${id}" opens its guide on screen (${JSON.stringify(g)})`);
             await page.keyboard.press('Escape'); await page.waitForTimeout(100);
         }
-        // the four tabs across the top, from each other
-        for (const tab of ['registrations', 'program-access', 'access', 'overview', 'access', 'registrations', 'overview']) {
+        // Access Control's three tabs across the top, from each other
+        await page.evaluate(() => mcGo('registrations')); await page.waitForTimeout(300);
+        for (const tab of ['program-access', 'access', 'registrations', 'access']) {
             await page.locator(`.mc-pane.active [data-pa-tab="${tab}"]`).click(); await page.waitForTimeout(400);
             check(await pane(page) === 'mc:admin-dash-' + tab, `the "${tab}" tab shows its panel (showing ${await pane(page)})`);
             check(await page.locator(`.mc-pane.active [data-pa-tab="${tab}"].on`).count() === 1, `the "${tab}" tab is marked as the open one`);
         }
         // the menu on the left, starting from the Dashboard each time
-        for (const [mc, want] of [['people', 'mc:admin-dash-registrations'], ['online-activity', 'mc:admin-dash-monitoring'], ['announce', 'mc:admin-dash-announce']]) {
+        for (const [mc, want] of [['registrations', 'mc:admin-dash-registrations'], ['program-access', 'mc:admin-dash-program-access'], ['users', 'mc:admin-dash-program-access'], ['access', 'mc:admin-dash-access'], ['online-activity', 'mc:admin-dash-monitoring'], ['announce', 'mc:admin-dash-announce']]) {
             await page.evaluate(() => mcGo('overview')); await page.waitForTimeout(200);
             await page.locator(`#sidebar-admin [data-mc="${mc}"]`).click(); await page.waitForTimeout(400);
             check(await pane(page) === want, `menu "${mc}" from the Dashboard shows ${want} (showing ${await pane(page)})`);
         }
-        await page.locator('#sidebar-admin [data-mc="people"]').click(); await page.waitForTimeout(400);
-        check(await pane(page) === 'mc:admin-dash-overview', `menu "people" from another panel shows the Dashboard when nothing is waiting (showing ${await pane(page)})`);
+        // an ordinary admin sees two groups; the Master Account four, each tool once, and Finance on a panel of its own
+        const heads = (p) => p.evaluate(() => [[...document.querySelectorAll('#admin-nav .admin-nav-group')], [...document.querySelectorAll('#ov-directory h3')]].map(l => l.map(h => h.textContent).join(' | ')));
+        let h2 = await heads(page);
+        check(h2[0] === 'Access Control | System Management' && h2[1] === h2[0], `an ordinary admin sees Access Control and System Management only (${h2.join(' / ')})`);
+        {
+            const m = await open({ width: 1366, height: 768 }, '', 'MASTERLEI'); h2 = await heads(m.page);
+            check(h2[0] === 'Access Control | Growth | Finance | System Management' && h2[1] === h2[0], `the Master Account sees the four groups (${h2.join(' / ')})`);
+            const names = await m.page.evaluate(() => [...document.querySelectorAll('#ov-directory .ov-tool')].map(b => b.dataset.open));
+            check(new Set(names).size === names.length && names.includes('funnels') && names.includes('fin-monitor'), `each tool is listed once (${names.join(', ')})`);
+            await m.page.locator('#admin-nav [data-open="fin-monitor"]').click(); await m.page.waitForTimeout(500);
+            check(await pane(m.page) === 'mc:admin-dash-finance', `Finance opens its own panel (${await pane(m.page)})`);
+            await m.page.locator('#admin-nav [data-open="funnels"]').click(); await m.page.waitForURL(/growth/, { timeout: 8000 }).catch(() => {});
+            check(new URL(m.page.url()).pathname === '/growth.html', `Growth opens from the menu (${m.page.url()})`);
+            await m.ctx.close();
+        }
         await page.locator('#nav-admin-grades').click(); await page.waitForTimeout(700);
         check((await pane(page)).startsWith('view:view-admin-grades'), `menu "Grades & Progress" shows the grades view (showing ${await pane(page)})`);
 
@@ -134,7 +148,8 @@ const server = http.createServer((req, res) => {
         await page.evaluate(() => mcGo('overview')); await page.waitForTimeout(5000);
         const timers = await page.evaluate(() => window.__timers());
         page.api.length = 0;
-        await page.locator('.mc-pane.active [data-pa-tab="overview"]').click(); await page.waitForTimeout(500);
+        await page.evaluate(() => mcGo('registrations')); await page.waitForTimeout(4500); page.api.length = 0;
+        await page.locator('.mc-pane.active [data-pa-tab="registrations"]').click(); await page.waitForTimeout(500);
         check(page.api.filter(a => !/\/api\/(live|heartbeat)$/.test(a)).length === 0, `pressing the tab already open asks the server for nothing (asked: ${page.api.join(', ')})`);
         page.api.length = 0;
         await page.locator('.mc-pane.active [data-pa-tab="access"]').click(); await page.waitForTimeout(800);
@@ -143,7 +158,7 @@ const server = http.createServer((req, res) => {
         await page.locator('.mc-pane.active [data-pa-tab="program-access"]').click(); await page.waitForTimeout(1200);
         check(count(page, 'GET /api/users') <= 1 && count(page, 'GET /api/submissions') === 0, `opening Program Access asks for the users once and never for every submission (asked: ${page.api.join(', ')})`);
         for (let i = 0; i < 4; i++) for (const tab of ['overview', 'registrations', 'program-access', 'monitoring', 'activity-logs', 'announce', 'access']) { await page.evaluate((t) => mcGo(t), tab); await page.waitForTimeout(60); }
-        await page.evaluate(() => { openPeople(); openOnlineActivity(); mcGo('overview'); }); await page.waitForTimeout(1500);
+        await page.evaluate(() => { openAccessRequests(); openOnlineActivity(); mcGo('overview'); }); await page.waitForTimeout(1500);
         const timersAfter = await page.evaluate(() => window.__timers());
         check(timersAfter <= timers, `moving between panels 30 times leaves no extra repeating timers (${timers} before, ${timersAfter} after)`);
 
@@ -166,7 +181,7 @@ const server = http.createServer((req, res) => {
         check(count(page, 'GET /api/users') <= 2 && count(page, 'GET /api/activities') <= 2 && count(page, 'GET /api/topics') <= 3, `opening the portal asks for each list once or twice, not over and over (${JSON.stringify(page.api.reduce((m, a) => (m[a] = (m[a] || 0) + 1, m), {}))})`);
 
         // ---------- 6. Program Access ----------
-        await page.locator('.mc-pane.active [data-pa-tab="program-access"]').click();
+        await page.locator('#admin-nav [data-mc="program-access"]').click();
         await page.waitForSelector('#program-access-list .pa-first', { timeout: 10000 });
         const drawn = await page.locator('#program-access-list .pa-first').count();
         check(drawn > 0 && drawn <= 50, `Program Access draws a page of trainees first (${drawn} of ${TRAINEES})`);
@@ -189,7 +204,7 @@ const server = http.createServer((req, res) => {
         const r = await page.evaluate(() => { const body = document.querySelector('.mc-pane.active').closest('.mc-body') || document.querySelector('.mc-body'); if (body) body.scrollTop = body.scrollHeight; window.scrollTo(0, document.body.scrollHeight);
             const rows = [...document.querySelectorAll('#ov-directory .ov-row:not([hidden])')], last = rows[rows.length - 1]; if (!last) return { none: true };
             const top = (el) => { const b = el.getBoundingClientRect(); const t = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return !!t && (t === el || el.contains(t)) ? '' : (t ? t.tagName + '.' + t.className : 'off screen'); };
-            return { open: top(last.querySelector('.ov-open')), info: top(last.querySelector('.ov-info')), back: !!document.querySelector('.pn-back.pn-float') }; });
+            return { open: top(last.querySelector('.ov-tool')), info: top(last.querySelector('.ov-info')), back: !!document.querySelector('.pn-back.pn-float') }; });
         check(!r.none && !r.open && !r.info, `${vp.width}x${vp.height}: nothing sits on the last row's Open → and ⓘ once the page is scrolled to its end (${JSON.stringify(r)})`);
         if (!r.none && !r.info) {
             await page.locator('#ov-directory .ov-row:not([hidden]) .ov-info').last().click({ timeout: 5000 }).catch(e => check(false, `${vp.width}x${vp.height}: the last row's ⓘ cannot be pressed`));

@@ -7,7 +7,7 @@
    { type, title, prompt, points (default 10), ... } of one of these types:
      sort    buckets: [names], items: [{ text, bucket (index), why }]              put each item in the right bucket
      order   steps: [text, in the right order], why                                  put the steps in order
-     fields  source: { title, text }, fields: [{ label, kind: text|number|money|date, accept: [answers], hint, why }]
+     fields  source: { title, text }, fields: [{ label, kind: text|exact|number|money|date, accept: [answers], hint, why }]
              read a document and fill in what it says (or what follows from it)
      spot    segments: [{ text, bad: true|false, why }]  (any task may also carry source: { title, text }, shown above it)                              mark every line that has a problem
      match   pairs: [{ left, right }], why                                           match each term to its meaning
@@ -23,7 +23,8 @@
     const program = (q.get('program') || '').replace(/[^A-Za-z0-9_-]/g, '');
     const app = document.getElementById('app');
     const KIND = { sort: 'Sort', order: 'Sequence', fields: 'Fill in', spot: 'Spot the problem', match: 'Match', choose: 'Decide', write: 'Write' };
-    let pack = null, at = 0, state = [], results = [];   // state[i]: the trainee's answer; results[i]: { got, max, done, detail }
+    let redo = null;   // a task tried again from the score page: { i, s, r }; it never changes the score
+    let pack = null, at = 0, state = [], results = [], saved = null;   // state[i]: the trainee's answer; results[i]: { got, max, done, detail }
 
     function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
     const pts = (t) => Number(t.points) > 0 ? Number(t.points) : 10;
@@ -31,7 +32,8 @@
     function norm(v, kind) {
         const s = String(v == null ? '' : v).trim();
         if (kind === 'number' || kind === 'money') { const n = parseFloat(s.replace(/[₱$,\s]/g, '').replace(/^php|usd/i, '')); return isNaN(n) ? '' : String(Math.round(n * 100) / 100); }
-        if (kind === 'date') { const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(s) ? s + 'T12:00:00' : s); return isNaN(d) ? s.toLowerCase() : d.toISOString().slice(0, 10); }
+        if (kind === 'date') { const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(s) ? s + 'T12:00:00' : s); return isNaN(d) ? s.toLowerCase() : [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-'); }   // (the day as typed, in any time zone)
+        if (kind === 'exact') return s.toLowerCase().replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/\s+/g, ' ').replace(/\.$/, '');   // search operators, formulas, file names: the punctuation is the point
         return s.toLowerCase().replace(/[^a-z0-9@.%]+/g, ' ').trim();
     }
 
@@ -113,8 +115,8 @@
                 if (!marks) {
                     const low = s.text.toLowerCase();
                     marks = t.rubric.map((c) => { const m = Number(c.points) || 1, keys = c.keywords || [], hit = keys.filter((k) => low.includes(String(k).toLowerCase())).length;
-                        const score = keys.length ? Math.round(m * Math.min(1, hit / Math.max(1, Math.ceil(keys.length / 2)))) : (words(s.text) >= (t.minWords || 1) ? m : 0);
-                        return { criterion: c.criterion, max: m, score, comment: keys.length ? `${hit} of ${keys.length} key points mentioned` : '' }; });
+                        const score = keys.length ? Math.round(m * Math.min(1, hit / Math.max(1, Math.ceil(keys.length / 2)))) : 0;
+                        return { criterion: c.criterion, max: m, score, comment: keys.length ? `${hit} of ${keys.length} key words found` : 'Not marked: compare your answer with the model below.' }; });
                 }
                 const got = marks.reduce((a, m) => a + m.score, 0);
                 return { frac: got / max, detail: `${got}/${max} on the rubric`, marks, ai };
@@ -123,52 +125,73 @@
     };
     function words(s) { return (String(s || '').trim().match(/\S+/g) || []).length; }
 
+    // ---------- kept in this tab, so a refresh or a dropped connection doesn't lose the work ----------
+    const keepKey = () => 'TVC_LAB:' + packId + ':' + (Sim.session().username || '');
+    const keep = () => { try { sessionStorage.setItem(keepKey(), JSON.stringify({ n: pack.tasks.length, t: pack.tasks.map((x) => x.title).join('|'), at, state, results })); } catch (e) { /* storage off */ } };
+    const keepNow = () => { if (!redo && !saved) keep(); };   // an answer still being worked on (a task tried again, or a run already saved, isn't kept)
+    const forget = () => { try { sessionStorage.removeItem(keepKey()); } catch (e) { /* storage off */ } };
+    function restore() {
+        try {
+            const k = JSON.parse(sessionStorage.getItem(keepKey()) || 'null');
+            if (!k || k.n !== pack.tasks.length || k.t !== pack.tasks.map((x) => x.title).join('|') || k.state.length !== k.n) return;
+            at = Math.max(0, Math.min(k.n - 1, k.at)); state = k.state; results = k.results.map((r) => r || undefined);
+        } catch (e) { /* start fresh */ }
+    }
+
     // ---------- the pack ----------
     function stepsBar() {
         return `<div class="lab-steps" aria-label="Tasks">${pack.tasks.map((_, i) => { const r = results[i]; const c = i === at ? 'on' : r ? (r.frac >= 0.999 ? 'ok' : r.frac >= 0.5 ? 'part' : 'no') : '';
             return `<span class="${c}">${i + 1}</span>`; }).join('')}<span class="${at === pack.tasks.length ? 'on' : ''}">✓</span></div>`;
     }
     function render() {
-        if (at >= pack.tasks.length) return finish();
-        const t = pack.tasks[at], s = state[at], r = results[at], done = !!r, ty = T[t.type];
+        if (at >= pack.tasks.length && !redo) return finish();
+        if (!redo) keep();
+        const n = redo ? redo.i : at, t = pack.tasks[n], s = redo ? redo.s : state[at], r = redo ? redo.r : results[at], done = !!r, ty = T[t.type];
         const verdict = r ? (r.frac >= 0.999 ? 'ok' : r.frac >= 0.5 ? 'part' : 'no') : '';
         app.innerHTML = `<div class="lab-top"><h2>${esc(pack.title)}</h2><span class="lab-meta">${esc(pack.skill || '')}${pack.minutes ? ` · about ${pack.minutes} min` : ''}</span></div>
             ${at === 0 && !done && pack.brief ? `<div class="lab-brief">${esc(pack.brief)}</div>` : ''}${stepsBar()}
-            <div class="lab-task"><span class="lab-kind">Task ${at + 1} of ${pack.tasks.length} · ${KIND[t.type] || t.type} · ${pts(t)} points</span>
+            <div class="lab-task"><span class="lab-kind">Task ${n + 1} of ${pack.tasks.length} · ${KIND[t.type] || t.type} · ${pts(t)} points</span>
               <h3>${esc(t.title || '')}</h3><p class="lab-prompt">${esc(t.prompt || '')}</p>
               ${t.source && t.type !== 'fields' && t.type !== 'write' ? `<div class="lab-doc">${t.source.title ? `<b>${esc(t.source.title)}</b>` : ''}${esc(t.source.text)}</div>` : ''}
               <div id="lab-body">${ty.draw(t, s, done, r)}</div>
               ${r ? `<div class="lab-result ${verdict}">${Math.round(r.frac * pts(t) * 10) / 10} of ${pts(t)} points · ${esc(r.detail)}</div>` : ''}
-              <div class="lab-actions"><button type="button" class="sim-btn ghost" data-go="-1"${at ? '' : ' disabled'}>&larr; Back</button>
-                ${done ? `<button type="button" class="sim-btn orange" data-go="1">${at === pack.tasks.length - 1 ? 'See my score' : 'Next task'} &rarr;</button>`
+              ${redo ? '<p class="lab-meta">Trying it again. Your saved score stays the same.</p>' : ''}
+              <div class="lab-actions">${redo ? '<button type="button" class="sim-btn ghost" data-back="1">&larr; Back to my score</button>' : `<button type="button" class="sim-btn ghost" data-go="-1"${at ? '' : ' disabled'}>&larr; Back</button>`}
+                ${redo && done ? `<button type="button" class="sim-btn orange" data-redo="${n}">Once more</button>` : done ? `<button type="button" class="sim-btn orange" data-go="1">${at === pack.tasks.length - 1 ? 'See my score' : 'Next task'} &rarr;</button>`
                     : `<button type="button" class="sim-btn primary" id="lab-check"${ty.ready(t, s) ? '' : ' disabled'}>Check</button>`}</div></div>`;
         Sim.label('Skills Lab · ' + pack.title);
     }
-    function refreshReady() { const t = pack.tasks[at], b = document.getElementById('lab-check'); if (b) b.disabled = !T[t.type].ready(t, state[at]); }
+    const cur = () => redo ? { t: pack.tasks[redo.i], s: redo.s } : { t: pack.tasks[at], s: state[at] };
+    function refreshReady() { const { t, s } = cur(), b = document.getElementById('lab-check'); if (b) b.disabled = !T[t.type].ready(t, s); }
 
     app.addEventListener('click', async (e) => {
         if (!pack) return;
-        const t = pack.tasks[at], s = state[at], el = e.target.closest('[data-sort],[data-mv],[data-seg],[data-opt],[data-go],#lab-check');
+        const { t, s } = cur(), el = e.target.closest('[data-sort],[data-mv],[data-seg],[data-opt],[data-go],[data-redo],[data-back],[data-again],#lab-check');
         if (!el || el.disabled) return;
-        if (el.dataset.sort) { const [i, k] = el.dataset.sort.split(':').map(Number); s.pick[i] = k; document.getElementById('lab-body').innerHTML = T.sort.draw(t, s, false); refreshReady(); return; }
-        if (el.dataset.mv) { const [pos, d] = el.dataset.mv.split(':').map(Number); const o = s.order; [o[pos], o[pos + d]] = [o[pos + d], o[pos]]; document.getElementById('lab-body').innerHTML = T.order.draw(t, s, false); return; }
-        if (el.dataset.seg) { const i = Number(el.dataset.seg); s.marked[i] = !s.marked[i]; el.setAttribute('aria-pressed', String(!!s.marked[i])); return; }
-        if (el.dataset.opt) { s.pick = Number(el.dataset.opt); document.getElementById('lab-body').innerHTML = T.choose.draw(t, s, false); refreshReady(); return; }
+        const top = () => window.scrollTo({ top: app.offsetTop - 80, behavior: 'smooth' });
+        if (el.dataset.redo) { const i = Number(el.dataset.redo); redo = { i, s: T[pack.tasks[i].type].init(pack.tasks[i]), r: null }; render(); top(); return; }
+        if (el.dataset.back) { redo = null; finish(); top(); return; }
+        if (el.dataset.again) { forget(); location.reload(); return; }
+        if (el.dataset.sort) { const [i, k] = el.dataset.sort.split(':').map(Number); s.pick[i] = k; document.getElementById('lab-body').innerHTML = T.sort.draw(t, s, false); refreshReady(); keepNow(); return; }
+        if (el.dataset.mv) { const [pos, d] = el.dataset.mv.split(':').map(Number); const o = s.order; [o[pos], o[pos + d]] = [o[pos + d], o[pos]]; document.getElementById('lab-body').innerHTML = T.order.draw(t, s, false); keepNow(); return; }
+        if (el.dataset.seg) { const i = Number(el.dataset.seg); s.marked[i] = !s.marked[i]; el.setAttribute('aria-pressed', String(!!s.marked[i])); keepNow(); return; }
+        if (el.dataset.opt) { s.pick = Number(el.dataset.opt); document.getElementById('lab-body').innerHTML = T.choose.draw(t, s, false); refreshReady(); keepNow(); return; }
         if (el.dataset.go) { at = Math.max(0, Math.min(pack.tasks.length, at + Number(el.dataset.go))); render(); window.scrollTo({ top: app.offsetTop - 80, behavior: 'smooth' }); return; }
         if (el.id === 'lab-check') {
             el.disabled = true; el.textContent = t.type === 'write' ? 'Scoring your writing…' : 'Checking…';
-            results[at] = await T[t.type].check(t, s);
+            const task = redo, i = at, r = await T[t.type].check(t, s);
+            if (task) task.r = r; else results[i] = r;
             render();
         }
     });
     app.addEventListener('input', (e) => {
         if (!pack) return;
-        const s = state[at], el = e.target;
+        const { t, s } = cur(), el = e.target;
         if (el.dataset.field !== undefined) s.val[Number(el.dataset.field)] = el.value;
-        if (el.dataset.write) { s.text = el.value; const wc = document.getElementById('lab-wc'), t = pack.tasks[at]; if (wc) wc.textContent = `${words(s.text)} words${t.minWords ? ` · at least ${t.minWords}` : ''}`; }
-        refreshReady();
+        if (el.dataset.write) { s.text = el.value; const wc = document.getElementById('lab-wc'); if (wc) wc.textContent = `${words(s.text)} words${t.minWords ? ` · at least ${t.minWords}` : ''}`; }
+        refreshReady(); keepNow();
     });
-    app.addEventListener('change', (e) => { if (!pack) return; const el = e.target; if (el.dataset.match !== undefined) { state[at].pick[Number(el.dataset.match)] = el.value; refreshReady(); } });
+    app.addEventListener('change', (e) => { if (!pack) return; const el = e.target; if (el.dataset.match !== undefined) { cur().s.pick[Number(el.dataset.match)] = el.value; refreshReady(); keepNow(); } });
 
     async function finish() {
         const max = pack.tasks.reduce((a, t) => a + pts(t), 0);
@@ -176,23 +199,29 @@
         const score = Math.round(got / max * 100), pass = pack.pass || 80, passed = score >= pass;
         app.innerHTML = `<div class="lab-top"><h2>${esc(pack.title)}</h2></div>${stepsBar()}
             <div class="lab-task lab-done"><div class="lab-score">${score}%</div><p class="lab-prompt"><b>${passed ? '✓ Well done: practical passed.' : 'Not yet at the ' + pass + '% mark: look at the tasks you missed and run it again.'}</b></p>
-            <table class="lab-tbl"><tr><th>Task</th><th>Result</th><th class="n">Points</th></tr>${pack.tasks.map((t, i) => `<tr><td>${i + 1}. ${esc(t.title || KIND[t.type])}</td><td>${esc(results[i] ? results[i].detail : 'skipped')}</td><td class="n">${results[i] ? Math.round(results[i].frac * pts(t) * 10) / 10 : 0}/${pts(t)}</td></tr>`).join('')}</table>
-            <p class="lab-meta" id="lab-saved">Saving to your record…</p>
-            <div class="lab-actions" style="justify-content:center">${pack.lesson ? `<a class="sim-btn orange" href="/decks/deck.html?d=${encodeURIComponent(pack.lesson)}&amp;from=hub">Back to the lesson: Knowledge Check &rarr;</a>` : ''}
-              <button type="button" class="sim-btn ghost" onclick="location.reload()">Run it again</button></div></div>`;
+            <table class="lab-tbl"><tr><th>Task</th><th>Result</th><th class="n">Points</th><th></th></tr>${pack.tasks.map((t, i) => `<tr><td>${i + 1}. ${esc(t.title || KIND[t.type])}</td><td>${esc(results[i] ? results[i].detail : 'skipped')}</td><td class="n">${results[i] ? Math.round(results[i].frac * pts(t) * 10) / 10 : 0}/${pts(t)}</td><td><button type="button" class="lab-pill" data-redo="${i}" aria-label="Try task ${i + 1} again">Try again</button></td></tr>`).join('')}</table>
+            <p class="lab-meta" id="lab-saved">${saved || 'Saving to your record…'}</p>
+            <div class="lab-actions" style="justify-content:center">${pack.lesson ? `<a class="sim-btn orange" href="/decks/deck.html?d=${encodeURIComponent(pack.lesson)}&amp;from=hub&amp;at=kc">Back to the lesson: Knowledge Check &rarr;</a>` : ''}
+              <button type="button" class="sim-btn ghost" data-again="1">Run it again</button></div></div>`;
+        if (saved) return;   // (back from trying a task again: this run is already on the record)
+        forget(); saved = 'Saved.';
+        const say = (m) => { saved = m; const el = document.getElementById('lab-saved'); if (el) el.textContent = m; };
         try {
             await Sim.saveResult({ simulator: 'Skills Lab', scenario: pack.title, score, program: program || undefined,
                 summary: `${passed ? 'Passed' : 'Not yet passed'} · ${pack.tasks.filter((_, i) => results[i] && results[i].frac >= 0.999).length}/${pack.tasks.length} tasks fully right`,
                 details: { pack: packId, lesson: pack.lesson, tasks: pack.tasks.map((t, i) => ({ type: t.type, title: t.title, points: results[i] ? Math.round(results[i].frac * pts(t) * 10) / 10 : 0, max: pts(t), detail: results[i] ? results[i].detail : 'skipped' })) } });
-            document.getElementById('lab-saved').textContent = Sim.session().userType === 'Trainee' ? 'Saved to your record.' : 'Saved in this browser.';
-        } catch (e) { document.getElementById('lab-saved').textContent = 'Could not save right now.'; }
+            say(Sim.session().userType === 'Trainee' ? 'Saved to your record.' : 'Saved in this browser.');
+        } catch (e) { say('Could not save right now.'); }
     }
 
+    const unlockAt = (suite) => '/programs.html' + (suite ? '?suite=' + encodeURIComponent(suite) : '');
     async function list() {
         let packs = [];
         try { packs = await (await fetch('/simulators/lab-packs/index.json', { cache: 'no-store' })).json(); } catch (e) { /* none */ }
-        app.innerHTML = `<div class="lab-top"><h2>Choose a practice pack</h2><span class="lab-meta">${packs.length} packs · each lesson's Practical opens its own pack</span></div>
-            <div class="lab-list">${packs.map((p) => `<a href="?pack=${encodeURIComponent(p.pack)}${program ? '&amp;program=' + encodeURIComponent(program) : ''}"><b>${esc(p.title)}</b><small>${esc(p.skill || '')} · ${p.tasks} tasks${p.minutes ? ` · ${p.minutes} min` : ''}</small></a>`).join('') || '<p>No packs yet.</p>'}</div>`;
+        const shut = packs.filter((p) => p.locked).length;
+        packs = packs.filter((p) => !p.locked).concat(packs.filter((p) => p.locked));   // what they can open comes first
+        app.innerHTML = `<div class="lab-top"><h2>Choose a practice pack</h2><span class="lab-meta">${shut ? `${packs.length - shut} open, ${shut} locked` : `${packs.length} packs`} · each lesson's Practical opens its own pack</span></div>
+            <div class="lab-list">${packs.map((p) => p.locked ? `<a class="locked" href="${unlockAt(p.suite)}"><b>🔒 ${esc(p.title)}</b><small>${esc(p.skill || '')} · ${p.tasks} tasks<br>Unlock its Suite to practise</small></a>` : `<a href="?pack=${encodeURIComponent(p.pack)}${program ? '&amp;program=' + encodeURIComponent(program) : ''}"><b>${esc(p.title)}</b><small>${esc(p.skill || '')} · ${p.tasks} tasks${p.minutes ? ` · ${p.minutes} min` : ''}</small></a>`).join('') || '<p>No packs yet.</p>'}</div>`;
         Sim.label('Skills Lab');
     }
 
@@ -201,6 +230,12 @@
         if (!packId) return list();
         try {
             const r = await fetch('/simulators/lab-packs/' + packId + '.json', { cache: 'no-store' });
+            if (r.status === 403) {
+                const d = await r.json().catch(() => ({}));
+                app.innerHTML = `<div class="lab-task"><h3>🔒 This practice is locked</h3><p class="lab-prompt">It belongs to a Suite you haven't unlocked yet. Unlock the Suite, and its lessons and practice open together.</p>
+                    <div class="lab-actions"><a class="sim-btn orange" href="${unlockAt(d.suite)}">See the Suite &rarr;</a><a class="sim-btn ghost" href="/simulators/lab.html">Practice you can open</a></div></div>`;
+                Sim.label('Skills Lab'); return;
+            }
             if (!r.ok) throw new Error('missing');
             pack = await r.json();
             pack.tasks = (pack.tasks || []).filter((t) => T[t.type]);
@@ -210,6 +245,7 @@
         document.getElementById('lab-lede').textContent = (pack.skill ? pack.skill + '. ' : '') + 'Each task is checked when you press Check; your score is saved to your record.';
         state = pack.tasks.map((t) => T[t.type].init(t));
         results = [];
+        restore();
         render();
     });
 })();

@@ -100,6 +100,15 @@ const server = http.createServer((req, res) => {
         await ctx.close();
     }
 
+    // a link to one Suite (?suite=, from a locked lesson or practice) brings that Suite into view
+    for (const vp of [{ width: 390, height: 844 }, { width: 844, height: 390 }, { width: 1440, height: 900 }]) {
+        const { ctx, page } = await open({ username: 'trainee1', userType: 'Trainee', fullName: 'Liza Reyes', batchId: 'B1' }, vp);
+        await page.goto(base + '/programs.html?suite=' + encodeURIComponent(withLessons[1])); await page.waitForSelector('#tp-detail *'); await page.waitForTimeout(1500);
+        const y = await page.evaluate(() => { const r = document.getElementById('tp-detail').getBoundingClientRect(); return { top: r.top, h: innerHeight }; });
+        check(y.top > -20 && y.top < y.h * 0.5, `${vp.width}px: a link to one Suite shows that Suite (${JSON.stringify(y)})`);
+        await ctx.close();
+    }
+
     // 2. lessons, as an administrator
     for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
         const { ctx, page } = await open({ username: 'ADMIN1', userType: 'Admin', fullName: 'System Administrator', batchId: 'MASTER-ADMIN' }, vp);

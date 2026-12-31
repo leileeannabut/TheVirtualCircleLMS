@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/simulators/sim.css">
-<!-- Admin: the referrals sent from "Got a referral?" on the home page (/api/referrals). -->
+<!-- Admin: the referrals sent from the old "Got a referral?" form (/api/referrals). -->
 <style>
     .rf-filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
     .rf-filters button { border: 1px solid #cbd5e1; background: #fff; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--navy); cursor: pointer; }
@@ -34,6 +34,7 @@
     .rf-pill.New { background: var(--tvc-lilac-50, #f6f3ff); color: var(--tvc-purple, #5b3fc4); } .rf-pill.Hired { background: #dcfce7; color: #166534; } .rf-pill.Not { background: #f1f5f9; color: #334155; }
     .rf-saved { font-size: 12px; color: #166534; min-height: 16px; }
 </style>
+<script src="/admin-session.js"></script>
 <script src="/portal-nav.js"></script>
 <link rel="stylesheet" href="/theme.css">
 <link rel="stylesheet" href="/control-room.css">
@@ -56,14 +57,14 @@
 <div class="sim-top">
     <a class="sim-brand" href="/programs.html"><span>The Virtual Circle VA Bootcamp<small>Referrals</small></span></a>
     <div class="sim-nav">
-        <script>document.write(PortalNav.adminHtml('referrals', { back: '/programs.html' }));</script>
+        <script>document.write(PortalNav.adminHtml('referrals', { back: '/core.html#master' }));</script>
     </div>
 </div>
 <div class="sim-wrap">
     <section class="sim-hero">
-        <div class="eyebrow">System Management · Control 02</div>
+        <div class="eyebrow">Growth</div>
         <h1>Referrals</h1>
-        <p>People referred to Virtual Circle from the portal's home page, with their contact details and CV. Track each one's status, keep a note, and delete a referral when you no longer need it.</p>
+        <p>People who were referred to The Virtual Circle with a CV, from the form the home page used to have. That form is closed, so no new ones arrive: trainees now share their own referral link (Finance, Promo). Track each one's status, keep a note, and delete a referral when you no longer need it.</p>
     </section>
     <section class="cr-group">
         <div class="topic-group-head"><h2>Got a referral?</h2></div>
@@ -102,7 +103,7 @@ function render() {
     document.getElementById('app').innerHTML = `
         <div class="rf-filters">
             ${['all'].concat(RF.statuses).map(s => `<button type="button" class="${RF.filter === s ? 'on' : ''}" onclick="RF.filter='${s}'; render()">${s === 'all' ? 'All' : esc(s)}<span class="n">${count(s)}</span></button>`).join('')}
-            <input type="search" placeholder="Search name, email, phone, referrer…" value="${esc(RF.q)}" oninput="RF.q=this.value; renderList()">
+            <input type="search" aria-label="Search referrals" placeholder="Search name, email, phone, referrer…" value="${esc(RF.q)}" oninput="RF.q=this.value; renderList()">
             <button type="button" onclick="downloadCsv()">⬇ CSV</button>
         </div>
         <div class="rf-list" id="rfList"></div>`;

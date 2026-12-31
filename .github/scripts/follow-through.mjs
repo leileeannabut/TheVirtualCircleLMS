@@ -85,7 +85,7 @@ const add = (username, { status = 'Approved', type = 'Trainee', email, first = '
     acc.prepare(`INSERT INTO users (username, first_name, last_name, email, status, user_type, batch_id, password, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
         .run(username, first, last, email === undefined ? `${username}@example.com` : email, status, type, batch, password, created ? sqlTime(created) : null);
 add('ann'); add('nulltype', { type: null }); add('olddate', { created: null });
-add('asker'); add('holder', { first: 'Hol', last: 'Der' }); add('suiteholder'); add('lessonholder'); add('paid');
+add('asker'); add('holder', { first: 'Hol', last: 'Der' }); add('suiteholder'); add('lessonholder'); add('paid'); add('gifted');
 add('late', { status: 'Pending' }); add('latepw', { password: 'set-password:abc' });
 add('cat', { status: 'Pending' }); add('dan', { status: 'Rejected' }); add('eve', { status: 'Suspended' }); add('rev', { status: 'Revoked' });
 add('boss', { type: 'Admin' }); add('nomail', { email: '' }); add('badmail', { email: 'not-an-email' }); add('newpw', { password: 'set-password:abc' });
@@ -114,20 +114,23 @@ INSERT INTO drafting_drafts VALUES ('p_drafting'); INSERT INTO certificates VALU
 INSERT INTO trainee_topic_access VALUES ('p_passed', 'CM TRAINING', 'Passed');
 INSERT INTO trainee_topic_access VALUES ('asker', 'CM TRAINING', 'Pending');
 INSERT INTO trainee_topic_access VALUES ('holder', 'CM TRAINING', 'Approved');
+INSERT INTO trainee_topic_access VALUES ('gifted', 'CM TRAINING', 'Approved');
 INSERT INTO suite_access VALUES ('suiteholder', 'Approved');
-CREATE TABLE trainee_lesson_access (trainee_username TEXT, lesson_slug TEXT, status TEXT);
-INSERT INTO trainee_lesson_access VALUES ('lessonholder', 'some-lesson', 'Approved');
+CREATE TABLE trainee_lesson_access (trainee_username TEXT, lesson_slug TEXT, status TEXT, decided_by TEXT);
+INSERT INTO trainee_lesson_access (trainee_username, lesson_slug, status) VALUES ('lessonholder', 'some-lesson', 'Approved');
 CREATE TABLE payments (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT, item TEXT, amount INTEGER, method TEXT, status TEXT);
 INSERT INTO payments (username, item, amount, method, status) VALUES ('paid', 'suite', 150000, 'GCash', 'Verified');
 INSERT INTO payments (username, item, amount, method, status) VALUES ('asker', 'suite', 150000, 'GCash', 'Submitted');
 INSERT INTO community_members (email, emails_off) VALUES ('CIRC@example.com', 1);`);
+// (given access by hand: these two have signed in since, 'gifted' never has)
+acc.exec(`CREATE TABLE last_active (username TEXT PRIMARY KEY, last_at TEXT NOT NULL); INSERT INTO last_active VALUES ('holder', '2026-01-01'), ('lessonholder', '2026-01-01');`);
 await g.ensureGrowthTables(env.TRAINING_DB);
 trn.prepare(`INSERT INTO growth_leads (email, status, consent_at) VALUES ('lead@example.com', 'unsubscribed', '2026-01-01')`).run();
 
 const BASE = 'https://portal.example';
 const run = (when, opts = {}) => ft.runFollowThrough(env, BASE, { manual: true, now: when, ...opts });
 // the people who should get the whole sequence if nothing changes
-const PLAIN = ['ann', 'nulltype', 'olddate', 'asker', 'odd', ...BACKLOG];
+const PLAIN = ['gifted', 'ann', 'nulltype', 'olddate', 'asker', 'odd', ...BACKLOG];
 const HOLDERS = ['holder', 'suiteholder', 'lessonholder', 'paid'];
 const NEVER = ['cat', 'dan', 'eve', 'rev', 'boss', 'nomail', 'badmail', 'newpw', 'lead', 'circ', ...HOLDERS, ...SIGNALS.map((s) => 'p_' + s)];
 
@@ -140,6 +143,9 @@ check(!row('cat') && !row('dan') && !row('eve') && !row('rev') && !row('boss') &
 check(!!row('nulltype') && !!row('olddate') && !!row('fresh'), 'taken in: an account with no user type (a trainee), one with no sign-up date, and a brand-new one');
 for (const s of SIGNALS) check(row('p_' + s).status === 'already' && row('p_' + s).next_at === null, `someone who had already started never enters the sequence: ${s}`);
 check(HOLDERS.every((n) => row(n).status === 'subscribed' && row(n).next_at === null), 'a subscriber never enters it: an unlocked training, the Full Suite, a single unlocked lesson, a confirmed payment');
+check(row('gifted').status === 'active', 'still in: someone given access by hand, with no payment, who has never signed in');
+trn.prepare(`UPDATE signup_followup SET status = 'subscribed', next_at = NULL, stopped_at = enrolled_at WHERE username = 'gifted'`).run();   // how older runs wrote them down
+{ const again = await run(at(0, 0)); check(row('gifted').status === 'active' && row('gifted').next_at && again.enrolled === 1 && row('holder').status === 'subscribed', 'and one set aside as a subscriber before comes back in, once; a real subscriber does not'); }
 check(row('asker').status === 'active', 'still in: someone who only asked for an unlock, or whose payment is not confirmed');
 check(row('twin1').status === 'active' && row('twin2').status === 'duplicate', 'two accounts with one email address: the older one is in, the other is set aside');
 check(r.enrolled === one(`SELECT COUNT(*) AS n FROM signup_followup WHERE status IN ('active', 'unsubscribed')`).n && r.aside.already === SIGNALS.length && r.aside.subscribed === HOLDERS.length && r.aside.duplicate === 1,
@@ -424,6 +430,32 @@ check(s.status === 200 && outbox.length === nT + 1 && t.To === 'owner@example.co
 check(one(`SELECT COUNT(*) AS n FROM signup_followup_sends`).n === rowsBefore && !row('owner'), 'and it changes nothing in the sequence');
 check((await call(masterS, 'POST', '/api/follow-through', { action: 'TEST', to: 'nope' })).status === 400 && (await call(bossS, 'POST', '/api/follow-through', { action: 'TEST', to: 'x@example.com' })).status === 403
     && (await call(annS, 'POST', '/api/follow-through', { action: 'TEST', to: 'x@example.com' })).status === 403 && outbox.length === nT + 1, 'a bad address is refused, and nobody but the Master Account can send one');
+
+/* ---- 5a. one person by hand */
+{
+    const hand = (who, action, username, step) => call(who, 'POST', '/api/follow-through', { action, username, step });
+    add('handy', { email: 'handy@example.com' }); add('handy2', { email: 'handy2@example.com' }); add('handy3', { email: 'handy3@example.com' });
+    await ft.runFollowThrough(env, BASE, { manual: true });
+    const n0 = outbox.length;
+    let h = await hand(masterS, 'COMPOSE', 'handy');
+    check(h.status === 200 && h.body.to === 'handy@example.com' && h.body.step === 1 && /Unsubscribe: http/.test(h.body.text) && outbox.length === n0 && row('handy').step === 0, 'Open in Gmail gives the written email, and sends and records nothing');
+    check((await hand(bossS, 'SEND_ONE', 'handy')).status === 403 && (await hand(annS, 'COMPOSE', 'handy')).status === 403 && outbox.length === n0, 'only the Master Account can send by hand');
+    h = await hand(masterS, 'SEND_ONE', 'handy', 1);
+    check(h.status === 200 && outbox.length === n0 + 1 && outbox[n0].To === 'handy@example.com' && row('handy').step === 1 && row('handy').next_at, 'Send now sends that one email before its date and moves the person on');
+    h = await hand(masterS, 'SEND_ONE', 'handy', 1);
+    const h2 = await hand(masterS, 'SEND_ONE', 'handy', 2);
+    check(h.status === 400 && h2.status === 400 && outbox.length === n0 + 1, 'a second press, and a second email the same day, send nothing');
+    check((await hand(masterS, 'COMPOSE', 'handy', 2)).status === 400, 'Open in Gmail is refused too on a day the address already had one (it could not be recorded)');
+    trn.prepare(`INSERT INTO signup_followup_sends (username, step, email, day, sent_at, done) VALUES ('handy2', 1, 'handy2@example.com', '2020-01-01', '2020-01-01T00:00:00.000Z', 0)`).run();
+    h = await hand(masterS, 'COMPOSE', 'handy2', 1);
+    check(h.status === 400 && /may have gone out/.test(h.body.error), 'an email that may already have gone out is not handed over to be sent again');
+    trn.prepare(`DELETE FROM signup_followup_sends WHERE username = 'handy2'`).run();
+    h = await hand(masterS, 'MARK_SENT', 'handy2', 1);
+    check(h.status === 200 && outbox.length === n0 + 1 && row('handy2').step === 1 && one(`SELECT done FROM signup_followup_sends WHERE username = 'handy2'`).done === 1, 'I sent it records the email without sending it');
+    trn.prepare(`INSERT INTO submissions (trainee_username, activity_id) VALUES ('handy3', 1)`).run();
+    check((await hand(masterS, 'SEND_ONE', 'handy3')).status === 400 && (await hand(masterS, 'SEND_ONE', 'nobody')).status === 400 && outbox.length === n0 + 1, 'someone who has started, or is unknown, gets nothing');
+    for (const n of ['handy', 'handy2', 'handy3']) { acc.prepare(`DELETE FROM users WHERE username = ?`).run(n); trn.prepare(`DELETE FROM signup_followup WHERE username = ?`).run(n); }
+}
 
 /* ---- 5b. by address, and one bad address (times well after everything above; 06:00 UTC so nothing straddles midnight) */
 const F = Math.floor((Date.now() + 100 * DAY) / DAY) * DAY + 6 * 3600000, later = (days, minutes = 0) => new Date(F + days * DAY + minutes * 60000);

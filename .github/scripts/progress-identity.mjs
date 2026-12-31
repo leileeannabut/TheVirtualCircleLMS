@@ -15,7 +15,8 @@ const pp = fs.readFileSync('functions/api/program-progress.js', 'utf8')
     .replace("import { json, requireSession, logActivity } from '../_utils.js';", "const json=(d,s=200,h={})=>new Response(JSON.stringify(d),{status:s,headers:{'Content-Type':'application/json',...h}});const requireSession=async()=>({ok:true,session:{username:'boss',userType:'Admin'}});const logActivity=async()=>{};")
     .replace("import { driveConfigured, saveBatchToDrive } from '../_drive.js';", "const driveConfigured=()=>false;const saveBatchToDrive=async()=>({});")
     .replace("import { personKeyOf } from './call-results.js';", `import { personKeyOf } from '${pathToFileURL(path.resolve('functions/api/call-results.js')).href}';`)
-    .replace("import { readList } from '../_ft-block.js';", "const readList=async()=>({});");
+    .replace("import { readList } from '../_ft-block.js';", "const readList=async()=>({});")
+    .replace("from '../_hub-progress.js'", `from '${pathToFileURL(path.resolve('functions/_hub-progress.js')).href}'`);
 fs.writeFileSync(path.join(tmp, 'pp.mjs'), pp);
 const prog = await import(pathToFileURL(path.join(tmp, 'pp.mjs')).href);
 const sql = new DatabaseSync(':memory:');
@@ -59,6 +60,25 @@ if (!r2 || !r2.sim || r2.sim.avg !== 45 || r2.work.avgScore !== 20) fail(`the se
         simulators: pr2.simulators, portalWork: pr2.portalWork, calsim: pr2.calsim, accountNames: pr2.accountNames, traineeFeedback: [] };
     const rows2 = ctx2.people();
     if (rows2.length !== 1 || !rows2[0].sim || rows2[0].sim.avg !== 77 || rows2[0].enrollments.length !== 2) fail(`one account in two batch forms is one row with its results: ${JSON.stringify(rows2.map(r => ({ key: r.key, n: r.enrollments.length, sim: r.sim })))}`);
+}
+
+// 🎓 the Training Hub's own learners: every trainee account, with the lessons they opened and their best Knowledge Checks,
+// even with no course store connected
+{
+    sql.exec(`ALTER TABLE users ADD COLUMN user_type TEXT DEFAULT 'Trainee'; ALTER TABLE users ADD COLUMN status TEXT DEFAULT 'Approved'; ALTER TABLE users ADD COLUMN created_at TEXT DEFAULT '2026-11-01 08:00:00';
+        INSERT INTO users (username, first_name, last_name, batch_id, user_type) VALUES ('boss', 'Big', 'Boss', '', 'Admin');
+        CREATE TABLE lesson_opens (username TEXT, slug TEXT, first_at TEXT, last_at TEXT);
+        CREATE TABLE kc_attempts (id INTEGER PRIMARY KEY, username TEXT, slug TEXT, score INTEGER, correct INTEGER, total INTEGER, passed INTEGER, created_at TEXT);
+        INSERT INTO lesson_opens VALUES ('maria1', 'agentic-ai-01-basics', '2026-11-02T01:00:00Z', '2026-11-02T01:30:00Z'), ('maria1', 'agentic-ai-02-building', '2026-11-03T01:00:00Z', NULL);
+        INSERT INTO kc_attempts (username, slug, score, passed, created_at) VALUES ('maria1', 'agentic-ai-01-basics', 60, 0, '2026-11-02 02:00:00'), ('maria1', 'agentic-ai-01-basics', 90, 1, '2026-11-05 02:00:00');`);
+    const hub = await (await prog.onRequestGet({ request: new Request('https://p/api/program-progress?program=hub'), env: { TRAINING_DB: d1, DB: d1 } })).json();
+    const m = (hub.trainees || []).find((t) => t.id === 'maria1'), idle = (hub.trainees || []).find((t) => t.id === 'maria2');
+    if (!hub.success || !hub.connected || hub.programs[0].id !== 'hub') fail('the Hub is the first tab and needs no course store');
+    if (!m || m.daysDone !== 1 || m.daysTotal !== 2 || m.kcAvg !== 90 || m.lastActive !== '2026-11-05T02:00:00Z' || !/^Agentic AI 1/.test(m.days[1].label)) fail(`a Hub learner's lessons and best score: ${JSON.stringify(m)}`);
+    if (!idle || idle.daysTotal !== 0 || idle.kcAvg !== null) fail('a learner who opened nothing is listed too');
+    if ((hub.trainees || []).some((t) => t.id === 'boss')) fail('an administrator is not a learner');
+    ctx.P.data = hub; const hubRows = ctx.people();
+    if (hubRows.length !== 3 || hubRows.some((r) => Number.isNaN(r.done))) fail(`the page shows each Hub learner once: ${hubRows.length}`);
 }
 
 fs.rmSync(tmp, { recursive: true, force: true });

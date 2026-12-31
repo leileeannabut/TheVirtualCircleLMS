@@ -4,14 +4,14 @@
 //
 // GET  ?p&a&e&t → a small page with the payment's details and ONE button. Opening the link changes nothing (mail apps and
 //                 scanners open links by themselves).
-// POST ?p&a&e&t → does it, then shows what happened. Approve runs exactly what Financials → Verify runs (functions/api/payments.js
+// POST ?p&a&e&t → does it, then shows what happened. Approve runs exactly what Finance → Verify runs (functions/api/payments.js
 //                 decidePayment: unlock, ledger, referral, activity log), recorded as decided by 'MASTERLEI (email link)';
 //                 reject runs what Reject runs.
 // A changed, expired or wrong link, or a payment already decided, shows a clear message and changes nothing.
 // Every request counts toward a per-connection limit (DECISION_LIMIT in 10 minutes).
 import { connectionKey, originAllowed, buildFullName } from '../_utils.js';
 import { ensureTables, decidePayment, flagOf } from './payments.js';
-import { readDecisionLink, checkDecisionLink, DECISION_ACTIONS, EMAIL_DECIDER, money, manilaTime } from '../_payment-notify.js';
+import { readDecisionLink, checkDecisionLink, DECISION_ACTIONS, EMAIL_DECIDER, money, manilaTime, isSessionItem } from '../_payment-notify.js';
 
 export const DECISION_LIMIT = 30;           // requests per connection per 10 minutes
 const BUCKET_SECONDS = 600;
@@ -23,7 +23,7 @@ const page = (title, inner, status = 200) => new Response(`<!DOCTYPE html><html 
 table{border-collapse:collapse;font-size:14px;margin:8px 0 18px;width:100%}td{padding:5px 0;vertical-align:top}td:first-child{color:#5b6178;padding-right:14px;white-space:nowrap}td:last-child{font-weight:700;word-break:break-word}
 button{width:100%;border:0;border-radius:999px;padding:14px;font:800 16px system-ui,sans-serif;cursor:pointer;color:#fff}.ok{background:#127a52}.no{background:#b42318}
 small{color:#5b6178}a{color:#2545d3;font-weight:700}</style></head>
-<body><div class="card"><h1>${esc(title)}</h1>${inner}<p><small><a href="/core.html">Open Financials</a></small></p></div></body></html>`,
+<body><div class="card"><h1>${esc(title)}</h1>${inner}<p><small><a href="/core.html#finance">Open Finance</a></small></p></div></body></html>`,
     { status, headers: { 'Content-Type': 'text/html; charset=UTF-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'X-Frame-Options': 'DENY', 'Content-Security-Policy': "frame-ancestors 'none'", 'Referrer-Policy': 'no-referrer' } });
 const msg = (title, text, status) => page(title, `<p>${esc(text)}</p>`, status);
 
@@ -43,13 +43,13 @@ async function load(request, env) {
     const db = env.TRAINING_DB;
     if (await tooMany(db, request)) return { response: msg('Too many tries', 'Please wait a few minutes and open the link again.', 429) };
     const link = readDecisionLink(request.url);
-    const bad = () => ({ response: msg('This link is not valid', 'The link is incomplete or was changed. Use the button in the payment email exactly as it came, or verify the payment in Financials → Waiting to verify. Nothing was changed.', 400) });
+    const bad = () => ({ response: msg('This link is not valid', 'The link is incomplete or was changed. Use the button in the payment email exactly as it came, or verify the payment in Finance → Waiting to verify. Nothing was changed.', 400) });
     if (!link) return bad();
     await ensureTables(db);
     const p = await db.prepare(`SELECT * FROM payments WHERE id = ?`).bind(link.id).first();
     const state = await checkDecisionLink(env, link, p);
     if (state === 'bad') return bad();
-    if (state === 'expired') return { response: msg('This link has expired', 'The buttons in a payment email work for 7 days. Verify or reject this payment in Financials → Waiting to verify. Nothing was changed.', 410) };
+    if (state === 'expired') return { response: msg('This link has expired', 'The buttons in a payment email work for 7 days. Verify or reject this payment in Finance → Waiting to verify. Nothing was changed.', 410) };
     if (p.status !== 'Submitted') {
         return { response: msg('This payment was already decided', `It is ${p.status}${p.decided_by ? ' (by ' + p.decided_by + (p.decided_at ? ', ' + manilaTime(p.decided_at) : '') + ')' : ''}. This link cannot change it. Nothing was changed.`, 409) };
     }
@@ -59,7 +59,7 @@ async function load(request, env) {
 async function details(env, p) {
     let name = '';
     try { name = buildFullName(env.DB ? await env.DB.prepare(`SELECT first_name, mi, last_name, suffix FROM users WHERE username = ?`).bind(p.username).first() : null); } catch (e) { /* the name is a courtesy */ }
-    const rows = [['Trainee', name || p.username], ['Username', p.username], ['Suite', p.item_label || p.item], ['Amount', money(p.amount, p.currency) + ' (' + p.currency + ')'],
+    const rows = [['Trainee', name || p.username], ['Username', p.username], [isSessionItem(p) ? 'For' : 'Suite', p.item_label || p.item], ['Amount', money(p.amount, p.currency) + ' (' + p.currency + ')'],
         ['Method', p.method], ...(p.intent_code ? [['Payment code', p.intent_code]] : []), ['Reference', p.reference], ...(p.sender_account ? [['Sent from', p.sender_account]] : []),
         ['Name on the payment', p.payer_name || '(not given)'], ['Submitted', manilaTime(p.submitted_at)]];
     // 🛡 the account's flag and the receipt screenshot (evidence only: the money must be in the Master Account's own history)
@@ -79,9 +79,9 @@ export async function onRequestGet({ request, env }) {
         const { p, link } = got, d = await details(env, p), u = new URL(request.url);
         const approve = link.action === 'approve';
         return page(approve ? 'Payment received?' : 'Payment not received?', `<p>${approve
-            ? `Check that this payment is in your ${esc(p.method)} account. Pressing the button unlocks <b>${esc(p.item_label || p.item)}</b> for ${esc(d.name)} at once.`
+            ? `Check that this payment is in your ${esc(p.method)} account. Pressing the button ${isSessionItem(p) ? 'confirms' : 'unlocks'} <b>${esc(p.item_label || p.item)}</b> for ${esc(d.name)} at once.`
             : `Pressing the button marks this payment as not received. Nothing is unlocked, ${esc(d.name)} sees that it could not be confirmed, and the account is flagged (a second rejection stops it paying).`}</p>${d.table}
-            <form method="POST" action="${esc(u.pathname + u.search)}"><button type="submit" class="${approve ? 'ok' : 'no'}">${approve ? 'Payment received: unlock' : 'Not received: reject'}</button></form>
+            <form method="POST" action="${esc(u.pathname + u.search)}"><button type="submit" class="${approve ? 'ok' : 'no'}">${approve ? (isSessionItem(p) ? 'Payment received: confirm the session' : 'Payment received: unlock') : 'Not received: reject'}</button></form>
             <p><small>Nothing has changed yet. This link works once and expires in 7 days.</small></p>`);
     } catch (e) { return msg('Please try again', 'Something went wrong on our side. Please open the link again in a minute. Nothing was changed.', 500); }
 }
@@ -96,8 +96,9 @@ export async function onRequestPost({ request, env }) {
         const out = await decidePayment(env, p, DECISION_ACTIONS[link.action], { by: EMAIL_DECIDER, actor: EMAIL_DECIDER.split(' ')[0], via: 'email link',
             note: approve ? null : 'Not received (marked from the payment email)' });
         if (!out.ok) return msg('This payment was already decided', out.error + ' Nothing was changed.', 409);
+        if (approve && out.warning) return page('Payment recorded, still locked', `<p>The payment is recorded as Verified. ${esc(out.warning)}</p>${d.table}`);
         return approve
-            ? page('Unlocked', `<p><b>${esc(p.item_label || p.item)}</b> is now unlocked for ${esc(d.name)}. The payment is recorded as Verified in Financials.</p>${d.table}`)
+            ? page(isSessionItem(p) ? 'Confirmed' : 'Unlocked', `<p><b>${esc(p.item_label || p.item)}</b> is now ${isSessionItem(p) ? 'confirmed' : 'unlocked'} for ${esc(d.name)}. The payment is recorded as Verified in Finance.</p>${d.table}`)
             : page('Rejected', `<p>The payment is marked as not received. Nothing was unlocked. ${esc(d.name)} will see that it could not be confirmed.</p>${d.table}`);
     } catch (e) { return msg('Please try again', 'Something went wrong on our side. Please open the link again in a minute.', 500); }
 }

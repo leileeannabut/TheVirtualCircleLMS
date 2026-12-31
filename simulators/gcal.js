@@ -991,7 +991,7 @@ function edSync() {
     if (v('ed-busy') != null) d.busy = v('ed-busy') === 'busy';
     if (v('ed-vis') != null) d.vis = v('ed-vis');
     if ($('#ed-desc')) d.desc = sanitize($('#ed-desc').innerHTML);
-    document.querySelectorAll('[data-ntf]').forEach(row => { const i = +row.dataset.ntf; if (!d.notifs[i]) return; d.notifs[i] = { m: row.querySelector('.n-m').value, v: Math.max(0, Math.min(999, +row.querySelector('.n-v').value || 0)), u: row.querySelector('.n-u').value }; });
+    document.querySelectorAll('[data-ntf]').forEach(row => { const i = +row.dataset.ntf; if (!d.notifs[i]) return; d.notifs[i] = { m: row.querySelector('.n-m').value, v: Math.max(0, Math.min(40320, +row.querySelector('.n-v').value || 0)), u: row.querySelector('.n-u').value }; });
     ['modify', 'invite', 'see'].forEach(k => { const n = $('#perm-' + k); if (n) d.perms[k] = n.checked; });
 }
 function drawEditor() {
@@ -1012,7 +1012,7 @@ function drawEditor() {
                 <div class="row">${ic('video')}<div>${d.meet ? `<div class="meetbox"><button class="join" data-a="join-ed">Join with Google Meet</button><span>meet.google.com/${esc(d.meet)}</span><button class="ib" data-a="ed-copy" aria-label="Copy the link" title="Copy">${ic('copy')}</button><button class="ib" data-a="ed-unmeet" aria-label="Remove conferencing" title="Remove conferencing">${ic('close')}</button></div>` : `<button class="meetbtn" data-a="ed-meet" style="background:#0b57d0;color:#fff;border-radius:4px;padding:9px 14px;font-weight:500">Add Google Meet video conferencing</button>`}</div></div>
                 <div class="row">${ic('place')}<input class="fld" id="ed-loc" placeholder="${BLANK ? '' : 'Add location'}" value="${esc(d.location || '')}" aria-label="Location"></div>
                 <div class="row">${ic('bell')}<div>${d.notifs.map((n, i) => `<div class="ntf" data-ntf="${i}"><select class="n-m" aria-label="Notification type"><option value="popup" ${n.m !== 'email' ? 'selected' : ''}>Notification</option><option value="email" ${n.m === 'email' ? 'selected' : ''}>Email</option></select>
-                    <input class="n-v" type="number" min="0" max="999" value="${+n.v || 0}" aria-label="How long before"><select class="n-u" aria-label="Unit">${['minutes', 'hours', 'days', 'weeks'].map(u => `<option ${u === n.u ? 'selected' : ''}>${u}</option>`).join('')}</select>
+                    <input class="n-v" type="number" min="0" max="40320" value="${+n.v || 0}" aria-label="How long before"><select class="n-u" aria-label="Unit">${['minutes', 'hours', 'days', 'weeks'].map(u => `<option ${u === n.u ? 'selected' : ''}>${u}</option>`).join('')}</select>
                     <button class="ib" data-a="ed-unntf" data-i="${i}" aria-label="Remove notification">${ic('close')}</button></div>`).join('')}<button class="txt" data-a="ed-ntf">Add notification</button></div></div>
                 <div class="row">${ic('cal')}<div class="two">${calSelect('ed-cal', d.cal).replace('class="fin"', '')}<select id="ed-color" aria-label="Event color">${colorOpts.map(c => `<option value="${c[0]}" ${c[0] === (d.color || '') ? 'selected' : ''}>${c[1]}</option>`).join('')}</select></div></div>
                 <div class="row">${ic('lock')}<div class="two"><select id="ed-busy" aria-label="Show as"><option value="busy" ${d.busy !== false ? 'selected' : ''}>Busy</option><option value="free" ${d.busy === false ? 'selected' : ''}>Free</option></select><select id="ed-vis" aria-label="Visibility">${[['default', 'Default visibility'], ['public', 'Public'], ['private', 'Private']].map(v => `<option value="${v[0]}" ${v[0] === (d.vis || 'default') ? 'selected' : ''}>${v[1]}</option>`).join('')}</select></div></div>
@@ -1494,7 +1494,7 @@ async function submitEval() {
     if (EV.busy) return;
     const p = trimPayload(evalPayload());
     if (!p.calendar.appointments.length && !p.calendar.automatedCheck.results.some(x => x.met.length) && !(p.calendar.automatedCheck.attorneyAppointmentsChanged || []).length) { snack('Book the appointments first, then get feedback on them.'); return; }
-    dialog('Get AI feedback?', `<p style="margin:0;color:#444746">${OPEN ? `Your ${p.calendar.appointments.length} appointment${p.calendar.appointments.length === 1 ? '' : 's'}` : `Your appointments for these ${S.reqs.length} requests`} are checked by AI against the attorney's rules. Your feedback shows under <b>My feedback</b> in about a minute.</p>`, async () => {
+    dialog('Get AI feedback?', `<p style="margin:0;color:#444746">${OPEN ? `Your ${p.calendar.appointments.length} appointment${p.calendar.appointments.length === 1 ? '' : 's'}` : `Your appointments for these ${S.reqs.length} requests`} ${OPEN && p.calendar.appointments.length === 1 ? 'is' : 'are'} checked by AI against the attorney's rules. Your feedback shows under <b>My feedback</b> in about a minute.</p>`, async () => {
         EV.busy = true;
         save(true); cloudSave();
         try {
@@ -1600,7 +1600,7 @@ function bind() {
                 ROWS = GCAL_ATTORNEY.map(r => Object.assign({}, r)); G.undo = null; render(); snack('The original schedule is back');
             }, 'Restore'),
             'new-set': () => dialog('A new set of requests?', '<p style="margin:0;color:#444746">New callers come in. Your calendar is cleared so you start fresh.</p>', () => { S = fresh(); save(); closeAll(); render(); snack('New requests are in'); }, 'New set'),
-            'req-go': () => { const q = S.reqs.find(x => x.id === a.dataset.id); if (!q) return; const d = (q.orig || (q.dates || [])[0]); if (d) { S.anchor = d; S.mini = d.slice(0, 7); if (S.view === 'month' || S.view === 'agenda') S.view = 'week'; save(); closeAll(); render(); } },
+            'req-go': () => { const q = S.reqs.find(x => x.id === a.dataset.id); if (!q) return; const d = (q.orig || (q.dates || [])[0]); if (d) { S.anchor = d; S.mini = d.slice(0, 7); if (S.view === 'month' || S.view === 'agenda') S.view = 'week'; if (innerWidth <= 900) S.panel = ''; save(); closeAll(); render(); } },
             undo: () => undo(), 'snack-x': () => document.querySelectorAll('.gc-snack').forEach(n => n.remove()),
             'pop-x': () => closeAll(),
             'q-meet': () => { G.qmeet = meetCode(); $('#q-meet').innerHTML = `<button class="join" data-a="noop">${ic('video')}Join with Google Meet</button><div class="link">meet.google.com/${esc(G.qmeet)}</div>`; },
@@ -1628,7 +1628,8 @@ function bind() {
         if (acts[A]) { ev.preventDefault(); acts[A](); }
     };
     root.addEventListener('click', onClick);
-    if (scores) scores.addEventListener('click', onClick);   // (the scores, wherever they sit: Save, Refresh)
+    // the scores under the calendar (beside it they sit inside the calendar, whose own handler takes the click: once, never twice)
+    if (scores) scores.addEventListener('click', (ev) => { if (!root.contains(scores)) onClick(ev); });
     // the trainee dropdown (wherever the scores sit)
     document.addEventListener('change', (ev) => {
         const t = ev.target;
@@ -1657,6 +1658,7 @@ function bind() {
         if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('.ev[data-iid], .ag-e[data-iid]')) { ev.preventDefault(); openDetail(ev.target.dataset.iid, ev.target.getBoundingClientRect()); }
     });
     root.addEventListener('pointerdown', onDown);
+    root.addEventListener('touchmove', (ev) => { if (G.drag && G.drag.live && ev.cancelable) ev.preventDefault(); }, { passive: false });   // (a drag begun by holding: the page stays still)
     document.addEventListener('keydown', onKey);
     document.addEventListener('pointerdown', (ev) => { if (G.pop && !ev.target.closest('.gc-pop') && !ev.target.closest('.wk-col') && !ev.target.closest('.gc-dlg') && !ev.target.closest('.gc-menu')) closeAll(); });
     addEventListener('resize', () => { if (S.view === 'week') renderMain(); });
@@ -1693,12 +1695,23 @@ function onDown(ev) {
         const m = yMin(col, ev.clientY);
         G.drag = { kind: 'new', col, date: col.dataset.d, a: m, b: m, x0: ev.clientX, y0: ev.clientY, moved: false };
     }
-    ev.preventDefault();
+    // 📱 a finger scrolls the day; holding still for a moment starts the drag (the handle at the foot of an event drags at once)
+    const g = G.drag; g.live = ev.pointerType !== 'touch' || !!ev.target.closest('[data-rs]');
+    if (g.live) ev.preventDefault();
+    else g.hold = setTimeout(() => { if (G.drag === g) { g.live = true; if (g.el) g.el.classList.add('held'); if (navigator.vibrate) navigator.vibrate(15); } }, 400);
     document.addEventListener('pointermove', onMove);
     document.addEventListener('pointerup', onUp, { once: true });
+    document.addEventListener('pointercancel', offDrag, { once: true });
+}
+// the finger scrolled instead: nothing is moved, made or opened
+function offDrag() {
+    const g = G.drag; G.drag = null; if (g) { clearTimeout(g.hold); if (g.el) g.el.classList.remove('held'); }
+    document.removeEventListener('pointermove', onMove); document.removeEventListener('pointerup', onUp); document.removeEventListener('pointercancel', offDrag);
+    document.querySelectorAll('.ev.ghost').forEach(n => n.remove());
 }
 function onMove(ev) {
     const g = G.drag; if (!g) return;
+    if (!g.live) { if (Math.abs(ev.clientX - g.x0) + Math.abs(ev.clientY - g.y0) > 9) offDrag(); return; }
     if (!g.moved && Math.abs(ev.clientX - g.x0) + Math.abs(ev.clientY - g.y0) < 5) return;
     g.moved = true;
     if (g.kind === 'new') {
@@ -1718,8 +1731,9 @@ function onMove(ev) {
     col.insertAdjacentHTML('beforeend', evHtml(Object.assign({}, g.inst, { iid: 'ghost', date: g.ndate, start: hhmm(g.ns), end: hhmm(Math.min(g.ne, 1439)), _n: 1, _c: 0 }), 'ghost'));
 }
 function onUp(ev) {
-    document.removeEventListener('pointermove', onMove);
+    document.removeEventListener('pointermove', onMove); document.removeEventListener('pointercancel', offDrag);
     const g = G.drag; G.drag = null; if (!g) return;
+    clearTimeout(g.hold); if (g.el) g.el.classList.remove('held');
     if (g.kind === 'new') {
         if (!g.moved) { const s = Math.min(Math.floor(g.a / 30) * 30, 1440 - S.set.dur); G.temp = { date: g.date, start: hhmm(s), end: hhmm(Math.min(s + S.set.dur, 1439)), cal: G.admin || BLANK ? 'attorney' : 'tvc' }; }
         renderMain();

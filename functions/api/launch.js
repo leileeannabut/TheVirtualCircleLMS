@@ -80,7 +80,7 @@ const TICKET_TTL_MS = 5 * 60 * 1000;
 // 📚 Knowledge Base link).
 // blueprint: a program's (or a tool's) own Blueprint, the only way in: the No Blueprint rule keeps every Blueprint
 // button and link out of the programs and tools, and the Main Portal's 🧭 Blueprint menu links here instead.
-const LANDINGS = { roleplay: { hash: '#/crisisroleplay' }, drill: { query: '&drill=1', tool: 'cms' }, messages: { tool: 'ringchannel' }, calls: { hash: '#/practice', tool: 'ringchannel' },
+const LANDINGS = { roleplay: { hash: '#/crisisroleplay' }, drill: { query: '&drill=1', tool: 'cms' }, casefile: { tool: 'cms' }, messages: { tool: 'ringchannel' }, calls: { hash: '#/practice', tool: 'ringchannel' },
     aicall: { hash: '#/practice', tool: 'ringchannel' }, console: { hash: '#/console', tool: 'ringchannel' }, automessages: { tool: 'ringchannel' },
     cmkb: { hash: '#/c/case-management', tool: 'kb' }, blueprint: { hash: '#/blueprint', also: ['kb', 'cms', 'ringchannel'] } };
 function landing(to, isTool, params, tool) {
@@ -89,6 +89,8 @@ function landing(to, isTool, params, tool) {
     if (to === 'calls') { const q = callsQuery(params); return { query: q ? '&' + q : '', hash: l.hash }; }
     if (to === 'messages') return { query: '&' + messagesQuery(params), hash: '' };
     if (to === 'automessages') return { query: '&' + autoMessagesQuery(params), hash: '' };
+    // 🗂 RING CIRCLE's "Open CASE CIRCLE" during a call: the case file the call is about (&mock=MC-01)
+    if (to === 'casefile') { const m = String(params.get('mock') || '').trim().toUpperCase(); return { query: '&program=reception' + (/^[A-Z]{2,4}-\d{2,3}$/.test(m) ? '&mock=' + m : '') + '&from=ringcircle', hash: '' }; }
     return { query: l.query || '', hash: l.hash || '' };
 }
 /* 💬 Client Messaging on RING CIRCLE (to=messages): its conversations on the Training Library files, by program. What a link
@@ -205,12 +207,17 @@ async function launch(ctx) {
         // Say why, instead of silently sending people back to the login page (which looked like a loop).
         const info = await auth.response.json().catch(() => ({}));
         const why = {
-            NOT_AUTHENTICATED: ['Please log in', 'The Portal doesn\'t see you as logged in on this browser. Log in again, then open the program from Virtual Circle Training Hub.'],
+            NOT_AUTHENTICATED: ['Please log in', 'The Portal doesn\'t see you as logged in on this browser. Log in with your Virtual Circle username and password: the page you asked for opens by itself.'],
             SESSION_EXPIRED: ['Your Portal session timed out', 'The Portal stays signed in only while a Portal page is open and active. Log in again, then open the program from Virtual Circle Training Hub.'],
             ACCESS_REVOKED: ['Your account isn\'t approved', 'Your account has been revoked or isn\'t approved yet. Please tell your trainer.'],
             SITE_LOCKED: ['The Portal is locked', 'An administrator has locked the Portal for now. Please try again later.']
         }[info.code] || ['Please log in', 'The Portal couldn\'t confirm your session. Log in again, then open the program from Virtual Circle Training Hub.'];
-        return page(401, why[0], why[1] + ` <span style="opacity:.6">(code: ${info.code || 'unknown'})</span>`, '/trainee-login.html', 'Go to Trainee Log In');
+        // After the log-in they land back here, so the site or program they asked for opens by itself. (Not with the old state:
+        // without one the site is asked for a fresh one, see above.)
+        const again = new URLSearchParams(params); again.delete('state');
+        const canLogIn = info.code !== 'ACCESS_REVOKED' && info.code !== 'SITE_LOCKED';
+        return page(401, why[0], why[1] + ` <span style="opacity:.6">(code: ${info.code || 'unknown'})</span>`,
+            canLogIn ? '/trainee-login.html?next=' + encodeURIComponent('/api/launch?' + again) : '/trainee-login.html', site && canLogIn ? 'Log in and continue' : 'Go to Trainee Log In');
     }
     // Ignore any space or line break pasted around the secret (the programs do the same).
     const secret = String(env.PORTAL_SSO_SECRET || '').trim();

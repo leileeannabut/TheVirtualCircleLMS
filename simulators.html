@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulators — The Virtual Circle VA Bootcamp</title>
+<title>REALeX — The Virtual Circle VA Bootcamp</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,8 +37,8 @@
 <div class="sim-wrap hub-wrap">
     <section class="sim-hero">
         <div class="eyebrow">Practice floor</div>
-        <h1><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.4-3.4a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="hub-name">Simulators</span></h1>
-        <p>Choose a task, work through it and get feedback you can act on.</p>
+        <h1><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.4-3.4a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="hub-name">REALeX</span></h1>
+        <p>Every simulator is here. Choose a task, work through it and get feedback you can act on.</p>
     </section>
 
     <div class="hub-grid" id="hub-grid"></div>
@@ -55,7 +55,6 @@
     </section>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
 <script src="/app.js"></script>
 <script src="/portal-nav.js"></script>
 <script src="/portal.js?v=20261218"></script>
@@ -76,7 +75,10 @@
         { group: 'Practice every lesson', id: 'lab', icon: 'sparkle', fn: 'Lesson practicals', title: 'Skills Lab', status: 'live', href: '/simulators/lab.html', accent: '#5b3fc4',
           spec: 'Every track • Auto-checked + AI-reviewed writing',
           desc: 'Each lesson\u2019s hands-on Practical: sort, sequence, fill in, spot the problem, decide and write, checked as you go.' },
-        { group: 'Manage the clients', id: 'lead', icon: 'user-plus', fn: 'Reception & intake', title: 'Lead Circle', status: 'live', href: '/simulators/lead-circle.html', accent: '#b4350f',
+        { group: 'Manage the clients', id: 'cms', icon: 'briefcase', fn: 'Case management', title: 'CASE CIRCLE', status: 'live', href: '/api/launch?tool=cms', accent: '#0f1b4d',
+          spec: 'All Programs • Practice Calls',
+          desc: 'Open mock case files, take practice calls and build your own practice cases.' },
+        { id: 'lead', icon: 'user-plus', fn: 'Reception & intake', title: 'Lead Circle', status: 'live', href: '/simulators/lead-circle.html', accent: '#b4350f',
           spec: 'Reception & Intake • 8 Graded Tasks',
           desc: 'Run a law firm’s intake pipeline: log leads, check conflicts, book consultations and send agreements. Prepares you for Lawmatics and Clio Grow-type systems.' },
         { id: 'petition', icon: 'compass', fn: 'Immigration files', title: 'Petition Circle', status: 'live', href: '/simulators/petition-circle.html', accent: '#0f766e',
@@ -109,6 +111,9 @@
         { id: 'care', icon: 'calendar', fn: 'Medical front office', title: 'Care Circle', status: 'live', href: '/simulators/care-circle.html', accent: '#2563a8',
           spec: 'Medical VA • 8 Graded Tasks',
           desc: 'Run a small practice’s front office: intake, scheduling, insurance, claims and privacy. Prepares you for SimplePractice-type systems.' },
+        { id: 'talent', icon: 'user-check', fn: 'Hiring and staff records', title: 'Talent Circle', status: 'live', href: '/simulators/talent-circle.html', accent: '#9d2f5f',
+          spec: 'Recruitment & HR • 8 Graded Tasks',
+          desc: 'Help a small company hire and look after its people: job ads, fair screening, interviews, offers, first days and time off. Prepares you for BambooHR-type systems.' },
         { id: 'claimant', icon: 'flag', fn: 'Mass tort claims', title: 'Claimant Circle', status: 'live', href: '/simulators/claimant-circle.html', accent: '#b42318',
           spec: 'Mass Tort • 8 Graded Tasks',
           desc: 'Work a mass tort docket: screen claimants, order records, fix fact sheets and keep everyone informed. Prepares you for Litify-type systems.' },
@@ -124,6 +129,9 @@
         { id: 'closing', icon: 'key', fn: 'Title and closings', title: 'Closing Circle', status: 'live', href: '/simulators/closing-circle.html', accent: '#0f766e',
           spec: 'Real Estate Law • 8 Graded Tasks',
           desc: 'Take property files to the closing table: title items, payoffs, settlement figures and wire safety. Prepares you for Qualia-type systems.' },
+        { id: 'lemon', icon: 'car', fn: 'Lemon law cases', title: 'Lemon Circle', status: 'live', href: '/simulators/lemon-circle.html', accent: '#a16207',
+          spec: 'Lemon Law • 8 Graded Tasks',
+          desc: 'Run a lemon law office’s cases: intake calls, repair orders, days in the shop, repair timelines and buyback offers.' },
         { id: 'site', icon: 'globe', fn: 'Client websites', title: 'Site Circle', status: 'live', href: '/simulators/site-circle.html', accent: '#6d28d9',
           spec: 'Website Management • 8 Graded Tasks',
           desc: 'Look after client websites: requests, updates, renewals, outages, quotes and reports. Prepares you for monday.com-type systems.' },
@@ -159,7 +167,7 @@
 
     function renderHub() {
         document.getElementById('topbar').innerHTML = Sim.topbar('hub');
-        Sim.label('Simulators');
+        Sim.label('REALeX');
         document.getElementById('hub-grid').innerHTML = SIMULATORS.map((s, i) => {
             const locked = s.gated && !PACKET_OK, n = String(i + 1).padStart(2, '0');
             const pill = s.status === 'live' ? '<span class="hc-live"><i aria-hidden="true"></i>Live</span>' : `<span class="sim-chip ${CHIP[s.status][0]}">${CHIP[s.status][1]}</span>`;

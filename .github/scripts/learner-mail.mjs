@@ -126,7 +126,7 @@ for (const x of ['wes', 'quiet']) { add(x); opened(x, 'career-upskill-01-articul
 
 const BASE = 'https://portal.example';
 const run = (when, opts = {}) => lm.runLearnerMail(env, BASE, { manual: true, now: when, ...opts });
-const only = async (...kinds) => { for (const k of lm.KINDS) await lm.setKind(env.TRAINING_DB, k, kinds.includes(k)); };
+const only = async (...kinds) => { for (const k of lm.SWITCHES) await lm.setKind(env.TRAINING_DB, k, kinds.includes(k)); };
 
 /* ---- 1. mail not set up: a quiet no-op */
 let r = await run(at(-1));
@@ -336,15 +336,15 @@ s = await call(api, masterS, 'POST', '/api/learner-mail', { action: 'KIND', kind
 check(s.status === 200 && (await lm.kindSwitches(env.TRAINING_DB)).weekly === true && (await lm.kindSwitches(env.TRAINING_DB)).inactive === false, 'one switch a kind');
 check((await call(api, bossS, 'POST', '/api/learner-mail', { action: 'KIND', kind: 'weekly', on: false })).status === 403, 'and only the Master Account can flip it');
 const rowsBefore = one(`SELECT COUNT(*) AS n FROM learner_mail_sends`).n, nT = outbox.length;
-for (const k of lm.KINDS) {
+for (const k of lm.SWITCHES) {
     s = await call(api, masterS, 'POST', '/api/learner-mail', { action: 'TEST', kind: k, to: 'Owner@Example.com' });
     const t = outbox[outbox.length - 1];
     check(s.status === 200 && t.To === 'owner@example.com' && t.Subject.startsWith('[Test] ') && !t.Headers && t.Tag === 'learner-test' && /This is a test/.test(t.TextBody), `the ${k} test goes to the address typed, and only there`);
 }
-check(outbox.length === nT + 4 && one(`SELECT COUNT(*) AS n FROM learner_mail_sends`).n === rowsBefore, 'and the tests change nothing');
+check(outbox.length === nT + 5 && one(`SELECT COUNT(*) AS n FROM learner_mail_sends`).n === rowsBefore, 'and the tests change nothing');
 check((await call(api, masterS, 'POST', '/api/learner-mail', { action: 'TEST', kind: 'weekly', to: 'nope' })).status === 400 && (await call(api, masterS, 'POST', '/api/learner-mail', { action: 'TEST', kind: 'x', to: 'a@example.com' })).status === 400
     && (await call(api, bossS, 'POST', '/api/learner-mail', { action: 'TEST', kind: 'weekly', to: 'a@example.com' })).status === 403 && (await call(api, inaS, 'POST', '/api/learner-mail', { action: 'TEST', kind: 'weekly', to: 'a@example.com' })).status === 403
-    && outbox.length === nT + 4, 'a bad address or kind is refused, and nobody but the Master Account can send a test');
+    && outbox.length === nT + 5, 'a bad address or kind is refused, and nobody but the Master Account can send a test');
 delete env.POSTMARK_SERVER_TOKEN;
 check((await call(api, masterS, 'POST', '/api/learner-mail', { action: 'TEST', kind: 'weekly', to: 'a@example.com' })).status === 400, 'no test without mail set up');
 trn.prepare(`INSERT INTO learner_announcements (text, by, created_at, state) VALUES ('Waiting news', 'boss', ?, 'queued')`).run(new Date().toISOString());
@@ -365,7 +365,6 @@ const purge = read('functions/_purge.js');
 check(T.filter((tb) => tb !== 'learner_announcements').every((tb) => purge.split(`'${tb}'`).length >= 3), "a revoked account's rows in them are purged with the rest");
 
 globalThis.fetch = realFetch;
-fs.rmSync(tmp, { recursive: true, force: true });
 // 📬 each learner email sent one by one is in the email log (Financials → 🛡 Monitor) with its person and kind
 {
     const one = outbox.filter((m) => /^learner-(inactive|weekly|milestone)$/.test(m.Tag));
@@ -373,5 +372,64 @@ fs.rmSync(tmp, { recursive: true, force: true });
     check(one.length > 0 && log.length === one.length && log.every((x) => x.username && /^learner-(inactive|weekly|milestone)$/.test(x.kind)),
         `every learner email sent one by one is in the email log with its person and kind (${log.length} of ${one.length})`);
 }
+/* ---- 11. the welcome email: once, at sign-up, to new trainees only (its own databases) */
+{
+    globalThis.fetch = async (url, init) => {
+        if (!String(url).startsWith('https://api.postmarkapp.com/')) throw new Error('unexpected request to ' + url);
+        const b = JSON.parse(init.body); got.tries++;
+        if (got.down) return new Response('{"Message":"down"}', { status: 500 });
+        got.push(b); return new Response('{"ErrorCode":0,"Message":"OK"}', { status: 200 });
+    };
+    const got = Object.assign([], { tries: 0, down: false });
+    const a2 = new DatabaseSync(':memory:'), t2 = new DatabaseSync(':memory:');
+    a2.exec(schema); t2.exec(schema);
+    const e2 = { ...env, DB: d1(a2), TRAINING_DB: d1(t2), POSTMARK_SERVER_TOKEN: 'pm-test' };
+    // (the tables are made once a process, so this second site runs its own copy of the code)
+    fs.cpSync(path.join(tmp, 'functions'), path.join(tmp, 'two/functions'), { recursive: true });
+    const g = await load('../two/functions/_growth.js'), lm = await load('../two/functions/_learner-mail.js'), register = await load('../two/functions/api/register.js');
+    await lm.ensureLearnerTables(e2.TRAINING_DB);
+    await g.putSetting(e2.TRAINING_DB, 'canonical_url', BASE);
+    let ip = 0;
+    const join = async (username, first, last, email) => {
+        const later = [];
+        const res = await register.onRequestPost({ env: e2, waitUntil: (p) => later.push(p), request: new Request('https://portal.example/api/register', { method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': `203.0.113.${++ip}` }, body: JSON.stringify({ firstName: first, lastName: last, email, userType: 'Trainee', username, password: 'Secret#Pass9' }) }) });
+        const before = got.length;
+        await Promise.all(later);
+        return { status: res.status, ok: (await res.json()).success, waited: later.length, before };
+    };
+    const to2 = (x) => got.filter((m) => m.To === x), again = (h) => lm.runLearnerMail(e2, BASE, { manual: true, now: new Date(Date.now() + h * 3600000) });
+    const old = (name, h) => a2.prepare(`INSERT INTO users (username, first_name, last_name, email, status, user_type, password, created_at) VALUES (?, 'Old', 'One', ?, 'Approved', 'Trainee', 'hash', datetime('now', ?))`).run(name, name + '@old.example', `-${h} hours`);
+    old('early', 3); old('longago', 900);
+    let j = await join('nora_v', 'Nora', 'Vale', 'nora@new.example');
+    const m = to2('nora@new.example')[0];
+    check(j.ok && j.waited === 1 && to2('nora@new.example').length === 1, 'signing up sends one welcome email, after the answer');
+    check(m && m.Subject === 'Nora, welcome to The Virtual Circle' && /Your username is nora_v\./.test(m.TextBody) && /VA Foundational Suite/.test(m.TextBody) && m.TextBody.includes(BASE + '/programs.html'), 'with their name, their username, the free Suites and the way in');
+    check(m && !/Secret#Pass9|undefined|null|[—–]|\bAI\b/.test(m.Subject + m.TextBody + m.HtmlBody) && /k=all/.test(m.TextBody) && !/k=welcome/.test(m.TextBody + m.HtmlBody), 'never the password, and a link that stops all emails');
+    check(t2.prepare(`SELECT COUNT(*) AS n FROM email_log WHERE kind = 'learner-welcome' AND username = 'nora_v' AND ok = 1`).get().n === 1, 'and it is in the email log');
+    await again(0); await again(1); await again(26);
+    check(to2('nora@new.example').length === 1, 'never a second one');
+    check(got.length === 1, 'nobody who signed up before it was switched on gets one');
+    got.down = true;
+    j = await join('pia_v', 'Pia', 'Vega', 'pia@new.example');
+    check(j.ok && to2('pia@new.example').length === 0, 'the mail service is down: the sign-up still works');
+    got.down = false; await again(1);
+    check(to2('pia@new.example').length === 1, 'and the next run sends it');
+    await again(2);
+    check(to2('pia@new.example').length === 1, 'once');
+    await lm.setKind(e2.TRAINING_DB, 'welcome', false);
+    const tries = got.tries;
+    j = await join('quin_v', 'Quin', 'Voss', 'quin@new.example');
+    check(j.ok && got.tries === tries, 'switched off: no welcome, and the sign-up works');
+    await lm.setKind(e2.TRAINING_DB, 'welcome', true);
+    t2.prepare(`INSERT INTO growth_jobs (job, enabled) VALUES ('learner_mail', 0) ON CONFLICT(job) DO UPDATE SET enabled = 0`).run();
+    j = await join('rae_v', 'Rae', 'Vinn', 'rae@new.example');
+    check(j.ok && got.tries === tries, 'the whole job switched off: none either');
+    t2.prepare(`UPDATE growth_jobs SET enabled = 1 WHERE job = 'learner_mail'`).run();
+    j = await join('nora_two', 'Nell', 'Other', 'nora@new.example');
+    check(!j.ok && j.waited === 0, 'a refused sign-up sends nothing');
+    globalThis.fetch = realFetch;
+}
 console.log(failed ? `\n${failed} check(s) FAILED` : '\nAll learner email checks passed.');
+fs.rmSync(tmp, { recursive: true, force: true });
 process.exit(failed ? 1 : 0);

@@ -197,19 +197,45 @@
    "rubric": [
     {
      "criterion": "Says what happened, and since when",
-     "points": 5
+     "points": 5,
+     "keywords": [
+      "stopped",
+      "monday",
+      "expired",
+      "connection"
+     ]
     },
     {
      "criterion": "Says who was affected, and that they've been looked after",
-     "points": 5
+     "points": 5,
+     "keywords": [
+      "nine",
+      "9 families",
+      "affected",
+      "wrote to",
+      "contacted"
+     ]
     },
     {
      "criterion": "Says what was fixed, and what will prevent it",
-     "points": 5
+     "points": 5,
+     "keywords": [
+      "working again",
+      "alert",
+      "tests",
+      "fixed",
+      "hour"
+     ]
     },
     {
      "criterion": "Is short and calm, in plain words",
-     "points": 5
+     "points": 5,
+     "keywords": [
+      "hi priya",
+      "again",
+      "next time",
+      "sorry"
+     ]
     }
    ],
    "model": "Hi Priya, the welcome emails stopped on Monday because the connection to your email expired. Nine families were affected. I wrote to all nine this morning.\nIt's working again, and I've run all of the tests. I've also added an alert, so next time I'll know within an hour."
@@ -222,19 +248,46 @@
    "rubric": [
     {
      "criterion": "Says what it does, from trigger to result",
-     "points": 6
+     "points": 6,
+     "keywords": [
+      "form",
+      "duplicate",
+      "list",
+      "welcome email",
+      "trigger"
+     ]
     },
     {
      "criterion": "Says which accounts and lists it uses, and where to look for errors",
-     "points": 5
+     "points": 5,
+     "keywords": [
+      "accounts",
+      "belong",
+      "history",
+      "errors",
+      "access"
+     ]
     },
     {
      "criterion": "Says what usually breaks, and what to do",
-     "points": 5
+     "points": 5,
+     "keywords": [
+      "breaks",
+      "renamed",
+      "expired",
+      "connect again",
+      "reconnect"
+     ]
     },
     {
      "criterion": "Says how to turn it off and do it by hand, with no passwords in it",
-     "points": 4
+     "points": 4,
+     "keywords": [
+      "by hand",
+      "switch it off",
+      "turn it off",
+      "stop it"
+     ]
     }
    ],
    "model": "What it does: when a family sends the enquiry form, it checks for a duplicate, adds a row to the list, and sends the welcome email for that subject.\nAccounts: the form, the list and the email all belong to Bright Path. Priya can give access.\nErrors: open the tool's History page each Friday. Forms should equal rows plus \"Needs a person\".\nUsually breaks: renamed columns, expired connections. Connect again, then run the five tests.\nTo stop it: switch it off on the workflow's page. By hand: add the family to the list, and send the right template from \"Welcome emails\"."

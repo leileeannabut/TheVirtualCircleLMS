@@ -71,7 +71,7 @@
         const grants = (data.lessonGrants || []).filter((g) => g.status === 'Approved');
         const lock = master ? '' : ' disabled title="Only the Master Account manages the Full Suite"';
         box.innerHTML = `<div class="ul-wrap">
-          <div class="ul-head"><div><h3>Payments &amp; Unlocks</h3><p>Every lesson stays locked until its Suite is paid for, or the Full Suite. Prices and payments are under Financials.</p></div>
+          <div class="ul-head"><div><h3>Payments &amp; Unlocks</h3><p>Every lesson stays locked until its Suite is paid for, or the Full Suite. Prices and payments are under Finance.</p></div>
             <span class="ul-crown">${master ? '♛ Master Account' : 'Admin'}</span></div>
           <div class="ul-grid">
             <div class="ul-card suite">

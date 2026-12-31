@@ -26,7 +26,6 @@
         position: relative; background: var(--navy-deep); overflow: hidden;
         display: flex; flex-direction: column; justify-content: space-between; padding: 40px;
     }
-    .auth-rings { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 520px; height: 520px; opacity: 0.85; pointer-events: none; }
     .back-link {
         position: relative; z-index: 1; color: rgba(255,255,255,0.6); font-size: 13px; font-weight: 600;
         text-decoration: none; display: inline-flex; align-items: center; gap: 6px; width: fit-content;
@@ -43,7 +42,6 @@
     .visual-copy p { color: rgba(255,255,255,0.55); font-size: 14px; line-height: 1.6; max-width: 340px; margin: 0; }
     /* 35% white on the navy panel is 3.19:1; 60% is 7.14:1 and still reads
        as fine print rather than body copy. */
-    .visual-foot { position: relative; z-index: 1; font-size: 12px; color: rgba(255,255,255,0.6); }
 
     /* Under 860px the rings panel is dropped and the card gets the full width.
        This block has to sit BELOW the .auth-visual rules above: it used to be
@@ -55,17 +53,12 @@
     .auth-card { width: 100%; max-width: 340px; }
     .auth-card-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
     @media (max-width: 860px) { .auth-form-side { align-items: center; justify-content: center; padding: 32px 20px; } }
-    .auth-card-mark {
-        width: auto; height: auto; border-radius: 10px; background: #c3cfe0; padding: 6px 12px; box-sizing: border-box;
-        display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
-    }
     /* Slate, the same colour the top bars' panel is at full strength. The navy chip that
        used to be here swallowed the logo's navy half and its wordmark; the white card
        behind it would swallow the logo's white lining instead. It does not fade out the
        way the bars' panel does: a chip is only as wide as the logo, so there is no run of
        bar for it to fade into, and fading would drop the lining at the logo's right. The
        height matches the bars, so the wordmark is as legible here as it is there. */
-    .auth-card-mark img { height: 54px; width: auto; display: block; }
     .auth-card-brand span { font-weight: 800; font-size: 14px; color: var(--navy); }
     .auth-card h2 { font-size: 20px; font-weight: 800; margin: 0 0 5px; color: var(--navy); }
     .auth-card .sub { font-size: 12.5px; line-height: 1.5; color: var(--slate); margin: 0 0 18px; }
@@ -112,10 +105,6 @@
     .role-switch a { font-size: 12px; color: var(--slate); text-decoration: none; }
     .role-switch a:hover { color: var(--navy); }
     /* Log in as: Trainee | Admin. Each half is a link to that sign-in page. */
-    .role-tabs { display: flex; gap: 4px; padding: 3px; margin-bottom: 14px; background: #f1f5f9; border-radius: 999px; }
-    .role-tabs a { flex: 1; text-align: center; padding: 6px 0; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--slate); text-decoration: none; }
-    .role-tabs a:hover { color: var(--navy); }
-    .role-tabs a.on { background: var(--navy); color: #fff; cursor: default; }
 
 /* ---------------------------------------------------------------------------
    Both sign-in pages (<body class="auth-compact-right">): a small card in the
@@ -155,8 +144,6 @@
     /* ~25-30% smaller throughout, so the card reads as compact rather than
        just narrow: a 250px card with full-size type would look cramped. */
     body.auth-compact-right .auth-card-brand { gap: 8px; margin-bottom: 14px; }
-    body.auth-compact-right .auth-card-mark { border-radius: 8px; padding: 5px 9px; }
-    body.auth-compact-right .auth-card-mark img { height: 44px; }
     body.auth-compact-right .auth-card-brand span { font-size: 12px; }
     body.auth-compact-right .auth-card h2 { font-size: 15.5px; margin-bottom: 4px; }
     body.auth-compact-right .auth-card .sub { font-size: 10.5px; margin-bottom: 13px; }
@@ -168,8 +155,6 @@
     body.auth-compact-right .auth-switch { font-size: 10.5px; margin-top: 11px; }
     body.auth-compact-right .role-switch { margin-top: 8px; }
     body.auth-compact-right .role-switch a { font-size: 10.5px; }
-    body.auth-compact-right .role-tabs { margin-bottom: 12px; }
-    body.auth-compact-right .role-tabs a { font-size: 10.5px; padding: 5px 0; }
     /* The unlock form shown when the site is locked uses its own inline error
        box, so match it to the compact scale here too. */
     body.auth-compact-right #unlock-error { font-size: 10.5px; padding: 8px 11px; border-radius: 8px; margin-bottom: 12px; }
@@ -179,8 +164,7 @@
        card itself stays exactly where it is — same corner, every width. */
     @media (max-width: 860px) {
         body.auth-compact-right .auth-visual { padding: 20px; }
-        body.auth-compact-right .visual-copy,
-        body.auth-compact-right .visual-foot { display: none; }
+        body.auth-compact-right .visual-copy { display: none; }
         body.auth-compact-right .auth-form-side {
             align-items: flex-end; justify-content: flex-end; padding: 24px 18px 28px;
         }
@@ -350,9 +334,7 @@
     body.auth-uni[data-role="register"] .auth-card { max-width: 560px; }
     body.auth-uni .auth-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--role-accent); }
 
-    body.auth-uni .auth-card-brand { gap: 12px; margin-bottom: 18px; }
-    body.auth-uni .auth-card-mark { border-radius: 12px; padding: 6px 12px; background: var(--tvc-ink, #0f1b4d); }   /* navy: the one Virtual Circle logo is the one made for dark backgrounds */
-    body.auth-uni .auth-card-mark img { height: 50px; }
+    body.auth-uni .auth-card-brand { gap: 12px; margin-bottom: 18px; }   /* navy: the one Virtual Circle logo is the one made for dark backgrounds */
     body.auth-uni .auth-card-brand span { font-size: 15px; font-weight: 800; }
 
     /* the card's role, in words, at the top: the one thing that tells the two sign-ins apart at a glance */
@@ -430,7 +412,6 @@
             radial-gradient(50% 60% at 30% 40%, rgba(255, 210, 77, .14), transparent 70%),
             var(--tvc-grad-hero, linear-gradient(125deg, #13226a, #2545d3));
     }
-    body.auth-uni .auth-rings { display: none; }
     body.auth-uni .back-link {
         color: #fff; font-size: 15px; font-weight: 700; padding: 9px 18px; border-radius: 999px;
         border: 1px solid rgba(255, 255, 255, .4); background: rgba(255, 255, 255, .06); border-radius: 10px;

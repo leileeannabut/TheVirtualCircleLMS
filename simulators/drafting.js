@@ -16,7 +16,7 @@
        for the conversion to PDF and for the edits.
    The file name is part of the grade (attention to detail): a trainee's box starts empty, with only a reminder of the
    naming convention, and the name they give it (or the uploaded file's own name) is checked against the convention.
-   Trainers see the trainers' name filled in. A trainee sees only the case their trainer assigned them, never the list.
+   Trainers see the trainers' name filled in. A trainee sees only the case their trainer assigned them, or the practice case, never the list.
    The platform never combines files into one PDF: a MedLOR's packet with the HIPAA is put together outside it.
    A MedLOR's original comes with the client's signed HIPAA under it, drawn from the firm's PDF (pdf.js).
    What the trainee did is kept in their browser and on their account (TVC_DRAFTING_DOCS_V1: each uploaded Word
@@ -361,6 +361,20 @@ async function profileOf(t) {
 }
 // a: the letter as uploaded — { from: 'word' | 'pdf', paras, highlighted (Word: the runs still highlighted), yellow (PDF: how
 // much yellow is left on its pages), checks (Word's tick boxes), fonts (Word: the fonts and sizes its runs set) }.
+// the words of the firm's template that every version of the letter keeps (its highlighted blanks and [notes] left out)
+const wordsOf = (s) => (String(s || '').toLowerCase().match(/[a-z]{4,}/g) || []);
+const FIXED = {};
+async function fixedWords(t) {
+    const k = srcOf(t);
+    if (!FIXED[k]) {
+        try {
+            const au = TVCDraftingDocx.auditXml(await TVCDraftingDocx.documentXml(await templateBytes(t)));
+            const blanks = new Set(wordsOf((au.highlighted || []).join(' ') + ' ' + (au.paras.join('\n').match(/\[[^\]\n]*\]/g) || []).join(' ')));
+            FIXED[k] = [...new Set(wordsOf(au.paras.join(' ')))].filter(w => !blanks.has(w));
+        } catch (e) { return []; }   // (the template could not be read: the letter is scored on the other checks)
+    }
+    return FIXED[k];
+}
 async function runChecks(t, a) {
     if (!a) return null;
     const text = a.paras.join('\n'), out = [];
@@ -408,7 +422,13 @@ async function runChecks(t, a) {
         const ticked = /☒|☑|✓|✔|\bX\b(?= ?(Medical|Itemized|Bills|Records))/.test(text) || (a.checks || []).some(Boolean);
         add(ticked, 'A box ticked for what you are requesting', ticked ? '' : 'Tick bills, records or both: double-click a ☐, or Insert › Symbol ☒.');
     }
-    const total = out.reduce((s, c) => s + c.weight, 0), got = out.reduce((s, c) => s + c.weight * c.part, 0);
+    // Is it this letter at all? "Nothing highlighted, no brackets left" is also true of a page that isn't the letter, so the
+    // template's own fixed wording has to be there first; without it the other checks count for nothing.
+    const mine = await fixedWords(t), seen = new Set(wordsOf(text)), share = mine.length ? mine.filter(w => seen.has(w)).length / mine.length : 1;
+    const is = share >= 0.6;
+    out.unshift({ ok: is, part: is ? 1 : 0, label: 'It is this letter, with the firm\'s wording', weight: 2,
+        detail: is ? '' : `Only ${Math.round(share * 100)}% of the template's own words are in it, so it can't be scored as this letter. Start from the firm's template and change only the details.` });
+    const total = out.reduce((s, c) => s + c.weight, 0), got = is ? out.reduce((s, c) => s + c.weight * c.part, 0) : 0;
     return { checks: out, score: total ? Math.round(got / total * 100) : 0, text: a.paras, fileName: given };
 }
 function checksHtml(res) {
@@ -455,16 +475,12 @@ function caseHtml() {
         </div>`;
     }
     if (!CASES.length) return '';
-    // a trainee works only the case their trainer assigned (📄 Assign LORs in the course): no list of every case
-    if (S.assigned == null && !Sim.isAdmin()) return `<div class="dr-note" data-nocase>
-        <h3>Case notes · ${S.tab === 'lor3p' ? '3P' : '1P'}</h3>
-        <p style="margin:0;color:#64748b;">Your case hasn't been assigned yet. Once it is, your case and its notes show here — <a class="tvc-contact" href="mailto:thevirtualcirclevabootcamp@gmail.com?subject=I%20am%20ready%20to%20draft:%20please%20assign%20my%20case" style="color:inherit;font-weight:800;text-decoration:underline;">contact us</a> if you are ready to draft.</p>
-    </div>`;
+    // a trainee works one case, never a list of them: the one their trainer assigned (📄 Assign LORs in the course), or else the practice case
     const c = CASES[S.caseNo] || CASES[0], side = S.tab === 'lor3p' ? c.p3 : c.p1;
     const rows = Object.keys(side || {}).map(k => `<dt>${esc(k)}</dt><dd>${esc(side[k])}</dd>`).join('');
     return `<div class="dr-note">
         <h3>Case notes · ${S.tab === 'lor3p' ? '3P' : '1P'}</h3>
-        ${S.assigned != null ? `<p style="margin:0 0 10px;padding:6px 8px;border:1px solid #e2e8f0;border-radius:6px;font-size:12px;background:#fffdf0;"><b>Your assigned case: ${esc(caseLabel(c, S.assigned))}</b></p>`
+        ${S.assigned != null || !Sim.isAdmin() ? `<p style="margin:0 0 10px;padding:6px 8px;border:1px solid #e2e8f0;border-radius:6px;font-size:12px;background:#fffdf0;"><b>${S.assigned != null ? 'Your assigned case' : 'Your practice case'}: ${esc(caseLabel(c, S.caseNo))}</b></p>`
         : `<select onchange="TVCDrafting.pickCase(this.value)" style="width:100%;padding:6px;border:1px solid #e2e8f0;border-radius:6px;font:inherit;font-size:12px;margin-bottom:10px;">
             ${CASES.map((x, i) => `<option value="${i}" ${i === S.caseNo ? 'selected' : ''}>${esc(caseLabel(x, i))}</option>`).join('')}
         </select>`}
@@ -726,35 +742,6 @@ function docBarHtml(t) {
 const PDF_MAX = 1400000;
 const fileKey = (t, kind) => t.id + ':' + kind;
 const MIME = { docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', pdf: 'application/pdf' };
-// The trainer's view (admins): every trainee's uploaded Word file and PDF, newest first, each opening from the platform.
-function letterLabel(id) {
-    const tid = id.replace(/:(pdf|docx)$/, ''), t = TEMPLATES.find(x => x.id === tid);
-    if (t) return t.title;
-    const m = tid.match(/^prov:(.+):(\w+)$/), p = m && PROVIDERS.find(x => x.id === m[1]);
-    return m ? (p ? p.name : m[1]) + ' — ' + (LETTER_KIND[m[2]] || m[2]) : tid;
-}
-function trainerHtml() {
-    return Sim.isAdmin() ? `<details class="dr-note" id="dr-trainer" open style="margin-bottom:14px;">
-        <summary style="cursor:pointer;"><h3 style="display:inline;">Trainees' uploaded letters (admin)</h3></summary>
-        <div data-list style="margin-top:10px;color:#64748b;">Loading…</div></details>` : '';
-}
-async function showTrainer() {
-    const box = document.querySelector('#dr-trainer [data-list]'); if (!box) return;
-    let rows = null;
-    try {
-        const res = await Sim.fetchRetry(CLOUD_API + '?pdfs=1', { credentials: 'include', cache: 'no-store' });
-        const d = await res.json().catch(() => null);
-        rows = d && d.success ? d.pdfs || [] : null;
-    } catch (e) { /* offline */ }
-    if (!document.body.contains(box)) return;
-    if (!rows) { box.textContent = 'The trainees\' uploads could not be loaded.'; return; }
-    box.innerHTML = rows.length ? `<table style="width:100%;border-collapse:collapse;font-size:12.5px;">
-        <tr style="text-align:left;"><th style="padding:4px;">Trainee</th><th style="padding:4px;">Document</th><th style="padding:4px;">Saved</th><th></th></tr>
-        ${rows.map(r => `<tr style="border-top:1px solid #e2e8f0;"><td style="padding:4px;">${esc(r.name || r.username)}</td><td style="padding:4px;">${esc(letterLabel(r.letter))}</td>
-            <td style="padding:4px;">${esc(new Date(r.updatedAt).toLocaleString())}</td>
-            <td style="padding:4px;"><a href="${CLOUD_API}?raw=1&letter=${encodeURIComponent(r.letter)}&user=${encodeURIComponent(r.username)}" target="_blank" rel="noopener">${/:docx$/.test(r.letter) ? 'Word file' : 'Open PDF'}</a></td></tr>`).join('')}
-    </table>` : 'No trainee has uploaded a letter yet.';
-}
 // What the trainee has uploaded for this letter, with a way to get it back.
 async function showSaved(t) {
     const box = document.querySelector('#dr-edit [data-saved]'); if (!box || !cloudOn()) return;
@@ -771,8 +758,8 @@ async function showSaved(t) {
 }
 function titleHtml() {
     return `<div class="dr-titlecard">
-        <div class="eyebrow">Sim · Drafting</div>
-        <h1>✍ Drafting — Letters of Representation</h1>
+        <div class="eyebrow">Letters of Representation</div>
+        <h1>✍ Letter Workbench</h1>
         <p>The firm's own documents. Edit one here (<b>✎ Edit here</b>) or download it as Word, then save it as PDF and upload it to be checked.</p>
     </div>`;
 }
@@ -812,21 +799,24 @@ function render() {
     return renderView(tpl());
 }
 
-function showChecks(res) {
+function showChecks(res, hip) {
     const box = document.getElementById('dr-check'); if (!box) return;
     box.hidden = false;
-    box.querySelector('[data-body]').innerHTML = checksHtml(res);
+    // (a MedLOR's score has the client's HIPAA in it: what is shown is what is saved, with each blank marked)
+    box.querySelector('[data-body]').innerHTML = (hip ? `<p class="dr-hipnote" style="margin:0 0 8px;"><b>Your score: ${withHipaa(res.score, hip)}%</b><br>The letter ${res.score}% (70% of the score) and the HIPAA ${hip.filter(h => h.correct).length} of ${hip.length} (30%).</p>
+        <ul style="margin:0 0 12px;padding-left:18px;">${hip.map(h => `<li>${h.correct ? '✓' : '✗'} HIPAA, ${esc(h.field)}: ${h.correct ? 'right' : !h.answer.trim() ? 'still blank' : /Relationship/.test(h.field) ? 'not right. The client signed it for themselves.' : 'not right. Use the date the client signed, at the bottom of the HIPAA.'}</li>`).join('')}</ul>` : '') + checksHtml(res);
 }
 // The score a checked letter reports to the trainee's progress (Sim.saveResult). A MedLOR is graded with its HIPAA:
 // 70% the letter, 30% the HIPAA's three done the firm's way.
+const hipaaMarks = (t) => isMedlor(t) ? HIPAA_FIELDS.map(f => ({ field: f.label, answer: hipaaVal(t, f.id), correct: f.ok(hipaaVal(t, f.id)) })) : null;
+const withHipaa = (score, hip) => Math.round(hip ? score * 0.7 + hip.filter(h => h.correct).length / hip.length * 30 : score);
 async function record(t, res, from) {
-    const hip = isMedlor(t) ? HIPAA_FIELDS.map(f => ({ field: f.label, answer: hipaaVal(t, f.id), correct: f.ok(hipaaVal(t, f.id)) })) : null;
-    const hipOk = hip ? hip.filter(h => h.correct).length : 0;
+    const hip = hipaaMarks(t), hipOk = hip ? hip.filter(h => h.correct).length : 0;
     const failed = res.checks.filter(c => !c.ok);
     const r = {
         simulator: S.tab === 'prov' ? 'Drafting — Medical Provider' : 'Drafting — LOR',
         scenario: S.tab === 'prov' ? `${t.title} · ${t.provider}` : t.title + (CASES.length ? ` · Case ${S.caseNo + 1}` : ''),
-        score: Math.round(hip ? (res.score * 0.7 + hipOk / hip.length * 30) : res.score),
+        score: withHipaa(res.score, hip),
         summary: `Edited in ${from === 'pdf' ? 'a PDF editor' : from === 'platform' ? 'the platform\'s editor' : 'Word'} · ${res.score}% · ${res.checks.length - failed.length} of ${res.checks.length} checks passed`
             + (hip ? ` · HIPAA ${hipOk} of ${hip.length} right` : ''),
         details: { template: t.id, editedIn: from, caseNo: S.tab === 'prov' ? null : S.caseNo + 1, provider: S.tab === 'prov' ? t.provider : null,
@@ -896,7 +886,7 @@ const API = {
         if (!letter.paras.join('').trim()) { say(''); alert('No text could be read from that file. If it is a scanned or flattened PDF, edit the downloaded one and save it from your editor.'); return; }
         letter.fileName = String(file.name || '').replace(/\.(docx?|pdf)$/i, '').replace(/\s\(\d+\)$/, '') || docName(t);
         const res = await runChecks(t, letter);
-        showChecks(res);
+        showChecks(res, hipaaMarks(t));
         say('Checking done · keeping your file on the platform…');
         const kept = await keepFile(t, kind, file, bytes);
         await record(t, res, kind === 'pdf' ? 'pdf' : 'word');
@@ -988,7 +978,7 @@ const API = {
         let fonts = null;
         try { fonts = CUR.ed.fonts ? fontsOfXml(xml) : null; } catch (e) { fonts = null; }
         const res = await runChecks(t, Object.assign({ from: 'platform', fonts, fileName: docName(t) }, au));
-        showChecks(res);
+        showChecks(res, hipaaMarks(t));
         await record(t, res, 'platform');
         const c = document.getElementById('dr-check'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         return res;
@@ -1041,7 +1031,7 @@ async function courseAssignment() {
         if (!d || !d.success || !d.found) return;
         const n = Number(d.case), was = S.assigned;
         if (Number.isInteger(n) && n >= 1 && n <= CASES.length) { S.assigned = n - 1; S.caseNo = n - 1; }
-        else S.assigned = null;
+        else { S.assigned = null; if (was != null) S.caseNo = 0; }
         if (was !== S.assigned) { save(); render(); }
     } catch (e) { /* signed out or offline: the saved choice stays */ }
 }

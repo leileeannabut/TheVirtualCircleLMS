@@ -31,7 +31,7 @@ import { hasAI, keyNames, generate, parseJson, liveToken } from './gemini.js';
 import { claudeOn, claudeModel, claudeCheck } from './claude.js';
 import { callerPrompt, liveSetup } from './prompts.js';
 import { traineeThreads, threadById, contactPrompt, msgGradePrompt, cleanMsgGrade, MSG_RUBRIC, MSG_SHEET, MSG_RULES, MESSAGE_LINE, CLIENT_LINE, MESSAGE_PROGRAMS, MESSAGE_ROLES, ROLE_LABELS } from './messaging.js';
-import { readPortalTicket, portalHome, mintTicket } from './portal.js';
+import { readPortalTicket, portalHome, mintTicket, portalCaseLink, stillAllowed } from './portal.js';
 
 export { Switchboard, Grader };
 
@@ -153,6 +153,7 @@ async function handle(request, env, s) {
         if (!(await board(env).claimTicket(v.sig, v.exp))) return json({ error: 'This link from the Virtual Circle Portal was already used. Open RING CIRCLE from the Portal again.', code: 'used' }, 401);
         if (v.admin) { const who = v.name || 'Trainer'; return json({ token: await makeToken(env, 'a', who), role: 'a', id: who, name: who, portal: true }); }
         const n = `${v.first} ${v.last}`.replace(/\s+/g, ' ').slice(0, 60), b = v.batch.replace(/\s+/g, ' ').slice(0, 30);
+        if (!(await stillAllowed(env, n, b, true))) return json({ error: 'Your Virtual Circle account isn\'t open right now. Please tell your trainer.', code: 'account' }, 403);
         const id = traineeId(n, b);
         const res = await board(env).traineePortalSignIn(id, n, b);
         if (res.error) return json({ error: res.error }, res.status || 400);
@@ -167,6 +168,7 @@ async function handle(request, env, s) {
       if (!admin) {
         const t = await sb.getTrainee(tok.id);
         if (!t || t.archived) return json({ error: 'Sign-in required' }, 401);
+        if (!(await stillAllowed(env, t.name, t.batch))) return json({ error: 'Sign-in required' }, 401);   // revoked or suspended on the Portal since
         me = { role: 't', id: t.id, name: t.name, batch: t.batch };
       }
       s.renew = await renewToken(env, tok);   // still signed in (an archived trainee never gets here): 8 more hours
@@ -196,6 +198,8 @@ async function handle(request, env, s) {
         if (caseId && !CASES[caseId]) return json({ error: 'No such case file.' }, 404);
         if ((await sb.countUsage(me.id, 'cmslink', 3600000)) >= 120) return json({ error: 'Too many case files opened this hour.' }, 429);
         await sb.logUsage(me.id, 'cmslink');
+        // The Portal signs them in to CASE CIRCLE itself: it alone knows which account they are.
+        if (portalCaseLink(env, caseId)) return json({ url: portalCaseLink(env, caseId), authed: true });
         const parts = String(me.name || '').trim().split(/\s+/);
         const ticket = await mintTicket(env, admin ? { admin: true, name: me.name }
           : { first: parts[0] || me.name, last: parts.slice(1).join(' ') || parts[0] || me.name, batch: me.batch || '' }, 5);

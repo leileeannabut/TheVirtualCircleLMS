@@ -18,14 +18,16 @@
       "is:unread from:@insureco.com",
       "from:@insureco.com is:unread"
      ],
-     "why": "is:unread plus from:insureco.com, in either order."
+     "why": "is:unread plus from:insureco.com, in either order.",
+     "kind": "exact"
     },
     {
      "label": "Emails with the exact phrase settlement offer",
      "accept": [
       "\"settlement offer\""
      ],
-     "why": "Quotes find the exact phrase."
+     "why": "Quotes find the exact phrase.",
+     "kind": "exact"
     },
     {
      "label": "Emails that have a PDF attached",
@@ -34,7 +36,8 @@
       "has:attachment filename:pdf",
       "filename:pdf has:attachment"
      ],
-     "why": "filename:pdf finds PDF attachments."
+     "why": "filename:pdf finds PDF attachments.",
+     "kind": "exact"
     },
     {
      "label": "Emails older than 7 days still labelled 1-Action",
@@ -42,7 +45,8 @@
       "label:1-action older_than:7d",
       "older_than:7d label:1-action"
      ],
-     "why": "label: plus older_than:7d."
+     "why": "label: plus older_than:7d.",
+     "kind": "exact"
     }
    ]
   },
@@ -186,7 +190,7 @@
    "points": 12,
    "options": [
     {
-     "text": "Leave the prep call, email the new client with two or three other consultation times in their time zone, and update the event once they choose.",
+     "text": "Keep the prep call, and offer the new client two or three other times.",
      "best": true,
      "feedback": "Keep the fixed commitment, offer specific alternatives, then update the existing event."
     },
@@ -196,7 +200,7 @@
      "feedback": "The client would show up to a meeting that no longer exists."
     },
     {
-     "text": "Move the deposition prep yourself; the client matters more.",
+     "text": "Move the deposition prep to Friday yourself, because a new client matters more, and tell Attorney Chen about it later in the day.",
      "best": false,
      "feedback": "Never move the client's commitments without asking. Prep for a deposition isn't yours to move."
     },

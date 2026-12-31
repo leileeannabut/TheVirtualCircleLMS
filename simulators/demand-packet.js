@@ -168,6 +168,8 @@ function dateIn(name) {
     if (m) return `${m[1]}/${m[2]}/${m[3].length === 2 ? '20' + m[3] : m[3]}`;
     return '';
 }
+// the same file added twice is known by its content, whatever it is called
+const sumOf = (buf) => { const b = new Uint8Array(buf); let h = 5381; for (let i = 0; i < b.length; i++) h = ((h * 33) ^ b[i]) >>> 0; return b.length + ':' + h; };
 async function addFiles(secId, list) {
     const s = P().sections.find(x => x.id === secId); if (!s) return;
     const files = Array.from(list || []);
@@ -177,7 +179,7 @@ async function addFiles(secId, list) {
     if (!ok.length) return;
     S.busy = `Reading ${ok.length} file${ok.length === 1 ? '' : 's'}…`; renderSide();
     for (const f of ok) {
-        const bytes = await f.arrayBuffer(), d = { id: uid(), file: f.name, kind: isPdf(f) ? 'pdf' : 'img', desc: describe(f.name), date: dateIn(f.name), source: '', amount: '', pages: 1, err: '' };
+        const bytes = await f.arrayBuffer(), d = { id: uid(), file: f.name, kind: isPdf(f) ? 'pdf' : 'img', desc: describe(f.name), date: dateIn(f.name), source: '', amount: '', pages: 1, err: '', sum: sumOf(bytes) };
         if (d.kind === 'pdf') {
             try {
                 const doc = await window.PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false });
@@ -579,6 +581,14 @@ function runChecks() {
                 [left.length ? 'it still has ' + [...new Set(left)].join(', ') + ' (fill those case details)' : '', !(c.email || c.address) ? 'no e-mail or address to send it to' : '', !c.attorney ? 'no attorney to sign it' : ''].filter(Boolean).join('; ') + '.');
         } else add('The cover letter is in the packet', coverSec.docs.length, 'Add your cover letter as a PDF, or make it here.');
     }
+    // what this kind of packet can't go out without, whether or not the section is still on the page
+    const need = TYPES[S.type].sections().filter(s => s.req || s.kind === 'cover'), gone = need.filter(n => !pk.sections.some(s => s.kind === n.kind && !!s.bills === !!n.bills && !!s.records === !!n.records && (n.kind !== 'docs' || n.bills || n.records || s.req)));
+    const counts = (n) => [n.kind, !!n.bills, !!n.records].join(), lost = need.filter(n => !gone.includes(n) && n.kind === 'docs' && need.filter(x => counts(x) === counts(n)).indexOf(n) >= pk.sections.filter(s => s.req && counts(s) === counts(n)).length);
+    gone.concat(lost).forEach(n => add(`${n.title} is in the packet`, false, `The section was removed. A ${TYPES[S.type].name.toLowerCase()} needs it: add it back, or start the packet again.`));
+    const isDate = (v) => { const m = String(v || '').trim().match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4}|\d{2})$/); return !!m && +m[1] >= 1 && +m[1] <= 12 && +m[2] >= 1 && +m[2] <= 31; };
+    const dates = [['date of loss', c.dol], [S.type === 'demand' ? 'demand open until' : 'hearing date', c.deadline]].filter(x => String(x[1] || '').trim() && !isDate(x[1])).map(x => x[0]);
+    const thin = [['client', c.client], ['carrier', c.carrier], ['adjuster', c.adjuster], ['claim number', c.claimNo]].filter(x => String(x[1] || '').trim() && String(x[1]).trim().length < 3).map(x => x[0]);
+    if (dates.length || thin.length) add('The case details are real ones', false, [dates.length ? `not a date (mm/dd/yyyy): ${dates.join(', ')}` : '', thin.length ? `too short to be right: ${thin.join(', ')}` : ''].filter(Boolean).join('; ') + '.');
     pk.sections.filter(s => s.req && s.kind === 'docs').forEach(s => add(`${s.title} is in the packet`, s.docs.length, `Section ${secNo(s)} (${s.title}) is empty.`));
     pk.sections.filter(s => s.kind === 'piplog').forEach(s => {
         if (pipMade()) {
@@ -587,7 +597,9 @@ function runChecks() {
         } else add('The PIP log is in the packet', s.docs.length, 'Add the PIP log as a PDF, or make it here.');
     });
     const docs = pk.sections.flatMap(s => s.docs);
-    const undescribed = docs.filter(d => !String(d.desc).trim() || !String(d.date).trim() || !String(d.source).trim());
+    const undescribed = docs.filter(d => String(d.desc).trim().length < 3 || !/\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}|\b(19|20)\d\d\b/.test(String(d.date)) || String(d.source).trim().length < 2);
+    const same = docs.filter((d, i) => d.sum && docs.findIndex(x => x.sum === d.sum) !== i);
+    if (same.length) add('Each document is in the packet once', false, `The same file was added more than once: ${[...new Set(same.map(d => d.file))].slice(0, 4).join(', ')}. Each section needs its own document.`);
     add('Every document is described for the index (description, date, source)', docs.length && !undescribed.length,
         docs.length ? `${undescribed.length} still missing something: ${undescribed.slice(0, 4).map(d => d.file).join(', ')}${undescribed.length > 4 ? '…' : ''}.` : 'There are no documents yet.');
     const bills = billDocs();
@@ -607,7 +619,8 @@ function runChecks() {
     const bad = docs.filter(d => d.err || d.lost);
     add('Every PDF opens (none password-protected or damaged)', !bad.length, bad.map(d => `${d.file}: ${d.err || 'missing'}`).join('; '));
     add('Bates numbers and bookmarks are on', pk.opts.bates && pk.opts.bookmarks, 'The firm sends every packet Bates-numbered and bookmarked.');
-    if (DD.dest().wired) add('Filed in CASE CIRCLE, under the right tab and named the firm\'s way', fileRec().filed, 'File the packet into your case in CASE CIRCLE (📤 File it in CASE CIRCLE).');
+    // (counted only where it can be filed: opened from a lesson in a new tab, there is no course page to file into)
+    if (DD.dest().wired && canFile()) add('Filed in CASE CIRCLE, under the right tab and named the firm\'s way', fileRec().filed, 'File the packet into your case in CASE CIRCLE (📤 File it in CASE CIRCLE).');
     add('The packet was built after your last change', pk.builtAt && (!pk.changedAt || pk.builtAt >= pk.changedAt), 'Build the packet again: something changed since the last build.');
     const passed = out.filter(x => x.ok).length;
     return { checks: out, score: Math.round(passed / out.length * 100), passed };
@@ -780,10 +793,11 @@ function sideHtml() {
    with the tab the firm uses, and nothing is sent. Every graded attempt is kept, and the filing is scored the way
    drafting-docs.js scores a letter's (first time right is the whole mark). Opened on its own, there is nowhere to file
    into: the card says so, and the download is the file to add in CASE CIRCLE. */
+const canFile = () => { try { return window.parent !== window || !!(window.opener && window.opener !== window); } catch (e) { return true; } };
 const fileRec = () => (P().filing = P().filing || { attempts: 0, filed: false });
 function fileHtml() {
     const d = DD.dest(), r = fileRec(), c = P().case;
-    if (!d.wired) return `<div class="pk-card"><h3>📤 File it in CASE CIRCLE</h3>
+    if (!d.wired || !canFile()) return `<div class="pk-card"><h3>📤 File it in CASE CIRCLE</h3>
         <p style="margin:0;">Opened on its own, this page has no case to file into. Download the packet and add it to your client's case in CASE CIRCLE, under the right tab, named the firm's way: <span class="pk-name" style="display:inline;">&lt;Case ID&gt;_&lt;Last-First&gt;_&lt;Type&gt;_${esc(DD.today())}.pdf</span>. Open it from your course to file it from here.</p></div>`;
     return `<div class="pk-card" id="pk-file"><h3>📤 File it in CASE CIRCLE</h3>
         <p>Into your case in ${esc(d.name === 'Case Management Training' ? 'CASE CIRCLE beside the lesson' : d.name)}: choose the Doc Hub tab and write the file name, the firm's way. Graded: first time right is the whole mark.</p>

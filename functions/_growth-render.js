@@ -10,7 +10,7 @@
 //
 // ctx = { base, settings, programs: { suites, full }, offer (activeOffer), preview }
 import { esc, absUrl, peso, clip } from './_growth.js';
-import { SITE_NAME, TAGLINE, KEY_FACTS, FAQS } from './_growth-facts.js';
+import { SITE_NAME, TAGLINE, FAQS } from './_growth-facts.js';
 
 const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
 
@@ -37,7 +37,7 @@ export const suiteAnchor = (key) => 'suite-' + String(key || '').toLowerCase().r
 /* ------------------------------------------------------------------ the <head> */
 // page = { title, description, path, type ('website' | 'article'), image, noindex, ld: [objects], keywords }
 export function headTags(ctx, page) {
-    const s = ctx.settings, url = ctx.base + (page.path || '/'), img = absUrl(ctx.base, page.image || s.share_image || '/img/virtual-circle-logo.jpg');
+    const s = ctx.settings, url = ctx.base + (page.path || '/'), img = absUrl(ctx.base, page.image || s.share_image || '/img/share-card.jpg');
     const title = page.title || s.default_title, desc = page.description || s.default_description;
     const t = [
         `<title>${esc(title)}</title>`,
@@ -51,6 +51,7 @@ export function headTags(ctx, page) {
         `<meta property="og:description" content="${esc(desc)}">`,
         `<meta property="og:url" content="${esc(url)}">`,
         `<meta property="og:image" content="${esc(img)}">`,
+        /\/img\/share-card\.jpg$/.test(img) ? `<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">` : '',
         `<meta property="og:locale" content="en_US">`,
         `<meta name="twitter:card" content="summary_large_image">`,
         `<meta name="twitter:title" content="${esc(title)}">`,
@@ -243,6 +244,9 @@ function promoBlock(ctx, b) {
 }
 
 const btn = (label, href, cls) => label ? `<a class="g-btn ${cls}" href="${esc(href || '/registration.html')}" data-carry>${esc(label)}</a>` : '';
+// the Full Suite's regular price and until when, while it is on sale (as on the home page): " (regular price ₱5,999; 50% off until February 28)"
+export const fullWas = (f) => (f.phpWas && f.phpWas > f.php ? ` (regular price ${peso(f.phpWas)}${f.sale && f.sale.label ? `; ${f.sale.label}` : ''})` : '');
+
 function programsBlock(ctx, b) {
     const all = (ctx.programs && ctx.programs.suites) || [];
     const pick = b.keys && b.keys.length ? b.keys.map((k) => all.find((s) => s.key === k)).filter(Boolean) : all;
@@ -327,4 +331,4 @@ export function articleBody(ctx, a) {
 <div class="g-card" style="margin-top:30px;background:#f6f3ff"><h3>Train for it at your own pace</h3><p>Take the 3-question quiz to find the Suite that fits you, then start the same day.</p><p style="margin-top:12px"><a class="g-btn gold" href="/start" data-carry>Find my VA path</a></p></div></div></section>`;
 }
 
-export function knowledgeFacts() { return KEY_FACTS; }
+

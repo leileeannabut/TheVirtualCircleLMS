@@ -18,7 +18,7 @@
 
 import { canonicalBatch } from './_utils.js';
 import { COURSE_PROGRAMS } from './_programs.js';
-import { directMatches, matches, liveAccounts, recEnds, batchForm as ftBatchForm, both } from './_ft-block.js';
+import { directMatches, matches, liveAccounts, recEnds, batchForm as ftBatchForm } from './_ft-block.js';
 
 // every program in the one list (_programs.js): a program added there is wiped on a revocation too
 const PROGRAMS = COURSE_PROGRAMS.map(({ id, label, prefix }) => ({ id, label, prefix }));
@@ -231,7 +231,7 @@ export async function purgeUserRecords(env, user, collected, opts = {}) {
     // 💳 their single-lesson and Full Suite unlocks (_paywall.js) and 🎓 certificates (api/certificates.js); tables made the first time they're used
     // (🔔 and the lessons they opened and their place in the sign-up follow-through: _lesson-opens.js, _follow-through.js)
     for (const [label, table, col] of [['lessonAccess', 'trainee_lesson_access', 'trainee_username'], ['suiteAccess', 'suite_access', 'trainee_username'], ['certificates', 'certificates', 'username'],
-        ['lessonOpens', 'lesson_opens', 'username'], ['signupFollowup', 'signup_followup', 'username'], ['signupFollowupSends', 'signup_followup_sends', 'username'],
+        ['facilitatedSessions', 'facilitated_sessions', 'username'], ['traineeNiche', 'trainee_niche', 'username'], ['lessonOpens', 'lesson_opens', 'username'], ['signupFollowup', 'signup_followup', 'username'], ['signupFollowupSends', 'signup_followup_sends', 'username'],
         // (📬 the learner emails: what was sent to them, their email switches, their reminder clock: _learner-mail.js)
         ['learnerMailSends', 'learner_mail_sends', 'username'], ['learnerMailPrefs', 'learner_mail_prefs', 'username'], ['learnerInactive', 'learner_inactive', 'username'],
         ['learnerAnnounceSends', 'learner_announce_sends', 'username'], ['autoMailDay', 'auto_mail_day', 'username'], ['autoMailRefused', 'auto_mail_refused', 'username']]) {
@@ -239,6 +239,12 @@ export async function purgeUserRecords(env, user, collected, opts = {}) {
         try { const r = await t.prepare(`DELETE FROM ${table} WHERE ${col} = ?`).bind(user.username).run(); if (r && r.meta && r.meta.changes) gone[label] = r.meta.changes; }
         catch (e) { /* not made yet */ }
     }
+    // 🗨 the community chat (_room.js): their words go, and an empty row stays so that open pages drop the message too
+    if (t) try {
+        const r = await t.prepare(`UPDATE room_messages SET username = '', text = '', status = 'deleted', pinned = 0, rev = id + (SELECT COALESCE(MAX(rev), 0) FROM room_messages) WHERE username = ?`).bind(user.username).run();
+        if (r && r.meta && r.meta.changes) gone.communityChat = r.meta.changes;
+        await t.prepare(`DELETE FROM room_reports WHERE username = ?`).bind(user.username).run(); await t.prepare(`DELETE FROM room_members WHERE username = ?`).bind(user.username).run();
+    } catch (e) { /* not made yet */ }
     await run(t, 'draftingDrafts', `DELETE FROM drafting_drafts WHERE username = ?`, user.username);
     // the practice emails sent in their name (collected above: their name, their batch), by token
     const tokens = (collected.emailPractice || []).map(r => r.token).filter(Boolean);
@@ -249,6 +255,8 @@ export async function purgeUserRecords(env, user, collected, opts = {}) {
     await run(d, 'heartbeats', `DELETE FROM heartbeats WHERE username = ?`, user.username);
     // (🕒 and when they were last here: _last-active.js; made the first time it is used)
     if (d) { try { const r = await d.prepare(`DELETE FROM last_active WHERE username = ?`).bind(user.username).run(); if (r && r.meta && r.meta.changes) gone.lastActive = r.meta.changes; } catch (e) { /* not made yet */ } }
+    // (🟢 where they were and the pages they opened: _presence.js, made on first use)
+    for (const table of ['person_presence', 'trainee_visits']) if (t) { try { const r = await t.prepare(`DELETE FROM ${table} WHERE username = ?`).bind(user.username).run(); if (r && r.meta && r.meta.changes) gone[table] = r.meta.changes; } catch (e) { /* not made yet */ } }
     await run(d, 'pings', `DELETE FROM pings WHERE target = ?`, user.username);
     await run(d, 'activityLog', `DELETE FROM activity_log WHERE actor_username = ?`, user.username);
     await run(t, 'trainingActivityLog', `DELETE FROM activity_log WHERE actor_username = ?`, user.username);
@@ -285,7 +293,7 @@ export async function purgeRevokedLeftovers(env) {
         [t, 'calsim_records', 'username'], [t, 'gcal_drafts', 'username'], [t, 'gcal_reviews', 'username'],
         [t, 'trainee_topic_access', 'trainee_username'], [t, 'drafting_drafts', 'username'],
         [t, 'trainee_lesson_access', 'trainee_username'], [t, 'suite_access', 'trainee_username'], [t, 'certificates', 'username'],
-        [t, 'lesson_opens', 'username'], [t, 'signup_followup', 'username'], [t, 'signup_followup_sends', 'username'],
+        [t, 'facilitated_sessions', 'username'], [t, 'trainee_niche', 'username'], [t, 'lesson_opens', 'username'], [t, 'person_presence', 'username'], [t, 'trainee_visits', 'username'], [t, 'signup_followup', 'username'], [t, 'signup_followup_sends', 'username'],
         [t, 'learner_mail_sends', 'username'], [t, 'learner_mail_prefs', 'username'], [t, 'learner_inactive', 'username'],
         [t, 'learner_announce_sends', 'username'], [t, 'auto_mail_day', 'username'], [t, 'auto_mail_refused', 'username']
     ];

@@ -8,7 +8,7 @@ import keys3 from './cms-keys-3.mjs';
 import { FAIR, WRONG } from './cms-wordings.mjs';
 const dir = path.join(process.cwd(), 'simulators', 'cms');
 const ctx = vm.createContext({ console }); ctx.window = ctx;
-for (const f of ['cms-core.js', 'petition.js', 'lead.js', 'matter.js', 'lien.js', 'client.js', 'campaign.js', 'ledger.js', 'realty.js', 'order.js', 'support.js', 'care.js', 'claimant.js', 'estate.js', 'decree.js', 'mark.js', 'closing.js', 'site.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f });
+for (const f of ['cms-core.js', 'petition.js', 'lead.js', 'matter.js', 'lien.js', 'client.js', 'campaign.js', 'ledger.js', 'realty.js', 'order.js', 'support.js', 'care.js', 'claimant.js', 'estate.js', 'decree.js', 'mark.js', 'closing.js', 'lemon.js', 'site.js', 'talent.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f });
 const { SYSTEMS, Store, grade } = ctx.CMSCore;
 let bad = 0; const fail = (m) => { bad++; console.log('  FAIL ' + m); };
 const act = (sys, o, r, label) => { const a = sys.objects[o].actions.find((x) => x.label === label); if (!a) throw new Error('no action ' + label); if (a.when && !a.when(r.s.get(o, r.id))) throw new Error('action not offered: ' + label); let form = null; a.run({ store: r.s, D: r.s.D, toast() {}, open() {}, form: (f) => { form = f; } }, r.s.get(o, r.id)); return form; };
@@ -115,5 +115,15 @@ const worded = ([id, t, type, rid, body]) => {
 for (const x of FAIR) { const r = worded(x); if (!r.n || r.score !== 100) fail(`${x[0]} ${x[1]}: a fair answer scored ${r.score} (${r.lost || 'nothing to reword'}): “${x[4]}”`); }
 for (const x of WRONG) { const r = worded(x); if (!r.n || r.score === 100) fail(`${x[0]} ${x[1]}: a mistake cost nothing: “${x[4]}”`); }
 console.log(`${FAIR.length} fair wordings and ${WRONG.length} mistakes in words graded.`);
+// every task has both endings ("What happened next")
+{ const w = {}; new Function('window', fs.readFileSync(path.join(process.cwd(), 'simulators/cms/outcomes.js'), 'utf8'))(w);
+  for (const [id, s] of Object.entries(SYSTEMS)) s.tasks.forEach((t, i) => { const o = (w.CMS_OUTCOMES[id] || [])[i]; if (t.id !== i + 1 || !o || o.length !== 2 || !o.every((x) => x && x.length > 15)) fail(`${id} task ${t.id}: needs its two endings in simulators/cms/outcomes.js`); }); }
+// every system is a tool on the Training Hub (beside CASE CIRCLE and RING CIRCLE), on the landing page, and one a lesson can open
+const page = (f) => fs.readFileSync(path.join(process.cwd(), f), 'utf8'), hub = page('programs.html'), front = page('index.html'), tools = page('decks/practice-tools.js');
+for (const id of Object.keys(SYSTEMS)) {
+    if (!hub.includes(`class="sim-banner" href="/simulators/${id}-circle.html"`)) fail(`${id}: no banner on the Training Hub (programs.html)`);
+    if (!front.includes(`<li><b>${id.toUpperCase()} CIRCLE</b>`)) fail(`${id}: not in the toolkit on the landing page (index.html)`);
+    if (!tools.includes(`/simulators/${id}-circle.html`)) fail(`${id}: not in decks/practice-tools.js`);
+}
 if (bad) { console.log(`${bad} failure(s).`); process.exit(1); }
 console.log('Client management simulators: every answer key holds.');

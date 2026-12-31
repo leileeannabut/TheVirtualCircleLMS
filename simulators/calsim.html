@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calendaring Sims — The Virtual Circle VA Bootcamp</title>
+<title>Schedule Board — The Virtual Circle VA Bootcamp</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -148,7 +148,7 @@ async function gsList(only) {
     // below (wrapping on narrower screens), and for trainers one line at the foot with their links (Trainee Evaluations,
     // Recent results, Earlier scheduler scores) — no separate buttons row above the cards: it repeated that line.
     root.innerHTML = `<div style="max-width:1720px;margin:0 auto;padding:24px 24px 40px">
-        <h1 style="margin:0 0 6px;color:#102a78;font-size:28px">📅 Calendaring Sims</h1>
+        <h1 style="margin:0 0 6px;color:#102a78;font-size:28px">📅 Schedule Board</h1>
         <p style="margin:0 0 20px;color:#475569">Build the week in a Google Calendar look-alike, run the automated review under the attorney’s rules and get instant AI feedback. Your scores are saved to your record.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px">
         ${TRACKS.map(t => `<div class="card" style="padding:18px;display:flex;flex-direction:column;gap:10px">${kicker(t.where)}
