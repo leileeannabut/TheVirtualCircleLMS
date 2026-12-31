@@ -196,6 +196,8 @@ function stopLiveDataPolling() {
 function startHeartbeat() {
     stopHeartbeat(); // idempotent — never run two intervals at once
 
+    // 🟢 which page, how far, and whether it is in use (presence.js), sent with this heartbeat
+    if (!document.getElementById('tvc-presence') && window.top === window) { const s = document.createElement('script'); s.id = 'tvc-presence'; s.src = '/presence.js'; document.head.appendChild(s); }
     const sendHeartbeat = () => {
         const session = getSession();
         if (!session) { stopHeartbeat(); return; }
@@ -204,7 +206,7 @@ function startHeartbeat() {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             credentials: 'include',
-            body: JSON.stringify({ fullName: session.fullName || session.username, currentCase: __currentViewLabel })
+            body: JSON.stringify({ fullName: session.fullName || session.username, currentCase: __currentViewLabel, ...(window.TVCPresence ? { presence: window.TVCPresence.now() } : {}) })
         })
         .then(response => {
             if (response.ok) return null;
@@ -232,6 +234,7 @@ function startHeartbeat() {
         });
     };
 
+    window.__sendHeartbeat = sendHeartbeat;
     sendHeartbeat(); // fire immediately so the row exists right after login/refresh
     heartbeatIntervalId = setInterval(sendHeartbeat, HEARTBEAT_INTERVAL_MS);
 
@@ -251,6 +254,7 @@ function stopHeartbeat() {
         clearInterval(heartbeatIntervalId);
         heartbeatIntervalId = null;
     }
+    delete window.__sendHeartbeat;
     if (__heartbeatVisibilityHandler) {
         document.removeEventListener('visibilitychange', __heartbeatVisibilityHandler);
         __heartbeatVisibilityHandler = null;
@@ -362,11 +366,12 @@ async function loadOverviewStats() {
         const rows = await res.json().catch(() => null);
         if (Array.isArray(rows)) {
             const onlineEl = document.getElementById('admin-stat-online');
-            if (onlineEl) onlineEl.textContent = rows.length;
+            const here = rows.filter(r => r.status === 'online').length;   // (the server says who is using a page right now: functions/_presence.js)
+            if (onlineEl) onlineEl.textContent = here;
 
             const approvedCount = __usersCache.filter(u => u.status === 'Approved').length;
             const offlineEl = document.getElementById('admin-stat-offline');
-            if (offlineEl) offlineEl.textContent = Math.max(0, approvedCount - rows.length);
+            if (offlineEl) offlineEl.textContent = Math.max(0, approvedCount - here);
         }
     } catch (e) { /* leave whatever was last shown */ }
 
@@ -633,13 +638,13 @@ async function loadMonitoringData() {
 function renderMonitoring(rows) {
     const container = document.getElementById('monitoring-online-list');
     if (!container) return;
-    const toolbar = `<div class="pa-toolbar"><button class="btn-primary" onclick="loadMonitoringData()">↻ Refresh</button><button class="btn-ghost" onclick="paExpandAll(true, 'monitoring-online-list')">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false, 'monitoring-online-list')">Collapse all</button></div>`;
+    const toolbar = `<div class="pa-toolbar"><button class="btn-primary" onclick="loadMonitoringData()">↻ Refresh</button><a class="btn-primary" href="/live.html">See what trainees are doing</a><button class="btn-ghost" onclick="paExpandAll(true, 'monitoring-online-list')">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false, 'monitoring-online-list')">Collapse all</button></div>`;
     if (rows.length === 0) { container.innerHTML = toolbar + '<p class="pa-empty">No one is currently online.</p>'; return; }
 
     const isOpen = (key) => __paOpen.has(key) ? __paOpen.get(key) : true;
     const byName = (a, b) => String(a.full_name || a.username).localeCompare(String(b.full_name || b.username));
-    const ago = r => monSecondsAgo(r.last_seen);
-    const live = r => { const s = ago(r); return s !== null && s <= MON_GRACE_SECONDS; };
+    const ago = r => r.ago == null ? monSecondsAgo(r.last_seen) : r.ago;
+    const live = r => r.status === 'online';
     const trainers = rows.filter(r => r.user_type === 'Admin').sort(byName);
     const trainees = rows.filter(r => r.user_type !== 'Admin').sort(byName);
 
@@ -648,8 +653,8 @@ function renderMonitoring(rows) {
         return `<tr>
             <td class="pa-who"><div class="pa-name">${escapeHtml(r.full_name || r.username)}</div></td>
             <td>${escapeHtml(r.username)}</td>
-            <td>${r.current_case ? `<span class="pa-prog">${escapeHtml(r.current_case)}</span>` : '<span class="pa-none">Nothing recorded</span>'}</td>
-            <td><span class="mc-pill ${on ? 'approved' : 'pending'}">${on ? '● Online' : 'Away'}</span></td>
+            <td>${r.label || r.current_case ? `<span class="pa-prog">${escapeHtml(r.label || r.current_case)}</span>${r.step ? `<div class="mc-sub">${escapeHtml(r.step)}</div>` : ''}` : '<span class="pa-none">Nothing recorded</span>'}</td>
+            <td><span class="mc-pill ${on ? 'approved' : 'pending'}">${on ? '● Online' : r.status === 'idle' ? 'Page open, not in use' : 'Away'}</span></td>
             <td class="mc-sub" title="${escapeHtml(r.last_seen || '')} UTC">${monAgoText(s)}</td>
         </tr>`;
     };
@@ -2542,9 +2547,9 @@ function mcGo(tab) {
 }
 
 // ===== Program Access: who can open which program (functions/api/topics.js) =====
-// 🙋 Access Requests first: every trainee's request to open a program, waiting for an admin, as a table with Approve / Deny
-// (the same queue Virtual Circle Training Hub shows an admin). Then each trainee's programs, with the four ways an admin changes
-// one: Grant (open it), Revoke (close it: the trainee can ask again), ⏸ Suspend (pause it: no opening it, no asking again)
+// 💳 Pay per view: a Suite opens when it is paid for, never by a grant. 🙋 Access Requests shows only requests left from before that rule
+// (the same queue Virtual Circle Training Hub shows an admin). Then each trainee's programs, with the ways an admin changes
+// one: Mark completed, Revoke (close it; only the Master Account can undo that), ⏸ Suspend (pause it)
 // and ▶ Restore (give back what they had, Completed included).
 let __paTopics = [], __paAccess = [];
 // 📊 how each trainee is using the platform (functions/api/trainee-usage.js), and the lesson titles to name what they opened
@@ -2570,7 +2575,7 @@ async function loadProgramAccess() {
 }
 const PA_HIDDEN = ['REVISED CM TRAINING', 'REVISED EA PA TRAINING', 'CALENDAR MANAGEMENT TRAINING'];   // keep in step with ARCHIVED_TOPICS in programs.html (same list; a different name because programs.html loads app.js into the same global scope)
 // the programs' names as Virtual Circle Training Hub shows them (PROGRAM_NAMES in programs.html)
-const PA_NAMES = { 'LEMON LAW': 'Lemon Law Suite', 'CUSTOMER SUPPORT': 'Customer Support Suite', 'ECOMMERCE': 'E-commerce Suite', 'MEDICAL VA': 'Medical VA Suite', 'AGENTIC AI': 'Agentic AI Suite', 'STANDARD TRAINING': 'Legal VA Foundational Suite', 'CM TRAINING': 'Case Management Suite', 'REVISED CM TRAINING': 'Revised Case Management Suite', 'PROPERTY DAMAGE': 'Property Damage Claims Suite', 'MEDSUM AND DEMAND': 'Medsum & Demand Suite', 'LIEN NEGOTIATION': 'Lien Negotiator Suite', 'SETTLEMENTS CLOSING': 'Closing Specialist Suite', 'HEALTH SUBRO': 'Health Subro Suite', 'LIEN VERIFICATION': 'Lien Verification Suite', 'IMMIGRATION LAW': 'Immigration Law Suite', 'EA  PA TRAINING-OUTSOURCED MANP': 'Executive/Personal Assistant Suite', 'REAL ESTATE LAW': 'Real Estate Law Suite', 'CLIENT INTERVIEW PREP': 'Client Matching Essentials Suite', 'SOCIAL MEDIA MANAGEMENT': 'Social Media Management Suite', 'BOOKKEEPING': 'Bookkeeping Suite', 'WEBSITE MANAGEMENT': 'Website Management Suite', 'LEAD GENERATION OUTREACH': 'Lead Generation & Outreach Suite', 'AUTOMATION UPSKILL': 'Automation Upskill Suite' };
+const PA_NAMES = { 'LEMON LAW': 'Lemon Law Suite', 'CUSTOMER SUPPORT': 'Customer Support Suite', 'ECOMMERCE': 'E-commerce Suite', 'MEDICAL VA': 'Medical VA Suite', 'RECRUITMENT AND HR': 'Recruitment & HR Suite', 'AGENTIC AI': 'Agentic AI Suite', 'STANDARD TRAINING': 'Legal VA Foundational Suite', 'CM TRAINING': 'Case Management Suite', 'REVISED CM TRAINING': 'Revised Case Management Suite', 'PROPERTY DAMAGE': 'Property Damage Claims Suite', 'MEDSUM AND DEMAND': 'Medsum & Demand Suite', 'LIEN NEGOTIATION': 'Lien Negotiator Suite', 'SETTLEMENTS CLOSING': 'Closing Specialist Suite', 'HEALTH SUBRO': 'Health Subro Suite', 'LIEN VERIFICATION': 'Lien Verification Suite', 'IMMIGRATION LAW': 'Immigration Law Suite', 'EA  PA TRAINING-OUTSOURCED MANP': 'Executive/Personal Assistant Suite', 'REAL ESTATE LAW': 'Real Estate Law Suite', 'CLIENT INTERVIEW PREP': 'Client Matching Essentials Suite', 'SOCIAL MEDIA MANAGEMENT': 'Social Media Management Suite', 'BOOKKEEPING': 'Bookkeeping Suite', 'WEBSITE MANAGEMENT': 'Website Management Suite', 'LEAD GENERATION OUTREACH': 'Lead Generation & Outreach Suite', 'AUTOMATION UPSKILL': 'Automation Upskill Suite' };
 const paName = (key) => PA_NAMES[key] || ((__paTopics.find(t => t.key === key) || {}).name) || key;
 const paIsSuspended = (st) => String(st || '').startsWith('Suspended');
 const paPillClass = (st) => paIsSuspended(st) ? 'suspended' : st === 'Free' ? 'approved' : String(st || '').toLowerCase();
@@ -2640,7 +2645,7 @@ function paUsageHtml(u) {
         : '<div class="pa-on none">Has not opened a lesson yet.</div>';
     const n = (v, one, many) => `<span>${Number(v) || 0} ${(Number(v) || 0) === 1 ? one : many}</span>`;
     return `<div class="pa-usage"><div class="pa-act ${cls}"><span class="pa-dot" aria-hidden="true"></span>${escapeHtml(act)}</div>${on}`
-        + `<div class="pa-counts">${n(x.lessons_opened, 'lesson opened', 'lessons opened')}${n(x.submissions, 'piece of work handed in', 'pieces of work handed in')}${n(x.sim_runs, 'simulator run', 'simulator runs')}${x.tools_opened ? n(x.tools_opened, 'tool opened', 'tools opened') : ''}</div></div>`;
+        + `<div class="pa-counts">${n(x.lessons_opened, 'lesson opened', 'lessons opened')}${n(x.submissions, 'piece of work handed in', 'pieces of work handed in')}${n(x.checks, 'Knowledge Check taken', 'Knowledge Checks taken')}${n(x.sim_runs, 'simulator run', 'simulator runs')}${x.tools_opened ? n(x.tools_opened, 'tool opened', 'tools opened') : ''}</div></div>`;
 }
 let __paShow = 'all', __paSort = 'name';
 function paSetView(which, v) { if (which === 'show') __paShow = v; else __paSort = v; renderProgramAccess(); }
@@ -2652,7 +2657,7 @@ function renderAccessRequests() {
     const pending = __paAccess.filter(a => a.status === 'Pending').sort((a, b) => String(a.requested_at || '').localeCompare(String(b.requested_at || '')));
     updateAccessRequestBadge(pending.length);
     const head = `<div class="mc-section-sub">🙋 Access Requests <span class="admin-nav-badge">${pending.length || ''}</span></div>`;
-    if (!pending.length) { box.innerHTML = head + '<p style="font-size:16px;font-weight:600;color:#334155;margin:0 0 16px;">No requests waiting. A Suite paid online unlocks by itself and never waits here. Only a request made by hand from Virtual Circle Training Hub shows up here.</p>'; return; }
+    if (!pending.length) { box.innerHTML = ''; return; }   // nobody asks any more (a Suite opens when it is paid for): only old requests show here
     box.innerHTML = head + `<div class="mc-table-wrap"><table class="mc-table">
         <thead><tr><th>Trainee</th><th>Username</th><th>Program / tool</th><th>Requested</th><th style="text-align:right;">Decision</th></tr></thead>
         <tbody>${pending.map(a => {
@@ -2705,6 +2710,7 @@ function renderProgramAccess() {
     const paBy = (u, key) => { const r = rowOf.get(u.username + '|' + key); const by = r && r.decided_by ? String(r.decided_by) : '';
         return by ? `<div class="mc-sub" style="margin-top:3px;">${/^PayMongo refund/.test(by) ? '↩ refunded online' : /^PayMongo/.test(by) ? '🌐 paid online, unlocked by itself' : /^Promo/.test(by) ? '🎁 promo' : 'by ' + escapeHtml(by)}${/^PayMongo/.test(by) ? `<br><span title="${escapeHtml(by)}">${escapeHtml(by.replace(/^PayMongo( refund)? \(auto: (.*)\)$/, '$2'))}</span>` : ''}</div>` : ''; };
     const btn = (cls, label, u, key, action) => `<button class="${cls}" onclick="paSet('${escapeHtml(u.username)}','${escapeHtml(key)}','${action}')">${label}</button>`;
+    const me = typeof getSession === 'function' ? getSession() : null, isBoss = !!me && me.username === 'MASTERLEI';
     const actionsFor = (u, key, st) => st === 'Free' ? '' : st === 'Approved' || st === 'Passed'
         ? (st === 'Approved' ? btn('btn-primary', 'Mark completed', u, key, 'MARK_PASSED') : '')
           + btn('btn-ghost', '⏸ Suspend', u, key, 'SUSPEND') + btn('btn-ghost btn-danger-ghost', 'Revoke', u, key, 'DENY')
@@ -2712,7 +2718,7 @@ function renderProgramAccess() {
         ? btn('btn-primary', '▶ Restore', u, key, 'RESTORE') + btn('btn-ghost btn-danger-ghost', 'Revoke', u, key, 'DENY')
         : st === 'Pending'
         ? btn('btn-primary', 'Approve', u, key, 'APPROVE') + btn('btn-ghost btn-danger-ghost', 'Deny', u, key, 'DENY')
-        : btn('btn-primary', 'Grant', u, key, 'GRANT');
+        : isBoss ? btn('btn-ghost', '↩ Undo revoke', u, key, 'GRANT') : '';   // (no Grant: a Suite opens when it is paid for. Only the Master Account can undo a revoke.)
     // a section opens the way it was left; with nothing recorded, the trainees' section is open;
     // while searching, every section with a match is open
     const isOpen = (key, dflt) => q ? true : (__paOpen.has(key) ? __paOpen.get(key) : dflt);
@@ -2794,7 +2800,7 @@ async function usersRevokedSweep() {
 window.usersRevokedSweep = usersRevokedSweep;
 async function paSet(username, topicKey, action) {
     const name = paName(topicKey);
-    if (action === 'DENY' && !confirm(`Revoke or deny ${username}'s access to ${name}?\n\nThey can request it again from Virtual Circle Training Hub.`)) return;
+    if (action === 'DENY' && !confirm(`Revoke or deny ${username}'s access to ${name}?\n\nA revoked Suite opens again only with a new payment, or if the Master Account undoes it.`)) return;
     if (action === 'SUSPEND' && !confirm(`Suspend ${username}'s access to ${name}?\n\nThey can't open it (or ask for it again) until you restore it. Nothing of theirs is removed.`)) return;
     try {
         const r = await postJson('/api/topics', { action, topicKey, traineeUsername: username });

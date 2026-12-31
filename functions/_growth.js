@@ -62,7 +62,7 @@ export const NURTURE_DEFAULT = {
     cap: 100,
     templates: [
         { subject: 'Welcome, {{first_name}}: your VA path starts here', body: 'Hi {{first_name}},\n\nThanks for your interest in {{site_name}}. It is a self-paced bootcamp that trains virtual assistants for law firms and busy executives: you learn the real work, practise it on simulators and get instant AI feedback on every activity.\n\nNot sure where to start? Take the 3-question quiz and see the Suite that fits you:\n{{link}}\n\n{{offer}}\n\nSee you inside,\nThe Virtual Circle team' },
-        { subject: 'The Suites, and the one that fits you', body: 'Hi {{first_name}},\n\nEvery niche is its own Suite: lessons, recorded lectures and practice activities. A few of them:\n\n{{programs}}\n\nPay per Suite, or unlock every Suite at once with the Full Suite.\n\nFind your fit: {{link}}\n\nThe Virtual Circle team' },
+        { subject: 'The Suites, and the one that fits you', body: 'Hi {{first_name}},\n\nEvery niche is its own Suite: lessons, story videos and practice activities. A few of them:\n\n{{programs}}\n\nPay per Suite, or unlock every Suite at once with the Full Suite.\n\nFind your fit: {{link}}\n\nThe Virtual Circle team' },
         { subject: 'How the practice works (no waiting for a trainer)', body: 'Hi {{first_name}},\n\nOn {{site_name}} you practise the tools a firm hands its VAs: an email inbox, calendaring, docketing, records requests and e-filing in REALeX, AI mock calls in RING CIRCLE and mock case files in CASE CIRCLE. Every activity gets instant feedback, and every finished Suite earns a certificate with a public code.\n\nStart when you are ready: {{link}}\n\n{{offer}}\n\nThe Virtual Circle team' },
         { subject: '{{first_name}}, ready to start?', body: 'Hi {{first_name}},\n\nThis is our last note in this series. If you would like to become a virtual assistant at your own pace, from home, registration takes a few minutes:\n{{link}}\n\n{{offer}}\n\nWishing you the best,\nThe Virtual Circle team' }
     ]
@@ -75,7 +75,7 @@ export const DEFAULTS = {
     canonical_url: '',          // e.g. https://www.yourdomain.com (blank: the address the request came in on)
     google_verification: '',    // the content="…" of Google Search Console's HTML-tag method
     bing_verification: '',      // the content="…" of Bing Webmaster Tools' msvalidate.01 tag
-    share_image: '/img/virtual-circle-logo.jpg',
+    share_image: '/img/share-card.jpg',   // 1200×630: what Messenger, Facebook, LinkedIn and WhatsApp show when a page's link is pasted
     ai_crawlers: true,          // allow GPTBot, ClaudeBot, PerplexityBot, Google-Extended, … in robots.txt
     indexnow: true,             // ping IndexNow (Bing, Yandex, Seznam, …) when a funnel or article is published
     default_funnel: '',         // the funnel the posts and emails link to (blank: /start, the quiz)
@@ -280,7 +280,7 @@ export async function activeOffer(db) {
         await db.prepare(`CREATE TABLE IF NOT EXISTS payment_settings (key TEXT PRIMARY KEY, value TEXT, updated_by TEXT, updated_at TEXT)`).run();
         await db.prepare(`CREATE TABLE IF NOT EXISTS promo_claims (username TEXT PRIMARY KEY, item TEXT NOT NULL, claimed_at TEXT DEFAULT (datetime('now')))`).run();
         const l = await launchState(db);
-        if (l.on) return { kind: 'launch', endsAt: l.endsAt, left: l.left, text: `Launch promo: the VA Foundational Suite is free for the first ${l.slots} trainees (${l.left} slot${l.left === 1 ? '' : 's'} left).` };
+        if (l.on) return { kind: 'launch', endsAt: l.endsAt, left: l.left, text: `Launch promo: the ${l.name} is free for the first ${l.slots} trainees (${l.left} slot${l.left === 1 ? '' : 's'} left).` };
     } catch (e) { /* no promo tables yet */ }
     try {
         await ensureGrowthTables(db);

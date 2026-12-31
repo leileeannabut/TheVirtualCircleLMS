@@ -42,8 +42,15 @@ const MR_CLOCK = (function () {
        here needs the two to agree. Everything else — the collection's own clock, the follow-up dates,
        the attorney's date, the request numbers — still runs on today either way. */
     const pinned = /(?:^|[?&])anchor=(authored|off|0)(?:&|$)/.test(location.search);
-    const shift = pinned ? 0 : Math.floor(days / 7) * 7;
-    return { system: sys, start, goal, shift, pinned, base: BASE, anchor: LR.add(BASE, shift) };
+    const today = Math.floor(days / 7) * 7;
+    // A collection already under way keeps the dates it was opened with, or the case file would move while the documents
+    // already delivered stayed where they were. (One saved before `shift` was kept: worked out from the day it was opened.)
+    const shiftOf = (s) => s.shift != null ? s.shift : s.startedOn ? Math.floor(Math.round((LR.toD(s.startedOn) - LR.toD(BASE)) / 86400000) / 7) * 7 : today;
+    let kept = null;
+    try { const who = String((window.Sim && Sim.session().username) || localStorage.getItem('TVC_SIM_USER') || '').trim().toLowerCase(), k = 'TVC_RECORDS_V1';
+        const s = JSON.parse(localStorage.getItem(who ? k + ':' + who : k) || localStorage.getItem(k) || 'null'); if (s && s.requests) kept = shiftOf(s); } catch (e) { /* a first run, or storage off */ }
+    const shift = pinned ? 0 : kept != null ? kept : today;
+    return { system: sys, start, goal, shift, today, shiftOf, pinned, base: BASE, anchor: LR.add(BASE, shift) };
 })();
 
 /* Every date in the case file, moved with the case. `d` takes the date as authored and gives the

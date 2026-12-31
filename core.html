@@ -206,7 +206,7 @@
             <b id="sy-door-title" style="font-size:15px;">Your administrator sign-in is hidden but not locked. Set ADMIN_DOOR to lock it.</b>
             <button type="button" id="sy-door-close" title="Hide this reminder on this browser" style="flex:none;border:1px solid #c9a227;background:#fff;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;cursor:pointer;color:#3b2f00;">Dismiss</button>
         </div>
-        <p id="sy-door-why" style="margin:8px 0 6px;">No public page links to the administrator sign-in any more, but anyone who knows or guesses its address can still open it and try passwords. A private door address closes that.</p>
+        <p id="sy-door-why" style="margin:8px 0 6px;">The home page has a small Admin link, and anyone can open the administrator sign-in and try passwords. A private door address closes that.</p>
         <ol style="margin:0 0 6px 20px;padding:0;list-style:decimal;">
             <li>Choose a long private word: at least <span id="sy-door-min">20</span> characters with at least <span id="sy-door-diff">8</span> different ones, using only letters, numbers and <code>- _ . ~</code> (no spaces). Several unrelated words joined with dashes work well. Treat it like a password and do not reuse one.</li>
             <li>In Cloudflare open <b>Workers &amp; Pages</b>, this project, <b>Settings</b>, <b>Variables and Secrets</b>. Press <b>Add</b>, choose type <b>Secret</b>, name it <code>ADMIN_DOOR</code>, paste your word as the value, and save.</li>
@@ -319,7 +319,6 @@
                             <label style="font-size:10px;font-weight:800;text-transform:uppercase;color:#334155;">Duration</label><br>
                             <select id="alert-duration-select" style="width:100%;padding:9px;border-radius:6px;border:1px solid #e2e8f0;font-size:12px;margin-top:6px;">
                                 <option value="0">Until manually stopped</option>
-                                <option value="15">15 seconds</option>
                                 <option value="30">30 seconds</option>
                                 <option value="60">1 minute</option>
                                 <option value="300">5 minutes</option>

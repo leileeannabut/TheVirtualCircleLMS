@@ -41,7 +41,7 @@ export const PAGES = {
     '/simulators/lead-circle': 'Lead Circle', '/simulators/ledger-circle': 'Ledger Circle', '/simulators/lemon-circle': 'Lemon Circle', '/simulators/lien-circle': 'Lien Circle',
     '/simulators/mark-circle': 'Mark Circle', '/simulators/matter-circle': 'Matter Circle', '/simulators/my-evaluations': 'My Feedback', '/simulators/order-circle': 'Order Circle',
     '/simulators/petition-circle': 'Petition Circle', '/simulators/realty-circle': 'Realty Circle', '/simulators/records': 'Records Chase', '/simulators/site-circle': 'Site Circle',
-    '/simulators/support-circle': 'Support Circle'
+    '/simulators/support-circle': 'Support Circle', '/simulators/talent-circle': 'Talent Circle'
 };
 export function cleanPath(v) {
     let p = String(v || '').toLowerCase().split(/[?#]/)[0];

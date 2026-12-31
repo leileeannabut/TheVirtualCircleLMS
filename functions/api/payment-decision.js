@@ -96,6 +96,7 @@ export async function onRequestPost({ request, env }) {
         const out = await decidePayment(env, p, DECISION_ACTIONS[link.action], { by: EMAIL_DECIDER, actor: EMAIL_DECIDER.split(' ')[0], via: 'email link',
             note: approve ? null : 'Not received (marked from the payment email)' });
         if (!out.ok) return msg('This payment was already decided', out.error + ' Nothing was changed.', 409);
+        if (approve && out.warning) return page('Payment recorded, still locked', `<p>The payment is recorded as Verified. ${esc(out.warning)}</p>${d.table}`);
         return approve
             ? page(isSessionItem(p) ? 'Confirmed' : 'Unlocked', `<p><b>${esc(p.item_label || p.item)}</b> is now ${isSessionItem(p) ? 'confirmed' : 'unlocked'} for ${esc(d.name)}. The payment is recorded as Verified in Finance.</p>${d.table}`)
             : page('Rejected', `<p>The payment is marked as not received. Nothing was unlocked. ${esc(d.name)} will see that it could not be confirmed.</p>${d.table}`);

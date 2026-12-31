@@ -1,6 +1,6 @@
 // 🎯 The work a trainee wants to do (not a routed endpoint; api/niche.js saves it, api/my-path.js builds their path from it).
 // Choosing a Suite opens its first lesson free: a real taste before paying. One Suite a person: the choice can be changed until
-// that lesson is opened. The free lesson is an ordinary single-lesson grant (trainee_lesson_access, decided_by SAMPLE_BY), so the
+// that lesson, its practice pack or its Knowledge Check is opened. The free lesson is an ordinary single-lesson grant (trainee_lesson_access, decided_by SAMPLE_BY), so the
 // paywall, the Hub and the admin's Program Access page treat it like any preview an admin gives.
 // Table (TRAINING_DB): trainee_niche (username PK, track ('' = not sure yet), slug, chosen_at)
 import { DECK_TRACKS, DECK_ORDER } from './_deck-tracks.js';
@@ -26,7 +26,7 @@ export const TASKS = {
     'BOOKKEEPING': T('ledger-circle', 'Ledger Circle', 2, 'Categorize the bank feed'), 'SOCIAL MEDIA MANAGEMENT': T('campaign-circle', 'Campaign Circle', 2, 'Schedule the approved posts'),
     'LEAD GENERATION OUTREACH': T('campaign-circle', 'Campaign Circle', 1, 'Add a lead from a Facebook ad'), 'WEBSITE MANAGEMENT': T('site-circle', 'Site Circle', 2, 'Proofread and send for approval'),
     'CUSTOMER SUPPORT': T('support-circle', 'Support Circle', 1, 'Turn a voicemail into a ticket'), 'ECOMMERCE': T('order-circle', 'Order Circle', 1, 'Add a new product'),
-    'MEDICAL VA': T('care-circle', 'Care Circle', 1, 'Add a new client')
+    'MEDICAL VA': T('care-circle', 'Care Circle', 1, 'Add a new client'), 'RECRUITMENT AND HR': T('talent-circle', 'Talent Circle', 1, 'Turn rough notes into a job ad')
 };
 export const lessonsOf = (track) => DECK_ORDER.filter((s) => DECK_TRACKS[s] === track);
 // the Suites that can be chosen: paid, and with more than one lesson (a one-lesson Suite's sample would be the whole Suite)
@@ -45,7 +45,7 @@ export async function chooseNiche(db, username, track) {
     const was = await nicheOf(db, username), slug = sampleOf(track);
     if (was && was.track === track) return { ok: true, track, slug };
     if (was && was.slug && await db.prepare(`SELECT 1 AS x FROM lesson_opens WHERE username = ? AND slug = ?`).bind(username, was.slug).first())
-        return { ok: false, status: 409, error: 'You have already opened your free lesson, so it stays in that Suite.' };
+        return { ok: false, status: 409, error: 'You have already started your free lesson, so it stays in that Suite.' };
     const now = new Date().toISOString();
     await db.prepare(`INSERT INTO trainee_niche (username, track, slug, chosen_at) VALUES (?, ?, ?, ?) ON CONFLICT(username) DO UPDATE SET track = excluded.track, slug = excluded.slug, chosen_at = excluded.chosen_at`)
         .bind(username, track, slug, now).run();

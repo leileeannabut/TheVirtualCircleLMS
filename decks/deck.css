@@ -182,6 +182,7 @@ body.embed .dk-bar { padding: 8px 12px; }
 .sl-video video { width: 1180px; height: 664px; max-height: none; }   /* our own videos: a full 16 by 9, no black bars */
 .sl-video small { font-size: 26px; font-weight: 700; color: var(--blue-mid); }
 .sl-callout { white-space: pre-line; }
+.sl-body.cols .sl-card:only-child { grid-column: 1 / -1; }   /* a card on its own uses the whole width */
 
 /* 🎬 the narrated video lesson: captions over the slide, and the big start button */
 #dk-caption { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(900px, calc(100% - 32px)); z-index: 5;
@@ -250,7 +251,9 @@ body.embed .dk-bar { padding: 8px 12px; }
 .reader .sl-go-note { font-size: 14px; }
 .reader .sl-video { gap: 8px; } .reader .sl-video iframe, .reader .sl-video video { width: 100%; height: auto; max-height: none; border-radius: 12px; } .reader .sl-video small { font-size: 14px; }
 .reader .dk-name { display: none; } .reader .dk-tools { margin-left: auto; }
-.reader #dk-caption { position: fixed; bottom: 70px; }
+.reader .sl .sl-p, .reader .sl .sl-callout, .reader .sl .sl-card { overflow-wrap: anywhere; }
+.reader #dk-caption { position: fixed; bottom: 70px; padding-right: 116px; }   /* the Help button sits at the right */
+@media (orientation: landscape) { .reader .sl { padding-left: max(28px, 6vw); padding-right: max(28px, 6vw); } .reader .sl-video video, .reader .sl-video iframe { width: auto; max-width: 100%; height: calc(100dvh - 140px); aspect-ratio: 16 / 9; } }
 @media (max-width: 640px) and (orientation: portrait) { .dk-app { height: 100dvh; } #dk-resume { top: 10px; } }
 
 /* 🖼 pictures (decks/figures.js): everything in em, so deck.js shrinks a picture as one with --k */

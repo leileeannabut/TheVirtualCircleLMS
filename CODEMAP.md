@@ -159,6 +159,8 @@ One system per niche on one engine; see SIMULATORS.md.
 | `simulators/support-circle.html` | 31 | Shell page for that system. |
 | `simulators/cms/care.js` | 124 | Care Circle (Medical VA): the same, with paperwork, claims and invoices. |
 | `simulators/care-circle.html` | 31 | Shell page for that system. |
+| `simulators/cms/talent.js` | 182 | Talent Circle (Recruitment & HR): the same, with openings, references, offers, employees and their requests. |
+| `simulators/talent-circle.html` | 31 | Shell page for that system. |
 | `simulators/cms/claimant.js` | 125 | Claimant Circle (Mass Tort): the same, with campaigns and records. |
 | `simulators/claimant-circle.html` | 31 | Shell page for that system. |
 | `simulators/cms/estate.js` | 130 | Estate Circle (Estate Planning): the same, with roles and property. |

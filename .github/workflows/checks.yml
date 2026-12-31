@@ -32,6 +32,8 @@ jobs:
         run: node .github/scripts/batch.mjs
       - name: Registering (any password of 8+ characters; a trainee is let in at sign-up with no approval step and signs in at once; an Admin sign-up from the public is refused; the anti-abuse checks)
         run: node --no-warnings .github/scripts/registration.mjs
+      - name: New registration email (to the owner, logged, capped, never breaks a sign-up)
+        run: node --no-warnings .github/scripts/signup-notify.mjs
       - name: What a brand-new account can touch (its own daily AI allowance; why a sign-up was held; declining several at once)
         run: node --no-warnings .github/scripts/signup-guards.mjs
       - name: Choosing a password (a new trainer sets their first one; Forgot password resets with username + registered email; the account stays approved)
@@ -54,6 +56,8 @@ jobs:
         run: node --no-warnings .github/scripts/ledger-mock.mjs
       - name: VAult finds the portal by itself (PORTAL_URL blank on workers.dev)
         run: node apps/vault/tests/portal-address.cjs
+      - name: People across the apps (a practice score reaches the right account, a revoked trainee is out everywhere)
+        run: node --no-warnings .github/scripts/people.mjs
       - name: Help Chat (bot with the learner's own record and lessons, payment hand-offs to a person, take over and hand back, privacy)
         run: node --no-warnings .github/scripts/chat.mjs
       - name: Knowledge Checks (server-side questions and grading, lesson locks, saved to the learner's record)
@@ -62,6 +66,8 @@ jobs:
         run: node .github/scripts/lessons-practice.mjs
       - name: Quick checks inside the lessons, and no answer given away by its length
         run: node .github/scripts/quick-checks.mjs
+      - name: Story lessons (every clue found once, every choice replies, the message can be written)
+        run: node .github/scripts/story-lessons.mjs
       - name: The training videos (each has its captions, is locked, and plays on an iPhone), and no old outside files
         run: node --no-warnings .github/scripts/own-videos.mjs
       - name: Pictures and parts inside the lessons (every lesson has a picture, long lessons are in parts, no crowded slide)
@@ -192,6 +198,14 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
         run: node .github/scripts/lesson-player.cjs
+      - name: Videos on the full screen, a phone turned round, and the keyboard in the Knowledge Check
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/lesson-turning.cjs
+      - name: Story lessons played by a learner (choices, clue lights, the message, read-aloud), on a computer and a phone
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/story-player.cjs
       - name: The practice simulators on a phone in Manila (dates, exact answers, a refresh, marking offline, forms that fit, each person's own docket)
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
@@ -232,6 +246,20 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
         run: node .github/scripts/sim-identity.cjs
+  # The browser tests are in two jobs that run side by side, so that neither gets near its time limit.
+  smoke2:
+    name: Smoke test in a browser, part 2
+    runs-on: ubuntu-24.04   # (Playwright 1.56 has no Chromium for ubuntu-latest, now 26.04)
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/pw" playwright@1.56.1 jspdf@4.2.1
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
       - name: Client management simulators in a browser (a task worked by hand in each system, work kept per person, every screen on a computer and a phone)
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
@@ -260,6 +288,18 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
         run: node .github/scripts/gcal-trainee-side.cjs
+      - name: Practice work kept (replies, drafts and Records Chase are each person's own and survive a refresh; one press saves one result; the calendar on a phone)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/sim-kept.cjs
+      - name: Pause and Alert (both cover a trainee's screen on every kind of page and go away by themselves)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/live-cover.cjs
+      - name: Online now and trainee activity (who is really here, on which slide, and what they did after signing up)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node --no-warnings .github/scripts/online-now.cjs
       - name: Medical Records Requests (a produced request is a real records document and itemized bill, a PDF named the firm's way, filed into the case the trainee came from)
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules

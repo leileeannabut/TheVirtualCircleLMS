@@ -63,7 +63,7 @@ for (const s of agentic) check(!(await pw.lessonUnlocked(env, ann, s)), `${s} is
     seed(); check(price() === 19900 && !!d.prepare(`SELECT 1 FROM topics WHERE key = 'AGENTIC AI'`).get(), 'the first deploy adds the Agentic AI Suite at ₱199');
     // the first prices: ₱299 for each paid Suite with lessons (₱399 for the eight that got theirs later), ₱5,999 for the Full Suite, nothing for a free or an empty one
     const php = Object.fromEntries(d.prepare('SELECT item, php FROM prices').all().map((p) => [p.item, p.php]));
-    const LATER = ['BOOKKEEPING', 'SOCIAL MEDIA MANAGEMENT', 'WEBSITE MANAGEMENT', 'AUTOMATION UPSKILL', 'LEAD GENERATION OUTREACH', 'CLIENT INTERVIEW PREP', 'PROPERTY DAMAGE', 'REAL ESTATE LAW', 'CUSTOMER SUPPORT', 'ECOMMERCE', 'MEDICAL VA', 'LEMON LAW'];
+    const LATER = ['BOOKKEEPING', 'SOCIAL MEDIA MANAGEMENT', 'WEBSITE MANAGEMENT', 'AUTOMATION UPSKILL', 'LEAD GENERATION OUTREACH', 'CLIENT INTERVIEW PREP', 'PROPERTY DAMAGE', 'REAL ESTATE LAW', 'CUSTOMER SUPPORT', 'ECOMMERCE', 'MEDICAL VA', 'LEMON LAW', 'RECRUITMENT AND HR'];
     const paidTracks = [...new Set(Object.values(DECK_TRACKS))].filter((t) => t && !pw.FREE_TRACKS.includes(t));
     check(php.suite === 599900 && paidTracks.every((t) => php['topic:' + t] === (t === 'AGENTIC AI' ? 19900 : LATER.includes(t) ? 39900 : 29900)) && LATER.every((t) => slugsOf(t).length >= 3) && Object.keys(php).length === paidTracks.length + 1, 'the first deploy prices every paid Suite that has lessons, and the Full Suite');
     d.exec(`UPDATE prices SET php = 100 WHERE item = 'suite'; DELETE FROM prices WHERE item IN ('topic:LITIGATION', 'topic:BOOKKEEPING')`); seed();
@@ -100,7 +100,8 @@ check(!(await pw.lessonUnlocked(env, ann, ea[0])), 'another training stays locke
 
 // the Full Suite
 r = await call(bob, 'POST', { action: 'REQUEST_SUITE' });
-check(r.status === 200 && r.body.status === 'Pending', 'a trainee asks for the Full Suite (Pending)');
+check(r.status === 402, 'the Full Suite cannot be asked for: it opens when it is paid for');
+sql.exec(`INSERT INTO suite_access (trainee_username, status, requested_at) VALUES ('bob', 'Pending', datetime('now'))`);   // one left from before that rule
 check(!(await pw.suiteUnlocked(env, bob)), 'a Pending Full Suite opens nothing');
 r = await call(boss, 'POST', { action: 'DECIDE_SUITE', username: 'bob', status: 'Approved' });
 check(r.status === 403, 'an ordinary admin cannot approve the Full Suite');

@@ -194,6 +194,24 @@ check(sent.every((m) => m.To !== 'form@example.com') && leads().find((x) => x.em
 const mia2 = leads().find((x) => x.email === 'mia@example.com');
 r = await call(apiUnsub, null, 'GET', new URL(await g.unsubUrl(env, 'https://www.example.com', mia2)).pathname + new URL(await g.unsubUrl(env, 'https://www.example.com', mia2)).search);
 check(r.status === 200 && leads().find((x) => x.id === mia2.id).status === 'unsubscribed' && leads().find((x) => x.id === mia2.id).next_send_at === null, 'the signed unsubscribe link works');
+// one refused address is stopped and the rest still get theirs; two runs at once send each lead one email; a late lead's
+// next email waits its full gap
+{
+    sql.exec(`DELETE FROM growth_sends; DELETE FROM growth_leads`);
+    const add = (e) => sql.prepare(`INSERT INTO growth_leads (email, first_name, status, seq_step, consent_at, next_send_at, created_at) VALUES (?, 'Lee', 'active', 0, '2026-01-01', ?, ?)`).run(e, '2000-01-0' + (1 + leads().length) + 'T00:00:00.000Z', new Date(Date.now() - 20 * 86400000).toISOString());
+    ['bad@example.com', 'two@example.com', 'three@example.com'].forEach(add);
+    const got = [];
+    globalThis.fetch = async (url, init) => { const m = JSON.parse(init.body); await new Promise((r) => setTimeout(r, 5)); if (m.To === 'bad@example.com') return new Response('{"ErrorCode":300,"Message":"Invalid email"}', { status: 422 }); got.push(m.To); return new Response('{"ErrorCode":0}', { status: 200 }); };
+    const both = await Promise.all([jobs.runJob(env, 'nurture', { manual: true }), jobs.runJob(env, 'nurture', { manual: true })]);
+    const by = Object.fromEntries(leads().map((x) => [x.email, x]));
+    check(got.sort().join() === 'three@example.com,two@example.com', `each lead gets one email, though two runs came together and one address is refused (${got.join()}; ${both.map((b) => b.note).join(' | ')})`);
+    check(by['bad@example.com'].status === 'refused' && !by['bad@example.com'].next_send_at, 'the refused address is stopped');
+    check(Date.parse(by['two@example.com'].next_send_at) > Date.now() + 86400000, 'a late lead waits the full gap before the next email');
+    sql.exec(`DELETE FROM growth_sends; UPDATE growth_leads SET next_send_at = '2000-01-01T00:00:00.000Z', seq_step = 0, status = 'active'`);
+    globalThis.fetch = async () => { throw new Error('down'); };
+    out = await jobs.runJob(env, 'nurture', { manual: true });
+    check(out.status === 'error' && leads().every((x) => x.status === 'active' && x.seq_step === 0 && x.next_send_at), 'with the mail service down nobody loses their email: it is tried again later');
+}
 globalThis.fetch = realFetch;
 delete env.POSTMARK_SERVER_TOKEN; delete env.EMAIL_FROM;
 
@@ -207,10 +225,13 @@ check(out.status === 'ok' && art.length === 1 && art[0].status === 'draft', 'the
 
 // ---------- promo windows ----------
 const start = new Date(Date.now() - 60000).toISOString(), end = new Date(Date.now() + 3 * 86400000).toISOString();
-r = await call(apiGrowth, master, 'POST', '/api/growth', { action: 'WINDOW_ADD', kind: 'launch', startsAt: start, endsAt: end, slots: 20, label: 'Test launch' });
+r = await call(apiGrowth, master, 'POST', '/api/growth', { action: 'WINDOW_ADD', kind: 'launch', item: 'topic:CM TRAINING', startsAt: start, endsAt: end, slots: 20, label: 'Test launch' });
 const ps = Object.fromEntries(sql.prepare(`SELECT key, value FROM payment_settings`).all().map((x) => [x.key, x.value]));
 check(r.status === 200 && ps.promo_start && ps.promo_slots === '20' && sql.prepare(`SELECT state FROM growth_windows`).get().state === 'active', 'a launch window starting now switches the launch promo on (setLaunch)');
-r = await call(apiGrowth, master, 'POST', '/api/growth', { action: 'WINDOW_ADD', kind: 'launch', startsAt: start, endsAt: end });
+check(ps.promo_ends === end && ps.promo_item === 'topic:CM TRAINING', 'it ends at the window\'s own minute and gives away the Suite picked');
+r = await call(apiGrowth, master, 'POST', '/api/growth', { action: 'WINDOW_ADD', kind: 'launch', item: 'topic:VA FOUNDATIONS', startsAt: new Date(Date.now() + 9 * 86400000).toISOString(), endsAt: new Date(Date.now() + 10 * 86400000).toISOString() });
+check(r.status === 400, 'a window cannot give away a Suite that is already free');
+r = await call(apiGrowth, master, 'POST', '/api/growth', { action: 'WINDOW_ADD', kind: 'launch', item: 'topic:CM TRAINING', startsAt: start, endsAt: end });
 check(r.status === 409, 'an overlapping launch window is refused');
 r = await call(apiGrowth, master, 'POST', '/api/growth', { action: 'WINDOW_ADD', kind: 'referral', code: 'ZZZZZZ', startsAt: start, endsAt: end });
 check(r.status === 400, "a referral window needs a paying member's code");

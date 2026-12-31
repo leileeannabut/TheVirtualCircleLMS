@@ -1,10 +1,10 @@
 // 🟢 Who's online (admins, on the Virtual Circle Training Hub): a pill beside the announcement's ✏️ Edit that counts who is signed in
 // right now, and opens a panel listing them in two groups: Trainers, then Trainees, each by name. The data is
-// GET /api/heartbeat (admins only), the same list as Master Control's Monitoring tab: a row whose page last checked in within
-// the server's grace window (HEARTBEAT_GRACE_SECONDS in functions/_utils.js, 150 s) counts as online. The count refreshes
+// GET /api/heartbeat (admins only), the same list as Master Control's Monitoring tab: someone counts as online while they are
+// really using a page (functions/_presence.js); a page left open and not used is counted apart. The count refreshes
 // every 30 seconds, and the open panel with it.
 (function () {
-    const GRACE = 150, EVERY = 30000;
+    const EVERY = 30000;
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const secsAgo = v => { if (!v) return null; const d = new Date(String(v).replace(' ', 'T') + (/[zZ]|[+-]\d\d:?\d\d$/.test(String(v)) ? '' : 'Z')); return isNaN(d) ? null : Math.max(0, Math.round((Date.now() - d) / 1000)); };
     const agoText = s => s === null ? '' : s < 60 ? 'just now' : Math.floor(s / 60) + ' min ago';
@@ -35,21 +35,22 @@
     #on-pop .on-none { padding: 4px 16px 10px; font-size: 12.5px; color: #64748b; }
     @media (prefers-reduced-motion: reduce) { #on-btn i::after { animation: none; opacity: 0; } }`;
 
-    const live = r => { const s = secsAgo(r.last_seen); return s !== null && s <= GRACE; };
-    const item = r => `<li><span class="n">${esc(r.full_name || r.username)}</span><span class="w" title="${esc(r.current_case || '')}">${esc(r.current_case || agoText(secsAgo(r.last_seen)))}</span></li>`;
+    const live = r => r.status === 'online', idle = r => r.status === 'idle';   // (said by the server: functions/_presence.js)
+    const item = r => `<li><span class="n">${esc(r.full_name || r.username)}</span><span class="w" title="${esc([r.label || r.current_case, r.step].filter(Boolean).join(' · '))}">${esc([r.label || r.current_case, r.step].filter(Boolean).join(' · ') || agoText(r.ago))}</span></li>`;
     const byName = (a, b) => String(a.full_name || a.username).localeCompare(String(b.full_name || b.username));
 
     function panelHtml() {
-        const on = rows.filter(live), trainers = on.filter(r => r.user_type === 'Admin').sort(byName), trainees = on.filter(r => r.user_type !== 'Admin').sort(byName);
-        return `<div class="on-head"><b><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg>Online now</b><a href="/core.html#monitoring">Monitoring →</a><button type="button" class="on-x" aria-label="Close">✕</button></div>
+        const on = rows.filter(live), quiet = rows.filter(idle).sort(byName), trainers = on.filter(r => r.user_type === 'Admin').sort(byName), trainees = on.filter(r => r.user_type !== 'Admin').sort(byName);
+        return `<div class="on-head"><b><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg>Online now</b><a href="/live.html">See what they are doing →</a><button type="button" class="on-x" aria-label="Close">✕</button></div>
             <h4><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3.5" width="18" height="11" rx="1.5"/><path d="M8 21l4-6.5 4 6.5"/></svg>Admins <span>${trainers.length}</span></h4>${trainers.length ? `<ul>${trainers.map(item).join('')}</ul>` : '<p class="on-none">No admin is online.</p>'}
-            <h4><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 9.5-10-5-10 5 10 5z"/><path d="M6 11.5V16c3.5 2.4 8.5 2.4 12 0v-4.5M22 9.5v5"/></svg>Trainees <span>${trainees.length}</span></h4>${trainees.length ? `<ul>${trainees.map(item).join('')}</ul>` : '<p class="on-none">No trainee is online.</p>'}`;
+            <h4><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 9.5-10-5-10 5 10 5z"/><path d="M6 11.5V16c3.5 2.4 8.5 2.4 12 0v-4.5M22 9.5v5"/></svg>Trainees <span>${trainees.length}</span></h4>${trainees.length ? `<ul>${trainees.map(item).join('')}</ul>` : '<p class="on-none">No trainee is online.</p>'}
+            ${quiet.length ? `<h4>Page open, not in use <span>${quiet.length}</span></h4><ul>${quiet.map(item).join('')}</ul>` : ''}`;
     }
     function draw() {
         const btn = document.getElementById('on-btn'), pop = document.getElementById('on-pop'); if (!btn) return;
         const on = rows.filter(live), t = on.filter(r => r.user_type === 'Admin').length;
         btn.innerHTML = `<i aria-hidden="true"></i>${on.length} online`;
-        btn.title = `${t} admin${t === 1 ? '' : 's'} and ${on.length - t} trainee${on.length - t === 1 ? '' : 's'} signed in now. Click to see who.`;
+        btn.title = `${t} admin${t === 1 ? '' : 's'} and ${on.length - t} trainee${on.length - t === 1 ? '' : 's'} using the site now. Click to see who.`;
         if (pop && !pop.hidden) pop.innerHTML = panelHtml();
     }
     async function load() {

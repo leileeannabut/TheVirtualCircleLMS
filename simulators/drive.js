@@ -68,16 +68,20 @@ function parentOf(addr) {
     const i = Number(bits.pop());
     return { list: bits.length ? at(bits.join('.')).children : tree, i };
 }
-function setName(addr, v) { const n = at(addr); if (n) n.name = v; }
-function addSub(addr) { const n = at(addr); if (n) { n.children.push({ name: '', children: [] }); paint(); } }
-function addTop() { tree.push({ name: '', children: [] }); paint(); }
-function remove(addr) { const { list, i } = parentOf(addr); list.splice(i, 1); if (!tree.length) tree.push({ name: '', children: [] }); paint(); }
-function move(addr, by) { const { list, i } = parentOf(addr); const j = i + by; if (j < 0 || j >= list.length) return; const [x] = list.splice(i, 1); list.splice(j, 0, x); paint(); }
+// the layout being typed is kept in this browser, each person's own, until it is right
+let TREE_KEY = 'TVC_DRIVE_LAYOUT';
+const keepTree = () => { try { if (D && D.built) localStorage.removeItem(TREE_KEY); else localStorage.setItem(TREE_KEY, JSON.stringify(tree)); } catch (e) { /* storage off */ } };
+const loadTree = () => { try { const t = JSON.parse(localStorage.getItem(TREE_KEY) || 'null'); if (Array.isArray(t) && t.length) tree = t; } catch (e) { /* start empty */ } };
+function setName(addr, v) { const n = at(addr); if (n) n.name = v; keepTree(); }
+function addSub(addr) { const n = at(addr); if (n) { n.children.push({ name: '', children: [] }); keepTree(); paint(); } }
+function addTop() { tree.push({ name: '', children: [] }); keepTree(); paint(); }
+function remove(addr) { const { list, i } = parentOf(addr); list.splice(i, 1); if (!tree.length) tree.push({ name: '', children: [] }); keepTree(); paint(); }
+function move(addr, by) { const { list, i } = parentOf(addr); const j = i + by; if (j < 0 || j >= list.length) return; const [x] = list.splice(i, 1); list.splice(j, 0, x); keepTree(); paint(); }
 
 function rowsHTML(nodes, addr, depth) {
     return (nodes || []).map((n, i) => {
         const a = addr === '' ? String(i) : `${addr}.${i}`;
-        return `<div class="drv-row" style="margin-left:${depth * 20}px">
+        return `<div class="drv-row" style="--d:${depth * 20}px">
       <span class="drv-ic">📁</span>
       <input class="drv-in" value="${esc(n.name)}" spellcheck="false" autocomplete="off" placeholder="Folder name" aria-label="Folder name"
              oninput="PortalDrive.name('${a}', this.value)">
@@ -105,7 +109,7 @@ function traineeHTML() {
     const n = D ? (D.standard || []).length : 0;
     let body;
     if (!D) body = `<p class="drv-p">Checking your Backup Drive…</p>`;
-    else if (!D.configured) body = `<p class="drv-p">The Backup Drive isn't switched on for this site yet — an admin sets it up once (README → 📂 The trainee's Backup Drive). Nothing else is blocked.</p>`;
+    else if (!D.configured) body = `<p class="drv-p">The Backup Drive isn't switched on for this site yet — ${Sim.isAdmin() ? 'an admin sets it up once (README → 📂 The trainee\'s Backup Drive)' : 'your trainer has to set it up first'}. Your other lessons and practice don't need it.</p>`;
     else if (!D.connected) {
         preloadGis();
         body = `<p class="drv-p">Connect the Google account you want to practice on — a personal Gmail address is fine. The Portal asks Google for <b>drive.file</b> only: it can see and change the folders and files it makes here, and nothing else in your Drive. Everything it makes stays yours, and you can disconnect at any time.</p>
@@ -113,6 +117,9 @@ function traineeHTML() {
       <button type="button" class="drv-btn drv-go" onclick="PortalDrive.connect()" ${connecting ? 'disabled' : ''}>${GLOGO}${connecting ? 'Connecting…' : 'Connect my Google Drive'}</button>`;
     } else if (!D.built) {
         body = `<p class="drv-p">Lay the firm's structure out as you would build it in a real practice: ${n} folders, named and nested and in order. It is the case file you work from — intake and retainer, the police report, records apart from bills, liens, wages and costs, property damage, litigation — plus the firm's own folders. Nothing is filled in for you. Press <b>Check and build it in my Drive</b> when it is how you would hand it to a colleague.</p>
+      <details class="drv-guide"><summary>The firm's naming standard: read it first</summary>
+        <p>Every folder starts with its two-digit number, spelled exactly as here. The client's folder is Last-First, then the case type and the year.</p>
+        <ul>${(D.standard || []).map((p) => `<li style="margin-left:${(p.split('/').length - 1) * 18}px">${esc(p.split('/').pop())}</li>`).join('')}</ul></details>
       <div class="drv-tree">${rowsHTML(tree, '', 0)}</div>
       <button type="button" class="drv-mini drv-add" onclick="PortalDrive.addTop()">➕ Add a top-level folder</button>
       ${graded ? (graded.ok
@@ -125,7 +132,7 @@ function traineeHTML() {
       <div class="drv-tree drv-read">${(D.standard || []).map((p) => {
         const depth = p.split('/').length - 1, name = p.split('/').pop(), gone = missing.includes(p);
         const held = saved.filter((x) => x.folder === p).length;
-        return `<div class="drv-row drv-static ${gone ? 'is-gone' : ''}" style="margin-left:${depth * 20}px" title="${esc((D.why || {})[p] || '')}">
+        return `<div class="drv-row drv-static ${gone ? 'is-gone' : ''}" style="--d:${depth * 20}px" title="${esc((D.why || {})[p] || '')}">
           <span class="drv-ic">${gone ? '⚠' : '📁'}</span><span class="drv-nm">${esc(name)}</span>
           ${gone ? `<span class="drv-tag">missing from your Drive</span>` : ''}
           ${held ? `<span class="drv-tag drv-tag-ok">${held} document${held === 1 ? '' : 's'}</span>` : ''}
@@ -235,7 +242,7 @@ async function submit() {
     busy = true; err = ''; paint();
     try {
         const out = await api({ action: 'setup', layout, program: PROGRAM });
-        graded = out.graded; D = out.drive;
+        graded = out.graded; D = out.drive; keepTree();
         if (graded.ok) say('Your Backup Drive is built — the structure is in your Drive.');
         else say(`${graded.problems.length} thing${graded.problems.length === 1 ? '' : 's'} to fix before it is built.`);
     } catch (e) { err = e.message; }
@@ -303,9 +310,10 @@ css.textContent = `
 .drv-meta{font-size:12.5px;color:var(--ink-soft,#6E748C);margin:12px 0;}
 .drv-steps{list-style:none;margin:0 0 14px;padding:0;font-size:13px;line-height:1.8;color:var(--ink,#1B1E2E);}
 .drv-steps li.is-done{color:#245B32;font-weight:600;}
+.drv-guide{margin:0 0 12px;border:1px solid var(--line,#E3E6EF);border-radius:10px;padding:10px 14px;font-size:13px;line-height:1.6;} .drv-guide summary{cursor:pointer;font-weight:800;color:var(--navy,#1B2240);} .drv-guide p{margin:8px 0;} .drv-guide ul{list-style:none;margin:0;padding:0;}
 .drv-tree{border:1px solid var(--line,#E3E6EF);border-radius:10px;padding:10px;background:#FAFBFE;}
 .drv-tree.drv-read{background:#fff;}
-.drv-row{display:flex;align-items:center;gap:6px;padding:3px 0;}
+.drv-row{margin-left:var(--d,0px);display:flex;align-items:center;gap:6px;padding:3px 0;}
 .drv-ic{font-size:13px;}
 .drv-in{flex:1;min-width:120px;padding:7px 9px;border:1px solid var(--line,#E3E6EF);border-radius:7px;font:inherit;font-size:13px;color:#1B1E2E;background:#fff;}
 .drv-search{flex:0 1 260px;}
@@ -331,13 +339,13 @@ css.textContent = `
 .drv-probs td{background:#FDF8F8;padding-top:0;} .drv-probs ul{margin:6px 0 4px;padding-left:18px;} .drv-probs summary{cursor:pointer;color:#8A2B2B;font-weight:600;}
 .drv-sub{font-size:11.5px;color:#6E748C;}
 .drv-pass{color:#245B32;} .drv-fail{color:#8A2B2B;font-weight:800;}
-@media (max-width:640px){ .drv-head,.drv-body,.drv-foot{padding-left:14px;padding-right:14px;} .drv-row{flex-wrap:wrap;} .drv-in{min-width:0;} }`;
+@media (max-width:640px){ .drv-head,.drv-body,.drv-foot{padding-left:14px;padding-right:14px;} .drv-row{flex-wrap:wrap;margin-left:min(var(--d,0px),24px);} .drv-row .drv-in{min-width:calc(100% - 30px);} }`;
 document.head.appendChild(css);
 
 (async function boot() {
     await Sim.restore();
     const tb = document.getElementById('topbar'); if (tb) tb.innerHTML = Sim.topbar('drive');
-    Sim.label('Backup Drive');
+    Sim.label('Backup Drive'); TREE_KEY = Sim.ownKey(TREE_KEY); loadTree();
     if (Sim.isAdmin()) { paint(); loadReports(); return; }
     paint();
     try { D = (await api()).drive; err = ''; }

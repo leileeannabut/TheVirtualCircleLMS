@@ -98,10 +98,11 @@
     .wk-hours.two { width: 108px; }
     .wk-hours span { position: absolute; right: 8px; font-size: 10px; color: var(--mute); transform: translateY(-50%); white-space: nowrap; }
     .wk-hours span em { font-style: normal; display: inline-block; width: 40px; text-align: right; color: #9aa0a6; margin-right: 6px; }
-    .wk-col { flex: 1; min-width: 0; position: relative; border-left: 1px solid var(--line); touch-action: none; }
+    .wk-col { flex: 1; min-width: 0; position: relative; border-left: 1px solid var(--line); touch-action: pan-y; }
     .wk-col .ln { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); pointer-events: none; }
     .ev { position: absolute; border-radius: 4px; padding: 2px 6px; font-size: 12px; line-height: 1.3; color: #fff; overflow: hidden; cursor: pointer;
-        border: 1px solid #fff; box-sizing: border-box; user-select: none; touch-action: none; }
+        border: 1px solid #fff; box-sizing: border-box; user-select: none; touch-action: pan-y; }
+    .ev [data-rs] { touch-action: none; } .ev.held { box-shadow: 0 0 0 2px #0b57d0, 0 6px 16px rgba(0,0,0,.3); }
     .ev b { font-weight: 500; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ev.short b { display: inline; }
     .ev span { display: block; opacity: .95; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -304,9 +305,12 @@
         .gc { flex: 1 1 auto; height: auto; min-height: max(440px, 62vh); }
         /* 📊 the scores below the calendar (a trainer's forms; a trainee's with the sidebar hidden), past the first screen: the page scrolls to them */
         #app > .gc-scores { flex: none; margin-bottom: 16px; }
+        /* (the page grows with them, or the footer would lie over them) */
+        .sim-wrap:has(#app > .gc-scores) { height: auto; } .sim-wrap:has(#app > .gc-scores) .gc { flex: none; height: max(440px, 62vh); }
     }
     @media (min-width: 1400px) {
         .sim-wrap { flex-direction: row; align-items: stretch; gap: 18px; padding: 16px; }
+        .sim-wrap:has(#app > .gc-scores) .gc { height: max(440px, calc(100vh - var(--gc-top, 62px) - 32px)); }
         .sim-hero { flex: 0 0 264px; width: 264px; padding: 22px 18px; }
         .sim-hero h1 { font-size: 24px; margin-bottom: 8px; }
         .sim-hero p { font-size: 13.5px; line-height: 1.55; }

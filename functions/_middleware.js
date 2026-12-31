@@ -1,4 +1,4 @@
-import { lessonUnlocked, lessonSlug } from './_paywall.js';
+import { lessonUnlocked, lessonSlug, lessonTrack, packName, packLesson, packUnlocked, markPacks } from './_paywall.js';
 import { withRange } from './_range.js';
 import { requireSession, getCookie, verifySessionToken, hardenSessionSecret, getSiteState, sessionEnded, upsertSessionHeartbeat, sessionGoogleOk, renewedSessionCookie, doorOpen, doorKnock, isDoorPath, missingPage } from './_utils.js';
 import { ticketSession } from './api/ticket-login.js';
@@ -9,7 +9,7 @@ import { ticketSession } from './api/ticket-login.js';
 // The admin pages: only a signed-in Admin gets them. Everyone else (a trainee, a visitor) receives none of the page: they are sent to
 // the admin sign-in, or, once ADMIN_DOOR is set and their browser has not come through the door, get the answer for a page that does
 // not exist (_utils.js). (handover: the internal handover notes, which name the Master Account and the admin sign-in.)
-const ADMIN_PAGES = [/^\/(core|facilitated|attendance|progress|referrals|chat-inbox|feedback-admin|system|growth|visitors|community-admin|handover)(\.html)?\/?$/i,   // (growth: the Growth suite, its APIs the Master Account's only)
+const ADMIN_PAGES = [/^\/(core|live|facilitated|attendance|progress|referrals|chat-inbox|feedback-admin|system|growth|visitors|community-admin|handover)(\.html)?\/?$/i,   // (growth: the Growth suite, its APIs the Master Account's only)
     // Trainer material (model answers, finished examples): trainers only. Trainees get only what they work from.
     /^\/simulators\/drafting\/trainers\//i,
     // The attendance Google Sheet's Apps Script (attendance.html's 📋 Copy the sheet script): for the trainers who set the sheet up.
@@ -203,8 +203,22 @@ async function gate(context) {
         const q = new URL(request.url).search.replace(/^\?/, '');
         return new Response(null, { status: 302, headers: { Location: '/api/launch?tool=ringchannel&to=calls' + (q ? '&' + q : ''), 'Cache-Control': 'no-store' } });
     }
+    // 💳 a Skills Lab pack is locked while its lesson is (_paywall.js)
+    const pack = packName(path);
+    if (auth.ok && pack && !(await packUnlocked(env, auth.session, pack).catch(() => false))) {
+        return new Response(JSON.stringify({ success: false, code: 'LOCKED', suite: lessonTrack(packLesson(pack)), error: 'This practice is locked. Unlock its Suite on the Training Hub to open it.' }),
+            { status: 403, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+    }
+    // (practice from a lesson is that lesson used, for the one free lesson: _niche.js. Kept before the pack is sent, so it can't be outrun)
+    if (auth.ok && pack && request.method === 'GET' && auth.session.userType === 'Trainee') {
+        try { await (await import('./_lesson-opens.js')).recordLessonOpen(env, auth.session.username, packLesson(pack)); } catch (e) { /* never in the way of the practice */ }
+    }
     if (auth.ok) {
-        const res = await next();
+        let res = await next();
+        if (request.method === 'GET' && res.ok && /^\/simulators\/lab-packs\/index\.json$/i.test(path)) {
+            const all = await res.json();
+            res = new Response(JSON.stringify(await markPacks(env, auth.session, all).catch(() => all)), { headers: { 'Content-Type': 'application/json' } });
+        }
         const out = new Response(res.body, res);
         out.headers.set('Cache-Control', 'private, no-store');
         out.headers.set('X-Robots-Tag', 'noindex');

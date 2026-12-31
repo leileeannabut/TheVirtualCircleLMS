@@ -15,7 +15,8 @@ const srv = http.createServer((q, r) => fs.readFile(path.join(ROOT, path.normali
             Object.defineProperty(window, 'speechSynthesis', { value: { getVoices: () => [], cancel() {}, speak(u) { setTimeout(() => u.onend && u.onend(), 1); } } });
         });
         const open = async (q) => { await p.goto(url + q); await p.waitForSelector('.sl'); }, at = () => p.evaluate(() => +new URL(location.href).searchParams.get('s')), asks = () => p.locator('#dk-quick.open').count();
-        await open(L);
+        const plain = (d) => p.route(`**/decks/data/${d}.json`, (r) => { const j = JSON.parse(fs.readFileSync(path.join(ROOT, `decks/data/${d}.json`), 'utf8')); j.slides.forEach((x) => delete x.part); r.fulfill({ json: j }); });   // every lesson has parts now: this is one with them taken out
+        await plain(L); await open(L);
         ok(`${name}: nothing to carry on from the first time`, !await p.locator('#dk-resume').count());
         for (let k = 0; k < 40 && !await asks(); k++) await p.click('#dk-next');
         const i = await at(); ok(`${name}: a quick check comes within 40 slides`, await asks());
@@ -43,7 +44,9 @@ const srv = http.createServer((q, r) => fs.readFile(path.join(ROOT, path.normali
         await p.click('#dk-part [data-p="2"]'); ok(`${name}: the list opens a part`, /Part 3 of/.test(await p.textContent('#dk-count')) && !await stop());
         await open(P + `&s=${end}`); await p.click('#dk-play-btn'); await p.waitForSelector('#dk-part.open, #dk-quick.open'); await past(); await p.waitForSelector('#dk-part.open');
         await p.click('#dk-part [data-p="next"]'); await p.waitForFunction((x) => +new URL(location.href).searchParams.get('s') > x + 1, end); ok(`${name}: the read-aloud goes on after the stop`, true);
-        await open('mychart'); ok(`${name}: a short lesson has no parts`, !await p.locator('#dk-parts-btn').count());
+        await plain('mychart');
+        await open('mychart'); ok(`${name}: a lesson without parts has no list of parts`, await p.locator('#dk-count').count() === 1 && !await p.locator('#dk-parts-btn').count());
+        await p.unroute('**/decks/data/mychart.json');
         // 🖼 pictures
         const pic = JSON.parse(fs.readFileSync(path.join(ROOT, 'decks/data/mychart.json'), 'utf8')).slides.findIndex((s) => (s.blocks || []).some((b) => b.type === 'figure')) + 1;
         await open(`mychart&s=${pic}`); ok(`${name}: the picture is drawn, whole`, await p.evaluate(() => { const f = document.querySelector('.fg'); return !!f && f.querySelectorAll('.fg-i > *').length > 3 && [...f.querySelectorAll('.fg-b,figcaption')].every((e) => { const r = e.getBoundingClientRect(); return r.width > 40 && r.right <= innerWidth + 1; }); }));

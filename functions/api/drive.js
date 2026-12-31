@@ -245,6 +245,14 @@ export function gradeLayout(layout) {
     const want = FOLDER_STANDARD;
     const got = (Array.isArray(layout) ? layout : []).map((s) => String(s || '').trim().replace(/^\/+|\/+$/g, '').replace(/\s+/g, ' ').trim()).filter(Boolean);
     const problems = [], norm = (s) => s.toLowerCase();
+    // a folder that is there under another name, known by what is inside it, is one thing to fix: its subfolders are right
+    want.filter((w) => want.some((x) => x.startsWith(w + '/')) && !got.some((g) => norm(g) === norm(w))).forEach((w) => {
+        const up = w.includes('/') ? w.slice(0, w.lastIndexOf('/') + 1) : '', kids = want.filter((x) => x.startsWith(w + '/') && !x.slice(w.length + 1).includes('/')).map((x) => norm(x.slice(w.length + 1)));
+        const alt = got.find((g) => g.startsWith(up) && !g.slice(up.length).includes('/') && !want.includes(g) && kids.filter((k) => got.some((x) => norm(x) === norm(g) + '/' + k)).length * 2 >= kids.length);
+        if (!alt) return;
+        problems.push(`"${alt}" should be named "${w}". ${FOLDER_WHY[w] || ''}`.trim());
+        got.forEach((g, i) => { if (g === alt || g.startsWith(alt + '/')) got[i] = w + g.slice(alt.length); });
+    });
     want.forEach((w) => {
         if (got.some((g) => g === w)) return;
         const near = got.find((g) => norm(g) === norm(w));

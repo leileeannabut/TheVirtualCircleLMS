@@ -189,6 +189,11 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     // ---- Check my packet, now complete ----
     res = await page.evaluate(() => TVCPacket.check());
     check('Check my packet passes a finished packet', res.score === 100, failed(res).join(' | ') + ' ' + JSON.stringify(res.checks.filter(c => !c.ok)));
+    // a packet can't be made to pass by taking things out of it or filling it with nothing
+    const gamed = await page.evaluate(() => { const pk = TVCPacket.packet(), was = JSON.stringify(pk), run = (f) => { f(pk); const r = TVCPacket.check(); Object.assign(pk, JSON.parse(was)); return { score: r.score, bad: r.checks.filter(c => !c.ok).map(c => c.label) }; };
+        const out = { cut: run(p => { p.sections = p.sections.filter(s => !s.records); }), twice: run(p => { const b = p.sections.find(s => s.records); b.docs.push(Object.assign({}, b.docs[0], { id: 'again' })); }), x: run(p => { ['client', 'claimNo', 'carrier', 'adjuster', 'dol'].forEach(k => { p.case[k] = 'x'; }); p.sections.forEach(s => s.docs.forEach(d => { d.desc = d.date = d.source = 'x'; })); }) }; TVCPacket.check(); return out; });
+    check('a required section taken out is marked missing', gamed.cut.score < 100 && gamed.cut.bad.some(b => /Medical Records is in the packet/.test(b)), JSON.stringify(gamed.cut));
+    check('the same file twice, or x in every box, is not a finished packet', gamed.twice.bad.includes('Each document is in the packet once') && gamed.x.bad.includes('The case details are real ones') && gamed.x.bad.some(b => /described for the index/.test(b)), JSON.stringify(gamed));
     // a provider billed with no records: caught
     await describe('Medical Records', 1, { source: 'Crescent Imaging Center' });
     res = await page.evaluate(() => TVCPacket.check());

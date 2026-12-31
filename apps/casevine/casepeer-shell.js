@@ -331,7 +331,12 @@
             call('caseLibraryOpen', h.dataset.kind, h.dataset.kind === 'saved' ? Number(h.dataset.id) : h.dataset.id);
         });
         $('cp-search').addEventListener('submit', (e) => {
-            e.preventDefault(); closePop(); searchRow(false);
+            e.preventDefault();
+            // the files that match are what they asked for: one opens, several stay listed. Only with none does it go to the Cases page.
+            const q = input.value.trim(), hits = sess() && q.length >= 2 ? (call('caseLibrarySearch', q, 'all') || []) : [];
+            if (hits.length === 1) { closePop(); searchRow(false); input.value = ''; call('caseLibraryOpen', hits[0].kind, hits[0].kind === 'saved' ? Number(hits[0].id) : hits[0].id); return; }
+            if (hits.length) { paintResults(); const f = results.querySelector('button'); if (f) f.focus(); return; }
+            closePop(); searchRow(false);
             if (!sess()) return;
             casesState.q = input.value.trim(); casesState.tab = 'all'; setView('cases');
         });
