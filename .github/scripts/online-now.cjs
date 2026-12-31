@@ -72,6 +72,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     await send(V({ state: 'idle' })); ok('a tab left open is not online', (await place()).status === 'idle');
     await send(V({})); await send(V({ visit: 'bbbbbbbb22', state: 'idle', page: '/lessons.html' })); x = await place(); ok('a background tab does not hide the one in use', x.status === 'online' && x.page === '/programs.html', x);
     await send(V({ visit: 'bbbbbbbb22', state: 'left', page: '/lessons.html' })); ok('and closing it changes nothing', (await place()).status === 'online');
+    await send(V({ state: 'left' })); await send(V({ state: 'idle' })); ok('a closing page’s last “not in use” report, arriving late, does not bring it back', (await place()).status === 'away');
+    await send(V({})); ok('coming back to it does (the browser’s Back button)', (await place()).status === 'online');
     trn.prepare(`UPDATE person_presence SET seen_at = ? WHERE username = 'nora'`).run(new Date(Date.now() - 170000).toISOString()); acc.prepare(`UPDATE heartbeats SET last_seen = datetime('now', '-170 seconds') WHERE username = 'nora'`).run();
     ok('no word for longer than the limit: away', (await place()).status === 'away');
     await send(V({ secs: 99999 })); ok('the time spent cannot be more than the time that passed', trn.prepare(`SELECT secs FROM trainee_visits WHERE visit = 'aaaaaaaa11'`).get().secs <= 65);

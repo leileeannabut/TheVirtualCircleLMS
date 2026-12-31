@@ -49,7 +49,7 @@
         if (el && !el.closest('#vcc, #vcc-btn, [data-private]') && acts.length < 40) { const t = text(el).slice(0, 60); if (t && t !== acts[acts.length - 1]) acts.push(t); }
         setTimeout(changed, 350);
     }, true);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) used = Date.now(); beat(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) used = Date.now(); else if (gone) return; beat(); });   // (closing: 'left' is already sent)
     addEventListener('pagehide', () => {
         if (gone || !session()) return; gone = true;
         try { navigator.sendBeacon('/api/heartbeat', new Blob([body('left')], { type: 'application/json' })); } catch (e) { /* it reads as away a little later */ }
