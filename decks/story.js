@@ -143,6 +143,12 @@
         calloway: { name: 'Ms. Calloway', skin: '#f0cdb2', shade: '#d6ae91', hair: '#a9552c', top: '#2b4a6f', long: 0, blazer: 1, glasses: 1, day: 1 },
         hugo: { name: 'Hugo', skin: '#dca67c', shade: '#c08a61', hair: '#2d2320', top: '#3a6b52', long: 0, crop: 1, day: 1 },
         luz: { name: 'Luz', skin: '#d3a077', shade: '#b8845c', hair: '#2a1a14', top: '#f3a53c', long: 1, day: 1 },
+        // Recruitment & HR: Button & Bark, a dog day care
+        odette: { name: 'Odette', skin: '#7a4a32', shade: '#613a26', hair: '#d3d5dd', top: '#9d2f5f', long: 0, blazer: 1, glasses: 1, day: 1 },
+        gus: { name: 'Gus', skin: '#efc9a8', shade: '#d3a987', hair: '#c4c6ce', top: '#c9782e', long: 0, crop: 1, day: 1 },
+        ines: { name: 'Ines', skin: '#cf9a6e', shade: '#b27f55', hair: '#2a1712', top: '#2f8f78', long: 1, day: 1 },
+        rex: { name: 'Rex', skin: '#e9bd97', shade: '#cc9c75', hair: '#7a4826', top: '#3f5fa8', long: 0, crop: 1, day: 1 },
+        tansy: { name: 'Tansy', skin: '#f0c9a8', shade: '#d5aa88', hair: '#b5543a', top: '#5a8a4a', long: 1, day: 1 },
     };
     // head and shoulders, 300 x 330
     function person(who, o) {
