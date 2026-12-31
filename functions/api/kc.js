@@ -19,6 +19,7 @@ import { KC_BANK } from '../_kc-bank.js';
 import { recordLessonOpen } from '../_lesson-opens.js';
 import { ensureSimResultsTable } from './call-results.js';
 import { toCourseFor } from './sim-results.js';
+import { issueFor } from './certificates.js';
 
 export const KC_DAILY_LIMIT = 20;
 export const DEFAULT_PASS = 80;
@@ -99,7 +100,7 @@ export async function onRequestPost({ request, env }) {
         });
         const correct = review.filter((r) => r.right).length, total = review.length;
         const score = Math.round(correct / total * 100), pass = bank.pass || DEFAULT_PASS, passed = score >= pass;
-        let mine = null;
+        let mine = null, certificate = null;
         if (trainee) {
             await db.prepare(`INSERT INTO kc_attempts (username, slug, score, correct, total, passed, answers) VALUES (?, ?, ?, ?, ?, ?, ?)`)
                 .bind(me.username, slug, score, correct, total, passed ? 1 : 0, JSON.stringify(Object.fromEntries(review.map((r) => [r.id, r.chosen])))).run();
@@ -114,7 +115,9 @@ export async function onRequestPost({ request, env }) {
             if (program) { try { await toCourseFor(env, me.username, program, { simulator: 'Knowledge Check', scenario: title.slice(0, 160), score, at: new Date().toISOString() }); } catch (e) { /* the course store is a courtesy */ } }
             await logActivity(db, me.username, me.batchId, 'KNOWLEDGE_CHECK', { slug, score, passed });
             mine = await mineOf(db, me.username, slug);
+            // 🎓 the last check of the Suite: its certificate is issued now (certificates.js; its email goes with the learner mail)
+            if (passed) { try { certificate = (await issueFor(env, me.username)).find((c) => c.suiteKey === DECK_TRACKS[slug]) || null; } catch (e) { /* it is issued the next time their certificates are asked for */ } }
         }
-        return json({ success: true, slug, score, passed, pass, correct, total, review, mine, saved: trainee }, 200, noCache);
+        return json({ success: true, slug, score, passed, pass, correct, total, review, mine, certificate, saved: trainee }, 200, noCache);
     } catch (e) { return json({ success: false, error: e.message }, 500, noCache); }
 }
