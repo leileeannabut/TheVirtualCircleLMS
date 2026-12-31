@@ -37,7 +37,7 @@ export const suiteAnchor = (key) => 'suite-' + String(key || '').toLowerCase().r
 /* ------------------------------------------------------------------ the <head> */
 // page = { title, description, path, type ('website' | 'article'), image, noindex, ld: [objects], keywords }
 export function headTags(ctx, page) {
-    const s = ctx.settings, url = ctx.base + (page.path || '/'), img = absUrl(ctx.base, page.image || s.share_image || '/img/virtual-circle-logo.jpg');
+    const s = ctx.settings, url = ctx.base + (page.path || '/'), img = absUrl(ctx.base, page.image || s.share_image || '/img/share-card.jpg');
     const title = page.title || s.default_title, desc = page.description || s.default_description;
     const t = [
         `<title>${esc(title)}</title>`,
@@ -51,6 +51,7 @@ export function headTags(ctx, page) {
         `<meta property="og:description" content="${esc(desc)}">`,
         `<meta property="og:url" content="${esc(url)}">`,
         `<meta property="og:image" content="${esc(img)}">`,
+        /\/img\/share-card\.jpg$/.test(img) ? `<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">` : '',
         `<meta property="og:locale" content="en_US">`,
         `<meta name="twitter:card" content="summary_large_image">`,
         `<meta name="twitter:title" content="${esc(title)}">`,
