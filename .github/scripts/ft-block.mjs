@@ -16,7 +16,9 @@ const put = (name, text) => { const p = path.join(tmp, name); fs.writeFileSync(p
 put('_programs.js', fs.readFileSync('functions/_programs.js', 'utf8'));   // (_ft-block.js and _purge.js read the program list from beside them)
 const utilsUrl = put('_utils.mjs', fs.readFileSync('functions/_utils.js', 'utf8'));
 const ftBlockUrl = put('_ft-block.mjs', fs.readFileSync('functions/_ft-block.js', 'utf8').replace("'./_utils.js'", `'${utilsUrl}'`));
-const topics = await import(put('topics.mjs', fs.readFileSync('functions/api/topics.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`).replace("'../_ft-block.js'", `'${ftBlockUrl}'`)));
+const dtUrl = put('_deck-tracks.mjs', fs.readFileSync('functions/_deck-tracks.js', 'utf8'));
+const pwUrl = put('_paywall.mjs', fs.readFileSync('functions/_paywall.js', 'utf8').replace("'./_deck-tracks.js'", `'${dtUrl}'`));
+const topics = await import(put('topics.mjs', fs.readFileSync('functions/api/topics.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`).replace("'../_ft-block.js'", `'${ftBlockUrl}'`).replace("'../_paywall.js'", `'${pwUrl}'`)));
 const u = await import(utilsUrl);
 
 const sql = new DatabaseSync(':memory:');
@@ -84,7 +86,12 @@ check(r.status === 200 && blocked().includes('ana-reyes--b101026'), 'Revoke (Pro
 check(!blocked().includes('ana-reyes--b090126'), 'someone of the same name in another batch is left alone', blocked());
 check(blocked().includes('zed-off--b101026'), "the course's own Offboard entry stays");
 r = await post({ action: 'GRANT', topicKey: 'STANDARD TRAINING', traineeUsername: 'ana' });
-check(r.status === 200 && !blocked().includes('ana-reyes--b101026'), 'Grant takes the block off again', blocked());
+check(r.status === 403, `an ordinary admin can't grant or undo a revoke (${r.status})`);
+sql.prepare(`INSERT INTO heartbeats VALUES (?, 'Master', NULL, 'Admin', NULL, datetime('now'))`).run(u.MASTER_USERNAME);
+const bossCookie = 'tvc_session=' + await u.createSessionToken({ username: u.MASTER_USERNAME, userType: 'Admin', fullName: 'Master', batchId: '' }, env.SESSION_SECRET);
+const postBoss = async (body) => { const x = await topics.onRequestPost({ request: new Request('https://p/api/topics', { method: 'POST', headers: { cookie: bossCookie, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }), env }); return { status: x.status, ...(await x.json()) }; };
+r = await postBoss({ action: 'GRANT', topicKey: 'STANDARD TRAINING', traineeUsername: 'ana' });
+check(r.status === 200 && !blocked().includes('ana-reyes--b101026'), 'the Master undoing a revoke takes the block off again', blocked());
 
 r = await post({ action: 'SUSPEND', topicKey: 'STANDARD TRAINING', traineeUsername: 'ben' });
 check(r.status === 200 && blocked().includes('ben-cruz--b101026'), 'Suspend blocks (a suffix on the account, none on the course record)', r.body);
@@ -96,7 +103,7 @@ check(r.status === 200 && !blocked().includes('dee-tan--b101026'), 'another prog
 
 // an Offboard made in the course, for someone the Portal then grants: it is the course's, so it stays
 const list = JSON.parse(kvData.get('ft:access:blocked')); list.ids['ben-cruz--b101026'] = { why: 'offboarded', name: 'Ben Cruz', batch: 'B101026', at: 'x' }; kvData.set('ft:access:blocked', JSON.stringify(list));
-r = await post({ action: 'GRANT', topicKey: 'STANDARD TRAINING', traineeUsername: 'ben' });
+r = await postBoss({ action: 'GRANT', topicKey: 'STANDARD TRAINING', traineeUsername: 'ben' });
 check(blocked().includes('ben-cruz--b101026'), "Grant never takes off a block the course's Offboard made");
 
 r = await post({ action: 'FT_SWEEP' });

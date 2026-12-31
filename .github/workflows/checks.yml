@@ -32,6 +32,8 @@ jobs:
         run: node .github/scripts/batch.mjs
       - name: Registering (any password of 8+ characters; a trainee is let in at sign-up with no approval step and signs in at once; an Admin sign-up from the public is refused; the anti-abuse checks)
         run: node --no-warnings .github/scripts/registration.mjs
+      - name: New registration email (to the owner, logged, capped, never breaks a sign-up)
+        run: node --no-warnings .github/scripts/signup-notify.mjs
       - name: What a brand-new account can touch (its own daily AI allowance; why a sign-up was held; declining several at once)
         run: node --no-warnings .github/scripts/signup-guards.mjs
       - name: Choosing a password (a new trainer sets their first one; Forgot password resets with username + registered email; the account stays approved)
