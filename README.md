@@ -109,6 +109,18 @@ A **Help** button on every page for a signed-in learner (`chat-widget.js`, added
 - **Requests:** none until the chat is opened. While a person has the chat, it checks for replies every 5 s when open and every 30 s when closed.
 - **Tables** (`TRAINING_DB`, made on first use): `chat_threads`, `chat_messages`.
 - **Test:** `.github/scripts/chat.mjs`.
+
+### Live chat for website visitors
+
+A **Chat with us** button on the public pages (`visitor-chat.js`, added by `pwa.js`), for anyone who is not signed in.
+
+- The visitor gives a name and email, then writes. The chat goes straight to a person: no AI answers, so visitors can't spend the AI budget.
+- The team is emailed (as for a hand-off) and answers from the **Chat Inbox**, where it shows as "(website visitor)". The reply appears in the visitor's chat.
+- The browser keeps its chat with a random, HttpOnly cookie for 30 days (`functions/api/visitor-chat.js`). The table holds only a hash of it, and no IP address is stored.
+- **Limits:** 20 messages per chat per 10 minutes, 3 new chats per connection per 10 minutes, and 100 new chats a day.
+- **Table** (`TRAINING_DB`, made on first use): `chat_visitors`.
+- **Test:** `.github/scripts/visitor-chat.mjs`.
+
 ## 🧪 Lesson Practicals, ✅ Knowledge Checks and the Skills Lab
 
 Every lesson ends the same way: its parts, then a **Practical** (hands-on, in a simulator), then the **Knowledge Check**, then the takeaways.
