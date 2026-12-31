@@ -68,6 +68,7 @@ export const SUITE_NOTES = {
     'CUSTOMER SUPPORT': { about: 'Customer support by email and chat: answering tickets, calming upset customers and following refund rules.', learn: ['Sorting and answering tickets', 'Upset customers and refund limits', 'Help articles and weekly numbers'] },
     'ECOMMERCE': { about: 'Running an online store behind the scenes: products, orders, shipping, returns and stock.', learn: ['Listings, orders and shipping', 'Returns, discounts and stock', 'Risky orders and sales reports'] },
     'MEDICAL VA': { about: 'Front-office support for a health practice: intake, scheduling, insurance checks, claims and billing. Not medical advice or clinical training.', learn: ['Intake, scheduling and insurance checks', 'Privacy and urgent messages', 'Claims, billing and the daily huddle'] },
+    'RECRUITMENT AND HR': { about: 'Hiring and HR support for a small company: job ads, fair screening, interviews, references, offers, onboarding, staff records and time off. US basics, with notes on the Philippines. Not legal advice.', learn: ['Job ads and fair screening', 'Interviews, references and offers', 'First days, staff records and time off'] },
     'HEALTH SUBRO': { about: 'Health insurance subrogation claims and recoveries.', learn: ['How subrogation works', 'Claim files and correspondence', 'Following a recovery through'] }
 };
 export const noteFor = (key, name) => SUITE_NOTES[key] || { about: `${name}: lessons, story videos and practice activities for this niche, with feedback as you go.`, learn: [] };

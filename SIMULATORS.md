@@ -138,6 +138,7 @@ progress: Standard Training by lesson (Reception 4, Calendar Management 5, Intak
 | Closing Circle | Real Estate Law | Qualia-type systems | `closing.js` |
 | Lemon Circle | Lemon Law | Lemon law case systems | `lemon.js` |
 | Site Circle | Website Management | monday.com-type systems | `site.js` |
+| Talent Circle | Recruitment & HR | BambooHR-type systems | `talent.js` |
 
 - Personal Injury stays on CASE CIRCLE. Same workflow as the originals, our own names, marks and colours; each start page says we aren't affiliated.
 - **One engine:** `cms-core.js` (data, dates, grading; no screen code, so the tests load it in Node) and `cms-ui.js` (every screen), `cms.css`. A system is one file: its objects and fields, sample clients (`seed(D)`), tasks, menu and any screen of its own. A new system needs that file, a page like `lead-circle.html`, a hub card, and its solutions in `cms-sims.mjs`.

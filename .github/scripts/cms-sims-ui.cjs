@@ -105,12 +105,16 @@ let bad = 0; const fail = (m) => { bad++; console.log('  FAIL ' + m); };
     // SITE: the page problems
     await start('site-circle', 7); for (const [t, fix] of [['Image has no description (alt text)', 'Two hikers cross a wooden bridge over a stream'], ['Broken link', '/trail-map'], ['Link says only “click here”', 'See tour prices']]) { await nav('Page check'); await rec(t); await btn('Edit'); await fill({ fix, status: 'Fixed' }); }
     await nav('Page check'); await shot('list-site'); await nav('Websites'); await rec('Mossback Trails'); await btn('Edit'); await fill({ used: '1.5' }); await tab('Communications'); await write('email', 'We described the bridge photo, fixed the map link and renamed the tour price link.', 'Three fixes'); await shot('rec-site'); await done('site'); await nav('Request board'); await shot('board-site');
+    // TALENT: two interviews, in three time zones
+    await start('talent-circle', 4); await nav('Candidates'); await shot('list-talent'); day = await D('D.wd(2)');
+    for (const [who, time, theirs] of [['Rex Dalloway', '09:00', '11:00 AM Central'], ['Ines Rocha', '11:00', '12:00 noon Mountain']]) { await nav('Calendar'); await p.click('.cc-body .cc-head [data-act="new"]'); await fill({ title: 'Interview', cand: who, who: 'Odette Bloom (People manager)', date: day, time, dur: '45', place: 'Video' }); await nav('Candidates'); await rec(who); await write('email', `Your interview is on ${await D('D.long(D.wd(2))')} at ${theirs}. It’s 45 minutes.`, 'Your interview'); await btn('Edit'); await fill({ stage: 'Interview' }); }
+    await shot('rec-talent'); await done('talent');
     }
     // every screen of every system: no errors, and nothing wider than a phone
     for (const [w, h, n] of [[1440, 900, 'desktop'], [390, 844, 'phone']]) {
         if (PART && PART !== n) continue;
         await p.setViewportSize({ width: w, height: h });
-        for (const s of ['petition', 'lead', 'matter', 'lien', 'client', 'campaign', 'ledger', 'realty', 'order', 'support', 'care', 'claimant', 'estate', 'decree', 'mark', 'closing', 'lemon', 'site']) {
+        for (const s of ['petition', 'lead', 'matter', 'lien', 'client', 'campaign', 'ledger', 'realty', 'order', 'support', 'care', 'claimant', 'estate', 'decree', 'mark', 'closing', 'lemon', 'site', 'talent']) {
             await p.goto(`${base}${s}-circle.html`); await p.waitForSelector('.cc-tasks'); const wide = async (n) => { if (w < 500 && await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) fail(`${s} ${n}: scrolls a phone sideways`); };
             await wide('start'); if (w < 500) await shot('phone-start-' + s); await p.click('[data-act="free"]'); if (w < 500) await shot('phone-' + s);
             const n = await p.locator('.cc-nav button').count(); for (let i = 0; i < n; i++) { await p.locator('.cc-nav button').nth(i).click(); await wide('screen ' + i); const l = p.locator('.cc-body td.cc-main a').first(); if (await l.count()) { await l.click(); await wide('record ' + i); const t = await p.locator('.cc-tabs button').count(); for (let j = 0; j < t; j++) { await p.locator('.cc-tabs button').nth(j).click(); await wide(`record ${i} tab ${j}`); } if (w < 500 && i === 2) await shot('phone-rec-' + s); await p.locator('.cc-rec-head [data-act="edit"]').click(); await wide('form ' + i); await p.click('.cc-dialog [data-close]'); await p.waitForSelector('.cc-dialog', { state: 'detached' }); } }

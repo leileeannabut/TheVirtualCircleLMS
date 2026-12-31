@@ -16,7 +16,7 @@ THE VIRTUAL CIRCLE VA BOOTCAMP (the portal the learner is using)
   Simulator scores are saved to the learner's record. "My Feedback" on the REALeX page shows their evaluations.
 - CASE CIRCLE: the practice case management system, opened from Practice tools on the Training Hub or from REALeX.
 - Client management systems, one for each niche, each with free practice and 8 graded tasks: Lead, Petition, Matter, Lien,
-  Claimant, Estate, Decree, Mark, Closing, Client, Campaign, Site, Ledger, Realty, Order, Support, Care and Lemon Circle. Open them
+  Claimant, Estate, Decree, Mark, Closing, Client, Campaign, Site, Ledger, Realty, Order, Support, Care, Lemon and Talent Circle. Open them
   from Practice tools on the Training Hub or from REALeX.
 - VAult: the library of SOPs, videos and know-how, opened from the portal (no second sign-in).
 - Flash Cards (/flashcards.html): daily practice of key terms.

@@ -30,6 +30,7 @@ INSERT INTO topics (key, name, sort_order) VALUES
 ('CUSTOMER SUPPORT', 'Customer Support Suite', 0),
 ('ECOMMERCE', 'E-commerce Suite', 0),
 ('MEDICAL VA', 'Medical VA Suite', 0),
+('RECRUITMENT AND HR', 'Recruitment & HR Suite', 0),
 ('FLASH CARDS', 'Flash Cards', 0),
 ('LITIGATION', 'Litigation Suite', 14),
 ('MASS TORT', 'Mass Tort Suite', 15),
@@ -88,3 +89,7 @@ INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES ('seed_pri
 INSERT INTO prices (item, php, usd, updated_by, updated_at)
 SELECT 'topic:LEMON LAW', 39900, 700, 'first prices', datetime('now') WHERE NOT EXISTS (SELECT 1 FROM site_settings WHERE key = 'seed_prices_4');
 INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES ('seed_prices_4', 'done', 'deploy', datetime('now'));
+-- Recruitment & HR: ₱399 or $7, set once in the same way.
+INSERT INTO prices (item, php, usd, updated_by, updated_at)
+SELECT 'topic:RECRUITMENT AND HR', 39900, 700, 'first prices', datetime('now') WHERE NOT EXISTS (SELECT 1 FROM site_settings WHERE key = 'seed_prices_5');
+INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES ('seed_prices_5', 'done', 'deploy', datetime('now'));
