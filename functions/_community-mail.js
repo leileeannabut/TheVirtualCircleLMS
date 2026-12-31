@@ -77,7 +77,7 @@ const inviteUrl = (base, m) => `${base}/join-circle.html?ref=${m.code}`;
 // Goes to an address nobody has confirmed yet, so it says only what we wrote: no name, nothing from the form.
 export function confirmBody(link) {
     return [`Hello,`,
-        `Someone joined The Circle, the free community for Filipino VAs, with this email address. If that was you, confirm it here:\n${L(link)}`,
+        `Someone joined The Circle, the free community for VAs worldwide, with this email address. If that was you, confirm it here:\n${L(link)}`,
         `Once it is confirmed we send your invite link, the Verified Job Drop and the Red-Flag Radar to this address.`,
         `If it was not you, you can ignore this email: nothing else is sent to this address unless it is confirmed. The link below stops this request from being sent again.`,
         `The Virtual Circle team`].join('\n\n');
@@ -143,7 +143,7 @@ export async function sendAgain(env, base, memberId) {
 // ---- the welcome ------------------------------------------------------------------------------------------------------
 export function welcomeBody(base, m) {
     return [`Hi ${hello(m)},`,
-        `Welcome to The Circle, the free community for Filipino VAs.${m.pioneer ? ' You are one of our Founding 50 Pioneers.' : ''}`,
+        `Welcome to The Circle, the free community for VAs worldwide.${m.pioneer ? ' You are one of our Founding 50 Pioneers.' : ''}`,
         `Your invite link:\n${L(inviteUrl(base, m))}\nWhen ${INSIDER_INVITES} VA friends join with it, you earn the Circle Insider badge. The same link shows your progress on the device you joined from; keep this email so you always have it.`,
         `Verified jobs (every role pays at least $${MIN_RATE_CENTS / 100} an hour, with no fee to apply):\n${L(base + '/jobs.html')}`,
         `The Red-Flag Radar (scam alerts, and where to report one):\n${L(base + '/red-flags.html')}`,

@@ -5,7 +5,7 @@ const ATTY = ['Atty. Marisol Vega', 'Atty. Theo Lindqvist'], STAFF = ['Me (VA)',
 const TYPES = ['Naturalization (N-400)', 'Family petition (I-130)', 'Adjustment of status (I-485)', 'Remove conditions (I-751)', 'Work permit (I-765)', 'Green card renewal (I-90)', 'H-1B worker (I-129)', 'Asylum (I-589)'];
 const STAGES = ['Intake', 'Gathering documents', 'Preparing forms', 'Attorney review', 'Filed', 'RFE received', 'Approved', 'Closed'];
 const FORMS = ['N-400', 'I-130', 'I-485', 'I-751', 'I-765', 'I-90', 'I-129', 'I-589', 'I-864', 'I-131'];
-const LANGS = ['English', 'Spanish', 'Polish', 'French', 'Tagalog', 'Portuguese', 'Vietnamese'];
+const LANGS = ['English', 'Spanish', 'Polish', 'French', 'Chinese', 'Portuguese', 'Vietnamese'];
 const name = (r) => [r.first, r.middle, r.last].filter(Boolean).join(' ');
 
 // what each form takes from the client's profile (the way form software fills a form from the file)
@@ -26,7 +26,7 @@ function seed(D) {
             mk('c5', 'Gabriel', 'Moreira', '1992-05-30', 'Brazil', 'H-1B worker', '', '(555) 010-4105', 'gabriel.moreira@example.com', '5 Harbor Ct, Unit 12, Riverton, NJ 07014', 'Portuguese', { passport: 'FT203381', passexp: D.add(640), statusexp: D.add(71), arrival: D.add(-600) }),
             mk('c6', 'Colette', 'Mbarga', '1988-09-09', 'Cameroon', 'Pending asylum', 'A220-907-334', '(555) 010-4106', 'colette.mbarga@example.com', '330 Willow Rd, Riverton, NJ 07018', 'French', { passport: '0881427', passexp: D.add(83), statusexp: D.add(310), arrival: D.add(-500) }),
             mk('c7', 'Rosa', 'Delgado', '1986-12-17', 'Mexico', 'Conditional resident', 'A216-552-018', '(555) 010-4107', 'rosa.delgado@example.com', '71 Prospect St, Elm Grove, NJ 07052', 'Spanish', { marital: 'Married', passport: 'G33910277', passexp: D.add(1500), statusexp: D.add(58) }),
-            mk('c8', 'Mateo', 'Villanueva', '1995-04-06', 'Philippines', 'F-1 student', '', '(555) 010-4108', 'mateo.villanueva@example.com', '14 College Way, Riverton, NJ 07019', 'Tagalog', { passport: 'P8841120A', passexp: D.add(97), statusexp: D.add(240), arrival: D.add(-820) }),
+            mk('c8', 'Mateo', 'Villanueva', '1995-04-06', 'Colombia', 'F-1 student', '', '(555) 010-4108', 'mateo.villanueva@example.com', '14 College Way, Riverton, NJ 07019', 'Spanish', { passport: 'P8841120A', passexp: D.add(97), statusexp: D.add(240), arrival: D.add(-820) }),
             mk('c9', 'Ewa', 'Nowicka', '1991-08-21', 'Poland', 'B-2 visitor', '', '(555) 010-4109', '', '48 Lakeview Dr, Riverton, NJ 07014', 'Polish', { last: 'Nowika', marital: 'Married', dob: '', passport: 'EA9927415', passexp: D.add(1100), statusexp: D.add(130), arrival: D.add(-60) }),
             mk('c10', 'Adrian', 'Brooks', '1989-02-11', 'United States', 'US citizen', '', '(555) 010-4110', 'adrian.brooks@example.com', '48 Lakeview Dr, Riverton, NJ 07014', 'English', { type: 'Family member', marital: 'Married' }),
             mk('c11', 'Tessa', 'Ferreira', '1977-10-03', 'Portugal', 'Permanent resident', 'A198-330-642', '(555) 010-4111', 'tessa.ferreira@example.com', '9 Mill Pond Rd, Elm Grove, NJ 07052', 'Portuguese', { passport: 'CB118820', passexp: D.add(700), statusexp: D.add(152) }),

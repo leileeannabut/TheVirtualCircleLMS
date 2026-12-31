@@ -19,7 +19,7 @@ The landing page, sign-in, registration, claim and referral pages, and their sha
 | `referrals.html` | 163 | Admin-only referrals manager over /api/referrals: list/filter/search, status + admin note (PATCH), CV download (?cv=id), CSV export with formula-injection quoting, delete. |
 | `community-chat.html` | 40 | The community chat: one room for all trainees and the team, opened from the Training Hub. Code: community-chat.js / .css; server: functions/api/room.js, rules in functions/_room.js. |
 | `facilitated.html` | 95 | Admin-only: the weekend sessions trainees ask for (/api/facilitated): accept with a meeting link, decline, send the link. |
-| `community.html` | 80 | 🌐 The Circle's public hub (free community for Filipino VAs): the four pillars, how joining works, the job rules, live numbers from /api/community?view=stats. Links to the VA community site. |
+| `community.html` | 80 | 🌐 The Circle's public hub (free community for VAs worldwide): the four pillars, how joining works, the job rules, live numbers from /api/community?view=stats. Links to the VA community site. |
 | `join-circle.html` | 59 | The Circle's join form (JOIN); after joining, the invite link (?ref=CODE), badges and the 3-invite progress meter. |
 | `jobs.html` | 46 | The verified job board (published jobs only, $5 an hour floor), with a role filter. |
 | `red-flags.html` | 69 | The Red-Flag Radar: published alerts (an admin's summary only) and the anonymous report form (REPORT). |

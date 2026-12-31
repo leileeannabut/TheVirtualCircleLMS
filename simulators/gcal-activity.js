@@ -166,7 +166,7 @@ const GcalActivity = (function () {
         return `${dText(a.date)}, ${tText(a.time)} – ${tText(b.time)} (${x.tz.replace(/^.*\//, '').replace(/_/g, ' ')})`; })();
     const keyWhen = (k) => k.overnight ? `${dText(k.date)}, all day` : `${dText(k.date)}, ${tText(k.start)} – ${tText(k.end)} ${k.tz}`;
     const zName = (tz) => ({ 'America/Los_Angeles': 'Pacific Time - Los Angeles', 'America/Denver': 'Mountain Time - Denver', 'America/Chicago': 'Central Time - Chicago',
-        'America/New_York': 'Eastern Time - New York', 'Asia/Manila': 'Philippine Time - Manila', UTC: 'Coordinated Universal Time' })[tz] || tz;
+        'America/New_York': 'Eastern Time - New York', 'Europe/London': 'United Kingdom Time - London', 'Asia/Singapore': 'Singapore Standard Time', UTC: 'Coordinated Universal Time' })[tz] || tz;
     const catText = (c) => `${CATS[c].name} (${CATS[c].what})`;
     const colorName = (c) => c ? c[0].toUpperCase() + c.slice(1) : 'the default (not changed)';
 
