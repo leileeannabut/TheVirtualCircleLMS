@@ -1,4 +1,5 @@
 import { json, logActivity, SESSION_MAX_SECONDS, hashPassword, isUsernameTombstoned, MASTER_USERNAME, usernameTaken, originAllowed, getSiteState, newAccountState, createSessionToken, sessionCookie, upsertSessionHeartbeat, buildFullName, googleRequired, connectionKey, nameKey, emailKey } from '../_utils.js';
+import { notifyOwnerOfSignup } from '../_signup-notify.js';
 
 // Eight characters or more, and whatever characters they want. The rule used to be letters and digits ONLY
 // (and at least one of each), which quietly refused the password most people and every password manager
@@ -288,6 +289,9 @@ export async function onRequestPost({ request, env, waitUntil }) {
 
     const letIn = state.status === 'Approved';
     await logActivity(db, username, state.batchId, 'register', { userType, status: state.status, batchId: state.batchId, letIn, held: letIn ? undefined : why, flags: why.length ? why : undefined });
+    // 🆕 tell the owner, after the answer has gone out (functions/_signup-notify.js)
+    const told = notifyOwnerOfSignup(env, new URL(request.url).origin, { name: [firstName, lastName].filter(Boolean).join(' '), username, email, letIn });
+    if (typeof waitUntil === 'function') waitUntil(told); else await told;
     // 📬 the welcome email (_learner-mail.js), after the answer: signing up never waits for it or fails with it. If it cannot go
     // out now, the site's own clock tries again.
     if (letIn && env.TRAINING_DB && typeof waitUntil === 'function') {

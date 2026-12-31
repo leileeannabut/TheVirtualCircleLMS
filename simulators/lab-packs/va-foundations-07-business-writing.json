@@ -25,9 +25,9 @@
      "why": "Action, topic and deadline."
     },
     {
-     "text": "Question po",
+     "text": "Quick question",
      "bucket": 1,
-     "why": "Vague, and \"po\" means nothing to a U.S. reader."
+     "why": "Vague: a question about what?"
     },
     {
      "text": "Done: 3 consultations booked for next week",
@@ -78,9 +78,9 @@
      "why": "Natural and specific."
     },
     {
-     "text": "The report is still on process po.",
+     "text": "The report is still on process.",
      "bad": true,
-     "why": "\"It's in progress.\" Drop \"po\"."
+     "why": "Say: \"It's in progress.\""
     },
     {
      "text": "Its due on Thursday.",
@@ -220,7 +220,7 @@
    "prompt": "Rewrite this email so the bottom line comes first. Keep it friendly-professional, under 80 words, with a clear question and deadline.",
    "points": 25,
    "minWords": 30,
-   "context": "Original: \"Good day po Ma'am Karen! I hope you are doing well. I would like to inform you that I was preparing the January newsletter as per your instruction and I noticed that we do not have the photo for the client spotlight yet. As of the moment I have already finished the other parts. Kindly advise if you want me to use a stock photo instead or if you will send the photo. Thank you po!\" The newsletter goes out Thursday at 9 AM CT.",
+   "context": "Original: \"Good day Ma'am Karen! I hope you are doing well. I would like to inform you that I was preparing the January newsletter as per your instruction and I noticed that we do not have the photo for the client spotlight yet. As of the moment I have already finished the other parts. Kindly advise if you want me to use a stock photo instead or if you will send the photo. Thank you!\" The newsletter goes out Thursday at 9 AM CT.",
    "rubric": [
     {
      "criterion": "Bottom line first: the newsletter is ready except the spotlight photo",
@@ -256,7 +256,7 @@
      ]
     },
     {
-     "criterion": "Friendly-professional: no \"po\", \"kindly\" or \"as of the moment\"; under 80 words",
+     "criterion": "Friendly-professional: no \"kindly\", \"ma'am\" or \"as of the moment\"; under 80 words",
      "points": 6,
      "keywords": [
       "hi karen",

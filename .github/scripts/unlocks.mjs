@@ -100,7 +100,8 @@ check(!(await pw.lessonUnlocked(env, ann, ea[0])), 'another training stays locke
 
 // the Full Suite
 r = await call(bob, 'POST', { action: 'REQUEST_SUITE' });
-check(r.status === 200 && r.body.status === 'Pending', 'a trainee asks for the Full Suite (Pending)');
+check(r.status === 402, 'the Full Suite cannot be asked for: it opens when it is paid for');
+sql.exec(`INSERT INTO suite_access (trainee_username, status, requested_at) VALUES ('bob', 'Pending', datetime('now'))`);   // one left from before that rule
 check(!(await pw.suiteUnlocked(env, bob)), 'a Pending Full Suite opens nothing');
 r = await call(boss, 'POST', { action: 'DECIDE_SUITE', username: 'bob', status: 'Approved' });
 check(r.status === 403, 'an ordinary admin cannot approve the Full Suite');
