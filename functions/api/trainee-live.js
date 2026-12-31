@@ -50,7 +50,7 @@ export async function onRequestGet({ request, env }) {
             tries.forEach((r) => add(r.created_at, 'checkout', `Opened a checkout: ${r.item === 'suite' ? 'Full Suite' : String(r.item).replace(/^topic:/, '')}`, `${r.method} · ${money(r.amount, r.currency)}${r.status === 'Used' ? '' : ' · did not send a payment'}`));
             pays.forEach((r) => add(r.submitted_at, 'pay', `Payment ${String(r.status).toLowerCase()}: ${r.item_label || ''}`, `${r.method} · ${money(r.amount, r.currency)}`));
             ev.sort((a, b) => b.at.localeCompare(a.at));
-            const stage = stageOf({ paid: pays.some((p) => p.status === 'Verified' && p.amount > 0), checkout: tries.length || pays.length, passed: checks.some((c) => c.passed), checks: checks.length, lessons: opens.length, signedIn: logins.length, visits: visits.length });
+            const stage = stageOf({ paid: pays.some((p) => p.status === 'Verified' && p.amount > 0), checkout: tries.length || pays.length, passed: checks.some((c) => c.passed), checks: checks.length, lessons: opens.filter((o) => !/^(tool|program):/.test(o.slug)).length, signedIn: logins.length, visits: visits.length });
             return json({ success: true, person: { username: u.username, name: [u.first_name, u.last_name].filter(Boolean).join(' ') || u.username, joined: iso(u.created_at), status: u.status }, now: place[who] || null, stage: STAGES[stage], secs: visits.reduce((a, r) => a + (Number(r.secs) || 0), 0), events: ev.slice(0, 600) }, 200, noStore);
         }
         const [users, beats, visits, lastVisit, opens, checks, logins, tries, pays] = await Promise.all([
@@ -59,7 +59,8 @@ export async function onRequestGet({ request, env }) {
             rows(t, `SELECT username, COUNT(*) AS n, SUM(secs) AS secs FROM trainee_visits GROUP BY username`),
             // (one MAX in the select: SQLite takes the rest of the row from that very visit)
             rows(t, `SELECT username, label, step, MAX(last_at) AS at FROM trainee_visits GROUP BY username`),
-            rows(t, `SELECT username, slug, COUNT(*) AS n, MAX(COALESCE(last_at, first_at)) AS at FROM lesson_opens GROUP BY username`),
+            // (lessons only in the count: a practice tool or a program is kept in the same table, as 'tool:…' or 'program:…')
+            rows(t, `SELECT username, slug, SUM(CASE WHEN slug LIKE 'tool:%' OR slug LIKE 'program:%' THEN 0 ELSE 1 END) AS n, MAX(COALESCE(last_at, first_at)) AS at FROM lesson_opens GROUP BY username`),
             rows(t, `SELECT username, COUNT(DISTINCT slug) AS n, COUNT(DISTINCT CASE WHEN passed THEN slug END) AS passed, MAX(created_at) AS at FROM kc_attempts GROUP BY username`),
             rows(d, `SELECT actor_username AS username, MAX(timestamp) AS at FROM activity_log WHERE action = 'login' GROUP BY actor_username`),
             rows(t, `SELECT username, COUNT(*) AS n, MAX(created_at) AS at FROM payment_intents GROUP BY username`),

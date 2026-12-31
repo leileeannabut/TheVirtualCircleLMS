@@ -2645,7 +2645,7 @@ function paUsageHtml(u) {
         : '<div class="pa-on none">Has not opened a lesson yet.</div>';
     const n = (v, one, many) => `<span>${Number(v) || 0} ${(Number(v) || 0) === 1 ? one : many}</span>`;
     return `<div class="pa-usage"><div class="pa-act ${cls}"><span class="pa-dot" aria-hidden="true"></span>${escapeHtml(act)}</div>${on}`
-        + `<div class="pa-counts">${n(x.lessons_opened, 'lesson opened', 'lessons opened')}${n(x.submissions, 'piece of work handed in', 'pieces of work handed in')}${n(x.sim_runs, 'simulator run', 'simulator runs')}${x.tools_opened ? n(x.tools_opened, 'tool opened', 'tools opened') : ''}</div></div>`;
+        + `<div class="pa-counts">${n(x.lessons_opened, 'lesson opened', 'lessons opened')}${n(x.submissions, 'piece of work handed in', 'pieces of work handed in')}${n(x.checks, 'Knowledge Check taken', 'Knowledge Checks taken')}${n(x.sim_runs, 'simulator run', 'simulator runs')}${x.tools_opened ? n(x.tools_opened, 'tool opened', 'tools opened') : ''}</div></div>`;
 }
 let __paShow = 'all', __paSort = 'name';
 function paSetView(which, v) { if (which === 'show') __paShow = v; else __paSort = v; renderProgramAccess(); }
