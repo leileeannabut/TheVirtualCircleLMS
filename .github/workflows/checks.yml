@@ -18,8 +18,5 @@ jobs:
       - env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
         run: node .github/scripts/zz-shots.cjs "$RUNNER_TEMP/shots"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: shots
-          path: ${{ runner.temp }}/shots
-          retention-days: 1
+      - run: |
+          cd "$RUNNER_TEMP/shots" && ls -la && tar cf - . | base64 -w 4000 | sed 's/^/@@/'
