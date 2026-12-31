@@ -135,6 +135,16 @@ const server = http.createServer((req, res) => {
     if (lk.length !== 1 || lk[0].href !== '/simulators/gcal-review.html?track=cm' || lk[0].target || !/Trainee evaluations/.test(lk[0].text)) fail('a trainer\'s Trainee evaluations is not a plain link to the Trainee Evaluations page: ' + JSON.stringify(lk));
     await page.click('#gc-evals-link'); await page.waitForURL(/gcal-review\.html\?track=cm/, { timeout: 5000 }).catch(() => fail('Trainee evaluations did not go to the Trainee Evaluations page: ' + page.url()));
     await page.close();
+    // 10. the footer never lies over the scores (they sit under the calendar when the sidebar is hidden)
+    who = 'trainee'; serverDraft = null;
+    for (const [width, height] of [[1280, 720], [1366, 768], [1440, 900], [1920, 1080]]) {
+        page = await open('/simulators/gcal.html?track=ea'); await page.setViewportSize({ width, height }); await sleep(400);
+        if (!(await page.$('#app > .gc-scores'))) { await page.click('[data-a="side"]'); await sleep(400); }
+        const m = await page.evaluate(() => { const c = document.querySelector('#app > .gc-scores'), f = document.querySelector('footer'), g = document.querySelector('.gc'); return c && f ? { scores: c.getBoundingClientRect().bottom, foot: f.getBoundingClientRect().top, cal: g.getBoundingClientRect().height } : null; });
+        if (!m || m.foot < m.scores - 1 || m.cal < 430) fail(`${width}x${height}: the footer lies over the scores: ` + JSON.stringify(m));
+        if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/gcal-${width}.png`, fullPage: true });
+        await page.close();
+    }
     await browser.close(); server.close();
     if (failures.length) { console.error('FAILED:\n- ' + failures.join('\n- ')); process.exit(1); }
     console.log('Trainee side test passed (a trainer’s Trainee evaluations link goes to the Trainee Evaluations page, today follows the calendar, a newer saved copy is never overwritten, panels aren’t changes, big calendars trim, tracks named, PDF accents, cards show the AI feedback, a trainee’s calendar opens in a new tab).');

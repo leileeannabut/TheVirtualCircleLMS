@@ -182,6 +182,7 @@ body.embed .dk-bar { padding: 8px 12px; }
 .sl-video video { width: 1180px; height: 664px; max-height: none; }   /* our own videos: a full 16 by 9, no black bars */
 .sl-video small { font-size: 26px; font-weight: 700; color: var(--blue-mid); }
 .sl-callout { white-space: pre-line; }
+.sl-body.cols .sl-card:only-child { grid-column: 1 / -1; }   /* a card on its own uses the whole width */
 
 /* 🎬 the narrated video lesson: captions over the slide, and the big start button */
 #dk-caption { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(900px, calc(100% - 32px)); z-index: 5;
@@ -250,7 +251,9 @@ body.embed .dk-bar { padding: 8px 12px; }
 .reader .sl-go-note { font-size: 14px; }
 .reader .sl-video { gap: 8px; } .reader .sl-video iframe, .reader .sl-video video { width: 100%; height: auto; max-height: none; border-radius: 12px; } .reader .sl-video small { font-size: 14px; }
 .reader .dk-name { display: none; } .reader .dk-tools { margin-left: auto; }
-.reader #dk-caption { position: fixed; bottom: 70px; }
+.reader .sl .sl-p, .reader .sl .sl-callout, .reader .sl .sl-card { overflow-wrap: anywhere; }
+.reader #dk-caption { position: fixed; bottom: 70px; padding-right: 116px; }   /* the Help button sits at the right */
+@media (orientation: landscape) { .reader .sl { padding-left: max(28px, 6vw); padding-right: max(28px, 6vw); } .reader .sl-video video, .reader .sl-video iframe { width: auto; max-width: 100%; height: calc(100dvh - 140px); aspect-ratio: 16 / 9; } }
 @media (max-width: 640px) and (orientation: portrait) { .dk-app { height: 100dvh; } #dk-resume { top: 10px; } }
 
 /* 🖼 pictures (decks/figures.js): everything in em, so deck.js shrinks a picture as one with --k */
@@ -344,3 +347,19 @@ body.embed .dk-bar { padding: 8px 12px; }
 .pt-list .ok i { color: #fff; background: #127a52; }
 .pt-list span { flex: 1; min-width: 0; } .pt-list small { flex: none; font-size: 13px; font-weight: 700; color: #5b6385; }
 @media (max-width: 640px) { .dk-tools { gap: 6px; } .dk-tools button { white-space: nowrap; } #dk-play-btn .dk-w { display: none; } .pt-list button { padding: 11px 12px; font-size: 15px; } }
+
+/* the bar must fit an upright phone, or the Help button lands on the Next arrow */
+@media (max-width: 640px) { .dk-back .dk-w { display: none; } .dk-name { min-width: 0; } }
+.dk-empty a { color: inherit; }
+body.reader .dk-empty { color: var(--ink); font-size: 20px; padding: 24px; }
+a.kc-btn { text-decoration: none; display: inline-flex; align-items: center; }
+
+/* a question window is open: the Help button steps aside (on a phone it sat on top of "Next", so nobody could get past question 1) */
+body:has(#dk-kc.open, #dk-quick.open, #dk-part.open) #vcc-btn { display: none !important; }
+
+/* phone: the next lesson is a full-width button, with the other two side by side under it */
+@media (max-width: 560px) {
+    #dk-kc .kc-nav:has(.gold) { flex-wrap: wrap; }
+    #dk-kc .kc-nav:has(.gold) > * { flex: 1 1 40%; border-radius: 16px; }
+    #dk-kc .kc-nav > .gold { order: -1; flex-basis: 100%; text-align: center; }
+}

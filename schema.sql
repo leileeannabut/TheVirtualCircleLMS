@@ -26,6 +26,11 @@ CREATE INDEX IF NOT EXISTS payments_ref ON payments (reference);
 -- When each person was last here, kept past sign-out (functions/_last-active.js): used in DB; also made by the code on first use.
 CREATE TABLE IF NOT EXISTS last_active (username TEXT PRIMARY KEY, last_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS certificates (code TEXT PRIMARY KEY, username TEXT, full_name TEXT, topic_key TEXT, suite_name TEXT, issued_at TEXT, UNIQUE (username, topic_key));
+-- The work a trainee wants to do, and the free first lesson that comes with it (functions/_niche.js)
+CREATE TABLE IF NOT EXISTS trainee_niche (username TEXT PRIMARY KEY, track TEXT NOT NULL DEFAULT '', slug TEXT NOT NULL DEFAULT '', chosen_at TEXT NOT NULL);
+-- Facilitated sessions, weekends only (functions/_facilitated.js): used in TRAINING_DB; also made by the code on first use.
+CREATE TABLE IF NOT EXISTS facilitated_sessions (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL, day TEXT NOT NULL, hour INTEGER NOT NULL, topic TEXT NOT NULL, note TEXT, status TEXT NOT NULL DEFAULT 'Requested', link TEXT, reason TEXT, pay_by TEXT, created_at TEXT DEFAULT (datetime('now')), decided_at TEXT, decided_by TEXT);
+CREATE UNIQUE INDEX IF NOT EXISTS facilitated_slot ON facilitated_sessions (day, hour) WHERE status IN ('Requested', 'Accepted', 'Confirmed');
 CREATE TABLE IF NOT EXISTS prices (item TEXT PRIMARY KEY, php INTEGER, usd INTEGER, php_was INTEGER, usd_was INTEGER, updated_by TEXT, updated_at TEXT);
 CREATE TABLE IF NOT EXISTS payment_settings (key TEXT PRIMARY KEY, value TEXT, updated_by TEXT, updated_at TEXT);
 -- Sign-up follow-through (functions/_follow-through.js, functions/_lesson-opens.js): used in TRAINING_DB; also made by the code on first use.
@@ -35,6 +40,11 @@ CREATE TABLE IF NOT EXISTS signup_followup (id INTEGER PRIMARY KEY AUTOINCREMENT
 CREATE INDEX IF NOT EXISTS signup_followup_due ON signup_followup (status, next_at);
 CREATE TABLE IF NOT EXISTS signup_followup_sends (username TEXT NOT NULL, step INTEGER NOT NULL, email TEXT NOT NULL, day TEXT NOT NULL, sent_at TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (username, step), UNIQUE (email, day));
 CREATE INDEX IF NOT EXISTS signup_followup_sends_email ON signup_followup_sends (email);
+-- Law firm outreach (functions/_outreach.js): used in TRAINING_DB; also made by the code on first use.
+CREATE TABLE IF NOT EXISTS outreach_firms (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL UNIQUE, firm TEXT NOT NULL, name TEXT, area TEXT, role TEXT, status TEXT NOT NULL DEFAULT 'active', step INTEGER NOT NULL DEFAULT 0, next_at TEXT, sent1_at TEXT, sent2_at TEXT, fails INTEGER NOT NULL DEFAULT 0, note TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')));
+CREATE INDEX IF NOT EXISTS outreach_firms_due ON outreach_firms (status, next_at);
+CREATE TABLE IF NOT EXISTS outreach_stop (email TEXT PRIMARY KEY, why TEXT, at TEXT NOT NULL DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS outreach_settings (key TEXT PRIMARY KEY, value TEXT);
 -- Learner emails (functions/_learner-mail.js): used in TRAINING_DB; also made by the code on first use.
 CREATE TABLE IF NOT EXISTS learner_mail_sends (username TEXT NOT NULL, kind TEXT NOT NULL, key TEXT NOT NULL, email TEXT NOT NULL, day TEXT NOT NULL, sent_at TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (username, kind, key));
 CREATE INDEX IF NOT EXISTS learner_mail_sends_day ON learner_mail_sends (day, kind);

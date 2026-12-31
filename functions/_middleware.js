@@ -1,4 +1,4 @@
-import { lessonUnlocked, lessonSlug } from './_paywall.js';
+import { lessonUnlocked, lessonSlug, lessonTrack, packName, packLesson, packUnlocked, markPacks } from './_paywall.js';
 import { withRange } from './_range.js';
 import { requireSession, getCookie, verifySessionToken, hardenSessionSecret, getSiteState, sessionEnded, upsertSessionHeartbeat, sessionGoogleOk, renewedSessionCookie, doorOpen, doorKnock, isDoorPath, missingPage } from './_utils.js';
 import { ticketSession } from './api/ticket-login.js';
@@ -9,7 +9,7 @@ import { ticketSession } from './api/ticket-login.js';
 // The admin pages: only a signed-in Admin gets them. Everyone else (a trainee, a visitor) receives none of the page: they are sent to
 // the admin sign-in, or, once ADMIN_DOOR is set and their browser has not come through the door, get the answer for a page that does
 // not exist (_utils.js). (handover: the internal handover notes, which name the Master Account and the admin sign-in.)
-const ADMIN_PAGES = [/^\/(core|attendance|progress|referrals|chat-inbox|feedback-admin|system|growth|community-admin|handover)(\.html)?\/?$/i,   // (growth: the Growth suite, its APIs the Master Account's only)
+const ADMIN_PAGES = [/^\/(core|live|facilitated|attendance|progress|referrals|chat-inbox|feedback-admin|system|growth|community-admin|handover)(\.html)?\/?$/i,   // (growth: the Growth suite, its APIs the Master Account's only)
     // Trainer material (model answers, finished examples): trainers only. Trainees get only what they work from.
     /^\/simulators\/drafting\/trainers\//i,
     // The attendance Google Sheet's Apps Script (attendance.html's 📋 Copy the sheet script): for the trainers who set the sheet up.
@@ -17,7 +17,7 @@ const ADMIN_PAGES = [/^\/(core|attendance|progress|referrals|chat-inbox|feedback
     /^\/attendance-sync\.gs$/i];
 // Virtual Circle Training Hub is for signed-in people: a visitor who opens it (or presses "Access Virtual Circle Training Hub" on the main
 // page) is sent to the trainee sign-in, and comes back here once signed in. The main page itself stays public.
-const MEMBER_PAGES = [/^\/programs(\.html)?\/?$/i, /^\/flashcards(\.html)?\/?$/i, /^\/decks(\/|$)/i];   // + the Virtual Circle training decks (/decks/, their slides in /decks/data/)   // 🃏 Flash Cards (Daily Digest) too
+const MEMBER_PAGES = [/^\/programs(\.html)?\/?$/i, /^\/flashcards(\.html)?\/?$/i, /^\/decks(\/|$)/i, /^\/videos\//i, /^\/community-chat(\.html)?\/?$/i];   // (videos/: the welcome video)   // + the Virtual Circle training decks (/decks/, their slides in /decks/data/)   // 🃏 Flash Cards (Daily Digest) too
 const PROTECTED = [/^\/simulators(\.html)?\/?$/i, /^\/simulators\//i];
 // The Call Simulator is RING CIRCLE's (the training phone itself): a link to the Portal's opens it there, through the
 // Portal's sign-in (/api/launch?tool=ringchannel&to=calls), on the line the link names and with a graded call ringing at
@@ -155,7 +155,7 @@ async function gate(context) {
                 { status: 403, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
         }
         if (!slug && /^\/flashcards(\.html)?\/?$/i.test(path)) lessonOpened(context, who, 'tool:flashcards');
-        if (slug && /^\/decks\/video\//i.test(path)) {   // 🎬 a lesson's own video: its lesson was opened already, so it isn't counted again
+        if (/^\/(decks\/video|videos)\//i.test(path)) {   // 🎬 a lesson's own video (its lesson was opened already, so it isn't counted again), or the welcome video
             const whole = new Headers(request.headers); ['range', 'if-range', 'if-none-match', 'if-modified-since'].forEach((k) => whole.delete(k));
             const res = await next(new Request(request, { headers: whole }));
             return withRange(res, request, { 'Content-Type': /\.mp4$/i.test(path) ? 'video/mp4' : /\.vtt$/i.test(path) ? 'text/vtt; charset=utf-8' : 'image/jpeg', 'Cache-Control': 'private, max-age=3600' });
@@ -203,8 +203,22 @@ async function gate(context) {
         const q = new URL(request.url).search.replace(/^\?/, '');
         return new Response(null, { status: 302, headers: { Location: '/api/launch?tool=ringchannel&to=calls' + (q ? '&' + q : ''), 'Cache-Control': 'no-store' } });
     }
+    // 💳 a Skills Lab pack is locked while its lesson is (_paywall.js)
+    const pack = packName(path);
+    if (auth.ok && pack && !(await packUnlocked(env, auth.session, pack).catch(() => false))) {
+        return new Response(JSON.stringify({ success: false, code: 'LOCKED', suite: lessonTrack(packLesson(pack)), error: 'This practice is locked. Unlock its Suite on the Training Hub to open it.' }),
+            { status: 403, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+    }
+    // (practice from a lesson is that lesson used, for the one free lesson: _niche.js. Kept before the pack is sent, so it can't be outrun)
+    if (auth.ok && pack && request.method === 'GET' && auth.session.userType === 'Trainee') {
+        try { await (await import('./_lesson-opens.js')).recordLessonOpen(env, auth.session.username, packLesson(pack)); } catch (e) { /* never in the way of the practice */ }
+    }
     if (auth.ok) {
-        const res = await next();
+        let res = await next();
+        if (request.method === 'GET' && res.ok && /^\/simulators\/lab-packs\/index\.json$/i.test(path)) {
+            const all = await res.json();
+            res = new Response(JSON.stringify(await markPacks(env, auth.session, all).catch(() => all)), { headers: { 'Content-Type': 'application/json' } });
+        }
         const out = new Response(res.body, res);
         out.headers.set('Cache-Control', 'private, no-store');
         out.headers.set('X-Robots-Tag', 'noindex');

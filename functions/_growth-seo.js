@@ -20,7 +20,7 @@ export const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 
 // the public pages, for the sitemap (path, how often it changes, priority)
 export const PUBLIC_PAGES = [['/', 'weekly', '1.0'], ['/start', 'weekly', '0.9'], ['/about', 'weekly', '0.9'], ['/blog', 'daily', '0.7'], ['/registration.html', 'monthly', '0.5'],
     // 🌐 The Circle (the free community): its public pages
-    ['/community.html', 'weekly', '0.8'], ['/join-circle.html', 'monthly', '0.7'], ['/jobs.html', 'daily', '0.8'], ['/red-flags.html', 'weekly', '0.7'], ['/hire.html', 'monthly', '0.7']];
+    ['/community.html', 'weekly', '0.8'], ['/join-circle.html', 'monthly', '0.7'], ['/jobs.html', 'daily', '0.8'], ['/red-flags.html', 'weekly', '0.7'], ['/hire.html', 'monthly', '0.7'], ['/law-firms.html', 'monthly', '0.8']];
 
 export function robotsTxt(ctx) {
     const dis = PRIVATE_PATHS.map((p) => `Disallow: ${p}`).join('\n');

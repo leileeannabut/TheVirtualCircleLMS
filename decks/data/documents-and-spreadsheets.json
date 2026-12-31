@@ -5,19 +5,109 @@
  "slides": [
   {
    "layout": "cover",
-   "kicker": "Foundational",
-   "title": "Documents and Spreadsheets",
+   "kicker": "Legal VA Suite · Lesson 13",
+   "title": "It Looked Right",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "subtitle": "Documents and spreadsheets: a perfect page, a perfect total, and one day to find out",
    "blocks": [],
-   "notes": "Hello, welcome to your Documents and Spreadsheets Training.",
-   "subtitle": "Training",
-   "part": "Word: layout, spelling and finding text"
+   "part": "It looked right",
+   "notes": "Welcome to lesson thirteen. It's ten minutes to midnight, in Manila. Tomorrow at noon, the most important document in Maria's case goes out of the door. It's called the demand. It's a hundred and ninety pages long, and it looks beautiful. The headings are straight. The private numbers have neat black boxes over them. And at the very end, there's a total, in bold. And it's wrong. By the end of this lesson, you'll be able to format a document properly, hide private information so that it's really gone, and build a spreadsheet that you can trust. And you'll find two mistakes, that both looked right."
   },
   {
-   "layout": "section",
-   "kicker": "Documents and Spreadsheets",
-   "title": "Documents",
+   "layout": "content",
+   "kicker": "The mystery",
+   "title": "One Day Left",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "it-looked-right",
+     "title": "Which one is wrong: the computer or the pencil?"
+    }
+   ],
+   "notes": "Watch the story first. It's about two minutes long. When it asks you which one is wrong, stop and take a guess."
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "The Computer, or the Pencil?",
+   "ask": "The spreadsheet says $27,500. Grace’s pencil says $28,640. All of the bills are in both. Which one is wrong?",
+   "options": [
+    {
+     "text": "Grace. Nobody adds up 12 bills by hand without a mistake.",
+     "say": "Hold on to that. She has done it three times. She got the same number three times."
+    },
+    {
+     "text": "The spreadsheet. Somebody typed a wrong number.",
+     "say": "Hold on to that. Mia has checked every row against the paper. Every number is right."
+    },
+    {
+     "text": "The spreadsheet. Every number is right, but the total isn’t looking at all of them.",
+     "say": "Hold on to that. If you’re right, where do you click, to see what a total is looking at?"
+    }
+   ],
    "blocks": [],
-   "notes": "We start with documents: how to create, format and share them in Microsoft Word and Google Docs."
+   "notes": "So which one is wrong? Has Grace made a mistake with her pencil? Did somebody type a wrong number? Or is every number right, and the total just isn't looking at all of them? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "kicker": "Documents and Spreadsheets",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The demand goes out tomorrow at noon. It looks perfect. Five clues will show you what’s underneath."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Does it look right?",
+      "2. Does the document do its own work?",
+      "3. Is it really hidden?",
+      "4. What is the total looking at?",
+      "5. Can the sheet check itself?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. The demand goes out tomorrow at noon, Texas time. It looks perfect. But looking perfect and being right are two different things. So check them in order. Does it look right? Does the document do its own work, or did somebody type it all by hand? Is the private information really hidden? What's the total actually looking at? And can the spreadsheet check itself, so that you never have to go through this again?"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Documents and Spreadsheets",
+   "title": "The First Three Seconds",
+   "place": "Manila · Midnight",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The person who opens this has 60 others on their desk. They’ll decide in about three seconds if somebody careful made it."
+    }
+   ],
+   "notes": "Before we worry about the number, think about the person who's going to open this. They have sixty more of these on their desk. Nobody's going to read a hundred and ninety pages in one go. They'll look at the first page. And in about three seconds, they'll decide if somebody careful made this, or if somebody was in a hurry. That's what formatting is for. It isn't decoration. It's a way of saying, you can trust the rest.",
+   "say": [
+    {
+     "who": "grace",
+     "text": "Three seconds."
+    },
+    {
+     "who": "mia",
+     "text": "I spent three HOURS on the margins."
+    },
+    {
+     "who": "grace",
+     "text": "Good."
+    }
+   ],
+   "part": "Clue 1: Does it look right?"
   },
   {
    "layout": "content",
@@ -302,6 +392,58 @@
    "notes": "Spell and grammar check usually run automatically as you type. You can also run a full check at any time by pressing F7 or by clicking Spelling and Grammar in the Review tab. It is good practice to run it before sending any document."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Every Word Is a Real Word",
+   "ask": "Spell check says that there are no mistakes. The first line of the letter says, “This case is ready for trail.” What happened?",
+   "options": [
+    {
+     "text": "Spell check is broken",
+     "say": "It’s working perfectly. “Trail” is a lovely word. It’s for hiking."
+    },
+    {
+     "text": "“Trail” is a real word, so spell check left it alone",
+     "say": "It checks the spelling. It doesn’t know what you meant. Only a person reading it aloud does.",
+     "ok": true
+    },
+    {
+     "text": "Nothing. That’s correct.",
+     "say": "Then bring good boots, and a sandwich."
+    }
+   ],
+   "blocks": [],
+   "notes": "Spell check says that there are no mistakes. And the first line of the letter says, this case is ready for trail. What happened?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Documents and Spreadsheets",
+   "title": "Page 47",
+   "place": "Manila · 12:40 AM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia adds one page near the beginning. Now every number in the table of contents is wrong by one. She typed them all by hand."
+    }
+   ],
+   "notes": "Mia adds the X-ray report from Waco. It goes in at page forty-seven. So now, everything after it has moved down by one. And the table of contents, at the front, has sixty-one lines. She typed every one of those page numbers by hand, last Tuesday. She puts her forehead down on the desk, very gently. There's a better way. If you tell Word what a heading is, Word will count the pages for you. For ever.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Sixty-one. By HAND."
+    },
+    {
+     "who": "grace",
+     "text": "Oh, honey."
+    }
+   ],
+   "part": "Clue 2: Let it do the work"
+  },
+  {
    "layout": "content",
    "kicker": "Find and Replace",
    "title": "Find and Replace",
@@ -446,8 +588,7 @@
      "text": "There are two kinds of lists: bulleted and numbered lists. The buttons for both are found in the Paragraph group (bulleted to the left, numbered to the right)."
     }
    ],
-   "notes": "Word has two kinds of lists: bulleted and numbered. You will find both buttons in the Paragraph group on the Home tab, with bullets on the left and numbers on the right.",
-   "part": "Word: lists, contents and page tools"
+   "notes": "Word has two kinds of lists: bulleted and numbered. You will find both buttons in the Paragraph group on the Home tab, with bullets on the left and numbers on the right."
   },
   {
    "layout": "content",
@@ -468,7 +609,7 @@
    "blocks": [
     {
      "type": "p",
-     "text": "If you click and hold either of the list buttons, more options will appear."
+     "text": "Click the small arrow next to either list button to see more options."
     }
    ],
    "notes": "Each list button has more options. Click the small arrow next to the button to see them."
@@ -496,6 +637,30 @@
     }
    ],
    "notes": "In the numbering options you choose the numbering style, such as letters or Roman numerals. Define New Number Format lets you customize the numbering even further."
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "One Page Later",
+   "ask": "You add a page to a long document. What’s the best way to fix the table of contents?",
+   "options": [
+    {
+     "text": "Type the new numbers, one by one",
+     "say": "You’ll finish at about 3 AM. Then Dana will add another page."
+    },
+    {
+     "text": "Right-click it, and choose Update Field",
+     "say": "It takes two seconds. It only works if your headings are real headings.",
+     "ok": true
+    },
+    {
+     "text": "Take out the table of contents",
+     "say": "Then the reader has 191 pages, and no map."
+    }
+   ],
+   "blocks": [],
+   "notes": "You add a page to a long document. What's the best way to fix the table of contents?",
+   "clue": 2
   },
   {
    "layout": "content",
@@ -721,6 +886,34 @@
    "notes": "Let's put the document tools together on a client letter. Use single line spacing with six to twelve points after each paragraph. Keep it left aligned, not justified. Put the firm letterhead in the header on the first page only, using Different First Page, and page numbers like page two of three in the footer from page two. Use bulleted lists for enclosures and numbered lists for steps. Run spell check, then read it again for words spell check can't catch, like trail instead of trial. And if the client's name is misspelled throughout, use Find and Replace with Control plus H to fix every instance at once."
   },
   {
+   "layout": "scene",
+   "kicker": "Documents and Spreadsheets",
+   "title": "Under the Black Box",
+   "place": "Texas · Noon",
+   "art": {
+    "who": "grace",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Page 112. Maria’s Social Security number is under a neat black box. Grace clicks on the box. She drags it a little to the left."
+    }
+   ],
+   "notes": "On page a hundred and twelve, there's Maria's Social Security number. Mia knew that nobody should see it. So she drew a neat black box over it. It looks very professional. It looks just like something in a spy film. Grace looks at the box, for a moment. Then she clicks on it, and she drags it, just a little bit, to the left. And there it is. All nine numbers. It had been there the whole time, under a little black blanket.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "But it’s BLACK!"
+    },
+    {
+     "who": "grace",
+     "text": "It’s a blanket."
+    }
+   ],
+   "part": "Clue 3: Is it really hidden?"
+  },
+  {
    "layout": "content",
    "kicker": "Redaction",
    "title": "Redaction: Save as PDF",
@@ -730,8 +923,7 @@
      "text": "Save the document as a PDF file, either by saving a copy or by printing to PDF."
     }
    ],
-   "notes": "Redaction permanently removes sensitive information from a document. The first step is to save the Word document as a PDF, either with Save as Adobe PDF or by printing to the Adobe PDF printer.",
-   "part": "Redaction"
+   "notes": "Redaction permanently removes sensitive information from a document. The first step is to save the Word document as a PDF, either with Save as Adobe PDF or by printing to the Adobe PDF printer."
   },
   {
    "layout": "content",
@@ -872,12 +1064,60 @@
    "notes": "Let's put them side by side. Only covered: A black box on top; The words are still underneath; Anyone can copy them. Properly redacted: The words are deleted; Hidden data is cleared; Checked by trying to copy. Test it: try to copy the text under the box."
   },
   {
-   "layout": "section",
-   "kicker": "Documents and Spreadsheets",
-   "title": "Spreadsheets",
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Real or Not?",
+   "ask": "Which of these really removes the number?",
+   "options": [
+    {
+     "text": "A black box, drawn over it in Word",
+     "say": "That’s a blanket. Anybody can lift it."
+    },
+    {
+     "text": "Black highlighting on black text",
+     "say": "Copy it, paste it somewhere else, and there it is. It’s only wearing dark clothes."
+    },
+    {
+     "text": "Acrobat’s Redact tool, then Apply, then Sanitize, and then try to copy it",
+     "say": "The number is gone. And you checked, by trying to steal it yourself.",
+     "ok": true
+    }
+   ],
    "blocks": [],
-   "notes": "Now we move on to spreadsheets, starting with Microsoft Excel.",
-   "part": "Excel: the basics and cell references"
+   "notes": "Which of these really removes the number?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Documents and Spreadsheets",
+   "title": "What Is It Looking At?",
+   "place": "Manila · 1:30 AM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia clicks on the total. The formula bar says =SUM(C2:C9)."
+    },
+    {
+     "type": "p",
+     "text": "There are twelve bills. The last one is in row 13."
+    }
+   ],
+   "notes": "It's half past one. Mia has checked every number in the sheet against the paper. They're all right. And then she does something that she's never thought of doing. She clicks on the total itself, and she looks up, at the thin white bar at the top. Equals, sum, C two, to C nine. She counts the rows. There are twelve bills. The last one is in row thirteen. She says something that we can't put in a lesson.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "C2 to C9."
+    },
+    {
+     "who": "mia",
+     "text": "It stops at row NINE."
+    }
+   ],
+   "part": "Clue 4: What is it looking at?"
   },
   {
    "layout": "content",
@@ -1014,34 +1254,12 @@
       "Relative — Changes when copied to another cell. Default reference type.",
       "Absolute — Stays fixed when copied. Use $ to lock row and column.",
       "Mixed — Part of the reference stays fixed (either row or column).",
-      "3D Reference — Refers to a cell on a different worksheet.",
+      "3D Reference — Refers to the same cell or range on several worksheets, e.g. =SUM(Jan:Dec!B2).",
       "Named Range — Uses a defined name instead of the cell address."
      ]
     }
    ],
-   "notes": "A cell reference tells Excel where to find the data for a formula. There are five types. Relative references change when copied, absolute references use dollar signs to stay fixed, mixed references fix only the row or the column, 3D references point to another worksheet, and named ranges use a name instead of an address."
-  },
-  {
-   "layout": "content",
-   "kicker": "Cell References",
-   "title": "Types of Cell References (review)",
-   "blocks": [
-    {
-     "type": "h",
-     "text": "Type — What It Does"
-    },
-    {
-     "type": "list",
-     "items": [
-      "Relative — Changes when copied to another cell. Default reference type.",
-      "Absolute — Stays fixed when copied. Use $ to lock row and column.",
-      "Mixed — Part of the reference stays fixed (either row or column).",
-      "3D Reference — Refers to a cell on a different worksheet.",
-      "Named Range — Uses a defined name instead of the cell address."
-     ]
-    }
-   ],
-   "notes": "Let's review the five types once more. Relative is the default and changes when copied. Absolute stays fixed with dollar signs. Mixed locks either the row or the column. 3D references reach across worksheets, and named ranges replace the cell address with a meaningful name."
+   "notes": "A cell reference tells Excel where to find the data for a formula. There are five types. Relative references change when copied, absolute references use dollar signs to stay fixed, mixed references fix only the row or the column, 3D references cover the same cell on several worksheets, and named ranges use a name instead of an address."
   },
   {
    "layout": "content",
@@ -1219,24 +1437,7 @@
      "text": "The formula should be entered in the cell where you want the result of the calculation to appear. To do this, click on the desired cell and type in the formula directly."
     }
    ],
-   "notes": "Formulas let Excel do calculations such as adding, subtracting, multiplying and dividing. Click the cell where you want the result to appear and type the formula directly into it.",
-   "part": "Excel: first formulas"
-  },
-  {
-   "layout": "content",
-   "kicker": "Basic Formulas in Excel",
-   "title": "Understanding Formulas (review)",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Formulas are entered into cells in Excel whenever you need to perform mathematical calculations such as addition, subtraction, multiplication, division, or other operations."
-    },
-    {
-     "type": "p",
-     "text": "The formula should be entered in the cell where you want the result of the calculation to appear. To do this, click on the desired cell and type in the formula directly."
-    }
-   ],
-   "notes": "To repeat the key point: a formula always goes in the cell where you want the answer. Click that cell first, then type the formula."
+   "notes": "Formulas let Excel do calculations such as adding, subtracting, multiplying and dividing. Click the cell where you want the result to appear and type the formula directly into it."
   },
   {
    "layout": "content",
@@ -1252,11 +1453,11 @@
      "items": [
       "Enter the formula in the cell where you want the result to appear.",
       "Always begin the formula with an equal sign =.",
-      "Do not include any spaces in the formula."
+      "Spaces between the parts are fine. Don't put one inside a function name or a cell address."
      ]
     }
    ],
-   "notes": "Excel formulas look like written math, but they always start with an equal sign. To add D2, D3 and D4, type =D2+D3+D4 in the result cell. Remember three rules: put it in the result cell, start with =, and use no spaces."
+   "notes": "Excel formulas look like written math, but they always start with an equal sign. To add D2, D3 and D4, type =D2+D3+D4 in the result cell. Remember three rules: put it in the result cell, start with =, and don't put a space inside a function name or a cell address."
   },
   {
    "layout": "content",
@@ -1394,6 +1595,30 @@
    "notes": "Excel follows the same order of operations as math, remembered as PEMDAS: parentheses, exponents, multiplication and division, then addition and subtraction. The example shows why it matters: the same numbers give 14 without parentheses and 30 with them. Use parentheses to make Excel calculate in the order you intend."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Row Nine",
+   "ask": "The total is =SUM(C2:C9). The bills go from row 2 to row 13. What’s wrong?",
+   "options": [
+    {
+     "text": "Excel can’t add that many numbers",
+     "say": "It can do about a million. It’s quite bored."
+    },
+    {
+     "text": "The total only looks at the first eight bills. The last four were added underneath it.",
+     "say": "Every number was right. The total just wasn’t looking at all of them.",
+     "ok": true
+    },
+    {
+     "text": "It needs a dollar sign",
+     "say": "That locks a cell in place. It would be locked on the wrong ones."
+    }
+   ],
+   "blocks": [],
+   "notes": "The total is, sum, C two, to C nine. The bills go from row two, down to row thirteen. What's wrong?",
+   "clue": 4
+  },
+  {
    "layout": "content",
    "kicker": "Range",
    "title": "Types of Ranges",
@@ -1420,7 +1645,8 @@
      ]
     }
    ],
-   "notes": "A range is any group of cells used in a formula, formatting or a function. A single cell range is one cell. A contiguous range is a connected block such as A1:C3. A non-contiguous range is separate blocks, selected by holding Ctrl while clicking."
+   "notes": "A range is any group of cells used in a formula, formatting or a function. A single cell range is one cell. A contiguous range is a connected block such as A1:C3. A non-contiguous range is separate blocks, selected by holding Ctrl while clicking.",
+   "part": "Functions you’ll use"
   },
   {
    "layout": "content",
@@ -1496,18 +1722,29 @@
   {
    "layout": "content",
    "kicker": "Functions and Formulas",
-   "title": "What Is a Formula?",
+   "title": "One Small Table to Practice With",
    "blocks": [
     {
      "type": "p",
-     "text": "In Microsoft Excel/Google Sheets, a formula is an expression that operates on values in a range of cells. These formulas return a result, even when it is an error."
+     "text": "Type this into a blank sheet. Row 1 holds the headings: A Provider · B Type · C Billed · D Paid · E Status"
     },
     {
-     "type": "p",
-     "text": "Formulas enable you to perform calculations such as addition, subtraction, multiplication, and division. In addition to these, you can find out averages and calculate percentages for a range of cells, manipulate date and time values, and do a lot more."
+     "type": "list",
+     "items": [
+      "Row 2: Metro ER · Hospital · 4,850 · 0 · Pending",
+      "Row 3: Core PT · Therapy · 2,400 · 400 · Pending",
+      "Row 4: Bright Chiro · Chiropractor · 1,200 · 1,200 · Paid",
+      "Row 5: Advanced Imaging · Imaging · 600 · 0 · Pending",
+      "Row 6: Harbor Pharmacy · Pharmacy · 90 · 90 · Paid",
+      "Row 7: Dr. Cole · Doctor · 650 · 0 · Pending"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The next slides use this table. Try each formula as you go."
     }
    ],
-   "notes": "A formula is an expression that works on the values in cells and always returns a result, even if that result is an error. Beyond basic math, formulas can calculate averages and percentages and work with dates and times."
+   "notes": "Here's one small table to practice with. It's six bills from one case. Provider, type, billed, paid, and status. Open a blank sheet and type it in. It takes two minutes. The next slides all use it, so you can try each formula, and check that you get the same answer."
   },
   {
    "layout": "content",
@@ -1515,35 +1752,48 @@
    "title": "Formulas vs. Functions",
    "blocks": [
     {
-     "type": "p",
-     "text": "They are closely related, but yet different. A Formula begins with an equal sign. Meanwhile, functions are used to perform complex calculations that cannot be done manually. Functions in Excel have names that reflect their intended use."
+     "type": "cards",
+     "items": [
+      {
+       "title": "Formula",
+       "text": "Anything that starts with =. Example: =C2-D2 gives what is still owed."
+      },
+      {
+       "title": "Function",
+       "text": "A ready-made calculation with a name. Example: =SUM(C2:C7) adds the whole column."
+      }
+     ]
     },
     {
-     "type": "list",
-     "items": [
-      "Excel/Spreadsheet Formulas and Functions help you perform your tasks efficiently, and save time.",
-      "The two words, \"Formulas\" and \"Functions\" are sometimes interchangeable.",
-      "There are plenty of Excel Formulas and Functions depending on what kind of operation you want to perform on the dataset."
-     ]
+     "type": "callout",
+     "text": "A function goes inside a formula. In everyday talk, people use either word."
     }
    ],
-   "notes": "Formulas and functions are related but not the same. A formula is anything that starts with an equal sign. A function is a named, built-in calculation, such as SUM, that you use inside a formula. People often use the two words interchangeably."
+   "notes": "What's the difference between a formula and a function? A formula is anything that starts with an equal sign. C two minus D two is a formula, and it gives you what's still owed. A function is a ready-made calculation with a name, like sum. You put functions inside formulas. In everyday talk, people use either word, and that's fine."
   },
   {
    "layout": "content",
    "kicker": "Functions and Formulas",
-   "title": "Common Function Syntax",
+   "title": "Common Functions at a Glance",
    "blocks": [
     {
-     "type": "p",
-     "text": "Here are formulas (with correct syntax) for common Excel functions, all using the range A1:G1."
+     "type": "h",
+     "text": "Function · Try it on the table · Answer"
     },
     {
-     "type": "p",
-     "text": "Picture of three reference tables: Basic Math & Stats Functions (SUM, AVERAGE, MAX, MIN, COUNT, ROUND), Logical Functions (IF, IF with AVERAGE) and Lookup Functions (VLOOKUP, HLOOKUP, INDEX, MATCH), each showing the function, an example formula and a short description."
+     "type": "list",
+     "items": [
+      "SUM · =SUM(C2:C7) · 9,790",
+      "AVERAGE · =AVERAGE(C2:C4) · about 2,816.67",
+      "MAX · =MAX(C2:C7) · 4,850",
+      "MIN · =MIN(C2:C7) · 90",
+      "COUNT · =COUNT(C2:C7) · 6",
+      "ROUND · =ROUND(AVERAGE(C2:C4),2) · 2,816.67",
+      "IF · =IF(D2=0,\"Unpaid\",\"Part paid\") · Unpaid"
+     ]
     }
    ],
-   "notes": "This slide is a reference sheet of common functions. It groups them into basic math and statistics functions such as SUM, AVERAGE, MAX, MIN, COUNT and ROUND; logical functions such as IF; and lookup functions such as VLOOKUP, HLOOKUP, INDEX and MATCH. Each one shows the correct syntax and what it does."
+   "notes": "Here are the functions that you'll use most, with the answers from our table. Sum adds. Average gives the average. Max and min find the biggest and the smallest. Count tells you how many numbers there are. Round cuts off extra decimals. And if gives one answer or another. Try each one, and check it against the slide."
   },
   {
    "layout": "content",
@@ -1551,22 +1801,26 @@
    "title": "Entering a Formula",
    "blocks": [
     {
+     "type": "p",
+     "text": "What's still owed to Metro ER? Billed minus paid."
+    },
+    {
      "type": "list",
      "items": [
-      "1. Choose a cell.",
-      "2. To enter an equal sign, click the cell and type =.",
-      "3. Enter the address of a cell in the selected cell or select a cell from the list.",
-      "4. Enter an operator.",
-      "5. Enter the address of the next cell in the selected cell.",
-      "6. Press Enter."
+      "1. Click F2, the cell where you want the answer.",
+      "2. Type =",
+      "3. Click C2.",
+      "4. Type a minus sign.",
+      "5. Click D2.",
+      "6. Press Enter. You get 4,850."
      ]
     },
     {
      "type": "callout",
-     "text": "Example — Sample Formula: =A2*B2"
+     "text": "Sample Formula: =C2-D2"
     }
    ],
-   "notes": "Here are the steps to enter a formula. Click the cell, type the equal sign, enter or click the first cell, type an operator, enter or click the next cell, then press Enter. For example, =A2*B2 multiplies A2 by B2."
+   "notes": "Let's enter one together. What's still owed to Metro ER? It's billed, minus paid. Click F two, where you want the answer. Type the equal sign. Click C two. Type a minus sign. Click D two. And press enter. You get four thousand, eight hundred and fifty. You didn't have to type one address."
   },
   {
    "layout": "content",
@@ -1575,14 +1829,18 @@
    "blocks": [
     {
      "type": "p",
-     "text": "The SUM() function, as the name suggests, gives the total of the selected range of cell values. It performs the mathematical operation which is addition."
+     "text": "SUM adds up every number in a range."
     },
     {
      "type": "callout",
-     "text": "Sample Formula: =SUM(C2:C4)"
+     "text": "Sample Formula: =SUM(C2:C7) → 9,790"
+    },
+    {
+     "type": "p",
+     "text": "Before you trust a total, check that the range starts and ends on the right rows."
     }
    ],
-   "notes": "SUM adds up all the values in a range. For example, =SUM(C2:C4) adds C2, C3 and C4."
+   "notes": "Sum adds up every number in a range. Here, it's the whole billed column, and it comes to nine thousand, seven hundred and ninety. And you know what to check now. Does the range start on the first row, and does it end on the last one?"
   },
   {
    "layout": "content",
@@ -1591,14 +1849,14 @@
    "blocks": [
     {
      "type": "p",
-     "text": "The AVERAGE() function focuses on calculating the average of the selected range of cell values. As seen from the example, to find the average of the total sales, you have to simply type in the formula."
+     "text": "AVERAGE adds the numbers and divides by how many there are. Blank cells are left out. Zeros are counted."
     },
     {
      "type": "callout",
-     "text": "Sample Formula: =AVERAGE(C2, C3, C4)"
+     "text": "Sample Formula: =AVERAGE(C2:C7) → about 1,631.67"
     }
    ],
-   "notes": "AVERAGE calculates the average of the selected values. In this example, =AVERAGE(C2, C3, C4) gives the average sales."
+   "notes": "Average adds the numbers, and divides by how many there are. For our six bills, it's about one thousand, six hundred and thirty-two dollars. One thing to watch: a blank cell is left out, but a zero is counted. So a zero in the wrong place pulls the average down."
   },
   {
    "layout": "content",
@@ -1607,10 +1865,18 @@
    "blocks": [
     {
      "type": "p",
-     "text": "The PRODUCT function multiplies all the numbers given as arguments and returns the product. For example, if cells A1 and A2 contain numbers, you can use the formula =PRODUCT(A1, A2) to multiply those two numbers together. You can also perform the same operation by using the multiply (*) mathematical operator; for example, =A1 * A2."
+     "text": "PRODUCT multiplies the numbers that you give it."
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =PRODUCT(12, 85) → 1,020"
+    },
+    {
+     "type": "p",
+     "text": "That could be 12 visits at $85 each. =12*85 gives the same answer."
     }
    ],
-   "notes": "PRODUCT multiplies all the numbers you give it. =PRODUCT(A1, A2) gives the same result as =A1*A2."
+   "notes": "Product multiplies. Say that there were twelve visits, at eighty-five dollars each. Product, twelve, eighty-five, gives one thousand and twenty. You can use the asterisk, too. Twelve, asterisk, eighty-five, gives the same answer."
   },
   {
    "layout": "content",
@@ -1619,26 +1885,21 @@
    "blocks": [
     {
      "type": "p",
-     "text": "This example shows how we have used the function PRODUCT to perform multiplication. As you can see, we didn’t use the mathematical operator here."
+     "text": "Put 12 in H2 and 85 in I2. Both of these give 1,020:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "With the function: =PRODUCT(H2,I2)",
+      "With the operator: =H2*I2"
+     ]
     },
     {
      "type": "callout",
-     "text": "Sample Formula: =A2*B2"
+     "text": "For two numbers, * is quicker. For many, use PRODUCT."
     }
    ],
-   "notes": "This example multiplies values with the PRODUCT function instead of the asterisk operator. Both approaches give the same result; the slide also shows the operator version, =A2*B2, for comparison."
-  },
-  {
-   "layout": "content",
-   "kicker": "Functions and Formulas",
-   "title": "PRODUCT: Example (continued)",
-   "blocks": [
-    {
-     "type": "callout",
-     "text": "Sample Formula: =A2*B2"
-    }
-   ],
-   "notes": "Here is the PRODUCT example again in the spreadsheet. Notice the function does the multiplication without the asterisk operator, and compare it with the operator version =A2*B2."
+   "notes": "Try it with cells. Put twelve in H two, and eighty-five in I two. Product, H two, I two. Or H two, asterisk, I two. Both give one thousand and twenty. For two numbers, the asterisk is quicker. For many, use product."
   },
   {
    "layout": "content",
@@ -1647,10 +1908,17 @@
    "blocks": [
     {
      "type": "p",
-     "text": "The PRODUCT function is useful when you need to multiply many cells together. For example, the formula =PRODUCT(A1:A3, C1:C3) is equivalent to =A1 * A2 * A3 * C1 * C2 * C3."
+     "text": "With many cells, PRODUCT saves typing."
+    },
+    {
+     "type": "list",
+     "items": [
+      "=PRODUCT(H2:H5) multiplies four cells",
+      "=H2*H3*H4*H5 does the same, with more to get wrong"
+     ]
     }
    ],
-   "notes": "PRODUCT is most useful with many cells. =PRODUCT(A1:A3, C1:C3) multiplies six cells, which is much shorter than typing each one with an asterisk."
+   "notes": "With many cells, product saves typing. Product, H two to H five, multiplies four cells. With asterisks, you'd type all four, and there's more to get wrong."
   },
   {
    "layout": "content",
@@ -1659,14 +1927,22 @@
    "blocks": [
     {
      "type": "p",
-     "text": "The function COUNT() counts the total number of cells in a range that contains a number. It does not include cells which are blank, or ones that hold data in any format other than numeric."
+     "text": "COUNT tells you how many cells hold a number. Text and blanks are left out."
+    },
+    {
+     "type": "list",
+     "items": [
+      "=COUNT(C2:C7) → 6",
+      "=COUNT(A2:A7) → 0, because names are text",
+      "=COUNTA(A2:A7) → 6, because COUNTA counts anything that is filled in"
+     ]
     },
     {
      "type": "callout",
-     "text": "Sample Formula: =COUNT(C1:C4)"
+     "text": "Use it to check that every bill is in: does the count match the pile on the desk?"
     }
    ],
-   "notes": "COUNT counts how many cells in a range contain numbers. Blank cells and cells with text are not counted. For example, =COUNT(C1:C4)."
+   "notes": "Count tells you how many cells hold a number. In the billed column, there are six. In the provider column, count gives you zero, because names are text. For those, use count A, with an A at the end. It counts anything that's filled in. It's a good check. Does the count match the pile on the desk?"
   },
   {
    "layout": "content",
@@ -1675,18 +1951,24 @@
    "blocks": [
     {
      "type": "p",
-     "text": "The SUBTOTAL() function returns the subtotal in a database. Depending on what you want, you can select either average, count, sum, min, max, and others."
+     "text": "SUBTOTAL can do several jobs. The first number says which one."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1 = average",
+      "2 = count",
+      "4 = maximum",
+      "5 = minimum",
+      "9 = sum"
+     ]
     },
     {
      "type": "callout",
      "text": "Sample Formula: =SUBTOTAL(1, A2:A4)"
-    },
-    {
-     "type": "p",
-     "text": "As shown in the example, we have performed the subtotal calculation on cells ranging from A2 to A4."
     }
    ],
-   "notes": "SUBTOTAL can calculate an average, count, sum, minimum, maximum and more, depending on the number you give it first. In this example it works on cells A2 to A4.",
+   "notes": "Subtotal can do several jobs, and the first number says which one. One is the average. Two is a count. Four is the maximum, five is the minimum, and nine is the sum. You'll use nine the most.",
    "check": {
     "q": "In =SUBTOTAL(1, A2:A4), what does the 1 choose?",
     "options": [
@@ -1705,10 +1987,18 @@
    "blocks": [
     {
      "type": "p",
-     "text": "In the subtotal list “1” refers to average. Hence, the above function will give the average of A2:A4 and the answer to it is 11, which is stored in C5."
+     "text": "On our table, 1 asks for the average of the first three bills:"
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =SUBTOTAL(1,C2:C4) → about 2,816.67"
+    },
+    {
+     "type": "p",
+     "text": "It matches =AVERAGE(C2:C4)."
     }
    ],
-   "notes": "The first number in SUBTOTAL picks the calculation. 1 means average, so =SUBTOTAL(1, A2:A4) returns the average of A2 to A4, which is 11 in this example."
+   "notes": "On our table, subtotal, one, C two to C four, gives the average of the first three bills. It's about two thousand, eight hundred and seventeen, the same as average gave us."
   },
   {
    "layout": "content",
@@ -1717,14 +2007,14 @@
    "blocks": [
     {
      "type": "p",
-     "text": "This selects the cell with the maximum value from A2 to A4, which is 12. Incorporating “4” in the function provides the maximum result."
+     "text": "Change the 1 to a 4, and it finds the biggest bill:"
     },
     {
      "type": "callout",
-     "text": "Sample Formula: =SUBTOTAL(4, A2:A4)"
+     "text": "Sample Formula: =SUBTOTAL(4,C2:C7) → 4,850"
     }
    ],
-   "notes": "Using 4 as the first number makes SUBTOTAL return the maximum. Here =SUBTOTAL(4, A2:A4) returns 12, the largest value in the range."
+   "notes": "Change the one to a four, and it finds the biggest number instead. In our table, that's Metro ER, at four thousand, eight hundred and fifty."
   },
   {
    "layout": "content",
@@ -1732,11 +2022,22 @@
    "title": "SUBTOTAL vs. SUM",
    "blocks": [
     {
+     "type": "p",
+     "text": "Filter the table to show only Pending bills. Four rows are left."
+    },
+    {
+     "type": "list",
+     "items": [
+      "=SUM(C2:C7) still says 9,790. It counts the rows that you can’t see.",
+      "=SUBTOTAL(9,C2:C7) says 8,500. It counts only the rows that are showing."
+     ]
+    },
+    {
      "type": "callout",
-     "text": "Take note: The SUM function will include filtered rows in its calculation while the SUBTOTAL function will exclude filtered data by only using the rows that remain visible after filters are applied."
+     "text": "Working with a filter? Use SUBTOTAL."
     }
    ],
-   "notes": "This is the key difference between SUM and SUBTOTAL. SUM includes rows that are hidden by a filter, while SUBTOTAL only uses the rows that are still visible. Use SUBTOTAL when you work with filtered lists."
+   "notes": "Here's why subtotal is worth knowing. Filter the table, so that only the pending bills are showing. There are four. Sum still says nine thousand, seven hundred and ninety, because it counts the rows that you can't see. Subtotal, with a nine, says eight thousand, five hundred. It counts only what's showing. So when there's a filter on, use subtotal."
   },
   {
    "layout": "content",
@@ -1745,15 +2046,18 @@
    "blocks": [
     {
      "type": "p",
-     "text": "The MOD() function returns the remainder when a particular number is divided by a divisor."
+     "text": "MOD gives you what is left over after a division."
     },
     {
      "type": "callout",
-     "text": "Sample Formula: =MOD(A2,3)"
+     "text": "Sample Formula: =MOD(10,3) → 1"
+    },
+    {
+     "type": "p",
+     "text": "10 divided by 3 is 3, with 1 left over."
     }
    ],
-   "notes": "MOD returns the remainder after division. =MOD(A2,3) divides the value in A2 by 3 and returns what is left over.",
-   "part": "Excel: numbers, text and dates"
+   "notes": "Mod gives you what's left over after a division. Ten divided by three is three, and there's one left over. So mod, ten, three, gives you one."
   },
   {
    "layout": "content",
@@ -1762,10 +2066,14 @@
    "blocks": [
     {
      "type": "p",
-     "text": "The result is stored in B2. We can also directly type =MOD(10,3) as it will give the same answer."
+     "text": "17 files go into boxes of 5. How many are left for the last box?"
+    },
+    {
+     "type": "callout",
+     "text": "=MOD(17,5) → 2"
     }
    ],
-   "notes": "In this example the result is in B2. You can also type the numbers directly, as in =MOD(10,3), which returns 1 because 10 divided by 3 leaves a remainder of 1."
+   "notes": "Where would you use it? Say that you've got seventeen files, and they go into boxes of five. How many are left for the last box? Mod, seventeen, five. It's two."
   },
   {
    "layout": "content",
@@ -1774,10 +2082,14 @@
    "blocks": [
     {
      "type": "p",
-     "text": "Similarly, here, we have divided 12 by 4. The remainder is 0, which is stored in B3."
+     "text": "If the answer is 0, it divides exactly."
+    },
+    {
+     "type": "callout",
+     "text": "=MOD(20,5) → 0, so 20 files fill 4 boxes"
     }
    ],
-   "notes": "Here 12 is divided by 4. It divides evenly, so the remainder is 0, shown in B3."
+   "notes": "And if the answer is zero, it divides exactly. Twenty files, in boxes of five. Mod gives you zero, so there are four full boxes, and nothing left over."
   },
   {
    "layout": "content",
@@ -1786,14 +2098,18 @@
    "blocks": [
     {
      "type": "p",
-     "text": "The POWER() function returns the result of a number raised to a certain power."
+     "text": "POWER multiplies a number by itself as many times as you say."
     },
     {
      "type": "callout",
-     "text": "Sample Formula: =POWER(A2,3)"
+     "text": "Sample Formula: =POWER(4,3) → 64"
+    },
+    {
+     "type": "p",
+     "text": "It is 4 × 4 × 4. =4^3 gives the same answer."
     }
    ],
-   "notes": "POWER raises a number to a power. =POWER(A2,3) gives the value in A2 cubed, the same as =A2^3."
+   "notes": "Power multiplies a number by itself. Four, to the power of three, is four times four times four, and that's sixty-four. You can also use the little hat: four, caret, three."
   },
   {
    "layout": "content",
@@ -1802,14 +2118,18 @@
    "blocks": [
     {
      "type": "p",
-     "text": "The CEILING() function rounds a number up to its nearest multiple of significance."
+     "text": "CEILING rounds up to the next multiple that you choose."
     },
     {
      "type": "callout",
-     "text": "Sample Formula: =CEILING(A2,5)"
+     "text": "Sample Formula: =CEILING(47,15) → 60"
+    },
+    {
+     "type": "p",
+     "text": "A call of 47 minutes, billed in blocks of 15, is billed as 60."
     }
    ],
-   "notes": "CEILING rounds a number up to the nearest multiple you choose. =CEILING(A2,5) rounds the value in A2 up to the next multiple of 5."
+   "notes": "Ceiling rounds up, to the next multiple that you choose. Say that a client bills in blocks of fifteen minutes, and a call took forty-seven. Ceiling, forty-seven, fifteen, gives you sixty."
   },
   {
    "layout": "content",
@@ -1818,14 +2138,18 @@
    "blocks": [
     {
      "type": "p",
-     "text": "Contrary to the Ceiling function, the floor function rounds a number down to the nearest multiple of significance."
+     "text": "FLOOR rounds down to the multiple that you choose."
     },
     {
      "type": "callout",
-     "text": "Sample Formula: =FLOOR(A2,5)"
+     "text": "Sample Formula: =FLOOR(47,15) → 45"
+    },
+    {
+     "type": "p",
+     "text": "Up or down? That’s the client’s rule, not yours. Ask first."
     }
    ],
-   "notes": "FLOOR is the opposite of CEILING. =FLOOR(A2,5) rounds the value in A2 down to the nearest multiple of 5."
+   "notes": "Floor does the opposite. It rounds down. Forty-seven minutes, in blocks of fifteen, becomes forty-five. And should you round up, or down? That's the client's rule, not yours. So ask first."
   },
   {
    "layout": "content",
@@ -1834,14 +2158,18 @@
    "blocks": [
     {
      "type": "p",
-     "text": "This function merges or joins several text strings into one text string. Here are the different ways to perform this function."
+     "text": "CONCATENATE joins pieces of text into one. Put Maria in H2 and Lopez in I2:"
     },
     {
      "type": "callout",
-     "text": "Sample Formula: =CONCATENATE(A25, \" \", B25)"
+     "text": "Sample Formula: =CONCATENATE(H2,\" \",I2) → Maria Lopez"
+    },
+    {
+     "type": "p",
+     "text": "The \" \" in the middle is the space between the names."
     }
    ],
-   "notes": "CONCATENATE joins text from several cells into one. =CONCATENATE(A25, \" \", B25) joins A25 and B25 with a space between them, for example a first and last name."
+   "notes": "Concatenate is a long word for joining text. If the first name is in H two, and the last name is in I two, this puts them together. Look at the middle. There's a space, inside quotation marks. Leave it out, and you get MariaLopez, all in one word."
   },
   {
    "layout": "content",
@@ -1850,14 +2178,18 @@
    "blocks": [
     {
      "type": "p",
-     "text": "This function merges or joins several text strings into one text string. Here are the different ways to perform this function."
+     "text": "The & sign does the same job, with less typing:"
     },
     {
      "type": "callout",
-     "text": "Sample Formula: =CONCATENATE(A27&\" \"&B27)"
+     "text": "Sample Formula: =H2&\" \"&I2 → Maria Lopez"
+    },
+    {
+     "type": "p",
+     "text": "Newer versions also have CONCAT and TEXTJOIN."
     }
    ],
-   "notes": "You can also join text with the ampersand symbol. A27 ampersand space ampersand B27 gives the same result as listing the parts separately."
+   "notes": "And here's the short way. The and sign joins text, too. H two, and, a space, and, I two. It gives you the same Maria Lopez. In newer versions, you'll also see concat, and textjoin."
   },
   {
    "layout": "content",
@@ -1866,14 +2198,18 @@
    "blocks": [
     {
      "type": "p",
-     "text": "The function LEN() returns the total number of characters in a string. So, it will count the overall characters, including spaces and special characters. Given below is an example of the LEN function."
+     "text": "LEN counts the characters in a cell. Letters, numbers, spaces and signs all count."
     },
     {
      "type": "callout",
-     "text": "Sample Formula: =LEN(A7)"
+     "text": "Sample Formula: =LEN(\"PIX-20931\") → 9"
+    },
+    {
+     "type": "p",
+     "text": "If every case number has 9 characters, LEN finds the one that was typed wrong."
     }
    ],
-   "notes": "LEN counts every character in a cell, including spaces and special characters. =LEN(A7) returns the number of characters in A7."
+   "notes": "Len counts the characters in a cell. Letters, numbers, spaces and signs, they all count. This case number has nine. So if every case number should have nine, and one row says eight, you've found the one that was typed wrong."
   },
   {
    "layout": "content",
@@ -1882,14 +2218,23 @@
    "blocks": [
     {
      "type": "p",
-     "text": "The REPLACE() function works on replacing part of a text string with a different text string. The syntax is =REPLACE(old_text, start_num, num_chars, new_text). Here, start_num refers to the index position you want to start replacing the characters from. Next, num_chars indicates the number of characters you want to replace."
+     "text": "REPLACE changes text by its place in the cell:"
     },
     {
      "type": "callout",
-     "text": "Sample Formula: =REPLACE(A15,1,1,\"B\")"
+     "text": "=REPLACE(old_text, start_num, num_chars, new_text)"
+    },
+    {
+     "type": "list",
+     "items": [
+      "old_text: the text, or its cell",
+      "start_num: the first character to change",
+      "num_chars: how many to change",
+      "new_text: what to put there"
+     ]
     }
    ],
-   "notes": "REPLACE swaps part of a text string by position. You tell it the original text, where to start, how many characters to replace, and the new text. =REPLACE(A15,1,1,\"B\") replaces the first character of A15 with B.",
+   "notes": "Replace changes text by its place. You tell it four things. The text. Where to start. How many characters to take out. And what to put in.",
    "check": {
     "q": "In REPLACE, what does num_chars set?",
     "options": [
@@ -1904,26 +2249,42 @@
   {
    "layout": "content",
    "kicker": "Text Functions",
-   "title": "REPLACE: Second Example",
+   "title": "REPLACE: Example",
    "blocks": [
     {
      "type": "p",
-     "text": "Next, we are replacing A102 with A2102 by typing: Sample Formula: =REPLACE(A15,1,1,\"B\")"
+     "text": "The office renamed its 2025 cases. H2 holds PIX-2025-31:"
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =REPLACE(H2,5,4,\"2026\") → PIX-2026-31"
+    },
+    {
+     "type": "p",
+     "text": "Start at character 5, take out 4, and put in 2026."
     }
    ],
-   "notes": "This example shows REPLACE changing a code by position. The start position and number of characters decide exactly which part of the text changes."
+   "notes": "Here's an example. A case number says twenty twenty-five, and it should say twenty twenty-six. The year starts at the fifth character, and it's four characters long. So start at five, take out four, and put in twenty twenty-six."
   },
   {
    "layout": "content",
    "kicker": "Text Functions",
-   "title": "REPLACE: Third Example",
+   "title": "REPLACE: Hiding Part of a Number",
    "blocks": [
     {
      "type": "p",
-     "text": "Finally, we are replacing Adam with Sam by typing: Sample Formula: =REPLACE(A17,1,2,\"Sa\")"
+     "text": "H3 holds 555-0142. Show only the last four digits:"
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =REPLACE(H3,1,3,\"***\") → ***-0142"
+    },
+    {
+     "type": "p",
+     "text": "Handy for a list that others will see. The full number is still in H3, so don’t share that column."
     }
    ],
-   "notes": "Here REPLACE turns Adam into Sam. It starts at character 1, replaces 2 characters, Ad, with Sa."
+   "notes": "Here's another use. You want a list that shows only the last four digits. Start at one, take out three, and put in three stars. But be careful. The full number is still there, in the first column. So don't share that one."
   },
   {
    "layout": "content",
@@ -1932,38 +2293,18 @@
    "blocks": [
     {
      "type": "p",
-     "text": "The SUBSTITUTE() function replaces existing text with new text in a text string. Here, [instance_num] refers to which occurrence to replace when the text appears more than once."
+     "text": "SUBSTITUTE looks for certain words and swaps them. You don’t need to know where they are."
     },
     {
      "type": "callout",
-     "text": "Sample Formula: =SUBSTITUTE(A20, \"I like\",\"He likes\")"
-    }
-   ],
-   "notes": "SUBSTITUTE finds specific text and replaces it, without needing a position. =SUBSTITUTE(A20, \"I like\", \"He likes\") changes I like to He likes. An optional instance number lets you replace only one occurrence."
-  },
-  {
-   "layout": "content",
-   "kicker": "Text Functions",
-   "title": "SUBSTITUTE: One Occurrence",
-   "blocks": [
+     "text": "Sample Formula: =SUBSTITUTE(H4,\"St.\",\"Street\")"
+    },
     {
      "type": "p",
-     "text": "Next, we are substituting the second 2010 that occurs in the original text in cell A21 with 2016 by typing =SUBSTITUTE(A21,2010,2016,2)."
+     "text": "12 Oak St. becomes 12 Oak Street"
     }
    ],
-   "notes": "When the text appears more than once, the last argument chooses which one to replace. Here the 2 means only the second 2010 becomes 2016."
-  },
-  {
-   "layout": "content",
-   "kicker": "Text Functions",
-   "title": "SUBSTITUTE: One Occurrence (review)",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Next, we are substituting the second 2010 that occurs in the original text in cell A21 with 2016 by typing =SUBSTITUTE(A21,2010,2016,2)."
-    }
-   ],
-   "notes": "Let's look at that once more in the spreadsheet: only the second 2010 changes to 2016, and the first one stays the same."
+   "notes": "Substitute looks for certain words, and swaps them. You don't have to know where they are. Here, it finds S T with a dot, and it puts in the whole word, street."
   },
   {
    "layout": "content",
@@ -1972,10 +2313,21 @@
    "blocks": [
     {
      "type": "p",
-     "text": "Now, we are replacing both the 2010s in the original text with 2016 by typing =SUBSTITUTE(A22,2010,2016)."
+     "text": "H5 holds 06/2025 to 09/2025. SUBSTITUTE changes every one that it finds:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "=SUBSTITUTE(H5,\"2025\",\"2026\") → 06/2026 to 09/2026",
+      "=SUBSTITUTE(H5,\"2025\",\"2026\",2) → 06/2025 to 09/2026"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The last number says which one to change. Leave it out to change them all."
     }
    ],
-   "notes": "If you leave out the instance number, SUBSTITUTE replaces every occurrence. Here both 2010s become 2016."
+   "notes": "If the word is there twice, substitute changes both. If you only want one of them, add a number at the end. A two changes the second one, and it leaves the first one alone."
   },
   {
    "layout": "content",
@@ -1983,11 +2335,24 @@
    "title": "LEFT, RIGHT and MID",
    "blocks": [
     {
-     "type": "p",
-     "text": "The LEFT() function gives the number of characters from the start of a text string. Meanwhile, the MID() function returns the characters from the middle of a text string, given a starting position and length. Finally, the RIGHT() function returns the number of characters from the end of a text string."
+     "type": "cards",
+     "items": [
+      {
+       "title": "LEFT",
+       "text": "Takes characters from the start"
+      },
+      {
+       "title": "MID",
+       "text": "Takes characters from the middle. You say where to start, and how many"
+      },
+      {
+       "title": "RIGHT",
+       "text": "Takes characters from the end"
+      }
+     ]
     }
    ],
-   "notes": "LEFT, MID and RIGHT pull part of a text string. LEFT takes characters from the start, RIGHT from the end, and MID from the middle, given a start position and a length."
+   "notes": "These three cut a piece out of a text. Left takes from the start. Right takes from the end. And mid takes from the middle, so you've got to tell it where to start, and how many you want."
   },
   {
    "layout": "content",
@@ -1996,14 +2361,14 @@
    "blocks": [
     {
      "type": "p",
-     "text": "As shown in this sample, we use the LEFT function to obtain the leftmost word in the sentence in cell A5."
+     "text": "H2 holds PIX-2025-31. The first three letters are the type of case:"
     },
     {
      "type": "callout",
-     "text": "Sample Formula: =LEFT(A5,5)"
+     "text": "Sample Formula: =LEFT(H2,3) → PIX"
     }
    ],
-   "notes": "Here =LEFT(A5,5) returns the first five characters of A5, which is the first word of the sentence."
+   "notes": "Our case number is P I X, twenty twenty-five, thirty-one. The first three letters say what type of case it is. Left, H two, three, gives you P I X."
   },
   {
    "layout": "content",
@@ -2012,22 +2377,22 @@
    "blocks": [
     {
      "type": "p",
-     "text": "Here is an example using the MID function."
+     "text": "The year is in the middle. It starts at character 5 and has 4 digits:"
     },
     {
      "type": "callout",
-     "text": "Sample Formula: =MID(A5,7,6)"
+     "text": "Sample Formula: =MID(H2,5,4) → 2025"
     },
     {
      "type": "p",
-     "text": "Here, we have an example of the RIGHT function."
+     "text": "The last two digits are the number of the case:"
     },
     {
      "type": "callout",
-     "text": "Sample Formula: =RIGHT(A5,8)"
+     "text": "Sample Formula: =RIGHT(H2,2) → 31"
     }
    ],
-   "notes": "=MID(A5,7,6) returns six characters starting at position 7. =RIGHT(A5,8) returns the last eight characters of A5."
+   "notes": "The year is in the middle. It starts at the fifth character, and it's got four. So mid, H two, five, four, gives you twenty twenty-five. And right, H two, two, gives you the last two digits. Thirty-one."
   },
   {
    "layout": "content",
@@ -2035,11 +2400,28 @@
    "title": "UPPER, LOWER, PROPER",
    "blocks": [
     {
-     "type": "p",
-     "text": "The UPPER() function converts any text string to uppercase. In contrast, the LOWER() function converts any text string to lowercase. The PROPER() function converts any text string to proper case, i.e., the first letter in each word will be in uppercase, and all the others will be in lowercase."
+     "type": "cards",
+     "items": [
+      {
+       "title": "UPPER",
+       "text": "maria lopez → MARIA LOPEZ"
+      },
+      {
+       "title": "LOWER",
+       "text": "MARIA LOPEZ → maria lopez"
+      },
+      {
+       "title": "PROPER",
+       "text": "mARIA lOPEZ → Maria Lopez"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "PROPER also changes McDonald to Mcdonald. Read the names after."
     }
    ],
-   "notes": "These functions change capitalization. UPPER makes everything capital letters, LOWER makes everything lowercase, and PROPER capitalizes the first letter of each word. PROPER is handy for cleaning up names."
+   "notes": "These three change capital letters. Upper makes everything capitals. Lower makes everything small. And proper gives each word one capital, so it's good for names. But read the list afterwards. Proper turns McDonald, with two capitals, into Mcdonald, with one."
   },
   {
    "layout": "content",
@@ -2048,22 +2430,23 @@
    "blocks": [
     {
      "type": "p",
-     "text": "Here, we have converted the text in A6 to a full uppercase one in A7."
+     "text": "H6 holds a state code that was typed as tx:"
     },
     {
      "type": "callout",
-     "text": "Sample Formula: =UPPER(A6)"
+     "text": "Sample Formula: =UPPER(H6) → TX"
     },
     {
      "type": "p",
-     "text": "Now, we have converted the text in A6 to a full lowercase one, as seen in A7."
+     "text": "H7 holds an email address that was typed as Maria@Example.com:"
     },
     {
      "type": "callout",
-     "text": "Sample Formula: =LOWER(A6)"
+     "text": "Sample Formula: =LOWER(H7) → maria@example.com"
     }
    ],
-   "notes": "In these examples, =UPPER(A6) turns the text in A6 into all capitals, and =LOWER(A6) turns it into all lowercase."
+   "notes": "Here are two everyday uses. Somebody has typed a state in small letters. Upper makes it T X, in capitals. And somebody has typed an email address with capitals in it. Lower makes it all small, so that the list looks the same all the way down.",
+   "part": "Dates, lookups and conditions"
   },
   {
    "layout": "content",
@@ -2160,14 +2543,18 @@
    "blocks": [
     {
      "type": "p",
-     "text": "The DATEDIF() function provides the difference between two dates in terms of years, months, or days."
+     "text": "DATEDIF counts the time between two dates. \"Y\" gives full years, \"M\" months, \"D\" days."
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =DATEDIF(H8,TODAY(),\"Y\")"
     },
     {
      "type": "p",
-     "text": "Below is an example of a DATEDIF function where we calculate the current age of a person based on two given dates, the date of birth and today’s date."
+     "text": "If H8 holds a date of birth, this gives the age today. Excel doesn’t suggest DATEDIF as you type, but it works."
     }
    ],
-   "notes": "DATEDIF calculates the difference between two dates in years, months or days. A common use is working out someone's age from their date of birth and today's date."
+   "notes": "Date dif counts the time between two dates. Give it the first date, the second date, and a letter. Y for years, M for months, D for days. With a date of birth, and today, it gives you the age. Excel won't suggest it while you type, but it works."
   },
   {
    "layout": "content",
@@ -2202,8 +2589,7 @@
     ],
     "answer": 0,
     "why": "Then it returns a value from the same row, in the column you choose."
-   },
-   "part": "Excel: lookups and logic"
+   }
   },
   {
    "layout": "content",
@@ -2212,10 +2598,22 @@
    "blocks": [
     {
      "type": "p",
-     "text": "We will use this table to learn how the VLOOKUP function works. If you wanted to find the department to which Stuart belongs, you could use the VLOOKUP function."
+     "text": "Our question: what is the status of the Core PT bill?"
+    },
+    {
+     "type": "p",
+     "text": "The table is in A1:E7, with A Provider · B Type · C Billed · D Paid · E Status."
+    },
+    {
+     "type": "list",
+     "items": [
+      "What are we looking for? Core PT",
+      "Where? In column A, the first column",
+      "What do we want back? The status, which is column 5"
+     ]
     }
    ],
-   "notes": "Here is a sample employee table. Our goal is to find out which department Stuart belongs to using VLOOKUP."
+   "notes": "Let's use it. What's the status of the Core P T bill? We're looking for Core P T. We're looking in the first column. And we want the status. Count across: provider, type, billed, paid, status. It's column five."
   },
   {
    "layout": "content",
@@ -2223,15 +2621,20 @@
    "title": "VLOOKUP: Result",
    "blocks": [
     {
-     "type": "p",
-     "text": "Here, cell A11 has the lookup value, A2:E7 is the table array, 3 is the column index number with information about departments, and 0 is the range lookup."
+     "type": "callout",
+     "text": "Sample Formula: =VLOOKUP(\"Core PT\",A2:E7,5,FALSE) → Pending"
     },
     {
-     "type": "p",
-     "text": "If you hit enter, it will return “Marketing”, indicating that Stuart is from the marketing department."
+     "type": "list",
+     "items": [
+      "\"Core PT\": what to look for",
+      "A2:E7: the table, without the headings",
+      "5: the column that holds the answer",
+      "FALSE: the name must match exactly"
+     ]
     }
    ],
-   "notes": "The formula looks up the name in A11, searches the table A2 to E7, returns column 3, which holds the department, and uses 0 for an exact match. The result is Marketing."
+   "notes": "Here it is. Vlookup. Core P T is what we're looking for. A two to E seven is the table. Five is the column with the answer. And false means that the name must match exactly. It says, pending. If you leave out false, you may get the wrong row, and it won't tell you."
   },
   {
    "layout": "content",
@@ -2275,10 +2678,14 @@
    "blocks": [
     {
      "type": "p",
-     "text": "Similar to VLOOKUP, we have another function called HLOOKUP() or horizontal lookup. The function HLOOKUP looks for a value in the top row of a table or array of values. It gives the value in the same column from a row you specify."
+     "text": "HLOOKUP does the same thing sideways. It looks along the top row, then goes down."
+    },
+    {
+     "type": "p",
+     "text": "Use it when the headings go across, for example one column for each month."
     }
    ],
-   "notes": "HLOOKUP works like VLOOKUP but sideways. It searches across the top row of a table and returns a value from a row you choose in the same column."
+   "notes": "Hlookup does the same thing, sideways. It looks along the top row until it finds your word, and then it goes down. You'll need it when the headings go across. For example, one column for each month."
   },
   {
    "layout": "content",
@@ -2287,19 +2694,19 @@
    "blocks": [
     {
      "type": "p",
-     "text": "Below are the arguments for the HLOOKUP function:"
+     "text": "It needs the same four things:"
     },
     {
      "type": "list",
      "items": [
-      "lookup_value - This indicates the value to look up.",
-      "table - This is the table from which you have to retrieve data.",
-      "row_index - This is the row number from which to retrieve data.",
-      "range_lookup - [optional] This is a boolean to indicate an exact match or approximate match. The default value is TRUE, meaning an approximate match."
+      "What to look for",
+      "The table, starting with the row of headings",
+      "The row that holds the answer. The headings are row 1",
+      "FALSE for an exact match"
      ]
     }
    ],
-   "notes": "HLOOKUP takes the value to find, the table, the row number to return, and whether to use an exact or approximate match. The default is approximate, so set it explicitly when you need an exact match."
+   "notes": "It needs the same four things. What to look for. The table, and this time, start with the row of headings. Which row the answer's in, and the headings are row one. And false, for an exact match."
   },
   {
    "layout": "content",
@@ -2308,14 +2715,18 @@
    "blocks": [
     {
      "type": "p",
-     "text": "Given the table, let’s see how you can find the city of Jenson using HLOOKUP."
+     "text": "On our table, the headings are in row 1. How much was billed on the first line?"
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =HLOOKUP(\"Billed\",A1:E7,2,FALSE) → 4,850"
     },
     {
      "type": "p",
-     "text": "Here, H23 has the lookup value, i.e., Jenson, G1:M5 is the table array, 4 is the row index number, and 0 is the range lookup. Once you hit enter, it will return “New York”."
+     "text": "It finds Billed in the top row, then goes to row 2."
     }
    ],
-   "notes": "In this example, HLOOKUP finds Jenson in the top row of the table G1 to M5 and returns row 4, which holds the city. The answer is New York."
+   "notes": "Here's one on our table. It looks along the top row, until it finds billed. Then it goes down to row two, and that's Metro ER. Four thousand, eight hundred and fifty."
   },
   {
    "layout": "content",
@@ -2324,18 +2735,18 @@
    "blocks": [
     {
      "type": "p",
-     "text": "The IF() function checks a given condition and returns a particular value if it is TRUE. It will return another value if the condition is FALSE."
+     "text": "IF asks a yes-or-no question, and gives one answer for yes and another for no."
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =IF(C2-D2>0,\"Balance due\",\"Paid in full\")"
     },
     {
      "type": "p",
-     "text": "In the example, we want to check if the value in cell A2 is greater than 5. If it’s greater than 5, the function will return “Yes 4 is greater”, else it will return “No”."
-    },
-    {
-     "type": "p",
-     "text": "In this case, it will return ‘No’ since 4 is not greater than 5."
+     "text": "Metro ER still owes a balance of 4,850, so row 2 says “Balance due”. Row 4 says “Paid in full”."
     }
    ],
-   "notes": "IF tests a condition and returns one value if it is true and another if it is false. Here we test whether A2 is greater than 5. A2 holds 4, so the result is No."
+   "notes": "If asks a question, with a yes or a no. Is there anything still owed? If yes, it says balance due. If no, it says paid in full. Copy it down the column, and you can see at a glance which bills are still open."
   },
   {
    "layout": "content",
@@ -2344,14 +2755,21 @@
    "blocks": [
     {
      "type": "p",
-     "text": "IFERROR is another function that is popularly used. This function returns a value if an expression evaluates to an error, or else it will return the value of the expression."
+     "text": "IFERROR shows your own message in place of an error."
     },
     {
-     "type": "p",
-     "text": "Suppose you want to divide 10 by 0. This is an invalid expression, as you can’t divide a number by zero. It will result in an error."
+     "type": "list",
+     "items": [
+      "=10/0 → #DIV/0!",
+      "=IFERROR(10/0,\"Check this\") → Check this"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Use a message that tells people what to do. Don’t use it to hide a mistake."
     }
    ],
-   "notes": "IFERROR lets you control what appears when a formula produces an error. For example, dividing 10 by 0 is an error, and IFERROR can show a friendly value or message instead."
+   "notes": "If error shows your own message, in place of an error. Ten divided by zero can't be done, so Excel shows an error. Put it inside if error, and it says, check this. But use it to help people. Don't use it to hide a mistake."
   },
   {
    "layout": "content",
@@ -2360,38 +2778,42 @@
    "blocks": [
     {
      "type": "p",
-     "text": "This function works by evaluating the first logical test or criteria. It returns the corresponding value if it is TRUE. But if it is FALSE, the function proceeds to evaluate the second criteria, and so on."
-    },
-    {
-     "type": "p",
-     "text": "In other words, the IFS function outputs the value that corresponds to the first specified criteria that is true."
+     "text": "IFS asks several questions in order, and stops at the first yes."
     },
     {
      "type": "callout",
-     "text": "Syntax: =IFS(logical_test1, value_if_true1, [logical_test2], [value_if_true2],..)"
+     "text": "=IFS(question 1, answer 1, question 2, answer 2, …)"
+    },
+    {
+     "type": "p",
+     "text": "It’s easier to read than one IF inside another."
     }
    ],
-   "notes": "IFS checks several conditions in order and returns the value for the first one that is true. It is a cleaner alternative to nesting many IF functions."
+   "notes": "Ifs, with an S, asks several questions in order. And it stops at the first yes. You could put one if inside another, but this is easier to read."
   },
   {
    "layout": "content",
    "kicker": "Logical Functions",
-   "title": "IFS: Grading Example",
+   "title": "IFS: Sorting Bills by Size",
    "blocks": [
     {
      "type": "p",
-     "text": "First, the formula should check if the average score (column B) is above or equal to 90. If yes, it should return “A”: =IFS(B2>=90,\"A\","
-    },
-    {
-     "type": "p",
-     "text": "If not, it should then check if the average score is greater than or equal to 80. If yes, it should return “B”. Continue this down to grade D, then B2<60 returns \"F\"."
+     "text": "Grace wants to see the big bills first. Label each one by what was billed:"
     },
     {
      "type": "callout",
-     "text": "The final formula is: =IFS(B2>=90,\"A\",B2>=80,\"B\",B2>=70,\"C\",B2>=60,\"D\",TRUE,\"F\")"
+     "text": "=IFS(C2>=2000,\"Large\",C2>=500,\"Medium\",TRUE,\"Small\")"
+    },
+    {
+     "type": "list",
+     "items": [
+      "4,850 and 2,400 → Large",
+      "1,200, 600 and 650 → Medium",
+      "90 → Small"
+     ]
     }
    ],
-   "notes": "Here IFS turns scores into letter grades. It checks for 90 or above first, then 80, 70 and 60, and anything left gets an F. Because it stops at the first true test, the order of the conditions matters."
+   "notes": "Grace wants to see the big bills first. So we'll give each one a label. Is it two thousand or more? Large. If not, is it five hundred or more? Medium. And everything else is small. The order matters, because it stops at the first yes. If you asked about five hundred first, then every big bill would say medium."
   },
   {
    "layout": "content",
@@ -2400,10 +2822,14 @@
    "blocks": [
     {
      "type": "p",
-     "text": "For the last grade “F”, put “TRUE” for the logical test. The IFS function will only evaluate the last specified criteria if all of the previous logical values were FALSE. Thus, you can set the last criteria to always be TRUE, making it a “catch all” statement."
+     "text": "Look at the last pair: TRUE,\"Small\". TRUE is always a yes. So anything that got this far is caught."
+    },
+    {
+     "type": "callout",
+     "text": "Leave it out, and a small bill shows #N/A."
     }
    ],
-   "notes": "Using TRUE as the last test creates a catch-all. If none of the earlier conditions are true, IFS returns the final value, here F."
+   "notes": "Look at the last pair. True, small. True is always a yes, so anything that got this far is caught. If you leave it out, then the ninety-dollar bill has no answer, and Excel shows an error."
   },
   {
    "layout": "content",
@@ -2412,46 +2838,67 @@
    "blocks": [
     {
      "type": "p",
-     "text": "The INDEX-MATCH function is used to return a value in a column to the left. With VLOOKUP, you're stuck returning a value from a column to the right. Another reason to use INDEX-MATCH instead of VLOOKUP is that VLOOKUP needs more processing power from Excel. This is because it needs to evaluate the entire table array which you've selected. With INDEX-MATCH, Excel only has to consider the lookup column and the return column."
+     "text": "VLOOKUP can only bring back something from the right. INDEX and MATCH can go either way."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "MATCH",
+       "text": "Finds the row. “Which line is Core PT on?”"
+      },
+      {
+       "title": "INDEX",
+       "text": "Brings back what is on that row, from the column that you choose"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "It keeps working when somebody adds a column in the middle."
     }
    ],
-   "notes": "INDEX and MATCH together can do what VLOOKUP does and more. They can return a value from a column to the left of the lookup column, which VLOOKUP cannot. They are also more efficient, because Excel only looks at the two columns involved instead of the whole table."
+   "notes": "Vlookup can only bring back something from the right. These two, together, can go either way. Match finds the row. Index brings back what's on it, from any column that you like. And if somebody puts in a new column, in the middle, it still works."
   },
   {
    "layout": "content",
    "kicker": "Lookup Functions",
-   "title": "INDEX MATCH: Finding a City",
+   "title": "INDEX MATCH: Who Sent This Bill?",
    "blocks": [
     {
      "type": "p",
-     "text": "Using the table, let’s see how you can find the city where Jenson resides."
+     "text": "You know that a bill was for 600. Who sent it? The name is to the left, so VLOOKUP can’t do it."
+    },
+    {
+     "type": "callout",
+     "text": "=INDEX(A2:A7,MATCH(600,C2:C7,0)) → Advanced Imaging"
+    },
+    {
+     "type": "p",
+     "text": "The 0 means an exact match."
     }
    ],
-   "notes": "Let's use INDEX and MATCH on the sample table to find the city where Jenson lives. MATCH finds which row Jenson is in, and INDEX returns the city from that row."
+   "notes": "You know that there's a bill for six hundred, but who sent it? The name's on the left, so vlookup can't do it. Match finds six hundred in the billed column. It's the fourth line. And index brings back the fourth name. Advanced Imaging."
   },
   {
    "layout": "content",
    "kicker": "Lookup Functions",
-   "title": "INDEX MATCH: Finding a Department",
+   "title": "INDEX MATCH: One More",
    "blocks": [
     {
      "type": "p",
-     "text": "Now, let’s find the department of Zampa."
-    }
-   ],
-   "notes": "Now we use the same approach to find Zampa's department. Only the lookup value and the return column change."
-  },
-  {
-   "layout": "content",
-   "kicker": "Lookup Functions",
-   "title": "INDEX MATCH: Review",
-   "blocks": [
+     "text": "What type of provider is Dr. Cole?"
+    },
+    {
+     "type": "callout",
+     "text": "=INDEX(B2:B7,MATCH(\"Dr. Cole\",A2:A7,0)) → Doctor"
+    },
     {
      "type": "p",
-     "text": "Using the table, let’s see how you can find the city where Jenson resides."
+     "text": "Only two things changed: what we look for, and which column comes back."
     }
    ],
-   "notes": "Let's review the Jenson example once more, so you can see how MATCH supplies the row number that INDEX needs."
+   "notes": "Here's one more. What type of provider is Doctor Cole? Look for the name in column A, and bring back column B. It says, doctor. Only two things have changed: what we're looking for, and which column comes back."
   },
   {
    "layout": "content",
@@ -2497,14 +2944,18 @@
    "blocks": [
     {
      "type": "p",
-     "text": "The function COUNTIF() is used to count the total number of cells within a range that meet the given condition."
+     "text": "COUNTIF counts the cells that match one condition."
+    },
+    {
+     "type": "callout",
+     "text": "=COUNTIF(where to look, what to count)"
     },
     {
      "type": "p",
-     "text": "Next is a coronavirus sample dataset with information regarding the coronavirus cases and deaths in each country and region."
+     "text": "Capital letters don’t matter. Extra spaces do."
     }
    ],
-   "notes": "COUNTIF counts the cells in a range that meet a condition. We will practise it on a sample dataset of coronavirus cases and deaths by country."
+   "notes": "Count if counts the cells that match one condition. First, where to look. Then, what to count. It doesn't care about capital letters. But it does care about an extra space, and you'll see that soon."
   },
   {
    "layout": "content",
@@ -2513,10 +2964,14 @@
    "blocks": [
     {
      "type": "p",
-     "text": "Let’s find the number of times Afghanistan is present in the table."
+     "text": "How many bills are still pending?"
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =COUNTIF(E2:E7,\"Pending\") → 4"
     }
    ],
-   "notes": "In this example, COUNTIF counts how many rows in the country column say Afghanistan."
+   "notes": "How many of our bills are still pending? Look in the status column, and count the ones that say pending. There are four."
   },
   {
    "layout": "content",
@@ -2525,14 +2980,14 @@
    "blocks": [
     {
      "type": "p",
-     "text": "The COUNTIFS function counts the number of cells specified by a given set of conditions."
+     "text": "COUNTIFS counts rows that match every condition. How many pending bills are over $1,000?"
     },
     {
-     "type": "p",
-     "text": "Suppose you want to count the number of days in which the cases in India have been greater than 100. Here is how you can use the COUNTIFS function."
+     "type": "callout",
+     "text": "Sample Formula: =COUNTIFS(E2:E7,\"Pending\",C2:C7,\">1000\") → 2"
     }
    ],
-   "notes": "COUNTIFS is COUNTIF with more than one condition. Here it counts the days where the country is India and the number of cases is greater than 100."
+   "notes": "Count ifs, with an S, takes more than one condition, and every one has to be true. How many bills are pending, and over a thousand dollars? There are two. Metro ER, and Core P T."
   },
   {
    "layout": "content",
@@ -2541,26 +2996,66 @@
    "blocks": [
     {
      "type": "p",
-     "text": "The SUMIF() function adds the cells specified by a given condition or criteria."
+     "text": "SUMIF adds only the rows that match. How much is on the pending bills?"
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =SUMIF(E2:E7,\"Pending\",C2:C7) → 8,500"
     },
     {
      "type": "p",
-     "text": "Using the coronavirus dataset, we will find the total number of cases in India up to 3rd June 2020. (Our dataset has information from 31st Dec 2019 to 3rd Jun 2020.)"
+     "text": "Look in E, find Pending, add the numbers from C."
     }
    ],
-   "notes": "SUMIF adds only the cells that meet a condition. Here it adds up all the cases where the country is India."
+   "notes": "Sum if adds only the rows that match. Look in the status column. Find pending. And add up what was billed. It comes to eight thousand, five hundred. It's the same answer as the filter gave us, and you didn't have to touch the filter."
   },
   {
    "layout": "content",
    "kicker": "Conditional Functions",
-   "title": "SUMIF: Example",
+   "title": "SUMIFS: Two Conditions",
    "blocks": [
     {
      "type": "p",
-     "text": "Let’s find the total cases in France on those days when the deaths have been less than 100."
+     "text": "How much is on the pending bills where nothing has been paid yet?"
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =SUMIFS(C2:C7,E2:E7,\"Pending\",D2:D7,0) → 6,100"
+    },
+    {
+     "type": "p",
+     "text": "Careful: in SUMIFS, the column to add comes first."
     }
    ],
-   "notes": "In this example we add the cases for France, but only on days when deaths were below 100. The condition is checked in one column and the values are added from another."
+   "notes": "And sum ifs, with an S, takes more than one condition. How much is on the bills that are pending, where nothing's been paid yet? It's six thousand, one hundred. Be careful with this one. In sum if, the column to add comes last. In sum ifs, it comes first."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Documents and Spreadsheets",
+   "title": "The Sheet That Checks Itself",
+   "place": "Texas · 2:10 PM",
+   "art": {
+    "who": "grace",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“I don’t want you to be more careful,” says Grace. “You were careful. I want a sheet that shouts when something’s wrong.”"
+    }
+   ],
+   "notes": "I don't want you to be more careful, says Grace. You were careful. You checked every row twice, and it was still wrong. Being careful gets tired at one in the morning. I want a sheet that shouts, when something's wrong. So Mia adds one more cell. It counts the bills in the sheet, and next to it, she types how many there are on the desk. If the two numbers aren't the same, it goes red. It takes her four minutes. It'll save her for the rest of her life.",
+   "say": [
+    {
+     "who": "grace",
+     "text": "Careful gets tired."
+    },
+    {
+     "who": "mia",
+     "text": "So make the SHEET be careful."
+    }
+   ],
+   "part": "Clue 5: Can it check itself?"
   },
   {
    "layout": "content",
@@ -2596,15 +3091,18 @@
    "blocks": [
     {
      "type": "p",
-     "text": "The FIND function in Excel is used to return the position of a specific character or substring within a text string."
+     "text": "FIND tells you where a piece of text starts, as a number."
+    },
+    {
+     "type": "callout",
+     "text": "=FIND(what to look for, where to look, where to start)"
     },
     {
      "type": "p",
-     "text": "The syntax of the Excel FIND function is as follows: FIND(find_text, within_text, [start_num])"
+     "text": "The last part is optional."
     }
    ],
-   "notes": "FIND tells you the position of a character or piece of text inside a longer text string. Its syntax takes the text to find, the text to search in, and an optional starting position.",
-   "part": "Excel: searching and cleaning text"
+   "notes": "Find tells you where a piece of text starts. It gives you a number. First, what to look for. Then, where to look. And if you like, which character to start from."
   },
   {
    "layout": "content",
@@ -2612,23 +3110,19 @@
    "title": "FIND: Arguments",
    "blocks": [
     {
-     "type": "p",
-     "text": "The first 2 arguments are required, the last one is optional."
-    },
-    {
      "type": "list",
      "items": [
-      "Find_text - the character or substring you want to find.",
-      "Within_text - the text string to be searched within. Usually it's supplied as a cell reference, but you can also type the string directly in the formula.",
-      "Start_num - an optional argument that specifies from which character the search shall begin. If omitted, the search starts from the 1st character of the within_text string."
+      "What to look for: a letter, a word or a sign, in quotation marks",
+      "Where to look: usually a cell",
+      "Where to start: leave it out to start at the beginning"
      ]
     },
     {
      "type": "callout",
-     "text": "If the FIND function does not find the find_text character(s), a #VALUE! error is returned."
+     "text": "Nothing found? You’ll see #VALUE!"
     }
    ],
-   "notes": "Find_text and within_text are required; start_num is optional and defaults to the first character. If the text is not found, FIND returns a #VALUE! error."
+   "notes": "What to look for goes in quotation marks. Where to look is usually a cell. And if you leave out the last part, it starts at the beginning. If it doesn't find anything, you'll see hash, value."
   },
   {
    "layout": "content",
@@ -2637,10 +3131,18 @@
    "blocks": [
     {
      "type": "p",
-     "text": "For example, the formula =FIND(\"d\", \"find\") returns 4 because \"d\" is the 4th letter in the word \"find\". The formula =FIND(\"a\", \"find\") returns an error because there is no \"a\" in \"find\"."
+     "text": "H7 holds maria@example.com. Where is the @?"
+    },
+    {
+     "type": "callout",
+     "text": "=FIND(\"@\",H7) → 6"
+    },
+    {
+     "type": "p",
+     "text": "So the name before it has 5 letters: =LEFT(H7,FIND(\"@\",H7)-1) → maria"
     }
    ],
-   "notes": "=FIND(\"d\", \"find\") returns 4 because d is the fourth letter. Searching for a, which is not in the word, returns an error."
+   "notes": "Here's why it's useful. Where's the at sign, in this email address? It's the sixth character. So the part before it is five characters long. Put find inside left, take away one, and out comes the name. It works for every address in the list, however long the name is."
   },
   {
    "layout": "content",
@@ -2649,18 +3151,17 @@
    "blocks": [
     {
      "type": "p",
-     "text": "To correctly use a FIND formula in Excel/Spreadsheet, keep in mind the following simple facts:"
+     "text": "Two things to know about FIND:"
     },
     {
      "type": "list",
      "items": [
-      "The FIND function is case sensitive. If you are looking for a case-insensitive match, use the SEARCH function.",
-      "The FIND function in Excel does not allow using wildcard characters.",
-      "If the find_text argument contains several characters, the FIND function returns the position of the first character. For example, the formula FIND(\"ap\",\"happy\") returns 2 because \"a\" is the 2nd letter in the word \"happy\"."
+      "It notices capital letters. =FIND(\"c\",\"Core PT\") gives an error, because the C is a capital.",
+      "It gives the place of the first letter. =FIND(\"PT\",\"Core PT\") → 6"
      ]
     }
    ],
-   "notes": "Remember that FIND is case sensitive and does not accept wildcards. When you search for several characters, it returns the position of the first one."
+   "notes": "There are two things to know about find. It notices capital letters, so a small c doesn't match a capital one. And when you look for a whole word, it gives you the place of the first letter."
   },
   {
    "layout": "content",
@@ -2669,17 +3170,21 @@
    "blocks": [
     {
      "type": "p",
-     "text": "To correctly use a FIND formula in Excel/Spreadsheet, keep in mind the following simple facts:"
+     "text": "If the text is there more than once, FIND gives you the first place."
     },
     {
      "type": "list",
      "items": [
-      "If within_text contains several occurrences of find_text, the first occurrence is returned. For example, FIND(\"l\", \"hello\") returns 3, which is the position of the first \"l\" character in the word \"hello\".",
-      "If find_text is an empty string \"\", the Excel FIND formula returns the first character in the search string."
+      "=FIND(\"a\",\"Mariana\") → 2",
+      "=FIND(\"a\",\"Mariana\",3) → 5"
      ]
+    },
+    {
+     "type": "callout",
+     "text": "Start one place further on, to get the next one."
     }
    ],
-   "notes": "If the text appears more than once, FIND returns the first occurrence, so FIND l in hello returns 3. An empty search text returns the first position."
+   "notes": "If the text is there more than once, find gives you the first place. In Mariana, the first A is the second letter. To get the next one, start one place further on. Start at three, and it finds the A at number five."
   },
   {
    "layout": "content",
@@ -2688,18 +3193,18 @@
    "blocks": [
     {
      "type": "p",
-     "text": "The Excel FIND function returns the #VALUE! error if any of the following occurs:"
+     "text": "If you see #VALUE!, check three things:"
     },
     {
      "type": "list",
      "items": [
-      "Find_text does not exist in within_text.",
-      "Start_num contains more characters than within_text.",
-      "Start_num is 0 (zero) or a negative number."
+      "Is the text really there? Check the capital letters.",
+      "Is the start number longer than the text?",
+      "Is the start number 0 or less? It has to be at least 1."
      ]
     }
    ],
-   "notes": "FIND returns #VALUE! in three cases: the text is not there, the start position is beyond the end of the text, or the start position is zero or negative."
+   "notes": "If you see hash, value, check three things. Is the text really there, with the same capital letters? Is the start number bigger than the length of the text? And is it zero, or less? It has to be at least one."
   },
   {
    "layout": "content",
@@ -2708,21 +3213,21 @@
    "blocks": [
     {
      "type": "p",
-     "text": "The SEARCH function in Excel is very similar to FIND in that it also returns the location of a substring in a text string. Its syntax and arguments are akin to those of FIND."
-    },
-    {
-     "type": "p",
-     "text": "Unlike FIND, the SEARCH function is case-insensitive and it allows using the wildcard characters."
+     "text": "SEARCH works like FIND, but it’s more relaxed. It doesn’t mind capital letters."
     },
     {
      "type": "list",
      "items": [
-      "=SEARCH(\"market\", \"supermarket\") returns 6 because the substring \"market\" begins at the 6th character of the word \"supermarket\".",
-      "=SEARCH(\"e\", \"Excel\") returns 1 because \"e\" is the first character in the word \"Excel\", ignoring the case."
+      "=SEARCH(\"chiro\",\"Bright Chiro\") → 8",
+      "=FIND(\"chiro\",\"Bright Chiro\") → #VALUE!"
      ]
+    },
+    {
+     "type": "callout",
+     "text": "When you’re not sure how something was typed, use SEARCH."
     }
    ],
-   "notes": "SEARCH works like FIND, but it ignores capitalization and allows wildcards. For example, searching for e in Excel returns 1, even though the E is a capital letter.",
+   "notes": "Search works like find, but it's more relaxed. It doesn't mind capital letters. It finds chiro, in Bright Chiro, at the eighth character. Find gives an error, because the C is a capital. So when you're not sure how something was typed, use search.",
    "check": {
     "q": "How does SEARCH differ from FIND?",
     "options": [
@@ -2741,77 +3246,74 @@
    "blocks": [
     {
      "type": "p",
-     "text": "Like FIND, Excel's SEARCH function returns the #VALUE! error if:"
+     "text": "SEARCH shows #VALUE! for the same reasons as FIND. Wrap it, so that a list stays readable:"
+    },
+    {
+     "type": "callout",
+     "text": "=IFERROR(SEARCH(\"chiro\",A2),\"No\") → No for Metro ER"
+    }
+   ],
+   "notes": "Search shows the same error, for the same reasons. In a long list, that looks untidy. So put it inside if error, and it says no, where there's nothing to find."
+  },
+  {
+   "layout": "content",
+   "kicker": "Text Search Functions",
+   "title": "FIND or SEARCH? Capital Letters",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "FIND",
+       "text": "Capitals must match. Good for codes, such as PT and pt"
+      },
+      {
+       "title": "SEARCH",
+       "text": "Capitals don’t matter. Good for names and notes that people typed"
+      }
+     ]
+    }
+   ],
+   "notes": "So which one? Find wants the capital letters to match. It's good for codes, where a capital means something. Search doesn't mind. It's good for names and notes, because people type them in all sorts of ways."
+  },
+  {
+   "layout": "content",
+   "kicker": "Text Search Functions",
+   "title": "FIND or SEARCH? Wildcards",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "SEARCH also takes wildcards, for the parts that you don’t know. FIND doesn’t."
     },
     {
      "type": "list",
      "items": [
-      "The value of the find_text argument is not found.",
-      "The start_num argument is greater than the length of within_text.",
-      "Start_num is equal to or less than zero."
+      "? stands for one character",
+      "* stands for any number of characters"
      ]
     }
    ],
-   "notes": "SEARCH returns #VALUE! in the same situations as FIND: the text is not found, the start position is beyond the end of the text, or the start position is zero or less."
+   "notes": "Search can also take wildcards. They stand for the parts that you don't know. A question mark stands for one character. A star stands for as many as you like. Find doesn't take them."
   },
   {
    "layout": "content",
    "kicker": "Text Search Functions",
-   "title": "FIND vs. SEARCH: Case Sensitivity",
+   "title": "Wildcards: Example",
    "blocks": [
     {
      "type": "p",
-     "text": "The FIND and SEARCH functions in Excel are very much alike in terms of syntax and uses. However, they do have a couple of differences."
+     "text": "H9 holds “Final bill, Metro ER, 2026”. Does it say “bill”, and later “2026”?"
     },
     {
-     "type": "h",
-     "text": "Case-sensitive FIND vs. case-insensitive SEARCH"
-    },
-    {
-     "type": "p",
-     "text": "The most essential difference between the Excel SEARCH and FIND functions is that SEARCH is case-insensitive, while FIND is case-sensitive."
+     "type": "callout",
+     "text": "=SEARCH(\"bill*2026\",H9) → 7"
     },
     {
      "type": "p",
-     "text": "For example, SEARCH(\"e\", \"Excel\") returns 1 because it ignores the case of \"E\", while FIND(\"e\", \"Excel\") returns 4 because it minds the case."
+     "text": "It gives the place where “bill” starts. If one of them is missing, you’ll see #VALUE!"
     }
    ],
-   "notes": "FIND and SEARCH are almost the same, with two differences. The first is case: SEARCH ignores it and FIND does not. So searching for a lowercase e in Excel returns 1 with SEARCH but 4 with FIND."
-  },
-  {
-   "layout": "content",
-   "kicker": "Text Search Functions",
-   "title": "FIND vs. SEARCH: Wildcard Characters",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Unlike FIND, the Excel SEARCH function accepts wildcard characters in the find_text argument:"
-    },
-    {
-     "type": "list",
-     "items": [
-      "A question mark (?) matches one character, and",
-      "An asterisk (*) matches any series of characters."
-     ]
-    }
-   ],
-   "notes": "The second difference is wildcards. SEARCH accepts a question mark for any single character and an asterisk for any series of characters. FIND does not."
-  },
-  {
-   "layout": "content",
-   "kicker": "Text Search Functions",
-   "title": "FIND vs. SEARCH: Wildcard Example",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "To see how it works on real data, consider the following example:"
-    },
-    {
-     "type": "p",
-     "text": "The formula SEARCH(\"function*2013\", A2) returns the position of the first character (\"f\") in the substring if the text string referred to in the within_text argument contains both \"function\" and \"2013\", no matter how many other characters there are in between."
-    }
-   ],
-   "notes": "Here the asterisk lets SEARCH find text that contains function followed later by 2013, with anything in between. It returns the position of the f."
+   "notes": "Here's one. Does this line say bill, and then, somewhere later, twenty twenty-six? The star stands for whatever's in between. It says seven, because that's where bill starts. If one of them were missing, you'd see an error."
   },
   {
    "layout": "content",
@@ -2820,18 +3322,18 @@
    "blocks": [
     {
      "type": "p",
-     "text": "This brilliant function will remove all spaces from a cell except the single spaces between words."
+     "text": "TRIM takes out extra spaces. It keeps one space between words."
     },
     {
      "type": "p",
-     "text": "The most common use of this function is to remove trailing spaces. This commonly occurs when content is pasted from somewhere else or when users accidentally type spaces at the end of text."
+     "text": "Extra spaces arrive when text is pasted in, or when somebody presses the space bar at the end."
     },
     {
-     "type": "p",
-     "text": "In this example, the COUNTIFS function from before is not working because a space has been accidentally used at the end of cell B6."
+     "type": "callout",
+     "text": "\"Pending \" with a space isn’t \"Pending\". COUNTIF won’t count it."
     }
    ],
-   "notes": "TRIM removes extra spaces and leaves only single spaces between words. Trailing spaces often sneak in when data is pasted, and they can break formulas. In this example, COUNTIFS fails because of a hidden space at the end of B6."
+   "notes": "Trim takes out extra spaces, and it keeps one between words. They arrive when somebody pastes a list, or presses the space bar once too often. And they do harm. Pending, with a space at the end, isn't the same as pending. So your count comes out one short, and you can't see why."
   },
   {
    "layout": "content",
@@ -2840,18 +3342,22 @@
    "blocks": [
     {
      "type": "p",
-     "text": "Users cannot see this space, which means it is not identified until something stops working."
+     "text": "Clean the status column in a spare column next to it:"
     },
     {
-     "type": "p",
-     "text": "The TRIM function will prompt you for the text to remove spaces from: =TRIM(text)"
+     "type": "list",
+     "items": [
+      "1. In F2, type =TRIM(E2)",
+      "2. Copy it down",
+      "3. Count from the clean column: =COUNTIF(F2:F7,\"Pending\")"
+     ]
     },
     {
-     "type": "p",
-     "text": "In this example, the TRIM function is used in a separate column to clean the data in the region column ready for analysis: =TRIM(B2)"
+     "type": "callout",
+     "text": "To find out who has a hidden space, compare =LEN(E2) with =LEN(TRIM(E2))."
     }
    ],
-   "notes": "Because extra spaces are invisible, they usually go unnoticed until a formula stops working. Use =TRIM(B2) in a helper column to clean the data before analysing it."
+   "notes": "Clean it in a spare column. Type trim, E two, and copy it down. Then count from the clean column. And if you want to know which cell had the hidden space, compare the length before, with the length after. If they're different, you've found it."
   },
   {
    "layout": "content",
@@ -2901,18 +3407,18 @@
    "blocks": [
     {
      "type": "p",
-     "text": "The VALUE function converts numbers stored as text to numbers."
+     "text": "Sometimes a number is really text. It sits on the left of the cell, and SUM leaves it out."
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =VALUE(H10) turns \"1,250\" into 1250"
     },
     {
      "type": "p",
-     "text": "The function prompts for the text to convert: =VALUE(text)"
-    },
-    {
-     "type": "p",
-     "text": "In this example, the following formula converts the sales values stored as text in column B to a number: =VALUE(B2)"
+     "text": "If a total looks too small, look for numbers on the left."
     }
    ],
-   "notes": "Sometimes numbers are stored as text, so Excel cannot calculate with them. VALUE converts them back into real numbers, for example =VALUE(B2)."
+   "notes": "Sometimes a number is really text. It looks right, but it sits on the left of the cell, and sum leaves it out. Value turns it back into a number. So if a total looks too small, run your eye down the left side of the column."
   },
   {
    "layout": "content",
@@ -2921,22 +3427,18 @@
    "blocks": [
     {
      "type": "p",
-     "text": "The UNIQUE function is a new function available to those using the Microsoft 365 version only."
+     "text": "UNIQUE gives you a list with the repeats taken out."
+    },
+    {
+     "type": "callout",
+     "text": "=UNIQUE(range)"
     },
     {
      "type": "p",
-     "text": "The function wants to know three things:"
-    },
-    {
-     "type": "list",
-     "items": [
-      "The range to return the unique list from",
-      "Whether you would like to check for unique values by column or by row",
-      "Whether you want a unique list, or a distinct list (items that occur only once)."
-     ]
+     "text": "It works in Google Sheets, Microsoft 365, Excel on the web, and Excel 2021 or later. It isn’t in Excel 2019."
     }
    ],
-   "notes": "UNIQUE returns a list without duplicates. It is only available in Microsoft 365. It needs the range, whether to compare by row or column, and whether you want every distinct value or only values that appear exactly once.",
+   "notes": "Unique gives you a list with the repeats taken out. You only need to give it the range. It's in Google Sheets, in Microsoft 365, in Excel on the web, and in Excel twenty twenty-one or later. If your client has an older one, it won't be there.",
    "check": {
     "q": "What can UNIQUE give you?",
     "options": [
@@ -2946,8 +3448,7 @@
     ],
     "answer": 0,
     "why": "You can also ask for items that occur only once."
-   },
-   "part": "Excel: sorting, copying and fixing"
+   }
   },
   {
    "layout": "content",
@@ -2956,30 +3457,41 @@
    "blocks": [
     {
      "type": "p",
-     "text": "=UNIQUE(array, by_col, exactly_once)"
+     "text": "Which statuses are in our table?"
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =UNIQUE(E2:E7) → Pending, Paid"
     },
     {
      "type": "p",
-     "text": "In this example, we have a list of product sales and we want to extract a unique list of the product names. For this, we only need to provide the range: =UNIQUE(B2:B15)"
+     "text": "It also finds typing mistakes. If you see Pending and Pendng, somebody slipped."
     }
    ],
-   "notes": "In this example we only give UNIQUE the range of product names, B2 to B15, and it returns each product name once."
+   "notes": "Which statuses are in our table? Unique says two: pending, and paid. And it's a quick way to find typing mistakes. If the list says pending, and then pending without an I, somebody slipped."
   },
   {
    "layout": "content",
    "kicker": "Dynamic Array Functions",
-   "title": "UNIQUE: Spilled Results",
+   "title": "UNIQUE: One Formula, Many Cells",
    "blocks": [
     {
      "type": "p",
-     "text": "This is a dynamic array function and therefore spills the results. The blue border indicates the spilled range."
+     "text": "You type it in one cell, and the answers fill the cells below. That’s called spilling."
     },
     {
-     "type": "p",
-     "text": "We can then use the SUMIFS function to sum the sales for each of those products."
+     "type": "list",
+     "items": [
+      "Leave the cells below empty, or you’ll see #SPILL!",
+      "Next to each answer, add a total: =SUMIF(E2:E7,H2,C2:C7)"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Two formulas, and you have a small report."
     }
    ],
-   "notes": "UNIQUE is a dynamic array function, so its results spill into the cells below, shown by a blue border. We can then use SUMIFS next to that list to total the sales for each product."
+   "notes": "You type it in one cell, and the answers fill the cells below. That's called spilling. So leave those cells empty, or Excel shows an error. Then put a sum if next to each answer. Pending, so much. Paid, so much. That's two formulas, and you've got a small report."
   },
   {
    "layout": "content",
@@ -2988,23 +3500,21 @@
    "blocks": [
     {
      "type": "p",
-     "text": "As the name suggests, this function will sort a list."
+     "text": "SORT gives you a sorted copy. The original stays as it is."
     },
     {
-     "type": "p",
-     "text": "The SORT function prompts for four arguments:"
+     "type": "callout",
+     "text": "=SORT(range, which column, order)"
     },
     {
      "type": "list",
      "items": [
-      "The range to sort",
-      "Which column to sort the range by",
-      "What order to sort the range (ascending or descending)",
-      "Whether to sort the rows or the columns."
+      "1 = smallest first, or A to Z",
+      "-1 = largest first, or Z to A"
      ]
     }
    ],
-   "notes": "SORT returns a sorted copy of a range. You can tell it which column to sort by, ascending or descending order, and whether to sort rows or columns."
+   "notes": "Sort gives you a sorted copy, and the original stays as it is. Tell it the range, which column to sort by, and the order. One is smallest first. Minus one is largest first."
   },
   {
    "layout": "content",
@@ -3013,14 +3523,18 @@
    "blocks": [
     {
      "type": "p",
-     "text": "=SORT(array, sort_index, sort_order, by_col)"
+     "text": "Show the biggest bills at the top:"
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =SORT(A2:E7,3,-1) → Metro ER first, Harbor Pharmacy last"
     },
     {
      "type": "p",
-     "text": "It can be used with the previous UNIQUE example to sort the product names in order. For this, we only need to provide it with the range to sort: =SORT(UNIQUE(B2:B15))"
+     "text": "In Google Sheets, write FALSE in place of -1."
     }
    ],
-   "notes": "You can combine functions. =SORT(UNIQUE(B2:B15)) gives an alphabetical list of unique product names in one formula."
+   "notes": "Let's put the biggest bill at the top. Sort the table, by column three, with minus one. Metro ER comes first, and Harbor Pharmacy comes last. In Google Sheets, write false, in place of minus one."
   },
   {
    "layout": "content",
@@ -3029,22 +3543,18 @@
    "blocks": [
     {
      "type": "p",
-     "text": "This function will filter a range. This is an extremely powerful function and is a dream for analyzing data and producing reports."
+     "text": "FILTER gives you only the rows that you ask for."
+    },
+    {
+     "type": "callout",
+     "text": "=FILTER(rows to show, the condition, what to say if there are none)"
     },
     {
      "type": "p",
-     "text": "The FILTER function takes three arguments:"
-    },
-    {
-     "type": "list",
-     "items": [
-      "The range to filter",
-      "The criteria that specifies which results to return",
-      "What action to take if no results are returned."
-     ]
+     "text": "Unlike the filter button, it updates by itself when the table changes."
     }
    ],
-   "notes": "FILTER returns only the rows that meet your criteria, which is very useful for analysis and reports. It needs the range, the condition, and what to show if nothing matches."
+   "notes": "Filter gives you only the rows that you ask for. What to show. The condition. And what to say, if there aren't any. It's better than the filter button in one way: when the table changes, it changes, too."
   },
   {
    "layout": "content",
@@ -3053,14 +3563,42 @@
    "blocks": [
     {
      "type": "p",
-     "text": "=FILTER(array, include, if_empty)"
+     "text": "A list of open bills for Grace:"
+    },
+    {
+     "type": "callout",
+     "text": "=FILTER(A2:E7,E2:E7=\"Pending\",\"Nothing pending\")"
     },
     {
      "type": "p",
-     "text": "In this example, only the results for the subject entered in cell F2 are returned: =FILTER(B2:C12,A2:A12=F2,\"No scores\")"
+     "text": "It shows four rows. In Google Sheets, leave out the last part and wrap it: =IFERROR(FILTER(A2:E7,E2:E7=\"Pending\"),\"Nothing pending\")"
     }
    ],
-   "notes": "Here FILTER returns the scores for the subject typed in F2. If there are no matching rows, it shows No scores instead of an error."
+   "notes": "Here's a list of open bills, for Grace. Show the whole table, but only where the status is pending. It shows four rows. And when the last bill is paid, it'll say, nothing pending. In Google Sheets, it's written a little differently, and that's on the slide."
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Twelve on the Desk",
+   "ask": "There are 12 paper bills on the desk. How could the sheet tell you that it has all of them?",
+   "options": [
+    {
+     "text": "Count them by eye, every time",
+     "say": "At one in the morning, twelve looks a lot like eleven."
+    },
+    {
+     "text": "=COUNT(C2:C13), next to the number that you counted on the desk",
+     "say": "Two numbers, side by side. If they’re different, stop.",
+     "ok": true
+    },
+    {
+     "text": "Write “CHECKED” at the top",
+     "say": "It’s a good word. It doesn’t do anything."
+    }
+   ],
+   "blocks": [],
+   "notes": "There are twelve paper bills on the desk. How could the sheet tell you that it has all of them?",
+   "clue": 5
   },
   {
    "layout": "content",
@@ -3087,7 +3625,8 @@
      "text": "Excel will automatically insert the cell names into your formula."
     }
    ],
-   "notes": "You do not have to type cell addresses. Start the formula with an equal sign, then click the cells you want, typing operators in between. Excel fills in the references for you, which reduces typing mistakes."
+   "notes": "You do not have to type cell addresses. Start the formula with an equal sign, then click the cells you want, typing operators in between. Excel fills in the references for you, which reduces typing mistakes.",
+   "part": "Quick ways, and common errors"
   },
   {
    "layout": "content",
@@ -3440,6 +3979,69 @@
    "notes": "A formula showing as text needs an equal sign and a non-text cell format. #NAME! usually means a typo in a function name, #DIV/0! means dividing by zero or a blank cell, and #VALUE! means the wrong type of input."
   },
   {
+   "layout": "write",
+   "kicker": "Your turn",
+   "title": "Tell Dana",
+   "ask": "The demand goes out tomorrow. Tell Dana what you found, and what you did. Turn all four lights green.",
+   "to": "dana",
+   "start": "Hi Dana, ",
+   "checks": [
+    {
+     "label": "The number that was wrong",
+     "any": "27[, ]?500"
+    },
+    {
+     "label": "The right number",
+     "any": "28[, ]?640"
+    },
+    {
+     "label": "Why it happened",
+     "any": "row|range|formula|sum|c9|rows"
+    },
+    {
+     "label": "How it was checked",
+     "any": "(check|match|count|compar|by hand|grace|verif)"
+    }
+   ],
+   "model": "The total in the demand was wrong. It said $27,500, and it should be $28,640. The formula stopped at row 9, and there are 12 bills, down to row 13. I’ve fixed it, and it matches Grace’s total by hand. I also replaced the black box on page 112 with a real redaction, and checked that the number can’t be copied.",
+   "blocks": [],
+   "notes": "Now it's your turn. Write to Dana. Say what the wrong number was, and what the right one is. Say why it happened, in one line. And tell her how you checked it, so she doesn't have to wonder. Nothing that you type here is sent or saved.",
+   "done": "A mistake, a reason, and proof that it’s fixed. Dana can sleep.",
+   "part": "What Mia did"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Documents and Spreadsheets",
+   "title": "The Answer",
+   "place": "Texas · Friday, noon",
+   "art": {
+    "who": "dana",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The pencil was right. Every number in the sheet was right too, but the total stopped at row 9."
+    },
+    {
+     "type": "p",
+     "text": "At 12:00, the demand goes out. 191 pages, and one number that’s true."
+    }
+   ],
+   "notes": "So here's the answer. The pencil was right. And the funny thing is, every number in the spreadsheet was right too. The total just wasn't looking at all of them. If you chose that, well done. Eleven hundred and forty dollars were sitting there in plain sight, in rows ten to thirteen. That's Waco. That's the wrist. And at noon on Friday, the demand goes out. A hundred and ninety-one pages, and one number at the end, and it's true. Now, says Dana, we wait.",
+   "say": [
+    {
+     "who": "grace",
+     "text": "I’ll keep the pencil."
+    },
+    {
+     "who": "dana",
+     "text": "Please do."
+    }
+   ],
+   "mood": "win"
+  },
+  {
    "layout": "content",
    "kicker": "Before You Practice",
    "title": "Key Takeaways",
@@ -3455,8 +4057,7 @@
      ]
     }
    ],
-   "notes": "Before you practice, here are the points to remember. Let Word do the work: headers, page numbers, lists and the table of contents. Read the document after spell check. It misses correctly spelled wrong words. Redact with a real redaction tool, then sanitize the file. $ signs keep a cell reference fixed when you copy a formula. VLOOKUP looks in the first column and returns a value to its right. #N/A means no match.",
-   "part": "Practice and Knowledge Check"
+   "notes": "Before you practice, here are the points to remember. Let Word do the work: headers, page numbers, lists and the table of contents. Read the document after spell check. It misses correctly spelled wrong words. Redact with a real redaction tool, then sanitize the file. $ signs keep a cell reference fixed when you copy a formula. VLOOKUP looks in the first column and returns a value to its right. #N/A means no match."
   },
   {
    "layout": "practice",
@@ -3487,24 +4088,34 @@
      ]
     }
    ],
-   "notes": "Open the Skills Lab for this lesson's first Practical. You'll spot formatting problems in a letter, sort real and fake redaction, match document tools to jobs, predict formula results, write formulas, fix a cell reference, choose a lookup, and name Excel errors. Aim for eighty percent."
+   "notes": "Open the Skills Lab for this lesson's first Practical. You'll spot formatting problems in a letter, sort real and fake redaction, match document tools to jobs, predict formula results, write formulas, fix a cell reference, choose a lookup, and name Excel errors. Aim for eighty percent.",
+   "part": "Practicals and Knowledge Check"
   },
   {
    "layout": "practice",
    "kicker": "🧪 Practical",
    "practice": {
-    "tool": "drive",
-    "title": "Folder Blueprint",
-    "note": "Simulator · about 15 minutes"
+    "tool": "matter",
+    "href": "/simulators/matter-circle.html?task=7",
+    "title": "File the Scanned Mail",
+    "note": "Graded task and free practice"
    },
-   "title": "Practical: Organize the Case Files",
+   "title": "Practical: File the Scanned Mail",
    "blocks": [
     {
      "type": "p",
-     "text": "Now organize a client's documents and spreadsheets in the Folder Blueprint simulator: folders, clear file names and the right place for every file."
+     "text": "In Matter Circle, a practice system for law firms, you'll do this part of the job yourself:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Read what each scan says",
+      "Rename each one with the firm’s file names",
+      "Move each one to the right folder"
+     ]
     }
    ],
-   "notes": "Next, open the Folder Blueprint simulator and organize a client's documents and spreadsheets with clear folders and file names. Then come back for the Knowledge Check."
+   "notes": "Now do it for real. Open Matter Circle, a practice system for law firms. Read what each scan says. Rename each one with the firm’s file names. Move each one to the right folder. The task is graded, and you can try again as often as you like. Then come back for the Knowledge Check."
   },
   {
    "layout": "kc",
@@ -3523,11 +4134,41 @@
    "notes": "This is your Knowledge Check for Documents and Spreadsheets. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
-   "layout": "content",
-   "kicker": "Wrap-Up",
-   "title": "Thank You!",
-   "blocks": [],
-   "notes": "Thank you for completing the Documents and Spreadsheets training. You now have the core skills to create and format documents and to work confidently with Excel formulas and functions."
+   "layout": "scene",
+   "kicker": "Documents and Spreadsheets",
+   "title": "The Red Circle",
+   "place": "Texas · Nineteen months later",
+   "art": {
+    "who": "grace",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The insurance company needed more time. Then they needed a little more. They were always very polite."
+    },
+    {
+     "type": "p",
+     "text": "This morning, a reminder popped up on Grace’s screen. It was the fifth one. It was red."
+    }
+   ],
+   "notes": "Well done. You can make a page that people trust, and a total that deserves it. And now, we have to jump. The insurance company needed some time, to look at everything. Then they needed a little more. There were new adjusters. There were lost emails. They were always so polite. Weeks turned into months, and months turned into a year, and then into more. And this morning, a reminder popped up on Grace's screen. It's the fifth one. It's red. Do you remember the circle on the calendar? It's today. That's the last lesson.",
+   "say": [
+    {
+     "who": "grace",
+     "text": "Dana. It’s TODAY."
+    }
+   ]
   }
- ]
+ ],
+ "story": {
+  "question": "Two totals for the same twelve bills. Which one is wrong?",
+  "clues": [
+   "It has three seconds to look careful. Then somebody has to read it aloud.",
+   "Use real headings, and let Word count the pages.",
+   "A black box is a blanket. Redact, sanitize, and try to copy it.",
+   "Click on the total. See what it’s really looking at.",
+   "Careful gets tired. Build a check that shouts."
+  ]
+ }
 }

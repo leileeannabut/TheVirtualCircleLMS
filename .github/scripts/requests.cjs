@@ -43,7 +43,8 @@ const server = http.createServer((req, res) => {
     // (the admin page opens on its dashboard, which reads who is online (GET /api/heartbeat) and the submissions count (/api/progress) once)
     const beats = log.filter(x => x.path === '/api/heartbeat' && x.method === 'POST').length, onlineReads = log.filter(x => x.path === '/api/heartbeat' && x.method === 'GET').length;
     if (onlineReads > 1) fail(`the dashboard read who is online ${onlineReads} times in 24 s (expected once, on opening)`);
-    if (beats !== 1) fail(`${beats} heartbeats in 24 s (expected 1: every 30 s)`);
+    // (one more once the page has loaded, with the page the person is on: presence.js)
+    if (beats < 1 || beats > 2) fail(`${beats} heartbeats in 24 s (expected 1 at the start and 1 when loaded, then every 30 s)`);
     if (count('/api/progress') > 2 || count('/api/leaderboard') > 1) fail(`progress/leaderboard asked ${count('/api/progress')}/${count('/api/leaderboard')} times in 24 s (expected once a minute, and once for the dashboard's count)`);
     const total = log.filter(x => x.at >= t0 + 3000).length;
     if (total > 3) fail(`${total} requests in the 21 s after loading: ${JSON.stringify(log.filter(x => x.at >= t0 + 3000).map(x => x.path))}`);

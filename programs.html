@@ -255,7 +255,7 @@
     }
     @media (max-width: 1150px) { .sim-banner-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 620px) { .sim-banner-row { grid-template-columns: 1fr; } }
-    /* the niche systems: the same banner, its niche under the name, still (seventeen moving ones would be a lot) */
+    /* the niche systems: the same banner, its niche under the name, still (nineteen moving ones would be a lot) */
     .sim-banner-row.niche .sim-banner::before { display: none; }
     .sim-banner-row.niche .sim-banner-ic, .sim-banner-row.niche .sim-banner-go { animation: none; }
     .sim-banner-row.niche .sim-banner-tx { text-align: left; }
@@ -271,6 +271,9 @@
     .idx-title { flex: 0 1 auto; margin: 0 auto 0 0; font-size: clamp(16px, 2vw, 28px); font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: #fff; white-space: nowrap; }
     .idx-title span { background: linear-gradient(180deg, #fff3cf 0%, #f5c451 50%, #e0a43a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }   /* "Index" in Virtual Circle gold */
     .idx-user { gap: 6px; }
+    .idx-room { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; padding: 12px 18px; border-radius: 16px; background: #0f1b4d; color: #fff; text-decoration: none; font-size: 15px; line-height: 1.45; }
+    .idx-room[hidden] { display: none; } .idx-room > span { flex: 1; min-width: 0; } .idx-room b { display: block; font-size: 17px; } .idx-room i { flex: none; font-style: normal; font-weight: 800; padding: 8px 18px; border-radius: 99px; background: #f5b915; color: #0f1b4d; }
+    .idx-room:focus-visible { outline: 3px solid #2545d3; outline-offset: 3px; }
     .idx-user .pn-pill { font-size: 11.5px !important; padding: 5px 10px !important; }
     .idx-user .pn-back { font-size: 12px; font-weight: 700; padding: 5px 10px !important; }
     @media (max-width: 1400px) { .idx-title { white-space: normal; max-width: 11em; line-height: 1.1; } }
@@ -440,6 +443,12 @@
     .idx-welcome h2 { margin: 0 0 4px; font-family: var(--font-display, inherit); font-size: clamp(20px, 2.4vw, 26px); font-weight: 700; letter-spacing: -.01em; color: #fff; overflow-wrap: anywhere; }
     .idx-welcome h2 b { color: var(--tvc-gold-text, #ffd24d); font-weight: inherit; }
     .idx-welcome p { margin: 0; font-size: 15px; line-height: 1.5; color: #e6e9f7; }
+    .idx-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 12px 20px; border-radius: 999px; background: var(--tvc-gold, #f5b915); color: #0f1b4d; font-weight: 800; font-size: 16px; text-decoration: none; }
+    .idx-go:hover, .idx-go:focus-visible { background: #ffd24d; }
+    .idx-go[hidden] { display: none; }
+    .idx-welcome p a { color: #ffd24d; }
+    .tp-ls.op, .tp-ls.done { margin-left: 8px; font-size: 12px; font-weight: 700; white-space: nowrap; color: #434d74; }
+    .tp-ls.done { color: #166534; }
     .idx-welcome-x { flex: none; width: 34px; height: 34px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; font-size: 14px; cursor: pointer; }
     .idx-welcome-x:hover, .idx-welcome-x:focus-visible { background: rgba(255,255,255,.14); }
     @media (max-width: 480px) { .idx-welcome { padding: 16px; } }
@@ -477,7 +486,7 @@
     .tp-lessons li::before { content: counter(l, decimal-leading-zero); font-family: var(--font-mono, monospace); font-size: 12px; font-weight: 600; color: var(--tvc-gold-deep, #b98100); }
     .tp-lessons li.lk { color: var(--tvc-muted, #434d74); }
     .tp-lessons li.more::before { content: ''; }
-    .tp-ll { grid-template-columns: 1fr !important; gap: 0 !important; max-height: 34vh; overflow: auto; padding-right: 4px !important; }
+    .tp-ll { grid-template-columns: 1fr !important; gap: 0 !important; max-height: none; overflow: visible; padding-right: 4px !important; }
     .tp-ll li { align-items: center !important; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--tvc-line, #e2dcf7); }
     .tp-ll li:last-child { border-bottom: 0; }
     .tp-lt { flex: 1; min-width: 0; }
@@ -519,6 +528,9 @@
 <script src="/decks/practice-tools.js?v=20261221" defer></script>
 <script src="/lessons.js?v=20261221" defer></script>
 <script src="/checkout.js" defer></script>
+<script src="/facilitated.js" defer></script>
+<script src="/niche.js" defer></script>
+<script src="/front-desk.js" defer></script>
 <script src="/promo.js" defer></script>
 <script src="/funnel.js" defer></script>
 <script src="/follow-through.js" defer></script>
@@ -574,15 +586,18 @@
 <div class="idx-wrap">
     <!-- 👋 the welcome banner: filled in once we know who is here (loadTrainingIndex); ✕ puts it away until the next sign-in -->
     <div class="idx-welcome" id="idx-welcome" hidden>
-        <div class="idx-welcome-tx"><h2 id="idx-welcome-h"></h2><p id="idx-welcome-p"></p></div>
+        <div class="idx-welcome-tx"><h2 id="idx-welcome-h"></h2><p id="idx-welcome-p"></p><a class="idx-go" id="idx-go" hidden></a></div>
         <button type="button" class="idx-welcome-x" id="idx-welcome-x" aria-label="Close the welcome">✕</button>
     </div>
     <div id="idx-free" class="free-banner" hidden></div>
+    <!-- 🗨 the way into the community chat (community-chat.html): shown to anyone signed in, with how many messages are new to them -->
+    <a class="idx-room" id="idx-room" href="/community-chat.html" hidden><span><b>Community Chat</b> <span id="idx-room-p">Talk with other trainees and our trainers</span></span><i>Open</i></a>
     <div id="idx-queue-wrap"></div>
     <div id="idx-topics" class="topic-grid">
         <div style="grid-column:1/-1; font-size:13px; color:#334155; padding:20px;">Loading programs...</div>
     </div>
-    <h2 class="tools-h">Practice tools <span>Simulators and resources to use alongside your Suites</span></h2>
+    <div id="idx-facilitated"></div>
+    <h2 class="tools-h" id="practice-tools">Practice tools <span>REALeX simulators and resources to use alongside your Suites</span></h2>
     <div class="sim-banner-row">
     <a class="sim-banner" href="/kb.html">
         <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5v-14A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M9 7.5h6"/></svg></span>
@@ -591,7 +606,7 @@
     </a>
     <a class="sim-banner" href="/simulators.html">
         <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.4-3.4a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg></span>
-        <span class="sim-banner-tx" title="Calls, live mock calls, calendaring, email, docketing, medical records requests and court e-filing: live and shared by every program. Chat is on the way."><b>Simulators</b></span>
+        <span class="sim-banner-tx" title="Calls, texts, calendaring, email, docketing, medical records requests and court e-filing: live and shared by every program. Every simulator is here."><b>REALeX</b></span>
         <span class="sim-banner-go">Open →</span>
     </a>
     <a class="sim-banner" id="ring-banner" href="/api/launch?tool=ringchannel" target="_blank" rel="noopener">
@@ -601,7 +616,7 @@
     </a>
     <a class="sim-banner" id="cms-banner" href="/api/launch?tool=cms" target="_blank" rel="noopener">
         <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18"/></svg></span>
-        <span class="sim-banner-tx" title="CASE CIRCLE, the practice CMS every program uses: mock case files, the scored Front Desk Drill and your own practice cases. You are signed in from the Portal; your work is saved to your account."><b>CASE CIRCLE</b></span>
+        <span class="sim-banner-tx" title="CASE CIRCLE, the practice CMS every program uses: mock case files, practice calls and your own practice cases. You are signed in from the Portal; your work is saved to your account."><b>CASE CIRCLE</b></span>
         <span class="sim-banner-go">Open →</span>
     </a>
     </div>
@@ -654,6 +669,11 @@
         <span class="sim-banner-tx" title="Take property files to the closing table: title items, payoffs, settlement figures and wire safety. Prepares you for Qualia-type systems."><b>CLOSING CIRCLE</b><span>Real Estate Law</span></span>
         <span class="sim-banner-go">Open →</span>
     </a>
+    <a class="sim-banner" href="/simulators/lemon-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></span>
+        <span class="sim-banner-tx" title="Run lemon law cases: intake calls, repair orders, days in the shop, timelines and buyback offers."><b>LEMON CIRCLE</b><span>Lemon Law</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
     <a class="sim-banner" href="/simulators/client-circle.html">
         <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span>
         <span class="sim-banner-tx" title="Keep an executive’s contacts, deals, tickets and meetings in order. Prepares you for HubSpot-type systems."><b>CLIENT CIRCLE</b><span>Executive &amp; Personal Assistant</span></span>
@@ -694,7 +714,13 @@
         <span class="sim-banner-tx" title="Run a small practice’s front office: intake, scheduling, insurance, claims and privacy. Prepares you for SimplePractice-type systems."><b>CARE CIRCLE</b><span>Medical Office</span></span>
         <span class="sim-banner-go">Open →</span>
     </a>
+    <a class="sim-banner" href="/simulators/talent-circle.html">
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="m16 11.5 2 2 4-4.5"/></svg></span>
+        <span class="sim-banner-tx" title="Help a small company hire and look after its people: job ads, fair screening, interviews, offers, first days and time off. Prepares you for BambooHR-type systems."><b>TALENT CIRCLE</b><span>Recruitment &amp; HR</span></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
     </div>
+    <p class="more-sites">To help you train, our admins can see which pages, lessons and steps you open here, the buttons you press and for how long you use them. They cannot see what you type or your device screen.</p>
     <p class="more-sites">Your login also opens: <a href="/api/launch?tool=circle" target="_blank" rel="noopener" title="The Virtual Circle VA community. The first time, you connect your account there once.">Community</a> · <a href="/api/launch?tool=bridgedesk" target="_blank" rel="noopener" title="Bridge Desk, the job board. The first time, you connect your account there once.">Bridge Desk</a></p>
 </div>
 
@@ -757,6 +783,7 @@
         'IMMIGRATION LAW': 'Immigration Law Suite',
         'INTELLECTUAL PROPERTY LAW': 'Intellectual Property Law Suite',
         'REAL ESTATE LAW': 'Real Estate Law Suite',
+        'LEMON LAW': 'Lemon Law Suite',
         'FREE UPSKILL PROGRAMS': 'Communication Mastery Suite',
         'SETTLEMENTS CLOSING': 'Closing Specialist Suite',
         'CLIENT INTERVIEW PREP': 'Client Matching Essentials Suite',
@@ -765,6 +792,10 @@
         'LEAD GENERATION OUTREACH': 'Lead Generation & Outreach Suite',
         'AUTOMATION UPSKILL': 'Automation Upskill Suite',
         'WEBSITE MANAGEMENT': 'Website Management Suite',
+        'CUSTOMER SUPPORT': 'Customer Support Suite',
+        'ECOMMERCE': 'E-commerce Suite',
+        'MEDICAL VA': 'Medical VA Suite',
+        'RECRUITMENT AND HR': 'Recruitment & HR Suite',
         'FLASH CARDS': 'Flash Cards'
     };
 
@@ -776,11 +807,12 @@
         'HEALTH SUBRO': ['💊', '#7e22ce'], 'LIEN VERIFICATION': ['🔎', '#0369a1'], 'SETTLEMENTS CLOSING': ['💰', '#15803d'],
         'LITIGATION': ['⚖️', '#334155'], 'MASS TORT': ['🏭', '#9f1239'], 'BUSINESS LAW': ['💼', '#1e40af'],
         'ESTATE PLANNING': ['📜', '#92400e'], 'FAMILY LAW': ['👪', '#be185d'], 'IMMIGRATION LAW': ['🌎', '#0e7490'],
-        'INTELLECTUAL PROPERTY LAW': ['💡', '#5b3fc4'], 'REAL ESTATE LAW': ['🏢', '#166534'],
+        'INTELLECTUAL PROPERTY LAW': ['💡', '#5b3fc4'], 'REAL ESTATE LAW': ['🏢', '#166534'], 'LEMON LAW': ['🍋', '#a16207'],
         'EA  PA TRAINING-OUTSOURCED MANP': ['🗓', '#a16207'], 'REVISED EA PA TRAINING': ['🗓', '#a16207'],
         'FREE UPSKILL PROGRAMS': ['🚀', '#0e7490'], 'CLIENT INTERVIEW PREP': ['🎙', '#4338ca'], 'CALENDAR MANAGEMENT TRAINING': ['📅', '#1c37b4'],
         'SOCIAL MEDIA MANAGEMENT': ['📣', '#c026d3'], 'BOOKKEEPING': ['📒', '#4d7c0f'], 'LEAD GENERATION OUTREACH': ['🎯', '#dc2626'],
-        'AUTOMATION UPSKILL': ['⚡', '#ca8a04'], 'AGENTIC AI': ['💡', '#6d28d9'], 'WEBSITE MANAGEMENT': ['🌐', '#2545d3']
+        'AUTOMATION UPSKILL': ['⚡', '#ca8a04'], 'AGENTIC AI': ['💡', '#6d28d9'], 'WEBSITE MANAGEMENT': ['🌐', '#2545d3'],
+        'CUSTOMER SUPPORT': ['🎧', '#0369a1'], 'ECOMMERCE': ['🛒', '#b45309'], 'MEDICAL VA': ['🏥', '#0f766e'], 'RECRUITMENT AND HR': ['📋', '#9d2f5f']
     };
     // 🖼 Each emblem drawn from the site's own picture (img/tracks: Microsoft's Fluent emoji, MIT), not the computer's emoji
     // font: Windows 10, Windows 11, a Mac and a phone each draw 🧭 differently, so two trainees saw two different Indexes.
@@ -811,6 +843,11 @@
         { key: 'WEBSITE MANAGEMENT', name: 'Website Management Suite', sort_order: 0 },
         { key: 'LEAD GENERATION OUTREACH', name: 'Lead Generation & Outreach Suite', sort_order: 0 },
         { key: 'AUTOMATION UPSKILL', name: 'Automation Upskill Suite', sort_order: 0 },
+        { key: 'LEMON LAW', name: 'Lemon Law Suite', sort_order: 0 },
+        { key: 'CUSTOMER SUPPORT', name: 'Customer Support Suite', sort_order: 0 },
+        { key: 'ECOMMERCE', name: 'E-commerce Suite', sort_order: 0 },
+        { key: 'MEDICAL VA', name: 'Medical VA Suite', sort_order: 0 },
+        { key: 'RECRUITMENT AND HR', name: 'Recruitment & HR Suite', sort_order: 0 },
         { key: 'FLASH CARDS', name: 'Flash Cards', sort_order: 0 }
     ];
     // Portal pages anyone can open from a card, with no access request: they live on this site.
@@ -870,7 +907,7 @@
             const list = await r.json();
             TRACK_DECKS = {};
             (Array.isArray(list) ? list : []).forEach((d) => { if (d && d.track) (TRACK_DECKS[d.track] = TRACK_DECKS[d.track] || []).push(d); });
-            Object.values(TRACK_DECKS).forEach((a) => a.sort((x, y) => String(x.title).localeCompare(String(y.title), undefined, { numeric: true })));
+            Object.values(TRACK_DECKS).forEach((a) => a.sort((x, y) => (x.order || 0) - (y.order || 0) || String(x.title).localeCompare(String(y.title), undefined, { numeric: true })));
         } catch (e) { /* no slides on the cards */ }
     }
 
@@ -882,17 +919,67 @@
         const box = document.getElementById('idx-welcome'), h = document.getElementById('idx-welcome-h'), p = document.getElementById('idx-welcome-p');
         if (!box || !h || !p) return;
         const key = 'tvc_welcome_off:' + (session.username || session.userType);
-        try { if (sessionStorage.getItem(key)) return; } catch (e) { /* no storage: it just shows */ }
+        try { if (sessionStorage.getItem(key)) { if (session.userType === 'Trainee') loadMyPath(); return; } } catch (e) { /* no storage: it just shows */ }
         const first = String(session.fullName || session.username || '').trim().split(/\s+/)[0].slice(0, 40);
         h.textContent = '';
         if (session.userType === 'Public' || !first) h.textContent = 'Welcome to The Virtual Circle';
         else { h.append('Welcome, '); const b = document.createElement('b'); b.textContent = first; h.append(b, '!'); }
         p.textContent = session.userType === 'Public' ? 'Sign in to open your Suites. Every training program is listed below.'
             : session.userType === 'Admin' && !asTrainee ? 'Every Suite is open to you. Pick one below to see it as your trainees do.'
-            : 'Pick a Suite below to carry on where you left off. Your practice tools are one tap away, just under this banner.';
+            : 'Pick a Suite below. Your practice tools are further down, under your lessons.';
         box.hidden = false;
+        if (window.VCFrontDesk && session.userType !== 'Public') VCFrontDesk.film(box);   // 🎬 the welcome video
+        if (session.userType === 'Trainee') loadMyPath();
         document.getElementById('idx-welcome-x').onclick = () => { box.hidden = true; try { sessionStorage.setItem(key, '1'); } catch (e) { /* stays closed until the page is opened again */ } };
     }
+    // 🧭 The one next step, in the banner, and how far each lesson has got (/api/my-path)
+    let MY_PATH = {};
+    async function loadMyPath() {
+        try {
+            const r = await fetch('/api/my-path', { credentials: 'include', cache: 'no-store' }), d = await r.json();
+            if (!r.ok || !d.success) return;
+            MY_PATH = d.lessons || {};
+            const p = document.getElementById('idx-welcome-p'), go = document.getElementById('idx-go'), c = d.card;
+            if (c && c.kind !== 'done') {
+                p.textContent = c.kind === 'start' ? `Your first lesson is free and ready: ${c.title}. You can listen to it or read it, and stop any time.`
+                    : c.kind === 'next' ? `You passed ${c.from}. Next: ${c.title}.` : c.kind === 'task' ? `You passed ${c.from}. Now try it for real: ${c.title}.` : `You were in ${c.title}. Your place is saved.`;
+                go.textContent = c.kind === 'start' ? 'Start lesson 1 \u2192' : c.kind === 'next' ? 'Start the next lesson \u2192' : c.kind === 'task' ? 'Try the practice task \u2192' : 'Continue the lesson \u2192';
+                go.href = c.href || `/decks/deck.html?d=${encodeURIComponent(c.slug)}&from=hub${c.kind === 'continue' ? '' : '&play=1'}`;
+                go.hidden = false;
+            } else if (c) p.textContent = 'You passed every Knowledge Check in this Suite. Press Help to ask for your certificate, or pick your next Suite below.';
+            MY_NICHE = d.niche || null;
+            if (document.getElementById('tp-detail')) renderPickDetail(window.__pickSession || session0());
+            const tx = document.querySelector('#idx-welcome .idx-welcome-tx');
+            if (window.VCNiche && tx) { VCNiche.path(tx, MY_NICHE); const b = tx.querySelector('[data-nf="change"]'); if (b) b.onclick = () => VCFrontDesk.choose(); }
+            // 🛎 the Front Desk (front-desk.js): the welcome video, and a calmer page until the first lesson is opened
+            const s = session0(); if (window.VCFrontDesk) VCFrontDesk.start({ card: c, niche: MY_NICHE, onchosen: nicheChosen, user: s.username, name: String(s.fullName || s.username || '').trim().split(/\s+/)[0].slice(0, 40) });
+        } catch (e) { /* the banner keeps its plain words */ }
+    }
+    // 🎯 the work they chose (niche.js): its Suite is the one shown, with its first lesson open
+    let MY_NICHE = null;
+    async function nicheChosen(track, slug) {
+        if (track) { __pick = track; try { localStorage.setItem('tvc_pick', track); } catch (e) { /* this visit only */ } }
+        if (__ul && slug) { __ul.lessons = __ul.lessons || {}; __ul.lessons[slug] = 'Approved'; }
+        const g = document.getElementById('idx-topics'); if (g && g.classList.contains('tp')) renderPicker(window.__pickSession || session0(), g);
+        await loadMyPath();
+    }
+    async function trySample(track) {
+        const r = await VCNiche.choose(track);
+        if (r.error) return showToast(r.error, 'error');
+        location.href = `/decks/deck.html?d=${encodeURIComponent(r.slug)}&from=hub&play=1`;
+    }
+    // the free first lesson can still be this Suite's: nothing chosen yet, or the one chosen was never opened
+    const canSample = (key) => !!window.VCNiche && !!VCNiche.name(key) && (!MY_NICHE || !MY_NICHE.track || (MY_NICHE.track !== key && !MY_NICHE.opened));
+    // the offer's button lands here (?suite=…&unlock=1): the checkout opens, once
+    let __buy = new URLSearchParams(location.search).get('unlock') === '1';
+    function buyNow() {
+        const t = __buy && __topicsCache.find(x => x.key === linkedSuite); if (!t) return;
+        __buy = false; history.replaceState(null, '', '/programs.html?suite=' + encodeURIComponent(t.key));
+        const s = pickerState(window.__pickSession || session0(), t);
+        if (!s.unlocked && !s.isPublic && coPrice('topic:' + t.key) && !coPending('topic:' + t.key)) VCCheckout.open('topic:' + t.key, t.name, afterCheckout);
+    }
+    const session0 = () => getSession() || { userType: 'Public' };
+    const pathChip = (slug) => { const m = MY_PATH[slug]; return !m ? '' : m.passed ? `<span class="tp-ls done">✓ Passed ${m.best}%</span>` : `<span class="tp-ls op">${m.best == null ? 'Opened' : `Best ${m.best}%`}</span>`; };
     async function loadTrainingIndex() {
         // Trainees and admins sign in on this portal. A trainee's session opens the programs from here
         // (no second sign-in inside them); an admin's adds the approval queue and the Admin Dashboard link.
@@ -928,7 +1015,12 @@
             if (userEl) userEl.innerHTML = PortalNav.traineeHtml('', { back: '/index.html?stay=1', signedIn: true });
         }
 
+        if (session.userType !== 'Public') { document.getElementById('idx-room').hidden = false;
+            fetch('/api/room?count=1', { credentials: 'include', cache: 'no-store' }).then((r) => r.json()).then((d) => { const n = d.unread > 99 ? '99+' : d.unread, p = document.getElementById('idx-room-p');
+                if (d.waiting) p.textContent = `${d.waiting} waiting for your OK`; else if (d.unread) p.textContent = n === 1 ? '1 new message' : `${n} new messages`; }).catch(() => {}); }
         welcomeBanner(session, asTrainee);
+        // 🧑‍🏫 a one-hour session with a facilitator, on a weekend (facilitated.js)
+        if (session.userType === 'Trainee') { const show = () => window.VCFacilitated && VCFacilitated.mount(document.getElementById('idx-facilitated')); if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show(); }
         // The hero bar is gone; the page's name lives in the top bar, so the admin view renames that.
         const headingEl = document.querySelector('.idx-title');
         if (session.userType === 'Admin' && !asTrainee) {
@@ -1043,6 +1135,13 @@
     // a link to one Suite (/programs.html?suite=AGENTIC%20AI, from the landing page) opens on it, and is remembered past the sign-in
     const linkedSuite = new URLSearchParams(location.search).get('suite');
     if (linkedSuite && PROGRAM_NAMES[linkedSuite]) { __pick = linkedSuite; try { localStorage.setItem('tvc_pick', __pick); } catch (e) { /* this visit only */ } }
+    // a link to one Suite brings that Suite into view, until the visitor moves the page (what loads above it would push it down again)
+    let __moved = false;
+    if (linkedSuite) { ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(n => window.addEventListener(n, () => { __moved = true; }, { once: true, passive: true })); setTimeout(() => { __moved = true; }, 6000); }
+    function showPicked() {
+        const go = () => { const d = document.getElementById('tp-detail'); if (d && !__moved) d.scrollIntoView({ block: 'start' }); };
+        go(); if (!showPicked.on && window.ResizeObserver) { showPicked.on = new ResizeObserver(go); showPicked.on.observe(document.body); }
+    }
     function pickerState(session, t) {
         const isAdmin = session.userType === 'Admin', isPublic = session.userType === 'Public';
         const row = isAdmin || isPublic ? null : __accessCache.find(a => a.topic_key === t.key);
@@ -1074,7 +1173,7 @@
                 session.userType === 'Trainee' ? fetch('/api/certificates', { credentials: 'include', cache: 'no-store' }).then(x => x.json())
                     .then(c => { __certs = {}; ((c && c.certificates) || []).forEach(x => { __certs[x.suiteKey] = x.code; }); }).catch(() => {}) : null]);
             if (r && r.success) { __ul = r; const g = document.getElementById('idx-topics'); if (g && g.classList.contains('tp')) renderPicker(session, g); }
-            if (session.userType === 'Trainee' && window.VCCheckout) { const d = await VCCheckout.load(); announcePaid(d); __payWaiting = waitingPayments(d); startLiveAccess(session); }
+            if (session.userType === 'Trainee' && window.VCCheckout) { const d = await VCCheckout.load(); announcePaid(d); buyNow(); __payWaiting = waitingPayments(d); startLiveAccess(session); }
         } catch (e) { /* unlocks unknown: trainings show as before */ }
         __ulLoading = false;
     }
@@ -1094,7 +1193,7 @@
                 && Date.now() - Date.parse(String(p.decided_at || '').replace(' ', 'T') + 'Z') < 7 * 86400000);
             if (!fresh.length) return;
             localStorage.setItem('tvc_paid_seen', JSON.stringify(seen.concat(fresh.map(p => p.id)).slice(-50)));
-            showToast('Payment received: ' + fresh.map(p => p.item_label || 'your Suite').join(', ') + ' is unlocked.', 'success', 8000);
+            showToast('Payment received: ' + fresh.map(p => p.item_label || 'your Suite').join(', ') + (fresh.every(p => String(p.item).startsWith('session:')) ? ' is confirmed.' : ' is unlocked.'), 'success', 8000);
         } catch (e) { /* no storage: nothing to say twice */ }
     }
     async function ulAsk(body, done) {
@@ -1163,6 +1262,7 @@
             <section class="tp-detail" id="tp-detail" aria-live="polite"></section>`;
         renderFreeBanner(session, all);
         renderPickDetail(session);
+        if (linkedSuite === __pick && !__moved) showPicked();
         loadUnlocks(session);
         // 🤝 Refer & earn (promo.js), once the trainee's own prices are in
         if (__ul && window.VCPromo && session && session.userType === 'Trainee') VCPromo.mount(document.getElementById('tp-refer'));
@@ -1188,12 +1288,11 @@
             window.__myLessons = mine;
             if (decks.length) actions.push(s.unlocked
                 ? `<button type="button" class="tp-btn gold" onclick="VCLessons.open('${k}', '${name}')">Read the lessons &rarr;</button>`
-                : mine.length ? `<button type="button" class="tp-btn gold" onclick="VCLessons.open('${k}', '${name}', window.__myLessons)">${mine.every(isFreeLesson) ? 'Read the free lesson' : `Read my ${mine.length} open lesson${mine.length > 1 ? 's' : ''}`} &rarr;</button>`
+                : mine.length ? `<button type="button" class="tp-btn gold" onclick="VCLessons.open('${k}', '${name}', window.__myLessons)">${mine.every(x => isFreeLesson(x) || (MY_NICHE && MY_NICHE.slug === x)) ? 'Read the free lesson' : `Read my ${mine.length} open lesson${mine.length > 1 ? 's' : ''}`} &rarr;</button>`
+                : canSample(t.key) && !s.st.startsWith('suspended') ? `<button type="button" class="tp-btn gold" onclick="trySample('${k}')">Try lesson 1 free</button>`
                 : `<span class="tp-btn off" aria-disabled="true">Lessons locked</span>`);
-            if (built && s.unlocked && (s.isAdmin || s.suite || s.st === 'approved' || s.st === 'passed')) actions.push(decks.length
-                ? `<button type="button" class="tp-btn blue" onclick="VCLessons.open('${k}', '${name}')">Enter program &rarr;</button>`
-                : `<a class="tp-btn blue" href="${programHref(t.key)}" target="_blank" rel="noopener">Enter program &rarr;</a>`);
-            if (built && s.free && !s.isAdmin && s.st !== 'approved' && s.st !== 'passed' && s.st !== 'pending') actions.push(`<button type="button" class="tp-btn blue" onclick="requestTopicAccess('${k}')">Join the program (free)</button>`);
+            if (built && !decks.length && s.unlocked && (s.isAdmin || s.suite || s.st === 'approved' || s.st === 'passed')) actions.push(`<a class="tp-btn blue" href="${programHref(t.key)}" target="_blank" rel="noopener">Enter program &rarr;</a>`);
+            if (built && !decks.length && s.free && !s.isAdmin && s.st !== 'approved' && s.st !== 'passed' && s.st !== 'pending') actions.push(`<button type="button" class="tp-btn blue" onclick="requestTopicAccess('${k}')">Join the program (free)</button>`);
             if (!s.unlocked && !s.free) {
                 if (s.st === 'pending') actions.push(`<span class="tp-btn off">Payment being confirmed</span>`);
                 else if (s.st.startsWith('suspended')) actions.push(`<a class="tp-btn off tvc-contact" href="${contactHref('My access to ' + t.name + ' is paused')}">Paused: contact us</a>`);
@@ -1209,10 +1308,10 @@
         }
         const note = s.isPublic ? 'Sign in to see what is unlocked for you.'
             : s.isAdmin ? 'You see every training open. Subscribers see it locked until they pay online (it then unlocks by itself), or you verify their payment in Finance, or you grant it in Program Access.'
-            : s.unlocked ? (s.free ? 'Free for every subscriber.' : 'Unlocked for you.')
+            : s.unlocked ? (s.free ? 'Free for every trainee.' : 'Unlocked for you.')
             : s.st === 'pending' ? 'Thanks! This payment is checked by hand. An admin matches it and opens the Suite for you.'
             : s.st === 'denied' ? (coPrice('topic:' + t.key) ? 'This Suite is locked for you right now. Unlock it below: paid online, it opens by itself.' : 'Your last unlock request was not approved. If you have paid, contact us and we will check it.')
-            : coPrice('topic:' + t.key) ? (decks.some(d => d.free) ? 'One lesson is free. Unlock the Suite once to read every lesson, at your own pace.' : 'Unlock the Suite once to read every lesson, at your own pace.')
+            : coPrice('topic:' + t.key) ? (decks.some(d => lessonStatus(d.slug) === 'approved') ? 'One lesson is free. Unlock the Suite once to read every lesson, at your own pace.' : 'Unlock the Suite once to read every lesson, at your own pace.')
             : pay ? 'Pay through the secure link, then press “I’ve paid”. This way of paying is checked by hand, so an admin opens it after matching your payment.' : 'This Suite is by subscription. Press Contact us to email us and subscribe.';
         box.innerHTML = `
             <div class="tp-head" style="${look ? `--tk:${escapeHtml(look[1])}` : ''}">
@@ -1235,9 +1334,9 @@
         const t = escapeHtml(d.title);
         const go = `<button type="button" class="tp-lt tp-lo" data-slug="${escapeHtml(d.slug)}" onclick="openPickLesson(this.dataset.slug)" title="Open this lesson">${t}</button>`;
         if (s.isPublic) return `<li><span class="tp-lt">${t}</span></li>`;
-        if (s.free) return `<li class="op">${go}<span class="tp-ls ok">Free</span></li>`;
-        if (s.isAdmin || s.unlocked) return `<li>${go}</li>`;
-        if (lessonStatus(d.slug) === 'approved') return `<li class="op">${go}<span class="tp-ls ok">Free preview</span></li>`;
+        if (s.free) return `<li class="op">${go}${pathChip(d.slug) || '<span class="tp-ls ok">Free</span>'}</li>`;
+        if (s.isAdmin || s.unlocked) return `<li>${go}${pathChip(d.slug)}</li>`;
+        if (lessonStatus(d.slug) === 'approved') return `<li class="op">${go}${pathChip(d.slug) || '<span class="tp-ls ok">Free preview</span>'}</li>`;
         return `<li class="lk"><span class="tp-lt">${t}</span></li>`;
     }
     function openPickLesson(slug) {
@@ -1274,10 +1373,10 @@
         { title: 'Personal Injury Mastery', note: '',
           keys: ['STANDARD TRAINING', 'LIEN NEGOTIATION', 'MEDSUM AND DEMAND', 'CM TRAINING', 'PROPERTY DAMAGE', 'HEALTH SUBRO', 'LIEN VERIFICATION', 'SETTLEMENTS CLOSING'] },
         { title: 'Cross-Practice Legal VA Mastery', note: '',
-          keys: ['LITIGATION', 'MASS TORT', 'BUSINESS LAW', 'ESTATE PLANNING', 'FAMILY LAW', 'IMMIGRATION LAW', 'INTELLECTUAL PROPERTY LAW', 'REAL ESTATE LAW'] },
+          keys: ['LITIGATION', 'MASS TORT', 'BUSINESS LAW', 'ESTATE PLANNING', 'FAMILY LAW', 'IMMIGRATION LAW', 'INTELLECTUAL PROPERTY LAW', 'REAL ESTATE LAW', 'LEMON LAW'] },
         { title: 'Multi-Niche Mastery', note: '',
           keys: ['AGENTIC AI', 'EA  PA TRAINING-OUTSOURCED MANP', 'FREE UPSKILL PROGRAMS', 'CLIENT INTERVIEW PREP',
-                 'FLASH CARDS', 'BOOKKEEPING', 'WEBSITE MANAGEMENT', 'SOCIAL MEDIA MANAGEMENT', 'LEAD GENERATION OUTREACH', 'AUTOMATION UPSKILL'] }   // (📬 Your Daily Digest in Social Media Management's old place, the trainer's swap)
+                 'FLASH CARDS', 'BOOKKEEPING', 'WEBSITE MANAGEMENT', 'SOCIAL MEDIA MANAGEMENT', 'LEAD GENERATION OUTREACH', 'AUTOMATION UPSKILL', 'CUSTOMER SUPPORT', 'ECOMMERCE', 'MEDICAL VA', 'RECRUITMENT AND HR'] }   // (📬 Your Daily Digest in Social Media Management's old place, the trainer's swap)
     ];
 
     // Live access: while a trainee has a request or a payment being checked, the page asks for the latest every 12 seconds (only while the

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facilitated Sessions — The Virtual Circle VA Bootcamp</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/simulators/sim.css">
+<!-- Admin: the weekend sessions trainees ask for on the Training Hub (/api/facilitated, functions/_facilitated.js). -->
+<style>
+    .fs-list { display: grid; gap: 12px; }
+    .fs-item h3 { margin: 0 0 4px; font-size: 18px; color: var(--navy); }
+    .fs-item p { margin: 4px 0; font-size: 15px; line-height: 1.5; color: #334155; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .fs-item input { font: inherit; font-size: 16px; width: 100%; max-width: 460px; box-sizing: border-box; border: 1px solid #94a3b8; border-radius: 10px; padding: 10px 12px; margin: 6px 0; display: block; }
+    .fs-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .fs-pill { display: inline-block; font-size: 13px; font-weight: 800; border-radius: 999px; padding: 4px 11px; background: #eef2f7; color: var(--navy); }
+    .fs-pill.Requested { background: #fff1c2; color: #6b4700; } .fs-pill.Confirmed { background: #dcfce7; color: #14532d; }
+    .fs-msg { min-height: 20px; font-weight: 700; margin: 0 0 12px; }
+</style>
+<script src="/admin-session.js"></script>
+<script src="/portal-nav.js"></script>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/control-room.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0f1b4d">
+<link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png">
+<script src="/pwa.js" defer></script>
+</head>
+<body class="cr-page">
+<script>
+    // Admins only (the API checks the session too). Anyone else goes to admin sign-in.
+    (function () {
+        try {
+            const raw = sessionStorage.getItem('TVC_SESSION_V1') || localStorage.getItem('TVC_SESSION_V1');
+            const s = raw && raw !== 'null' ? JSON.parse(raw) : null;
+            if (!s || s.userType !== 'Admin') window.location.replace('/admin-login.html');
+        } catch (e) { window.location.replace('/admin-login.html'); }
+    })();
+</script>
+<div class="sim-top">
+    <a class="sim-brand" href="/programs.html"><span>The Virtual Circle VA Bootcamp<small>Facilitated Sessions</small></span></a>
+    <div class="sim-nav">
+        <script>document.write(PortalNav.adminHtml('facilitated', { back: '/core.html#master' }));</script>
+    </div>
+</div>
+<div class="sim-wrap">
+    <section class="sim-hero">
+        <div class="eyebrow">Access Control</div>
+        <h1>Facilitated Sessions</h1>
+        <p>Trainees ask for a one-hour session on a Saturday or Sunday. Accept it with your meeting link, and they get an email to pay the fee. The session is confirmed when the payment is verified in Finance.</p>
+    </section>
+    <p class="fs-msg" id="msg" role="status"></p>
+    <div id="app"><div class="sim-card"><div class="sim-loading">Loading sessions…</div></div></div>
+</div>
+<script src="/app.js"></script>
+<script src="/portal.js?v=20261218"></script>
+<script>
+let list = [];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const SAY = { Requested: 'New request', Accepted: 'Waiting for payment', Confirmed: 'Confirmed', Declined: 'Declined', Cancelled: 'Cancelled', Expired: 'Ran out of time' };
+const say = (t, ok) => { const m = document.getElementById('msg'); m.textContent = t || ''; m.style.color = ok ? '#127a52' : '#b42318'; };
+async function api(body) {
+    const r = await fetch('/api/facilitated' + (body ? '' : '?view=all'), { credentials: 'include', cache: 'no-store', ...(body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}) });
+    if (r.status === 401) { window.location.replace('/admin-login.html'); throw new Error('Signed out.'); }
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.success) throw new Error(d.error || 'That did not work. Please try again.');
+    return d;
+}
+function card(s) {
+    const live = !s.past && ['Requested', 'Accepted', 'Confirmed'].includes(s.status), late = s.payment && ['Expired', 'Cancelled', 'Declined'].includes(s.status);
+    return `<div class="sim-card fs-item"><span class="fs-pill ${esc(s.status)}">${s.status === 'Accepted' && s.payment === 'Submitted' ? 'Paid: check it in Finance' : esc(SAY[s.status] || s.status)}</span>
+        <h3>${esc(s.when)}</h3><p><b>${esc(s.name)}</b>${s.email ? ` · <a href="mailto:${esc(s.email)}">${esc(s.email)}</a>` : ''}</p><p>${esc(s.topic)}</p>${s.note ? `<p>${esc(s.note)}</p>` : ''}${s.reason ? `<p>Reason: ${esc(s.reason)}</p>` : ''}
+        ${late ? '<p><b>There is a payment on this closed session. Refund it in Finance, or agree on another date with the trainee.</b></p>' : ''}
+        ${live ? `<label>Meeting link (Google Meet or Zoom)<input type="url" id="l${s.id}" value="${esc(s.link)}" placeholder="https://meet.google.com/…"></label>
+        <div class="fs-acts">${s.status === 'Requested' ? `<button class="sim-btn primary" onclick="act('ACCEPT',${s.id})">Accept</button>` : `<button class="sim-btn primary" onclick="act('LINK',${s.id})">Save the link</button>`}
+        <a class="sim-btn ghost" href="${esc(s.calendar)}" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>
+        <button class="sim-btn ghost" onclick="act('DECLINE',${s.id})">${s.status === 'Requested' ? 'Decline' : 'Call it off'}</button></div>` : ''}</div>`;
+}
+function render() {
+    const open = list.filter(s => !s.past && ['Requested', 'Accepted', 'Confirmed'].includes(s.status)).sort((a, b) => (b.status === 'Requested') - (a.status === 'Requested') || (a.day + a.hour / 100).localeCompare(b.day + b.hour / 100)), rest = list.filter(s => !open.includes(s));
+    document.getElementById('app').innerHTML = `<div class="fs-list">${open.map(card).join('') || '<div class="sim-card fs-item"><p>No sessions coming up. When a trainee asks for one, you get an email and it shows here.</p></div>'}</div>
+        ${rest.length ? `<details style="margin-top:18px"><summary style="cursor:pointer;font-weight:800;padding:10px 0">Earlier and closed (${rest.length})</summary><div class="fs-list">${rest.map(card).join('')}</div></details>` : ''}`;
+}
+async function load() { try { list = (await api()).sessions; render(); } catch (e) { document.getElementById('app').innerHTML = `<div class="sim-card">${esc(e.message)}</div>`; } }
+async function act(action, id) {
+    const s = list.find(x => x.id === id), body = { action, id };
+    if (action === 'DECLINE') {
+        const why = prompt(`${s.status === 'Requested' ? 'Decline' : 'Call off'} the session on ${s.when}? You can add a reason for the trainee:`, '');
+        if (why === null) return; body.reason = why;
+    } else body.link = document.getElementById('l' + id).value;
+    say('Saving…', true);
+    try {
+        const d = await api(body); await load();
+        say((action === 'ACCEPT' ? 'Accepted. ' : action === 'LINK' ? 'Link saved. ' : 'Done. ') + (d.mail ? 'But the email to the trainee was not sent: ' + d.mail : action === 'LINK' && s.status !== 'Confirmed' ? 'They see it once they have paid.' : 'The trainee has been emailed.') + (d.refund ? ' There is a payment on it: refund it in Finance.' : ''), !d.mail);
+    } catch (e) { say(e.message); }
+}
+load();
+</script>
+</body>
+</html>

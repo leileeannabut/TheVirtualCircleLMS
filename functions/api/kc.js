@@ -16,6 +16,7 @@ import { json, requireSession, logActivity } from '../_utils.js';
 import { lessonUnlocked } from '../_paywall.js';
 import { DECK_TRACKS } from '../_deck-tracks.js';
 import { KC_BANK } from '../_kc-bank.js';
+import { recordLessonOpen } from '../_lesson-opens.js';
 import { ensureSimResultsTable } from './call-results.js';
 import { toCourseFor } from './sim-results.js';
 
@@ -66,6 +67,8 @@ export async function onRequestGet({ request, env }) {
         const g = await gate(request, env, slug);
         if (g.response) return g.response;
         await ensureKcTable(env.TRAINING_DB);
+        // (its questions seen is the lesson used, for the one free lesson: _niche.js)
+        if (g.session.userType === 'Trainee') await recordLessonOpen(env, g.session.username, slug).catch(() => false);
         const questions = shuffled(g.bank.questions).map((q) => ({ id: q.id, q: q.q, options: shuffled(q.options.map((text, i) => ({ id: i, text }))) }));
         return json({ success: true, slug, title: g.bank.title || '', pass: g.bank.pass || DEFAULT_PASS, total: questions.length, questions,
             mine: g.session.userType === 'Trainee' ? await mineOf(env.TRAINING_DB, g.session.username, slug) : null, admin: g.session.userType === 'Admin' }, 200, noCache);

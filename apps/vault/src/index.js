@@ -6,6 +6,12 @@ import { syncCourseHandouts } from './sync.js';
 import { serveVideo, VIDEO_LINK } from './video.js';
 import { REF_RE, resolveRef, syncBundled, forgetRef, slugOf } from './bundled.js';
 
+// Whoever signs in last is who VAult sees: signing in as a trainee ends an admin's sign-in left on this browser, and the other
+// way round; signing out ends both.
+function withCookies(set, clear, extra = {}) {
+    const res = json({ success: true, ...extra }); res.headers.append('Set-Cookie', set); res.headers.append('Set-Cookie', clear); return res;
+}
+
 // VAult Worker. Static pages come from public/ (the ASSETS
 // binding); this Worker answers /api/* and streams uploaded files at /files/*.
 
@@ -64,7 +70,7 @@ export default {
                 ensureSchema(db).then(() => path === '/api/session' ? null : getReader(request, env))]);
             if (locked) return fail('The Virtual Circle Portal has been locked by an administrator.', 423, { code: 'SITE_LOCKED' });
             if (path === '/api/session') return await session(request, env);
-            if (!reader) return fail('Enter the team access code to open VAult.', 401, { code: 'KB_LOCKED' });
+            if (!reader) return fail(codeLoginOn(env) ? 'Enter the team access code to open VAult.' : 'Open VAult from the Virtual Circle Portal to sign in.', 401, { code: 'KB_LOCKED' });
             const write = request.method !== 'GET' && request.method !== 'HEAD';
             if (write && !sameOrigin(request)) return fail('Requests must come from VAult.', 403);
             const ctx = { request, env, db, url, reader };
@@ -136,10 +142,10 @@ async function session(request, env) {
     if (!sameOrigin(request)) return fail('Requests must come from VAult.', 403);
     const body = await readJson(request) || {};
     if (body.action === 'signout') {
-        return json({ success: true }, 200, { 'Set-Cookie': setCookie(READER_COOKIE, '', 0) });
+        return withCookies(setCookie(READER_COOKIE, '', 0), setCookie(ADMIN_COOKIE, '', 0));
     }
     if (body.action === 'admin-logout') {
-        return json({ success: true }, 200, { 'Set-Cookie': setCookie(ADMIN_COOKIE, '', 0) });
+        return withCookies(setCookie(ADMIN_COOKIE, '', 0), setCookie(READER_COOKIE, '', 0));
     }
     const MASTER_USERNAME = masterUsername(env);
     if (body.action === 'portal-ticket') {
@@ -167,11 +173,11 @@ async function session(request, env) {
             const username = name ? 'admin:' + name.toLowerCase() : MASTER_USERNAME;
             // (u: their Portal account id, which every request re-checks: db.js getReader)
             const token = await signToken(Object.assign({ adm: 1, username, name: name || 'System Administrator', src: 'ticket' }, v.u ? { u: String(v.u) } : {}), env.SESSION_SECRET, ADMIN_HOURS * 3600);
-            return json({ success: true, admin: true }, 200, { 'Set-Cookie': setCookie(ADMIN_COOKIE, token, ADMIN_HOURS * 3600) });
+            return withCookies(setCookie(ADMIN_COOKIE, token, ADMIN_HOURS * 3600), setCookie(READER_COOKIE, '', 0), { admin: true });
         }
         const name = oneLine(`${v.first} ${v.last}`, 80), batch = oneLine(v.batch, 40);
         const token = await signToken(Object.assign({ kb: 1, sso: 1, name, batch }, v.u ? { u: String(v.u) } : {}), env.SESSION_SECRET, PORTAL_READER_HOURS * 3600);
-        return json({ success: true }, 200, { 'Set-Cookie': setCookie(READER_COOKIE, token, PORTAL_READER_HOURS * 3600) });
+        return withCookies(setCookie(READER_COOKIE, token, PORTAL_READER_HOURS * 3600), setCookie(ADMIN_COOKIE, '', 0));
     }
     if (body.action === 'unlock') {
         if (!codeLoginOn(env)) return fail('Open VAult from the Virtual Circle Portal. It signs you in; there is no second sign-in here.', 403, { code: 'PORTAL_ONLY' });

@@ -26,6 +26,9 @@ export const notifyAddress = (env) => {
     const a = String((env && env.PAYMENTS_NOTIFY_EMAIL) || '').trim();
     return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a) ? a : DEFAULT_NOTIFY_EMAIL;
 };
+// what a payment's button does: a facilitated session is confirmed, a Suite is unlocked
+export const isSessionItem = (p) => String((p && p.item) || '').startsWith('session:');
+const does = (p) => (isSessionItem(p) ? 'Payment received: confirm the session' : 'Payment received: unlock');
 export const money = (minor, cur) => (cur === 'USD' ? '$' : '₱') + (Number(minor || 0) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 // a stored UTC time ('2026-12-18 08:53:16') as Manila time, e.g. "Dec 18, 2026, 4:53 PM (Manila time)"
 export function manilaTime(stored) {
@@ -99,7 +102,7 @@ export async function notifyOwnerOfAttempt(env, origin, it, who, flag) {
     try {
         if (!mailProvider(env)) return { ok: false, skipped: true, error: 'Email is not configured.' };
         const name = String((who && who.fullName) || '').trim() || it.username;
-        const rows = [['Trainee', name], ['Username', it.username], ['Suite', it.item_label || it.item], ['Method', it.method],
+        const rows = [['Trainee', name], ['Username', it.username], [isSessionItem(it) ? 'For' : 'Suite', it.item_label || it.item], ['Method', it.method],
             ['Exact amount to expect', money(it.amount, it.currency) + ' (' + it.currency + ')'], ['Payment code', it.code], ['Opened', manilaTime(it.created_at)], ['Code expires', manilaTime(it.expires_at)]];
         const warn = warnings({ flag });
         const subject = `${warn.length ? '⚠ ' : ''}Payment attempt: ${name} is paying ${money(it.amount, it.currency)} by ${it.method} (${it.code})`;
@@ -122,7 +125,7 @@ export async function notifyOwnerOfPayment(env, origin, p, who, ctx) {
         const [approve, reject] = await Promise.all([decisionUrl(env, origin, p, 'approve'), decisionUrl(env, origin, p, 'reject')]);
         const name = String((who && who.fullName) || '').trim() || p.username;
         const amount = money(p.amount, p.currency) + ' (' + p.currency + ')';
-        const rows = [['Trainee', name], ['Username', p.username], ['Suite', p.item_label || p.item], ['Amount', amount], ['Method', p.method],
+        const rows = [['Trainee', name], ['Username', p.username], [isSessionItem(p) ? 'For' : 'Suite', p.item_label || p.item], ['Amount', amount], ['Method', p.method],
             ...(p.intent_code ? [['Payment code', p.intent_code]] : []), ['Reference', p.reference], ...(p.sender_account ? [['Sent from', p.sender_account]] : []),
             ['Name on the payment', p.payer_name || '(not given)'], ['Receipt screenshot', p.receipt_sha ? 'attached to the payment (open either button to see it)' : '(none)'], ['Submitted', manilaTime(p.submitted_at)]];
         const warn = warnings(ctx);
@@ -130,7 +133,7 @@ export async function notifyOwnerOfPayment(env, origin, p, who, ctx) {
         const fin = origin ? origin + '/core.html#finance' : '';
         const text = [...warn, ...(warn.length ? [''] : []), `${name} says they paid for ${p.item_label || p.item}. Check your ${p.method} account for this payment, then choose below.`, '',
             ...rows.map(([k, v]) => `${k}: ${v}`), '', ...CHECK(p), '',
-            ...(approve ? ['Payment received: unlock', approve, '', 'Not received: reject', reject, '',
+            ...(approve ? [does(p), approve, '', 'Not received: reject', reject, '',
                 'Each button opens a page that shows the payment and its receipt first. Nothing changes until you press the button on that page. The links work once and expire in 7 days.']
                 : ['Open Finance to verify or reject it.']),
             'You can also do this in Finance → Waiting to verify.', '', 'The Virtual Circle VA Bootcamp'].join('\n');
@@ -139,7 +142,7 @@ ${warn.map((w) => `<p style="margin:0 0 8px;padding:10px 12px;border-radius:10px
 <p style="font-size:16px">${esc(name)} says they paid for <b>${esc(p.item_label || p.item)}</b>. Check your ${esc(p.method)} account for this payment, then choose below.</p>
 ${table(rows)}
 <p style="font-size:13px;line-height:1.6;padding:10px 12px;border-radius:10px;background:#fff6cf">${CHECK(p).map(esc).join('<br>')}</p>
-${approve ? `<p>${btn(approve, 'Payment received: unlock', '#127a52', '#fff')}${btn(reject, 'Not received: reject', '#b42318', '#fff')}</p>
+${approve ? `<p>${btn(approve, does(p), '#127a52', '#fff')}${btn(reject, 'Not received: reject', '#b42318', '#fff')}</p>
 <p style="font-size:12px;color:#5b6178">Each button opens a page that shows the payment and its receipt first. Nothing changes until you press the button on that page. The links work once and expire in 7 days.</p>` : '<p>Open Finance to verify or reject it.</p>'}
 <p style="font-size:12px;color:#5b6178">You can also do this in Finance → Waiting to verify${fin ? ` (<a href="${esc(fin)}">open the admin page</a>)` : ''}.</p></div>`;
         return await sendTransactionalEmail(env, { to: notifyAddress(env), subject, text, html, tag: 'payment-to-check', log: { kind: 'payment-to-check', username: p.username, ref: 'payment #' + p.id } });

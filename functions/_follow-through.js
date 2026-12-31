@@ -10,7 +10,7 @@
 //      tool, a program or the flash cards was opened: _lesson-opens.js), submissions, simulator_results, calsim_records,
 //      gcal_reviews, gcal_drafts, gcal_activity_checks, drafting_drafts, certificates, a program marked Passed.
 //      Signing in alone is not progress (a person who signs in and leaves is exactly who this is for); it counts as "came back".
-// NOT FOR SUBSCRIBERS: an account that paid or holds an unlocked training, Suite or lesson is left out (status 'subscribed'). The
+// NOT FOR SUBSCRIBERS: an account that paid, has the Full Suite, or was given access AND has signed in is left out (status 'subscribed'). The
 //      emails are about the free lesson, which is the wrong note for a customer, and their course record is kept elsewhere.
 // ONE ADDRESS, ONE SEQUENCE: users.email is not unique and never confirmed, so every limit is kept by address too. Only the
 //      oldest account on an address is taken in (the others: 'duplicate'); an unsubscribe or a refused address stops every
@@ -129,10 +129,13 @@ export const PROBES = [
     ['certificates', 'username', ''], ['trainee_topic_access', 'trainee_username', ` AND lower(status) IN ('passed', 'suspended-passed')`]
 ];
 // Paid, or holding something unlocked (read only: the payments and unlock code is not touched).
-const HOLDS = [
+const GIVEN = [
     ['trainee_topic_access', 'trainee_username', ` AND lower(status) IN ('approved', 'suspended')`],
+    // (not the free lesson that comes with choosing a niche, functions/_niche.js: that is not a purchase)
+    ['trainee_lesson_access', 'trainee_username', ` AND lower(status) = 'approved' AND COALESCE(decided_by, '') <> 'free-sample'`]
+];
+const PAID = [
     ['suite_access', 'trainee_username', ` AND lower(status) IN ('approved', 'passed')`],
-    ['trainee_lesson_access', 'trainee_username', ` AND lower(status) = 'approved'`],
     ['payments', 'username', ` AND status = 'Verified' AND amount > 0`]
 ];
 async function matching(db, probes, users) {
@@ -147,7 +150,14 @@ async function matching(db, probes, users) {
 // Of these accounts, the usernames (lower case) that have started. → Set
 export const withProgress = (env, users) => matching(env.TRAINING_DB, PROBES, users);
 // Of these accounts, the usernames (lower case) that paid or hold an unlocked training, Suite or lesson. → Set
-export const subscribers = (env, users) => matching(env.TRAINING_DB, HOLDS, users);
+// Access an admin gave by hand, with no payment, to someone who has never signed in is not a subscription: nobody told them it was
+// open, so they are exactly who the emails are for. Once they sign in, it counts.
+export async function subscribers(env, users) {
+    const set = await matching(env.TRAINING_DB, PAID, users);
+    const given = await matching(env.TRAINING_DB, GIVEN, users.filter((u) => u && !set.has(low(u.username))));
+    if (given.size) for (const n of await matching(env.DB, [['last_active', 'username', '']], users.filter((u) => u && given.has(low(u.username))))) set.add(n);
+    return set;
+}
 
 /* ------------------------------------------------------------------ the unsubscribe link (signed with the Growth suite's own key) */
 // Signed over the row id and the username, so the link keeps working if the person changes their email address.
@@ -207,19 +217,20 @@ export function hello(firstName) {
 export function emailCopy(step, firstName) {
     const name = hello(firstName), hi = `Hi ${name || 'there'},`;
     if (step === 1) return {
-        subject: name ? `${name}, your free lesson is waiting` : 'Your free lesson is waiting',
+        subject: name ? `${name}, your free foundational training is open` : 'Your free foundational training is open',
         paras: [hi,
-            `Thank you for signing up with ${SITE}. Your account is ready, and two full lessons are open to you at no cost: ${FREE_LESSON} (Speak Clearly, Be Understood) and Keyboard Shortcuts.`,
-            `There is nothing to pay and nobody to ask. Sign in, open the course menu, and press "Read the free lesson".`],
-        button: 'Open my free lesson',
+            `Thank you for signing up with ${SITE}. Your account is ready, and our foundational training is now open to you as a full free Suite: the VA Foundational Suite. Every lesson in it is free, from your first day as a VA to getting paid as a freelancer.`,
+            `The Communication Mastery Suite is free too. When you sign in, a five-minute video shows you how everything works.`,
+            `You can also choose the work you want to do, such as immigration, customer support, medical offices or lemon law, and try the first lesson of that Suite free.`],
+        button: 'Start my free Suite',
         after: [`If you have already started, well done, and you can ignore this note.`]
     };
     if (step === 2) return {
         subject: 'Start in five minutes: three small steps',
         paras: [hi, `Getting started takes about five minutes. Here is all you need to do:`],
-        steps: ['Sign in with the username and password you chose when you signed up.',
-            'On the course menu, open the Communication Mastery Suite. It is the one marked "1 free lesson".',
-            'Press "Read the free lesson" and go through the slides at your own pace.'],
+        steps: ['Sign in with the username and password you chose when you signed up. The welcome video shows you around, or you can skip it.',
+            'Tell the Front Desk what kind of work you want to do. The first lesson of that Suite opens free.',
+            'Press "Start lesson 1". The whole VA Foundational Suite is free, and you can read it or listen to it at your own pace.'],
         button: 'Go to the course menu',
         after: [`You can stop at any slide and come back later. There is no deadline and no test at the door.`, `If you have already started, you can ignore this note.`]
     };
@@ -228,15 +239,15 @@ export function emailCopy(step, firstName) {
         paras: [hi,
             `A quick note on what is inside ${SITE}, in case it helps you decide where to begin.`,
             `You learn the real work of a virtual assistant, and then you practise it on the same kinds of tools a firm hands its VAs: an email inbox, calendars, mock calls and case files. Every practice activity gets feedback, and every Suite you finish earns a certificate.`,
-            `The best first step is still the free lesson. It is short, it costs nothing, and it shows you how the lessons work before you choose anything else.`],
-        button: 'Read the free lesson',
+            `The best first step is the VA Foundational Suite, our foundational training. The whole Suite is free: the lessons, the practice and the checks. Start with lesson 1 and see how it feels before you choose anything else.`],
+        button: 'Start the free Suite',
         after: [`If you have already started, you can ignore this note.`]
     };
     return {
         subject: name ? `${name}, a last note from us` : 'A last note from us',
         paras: [hi,
             `This is the last reminder we will send about getting started, so you will not hear about it from us again.`,
-            `Your account stays open and the free lesson stays free. Whenever the time is right for you, sign in and it will be there.`],
+            `Your account stays open, and our foundational training, the VA Foundational Suite, is open to you free. Whenever the time is right for you, sign in and it will be there.`],
         button: 'Open the course menu',
         after: [`We wish you the very best on your VA journey.`]
     };
@@ -342,6 +353,18 @@ export async function runFollowThrough(env, base, { manual = false, now = new Da
         if (r.meta && r.meta.changes) for (const { status } of placed) { if (status === 'active') enrolled++; else aside[status]++; }
     }
     const backlogDone = !!before.backlogDone || candidates.length <= ENROL_PER_RUN;
+
+    // (written down as a subscriber before, for access given by hand, but they have never signed in: they come in after all)
+    const aside0 = (await rows(db.prepare(`SELECT * FROM signup_followup WHERE status = 'subscribed' AND step = 0 AND last_sent_at IS NULL ORDER BY checked_at IS NOT NULL, checked_at, id LIMIT 30`))).filter((r) => allowedIn(byName.get(r.username)));
+    if (aside0.length) {
+        const who = aside0.map((r) => byName.get(r.username)), busy = await withProgress(env, who), pays = await subscribers(env, who);
+        for (const r of aside0) {
+            const n = low(r.username), back = !busy.has(n) && !pays.has(n) && owner.get(cleanEmail(byName.get(r.username).email)) === r.username;
+            await db.prepare(back ? `UPDATE signup_followup SET status = 'active', next_at = ?, stopped_at = NULL, stop_reason = NULL WHERE id = ? AND status = 'subscribed'`
+                : `UPDATE signup_followup SET checked_at = ? WHERE id = ?`).bind(iso, r.id).run();
+            if (back) enrolled++;
+        }
+    }
 
     // 2. who to look at this run: everyone whose next email is due, and the people not looked at for the longest
     const due = await rows(db.prepare(`SELECT * FROM signup_followup WHERE status = 'active' AND next_at IS NOT NULL AND next_at <= ? ORDER BY next_at, id LIMIT ?`).bind(iso, PER_RUN * 3));

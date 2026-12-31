@@ -93,7 +93,7 @@
         return out;
     }
     const say = (id, t, good) => { const el = document.getElementById(id); if (el) { el.textContent = t; el.className = 'fi-msg ' + (good ? 'good' : 'bad'); } };
-    const itemName = (item) => item === 'suite' ? 'Full Suite' : item.startsWith('topic:') ? ((topics.find((t) => 'topic:' + t.key === item) || {}).name || item.slice(6))
+    const itemName = (item) => item === 'suite' ? 'Full Suite' : /^session/.test(item) ? 'Facilitated session' : item.startsWith('topic:') ? ((topics.find((t) => 'topic:' + t.key === item) || {}).name || item.slice(6))
         : ((lessons.find((l) => 'lesson:' + l.slug === item) || {}).title || item.slice(7));
 
     function overview() {
@@ -117,6 +117,7 @@
           <div class="fi-kpis">
             <div class="fi-kpi"><span>Full Suite sales</span><b>${both(s.byKind.suite)}</b></div>
             <div class="fi-kpi"><span>Suite sales</span><b>${both(s.byKind.topic)}</b></div>
+            <div class="fi-kpi"><span>Facilitated sessions</span><b>${both(s.byKind.session || { PHP: 0, USD: 0 })}</b></div>
           </div>
           ${months.length ? `<div class="fi-h">Peso revenue by month</div><div class="fi-bars">${months.map((m) => `<div class="fi-bar"><span>${money(s.byMonth[m].PHP, 'PHP')}</span><i style="height:${Math.round(s.byMonth[m].PHP / max * 100)}%"></i></div>`).join('')}</div>
             <div class="fi-axis">${months.map((m) => `<span>${new Date(m + '-01T00:00:00').toLocaleString([], { month: 'short', year: '2-digit' })}</span>`).join('')}</div>` : ''}
@@ -168,11 +169,11 @@
     function priceRow(item, name) {
         const p = data.prices[item] || {}, id = 'fp-' + item.replace(/[^a-z0-9]/gi, '_');
         const v = (m) => m ? (m / 100).toFixed(m % 100 ? 2 : 0) : '';
-        return `<tr><td>${esc(name)}</td><td><input class="fi-price" id="${id}-php" inputmode="decimal" placeholder="₱" value="${v(p.php)}"></td>
+        return `<tr><td>${esc(name)}</td><td><input class="fi-price" id="${id}-php" inputmode="decimal" placeholder="₱" value="${v(p.php)}" aria-label="Peso price"></td>
           <td><input class="fi-price" id="${id}-phpwas" inputmode="decimal" placeholder="₱" value="${v(p.phpWas)}" aria-label="Original peso price"></td>
-          <td><input class="fi-price" id="${id}-usd" inputmode="decimal" placeholder="$" value="${v(p.usd)}"></td>
+          <td><input class="fi-price" id="${id}-usd" inputmode="decimal" placeholder="$" value="${v(p.usd)}" aria-label="Dollar price"></td>
           <td><input class="fi-price" id="${id}-usdwas" inputmode="decimal" placeholder="$" value="${v(p.usdWas)}" aria-label="Original dollar price"></td>
-          <td class="act"><button class="fi-btn" onclick="fiPrice('${esc(item)}','${id}')">Save</button></td></tr>`;
+          <td class="act"><button class="fi-btn" onclick="fiPrice('${esc(item)}','${id}')">Save</button><div class="fi-msg" id="${id}-msg" role="status" style="min-width:90px"></div></td></tr>`;
     }
     function prices() {
         const head = '<thead><tr><th>Item</th><th>Pesos (₱)</th><th>Original ₱</th><th>Dollars ($)</th><th>Original $</th><th></th></tr></thead>';
@@ -181,7 +182,8 @@
           <div class="fi-scroll"><table class="fi-table">${head}<tbody>${priceRow('suite', '♛ Full Suite (everything)')}</tbody></table></div>
           ${Object.entries(data.sales || {}).map(([item, s]) => `<p class="fi-note">🏷 <b>On sale: ${esc(s.label)}</b> (${item === 'suite' ? 'Full Suite' : esc(item.replace('topic:', ''))}). The price above is the regular one; the sale is taken off it, and ends by itself. <button class="fi-btn ghost" onclick="fiStopSale('${esc(item)}')">End the sale now</button></p>`).join('')}
           <div class="fi-h">Suites</div><div class="fi-scroll"><table class="fi-table">${head}<tbody>${topics.map((t) => priceRow('topic:' + t.key, t.name + (nLessons(t.key) ? ` · ${nLessons(t.key)} lessons` : ''))).join('')}</tbody></table></div>
-          <div class="fi-msg" id="fi-p-msg"></div>`;
+          <div class="fi-h">Extras</div><div class="fi-scroll"><table class="fi-table">${head}<tbody>${priceRow('session', 'Facilitated session (one hour, weekends)')}</tbody></table></div>
+`;
     }
 
     const WAYS = [['gcash', 'GCash', '₱ pesos', ['name', 'number', 'qr']], ['gotyme', 'GoTyme', '₱ pesos', ['name', 'number', 'qr']], ['bank', 'Bank account', '₱ pesos', ['bank', 'name', 'number', 'qr']],
@@ -194,6 +196,7 @@
           <div class="fi-form"><label>Payee name (what subscribers see)<input id="fi-s-payee" value="${esc(data.settings.payeeName || '')}" maxlength="80" placeholder="TVC Learning Suite"></label></div>
           <div class="fi-ways">${WAYS.map(([k, title, cur, fields]) => { const v = m[k] || {}; return `<div class="fi-way"><div class="fi-way-h"><b>${title}</b><span>${cur}</span>${v.ready ? '<i>On</i>' : '<i class="off">Off</i>'}</div>
             ${fields.filter((f) => f !== 'qr').map((f) => `<label>${FIELD[f][0]}${k === 'gcash' && f === 'number' ? ' (09XX XXX XXXX)' : k === 'gotyme' && f === 'number' ? ' (GoTyme account number)' : ''}<input data-w="${k}" data-f="${f}" value="${esc(v[f] || '')}" placeholder="${esc(FIELD[f][1])}"${f === 'number' ? ' inputmode="numeric"' : ''}></label>`).join('')}
+            ${v.number && !v.qr && ['gcash', 'gotyme', 'bank'].includes(k) ? `<p class="fi-note" style="color:#b42318;font-weight:700">Buyers can’t pay this way yet. They see the number masked, so they need your QR code to scan. Upload it here.</p>` : ''}
             <div class="fi-qr">${v.qr ? `<img id="fi-qr-${k}" src="${esc(v.qr)}" alt="${title} QR">` : `<img id="fi-qr-${k}" alt="" style="display:none">`}
               <div><label class="fi-file">QR code<input type="file" data-qr="${k}" accept="image/png,image/jpeg,image/webp"></label>${v.qr ? `<button type="button" class="fi-btn ghost" onclick="fiClearQr('${k}')">Remove QR</button>` : ''}</div></div></div>`; }).join('')}</div>
           <p class="fi-note" style="margin-top:12px">GCash QR: Profile → My QR Codes → Download. GoTyme: your app's QR Ph receive QR. Bank: your app's QR Ph / InstaPay receive QR. PayPal: a paypal.me link fills in the amount by itself.</p>
@@ -210,14 +213,14 @@
         const top = Object.entries(byRef).sort((x, y) => y[1].paid - x[1].paid || y[1].joined - x[1].joined).slice(0, 50);
         const rwOf = (u) => a.rewards.filter((r) => r.username === u).map((r) => (r.kind === 'free' ? 'Free' : '50%') + (r.used_at ? ' ✓used' : ' ready')).join(', ');
         return `<div class="fi-kpis">
-            <div class="fi-kpi ${l.on ? 'hero' : ''}"><span>Launch promo</span><b>${l.on ? 'On' : l.started ? 'Ended' : 'Off'}</b>${l.on ? `<small class="fi-muted">ends ${ends}</small>` : ''}</div>
+            <div class="fi-kpi ${l.on ? 'hero' : ''}"><span>Launch promo</span><b>${l.on ? 'On' : l.started ? 'Ended' : 'Off'}</b>${l.on ? `<small class="fi-muted">${esc(l.name)} · ends ${ends}</small>` : ''}</div>
             <div class="fi-kpi"><span>Free slots claimed</span><b>${l.claimed || 0} <small>/ ${l.slots || 50}</small></b></div>
             <div class="fi-kpi"><span>Referred members</span><b>${a.referrals.length} <small>· ${a.referrals.filter((r) => r.paid_at).length} paid</small></b></div>
             <div class="fi-kpi"><span>Rewards earned</span><b>${a.rewards.length} <small>· ${a.rewards.filter((r) => r.used_at).length} used</small></b></div></div>
-          <p class="fi-note">🚀 <b>Launch:</b> the VA Foundational Suite is free for the first ${l.slots || 50} trainees who claim it within ${l.days || 5} days of switching it on (whichever comes first). The landing page shows a banner while it runs.<br>🔒 <b>Referrals</b> unlock only for paying clients: a trainee gets a referral link after their first confirmed payment (free Suites don't count), and a friend counts only when their own payment is confirmed.<br>
+          <p class="fi-note">🚀 <b>Launch:</b> the Suite you pick below is free for the first ${l.slots || 50} trainees who claim it within ${l.days || 5} days of switching it on (whichever comes first). The landing page shows a banner while it runs.<br>🔒 <b>Referrals</b> unlock only for paying clients: a trainee gets a referral link after their first confirmed payment (free Suites don't count), and a friend counts only when their own payment is confirmed.<br>
             🤝 <b>Referrals:</b> every trainee has a link on their Suites page. A friend who joins with it gets 50% off their first Suite. For the referrer: 2 paying referrals = 50% off their next Suite, 5 = their next Suite free, then every 5 more = another free Suite. Free Suites show in the ledger as ₱0 "Promo" lines.</p>
           <div class="fi-form">${l.on ? `<p><button class="fi-btn ghost" onclick="fiPromo('STOP')">Stop the launch promo now</button></p>`
-            : `<label>Free slots<input id="fi-pr-slots" type="number" min="1" max="10000" value="${esc(l.slots || 50)}"></label><label>Days<input id="fi-pr-days" type="number" min="1" max="365" value="${esc(l.days || 5)}"></label>
+            : `<label>Suite to give away<select id="fi-pr-item"><option value="">Choose a paid Suite</option>${topics.filter((t) => !['VA FOUNDATIONS', 'FREE UPSKILL PROGRAMS'].includes(t.key)).map((t) => `<option value="topic:${esc(t.key)}"${l.item === 'topic:' + t.key ? ' selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label><label>Free slots<input id="fi-pr-slots" type="number" min="1" max="10000" value="${esc(l.slots || 50)}"></label><label>Days<input id="fi-pr-days" type="number" min="1" max="365" value="${esc(l.days || 5)}"></label>
                <p><button class="fi-btn gold" onclick="fiPromo('START')">🚀 Start the launch promo now</button></p>`}</div><div class="fi-msg" id="fi-pr-msg"></div>
           <div class="fi-h">Free slots claimed (${a.claims.length})</div>
           <div class="fi-scroll"><table class="fi-table"><thead><tr><th>Trainee</th><th>Claimed</th></tr></thead><tbody>${a.claims.map((c) => `<tr><td>${nameOf(c.username)}</td><td>${when(c.claimed_at)}</td></tr>`).join('') || '<tr><td colspan="2" class="fi-muted">None yet.</td></tr>'}</tbody></table></div>
@@ -239,7 +242,9 @@
     window.fiPromo = async (action) => {
         const body = { action };
         if (action === 'START') { body.slots = document.getElementById('fi-pr-slots').value; body.days = document.getElementById('fi-pr-days').value;
-            if (!confirm(`Start the launch promo now? The VA Foundational Suite becomes free for the first ${body.slots} trainees to claim it in the next ${body.days} days.`)) return; }
+            const pick = document.getElementById('fi-pr-item'); body.item = pick.value;
+            if (!body.item) { say('fi-pr-msg', 'Choose the Suite to give away first.'); return; }
+            if (!confirm(`Start the launch promo now? The ${pick.options[pick.selectedIndex].text} becomes free for the first ${body.slots} trainees to claim it in the next ${body.days} days.`)) return; }
         else if (!confirm('Stop the launch promo now? No more free slots can be claimed (the ones claimed stay unlocked).')) return;
         try { const r = await fetch('/api/promo', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
             const out = await r.json().catch(() => ({})); if (!r.ok || !out.success) throw new Error(out.error || 'That did not work.');
@@ -442,18 +447,21 @@
         if (!box) return;
         try {
             const [r, t, idx] = await Promise.all([
-                fetch('/api/payments?view=ledger', { credentials: 'include', cache: 'no-store' }).then((x) => x.json()),
+                fetch('/api/payments?view=ledger', { credentials: 'include', cache: 'no-store' }).then(async (x) => ({ ...(await x.json().catch(() => ({ success: false, error: 'Finance could not load.' }))), status: x.status })),
                 topics.length ? null : fetch('/api/topics', { credentials: 'include', cache: 'no-store' }).then((x) => x.json()).catch(() => null),
                 lessons.length ? null : fetch('/decks/data/index.json', { credentials: 'include' }).then((x) => x.json()).catch(() => [])
             ]);
-            if (!r || !r.success) { data = null; box.innerHTML = ''; return; }   // not the Master Account: nothing to show
+            // not the Master Account: nothing to show. Anything else that went wrong says so, with a way to try again.
+            if (r && !r.success && r.status === 403) { data = null; box.innerHTML = ''; return; }
+            if (!r || !r.success) throw new Error((r && r.error) || 'Finance could not load.');
             if (t && t.success) topics = (t.topics || []).filter((x) => !['FLASH CARDS', 'HANDOUTS'].includes(x.key));
             if (idx) lessons = (Array.isArray(idx) ? idx : []).slice().sort((a, b) => String(a.title).localeCompare(String(b.title), undefined, { numeric: true }));
             data = r;
             const bd = document.getElementById('fin-pending-badge'); if (bd) bd.textContent = data.summary && data.summary.pending ? data.summary.pending : '';
             render(); loadPromo();
-        } catch (e) { box.innerHTML = '<p class="fi-msg bad">' + esc(e.message) + '</p>'; }
+        } catch (e) { box.innerHTML = '<p class="fi-msg bad" role="alert">Finance could not load just now. ' + esc(e.message) + '</p><p><button type="button" class="fi-btn gold" onclick="fiReload()">Try again</button></p>'; }
     }
+    window.fiReload = () => load();
 
     const markMenu = (k) => document.querySelectorAll('#admin-nav [data-open]').forEach((b) => { if (/^fin-/.test(b.dataset.open)) b.classList.toggle('active', b.dataset.open === 'fin-' + k); });
     window.fiTab = (k) => { tab = k; render(); markMenu(k); if (k === 'funnel') loadFunnel(); if (k === 'monitor') loadMonitor(); };
@@ -466,21 +474,23 @@
         if (action === 'VERIFY' && !confirm(`Verify ${what}?\n\nCheck the reference in your GCash, GoTyme, bank, Wise or PayPal app first. This unlocks ${itemName(p.item)} for them.`)) return;
         if (action === 'REJECT') { note = prompt(`Reject ${what}? Why (shown in the ledger)`, 'No matching payment found'); if (note === null) return; }
         if (action === 'REFUND') { note = prompt(`Refund ${what}? This locks ${itemName(p.item)} again. Note:`, 'Refunded'); if (note === null) return; }
-        try { await api({ action, id, note }); await load(); if (tab === 'monitor') loadMonitor(); if (typeof window.loadUnlocks === 'function') window.loadUnlocks(); }
+        try { const out = await api({ action, id, note }); if (out && out.warning) alert(out.warning); await load(); if (tab === 'monitor') loadMonitor(); if (typeof window.loadUnlocks === 'function') window.loadUnlocks(); }
         catch (e) { alert(e.message); }
     };
+    let recording = false;
     window.fiRecord = async () => {
         const v = (id) => document.getElementById(id).value;
+        if (recording) return; recording = true;   // (a double press is one payment)
         try {
             await api({ action: 'RECORD', username: v('fi-r-user').trim(), item: v('fi-r-item'), currency: v('fi-r-cur'), amount: v('fi-r-amt'), method: v('fi-r-method'), reference: v('fi-r-ref'), note: v('fi-r-note') });
             await load(); say('fi-r-msg', 'Payment recorded and unlocked.', true);
-        } catch (e) { say('fi-r-msg', e.message); }
+        } catch (e) { say('fi-r-msg', e.message); } finally { recording = false; }
     };
     window.fiPrice = async (item, id) => {
         try { const val = (k) => document.getElementById(id + '-' + k).value;
             const r = await api({ action: 'SET_PRICE', item, php: val('php'), usd: val('usd'), phpWas: val('phpwas'), usdWas: val('usdwas') });
-            data.prices[item] = { php: r.php, usd: r.usd, phpWas: r.phpWas, usdWas: r.usdWas }; say('fi-p-msg', itemName(item) + ': price saved.', true); }
-        catch (e) { say('fi-p-msg', e.message); }
+            data.prices[item] = { php: r.php, usd: r.usd, phpWas: r.phpWas, usdWas: r.usdWas }; say(id + '-msg', 'Saved', true); }
+        catch (e) { say(id + '-msg', e.message); }
     };
     window.fiSettings = async () => {
         const body = { action: 'SET_SETTINGS', payeeName: document.getElementById('fi-s-payee').value, paymentsNote: document.getElementById('fi-s-note').value };

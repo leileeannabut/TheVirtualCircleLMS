@@ -82,7 +82,11 @@ function submitRegistration() {
             // the server held back is checked by an administrator first ('Pending').
             const ready = data.status !== 'Pending';
             const loginPage = '/trainee-login.html';
-            if (ready) {
+            if (data.signedIn && data.user) {   // signed in already: straight to the Training Hub, where lesson 1 is waiting
+                setSession(data.user);
+                say('success', "Your account is ready. Opening your first lesson page...");
+                setTimeout(() => { window.location.href = '/programs.html'; }, 900);
+            } else if (ready) {
                 say('success', "Your account is ready. Sign in now with the username and password you just chose. Taking you to the sign-in page...");
                 showToast("Your account is ready. You can sign in now.", 'success');
                 setTimeout(() => { window.location.href = loginPage; }, 2400);
@@ -338,7 +342,7 @@ function validateRegPassword(password) {
 }
 
 const DATA_ALLOW_PATTERNS = {
-    'name': /[^A-Za-z\s'-]/g,
+    'name': /[^\p{L}\p{M}\s.'\-]/gu,
     'alnum-upper': /[^A-Za-z0-9]/g,
     'email': /[^A-Za-z0-9@._+-]/g,
     'alnum-underscore': /[^A-Za-z0-9_]/g
@@ -499,8 +503,7 @@ async function setAlert() {
         });
         const data = await res.json().catch(() => null);
         if (!res.ok || !data || !data.success) throw new Error((data && data.error) || 'Failed to set alert.');
-        showToast('Alert set.', 'success');
-        document.getElementById('alert-status-line').textContent = 'An alert is active.';
+        showToast(startAt && Date.parse(startAt) > Date.now() ? 'Alert scheduled.' : 'Alert set.', 'success');
         pollAlert();
     } catch (e) {
         showToast(e.message, 'error');
@@ -532,6 +535,7 @@ async function pollAlert() {
 function applyAlertData(data) {
     try {
         if (!data) return;
+        if (coverPage()) { __live.alert = data; if (window.tvcLiveCover && window.tvcLiveCover.alert(data)) playSound('alert'); else if (!window.tvcLiveCover) loadCover(); return; }
 
         const statusLine = document.getElementById('alert-status-line');
         const overlay = document.getElementById('alert-overlay');
@@ -542,8 +546,8 @@ function applyAlertData(data) {
             // Previously only set inside setAlert()/stopAlert() — meant a
             // fresh page load, or a different admin's tab, always showed
             // "No alert is currently active." even while one genuinely was.
-            if (statusLine) statusLine.textContent = 'No alert is currently active.';
-            if (ovAlert) ovAlert.textContent = 'None Active';
+            if (statusLine) statusLine.textContent = data.scheduledFor ? 'Waiting: an alert is set for ' + new Date(data.scheduledFor).toLocaleString() + '.' : 'No alert is currently active.';
+            if (ovAlert) ovAlert.textContent = data.scheduledFor ? 'Scheduled' : 'None Active';
             __lastShownAlertId = null;
             return;
         }
@@ -633,6 +637,19 @@ function applySiteStateData(data) {
     if (!data || data.success === false) return;
     __siteState = data;
     applySiteStateUI(data);
+    if (coverPage()) { __live.site = data; if (window.tvcLiveCover) window.tvcLiveCover.pause(data); else if (data.paused) loadCover(); }
+}
+// Every page but the Admin Dashboard shows a trainee the pause and the alert through live-cover.js, loaded the first time
+// there is something to show (the dashboard has its own two panels, and only administrators open it).
+const __live = window.__tvcLive = { site: null, alert: null };
+window.__tvcPortal = true;
+const coverPage = () => !document.getElementById('alert-overlay');
+let __coverAsked = false;
+function loadCover() {
+    if (__coverAsked || !((__live.site && __live.site.paused) || (__live.alert && __live.alert.active))) return;
+    __coverAsked = true;
+    const s = document.createElement('script'); s.src = '/live-cover.js'; s.onerror = () => { __coverAsked = false; };
+    document.head.appendChild(s);
 }
 
 function applySiteStateUI(state) {

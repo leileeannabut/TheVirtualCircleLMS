@@ -48,8 +48,14 @@ const Sim = {
         try {
             const r = await Sim.fetchRetry('/api/topics', { credentials: 'include', cache: 'no-store' });
             const d = await r.json();
-            return !!(d && d.success && (d.access || []).some(a => Sim.PACKET_TOPICS.includes(a.topic_key) && /^(Approved|Passed)$/i.test(a.status || '')));
+            return !!(d && d.success && (d.access || []).some(a => Sim.PACKET_TOPICS.includes(a.topic_key) && /^(Approved|Passed)$/i.test(a.status || ''))) || await Sim.fullSuite(d && d.access);
         } catch (e) { return false; }
+    },
+    // The Full Suite holds every Suite, unless an administrator suspended these ones
+    async fullSuite(access) {
+        if ((access || []).some(a => Sim.PACKET_TOPICS.includes(a.topic_key) && /^Suspended/i.test(a.status || ''))) return false;
+        const u = await (await Sim.fetchRetry('/api/unlocks', { credentials: 'include', cache: 'no-store' })).json();
+        return !!(u && u.success && u.suite && /^(Approved|Passed)$/i.test(u.suite.status || ''));
     },
     // The portal's own APIs refuse a session whose heartbeat is more than 150 s old (401, code SESSION_EXPIRED): a laptop that slept, a tab
     // the browser throttled. /api/me re-seeds it, so ask once and send the request again once. Returns the Response either way. (opts
@@ -92,6 +98,8 @@ const Sim = {
             if (prev === id) return false;
             if (prev) {
                 const drop = [];
+                // (docket and e-filing work kept before each person had their own key: it is the last person's, so it moves to theirs)
+                ['TVC_DOCKET_V1', 'TVC_EFILING_V1', 'TVC_RECORDS_V1', 'TVC_EMAIL_REPLIES_SENT'].forEach(k => { const v = localStorage.getItem(k); if (v) { if (!localStorage.getItem(k + ':' + prev)) localStorage.setItem(k + ':' + prev, v); localStorage.removeItem(k); } });
                 for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i) || ''; if (k === 'TVC_SIM_WHO' || k === 'TVC_SIM_HISTORY' || k.indexOf('tvc_gcal') === 0) drop.push(k); }
                 drop.forEach(k => localStorage.removeItem(k));
             }
@@ -100,6 +108,16 @@ const Sim = {
             return !!prev;
         } catch (e) { return false; }
     },
+    // The key of one person's saved work in this browser. Work kept before this under the shared key goes to the person it belongs to
+    // (TVC_SIM_USER, set by claim() for whoever is signed in), once.
+    ownKey(base) {
+        const id = String(Sim.session().username || '').trim().toLowerCase(); if (!id) return base;
+        const own = base + ':' + id;
+        try { const old = localStorage.getItem(base); if (old && !localStorage.getItem(own)) localStorage.setItem(own, old); localStorage.removeItem(base); } catch (e) { /* private mode */ }
+        return own;
+    },
+    // "Back to the lesson" when a lesson's Practical opened this page (?lesson=<slug>)
+    lessonLink() { let l = ''; try { l = new URLSearchParams(location.search).get('lesson') || ''; } catch (e) {} return /^[a-z0-9-]{3,120}$/.test(l) ? `<a class="sim-lesson" href="/decks/deck.html?d=${l}&from=hub&at=kc">${PortalNav.icon('book')}Back to the lesson</a>` : ''; },
     embedded() { try { return window.self !== window.top; } catch (e) { return true; } },
     topbar(active) {
         Sim._active = active;
@@ -111,9 +129,9 @@ const Sim = {
             : s.userType === 'Trainee' ? `<span class="who" title="Your results are saved to your account">Practicing as ${Sim.esc(w.name)}</span>`
             : w.name ? `<span class="who" title="The link that opened this page says who is practicing">Practicing as ${Sim.esc(w.name)}</span>` : `<a class="who" href="/trainee-login.html">Sign in</a>`;
         return `<div class="sim-top">
-            <a class="sim-brand" href="/index.html?stay=1"><span class="sim-title">${PortalNav.icon('wrench')}REALeX</span></a>
+            <a class="sim-brand" href="/simulators.html"><span class="sim-title">${PortalNav.icon('wrench')}REALeX</span></a>
             <div class="sim-nav">
-                ${PortalNav.html(active === 'hub' ? 'sims' : '', { back: active === 'hub' ? '/programs.html' : '/simulators.html', blueprint: false })}
+                ${Sim.lessonLink()}${PortalNav.html(active === 'hub' ? 'sims' : '', { back: active === 'hub' ? '/programs.html' : '/simulators.html', blueprint: false })}
                 ${active === 'hub' ? `<a href="${admin ? '/simulators/gcal-review.html' : '/simulators/my-evaluations.html'}" title="${admin ? 'Each trainee\u2019s calendars with their AI feedback' : 'My calendars and their AI feedback'}">${PortalNav.icon(admin ? 'presenter' : 'clipboard')}${admin ? 'Trainee Evaluations' : 'My Feedback'}</a>` : ''}
                 ${me}
             </div></div>`;

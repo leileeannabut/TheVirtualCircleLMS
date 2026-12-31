@@ -71,7 +71,7 @@ const waiting = (n) => Array.from({ length: n }, (_, i) => ({ id: 100 + i, fullN
         if (state.log.some(x => x.path === '/api/update-status')) fail(`${url}: the page decided a registration by itself`);
         // the page under it works: Esc does nothing odd, focus is free, and a click on the page is not swallowed
         await page.keyboard.press('Escape');
-        const free = await page.evaluate(() => { let hit = 0; const h = () => { hit++; }; document.body.addEventListener('click', h, true); document.elementFromPoint(innerWidth / 2, innerHeight / 2).dispatchEvent(new MouseEvent('click', { bubbles: true })); document.body.removeEventListener('click', h, true); return hit === 1 && !(document.getElementById('tvcPendingNote') || {}).contains?.(document.activeElement); });
+        const free = await page.evaluate(() => { let hit = 0; const h = (e) => { hit++; e.preventDefault(); }; document.body.addEventListener('click', h, true); document.elementFromPoint(innerWidth / 2, innerHeight / 2).dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); document.body.removeEventListener('click', h, true); return hit === 1 && !(document.getElementById('tvcPendingNote') || {}).contains?.(document.activeElement); });
         if (!free) fail(`${url}: the page under the note is not free to use`);
         // one waiting: said in the singular
         state.pending = waiting(1); await page.evaluate(() => pollLive()); await page.waitForTimeout(300);

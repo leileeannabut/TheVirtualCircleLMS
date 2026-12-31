@@ -25,7 +25,8 @@
             .catch(() => { loading = null; return null; });
         return loading;
     }
-    const priceOf = (item) => (data && data.prices && data.prices[item]) || null;
+    const isSession = (item) => String(item || '').startsWith('session:');   // a facilitated session's fee (facilitated.js): confirmed, not unlocked
+    const priceOf = (item) => (data && data.prices && data.prices[isSession(item) ? 'session' : item]) || null;
     const pendingFor = (item) => !!(data && (data.mine || []).some((p) => p.item === item && p.status === 'Submitted'));
     const label = (item) => { const p = priceOf(item); return p ? [money(p.php, 'PHP'), money(p.usd, 'USD')].filter(Boolean).join(' · ') : ''; };
     // the same, as HTML: a discounted price shows its original struck through (<s>₱499</s> ₱299)
@@ -61,7 +62,7 @@
     .co-n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--tvc-gold,#f5b915);color:#0f1b4d;font-weight:800;font-size:13px;display:grid;place-items:center}
     .co-step p{margin:2px 0 0;font-size:14px;line-height:1.55}
     .co-gcash{display:flex;gap:16px;align-items:center;padding:14px;border-radius:16px;background:#f5f7ff;border:1px solid #dfe5ff;margin:0 0 14px}
-    .co-gcash img{width:132px;height:132px;object-fit:contain;border-radius:10px;background:#fff;flex:none}
+    .co-gcash img{width:200px;height:200px;object-fit:contain;border-radius:10px;background:#fff;flex:none}
     .co-gcash dl{margin:0;font-size:13px}.co-gcash dt{color:var(--tvc-muted,#5b6178);font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
     .co-gcash dd{margin:0 0 8px;font-weight:800;font-size:16px}
     .co-copy{border:0;background:none;color:var(--tvc-blue,#2545d3);font:700 12px var(--font-body,'Plus Jakarta Sans',system-ui,sans-serif);cursor:pointer;padding:0 0 0 6px}
@@ -95,12 +96,12 @@
 
     const WAYS = { PHP: ['online', 'gcash', 'gotyme', 'bank'], USD: ['wise', 'paypal'] };
     const WAY_NAME = { online: 'Pay online', gcash: 'GCash', gotyme: 'GoTyme', bank: 'Bank transfer', wise: 'Wise', paypal: 'PayPal' };
-    const ways = (cur) => WAYS[cur].filter((k) => data && data.settings && (k === 'online' ? data.settings.online : data.settings.methods && data.settings.methods[k]));
+    const ways = (cur) => WAYS[cur].filter((k) => data && data.settings && (k === 'online' ? data.settings.online && !(current && isSession(current.item)) : data.settings.methods && data.settings.methods[k]));
     // a PayPal.me link can carry the amount (paypal.me/name/49USD)
     const payLink = (k, m, amount) => k === 'paypal' && /^https:\/\/(www\.)?paypal\.me\/[^/?#]+\/?$/i.test(m.link) ? m.link.replace(/\/?$/, '/') + (amount / 100).toFixed(2) + 'USD' : m.link;
 
     function top(title) {
-        return `<div class="co-top"><small>Unlock the Suite</small><h2 id="co-title">${esc(title)}</h2><button type="button" class="co-x" aria-label="Close">✕</button></div>`;
+        return `<div class="co-top"><small>${current && isSession(current.item) ? 'Pay for your session' : 'Unlock the Suite'}</small><h2 id="co-title">${esc(title)}</h2><button type="button" class="co-x" aria-label="Close">✕</button></div>`;
     }
     function curButtons(p, cur) {
         return `<div class="co-cur" role="group" aria-label="Currency">
@@ -177,6 +178,7 @@
             <div class="co-exact code"><span>Your payment code</span><b>${esc(it.code)}</b>${copyBtn(it.code)}<small>Put it in the payment's <b>message / note / reference</b> field.${isNaN(exp) ? '' : ' It works until ' + exp.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '.'}</small></div>
             <div class="co-step"><span class="co-n">1</span><p>${m.qr ? `Scan the QR with your ${app} app and send` : link ? `Open the ${WAY_NAME[way]} link and send` : 'Send'} exactly <b>${amt}</b>${m.qr || link ? '' : ' to the account below'}, with <b>${esc(it.code)}</b> in the message.</p></div>
             <div class="co-gcash">${m.qr ? `<img src="${esc(m.qr)}" alt="${WAY_NAME[way]} QR code">` : ''}<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}<dt>Amount</dt><dd>${amt}</dd></dl></div>
+            ${m.qr ? `<p class="co-fine" style="margin:-4px 0 14px"><a class="co-link" href="${esc(m.qr)}" download="${way}-qr.${/^data:image\/jpeg/.test(m.qr) ? 'jpg' : /^data:image\/webp/.test(m.qr) ? 'webp' : 'png'}">Save QR</a> Paying on this same phone? Save the QR, open your ${app} app, choose to scan a QR, then upload the saved picture.</p>` : ''}
             ${link ? `<p style="margin:-4px 0 14px 38px"><a class="co-link" href="${esc(link)}" target="_blank" rel="noopener">Pay ${amt} with ${WAY_NAME[way]} &rarr;</a></p>` : ''}
             <span class="co-lock">🔒 Payments go to ${esc(s.payeeName || 'TVC Learning Suite')}. Account details are masked for your security</span>
             <div class="co-step"><span class="co-n">2</span><p>Fill in what your receipt shows and add a screenshot of it.</p></div>
@@ -186,7 +188,7 @@
             <label class="co-field"><span>Name on the payment <small style="font-weight:600;color:#5b6178">(optional)</small></span><input id="co-name" autocomplete="name" maxlength="80"></label>
             <button type="button" class="co-go" id="co-go">I've paid: confirm my payment</button>
             <p class="co-msg" id="co-msg"></p>
-            <p class="co-fine">🛡 This way of paying is checked by hand: every payment is checked against our own ${WAY_NAME[way]} account by its exact amount and code. A screenshot alone never unlocks a Suite, and a payment we can't find is rejected and the account is flagged. ${cur === 'PHP' && s.online ? 'Want it open right away? Choose <b>Pay online</b> above: it unlocks by itself. ' : ''}${esc(s.paymentsNote || 'We usually confirm within the day. Every reference number can be used once.')}</p>
+            <p class="co-fine">🛡 This way of paying is checked by hand: every payment is checked against our own ${WAY_NAME[way]} account by its exact amount and code. A screenshot alone is not enough, and a payment we can't find is rejected and the account is flagged. ${cur === 'PHP' && s.online ? 'Want it open right away? Choose <b>Pay online</b> above: it unlocks by itself. ' : ''}${esc(s.paymentsNote || 'We usually confirm within the day. Every reference number can be used once.')}</p>
           </div></div>`;
         wire();
         sheet.querySelectorAll('[data-copy]').forEach((b) => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1500); } catch (e) { /* select it by hand */ } });
@@ -233,7 +235,7 @@
             current.intents = {};
             await load(true);
             sheet.querySelector('.co-body').innerHTML = `<div class="co-done"><div style="font-size:40px">✓</div><b>Thank you! Your payment is being checked</b>
-                <p class="co-fine" style="font-size:14px">We look for <b>${money(it.amount, it.currency)}</b> with code <b>${esc(it.code)}</b> in our ${WAY_NAME[current.way]} account. <b>${esc(current.title)}</b> opens once we find it, usually within the day, and we email you. Keep this page open if you like: you will see it unlock here.</p>
+                <p class="co-fine" style="font-size:14px">We look for <b>${money(it.amount, it.currency)}</b> with code <b>${esc(it.code)}</b> in our ${WAY_NAME[current.way]} account. ${isSession(current.item) ? 'Your session is confirmed once we find it, usually within the day, and we email you.' : `<b>${esc(current.title)}</b> opens once we find it, usually within the day, and we email you. Keep this page open if you like: you will see it unlock here.`}</p>
                 <button type="button" class="co-go" style="margin-top:12px" onclick="VCCheckout.close()">Done</button></div>`;
             if (typeof current.onDone === 'function') current.onDone();
         } catch (e) { bad(e.message); btn.disabled = false; }

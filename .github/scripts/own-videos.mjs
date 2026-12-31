@@ -13,6 +13,7 @@ const used = new Set(), seeds = ['docs.json', 'tettra.json', 'training.json'].ma
 for (const [, s] of seeds) for (const m of s.matchAll(/\]\(\/videos\/([a-z0-9-]+)\.mp4\)/g)) used.add('apps/vault/public/videos/' + m[1]);
 const lessons = fs.readdirSync('decks/data').filter((f) => f.endsWith('.json') && f !== 'index.json');
 for (const f of lessons) for (const s of JSON.parse(text('decks/data/' + f)).slides) for (const b of s.blocks || []) if (b.type === 'video' && b.file) used.add(`decks/video/${f.slice(0, -5)}/${b.file}`);
+used.add('videos/welcome');   // the welcome video, shown by front-desk.js
 const secs = (t) => t.split(':').reduce((a, x) => a * 60 + Number(x), 0);
 // how long an mp4 plays: its movie header (mvhd)
 const lasts = (f) => { const b = fs.readFileSync(f), i = b.indexOf('mvhd'); return b.readUInt32BE(i + 20) / b.readUInt32BE(i + 16); };
@@ -24,10 +25,11 @@ for (const v of used) {
     ok(cues.length > 10 && cues.every((c, i) => c[1] > c[0] && (!i || c[0] >= cues[i - 1][1] - 0.01) && c[2].length <= 90), `${v}: captions in order, none too long`);
     ok(end - cues[cues.length - 1][1] >= 0 && end - cues[cues.length - 1][1] < 3, `${v}: captions end with the video`);
 }
-const dirs = ['apps/vault/public/videos', ...(fs.existsSync('decks/video') ? fs.readdirSync('decks/video').map((d) => 'decks/video/' + d) : [])];
+const dirs = ['videos', 'apps/vault/public/videos', ...(fs.existsSync('decks/video') ? fs.readdirSync('decks/video').map((d) => 'decks/video/' + d) : [])];
 for (const d of dirs) for (const f of fs.readdirSync(d)) ok(used.has(`${d}/${f.replace(/\.\w+$/, '')}`), `${d}/${f} is shown somewhere`);
 // the locks
 ok(lessonSlug('/decks/video/business-law-training-material/zoom-meetings.mp4') === 'business-law-training-material' && lessonSlug('/decks/video/x/y.vtt') === 'x', 'a lesson’s video is locked with its lesson');
+ok(/\/videos\/welcome\.mp4/.test(text('front-desk.js')) && /MEMBER_PAGES = \[[^\n]*videos/.test(text('functions/_middleware.js')), 'the welcome video is shown by the Front Desk, to signed-in people');
 const vault = text('apps/vault/src/index.js'), cfg = text('apps/vault/wrangler.jsonc');
 ok(/"\/videos\/\*"/.test(cfg) && vault.indexOf("if (!reader) return fail(") > 0 && vault.indexOf("if (!reader) return fail(") < vault.indexOf('await serveVideo('), 'VAult’s videos go through the Worker, after the sign-in check');
 // parts

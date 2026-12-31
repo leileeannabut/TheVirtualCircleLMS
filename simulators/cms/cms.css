@@ -77,3 +77,8 @@
 @media(prefers-reduced-motion:reduce){#cc-toast{transition:none;}}
 .cc-table td.when{white-space:nowrap;} .cc-task-in::after{content:'';display:block;height:64px;}   /* (room for the Help button) */
 @media(max-width:1060px){.cc-task-in::after{display:none;}}
+
+.cc-next { margin: 12px 0; padding: 12px 14px; border-left: 4px solid #b45309; border-radius: 0 10px 10px 0; background: #fff7e6; color: #0f1b4d; }
+.cc-next.good { border-left-color: #127a52; background: #e9f8f0; }
+.cc-next b { display: block; font-size: 13px; }
+.cc-next p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; }

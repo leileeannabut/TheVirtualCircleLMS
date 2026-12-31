@@ -1,7 +1,7 @@
 // 🎁 The launch promo and referrals, on the page (functions/api/promo.js, rules in functions/_promo.js).
 // window.VCPromo = {
 //   ref()                 the referral code this browser came in with (?ref=CODE on any page, kept until it is used)
-//   banner(el)            the landing page's launch banner (no sign-in needed): "VA Foundations free for the first 50…"
+//   banner(el)            the landing page's launch banner (no sign-in needed): "<the Suite> free for the first 50…"
 //   join()                a signed-in trainee who came through a referral link: link them to their referrer (once)
 //   mount(el, onChange)   the trainee's 🤝 Refer & earn card: their link, their progress, their rewards
 //   claim(item)           take a Suite that is free for them (a launch slot or a free reward) → { label }
@@ -42,7 +42,7 @@
             const l = d && d.launch;
             if (!l || !l.on) { el.hidden = true; return; }
             style(); el.hidden = false; el.className = 'vp-banner'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Launch promo');
-            el.innerHTML = `<span>🚀 <b>Launch promo:</b> the VA Foundational Suite is <b>FREE</b> for the first ${esc(l.slots)} members</span>
+            el.innerHTML = `<span>🚀 <b>Launch promo:</b> the ${esc(l.name)} is <b>FREE</b> for the first ${esc(l.slots)} members</span>
                 <span class="vp-left">${esc(l.left)} slot${l.left === 1 ? '' : 's'} left · ends in ${esc(left(l.endsAt))}</span><a href="/registration.html">Claim my free slot &rarr;</a>`;
         } catch (e) { el.hidden = true; }
     }

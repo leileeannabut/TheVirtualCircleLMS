@@ -28,13 +28,13 @@
     // the lesson player. Each opens signed in from the Portal's own session and saves its result to the trainee's record and,
     // with ?program=, to that course's store (see the README's "Whose results").
     const PT = window.VC_PRACTICE_TOOLS || { TOOLS: {}, hrefOf: () => '', labelOf: () => 'Practice tool' };
-    const practiceHref = (p, track) => PT.hrefOf(p, track);
+    const practiceHref = (p, track, slug) => PT.hrefOf(p, track, slug);
     const toolLabel = (p) => PT.labelOf(p);
     // [{lesson, n (the lesson's number in the track), p (the activity), href}] in teaching order, only for usable links
     function activitiesOf(list) {
         const out = [];
         list.forEach((d, i) => (Array.isArray(d.practice) ? d.practice : []).forEach((p) => {
-            const href = p && practiceHref(p, d.track);
+            const href = p && practiceHref(p, d.track, d.slug);
             if (href) out.push({ lesson: d, n: i + 1, p, href });
         }));
         return out;
@@ -58,7 +58,7 @@
     }
     function lessonsFor(trackKey) {
         return (index || []).filter((d) => d.track === trackKey)
-            .sort((a, b) => String(a.title).localeCompare(String(b.title), undefined, { numeric: true }));
+            .sort((a, b) => (a.order || 0) - (b.order || 0) || String(a.title).localeCompare(String(b.title), undefined, { numeric: true }));
     }
     function countFor(trackKey) { return lessonsFor(trackKey).length; }
 
@@ -93,9 +93,9 @@
                 out.push(`<h3 class="vl-part">${named ? '' : `<span>Part ${part}</span>`}${esc(s.title)}</h3>${s.subtitle ? `<p class="vl-sub">${esc(s.subtitle)}</p>` : ''}${body}${notes}`);
             } else if (layout === 'practice') {
                 // 🧪 the Practical: what to do, and the tool it is worked in
-                const href = s.practice ? practiceHref(s.practice, d.track) : '';
+                const href = s.practice ? practiceHref(s.practice, d.track, d.slug) : '';
                 out.push(`<section class="vl-point vl-practical"><h4>🧪 ${esc(s.title || 'Practical')}</h4>${body}${notes}${href
-                    ? `<p><a class="vl-btn gold" href="${esc(href)}">Open ${esc(toolLabel(s.practice))} &rarr;</a></p>` : ''}</section>`);
+                    ? `<p><a class="vl-btn gold" target="_blank" rel="noopener" href="${esc(href)}">Open ${esc(toolLabel(s.practice))} &rarr;</a></p>` : ''}</section>`);
             } else if (layout === 'kc') {
                 out.push(`<section class="vl-point vl-practical"><h4>✅ ${esc(s.title || 'Knowledge Check')}</h4>${body}<p class="vl-p">Take it from the slides: <b>Back to slides</b>, then <b>Start the Knowledge Check</b>. Your score is saved to your record.</p></section>`);
             } else {

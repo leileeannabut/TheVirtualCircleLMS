@@ -1,4 +1,4 @@
-import { json, logActivity, hashPassword, isUsernameTombstoned, MASTER_USERNAME, usernameTaken, originAllowed, getSiteState, newAccountState, connectionKey, nameKey, emailKey } from '../_utils.js';
+import { json, logActivity, SESSION_MAX_SECONDS, hashPassword, isUsernameTombstoned, MASTER_USERNAME, usernameTaken, originAllowed, getSiteState, newAccountState, createSessionToken, sessionCookie, upsertSessionHeartbeat, buildFullName, googleRequired, connectionKey, nameKey, emailKey } from '../_utils.js';
 
 // Eight characters or more, and whatever characters they want. The rule used to be letters and digits ONLY
 // (and at least one of each), which quietly refused the password most people and every password manager
@@ -296,6 +296,20 @@ export async function onRequestPost({ request, env, waitUntil }) {
             await mail.runLearnerMail(env, growth.baseUrl(await growth.getSettings(env.TRAINING_DB), request), { only: username, sendTimeoutMs: 20000 });
         })()
             .catch((e) => console.error('welcome email', e)));
+    }
+    // 🔓 Signed in at once: the password was typed twice a moment ago, so asking for it a third time only loses people (sign-ups
+    // that never came back). The same session a sign-in gives (api/login.js). If anything here fails, or the site asks for a
+    // Google account first, the page sends them to the sign-in page as before.
+    if (letIn && env.SESSION_SECRET && !googleRequired(env)) {
+        try {
+            const made = await db.prepare(`SELECT * FROM users WHERE username = ?`).bind(username).first();
+            const fullName = buildFullName(made);
+            const cookie = sessionCookie(await createSessionToken({ sub: made.id, username, batchId: made.batch_id, userType, fullName }, env.SESSION_SECRET), SESSION_MAX_SECONDS);
+            await upsertSessionHeartbeat(db, { username, fullName, batchId: made.batch_id, userType });
+            await logActivity(db, username, made.batch_id, 'login', 'at sign-up');
+            await (await import('../_last-active.js')).touchLastActive(db, username, { force: true });
+            return json({ success: true, status: state.status, canSignIn: true, signedIn: true, user: { username, fullName, userType, batchId: made.batch_id } }, 200, { 'Set-Cookie': cookie });
+        } catch (e) { console.error('signed in at sign-up', e); }
     }
     // status tells the page what to say next: 'Approved' = sign in now; 'Pending' = an administrator checks it first.
     return json({ success: true, status: state.status, canSignIn: letIn });

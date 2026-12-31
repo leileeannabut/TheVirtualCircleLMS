@@ -207,19 +207,46 @@
    "rubric": [
     {
      "criterion": "Gives three different cases, with made-up families",
-     "points": 6
+     "points": 6,
+     "keywords": [
+      "test",
+      "normal",
+      "family",
+      "example.com",
+      "parent"
+     ]
     },
     {
      "criterion": "Gives a clear expected result for each",
-     "points": 6
+     "points": 6,
+     "keywords": [
+      "expected",
+      "one row",
+      "no email",
+      "within"
+     ]
     },
     {
      "criterion": "Includes a missing email, a duplicate or an unknown subject",
-     "points": 4
+     "points": 4,
+     "keywords": [
+      "missing",
+      "twice",
+      "again",
+      "duplicate",
+      "no email",
+      "unknown"
+     ]
     },
     {
      "criterion": "Is clear enough for somebody else to run",
-     "points": 4
+     "points": 4,
+     "keywords": [
+      "1)",
+      "2)",
+      "3)",
+      "expected"
+     ]
     }
    ],
    "model": "1) Normal: Test Parent One, test1@example.com, Math. Expected: one row, Math email within 5 minutes.\n2) Missing: Test Parent Two, no email address, Reading. Expected: no email. The form appears in \"Needs a person\", and I get a message.\n3) Tricky: Test Parent One sends the form again with a different phone number. Expected: still one row, with the new number. No second welcome email."

@@ -4,7 +4,7 @@ from kokoro_onnx import Kokoro
 part,of=int(sys.argv[1]),int(sys.argv[2])
 so=ort.SessionOptions();so.intra_op_num_threads=1
 k=Kokoro.from_session(ort.InferenceSession('models/kokoro-v1.0.onnx',so,providers=['CPUExecutionProvider']),'models/voices-v1.0.bin')
-SAY=[(r'\bHIPAA\b','hippa'),(r'\bVAult\b','the vault'),(r'\bin the vault\b','in the vault'),(r'\bERISA\b','eh-rissa'),(r'\bTRICARE\b','try-care'),(r'\bLawmatics\b','law-matics'),(r'\bClio\b','Clee-oh'),(r'\bVAs\b','V A\'s'),(r'\bMED\b','med'),(r'\bVA\b','V A'),(r'\bUM\b','U M'),(r'\bPDF\b','P D F'),(r'\bMRI\b','M R I')]
+SAY=[(r'\bHIPAA\b','hippa'),(r'\bVAult\b','the vault'),(r'\bin the vault\b','in the vault'),(r'\bERISA\b','eh-rissa'),(r'\bTRICARE\b','try-care'),(r'\bLawmatics\b','law-matics'),(r'\bClio\b','Clee-oh'),(r'\bVAs\b','V A\'s'),(r'\bMED\b','med'),(r'\bVA\b','V eigh'),(r'\bUM\b','U M'),(r'\bPDF\b','P D F'),(r'\bMRI\b','M R I')]
 lines=sorted({s for v in json.load(open('v.json')) for c in v['scenes'] for s in c['say']})
 for i,s in enumerate(lines):
     if i%of!=part: continue

@@ -6,53 +6,102 @@
  "slides": [
   {
    "layout": "cover",
-   "kicker": "VA Foundations",
-   "title": "Google Workspace Mastery",
-   "subtitle": "Drive, Docs & Sharing",
+   "kicker": "VA Foundations · Lesson 3",
+   "title": "The Stranger in the Folder",
+   "art": {
+    "who": "dana",
+    "mood": "worried"
+   },
+   "subtitle": "Google Drive, Docs and Slides: eleven files called “final”, and one visitor who shouldn’t be there",
    "blocks": [],
-   "notes": "Welcome to VA Foundations 3, the second lesson of the Google Workspace Mastery module. In the last lesson you took control of a client's inbox and calendar. Now we move to where a business keeps its work: Google Drive, Google Docs and Google Slides. Almost every U.S. client you support, whether an online store, a real estate team, a coaching business or a small law firm, stores contracts, proposals, invoices, listings and customer files in Drive. If those files are messy, nobody can find anything. If they are shared carelessly, private information can leak to the wrong person. By the end of this lesson you will be able to build a clean folder system, share files safely, collaborate in Docs with comments and suggestions, and create simple, professional slides. Open your practice Google account in a browser so you can follow each step as you go."
+   "part": "The folder",
+   "notes": "Welcome to lesson three. Last time, Mia found the one email that couldn't wait. Now Dana needs the signed Rivera agreement for court, and there are eleven copies called final. And a company that she's never heard of has been reading that folder. By the end of this lesson you'll be able to organize a client's Drive, share files with the right level of access, work in Google Docs without stepping on anyone's words, and build a basic set of slides. And you'll know how the stranger got in."
   },
   {
    "layout": "content",
-   "kicker": "Google Workspace Mastery",
-   "title": "Objective",
+   "kicker": "The mystery",
+   "title": "Who Is Blue Pine?",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "the-stranger-in-the-folder",
+     "title": "Eleven files, and one visitor"
+    }
+   ],
+   "notes": "Watch the story first. It's about two and a half minutes long. When it asks how the stranger got in, stop and take a guess."
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "How Did They Get In?",
+   "ask": "A company called Blue Pine has been reading the Rivera folder. Dana has never heard of them, and she never gave them access.",
+   "options": [
+    {
+     "text": "Somebody stole Dana’s password",
+     "say": "Hold on to that. It happens. But a thief doesn’t usually write you a polite email."
+    },
+    {
+     "text": "Somebody left a laptop open",
+     "say": "Hold on to that. Dana works alone, and she was at her desk all day."
+    },
+    {
+     "text": "Somebody was given the way in, and passed it on",
+     "say": "Hold on to that. If so, who gave it to them?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So how did Blue Pine get into the folder? Did somebody steal a password? Did somebody leave a laptop open? Or was somebody given the way in, and passed it on? Choose one. You'll know by the end.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "kicker": "Drive, Docs & Slides",
+   "title": "Your Case File",
    "blocks": [
     {
      "type": "p",
-     "text": "By the end of this lesson you will be able to organize a client's Google Drive, share files with the right level of access, collaborate in Google Docs using comments, suggestions and version history, and build a basic Google Slides presentation."
+     "text": "Five clues explain the eleven files, and the stranger."
     },
-    {
-     "type": "callout",
-     "text": "Goal: anyone on the client's team can find the right file in under a minute, and no one can open a file they should not."
-    }
-   ],
-   "notes": "Here is what this lesson is for. Clients rarely ask a VA to organize Drive in those words. Instead they say things like: I can never find the latest version of our price list, or, why can my old contractor still open our customer spreadsheet? Both problems come from poor Drive habits. You will learn to fix them. You already know basic document formatting, spacing, headers and footers, spell check and find and replace from the Documents and Spreadsheets lesson, so we will not repeat that here. Instead, we focus on the Google-specific features that make teamwork smooth and safe: Drive structure, sharing, comments, suggesting mode, version history, templates, smart chips, file conversion, e-signatures and Slides. Keep the goal on this slide in mind: findable and safe."
-  },
-  {
-   "layout": "content",
-   "kicker": "Google Workspace Mastery",
-   "title": "Agenda",
-   "blocks": [
     {
      "type": "list",
      "items": [
-      "Part 1: Google Drive foundations: My Drive, Shared drives, folders, naming, search, offline",
-      "Part 2: Sharing and permissions: roles, link sharing, ownership, version history",
-      "Part 3: Collaborating in Docs: comments, assignments, suggesting mode",
-      "Part 4: Structure and speed: headings, outline, templates, smart chips, conversion, e-signatures",
-      "Part 5: Google Slides basics",
-      "Practice Activity, Self-Check and Key Takeaways"
+      "1. What should a file be called, and where does it live?",
+      "2. What does a shared link really do?",
+      "3. How much access is enough?",
+      "4. How do you change someone else’s words?",
+      "5. What makes a document final?"
      ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
     }
    ],
-   "notes": "Here is the road map. Part 1 covers how Drive is organized and how to build a folder system a whole team can follow, including a naming convention that keeps files in order. Part 2 is the most important for protecting your clients: who can see and edit files, what link sharing really means, how ownership works, and how to recover older versions. Part 3 and Part 4 go beyond the basics of Google Docs: commenting, assigning tasks, suggesting edits, using headings and the outline, templates, smart chips, and converting files to and from Word and PDF. Part 5 introduces Google Slides. At the end you will complete a practice activity on your own and check yourself with a short quiz. Go at your own pace, and pause to practise after each part."
+   "notes": "Here's your case file. What should a file be called, and where does it live? What does a shared link really do? How much access is enough? How do you change someone else's words? And what makes a document final? Five questions, five clues. The lights at the bottom turn green as you find them."
   },
   {
-   "layout": "section",
-   "kicker": "Google Workspace Mastery",
-   "title": "Part 1: Google Drive Foundations",
-   "blocks": [],
-   "notes": "Let's start with Google Drive itself. Open drive.google.com. On the left you will see New, Home, My Drive, possibly Shared drives, Shared with me, Recent, Starred, Spam, Trash and Storage. Understanding where files live, and who owns them, is the foundation for everything else in this lesson. A VA who understands this can clean up years of chaos for a client in a few days, which is one of the most visible and appreciated things you can do."
+   "layout": "scene",
+   "kicker": "Drive, Docs & Slides",
+   "title": "Eleven Files Called “Final”",
+   "place": "Manila · Wednesday, 11:05 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "final.pdf. final2.pdf. Final NEW. final (use this one). The hearing is tomorrow, and only one of them has Mr. Rivera’s signature."
+    }
+   ],
+   "notes": "It's Wednesday night in Manila, and Wednesday morning in Texas. The hearing is tomorrow. Mia opens the Rivera folder and finds final, final two, final new, and final, use this one. Eleven files, and only one of them is signed. Nobody did this on purpose. It's what happens when there's no system. So before the stranger, let's fix the folder.",
+   "say": [
+    {
+     "who": "dana",
+     "text": "I think it’s “final (use this one)”. Or was that the old one?"
+    }
+   ],
+   "part": "Clue 1: One file, one home, one name"
   },
   {
    "layout": "content",
@@ -193,6 +242,29 @@
    "notes": "File names are how people find things, so a consistent naming convention is worth more than any clever folder. Start with the date written year, month, day, with leading zeros, such as 2026-12-09. Why year first? Because computers sort names alphabetically, and a year-first date sorts correctly in time order. If you write 12-09-2026, December files from different years get mixed together. After the date, add the client or project, then the document type, then the status, like DRAFT or SIGNED. Americans usually write dates as month, day, year in letters and emails, which is fine in documents, but use year first in file names. The classic mistake is names like Final, Final2 and Final FINAL, which tell nobody which version is current. Write the convention into a short Read Me document in the Admin folder so the whole team follows it."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "What Would You Call It?",
+   "ask": "You’ve found it: the Rivera purchase agreement, signed on December 9, 2026. Which name will still make sense in a year?",
+   "options": [
+    {
+     "text": "final signed Rivera (REAL).pdf",
+     "say": "It’s clear today. By next month there’ll be a “final signed Rivera (REAL) 2”."
+    },
+    {
+     "text": "2026-12-09 - Rivera - Purchase Agreement - SIGNED.pdf",
+     "say": "Date, client, document, status. The files sort themselves, and nobody has to open it to know what it is.",
+     "ok": true
+    },
+    {
+     "text": "12-9 agreement.pdf",
+     "say": "Whose agreement? And is that December 9 or 12 September? Put the year first, and the client’s name."
+    }
+   ],
+   "blocks": [],
+   "notes": "Mia has opened all eleven, and she's found the one with the signature. It was signed on December ninth. What should she call it, so that it still makes sense in a year?"
+  },
+  {
    "layout": "content",
    "kicker": "Google Drive Foundations",
    "title": "Worked Example: Cleaning Up a Messy Folder",
@@ -294,43 +366,36 @@
      "text": "Brownout plan: turn offline on before you need it, for the files you will work on today."
     }
    ],
-   "notes": "Power interruptions and unstable internet are real for many remote workers in the Philippines. Google Drive has an offline mode that lets you keep working on Docs, Sheets and Slides without a connection. Turn it on in Drive settings under Offline. It works in the Chrome or Edge browser with the Google Docs Offline extension installed. Recently opened files are often available automatically, but for important files, right-click and choose Make available offline. When your internet returns, your changes sync back to the cloud. The catch: you must set this up before the outage, not during it. Also, only turn on offline access on your own secure work computer, never on a shared or public computer, because offline files are stored on that device. Check your client's rules too; some businesses do not allow offline copies of sensitive files."
+   "notes": "Power interruptions and unstable internet are real for many remote workers in the Philippines. Google Drive has an offline mode that lets you keep working on Docs, Sheets and Slides without a connection. Turn it on in Drive settings under Offline. It works in the Chrome or Edge browser with the Google Docs Offline extension installed. Recently opened files are often available automatically, but for important files, right-click and choose Make available offline. When your internet returns, your changes sync back to the cloud. The catch: you must set this up before the outage, not during it. Also, only turn on offline access on your own secure work computer, never on a shared or public computer, because offline files are stored on that device. Check your client's rules too; some businesses do not allow offline copies of sensitive files.",
+   "clue": 1
   },
   {
-   "layout": "section",
-   "kicker": "Google Workspace Mastery",
-   "title": "Part 2: Sharing and Permissions",
-   "blocks": [],
-   "notes": "Now we come to the most important part of this lesson. Every time you click Share, you decide who can see a business's information. A customer list, a signed contract, a payroll sheet, a client's medical or financial information: if the wrong person sees these, the business can lose customers, face legal problems or lose trust. A VA who shares carefully is a VA who keeps clients. Let's look at the roles, link sharing, ownership and version history."
-  },
-  {
-   "layout": "content",
-   "kicker": "Sharing and Permissions",
-   "title": "Viewer, Commenter, Editor",
+   "layout": "scene",
+   "kicker": "Drive, Docs & Slides",
+   "title": "“Was This Meant for Us?”",
+   "place": "Texas · 9:20 AM",
+   "art": {
+    "who": "dana",
+    "mood": "worried"
+   },
    "blocks": [
     {
-     "type": "cards",
-     "items": [
-      {
-       "title": "Viewer",
-       "text": "Can open and read. Cannot change or comment."
-      },
-      {
-       "title": "Commenter",
-       "text": "Can read and add comments or suggestions. Cannot change the text directly."
-      },
-      {
-       "title": "Editor",
-       "text": "Can change everything, and by default can share the file with others."
-      }
-     ]
-    },
-    {
-     "type": "callout",
-     "text": "Give the lowest role that does the job. Most outsiders need Viewer or Commenter."
+     "type": "p",
+     "text": "The email from Blue Pine is short and polite. They print documents for other companies. They have never worked for Dana."
     }
    ],
-   "notes": "When you click Share on a file or folder, you add people and choose a role. A Viewer can only read. A Commenter can read, leave comments and, in Docs, make suggestions that the owner accepts or rejects. An Editor can change anything, delete content, and by default can share the file with more people. Think about who really needs what. A customer reviewing a proposal needs Commenter, so they can ask questions but cannot rewrite your prices. A bookkeeper who updates an invoice tracker needs Editor on that one sheet, not on the whole Finance folder. Remember that sharing a folder shares everything inside it, including files added later. A common mistake is giving Editor to everyone because it seems friendlier. That is how important documents get changed or deleted by accident. Start small; you can always give more access later."
+   "notes": "The file is found, and Dana can breathe again. Then she reads the other email. It's from a company called Blue Pine. They print documents for other companies, and they've never worked for Dana. They're asking a polite question, and it makes her stomach drop. So let's look at how a folder is shared.",
+   "say": [
+    {
+     "who": "dana",
+     "text": "They wrote: “We received your Rivera folder. Was this meant for us?”"
+    },
+    {
+     "who": "mia",
+     "text": "I’m looking at the sharing settings now."
+    }
+   ],
+   "part": "Clue 2: What a link really does"
   },
   {
    "layout": "content",
@@ -362,6 +427,83 @@
    "notes": "At the bottom of the Share window is General access. Restricted means only the people listed can open the file, and they must be signed in with that email. On a business Workspace account you may also see the company name, which lets anyone in that organization open it. Anyone with the link means exactly that: whoever has the link can open it, no questions asked. Links get forwarded, pasted into chats, and saved in old emails. If a contract, a customer list or a client's personal details are set to anyone with the link, the business has lost control of who sees them. Anyone with the link is fine for things meant to be public, like a free guide or a product photo folder for an influencer. For anything confidential, keep it Restricted and add people by email. Check this setting every time you share."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Which Setting Is It?",
+   "ask": "You want Ms. Lee, and nobody else, to open a client’s agreement. What do you choose under General access?",
+   "options": [
+    {
+     "text": "Anyone with the link. You’ll only send the link to her.",
+     "say": "You send it to one person. She can send it to a hundred. The link doesn’t know the difference."
+    },
+    {
+     "text": "Restricted, and add her email address",
+     "say": "Now it opens for her, when she’s signed in. If the link is forwarded, it opens for nobody else.",
+     "ok": true
+    },
+    {
+     "text": "Anyone with the link, as a Viewer. She can’t change it.",
+     "say": "Viewer stops changes. It doesn’t stop reading, and reading is the problem here."
+    }
+   ],
+   "blocks": [],
+   "notes": "You want Ms. Lee, and nobody else, to open a client's agreement. Which setting do you choose? Take a moment with the third one. It sounds safe.",
+   "clue": 2
+  },
+  {
+   "layout": "content",
+   "kicker": "Sharing and Permissions",
+   "title": "Viewer, Commenter, Editor",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Viewer",
+       "text": "Can open and read. Cannot change or comment."
+      },
+      {
+       "title": "Commenter",
+       "text": "Can read and add comments or suggestions. Cannot change the text directly."
+      },
+      {
+       "title": "Editor",
+       "text": "Can change everything, and by default can share the file with others."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Give the lowest role that does the job. Most outsiders need Viewer or Commenter."
+    }
+   ],
+   "notes": "So that's who can open the door. The next question is what they can do once they're inside. When you click Share on a file or folder, you add people and choose a role. A Viewer can only read. A Commenter can read, leave comments and, in Docs, make suggestions that the owner accepts or rejects. An Editor can change anything, delete content, and by default can share the file with more people. Think about who really needs what. A customer reviewing a proposal needs Commenter, so they can ask questions but cannot rewrite your prices. A bookkeeper who updates an invoice tracker needs Editor on that one sheet, not on the whole Finance folder. Remember that sharing a folder shares everything inside it, including files added later. A common mistake is giving Editor to everyone because it seems friendlier. That is how important documents get changed or deleted by accident. Start small; you can always give more access later.",
+   "part": "Clue 3: How much access is enough?"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "A Translator Needs the File",
+   "ask": "Ms. Lee will translate one page. Dana wants to see her notes, but nobody should change the original. What role do you give her?",
+   "options": [
+    {
+     "text": "Editor, so that she isn’t slowed down",
+     "say": "An editor can change everything, and can share it with others by default. That’s far more than one page of notes needs."
+    },
+    {
+     "text": "Commenter",
+     "say": "She can read, and leave notes and suggestions. The original stays as it is.",
+     "ok": true
+    },
+    {
+     "text": "Viewer",
+     "say": "Close. But a viewer can’t leave notes, so she’d make her own copy, and you’d be back to eleven files."
+    }
+   ],
+   "blocks": [],
+   "notes": "Ms. Lee is going to translate one page. Dana wants to see her notes, but nobody should change the original. Viewer, commenter, or editor?"
+  },
+  {
    "layout": "content",
    "kicker": "Sharing and Permissions",
    "title": "A Safe-Sharing Checklist",
@@ -384,32 +526,6 @@
     }
    ],
    "notes": "Use this checklist every time until it becomes automatic. First, confirm it is the right file; sharing last year's price list causes confusion. Second, ask whether you are sharing one file or a whole folder, because a folder shares everything in it. Third, check General access is Restricted for anything private. Fourth, choose the lowest role. Fifth, check the email address letter by letter; autocomplete can suggest a different person with a similar name. Sixth, on some Workspace plans you can set an access expiration date, which is useful for contractors and short projects. Finally, many VAs keep a simple access log in a sheet so the client knows who can open what. A real-world example: a real estate VA shares a closing folder with a buyer's agent and accidentally includes the seller's bank details. A ten-second check prevents that."
-  },
-  {
-   "layout": "content",
-   "kicker": "Sharing and Permissions",
-   "title": "Scenario: The Wrong Link Was Sent",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "You shared a folder with a vendor using \"Anyone with the link\". It turns out the folder also holds client contracts."
-    },
-    {
-     "type": "list",
-     "items": [
-      "1. Right away: change General access to Restricted",
-      "2. Remove anyone who shouldn't have access",
-      "3. Check the folder's activity (Details, Activity) for who opened files",
-      "4. Tell your client what happened, what you fixed, and when, in one clear message",
-      "5. Share only the specific file the vendor needs, by name"
-     ]
-    },
-    {
-     "type": "callout",
-     "text": "Fix it first, then tell the client honestly. Hiding a sharing mistake is worse than the mistake."
-    }
-   ],
-   "notes": "Mistakes happen, so let's practise the recovery. You shared a folder with a vendor using Anyone with the link, then realize the folder also holds client contracts. First, right away, change General access to Restricted, which stops the link from working for anyone not added by name. Second, remove anyone who shouldn't be there. Third, open the folder's details and check the activity, so you know whether files were opened. Fourth, tell your client: what happened, what you fixed, and when. Keep it short and honest. Fifth, share only the file the vendor actually needs, by name. Hiding a sharing mistake does far more damage than the mistake itself; clients trust VAs who report and fix."
   },
   {
    "layout": "content",
@@ -481,14 +597,48 @@
      ]
     }
    ],
-   "notes": "Google saves Docs, Sheets and Slides automatically, and keeps a history of changes. Open File, Version history, See version history to see who changed what and when, and to restore an earlier version if something went wrong. You can also name a version, such as Sent to client 2026-12-09, so it is easy to find later. For uploaded files like PDFs or Word documents, use Manage versions, found under the file's information options, to upload an updated file that replaces the old one but keeps the same link. That way, people who already have the link always see the latest version; older uploaded versions are usually kept for a limited time unless you choose to keep them. Deleted files go to Trash and are removed permanently after 30 days. A common mistake is emptying Trash to tidy up, which removes the safety net."
+   "notes": "Google saves Docs, Sheets and Slides automatically, and keeps a history of changes. Open File, Version history, See version history to see who changed what and when, and to restore an earlier version if something went wrong. You can also name a version, such as Sent to client 2026-12-09, so it is easy to find later. For uploaded files like PDFs or Word documents, use Manage versions, found under the file's information options, to upload an updated file that replaces the old one but keeps the same link. That way, people who already have the link always see the latest version; older uploaded versions are usually kept for a limited time unless you choose to keep them. Deleted files go to Trash and are removed permanently after 30 days. A common mistake is emptying Trash to tidy up, which removes the safety net.",
+   "clue": 3
   },
   {
-   "layout": "section",
-   "kicker": "Google Workspace Mastery",
-   "title": "Part 3: Collaborating in Docs",
+   "layout": "scene",
+   "kicker": "Drive, Docs & Slides",
+   "title": "A Sentence That Isn’t Right",
+   "place": "Manila · 11:48 PM",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "While she’s in the folder, Mia sees a mistake in a letter that Dana wrote. A date is missing, and one sentence is hard to follow."
+    }
+   ],
+   "notes": "While she's in the folder, Mia opens a letter that Dana wrote for the hearing. There's a date missing, and one sentence is hard to follow. She could fix it in ten seconds. Should she?",
+   "part": "Clue 4: Someone else’s words"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Do You Fix It?",
+   "ask": "The letter goes out under Dana’s name. You know how to make the sentence better. What do you do?",
+   "options": [
+    {
+     "text": "Rewrite it. She’ll be glad.",
+     "say": "Dana would sign words that she hasn’t seen. In a law firm, one changed word can matter a great deal."
+    },
+    {
+     "text": "Suggest the change, and ask about the date in a comment",
+     "say": "She sees exactly what changed, and accepts it with one click. And you didn’t guess the date.",
+     "ok": true
+    },
+    {
+     "text": "Say nothing. It isn’t your letter.",
+     "say": "You noticed something useful. Keeping it to yourself doesn’t help Dana."
+    }
+   ],
    "blocks": [],
-   "notes": "You already know how to format a document. Now let's learn how teams work together in Google Docs. Remote teams rarely sit in the same room, so they review and discuss documents through comments, assignments and suggestions right inside the file. When you use these features well, your client can review your work in minutes, and every decision is recorded in the document itself instead of being lost in chat messages."
+   "notes": "The letter goes out under Dana's name, and you know how to make it better. Do you rewrite it, suggest it, or say nothing?"
   },
   {
    "layout": "content",
@@ -606,14 +756,25 @@
      ]
     }
    ],
-   "notes": "Version history is your safety net in Docs. Open it from the File menu or with the keyboard shortcut. On the right you see a list of versions by date and time, and the changes made by each person are highlighted in their colour. You can name important versions, for example Approved by client, so you can find them quickly; there is also an option to show only named versions. If someone deletes a section by accident, open history, find the version before the mistake, and click Restore this version. Restoring does not erase the newer versions; they remain in the history, so you can always go back. You can also make a copy of an old version to compare. A common mistake is panicking and retyping lost work from memory, when version history could restore it exactly in seconds."
+   "notes": "Version history is your safety net in Docs. Open it from the File menu or with the keyboard shortcut. On the right you see a list of versions by date and time, and the changes made by each person are highlighted in their colour. You can name important versions, for example Approved by client, so you can find them quickly; there is also an option to show only named versions. If someone deletes a section by accident, open history, find the version before the mistake, and click Restore this version. Restoring does not erase the newer versions; they remain in the history, so you can always go back. You can also make a copy of an old version to compare. A common mistake is panicking and retyping lost work from memory, when version history could restore it exactly in seconds.",
+   "clue": 4
   },
   {
-   "layout": "section",
-   "kicker": "Google Workspace Mastery",
-   "title": "Part 4: Structure and Speed in Docs",
-   "blocks": [],
-   "notes": "Next we look at the features that make documents easier to navigate and faster to create. Long documents like standard operating procedures, onboarding guides and proposals become easy to use when they have proper headings and an outline. Templates and smart chips save time, and knowing how to convert between Google Docs, Microsoft Word and PDF lets you work with any client or partner. We will finish this part with the basics of electronic signatures."
+   "layout": "scene",
+   "kicker": "Drive, Docs & Slides",
+   "title": "Ready for Court",
+   "place": "Manila · Thursday, 12:20 AM",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Dana needs three things before the hearing: a letter with a clear outline, the agreement as a PDF, and a signature that isn’t Mia’s to give."
+    }
+   ],
+   "notes": "Past midnight now. Dana needs three things before the hearing. A letter that's easy to find your way around. The agreement, in the right format. And one more signature. Let's do them in order.",
+   "part": "Clue 5: What makes it final"
   },
   {
    "layout": "content",
@@ -711,27 +872,28 @@
    "notes": "Your clients and their partners will not all use Google. You need to move smoothly between formats. To send a Google Doc to someone who uses Microsoft Word, choose File, Download, Microsoft Word. For a final version that should not be changed, such as an invoice or a signed agreement, download as PDF. When someone sends you a Word file, you can open it from Drive and edit it in Office editing mode, keeping it as a Word file, or use File, Save as Google Docs to create a Google version. You can even open a PDF with Google Docs to turn it into editable text, but tables and layouts often break, so check carefully. A common mistake is converting a client's Word contract to Google Docs and sending it back with changed formatting. If the client works in Word, keep the file in Word format."
   },
   {
-   "layout": "content",
-   "kicker": "Structure and Speed in Docs",
-   "title": "Common Mistakes in Drive and Docs",
-   "blocks": [
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "One Signature Is Missing",
+   "ask": "Dana is driving. A form needs her signature in ten minutes. She says, “Just sign it for me, you have my signature on file!” What do you do?",
+   "options": [
     {
-     "type": "list",
-     "items": [
-      "Keeping client files in your own My Drive",
-      "Sharing a whole folder when one file was needed",
-      "\"Anyone with the link\" for sensitive files",
-      "Downloading copies and editing them, so versions split",
-      "Deleting instead of moving, then the trash empties after 30 days",
-      "Sending an editable Doc when a PDF was needed"
-     ]
+     "text": "Paste her signature. She asked you to.",
+     "say": "You’d be signing a legal form as somebody else. A busy client’s yes doesn’t make that all right."
     },
     {
-     "type": "callout",
-     "text": "One file, in the client's Drive, shared with the fewest people, at the lowest role that works."
+     "text": "Send it to her phone as a signature request, and call to say that it’s there",
+     "say": "You prepare it, you send it, and she signs it. It takes her thirty seconds when she’s parked.",
+     "ok": true
+    },
+    {
+     "text": "Sign your own name, and explain later",
+     "say": "Then it’s signed by the wrong person, and it may be refused."
     }
    ],
-   "notes": "Here are the mistakes we see most. Keeping client files in your own My Drive: if you leave, the files leave with you. Keep them in the client's Shared drive or account. Sharing a whole folder when one file was needed. Using Anyone with the link for sensitive files. Downloading a copy, editing it and re-uploading it, so there are now two versions and nobody knows which is right. Deleting instead of moving: Google Drive empties the trash after thirty days. And sending an editable Doc when the client wanted a PDF the other side can't change. The rule that avoids all of these: one file, in the client's Drive, shared with the fewest people, at the lowest role that works."
+   "blocks": [],
+   "notes": "Dana is driving, and a form needs her signature in ten minutes. She says, just sign it for me, you have my signature on file. What do you do?",
+   "from": "dana"
   },
   {
    "layout": "content",
@@ -755,11 +917,28 @@
    "notes": "Electronic signatures are now normal for U.S. business documents such as service agreements, rental forms and engagement letters. On some Google Workspace plans, Google Docs and Drive include an eSignature feature: you add fields for signature, initials, name and date, enter the signers' email addresses, and send a request. When everyone has signed, a completed PDF is saved to Drive. Many businesses use a separate e-signature service instead, so always use the tool your client already uses, and learn it from their instructions. Your role as a VA is to prepare the document, place fields correctly, send it to the right people, track who has signed, follow up politely, and file the signed copy using your naming convention. The rule on this slide is firm: never sign anything on behalf of your client or anyone else, even if asked casually."
   },
   {
-   "layout": "section",
-   "kicker": "Google Workspace Mastery",
-   "title": "Part 5: Google Slides Basics",
-   "blocks": [],
-   "notes": "Finally, a quick introduction to Google Slides. Clients ask VAs to make or update presentations more often than you might expect: a sales pitch, a listing presentation for a home seller, a course module for a coach, or a monthly report for a business owner. You do not need to be a designer. You need to produce clean, consistent slides that are easy to read, using the same Drive, sharing and comment skills you just learned."
+   "layout": "content",
+   "kicker": "Structure and Speed in Docs",
+   "title": "Common Mistakes in Drive and Docs",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Keeping client files in your own My Drive",
+      "Sharing a whole folder when one file was needed",
+      "\"Anyone with the link\" for sensitive files",
+      "Downloading copies and editing them, so versions split",
+      "Deleting instead of moving, then the trash empties after 30 days",
+      "Sending an editable Doc when a PDF was needed"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "One file, in the client's Drive, shared with the fewest people, at the lowest role that works."
+    }
+   ],
+   "notes": "Here are the mistakes we see most. Keeping client files in your own My Drive: if you leave, the files leave with you. Keep them in the client's Shared drive or account. Sharing a whole folder when one file was needed. Using Anyone with the link for sensitive files. Downloading a copy, editing it and re-uploading it, so there are now two versions and nobody knows which is right. Deleting instead of moving: Google Drive empties the trash after thirty days. And sending an editable Doc when the client wanted a PDF the other side can't change. The rule that avoids all of these: one file, in the client's Drive, shared with the fewest people, at the lowest role that works.",
+   "clue": 5
   },
   {
    "layout": "content",
@@ -780,7 +959,7 @@
      "text": "Consistency wins: one theme, two fonts at most, the client's brand colours."
     }
    ],
-   "notes": "In Google Slides, a theme controls fonts, colours and backgrounds for the whole presentation. Pick one when you start, or apply the client's branded template if they have one. Each slide uses a layout, such as Title slide or Title and body; choose the layout instead of drawing your own text boxes, so everything lines up. To change the style of every slide at once, use Slide, Edit theme, which opens the master and layouts. Charts inserted from Google Sheets stay linked, so you can click Update when the numbers change, which is perfect for monthly reports. The common beginner mistake is designing each slide differently, with new fonts and colours, so the deck looks messy. Another is changing the font on every slide by hand instead of once in the theme. Keep it simple and consistent."
+   "notes": "One quick favor before the end. Dana is giving a short talk next week, and she needs a few slides. In Google Slides, a theme controls fonts, colours and backgrounds for the whole presentation. Pick one when you start, or apply the client's branded template if they have one. Each slide uses a layout, such as Title slide or Title and body; choose the layout instead of drawing your own text boxes, so everything lines up. To change the style of every slide at once, use Slide, Edit theme, which opens the master and layouts. Charts inserted from Google Sheets stay linked, so you can click Update when the numbers change, which is perfect for monthly reports. The common beginner mistake is designing each slide differently, with new fonts and colours, so the deck looks messy. Another is changing the font on every slide by hand instead of once in the theme. Keep it simple and consistent."
   },
   {
    "layout": "content",
@@ -801,6 +980,144 @@
    "notes": "A good slide has one main idea and a few short points. Long paragraphs belong in the speaker notes, the box under each slide, where the presenter can read them. When it is time to present, click Slideshow; the Presenter view option shows the notes, the next slide and a timer on the presenter's screen while the audience sees only the slide. To get feedback, share the deck with Commenter access, and use comments and assignments exactly as in Docs. If the client needs to present from Microsoft PowerPoint or send a handout, use File, Download as PowerPoint or PDF. A practical example: a real estate agent asks for a listing presentation. You build it from their template, add the property photos and price, put talking points in the notes, and share it for review. A common mistake is packing ten bullet points onto one slide."
   },
   {
+   "layout": "scene",
+   "kicker": "Drive, Docs & Slides",
+   "title": "Who Opened the Door?",
+   "place": "Manila · Thursday, 12:41 AM",
+   "art": {
+    "who": "mia",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia finds the setting: “Anyone with the link”. Then she finds the day that the link was sent."
+    },
+    {
+     "type": "p",
+     "text": "It was Tuesday. And it was sent by Mia."
+    }
+   ],
+   "notes": "All five clues are found, and Mia goes back to the sharing settings. The folder is set to anyone with the link. So who sent the link? She looks through the sent mail, and there it is. Tuesday. A print shop needed one page, and somebody sent them a link to the whole folder. That somebody was Mia. The print shop was busy, so they passed the link on to another company. Blue Pine. Nobody broke in. She'd held the door open herself.",
+   "part": "The truth about Tuesday"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Nobody Knows Yet",
+   "ask": "You’re the only person who knows. What do you do first?",
+   "options": [
+    {
+     "text": "Tell Dana straight away, before you do anything else",
+     "say": "Honest, and nearly right. But the link still works while you’re typing. Close the door first. It takes ten seconds."
+    },
+    {
+     "text": "Set the folder to Restricted, then tell Dana",
+     "say": "Fix it first, then tell the client, in the same few minutes.",
+     "ok": true
+    },
+    {
+     "text": "Set it to Restricted, and say nothing. It’s fixed now.",
+     "say": "Dana has a duty to protect her client’s information. She can’t do that if she doesn’t know."
+    }
+   ],
+   "blocks": [],
+   "notes": "Nobody else knows. What do you do first?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Sharing and Permissions",
+   "title": "Scenario: The Wrong Link Was Sent",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You shared a folder with a vendor using \"Anyone with the link\". It turns out the folder also holds client contracts."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Right away: change General access to Restricted",
+      "2. Remove anyone who shouldn't have access",
+      "3. Check the folder's activity (Details, Activity) for who opened files",
+      "4. Tell your client what happened, what you fixed, and when, in one clear message",
+      "5. Share only the specific file the vendor needs, by name"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Fix it first, then tell the client honestly. Hiding a sharing mistake is worse than the mistake."
+    }
+   ],
+   "notes": "Here are the steps, in order. They work for any sharing mistake. Mistakes happen, so let's practise the recovery. You shared a folder with a vendor using Anyone with the link, then realize the folder also holds client contracts. First, right away, change General access to Restricted, which stops the link from working for anyone not added by name. Second, remove anyone who shouldn't be there. Third, open the folder's details and check the activity, so you know whether files were opened. Fourth, tell your client: what happened, what you fixed, and when. Keep it short and honest. Fifth, share only the file the vendor actually needs, by name. Hiding a sharing mistake does far more damage than the mistake itself; clients trust VAs who report and fix."
+  },
+  {
+   "layout": "write",
+   "kicker": "Your turn",
+   "title": "The Hardest Message",
+   "ask": "You are Mia. You sent the link. The folder is closed now. Tell Dana, and turn all four lights green.",
+   "to": "dana",
+   "start": "Hi Dana, ",
+   "checks": [
+    {
+     "label": "What happened",
+     "any": "link|folder|shared"
+    },
+    {
+     "label": "Your part, in plain words",
+     "any": "\\bI (sent|shared|made|gave|used|set)|my (mistake|fault|error)|mistake was mine"
+    },
+    {
+     "label": "What you’ve already fixed",
+     "any": "restrict|closed|removed|turned (it )?off|changed|locked|stopped"
+    },
+    {
+     "label": "What will be different",
+     "any": "from now|next time|in future|going forward|only (the )?(one )?file|by name|will (always|only|check)"
+    }
+   ],
+   "model": "I made a mistake on Tuesday. I sent the print shop a link to the whole Rivera folder, open to anyone who had it, and they passed it on to Blue Pine. It’s been Restricted since 12:42 AM Manila time. From now on I’ll share one file, by name.",
+   "blocks": [],
+   "notes": "This is the hardest message in the whole Suite. You're Mia, and it was your link. Tell Dana what happened. Say your part in plain words. Say what you've already fixed. And say what will be different. Don't add excuses, and don't write a long apology. Dana needs the facts, because it's her decision what her client should be told. Nothing that you type here is sent or saved.",
+   "done": "No excuses, and nothing left out. That’s how trust survives a mistake."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Drive, Docs & Slides",
+   "title": "The Answer",
+   "place": "Texas · 10:55 AM",
+   "art": {
+    "who": "dana",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Nobody stole a password. A link was open to anyone, and it was passed along."
+    },
+    {
+     "type": "p",
+     "text": "Mia told the truth in four lines, and she kept her job."
+    }
+   ],
+   "notes": "So that's the answer. Nobody stole a password. Nobody left a laptop open. A link was open to anyone, and it was simply passed along. If you guessed that somebody was given the way in, you were right. Dana called Blue Pine herself, and they deleted everything. And then she wrote to Mia. Read what she said, because it's the most important line in this lesson.",
+   "say": [
+    {
+     "who": "dana",
+     "text": "Thank you for telling me before I had to ask."
+    },
+    {
+     "who": "dana",
+     "text": "I’ve had people hide much smaller things. Let’s make one rule: files, not folders."
+    },
+    {
+     "who": "mia",
+     "text": "Files, not folders. Already in our notes."
+    }
+   ],
+   "mood": "win"
+  },
+  {
    "layout": "content",
    "kicker": "Google Workspace Mastery",
    "title": "Practice Activity",
@@ -818,7 +1135,8 @@
      ]
     }
    ],
-   "notes": "Now practise on your own. Use your personal Google account and a second email address of your own to act as the client. Imagine you are setting up Drive for a small U.S. online store that sells home goods. First, create five numbered top-level folders, such as Admin, Products, Suppliers, Orders and Marketing, and write a short Read Me document explaining your naming convention. Second, create or upload three files with year-first dates in their names. Third, share one file with your second email as Commenter and check General access is Restricted."
+   "notes": "Now set up a Drive of your own. Now practise on your own. Use your personal Google account and a second email address of your own to act as the client. Imagine you are setting up Drive for a small U.S. online store that sells home goods. First, create five numbered top-level folders, such as Admin, Products, Suppliers, Orders and Marketing, and write a short Read Me document explaining your naming convention. Second, create or upload three files with year-first dates in their names. Third, share one file with your second email as Commenter and check General access is Restricted.",
+   "part": "Practice and Knowledge Check"
   },
   {
    "layout": "content",
@@ -839,6 +1157,26 @@
     }
    ],
    "notes": "Fourth, add a shortcut to a file in a second folder. Fifth, in a Doc, use proper headings, assign a comment, make suggestions, and name a version. Finally, build a short Slides deck with notes and download it as a PDF. You are done when the checklist on the slide is true."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Workspace Mastery",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Keep business files in the client's Shared drive or account, not yours",
+      "Shallow numbered folders plus YYYY-MM-DD file names make everything findable",
+      "Share with the lowest role; keep confidential files Restricted",
+      "Shortcuts, not copies; version history, not retyping",
+      "Comment, assign and suggest instead of silently rewriting",
+      "Headings, templates and smart chips make Docs fast and navigable",
+      "Never sign on anyone's behalf"
+     ]
+    }
+   ],
+   "notes": "Before you practise, here's the whole case in seven lines. Here is what to remember. Business files belong in the client's Shared drive or the client's own account, and you transfer ownership of anything you created before you leave. A shallow, numbered folder structure and year-first file names make finding things easy for the whole team. Sharing is a security decision: use the lowest role, keep anything confidential Restricted, and review access regularly. Use shortcuts instead of duplicate copies, and use version history instead of retyping lost work. In Docs, comments, assignments and suggesting mode keep the client in control of their words. Headings, templates and smart chips make you faster and your documents easier to use. And for e-signatures, you prepare and track, but you never sign for anyone. In VA Foundations 4 we finish the module with Sheets, Forms and Meet."
   },
   {
    "layout": "practice",
@@ -887,31 +1225,41 @@
    "notes": "This is your Knowledge Check for VA Foundations 3: Google Workspace Mastery: Drive, Docs & Sharing. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
-   "layout": "content",
-   "kicker": "Google Workspace Mastery",
-   "title": "Key Takeaways",
+   "layout": "scene",
+   "kicker": "Drive, Docs & Slides",
+   "title": "One More Thing: The Number",
+   "place": "Manila · Friday, 11:15 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
    "blocks": [
     {
-     "type": "list",
-     "items": [
-      "Keep business files in the client's Shared drive or account, not yours",
-      "Shallow numbered folders plus YYYY-MM-DD file names make everything findable",
-      "Share with the lowest role; keep confidential files Restricted",
-      "Shortcuts, not copies; version history, not retyping",
-      "Comment, assign and suggest instead of silently rewriting",
-      "Headings, templates and smart chips make Docs fast and navigable",
-      "Never sign on anyone's behalf"
-     ]
+     "type": "p",
+     "text": "Dana won her hearing. Now she has a simple question: how many people who called last month never got a call back?"
+    },
+    {
+     "type": "p",
+     "text": "Her spreadsheet says zero. A woman on the phone says otherwise. That’s Lesson 4."
     }
    ],
-   "notes": "Here is what to remember. Business files belong in the client's Shared drive or the client's own account, and you transfer ownership of anything you created before you leave. A shallow, numbered folder structure and year-first file names make finding things easy for the whole team. Sharing is a security decision: use the lowest role, keep anything confidential Restricted, and review access regularly. Use shortcuts instead of duplicate copies, and use version history instead of retyping lost work. In Docs, comments, assignments and suggesting mode keep the client in control of their words. Headings, templates and smart chips make you faster and your documents easier to use. And for e-signatures, you prepare and track, but you never sign for anyone. In VA Foundations 4 we finish the module with Sheets, Forms and Meet."
-  },
-  {
-   "layout": "section",
-   "kicker": "Google Workspace Mastery",
-   "title": "Thank You",
-   "blocks": [],
-   "notes": "Thank you for completing VA Foundations 3: Drive, Docs and Sharing. You can now build a clean, safe file system for a client and collaborate in Docs and Slides like an experienced remote professional. Before moving on, finish the practice activity and keep those practice files, because you will link to them from a spreadsheet tracker in the next lesson. See you in VA Foundations 4, where we cover Google Sheets, Forms and Meet."
+   "notes": "Well done. You've finished lesson three. You can bring order to a folder, share a file with the right people and nobody else, and own a mistake like a professional. Make sure that you passed the Practical and the Knowledge Check. And Mia? Dana won her hearing. Now she's asked a simple question. How many people who called last month never got a call back? The spreadsheet says zero. But there's a woman on the phone who's been waiting for three weeks. Why didn't the spreadsheet see her? That's where lesson four begins.",
+   "say": [
+    {
+     "who": "dana",
+     "text": "The sheet says nobody is waiting. So who is this lady, and why is she so upset?"
+    }
+   ]
   }
- ]
+ ],
+ "story": {
+  "question": "A stranger was reading Dana’s folder. How did they get in?",
+  "clues": [
+   "One file, one home, and a name that says what it is.",
+   "“Anyone with the link” means anyone. A link can always be passed on.",
+   "Give the lowest access that still lets a person do the job.",
+   "In someone else’s document, suggest and ask. Don’t rewrite.",
+   "You prepare, you send, and you track. You never sign for someone."
+  ]
+ }
 }

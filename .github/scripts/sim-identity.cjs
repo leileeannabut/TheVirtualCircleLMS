@@ -68,6 +68,7 @@ const PAGES = [
     ['Decree Circle', '/simulators/decree-circle.html'],
     ['Mark Circle', '/simulators/mark-circle.html'],
     ['Closing Circle', '/simulators/closing-circle.html'],
+    ['Lemon Circle', '/simulators/lemon-circle.html'],
     ['Site Circle', '/simulators/site-circle.html'],
     ['Campaign Circle', '/simulators/campaign-circle.html'],
     ['Ledger Circle', '/simulators/ledger-circle.html'],
@@ -75,6 +76,7 @@ const PAGES = [
     ['Order Circle', '/simulators/order-circle.html'],
     ['Support Circle', '/simulators/support-circle.html'],
     ['Care Circle', '/simulators/care-circle.html'],
+    ['Talent Circle', '/simulators/talent-circle.html'],
     ['REALeX hub', '/simulators.html']
 ];
 (async () => {

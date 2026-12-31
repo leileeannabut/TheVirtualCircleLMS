@@ -5,16 +5,107 @@
  "slides": [
   {
    "layout": "cover",
-   "kicker": "E-Portal Requests · Medical Bills & Records",
-   "title": "Clearpath",
-   "subtitle": "Log in to the Clearpath website",
+   "kicker": "Getting the Records · Clearpath",
+   "title": "She Was Never Here",
+   "art": {
+    "who": "jane",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "subtitle": "Clearpath: Jane remembers the noise. The scan place says that they’ve never heard of her",
+   "blocks": [],
+   "part": "No record found",
+   "notes": "Welcome to Clearpath. It's a website where you ask for somebody's scans. This is Jane. And in October, she had an M R I. She remembers it. She remembers the paper gown, and the blue socks. She remembers that it sounded like a robot falling down the stairs. And she sang to herself, all the way through. It was a song about a frog. And Mia's asked for the scan. And the answer's come back, and it's three words. No record found. And that's not just, we've lost it. They say that she was never there. By the end of this lesson, you'll know what to ask for. You'll know where to find the right day, and the right door. You'll know if your paper works. You'll know how to write it down, so that you don't lose it. And you'll know where the frog song went."
+  },
+  {
+   "layout": "content",
+   "kicker": "The mystery",
+   "title": "A Song About a Frog",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "she-was-never-here",
+     "title": "Why can’t they find her?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you why they can't find her, stop and take a guess."
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Why Can’t They Find Her?",
+   "ask": "Jane had the scan. She’s sure. They say, “No record found.”",
+   "options": [
+    {
+     "text": "It’s the wrong day",
+     "say": "Hold on to that. It’s nearly always the day. Mia’s going to check that first."
+    },
+    {
+     "text": "It’s the wrong place",
+     "say": "Hold on to that. There are six of them in Dallas, and they’ve all got the same sign."
+    },
+    {
+     "text": "It’s the wrong name",
+     "say": "Hold on to that. She’s called Jane Rivera. It’s on her mug."
+    }
+   ],
+   "blocks": [],
+   "notes": "So why can't they find her? Is it the wrong day? Is it the wrong place? Or is it the wrong name? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "kicker": "Clearpath",
+   "title": "Your Case File",
    "blocks": [
     {
      "type": "p",
-     "text": "Portal: https://prod.myclearpath.com/login"
+     "text": "Ms. Harper’s writing Jane’s letter on Friday. Without the scan, it’s only Jane saying that it hurts."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. What do you really need?",
+      "2. Which day, and which door?",
+      "3. Does your paper work?",
+      "4. Did you write it down?",
+      "5. Who do you ask?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
     }
    ],
-   "notes": "Begin by logging into the Clearpath portal using the authorized office credentials."
+   "notes": "Here's your case file. Ms. Harper's writing Jane's letter on Friday. And without the scan, it's only Jane, saying that it hurts. There are five clues. What do you really need? Which day was it, and which door? Does your paper work? Did you write it down? And who do you ask?"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Clearpath",
+   "title": "Get the MRI",
+   "place": "Manila · Monday, November 30, 9:00 PM",
+   "art": {
+    "who": "harper",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Could you get the MRI?” says Ms. Harper. “Yes!” says Mia. She hangs up. She thinks for a second."
+    },
+    {
+     "type": "p",
+     "text": "“The MRI… WHAT?”"
+    }
+   ],
+   "notes": "Could you get the M R I, says Ms. Harper? And Mia says, yes, and she's hanging up, and she's so pleased. And then she thinks, the M R I, what? Because there are the pictures. And there's the page that a doctor wrote about the pictures. And there's the bill for the pictures. And they come from three different drawers. And if you ask for one, you get one. And three weeks later, somebody says, where's the bill? And you start all over again. So she calls back. And it's a bit embarrassing, for four seconds. Which one do you need? And Ms. Harper says, oh! All three. Good question.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "The MRI… WHAT?"
+    }
+   ],
+   "part": "Clue 1: What do you really need?"
   },
   {
    "layout": "content",
@@ -194,66 +285,56 @@
    "notes": "You don't need to read scans, but you do need to match the right scan to the right request. X-rays show bones. CT gives detailed slices, and is common in the emergency room. MRI shows soft tissue such as discs and ligaments. Ultrasound is often used for shoulders and tendons. Then check the body part and side. A left knee MRI and a right knee MRI are two different records."
   },
   {
-   "layout": "content",
-   "kicker": "Clearpath",
-   "title": "Requesting MRI Report",
-   "blocks": [
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "“Get the MRI”",
+   "ask": "That’s all that it says. What do you do?",
+   "options": [
     {
-     "type": "list",
-     "items": [
-      "Go to https://prod.myclearpath.com/login",
-      "Click \"Submit Legal Request\" and input the correct patient details."
-     ]
-    }
-   ],
-   "notes": "Once inside the dashboard, click \"Submit Legal Request.\" Enter the patient's information carefully and exactly as reflected in the medical records. Minor spelling discrepancies or incorrect birth dates commonly trigger failed record searches. Accuracy during intake prevents unnecessary follow-up delays."
-  },
-  {
-   "layout": "content",
-   "kicker": "Clearpath",
-   "title": "Before You Click Submit",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Patient name spelled exactly as on the HIPAA and the provider's records",
-      "Date of birth correct",
-      "The right imaging center and location (many have several sites)",
-      "Date of service matches the MRI in your chronology",
-      "Case type selected correctly",
-      "HIPAA attached: signed, legible, not expired",
-      "Request logged in your tracker with the date submitted and a follow-up date"
-     ]
+     "text": "Ask for the report. That’s what they mean",
+     "say": "Maybe! And in three weeks, “Where’s the bill?”"
     },
     {
-     "type": "callout",
-     "text": "Most delays come from a wrong date of service, the wrong location, or an unusable HIPAA."
-    }
-   ],
-   "notes": "Before you click submit, check: the patient's name exactly as on the HIPAA and the provider's records, the date of birth, the right imaging center and location, the date of service matching the MRI in your chronology, the case type, and the HIPAA attached, signed, legible and not expired. Then log the request with the date submitted and a follow-up date. Most delays come from a wrong date of service, the wrong location, or an unusable HIPAA."
-  },
-  {
-   "layout": "content",
-   "kicker": "Clearpath",
-   "title": "Reading the HIPAA Before You Attach It",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Patient's full name and date of birth",
-      "Who may release the records, and who may receive them (your firm)",
-      "What is being released: imaging reports, images, bills",
-      "The purpose, and an expiration date or event",
-      "Signature and date",
-      "If someone signed for the patient (a parent, a guardian): what gives them that authority"
-     ]
+     "text": "Ask: “The report, the pictures, the bill, or all three?”",
+     "say": "Four seconds now. Three weeks later.",
+     "ok": true
     },
     {
-     "type": "callout",
-     "text": "A HIPAA that names only one hospital can't be used at an imaging center. Check who it's addressed to."
+     "text": "Ask for everything that they’ve ever had",
+     "say": "It’s her whole life. You need one Tuesday."
     }
    ],
-   "notes": "Open the authorization and read it before you attach it. It should name the patient, say who may release the information, say who may receive it, describe what is being released, give the purpose, give an expiration date or event, and be signed and dated. If someone signed for the patient, such as a parent, the form should say what gives them that authority. If any piece is missing, get it fixed first."
+   "blocks": [],
+   "notes": "Get the M R I. And that's all that it says. So what do you do?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Clearpath",
+   "title": "Two Tuesdays",
+   "place": "Manila · Monday, November 30",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“October 6: send her for an MRI.” So Mia types October 6. No record found."
+    },
+    {
+     "type": "p",
+     "text": "She reads a bit further. “October 27: we looked at the MRI of October 20.” OH."
+    }
+   ],
+   "notes": "So there's a doctor's note, and it says, the sixth of October, M R I. And Mia types in the sixth. No record found! And she looks at it again. And it says, send her for one. That's the day that somebody asked. It isn't the day that it happened. It's like the day that you order a pizza, and the day that you eat it. Well, not with pizza. And she reads on, and there it is. We looked at the M R I, from the twentieth. So it's the twentieth! And then there's the door. There are six of them in Dallas. And the sign's the same, and it's got a little sun on it. But the bill says, North Dallas. So she's got the right day, and she's got the right door. And she types it in. And it says, no record found.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "That’s when they ASKED for it!"
+    }
+   ],
+   "part": "Clue 2: Which day, and which door?"
   },
   {
    "layout": "content",
@@ -287,6 +368,170 @@
     }
    ],
    "notes": "Here is how to find the details. The orthopedic note says the client was referred for a lumbar MRI. A later note says the MRI was done on October 20 and reviewed. The bill shows the exact company and address. Three documents, and together they give you everything the form asks for. Notice that the first note gives the order date, not the scan date. Using the order date is a very common mistake."
+  },
+  {
+   "layout": "content",
+   "kicker": "Clearpath",
+   "title": "Before You Click Submit",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Patient name spelled exactly as on the HIPAA and the provider's records",
+      "Date of birth correct",
+      "The right imaging center and location (many have several sites)",
+      "Date of service matches the MRI in your chronology",
+      "Case type selected correctly",
+      "HIPAA attached: signed, legible, not expired",
+      "Request logged in your tracker with the date submitted and a follow-up date"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Most delays come from a wrong date of service, the wrong location, or an unusable HIPAA."
+    }
+   ],
+   "notes": "Before you click submit, check: the patient's name exactly as on the HIPAA and the provider's records, the date of birth, the right imaging center and location, the date of service matching the MRI in your chronology, the case type, and the HIPAA attached, signed, legible and not expired. Then log the request with the date submitted and a follow-up date. Most delays come from a wrong date of service, the wrong location, or an unusable HIPAA."
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Which Day?",
+   "ask": "“October 6: refer for MRI.” “October 27: MRI of 10/20 reviewed.” Which day do you type?",
+   "options": [
+    {
+     "text": "October 6",
+     "say": "That’s when somebody asked for it."
+    },
+    {
+     "text": "October 20",
+     "say": "That’s the day that she sang about the frog.",
+     "ok": true
+    },
+    {
+     "text": "October 27",
+     "say": "That’s when somebody looked at it."
+    }
+   ],
+   "blocks": [],
+   "notes": "On the sixth of October, somebody asked for it. On the twenty-seventh, somebody looked at it, and it says that it was from the twentieth. So which day do you type?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Clearpath",
+   "title": "It’s to the Wrong People",
+   "place": "Manila · Monday, November 30, 10:15 PM",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Jane’s signed a paper. It says that they can share her records. Mia’s about to attach it. She reads it first."
+    },
+    {
+     "type": "p",
+     "text": "“To: City Hospital.” It isn’t to the scan place at all."
+    }
+   ],
+   "notes": "And there's a paper that Jane has to sign, and it says, yes, you can have my records. And there's one in the file, and it's signed, and it's lovely and clear. And Mia's got it on the end of her mouse. And then she reads it. And at the top, it says, to City Hospital. And it's a letter to somebody else! It's like a key. It's a very good key. It just isn't for this door. And if she'd sent it, they'd have said no. And it'd have taken them eleven days to say it. So she gets a new one, and it's got the right name at the top. And Jane signs it at the bus stop.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "It’s a very good key. It’s for another DOOR."
+    }
+   ],
+   "part": "Clue 3: Does your paper work?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Clearpath",
+   "title": "Reading the HIPAA Before You Attach It",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Patient's full name and date of birth",
+      "Who may release the records, and who may receive them (your firm)",
+      "What is being released: imaging reports, images, bills",
+      "The purpose, and an expiration date or event",
+      "Signature and date",
+      "If someone signed for the patient (a parent, a guardian): what gives them that authority"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "A HIPAA that names only one hospital can't be used at an imaging center. Check who it's addressed to."
+    }
+   ],
+   "notes": "Open the authorization and read it before you attach it. It should name the patient, say who may release the information, say who may receive it, describe what is being released, give the purpose, give an expiration date or event, and be signed and dated. If someone signed for the patient, such as a parent, the form should say what gives them that authority. If any piece is missing, get it fixed first."
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Read It First",
+   "ask": "The paper’s signed. It’s addressed to City Hospital. You’re writing to the scan place. What do you do?",
+   "options": [
+    {
+     "text": "Send it. She’s signed it",
+     "say": "She’s signed a letter to somebody else."
+    },
+    {
+     "text": "Get a new one, with the right name on it",
+     "say": "It’s a minute at a bus stop. It isn’t eleven days.",
+     "ok": true
+    },
+    {
+     "text": "Change the name yourself",
+     "say": "Then it’s not what she signed. Never."
+    }
+   ],
+   "blocks": [],
+   "notes": "The paper's signed. And it's addressed to City Hospital. And you're writing to the scan place. So what do you do?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Clearpath",
+   "title": "If I Fell Off a Horse",
+   "place": "Manila · Tuesday, December 1",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia sends it. And before she shuts the page, she writes it down. Who, what, where, when, and when to look again."
+    },
+    {
+     "type": "p",
+     "text": "“What if I fell off a HORSE?” she says. “You haven’t got a horse,” says her mother."
+    }
+   ],
+   "notes": "And it isn't hard, the clicking. It's submit a legal request, and you pick the door, and you pick the day, and you put the paper on. And it's gone! And Mia doesn't shut the page. Not yet. She writes it down. It's one line. Who it's for, and what she asked for, and where. And the number that it gave her. And the day that she's going to look again. Because what if I fell off a horse tomorrow, she says? Would somebody know? And her mother says, you haven't got a horse. And that's true. But somebody could pick up that line, and carry on, and they'd never need to ask her. And that's how you know that it's a good one.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "What if I fell off a HORSE?"
+    }
+   ],
+   "part": "Clue 4: Did you write it down?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Clearpath",
+   "title": "Requesting MRI Report",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Go to https://prod.myclearpath.com/login",
+      "Click \"Submit Legal Request\" and input the correct patient details."
+     ]
+    }
+   ],
+   "notes": "Once inside the dashboard, click \"Submit Legal Request.\" Enter the patient's information carefully and exactly as reflected in the medical records. Minor spelling discrepancies or incorrect birth dates commonly trigger failed record searches. Accuracy during intake prevents unnecessary follow-up delays."
   },
   {
    "layout": "content",
@@ -339,6 +584,167 @@
    "notes": "A request that isn't logged is a request nobody will chase. As soon as you submit, write down what you asked for, where, when, any confirmation number the portal shows, and the date you will follow up. Anyone on the team should be able to open the tracker and know exactly where things stand without asking you."
   },
   {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "It’s Gone!",
+   "ask": "You’ve clicked “Submit”. What’s next?",
+   "options": [
+    {
+     "text": "Shut the page. Done!",
+     "say": "What was the number? …What number?"
+    },
+    {
+     "text": "Write one line: what, where, the number, and the day that you’ll look again",
+     "say": "Now, you can fall off a horse.",
+     "ok": true
+    },
+    {
+     "text": "Send it again, to be sure",
+     "say": "Now there are two, and they’re both waiting for the other."
+    }
+   ],
+   "blocks": [],
+   "notes": "You've clicked, submit. So what's next?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Clearpath",
+   "title": "Bernice",
+   "place": "Dallas · Wednesday, December 2",
+   "art": {
+    "who": "bernice",
+    "mood": "calm",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It’s come back again. “No record found.” So Mia calls. It’s a lady called Bernice. She’s got a cold."
+    },
+    {
+     "type": "p",
+     "text": "“I’ve got a scan on the 20th, at that time,” says Bernice. “It isn’t a Rivera.”"
+    }
+   ],
+   "notes": "So she's got the right day, and it's the right door, and it's the right paper. And it says, no record found. And Mia's stopped typing. She picks up the phone. And it's a lady called Bernice, and she's got a terrible cold. And Mia says who she is, and what she's asked for. And she doesn't say a word about the car, or the back. That's Jane's. And Bernice says, let me look, dear. And there's a lot of sniffing. And she says, that's funny. And Mia says, what is? And Bernice says, well, I've got somebody at ten past nine that day. And it's the same birthday. But I can't tell you who it is, dear. All I can say is, it isn't a Rivera.",
+   "say": [
+    {
+     "who": "bernice",
+     "text": "It’s the same BIRTHDAY. It isn’t a Rivera."
+    }
+   ],
+   "part": "Clue 5: Who do you ask?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Clearpath",
+   "title": "Follow-Up Script",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "\"Hello, this is Mia calling from the Harper Law office about a records request submitted through Clearpath on November 30. The patient is Jane Rivera, date of birth April 12, 1988, for a lumbar MRI on October 20. Could you tell me the status, and whether you need anything else from us?\""
+    },
+    {
+     "type": "list",
+     "items": [
+      "Write down: who you spoke to, the date, what they said",
+      "Ask: \"When should I check back?\" and put that date in the tracker",
+      "Don't discuss the accident, the injury or the case"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Finish every follow-up with a next date. \"They'll get back to us\" is not a status."
+    }
+   ],
+   "notes": "Keep follow-ups short, polite and specific. Give the reference, say what you need, and ask one clear question. Then write down the name of the person, what they said and the next date. Don't share more about the case than the center needs to find the record."
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "They’ll Get Back to Us",
+   "ask": "You’ve called. “We’ll look into it,” they say. What do you do before you hang up?",
+   "options": [
+    {
+     "text": "Say thank you",
+     "say": "It’s polite. It’s December. It’ll be March."
+    },
+    {
+     "text": "“When should I call back? And who am I speaking to?”",
+     "say": "Now it’s a day, and it’s a Bernice.",
+     "ok": true
+    },
+    {
+     "text": "Tell them all about the accident, so that they hurry",
+     "say": "It’s Jane’s story. Bernice didn’t need it."
+    }
+   ],
+   "blocks": [],
+   "notes": "You've called. And they say, we'll look into it. So what do you do before you hang up?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "Your turn",
+   "title": "Ask Jane",
+   "ask": "Bernice has got the same day, and the same birthday, and another name. Text Jane. Don’t frighten her. Ask the right question. Turn all four lights green.",
+   "to": "Jane",
+   "start": "Hi Jane, nothing’s wrong! ",
+   "checks": [
+    {
+     "label": "It’s about the scan",
+     "any": "(scan|mri)"
+    },
+    {
+     "label": "They can’t find it as Rivera",
+     "any": "(find|rivera|look)"
+    },
+    {
+     "label": "Has she used another name?",
+     "any": "(another|other|maiden|married|different|old|before)[\\s\\S]{0,30}(name)|name[\\s\\S]{0,40}(before|other|another|maiden|married)"
+    },
+    {
+     "label": "Where to look",
+     "any": "(insurance|card|id|license|letter|form)"
+    }
+   ],
+   "model": "I’m asking for your MRI from October 20, and they can’t find a Jane Rivera. Have you ever used another name? It may be the one that’s on your insurance card. Could you have a look?",
+   "blocks": [],
+   "notes": "Now it's your turn. Text Jane. Tell her that nothing's wrong. Say what it's about, and that they can't find a Rivera. Ask her if she's ever used another name. And tell her where to look. Nothing that you type here is sent or saved.",
+   "done": "She’s typing. She’s stopped. She’s typing. “Oh NO,” says Jane.",
+   "part": "What Mia did, and your turn"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Clearpath",
+   "title": "The Answer",
+   "place": "Texas · Wednesday, December 2",
+   "art": {
+    "who": "jane",
+    "mood": "happy",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Jane got married in May. Everything says Rivera now. Not her insurance card. That still says “Jane Cole”."
+    },
+    {
+     "type": "p",
+     "text": "She’d handed them the card. So it was Jane Cole who sang about the frog."
+    }
+   ],
+   "notes": "So here's the answer. It's the name. And she IS Jane Rivera! It's on her door, and it's on her mug. But she's only been Jane Rivera since May. And she'd changed her bank, and she'd changed her license, and she'd changed the mug. And she'd never got round to the insurance card. And on the twentieth of October, somebody said, have you got your card, honey? And she gave it to them. And it said, Jane Cole. So Jane Cole put on the blue socks. And Jane Cole sang about the frog. And if you'd sent it again, and again, with Rivera on it, they'd have said no, and no, for ever. They weren't being difficult. They were telling the truth. So when it says no, don't send the same thing louder. Ask what's different.",
+   "say": [
+    {
+     "who": "jane",
+     "text": "I was Jane COLE!"
+    }
+   ],
+   "mood": "win"
+  },
+  {
    "layout": "content",
    "kicker": "Clearpath",
    "title": "When a Request Is Rejected or Stalls",
@@ -374,30 +780,6 @@
   {
    "layout": "content",
    "kicker": "Clearpath",
-   "title": "Follow-Up Script",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "\"Hello, this is Sam calling from the Harper Law office about a records request submitted through Clearpath on November 30. The patient is Jane Rivera, date of birth April 12, 1988, for a lumbar MRI on October 20. Could you tell me the status, and whether you need anything else from us?\""
-    },
-    {
-     "type": "list",
-     "items": [
-      "Write down: who you spoke to, the date, what they said",
-      "Ask: \"When should I check back?\" and put that date in the tracker",
-      "Don't discuss the accident, the injury or the case"
-     ]
-    },
-    {
-     "type": "callout",
-     "text": "Finish every follow-up with a next date. \"They'll get back to us\" is not a status."
-    }
-   ],
-   "notes": "Keep follow-ups short, polite and specific. Give the reference, say what you need, and ask one clear question. Then write down the name of the person, what they said and the next date. Don't share more about the case than the center needs to find the record."
-  },
-  {
-   "layout": "content",
-   "kicker": "Clearpath",
    "title": "When the Report Arrives",
    "blocks": [
     {
@@ -417,6 +799,24 @@
     }
    ],
    "notes": "The job isn't finished when the file lands. Open it. Is it the right patient, the right body part and the right date? Is it the final report, signed by the radiologist, or is it marked preliminary? Are there pages missing? Then save it with a clear name, update the tracker, and tell the person who asked for it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Wrap-Up",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Ask which you need: the report, the images, the bill, or all three",
+      "Take the date and location from the records, and use the day of the scan, not the day it was ordered",
+      "Read the HIPAA before you attach it",
+      "Log the request before you close the portal, with a follow-up date",
+      "Fix the cause before you resubmit"
+     ]
+    }
+   ],
+   "notes": "Let's lock in the takeaways. Know which of the three you need: report, images or bill. Take the date and location from the records, and use the day of the scan. Read the HIPAA before you attach it. Log every request with a follow-up date. And when something is rejected, fix the cause before you resubmit."
   },
   {
    "layout": "practice",
@@ -445,7 +845,8 @@
      ]
     }
    ],
-   "notes": "Open the Skills Lab for this lesson's Practical. You'll order the request steps, spot errors before submitting, check a HIPAA, decide what to do when a request stalls, find the right details in the treatment notes, and solve a no record found answer. Aim for eighty percent, then come back for the Knowledge Check."
+   "notes": "Open the Skills Lab for this lesson's Practical. You'll order the request steps, spot errors before submitting, check a HIPAA, decide what to do when a request stalls, find the right details in the treatment notes, and solve a no record found answer. Aim for eighty percent, then come back for the Knowledge Check.",
+   "part": "Practicals and Knowledge Check"
   },
   {
    "layout": "kc",
@@ -464,22 +865,42 @@
    "notes": "This is your Knowledge Check for Clearpath. It has 12 questions, mostly short scenarios, on the key ideas of this lesson. The questions and choices come in a new order each time. When you submit, you will see each answer with an explanation. Your score is saved to your record, and you can retake it to improve. The pass mark is eighty percent."
   },
   {
-   "layout": "content",
-   "kicker": "Wrap-Up",
-   "title": "Key Takeaways",
+   "layout": "scene",
+   "kicker": "Clearpath",
+   "title": "It’s All Three",
+   "place": "Manila · Thursday, December 3",
+   "art": {
+    "who": "harper",
+    "mood": "happy",
+    "arm": "phone"
+   },
    "blocks": [
     {
-     "type": "list",
-     "items": [
-      "Ask which you need: the report, the images, the bill, or all three",
-      "Take the date and location from the records, and use the day of the scan, not the day it was ordered",
-      "Read the HIPAA before you attach it",
-      "Log the request before you close the portal, with a follow-up date",
-      "Fix the cause before you resubmit"
-     ]
+     "type": "p",
+     "text": "The report. The pictures. The bill. “You got all THREE?” says Ms. Harper."
+    },
+    {
+     "type": "p",
+     "text": "And there’s a sticky note on the last page. It’s from Bernice. “What was the song?”"
     }
    ],
-   "notes": "Let's lock in the takeaways. Know which of the three you need: report, images or bill. Take the date and location from the records, and use the day of the scan. Read the HIPAA before you attach it. Log every request with a follow-up date. And when something is rejected, fix the cause before you resubmit."
+   "notes": "Well done. And it all came the next morning. There's the page, and there are the pictures, and there's the bill. And Mia checks the birthday, and she checks the back, and the date. And it says, final, at the bottom, and somebody's signed it. And Ms. Harper says, you got all three? And her letter goes on Friday, and it isn't only Jane saying that it hurts, now. You can see it. And Jane's changed her insurance card. And there was a sticky note on the very last page, in blue pen. And it was from Bernice. It said, the man who did the scan still talks about it. What was the song? And Mia asked her. And Jane sang it down the phone.",
+   "say": [
+    {
+     "who": "jane",
+     "text": "🎵 🐸"
+    }
+   ]
   }
- ]
+ ],
+ "story": {
+  "question": "Jane had a scan on October 20. She remembers the noise, and she sang about a frog. The scan place says that she was never there. Why can’t they find her?",
+  "clues": [
+   "The report, the pictures, the bill, or all three?",
+   "The day that it HAPPENED. And which of the six doors.",
+   "It’s a good key. Is it for this door?",
+   "One line, in case you fall off a horse.",
+   "Who am I speaking to, and when should I call back?"
+  ]
+ }
 }

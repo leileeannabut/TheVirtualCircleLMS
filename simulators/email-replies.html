@@ -85,7 +85,11 @@ const START_PROGRAM = (() => { const p = String(new URLSearchParams(location.sea
 const WANTED = (() => { const v = String(new URLSearchParams(location.search).get('email') || '').trim().toLowerCase(); return /^[a-z0-9_]{2,40}$/.test(v) ? v : ''; })();
 let E = { emails: [], delivery: false, filter: START_PROGRAM, phase: 'list', cur: null, mode: 'here', to: '', draft: '', token: null, poll: null, reply: null, debrief: null, busy: false };
 const $app = () => document.getElementById('app');
-const SENT_KEY = 'TVC_EMAIL_REPLIES_SENT';
+// (each person's own on a shared browser: Sim.ownKey)
+let SENT_KEY = 'TVC_EMAIL_REPLIES_SENT', DRAFT_KEY = 'TVC_EMAIL_REPLIES_DRAFTS';
+// ✍️ a reply being written is kept until it is scored: a refresh, another email or a scoring error never loses it
+function drafts() { try { return JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}') || {}; } catch (e) { return {}; } }
+function keepDraft(text) { E.draft = text; const all = drafts(), id = E.cur && E.cur.id; if (!id) return; if (text) all[id] = text; else delete all[id]; try { localStorage.setItem(DRAFT_KEY, JSON.stringify(all)); } catch (e) { /* storage off */ } }
 function sent() { try { return JSON.parse(localStorage.getItem(SENT_KEY) || '[]'); } catch (e) { return []; } }
 function saveSent(list) { try { localStorage.setItem(SENT_KEY, JSON.stringify(list.slice(0, 30))); } catch (e) {} }
 function initials(n) { return String(n).replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).map(x => x[0]).join('').slice(0, 2).toUpperCase() || '✉'; }
@@ -120,7 +124,7 @@ function renderList() {
 function openEmail(id) {
     stopPoll();
     E.cur = byId(id); E.phase = 'read'; E.mode = 'here'; E.token = null; E.reply = null; E.debrief = null;
-    E.draft = `Hi ${E.cur.from.name.split(' ')[0]},\n\n\n\nBest regards,\n${Sim.who().name || ''}`;
+    E.draft = drafts()[id] || `Hi ${E.cur.from.name.split(' ')[0]},\n\n\n\nBest regards,\n${Sim.who().name || ''}`;
     E.to = (sent()[0] || {}).to || '';
     render(); window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -154,7 +158,7 @@ function renderRead() {
             ${E.mode === 'here' ? `
                 <label>To</label><input value="${Sim.esc(m.from.name)} <${Sim.esc(m.from.email)}>" disabled>
                 <label>Subject</label><input value="Re: ${Sim.esc(m.subject)}" disabled>
-                <label>Your reply</label><textarea id="draft" oninput="E.draft=this.value">${Sim.esc(E.draft)}</textarea>
+                <label>Your reply</label><textarea id="draft" oninput="keepDraft(this.value)">${Sim.esc(E.draft)}</textarea>
                 <div class="actions"><button class="sim-btn orange" onclick="gradeReply(document.getElementById('draft').value,'here')" ${E.busy ? 'disabled' : ''}>Send &amp; score</button></div>`
             : `<label>Your email address</label><input id="toAddr" type="email" autocomplete="email" value="${Sim.esc(E.to)}" placeholder="you@yourcompany.com" oninput="E.to=this.value">
                 <p class="note">We'll email this message to you from The Virtual Circle VA Bootcamp. Reply from your inbox; your reply comes back here and is scored. Limit: a few practice emails per address per day.</p>
@@ -192,7 +196,7 @@ async function checkReply(manual) {
 }
 async function gradeReply(text, mode) {
     const m = E.cur; text = String(text || '').trim();
-    const bare = text.replace(/^Hi [^\n]*,?/, '').replace(/Best regards,[\s\S]*$/, '').trim();
+    const bare = text.replace(/^Hi [^\n,]*(,|\n|$)/, '').replace(/Best regards,[\s\S]*$/, '').trim();
     if (bare.length < 20) { alert('Write your reply first.'); return; }
     stopPoll();
     E.phase = 'debrief'; E.debrief = { loading: true, text, mode }; render();
@@ -214,6 +218,7 @@ Score only what the reply actually says; quote a few words as proof in each feed
 Return ONLY JSON (no overall score — it is worked out from the metrics):
 {"metrics": [{"key": "urgency|answers|accuracy|nextstep|tone", "score": 0-5, "feedback": "one or two sentences, quoting briefly"}, … all five],
  "verdict": "one sentence overall", "goals": [{"goal": "…", "met": true|false, "note": "what they did or missed, quoting briefly"}], "strengths": ["…"], "improve": ["concrete next step", "…"], "betterVersion": "a short model reply (under 140 words) that meets every goal"}`;
+    if (mode === 'here') keepDraft(text);
     try {
         const r = await Sim.ai({ system, messages: [{ role: 'user', text: prompt }], json: true, maxTokens: 1100 });
         // The score is worked out from the five metrics (email-scorecard.js), never a number the AI invents: the same five metrics on every scenario.
@@ -221,15 +226,16 @@ Return ONLY JSON (no overall score — it is worked out from the metrics):
         const total = EmailScorecard.average(metrics);
         E.debrief = Object.assign({ text, mode }, r, { metrics, total, score: total.pct });
         Sim.saveResult({ simulator: 'Email Replies', scenario: m.title, score: total.pct, summary: r.verdict, details: { emailId: m.id, program: m.program, mode, reply: text, metrics, average: total.average, goals: r.goals } });
+        if (mode === 'here') keepDraft('');
         if (E.token) saveSent(sent().map(s => s.token === E.token ? Object.assign({}, s, { scored: total.pct }) : s));
-    } catch (e) { E.debrief = { error: 'Couldn’t score the reply: ' + e.message, text, mode }; }
+    } catch (e) { E.draft = text; E.debrief = { error: 'Couldn’t score the reply: ' + e.message, text, mode }; }
     render();
 }
 function renderDebrief() {
     const d = E.debrief || {}, m = E.cur;
     if (d.loading) { $app().innerHTML = `<div class="sim-card"><div class="sim-loading">Scoring your reply…</div></div>`; return; }
     const again = `<div class="actions" style="margin-top:18px;"><button class="sim-btn orange" onclick="openEmail('${m.id}')">↻ Try this email again</button><button class="sim-btn ghost" onclick="E.phase='list';render()">Back to the inbox</button><a class="sim-btn ghost" href="/simulators.html">All simulators</a></div>`;
-    if (d.error) { $app().innerHTML = `<div class="sim-card"><div class="sim-error">${Sim.esc(d.error)}</div>${again}</div>`; return; }
+    if (d.error) { $app().innerHTML = `<div class="sim-card"><div class="sim-error">${Sim.esc(d.error)}</div><p>Your reply is safe. Nothing was lost.</p><div class="reply" style="margin:10px 0;">${Sim.esc(d.text || '')}</div>${d.text ? '<button class="sim-btn primary" onclick="gradeReply(E.debrief.text, E.debrief.mode)">Score it again</button>' : ''}${again}</div>`; return; }
     $app().innerHTML = `<div class="sim-card">
         <div class="deb-top"><div class="ring">${Math.round(d.score || 0)}</div><div><div class="sim-kicker">Email debrief · ${d.mode === 'inbox' ? 'replied from your inbox' : 'answered here'}</div><h2 style="margin:0 0 4px;font-size:21px;">${Sim.esc(m.title)}</h2><div class="sim-muted" style="font-size:14px;">${Sim.esc(d.verdict || '')}</div></div></div>
         <div class="sim-kicker">Your score · ${d.total ? n1(d.total.average) : '0'} / 5 · practice feedback on five metrics</div>
@@ -243,6 +249,7 @@ function renderDebrief() {
 }
 async function boot() {
     await Sim.restore();   // a new tab (a course's link opens with noopener) has the cookie but no copy of the session
+    SENT_KEY = Sim.ownKey(SENT_KEY); DRAFT_KEY = Sim.ownKey(DRAFT_KEY);
     document.getElementById('topbar').innerHTML = Sim.topbar('replies');
     $app().innerHTML = `<div class="sim-card"><div class="sim-loading">Loading the inbox…</div></div>`;
     try {

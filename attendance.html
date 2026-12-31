@@ -300,7 +300,7 @@ function paint() {
     ${A.error ? `<div class="at-note">${esc(A.error)}</div>` : ''}
     ${lessons}
     ${A.loading && !d ? '<div class="sim-card at-batch"><div class="sim-loading">Loading attendance…</div></div>'
-        : !d ? '' : d.batches.length ? d.batches.map(batchSection).join('') : '<div class="sim-card at-batch at-muted">No approved trainees in this program yet.</div>'}`;
+        : !d ? '' : d.batches.length ? d.batches.map(batchSection).join('') : '<div class="sim-card at-batch at-muted">No approved trainees on this course’s own site yet. Attendance is for these courses only: people who learn on the Training Hub study at their own pace (see Progress & Feedback, Training Hub).</div>'}`;
 }
 
 /* ---------- CSV (opens in Excel and Google Sheets) ---------- */

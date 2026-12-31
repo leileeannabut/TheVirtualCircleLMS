@@ -196,6 +196,8 @@ function stopLiveDataPolling() {
 function startHeartbeat() {
     stopHeartbeat(); // idempotent — never run two intervals at once
 
+    // 🟢 which page, how far, and whether it is in use (presence.js), sent with this heartbeat
+    if (!document.getElementById('tvc-presence') && window.top === window) { const s = document.createElement('script'); s.id = 'tvc-presence'; s.src = '/presence.js'; document.head.appendChild(s); }
     const sendHeartbeat = () => {
         const session = getSession();
         if (!session) { stopHeartbeat(); return; }
@@ -204,7 +206,7 @@ function startHeartbeat() {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             credentials: 'include',
-            body: JSON.stringify({ fullName: session.fullName || session.username, currentCase: __currentViewLabel })
+            body: JSON.stringify({ fullName: session.fullName || session.username, currentCase: __currentViewLabel, ...(window.TVCPresence ? { presence: window.TVCPresence.now() } : {}) })
         })
         .then(response => {
             if (response.ok) return null;
@@ -232,6 +234,7 @@ function startHeartbeat() {
         });
     };
 
+    window.__sendHeartbeat = sendHeartbeat;
     sendHeartbeat(); // fire immediately so the row exists right after login/refresh
     heartbeatIntervalId = setInterval(sendHeartbeat, HEARTBEAT_INTERVAL_MS);
 
@@ -251,6 +254,7 @@ function stopHeartbeat() {
         clearInterval(heartbeatIntervalId);
         heartbeatIntervalId = null;
     }
+    delete window.__sendHeartbeat;
     if (__heartbeatVisibilityHandler) {
         document.removeEventListener('visibilitychange', __heartbeatVisibilityHandler);
         __heartbeatVisibilityHandler = null;
@@ -362,11 +366,12 @@ async function loadOverviewStats() {
         const rows = await res.json().catch(() => null);
         if (Array.isArray(rows)) {
             const onlineEl = document.getElementById('admin-stat-online');
-            if (onlineEl) onlineEl.textContent = rows.length;
+            const here = rows.filter(r => r.status === 'online').length;   // (the server says who is using a page right now: functions/_presence.js)
+            if (onlineEl) onlineEl.textContent = here;
 
             const approvedCount = __usersCache.filter(u => u.status === 'Approved').length;
             const offlineEl = document.getElementById('admin-stat-offline');
-            if (offlineEl) offlineEl.textContent = Math.max(0, approvedCount - rows.length);
+            if (offlineEl) offlineEl.textContent = Math.max(0, approvedCount - here);
         }
     } catch (e) { /* leave whatever was last shown */ }
 
@@ -633,13 +638,13 @@ async function loadMonitoringData() {
 function renderMonitoring(rows) {
     const container = document.getElementById('monitoring-online-list');
     if (!container) return;
-    const toolbar = `<div class="pa-toolbar"><button class="btn-primary" onclick="loadMonitoringData()">↻ Refresh</button><button class="btn-ghost" onclick="paExpandAll(true, 'monitoring-online-list')">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false, 'monitoring-online-list')">Collapse all</button></div>`;
+    const toolbar = `<div class="pa-toolbar"><button class="btn-primary" onclick="loadMonitoringData()">↻ Refresh</button><a class="btn-primary" href="/live.html">See what trainees are doing</a><button class="btn-ghost" onclick="paExpandAll(true, 'monitoring-online-list')">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false, 'monitoring-online-list')">Collapse all</button></div>`;
     if (rows.length === 0) { container.innerHTML = toolbar + '<p class="pa-empty">No one is currently online.</p>'; return; }
 
     const isOpen = (key) => __paOpen.has(key) ? __paOpen.get(key) : true;
     const byName = (a, b) => String(a.full_name || a.username).localeCompare(String(b.full_name || b.username));
-    const ago = r => monSecondsAgo(r.last_seen);
-    const live = r => { const s = ago(r); return s !== null && s <= MON_GRACE_SECONDS; };
+    const ago = r => r.ago == null ? monSecondsAgo(r.last_seen) : r.ago;
+    const live = r => r.status === 'online';
     const trainers = rows.filter(r => r.user_type === 'Admin').sort(byName);
     const trainees = rows.filter(r => r.user_type !== 'Admin').sort(byName);
 
@@ -648,8 +653,8 @@ function renderMonitoring(rows) {
         return `<tr>
             <td class="pa-who"><div class="pa-name">${escapeHtml(r.full_name || r.username)}</div></td>
             <td>${escapeHtml(r.username)}</td>
-            <td>${r.current_case ? `<span class="pa-prog">${escapeHtml(r.current_case)}</span>` : '<span class="pa-none">Nothing recorded</span>'}</td>
-            <td><span class="mc-pill ${on ? 'approved' : 'pending'}">${on ? '● Online' : 'Away'}</span></td>
+            <td>${r.label || r.current_case ? `<span class="pa-prog">${escapeHtml(r.label || r.current_case)}</span>${r.step ? `<div class="mc-sub">${escapeHtml(r.step)}</div>` : ''}` : '<span class="pa-none">Nothing recorded</span>'}</td>
+            <td><span class="mc-pill ${on ? 'approved' : 'pending'}">${on ? '● Online' : r.status === 'idle' ? 'Page open, not in use' : 'Away'}</span></td>
             <td class="mc-sub" title="${escapeHtml(r.last_seen || '')} UTC">${monAgoText(s)}</td>
         </tr>`;
     };
@@ -2570,7 +2575,7 @@ async function loadProgramAccess() {
 }
 const PA_HIDDEN = ['REVISED CM TRAINING', 'REVISED EA PA TRAINING', 'CALENDAR MANAGEMENT TRAINING'];   // keep in step with ARCHIVED_TOPICS in programs.html (same list; a different name because programs.html loads app.js into the same global scope)
 // the programs' names as Virtual Circle Training Hub shows them (PROGRAM_NAMES in programs.html)
-const PA_NAMES = { 'AGENTIC AI': 'Agentic AI Suite', 'STANDARD TRAINING': 'Legal VA Foundational Suite', 'CM TRAINING': 'Case Management Suite', 'REVISED CM TRAINING': 'Revised Case Management Suite', 'PROPERTY DAMAGE': 'Property Damage Claims Suite', 'MEDSUM AND DEMAND': 'Medsum & Demand Suite', 'LIEN NEGOTIATION': 'Lien Negotiator Suite', 'SETTLEMENTS CLOSING': 'Closing Specialist Suite', 'HEALTH SUBRO': 'Health Subro Suite', 'LIEN VERIFICATION': 'Lien Verification Suite', 'IMMIGRATION LAW': 'Immigration Law Suite', 'EA  PA TRAINING-OUTSOURCED MANP': 'Executive/Personal Assistant Suite', 'REAL ESTATE LAW': 'Real Estate Law Suite', 'CLIENT INTERVIEW PREP': 'Client Matching Essentials Suite', 'SOCIAL MEDIA MANAGEMENT': 'Social Media Management Suite', 'BOOKKEEPING': 'Bookkeeping Suite', 'WEBSITE MANAGEMENT': 'Website Management Suite', 'LEAD GENERATION OUTREACH': 'Lead Generation & Outreach Suite', 'AUTOMATION UPSKILL': 'Automation Upskill Suite' };
+const PA_NAMES = { 'LEMON LAW': 'Lemon Law Suite', 'CUSTOMER SUPPORT': 'Customer Support Suite', 'ECOMMERCE': 'E-commerce Suite', 'MEDICAL VA': 'Medical VA Suite', 'RECRUITMENT AND HR': 'Recruitment & HR Suite', 'AGENTIC AI': 'Agentic AI Suite', 'STANDARD TRAINING': 'Legal VA Foundational Suite', 'CM TRAINING': 'Case Management Suite', 'REVISED CM TRAINING': 'Revised Case Management Suite', 'PROPERTY DAMAGE': 'Property Damage Claims Suite', 'MEDSUM AND DEMAND': 'Medsum & Demand Suite', 'LIEN NEGOTIATION': 'Lien Negotiator Suite', 'SETTLEMENTS CLOSING': 'Closing Specialist Suite', 'HEALTH SUBRO': 'Health Subro Suite', 'LIEN VERIFICATION': 'Lien Verification Suite', 'IMMIGRATION LAW': 'Immigration Law Suite', 'EA  PA TRAINING-OUTSOURCED MANP': 'Executive/Personal Assistant Suite', 'REAL ESTATE LAW': 'Real Estate Law Suite', 'CLIENT INTERVIEW PREP': 'Client Matching Essentials Suite', 'SOCIAL MEDIA MANAGEMENT': 'Social Media Management Suite', 'BOOKKEEPING': 'Bookkeeping Suite', 'WEBSITE MANAGEMENT': 'Website Management Suite', 'LEAD GENERATION OUTREACH': 'Lead Generation & Outreach Suite', 'AUTOMATION UPSKILL': 'Automation Upskill Suite' };
 const paName = (key) => PA_NAMES[key] || ((__paTopics.find(t => t.key === key) || {}).name) || key;
 const paIsSuspended = (st) => String(st || '').startsWith('Suspended');
 const paPillClass = (st) => paIsSuspended(st) ? 'suspended' : st === 'Free' ? 'approved' : String(st || '').toLowerCase();
@@ -2640,7 +2645,7 @@ function paUsageHtml(u) {
         : '<div class="pa-on none">Has not opened a lesson yet.</div>';
     const n = (v, one, many) => `<span>${Number(v) || 0} ${(Number(v) || 0) === 1 ? one : many}</span>`;
     return `<div class="pa-usage"><div class="pa-act ${cls}"><span class="pa-dot" aria-hidden="true"></span>${escapeHtml(act)}</div>${on}`
-        + `<div class="pa-counts">${n(x.lessons_opened, 'lesson opened', 'lessons opened')}${n(x.submissions, 'piece of work handed in', 'pieces of work handed in')}${n(x.sim_runs, 'simulator run', 'simulator runs')}${x.tools_opened ? n(x.tools_opened, 'tool opened', 'tools opened') : ''}</div></div>`;
+        + `<div class="pa-counts">${n(x.lessons_opened, 'lesson opened', 'lessons opened')}${n(x.submissions, 'piece of work handed in', 'pieces of work handed in')}${n(x.checks, 'Knowledge Check taken', 'Knowledge Checks taken')}${n(x.sim_runs, 'simulator run', 'simulator runs')}${x.tools_opened ? n(x.tools_opened, 'tool opened', 'tools opened') : ''}</div></div>`;
 }
 let __paShow = 'all', __paSort = 'name';
 function paSetView(which, v) { if (which === 'show') __paShow = v; else __paSort = v; renderProgramAccess(); }

@@ -17,10 +17,13 @@ The landing page, sign-in, registration, claim and referral pages, and their sha
 | `admin-login.html` | 97 | Admin sign-in page (linked from no public page, noindex; with `ADMIN_DOOR` set, served only through `/door/<word>`: `functions/_utils.js` *THE ADMINISTRATORS' PRIVATE DOOR*, check `.github/scripts/admin-door.mjs`); during a site-wide lock portal.js swaps the login form for the Master-Account unlock form (admin-unlock-content); loads show-password.js. |
 | `index.html` | 1052 | Public landing page: hero, team org chart, about/mission/values, FAQ, footer, the nav's 🧭 Blueprint menu (the Platform Blueprint, plus every program's and tool's own deck for a signed-in admin), plus the 'Got a referral?' modal that posts multipart form data to /api/referrals. |
 | `referrals.html` | 163 | Admin-only referrals manager over /api/referrals: list/filter/search, status + admin note (PATCH), CV download (?cv=id), CSV export with formula-injection quoting, delete. |
+| `community-chat.html` | 40 | The community chat: one room for all trainees and the team, opened from the Training Hub. Code: community-chat.js / .css; server: functions/api/room.js, rules in functions/_room.js. |
+| `facilitated.html` | 95 | Admin-only: the weekend sessions trainees ask for (/api/facilitated): accept with a meeting link, decline, send the link. |
 | `community.html` | 80 | 🌐 The Circle's public hub (free community for Filipino VAs): the four pillars, how joining works, the job rules, live numbers from /api/community?view=stats. Links to the VA community site. |
 | `join-circle.html` | 59 | The Circle's join form (JOIN); after joining, the invite link (?ref=CODE), badges and the 3-invite progress meter. |
 | `jobs.html` | 46 | The verified job board (published jobs only, $5 an hour floor), with a role filter. |
 | `red-flags.html` | 69 | The Red-Flag Radar: published alerts (an admin's summary only) and the anonymous report form (REPORT). |
+| `law-firms.html` | 95 | For law firms: train the VAs they hire, with a request form (FIRM). |
 | `hire.html` | 76 | A founder's role brief, "Post a direct role" (BRIEF). |
 | `community.css` | 99 | The look shared by The Circle's public pages (theme.css tokens). |
 | `community.js` | 181 | The Circle's public pages in the browser: forms → /api/community, the invite panel, the board and the Radar; server values go through esc(). |
@@ -154,6 +157,8 @@ One system per niche on one engine; see SIMULATORS.md.
 | `simulators/support-circle.html` | 31 | Shell page for that system. |
 | `simulators/cms/care.js` | 124 | Care Circle (Medical VA): the same, with paperwork, claims and invoices. |
 | `simulators/care-circle.html` | 31 | Shell page for that system. |
+| `simulators/cms/talent.js` | 182 | Talent Circle (Recruitment & HR): the same, with openings, references, offers, employees and their requests. |
+| `simulators/talent-circle.html` | 31 | Shell page for that system. |
 | `simulators/cms/claimant.js` | 125 | Claimant Circle (Mass Tort): the same, with campaigns and records. |
 | `simulators/claimant-circle.html` | 31 | Shell page for that system. |
 | `simulators/cms/estate.js` | 130 | Estate Circle (Estate Planning): the same, with roles and property. |
@@ -163,6 +168,7 @@ One system per niche on one engine; see SIMULATORS.md.
 | `simulators/cms/mark.js` | 119 | Mark Circle (Intellectual Property): the same, with a deadline docket. |
 | `simulators/mark-circle.html` | 31 | Shell page for that system. |
 | `simulators/cms/closing.js` | 122 | Closing Circle (Real Estate Law): the same, with title items and settlement lines. |
+| `simulators/cms/lemon.js` | 168 | Lemon Circle (Lemon Law): the same, with repair orders (one line per problem), papers and buyback offers. |
 | `simulators/closing-circle.html` | 31 | Shell page for that system. |
 | `simulators/cms/site.js` | 119 | Site Circle (Website Management): the same, with plugins and a page check. |
 | `simulators/site-circle.html` | 31 | Shell page for that system. |
@@ -240,6 +246,16 @@ Sim results and reviews, program progress, attendance (hidden), the AI gateway a
 | `functions/api/program-progress.js` | 401 | Admin cross-program progress: reads course KV trainee/feedback/tfeedback under a 950-op budget, merges D1 simulator/calsim/gcal-review/submission summaries; restore/Save-to-Drive of groups archived before, with D1 snapshots. |
 | `functions/api/progress.js` | 112 | Portal activity progress: per-trainee completion %, pending checks and average score; admin gets everyone sorted by name, a trainee gets self + an average. |
 | `functions/api/referrals.js` | 197 | Public referral intake (honeypot, origin check, hourly per-IP limit, magic-byte CV validation, 1 MB D1 parts) plus admin list/download/status/delete. |
+| `functions/_outreach.js` | 235 | Law firm outreach: the list, the two emails, the rules and the run (Growth job `outreach`). |
+| `functions/api/outreach.js` | 40 | Its settings, list, test email (Master Account). |
+| `outreach-admin.js` | 55 | Growth > Law firms. |
+| `google/outreach-mail.gs` | 125 | The outreach Gmail's script: sends, and says which firms replied or bounced. |
+| `functions/_niche.js` | 65 | The work a trainee chose: which Suites can be chosen, the one free first lesson, the practice task that goes with it. |
+| `functions/api/niche.js` | 25 | Saves that choice (trainees only). |
+| `niche.js` | 100 | The choices, the path on the Training Hub, and the offer after a pass (lesson and simulator). |
+| `front-desk.js` | 150 | The Front Desk: the welcome video (`videos/welcome.mp4`), then what work do you want, then lesson 1. |
+| `functions/api/room.js` | 45 | The community chat: read, send, nickname, report, delete; admins allow, pin and mute. Rules in functions/_room.js. |
+| `functions/api/facilitated.js` | 125 | Facilitated sessions: request, cancel, accept, decline, link. Rules in functions/_facilitated.js; the fee is paid through payments.js (item session:<id>). |
 | `functions/_community.js` | 148 | The Circle's store: community_members / _briefs / _jobs / _reports (TRAINING_DB, made on first use), the $5 floor, Founding 50 and Circle Insider rules, input cleaning, what a public job / alert may show. Also community_sends, the emails_off / welcome_sent_at columns (added to an older table), COMMUNITY_URL. |
 | `functions/_community-mail.js` | 305 | The Circle's emails: the confirmation (a signed link to the join page, where a button confirms; nothing else is sent to an address until then), the welcome (once per member), the Job Drop and Radar email (items since the last send, 500 a request, resumable, locked), signed member unsubscribe links, the desk's mail state. |
 | `functions/api/community.js` | 356 | The Circle's API: public stats / jobs / radar / member lookup and JOIN / BRIEF / REPORT (origin, trap field, body cap, per-address and daily limits, no IP stored); admin list and MEMBER_ / BRIEF_ / JOB_ / REPORT_ actions. JOIN sends the welcome; admin MAIL_TEST / MAIL_SEND. |
