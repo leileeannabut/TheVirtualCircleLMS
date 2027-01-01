@@ -132,7 +132,7 @@
         if (isReader()) return;
         const body = stage.querySelector('[data-body]');
         if (body && !body.querySelector('.sl-video')) {
-            const over = () => body.scrollHeight > body.clientHeight + 2 || [...body.querySelectorAll('.fg-w b,.fg-t')].some((e) => e.scrollWidth > e.clientWidth + 1)   // or a word wider than its picture box
+            const over = () => body.scrollHeight > body.clientHeight + 2 || [...body.querySelectorAll('.fg-w b,.fg-t')].some((e) => e.scrollWidth > e.clientWidth)   // or a word wider than its picture box
                 || [...body.querySelectorAll('.fg')].some((e) => e.scrollHeight > e.clientHeight + 2);   // or a picture taller than its place (it is centred, so it would climb over the title)
             const size = (scale) => {
                 body.style.setProperty('--k', scale);   // the gaps and paddings shrink with the text
