@@ -1,0 +1,238 @@
+{
+ "title": "Look After Night Owl’s Name",
+ "skill": "Domains, DNS records, finding the fault, and safe changes",
+ "minutes": 20,
+ "brief": "You look after the domain for Night Owl Bakery, in Minnesota. Bram owns it, Sveta’s the developer, and Coco runs the shop. Everything here is made up. Names that end in .example aren’t real websites.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Read the lookup",
+   "prompt": "You’ve looked up a client’s domain. Today’s April 20, 2027. Fill in what you need to know.",
+   "points": 16,
+   "source": {
+    "title": "Public domain lookup",
+    "text": "Domain: larkcakes.example\nRegistrar: Pinewood Names\nCreated: May 12, 2019\nExpires: May 12, 2027\nStatus: locked against transfer\nName servers: ns1.pinewood.example, ns2.pinewood.example\nRegistrant: hidden for privacy"
+   },
+   "fields": [
+    {
+     "label": "Who do you call about the name?",
+     "kind": "text",
+     "accept": [
+      "Pinewood Names",
+      "Pinewood",
+      "pinewood names"
+     ],
+     "why": "That’s the registrar."
+    },
+    {
+     "label": "How many days are left?",
+     "kind": "number",
+     "accept": [
+      "22"
+     ],
+     "why": "April 20 to May 12."
+    },
+    {
+     "label": "Is it locked against transfer? (yes or no)",
+     "kind": "text",
+     "accept": [
+      "yes",
+      "Yes",
+      "y"
+     ],
+     "why": "Good. Nobody can move it away easily."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "The lines in the list",
+   "prompt": "Match each DNS record to its job.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "A",
+     "right": "The website’s number"
+    },
+    {
+     "left": "CNAME",
+     "right": "Says it’s the same as another name"
+    },
+    {
+     "left": "MX",
+     "right": "Says where the mail goes"
+    },
+    {
+     "left": "TXT",
+     "right": "A note that proves something"
+    },
+    {
+     "left": "NS",
+     "right": "Says who keeps the list"
+    }
+   ],
+   "why": "Five lines. You’ll meet them at every client."
+  },
+  {
+   "type": "sort",
+   "title": "Name, host or page?",
+   "prompt": "What’s broken? Put each message in the right place.",
+   "points": 14,
+   "buckets": [
+    "The name",
+    "The host",
+    "The page"
+   ],
+   "items": [
+    {
+     "text": "“We can’t find that address.” Email’s bouncing, too.",
+     "bucket": 0,
+     "why": "Two things stopped, and the name’s above both."
+    },
+    {
+     "text": "“503. Service unavailable.” Email’s fine.",
+     "bucket": 1,
+     "why": "The name works. The computer can’t answer."
+    },
+    {
+     "text": "“404. Page not found.” The home page opens.",
+     "bucket": 2,
+     "why": "One page is missing."
+    },
+    {
+     "text": "The lookup says that the domain expired on Friday.",
+     "bucket": 0,
+     "why": "Renew it with the registrar."
+    },
+    {
+     "text": "The site never answers, and the lookup’s fine. Mail still comes.",
+     "bucket": 1,
+     "why": "The name points somewhere, and nobody’s home."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Change one line",
+   "prompt": "Sveta’s asked you to point “shop” to a new place. Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Copy the whole DNS list, with today’s date",
+    "Change only the line for “shop”",
+    "Wait for the TTL to pass",
+    "Check the shop, the website and the mail",
+    "Write down the old value, the new value, who and when"
+   ],
+   "why": "One change, and a way back."
+  },
+  {
+   "type": "spot",
+   "title": "The domain check",
+   "prompt": "You’re checking a new client’s account. Mark every line that needs fixing.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Owner: Dee’s Bakery, in Dee’s name",
+     "bad": false,
+     "why": "The client owns it."
+    },
+    {
+     "text": "Contact email: a VA who left last year",
+     "bad": true,
+     "why": "Nobody will read the reminders."
+    },
+    {
+     "text": "Auto-renew: on. Card: ended 02/26",
+     "bad": true,
+     "why": "Auto-renew can’t pay with a card that’s ended."
+    },
+    {
+     "text": "Transfer lock: on",
+     "bad": false,
+     "why": "Just right."
+    },
+    {
+     "text": "Login: one password that four people share",
+     "bad": true,
+     "why": "Each person needs their own way in."
+    },
+    {
+     "text": "End date: in two calendars, a month early",
+     "bad": false,
+     "why": "Lovely."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Fix the guest list",
+   "prompt": "The list has “v=spf1 include:mailhouse.example ~all”. The new invoice tool, Billbird, has to send mail, too. What should the list have?",
+   "points": 12,
+   "options": [
+    {
+     "text": "One line: v=spf1 include:mailhouse.example include:billbird.example ~all",
+     "best": true,
+     "feedback": "One guest list, and both of them are on it."
+    },
+    {
+     "text": "Two lines: the old one, and v=spf1 include:billbird.example ~all",
+     "best": false,
+     "feedback": "Two SPF lines make the check fail, for both."
+    },
+    {
+     "text": "Only v=spf1 include:billbird.example ~all",
+     "best": false,
+     "feedback": "Now the invoices are fine, and Bram’s normal mail isn’t on the list."
+    },
+    {
+     "text": "No SPF line at all",
+     "best": false,
+     "feedback": "Then nobody can check who may send for you."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write the handover note",
+   "prompt": "Pete’s going to Norway on Friday. Write him a short, kind message. Ask which accounts and domains are in his name, who should read his mailbox, which bills use his card, and when you can sit down together before Friday.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Asks about accounts or domains in his name",
+     "points": 7,
+     "keywords": [
+      "account",
+      "domain",
+      "in your name",
+      "login"
+     ]
+    },
+    {
+     "criterion": "Asks about the mailbox and the bills",
+     "points": 7,
+     "keywords": [
+      "mailbox",
+      "email",
+      "card",
+      "bills",
+      "pay"
+     ]
+    },
+    {
+     "criterion": "Is kind, and sets a time before Friday",
+     "points": 6,
+     "keywords": [
+      "thank",
+      "before friday",
+      "thursday",
+      "minutes",
+      "sit down"
+     ]
+    }
+   ],
+   "model": "Hi Pete, thank you for everything that you’ve done here. Before you go, could we sit down for 20 minutes on Thursday? I’d like to make a list of every account and domain that’s in your name, and any bills that are on your card, so we can move them to Bram. And who should read your mailbox after Friday? It’ll mean that nothing you built gets lost. See you Thursday. Mia"
+  }
+ ],
+ "lesson": "web-tech-01-domains",
+ "pass": 80
+}

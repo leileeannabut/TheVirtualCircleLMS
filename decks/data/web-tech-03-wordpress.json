@@ -1,0 +1,1173 @@
+{
+ "title": "Web & Tech Tools 3: WordPress Under the Hood",
+ "course": "Web & Tech Tools",
+ "source": "tvc-original",
+ "track": "WEB TECH TOOLS",
+ "story": {
+  "question": "Every evening, Coco changes the page. Every morning, it’s yesterday again. Who keeps putting yesterday back?",
+  "clues": [
+   "Know which WordPress it is, and where the words live.",
+   "The theme’s the look. Plugins are extra jobs. Neither one writes the menu.",
+   "The history says what changed, and when. And who, if everybody’s got a name.",
+   "Everybody gets their own login, and the smallest key that does the job.",
+   "A page that’s left open is an old page. Reload before you save."
+  ]
+ },
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Web & Tech Tools Suite · Lesson 3",
+   "title": "It’s Yesterday Again",
+   "art": {
+    "who": "coco",
+    "mood": "worried"
+   },
+   "subtitle": "WordPress: every night, somebody puts the old page back",
+   "blocks": [],
+   "part": "Nine days of yesterday",
+   "notes": "Welcome back to Night Owl. It's May, and the snow's gone, mostly. And there's a page on the website called Today's Bake. Coco writes it every evening. And every morning, at seven, it's yesterday's again. This has happened nine days in a row. And nobody's done it. Everybody says so. And nobody's lying. This lesson's about WordPress. A very large part of the world's websites are made with it, so you'll meet it at a lot of your clients. You may have changed a page in it already. Now we're going to look underneath. By the end of this lesson, you'll know what all the parts are for. You'll know how to read the history of a page. You'll know who should have which key. And you'll know who keeps putting yesterday back."
+  },
+  {
+   "layout": "content",
+   "title": "Nine Days of Yesterday",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "yesterday-again",
+     "title": "Who keeps putting yesterday back?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you who, stop and take a guess.",
+   "kicker": "The mystery"
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Who Keeps Putting Yesterday Back?",
+   "ask": "At 6:00 in the evening, the page is right. Coco’s checked it on her phone. At 7:00 in the morning, it’s wrong.",
+   "options": [
+    {
+     "text": "The website’s putting back an old backup",
+     "say": "Hold on to that. But then the whole site would go back. And it’s only one page."
+    },
+    {
+     "text": "Somebody’s getting in at night",
+     "say": "Hold on to that. Somebody? To change the bread?"
+    },
+    {
+     "text": "Somebody’s helping",
+     "say": "Hold on to that. Who’s even awake?"
+    }
+   ],
+   "blocks": [],
+   "notes": "At six in the evening, the page is right. At seven in the morning, it's wrong. So who keeps putting yesterday back? Is it the website, with an old backup? Is somebody getting in at night? Or is somebody helping? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It’s Tuesday, May 11. Yesterday’s page says rye. Today’s bake is sourdough. There’s a man at the counter who’s driven 20 miles for rye."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Which WordPress is it?",
+      "2. What’s plugged into it?",
+      "3. What does the history say?",
+      "4. Who’s “admin”?",
+      "5. What happens to an old window?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. It's Tuesday, and there's a man at the counter, and he's driven twenty miles for a loaf of rye. Because the website says rye. And there isn't any rye. That was yesterday. There are five clues. Which WordPress is it? What's plugged into it? What does the history say? Who's admin? And what happens to an old window?",
+   "kicker": "Web & Tech Tools, Lesson 3"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 3",
+   "title": "The Button That Isn’t There",
+   "place": "Manila · Tuesday, May 11, 8:30 PM",
+   "art": {
+    "who": "coco",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“The help page says to click ‘My Sites’,” says Coco. “I haven’t GOT a ‘My Sites’!”"
+    },
+    {
+     "type": "p",
+     "text": "“You’re reading about a different WordPress,” says Mia. “There are two?” says Coco."
+    }
+   ],
+   "notes": "So Mia calls Coco. And Coco's already been busy. She's been reading the help pages since five. And she says, it says here, click on my sites. And I haven't got a my sites! I've looked everywhere. I think that somebody's taken it. And Mia looks at it, and she says, you're reading about a different WordPress. And there's a silence. And Coco says, there are two? And Mia says, sort of. They've got the same name, and the same mother. And that isn't Coco's fault. It's the first thing that confuses everybody. So before you follow any instructions, you find out which one you're standing in.",
+   "say": [
+    {
+     "who": "coco",
+     "text": "There are TWO of them?"
+    }
+   ],
+   "part": "Clue 1: Which WordPress is it?"
+  },
+  {
+   "layout": "content",
+   "title": "What You’ll Be Able to Do",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson, you can:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Tell WordPress.com from WordPress.org, and say who fixes what",
+      "Choose between a page, a post, a block and a pattern",
+      "Read the revisions of a page, and bring one back",
+      "Give each person their own login, with the right role",
+      "Try a big change on a staging copy, and not lose any orders"
+     ]
+    }
+   ],
+   "notes": "By the end of this lesson, you'll be able to do the following. Tell WordPress dot com from WordPress dot org, and say who fixes what. Choose between a page, a post, a block and a pattern. Read the revisions of a page, and bring one back. Give each person their own login, with the right role. And try a big change on a copy, and not lose any orders.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Two WordPresses",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "wrench",
+       "title": "From WordPress.org",
+       "text": "Free software. You choose the hosting, and you do the updates"
+      },
+      {
+       "icon": "building",
+       "title": "WordPress.com",
+       "text": "A company. They host it, and they look after the engine"
+      }
+     ],
+     "caption": "It’s the same engine. Somebody else is looking after the car."
+    },
+    {
+     "type": "p",
+     "text": "On .com, what you can add depends on the plan. Not sure? Ask, “Who do you pay for hosting?”"
+    }
+   ],
+   "notes": "So there's WordPress, and it's free software. Anybody can take it from WordPress dot org, and put it on any hosting that they like. And then it's yours, and so's all the work. The updates, and the backups, and the safety. That's what Night Owl has. And then there's WordPress dot com. That's a company, and it uses the same engine. But they host it, and they look after a lot of it for you. And what you can add depends on the plan that you're on. So how do you know? Ask the client, who do you pay for the hosting? And when you search for help, put the right one in your search. Or you'll be looking for a button that isn't there.",
+   "check": {
+    "q": "A client’s site runs WordPress on hosting they chose themselves. Who does the updates?",
+    "options": [
+     "The client, or whoever they’ve asked, like you",
+     "WordPress.org does them all",
+     "Nobody has to"
+    ],
+    "answer": 0,
+    "why": "The software’s free. Looking after it isn’t included, though some hosts offer to help."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Where Do the Words Live?",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Page",
+       "text": "Doesn’t get old: About, Hours, Contact"
+      },
+      {
+       "title": "Post",
+       "text": "Has a date, and newest comes first: news, recipes"
+      },
+      {
+       "title": "Block",
+       "text": "One piece: a heading, a picture, a table"
+      },
+      {
+       "title": "Synced pattern",
+       "text": "One piece, in many places. Change it once, and it changes everywhere"
+      },
+      {
+       "title": "Product",
+       "text": "Comes with a shop plugin. It has a price and stock"
+      },
+      {
+       "title": "Template",
+       "text": "The frame around every page. It’s the top and the bottom"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Before you change something, ask, “Where else does this show?”"
+    }
+   ],
+   "notes": "So where do the words live? A page is for things that don't get old, like about us, or opening hours. A post has a date on it, and the newest comes first. So that's news, and recipes. Both of them are built out of blocks. A heading's a block. A picture's a block. And there's a clever one, and it's called a synced pattern. It's one piece that you use in lots of places. So you change the phone number once, and it changes everywhere. And that's lovely, when you meant to. A product comes with a shop plugin. And a template's the frame that goes around everything, the top and the bottom. So before you change anything, ask one question. Where else does this show?",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Building Today’s Bake",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "✗ Before: one photo of a chalkboard\nNew page every day: /todays-bake-2, /todays-bake-3 …"
+    },
+    {
+     "type": "callout",
+     "text": "✓ After: one page, always /todays-bake\nHeading 2: Wednesday, May 12\nList: Sourdough, $8 · Cinnamon rolls, $18 for six\nParagraph: Contains wheat, milk, eggs\nSynced pattern: Opening hours and phone"
+    },
+    {
+     "type": "list",
+     "items": [
+      "One address, so customers can save it",
+      "Real words, so Mr. Lund can hear it",
+      "The hours come from one place, so they’re never different"
+     ]
+    }
+   ],
+   "notes": "Let's look at how the page is built. Before, Coco took a photo of the chalkboard, and she made a new page every day. So there was today's bake two, and today's bake three. And people had saved number three, so they were reading about a Thursday in April. And Mister Lund got, image. So now there's one page, and it always has the same address. There's a heading with the day on it. There's a real list, with the prices. There's a line about what's in it. And at the bottom, there's the synced pattern, with the hours and the phone number. So if the hours change, she changes them once. And all she has to do every evening is to write three lines. And it's right. It really is right. And then it's seven in the morning.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Before You Press Publish",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Address (slug): short and clear, like /summer-hours. Set it now, because changing it later breaks links",
+      "Time zone: look in the settings. Mia’s 9:00 isn’t Bram’s 9:00",
+      "Schedule: choose the day and time, then check that it says “Scheduled”",
+      "Who can see it: public, private or with a password",
+      "Category: for posts. One is plenty",
+      "Preview: computer, tablet, phone"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "A new page doesn’t always join the menu. Look at the live site. Can you get to it without the address?"
+    }
+   ],
+   "notes": "And before you press publish, there are six small things. The address is the end of the link, and it's sometimes called a slug. Make it short, and get it right now, because if you change it in a year, the old links break. Then the time zone. It's in the settings. Mia's nine o'clock is in the middle of Bram's night, so if you schedule a post for nine, you have to know whose nine it is. Then schedule it, and check that it really says scheduled. Then who can see it. Then the category, if it's a post. And then look at it in three sizes. And there's one that everybody forgets. The page is live, and it's beautiful, and nobody can find it, because it isn't in the menu. So go to the home page, and try to get there by clicking.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "The Holiday Hours",
+   "ask": "The opening hours are on the home page, the contact page and Today’s Bake. They’re one synced pattern. Bram wants special hours, but only on Today’s Bake. What do you do?",
+   "options": [
+    {
+     "text": "Change the hours in the pattern on that page",
+     "say": "And now the home page and the contact page say it, too."
+    },
+    {
+     "text": "Add a new line on that page, above the pattern, and leave the pattern alone",
+     "say": "One page, one change. You asked where else it shows.",
+     "ok": true
+    },
+    {
+     "text": "Delete the pattern, and type the hours on all three pages",
+     "say": "And next year, they’ll all be different. We’ve met that yoga lady."
+    }
+   ],
+   "blocks": [],
+   "notes": "The opening hours are on three pages, and they're one synced pattern. And Bram wants special hours, but only on Today's Bake. So what do you do?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 3",
+   "title": "It’s Snowing in May",
+   "place": "Minnesota · Tuesday, May 11, 8:00 AM",
+   "art": {
+    "who": "coco",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“I think it’s the snow,” says Coco. Mia looks at the website. There are little white flakes, falling slowly past the bread."
+    },
+    {
+     "type": "p",
+     "text": "“That’s a plugin,” says Mia. “How many have you got?” “Thirty-one,” says Coco. “Is that a lot?”"
+    }
+   ],
+   "notes": "And Coco says, I think that it's the snow. And Mia says, what snow? And then she sees it. There are little white flakes, and they're falling, very slowly, past the bread. It's May. And Mia says, that's a plugin. Somebody put it in at Christmas. And she looks at the list, and there are thirty-one of them. There's the snow. There's one that makes a noise when you click. There are three that all do contact forms. There's one that says, hello. And nobody knows what it's for. And Coco says, is that a lot? So did one of them put yesterday back? It's a good idea. So Mia reads what each one does. And not one of them writes the menu. But it's the right question to ask, and she's found eleven that can go.",
+   "say": [
+    {
+     "who": "coco",
+     "text": "Thirty-one. Is that a LOT?"
+    }
+   ],
+   "part": "Clue 2: What’s plugged into it?"
+  },
+  {
+   "layout": "content",
+   "title": "Three Layers",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "stack",
+     "items": [
+      {
+       "icon": "puzzle",
+       "title": "Plugins",
+       "text": "Extra jobs: the shop, the forms, the snow"
+      },
+      {
+       "icon": "palette",
+       "title": "Theme",
+       "text": "The look: colours, letters, the frame"
+      },
+      {
+       "icon": "settings",
+       "title": "WordPress itself",
+       "text": "The engine: users, pages, history"
+      }
+     ],
+     "caption": "When something’s odd, ask which layer it’s in."
+    },
+    {
+     "type": "p",
+     "text": "Change the theme, and your words stay. But menus, widgets and special blocks may move or disappear. So never try it on the live site."
+    }
+   ],
+   "notes": "There are three layers. At the bottom, there's WordPress itself. That's the engine. It knows who the users are, and it keeps the pages, and it keeps the history. Above it, there's the theme, and that's the look. The colours, and the letters, and the frame around it. And on top, there are the plugins, and each one adds a job. The shop's a plugin. The form's a plugin. And so's the snow. So when something's odd, you ask, which layer's it in? If you change the theme, your words are still there. But other things can move, or disappear. So nobody tries a new theme on a live website, on a Tuesday. We'll come back to that.",
+   "check": {
+    "q": "You switch to a new theme. What happens to the words in your pages?",
+    "options": [
+     "They stay, but some other parts may move",
+     "They’re all deleted",
+     "They go back to yesterday"
+    ],
+    "answer": 0,
+    "why": "Words are in the engine. The theme’s only the look."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Should This Plugin Stay?",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Who uses it?",
+       "text": "Name the page, and the job"
+      },
+      {
+       "title": "When was it last updated?",
+       "text": "Long ago? Be careful"
+      },
+      {
+       "title": "Does it say it’s tested?",
+       "text": "With your version of WordPress"
+      },
+      {
+       "title": "Is there another one?",
+       "text": "Two that do the same job can fight"
+      },
+      {
+       "title": "Is it from a real place?",
+       "text": "The official directory, or the maker. Never a “free” copy of a paid one"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Turned off isn’t the same as gone. If nobody needs it, delete it. But ask first, and take a backup."
+    }
+   ],
+   "notes": "So for each plugin, you ask five questions. Who uses it? If you can't name a page and a job, that's a bad sign. When was it last updated? If nobody's touched it for years, then nobody's fixing the holes in it. Does it say that it's been tested with your WordPress? Is there another one that does the same thing? Because two of them can fight. And where did it come from? Get them from the official directory, or from the people who made it. Somebody will offer you a paid one for free. And it isn't free. There's often something else inside it. And turning it off isn't the same as taking it away. If nobody needs it, delete it. But ask Sveta first, and take a backup.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Which One Broke It?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The order button’s stopped working. Nobody knows why. On the staging copy, not on the live site:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. The console shows one red message. Copy it",
+      "2. Turn off all the plugins except the shop. The button works. So it’s a plugin",
+      "3. Turn them on, half at a time. First half: fine. Second half: broken",
+      "4. Halve that half, and again. Five tries, not thirty",
+      "5. Found: “Click Sounds”. Switch off only that one on the live site, and test an order"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Write to the maker or the developer with the plugin’s name, its version and the red message."
+    }
+   ],
+   "notes": "Here's a harder one. The order button's stopped, and nobody's touched it. And there are thirty-one plugins, and it could be any of them. So you work on a copy, because on the live site, you'd be turning off the shop. First, look in the console, and copy the red message. Then turn off everything except the shop. Does the button work? It does. So it's one of the plugins. And now you don't go through them one by one. You turn on half of them. It's fine. So it's in the other half. Then you take half of that. And half of that. And after about five tries, you've got it. It's the one that makes a noise when you click. It was so busy making the noise that it never told the shop. And then you turn off that one, only that one, on the real site. And you test an order.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "A Free Copy",
+   "ask": "Coco’s found a website that gives away a $99 shop plugin. For free! What do you say?",
+   "options": [
+    {
+     "text": "“Great, let’s put it in”",
+     "say": "There’s something else in there. And it’s awake at night."
+    },
+    {
+     "text": "“No. We’ll get it from the people who made it, or we’ll find a free one in the official directory”",
+     "say": "You know what’s in it. And you’ll get the updates.",
+     "ok": true
+    },
+    {
+     "text": "“Let’s try it for a week”",
+     "say": "One minute’s enough for what it came to do."
+    }
+   ],
+   "blocks": [],
+   "notes": "Coco's found a website that gives away a shop plugin, and it costs ninety-nine dollars everywhere else. So what do you say?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 3",
+   "title": "3:10 AM",
+   "place": "Manila · Tuesday, May 11, 9:30 PM",
+   "art": {
+    "who": "mia",
+    "mood": "calm"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Every page has a history. Mia opens it, and she slides back through the week."
+    },
+    {
+     "type": "p",
+     "text": "“6:02 PM, admin. 3:10 AM, admin,” she reads. “Coco, where were you at ten past three?” “ASLEEP,” says Coco."
+    }
+   ],
+   "notes": "So every page in WordPress has got a history. Mia opens it, and there's a little slider, and she goes back through the week. And there it is. Monday, two minutes past six in the evening. Admin. That's Coco, and all her new words are there. And then, Tuesday, ten past three in the morning. Admin. And all her words are gone, and yesterday's are back. And she goes back another day. Two minutes past six. Ten past three. And another one. Ten past three. So it isn't a backup, because only one page changes. And it isn't the snow. Somebody presses save, at ten past three, every night. And Mia says, Coco, where were you at ten past three? And Coco says, asleep! And who's admin? And Coco says, well, I am.",
+   "say": [
+    {
+     "who": "coco",
+     "text": "At ten past THREE? I was ASLEEP!"
+    }
+   ],
+   "part": "Clue 3: What does the history say?"
+  },
+  {
+   "layout": "content",
+   "title": "Every Save Is Kept",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Revision",
+       "text": "A copy of the page, each time somebody saves it"
+      },
+      {
+       "title": "Autosave",
+       "text": "WordPress saves while you type, just in case"
+      },
+      {
+       "title": "Compare",
+       "text": "Red went away. Green’s new"
+      },
+      {
+       "title": "Restore",
+       "text": "Puts an old one back, as a new save. So you can undo that, too"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Revisions keep words. They don’t keep settings, plugins, prices or deleted photos. For those, you need a backup."
+    }
+   ],
+   "notes": "Each time that somebody saves a page, WordPress keeps a copy. It's called a revision. And it saves for you while you type, too, in case your cat walks across the keyboard. You can put two of them side by side. What's gone is red, and what's new is green. And you can bring an old one back, with one button. And that makes a new save, so nothing's lost, and you can undo that as well. So you don't have to be frightened of a page. But it only keeps the words. It doesn't keep the settings, or the plugins. It usually doesn't keep the price of a product. And if somebody's deleted a photo, it won't bring it back. For all of that, you need a real backup.",
+   "check": {
+    "q": "Somebody’s deleted a paragraph, and saved the page. What’s the smallest fix?",
+    "options": [
+     "Restore the last good revision of that page",
+     "Restore last night’s backup of the whole site",
+     "Type it again, from memory"
+    ],
+    "answer": 0,
+    "why": "A whole backup would take today’s orders back, too."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Reading the History",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Mon  6:02 PM   admin   + Sourdough, $8   − Rye, $7\nTue  3:10 AM   admin   + Rye, $7   − Sourdough, $8\nTue  3:10 AM   admin   Rye left: 40 → 36"
+    },
+    {
+     "type": "list",
+     "items": [
+      "What changed? All of Coco’s words went. And one small number’s new",
+      "When? 3:10. Not 3:00 exactly, and it’s 3:08 on other days. So it’s a person, not a timer",
+      "Who? “admin”. That’s four people",
+      "So: somebody wanted to change one number. They didn’t know that they’d changed the rest"
+     ]
+    }
+   ],
+   "notes": "So let's read it slowly, the way that Mia did. Most people look at it, and they say, somebody's undone my work. And they stop there. But look at the last line. All of Coco's words went back, and one small thing's new. Rye left. It was forty, and now it's thirty-six. So somebody came to change one number. And look at the time. It's ten past three. And the day before, it was eight minutes past. A timer would be the same every night, so it's a person. And then there's who. And it says admin. And that could be four people. So now she knows what, and when. And she nearly knows why. Whoever it is, they don't know that they're doing it. And that changes how you ask the question. You don't say, who did this? You say, who counts the rye?",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "When the Site Won’t Open",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Sometimes, one save or one update stops everything: “There has been a critical error on this website.”"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Don’t keep pressing things. Write down what you did last",
+      "2. Look in the site’s admin mailbox. WordPress may have sent a link for a safe “recovery mode”",
+      "3. In there, turn off the plugin that it names",
+      "4. No email? Send the developer or the host the time, the last change and the exact words",
+      "5. Write what happened in the change log"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "So check today: whose address is the site’s admin email? Not Pete’s, we hope."
+    }
+   ],
+   "notes": "And sometimes, it's worse, and the site won't open at all. It says, there's been a critical error. So take your hands off the keyboard. What did you do last? Write it down. And then look in the mail. Because WordPress often sends an email, to the admin address, and there's a special link in it. It's called recovery mode. You can get in, and it tells you which plugin fell over, and you turn that one off. And if there isn't an email, then you go to Sveta, or the hosting company, and you tell them the time, and the last thing that you changed, and the exact words. And here's something that you can do today. Look in the settings, and see whose address that is. Because if it's Pete's, then the link's gone to Norway.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Restore What?",
+   "ask": "A page is wrong since last night. The shop’s had 14 orders this morning. What do you bring back?",
+   "options": [
+    {
+     "text": "Last night’s backup of everything",
+     "say": "And now there are 14 people who’ve paid for bread that you’ve never heard of."
+    },
+    {
+     "text": "The last good revision of that one page",
+     "say": "One page goes back. And the orders stay.",
+     "ok": true
+    },
+    {
+     "text": "Nothing. Coco can type it again",
+     "say": "She has. Nine times."
+    }
+   ],
+   "blocks": [],
+   "notes": "One page is wrong since last night. And there have been fourteen orders this morning. So what do you bring back?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 3",
+   "title": "We’re All Admin",
+   "place": "Minnesota · Wednesday, May 12, 7:15 AM",
+   "art": {
+    "who": "sveta",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“How many people use ‘admin’?” asks Mia. “Just us,” says Coco. “Me, Bram, you, Sveta. Oh, and my cousin.”"
+    },
+    {
+     "type": "p",
+     "text": "Sveta puts her cup down. “Your COUSIN?”"
+    }
+   ],
+   "notes": "So on Wednesday morning, it's yesterday again, of course. And Mia gets everybody on a call. And she says, how many people use admin? And Coco says, oh, just us. There's me. There's Bram, and you, and Sveta. And there's a little pause. And she says, and my cousin. And Sveta puts her cup down. And Coco says, he only wanted to look! He put the snow in! And the password's on a yellow note, by the till. It's got the name of the dog in it. So there are five people, and they all look the same. When something goes wrong, it was admin. And admin can do anything. Admin can delete the whole website, and it's got the cousin in it.",
+   "say": [
+    {
+     "who": "sveta",
+     "text": "Your COUSIN?"
+    }
+   ],
+   "part": "Clue 4: Who’s “admin”?"
+  },
+  {
+   "layout": "content",
+   "title": "Five Keys",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "stack",
+     "items": [
+      {
+       "icon": "key-round",
+       "title": "Administrator",
+       "text": "Everything: plugins, users, delete it all"
+      },
+      {
+       "icon": "files",
+       "title": "Editor",
+       "text": "Everybody’s pages and posts"
+      },
+      {
+       "icon": "pen-line",
+       "title": "Author",
+       "text": "Their own posts, and can publish"
+      },
+      {
+       "icon": "file-text",
+       "title": "Contributor",
+       "text": "Writes. Somebody else publishes"
+      },
+      {
+       "icon": "user",
+       "title": "Subscriber",
+       "text": "Just their own profile"
+      }
+     ],
+     "caption": "Each one can do what’s below it, and a bit more."
+    },
+    {
+     "type": "p",
+     "text": "Shop plugins add more. With WooCommerce, a Shop Manager can look after orders and products."
+    }
+   ],
+   "notes": "WordPress has got five keys. At the top, there's the administrator. That's everything. They can add plugins, and change people's keys, and delete the lot. Under that, there's the editor. They can change everybody's pages, and publish them, and they can't touch the plugins. Then there's the author. They write their own posts, and they can publish them. And then the contributor. They can write, but somebody else has to press the button. And a subscriber can only change their own profile. And if there's a shop, it often brings its own. Shop manager's a very good one. They can look after the orders and the products. So you don't ask, who's important? You ask, what do they have to do on Tuesday? And you give them that.",
+   "check": {
+    "q": "Somebody writes a recipe once a month. You want to read it before it’s published. Which role?",
+    "options": [
+     "Contributor",
+     "Administrator",
+     "Editor"
+    ],
+    "answer": 0,
+    "why": "They write it, and you press the button."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: No More “admin”",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "✗ Before: 1 login, 5 people, 1 yellow note"
+    },
+    {
+     "type": "callout",
+     "text": "✓ After\nBram     Administrator   (he owns it)\nSveta    Administrator   (plugins, updates)\nCoco     Shop Manager + edits pages*\nMia      Editor\nCousin   no login\nadmin    removed. Its pages given to Bram"
+    },
+    {
+     "type": "p",
+     "text": "*Check what each role can do on your site. Plugins can change it."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Make and test the new logins first",
+      "When you delete a user, WordPress asks about their pages. Choose “give them to…”, not “delete”"
+     ]
+    }
+   ],
+   "notes": "So here's what they do. Bram's an administrator, because it's his. Sveta's one, because she does the plugins. And it's good to have two, in case one of them's asleep. Coco's a shop manager. She looks after the orders, and she can change the pages. Mia's an editor, and that's all that she needs. She asked for less than they offered her, and Sveta liked that. And the cousin hasn't got one. And then they take away the old admin. And there's a trap here, so look. First, you make the new ones, and you test them. Everybody logs in. And then you delete the old one. And WordPress asks you, what shall I do with everything that they've made? And there are two buttons. One says delete all of it. And admin's made the whole website. So you choose the other one, and you give it all to Bram.",
+   "check": {
+    "q": "You delete an old user who wrote 60 posts. WordPress asks what to do with them. What do you choose?",
+    "options": [
+     "Give them to another user",
+     "Delete all the content",
+     "Close the window, and hope"
+    ],
+    "answer": 0,
+    "why": "Or you’d lose all 60."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: The Access Sheet",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "WEBSITE ACCESS        Checked on: ____\nPerson | What they do | Role | Two-step | Ends on\n____ | ____ | ____ | yes / no | ____\n____ | ____ | ____ | yes / no | ____\nAdmins (2 is enough): ____ and ____\nSite admin email goes to: ____\nOld logins removed: ____  Pages given to: ____\nNext check (every 3 months): ____"
+    },
+    {
+     "type": "callout",
+     "text": "No passwords on it. Each person keeps their own, in a password manager."
+    }
+   ],
+   "notes": "And this is yours to keep. It's one line for each person. Who are they? What do they do on this website? Which role? Have they got two-step login? And when does it end? Because a person who's here for one month should have a date on that line. Then there's who the admins are, and two's enough. There's where the site's own email goes. There's who you've taken off, and who got their pages. And then there's the next time that you'll check, and every three months is fine. And bring it to your first meeting with a new client. Say, can we fill this in together? It takes a quarter of an hour. And somebody always says, oh, no. My cousin.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "He Only Needs It Today",
+   "ask": "Coco’s cousin wants to fix the snow. “Just give me your login,” he says. “It’s only for today.” What does Coco say?",
+   "options": [
+    {
+     "text": "“OK, but don’t tell Sveta”",
+     "say": "It’s May, and it’s snowing, and now there’s thunder."
+    },
+    {
+     "text": "“I can’t share mine. If Bram says yes, Sveta can make you your own, and take it away tonight”",
+     "say": "His own name, a small key, and an end.",
+     "ok": true
+    },
+    {
+     "text": "“I’ll write it on a note”",
+     "say": "There’s one by the till. It’s got the dog’s name on it."
+    }
+   ],
+   "blocks": [],
+   "notes": "Coco's cousin wants to fix the snow. And he says, just give me your login, it's only for today. So what does Coco say?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 3",
+   "title": "Two Windows",
+   "place": "Manila · Wednesday, May 12, 9:00 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia makes a copy of the website, where nothing matters. She opens the same page in two windows."
+    },
+    {
+     "type": "p",
+     "text": "In one, she writes “sourdough”, and saves. Then she goes to the other, changes one number, and saves. And the sourdough’s GONE."
+    }
+   ],
+   "notes": "And Mia wants to try something. So she asks Sveta for a copy of the website. It's called staging, and nobody can see it, and nothing in it matters. And she opens the same page in two windows, next to each other. And in the first one, she writes sourdough, and she saves it. And it's fine. And then she goes to the second window. It's been open all this time. And it still says rye, of course, because nobody's told it. And she doesn't touch the rye. She only changes one little number, at the bottom. And she saves. And then she loads the page. And the sourdough's gone. And nothing warned her. There wasn't a message. And she sits back, and she looks at the clock. Who opens a page in the afternoon, and is still there at three in the morning?",
+   "say": [
+    {
+     "who": "mia",
+     "text": "I only changed ONE number."
+    }
+   ],
+   "part": "Clue 5: What happens to an old window?"
+  },
+  {
+   "layout": "content",
+   "title": "The Last Save Wins",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "time",
+     "items": [
+      {
+       "icon": "sun",
+       "title": "4:00 PM",
+       "text": "A opens the page. It says rye"
+      },
+      {
+       "icon": "pen-line",
+       "title": "6:02 PM",
+       "text": "B writes sourdough, and saves"
+      },
+      {
+       "icon": "moon",
+       "title": "3:10 AM",
+       "text": "A changes one number, and saves"
+      },
+      {
+       "icon": "undo-2",
+       "title": "Now",
+       "text": "A’s whole old page is on top"
+      }
+     ],
+     "caption": "Nobody undid anything. It was an old window."
+    },
+    {
+     "type": "p",
+     "text": "Two people with their own logins get a warning: “Coco’s editing this. Take over?” With one shared login, WordPress thinks that you’re the same person. So there’s no warning."
+    }
+   ],
+   "notes": "So this is how it works. When you open a page to change it, you get a copy, as it is right then. And when you press save, WordPress keeps your whole page. It isn't only the one number. It's all of it. So the last one to save wins. And normally, WordPress looks after you. If somebody else has got it open, it says, Coco's editing this, do you want to take over? And you'd stop, and you'd say, hang on. But it only says that if it's somebody else. And if you're both admin, then there isn't anybody else. It thinks that you've opened two windows, and that you know what you're doing. So reload the page before you change it. And close it when you've finished. Like a fridge.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Staging: A Copy to Break",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "files",
+       "title": "Copy",
+       "text": "Live goes to staging"
+      },
+      {
+       "icon": "wrench",
+       "title": "Try it",
+       "text": "Theme, plugin, big change"
+      },
+      {
+       "icon": "list-checks",
+       "title": "Test",
+       "text": "Order, form, phone"
+      },
+      {
+       "icon": "calendar-check",
+       "title": "Plan",
+       "text": "A quiet hour, and a fresh backup"
+      },
+      {
+       "icon": "check",
+       "title": "Do it live",
+       "text": "And test again"
+      }
+     ],
+     "caption": "Ask your host or developer. Many of them offer one."
+    },
+    {
+     "type": "callout",
+     "text": "Staging should be hidden from search, behind a password, and it shouldn’t send real emails or take real money."
+    }
+   ],
+   "notes": "And that copy's called staging. It's a second website, just like the first one, and nobody sees it. So that's where you try the new theme, and the big update, and the thing that the cousin wants. You copy the live one to staging. You try it. Then you test it. You make an order, and you send the form, and you look on a phone. And then you choose a quiet hour, and you take a fresh backup, and you do it on the real one. And you test that, too. Ask the hosting company, because lots of them have got a button for it. And a copy needs looking after. It has to be hidden. And it mustn't send emails to real customers. Somebody's had a birthday voucher four times.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Don’t Push the Orders Away",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Mon 9:00    Live copied to staging (orders 1 to 510)\nWed 9:00    New theme’s ready. Live now has orders 1 to 548"
+    },
+    {
+     "type": "callout",
+     "text": "✗ Push everything: staging’s database replaces live\n   Orders 511 to 548 are gone"
+    },
+    {
+     "type": "callout",
+     "text": "✓ Move only the change: theme and its settings\n   Orders stay. Test order 549 works"
+    },
+    {
+     "type": "p",
+     "text": "Ask before you press it: “Does this copy the files, or the database, too?” The orders live in the database."
+    }
+   ],
+   "notes": "And here's the hard one, and it's the one that costs money. On Monday, they copy the website to staging. And there are five hundred and ten orders in it. And for two days, Sveta works on the new look. And it's lovely. But the real shop's been open. So now there are five hundred and forty-eight. And there's a big friendly button, and it says, push to live. And if you push everything, then the copy from Monday goes on top. And thirty-eight orders are gone. It's the old window again! It's just the same mistake, and it's the size of a whole website. So you only move what you changed. And you ask one question before anybody presses it. Does this copy the files, or the database as well? Because the orders live in the database. And so do your customers.",
+   "check": {
+    "q": "Staging’s from Monday. The live shop’s had 38 new orders. What do you move on Wednesday?",
+    "options": [
+     "Only what you’ve changed",
+     "Everything, database as well",
+     "Nothing, ever"
+    ],
+    "answer": 0,
+    "why": "The old database would sit on top of the new orders."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Before You Start",
+   "ask": "It’s 5:55 PM. Coco opened Today’s Bake this morning, and the window’s still there. What does she do first?",
+   "options": [
+    {
+     "text": "Types the new words, and saves",
+     "say": "And if somebody’s been in since this morning, they’re gone."
+    },
+    {
+     "text": "Reloads the page, and then types",
+     "say": "Now she’s starting from today.",
+     "ok": true
+    },
+    {
+     "text": "Opens another window, to be safe",
+     "say": "Now there are two old windows. It’s how all this began."
+    }
+   ],
+   "blocks": [],
+   "notes": "It's five to six. Coco opened the page this morning, and the window's still there. So what does she do first?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "What Mia did, and your turn",
+   "title": "Tell the Baker",
+   "ask": "You know who counts the rye. Write to Bram, and be kind, because he was helping. Say what happened: his WINDOW was old, so when he saved, it put the old page back. Say that he’s got his own LOGIN now, and it’ll warn him. Ask him to RELOAD the page before he changes it. And offer something easier for the rye, so he doesn’t need that page at all. Turn all four lights green.",
+   "to": "Bram",
+   "start": "Hi Bram, ",
+   "checks": [
+    {
+     "label": "What happened, without blame",
+     "any": "(window|page|tab)[\\s\\S]*(old|open|yesterday)|(old|open|yesterday)[\\s\\S]*(window|page|tab)"
+    },
+    {
+     "label": "His own login",
+     "any": "(own|new) (login|account|name)|login"
+    },
+    {
+     "label": "Reload before he changes it",
+     "any": "(reload|refresh)"
+    },
+    {
+     "label": "An easier way for the rye",
+     "any": "(rye|number|count)[\\s\\S]*(text me|message|send|stock|separate|own (page|block)|shop)|(text me|message|send|stock|separate)[\\s\\S]*(rye|number|count)"
+    }
+   ],
+   "model": "We’ve found it, and it’s nobody’s fault. You open the page at four, and it’s still in your window at three in the morning. So when you save the rye, it puts the whole old page back, and Coco’s new words go. You’ve got your own login now, so WordPress will warn you if somebody else is in there. Please reload the page before you change anything. And here’s an easier way: just text me the rye number, and I’ll put it in the shop’s stock. Thank you for counting it every night. Nobody knew!",
+   "blocks": [],
+   "notes": "Now it's your turn. Write to Bram. He's been helping, every night, and nobody knew. So tell him what happened, and don't make it sound like a crime. Tell him about his own login. Ask him to reload the page first. And give him an easier way to tell people about the rye. Nothing that you type here is sent or saved."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 3",
+   "title": "The Answer",
+   "place": "The bakehouse · Thursday, May 13, 3:10 AM",
+   "art": {
+    "who": "bram",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Bram gets up at four in the afternoon. He opens the page, with his coffee. At ten past three, the rye comes out, and he counts it, and he presses save."
+    },
+    {
+     "type": "p",
+     "text": "He’s been doing it for nine days. He was only changing one number. He was HELPING."
+    }
+   ],
+   "notes": "So here's the answer. It's Bram. He gets up at four in the afternoon, and he has his coffee, and he opens the page, to see what it says. And it's still yesterday evening's page. Of course it is. Coco hasn't written the new one yet. And he leaves it open, next to the mixer. And at six, Coco writes the new one, and she goes home. And at ten past three, the rye comes out, and he counts it. And he thinks that people would like to know. So he changes one number, and he presses save. And his whole old page goes on top of hers. And nobody warned him, because they were both admin. And he'd never told anybody, because it was such a small thing. He was helping. And on Thursday, at ten past three, he's got his own name. And he goes to save it. And it says, Coco has taken over this page. And he stops, with flour on his finger. And he says, oh. And he says, oh, no. Nine days?",
+   "say": [
+    {
+     "who": "bram",
+     "text": "I only changed ONE number!"
+    }
+   ]
+  },
+  {
+   "layout": "content",
+   "title": "The Helpful Ones",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "grid",
+     "items": [
+      {
+       "icon": "user-check",
+       "title": "Own name",
+       "text": "So you know who to ask"
+      },
+      {
+       "icon": "key-round",
+       "title": "Small key",
+       "text": "So a slip stays small"
+      },
+      {
+       "icon": "history",
+       "title": "A history",
+       "text": "So you can go back"
+      },
+      {
+       "icon": "message-circle",
+       "title": "A kind question",
+       "text": "“Who counts the rye?”"
+      }
+     ],
+     "caption": "Most of what goes wrong is somebody being kind."
+    }
+   ],
+   "notes": "So this is the last thing. You'll look for a lot of villains in this job. And there aren't many. Mostly, it's somebody who was helping, and they had the wrong window, or too big a key. So give everybody their own name. It isn't so that you can catch them. It's so that you know who to ask. Give them a small key, so a small slip stays small. Keep the history. And when you find them, ask a kind question. Mia didn't say, who did this? She said, who counts the rye? And he put his hand up, and he was proud.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "One “admin” for everybody",
+       "text": "A login for each person"
+      },
+      {
+       "title": "Saving in an old window",
+       "text": "Reload first, close it after"
+      },
+      {
+       "title": "Deleting a user and their content",
+       "text": "Give the pages to somebody else first"
+      },
+      {
+       "title": "Trying a theme on the live site",
+       "text": "Use staging"
+      },
+      {
+       "title": "Restoring the whole site for one page",
+       "text": "Restore that page’s revision"
+      },
+      {
+       "title": "Changing a page’s address (slug)",
+       "text": "Leave it. Or ask for a redirect from the old one"
+      }
+     ]
+    }
+   ],
+   "notes": "These are the mistakes that people really make. There's one admin, and everybody's in it. You know about that one. They save in an old window. They delete a person who's left, and they press the wrong button, and sixty posts go with them. They try a new theme on the live site, because it says preview, and then they press the other one. They bring back a backup of everything, for one page, and lose the morning's orders. And the last one's quiet. They tidy up the address of a page. And every link that anybody ever saved is now a four oh four. So leave the address alone. Or ask for a redirect, and that sends people from the old one to the new one.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "60 minutes, free, no account. WordPress Playground runs a real WordPress in your browser: playground.wordpress.net"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Make a page, “Today’s Bake”: a heading, a list, a picture with alt text",
+      "Change it three times, and save each time. Open the revisions, compare two, restore the first",
+      "Make a synced pattern with the opening hours. Use it on two pages. Change it once",
+      "Add three users: an Editor, a Contributor, a Subscriber",
+      "Open the page in two windows, and make yesterday come back",
+      "Switch the theme. Write down what moved. Export your site as a zip"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check yourself: did both pages change? Could you explain the two windows to Bram? Save five screenshots and your Access Sheet."
+    }
+   ],
+   "notes": "Now do it with a real one, and it's free. It's called WordPress Playground, and it's from the WordPress people, and it runs in your browser. You don't even need an account. And nobody can see it, so break what you like. Make the page. Change it three times, and then go back in time. Make a synced pattern, and put it on two pages, and change it once, and watch both of them move. Add three people, and look at what each role is called. And then do what Mia did. Open the page in two windows. Save in one, and then save in the other, and make yesterday come back. You'll never forget it. Then change the theme, and write down what moved. And before you close it, export it, as a zip, because the browser may not keep it for you. Then take five screenshots, and fill in the access sheet for your three people. And that's something that you can show a client.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "WordPress.org is software that you look after. WordPress.com is a company that hosts it",
+      "Before you change a pattern or a template, ask where else it shows",
+      "Engine, theme, plugins: find out which layer it’s in, on a copy",
+      "Revisions bring back one page. Backups bring back everything, so mind the orders",
+      "Each person has their own login, and the smallest role that works",
+      "Reload before you change a page. The last save wins",
+      "Moving from staging? Move what you changed, not the whole database"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. WordPress.org is software that you look after. WordPress.com is a company that hosts it. Before you change a pattern or a template, ask where else it shows. Engine, theme, plugins: find out which layer it’s in, on a copy. Revisions bring back one page. Backups bring back everything, so mind the orders. Each person has their own login, and the smallest role that works. Reload before you change a page. The last save wins. Moving from staging? Move what you changed, not the whole database.",
+   "kicker": "Wrap-Up"
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "web-tech-03-wordpress",
+    "title": "Sort Out Night Owl’s WordPress",
+    "note": "7 graded tasks"
+   },
+   "title": "Practical: Sort Out Night Owl’s WordPress",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At Night Owl Bakery, a practice company, you’ll do 7 graded tasks:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Read the history of a page, and find the cause",
+      "Give each person the right role",
+      "Plan a safe change, and don’t lose an order"
+     ]
+    }
+   ],
+   "notes": "Your turn. In the Skills Lab, you're looking after the WordPress site for Night Owl. You'll read the history. You'll hand out the keys. You'll find a broken plugin. And you'll plan a change, with forty new orders in the way. It's all made up, so be brave.",
+   "part": "Practicals and Knowledge Check"
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for Web & Tech Tools 3: WordPress Under the Hood. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 3",
+   "title": "Eighteen or Twenty-One?",
+   "place": "Minnesota · Tuesday, June 15, 9:10 AM",
+   "art": {
+    "who": "bram",
+    "mood": "calm",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In June, flour goes up. So Mia changes the price of six rolls, from $18 to $21. She checks it. It says $21."
+    },
+    {
+     "type": "p",
+     "text": "“It says $18,” says Bram. “It says $21,” says Mia. They’re looking at the same page."
+    }
+   ],
+   "notes": "Well done. And the next morning, at seven, the page says sourdough. And Coco takes a photo of it. And by June, everybody's got their own name, and the snow's stopped. And then flour gets more expensive. And Bram doesn't want to do it, but he does it. Six cinnamon rolls were eighteen dollars, and now they're twenty-one. So on Tuesday, at nine, Mia changes the price. And she reloads the page first, of course. And she saves it, and she looks at it. And it says twenty-one. And at ten past nine, Bram calls. And he says, have you changed it? And she says, yes. And he says, it says eighteen. And she says, it says twenty-one. And he says, I'm looking at it. And she says, so am I. It's the same page. It's the same minute. And they're both right. So how can they both be right? That's the next lesson.",
+   "say": [
+    {
+     "who": "bram",
+     "text": "It says EIGHTEEN. I’m looking at it!"
+    }
+   ]
+  }
+ ]
+}

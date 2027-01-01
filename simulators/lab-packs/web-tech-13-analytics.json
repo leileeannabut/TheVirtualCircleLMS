@@ -1,0 +1,243 @@
+{
+ "title": "Find the Other 42",
+ "skill": "Reading reports, tags, link labels, consent and live tests",
+ "minutes": 20,
+ "brief": "You look after the numbers for Night Owl Bakery, in Minnesota. Bram owns it, Sveta’s the developer, and Coco runs the till. Everything here is made up.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Report and till",
+   "prompt": "Put the report next to the till, and do the sums.",
+   "points": 16,
+   "source": {
+    "title": "Two Saturdays",
+    "text": "Saturday, October 30\nUsers: 500. Views: 1,500. Orders in report: 50. Till: 50\n\nSaturday, November 20\nUsers: 520. Views: 1,560. Orders in report: 39. Till: 52\nNote: consent banner added on November 12"
+   },
+   "fields": [
+    {
+     "label": "How many views did each user make on November 20?",
+     "kind": "number",
+     "accept": [
+      "3",
+      "3.0"
+     ],
+     "why": "1,560 ÷ 520 = 3. It’s the same as before, so nothing’s double."
+    },
+    {
+     "label": "How many orders does the report miss on November 20?",
+     "kind": "number",
+     "accept": [
+      "13"
+     ],
+     "why": "52 − 39 = 13."
+    },
+    {
+     "label": "What’s the likely reason? (one or two words)",
+     "kind": "text",
+     "accept": [
+      "consent banner",
+      "banner",
+      "the banner",
+      "consent",
+      "cookie banner",
+      "the consent banner"
+     ],
+     "why": "Some people said no. The till’s still right."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "What’s the cause?",
+   "prompt": "Match what you see to the most likely cause.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Everything’s exactly double",
+     "right": "Two tags with the same ID"
+    },
+    {
+     "left": "It fell to zero on the day of the new theme",
+     "right": "The tag was lost in the change"
+    },
+    {
+     "left": "Orders are counted, and each one’s $0",
+     "right": "The total isn’t being sent"
+    },
+    {
+     "left": "400 visits at 3 AM, 0 seconds each",
+     "right": "Robots"
+    },
+    {
+     "left": "Lots of buyers “from” the payment company",
+     "right": "It’s only where they went to pay"
+    }
+   ],
+   "why": "Five faults that you’ll meet again."
+  },
+  {
+   "type": "sort",
+   "title": "Ask first?",
+   "prompt": "Where does each one belong?",
+   "points": 14,
+   "buckets": [
+    "Needed for the shop to work",
+    "Counting visitors",
+    "Advertising"
+   ],
+   "items": [
+    {
+     "text": "Remembers what’s in the cart",
+     "bucket": 0,
+     "why": "Without it, the cart’s always empty."
+    },
+    {
+     "text": "Keeps you logged in",
+     "bucket": 0,
+     "why": "You asked it to."
+    },
+    {
+     "text": "Counts how many people came back",
+     "bucket": 1,
+     "why": "That’s analytics. Often, you need a yes."
+    },
+    {
+     "text": "Tells an ad company that you bought a cake",
+     "bucket": 2,
+     "why": "It shares something about the visitor."
+    },
+    {
+     "text": "Shows which page people leave from",
+     "bucket": 1,
+     "why": "It’s useful, and it’s counting."
+    },
+    {
+     "text": "Shows you bun ads on other websites",
+     "bucket": 2,
+     "why": "It follows people around. Take the most care."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Fix a double count",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "List everything that sends to this ID",
+    "Choose which one to keep",
+    "Turn the other one off, and note the time",
+    "Place one test order, and count the lines",
+    "Put a note on the chart for the wrong days"
+   ],
+   "why": "You only know that it’s fixed when you’ve watched it."
+  },
+  {
+   "type": "spot",
+   "title": "Check the links",
+   "prompt": "Coco’s made six links. Mark every one that needs fixing.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "/pies?utm_source=newsletter&utm_medium=email&utm_campaign=xmas-2027",
+     "bad": false,
+     "why": "Small letters, and no spaces."
+    },
+    {
+     "text": "/pies?utm_source=Instagram&utm_medium=Social",
+     "bad": true,
+     "why": "Capital letters make a second place in the report."
+    },
+    {
+     "text": "/pies?utm_source=flyer&utm_medium=qr&utm_campaign=xmas-2027",
+     "bad": false,
+     "why": "Just right for paper."
+    },
+    {
+     "text": "/pies?utm_source=newsletter&utm_content=anna.berg@mail.example",
+     "bad": true,
+     "why": "Never put a person’s email in a link."
+    },
+    {
+     "text": "On our own home page: /cakes?utm_source=homepage",
+     "bad": true,
+     "why": "Labels inside the site hide where people really came from."
+    },
+    {
+     "text": "/pies?utm_source=lund-cafe&utm_medium=referral&utm_campaign=xmas-2027",
+     "bad": false,
+     "why": "You’ll know who Mr. Lund sends."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Test the banner",
+   "prompt": "You’ve got three minutes to check the new banner. What’s the best test?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Open a private window, press “No”, open two pages, and look for a _ga cookie.",
+     "best": true,
+     "feedback": "If there isn’t one, “No” means no. Then do it again with “Yes”."
+    },
+    {
+     "text": "Look at the banner on your phone, and see if it’s pretty.",
+     "best": false,
+     "feedback": "It may be pretty, and only for decoration."
+    },
+    {
+     "text": "Ask the company that made it.",
+     "best": false,
+     "feedback": "They’ll say that it works. Watch it yourself."
+    },
+    {
+     "text": "Wait for a month, and see if anybody writes.",
+     "best": false,
+     "feedback": "Most people don’t write. They just leave."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write Monday’s report",
+   "prompt": "Write Bram a short report. Use these: 52 orders at the till, up 2. The newsletter brought 18 orders. 30 people left on the delivery page. Say what worked, what didn’t, what you think, and ask him for one decision.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Gives the real orders, from the till",
+     "points": 6,
+     "keywords": [
+      "52",
+      "till",
+      "up 2"
+     ]
+    },
+    {
+     "criterion": "Says what worked and what didn’t",
+     "points": 7,
+     "keywords": [
+      "newsletter",
+      "18",
+      "30",
+      "delivery"
+     ]
+    },
+    {
+     "criterion": "Ends with an idea and a question",
+     "points": 7,
+     "keywords": [
+      "i think",
+      "shall",
+      "should we",
+      "could we",
+      "?"
+     ]
+    }
+   ],
+   "model": "Hi Bram, here’s last week in five lines. There were 52 orders at the till, up 2. What worked: the newsletter. It brought 18 orders. What didn’t: 30 people left on the delivery page. I think the delivery price surprises them, because it’s the first time that they see it. Shall I put the price on each cake’s page? It’ll take me 20 minutes, and we can look again next Monday. Mia"
+  }
+ ],
+ "lesson": "web-tech-13-analytics",
+ "pass": 80
+}

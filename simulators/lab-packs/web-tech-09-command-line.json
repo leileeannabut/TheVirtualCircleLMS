@@ -1,0 +1,263 @@
+{
+ "title": "Look Around the Bakery’s Server",
+ "skill": "Prompts, paths, logs, safe commands, quotes, and asking before you change something live",
+ "minutes": 25,
+ "brief": "You look after the server for Night Owl Bakery, with a key that Sveta gave you. She’s asleep. You can look at anything. Anything that changes the live server needs her yes. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Look, or change?",
+   "prompt": "Which of these only look, and which can change or destroy something?",
+   "points": 14,
+   "buckets": [
+    "Only looks",
+    "Can change or destroy"
+   ],
+   "items": [
+    {
+     "text": "tail -n 50 logs/error.log",
+     "bucket": 0,
+     "why": "The last 50 lines. That’s all."
+    },
+    {
+     "text": "cp new-prices.txt prices.txt",
+     "bucket": 1,
+     "why": "If prices.txt is there, it’s written over."
+    },
+    {
+     "text": "ls -lh \"old photos\"",
+     "bucket": 0,
+     "why": "A long list, with sizes."
+    },
+    {
+     "text": "echo \"test\" > menu.txt",
+     "bucket": 1,
+     "why": "One arrow empties the menu first."
+    },
+    {
+     "text": "grep ERROR logs/error.log",
+     "bucket": 0,
+     "why": "Finds lines. Changes nothing."
+    },
+    {
+     "text": "mv photos photos2",
+     "bucket": 1,
+     "why": "The website’s still looking for photos."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Read the window",
+   "prompt": "Sveta wants four facts. Read the window, and fill them in.",
+   "points": 16,
+   "source": {
+    "title": "The window",
+    "text": "nightowl@web1:~/site$ pwd\n/home/nightowl/site\nnightowl@web1:~/site$ df -h /\nFilesystem  Size  Used  Avail  Use%  Mounted on\n/dev/vda     40G   38G   2.0G   95%  /\nnightowl@web1:~/site$ du -sh *\n29G    logs\n1.2G   photos\n300M   order-page\nnightowl@web1:~/site$ tail -n 2 logs/error.log\n03:12:09 WARN   Disk is 95% full\n03:15:44 ERROR  Could not save photo: Permission denied"
+   },
+   "fields": [
+    {
+     "label": "Which computer is this?",
+     "kind": "text",
+     "accept": [
+      "web1"
+     ],
+     "why": "It’s after the @ in the prompt."
+    },
+    {
+     "label": "How much space is left (GB)?",
+     "kind": "number",
+     "accept": [
+      "2",
+      "2.0",
+      "2 GB",
+      "2.0G",
+      "2G"
+     ],
+     "why": "The Avail column."
+    },
+    {
+     "label": "Which folder’s the biggest?",
+     "kind": "text",
+     "accept": [
+      "logs",
+      "/logs",
+      "site/logs",
+      "logs/",
+      "/home/nightowl/site/logs",
+      "~/site/logs"
+     ],
+     "why": "29 GB."
+    },
+    {
+     "label": "What time was the ERROR?",
+     "kind": "text",
+     "accept": [
+      "03:15:44",
+      "3:15:44",
+      "03:15",
+      "3:15",
+      "3:15 AM"
+     ],
+     "why": "The one at 03:12 is only a warning. And it isn’t the same problem."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "The cleaning list",
+   "prompt": "Coco’s cousin has sent a list of lines “to speed things up”. Mark every line that you wouldn’t run.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "ls -lh logs",
+     "bad": false,
+     "why": "It only looks."
+    },
+    {
+     "text": "sudo rm -rf /var/log/*",
+     "bad": true,
+     "why": "As the boss, delete every diary, and don’t ask."
+    },
+    {
+     "text": "rm -r cake photos",
+     "bad": true,
+     "why": "Two names: cake, and photos. And photos is the live folder."
+    },
+    {
+     "text": "df -h",
+     "bad": false,
+     "why": "How full is it? Ask that as often as you like."
+    },
+    {
+     "text": "cat /dev/null > orders.csv",
+     "bad": true,
+     "why": "One arrow. It empties the orders."
+    },
+    {
+     "text": "grep WARN logs/error.log",
+     "bad": false,
+     "why": "Finds the warnings, and that’s all."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Delete a folder, safely",
+   "prompt": "Sveta’s asked you to get rid of a folder called menu drafts on the live server. Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Read the prompt, and type pwd",
+    "Type ls \"menu drafts\", and check that it’s the right one",
+    "Copy it somewhere safe, and count the files",
+    "Send Sveta the exact line, and wait for her yes",
+    "Run the line, with the same quotes",
+    "Look with ls, open the website, and write down what you did"
+   ],
+   "why": "Look, copy, ask, change, check."
+  },
+  {
+   "type": "choose",
+   "title": "What went wrong?",
+   "prompt": "Somebody typed mv menu winter menu. They wanted to rename menu to winter menu. It says: mv: target 'menu': Not a directory. What’s going on?",
+   "points": 12,
+   "options": [
+    {
+     "text": "It sees three names, because “winter menu” has no quotes.",
+     "best": true,
+     "feedback": "menu, winter and menu. With quotes, it’s two: the old name, and the new one."
+    },
+    {
+     "text": "The server’s full.",
+     "best": false,
+     "feedback": "It’d say so. Read the words again."
+    },
+    {
+     "text": "They need to add sudo.",
+     "best": false,
+     "feedback": "Nobody said “Permission denied”. And then it’d do the wrong thing as the boss."
+    },
+    {
+     "text": "The menu’s been deleted.",
+     "best": false,
+     "feedback": "Nothing’s moved at all. It stopped."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "What is it telling you?",
+   "prompt": "Match each message to what you’d do next.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "No such file or directory",
+     "right": "Check where you are, and the exact name"
+    },
+    {
+     "left": "Permission denied",
+     "right": "Ask the person who set the lock"
+    },
+    {
+     "left": "No space left on device",
+     "right": "Measure what’s big with df and du"
+    },
+    {
+     "left": "command not found",
+     "right": "Check the spelling"
+    },
+    {
+     "left": "The host’s fingerprint has changed",
+     "right": "Stop, and call whoever runs the server"
+    }
+   ],
+   "why": "Each one tells you where to look. None of them says “add sudo”."
+  },
+  {
+   "type": "write",
+   "title": "Ask for a yes",
+   "prompt": "The disk’s at 95%, and logs is 29 GB. You’d like to move the 2025 logs to the backup company’s storage. Write to Sveta. Give her the reason with numbers, what you’d do in plain words, the way back, and when. And say that you’ll wait.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Gives the reason, with numbers",
+     "points": 6,
+     "keywords": [
+      "95",
+      "29",
+      "full",
+      "disk"
+     ]
+    },
+    {
+     "criterion": "Says what will change, and the way back",
+     "points": 8,
+     "keywords": [
+      "move",
+      "copy",
+      "backup",
+      "back",
+      "2025"
+     ]
+    },
+    {
+     "criterion": "Gives a time, and waits for a yes",
+     "points": 6,
+     "keywords": [
+      "yes",
+      "until you",
+      "tonight",
+      "tomorrow",
+      "wait",
+      "before i",
+      "am",
+      "pm"
+     ]
+    }
+   ],
+   "model": "Hi Sveta, the disk on web1 is 95% full, with 2 GB left. site/logs is 29 GB, and I think most of it’s from 2025. May I move the 2025 logs to our backup storage? I’d copy them first, count both sides, and only then take them off the server, so we can always bring them back. Nothing else changes. I could do it tomorrow at 9 PM your time, when it’s quiet, and it’ll take about 20 minutes. I won’t start until you say yes. Mia"
+  }
+ ],
+ "lesson": "web-tech-09-command-line",
+ "pass": 80
+}

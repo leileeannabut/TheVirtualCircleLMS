@@ -1,0 +1,1218 @@
+{
+ "title": "Web & Tech Tools 11: Databases and SQL Without the Fear",
+ "course": "Web & Tech Tools",
+ "source": "tvc-original",
+ "track": "WEB TECH TOOLS",
+ "story": {
+  "question": "The report says 212 customers. Every customer came in, and got a mug. And there are 32 mugs left. Nobody’s missing. So who are they for?",
+  "clues": [
+   "Ask first: what’s one row? One customer, or one order?",
+   "SELECT only looks. Ask for a door that can only look.",
+   "NULL means nobody knows. It isn’t zero, and it isn’t “no”.",
+   "COUNT counts rows. So what’s a row here?",
+   "A JOIN repeats the customer, once for each order."
+  ]
+ },
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Web & Tech Tools Suite · Lesson 11",
+   "title": "Thirty-Two Mugs",
+   "art": {
+    "who": "bram",
+    "mood": "worried"
+   },
+   "subtitle": "Databases and SQL: everybody came, and there are still too many",
+   "blocks": [],
+   "part": "The box under the counter",
+   "notes": "Welcome back to Night Owl Bakery. It's ten years old, and there's a banner. And Bram's bought every customer a mug, with a little owl on it. The report said that there are two hundred and twelve customers. So he bought two hundred and twelve mugs. And everybody came. Every name on the list's been ticked off. And there are thirty-two mugs, in a box, under the counter. Nobody's missing, and nobody's made a spelling mistake. By the end of this lesson, you'll know what a database is, and how the tables hold hands. You'll be able to ask it a question, in S Q L, and get an answer. You'll know how to look without ever changing anything. You'll know how a correct report can give you the wrong number. And you'll know who the mugs are for."
+  },
+  {
+   "layout": "content",
+   "title": "Who Are These For?",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "thirty-two-mugs",
+     "title": "Who are the 32 mugs for?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a quarter long. When it asks you who the mugs are for, stop and take a guess.",
+   "kicker": "The mystery"
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Thirty-Two Too Many",
+   "ask": "212 on the report. 180 people came, and that was everybody.",
+   "options": [
+    {
+     "text": "Some customers have moved away",
+     "say": "Hold on to that. But every name on the list’s been ticked."
+    },
+    {
+     "text": "Somebody typed the number wrong",
+     "say": "Hold on to that. But nobody typed it. The computer counted."
+    },
+    {
+     "text": "It counted something else",
+     "say": "Hold on to that. So what did it count, 212 times?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So who are they for? Have some customers moved away? Did somebody type it wrong? Or did it count something else? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It’s Saturday, and the party’s over. Bram wants to send a card to every customer next. So the number has to be right this time."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. What’s one row?",
+      "2. How do you ask?",
+      "3. What about the empty boxes?",
+      "4. What are we counting?",
+      "5. What happens when two tables meet?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. The party's over, and there's icing on the ceiling. And next week, Bram wants to send every customer a card, and he wants to order them on Monday. So this time, the number has to be right. There are five clues. What's one row? How do you ask it a question? What about the boxes that are empty? What are we counting? And what happens when two tables meet?",
+   "kicker": "Web & Tech Tools, Lesson 11"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 11",
+   "title": "It’s Just a Big Sheet?",
+   "place": "Minnesota · Saturday, 5:30 PM",
+   "art": {
+    "who": "sveta",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“The report’s right,” says Sveta. “I checked it. There are 212 rows.” “Rows of what?” asks Mia."
+    },
+    {
+     "type": "p",
+     "text": "There’s a baby laughing, somewhere close. “Oh,” says Sveta. “That’s… a very good question.”"
+    }
+   ],
+   "notes": "So Mia calls Sveta. And Sveta says, the report's right. I ran it again this morning. There are two hundred and twelve rows. And Mia says, rows of what? And there's a baby laughing, very close to the phone. And Sveta says, rows of, and then she stops. And then she says, oh. That's a very good question. And Mia's never looked inside the database. She thinks that it's like a big spreadsheet. And it is, a bit. But in a spreadsheet, you can see everything, and it's all on one page. And in here, it's in pieces, and each piece knows one thing. And Sveta says, do you want to see it? I'll give you a door. And it only looks.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "212 rows. Rows of WHAT?"
+    }
+   ],
+   "part": "Clue 1: What’s one row?"
+  },
+  {
+   "layout": "content",
+   "title": "What You'll Be Able to Do",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson, you can:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Explain tables, rows, keys and NULL in plain words",
+      "Ask a question with SELECT, WHERE and ORDER BY",
+      "Count and add up with COUNT, SUM and GROUP BY",
+      "Put two tables together with JOIN, and not count anybody twice",
+      "Keep the data, and the people in it, safe"
+     ]
+    }
+   ],
+   "notes": "By the end of this lesson, you'll be able to do the following. Explain tables, rows, keys and null, in plain words. Ask a question, and get an answer. Count things, and add them up. Put two tables together, and not count anybody twice. And keep the data safe, and the people in it. You won't be a database developer. But when somebody hands you a number, you'll know what to ask.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Tables, Rows and Columns",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "customers\nid | name | town      | email\n1  | Ada  | Elm Falls | ada@example.com\n2  | Ben  | Port Ray  | NULL\n3  | Cleo | Elm Falls | cleo@example.com\n4  | Dev  | Elm Falls | NULL"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "A table",
+       "text": "One kind of thing: customers"
+      },
+      {
+       "title": "A row",
+       "text": "One of them: Ben"
+      },
+      {
+       "title": "A column",
+       "text": "One fact about each of them: town"
+      },
+      {
+       "title": "A database",
+       "text": "All the tables, and the rules"
+      }
+     ]
+    }
+   ],
+   "notes": "Here's a tiny one. A database is a set of tables. And each table's about one kind of thing. This one's customers. Each row's one customer. And each column's one fact. So town's a column, and everybody's got a town. And it looks like a spreadsheet, and that's fine. But there's a difference. In a spreadsheet, you can type anything, anywhere. You can write, ask Coco, in the price column. In here, you can't. Each column's got a type, and it says no. And a hundred people can use it at the same time, and nobody has to shout, close the file! You've used one today. Every shop, every C R M, and every booking page has one of these underneath. WordPress keeps every page in one.",
+   "check": {
+    "q": "In the customers table, what’s one row?",
+    "options": [
+     "One customer",
+     "One town",
+     "One email"
+    ],
+    "answer": 0,
+    "why": "Ask that about every table, before you count it."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Keys Hold the Tables Together",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "orders\nid  | customer_id | item  | total\n501 | 1           | Rye   | 12\n502 | 1           | Cake  | 48\n503 | 1           | Rolls | 20\n504 | 2           | Cake  | 52\n505 | 3           | Rye   | NULL"
+    },
+    {
+     "type": "list",
+     "items": [
+      "id is the primary key. Every row has one, and no two are the same",
+      "customer_id is a foreign key. It points to a row in customers"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "So who’s 501? customer_id is 1, and 1 is Ada."
+    }
+   ],
+   "notes": "And here's the second table. It's orders. And one row's one order. Now, where's the customer's name? It isn't here. There's only a number. And that's on purpose. Ada's got three orders. If her name was in all three, and she got married, somebody would change two of them, and forget the other one. So her name's in one place. And each order just points to her. It says, customer one. So each row's got its own number, and that's the primary key. No two are the same. And customer I D's called a foreign key. It's somebody else's number, and it's living here. So who's order five oh one? Customer one. And who's one? You go and look, and it's Ada. That's all that a relationship is. It's a number that points.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: What’s One Row?",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "❌ “How many rows are there?”",
+       "text": "5 in orders. But Bram asked about customers"
+      },
+      {
+       "title": "✓ “How many of WHAT?”",
+       "text": "One row in orders = one order. Ada has three"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "customers: 1 row = 1 customer. 4 rows",
+      "orders: 1 row = 1 order. 5 rows",
+      "Customers who’ve ordered: Ada, Ben, Cleo = 3. Dev never has"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Three true numbers: 4, 5 and 3. Only one of them answers the question that Bram asked."
+    }
+   ],
+   "notes": "So let's do it with our tiny bakery. Somebody says, how many customers have we got? And you could open the orders table, and count the rows, and say, five. And it's a good number. It's true. It's just the answer to a different question. So before you count, say it out loud. In this table, one row's one what? In customers, one row's one customer. And there are four. In orders, one row's one order. And there are five. And then there's a third number, and it's how many customers have ever bought something. And that's three, because Dev's on the list, and Dev's never bought a thing. So it's four, or it's five, or it's three. And they're all correct. That's what's so annoying about numbers. They don't lie. They just don't tell you what they're about.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "How Many Customers?",
+   "ask": "Bram says, “How many customers have we got?” He’s ordering cards to say thank you for shopping with us. What do you ask him?",
+   "options": [
+    {
+     "text": "“Do you want the number today?”",
+     "say": "You can be very quick, and very wrong."
+    },
+    {
+     "text": "“Everybody on the list, or only people who’ve bought something?”",
+     "say": "It’s one question, and it’s the difference between 4 and 3.",
+     "ok": true
+    },
+    {
+     "text": "“Shall I count the orders?”",
+     "say": "Then Ada gets three cards. She’ll keep them all. She’s like that."
+    }
+   ],
+   "blocks": [],
+   "notes": "Bram says, how many customers have we got? And he's ordering cards, to say thank you. So what do you ask him?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 11",
+   "title": "A Door That Only Looks",
+   "place": "Manila · Sunday, 7:10 AM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Sveta’s sent a login. It’s called mia_read. “You can’t break anything with it,” she says. “I’ve tried.”"
+    },
+    {
+     "type": "p",
+     "text": "Mia types eleven words. She reads them three times. Then she presses Enter."
+    }
+   ],
+   "notes": "So on Sunday morning, Mia's got her own door. Sveta's made a login, and it's called mia, underscore, read. And Sveta says, you can't break anything with that one. I've tried. And Mia says, what if I type the wrong thing? And Sveta says, then it'll say no, and it'll be rude about it. And that's all. And Mia looks at the box. And it's a bit like the black window. But this one only wants a question. And she writes one. It's eleven words, and it's nearly English. And she reads it three times. And then she presses enter. And there they all are. There's Ada. There's Cleo. There's Mr. Lund, from the café.",
+   "say": [
+    {
+     "who": "sveta",
+     "text": "You can’t break anything with that one. I’ve TRIED."
+    }
+   ],
+   "part": "Clue 2: How do you ask?"
+  },
+  {
+   "layout": "content",
+   "title": "It’s Nearly English",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "SELECT name, town\nFROM customers\nWHERE town = 'Elm Falls'\nORDER BY name;"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "SELECT",
+       "text": "Which columns?"
+      },
+      {
+       "title": "FROM",
+       "text": "Which table?"
+      },
+      {
+       "title": "WHERE",
+       "text": "Which rows?"
+      },
+      {
+       "title": "ORDER BY",
+       "text": "Sorted by what? Add DESC for biggest first"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Text goes in single quotes. Numbers don’t. It ends with a semicolon."
+    }
+   ],
+   "notes": "The language is called S Q L. Some people say sequel, and some say S Q L, and they've been arguing since nineteen seventy-four. And it's nearly English. Select the name and the town. From customers. Where the town's Elm Falls. Order by name. You could say that to a person. Select's which columns you want. From's which table. Where's which rows. And order by is how to sort them. And if you put D E S C on the end, it's the biggest one first. And look at the quotes. Words go in single quotes. And that's the opposite of Jason, and I'm sorry, and it wasn't me. And it ends with a semicolon. Some people put the big words in capitals, because it's easier to read. It works without.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Three Small Questions",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "SELECT name FROM customers WHERE town = 'Elm Falls' ORDER BY name;\n→ Ada, Cleo, Dev\n\nSELECT item, total FROM orders WHERE total > 15 ORDER BY total DESC;\n→ Cake 52 | Cake 48 | Rolls 20\n\nSELECT name FROM customers WHERE town = 'Elm Falls' AND email IS NULL;\n→ Dev"
+    },
+    {
+     "type": "list",
+     "items": [
+      "AND: both must be true. OR: one’s enough",
+      "Mixing them? Use brackets: a AND (b OR c)",
+      "Start with LIMIT 10 on the end, until you know how big it is"
+     ]
+    }
+   ],
+   "notes": "So here are three, and these are the real answers. I ran them. Who's in Elm Falls? Ada, Cleo and Dev. Which orders were more than fifteen dollars, with the biggest first? There's a cake, and a cake, and some rolls. And look at who isn't there. Cleo's rye isn't, and we'll come back to that. And then, who's in Elm Falls, and hasn't given us an email? That's Dev. And that's two things, with an and. Both have to be true. If you say or, then one's enough, and you get a lot more people. And if you mix them, use brackets. Or it'll decide for itself. And here's a good habit. When you don't know how big a table is, put limit ten on the end. You'll get ten rows, and not four million.",
+   "check": {
+    "q": "You want orders over $40, newest first. Which part sorts them?",
+    "options": [
+     "ORDER BY day DESC",
+     "WHERE day DESC",
+     "SELECT newest"
+    ],
+    "answer": 0,
+    "why": "ORDER BY sorts. DESC puts the biggest, or the latest, first."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Ask for a Read-Only Door",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "eye",
+       "title": "Read-only login",
+       "text": "SELECT works / Everything else says no / What a VA needs, nearly always"
+      },
+      {
+       "icon": "unlock",
+       "title": "Full access",
+       "text": "Can change and delete / Needs a backup, and a yes / Keep it with the developer"
+      }
+     ],
+     "caption": "You can’t break what you can’t change."
+    },
+    {
+     "type": "callout",
+     "text": "Even better: ask for a copy, or a report view. Then a heavy question can’t slow down the shop."
+    }
+   ],
+   "notes": "So here's the most important thing in the whole lesson. When somebody offers you access to a database, say, can I have a read-only login, please? And they'll be surprised, and they'll like you. It means that select works. And everything else says, permission denied. So you can be as curious as you like. You can be tired. You can type the wrong thing at midnight. And nothing happens. And ask one more thing. Is this the live one, or a copy? Because a big question can slow down the shop. If you ask it to join four million rows, at noon, on the day before Thanksgiving, people can't check out. So ask on a copy. Or ask Sveta to make you a view. That's a saved question, and it only shows you what you need.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: The Missing WHERE",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "❌ Changes EVERY customer",
+       "text": "UPDATE customers SET town = 'Port Ray';"
+      },
+      {
+       "title": "✓ Changes one",
+       "text": "UPDATE customers SET town = 'Port Ray' WHERE id = 3;"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "On our tiny table, the first one changes 4 rows. The second changes 1",
+      "DELETE FROM orders; has no WHERE. So it empties the table"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "There’s no undo button. So: a backup, then SELECT with the same WHERE, count the rows, and a yes from the owner. Or leave it to the developer."
+    }
+   ],
+   "notes": "You're not going to run these. But you'll see them, and somebody may send you one, so you should know what it looks like. Cleo's moved to Port Ray. And the first line says, update customers, set town to Port Ray. And it works. It says, four rows changed. And now everybody lives in Port Ray. All of them. Because nobody said who. The second one says, where I D is three. And it says, one row changed. That's the right number. And delete's the same. Delete from orders. With no where, that's all of them, and it takes less than a second. So if it ever has to be done, there's a way. There's a backup first. Then there's a select, with the same where, so you see just who it'll touch. You count them. And somebody says yes. And then, mostly, you let the developer do it. It isn't that you can't. It's that you don't want to be the last person who touched it.",
+   "check": {
+    "q": "Somebody asks you to run: DELETE FROM customers; to “remove the test ones”. What’s wrong?",
+    "options": [
+     "There’s no WHERE, so it removes all of them",
+     "It needs capital letters",
+     "It only removes one"
+    ],
+    "answer": 0,
+    "why": "Every customer, and not only the test ones."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "They’re People",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Ask only for the columns that you need. SELECT * brings everything",
+      "Need a count? Then you don’t need the names",
+      "Don’t email a list, or put it in an AI tool, unless the client’s said yes",
+      "Delete your downloads when you’ve finished",
+      "Lost one, or sent it to the wrong person? Tell the client today"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Some clients have rules on top: health, cards, children. Ask before you look."
+    }
+   ],
+   "notes": "And behind every row, there's a person. And they gave Night Owl their phone number for a cake, and not for anything else. So ask for only what you need. That little star means, give me everything. And it's quick, and it also gives you eighty birthdays that you didn't want. If Bram wants to know how many, then you don't need any names. Don't email a list around. Don't paste it into an A I tool, unless the client's said that it's fine. When you've finished with a download, delete it. And if something goes wrong, and a list goes to the wrong person, say so, today. In many places, there are rules about how fast they have to act. And some data's got stronger rules on it. Health, and cards, and anything about children. So ask, before you even look.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Full Access?",
+   "ask": "A new client says, “Here’s the admin password for the database. You can do anything with it!” You only need two reports. What do you say?",
+   "options": [
+    {
+     "text": "“Great, thank you!”",
+     "say": "You’ve now got the power to empty the shop. And it’s only Tuesday."
+    },
+    {
+     "text": "“Could I have a read-only login of my own, please?”",
+     "say": "You can’t break it, and they can see what you’ve looked at.",
+     "ok": true
+    },
+    {
+     "text": "“I’d better not look at it at all”",
+     "say": "You can look! That’s the job. Just choose the right door."
+    }
+   ],
+   "blocks": [],
+   "notes": "A new client says, here's the admin password. You can do anything with it! And you only need two reports. So what do you say?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 11",
+   "title": "Nobody Asked Mr. Lund",
+   "place": "Minnesota · Sunday, 9:00 AM",
+   "art": {
+    "who": "mrlund",
+    "mood": "happy",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“I only came in for my rye,” says Mr. Lund. “And a young lady gave me a mug. Nobody told me there was a party!”"
+    },
+    {
+     "type": "p",
+     "text": "Mia looks him up. There’s nothing in the email box. But the report said that everybody has an email."
+    }
+   ],
+   "notes": "So on Sunday, Mr. Lund calls, and he's from the café, and he wants forty rolls. And he says, I've got a lovely mug! I only came in for my rye. And Mia says, didn't you get the invitation? And he says, what invitation? And so Mia looks him up. And there's his name, and there's his café. And where the email should be, there's nothing. It just says null. And that's odd. Because before the party, she'd asked Sveta's report one thing. How many customers haven't got an email? So that Coco could phone them. And it said, nought. Nobody. Everybody's got one. And Mr. Lund hasn't. And she looks a bit more. And there are twelve of them.",
+   "say": [
+    {
+     "who": "mrlund",
+     "text": "Nobody TOLD me there was a party!"
+    }
+   ],
+   "part": "Clue 3: What about the empty boxes?"
+  },
+  {
+   "layout": "content",
+   "title": "NULL Means Nobody Knows",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "circle-question-mark",
+       "title": "NULL",
+       "text": "Nobody’s filled it in / We don’t know"
+      },
+      {
+       "icon": "equal",
+       "title": "0",
+       "text": "We know, and it’s none / Free, or nothing owed"
+      },
+      {
+       "icon": "file-text",
+       "title": "'' (empty text)",
+       "text": "Somebody saved it with nothing in it"
+      }
+     ],
+     "caption": "Three empty-looking boxes, and three different things."
+    },
+    {
+     "type": "p",
+     "text": "Ask the developer which one they use. Some old systems use all three."
+    }
+   ],
+   "notes": "So this is null. And it's a strange little thing. It isn't nought. Nought means that we know, and it's nothing. If a cake's nought dollars, then it's free. If a cake's null dollars, then nobody's put a price on it, and please don't give it away. And it isn't a no. It isn't, he hasn't got an email. It's, we don't know if he's got an email. And then there's a third one, and it's text with nothing in it. Somebody clicked in the box, and then they saved it. And it looks just the same on the screen. Some old systems have got all three. So if a number looks odd, ask Sveta. When nobody fills this in, what do you put there? She may not like the question. But she'll know the answer.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: The Question That Finds Nobody",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "❌ WHERE email = NULL",
+       "text": "Finds 0. Always"
+      },
+      {
+       "title": "✓ WHERE email IS NULL",
+       "text": "Finds 12"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "SELECT COUNT(*) FROM customers WHERE email = NULL;   → 0\nSELECT COUNT(*) FROM customers WHERE email IS NULL;  → 12"
+    },
+    {
+     "type": "p",
+     "text": "“Is it the same as something that we don’t know?” The answer’s never yes. So you have to ask it with IS. There’s no error, and that’s the trap."
+    }
+   ],
+   "notes": "And here's what happened. The report said, where email equals null. And that looks fine, doesn't it? And it finds nobody. It'll always find nobody. Because null means, we don't know. So you're asking, is this the same as something that we don't know? And the computer says, well, I don't know. And it only gives you the ones where the answer's yes. So you get nought. And there's no error! There's no red light. It says nought, and it looks like good news. So you have to say it in another way. Where email is null. And then it says twelve. And that's twelve people who never heard about the party. And there's Mr. Lund, on line seven.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "NULL Hides in Your Sums",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "The orders: 12, 48, 20, 52, NULL\n\nCOUNT(*)      → 5     every row\nCOUNT(total)  → 4     only the filled-in ones\nSUM(total)    → 132   skips the NULL\nAVG(total)    → 33    132 ÷ 4, not ÷ 5"
+    },
+    {
+     "type": "list",
+     "items": [
+      "WHERE total > 15 leaves it out. So does WHERE total <= 15!",
+      "Count the NULLs first, and put it in your report: “1 order has no price yet”"
+     ]
+    }
+   ],
+   "notes": "And null hides in your sums, too. So here are the five orders, and nobody's put a price on Cleo's rye. Count star counts every row, so it's five. Count total only counts the ones that are filled in, so it's four. Sum adds them up, and it skips the null, so it's a hundred and thirty-two. And the average's thirty-three. And that's a hundred and thirty-two, divided by four, and not by five. And which one's right? It depends. But you have to know that it's doing that. And here's the one that really gets people. Ask for everything over fifteen, and Cleo's rye isn't there. So you think, it must be fifteen or less. And you ask for that, and it isn't there, either! It's in the building, and it's on no list. So count the nulls first. And then say it, in your report. One order hasn't got a price yet.",
+   "check": {
+    "q": "10 orders. 2 of them have no total. What does COUNT(total) give?",
+    "options": [
+     "8",
+     "10",
+     "2"
+    ],
+    "answer": 0,
+    "why": "It only counts the ones that are filled in."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "The Average Cake",
+   "ask": "A report says that the average order’s $33. You see that one order in five has no price yet. What do you tell Bram?",
+   "options": [
+    {
+     "text": "“The average’s $33”",
+     "say": "It’s true, and it’s hiding something."
+    },
+    {
+     "text": "“It’s $33 for the 4 orders with a price. One has no price, so I’ve asked Coco”",
+     "say": "The number, what’s in it, and what isn’t.",
+     "ok": true
+    },
+    {
+     "text": "“It’s $26.40. I’ve put in zero for the missing one”",
+     "say": "So now there’s a free loaf that nobody gave away."
+    }
+   ],
+   "blocks": [],
+   "notes": "The report says that the average order's thirty-three dollars. But one order hasn't got a price. So what do you tell Bram?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 11",
+   "title": "Count the Cups",
+   "place": "Minnesota · Sunday, 9:40 AM",
+   "art": {
+    "who": "coco",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“It’s like the cups,” says Coco. “On Saturday I washed 90 cups. We didn’t have 90 people. Bram had eleven coffees.”"
+    },
+    {
+     "type": "p",
+     "text": "Mia stops typing. “Say that again,” she says."
+    }
+   ],
+   "notes": "So Mia's telling Coco about it, and Coco's only half listening, because she's putting things away. And she says, well, it's like the cups. And Mia says, what cups? And Coco says, yesterday. I washed ninety cups. And we didn't have ninety people in here. We had about sixty. Bram had eleven coffees. He had a new cup each time, and I could have killed him. And Mia stops typing. And she says, say that again. And Coco says, I could have killed him? And Mia says, no. Before that. And Coco says, I counted the cups, and not the people. And Mia says, that's it. I think that's it. Hang on.",
+   "say": [
+    {
+     "who": "coco",
+     "text": "I counted the CUPS. Not the people."
+    }
+   ],
+   "part": "Clue 4: What are we counting?"
+  },
+  {
+   "layout": "content",
+   "title": "Count, Add, Average",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "COUNT(*)",
+       "text": "How many rows?"
+      },
+      {
+       "title": "COUNT(DISTINCT x)",
+       "text": "How many DIFFERENT ones?"
+      },
+      {
+       "title": "SUM(total)",
+       "text": "Add them up"
+      },
+      {
+       "title": "AVG, MIN, MAX",
+       "text": "The average, the smallest, the biggest"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "SELECT COUNT(*) FROM orders;                    → 5\nSELECT COUNT(DISTINCT customer_id) FROM orders; → 3"
+    },
+    {
+     "type": "p",
+     "text": "The same table, and the same five rows. Five cups, and three people."
+    }
+   ],
+   "notes": "So you can count, and you can add up, and you can find the average. And you know those from a spreadsheet. But there's one in the middle that you want to remember for the rest of your life. It's distinct. Count star says, how many rows are there? And count distinct says, how many different ones are there? So in orders, there are five rows. And how many different customers are in there? It's three. Ada's in there three times, and she only counts once. So it's five cups, and three people. And when somebody says, how many customers, or how many staff, or how many pets, they nearly always mean the different ones. And when somebody writes the report in a hurry, they nearly always write the other one.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "GROUP BY: One Row for Each",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "SELECT customer_id, COUNT(*), SUM(total)\nFROM orders\nGROUP BY customer_id;\n\ncustomer_id | COUNT(*) | SUM(total)\n1           | 3        | 80\n2           | 1        | 52\n3           | 1        | NULL"
+    },
+    {
+     "type": "list",
+     "items": [
+      "It makes piles, and then it counts each pile",
+      "“For each…” or “per…” in a question means GROUP BY",
+      "HAVING COUNT(*) > 1 keeps only the big piles"
+     ]
+    }
+   ],
+   "notes": "And sometimes, you don't want one number. You want one for each. How much has each customer spent? How many orders are there for each day? And that's group by. Think of it as making piles. You take all the order slips, and you put them in piles, one for each customer. And then you count each pile, and you add it up. So customer one's got three slips, and it's eighty dollars. Customer two's got one, and it's fifty-two. And customer three's got one, and it's null, because nobody's put a price on it. That isn't nought. It's, we don't know. So listen for the words. If a client says, for each, or per, or by month, that's group by. And if you only want the customers who've come back, you say, having count more than one. And that's Ada.",
+   "check": {
+    "q": "“How many orders did we get for each day?” What do you need?",
+    "options": [
+     "GROUP BY day",
+     "ORDER BY day",
+     "WHERE day"
+    ],
+    "answer": 0,
+    "why": "“For each” means one pile for each day."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Who’s the Best Customer?",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "❌ By the biggest order",
+       "text": "Ben: one cake, $52"
+      },
+      {
+       "title": "✓ By everything they’ve spent",
+       "text": "Ada: 12 + 48 + 20 = $80"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "SELECT customer_id, SUM(total)\nFROM orders\nGROUP BY customer_id\nORDER BY SUM(total) DESC;"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Ask what “best” means: most money, most visits, or the last year?",
+      "Cleo’s total is NULL. Fix the price before you send the list"
+     ]
+    }
+   ],
+   "notes": "So Bram says, who's our best customer? And it's a simple question, and it isn't. If you sort the orders by price, it's Ben. He bought a fifty-two dollar cake. And he's only ever been here once. And if you add up everything that each person's spent, it's Ada, and she's spent eighty. So best means something, and you have to ask what. Is it money? Is it how often they come? Is it since the beginning, or only this year? Because somebody may have spent a fortune in twenty nineteen, and then moved to Spain. And look at the bottom of the list. Cleo's there, with a null. Some databases put her at the top, by the way! So you check it before you send it. You don't want to tell Bram that his best customer's spent nothing.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: Ask for a Number",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "THE QUESTION: how many [what], exactly?\nONE ROW IS: one [customer / order / visit]\nWHICH ONES: [dates], [places], [only paid?]\nLEAVE OUT: [tests, refunds, staff]\nCOUNT EACH ONE: once, or every time?\nEMPTY BOXES: [how many, and what we do with them]\nI’LL CHECK IT AGAINST: [another number that we know]\nIT’S FOR: [what somebody will buy, or do]"
+    }
+   ],
+   "notes": "Here's something to copy. You can send it to a developer, or you can fill it in for yourself. What's the question, exactly? How many what? What's one row? Which ones do we want? Which dates, and which shops, and is it only the paid ones? What do we leave out? There's always a test customer called Test Testerson. And then, do we count each one once, or every time? And what about the empty boxes? What will I check it against? And the last one's the best. What's it for? Because if it says, we're going to buy a mug for each of them, then somebody looks at it, and says, oh. Then you want people. It takes about four minutes. And it's cheaper than thirty-two mugs.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "How Many Came Back?",
+   "ask": "Bram wants to know how many customers have ordered more than once. What do you need?",
+   "options": [
+    {
+     "text": "Count all the orders, and take away the customers",
+     "say": "On our tiny table, that’s 5 − 4 = 1. And it’s only right by luck."
+    },
+    {
+     "text": "Make a pile for each customer, and keep the piles with more than one",
+     "say": "GROUP BY, and then HAVING. It’s Ada, and she’ll be delighted.",
+     "ok": true
+    },
+    {
+     "text": "Sort the orders by customer, and look",
+     "say": "That’s fine for five. It isn’t for five thousand."
+    }
+   ],
+   "blocks": [],
+   "notes": "Bram wants to know how many customers have ordered more than once. So what do you need?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 11",
+   "title": "When Two Tables Meet",
+   "place": "Minnesota · Sunday, 10:15 AM",
+   "art": {
+    "who": "sveta",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“I needed the names AND the orders,” says Sveta. “So I put the two tables together.”"
+    },
+    {
+     "type": "p",
+     "text": "“And how many times is Ada in there?” asks Mia. There’s a long pause. Even the baby stops."
+    }
+   ],
+   "notes": "So Mia calls Sveta back, and the baby's having toast. And Mia says, how did you make the report? And Sveta says, well, Bram only wanted customers who'd bought something. So I needed the names, and I needed the orders. So I put the two tables together. It's called a join. Everybody does it. And then I counted. And Mia says, and how many times is Ada in there? And there's a long pause. And even the baby stops. And Sveta says, she's had three orders. And Mia says, yes. And Sveta says, so she's in there. And then she says something in Bulgarian. And it's quite long.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "And how many times is ADA in there?"
+    }
+   ],
+   "part": "Clue 5: What happens when two tables meet?"
+  },
+  {
+   "layout": "content",
+   "title": "JOIN Puts Them Side by Side",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "SELECT customers.name, orders.item\nFROM customers\nJOIN orders ON orders.customer_id = customers.id;\n\nAda  | Rye\nAda  | Cake\nAda  | Rolls\nBen  | Cake\nCleo | Rye"
+    },
+    {
+     "type": "list",
+     "items": [
+      "ON says how they match: the number that points",
+      "One line for each match. Ada has three orders, so she’s here three times",
+      "Dev isn’t here at all. He’s got no orders"
+     ]
+    }
+   ],
+   "notes": "So here's the join. It takes two tables, and it puts them side by side, where the numbers match. Customers, join orders, on, the customer number's the same. And that's very useful. Now you can see the name and the cake on one line. But look at what it did to Ada. She's there three times. She isn't three people. But each order needs a name beside it, so it writes her name again, and again. And it's supposed to do that. It isn't a mistake. So after a join, one row isn't one customer any more. It's one order, with a name on it. And look at who isn't there. Where's Dev? He hasn't ordered anything, so there was nothing to match, and he's gone. So one little word, and some people are in there three times, and somebody's not in there at all.",
+   "check": {
+    "q": "Customers has 4 rows. After the JOIN, there are 5. What’s one row now?",
+    "options": [
+     "One order, with its customer’s name",
+     "One customer",
+     "One item in the shop"
+    ],
+    "answer": 0,
+    "why": "The JOIN has one row for each match."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: 212 or 180?",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "❌ Counts the rows",
+       "text": "COUNT(*) → 212"
+      },
+      {
+       "title": "✓ Counts each person once",
+       "text": "COUNT(DISTINCT customers.id) → 180"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "SELECT COUNT(DISTINCT customers.id)\nFROM customers\nJOIN orders ON orders.customer_id = customers.id;"
+    },
+    {
+     "type": "list",
+     "items": [
+      "160 people ordered once: 160 rows",
+      "8 people ordered twice: 16 rows",
+      "12 people ordered three times: 36 rows",
+      "160 + 16 + 36 = 212 rows, and 180 people"
+     ]
+    }
+   ],
+   "notes": "So let's put the real numbers in. At Night Owl, there are a hundred and sixty people who've ordered once from the new website. So that's a hundred and sixty rows. There are eight people who've ordered twice, so that's sixteen. And there are twelve who've ordered three times. That's the Ada kind. And that's thirty-six. Add them up, and it's two hundred and twelve. Two hundred and twelve rows. And now count the people. A hundred and sixty, and eight, and twelve. It's a hundred and eighty. So Sveta's report did just what it said. It counted the rows. And all that it needed was one word. Distinct. Count the different ones. And notice that we count the I D, and not the name. Because there are two people called Anna Berg, and they're not very fond of each other.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Keep the Ones With Nothing",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "SELECT customers.name, COUNT(orders.id)\nFROM customers\nLEFT JOIN orders ON orders.customer_id = customers.id\nGROUP BY customers.id, customers.name;\n\nAda 3 | Ben 1 | Cleo 1 | Dev 0"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "JOIN",
+       "text": "Only the ones that match. Dev’s gone"
+      },
+      {
+       "title": "LEFT JOIN",
+       "text": "Everybody from the first table, even with no match"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "“Who has NOT ordered, paid or replied?” needs a LEFT JOIN. Count orders.id, and not *, or Dev gets a 1."
+    }
+   ],
+   "notes": "And here's the harder one. Sometimes, the people who aren't there are the ones that you want. Who's never ordered? Who hasn't paid? Who didn't reply? And an ordinary join throws them away. So there's another one, and it's called a left join. And it says, keep everybody from the first table, even if there's nothing to match. So Dev stays, and he gets a nought. And it's a real nought, because we looked, and there aren't any. And there's a trap in the middle. If you count star, then Dev gets a one. Because there's a row for him, even if it's empty. So you count the order's I D, and his is null, and so it isn't counted. You know why, now. And if you've followed that, you've just passed a lot of people who do this for a living.",
+   "check": {
+    "q": "You want a list of members who’ve never booked a class. Which one?",
+    "options": [
+     "LEFT JOIN, and keep the ones with no booking",
+     "JOIN members and bookings",
+     "COUNT(*) on bookings"
+    ],
+    "answer": 0,
+    "why": "An ordinary JOIN drops just the people that you’re looking for."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Check It Before You Send It",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "users",
+       "title": "Is it possible?",
+       "text": "More customers than the whole list? No"
+      },
+      {
+       "icon": "search",
+       "title": "Find one you know",
+       "text": "Is Ada there once?"
+      },
+      {
+       "icon": "calculator",
+       "title": "Count another way",
+       "text": "Do the parts add up?"
+      },
+      {
+       "icon": "scroll-text",
+       "title": "Say what it is",
+       "text": "“180 people with at least one order”"
+      }
+     ],
+     "caption": "Four checks, about five minutes."
+    },
+    {
+     "type": "callout",
+     "text": "Never send a bare number. Send the number, what it counts, the dates, and what’s left out."
+    }
+   ],
+   "notes": "So before you send a number to anybody, do four things. Is it possible? There are a hundred and eighty people on the whole customer list. So there can't be two hundred and twelve who've ordered. That's all that it would've taken! One look. Then find somebody you know. Is Ada there? Is she there once? Then count it in another way. If you add up the towns, do you get the same? And then, say what it is. Don't say, it's a hundred and eighty. Say, it's a hundred and eighty people who've ordered at least once, from the website, up to Friday, and I've left out the tests. Because somebody's going to copy that number into another message, and then into another one. And in the end, somebody's going to buy something.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Counting rows after a JOIN. Use COUNT(DISTINCT id)",
+      "Writing = NULL. Use IS NULL",
+      "Losing the people with no orders. Use LEFT JOIN",
+      "SELECT * on customers. Ask for only the columns that you need",
+      "UPDATE or DELETE with no WHERE. Don’t run it. Ask the developer",
+      "Trusting a number because there’s no error. Check one person by hand"
+     ]
+    }
+   ],
+   "notes": "Here are the six that everybody makes. Counting the rows after a join. Count the different I Ds. Writing equals null, and getting nought, and being pleased about it. Say, is null. Losing the people who haven't got anything, because you used an ordinary join. Use a left join. Asking for everything, with a star, when you only needed the towns. An update, or a delete, with no where. You won't do that one, because you've got a door that only looks. And trusting a number because there isn't an error. It's like the delivery company. It's like the good photos. It did what somebody asked. So take one person that you know, and check them by hand.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Which One for the Cards?",
+   "ask": "Bram’s ordering cards, one for each person who’s ever ordered. Which number do you give him?",
+   "options": [
+    {
+     "text": "212, from the report",
+     "say": "And now there are 32 cards, to go with the 32 mugs."
+    },
+    {
+     "text": "180: COUNT(DISTINCT customers.id), and I’ve checked Ada by hand",
+     "say": "Each person once. And somebody looked.",
+     "ok": true
+    },
+    {
+     "text": "168, because 12 of them have no email",
+     "say": "The cards go by post. They’ve all got a door."
+    }
+   ],
+   "blocks": [],
+   "notes": "Bram's ordering cards. It's one for each person who's ever ordered. So which number do you give him?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "What Mia did, and your turn",
+   "title": "Explain It to Bram",
+   "ask": "Write to Bram, in plain words. Give him the right number: 180. Say why the report said 212: it counted ORDERS, and not people. Say that 12 people have no EMAIL, so they never got the invitation. And say what you’ve CHECKED, so that he can order the cards. Turn all four lights green.",
+   "to": "Bram",
+   "start": "Hi Bram, ",
+   "checks": [
+    {
+     "label": "The right number, and what it counts",
+     "any": "180"
+    },
+    {
+     "label": "Why it said 212",
+     "any": "212[\\s\\S]*(order|twice|more than once|three times)|(order|twice|more than once|three times)[\\s\\S]*212"
+    },
+    {
+     "label": "The 12 with no email",
+     "any": "(12|twelve)[\\s\\S]*(email|invit)|(email|invit)[\\s\\S]*(12|twelve)"
+    },
+    {
+     "label": "What you’ve checked",
+     "any": "(checked|counted|i.ve checked|by hand|looked up|compared)"
+    }
+   ],
+   "model": "You’ve got 180 customers who’ve ordered at least once, so please order 180 cards. The report said 212 because it counted orders, and not people. Twelve people have ordered three times, and they were counted three times. Nobody did anything wrong with the mugs: everybody came. I’ve checked it in two ways, and I looked up five people by hand. One more thing: 12 customers have no email, so they never got the invitation. Mr. Lund’s one. I’ll give Coco the list, and she can phone them.",
+   "blocks": [],
+   "notes": "Now it's your turn. Write to Bram. He doesn't know what a join is, and he's never going to. So tell him the number, and what it counts. Tell him why the other one was wrong, and don't make Sveta look silly. Tell him about the twelve. And tell him how you know. He's got his hand on the phone to the card people. Nothing that you type here is sent or saved."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 11",
+   "title": "The Answer",
+   "place": "Minnesota · Sunday, 11:00 AM",
+   "art": {
+    "who": "bram",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The mugs are for Ada. And for eleven more like her, and eight who’ve come twice. It counted them each time they came."
+    },
+    {
+     "type": "p",
+     "text": "“So they’re for the people who come BACK,” says Bram. He looks at the box. “That isn’t a mistake. That’s a list.”"
+    }
+   ],
+   "notes": "So here's the answer. Nobody's missing. The thirty-two mugs are for Ada, twice more. They're for everybody who came back. Because when Sveta put the customers next to the orders, each of them was written down again, for each order. And the report counted every line. And it was true. There were two hundred and twelve orders. It's just that nobody asked, two hundred and twelve what? So Mia tells Bram. And she thinks that he'll be cross about the money. And he looks at the box for a while. And he says, so these are for the people who come back. And he says, that isn't a mistake, Mia. That's a list. And so Ada gets two more mugs. She's got three now. She lives on her own, and she cried a bit, and then she bought a loaf.",
+   "say": [
+    {
+     "who": "bram",
+     "text": "They’re for the people who come BACK."
+    }
+   ]
+  },
+  {
+   "layout": "content",
+   "title": "True Isn’t the Same as Right",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The report",
+       "text": "“212” was true. It answered a question that nobody asked"
+      },
+      {
+       "title": "The photos",
+       "text": "“Delete old photos” did just what it said"
+      },
+      {
+       "title": "The couriers",
+       "text": "“200 OK” was true as well"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The computer answers the question that you TYPED. Your job’s to know the question that they MEANT."
+    }
+   ],
+   "notes": "So look back for a minute. Bram typed a line, and the server did just what it said. The delivery company said OK, and it was true. And Sveta's report said two hundred and twelve, and it was right. Three times, nothing was broken. And three times, somebody had to go and say, hang on. What did we really ask? And that's you. That's the job. You don't have to know more S Q L than Sveta. You never will, and that's fine. But you're the one who knows that it's about mugs. So every time that somebody gives you a number, smile, and say, of what? It's two words. And it's worth about a box of mugs.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Your Practice Database",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, town TEXT, email TEXT);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, item TEXT, total REAL);\nINSERT INTO customers VALUES (1,'Ada','Elm Falls','ada@example.com'), (2,'Ben','Port Ray',NULL), (3,'Cleo','Elm Falls','cleo@example.com'), (4,'Dev','Elm Falls',NULL);\nINSERT INTO orders VALUES (501,1,'Rye',12), (502,1,'Cake',48), (503,1,'Rolls',20), (504,2,'Cake',52), (505,3,'Rye',NULL);"
+    },
+    {
+     "type": "p",
+     "text": "Copy all four lines. They make the same two tables that you’ve seen in this lesson."
+    }
+   ],
+   "notes": "These four lines make our tiny bakery. You don't have to learn them. You only have to copy them. The first two make the tables. They say what each column's called, and what kind of thing goes in it. And the next two put the people in, and then the orders. There's Ada, with her three. There's Ben, with no email. There's Cleo, and nobody's put a price on her rye. And there's Dev, who's just looking. So now you've got your very own database, and it's yours, and nobody's shopping in it. So this is the one that you can break.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "About 45 minutes, free. Open SQLite’s own practice page, sqlite.org/fiddle, paste the four lines, and run them. Then write a query for each:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Who’s in Elm Falls, from A to Z?",
+      "How many customers have no email?",
+      "How much has each customer spent?",
+      "How many DIFFERENT customers have ordered? Use a JOIN",
+      "Who’s never ordered? Use a LEFT JOIN",
+      "Now break it: UPDATE with no WHERE. How many towns changed?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check: Ada, Cleo, Dev / 2 / 80, 52, NULL / 3 / Dev / all 4"
+    }
+   ],
+   "notes": "Now do it for real. It's about forty-five minutes, and it's free, and you don't have to install anything. The people who make S Q Lite have a practice page, and it runs inside your own browser. So paste in the four lines, and run them. And then write a question for each of these. Write them yourself, and don't copy mine. Start with who's in Elm Falls. And when you get to the end, do the bad one. Do the update, with no where, and then look at the towns. I want you to see it once, in a place where nobody gets hurt. And then paste the four lines into a new page, and it's all back. And the answers are at the bottom, so you can check. Save your six questions, and what you got, and one line in plain words for each. That's a page that you can show a client. It says, ask me for a number, and I'll tell you what it means.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Before you count, ask: what’s one row in this table?",
+      "SELECT, FROM, WHERE and ORDER BY only look. Ask for a read-only login",
+      "NULL means nobody knows. Use IS NULL, and count them",
+      "“For each” means GROUP BY. “How many different” means DISTINCT",
+      "A JOIN repeats a customer for each order. A LEFT JOIN keeps the ones with none",
+      "Never UPDATE or DELETE without a WHERE, a backup and a yes",
+      "Send the number, what it counts, the dates, and what’s left out"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. Before you count, ask: what’s one row in this table?. SELECT, FROM, WHERE and ORDER BY only look. Ask for a read-only login. NULL means nobody knows. Use IS NULL, and count them. “For each” means GROUP BY. “How many different” means DISTINCT. A JOIN repeats a customer for each order. A LEFT JOIN keeps the ones with none. Never UPDATE or DELETE without a WHERE, a backup and a yes. Send the number, what it counts, the dates, and what’s left out.",
+   "kicker": "Wrap-Up"
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "web-tech-11-databases-sql",
+    "title": "Find the Right Number",
+    "note": "7 graded tasks"
+   },
+   "title": "Practical: Find the Right Number",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At Night Owl Bakery, a practice company, you’ll do 7 graded tasks:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Read two tables, and work out the answers",
+      "Spot the lines that would change or leak data",
+      "Explain a number to an owner, in plain words"
+     ]
+    }
+   ],
+   "notes": "Your turn. In the Skills Lab, Bram's got five more questions. You'll read two little tables, and you'll work out the numbers by hand, just like the computer does. You'll spot the lines that nobody should run. You'll find out why a report's wrong. And then you'll explain it, in plain words, to a man who's holding a mug. Everybody in there's made up.",
+   "part": "Practicals and Knowledge Check"
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for Web & Tech Tools 11: Databases and SQL Without the Fear. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 11",
+   "title": "It’s Broken",
+   "place": "Minnesota · Monday, 7:50 AM",
+   "art": {
+    "who": "coco",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "There’s a new order page, and Coco’s the first to try it. She sends Mia a message. It’s two words long."
+    },
+    {
+     "type": "p",
+     "text": "“It’s broken.” Mia tries it. It works. Sveta tries it. It works. Bram tries it on two phones. It works."
+    }
+   ],
+   "notes": "Well done. And the cards go out, a hundred and eighty of them, and Coco phones the other twelve, and talks to each of them for half an hour. And it's Monday. And Sveta's made a new order page, and it's lovely, and it's going live on Friday. And Coco's the first one to try it. And at ten to eight, there's a message. It's from Coco, and it's two words long. It says, it's broken. And so Mia opens it, and she orders a cake, and it works. And Sveta tries it, and it works. And Bram tries it, on two phones, and a tablet with flour in it. And it works. And nobody, anywhere, can make it break. And Coco says, well, it's broken for ME.",
+   "say": [
+    {
+     "who": "coco",
+     "text": "Well, it’s broken for ME."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1284 @@
+{
+ "title": "Web & Tech Tools 1: Domains, DNS & Who Holds the Keys",
+ "course": "Web & Tech Tools",
+ "source": "tvc-original",
+ "track": "WEB TECH TOOLS",
+ "story": {
+  "question": "The website’s gone, and so is the email. Same morning, same minute. Nobody’s touched anything. What do they both need?",
+  "clues": [
+   "A name’s rented. Know who you rent it from.",
+   "DNS is a list. The website’s one line. The mail’s another.",
+   "Is it the name, the host or the page? Look before you touch.",
+   "Write down the old line. Change one. Then wait.",
+   "The owner owns it. And the reminders go to somebody who’s here."
+  ]
+ },
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Web & Tech Tools Suite · Lesson 1",
+   "title": "Both at Once",
+   "art": {
+    "who": "bram",
+    "mood": "worried"
+   },
+   "subtitle": "Domains and DNS: the website and the email disappeared in the same minute",
+   "blocks": [],
+   "part": "The quiet morning",
+   "notes": "Welcome to the Web and Tech Tools Suite. Clients say these words every day. Domain. D N S. H T M L. WordPress. Cloudflare. GitHub. And a lot of V As go very quiet. You won't. You're not going to be a programmer. But you'll know what each thing's for, and what's safe to touch, and what to say to the person who fixes it. And we start with a name. There's a bakery, and it's called Night Owl. And on a Monday morning, at five past six, its website disappears. And so does its email. In the same minute. And nobody's touched anything. By the end of this lesson, you'll know what a domain really is. You'll know how to read the list that tells the internet where to go. You'll know how to find out what's broken. And you'll know what the website and the email both need."
+  },
+  {
+   "layout": "content",
+   "title": "It’s Just Gone",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "both-at-once",
+     "title": "What do they both need?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you what happened, stop and take a guess.",
+   "kicker": "The mystery"
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "What Happened at 6:05?",
+   "ask": "No website. No email. The hosting’s paid until December. And nobody’s touched a thing.",
+   "options": [
+    {
+     "text": "Somebody’s hacked them",
+     "say": "Hold on to that. But what would a thief want with a cinnamon roll?"
+    },
+    {
+     "text": "The computer that holds the website has broken",
+     "say": "Hold on to that. But the email doesn’t live there."
+    },
+    {
+     "text": "Something ran out",
+     "say": "Hold on to that. The hosting’s paid. So what’s left?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So what happened at five past six? Did somebody hack them? Did the computer break? Or did something run out? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It’s Monday. Thirty people have ordered for today. And the orders come by email."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Whose name is it?",
+      "2. Where does the name point?",
+      "3. Which part’s broken?",
+      "4. How do you change it safely?",
+      "5. Who gets the letters?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. It's Monday. Thirty people have ordered something for today, and the orders come by email. So nobody in the bakery knows what to bake. There are five clues. Whose name is it? Where does the name point? Which part's broken? How do you change it safely? And who gets the letters?",
+   "kicker": "Web & Tech Tools, Lesson 1"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 1",
+   "title": "I Bought It in 2016",
+   "place": "Minnesota · Monday, March 1, 6:20 AM",
+   "art": {
+    "who": "bram",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“It’s MY name,” says Bram. He’s got flour in his eyebrows. “I bought it in 2016.”"
+    },
+    {
+     "type": "p",
+     "text": "“Who from?” asks Mia. There’s a long silence. An oven beeps."
+    }
+   ],
+   "notes": "So it's twenty past six, and it's the coldest Monday of the year. And there's a baker called Bram. He works all night, and he goes to bed when you get up. That's why it's called Night Owl. And it's Mia's second week. And he says, the website's gone. And the email's gone. And it's my name! I bought it, in twenty sixteen. And Mia says, who did you buy it from? And there's a long silence. And something beeps. And he says, the internet? And she writes that down. Because you can't buy a name. Nobody can. You can only rent it. And if you don't know who you're renting it from, that's the first thing to find out.",
+   "say": [
+    {
+     "who": "bram",
+     "text": "I bought it. From… the INTERNET?"
+    }
+   ],
+   "part": "Clue 1: Whose name is it?"
+  },
+  {
+   "layout": "content",
+   "title": "What You’ll Be Able to Do",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson, you can:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Explain a domain, a registrar and DNS in plain words",
+      "Read the common DNS records, and say what each one’s for",
+      "Work out if it’s the name, the host or the page",
+      "Change one record safely, and wait for it",
+      "Check who owns the domain, and where the reminders go"
+     ]
+    }
+   ],
+   "notes": "By the end of this lesson, you'll be able to do the following. Explain a domain, a registrar and D N S in plain words. Read the common D N S records, and say what each one's for. Work out if it's the name, the host or the page. Change one record safely, and wait for it. And check who owns the domain, and where the reminders go.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "You Rent a Name",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The name",
+       "text": "nightowl.example. Only one person at a time can have it"
+      },
+      {
+       "title": "The registrar",
+       "text": "The company that you rent it from"
+      },
+      {
+       "title": "The owner",
+       "text": "The registrant: the person whose name’s on it"
+      },
+      {
+       "title": "The term",
+       "text": "A year, or a few. Then you renew it"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Hosting is a different bill. You can pay one and forget the other."
+    }
+   ],
+   "notes": "A domain's a name that people can type. And you don't buy it. You rent it, for a year, or for a few years at a time. And the company that you rent it from is called a registrar. The person whose name's on it is called the registrant. That's the owner. And hosting's something else. That's the computer where the website lives. Sometimes, it's the same company, and sometimes, it isn't. They're two different bills. So you can pay one of them for ten years, and forget the other one.",
+   "check": {
+    "q": "The hosting’s paid until December. Can the domain still run out?",
+    "options": [
+     "Yes, it’s a different bill",
+     "No, hosting covers the name",
+     "Only if the website’s old"
+    ],
+    "answer": 0,
+    "why": "Two things, and often two companies."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "When a Name Runs Out",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "time",
+     "items": [
+      {
+       "icon": "mail",
+       "title": "Before",
+       "text": "Reminders: about a month, then a week"
+      },
+      {
+       "icon": "triangle-alert",
+       "title": "It ends",
+       "text": "The website and email can stop"
+      },
+      {
+       "icon": "clock",
+       "title": "A short while",
+       "text": "You can often still renew it"
+      },
+      {
+       "icon": "dollar-sign",
+       "title": "Later",
+       "text": "You can get it back, but it costs more"
+      },
+      {
+       "icon": "user",
+       "title": "After that",
+       "text": "Anybody can have it"
+      }
+     ],
+     "caption": "The times are different for each registrar. Ask, and don’t wait."
+    }
+   ],
+   "notes": "So what happens when a name runs out? For the usual names, like dot com, the registrar has to send reminders. There's one about a month before, and one about a week before, and another one just after. Then it ends, and the website and the email can stop. You can often still renew it for a while. Then there's a stage where you can rescue it, and that costs more. And after that, anybody can have it. Anybody in the world. So it isn't something that you leave until tomorrow.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Look It Up",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You don’t need a password to see when a name ends. Use a public domain lookup, such as ICANN’s."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Registrar",
+       "text": "Now you know who to call"
+      },
+      {
+       "title": "Expiry date",
+       "text": "When it ends"
+      },
+      {
+       "title": "Status",
+       "text": "Is it on, or on hold?"
+      },
+      {
+       "title": "Name servers",
+       "text": "Who keeps the list. That’s next"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The owner’s name is often hidden, for privacy. That’s normal."
+    }
+   ],
+   "notes": "And here's something lovely. You can look it up. Anybody can. There's a public lookup, and the people who look after names have one, and you type in the name. It tells you the registrar. So now you know who to call. It tells you the day that it ends. And it tells you if it's on, or if it's on hold. You usually won't see the owner's name, because it's hidden. That's normal, and it's for privacy. But the date's nearly always there. So do it for every client, in your first week.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Reading a Lookup",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Domain: nightowl.example\nRegistrar: Harborline Domains\nCreated: 2016-02-26\nExpires: 2027-02-26\nStatus: clientHold\nName servers: ns1.chicagohost.example"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Registrar: Harborline. That’s who we call",
+      "Expires: February 26. Today’s March 1, so it ended three days ago",
+      "Status: “hold” means it’s switched off",
+      "Result: it’s the name. Renew it today, with the owner"
+     ]
+    }
+   ],
+   "notes": "Here's the real thing. Mia typed in the name, and this is what came back. So let's read it together. The registrar's Harborline Domains, so that's who we call. It was created in twenty sixteen, so Bram's right about that. It expires on the twenty-sixth of February. And today's the first of March. So it ended three days ago. And look at the status. It says hold. That means that it's been switched off at the top, and nothing under it can work. And the name servers belong to the hosting company, so that's who keeps the list. So in one minute, she knows what's broken, and who to call, and who has to be there. And she hasn't touched anything.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Who Do You Call?",
+   "ask": "Bram doesn’t remember who he rents the name from. What do you do first?",
+   "options": [
+    {
+     "text": "Call the hosting company, and ask them to fix it",
+     "say": "They may only have the website. They’ll be very nice, and it’ll take an hour."
+    },
+    {
+     "text": "Look the name up, and read who the registrar is",
+     "say": "It takes a minute. And you’ll see the date, too.",
+     "ok": true
+    },
+    {
+     "text": "Rent a new name",
+     "say": "And then tell thirty people? And the van? It’s painted on the van."
+    }
+   ],
+   "blocks": [],
+   "notes": "Bram doesn't remember who he rents the name from. So what do you do first?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 1",
+   "title": "The List",
+   "place": "Minnesota · Monday, March 1, 6:45 AM",
+   "art": {
+    "who": "sveta",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Sveta built the website. “Look at the list,” she says. “There’s a line for the website. And there’s a line for the mail.”"
+    },
+    {
+     "type": "p",
+     "text": "“So they’re in two different places?” asks Mia. “They’ve never even met,” says Sveta."
+    }
+   ],
+   "notes": "At a quarter to seven, Mia calls Sveta. She's a developer, and she built the website. And she's awake, because she's got a baby. And Sveta says, have you seen the list? And Mia says, what list? And Sveta says, every name's got a list. It's called D N S. There's a line that says, for the website, go here. And there's a line that says, for the mail, go there. And Mia says, so they're in two different places? And Sveta says, oh, yes. One's in Chicago, and one's who knows where. They've never even met. And Mia writes that down. They've never even met. So how did they both stop, in the same minute?",
+   "say": [
+    {
+     "who": "sveta",
+     "text": "The website and the mail? They’ve never even MET."
+    }
+   ],
+   "part": "Clue 2: Where does the name point?"
+  },
+  {
+   "layout": "content",
+   "title": "DNS Is a Phone Book",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "keyboard",
+       "title": "You type",
+       "text": "A name"
+      },
+      {
+       "icon": "search",
+       "title": "Look it up",
+       "text": "In the DNS list"
+      },
+      {
+       "icon": "map-pin",
+       "title": "An address",
+       "text": "203.0.113.7"
+      },
+      {
+       "icon": "globe",
+       "title": "The website",
+       "text": "Opens"
+      }
+     ],
+     "caption": "It happens every time, in less than a second."
+    },
+    {
+     "type": "callout",
+     "text": "The name servers keep the list."
+    }
+   ],
+   "notes": "Computers don't use names. They use numbers. So when you type nightowl, something has to look it up. And that's D N S. It's a phone book. You give it a name, and it gives you a number, and then the page opens. It happens every time, and it takes less than a second. And the phone book has to live somewhere. It lives on the name servers. And it's the registrar that tells everybody which ones to ask. So the registrar's at the very top. Everything else hangs from it.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The Lines in the List",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "A",
+       "text": "The website’s number"
+      },
+      {
+       "title": "CNAME",
+       "text": "“Same as that name over there.” Often for www"
+      },
+      {
+       "title": "MX",
+       "text": "Where the mail goes"
+      },
+      {
+       "title": "TXT",
+       "text": "A note. It proves things, like who may send mail"
+      },
+      {
+       "title": "NS",
+       "text": "Who keeps this list"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Each line has a type, a name and a value. Copy them. Never type them from memory."
+    }
+   ],
+   "notes": "Here are the lines that you'll meet. An A record's the website's number. A C name says, it's the same as that one over there. It's often used for the w w w. An M X record says where the mail goes. That's M X, for mail exchange. A T X T record's just a note, and it's used to prove things. And an N S record says who keeps this list. That's most of it! And each line has three parts. There's a type, a name and a value. So copy them, and paste them. One wrong dot, and nothing arrives.",
+   "check": {
+    "q": "The website works, but no mail’s arriving. Which line do you look at first?",
+    "options": [
+     "MX",
+     "A",
+     "NS"
+    ],
+    "answer": 0,
+    "why": "MX says where the mail goes."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Night Owl’s List",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Type    Name    Value\nA    @    203.0.113.7\nCNAME    www    nightowl.example\nCNAME    shop    stores.ovenly.example\nMX    @    10 mail.mailhouse.example\nTXT    @    v=spf1 include:mailhouse.example ~all"
+    },
+    {
+     "type": "list",
+     "items": [
+      "@ means the name itself, with nothing in front",
+      "www goes wherever the main name goes",
+      "shop lives at another company",
+      "10 is the order to try mail servers in. Lowest first"
+     ]
+    }
+   ],
+   "notes": "This is Night Owl's list, so let's read it, one line at a time. That little at sign means the name itself, with nothing in front of it. So the first line says, for nightowl, go to this number. The second line says that w w w's the same place. The third one's interesting. The shop isn't on the website at all. It lives at another company, called Ovenly. So if the shop breaks, that's who you ask. The fourth one's the mail. And the ten's the order. If there are two mail lines, the lowest number's tried first. And the last one's the guest list, and it says that only Mailhouse may send. So now you can look at one list, and you know all the companies that this bakery depends on.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Three Notes That Help Your Mail",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "SPF",
+       "text": "A list: who’s allowed to send mail for us"
+      },
+      {
+       "title": "DKIM",
+       "text": "A seal on each message, so nobody can change it"
+      },
+      {
+       "title": "DMARC",
+       "text": "What to do with mail that fails: nothing, spam or refuse"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "They’re lines in the DNS list, and they’re mostly TXT. Without them, real mail can land in spam."
+    },
+    {
+     "type": "callout",
+     "text": "Your mail provider gives you the exact text. You paste it. You don’t write it."
+    }
+   ],
+   "notes": "And there are three little notes about mail. They sound terrible, and they're quite simple. S P F's a guest list. It says who's allowed to send mail in our name. D kim's a seal, like wax on an envelope. It shows that nobody's opened it and changed it. And D mark says what to do if a message fails. Do nothing, or put it in spam, or send it away. If a client says, all my emails go to spam, ask about these three. And you don't write them yourself. The mail company gives you the exact words, and they go in the list.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Adding the Newsletter Tool",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The new tool says: “Add this SPF record.” But there’s one already."
+    },
+    {
+     "type": "callout",
+     "text": "✗ Two guest lists\nv=spf1 include:mailhouse.example ~all\nv=spf1 include:lettertool.example ~all"
+    },
+    {
+     "type": "callout",
+     "text": "✓ One guest list, two guests\nv=spf1 include:mailhouse.example include:lettertool.example ~all"
+    },
+    {
+     "type": "p",
+     "text": "A name can only have one SPF line. With two, the check fails, and even your normal mail can land in spam."
+    }
+   ],
+   "notes": "Now here's a harder one, and it catches nearly everybody. The newsletter tool says, add this S P F record. And you look at the list, and there's one there already. So a lot of people just add the second one. And now there are two guest lists at the door, and the man at the door gives up. The check fails for both of them. So the newsletter still goes to spam, and now the normal mail does, too. So you don't add a line. You change the one that's there. You keep the first guest, and you put the second guest next to it, and there's still only one line. It starts with V equals S P F one, once, and it ends with all, once. And then you send a test, to an address of your own, and you look at where it lands.",
+   "check": {
+    "q": "The mail company has an SPF line. Now a booking tool gives you another one. What do you do?",
+    "options": [
+     "Put both senders in one SPF line",
+     "Add it as a second SPF line",
+     "Delete the old one, and use the new one"
+    ],
+    "answer": 0,
+    "why": "One guest list. If you delete the old one, your normal mail isn’t on it any more."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Newsletters in Spam",
+   "ask": "The bakery’s got a new newsletter tool. Every newsletter goes to spam. The tool says, “Add these DNS records.” What are they most likely for?",
+   "options": [
+    {
+     "text": "To make the website faster",
+     "say": "They’re nothing to do with the website. They’re about the mail."
+    },
+    {
+     "text": "To prove that this tool may send mail for Night Owl",
+     "say": "It’s on the guest list now. And it’s got a seal.",
+     "ok": true
+    },
+    {
+     "text": "To move the domain to the newsletter company",
+     "say": "No! And if they ever do ask for that, call Bram."
+    }
+   ],
+   "blocks": [],
+   "notes": "The bakery's got a new newsletter tool, and every newsletter goes to spam. And the tool says, add these D N S records. So what are they most likely for?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 1",
+   "title": "Don’t Touch It Yet",
+   "place": "Minnesota · Monday, March 1, 7:00 AM",
+   "art": {
+    "who": "coco",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“My cousin says to delete it, and put it back,” says Coco. She runs the shop."
+    },
+    {
+     "type": "p",
+     "text": "“Not yet,” says Mia. “Let’s find out what’s broken first.” She asks Coco to try three things."
+    }
+   ],
+   "notes": "At seven, the shop opens, and that's Coco. She runs the front. And there are four people waiting, in the snow, and they've all ordered something, and she doesn't know what. And Coco says, my cousin says that we should delete the website, and put it back. And Mia says, please don't. Not yet. Let's find out what's broken. Can you try it on your phone, and not on the wifi? And Coco tries. And it's gone there, too. And can you send me an email? And it comes straight back. And can you open somebody else's website? And that one's fine. And Mia says, so it isn't you. And it isn't the page. It's something above both of them. And there's only one thing that's above both of them.",
+   "say": [
+    {
+     "who": "coco",
+     "text": "My cousin says DELETE it."
+    }
+   ],
+   "part": "Clue 3: Which part’s broken?"
+  },
+  {
+   "layout": "content",
+   "title": "Three Places to Look",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "stack",
+     "items": [
+      {
+       "icon": "globe",
+       "title": "The name",
+       "text": "“We can’t find that address.” Mail’s gone, too"
+      },
+      {
+       "icon": "hard-drive",
+       "title": "The host",
+       "text": "“500”, “503”, or it never answers"
+      },
+      {
+       "icon": "file-text",
+       "title": "The page",
+       "text": "“404”. The rest of the site’s fine"
+      }
+     ],
+     "caption": "Start at the top. If the name’s gone, nothing under it works."
+    }
+   ],
+   "notes": "There are three places where it can break. At the top, there's the name. If the name's gone, the browser says, we can't find that address. And the mail stops, too. Under that, there's the host. That's the computer. You'll see a number, like five hundred, or five oh three, or it just never answers. But the name's still working, and so's the mail. And at the bottom, there's the page. You'll see four oh four. And every other page is fine. So read what it says. Read the exact words. They're telling you which floor to go to.",
+   "check": {
+    "q": "The browser says it can’t find the site’s address, and email’s stopped as well. Where do you look?",
+    "options": [
+     "The name",
+     "The page",
+     "The shop’s wifi"
+    ],
+    "answer": 0,
+    "why": "Two things stopped. Look at what’s above both."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Four Quick Checks",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Try it on a phone, without the wifi. Is it only us?",
+      "Read the error, word for word. Take a screenshot",
+      "Send an email from outside. Does it come back?",
+      "Look up the name. Is it on? When does it end?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "All four are only looking. Nothing changes, so nothing can get worse."
+    }
+   ],
+   "notes": "Here are four quick checks, and you can do them in about three minutes. Try it on a phone, without the wifi, so you know that it isn't only you. Read the error, word for word, and take a picture. Send an email, from somewhere else, and see if it comes back. And look up the name. Is it on? When does it end? And look at those four again. You haven't changed anything. You've only looked. So you can't make it worse. And now, when you call somebody, you can tell them what it is.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Say It to the Right Person",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The name",
+       "text": "Registrar, and the owner"
+      },
+      {
+       "title": "The list",
+       "text": "Whoever looks after DNS"
+      },
+      {
+       "title": "The host",
+       "text": "Hosting support"
+      },
+      {
+       "title": "The page",
+       "text": "The developer, or you"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "“The domain isn’t resolving, and mail’s bouncing. Since 6:05. Other sites are fine. Can you check the status of nightowl.example?”"
+    }
+   ],
+   "notes": "And then you call the right person. If it's the name, that's the registrar, and the owner has to be there. If it's the list, it's whoever looks after D N S. If it's the computer, it's hosting support. And if it's the page, it may be you. And listen to how Mia says it. The domain isn't resolving. That means that the phone book hasn't got it. Mail's bouncing. It's been since five past six. Other sites are fine. And she gets an answer in two minutes. Because she didn't say, it's broken.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Coco’s Cousin",
+   "ask": "The website’s down. Coco’s cousin says, “Just change the name servers. That always works.” What do you say?",
+   "options": [
+    {
+     "text": "“Let’s try it. It can’t get worse”",
+     "say": "It can get a lot worse. Now there are two problems, and one of them’s new."
+    },
+    {
+     "text": "“Let’s look first. What does the error say, and does the mail work?”",
+     "say": "Two questions. And now you know which floor it’s on.",
+     "ok": true
+    },
+    {
+     "text": "“Let’s wait. It’ll come back”",
+     "say": "Sometimes it does. And sometimes, somebody in another country’s buying the name."
+    }
+   ],
+   "blocks": [],
+   "notes": "The website's down. And Coco's cousin says, just change the name servers, that always works. So what do you say?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 1",
+   "title": "One Line at a Time",
+   "place": "Manila · Monday, March 1, 9:30 PM",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“While you’re in there,” says Sveta, “the shop needs a new line. Be careful. I once moved a law firm’s mail to a fish market.”"
+    },
+    {
+     "type": "p",
+     "text": "Mia copies the whole list first. Then she changes one thing."
+    }
+   ],
+   "notes": "So while they're waiting for somebody at the registrar to pick up, Sveta says, there's another job, for when it's back. The online shop needs a new line in the list. And Mia says, can I do that? And Sveta says, yes. But be careful. I once moved a law firm's mail to a fish market. And Mia laughs, and Sveta doesn't. It was four days, says Sveta. The fish people were very nice about it. So Mia copies the whole list. All eleven lines. She puts it in a file, with the date on it. And then she'll change one thing. And she'll wait. And she writes at the top, what was it before?",
+   "say": [
+    {
+     "who": "sveta",
+     "text": "FOUR days. The fish people were very nice about it."
+    }
+   ],
+   "part": "Clue 4: How do you change it safely?"
+  },
+  {
+   "layout": "content",
+   "title": "Change a Record Safely",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "save",
+       "title": "Copy the list",
+       "text": "All of it, with the date"
+      },
+      {
+       "icon": "pen-line",
+       "title": "Change one",
+       "text": "Just that line"
+      },
+      {
+       "icon": "clock",
+       "title": "Wait",
+       "text": "It isn’t instant"
+      },
+      {
+       "icon": "globe",
+       "title": "Check",
+       "text": "Website AND mail"
+      },
+      {
+       "icon": "scroll-text",
+       "title": "Write it down",
+       "text": "Old, new, who, when"
+      }
+     ],
+     "caption": "The old value’s your way back."
+    }
+   ],
+   "notes": "Here's how to change a line safely. First, copy the whole list. All of it, and put the date on it. Then change one line. Only one, even if there are three to do. Then wait, because it isn't instant. And then check, and check the website and the mail, because you may have touched one and broken the other. And write down what it was before, and what it is now, and who did it. Because if it's wrong, you don't need a clever person. You only need the old line.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Why It Takes Time",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The TTL",
+       "text": "“Remember this for an hour.” It’s on every line"
+      },
+      {
+       "title": "Your computer",
+       "text": "Still remembers the old answer"
+      },
+      {
+       "title": "Somebody else’s",
+       "text": "May have the new one already"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "So for a while, two people can see two different things. They’re both telling the truth."
+    },
+    {
+     "type": "callout",
+     "text": "Before a big move, ask the developer to make the TTL shorter, the day before."
+    }
+   ],
+   "notes": "And why does it take time? Because computers remember. Every line's got a little number on it, called the T T L. It says, remember this for an hour. Or for a day. So your computer keeps the old answer until then. And somebody else's has already got the new one. So for a while, two people can see two different things, and they're both telling the truth. Remember that. It'll come back in lesson four. And if there's a big move coming, ask the developer to make that number smaller, the day before.",
+   "check": {
+    "q": "You changed the A record ten minutes ago. You see the new site, and the client sees the old one. What’s likely?",
+    "options": [
+     "Their computer still remembers the old answer",
+     "You’ve broken it",
+     "They’re on the wrong planet"
+    ],
+    "answer": 0,
+    "why": "Wait for the TTL to run out, and then look again."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: One New Line for the Shop",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "DNS CHANGE: nightowl.example\nWhen: Tue, March 2, 10:00 AM    Who: Mia\nWhy: the shop’s moving to a new company\nRecord: CNAME, shop    TTL: 1 hour\nOLD: stores.ovenly.example\nNEW: nightowl.breadcart.example\nCopy of full list: saved, March 2\nChecked 11:15: shop ✓  website ✓  test email ✓"
+    },
+    {
+     "type": "p",
+     "text": "If the shop breaks, the OLD line is the whole repair. It takes one minute."
+    }
+   ],
+   "notes": "So on Tuesday, when everything's back, Mia does the other job. And this is what she writes. It says when, and who, and why. It says which line. The type's a C name, and the name's shop. And then there are the two that matter. What it was, and what it is now. And she copies them, she doesn't type them. The T T L's an hour. So she makes the change at ten, and she doesn't look at ten past and panic. She looks at a quarter past eleven. And she checks three things, and not only the shop. The shop's fine. The website's fine. And she sends herself an email, and it arrives. And if it had been wrong? Then she'd have pasted in the old one. And that's the whole repair.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Three Different Moves",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Move the website",
+       "text": "Change the A record. The mail stays where it is"
+      },
+      {
+       "title": "Move the list",
+       "text": "Change the name servers. Every line has to be copied first, mail too"
+      },
+      {
+       "title": "Move the name",
+       "text": "A transfer to a new registrar: unlock it, get a code, and the owner says yes"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Ask, “Which one do you mean?” Clients say “move the domain” for all three",
+      "Never move a name that’s about to run out. Renew it first",
+      "Don’t close the old account until everything’s been checked"
+     ]
+    }
+   ],
+   "notes": "And one day, a client's going to say, we're moving the domain. And there are three things that they could mean, so you ask. If they're moving the website, that's one line, the A record, and the mail stays just where it is. If they're moving the list, that's the name servers. And this is the dangerous one. Because the new list starts empty, or nearly. So you copy every line first, and the mail lines as well. That's how the law firm's mail went to the fish market. And if they're moving the name itself, that's called a transfer. The owner unlocks it, and gets a code, and says yes in an email. It can take some days, and a name that's very new often can't move yet. So renew it first, if it's nearly out. And don't close the old account until you've checked everything.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Three Changes",
+   "ask": "Sveta’s sent you three DNS changes. It’s Friday, at 4:45. What do you do?",
+   "options": [
+    {
+     "text": "Do all three quickly, before the weekend",
+     "say": "And then the mail stops, and it’s Saturday, and it’s one of three."
+    },
+    {
+     "text": "Copy the list. Then ask if they can wait for Monday, and do them one at a time",
+     "say": "You’ve got your way back. And on Monday, there’s somebody awake.",
+     "ok": true
+    },
+    {
+     "text": "Ask Coco’s cousin",
+     "say": "No."
+    }
+   ],
+   "blocks": [],
+   "notes": "Sveta's sent you three D N S changes. And it's Friday, at a quarter to five. So what do you do?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 1",
+   "title": "Who’s Pete?",
+   "place": "Minnesota · Monday, March 1, 8:10 AM",
+   "art": {
+    "who": "bram",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The registrar picks up. They’ll need the owner. “That’s me,” says Bram. “What’s the email on the account?” they ask."
+    },
+    {
+     "type": "p",
+     "text": "Bram tries four. They’re all wrong. And then Coco says, very quietly, “Try Pete’s.”"
+    }
+   ],
+   "notes": "And at ten past eight, somebody picks up. And the lady's very kind. She says, I can talk to the owner. And Bram says, that's me! And she says, what's the email on the account? And he tries his own. It isn't that. He tries the shop's. It isn't that. He tries one from twenty sixteen, that's got the word muffin in it. And it isn't that, either. And everybody's quiet. And then Coco says, try Pete's. And Mia says, who's Pete? And Bram says, oh, Pete was lovely. He did all the computers. And Mia says, and where's Pete now? And Bram says, he went to Norway. And when was that? And he thinks about it. And it was two years ago.",
+   "say": [
+    {
+     "who": "bram",
+     "text": "Oh, Pete was LOVELY. He’s in Norway."
+    }
+   ],
+   "part": "Clue 5: Who gets the letters?"
+  },
+  {
+   "layout": "content",
+   "title": "In Whose Name?",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "check",
+       "title": "Right",
+       "text": "The client’s account, name and card. You have your own access"
+      },
+      {
+       "icon": "x",
+       "title": "Wrong",
+       "text": "In the name of a VA, a developer or “the nephew”"
+      }
+     ],
+     "caption": "You can help with a key. You should never own the house."
+    },
+    {
+     "type": "callout",
+     "text": "Never register a client’s domain in your own name. Not even for one day."
+    }
+   ],
+   "notes": "So whose name should it be in? The client's. Always. It's their account, and their name, and their card. And if you need to help, you get your own way in, with your own login. Most registrars let the owner do that. And here's a rule for you. Never put a client's name in your account. Not even for one day, to be helpful. Because if you're ill, or you're cross, or you go to Norway, their whole business is in your pocket. And you don't want it there.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The Ten-Minute Domain Check",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Owner",
+       "text": "The client, with the right details"
+      },
+      {
+       "title": "Email",
+       "text": "Somebody who’s here. And not only at this same domain"
+      },
+      {
+       "title": "Auto-renew",
+       "text": "On"
+      },
+      {
+       "title": "Card",
+       "text": "Hasn’t expired"
+      },
+      {
+       "title": "Two-step login",
+       "text": "On, and the owner has the codes"
+      },
+      {
+       "title": "Lock",
+       "text": "On, so nobody can move it away"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "And put the end date in two calendars, a month early."
+    }
+   ],
+   "notes": "Here's a check that takes ten minutes, and you do it for every client. Is the owner right? Does the email go to somebody who's still here? And look at this one. Not only at the same domain. Because if the name stops, the mail stops, and then you can't get the message that tells you why. Is auto-renew on? And is the card still good? Because auto-renew with a dead card's just a wish. Is two-step login on? Is the lock on? And then put the date in two calendars, a month early.",
+   "check": {
+    "q": "Why shouldn’t the only contact email be at the same domain?",
+    "options": [
+     "If the domain stops, that mailbox stops too",
+     "It looks unprofessional",
+     "Registrars don’t allow it"
+    ],
+    "answer": 0,
+    "why": "The warning would go to a mailbox that’s just stopped."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: The Domain Sheet",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "DOMAIN SHEET        Checked on: ____\nDomain: ____    Registrar: ____\nOwner (name and email): ____\nEnds on: ____    Auto-renew: on / off\nCard ends: ____    Two-step login: yes / no\nName servers: ____    Lock: on / off\nWebsite host: ____    Mail company: ____\nWho has access, and what kind: ____\nCalendar reminders set for: ____ and ____"
+    },
+    {
+     "type": "callout",
+     "text": "No passwords on this sheet. Only who has them."
+    }
+   ],
+   "notes": "And here's something that you can use tomorrow. It's one page for each client. You copy it, and you fill it in, in your first week. There's the name, and the registrar, and who owns it. There's the day that it ends, and if it renews by itself. And then there's the one that everybody forgets. When does the card end? Then there are the name servers, and the lock. And there's the host and the mail company, because those are the next two people that you'll need to call. And who's got a way in? If there's a Pete on that line, you've just found your first job. And the last line's the reminders, in two calendars. And there isn't a line for passwords. You write down who has them. You never write down what they are.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "A Letter That Isn’t a Bill",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“FINAL NOTICE. Your domain nightowl.example is ending. Pay now.” It’s from a company that you’ve never heard of."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Look up who the real registrar is",
+      "Go to their website yourself. Don’t click the link",
+      "Check the date there",
+      "Not them? Don’t pay. Show the owner"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Real reminders exist, too. So check every one. Don’t just delete them."
+    }
+   ],
+   "notes": "And there's one more kind of letter. It says, final notice, and it looks like a bill. And it's from a company that nobody's heard of. And what it really wants is to sell you something, or to move your name to them. So look up the real registrar. Go to their website yourself, and don't click on the link. And look at the date. If it isn't them, you don't pay. But don't just delete everything, either. Because one of those letters is real. And Night Owl had three real ones.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "It’s Easier If I Do It",
+   "ask": "A new client hasn’t got a domain yet. “You’re good with computers,” she says. “Just get it for me, and I’ll pay you back.” What do you say?",
+   "options": [
+    {
+     "text": "“Sure! It’ll take me two minutes”",
+     "say": "And now you own her business’s name. Happy birthday."
+    },
+    {
+     "text": "“Let’s do it together, in your name, with your card. I’ll sit with you”",
+     "say": "It takes ten minutes. And it’s hers, for ever. Well, for a year.",
+     "ok": true
+    },
+    {
+     "text": "“I can’t help with that”",
+     "say": "You can. You just can’t own it."
+    }
+   ],
+   "blocks": [],
+   "notes": "A new client hasn't got a domain yet. You're good with computers, she says. Just get it for me, and I'll pay you back. So what do you say?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "What Mia did, and your turn",
+   "title": "Tell Bram What to Do",
+   "ask": "The domain can be renewed today. Write to Bram. Say what happened: the DOMAIN ran out on Friday. Say what you need: he has to renew it today, in his own account. Say that the reminder email has to change from Pete’s to his. And say when things will be back: in a few hours, maybe a day. Turn all four lights green.",
+   "to": "Bram",
+   "start": "Hi Bram, ",
+   "checks": [
+    {
+     "label": "What happened",
+     "any": "(domain|name)[\\s\\S]*(ran out|expired|ended|run out|expire)|(expired|ran out)[\\s\\S]*(domain|name)"
+    },
+    {
+     "label": "What he has to do, today",
+     "any": "(renew[\\s\\S]*(today|now|this morning)|(today|now|this morning)[\\s\\S]*renew)"
+    },
+    {
+     "label": "Where the reminders go from now on",
+     "any": "(pete[\\s\\S]*(email|address|reminder)|(email|address|reminder)[\\s\\S]*pete)"
+    },
+    {
+     "label": "When it’ll be back",
+     "any": "(few hours|hours|a day|tomorrow|tonight)"
+    }
+   ],
+   "model": "We’ve found it, and nobody’s hacked you. The domain, nightowl.example, ran out on Friday, so the website and the email both stopped. Please renew it today, in your own account and with your own card. I’ll stay on the phone with you. The reminders went to Pete’s old address, so let’s change that to yours while we’re there. It should all be back in a few hours, but it can take up to a day for some people. Until then, Coco’s writing down the orders by hand.",
+   "blocks": [],
+   "notes": "Now it's your turn. Write to Bram. Tell him what happened, in plain words. Tell him what he has to do, and when. Tell him about Pete's email. And tell him when it'll be back, and don't promise too much. Nothing that you type here is sent or saved."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 1",
+   "title": "The Answer",
+   "place": "Minnesota · Monday, March 1, 8:40 AM",
+   "art": {
+    "who": "coco",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The name ran out on Friday. There were three reminders, all on time. They went to pete@nightowl.example."
+    },
+    {
+     "type": "p",
+     "text": "Nobody’s opened that mailbox since he left. And the card on the account ended in May."
+    }
+   ],
+   "notes": "So here's the answer. They both need the name. The website's in Chicago, and the mail's somewhere else, and they've never met. But they've both got the same name, and it ran out on Friday. And on Monday morning, at five past six, the registrar switched it off. And everything that hangs from it went dark. And there were reminders! There was one in January, and one a week before, and there was one on Saturday. They were all on time. And they all went to Pete. And his mailbox was still there, and nobody had opened it for two years. And auto-renew was on. But the card had ended in May. So nobody did anything wrong that morning. It went wrong on the day that Pete left, and everybody hugged him, and there was a cake. And nobody said, Pete, what have you got the keys to?",
+   "say": [
+    {
+     "who": "coco",
+     "text": "There was a CAKE. Nobody asked him about keys."
+    }
+   ]
+  },
+  {
+   "layout": "content",
+   "title": "When Somebody Leaves",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "grid",
+     "items": [
+      {
+       "icon": "key-round",
+       "title": "Accounts",
+       "text": "What’s in your name?"
+      },
+      {
+       "icon": "mail",
+       "title": "Mailbox",
+       "text": "Who reads it from now on?"
+      },
+      {
+       "icon": "credit-card",
+       "title": "Cards",
+       "text": "Which bills use yours?"
+      },
+      {
+       "icon": "clipboard-list",
+       "title": "Dates",
+       "text": "What ends this year?"
+      }
+     ],
+     "caption": "A goodbye’s a good time to ask."
+    }
+   ],
+   "notes": "So this is the last thing. When somebody leaves, ask them four questions, and do it before the cake. Which accounts are in your name? Who's going to read your mail? Which bills are on your card? And what runs out this year? It takes twenty minutes. And it isn't rude. People like it, actually. It means that what they did mattered. And then you do it again, with yourself. Because one day, you'll leave, too.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Changing things to see what happens",
+       "text": "Look first. All four quick checks are only looking"
+      },
+      {
+       "title": "A second SPF line",
+       "text": "Put both senders in one"
+      },
+      {
+       "title": "New name servers, empty list",
+       "text": "Copy every line first, the mail too"
+      },
+      {
+       "title": "Checking only the website",
+       "text": "Send a test email as well"
+      },
+      {
+       "title": "Deleting a line that “looks old”",
+       "text": "Ask what uses it. Note it down first"
+      },
+      {
+       "title": "Buying it in your own name",
+       "text": "The client’s account, every time"
+      }
+     ]
+    }
+   ],
+   "notes": "These are the mistakes that people really make, and I've seen all of them. They change things, to see what happens. So look first, because looking's free. They add a second S P F line, and the mail gets worse. Put both senders in one. They change the name servers, and the new list's empty, and the mail's gone by lunchtime. So copy every line first. They check the website, and they forget to send an email. They see a line that looks old, and they delete it, and it was proving something to somebody. So ask, and write it down before you touch it. And they buy the name themselves, to be helpful. And you know that one.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "45 minutes, free, and nothing can break. You only look."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Open ICANN’s lookup. Look up three well-known sites. Write down the registrar, the end date and the status",
+      "Open a free online DNS lookup (search “dig web tool”). For each one, find the A, MX, NS and TXT lines",
+      "Find the SPF line. Who may send mail for them?",
+      "Fill in a Domain Sheet for each. Write “can’t see” where it’s private",
+      "For one, write five sentences for a client: what’s good, and what you’d ask"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check yourself: could you say who to call if the site stopped? And if the mail did? Only one SPF line?"
+    }
+   ],
+   "notes": "Now do it with real ones. It takes about three quarters of an hour, and you can't break anything, because you're only looking. Open the public lookup, and choose three websites that you know. Write down the registrar, and when it ends, and the status. Then open a free D N S lookup, and find the lines. The A, the M X, the N S, and the T X T. And in the T X T lines, look for the one that starts with V equals S P F. Who's allowed to send their mail? Then fill in a domain sheet for each of them. You won't see everything, and that's fine, so write, can't see. And then choose one, and write five sentences, like you would for a client. And check yourself. If that site stopped tonight, do you know who to call? Keep the sheets. That's a little domain audit, and you can show it to somebody.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "A domain’s rented from a registrar. Hosting’s a different bill",
+      "DNS is the list: A for the website, MX for the mail, TXT for proof",
+      "Two things stopped together? Look at what’s above them both",
+      "Look first: phone without wifi, exact error, test email, domain lookup",
+      "Copy the list, change one line, wait, and check the website and the mail",
+      "The client owns the account. You get your own way in",
+      "Auto-renew, a good card, and a reminder that goes to somebody who’s here"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. A domain’s rented from a registrar. Hosting’s a different bill. DNS is the list: A for the website, MX for the mail, TXT for proof. Two things stopped together? Look at what’s above them both. Look first: phone without wifi, exact error, test email, domain lookup. Copy the list, change one line, wait, and check the website and the mail. The client owns the account. You get your own way in. Auto-renew, a good card, and a reminder that goes to somebody who’s here.",
+   "kicker": "Wrap-Up"
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "web-tech-01-domains",
+    "title": "Look After Night Owl’s Name",
+    "note": "7 graded tasks"
+   },
+   "title": "Practical: Look After Night Owl’s Name",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At Night Owl Bakery, a practice company, you’ll do 7 graded tasks:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Read a domain lookup, and a DNS list",
+      "Work out which part’s broken",
+      "Make a change plan, and write to the owner"
+     ]
+    }
+   ],
+   "notes": "Your turn. In the Skills Lab, you're looking after the name for Night Owl Bakery. You'll read a real-looking lookup, and the list. You'll decide if it's the name, the host or the page. And you'll write to Bram. Everything in there is made up, so you can't switch off anybody's bread.",
+   "part": "Practicals and Knowledge Check"
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for Web & Tech Tools 1: Domains, DNS & Who Holds the Keys. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 1",
+   "title": "Forty of What?",
+   "place": "Minnesota · Wednesday, April 7, 9:15 AM",
+   "art": {
+    "who": "mrlund",
+    "mood": "happy",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By April, the name’s safe until 2030, and there’s a new order page. The photos are beautiful."
+    },
+    {
+     "type": "p",
+     "text": "And then Mr. Lund calls. He’d like forty of IMG 4471."
+    }
+   ],
+   "notes": "Well done. And by lunchtime on that Monday, it's all back. And Bram's renewed it for three years, and he's put the date on the wall, in icing. And by April, there's something new. There's a new order page, and Coco's taken all the photos herself, and they're beautiful. You can nearly smell them. And on Wednesday, the phone rings. And it's Mister Lund. He's got a café by the lake, and he's ordered from them for nine years. And he's in a very good mood. He says, I've done it on your new page! All by myself! And Mia says, that's wonderful. And he says, I'd like forty of I M G, four four seven one. And Mia says, sorry, forty of what? So why's a man who loves cinnamon rolls asking for a number? That's the next lesson.",
+   "say": [
+    {
+     "who": "mrlund",
+     "text": "Forty of IMG 4471, please!"
+    }
+   ]
+  }
+ ]
+}

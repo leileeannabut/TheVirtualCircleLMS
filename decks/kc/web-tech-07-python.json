@@ -1,0 +1,149 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "id": "q1",
+   "q": "A script says that the week’s total is $215. You guessed more than $1,000. What do you do?",
+   "options": [
+    "Send the script’s number, because a computer doesn’t make mistakes with sums",
+    "Send both",
+    "Find out which one’s wrong, before you send it",
+    "Change the script’s number to your guess, because you know the client better"
+   ],
+   "answer": 2,
+   "why": "Your guess may be wrong too. But now you know there’s something to find."
+  },
+  {
+   "id": "q2",
+   "q": "In Python, orders = [10, 20, 30]. What is orders[0]?",
+   "options": [
+    "10",
+    "20, because the number in the brackets is added to the first one",
+    "Nothing",
+    "An error, because there’s no such thing as an order number zero"
+   ],
+   "answer": 0,
+   "why": "Python counts from 0, so [0] is the first."
+  },
+  {
+   "id": "q3",
+   "q": "A script reads “24” and “60” from a CSV, and adds them with no float(). What does it get?",
+   "options": [
+    "84, because Python knows that there are only digits in both of them",
+    "84.0",
+    "An error, because two pieces of text can’t ever be put together",
+    "The text “2460”"
+   ],
+   "answer": 3,
+   "why": "Everything in a CSV is text, and + sticks text together."
+  },
+  {
+   "id": "q4",
+   "q": "Which total will float() refuse to read?",
+   "options": [
+    "24.50, because it has a dot in the middle and two more digits after it",
+    "$1,240",
+    "60",
+    "-24, because there’s a minus sign and nobody can pay less than nothing"
+   ],
+   "answer": 1,
+   "why": "The dollar sign and the comma aren’t part of a number."
+  },
+  {
+   "id": "q5",
+   "q": "total = 0, then for each of 5, 10 and 20: total = total + order. What’s the total at the end?",
+   "options": [
+    "20, because a variable only ever keeps the last thing that you put in it",
+    "35",
+    "0",
+    "It prints 5, then 10, then 20, and it never works out a total at all"
+   ],
+   "answer": 1,
+   "why": "0 + 5 is 5, then 15, then 35."
+  },
+  {
+   "id": "q6",
+   "q": "A monthly script uses range(1, 31) for the days. What’s the problem?",
+   "options": [
+    "It starts on the second day, because all lists have to begin with a zero",
+    "Nothing",
+    "It looks at the last day twice, so that the total’s always too high",
+    "It never looks at day 31"
+   ],
+   "answer": 3,
+   "why": "range stops before its last number."
+  },
+  {
+   "id": "q7",
+   "q": "A Python error ends with: could not convert string to float: 'free'. What do you do?",
+   "options": [
+    "Look for the row where the total says “free”",
+    "Ask AI to hide the error, and then run the report again for the client",
+    "Reinstall Python",
+    "Delete the whole total column, and ask the client to send you a new one"
+   ],
+   "answer": 0,
+   "why": "The last line shows what it couldn’t read."
+  },
+  {
+   "id": "q8",
+   "q": "You see “except: pass” in a client’s report script. Why does it matter?",
+   "options": [
+    "It makes the script run much more slowly when there are a lot of rows",
+    "It doesn’t",
+    "Rows can be skipped and nobody’s told",
+    "It means that the script was written for a very old version of Python"
+   ],
+   "answer": 2,
+   "why": "“pass” does nothing, so the problem’s hidden."
+  },
+  {
+   "id": "q9",
+   "q": "The file has 120 rows. The script says: Added 117, Problems 2. What does that tell you?",
+   "options": [
+    "Everything’s fine, because the two problems have been found and listed",
+    "It’s perfect",
+    "Three customers need to have their money back before the end of the day",
+    "One row’s missing from both counts"
+   ],
+   "answer": 3,
+   "why": "117 + 2 is 119. Every row has to be somewhere."
+  },
+  {
+   "id": "q10",
+   "q": "A client gives you a script that “cleans up” a folder. What do you do before you run it?",
+   "options": [
+    "Copy the folder, and read what the script deletes",
+    "Run it on the real folder once, and watch the screen carefully while it works",
+    "Rename it",
+    "Ask the client to promise that it’s worked before on somebody else’s computer"
+   ],
+   "answer": 0,
+   "why": "A script works fast. A copy lets you make a mistake."
+  },
+  {
+   "id": "q11",
+   "q": "You want AI to write a report script. What’s the safest way to show it your data?",
+   "options": [
+    "The whole customer file, so that it can see everything and write better code",
+    "Nothing at all",
+    "Three made-up rows, with one odd one",
+    "A picture of the customer file with the top line cut off, so it’s private"
+   ],
+   "answer": 2,
+   "why": "It needs the shape of the data, and not your client’s customers."
+  },
+  {
+   "id": "q12",
+   "q": "Which job’s best done by hand, and not with a script?",
+   "options": [
+    "Adding up forty daily sales files into one report on the first of every month",
+    "Renaming four files, once",
+    "Cleaning 3,000 phone numbers",
+    "Making the same totals from a new order file every Monday for the whole year"
+   ],
+   "answer": 1,
+   "why": "It’s done before you’ve opened the editor."
+  }
+ ]
+}

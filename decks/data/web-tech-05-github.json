@@ -1,0 +1,1274 @@
+{
+ "title": "Web & Tech Tools 5: GitHub, and Who Changed What",
+ "course": "Web & Tech Tools",
+ "source": "tvc-original",
+ "track": "WEB TECH TOOLS",
+ "story": {
+  "question": "Sveta fixed the opening hours on Tuesday. On Wednesday they were wrong again, and nobody undid it. So what happened?",
+  "clues": [
+   "One real copy, and everybody knows where it is.",
+   "Every change has a name, a time and a reason.",
+   "Work on a branch, and not on the live page.",
+   "Somebody else looks before it goes live.",
+   "Two changes should meet, not land on each other."
+  ]
+ },
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Web & Tech Tools Suite · Lesson 5",
+   "title": "Wrong Again on Wednesday",
+   "art": {
+    "who": "bram",
+    "mood": "worried"
+   },
+   "subtitle": "GitHub: a fix that didn’t stay fixed, and a folder full of finals",
+   "blocks": [],
+   "part": "The fix that came undone",
+   "notes": "Welcome to lesson five. So the bakery's closed on Wednesdays now. Everybody needs a day to sleep, and Bram's finally said so. And on Tuesday, Sveta changed the opening hours on the website. And it worked. Everybody saw it. And on Wednesday morning, the old hours were back. And nobody undid it. By the end of this lesson, you'll know what GitHub is, and you'll be able to use it in your browser. You'll know what a repository is, and a commit, and a branch, and a pull request. You'll know how to go back when it goes wrong. And you'll know who changed the hours back, without changing them at all."
+  },
+  {
+   "layout": "content",
+   "title": "It Was Right Yesterday",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "wrong-again-wednesday",
+     "title": "Who changed the hours back?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you who changed the hours back, stop and take a guess.",
+   "kicker": "The mystery"
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Who Changed It Back?",
+   "ask": "On Tuesday at 4:00 PM, the page said “Wednesday: closed”. On Wednesday at 7:00 AM, it said “Wednesday: 7 to 3”.",
+   "options": [
+    {
+     "text": "Sveta forgot to save it",
+     "say": "Hold on to that. But Bram saw it on Tuesday. So did Mia. So did Bram’s mother."
+    },
+    {
+     "text": "Somebody broke in",
+     "say": "Hold on to that. It’s a strange thief who only takes your day off."
+    },
+    {
+     "text": "Somebody was fixing something else",
+     "say": "Hold on to that. But they all say, “I didn’t touch the hours.” And they mean it."
+    }
+   ],
+   "blocks": [],
+   "notes": "So who changed the hours back? Did Sveta forget to save it? Did somebody break in? Or was somebody fixing something else? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "When a page changes, and nobody knows why, there are five things to ask."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Which one’s the real one?",
+      "2. What changed, and when?",
+      "3. Who’s working on a copy?",
+      "4. Did anybody look?",
+      "5. What if two changes meet?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. When a page changes, and nobody knows why, there are five things to ask. Which one's the real one? What changed, and when? Who's working on a copy? Did anybody look? And what if two changes meet? Watch the lights at the bottom of the slide.",
+   "kicker": "Web & Tech Tools, Lesson 5"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 5",
+   "title": "Final, Final2, Final-REALLY",
+   "place": "Manila · Monday, June 28, 9:15 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia opens the bakery’s website folder. There’s a “home-final”. There’s a “home-final2”. There’s a “home-final-REALLY”."
+    },
+    {
+     "type": "p",
+     "text": "“Which one’s the real one?” she asks. “The last one,” says Bram. “I think.”"
+    }
+   ],
+   "notes": "So let's go back to Monday. And Mia's looking at the bakery's website folder. And there's a home final. And there's a home final two. And there's a home final really, with really in capital letters. And there's one that's called, home, use this. And it's the oldest of them all. And so she asks, which one's the real one? And Bram says, the last one. I think. And Coco's got one on her own computer, just in case. And Sveta's on the call, and she's gone very quiet. And then she says, can I show you something? It's a folder that remembers. And it's only got one of everything. And Bram says, does it cost anything? And Mia says, Bram, we've got four homes, and we don't know which one we live in.",
+   "say": [
+    {
+     "who": "bram",
+     "text": "The LAST one. I think."
+    }
+   ],
+   "part": "Clue 1: Which one’s the real one?"
+  },
+  {
+   "layout": "content",
+   "title": "What You’ll Be Able to Do",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson, you can:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Say what a repository is, and find your way around one",
+      "Make a small change, with a message that helps",
+      "Use a branch and a pull request, in your browser",
+      "Read the history, and ask for a change to be undone",
+      "Keep secrets and private things out of it"
+     ]
+    }
+   ],
+   "notes": "By the end of this lesson, you'll be able to do the following. Say what a repository is, and find your way around one. Make a small change, with a message that helps. Use a branch and a pull request, in your browser. Read the history, and ask for a change to be undone. And keep secrets and private things out of it.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "A Folder That Remembers",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Git",
+       "text": "The tool that remembers every saved version of your files"
+      },
+      {
+       "title": "GitHub",
+       "text": "A website that keeps those files, so that a team can share them"
+      },
+      {
+       "title": "Repository",
+       "text": "One project’s folder, and its whole history. People say “repo”"
+      },
+      {
+       "title": "README",
+       "text": "The first page. What is this, and who do I ask?"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "No more “final2”. There’s one file, and it knows its own past."
+    }
+   ],
+   "notes": "So here are four words. Git is a tool. It remembers every version of your files that you save into it. And GitHub's a website. It keeps those files, so that a team can share them. They're two different things, and people mix them up all day. And a repository is one project's folder, with its whole history. Everybody says repo. And inside, there's usually a file called README. It's the first page. It says what this is, and who you ask. So you don't need a final two. There's one file, and it knows its own past.",
+   "check": {
+    "q": "A new helper asks, “What is this repo for?” Where do you send them first?",
+    "options": [
+     "To the newest file in the folder",
+     "To the README",
+     "To the longest list of changes"
+    ],
+    "answer": 1,
+    "why": "A good README says what the project is, how to use it, and who to ask."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Who Can See It?",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Private",
+       "text": "Only the people that you’ve invited"
+      },
+      {
+       "title": "Public",
+       "text": "Anybody on the internet can read it, and copy it"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Never put in a password or a key, even in a private one",
+      "Never put in customers' names, emails or orders",
+      "Ask before you change private to public"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If a secret goes in, deleting the line isn’t enough. It’s still in the history."
+    }
+   ],
+   "notes": "A repo can be private, or it can be public. Private means only the people who've been invited. And public means anybody. They can read it, and they can copy it. And lots of public repos are wonderful. But look at yours first. And here's a rule for both kinds. Never put in a password, or a key, or a list of customers. Because this folder remembers. And that's what's so good about it, and it's also the problem. If you delete the line tomorrow, it's still there in the history. So you have to tell somebody, and change the password. We'll do that properly in lesson eight.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Find Your Way Around a Repo",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "grid",
+     "items": [
+      {
+       "icon": "folder",
+       "title": "Code",
+       "text": "The files, and the README below them"
+      },
+      {
+       "icon": "history",
+       "title": "Commits",
+       "text": "The history, newest first"
+      },
+      {
+       "icon": "flag",
+       "title": "Issues",
+       "text": "Jobs, questions and problems"
+      },
+      {
+       "icon": "message-circle",
+       "title": "Pull requests",
+       "text": "Changes that are waiting for a yes"
+      },
+      {
+       "icon": "layers",
+       "title": "Branches",
+       "text": "Who’s working on what"
+      },
+      {
+       "icon": "settings",
+       "title": "Settings",
+       "text": "Access and rules. Owners only"
+      }
+     ],
+     "caption": "You need about six places. The rest can wait."
+    }
+   ],
+   "notes": "So you open a repo for the first time, and there's a lot on the screen. And you only need six places. The code. That's the files, and the README's below them. The commits, and that's the history. The issues, and those are the jobs. The pull requests, and those are changes that are waiting for a yes. The branches, and they show you who's working on what. And the settings. And you probably won't see those, and that's fine. So on your first day, do this. Read the README. Read the last ten commits. And read the open issues. It takes fifteen minutes. And you'll know more about that website than the owner does.",
+   "check": {
+    "q": "It’s your first morning with a client’s repo. What tells you what’s been happening lately?",
+    "options": [
+     "The settings",
+     "The last ten commits",
+     "The number of files"
+    ],
+    "answer": 1,
+    "why": "The newest commits show who’s been changing what, and why."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: A README for a Client’s Website",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "# (Business) website\nWhat this is: (one sentence)\nLive page: (address)\nWho decides: (owner)   Who fixes it: (developer)\n\n## How to change something\n1. Open an issue that says what and why\n2. Make a branch. One job, one branch\n3. Open a pull request, and ask (name) to look\n4. After the merge, check the live page on a phone\n\n## Never put in here\nPasswords, keys, customers' details\n\n## If it breaks\nTell (name) which change it was. Then (owner)"
+    }
+   ],
+   "notes": "And here's one that you can use tomorrow. It's a README for a client's website. Copy it, and fill in what's in the brackets. It says what this is, and where the live page is. It says who decides, and who fixes it. It says how to change something, in four steps. And it says what never goes in here. And it says what to do if it breaks. And those signs at the start of a line, the hash marks, they make a heading. One's a big one, and two's a smaller one. Most repos in the world haven't got a README this good. So on a new job, offer to write it. It's the kindest first week's work there is.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Four Homes",
+   "ask": "There are four files called “home-final-something”. Sveta’s moving the website into one repo. What’s the first thing to do?",
+   "options": [
+    {
+     "text": "Put all four in, to be safe",
+     "say": "Now you’ve got the same problem in a nicer place."
+    },
+    {
+     "text": "Find out which one matches the live page, and put in that one",
+     "say": "One real copy. The others go into an old folder, outside.",
+     "ok": true
+    },
+    {
+     "text": "Put in the newest one",
+     "say": "The newest one’s called “use this”. It was made for a party, and it’s got balloons on it."
+    }
+   ],
+   "blocks": [],
+   "notes": "There are four files, and they're all final. And Sveta's moving the website into one repo. So what's the first thing that you do?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 5",
+   "title": "Add Files via Upload",
+   "place": "Manila · Wednesday, June 30, 8:10 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The old hours are back. Mia opens the history. There’s Sveta, on Tuesday at 4:00 PM: “Close on Wednesdays”. Good."
+    },
+    {
+     "type": "p",
+     "text": "And there’s one more, on Tuesday at 9:52 PM. It says, “Add files via upload”. It doesn’t say why."
+    }
+   ],
+   "notes": "And now it's Wednesday, and the old hours are back. And there's a customer outside the door, in the rain. That's Mr. Lund. And so Mia opens the history. It's a list, with the newest at the top. And there's Sveta. Tuesday, four o'clock. Close on Wednesdays. And that's a lovely message. You know exactly what she did. And then, above it, there's one more. Tuesday, eight minutes to ten, at night. And it says, add files via upload. And that's all that it says. And it's from the shop's account, and three people use that. So what did they upload? And why? And it's like finding a note on the fridge, and it just says, done.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Add files. WHICH files? And WHY?"
+    }
+   ],
+   "part": "Clue 2: What changed, and when?"
+  },
+  {
+   "layout": "content",
+   "title": "A Commit Is a Saved Step",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "pen-line",
+       "title": "Change",
+       "text": "Edit the file in your browser"
+      },
+      {
+       "icon": "eye",
+       "title": "Look",
+       "text": "Read it once more"
+      },
+      {
+       "icon": "message-circle",
+       "title": "Say why",
+       "text": "One short line"
+      },
+      {
+       "icon": "save",
+       "title": "Commit",
+       "text": "Saved, with your name and the time"
+      }
+     ],
+     "caption": "Small steps, one reason each."
+    }
+   ],
+   "notes": "When you save a change in GitHub, it's called a commit. And you can do it in your browser. You open the file, and you edit it. And then you look at it once more. And then you write one short line that says what you did, and why. And you commit. And now it's saved, with a name, and a date, and a time. And do one thing at a time. If you change the hours and the price of a bun and the color of the door, that's three commits. Because one day, somebody'll want to undo the door.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "A Message That Helps",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "“Update”",
+       "text": "Update what?"
+      },
+      {
+       "title": "“Add files via upload”",
+       "text": "What GitHub writes if you don’t"
+      },
+      {
+       "title": "“Fix”",
+       "text": "It was broken? Since when?"
+      },
+      {
+       "title": "“Close on Wednesdays, from June 30 (Bram’s email)”",
+       "text": "What, when, and who said so"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Write it for the person who reads it at midnight, in six months. It’s you."
+    }
+   ],
+   "notes": "So what do you write? Well, don't write, update. Update what? And don't write, fix. And when you upload a file in your browser, and you don't write anything, GitHub writes something for you. It says, add files via upload. And so if you see that, you know that somebody was in a hurry. Now look at the last one. Close on Wednesdays, from June the thirtieth. Bram's email. That's what, and when, and who said so. It took ten seconds. And you're writing it for somebody who's going to read it at midnight, in six months. And it's nearly always you.",
+   "check": {
+    "q": "Which message would help you most in six months?",
+    "options": [
+     "Changes",
+     "New version, final",
+     "Raise cinnamon bun to $4.50 (Coco asked)"
+    ],
+    "answer": 2,
+    "why": "It says what changed, and who asked for it."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The History, and Going Back",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "stack",
+     "items": [
+      {
+       "icon": "history",
+       "title": "Open the history",
+       "text": "Of the file, or the whole repo"
+      },
+      {
+       "icon": "search",
+       "title": "Open one commit",
+       "text": "See the lines that came out and went in"
+      },
+      {
+       "icon": "undo-2",
+       "title": "Undo it",
+       "text": "A new change that puts the old lines back"
+      },
+      {
+       "icon": "message-circle",
+       "title": "Say so",
+       "text": "Tell the person whose change it was"
+      }
+     ],
+     "caption": "Going back adds a new step. It doesn’t rub out the old one."
+    }
+   ],
+   "notes": "And here's the best thing about it. You can go back. You open the history of a file, and you choose a commit. And it shows you which lines came out, and which lines went in. Usually the old ones are red, and the new ones are green. And when you undo something, it doesn't rub it out. It makes a new change, that puts the old lines back. And that's called a revert. So nothing's ever lost. And you can undo the undo. But before you do any of it, ask. Because somebody made that change, and they probably had a reason.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Reading One Change",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia opens the commit from Tuesday, 9:52 PM. A minus is a line that went out. A plus is a line that came in."
+    },
+    {
+     "type": "callout",
+     "text": "home.html · 2 lines changed\n− Cinnamon bun $4.00\n+ Cinnamon bun $4.50\n− Wednesday: closed\n+ Wednesday: 7 to 3"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Line 1 is what somebody wanted. The bun went up",
+      "Line 2 has nothing to do with a bun. That’s the odd one",
+      "So undo only the hours. Keep the $4.50"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "A bad fix: undo the whole change. Now the hours are right, and the bun’s $4.00 again."
+    }
+   ],
+   "notes": "Let's do a real one, step by step. Mia opens the change from Tuesday night. It's called a diff, and that's short for difference. A minus is a line that went out, and a plus is a line that came in. So first, a bun for four dollars went out, and a bun for four fifty came in. Good. Somebody wanted that. And then, Wednesday, closed, went out. And Wednesday, seven to three, came in. And that's got nothing to do with a bun. And now here's the trap. If you undo the whole change, the hours are right again. And the bun's back at four dollars. So you don't undo all of it. You make one new change, just for the hours, and you keep the new price.",
+   "check": {
+    "q": "You undo the whole 9:52 PM change. What happens to the bun?",
+    "options": [
+     "It stays at $4.50",
+     "It goes back to $4.00",
+     "It’s taken off the menu"
+    ],
+    "answer": 1,
+    "why": "Undoing a change undoes all of its lines, and the price was one of them."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Nobody Wrote Why",
+   "ask": "The history says, “Add files via upload”, Tuesday, 9:52 PM. What do you do first?",
+   "options": [
+    {
+     "text": "Open that commit, and see which lines changed",
+     "say": "Two lines. One’s the hours. And the other one’s the price of a bun. Interesting.",
+     "ok": true
+    },
+    {
+     "text": "Write to everybody: “WHO DID THIS?”",
+     "say": "Nobody answers. Would you?"
+    },
+    {
+     "text": "Delete the repo, and start again",
+     "say": "And there goes the only thing that remembered."
+    }
+   ],
+   "blocks": [],
+   "notes": "The history says, add files via upload. Tuesday, eight minutes to ten at night. So what do you do first?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 5",
+   "title": "Just in Case",
+   "place": "Minnesota · Wednesday, June 30, 9:00 AM",
+   "art": {
+    "who": "coco",
+    "mood": "calm"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Has anybody got their own copy of the page?” asks Mia. “I have,” says Coco. “From Monday. On my desktop. Just in case.”"
+    },
+    {
+     "type": "p",
+     "text": "“In case of what?” “In case somebody breaks the real one,” says Coco."
+    }
+   ],
+   "notes": "So Mia asks everybody the same question. And she asks it nicely. Has anybody got their own copy of the page? And Sveta says no. And Bram says, what's a copy? And Coco says, oh, I have. It's from Monday. It's on my desktop. It's just in case. And Mia says, in case of what? And Coco says, well, in case somebody breaks the real one. And it's a kind thing to do. Lots of careful people do it. And Mia looks at the date. It's from Monday. And Sveta changed the hours on Tuesday. And there's something there. It's just on the edge. And then the oven timer goes, and Coco has to run.",
+   "say": [
+    {
+     "who": "coco",
+     "text": "From Monday. Just in CASE."
+    }
+   ],
+   "part": "Clue 3: Who’s working on a copy?"
+  },
+  {
+   "layout": "content",
+   "title": "A Branch Is a Safe Copy",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "store",
+       "title": "Main",
+       "text": "The real one. Customers see this"
+      },
+      {
+       "icon": "pen-line",
+       "title": "Your branch",
+       "text": "A copy, just for this one job. Try things here"
+      }
+     ],
+     "caption": "The live page doesn’t move while you work."
+    }
+   ],
+   "notes": "So everybody needs a place to work. And it shouldn't be on your desktop, and it shouldn't be on the live page. So GitHub gives you a branch. It's a copy of the whole project, just for one job. And the real one's usually called main. And you can do what you like on your branch. You can turn the page purple. And main doesn't move. And when it's good, you put it back in. And here's why it's better than a copy on your desktop. A branch knows where it came from. It knows what you changed, and what you didn't. And a file on your desktop doesn't know anything.",
+   "check": {
+    "q": "You want to try a new photo on the home page. Where do you work?",
+    "options": [
+     "On main, quickly, while it’s quiet",
+     "On a copy on your desktop",
+     "On a branch"
+    ],
+    "answer": 2,
+    "why": "The live page stays the same until the branch is checked and merged."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "One Job, One Branch",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Give it a name that says the job: “bun-price”, and not “coco-stuff”",
+      "Start it from today’s main, and not from last month’s",
+      "Change only what the job needs",
+      "Finish it in a day or two, and then close it"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "An old branch is like old milk. It looks fine, and then you open it."
+    }
+   ],
+   "notes": "And here's how you keep it tidy. One job gets one branch. And you give it a name that says what it's for. Bun price. Closed Wednesdays. Not, Coco's stuff. And you start from today's main. Not last month's. Because everything that's happened since then won't be in yours. And then you only change what the job needs. I know there's a typo in the next line. Write it down, and do it after. And finish it soon. An old branch is like old milk. It looks fine, and then you open it.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Get Access the Right Way",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Your own account",
+       "text": "Never the shop’s. The history has to say who did it"
+      },
+      {
+       "title": "Two-step login",
+       "text": "Switch it on, on the first day"
+      },
+      {
+       "title": "Read",
+       "text": "You can look, and you can open issues"
+      },
+      {
+       "title": "Write",
+       "text": "You can make branches, and merge if the rules let you"
+      },
+      {
+       "title": "Admin",
+       "text": "Settings, access, deleting. You don’t need it"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Ask for what the job needs: “Could you invite my account, with write access to this one repo?”"
+    }
+   ],
+   "notes": "Do you remember whose name was on that upload? It was the shop's. And three people use the shop's account. And so the history couldn't say who it was. So you have your own account. Always. And you switch on two-step login, on the first day. And then the owner invites you. And there are different levels. If you can read, you can look, and you can open issues. If you can write, you can make branches, and change things. And an admin can change the settings, and delete the whole thing. And you don't want that. If you can't delete it, nobody'll ever wonder if you did. So ask for what the job needs, and for one repo, and not for all of them.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "An Issue Is a Note on the Board",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "grid",
+     "items": [
+      {
+       "icon": "flag",
+       "title": "What",
+       "text": "“Bun price is wrong on the menu”"
+      },
+      {
+       "icon": "eye",
+       "title": "How you know",
+       "text": "Says $4.00, should be $4.50"
+      },
+      {
+       "icon": "user",
+       "title": "Who",
+       "text": "One name"
+      },
+      {
+       "icon": "link",
+       "title": "The fix",
+       "text": "Link the change to it"
+      }
+     ],
+     "caption": "No more jobs that live in somebody’s head."
+    }
+   ],
+   "notes": "And how does anybody know what there is to do? GitHub's got a thing for that, and it's called an issue. It's a note on a board. It isn't always a problem. It can be a job, or an idea, or a question. And a good one says what's wrong, and how you know, and who's got it. And when somebody makes the change, they link it to the issue. So a year later, you can see the question and the answer together. As a VA, you might write more issues than code. And a really clear issue saves somebody an hour.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "A Quick Little Change",
+   "ask": "Coco says, “The bun’s gone up to $4.50. I’ll just fix it on my copy, and send it in.” What do you say?",
+   "options": [
+    {
+     "text": "“Go ahead. It’s only a price”",
+     "say": "It’s only a price. And it’s also every other line on the page."
+    },
+    {
+     "text": "“Nobody’s allowed to touch anything”",
+     "say": "And now she’ll do it at night, and not tell you."
+    },
+    {
+     "text": "“Let’s do it on a branch, from today’s page. I’ll show you. It takes two minutes”",
+     "say": "She gets her price. And nothing else moves.",
+     "ok": true
+    }
+   ],
+   "blocks": [],
+   "notes": "The bun's gone up to four fifty, says Coco. I'll just fix it on my copy, and send it in. So what do you say?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 5",
+   "title": "It Was Ten at Night",
+   "place": "Minnesota · Wednesday, June 30, 9:45 AM",
+   "art": {
+    "who": "sveta",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Who checked it?” asks Mia. “Checked what?” says Sveta. “The upload. Before it went live.”"
+    },
+    {
+     "type": "p",
+     "text": "“It was ten at night,” says Sveta. “It went straight in. Nobody checked. Nobody was asked.”"
+    }
+   ],
+   "notes": "And so Mia calls Sveta. And she says, who checked it? And Sveta says, checked what? And Mia says, the upload. Before it went live. And there's a little silence. And Sveta says, it was ten at night. It went straight in. Nobody checked it. And then she says, that's my fault. I gave everybody a key, and I never put a bell on the door. And you know what she means. If somebody had looked at it, just for one minute, they'd have seen two red lines. And they'd have said, why are the hours in here? It wouldn't have been clever. You just need a second person, who isn't as tired as you.",
+   "say": [
+    {
+     "who": "sveta",
+     "text": "Nobody ASKED anybody."
+    }
+   ],
+   "part": "Clue 4: Did anybody look?"
+  },
+  {
+   "layout": "content",
+   "title": "A Pull Request Is a Question",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "pen-line",
+       "title": "Branch",
+       "text": "You make the change"
+      },
+      {
+       "icon": "message-circle",
+       "title": "Ask",
+       "text": "Open a pull request"
+      },
+      {
+       "icon": "eye",
+       "title": "Review",
+       "text": "Somebody reads it"
+      },
+      {
+       "icon": "check",
+       "title": "Approve",
+       "text": "Or asks for a fix"
+      },
+      {
+       "icon": "upload",
+       "title": "Merge",
+       "text": "It goes into main"
+      }
+     ],
+     "caption": "“I’ve got a change. Would you look at it, before it goes in?”"
+    }
+   ],
+   "notes": "So this is the bell on the door. It's called a pull request, and people say P R. And it's a strange name for a simple thing. It's a question. I've got a change. Would you look at it, before it goes in? You make your change on a branch. And then you open a pull request. And it shows every line that's different. And somebody reads it. And they say yes, or they say, could you fix this bit? And when it's good, you merge it. And merge just means, put it into main. And in lots of teams, GitHub's set up so that nothing goes into main without one.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: A Bad One and a Good One",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad: “updates”",
+       "text": "No reason. 14 files. Changes the price, the hours and the logo. “pls approve asap”"
+      },
+      {
+       "title": "Good: “Raise cinnamon bun to $4.50”",
+       "text": "Why: butter’s gone up (Coco, issue 12). What: one line on the menu page. Check: the price on a phone. Nothing else should change"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "The bad one takes an hour to check, so nobody checks it",
+      "The good one takes one minute, and it says what “right” looks like"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "“Nothing else should change” is the best line in it. Now a second red line stands out."
+    }
+   ],
+   "notes": "Here are two pull requests for the same bun. And the first one's called, updates. And it doesn't say why. And it changes fourteen files. And there's the price, and there's the hours, and there's the logo. And it says, please approve, as soon as possible. And nobody can check that. So nobody does. They just say yes. And here's the other one. Raise cinnamon bun to four fifty. Why? Because butter's gone up, and Coco asked. What? It's one line on the menu page. What should you check? The price, on a phone. And nothing else should change. And that's the clever bit. Because now, if there's a second line, you'll see it straight away. So make them small, and say what right looks like.",
+   "check": {
+    "q": "Why is a small pull request safer than a big one?",
+    "options": [
+     "It’s quicker to type",
+     "It costs less",
+     "Somebody can really check it"
+    ],
+    "answer": 2,
+    "why": "People say yes to fourteen files without reading them. One line gets read."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "How to Review, as a VA",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Read the title. Do you know what it’s for?",
+      "Read the lines that changed. Is there one that you didn’t expect?",
+      "Check names, prices, dates and links against the request",
+      "Look at the preview, if there is one. On a phone, too",
+      "Write a kind comment, with a question in it"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "You don’t have to understand all the code. You have to notice what’s odd."
+    }
+   ],
+   "notes": "And you can do this. You don't have to read code like Sveta does. First, read the title. Do you know what it's for? And then look at the lines that changed. And is there one that you didn't expect? This one says, bun price. So why's it changing the hours? And that's the whole case, by the way. And then check the small things. The names, and the prices, and the dates. You're better at that than most developers. And then write a comment, and be kind. Don't say, this is wrong. Say, did you mean to change the hours, too?",
+   "check": {
+    "q": "A pull request called “New bun price” also changes the opening hours. What do you write?",
+    "options": [
+     "“Did you mean to change the hours, too?”",
+     "“Looks good!”",
+     "“This is wrong. Do it again”"
+    ],
+    "answer": 0,
+    "why": "It’s short, it’s kind, and it points at the odd line."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Looks Good to Me",
+   "ask": "Sveta opens a pull request at 5:55 PM. She says, “It’s tiny. Can you just approve it?” What do you do?",
+   "options": [
+    {
+     "text": "Approve it. She’s the developer",
+     "say": "She is. And she’s typed “Wendesday”."
+    },
+    {
+     "text": "Read it. It’s four lines",
+     "say": "You find the “Wendesday”. She laughs. Nobody else ever sees it.",
+     "ok": true
+    },
+    {
+     "text": "Say that you don’t understand code",
+     "say": "You understand Wednesday."
+    }
+   ],
+   "blocks": [],
+   "notes": "Sveta opens a pull request at five minutes to six. And she says, it's tiny. Can you just approve it? So what do you do?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 5",
+   "title": "Two People, One Line",
+   "place": "Minnesota · Thursday, July 1, 9:00 AM",
+   "art": {
+    "who": "bram",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "They practice. Bram and Coco each make a branch, and they both change the Sunday line. Bram writes “8 to 2”. Coco writes “9 to 2”."
+    },
+    {
+     "type": "p",
+     "text": "GitHub stops. It says that there’s a conflict. “Is it angry?” asks Bram."
+    }
+   ],
+   "notes": "And on Thursday, they practice. And it's Mia's idea. She says, let's break it on purpose. So Bram makes a branch, and Coco makes a branch. And they both change the same line. It's the Sunday hours. And Bram writes, eight to two. And Coco writes, nine to two. And Bram's goes in first. And then it's Coco's turn, and GitHub stops. And it says that there's a conflict. And Bram says, is it angry? And Mia says, no. It's being polite. It's saying, you two want different things, and I'm not going to choose. And Bram and Coco look at each other. And they've never talked about Sunday mornings. And they do now. And it's nine.",
+   "say": [
+    {
+     "who": "bram",
+     "text": "Is it ANGRY?"
+    }
+   ],
+   "part": "Clue 5: What if two changes meet?"
+  },
+  {
+   "layout": "content",
+   "title": "A Merge Conflict Isn’t an Error",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "<<<<<<< coco-sunday\nSunday: 9 to 2\n=======\nSunday: 8 to 2\n>>>>>>> main"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The top part’s from one branch, and the bottom part’s from the other",
+      "Ask the people, and not the computer, which one’s right",
+      "Keep the right line, and take out the three marker lines"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "If it’s small, you can fix it in the browser."
+    }
+   ],
+   "notes": "And this is what it looks like. It's a bit ugly. There's a row of arrows, and then there's one version. And then there's a row of equal signs, and then there's the other version. And then there are more arrows. And all that it means is this. Two people changed the same line, and I don't know which one you want. And so you don't ask the computer. You ask the people. And then you keep the right line, and you take out the three lines with the arrows and the equal signs. And a small one can be fixed in your browser. And if it's big, or it's code, give it to the developer.",
+   "check": {
+    "q": "What does a merge conflict mean?",
+    "options": [
+     "The website’s broken",
+     "Two changes touch the same lines, and a person has to choose",
+     "Somebody’s done something wrong"
+    ],
+    "answer": 1,
+    "why": "GitHub won’t guess. It’s asking a person to choose."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "When There’s No Conflict at All",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Different lines, two branches",
+       "text": "Git keeps both. Usually you don’t have to do anything"
+      },
+      {
+       "title": "The same line, two branches",
+       "text": "Git stops, and asks you"
+      },
+      {
+       "title": "A whole file, uploaded over the top",
+       "text": "Git does what you said. The new file wins. All of it"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "It didn’t stop, because nobody asked it a question. They gave it an order."
+    }
+   ],
+   "notes": "So look at these three. If two people change different lines, on two branches, Git keeps both. It's very good at that. And if they change the same line, it stops, and it asks you. And then there's the third one. You upload a whole file, over the top of the old one. And it doesn't stop. And it doesn't ask. It thinks, oh, you want the page to look like this now. All of it. And so it does what you said. The new file wins. Every single line. And now think about Coco's desktop. And think about what day it's from.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Merged Isn’t the Same as Live",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "upload",
+       "title": "Merge",
+       "text": "It’s in main"
+      },
+      {
+       "icon": "settings",
+       "title": "Checks run",
+       "text": "Green, or a red cross"
+      },
+      {
+       "icon": "globe",
+       "title": "It goes live",
+       "text": "Often by itself, in minutes"
+      },
+      {
+       "icon": "smartphone",
+       "title": "You look",
+       "text": "On a phone, in a private window"
+      },
+      {
+       "icon": "message-circle",
+       "title": "You say so",
+       "text": "“It’s live. I’ve checked it”"
+      }
+     ],
+     "caption": "Your job ends at the live page, and not at the button."
+    }
+   ],
+   "notes": "And there's one more thing that a good VA knows. Merged doesn't mean live. When you merge, the change goes into main. And after that, a lot of teams have robots that check it, and then put it on the website. And it may take a few minutes. And if there's a green tick, it worked. And if there's a red cross, something stopped. And so the old page is still there. So you don't say, it's done, when you've pressed the button. You open the live page. On a phone, and in a private window, so that you don't see an old saved copy. And if there's a red cross, you open it, and you copy the last few lines, and you send them to the developer.",
+   "check": {
+    "q": "You merged a fix ten minutes ago. There’s a red cross next to it, and the live page is old. What do you do?",
+    "options": [
+     "Merge it again",
+     "Send the developer the link, and the last lines of the message",
+     "Tell the client that it’s live"
+    ],
+    "answer": 1,
+    "why": "The red cross means that a step after the merge failed. The message says which one."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Which Sunday?",
+   "ask": "You find a conflict. One side says “9 to 2”, and the other says “8 to 2”. What do you do?",
+   "options": [
+    {
+     "text": "Keep the one that came last",
+     "say": "Last isn’t the same as right. Ask Mr. Lund about Wednesday."
+    },
+    {
+     "text": "Keep both lines",
+     "say": "Now the bakery opens twice."
+    },
+    {
+     "text": "Ask Bram which one’s true, and then keep that one",
+     "say": "It’s his bakery. It’s a ten-second question.",
+     "ok": true
+    }
+   ],
+   "blocks": [],
+   "notes": "You find a conflict. One side says nine to two, and the other says eight to two. So what do you do?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "What Mia did, and your turn",
+   "title": "A Kind Message to Coco",
+   "ask": "Write to Coco. Tell her that her upload put the old hours back, and that it wasn’t her fault. Ask her to delete the copy on her desktop. And next time, she can make the change on a branch and open a pull request, and you’ll look at it. Turn all four lights green.",
+   "to": "Coco",
+   "start": "Hello Coco, ",
+   "checks": [
+    {
+     "label": "What happened to the hours",
+     "any": "(old|opening|wednesday) hours|hours (went|came|changed|were)"
+    },
+    {
+     "label": "It wasn’t her fault",
+     "any": "(n.t|not) your fault|nobody told you|no harm|could.ve been any"
+    },
+    {
+     "label": "The copy on her desktop",
+     "any": "(desktop|your (own )?copy|old copy)"
+    },
+    {
+     "label": "A branch and a pull request",
+     "any": "(branch|pull request)"
+    }
+   ],
+   "model": "We’ve found out what happened. Your file had the new bun price in it, and it was made on Monday, so it also had the old hours. It wasn’t your fault. Nobody told you, and the same thing could happen to any of us. Could you delete the copy on your desktop? Next time, make the change on a branch, and open a pull request, and I’ll look at it the same day. I can show you tomorrow at ten. It takes two minutes. And the bun price is right now, so thank you for that.",
+   "blocks": [],
+   "notes": "Now it's your turn. Write to Coco. Tell her what happened to the hours, and that it wasn't her fault. Ask her to delete the copy on her desktop. And tell her how to do it next time. On a branch, with a pull request, and you'll look at it. Nothing that you type here is sent or saved."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 5",
+   "title": "The Answer",
+   "place": "Minnesota · Wednesday, June 30, 10:15 AM",
+   "art": {
+    "who": "coco",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“I only changed the bun,” says Coco. And she’s right. She opened her copy from Monday, she changed one price, and she uploaded the whole page."
+    },
+    {
+     "type": "p",
+     "text": "Her page was from Monday. On Monday, the bakery was still open on Wednesdays."
+    }
+   ],
+   "notes": "So here's the answer. The bun went up to four dollars and fifty cents. And on Tuesday night, when the shop was closed, Coco did a nice thing. She opened her own copy of the page. And she changed the price. And she uploaded it. And that was all. I only changed the bun, she says. And it's true. But she didn't send a bun. She sent a page. And that page was from Monday. And on Monday, the bakery was still open on Wednesdays. So it landed on top of Sveta's, and the old hours came back. And nobody undid anything. And nobody did anything wrong, really. They just had two copies, and one of them was asleep.",
+   "say": [
+    {
+     "who": "coco",
+     "text": "I only changed the BUN."
+    }
+   ]
+  },
+  {
+   "layout": "content",
+   "title": "Send the Change, Not the Page",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "A copy on your desktop",
+       "text": "It’s old the moment that somebody else saves"
+      },
+      {
+       "title": "A whole-file upload",
+       "text": "It brings back everything that’s old in it"
+      },
+      {
+       "title": "A branch and a pull request",
+       "text": "It carries your change, and somebody sees it"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Edit the real file, and not your own copy",
+      "Ask for a rule: nothing goes into main without a pull request"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If you’ve got to call it “final2”, you need a history."
+    }
+   ],
+   "notes": "So this is what to take with you. Send the change, and don't send the whole page. A copy on your desktop's old the moment that somebody else saves. And when you upload it, you bring back everything that's old in it. And so you edit the real file, on a branch. And you open a pull request, and somebody sees it. And you can ask the developer to make that a rule, so that nothing goes into main without one. Sveta did that on Thursday. It took her a minute. And if you're ever about to call something final two, stop. What you need is a history.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Uploading the whole file",
+       "text": "Edit the real one, on a branch"
+      },
+      {
+       "title": "One giant change",
+       "text": "One job, one branch, one reason"
+      },
+      {
+       "title": "“Update” as a message",
+       "text": "Say what, why, and who asked"
+      },
+      {
+       "title": "Saying yes without reading",
+       "text": "Read the lines that changed. It’s your name on it"
+      },
+      {
+       "title": "Deleting a secret, and saying nothing",
+       "text": "Tell the owner now. It’s in the history"
+      },
+      {
+       "title": "Undoing it without asking",
+       "text": "Ask whose it was, and what else is in it"
+      }
+     ]
+    }
+   ],
+   "notes": "And these are the mistakes that everybody makes at the start. I've made most of them. You upload the whole file, and you bring back Monday. You make one giant change, and nobody can check it. You write, update, and in June, nobody knows what it was. You say, looks good, and you didn't look. You find a password, and you delete the line, and you think that it's gone. And it isn't. It's in the history, so tell the owner. And you undo something, quickly, to be helpful, and there was something else in it. And look at them all together. Every single one's somebody in a hurry. And Git's never in a hurry.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "45 minutes, on a free GitHub account, in your browser. Everything’s made up."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Make a private repo, “night-owl-practice”, with a README. Fill it in from the Template",
+      "2. Add a file, menu.md, with five cakes and prices. Commit it with a good message",
+      "3. Open an issue: “Bun should be $4.50”",
+      "4. Make a branch, “bun-price”. Change one line",
+      "5. Open a pull request. Say why, and what to check. Read it, and merge it",
+      "6. Harder: change the same line on two branches. Merge both, and settle the conflict"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check yourself: could a stranger read your history, and tell the story of that bun?"
+    }
+   ],
+   "notes": "And now you do it for real. It takes about forty-five minutes, and it's free, and it's in your browser. Make a private repo, and fill in the README. Add a menu, with five cakes. Open an issue that says the bun's the wrong price. Make a branch, and change one line. And open a pull request, and read it like you've never seen it before, and merge it. And then do the hard one. Make two branches, and change the same line on both, and merge them both. And the second one'll stop, and you'll settle it. And then look at your history. If a stranger could read it, and tell you the story of that bun, you've done it. There isn't one real customer in it, so you can make it public, and show it to a client.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "A repository is one project’s folder, with its whole history",
+      "A commit is a saved step. Say what you did, and why",
+      "Work on a branch. Main is what customers see",
+      "A pull request asks somebody to look before it goes live",
+      "A conflict is a question for people, and not an error",
+      "You can go back, and going back is a new change",
+      "Never put passwords, keys or customers' details in a repo"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. A repository is one project's folder, with its whole history. A commit is a saved step. Say what you did, and why. Work on a branch. Main is what customers see. A pull request asks somebody to look before it goes live. A conflict is a question for people, and not an error. You can go back, and going back is a new change. Never put passwords, keys or customers' details in a repo.",
+   "kicker": "Wrap-Up"
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "web-tech-05-github",
+    "title": "Look After the Night Owl Repo",
+    "note": "7 graded tasks"
+   },
+   "title": "Practical: Look After the Night Owl Repo",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At Night Owl Bakery, a practice company, you’ll do 7 graded tasks:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Read a history, and find the change that did it",
+      "Put a change through a branch and a pull request",
+      "Review a small change, and write a kind comment"
+     ]
+    }
+   ],
+   "notes": "This is your Practical. In the Skills Lab, you'll look after the repo for Night Owl Bakery. You'll read a history. You'll put a change in the right order. And you'll review one. Nothing that you do there is real, so you can't break anything.",
+   "part": "Practicals and Knowledge Check"
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for Web & Tech Tools 5: GitHub, and Who Changed What. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 5",
+   "title": "And Who Ordered Twenty-One?",
+   "place": "Manila · Friday, July 2, 9:30 PM",
+   "art": {
+    "who": "mia",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The folder’s got one home in it. “Closed on Wednesdays” has stayed closed for two days. Bram’s slept."
+    },
+    {
+     "type": "p",
+     "text": "Then there’s a message from Mr. Lund. “Thank you for the cakes. I asked for three. There are TWENTY-ONE.”"
+    }
+   ],
+   "notes": "And so the folder's got one home in it. And the bakery's closed on Wednesdays, and it stays closed. And Bram's slept for nine hours, and he feels like a new man. And Mia writes the README. And at the bottom, it says, who do I ask? And it says, Mia. And she's quite proud of that. And then her phone goes, and it's Mr. Lund. And he's always very polite. And he says, thank you for the cakes. They're beautiful. I asked for three. And there are twenty-one. And Mia looks at the order. And it does say twenty-one. And the button works for everybody else. So that's the next lesson. And it's about two languages that have nearly the same name.",
+   "say": [
+    {
+     "who": "mrlund",
+     "text": "I asked for THREE."
+    }
+   ]
+  }
+ ]
+}

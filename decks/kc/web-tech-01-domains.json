@@ -1,0 +1,149 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "id": "q1",
+   "q": "What does a registrar do?",
+   "options": [
+    "Keeps the website’s pages and pictures on its computer",
+    "Designs the logo",
+    "Rents you the domain name",
+    "Checks that every email’s safe before it’s delivered to you"
+   ],
+   "answer": 2,
+   "why": "Hosting, and email, can be with other companies."
+  },
+  {
+   "id": "q2",
+   "q": "The website and the email stop in the same minute. Where do you look first?",
+   "options": [
+    "The domain",
+    "The newest page that somebody has changed on the website",
+    "The office printer",
+    "The laptop of the person who noticed it first this morning"
+   ],
+   "answer": 0,
+   "why": "Look at the thing that’s above both of them."
+  },
+  {
+   "id": "q3",
+   "q": "Which record says where the mail goes?",
+   "options": [
+    "A, because it’s the first one on the list",
+    "NS",
+    "CNAME, because mail has somebody’s name on it",
+    "MX"
+   ],
+   "answer": 3,
+   "why": "MX stands for mail exchange."
+  },
+  {
+   "id": "q4",
+   "q": "A page says “404”, and every other page works. What’s broken?",
+   "options": [
+    "The domain, so call the registrar before it’s too late",
+    "Just that page",
+    "The mail",
+    "The whole host, so the site has to be built again"
+   ],
+   "answer": 1,
+   "why": "404 means that the page isn’t there."
+  },
+  {
+   "id": "q5",
+   "q": "A client’s moving to new name servers tomorrow. What has to happen first?",
+   "options": [
+    "The website has to be switched off for the whole weekend",
+    "Every line’s copied to the new list",
+    "Nothing",
+    "The domain has to run out, so that it can be bought again"
+   ],
+   "answer": 1,
+   "why": "If the mail lines aren’t in the new list, the mail stops."
+  },
+  {
+   "id": "q6",
+   "q": "There’s an SPF line for the mail company. A new newsletter tool gives you another. What do you do?",
+   "options": [
+    "Add it as a second SPF line, right under the first one",
+    "Ignore it",
+    "Delete the old line, and use the one from the newsletter tool",
+    "Put both senders in the one line"
+   ],
+   "answer": 3,
+   "why": "A name can have only one SPF line. Two of them make the check fail."
+  },
+  {
+   "id": "q7",
+   "q": "You have to change one DNS record. What do you do first?",
+   "options": [
+    "Copy the whole list, with the date",
+    "Delete the old lines, so that the list’s nice and clean",
+    "Change all of them",
+    "Turn off the website for a day, so that nobody sees it"
+   ],
+   "answer": 0,
+   "why": "The old values are your way back."
+  },
+  {
+   "id": "q8",
+   "q": "You changed a record. You see the new site, and the client sees the old one. What do you tell them?",
+   "options": [
+    "“You must have typed it wrong, so please try it again”",
+    "“It’s broken”",
+    "It can take a while to reach everybody",
+    "“I’ll change it back, and then I’ll change it once more”"
+   ],
+   "answer": 2,
+   "why": "Computers remember the old answer until the TTL runs out."
+  },
+  {
+   "id": "q9",
+   "q": "Whose name should a client’s domain be in?",
+   "options": [
+    "The VA’s, because she’s the one who looks after the website",
+    "The developer’s",
+    "Whoever’s card was nearest on the day that they bought it",
+    "The client’s"
+   ],
+   "answer": 3,
+   "why": "You get your own access. You never own it."
+  },
+  {
+   "id": "q10",
+   "q": "Auto-renew’s on. What else has to be true?",
+   "options": [
+    "The card still works",
+    "The website has to have at least ten pages on it",
+    "Nothing",
+    "The owner has to log in once every week of the year"
+   ],
+   "answer": 0,
+   "why": "Auto-renew with a card that’s ended can’t pay."
+  },
+  {
+   "id": "q11",
+   "q": "A letter says “FINAL NOTICE” about the domain, from a company you don’t know. What do you do?",
+   "options": [
+    "Pay it today, because losing the domain would be much worse",
+    "Throw it away",
+    "Check the date with the real registrar",
+    "Click the link in it, and see what they’d like you to do"
+   ],
+   "answer": 2,
+   "why": "Go to the registrar’s site yourself. Some notices only look like bills."
+  },
+  {
+   "id": "q12",
+   "q": "Somebody who looked after the computers is leaving. What do you ask?",
+   "options": [
+    "If they’d like to keep the accounts, in case you need them",
+    "Which accounts and bills are in their name",
+    "Nothing",
+    "If they can leave all their passwords on a note by the till"
+   ],
+   "answer": 1,
+   "why": "Do it before they go, and move each one to the owner."
+  }
+ ]
+}

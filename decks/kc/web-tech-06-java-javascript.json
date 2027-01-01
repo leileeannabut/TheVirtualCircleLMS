@@ -1,0 +1,149 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "id": "q1",
+   "q": "A client’s web menu won’t open. Someone says to update Java. What do you do?",
+   "options": [
+    "Update Java on the client’s computer, and then on your own one as well",
+    "Restart it",
+    "Check the page’s JavaScript instead",
+    "Ask the client to change to a different website builder that doesn’t use any code"
+   ],
+   "answer": 2,
+   "why": "Web pages use JavaScript. Java is a different language."
+  },
+  {
+   "id": "q2",
+   "q": "You open a file, and it starts with “public class Order”. What is it?",
+   "options": [
+    "Java",
+    "JavaScript, because it has curly brackets and a semicolon at the end of the lines",
+    "HTML",
+    "A spreadsheet that somebody’s opened in the wrong program by mistake"
+   ],
+   "answer": 0,
+   "why": "“public class” is how a Java file usually starts."
+  },
+  {
+   "id": "q3",
+   "q": "In JavaScript, what does \"3\" + 1 give?",
+   "options": [
+    "The number 4, because JavaScript can see that they’re both really numbers",
+    "4",
+    "An error in red, and the page stops until somebody’s fixed that line",
+    "The text “31”"
+   ],
+   "answer": 3,
+   "why": "The quotes make it text, so + sticks them together."
+  },
+  {
+   "id": "q4",
+   "q": "A customer typed 9 in a box. What kind of thing does the page get from it?",
+   "options": [
+    "A whole number, because the customer typed a digit and not a letter",
+    "Text, until the code makes it a number",
+    "An error",
+    "Whatever the customer’s phone decides, so it’s different for each person"
+   ],
+   "answer": 1,
+   "why": "What’s typed in a box comes out as text."
+  },
+  {
+   "id": "q5",
+   "q": "The order page gives the wrong total, and there’s nothing red in the console. What does that mean?",
+   "options": [
+    "The total must be right, and the customer has probably made a mistake",
+    "The code ran, but the answer’s still wrong",
+    "It’s closed",
+    "The console’s broken, so you need to install another browser and try again"
+   ],
+   "answer": 1,
+   "why": "The console shows crashes. It doesn’t check the sums."
+  },
+  {
+   "id": "q6",
+   "q": "An error ends with “cart.js:27”. What do you tell the developer?",
+   "options": [
+    "There are 27 mistakes in the cart, and they should be fixed one at a time",
+    "Nothing",
+    "The cart has been used 27 times today, and it may be getting too full",
+    "The file’s cart.js, and the line is 27"
+   ],
+   "answer": 3,
+   "why": "The file and the line tell them where to look."
+  },
+  {
+   "id": "q7",
+   "q": "You press a button, and it works. The customer says it doesn’t. What’s the best next step?",
+   "options": [
+    "Repeat the customer’s exact steps",
+    "Press the button ten more times, in the same way, to be completely sure of it",
+    "Close the ticket",
+    "Ask the customer to buy a newer phone, and then to try the whole thing again"
+   ],
+   "answer": 0,
+   "why": "The bug’s in the steps that you didn’t do."
+  },
+  {
+   "id": "q8",
+   "q": "The code says: if (boxes > 12) ask, else send. A customer orders 12. What happens?",
+   "options": [
+    "It asks, because twelve is the number that’s written in the code",
+    "It asks twice",
+    "It’s sent",
+    "Nothing, because the computer can’t decide between the two parts"
+   ],
+   "answer": 2,
+   "why": "12 isn’t more than 12."
+  },
+  {
+   "id": "q9",
+   "q": "Which bug report is the best?",
+   "options": [
+    "The order button’s been doing something strange since the weekend, please look at it soon",
+    "It’s broken!!!",
+    "Customers are really upset, and Bram says that it has to be fixed today, whatever it takes",
+    "Typed 2, pressed +1. Expected 3, got 21"
+   ],
+   "answer": 3,
+   "why": "It gives the steps, what you expected, and what you got."
+  },
+  {
+   "id": "q10",
+   "q": "A stranger says, “Paste this in your console for a free upgrade.” What do you do?",
+   "options": [
+    "Don’t paste it, and tell your client",
+    "Paste it in quickly, and then close the window before anything can happen",
+    "Try it once",
+    "Paste it in on somebody else’s computer first, to see if it’s really safe to use"
+   ],
+   "answer": 0,
+   "why": "Code in the console can use your login."
+  },
+  {
+   "id": "q11",
+   "q": "A page shows “Total: $NaN”. What’s the likely reason?",
+   "options": [
+    "The customer’s from a country that uses a different kind of dollar",
+    "It’s free",
+    "Something that isn’t a number got into the sum",
+    "The page is still loading, and the real total will be there in a few minutes"
+   ],
+   "answer": 2,
+   "why": "NaN means “Not a Number”, and it spreads to the whole sum."
+  },
+  {
+   "id": "q12",
+   "q": "AI gives you a fix for the live order page. The developer’s asleep. What do you do?",
+   "options": [
+    "Paste it in, because the AI tool explained it very well and sounded sure",
+    "Send it to her with your report, as an idea",
+    "Delete the page",
+    "Paste it in, and tell her in the morning if something else has stopped working"
+   ],
+   "answer": 1,
+   "why": "It may be right. It needs a test copy, and someone who can check it."
+  }
+ ]
+}

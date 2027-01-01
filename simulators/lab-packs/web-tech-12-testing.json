@@ -1,0 +1,239 @@
+{
+ "title": "Catch the Bug at Night Owl",
+ "skill": "Test plans, bug reports, error lines, severity and retesting",
+ "minutes": 20,
+ "brief": "You test the website for Night Owl Bakery, in Minnesota. Bram owns it, Sveta’s the developer, and Coco runs the shop. Everything here is made up.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Find the facts",
+   "prompt": "Coco’s sent a long message. Pull out what Sveta needs.",
+   "points": 16,
+   "source": {
+    "title": "Message from Coco",
+    "text": "So I was on the sofa, and it was 8:15 in the evening, and I wanted to change my own order. I opened My Orders on my tablet, in Chrome, and I pressed Change on order 2214. And it went completely white! I expected to see my cake. I did it three times. Then I had a biscuit."
+   },
+   "fields": [
+    {
+     "label": "Which browser was it?",
+     "kind": "text",
+     "accept": [
+      "Chrome",
+      "chrome",
+      "Google Chrome"
+     ],
+     "why": "It’s “on my tablet, in Chrome”."
+    },
+    {
+     "label": "Which order number?",
+     "kind": "number",
+     "accept": [
+      "2214"
+     ],
+     "why": "Sveta can look for it."
+    },
+    {
+     "label": "How many times did it happen?",
+     "kind": "number",
+     "accept": [
+      "3"
+     ],
+     "why": "It happened every time, so it can be repeated."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Read the error",
+   "prompt": "Match each line to what it means.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "GET /img/cake.jpg 404",
+     "right": "A picture’s missing"
+    },
+    {
+     "left": "POST /api/orders 500",
+     "right": "The server fails when an order’s sent"
+    },
+    {
+     "left": "TypeError … order.js:42",
+     "right": "The code broke. The file and line are at the end"
+    },
+    {
+     "left": "Nothing in the network tab after a click",
+     "right": "The button never asked for anything"
+    },
+    {
+     "left": "earliest pickup: 2027-10-21",
+     "right": "Not an error. The page is saying what it’s thinking"
+    }
+   ],
+   "why": "Copy the lines exactly. You don’t have to fix them."
+  },
+  {
+   "type": "sort",
+   "title": "How bad is it?",
+   "prompt": "Put each bug in the right place.",
+   "points": 14,
+   "buckets": [
+    "Critical or high",
+    "Medium",
+    "Low"
+   ],
+   "items": [
+    {
+     "text": "Nobody can pay, on any phone",
+     "bucket": 0,
+     "why": "Call. Don’t write a ticket."
+    },
+    {
+     "text": "A customer can see another customer’s address",
+     "bucket": 0,
+     "why": "Private data’s showing. It’s as bad as it gets."
+    },
+    {
+     "text": "The filter doesn’t work, but you can scroll and find it",
+     "bucket": 1,
+     "why": "There’s a way around it."
+    },
+    {
+     "text": "“Cinamon” has lost an n",
+     "bucket": 2,
+     "why": "Nobody’s stopped from doing anything."
+    },
+    {
+     "text": "The gift note has to be typed twice",
+     "bucket": 1,
+     "why": "It’s annoying, and it works."
+    },
+    {
+     "text": "The footer’s line is a bit wonky",
+     "bucket": 2,
+     "why": "Fix it when you’re nearby."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "From bug to closed",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Do the steps, and see it fail",
+    "Write the report, with the phone and the time",
+    "The developer makes a fix",
+    "Do the same steps again, in the same way",
+    "Check what’s next door, and close it"
+   ],
+   "why": "You see it fail before you see it pass."
+  },
+  {
+   "type": "spot",
+   "title": "Check the report",
+   "prompt": "A new helper’s written a bug report. Mark every line that needs work.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Title: “Problem!!!”",
+     "bad": true,
+     "why": "A title says what happens, and when."
+    },
+    {
+     "text": "Steps: 1. Open the gift box page. 2. Press Add a note.",
+     "bad": false,
+     "why": "Anybody could follow that."
+    },
+    {
+     "text": "Expected: a box to type in",
+     "bad": false,
+     "why": "Clear and short."
+    },
+    {
+     "text": "Actual: it doesn’t work, obviously",
+     "bad": true,
+     "why": "Say what you saw: nothing opened, or an error."
+    },
+    {
+     "text": "Where: some phone, I think",
+     "bad": true,
+     "why": "Write the phone and the browser."
+    },
+    {
+     "text": "When: Tuesday, 9:10 AM, in Minnesota",
+     "bad": false,
+     "why": "The time and the place. Lovely."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Which test tells you more?",
+   "prompt": "“Delivery’s free over $40.” A customer with a $40.00 basket was charged. On your phone, $55 is free, and $30 isn’t. What do you try next?",
+   "points": 12,
+   "options": [
+    {
+     "text": "$39.99, $40.00 and $40.01, on the same phone.",
+     "best": true,
+     "feedback": "One thing changes, and it’s right at the edge. If only $40.00 is charged, somebody has to decide what “over” means."
+    },
+    {
+     "text": "$55 on four other phones.",
+     "best": false,
+     "feedback": "It worked at $55. The customer had $40."
+    },
+    {
+     "text": "$80, $100 and $200, to be sure.",
+     "best": false,
+     "feedback": "They’re all a long way from the edge."
+    },
+    {
+     "text": "Ask the customer to buy one more roll.",
+     "best": false,
+     "feedback": "That hides it. The next customer finds it again."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write the report",
+   "prompt": "Coco’s tablet went white when she pressed Change on order 2214. Write a bug report to Sveta. Give the steps, what Coco expected, what she saw, and where and when it was. Be kind.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Gives clear steps",
+     "points": 7,
+     "keywords": [
+      "open",
+      "my orders",
+      "press",
+      "change"
+     ]
+    },
+    {
+     "criterion": "Says what was expected and what happened",
+     "points": 7,
+     "keywords": [
+      "expected",
+      "actual",
+      "white",
+      "blank"
+     ]
+    },
+    {
+     "criterion": "Says where and when",
+     "points": 6,
+     "keywords": [
+      "tablet",
+      "chrome",
+      "8:15",
+      "evening"
+     ]
+    }
+   ],
+   "model": "Hi Sveta, here’s one for you. Title: blank page when I change an order. Steps: 1. Open My Orders. 2. Press Change on order 2214. Expected: Coco can see her cake, and change it. Actual: the page goes completely white. It happened three times out of three. Where and when: her tablet, in Chrome, at 8:15 in the evening, in Minnesota. I’d say it’s high, because she couldn’t change the order at all. I can retest it tonight at the same time. Thank you!"
+  }
+ ],
+ "lesson": "web-tech-12-testing",
+ "pass": 80
+}

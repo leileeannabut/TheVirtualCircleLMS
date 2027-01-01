@@ -1,0 +1,1265 @@
+{
+ "title": "Web & Tech Tools 9: The Command Line Without the Fear",
+ "course": "Web & Tech Tools",
+ "source": "tvc-original",
+ "track": "WEB TECH TOOLS",
+ "story": {
+  "question": "Bram typed a line to delete the old photos. The old photos are all still there. All the good ones are gone. And the computer isn’t broken. Why?",
+  "clues": [
+   "Read the prompt. It says who you are, and which computer.",
+   "Where are you? Ask with pwd, and look with ls.",
+   "Read the log first. It says what’s wrong, and when.",
+   "There’s no bin in here. Look, copy, and then change.",
+   "A space ends a word. Put quotes around the name."
+  ]
+ },
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Web & Tech Tools Suite · Lesson 9",
+   "title": "The Old Photos",
+   "art": {
+    "who": "bram",
+    "mood": "worried"
+   },
+   "subtitle": "The command line: he deleted the old ones, and the new ones disappeared",
+   "blocks": [],
+   "part": "The black window",
+   "notes": "Welcome back to Night Owl Bakery. So it's Saturday, and the website's down, and Sveta's on a plane. And the only way in is a black window, with a little blinking light. And Bram's found a line on the internet, and he's typed it. It was supposed to delete some old photos. And the old photos are all still there. Every one. And six hundred and forty good photos are gone. Every cake. Every loaf. And the computer says that it's fine. By the end of this lesson, you'll know what a server is. You'll know how to find your way around one, and how to look without touching. You'll know the handful of commands that can't be undone. You'll know how to ask, before you change anything that's live. And you'll know what Bram's one little line really said."
+  },
+  {
+   "layout": "content",
+   "title": "Every Cake, Gone",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "the-old-photos",
+     "title": "Where did the good photos go?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a quarter long. When it asks you what happened, stop and take a guess.",
+   "kicker": "The mystery"
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "What Went Wrong?",
+   "ask": "He meant to delete the old photos. They’re all still there. The good ones aren’t.",
+   "options": [
+    {
+     "text": "The computer mixed them up",
+     "say": "Hold on to that. But computers don’t get muddled. They get told."
+    },
+    {
+     "text": "He was in the wrong folder",
+     "say": "Hold on to that. It happens every day. But both folders are right here."
+    },
+    {
+     "text": "It did just what he typed",
+     "say": "Hold on to that. So what DID he type?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So what went wrong? Did the computer mix them up? Was he in the wrong folder? Or did it do just what he typed? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It’s 5:10 on Saturday morning. The order page won’t save. Sveta lands in four hours."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Which computer are you on?",
+      "2. Where are you in it?",
+      "3. What does the log say?",
+      "4. Can it be undone?",
+      "5. What did he really type?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. It's ten past five on Saturday morning, and the order page won't save any orders. And now it hasn't got any pictures, either. And Sveta lands in four hours. There are five clues. Which computer are you on? Where are you in it? What does the log say? Can it be undone? And what did he really type? Don't look at the last one yet.",
+   "kicker": "Web & Tech Tools, Lesson 9"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 9",
+   "title": "The Black Window",
+   "place": "Minnesota · Saturday, 5:10 AM",
+   "art": {
+    "who": "bram",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“It’s just BLACK,” says Bram. “There’s a little light, and it’s blinking at me. What does it want?”"
+    },
+    {
+     "type": "p",
+     "text": "“It’s waiting for you to type,” says Mia. “Please don’t. Read me what’s in front of the light.”"
+    }
+   ],
+   "notes": "So it's ten past five, and Mia's phone rings. And it's Bram. And he says, I've done something. And Mia's learnt that when Bram says something, it's never small. And he says, Sveta left me a card, with how to get in. And it's just black! There's a little light, and it's blinking at me. What does it want? And Mia says, it's waiting for you to type. Please don't. Take your hands off, and get a coffee. Now read me what's in front of the light. And he says, it says nightowl, at, web one. And Mia breathes out. Because that isn't his laptop. That's the real one. That's the computer that the whole world's looking at.",
+   "say": [
+    {
+     "who": "bram",
+     "text": "It’s BLINKING at me. What does it want?"
+    }
+   ],
+   "part": "Clue 1: Which computer are you on?"
+  },
+  {
+   "layout": "content",
+   "title": "What You'll Be Able to Do",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson, you can:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Say what a server, SSH and SFTP are, in plain words",
+      "Find your way around, and look without changing anything",
+      "Read a log, and find the line that matters",
+      "Spot the commands that can’t be undone",
+      "Ask properly before you touch anything live"
+     ]
+    }
+   ],
+   "notes": "By the end of this lesson, you'll be able to do the following. Say what a server, S S H and S F T P are, in plain words. Find your way around, and look at things without changing anything. Read a log, and find the line that matters. Spot the commands that can't be undone. And ask properly before you touch anything that's live.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "A Server’s Just a Computer",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "A server",
+       "text": "A computer that’s always on, and answers when it’s asked"
+      },
+      {
+       "title": "The terminal",
+       "text": "A window where you type, and it answers in words"
+      },
+      {
+       "title": "The shell",
+       "text": "The program in there that reads your line. Often it’s bash"
+      },
+      {
+       "title": "A command",
+       "text": "One word that does one job, such as ls"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "It has no mouse, no bin, and no “Are you sure?”"
+    }
+   ],
+   "notes": "A server sounds like something in a film. It's a computer. It's always on, it hasn't got a screen, and when somebody asks it for a page, it gives them the page. And because it's got no screen, you talk to it in words. You type a line, and you press enter, and it answers. The window's called the terminal. The thing that reads what you typed is called the shell, and the most common one's called bash. And a command's just one word that does one job. Now, here's what's different. There's no mouse. There's no bin. And nearly always, there's no little box that says, are you sure? It thinks that you're sure. You pressed enter.",
+   "check": {
+    "q": "You press Enter on a line that deletes a folder. What usually happens next?",
+    "options": [
+     "It’s deleted. It doesn’t ask",
+     "A box asks if you’re sure",
+     "It goes to the bin for 30 days"
+    ],
+    "answer": 0,
+    "why": "Enter means yes."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Read the Prompt",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "nightowl@web1:~/site$ "
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "nightowl",
+       "text": "Who you are"
+      },
+      {
+       "title": "web1",
+       "text": "Which computer you’re on"
+      },
+      {
+       "title": "~/site",
+       "text": "Which folder you’re in"
+      },
+      {
+       "title": "$",
+       "text": "It’s ready. A # often means you’re the all-powerful user"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "It looks a bit different on each computer. Read it every time, before you type."
+    }
+   ],
+   "notes": "The bit in front of the blinking light's called the prompt. And people stop seeing it after a day. Don't. It tells you three things. Who you are. Which computer you're on. And which folder you're in. So this one says, I'm nightowl, on web one, in the folder called site. And then there's a dollar sign, and it's nothing to do with money. It means, I'm ready. If you see a hash sign there, slow right down. That often means that you're root. And root can do anything at all, to anybody's files. Yours may look a bit different, and it can be changed. But read it, every single time. There are people who've typed the right line, on the wrong computer. They remember the day.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Two Ways In",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "keyboard",
+       "title": "SSH",
+       "text": "You type commands / The server answers / Good for looking and fixing"
+      },
+      {
+       "icon": "upload",
+       "title": "SFTP",
+       "text": "You drag files across / It looks like two folders / Good for uploading"
+      }
+     ],
+     "caption": "Same server, same key. One’s for talking, and one’s for carrying."
+    },
+    {
+     "type": "p",
+     "text": "Both are scrambled on the way. Plain old FTP isn’t, so don’t use it."
+    }
+   ],
+   "notes": "There are two ways in, and clients say them as if everybody knows. S S H is for talking. You open a black window, and you type, and the server answers. S F T P is for carrying. You use a free program, such as FileZilla or Cyberduck, and you see two lists of folders. Yours is on one side, and the server's is on the other, and you drag things across. Be careful with that, too, because if you drag a file on top of one with the same name, the old one's gone. Both of them are scrambled, so nobody on the way can read what you send. Plain F T P, without the S, isn't. Your password goes across the internet like a postcard. So if a client says F T P, ask if it can be S F T P.",
+   "check": {
+    "q": "Bram wants three new photos on the server, and he hates typing. What do you use?",
+    "options": [
+     "SFTP",
+     "FTP",
+     "SSH only"
+    ],
+    "answer": 0,
+    "why": "Drag and drop, and it’s scrambled on the way."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Keys, Not Passwords",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The public key",
+       "text": "The lock. It goes on the server. Anybody can see it"
+      },
+      {
+       "title": "The private key",
+       "text": "Stays on your computer. Never send it to anybody"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Each person has their own pair, so you can take one away",
+      "Put a passphrase on the private one",
+      "The server sees a stranger? Stop, and ask whoever runs it"
+     ]
+    }
+   ],
+   "notes": "Most servers don't want a password. They want a key. And a key comes in two parts. The public one's really a lock. You give it to Sveta, and she puts it on the server, and anybody can look at it. The private one's the key that fits. It stays on your computer, and it never goes anywhere. Not in an email. Not in a chat. Not to Sveta. If anybody asks you for it, they've made a mistake, or they're a thief. Each person has their own. So when somebody leaves, you take one lock off the door, and everybody else carries on. And the first time that you connect, it'll ask, do you know this computer? Ask the developer for the fingerprint, and check it. If it ever says that the fingerprint's changed, stop, and ask.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Going In, and Coming Out",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "$ ssh nightowl@web1.nightowl.example\nThe authenticity of host ... can't be established.\nKey fingerprint is SHA256:4Kd...\nAre you sure you want to continue connecting? yes\n\nnightowl@web1:~$ whoami\nnightowl\nnightowl@web1:~$ hostname\nweb1\nnightowl@web1:~$ exit"
+    },
+    {
+     "type": "p",
+     "text": "Before yes: the fingerprint matched the one that Sveta wrote down. After: who am I, where am I, and out."
+    }
+   ],
+   "notes": "Here's a whole visit, from the front door to the front door. Mia types S S H, and then who she is, and then which computer. And it's the first time, so it says, I can't be sure that this is really the one. Here's its fingerprint. And Mia doesn't just type yes. She looks at the card that Sveta wrote, and it's the same. So then she types yes. And now look at the prompt. It's changed. She isn't on her own laptop any more. And she asks two questions. Who am I? Nightowl. Which computer's this? Web one. And then she types exit, and she's home. That's all. Nothing's changed, and nobody's hurt. And now she knows that her key works, on a day when nothing's wrong. That's the best day to find out.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "The Window’s Already Open",
+   "ask": "You come back from lunch, and there’s a black window open from this morning. You’ve got a line to type. What do you do first?",
+   "options": [
+    {
+     "text": "Type it. It’s the same window as before",
+     "say": "Is it? This morning, you were on the real website."
+    },
+    {
+     "text": "Read the prompt: who, which computer, which folder",
+     "say": "Three words, and two seconds. Now you know whose files they are.",
+     "ok": true
+    },
+    {
+     "text": "Close everything, and restart the laptop",
+     "say": "It’s safe. But you could’ve just read it."
+    }
+   ],
+   "blocks": [],
+   "notes": "You come back from lunch, and there's a black window that's still open. And you've got a line to type. So what do you do first?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 9",
+   "title": "Where Are You?",
+   "place": "Minnesota · Saturday, 5:20 AM",
+   "art": {
+    "who": "mia",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Type three letters,” says Mia. “P, W, D. It only asks where you are.” Bram types them with one finger."
+    },
+    {
+     "type": "p",
+     "text": "“It says home, nightowl, site,” he reads. “Now L, S,” says Mia. “And read me everything.”"
+    }
+   ],
+   "notes": "So Mia can't see his screen yet. And she says, we're going to ask it two questions, and neither of them can hurt anything. Type P, W, D. And there's a long silence, because Bram types with one finger, and it's got dough on it. And he says, it says, home, nightowl, site. And Mia says, good. That's where you're standing. Now type L, S. That means, what's in here? And he says, there's a folder called logs. And there's one called old photos. And she says, go on. And he says, that's it. And Mia says, isn't there one that's just called photos? And it goes very quiet. And he says, there was.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Isn’t there one that’s just called “photos”?"
+    },
+    {
+     "who": "bram",
+     "text": "…There WAS."
+    }
+   ],
+   "part": "Clue 2: Where are you in it?"
+  },
+  {
+   "layout": "content",
+   "title": "A Path’s an Address",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "/home/nightowl/\n    site/\n        logs/error.log\n        old photos/\n        photos/rye.jpg\n    backups/"
+    },
+    {
+     "type": "list",
+     "items": [
+      "/home/nightowl/site/photos/rye.jpg is the full address. It works from anywhere",
+      "photos/rye.jpg starts from where you’re standing"
+     ]
+    }
+   ],
+   "notes": "Everything on a server lives in folders, inside folders, and it all starts from one slash. And a path's an address. It's the list of folders, from the outside in, with a slash between them. Home, nightowl, site, photos, rye. If it starts with a slash, it's the full address, and it works from anywhere. If it doesn't, then it starts from where you're standing. It's like saying, the second door on the left. That's fine, if we're both in the same corridor. And if we're not, you'll walk into somebody's bathroom. So that's why we ask where we are. The same words can mean two different places.",
+   "check": {
+    "q": "You’re in /home/nightowl. Which path gets you to the rye photo?",
+    "options": [
+     "site/photos/rye.jpg",
+     "photos/rye.jpg",
+     "/photos/rye.jpg"
+    ],
+    "answer": 0,
+    "why": "It starts from where you’re standing, so site comes first."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Three Commands to Find Your Way",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "pwd",
+       "text": "Where am I? It prints the full address"
+      },
+      {
+       "title": "ls",
+       "text": "What’s in here?"
+      },
+      {
+       "title": "cd photos",
+       "text": "Go into photos"
+      },
+      {
+       "title": "cd ..",
+       "text": "Go up one. Two dots mean “the folder above”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "cd ~ takes you home. Press Tab, and it finishes a name for you. Press the up arrow, and the last line comes back."
+    }
+   ],
+   "notes": "You can get a very long way with three commands. P W D says where you are. It's short for print working directory, and a directory's just a folder. L S lists what's in here. And C D moves you. C D photos goes into photos. C D, and two dots, goes back up one. And C D with that little wave takes you home, wherever you are. None of them changes a thing. You can type them all day. And here are two presents. Start to type a name, and press tab, and it finishes it for you. It's quicker, and it can't spell it wrong. And press the up arrow, and your last line comes back. Be careful with that one. It brings back the line. It doesn't bring back where you were standing.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Ask It for More",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "ls -l",
+       "text": "A long list: who owns it, how big, and when it changed"
+      },
+      {
+       "title": "ls -lh",
+       "text": "The same, with sizes that people can read"
+      },
+      {
+       "title": "ls -a",
+       "text": "Shows hidden files too. Their names start with a dot"
+      },
+      {
+       "title": "man ls",
+       "text": "The manual. Press q to get out"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "The bit with the dash is called an option. It changes HOW a command works. rm and rm -rf aren’t the same thing at all."
+    }
+   ],
+   "notes": "Commands have options. An option's a dash and a letter, and it goes after the command. So L S gives you the names. L S, dash L, gives you a long list, with who owns it, and how big it is, and when it was last changed. Put an H on the end, and the sizes are for people, so you get four megabytes, and not four million and something. And dash A shows you the hidden ones. They start with a dot, and that's where settings live. And if you meet a command that you don't know, type man, and then its name. That's the manual. It isn't friendly, but it's honest. Press Q to get out. And those little letters matter. They can turn something quite safe into something that never stops to ask.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Find One Photo",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "nightowl@web1:~$ pwd\n/home/nightowl\nnightowl@web1:~$ cd site\nnightowl@web1:~/site$ ls\nlogs  'old photos'  photos\nnightowl@web1:~/site$ cd Photos\nbash: cd: Photos: No such file or directory\nnightowl@web1:~/site$ cd photos\nnightowl@web1:~/site/photos$ ls -lh rye.jpg\n-rw-r--r-- 1 nightowl nightowl 2.1M Jan 9 14:02 rye.jpg"
+    },
+    {
+     "type": "p",
+     "text": "Photos and photos are two different names here. Small and capital letters count."
+    }
+   ],
+   "notes": "This is from a good day, in January. Bram asks, how big's the picture of the rye? So Mia asks where she is, and she's at home. She goes into site, and she looks. There are logs, and old photos, and photos. And then she types C D, and photos, with a capital P. And it says, no such file or directory. And it's right there! But on most servers, a capital P and a small p are two different letters. So she types it again, with a small one, and she's in. Look at how the prompt changes each time. And then she asks for the long list, and only for the rye. It's two point one megabytes, and it was changed on the ninth of January, at two minutes past two. And nothing's been touched. That's what looking is.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "No Such File",
+   "ask": "You type cd Menu, and it says “No such file or directory”. But you saw a menu folder yesterday. What do you do?",
+   "options": [
+    {
+     "text": "Make a new folder called Menu",
+     "say": "Now there are two. And one’s empty. And somebody’s going to have a bad afternoon."
+    },
+    {
+     "text": "Ask where you are with pwd, look with ls, and copy the name just as it is",
+     "say": "You’re in the wrong place, or it’s a small m. Now you’ll see which.",
+     "ok": true
+    },
+    {
+     "text": "Tell Bram that the menu’s been deleted",
+     "say": "He’s had enough for one morning."
+    }
+   ],
+   "blocks": [],
+   "notes": "You type C D Menu, and it says, no such file or directory. But you saw it yesterday. So what do you do?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 9",
+   "title": "It Was Telling Us",
+   "place": "Manila · Saturday, 6:30 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia’s in with her own key now. “Before the photos,” she says, “why was the site down in the first place?”"
+    },
+    {
+     "type": "p",
+     "text": "She opens the log. It’s said the same thing 214 times since two in the morning."
+    }
+   ],
+   "notes": "So by half past six in the evening, in Manila, Mia's in, with her own key. And Bram says, can you get them back? And she says, in a minute. First, why did the order page stop? And he says, I don't know! I just thought that it was full. And she says, why did you think that? And he says, because it said so. It said, no space left. So I thought, I'll throw something out. And Mia opens the log, and there it is. It's said it two hundred and fourteen times, since two in the morning. No space left on device. And she thinks, he was right. He read the error, and he understood it. That was good! It was the next bit that went wrong.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "It’s been telling us since two in the morning."
+    }
+   ],
+   "part": "Clue 3: What does the log say?"
+  },
+  {
+   "layout": "content",
+   "title": "A Log’s a Diary",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "02:04:11 INFO   Order page opened\n02:04:37 ERROR  Could not save order: No space left on device\n02:06:02 ERROR  Could not save order: No space left on device"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "When",
+       "text": "Is it from now, or from last week? Servers often use UTC"
+      },
+      {
+       "title": "How bad",
+       "text": "INFO is chat. WARN is a cough. ERROR is broken"
+      },
+      {
+       "title": "What",
+       "text": "The words to send to the developer"
+      }
+     ]
+    }
+   ],
+   "notes": "A server keeps a diary, and it's called a log. It writes a line for everything that happens. And each line's usually got three things. There's when. Look at that first, because it's easy to find a big red error from last March. And servers often keep time in U T C, so it may not match the clock on the wall. Then there's how bad it is. Info's just chatting. Warn's a little cough. Error means that something didn't work. And then there's what. And those are the exact words that the developer needs. Look for the first error, too, and not only the last one. When something breaks, ten other things complain about it. The first one's often the one who did it.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Four Ways to Read",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "cat notes.txt",
+       "text": "Shows all of it. Good for short files"
+      },
+      {
+       "title": "less error.log",
+       "text": "One page at a time. Press q to get out"
+      },
+      {
+       "title": "tail -n 20 error.log",
+       "text": "Only the last 20 lines. The newest are at the bottom"
+      },
+      {
+       "title": "grep ERROR error.log",
+       "text": "Only the lines with that word"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "None of these changes the file. If the screen won’t stop, press Ctrl and C."
+    }
+   ],
+   "notes": "So how do you read one? Cat shows you the whole thing. It's lovely for a short note. Don't do it to a log, because it's four hundred thousand lines, and they'll all go past. Less shows you one page at a time, and you press Q to get out. Tail shows you the end, and that's where the newest lines are. So you ask for the last twenty. And grep finds the lines with a word in them. Grep, error, and the name of the file. And it's a silly name, but you'll use it every week. None of those four changes anything. And if something won't stop, hold control, and press C. That means, stop what you're doing. It's very polite about it.",
+   "check": {
+    "q": "The log has 400,000 lines. It broke five minutes ago. What do you type?",
+    "options": [
+     "tail -n 20 error.log",
+     "cat error.log",
+     "rm error.log"
+    ],
+    "answer": 0,
+    "why": "The newest lines are at the end."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Find What’s Full",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "$ df -h /\nFilesystem  Size  Used  Avail  Use%  Mounted on\n/dev/vda     40G   39G  1.2G   98%  /\n\n$ du -sh /home/nightowl/*\n6.1G   /home/nightowl/backups\n33G    /home/nightowl/site\n\n$ du -sh /home/nightowl/site/*\n31G    /home/nightowl/site/logs\n1.3G   /home/nightowl/site/old photos\n..."
+    },
+    {
+     "type": "p",
+     "text": "The logs are 31 of 40 GB. The only free space is where the good photos used to be."
+    }
+   ],
+   "notes": "So the log says, no space left. And Mia doesn't throw anything out. She asks two questions. D F says how full the disk is. It's forty gigabytes, and it's used thirty-nine. And there's one point two free. And that's the sad part. That's just how big the good photos were. And then D U says how big each folder is. So she starts at the top, and she goes down into the biggest one. Site's thirty-three. And inside site, logs is thirty-one. Thirty-one gigabytes of diary! And the old photos are one point three. So even if it had worked, it'd have been full again by Tuesday. Look at what just happened. It took two questions, and nothing changed, and now we know what to fix. And it isn't Mia who fixes it. She writes down the numbers, and she sends them to Sveta. Old logs can be rolled up and thrown out by themselves. Somebody just has to turn that on.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "What It’s Really Saying",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "command not found",
+       "text": "You’ve spelled it wrong, or it isn’t installed"
+      },
+      {
+       "title": "No such file or directory",
+       "text": "Wrong name, or wrong folder. Try pwd and ls"
+      },
+      {
+       "title": "Permission denied",
+       "text": "You’re not allowed. Ask. Don’t force it"
+      },
+      {
+       "title": "No space left on device",
+       "text": "The disk’s full. Find out with what"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "sudo means “do it as the boss”. It makes Permission denied go away. That’s why you ask first."
+    }
+   ],
+   "notes": "Errors in here are short, and they're a bit rude. But they mean just what they say. Command not found means that you've spelled it wrong, or that it isn't on this computer. No such file means the wrong name, or the wrong folder. So ask where you are. Permission denied means that you're not allowed. And this is where people get into trouble. Because they look it up, and the internet says, put sudo in front. And sudo means, do it as the boss. And it works! It always works. That's what's wrong with it. The door was locked, and now you've got a hammer. So when it says that you're not allowed, ask the person who decided that. There's often a reason.",
+   "check": {
+    "q": "It says “Permission denied”. A forum says to add sudo. What do you do?",
+    "options": [
+     "Ask the developer why it’s locked",
+     "Add sudo. It’ll work",
+     "Try it three more times"
+    ],
+    "answer": 0,
+    "why": "It probably will work. That’s the danger."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Tell Sveta",
+   "ask": "Sveta lands in three hours, and she’ll read one message. Which one do you send?",
+   "options": [
+    {
+     "text": "“The server’s broken!! Call me!!”",
+     "say": "She’ll be standing at the luggage belt, and she’ll know nothing."
+    },
+    {
+     "text": "“Orders fail since 2:04. ‘No space left on device’, 214 times. Disk’s 98% full. site/logs is 31 GB. I haven’t changed anything.”",
+     "say": "When, what, how much, and hands off. She could fix it from the taxi.",
+     "ok": true
+    },
+    {
+     "text": "“All fine now, I deleted the logs”",
+     "say": "But those were the only thing that knew what happened."
+    }
+   ],
+   "blocks": [],
+   "notes": "Sveta lands in three hours, and she'll read one message. So which one do you send?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 9",
+   "title": "Where’s the Bin?",
+   "place": "Minnesota · Saturday, 5:50 AM",
+   "art": {
+    "who": "coco",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“So get them out of the bin,” says Coco. She’s come in early, with her coat still on."
+    },
+    {
+     "type": "p",
+     "text": "“There isn’t a bin,” says Mia. Nobody says anything for a while."
+    }
+   ],
+   "notes": "So then Coco comes in, with her coat still on. And Bram tells her. And she's very calm about it. She says, all right. So get them out of the bin. And Mia says, there isn't a bin. And Coco says, there's always a bin. And Mia says, not in here. When you delete something in here, it's gone. It doesn't go anywhere. And nobody says anything for a while. And Coco takes off her coat, and she says, so what stops people from doing that? And Mia says, well, nothing. They stop themselves. And then she says, Bram, what's in the folder called backups?",
+   "say": [
+    {
+     "who": "coco",
+     "text": "There’s ALWAYS a bin."
+    },
+    {
+     "who": "mia",
+     "text": "Not in here."
+    }
+   ],
+   "part": "Clue 4: Can it be undone?"
+  },
+  {
+   "layout": "content",
+   "title": "The Ones With No Way Back",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "rm file",
+       "text": "Deletes it. No bin"
+      },
+      {
+       "title": "rm -r folder",
+       "text": "Deletes the folder, and everything in it"
+      },
+      {
+       "title": "cp a b   or   mv a b",
+       "text": "If b’s already there, it’s written over"
+      },
+      {
+       "title": "command > file",
+       "text": "One > empties the file first. Two (>>) add to the end"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If you see rm, mv, >, sudo or -f in a line, stop. Read it twice. -f means “don’t ask me”."
+    }
+   ],
+   "notes": "Most commands only look. These are the ones that don't. R M means remove. It deletes a file, and there's no bin. Put dash R after it, and it takes the whole folder, and everything that's inside. Put an F on it, and it won't even stop to ask. And these two surprise people. C P means copy, and that sounds safe. But if there's already a file with that name, it writes over the top, and the old one's gone. M V, for move, is the same. And there's a little arrow. One arrow sends the answer into a file, and it empties the file first. Two arrows add it to the end. So that's one little arrow between adding a line to somebody's list, and losing the list. So learn what these look like. If you see one, take your hands off, and read it twice.",
+   "check": {
+    "q": "You type: cp new-menu.txt menu.txt. There’s already a menu.txt. What happens?",
+    "options": [
+     "The old menu’s written over",
+     "It makes menu (1).txt",
+     "It always stops, and asks"
+    ],
+    "answer": 0,
+    "why": "Copying can destroy, too. Make a copy of the old one first."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Look, Copy, Then Change",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "eye",
+       "title": "Look",
+       "text": "pwd, then ls with the SAME name"
+      },
+      {
+       "icon": "archive",
+       "title": "Copy",
+       "text": "cp -r photos photos-before"
+      },
+      {
+       "icon": "pen-line",
+       "title": "Change",
+       "text": "One thing"
+      },
+      {
+       "icon": "circle-check",
+       "title": "Check",
+       "text": "ls again, and open the site"
+      }
+     ],
+     "caption": "Four small steps. It’s about a minute, and it’s the whole job."
+    },
+    {
+     "type": "p",
+     "text": "Need to get rid of something? Move it first: mv old-stuff hold-old-stuff. If nobody misses it for a week, then ask about deleting."
+    }
+   ],
+   "notes": "So here's how careful people do it. First, look. And here's the best trick in the whole lesson. Before you delete something, type L S, with exactly the same name after it. It'll show you what that name really means. If you see what you expected, good. If you don't, you've just saved your Saturday. Then copy. C P, dash R, and the folder, and a new name. If the disk's full, copy it to somewhere else. Then change one thing. And then check. And if you want to get rid of something, don't delete it. Move it. Call it hold. If nobody shouts for a week, you can ask about deleting it. I know somebody who's been holding a folder since twenty nineteen. It's doing no harm.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Take a Line Apart",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "❌ Pasted from a forum",
+       "text": "sudo rm -rf /var/log/*"
+      },
+      {
+       "title": "✓ Ask it a question first",
+       "text": "ls -lh /var/log"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "sudo: as the boss. So nothing will stop it",
+      "rm -rf: delete, with everything inside, and don’t ask",
+      "/var/log/*: everything in the folder that keeps the diaries"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Say it out loud, in plain words. If you can’t say what each part does, don’t press Enter."
+    }
+   ],
+   "notes": "Here's a line that somebody will give you one day. And it'll say, this frees up space! And it does. So let's take it apart, from left to right, and say it out loud. Sudo. As the boss. So nobody's going to stop it. R M, dash R F. Delete, and everything inside, and don't ask me. And then there's a path, and it ends with a star. And a star means everything. So it says, as the boss, delete every diary that this computer's ever written, and don't ask. And some of those belong to programs that are running. And when something goes wrong tomorrow, nobody'll know why. And now look at the other one. It only asks, what's in there, and how big is it? So that's the rule. If you can't say what each part does, out loud, in plain words, don't press enter. And be careful when you copy from a web page. It can hide words that you can't see. So paste it into a plain note first, and read it there.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Never on the Live One",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "stack",
+     "items": [
+      {
+       "icon": "laptop",
+       "title": "Your computer",
+       "text": "Practise here. Break anything"
+      },
+      {
+       "icon": "layers",
+       "title": "Staging",
+       "text": "A copy of the site, where nobody’s shopping"
+      },
+      {
+       "icon": "globe",
+       "title": "Production",
+       "text": "The real one. Ask first, every time"
+      }
+     ],
+     "caption": "The further down, the more people see your mistake."
+    },
+    {
+     "type": "callout",
+     "text": "“Production” just means live. Real customers, real orders, real money."
+    }
+   ],
+   "notes": "People say production, and it sounds like a factory. It just means the real one. It's the one with customers on it. And before that, there's often a copy, and it's called staging. It looks the same, and nobody's shopping there. And before that, there's your own computer. So practise on your own. Try it on the copy. And on the real one, ask first. Every time, even if it's small, and even if you did the same thing yesterday. It isn't because you're not good enough. Sveta asks, too. She asks another developer to read her line before she presses enter. She's done this for twelve years, and that's how she's got to twelve.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: Ask Before You Touch It",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Hi [name], may I run this on [server: LIVE / copy]?\nWHY: [the problem, with the exact error]\nTHE LINE: [paste it]\nIN PLAIN WORDS: it will [what it does]\nIT CHANGES: [which files, how many, how big]\nI’VE CHECKED: ls shows [what you saw]\nWAY BACK: copy made at [place], [time]\nWHEN: [a quiet time], about [n] minutes\nI won’t run it until you say yes."
+    }
+   ],
+   "notes": "Here's something to copy, and you can use it tomorrow. It looks long, and it takes three minutes. May I run this, and where? Is it the live one, or the copy? Why, with the exact error. Here's the line. Here's what it does, in plain words. And that's the one that catches people. If you can't fill that in, you're not ready. Here's what it changes. Here's what I've checked, and what I saw. Here's the way back. Here's when. And I won't do it until you say yes. Think about Bram, on Saturday. If he'd filled this in, he'd have got to, I've checked, L S shows. And he'd have typed it, and he'd have seen it. And he'd have gone back to bed.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "It Worked for Coco’s Cousin",
+   "ask": "The disk’s nearly full again. Coco’s cousin sends a line with sudo and rm -rf in it. “It worked for me!” What do you do?",
+   "options": [
+    {
+     "text": "Run it. He’s used it, so it’s safe",
+     "say": "It was safe on HIS computer. This one’s got different things in it."
+    },
+    {
+     "text": "Run it at night, when it’s quiet",
+     "say": "It’s the same line. It’s just darker."
+    },
+    {
+     "text": "Work out what each part does, look with ls, and send Sveta the template",
+     "say": "You still might run it one day. But you’ll know what it is.",
+     "ok": true
+    }
+   ],
+   "blocks": [],
+   "notes": "The disk's nearly full again. And Coco's cousin sends a line, and he says, it worked for me! So what do you do?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 9",
+   "title": "Read It to Me",
+   "place": "Minnesota · Saturday, 6:05 AM",
+   "art": {
+    "who": "bram",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Press the up arrow,” says Mia. “Don’t press Enter. Just read me what you typed.”"
+    },
+    {
+     "type": "p",
+     "text": "“R, M. Dash, R. Old. Photos,” reads Bram. “That’s what I wanted! Delete old photos!”"
+    }
+   ],
+   "notes": "So Mia says, let's find out what you typed. Press the up arrow until you see it. Don't press enter! Just read it to me. And he says, R M. Dash R. Old. Photos. And he says, you see? That's what I wanted! Delete, old, photos. And Mia's writing it down. And she says, read it again. And read me the spaces. And he says, what do you mean, the spaces? And she says, everywhere that there's a gap, say space. And he sighs, because he's been up all night, and he's sixty-one. And he says, R M, space. Dash R, space. Old, space. And then he stops.",
+   "say": [
+    {
+     "who": "bram",
+     "text": "R, M, space. Dash R, space. Old… SPACE. Oh."
+    }
+   ],
+   "part": "Clue 5: What did he really type?"
+  },
+  {
+   "layout": "content",
+   "title": "A Space Ends the Word",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "❌ ls old photos",
+       "text": "TWO names: old, and photos"
+      },
+      {
+       "title": "✓ ls \"old photos\"",
+       "text": "ONE name, with a space in it"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "$ ls old photos\nls: cannot access 'old': No such file or directory\nphotos:\ncake.jpg  rye.jpg  ..."
+    },
+    {
+     "type": "p",
+     "text": "You can also press Tab. It puts in what’s needed by itself. And for new folders, use a dash: old-photos."
+    }
+   ],
+   "notes": "To you, old photos is one thing. It's a folder, and it's got a name. But the shell cuts up a line wherever there's a space. So it sees two words. And that means two names. Put quotes around it, and it's one again. Now look at what would've happened with L S. It says, old? I can't find anything called old. And then it says, photos, and it shows you all the good ones! It tells you. It's right there. And if you press tab, it finishes the name, and it puts in whatever it needs. And when you make a folder yourself, don't use spaces. Use a dash. Old, dash, photos. It's why all those developers' files look like that. It isn't fashion.",
+   "check": {
+    "q": "You need to look inside a folder called cake orders. Which is right?",
+    "options": [
+     "ls \"cake orders\"",
+     "ls cake orders",
+     "ls cake, orders"
+    ],
+    "answer": 0,
+    "why": "Quotes make it one name."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The Star, and the Stray Space",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "ls *.jpg",
+       "text": "Everything that ends in .jpg"
+      },
+      {
+       "title": "ls 2016*",
+       "text": "Everything that starts with 2016"
+      },
+      {
+       "title": "ls 2016 *",
+       "text": "A stray space! Now it’s 2016, AND everything"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Always try the star with ls first. What you see is what the next command will touch."
+    }
+   ],
+   "notes": "And here's the harder one. A star means, anything at all. So star, dot J P G, means everything that ends like that. And twenty sixteen, star, means everything that starts with twenty sixteen. And it's very useful. You can move two hundred files in one go. But look at the last one. It's the same, and somebody's thumb has slipped, and there's a space in front of the star. And a space ends the word. So now it's two things. It's twenty sixteen. And it's everything. Everything in the folder. With L S, that's just a long list. With R M, it's the end of the day. So always ask with L S first. Same name, same star, same spaces. What you see is what the next one's going to touch.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Typing before you read the prompt. Read who, where and which folder first",
+      "Names with spaces and no quotes. Use quotes, or Tab",
+      "Adding sudo when it says no. Ask why it says no",
+      "Deleting to make room. Measure first: df, then du",
+      "Fixing it, and telling nobody. Write down each line you typed, and when",
+      "Keeping the private key in a shared folder. It stays on your computer"
+     ]
+    }
+   ],
+   "notes": "Everybody makes these, so you may as well have them from me. Typing before you read the prompt. So read it first. Names with spaces in them, and no quotes. Use quotes, or press tab. Adding sudo when it says no. Ask why it says no. Deleting things to make room, when you don't know what's taking up the room. Measure it first. Fixing something, and not telling anybody. And it feels like a nice surprise, but in March, somebody'll spend two days trying to work out what changed. So write down every line, and the time. And the key in the shared folder. It isn't a key any more, then. It's just a file that everybody's got.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Before He Presses Enter",
+   "ask": "Bram wants to delete a folder called test menu. Sveta’s said yes, and there’s a copy. What’s the best next step?",
+   "options": [
+    {
+     "text": "rm -r test menu",
+     "say": "That’s “test”, and then “menu”. And menu’s the one that’s on the website."
+    },
+    {
+     "text": "ls \"test menu\"",
+     "say": "Look first, with the quotes on. Then use the same name, just the same way.",
+     "ok": true
+    },
+    {
+     "text": "rm -rf *",
+     "say": "That’s everything. That’s EVERYTHING, Bram."
+    }
+   ],
+   "blocks": [],
+   "notes": "Bram wants to delete a folder that's called test menu. Sveta's said yes, and there's a copy. So what's the best next step?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "What Mia did, and your turn",
+   "title": "Ask Sveta for a Yes",
+   "ask": "There’s a copy of the photos from last night in the BACKUPS folder. Nothing’s been put back yet. Write to Sveta. Say what happened: the photos folder was deleted, at 5:02. Say why the site was down: the DISK is full, and the LOGS are 31 GB. Say what you’d like to do: COPY the photos back from the backup. And ask her to say YES first. Turn all four lights green.",
+   "to": "Sveta",
+   "start": "Hi Sveta, ",
+   "checks": [
+    {
+     "label": "What happened, and when",
+     "any": "photos[\\s\\S]*(deleted|gone|removed)|(deleted|removed)[\\s\\S]*photos"
+    },
+    {
+     "label": "Why the site was down",
+     "any": "(disk|space|full)[\\s\\S]*log|log[\\s\\S]*(disk|space|full|31)"
+    },
+    {
+     "label": "What you’d like to do",
+     "any": "(copy|restore|put)[\\s\\S]*backup|backup[\\s\\S]*(copy|restore|put)"
+    },
+    {
+     "label": "You’ll wait for a yes",
+     "any": "(may i|can i|is that ok|okay\\?|ok\\?|say yes|a yes|your yes|until you|before i|won.t (run|do|touch))"
+    }
+   ],
+   "model": "Everybody’s fine, and nothing else has been changed. At 5:02, the photos folder was deleted by mistake, all 640 of them. There’s a copy from last night in backups. The site went down before that, at 2:04, because the disk was full, and site/logs is 31 GB. I’d like to copy the photos back from the backup. But they’re 1.2 GB, and that’s all the space that’s left, so could you clear the old logs first? Then may I run the copy? I won’t touch anything until you say yes.",
+   "blocks": [],
+   "notes": "Now it's your turn. Write to Sveta. She's just landed, and she's got one bar on her phone. Tell her what happened, and when. Tell her why the site was down. Tell her what you'd like to do about it. And don't do it yet. Ask. And don't be hard on Bram. He's sitting right there. Nothing that you type here is sent or saved."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 9",
+   "title": "The Answer",
+   "place": "Minnesota · Saturday, 9:25 AM",
+   "art": {
+    "who": "sveta",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“It did just what he asked,” says Sveta. “Delete old. And delete photos. There’s no folder called old. So that left one.”"
+    },
+    {
+     "type": "p",
+     "text": "“I put the space in that name,” she says. “In 2016. That one’s mine.”"
+    }
+   ],
+   "notes": "So here's the answer. The computer didn't mix anything up. It did exactly what he asked. He typed delete, old, photos. And it heard two names. It looked for something called old, and it said, I can't find that. And he saw that line, and he thought that it hadn't worked. And then it looked for something called photos. And it found that. So the old photos are fine, because nobody ever said their name. And then Sveta's on the phone, from the airport, and she's quiet. And she says, it's my fault. I made that folder. I put a space in it, in twenty sixteen, because it looked nice. And Bram says, no, it's mine. And she says, it's the space's. And she clears out the old logs, from her phone, standing by the luggage belt. And then she says, go on, then, Mia. There's room now. Copy them back. Yes.",
+   "say": [
+    {
+     "who": "sveta",
+     "text": "It deleted “old”. And it deleted “photos”. Two words."
+    },
+    {
+     "who": "bram",
+     "text": "One little SPACE."
+    }
+   ]
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Bring Them Back",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "$ ls /home/nightowl/backups/last-night/photos | wc -l\n640\n$ cd /home/nightowl/site\n$ cp -r /home/nightowl/backups/last-night/photos .\n$ ls photos | wc -l\n640"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Count the copy first. Is it all there?",
+      "cp -r copies the folder. The dot means “to where I’m standing”",
+      "Count again, and then open the website and look"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "wc -l counts lines. The | passes the list along to it."
+    }
+   ],
+   "notes": "So here's how they come back. First, Mia counts the ones in the backup. She asks for the list, and she passes it along, with that straight line, to a little thing that counts. Six hundred and forty. Good. Then she goes to the folder where they should be. And she copies them. C P, dash R, from there, to here. And here's just a dot. It means, where I'm standing. And then she counts again, and it's six hundred and forty. And look at what she didn't do. She didn't move them. She copied them, so the backup's still there, if something goes wrong. And then she opens the website, on her phone, like a customer. And there's the rye. And Bram has to go and check on an oven, for quite a long time.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "One Backup Saved Him",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Somewhere else",
+       "text": "This one was on the same server. If the server had gone, so would the copy"
+      },
+      {
+       "title": "Every night, by itself",
+       "text": "Nobody remembers on a Friday"
+      },
+      {
+       "title": "Tested",
+       "text": "Bring one file back, every month. Then you know that it works"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Ask every client: “If this was gone tomorrow, what would we bring back, and who’s done it before?”"
+    }
+   ],
+   "notes": "So Bram was lucky, and I don't want you to be lucky. That copy was sitting on the same server. And it was there because Sveta had set it up, three years ago, and then she'd forgotten about it. So let's do better. Keep a copy somewhere else, with another company. Have it happen every night, by itself. And try it. Once a month, bring back one file, and open it. Because there are a lot of people with a backup, and they find out on the worst day that it's been empty since June. So here's a question for every client. If this was gone tomorrow, what would we bring back? And who's done it before? And if it's quiet after that, you've got your first job.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "About 45 minutes, free. On a Mac, open Terminal. On Windows, install Git Bash. Use only the folder you make."
+    },
+    {
+     "type": "list",
+     "items": [
+      "mkdir night-owl, then cd night-owl, then pwd",
+      "mkdir photos \"old photos\", then touch photos/rye.jpg \"old photos\"/2016.jpg",
+      "Type ls old photos, then ls \"old photos\". Write down both answers",
+      "cp -r photos photos-before, then ls",
+      "echo \"ERROR disk full\" >> error.log, twice. Then tail and grep it",
+      "Fill in the template for deleting “old photos”. Don’t run it"
+     ]
+    }
+   ],
+   "notes": "Now do it for real. It takes about forty-five minutes, and it's free. If you've got a Mac, there's already a program called Terminal. On Windows, get Git Bash, from the real Git website, because it understands the same commands. And stay in the folder that you make. Make a folder called night owl, and go into it, and ask where you are. Make two folders inside, one with a space in its name, and put an empty file in each. And then ask Bram's question, without the quotes, and with them. And look at what it says! Then make a copy. Then write two lines into a log, and read them back. And then fill in the template, as if you're going to delete the old photos. To check yourself, L S should show four things: error dot log, old photos, photos, and photos before. And grep should find two lines. Save a screenshot, and your template. That's what you show a client. It says, I know how to look, and I know when to ask.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Read the prompt: who you are, which computer, and which folder",
+      "pwd, ls, cd, cat, tail and grep only look. Use them as much as you like",
+      "rm, mv, cp, > and sudo can destroy things. There’s no bin",
+      "Try the same name with ls first. A space ends a word, so use quotes",
+      "Read the log, and measure, before you change anything",
+      "Private keys never leave your computer. Each person has their own",
+      "Live server? Say it in plain words, have a way back, and wait for a yes"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. Read the prompt: who you are, which computer, and which folder. pwd, ls, cd, cat, tail and grep only look. Use them as much as you like. rm, mv, cp, > and sudo can destroy things. There’s no bin. Try the same name with ls first. A space ends a word, so use quotes. Read the log, and measure, before you change anything. Private keys never leave your computer. Each person has their own. Live server? Say it in plain words, have a way back, and wait for a yes.",
+   "kicker": "Wrap-Up"
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "web-tech-09-command-line",
+    "title": "Look Around the Bakery’s Server",
+    "note": "7 graded tasks"
+   },
+   "title": "Practical: Look Around the Bakery’s Server",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At Night Owl Bakery, a practice company, you’ll do 7 graded tasks:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Read a real-looking terminal window and a log",
+      "Spot the lines that can’t be undone",
+      "Ask for a yes, with a way back"
+     ]
+    }
+   ],
+   "notes": "Your turn. In the Skills Lab, you're looking after Night Owl's server while Sveta's asleep. You'll read a terminal window, and find out what's full. You'll spot the lines that should never be pasted. You'll work out what a line really says. And you'll ask for a yes. It's all made up, so nothing in there can delete anybody's cake.",
+   "part": "Practicals and Knowledge Check"
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for Web & Tech Tools 9: The Command Line Without the Fear. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 9",
+   "title": "It Said OK",
+   "place": "Minnesota · Friday, 4:45 PM",
+   "art": {
+    "who": "coco",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The logs clean themselves up now. There’s a new delivery company, too, and the website books it by itself."
+    },
+    {
+     "type": "p",
+     "text": "It’s Friday afternoon. There are five cakes in the window. And the computer says that all five have gone."
+    }
+   ],
+   "notes": "Well done. And by the next week, the logs clean themselves up. The photos folder's got a copy in two places. And there isn't a folder in the whole company with a space in its name. Bram went through them all himself. And there's something new. There's a delivery company, and the website books it, without anybody touching anything. An order comes in, and a driver comes. It's lovely. And it's been lovely for two weeks. And then it's Friday, at a quarter to five, and Coco's looking at the window. And there are five cakes in it. And one of them says, happy birthday, Nana. And Mia looks at the screen. And it says OK. It says two hundred, OK, five times. And nobody's come.",
+   "say": [
+    {
+     "who": "coco",
+     "text": "So if it’s OK… why am I looking at Nana’s CAKE?"
+    }
+   ]
+  }
+ ]
+}

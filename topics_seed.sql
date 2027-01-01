@@ -28,6 +28,7 @@ INSERT INTO topics (key, name, sort_order) VALUES
 ('ECOMMERCE', 'E-commerce Suite', 0),
 ('MEDICAL VA', 'Medical VA Suite', 0),
 ('RECRUITMENT AND HR', 'Recruitment & HR Suite', 0),
+('WEB TECH TOOLS', 'Web & Tech Tools Suite', 0),
 ('LEAN SIX SIGMA', 'Lean Six Sigma Suite', 0),
 ('SYSTEMS INTEGRATION', 'Business Systems Integrator Suite', 0),
 ('FUNNELS SEO GEO', 'Funnels, SEO & GEO Suite', 0),
@@ -105,3 +106,8 @@ SELECT column1, column2, column3, 'first prices', datetime('now') FROM (VALUES
 ('topic:SYSTEMS INTEGRATION', 49900, 900),
 ('topic:FUNNELS SEO GEO', 49900, 900)) WHERE NOT EXISTS (SELECT 1 FROM site_settings WHERE key = 'seed_prices_6');
 INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES ('seed_prices_6', 'done', 'deploy', datetime('now'));
+-- Web & Tech Tools Suite: ₱399 or $7, set once in the same way.
+INSERT INTO prices (item, php, usd, updated_by, updated_at)
+SELECT column1, column2, column3, 'first prices', datetime('now') FROM (VALUES
+('topic:WEB TECH TOOLS', 39900, 700)) WHERE NOT EXISTS (SELECT 1 FROM site_settings WHERE key = 'seed_prices_7');
+INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES ('seed_prices_7', 'done', 'deploy', datetime('now'));

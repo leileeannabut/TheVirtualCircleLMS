@@ -1,0 +1,245 @@
+{
+ "title": "Build It for Mr. Lund",
+ "skill": "Briefs, reading code, edge tests, safe data and handover",
+ "minutes": 20,
+ "brief": "You’re building a small tool for Night Owl Bakery, in Minnesota. Bram owns it, Coco runs the shop, and Sveta’s the developer. Everything here is made up.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Work out the answers first",
+   "prompt": "Before you build, do the examples by hand.",
+   "points": 16,
+   "source": {
+    "title": "The rules for gift boxes",
+    "text": "A gift box is $12.00.\nFor 10 or more, take 10% off everything.\nA friend of the bakery always gets 10% off.\nNobody gets both. It’s never more than 10%."
+   },
+   "fields": [
+    {
+     "label": "9 boxes, not a friend. How many dollars?",
+     "kind": "number",
+     "accept": [
+      "108",
+      "108.00",
+      "$108",
+      "$108.00"
+     ],
+     "why": "9 × 12 = 108. It’s just under the edge."
+    },
+    {
+     "label": "10 boxes, not a friend. How many dollars?",
+     "kind": "number",
+     "accept": [
+      "108",
+      "108.00",
+      "$108",
+      "$108.00"
+     ],
+     "why": "10 × 12 = 120, less 10%, is 108. The same as 9! Tell Coco."
+    },
+    {
+     "label": "20 boxes, for a friend. How many dollars?",
+     "kind": "number",
+     "accept": [
+      "216",
+      "216.00",
+      "$216",
+      "$216.00"
+     ],
+     "why": "20 × 12 = 240, less 10%, is 216. Nobody gets both."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Read the code",
+   "prompt": "Match each piece to what it means.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "n >= 10",
+     "right": "Is it ten, or more?"
+    },
+    {
+     "left": "n > 10",
+     "right": "Is it more than ten? Ten doesn’t count"
+    },
+    {
+     "left": "friend || n >= 10",
+     "right": "A friend, or ten or more"
+    },
+    {
+     "left": "n * 1200",
+     "right": "The price in cents"
+    },
+    {
+     "left": "return null",
+     "right": "There’s no price. Say something kind"
+    }
+   ],
+   "why": "You don’t have to write it. You have to be able to read it."
+  },
+  {
+   "type": "sort",
+   "title": "Who builds it?",
+   "prompt": "Put each job in the right place.",
+   "points": 14,
+   "buckets": [
+    "You, with a helper",
+    "A developer checks or builds it"
+   ],
+   "items": [
+    {
+     "text": "A formula that adds up the rolls for Saturday",
+     "bucket": 0,
+     "why": "If it’s wrong, you’ll see it, and fix it."
+    },
+    {
+     "text": "A page where customers save their card",
+     "bucket": 1,
+     "why": "Money and private data."
+    },
+    {
+     "text": "A tool that turns messy phone numbers into tidy ones, run on your own computer",
+     "bucket": 0,
+     "why": "Keep a copy of the old list."
+    },
+    {
+     "text": "Something that deletes old orders every night",
+     "bucket": 1,
+     "why": "It does things by itself, and you can’t undo them."
+    },
+    {
+     "text": "A price calculator that only Coco uses",
+     "bucket": 0,
+     "why": "That’s just what small tools are for."
+    },
+    {
+     "text": "A login for the wholesale customers",
+     "bucket": 1,
+     "why": "Logins need somebody who knows how they’re broken."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Build it in small steps",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Write the brief, with five answers done by hand",
+    "Ask for the first small piece, and run it",
+    "Save a copy, and ask for the next piece",
+    "Test the edges, and then compare it with the old way",
+    "Put it in the client’s account, with a note"
+   ],
+   "why": "Every step’s small enough to undo."
+  },
+  {
+   "type": "spot",
+   "title": "Check the chat",
+   "prompt": "A new helper’s about to send this to an AI tool. Mark every line that mustn’t go.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "“Please write a tool that tidies phone numbers.”",
+     "bad": false,
+     "why": "That’s the job. It’s fine."
+    },
+    {
+     "text": "“Here’s our list: Anna Berg, 555-0142, 12 Hill Road…”",
+     "bad": true,
+     "why": "Real people. Make up five rows."
+    },
+    {
+     "text": "“The columns are name, phone and town.”",
+     "bad": false,
+     "why": "The shape’s safe to share."
+    },
+    {
+     "text": "“Our mail key is in this file, use it.”",
+     "bad": true,
+     "why": "Keys never go in."
+    },
+    {
+     "text": "“Example row: Customer A, 555-0100, Testville.”",
+     "bad": false,
+     "why": "Made up, with the right shape."
+    },
+    {
+     "text": "“Log in as Bram. His password’s his dog’s name.”",
+     "bad": true,
+     "why": "Never. And Bram needs a new password."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Which version’s right?",
+   "prompt": "The rule: “10% off for 10 or more.” You test two versions. Version A: 9 → $108.00, 10 → $120.00, 11 → $118.80. Version B: 9 → $108.00, 10 → $108.00, empty → “Type a whole number”. Which do you keep?",
+   "points": 12,
+   "options": [
+    {
+     "text": "B. Ten gets the discount, and it says no kindly.",
+     "best": true,
+     "feedback": "10 × $12 is $120, less 10% is $108. A has a > where it needs a >=."
+    },
+    {
+     "text": "A. It’s right for 9 and 11.",
+     "best": false,
+     "feedback": "It fails at exactly ten, and that’s the number in the rule."
+    },
+    {
+     "text": "B is wrong, because 9 and 10 can’t cost the same.",
+     "best": false,
+     "feedback": "They can. It’s odd, and it’s what the rule does. Show Coco."
+    },
+    {
+     "text": "Either. They’re nearly the same.",
+     "best": false,
+     "feedback": "The next customer may order ten."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write the handover note",
+   "prompt": "You’re going away on Friday. Write Coco a short note about the gift box calculator. Say what it does and where it lives, how to change the price and test it, who gets the friend price and why, and what to do if it breaks.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says what it does and where it lives",
+     "points": 6,
+     "keywords": [
+      "calculator",
+      "price",
+      "drive",
+      "folder"
+     ]
+    },
+    {
+     "criterion": "Says how to change it and test it",
+     "points": 7,
+     "keywords": [
+      "change",
+      "copy",
+      "test",
+      "1200"
+     ]
+    },
+    {
+     "criterion": "Gives the friend rule, and a plan if it breaks",
+     "points": 7,
+     "keywords": [
+      "friend",
+      "lund",
+      "paper",
+      "sveta"
+     ]
+    }
+   ],
+   "model": "Hi Coco, here’s the note for the gift box calculator. It works out the price for any number of boxes. It lives in the shared drive, in the Tools folder. To change the price, save a copy first, open the file, and find 1200. That’s $12.00, in cents. Then test 9, 10, 11 and an empty box. Tick “friend” for Mr. Lund. He gets 10% off, always, because he lent us his kitchen when the oven died. If it breaks, use the paper list, and call Sveta. I’m back on the 27th. Mia"
+  }
+ ],
+ "lesson": "web-tech-14-ai-coding",
+ "pass": 80
+}

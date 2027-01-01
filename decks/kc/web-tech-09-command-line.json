@@ -1,0 +1,149 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "id": "q1",
+   "q": "You open a black window and see bram@web1:~/site$. What does web1 tell you?",
+   "options": [
+    "The folder that you’re standing in at the moment",
+    "Who you are",
+    "Which computer you’re on",
+    "The website’s address, as the customers see it"
+   ],
+   "answer": 2,
+   "why": "The name after the @ is the computer. Here it’s the live one."
+  },
+  {
+   "id": "q2",
+   "q": "You type rm -r menu cards and press Enter. What does it try to delete?",
+   "options": [
+    "Two things: menu, and cards",
+    "One folder, and it’s called menu cards",
+    "Only the files that are old",
+    "Nothing, because it always asks you to confirm it first"
+   ],
+   "answer": 0,
+   "why": "A space ends the word. Without quotes, it’s two names."
+  },
+  {
+   "id": "q3",
+   "q": "You’ve got a yes to delete a folder called draft pages. What do you type FIRST?",
+   "options": [
+    "rm -r draft pages, and then ls to see if it’s gone",
+    "sudo rm -r \"draft pages\"",
+    "cd .. and then rm -rf * to tidy it all up in one go",
+    "ls \"draft pages\""
+   ],
+   "answer": 3,
+   "why": "Look at what the name really means, before you use it to delete."
+  },
+  {
+   "id": "q4",
+   "q": "Orders stopped saving at 2 AM. You can get in, and you can read the logs. What’s the best first move?",
+   "options": [
+    "Restart the server, and see if that makes it better",
+    "Read the newest errors with tail or grep",
+    "Delete some big files, in case it’s full",
+    "Put back last night’s backup of everything"
+   ],
+   "answer": 1,
+   "why": "The log often says just what’s wrong. Looking is free."
+  },
+  {
+   "id": "q5",
+   "q": "df says that the disk is 100% full. What do you do next?",
+   "options": [
+    "Delete the folder that looks the oldest",
+    "Find the biggest folder with du, and tell the developer",
+    "Delete the logs, because nobody ever reads them anyway",
+    "Buy a bigger server before anybody notices that it’s full"
+   ],
+   "answer": 1,
+   "why": "Measure first. At Night Owl, the old photos were the small part."
+  },
+  {
+   "id": "q6",
+   "q": "A forum says to fix “Permission denied” by adding sudo. Why’s that risky?",
+   "options": [
+    "It makes the line run more slowly than it did before",
+    "It only works on a Mac",
+    "It sends your password to the forum when you press Enter",
+    "It runs the line as the boss, so nothing stops it"
+   ],
+   "answer": 3,
+   "why": "The lock may be there for a reason. Ask whoever set it."
+  },
+  {
+   "id": "q7",
+   "q": "Somebody from “support” asks for your private key, so they can fix your login. What do you do?",
+   "options": [
+    "Refuse. It never leaves your computer",
+    "Send it by email, and delete the email afterwards",
+    "Send half of it in one message, and half in another",
+    "Put it in the shared folder, where only the team can see it"
+   ],
+   "answer": 0,
+   "why": "They only ever need the public one."
+  },
+  {
+   "id": "q8",
+   "q": "You’re in /home/nightowl/site. You type cd .. and then ls. What are you looking at?",
+   "options": [
+    "What’s in the photos folder",
+    "The hidden files that are in the site folder",
+    "What’s in /home/nightowl",
+    "The very top of the server, where everything starts"
+   ],
+   "answer": 2,
+   "why": "Two dots mean the folder above."
+  },
+  {
+   "id": "q9",
+   "q": "You want to add one line to the end of notes.txt. Which one’s safe?",
+   "options": [
+    "echo \"Call Coco\" > notes.txt",
+    "rm notes.txt, and then echo \"Call Coco\" > notes.txt",
+    "cp notes.txt \"Call Coco\", and then open it to see",
+    "echo \"Call Coco\" >> notes.txt"
+   ],
+   "answer": 3,
+   "why": "Two arrows add to the end. One arrow empties the file first."
+  },
+  {
+   "id": "q10",
+   "q": "A client gives you FTP details, and wants you to upload photos every week. What do you say?",
+   "options": [
+    "“Can we use SFTP? FTP isn’t scrambled”",
+    "“Lovely”, and you start, because FTP’s the usual way",
+    "“I can only do it if you send them to me by email”",
+    "“I’ll need the root password for the whole server, too”"
+   ],
+   "answer": 0,
+   "why": "Plain FTP sends the password across the internet in the open."
+  },
+  {
+   "id": "q11",
+   "q": "You copied the photos back from a backup. How do you know that it worked?",
+   "options": [
+    "It didn’t show an error, so it must have worked",
+    "Ask Bram if he’s noticed anything",
+    "Count both folders, and open the website",
+    "Delete the backup, and see if anybody says that something’s missing"
+   ],
+   "answer": 2,
+   "why": "The same number in both, and a customer’s view of the page."
+  },
+  {
+   "id": "q12",
+   "q": "Which message asks best before a change on the live server?",
+   "options": [
+    "“Is it OK if I fix the server a bit tonight?”",
+    "The line, what it does, the way back, and when",
+    "“I found a line that works. Running it now!”",
+    "“The disk’s full, so can you please do something about it soon?”"
+   ],
+   "answer": 1,
+   "why": "They can only say yes to something that they can see."
+  }
+ ]
+}

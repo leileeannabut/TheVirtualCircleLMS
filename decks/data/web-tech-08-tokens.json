@@ -1,0 +1,1145 @@
+{
+ "title": "Web & Tech Tools 8: Passwords, Keys and Tokens",
+ "course": "Web & Tech Tools",
+ "source": "tvc-original",
+ "track": "WEB TECH TOOLS",
+ "story": {
+  "question": "Nobody gave away a password, and two-step login’s on. So how is a stranger sending emails as the bakery?",
+  "clues": [
+   "Check who’s been in, before you change anything.",
+   "A password isn’t the only thing that opens the door.",
+   "A key should open one door, for a short time.",
+   "Know every place where a key’s been, even in a picture.",
+   "First kill the key. Then tidy up."
+  ]
+ },
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Web & Tech Tools Suite · Lesson 8",
+   "title": "Free Cake for Everybody",
+   "art": {
+    "who": "bram",
+    "mood": "worried"
+   },
+   "subtitle": "Passwords, keys and tokens: a locked door, and somebody inside",
+   "blocks": [],
+   "part": "The email nobody wrote",
+   "notes": "Welcome to lesson eight. So there's an email, and it's from Night Owl Bakery. And it's got the owl on it. And it says, free cake, click here. And it's gone to everybody. And nobody at the bakery wrote it. And nobody's given away a password. And when Bram logs in, he needs a code from his phone, every time. So the door's locked. And there's somebody inside. By the end of this lesson, you'll know how to look after passwords, and keys, and tokens. You'll know what they can open, and where they should live. You'll know what to do in the first ten minutes, when one gets out. And you'll know what to do when somebody leaves the team. And you'll know how the stranger got in, and why changing the password didn't help."
+  },
+  {
+   "layout": "content",
+   "title": "It Came from Us",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "nobody-told-the-password",
+     "title": "How’s the stranger sending emails?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you how the stranger's doing it, stop and take a guess.",
+   "kicker": "The mystery"
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "How Are They Doing It?",
+   "ask": "The emails come from the bakery’s own newsletter tool. The password’s 19 letters long. The code goes to Bram’s phone.",
+   "options": [
+    {
+     "text": "Somebody guessed the password",
+     "say": "Hold on to that. But Bram’s changed it three times this morning. And the emails are still going out."
+    },
+    {
+     "text": "Somebody in the team did it",
+     "say": "Hold on to that. But there were only four of them, and one was asleep, and one was in the oven. Near the oven."
+    },
+    {
+     "text": "They came in by another door",
+     "say": "Hold on to that. But Bram says that there’s only one."
+    }
+   ],
+   "blocks": [],
+   "notes": "So how's the stranger doing it? Did somebody guess the password? Did somebody in the team do it? Or did they come in by another door? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "When somebody’s using your account, and you don’t know how, there are five things to ask."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Who’s been in?",
+      "2. What else opens the door?",
+      "3. What can it open?",
+      "4. Where’s it been?",
+      "5. How do we shut it?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. When somebody's using your account, and you don't know how, there are five things to ask. Who's been in? What else opens the door? What can it open? Where's it been? And how do we shut it? Watch the lights at the bottom of the slide.",
+   "kicker": "Web & Tech Tools, Lesson 8"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 8",
+   "title": "Three New Passwords",
+   "place": "Minnesota · Thursday, July 15, 8:20 AM",
+   "art": {
+    "who": "bram",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“I’ve changed the password,” says Bram. “Three times.” An email arrives. FREE CAKE! “Four times,” says Bram."
+    },
+    {
+     "type": "p",
+     "text": "Mia looks at who’s logged in. There’s Bram. There’s Mia. There’s nobody else."
+    }
+   ],
+   "notes": "So it's twenty past nine at night in Manila, and it's morning at the bakery, and Bram's on the phone. And he says, I've changed the password. Three times. And while he's talking, there's a little noise, and there's another email. Free cake. And he says, right, four times. And Mia says, wait. And she opens the page that shows who's been logging in. Most tools have got one. And there's Bram, in the kitchen. And there's Mia, in Manila. And there's nobody else. Nobody's been in. And nobody's tried. And that's very strange. Because if it was a stolen password, there'd be a stranger on that list. And so it isn't the password. And Bram's on his fifth one, and he's run out of pets.",
+   "say": [
+    {
+     "who": "bram",
+     "text": "I’ve changed it FOUR times!"
+    }
+   ],
+   "part": "Clue 1: Who’s been in?"
+  },
+  {
+   "layout": "content",
+   "title": "What You’ll Be Able to Do",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson, you can:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Look after passwords, two-step login and passkeys for a client",
+      "Say what an API key, a token and OAuth are, in plain words",
+      "Ask for a key that opens only what you need",
+      "Lead the first ten minutes after a leak",
+      "Take somebody’s access away, on the day that they leave"
+     ]
+    }
+   ],
+   "notes": "By the end of this lesson, you'll be able to do the following. Look after passwords, and two-step login, and passkeys for a client. Say what an A P I key is, and a token, and OAuth, in plain words. Ask for a key that only opens what you need. Lead the first ten minutes after a leak. And take somebody's access away, on the day that they leave.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Passwords, Done Properly",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Long",
+       "text": "A few random words, or whatever the manager makes"
+      },
+      {
+       "title": "Different",
+       "text": "One for each place. If one gets out, it opens one door"
+      },
+      {
+       "title": "In a password manager",
+       "text": "Not in a sheet, a chat or your head"
+      },
+      {
+       "title": "Shared through the manager",
+       "text": "The client shares access, and can take it back"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "As a VA, never ask a client to send you a password in a chat or an email."
+    }
+   ],
+   "notes": "Let's start with the front door. A good password's long. It's better to have four strange words than one short one with a dollar sign in it. And every place gets a different one. Because when a shop that you forgot about loses your password, somebody'll try it on your email, by lunchtime. And nobody can remember eighty passwords. So you don't. You use a password manager, and you remember one. And here's the part for VAs. Don't ever let a client send you a password in a chat. It sits there for years. Ask them to share it through the manager. And then they can take it back, with one click, and nobody has to have an awkward conversation.",
+   "check": {
+    "q": "A client writes, “I’ll just text you the password.” What do you say?",
+    "options": [
+     "“Great, thank you!”",
+     "“Could you share it through the password manager instead? Then you can take it back any time”",
+     "“Please send it in two halves”"
+    ],
+    "answer": 1,
+    "why": "A text stays on both phones. A shared entry can be switched off."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The Second Lock",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "stack",
+     "items": [
+      {
+       "icon": "key-round",
+       "title": "Passkey",
+       "text": "Your phone or computer proves that it’s you. There’s nothing to type, so there’s nothing to steal"
+      },
+      {
+       "icon": "smartphone",
+       "title": "App code",
+       "text": "Six numbers from an app on your phone"
+      },
+      {
+       "icon": "message-circle",
+       "title": "Text message code",
+       "text": "Better than nothing. But phone numbers can be stolen"
+      }
+     ],
+     "caption": "Every one of these is better than no second lock at all."
+    }
+   ],
+   "notes": "And then there's the second lock. It's called two-step login, or two F A. So it's something that you know, and something that you've got. And there are different kinds. A code in a text message is good. But people can steal a phone number. And a code from an app is better. And the best one's called a passkey. Your phone checks that it's you, with your face, or your finger, and then it talks to the website. And you don't type anything. So if somebody builds a fake login page, it doesn't work there. There's nothing to give them. And save your backup codes, in the password manager. Because one day, somebody's going to drop their phone in the dough.",
+   "check": {
+    "q": "Why’s a passkey hard to steal with a fake login page?",
+    "options": [
+     "It only works with the real site, and you don’t type it",
+     "It’s very long",
+     "It changes every 30 seconds"
+    ],
+    "answer": 0,
+    "why": "It belongs to the real website, and there’s no code for you to give away."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "A Fifth Password",
+   "ask": "Emails are going out. The password’s been changed four times. The login list shows only you and Bram. What does that tell you?",
+   "options": [
+    {
+     "text": "The new passwords aren’t strong enough",
+     "say": "The last one was “Waffles-Trombone-Ladder-Sock”. It’s very strong."
+    },
+    {
+     "text": "They aren’t using the password at all",
+     "say": "So stop changing it. Ask what else can send an email.",
+     "ok": true
+    },
+    {
+     "text": "The list must be broken",
+     "say": "It may be. But it’s seen you, and it’s seen Bram."
+    }
+   ],
+   "blocks": [],
+   "notes": "Emails are going out. The password's been changed four times. And the login list only shows you and Bram. So what does that tell you?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 8",
+   "title": "Machines Don’t Have Phones",
+   "place": "Minnesota · Thursday, July 15, 8:28 AM",
+   "art": {
+    "who": "sveta",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“How does the website send an email?” asks Mia. “When somebody orders. Nobody logs in, do they?”"
+    },
+    {
+     "type": "p",
+     "text": "“No,” says Sveta. “It’s got a key.” And then she says it again, slowly. “It’s got a KEY.”"
+    }
+   ],
+   "notes": "So Mia calls Sveta. And she says, when somebody orders a cake, they get an email. And it comes from the newsletter tool. So who logs in, to send it? And Sveta says, nobody. It's the website that does it. And Mia says, but there's a code. It goes to Bram's phone. And Sveta says, machines haven't got phones. They can't type in a code. So you give them a key. It's a long line of letters. And if you've got the key, you don't need the password, and you don't need the phone. You just say, send this, and it does. And then she stops. And then she says, it's got a key. And you can hear her standing up.",
+   "say": [
+    {
+     "who": "sveta",
+     "text": "It’s got a KEY."
+    }
+   ],
+   "part": "Clue 2: What else opens the door?"
+  },
+  {
+   "layout": "content",
+   "title": "Three Things That Open Doors",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Password",
+       "text": "For a person. You type it, and then there’s the second lock"
+      },
+      {
+       "title": "API key",
+       "text": "For a program. It’s one long line, and whoever’s got it can use it"
+      },
+      {
+       "title": "Token",
+       "text": "A pass, often for a short time. It says what you can do, and until when"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "An API key usually skips the password AND the code on your phone. That’s what it’s for."
+    }
+   ],
+   "notes": "So there are three things, and people mix them up. A password's for a person. You type it in, and then there's the second lock. And an A P I key's for a program. The website needs to talk to the newsletter tool, in the middle of the night, when everybody's asleep. So it's got one long line of letters, and it shows that, and it gets in. And it doesn't matter who's holding it. It's like the key to your house. It doesn't ask who you are. And a token's a pass. It's like a wristband at a festival. It lets you in, and it says what you can do. And often, it stops working after a while. And people use these words in different ways. So if you aren't sure, ask, what can it do, and when does it end?",
+   "check": {
+    "q": "Bram’s login has two-step login. Does that protect his API key?",
+    "options": [
+     "Yes, it protects everything",
+     "No. A program can use the key without the code",
+     "Only at night"
+    ],
+    "answer": 1,
+    "why": "The key’s made for programs, and they can’t type in a code from a phone."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "OAuth: The “Allow” Button",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "log-in",
+       "title": "Connect",
+       "text": "“Sign in with…”"
+      },
+      {
+       "icon": "eye",
+       "title": "Read",
+       "text": "What does it want to do?"
+      },
+      {
+       "icon": "check",
+       "title": "Allow",
+       "text": "Only if it makes sense"
+      },
+      {
+       "icon": "tag",
+       "title": "Token",
+       "text": "The app gets its own pass"
+      },
+      {
+       "icon": "trash-2",
+       "title": "Take it back",
+       "text": "In your account’s settings"
+      }
+     ],
+     "caption": "You lend a pass. You don’t hand over your password."
+    }
+   ],
+   "notes": "And you've seen this one a hundred times. An app says, connect your email. And a page opens, and it says, this app would like to read your messages. Allow? And that's called OAuth. And it's a good idea. You don't give the app your password. It gets its own pass. And you can take it back, and nothing else changes. But people press allow without reading. So read it. A calendar app wants to see your calendar. That makes sense. A calendar app wants to read, and send, and delete all your email? That doesn't. And changing your password doesn't always throw those apps out. So twice a year, you go into the settings, and you look at the list of connected apps. And you'll find one from a quiz about which cheese you are.",
+   "check": {
+    "q": "A photo-resizing app asks to “read, send and delete all your email”. What do you do?",
+    "options": [
+     "Allow it. They all ask for that",
+     "Allow it, and then change your password",
+     "Say no, and look for one that asks for less"
+    ],
+    "answer": 2,
+    "why": "It doesn’t need your email to make a photo smaller."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The Other Tokens",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "AI tokens",
+       "text": "Small pieces of text, often part of a word. AI tools count them to measure how much you’ve used. They don’t open anything"
+      },
+      {
+       "title": "Crypto tokens",
+       "text": "Digital things that people buy and sell. We don’t teach them here, and we don’t give money advice"
+      },
+      {
+       "title": "Security tokens",
+       "text": "The passes in this lesson. Keep them secret"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If a client says “token”, ask, “For logging in, for the AI tool, or something else?”"
+    }
+   ],
+   "notes": "And now a small warning, because it's the same word for three things. If somebody's talking about an AI tool, and they say, it used nine hundred tokens, that's text. The AI cuts words up into small pieces, and it counts them. And that's how they measure what you've used. It's not a secret, and it doesn't open anything. And then there are crypto tokens. Those are things that people buy and sell. And we don't teach those here, and a VA shouldn't give anybody advice about money. And then there's ours. A token that lets you in. So if a client says, can you send me the token, stop, and ask which one. Because one's a number on a bill, and one's the key to the house.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Connect Everything",
+   "ask": "Bram wants to try a free “email helper”. It asks to read, send and delete all his email, and to manage his contacts. What do you say?",
+   "options": [
+    {
+     "text": "“Let’s look for one that only needs to read, or test this one on a spare account”",
+     "say": "He finds one that only wants the calendar. It was all that he needed.",
+     "ok": true
+    },
+    {
+     "text": "“It’s free. Go on”",
+     "say": "It’s free. It’s also in his inbox, for ever."
+    },
+    {
+     "text": "“Never connect anything”",
+     "say": "Then he’ll do it at midnight, on his phone. And he won’t tell you."
+    }
+   ],
+   "blocks": [],
+   "notes": "Bram wants to try a free email helper. And it asks to read, and send, and delete all his email. So what do you say?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 8",
+   "title": "The Key Called Test",
+   "place": "Manila · Thursday, July 15, 9:32 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia opens the page with the keys. There’s only one. It’s called “test”. Somebody made it two years ago."
+    },
+    {
+     "type": "p",
+     "text": "“What can it do?” “Everything,” says Sveta. “When does it stop?” “Never,” says Sveta. “I was going to change it.”"
+    }
+   ],
+   "notes": "And so Mia goes to the settings of the newsletter tool, and there's a page that says, keys. And there's only one on it. And it's called test. And it's two years old. And it's the one that the website uses, every day. And so she asks Sveta. What can it do? And Sveta says, it can send emails. And it can read the list. And it can delete the list. It can do everything. And when does it stop? And Sveta says, never. And there's a pause. And she says, I made it on my first day. I just wanted to see if it worked. And I was going to change it. And everybody in the world has got a key called test. And it's always the one that opens everything.",
+   "say": [
+    {
+     "who": "sveta",
+     "text": "I was GOING to change it."
+    }
+   ],
+   "part": "Clue 3: What can it open?"
+  },
+  {
+   "layout": "content",
+   "title": "Scopes: Only the Doors You Need",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "key-round",
+       "title": "Full access",
+       "text": "Send, read the list, change it, delete it, see the bills. If it gets out, you lose all of that"
+      },
+      {
+       "icon": "lock",
+       "title": "Send only",
+       "text": "It can send an order email. It can’t see one customer. If it gets out, it’s a bad day, and not a bad year"
+      }
+     ],
+     "caption": "Give it what the job needs, and nothing else."
+    }
+   ],
+   "notes": "So what can a key do? That's called its scope. And when you make one, a good tool asks you. Should it send? Should it read the list? Should it delete things? And it's very easy to say yes to everything, because then it works. And that's what Sveta did. But look at what it costs. If that key gets out, somebody can send, and they can also download every customer that you've got. And if it only had send, it would still be bad. But it couldn't read the list. So you give it what the job needs, and nothing else. And there's a name for that. It's called least privilege. It's the hotel key that opens your room, and the front door, and not the kitchen.",
+   "check": {
+    "q": "A reporting tool only needs to count orders. Which access should its key have?",
+    "options": [
+     "Full access, so that it never breaks",
+     "Read orders, and nothing else",
+     "The same key as the website"
+    ],
+    "answer": 1,
+    "why": "Counting only needs reading. Then a leak can’t change or delete anything."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "An End Date, and a Name",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Name it for the job: “website-order-emails”, and not “test”",
+      "One key for each tool. Then you can switch one off, and the others still work",
+      "Give it an end date, if the tool lets you. Put a reminder in the calendar, two weeks before",
+      "Write down who made it, and who looks after it"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If a key never ends, it’s still working for people who left in 2021."
+    }
+   ],
+   "notes": "And there are three more things. Give it a name that says what it's for. Website order emails. Because one day, you'll be looking at a list of nine keys, and you'll need to know which one to kill. And if they're called test, and test two, you can't. And use one key for each tool. Don't share them. And then give it an end. Lots of tools let you choose a date. And when it ends, something stops working. So put a reminder in the calendar, two weeks before. And write down who looks after it. Because a key that never ends just keeps on working. It works for you. And it works for the man who did the website before Sveta, and nobody can remember his name.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: A Bad Key and a Good One",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad: “test”",
+       "text": "Can do: everything / Ends: never / Used by: the website, a form, and maybe something else / Made by: nobody remembers"
+      },
+      {
+       "title": "Good: “website-order-emails”",
+       "text": "Can do: send emails / Ends: in 90 days, reminder on day 76 / Used by: the order page only / Looked after by: Sveta"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "If the bad one leaks: fake emails, AND the customer list’s gone. Switch it off, and nobody knows what stops",
+      "If the good one leaks: fake emails for a few minutes. Switch it off, and only the order emails stop"
+     ]
+    }
+   ],
+   "notes": "So let's put them next to each other. The bad one's called test. It can do everything, and it never ends. The website uses it, and so does a form, and maybe something else. And now imagine that it gets out. They can send emails. And they've got every customer. And you want to switch it off, and you're frightened, because you don't know what'll stop. And so you wait. And that's the worst part. And here's the good one. You can see what it's for. It can send, and that's all. It ends in ninety days. And the order page uses it, and nothing else does. So if it gets out, you switch it off, in ten seconds. And you know just what stops. And you can sleep.",
+   "check": {
+    "q": "Why’s it dangerous if three tools share one key?",
+    "options": [
+     "It gets slower",
+     "The key gets longer",
+     "You’re afraid to switch it off, because you don’t know what’ll stop"
+    ],
+    "answer": 2,
+    "why": "One key for each tool means that you can switch it off without thinking twice."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: The Key List",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Name: (website-order-emails)\nOpens: (the newsletter tool)\nCan do: (send only)\nUsed by: (the order page)\nLives in: (password manager, entry “…”)\nLooked after by: (name)\nMade on: (date)   Ends on: (date)\nLast changed: (date)\nIf we switch it off, this stops: (order emails)\n\nNever write the key itself on this list"
+    }
+   ],
+   "notes": "And this is the list that Mia made, on Friday morning. And you can make one for every client that you ever have. One block for each key. What's it called? What does it open? What can it do? What's using it? Where does it live? And it says, in the password manager, and it says which entry. And who looks after it? When was it made, and when does it end? And then there's the best line. If we switch it off, what stops? Because at twenty to ten at night, that's the only question. And look at the bottom. Never write the key on this list. It's a list of the keys. It isn't the keys. And most clients haven't got one. So it's a lovely thing to do in your first month.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Just Give It Everything",
+   "ask": "You’re making a key so that a form can add people to the newsletter. The tool asks what the key can do. What do you choose?",
+   "options": [
+    {
+     "text": "Full access. Then it’ll work the first time",
+     "say": "It did. And it was called “test”."
+    },
+    {
+     "text": "Add contacts only, called “signup-form”, with an end date",
+     "say": "If it gets out, somebody can sign up. That’s all.",
+     "ok": true
+    },
+    {
+     "text": "Use the website’s key. It’s already there",
+     "say": "Now nobody can switch off one without the other."
+    }
+   ],
+   "blocks": [],
+   "notes": "You're making a key, so that a form can add people to the newsletter. And the tool asks what it can do. So what do you choose?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 8",
+   "title": "Where’s It Been?",
+   "place": "Minnesota · Thursday, July 15, 8:36 AM",
+   "art": {
+    "who": "coco",
+    "mood": "calm"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Has anybody ever copied it?” asks Mia. “Or sent it? Or written it down?” No. No. No."
+    },
+    {
+     "type": "p",
+     "text": "“Bram had a problem with that page last week,” says Coco. “He asked for help. He got lovely answers.”"
+    }
+   ],
+   "notes": "So where's that key been? It lives in the website's settings, and nobody can see that. And Sveta's got it in her password manager. And Mia asks everybody. Did you copy it? No. Did you send it to somebody? No. Is it on a sticky note? And everybody looks at Bram's computer, and there are eleven sticky notes, and it isn't one of those. And then Coco says, Bram had a problem with that page last week. The emails weren't going out. He asked for some help. And Mia says, who did he ask? And Coco says, oh, the bakers. There's a big group of them, online. They're very kind. He got lovely answers. And somebody even drew him an arrow.",
+   "say": [
+    {
+     "who": "coco",
+     "text": "He got LOVELY answers."
+    }
+   ],
+   "part": "Clue 4: Where’s it been?"
+  },
+  {
+   "layout": "content",
+   "title": "Where Secrets Live",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Yes: a password manager",
+       "text": "For people. Shared, and you can take it back"
+      },
+      {
+       "title": "Yes: the tool’s own secrets box",
+       "text": "Hosting and automation tools have one, often called “environment variables” or “secrets”"
+      },
+      {
+       "title": "No: the page’s code",
+       "text": "Anybody can open it in a browser"
+      },
+      {
+       "title": "No: a repository",
+       "text": "Even a private one. The history remembers"
+      },
+      {
+       "title": "No: chats, emails, sheets, tickets, screenshots",
+       "text": "They get copied, searched and kept"
+      }
+     ]
+    }
+   ],
+   "notes": "So where should a key live? There are two good places. If a person needs it, it goes in the password manager. And if a program needs it, it goes in that tool's own box for secrets. Most hosting has got one, and most automation tools have, too. It might be called secrets, or environment variables. And then there are all the bad places. In the code of a web page. Anybody can right-click, and read it. In a repository, and you know about those, because they remember. And in a chat. In an email. In a sheet that's called passwords. In a help ticket. And in a picture. And people forget about that one, because it isn't text. But somebody can read it. And so can a computer.",
+   "check": {
+    "q": "A developer needs a key for the new form. How do you send it?",
+    "options": [
+     "In the chat, and then delete it",
+     "Share it through the password manager",
+     "In a picture, so that nobody can copy it"
+    ],
+    "answer": 1,
+    "why": "You can take it back, and you can see who’s got it."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Check a Picture Before You Post It",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad",
+       "text": "The whole settings page. His own email address is blurred. The error has a red circle. Above it: “API key: EXAMPLE-KEY-NOT-REAL”"
+      },
+      {
+       "title": "Good",
+       "text": "Only the error message, cut out. And one line: “I pressed Send, and I got this. I’ve checked the address”"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Cut out the part that they need. Nothing else",
+      "2. Read every word that’s left, from the corners in",
+      "3. Cover secrets with a solid box. Blur can sometimes be undone",
+      "4. Look at tabs, the address bar and pop-ups",
+      "5. Ask: would I put this on the shop window?"
+     ]
+    }
+   ],
+   "notes": "So let's check a picture, before it goes anywhere. And here's a bad one. It's the whole page. And he was careful. He blurred his own email address. And he put a red circle round the error, so that everybody would look there. And nobody looked just above it. And it says, A P I key, and then there it is. Ours says, example key, not real. His was real. And here's the good one. It's only the error message. He's cut it out. And there's one line that says what he did. So that's the first rule. Cut out the part that they need. And then read every word that's left. And cover a secret with a solid box, and not with a blur. And then ask, would I put this on the shop window?",
+   "check": {
+    "q": "What’s the safest way to hide a secret in a screenshot?",
+    "options": [
+     "Blur it a little",
+     "Cut it out of the picture, or cover it with a solid box",
+     "Make the picture smaller"
+    ],
+    "answer": 1,
+    "why": "Blur can sometimes be undone. If it isn’t in the picture, nobody can read it."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Can You See My Screen?",
+   "ask": "You need help from a support desk. They ask for a picture of your settings page. What do you send?",
+   "options": [
+    {
+     "text": "The whole page. They’re support, so it’s fine",
+     "say": "It goes into a ticket. Nine people can open it, and it’s kept for years."
+    },
+    {
+     "text": "Only the part with the problem, with the key covered by a solid box",
+     "say": "They had all that they needed. Real support won’t ask for your key.",
+     "ok": true
+    },
+    {
+     "text": "Nothing. It’s too dangerous",
+     "say": "And now you’ve still got the problem."
+    }
+   ],
+   "blocks": [],
+   "notes": "You need help from a support desk. And they ask for a picture of your settings page. So what do you send?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 8",
+   "title": "Twenty to Ten",
+   "place": "Manila · Thursday, July 15, 9:40 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Shall I delete the picture?” asks Bram. “In a minute,” says Mia. “Sveta, switch off the key. Now.”"
+    },
+    {
+     "type": "p",
+     "text": "“The order emails will stop,” says Sveta. “I know,” says Mia. Click. It’s quiet."
+    }
+   ],
+   "notes": "And Mia's found the picture. And Bram says, oh no. Shall I delete it? And everybody wants to delete it. That's what your hands want to do. And Mia says, in a minute. Somebody's already got it. And deleting the picture doesn't take it out of their pocket. Sveta, switch off the key. And Sveta says, the order emails are going to stop. And Mia says, I know. And there's a click. And everybody looks at their phones. And nothing comes. And nothing comes. And it's very, very quiet. And it's the best quiet that they've had all night. And then Mia says, now delete the picture. And then she writes down the time, because somebody always asks.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "The KEY first. Then the picture."
+    }
+   ],
+   "part": "Clue 5: How do we shut it?"
+  },
+  {
+   "layout": "content",
+   "title": "The First Ten Minutes",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "time",
+     "items": [
+      {
+       "icon": "siren",
+       "title": "Minute 0",
+       "text": "Tell the owner and the developer. Call, and don’t type"
+      },
+      {
+       "icon": "circle-x",
+       "title": "Minute 2",
+       "text": "Switch off the key, or the token"
+      },
+      {
+       "icon": "eye",
+       "title": "Minute 4",
+       "text": "What did they do? Look at the log, and take notes"
+      },
+      {
+       "icon": "key-round",
+       "title": "Minute 6",
+       "text": "Make a new key, with less access. Put it in"
+      },
+      {
+       "icon": "trash-2",
+       "title": "Minute 9",
+       "text": "Now take down the picture or the file"
+      }
+     ],
+     "caption": "Kill the key first. Everything else can wait."
+    }
+   ],
+   "notes": "So this is the first ten minutes. And it's got an order. First, tell the owner, and the developer. And you call them. And then switch off the key. That's called revoking it. And yes, something will stop. An order email's a small thing. And then look at what the stranger did. Most tools have got a log. And write down the times, and take pictures of it. And then make a new key. And this time, it can only send. And put it where the old one was, and try it. And then, at the end, take down the picture. And if you can't switch off the key yourself, then your job's to find the person who can. So you need to know who that is. Before today.",
+   "check": {
+    "q": "A live key’s in a public place. What’s first?",
+    "options": [
+     "Delete the post or the file",
+     "Switch off the key",
+     "Write a report"
+    ],
+    "answer": 1,
+    "why": "Somebody may have copied it already. If the key’s dead, the copy’s useless."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Changing a Key When Nothing’s Wrong",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "key-round",
+       "title": "Make",
+       "text": "A new key. The old one still works"
+      },
+      {
+       "icon": "upload",
+       "title": "Put in",
+       "text": "The new one, where the old one was"
+      },
+      {
+       "icon": "check",
+       "title": "Test",
+       "text": "Send one order email"
+      },
+      {
+       "icon": "clock",
+       "title": "Wait",
+       "text": "A day. Is anybody still using the old one?"
+      },
+      {
+       "icon": "circle-x",
+       "title": "Switch off",
+       "text": "The old one"
+      }
+     ],
+     "caption": "Calm days: new one first. Bad days: old one dies first."
+    }
+   ],
+   "notes": "And there's a calm way to do it, too. Because you change keys even when nothing's wrong. Once in a while, or when somebody leaves. And it's called rotating a key. And then you do it the other way round. First you make the new one, and the old one still works. And you put the new one in. And you test it. And then you wait for a day, and you look if anybody's still using the old one. And then you switch it off. And nobody notices a thing. So remember it like this. On a calm day, the new one comes first. And on a bad day, the old one dies first. And if you get those the wrong way round, you've either got an angry client, or a happy thief.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "After the Ten Minutes",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "What could they see? Names, emails, orders? Ask the developer to check",
+      "Tell the owner in writing: what happened, when, what you’ve done, and what you don’t know yet",
+      "The owner decides what customers are told. There may be laws about it, so they should ask a professional",
+      "Customers need one clear email: what was fake, don’t click, what to do if they did",
+      "Look for a second way in: new users, new keys, new forwarding rules"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Say “we don’t know yet” when you don’t. Never guess in writing."
+    }
+   ],
+   "notes": "And then there's the rest of the day. What could they see? If the key could read the list, then you've got to think that they've read it. And write it all down for the owner. What happened, and when, and what you've done, and what you don't know yet. And then the owner decides what to tell the customers. And in lots of places, there are laws about that, and there's a clock. So they should ask somebody who knows. That isn't you. And the customers need one clear email. That wasn't us. Please don't click it. And then there's one more thing, and it's what professionals do. Look for a second way in. Did the stranger make a new user? Or a new key? Or a rule that sends your mail to somebody else? Because thieves like to leave a window open.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "When Somebody Leaves",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "On their last day, before 5:00 PM:\n1. Take them out of the password manager\n2. Close or move their own accounts, one tool at a time\n3. Sign out their phone and computer\n4. Change shared passwords that they knew\n5. Change the keys that they made or could see\n6. Check forwarding rules and connected apps\n7. Move files and ownership to somebody else\n8. Write it down: date, tool, who did it"
+    },
+    {
+     "type": "p",
+     "text": "Do it kindly, and do it for everybody. You too, when your job ends."
+    }
+   ],
+   "notes": "And most keys don't get stolen. They just never get given back. So when somebody leaves, there's a list. And it's called offboarding. You take them out of the password manager. You close their accounts, in every tool. You sign out their phone. And if there was a password that everybody shared, you change it. And you change the keys that they made, because a key doesn't know that somebody's left. And you check for mail that's being sent on. And you move their files. And you write it all down. And you do it for everybody, and you do it nicely. It isn't because you don't trust them. And one day, it'll be you. And you'll say, here's my list, could you please switch these off? And that client will tell everybody about you.",
+   "check": {
+    "q": "A developer leaves today. He made two API keys last year. What do you do about the keys?",
+    "options": [
+     "Nothing. They stop when his account’s closed",
+     "Make new ones, put them in, and switch the old ones off",
+     "Ask him to forget them"
+    ],
+    "answer": 1,
+    "why": "A key may go on working after the person’s gone. So you change it."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Delete It, Quick",
+   "ask": "At 4:00 PM, you find a real key in a public repository. It’s been there for two days. What’s first?",
+   "options": [
+    {
+     "text": "Delete the line, and commit it",
+     "say": "It’s still in the history. And somebody’s computer read it on the first day."
+    },
+    {
+     "text": "Get the key switched off, and then clean up",
+     "say": "A dead key in the history is only a strange word.",
+     "ok": true
+    },
+    {
+     "text": "Make the repository private",
+     "say": "It’s a good idea. It’s also two days late."
+    }
+   ],
+   "blocks": [],
+   "notes": "It's four o'clock, and you find a real key in a public repository. And it's been there for two days. So what's first?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "What Mia did, and your turn",
+   "title": "A Message to the Customers",
+   "ask": "Bram’s asked you to write to everybody on the list. Say that the “free cake” email wasn’t from the bakery. Ask them not to click the link. Say what to do if they already did (change that password, and watch their accounts). And say that you’ve stopped it, and who to ask. Turn all four lights green.",
+   "to": "Everybody on the list",
+   "start": "Hello, ",
+   "checks": [
+    {
+     "label": "It wasn’t from us",
+     "any": "(wasn.t|was not|not|didn.t|did not) (really )?(from|sent by|send|us|by us|write)"
+    },
+    {
+     "label": "Don’t click",
+     "any": "(don.t|do not|not to) (click|open|use)|delete (it|the|that)"
+    },
+    {
+     "label": "If they already clicked",
+     "any": "if you(.ve| have)? (already )?(click|typed|did|gave|put|enter)"
+    },
+    {
+     "label": "It’s stopped, and who to ask",
+     "any": "(stopped|switched (it )?off|closed|fixed|reply|call us|ask)[^.]*"
+    }
+   ],
+   "model": "On Thursday morning, you may have had an email from us with the title “FREE CAKE”. It wasn’t from us. Somebody used our newsletter tool without permission. Please don’t click the link, and delete the email. If you’ve already clicked it and typed in a password, change that password now, and anywhere else that you use it. And watch your bank account this week. We switched off their access at 8:41 AM, and it’s stopped. If you’re worried, reply to this email, or call the shop. I’m sorry for the trouble. There’s still cake. It isn’t free.",
+   "blocks": [],
+   "notes": "Now it's your turn. Bram's asked you to write to everybody on the list. Tell them that it wasn't from the bakery. Ask them not to click. Tell them what to do if they already did. And tell them that it's stopped, and who they can ask. Nothing that you type here is sent or saved."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 8",
+   "title": "The Answer",
+   "place": "Minnesota · Thursday, July 15, 8:45 AM",
+   "art": {
+    "who": "bram",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Last week, the emails stopped. Bram took a picture of the page, and he asked 4,000 bakers for help. He hid his own email address. He circled the error in red."
+    },
+    {
+     "type": "p",
+     "text": "Just above the circle was the key. All of it."
+    }
+   ],
+   "notes": "So here's the answer. It was a picture. Last week, the newsletters weren't going out. And Bram did a sensible thing. He asked for help. And he took a picture of the settings page, and he put it in a group, with four thousand bakers in it. And he was careful. He hid his own email address. And he put a red circle round the error. And the key was just above it. And everybody looked at the circle. And one person didn't. And with a key, you don't need a password. You don't need a code. So there was never a stranger on the list, and it didn't matter how many passwords he had. He'd locked the front door four times. And the key was on the shop window. And nobody gave it away. They just didn't see it.",
+   "say": [
+    {
+     "who": "bram",
+     "text": "I hid my EMAIL address."
+    }
+   ]
+  },
+  {
+   "layout": "content",
+   "title": "The Password Didn’t Help",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "user",
+       "title": "The front door",
+       "text": "For people: a password, and a code. Bram changed it four times"
+      },
+      {
+       "icon": "key-round",
+       "title": "The side door",
+       "text": "For programs: a key. Nobody touched it, so it still worked"
+      }
+     ],
+     "caption": "Two doors. Changing one lock doesn’t change the other."
+    }
+   ],
+   "notes": "So why didn't a new password help? Well, now you can see it. There were two doors. There's the front door, and it's for people. And it's got a password, and it's got a code. And Bram changed that lock four times. And there's a side door, and it's for programs. And it's got a key. And in most tools, the key goes on working when you change the password. It has to. Or the website would stop, every time that somebody got nervous. So when something's wrong, ask which door they're using. And shut that one. And if you aren't sure, shut all of them. The password, and the keys, and the connected apps, and everybody who's signed in. And then open them again, one at a time.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Deleting the post first",
+       "text": "Kill the key first. Then delete"
+      },
+      {
+       "title": "Changing the password, and stopping there",
+       "text": "Keys, connected apps and sign-ins, too"
+      },
+      {
+       "title": "One key for everything",
+       "text": "One for each tool, with one job"
+      },
+      {
+       "title": "Backup codes on the same phone",
+       "text": "In the password manager"
+      },
+      {
+       "title": "“I’ll change it later”",
+       "text": "Put a date on it, today"
+      },
+      {
+       "title": "Blaming the person who posted it",
+       "text": "Thank them for telling you. Or next time, they won’t"
+      }
+     ]
+    }
+   ],
+   "notes": "And these are the usual mistakes. You delete the picture, and you feel better, and the thief's still got the key. You change the password, and you stop there, and the side door's wide open. You've got one key for everything, and now you're afraid to switch it off. Your backup codes are on your phone, and your phone's in the river. And you say, I'll change it later, and it's two years later. And then there's the last one, and it's the most important. You get angry with Bram. And next time, he won't tell you. And he'll sit there, on his own, changing the password. So you say, thank you for telling me so quickly. And you mean it. Because the fastest alarm you've got is a person who isn't scared of you.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "60 minutes, with free tools. Use your own accounts and a made-up client."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Set up a free password manager. Move in three logins. Save the backup codes there",
+      "2. Turn on two-step login, or a passkey, for your email",
+      "3. Open your email’s connected apps. Remove one that you don’t use",
+      "4. In GitHub, make a fine-grained token: only your practice repo, read-only, ends in 7 days",
+      "5. Fill in the Key List for it. Don’t write the token itself",
+      "6. Revoke it. Write down the time",
+      "7. Harder: write a one-page leak plan for a made-up client. Who calls who, and who can switch off what?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check yourself: no secret on your page, or in any picture."
+    }
+   ],
+   "notes": "And now you do it for real, and some of it's for you. Set up a password manager, and put three logins in it. And turn on the second lock for your email. Because your email opens everything else. And look at your connected apps, and throw one out. And then make a key. You've got that practice repo, from lesson five. So make a token that can only read, and only that one repo, and that ends in a week. And put it on the key list, and don't write down the token. And then kill it. And now you've made one, and named one, and killed one. And then do the hard one. Write a plan, on one page. Who calls who? And who can switch off what? And take that to a client. They'll ask you where you've been.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Use a password manager, and a second lock, everywhere",
+      "A key is for a program. Whoever’s got it can use it",
+      "Give each key one job, a clear name and an end date",
+      "Secrets don’t go in code, repos, chats or pictures",
+      "In a leak: switch off the key first, then clean up",
+      "A new password doesn’t always stop keys and connected apps",
+      "When somebody leaves, their access leaves on the same day"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. Use a password manager, and a second lock, everywhere. A key is for a program. Whoever's got it can use it. Give each key one job, a clear name and an end date. Secrets don't go in code, repos, chats or pictures. In a leak: switch off the key first, then clean up. A new password doesn't always stop keys and connected apps. When somebody leaves, their access leaves on the same day.",
+   "kicker": "Wrap-Up"
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "web-tech-08-tokens",
+    "title": "The Day of the Free Cake",
+    "note": "7 graded tasks"
+   },
+   "title": "Practical: The Day of the Free Cake",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At Night Owl Bakery, a practice company, you’ll do 7 graded tasks:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Find the key that’s too strong, and say why",
+      "Put the first ten minutes in the right order",
+      "Take away access, and tell the owner what happened"
+     ]
+    }
+   ],
+   "notes": "This is your Practical. In the Skills Lab, it's Thursday morning at Night Owl Bakery. You'll read a list of keys. You'll put the first ten minutes in the right order. And you'll tell Bram what happened. Nothing that you do there is real, so you can't break anything.",
+   "part": "Practicals and Knowledge Check"
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for Web & Tech Tools 8: Passwords, Keys and Tokens. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 8",
+   "title": "One Line",
+   "place": "Minnesota · Saturday, July 17, 5:00 AM",
+   "art": {
+    "who": "bram",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The new key’s called “website-order-emails”. It can send, and it can’t do anything else. Everybody’s slept."
+    },
+    {
+     "type": "p",
+     "text": "On Saturday, the website’s down, and Sveta’s on a plane. The only way in is a black window with a blinking cursor. “It’s fine,” says Bram. “I found a line on the internet.” He presses Enter."
+    }
+   ],
+   "notes": "And so there's a new key, and it's got a proper name, and it can only do one thing. And there's a list. And there's a note on Bram's computer, and it says, would I put this on the shop window? And then it's Saturday. And it's five in the morning. And the website's down. And Sveta's on a plane, and she's asleep, over an ocean. And there's only one way in. It's a black window, with a little cursor, and it's blinking. And Mia's typing, Bram, wait. And Bram says, it's fine. I've found a line on the internet. It's very short. And he types it in, and he presses enter. And it doesn't say anything. And it doesn't ask him if he's sure. And something very big is gone. And that's lesson nine.",
+   "say": [
+    {
+     "who": "bram",
+     "text": "It’s only ONE line."
+    }
+   ]
+  }
+ ]
+}

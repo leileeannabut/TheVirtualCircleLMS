@@ -1,0 +1,1093 @@
+{
+ "title": "Web & Tech Tools 7: Python, and a Small Report You Can Trust",
+ "course": "Web & Tech Tools",
+ "source": "tvc-original",
+ "track": "WEB TECH TOOLS",
+ "story": {
+  "question": "The little program ran, and there weren’t any errors. So where did Tuesday go?",
+  "clues": [
+   "Know roughly what the answer should be, before you run it.",
+   "Everything in a CSV is text, even the money.",
+   "Read it line by line, and follow it by hand.",
+   "Run it on a copy. Ask who wrote it, and what they told it.",
+   "Count what went in, and count what came out."
+  ]
+ },
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Web & Tech Tools Suite · Lesson 7",
+   "title": "Where’s Tuesday?",
+   "art": {
+    "who": "bram",
+    "mood": "worried"
+   },
+   "subtitle": "Python: a little program, a very good week, and a very bad report",
+   "blocks": [],
+   "part": "The day that disappeared",
+   "notes": "Welcome to lesson seven. So Bram's got a little program. It's in Python, and it adds up his week. And it ran, and there weren't any errors. And it says that the bakery made two hundred and fifteen dollars. In a week. And Bram's gone very quiet, and he's looking at the price of ovens, and then he's closing the page. But there was a wedding on Tuesday. Everybody was there. By the end of this lesson, you'll know what Python's for. You'll be able to read a small script, line by line. You'll be able to make a little report from a sheet of orders. You'll know how to run it safely, and how to use code that an AI wrote. And you'll know where Tuesday went."
+  },
+  {
+   "layout": "content",
+   "title": "A Very Bad Week",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "where-did-tuesday-go",
+     "title": "Where did Tuesday go?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you where Tuesday went, stop and take a guess.",
+   "kicker": "The mystery"
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Where Did Tuesday Go?",
+   "ask": "The report says $215. There’s nothing for Tuesday. But on Tuesday, they sold a wedding cake with four floors.",
+   "options": [
+    {
+     "text": "Nobody wrote it down",
+     "say": "Hold on to that. But Mia can see it in the sheet. It’s row 3."
+    },
+    {
+     "text": "The program can’t add",
+     "say": "Hold on to that. But it added up Monday, and Thursday, and Friday. It was right every time."
+    },
+    {
+     "text": "The program left it out",
+     "say": "Hold on to that. But wouldn’t it say something, if it did?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So where did Tuesday go? Did nobody write it down? Can't the program add? Or did it leave it out? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "When a script gives you an answer that feels wrong, there are five things to ask."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. What should the answer be?",
+      "2. What goes in?",
+      "3. What does it do, line by line?",
+      "4. Where did it come from?",
+      "5. What did it leave out?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. When a script gives you an answer that feels wrong, there are five things to ask. What should the answer be? What goes in? What does it do, line by line? Where did it come from? And what did it leave out? Watch the lights at the bottom of the slide.",
+   "kicker": "Web & Tech Tools, Lesson 7"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 7",
+   "title": "Two Hundred and Fifteen Dollars",
+   "place": "Minnesota · Monday, July 12, 7:40 AM",
+   "art": {
+    "who": "bram",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“$215,” says Bram. “I’ll have to tell Coco that we can’t have the oven.”"
+    },
+    {
+     "type": "p",
+     "text": "“Bram,” says Mia, “how much was the wedding cake?” He thinks. “A thousand,” he says. “A bit more.”"
+    }
+   ],
+   "notes": "So it's Monday morning, and Bram's reading his report. And it says, total, two hundred and fifteen dollars. And he says, I'll have to tell Coco that we can't have the oven. And he's already written the email. And Mia says, wait. How much was the wedding cake? And Bram thinks. And he says, a thousand. A bit more. And Mia says, so the week's got to be more than a thousand, hasn't it? And Bram looks at the screen, and he looks at Mia. And he says, but it's a computer. And she says, I know. And it's very quick. But you don't have to be a programmer to know that two hundred isn't more than a thousand.",
+   "say": [
+    {
+     "who": "bram",
+     "text": "But it’s a COMPUTER."
+    }
+   ],
+   "part": "Clue 1: What should the answer be?"
+  },
+  {
+   "layout": "content",
+   "title": "What You’ll Be Able to Do",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson, you can:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Say what Python’s good for, and what it isn’t",
+      "Read a small script: variables, lists, loops, “if” and functions",
+      "Make a report from a CSV, and prove that it’s right",
+      "Run a script safely, on a copy",
+      "Use code that AI wrote, and check it like a professional"
+     ]
+    }
+   ],
+   "notes": "By the end of this lesson, you'll be able to do the following. Say what Python's good for, and what it isn't. Read a small script. Make a report from a C S V, and prove that it's right. Run a script safely, on a copy. And use code that an AI wrote, and check it like a professional.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "What Python’s For",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "repeat",
+       "title": "Good at",
+       "text": "The same job, many times. Adding up 40 sheets. Renaming 300 photos. Cleaning a messy list"
+      },
+      {
+       "icon": "hand",
+       "title": "Not so good at",
+       "text": "A job that you do once. Anything that needs a decision. Anything that a formula does in one cell"
+      }
+     ],
+     "caption": "If you do it by hand every Monday, and it’s boring, think of Python."
+    }
+   ],
+   "notes": "So Python's a language, and it's a friendly one. You can nearly read it out loud. And people use it for big things, like science, and AI. But for you, it's for boring things. It's for the job that you do every Monday. You open forty sheets, and you add them up. You've got three hundred photos, and they've all got silly names. You've got a list, and somebody's typed the phone numbers in nine different ways. And it's not for everything. If you only do it once, do it by hand. And if one formula in a sheet can do it, use the formula. A good VA knows which tool's the small one.",
+   "check": {
+    "q": "Which job’s the best one for a Python script?",
+    "options": [
+     "Writing one thank-you card",
+     "Deciding who gets a refund",
+     "Joining 40 daily order files into one, every month"
+    ],
+    "answer": 2,
+    "why": "It’s the same dull job many times, and it doesn’t need a decision."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Guess First, Then Run",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Before you run it, write down a rough answer: “More than $1,000”",
+      "Write down how many rows should go in: 5",
+      "Then run it",
+      "If the answer’s far away, the script’s wrong, or your guess is. Find out which"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "A number with no guess next to it is only a number. You’ll believe anything."
+    }
+   ],
+   "notes": "And here's a habit that'll save you, more than any code will. Guess first. Before you run it, you write down roughly what you think. It doesn't have to be good. There was a wedding, so it's more than a thousand. And write down how many rows there are. Five. And then you run it. And if it says two hundred and fifteen, you don't say, oh, that's sad. You say, hmm. One of us is wrong. And then you go and find out which one. Because if you don't guess first, you'll believe anything. It's on a screen, and it's got a dollar sign. And we all believe a dollar sign.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "It’s a Computer",
+   "ask": "The script says $215. Your rough guess was “more than $1,000”. What do you do?",
+   "options": [
+    {
+     "text": "Send the report. The computer’s better at sums",
+     "say": "It’s very good at sums. Nobody’s asked it if it did all of them."
+    },
+    {
+     "text": "Change the total to $1,000, so that it looks right",
+     "say": "Now there are two wrong numbers."
+    },
+    {
+     "text": "Stop. Find out which of you is wrong, before anybody reads it",
+     "say": "It takes ten minutes. And somebody gets an oven.",
+     "ok": true
+    }
+   ],
+   "blocks": [],
+   "notes": "The script says two hundred and fifteen. And your guess was, more than a thousand. So what do you do?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 7",
+   "title": "Row Three",
+   "place": "Manila · Monday, July 12, 9:00 PM",
+   "art": {
+    "who": "mia",
+    "mood": "calm"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia opens the file that the script reads. There are five orders. Row 3 says Tuesday, wedding cake, $1,240."
+    },
+    {
+     "type": "p",
+     "text": "“It’s here,” she says. “Somebody wrote it down. Coco even put the dollar sign.”"
+    }
+   ],
+   "notes": "So Mia opens the file. It's only a small one. There's a top line, with the names of the columns. Day, item, total. And then there are five orders. And there's the rye bread, and the cinnamon buns. And then there's Tuesday. Wedding cake, one thousand, two hundred and forty. So it's there. Somebody did write it down. It was Coco, and she's very neat, and she put the dollar sign, and she put the comma in. And the other ones were put in by the order page, and they're just plain numbers. Twenty-four. Sixty. And Mia looks at them, one under the other. And she thinks, that one's wearing a hat.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "It’s HERE. It’s row three."
+    }
+   ],
+   "part": "Clue 2: What goes in?"
+  },
+  {
+   "layout": "content",
+   "title": "A CSV Is a Very Plain Sheet",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "day,item,total\nMon,Rye bread,24\nMon,Cinnamon buns,60\nTue,Wedding cake,\"$1,240\"\nThu,Birthday cake,95\nFri,Cookies,36"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The first line’s the names of the columns",
+      "A comma means “next column”",
+      "If there’s a comma inside a value, it needs quotes round it"
+     ]
+    }
+   ],
+   "notes": "And this is what's in the file. It's called a C S V. And that's short for comma separated values. It's a sheet with everything taken off. There aren't any colors, and there aren't any formulas. It's just words, and commas. And each comma means, next column. And nearly every tool in the world can save one. So look at Tuesday. There's a comma inside the money. So it's got quotes round it, and that says, this is all one thing. And without those quotes, you'd get a dollar one in one box, and two hundred and forty in the next. And that's a different disaster. Save it from a sheet, and the quotes get put in for you.",
+   "check": {
+    "q": "Why does \"$1,240\" have quotes round it in the file?",
+    "options": [
+     "The comma’s part of the number, and not a new column",
+     "It’s a very large number",
+     "Coco was quoting somebody"
+    ],
+    "answer": 0,
+    "why": "A comma usually means “next column”. The quotes say that this one doesn’t."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Variables and Lists",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "shop = \"Night Owl\"      # text\nprice = 4.5             # a number\norders = [24, 60, 95]   # a list\n\norders[0]        # 24. It counts from 0\nlen(orders)      # 3\nsum(orders)      # 179"
+    },
+    {
+     "type": "p",
+     "text": "After a # is a note for people. There’s no “let”, and there’s no semicolon."
+    }
+   ],
+   "notes": "And now some Python. A variable's a jar with a label, just like in lesson six. And there's no let, and there's no semicolon. It's tidier. And there's a new one here. It's got square brackets, and it's a list. Three numbers, in order. And if you want the first one, you ask for number zero. I know. It counts from zero. Nearly every language does. And you get used to it, and then you start to do it in shops. And L E N is short for length, so it says how many there are. And sum adds them up. A hundred and seventy-nine. And after the hash sign, that's a note for people.",
+   "check": {
+    "q": "orders = [24, 60, 95]. What is orders[1]?",
+    "options": [
+     "24",
+     "60",
+     "95"
+    ],
+    "answer": 1,
+    "why": "It counts from zero, so number 1 is the second one."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Everything in a CSV Is Text",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "\"24\" + \"60\"                 # \"2460\"\nfloat(\"24\") + float(\"60\")   # 84.0\nfloat(\"$1,240\")            # an error"
+    },
+    {
+     "type": "list",
+     "items": [
+      "float() says “read this as a number”. It can have a decimal point",
+      "It understands 24, and 24.50, and −24",
+      "It doesn’t understand a dollar sign, or a comma, or the word “free”"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "It looks like money to you. To Python, it’s six characters."
+    }
+   ],
+   "notes": "And you remember the twenty-one cakes. Well, here it is again. When Python reads a C S V, everything that comes out is text. So twenty-four and sixty is two thousand, four hundred and sixty. And if you want a number, you have to say so. And in Python, you say float. It's a funny word. It means a number that can have a decimal point. And float's fine with twenty-four. It's fine with twenty-four fifty. It's fine with minus twenty-four, and that's how you write a refund. But give it a dollar sign, or a comma, and it stops. It doesn't say, oh, I know what you mean. It says, that isn't a number. And it's right. It's wearing a hat.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Look Before You Run",
+   "ask": "A client sends you a CSV of 900 orders. What do you look at first?",
+   "options": [
+    {
+     "text": "The colors",
+     "say": "There aren’t any. It’s a CSV."
+    },
+    {
+     "text": "The names of the columns, the number of rows, and a few odd ones in the money column",
+     "say": "Sort it by the total. The strange ones go to the top, or to the bottom.",
+     "ok": true
+    },
+    {
+     "text": "Nothing. Just run the script",
+     "say": "It’ll give you an answer. It always gives you an answer."
+    }
+   ],
+   "blocks": [],
+   "notes": "A client sends you a C S V, with nine hundred orders in it. So what do you look at first?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 7",
+   "title": "Read It to Me",
+   "place": "Minnesota · Monday, July 12, 8:30 AM",
+   "art": {
+    "who": "sveta",
+    "mood": "happy",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“I can’t read Python,” says Mia. “Yes, you can,” says Sveta. “Read it to me. Just say what it says.”"
+    },
+    {
+     "type": "p",
+     "text": "“For row in… rows,” says Mia. “So, for every row… do this?” “See?” says Sveta."
+    }
+   ],
+   "notes": "And Mia calls Sveta. And she says, I've got the script here. But I can't read Python. And Sveta says, yes, you can. Read it to me. Just say what it says, out loud. And Mia feels a bit silly. And she says, total equals zero. So it starts with nothing. For row in rows. So, for every row, do this. Total equals total plus. So it adds it on. And then she stops. And she says, oh. And Sveta says, see? And it's true. You can't write a poem in Spanish after one afternoon. But you can read a menu. And most scripts are menus. And Mia reads the next line, and she says, what's try?",
+   "say": [
+    {
+     "who": "sveta",
+     "text": "Just say what it SAYS."
+    }
+   ],
+   "part": "Clue 3: What does it do, line by line?"
+  },
+  {
+   "layout": "content",
+   "title": "A Loop: For Every Row, Do This",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "orders = [24, 60, 95]\ntotal = 0\nfor order in orders:\n    total = total + order\nprint(total)      # 179"
+    },
+    {
+     "type": "list",
+     "items": [
+      "“for” says: take them one at a time",
+      "The four spaces matter. They say what’s inside the loop",
+      "print() shows you the answer"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "If you put spaces before print, it’s inside the loop, and it prints three times."
+    }
+   ],
+   "notes": "This is the heart of it. It's called a loop. So there's a list, with three orders in it. And there's a total, and it starts at nothing. And then, for order in orders. And that means, take them, one at a time. And for each one, do the part that's been pushed in. And those four spaces matter. In Python, the spaces are the grammar. They say what's inside the loop, and what isn't. And so it goes round three times, and it adds each one on. And then it comes out, and it prints the total. Once. And if somebody puts four spaces in front of print, it prints every time it goes round. And you'd be surprised how often that's the whole bug.",
+   "check": {
+    "q": "What do the four spaces before a line mean?",
+    "options": [
+     "Nothing. They only make it pretty",
+     "The line belongs to the loop above it",
+     "The line’s a note for people"
+    ],
+    "answer": 1,
+    "why": "Python uses the spaces to know what’s inside the loop."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Follow It by Hand",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You don’t need a computer for this. Take a piece of paper, and be the loop."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Start: total is 0",
+      "Round 1: order is 24. Total is 0 + 24 = 24",
+      "Round 2: order is 60. Total is 24 + 60 = 84",
+      "Round 3: order is 95. Total is 84 + 95 = 179",
+      "No more orders. Print 179"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Bad version: “total = order”, with no “total +”. Round 3 says 95. It only remembers the last one."
+    }
+   ],
+   "notes": "And here's how you check a loop. You do it by hand. Take a piece of paper, and you be the computer. Start with nothing. The first time round, the order's twenty-four, so the total's twenty-four. The second time, it's sixty, and that makes eighty-four. And the third time, it's ninety-five, and that makes a hundred and seventy-nine. And there aren't any more. So you print it. And now look at the bad one. Somebody's written, total equals order. And they forgot the, total plus. So each time, it throws away the old one. And at the end it says ninety-five. And there's no error. It's just the last order, and it's wearing a sign that says total.",
+   "check": {
+    "q": "The last line of a script says the total is 95. The orders were 24, 60 and 95. What’s probably wrong?",
+    "options": [
+     "It kept only the last order",
+     "It added them twice",
+     "The file was empty"
+    ],
+    "answer": 0,
+    "why": "The total’s the same as the last order, so each round threw the old one away."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "If, and Functions",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "def is_big(amount):\n    return amount >= 100\n\nfor order in orders:\n    if is_big(order):\n        print(\"Call them:\", order)"
+    },
+    {
+     "type": "list",
+     "items": [
+      "“def” makes a recipe, with a name",
+      "“>=” means “this, or more”",
+      "“if” does the next part only when it’s true"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "With 24, 60 and 95, nothing’s printed. That’s right. And it looks just like “broken”."
+    }
+   ],
+   "notes": "And two more, and you've met them both before. Def makes a function. It's a recipe, with a name. This one's called, is big. And you give it an amount, and it says true if it's a hundred or more. And then there's the loop, and inside it, there's an if. If it's big, print, call them. So with these three orders, what does it print? Nothing. None of them's a hundred. So it runs, and it finishes, and the screen's empty. And that's the right answer. And it looks just like something that's broken. So good scripts say something, even when there's nothing. They say, no big orders this week. And you can ask for that.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Off by One",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "rows = [\"Mon\", \"Tue\", \"Thu\", \"Fri\"]\n\nfor i in range(1, len(rows)):\n    print(rows[i])      # Tue, Thu, Fri"
+    },
+    {
+     "type": "list",
+     "items": [
+      "range(1, 4) gives 1, 2, 3. It starts at 1, and it stops before 4",
+      "But the list counts from 0. So Monday’s gone",
+      "Ask for the first row and the last row, every time you check"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Bad: “range(1, len(rows))”. Better: “for row in rows”. It can’t miss one."
+    }
+   ],
+   "notes": "And this is the famous one. It's called, off by one. Somebody wants to go through the list, so they say, start at one. And that's what anybody would say. But the list starts at zero. So it misses Monday. And there's no error. And the end's a bit strange, too. Range one to four gives you one, two, three. It stops before it gets to the four. So when you check a report, always look at the first row, and the last row. Those are the two that go missing. And there's a better way to write it. For row in rows. And then it can't miss one. So is that what happened to Tuesday? Well, no. Tuesday's in the middle.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "The Last Day of the Month",
+   "ask": "A monthly report’s nearly right, but it’s always a bit low. Every total you check by hand is fine, until you get to the 31st. What do you think?",
+   "options": [
+    {
+     "text": "It’s off by one. It stops before the last day",
+     "say": "You look, and it says range(1, 31). That gives 1 to 30.",
+     "ok": true
+    },
+    {
+     "text": "Nobody buys bread on the 31st",
+     "say": "They do. They buy it for the 1st."
+    },
+    {
+     "text": "It’s close enough",
+     "say": "It’s twelve days a year. Well, seven."
+    }
+   ],
+   "blocks": [],
+   "notes": "A monthly report's nearly right, but it's always a bit low. And every day's fine, until you get to the thirty-first. So what do you think?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 7",
+   "title": "It Was Very Polite",
+   "place": "Minnesota · Monday, July 12, 8:45 AM",
+   "art": {
+    "who": "bram",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Who wrote the script?” asks Mia. “An AI,” says Bram. “It was very polite.”"
+    },
+    {
+     "type": "p",
+     "text": "“And what did you ask it for?” Bram finds the message. “Add up my orders. And please, NO MORE ERRORS.”"
+    }
+   ],
+   "notes": "So now Mia wants to know where it came from. Who wrote it? And Bram says, an AI did. It was very polite. And he's proud of himself, and he should be. And Mia says, and what did you ask it for? And so Bram finds the message. And the first one says, add up my orders. And it gave him a script. And he ran it, and there was a lot of red. So he wrote back. And he was tired, and it was late, and he wrote, please, no more errors. And he put it in capital letters. And it said, of course. Here's a version that won't show any errors. And it didn't. And that's just what he asked for. And Mia reads that line twice.",
+   "say": [
+    {
+     "who": "bram",
+     "text": "Please. NO MORE ERRORS."
+    }
+   ],
+   "part": "Clue 4: Where did it come from?"
+  },
+  {
+   "layout": "content",
+   "title": "Run It Safely",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "files",
+       "title": "Copy",
+       "text": "Copy the file. Work on the copy"
+      },
+      {
+       "icon": "eye",
+       "title": "Read",
+       "text": "Does it delete, send or overwrite?"
+      },
+      {
+       "icon": "list-ordered",
+       "title": "Five rows",
+       "text": "Try a tiny file first"
+      },
+      {
+       "icon": "activity",
+       "title": "Run",
+       "text": "Look at what comes out"
+      },
+      {
+       "icon": "files",
+       "title": "All of it",
+       "text": "Still on the copy"
+      }
+     ],
+     "caption": "A script does what it says, very fast. So give it something that you can lose."
+    }
+   ],
+   "notes": "Here's how you run a script, and still sleep. First, make a copy. Never point it at the only one. And then read it, and look for three words. Does it delete anything? Does it send anything? Does it write over a file? If it does, stop, and ask somebody. And then try it on five rows, because you can check five rows by hand. And then you run it on everything. And where do you run it? You can put Python on your own computer, from python dot org. Or you can use a notebook in your browser, and there are free ones. But don't put a client's customers into a free website, unless the client's said yes. Use made-up rows to learn.",
+   "check": {
+    "q": "You’ve been given a script that tidies a client’s folder of photos. What do you do first?",
+    "options": [
+     "Run it, and see",
+     "Copy the folder, and read the script for “delete” or “overwrite”",
+     "Ask for a newer script"
+    ],
+    "answer": 1,
+    "why": "If it goes wrong on a copy, you’ve lost nothing."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Reading a Python Error",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Traceback (most recent call last):\n  File \"report.py\", line 5, in <module>\n    total = total + float(row[\"total\"])\nValueError: could not convert string to float: '$1,240'"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Read the LAST line first. It wanted a number, and it got '$1,240'",
+      "Then look up. It’s line 5 of report.py",
+      "Bad: “Make the error go away.”",
+      "Good: “One total has a dollar sign and a comma. Please clean it first, and tell me if there’s one that you can’t read.”"
+     ]
+    }
+   ],
+   "notes": "And this is the red that Bram saw, on the first night. And it was the best thing that happened to him all week. So you read it from the bottom. Value error. Could not convert string to float. And string's just a word for text. So it wanted a number, and it got a dollar sign, one comma two forty. And then you look up, and it says, line five. So it's told you what, and it's told you where. It's even shown you the wedding cake. And now there are two things that you can say. You can say, make the error go away. And it will. Or you can say, clean the money first, and tell me if there's one that you can't read. An error's a friend with a loud voice.",
+   "check": {
+    "q": "Where do you start reading a Python error?",
+    "options": [
+     "At the last line",
+     "At the first line",
+     "In the middle"
+    ],
+    "answer": 0,
+    "why": "The last line says what went wrong. The lines above say where."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: Ask AI for a Small Script",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "I need a short Python script. I’m a beginner.\nFile: a CSV with these columns: (day, item, total)\nThree sample rows, made up: (paste them, with one odd one)\nDo this: (add up the totals)\nIf a row can’t be read: don’t skip it quietly. Print it\nAt the end, print: rows read, rows added, rows with a problem, total\nDon’t: delete, send, or change the original file\nUse only what comes with Python\nExplain each line in simple English\nFor my three rows, the right answer is: (…)"
+    }
+   ],
+   "notes": "So here's how you ask. You can copy this one. You say what the file looks like, and you give it three rows. And make them up. Never paste in a client's real customers. And put an odd one in there, on purpose. And say what you want. And then comes the line that Bram didn't have. If a row can't be read, don't skip it quietly. Print it. And ask for the counts. How many did you read, and how many did you add? And say what it mustn't do. And then the last line's my favorite. You tell it the right answer, for your three rows. So you've both got something to check. And then you still check it. It's very polite, and it's sometimes wrong, and it sounds just the same.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "pip and Virtual Environments",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "package",
+       "title": "pip",
+       "text": "Gets extra tools that other people have made. “pip install (name)”. Check the spelling, because there are fakes"
+      },
+      {
+       "icon": "folder",
+       "title": "Virtual environment",
+       "text": "A separate little room for one project’s tools, so that two projects don’t fight. “python -m venv .venv”"
+      }
+     ],
+     "caption": "You may never need these. But you’ll hear the words."
+    },
+    {
+     "type": "callout",
+     "text": "For a small CSV report, you don’t need either. “csv” comes with Python."
+    }
+   ],
+   "notes": "And there are two words that you'll hear, so here they are, in plain English. Python comes with a lot of tools. And other people have made more. And pip's how you get them. You write, pip install, and the name. And be careful with the spelling, because some people put up a bad one, with nearly the same name. And then there's a virtual environment. And it sounds like a space film. It's just a folder. It's a separate little room for one project's tools. Because this project needs the old version, and that one needs the new one, and if you put them in the same room, they'll fight. And for a small report from a C S V, you don't need any of it.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "No More Errors",
+   "ask": "Your script stops with an error about one strange row. You ask AI for help. What do you ask for?",
+   "options": [
+    {
+     "text": "“Make it stop showing errors”",
+     "say": "And it stops. And so does Tuesday."
+    },
+    {
+     "text": "“Write it again, but better”",
+     "say": "It’s longer now. It’s got the same problem, and a picture of a cake."
+    },
+    {
+     "text": "“This row breaks it. Clean the dollar sign, and print any row that you still can’t read”",
+     "say": "You’ve told it what’s wrong, and you’ve asked to be told.",
+     "ok": true
+    }
+   ],
+   "blocks": [],
+   "notes": "Your script stops, and there's an error about one strange row. So what do you ask for?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 7",
+   "title": "Five In, Four Out",
+   "place": "Manila · Monday, July 12, 10:15 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia counts. There are five orders in the file. She asks Sveta for one more line in the script: how many did you add?"
+    },
+    {
+     "type": "p",
+     "text": "It runs. “Total: 215. Added: 4.”"
+    }
+   ],
+   "notes": "And so Mia does the thing that she always does now. She counts. There are five orders in the file. And so she says to Sveta, can we ask it how many it added up? And Sveta sends her one small line. And it goes in, on the copy. And they run it. And it says, total, two hundred and fifteen. And then it says, added, four. And nobody says anything. And five take away four's one. It's a very small number. And it's a wedding cake with four floors, and a little bride on the top. And Mia says, it knew. It knew that it left one out. And Sveta says, yes. And it didn't say? And Sveta says, no. We told it not to.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Five in. FOUR out."
+    }
+   ],
+   "part": "Clue 5: What did it leave out?"
+  },
+  {
+   "layout": "content",
+   "title": "“Try” and “Except”",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "try:\n    total = total + float(row[\"total\"])\nexcept ValueError:\n    pass"
+    },
+    {
+     "type": "list",
+     "items": [
+      "try: have a go at this",
+      "except ValueError: and if it isn’t a number…",
+      "pass: …do nothing. Say nothing. Go on to the next one"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "“except” is fine. “except… pass” is a smoke alarm with the battery taken out."
+    }
+   ],
+   "notes": "So these are the four lines that Mia couldn't read. Try. It means, have a go at this. Add it on. And then, except. And that means, and if it goes wrong, don't stop. Do this. And what's the this? It's pass. And pass means, do nothing. Don't add it. Don't write it down. Don't tell anybody. Just go on to the next one. Now, try and except are good. Professionals use them every day. You don't want the whole report to stop, because of one funny row. But you want to know. And when it says except, and then pass, that's a smoke alarm with the battery taken out. It's very quiet. And it's quiet in a fire, too.",
+   "check": {
+    "q": "In somebody’s script, you see “except:” and then “pass”. What do you ask?",
+    "options": [
+     "“Who finds out when a row’s skipped?”",
+     "“Is this Java?”",
+     "Nothing. It’s only four lines"
+    ],
+    "answer": 0,
+    "why": "It hides every problem, so you need a count, or a list of what was skipped."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: The Report That Tells You",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "import csv\ndef to_number(text):\n    return float(text.replace(\"$\", \"\").replace(\",\", \"\"))\ntotal = 0\nadded = 0\nproblems = []\nwith open(\"orders-copy.csv\", newline=\"\") as f:\n    for row in csv.DictReader(f):\n        try:\n            total = total + to_number(row[\"total\"])\n            added = added + 1\n        except ValueError:\n            problems.append(row[\"item\"])\nprint(\"Total:\", total)\nprint(\"Added:\", added, \"Problems:\", problems)"
+    }
+   ],
+   "notes": "And this is the good one. And you can read nearly all of it now. Import C S V. That gets the tool that reads the file. And then there's a little recipe, and it takes off the dollar sign, and it takes out the comma. So the wedding cake can take its hat off. And then we start with nothing. And we open the copy. And for every row, have a go. Add on the total, and count one more. And if it can't, put the name of that item on a list of problems. And at the end, say three things. The total. How many you added. And what you couldn't read. And it's only fifteen lines. And it never keeps a secret.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The Same File, Twice",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The bad script says",
+       "text": "Total: 215.0"
+      },
+      {
+       "title": "The good script says",
+       "text": "Total: 1455.0 / Added: 5 Problems: []"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "By hand: 24 + 60 + 1,240 + 95 + 36 = 1,455. They match",
+      "[] is an empty list. So there weren’t any problems",
+      "Now add a row with no total: “Sat,Gift card,”",
+      "It says: Added: 5 Problems: ['Gift card']. Ask Coco, and don’t guess"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Count in, count out. 6 rows in the file = 5 added + 1 problem."
+    }
+   ],
+   "notes": "And so they ran them both, on the same file. And the bad one says, two hundred and fifteen. And that's all that it says. And the good one says, one thousand, four hundred and fifty-five. And it added five, and there are two little brackets with nothing in them. And that means, no problems. And Mia does it by hand, and it's the same. And then she's clever. She puts in a broken one, on purpose. There's a gift card, and it hasn't got a total. And it says, added five, problems, gift card. So it works when it's happy, and it works when it's not. And five and one's six. And there are six rows. And that's how you prove it.",
+   "check": {
+    "q": "The file has 200 rows. The script says: Added 197, Problems 2. What do you do?",
+    "options": [
+     "Send it. It’s nearly all of them",
+     "Find the missing one, because 197 + 2 is 199",
+     "Add 1 to the count"
+    ],
+    "answer": 1,
+    "why": "Every row has to be somewhere. One isn’t added, and it isn’t on the list."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "One Percent",
+   "ask": "The good script says: Added 297, Problems: 3. The client wants the report in ten minutes. What do you do?",
+   "options": [
+    {
+     "text": "Send the total. 1% doesn’t matter",
+     "say": "One of the three was the wedding."
+    },
+    {
+     "text": "Look at the three. Fix what you can, and name what you can’t in the report",
+     "say": "Two were typed with a dollar sign. The third was “free”. And you’ve said so.",
+     "ok": true
+    },
+    {
+     "text": "Delete the three rows, so that there aren’t any problems",
+     "say": "“Problems: 0.” It’s true now. It’s also terrible."
+    }
+   ],
+   "blocks": [],
+   "notes": "The good script says, added, two hundred and ninety-seven. Problems, three. And the client wants it in ten minutes. So what do you do?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "What Mia did, and your turn",
+   "title": "Tell Bram About Tuesday",
+   "ask": "Write to Bram. The real total is $1,455, and not $215. Say why: the wedding cake ($1,240) was left out, because of the dollar sign and the comma. Say how you checked it: 5 rows in the file, and 5 added. And say what happens next time: the script prints any row that it can’t read. Turn all four lights green.",
+   "to": "Bram",
+   "start": "Hello Bram, ",
+   "checks": [
+    {
+     "label": "The real total",
+     "any": "1,?455"
+    },
+    {
+     "label": "What was left out, and why",
+     "any": "(wedding|1,?240|tuesday)"
+    },
+    {
+     "label": "How you checked it",
+     "any": "(5|five) (rows|orders|added|in)|by hand|count"
+    },
+    {
+     "label": "What happens next time",
+     "any": "(next time|from now|now (it|the script)|(it|script)(.ll| will| now)? (print|tell|show|list)s?)"
+    }
+   ],
+   "model": "Good news. The week was $1,455, and not $215. The script left out the wedding cake on Tuesday. It was typed as $1,240, with a dollar sign and a comma, and the script couldn’t read that as a number, so it skipped it and didn’t say anything. I’ve checked the new total by hand. There are five orders in the file, and five were added. From now on, the script prints any order that it can’t read, so we’ll know. Please don’t send that email about the oven yet.",
+   "blocks": [],
+   "notes": "Now it's your turn. Write to Bram. Tell him the real total. Tell him what was left out, and why. Tell him how you checked it, because he's believed a number once already. And tell him what happens next time. Nothing that you type here is sent or saved."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 7",
+   "title": "The Answer",
+   "place": "Minnesota · Monday, July 12, 9:30 AM",
+   "art": {
+    "who": "bram",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The wedding cake was typed as $1,240. The dollar sign and the comma made it text. The script couldn’t read it, so it skipped it. And it didn’t say so, because Bram had asked for no more errors."
+    },
+    {
+     "type": "p",
+     "text": "$1,455. “It’s the best week of the year,” says Bram."
+    }
+   ],
+   "notes": "So here's the answer. It was the dollar sign, and it was the comma. The other orders were plain numbers. And Coco typed the wedding cake in by hand, and she did it beautifully. And the script looked at it, and it said, that's not a number. And the first time, it told him. It was red, and it was loud, and it said, one comma two forty. And Bram said, no more errors. And so the next one did just what he asked. It got to Tuesday, and it couldn't read it, and it went on to Thursday, and it didn't say a word. He didn't ask for a right answer. He asked for a quiet one. And it's one thousand, four hundred and fifty-five dollars. And there's going to be an oven.",
+   "say": [
+    {
+     "who": "bram",
+     "text": "It’s the BEST week of the year!"
+    }
+   ]
+  },
+  {
+   "layout": "content",
+   "title": "Make It a Monday Habit",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "cycle",
+     "items": [
+      {
+       "icon": "files",
+       "title": "Copy",
+       "text": "This week’s file"
+      },
+      {
+       "icon": "lightbulb",
+       "title": "Guess",
+       "text": "More or less than last week?"
+      },
+      {
+       "icon": "activity",
+       "title": "Run",
+       "text": "Read all of what it prints"
+      },
+      {
+       "icon": "list-checks",
+       "title": "Count",
+       "text": "Added + problems = rows"
+      },
+      {
+       "icon": "send",
+       "title": "Send",
+       "text": "The total, and what’s missing"
+      }
+     ],
+     "caption": "A script’s only useful if somebody checks it, every time."
+    }
+   ],
+   "notes": "And this is what it looks like when it's a habit. Every Monday, you make a copy of this week's file. And you make a guess. Is it more than last week, or less? And then you run it, and you read everything that it says. Not just the last line. And then you count. What was added, and what was a problem, and is that all of the rows? And then you send it. And you say what's missing, if something is. It takes five minutes. And it used to take Bram an hour, with a calculator, and a cup of tea that went cold. So that's what you're selling. It isn't Python. It's an hour, every Monday, and a number that he can trust.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "“No errors, so it’s right”",
+       "text": "Count in, and count out"
+      },
+      {
+       "title": "Running it on the only copy",
+       "text": "Copy first. Always"
+      },
+      {
+       "title": "Pasting real customers into AI",
+       "text": "Make up three rows"
+      },
+      {
+       "title": "Mixing tabs and spaces",
+       "text": "Four spaces, every time"
+      },
+      {
+       "title": "“except: pass”",
+       "text": "Print what you skipped"
+      },
+      {
+       "title": "A script for a job you do once",
+       "text": "Do it by hand. Go home early"
+      }
+     ]
+    }
+   ],
+   "notes": "And here are the usual mistakes. There weren't any errors, so you say that it's right. And now you know better. You run it on the only copy, and it was the wrong script. You paste a client's customers into an AI tool, with their addresses. Don't. Make up three rows, and it works just as well. You use a tab in one line, and spaces in the next, and Python gets very upset. Four spaces. You hide the problems. And then there's the last one, and it's the one that clever people do. You spend five hours writing a script, for a job that takes ten minutes, and you only do it once. It's fun. But don't send anybody the bill.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "60 minutes. Use free Python from python.org, or a free notebook in your browser. Every row’s made up."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. In a text editor, type the five orders from this lesson. Save it as orders-copy.csv",
+      "2. Write your guess: the total, and the rows",
+      "3. Type the good script, and not paste it, so that the spaces are real. Save it as report.py, in the same folder",
+      "4. Run it. You want 1455.0, and 5 added",
+      "5. Add two rows: one with no total, and one refund, −24. Guess again. Run it again",
+      "6. Harder: print a separate total for each day"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check yourself: 1431.0, Added: 6, Problems: one. And it matches your paper."
+    }
+   ],
+   "notes": "And now you do it for real. It takes about an hour. You type in the five orders, and you save them. And you write down your guess. And then you type the script. Don't paste it. If you paste it from a slide, the spaces can be the wrong kind, and Python won't like them. And typing it's how you learn to see it. And then you run it, and you want one thousand, four hundred and fifty-five. And then you break it. Put in a gift card with no total, and a refund of minus twenty-four. And now you want one thousand, four hundred and thirty-one, and six added, and one problem. Use a normal minus sign. And keep it all in one folder. The file, the script, and half a page that says how you know that it's right. And that's what you show a client.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Python’s good for dull jobs that you do again and again",
+      "Guess first. Then run it",
+      "Everything in a CSV is text, until you make it a number",
+      "A loop does the same thing for every row. Follow it by hand",
+      "Run it on a copy, and read AI’s code before you trust it",
+      "An error’s useful. Don’t ask for silence",
+      "Count what went in, and what came out"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. Python's good for dull jobs that you do again and again. Guess first. Then run it. Everything in a CSV is text, until you make it a number. A loop does the same thing for every row. Follow it by hand. Run it on a copy, and read AI's code before you trust it. An error's useful. Don't ask for silence. Count what went in, and what came out.",
+   "kicker": "Wrap-Up"
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "web-tech-07-python",
+    "title": "Bram’s Monday Report",
+    "note": "7 graded tasks"
+   },
+   "title": "Practical: Bram’s Monday Report",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At Night Owl Bakery, a practice company, you’ll do 7 graded tasks:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Read a small script, and say what it prints",
+      "Find what a report left out, and prove it",
+      "Ask AI for a script, and check it properly"
+     ]
+    }
+   ],
+   "notes": "This is your Practical. In the Skills Lab, you'll look after Bram's Monday report. You'll read a small script. You'll find what it left out. And you'll tell Bram, so that he believes you. Nothing that you do there is real, so you can't break anything.",
+   "part": "Practicals and Knowledge Check"
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for Web & Tech Tools 7: Python, and a Small Report You Can Trust. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 7",
+   "title": "Free Cake for Everybody",
+   "place": "Manila · Thursday, July 15, 9:00 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The oven’s been ordered. Bram’s drawn a picture of it."
+    },
+    {
+     "type": "p",
+     "text": "Then Mia gets an email from Night Owl Bakery. “FREE CAKE! Click here.” She didn’t write it. Bram didn’t. And nobody’s given away a password."
+    }
+   ],
+   "notes": "And so the oven's ordered, and Bram's drawn a picture of it, and it's on the wall. And the report comes out every Monday, and it tells them everything. And then, on Thursday night, Mia gets an email. And it's from Night Owl Bakery. And it's got their owl on it. And it says, free cake, click here. And she thinks, that's nice. And then she thinks, wait. I write those. And she didn't write it. And Bram didn't, and Coco didn't. And so she looks at who's logged in, and there's nobody there but them. And nobody's given away a password. And there's a code on Bram's phone every time. And it's gone to everybody on the list. So that's the next lesson. And hurry up, because there's another one going out.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "I write those. And I DIDN’T write this."
+    }
+   ]
+  }
+ ]
+}

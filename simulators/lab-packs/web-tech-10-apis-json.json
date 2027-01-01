@@ -1,0 +1,250 @@
+{
+ "title": "Find the Missing Drivers",
+ "skill": "Reading JSON, status codes, requests and docs, paging, and clear problem notes",
+ "minutes": 25,
+ "brief": "It’s Monday at Night Owl Bakery. You look after the link to Hopalong Couriers. Some bookings worked, some didn’t, and somebody has to read the answers. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Who fixes it?",
+   "prompt": "Five answers came back this morning. Who has to do something?",
+   "points": 14,
+   "buckets": [
+    "Us: fix the request",
+    "The account’s owner: the key",
+    "Them: wait, then report"
+   ],
+   "items": [
+    {
+     "text": "400 {\"error\": \"boxes must be a number\"}",
+     "bucket": 0,
+     "why": "We sent the wrong kind of value."
+    },
+    {
+     "text": "401 {\"error\": \"Key has expired\"}",
+     "bucket": 1,
+     "why": "Bram’s account, so Bram makes a new one."
+    },
+    {
+     "text": "500 {\"error\": \"Internal error\"}, on every booking since 9:02",
+     "bucket": 2,
+     "why": "All of them, and we changed nothing."
+    },
+    {
+     "text": "404 for /v1/delivery/D-5512. The docs say /v1/deliveries/",
+     "bucket": 0,
+     "why": "The address is wrong."
+    },
+    {
+     "text": "403 {\"error\": \"This key can’t cancel\"}",
+     "bucket": 1,
+     "why": "Ask if this tool should be able to do that."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Read the answer",
+   "prompt": "Find the four facts that Coco needs.",
+   "points": 16,
+   "source": {
+    "title": "The answer: 200 OK",
+    "text": "{\n  \"delivery_id\": \"D-5590\",\n  \"accepted\": true,\n  \"customer\": {\n    \"name\": \"Mr. Lund\",\n    \"address\": { \"street\": \"9 Alder St\", \"city\": \"Elm Falls\" }\n  },\n  \"items\": [\n    { \"name\": \"Rye\", \"qty\": 2 },\n    { \"name\": \"Poppy rolls\", \"qty\": 12 }\n  ],\n  \"driver\": null,\n  \"total_boxes\": 3\n}"
+   },
+   "fields": [
+    {
+     "label": "What’s the delivery ID?",
+     "kind": "text",
+     "accept": [
+      "D-5590",
+      "D5590",
+      "5590"
+     ],
+     "why": "With an ID, there’s a real booking."
+    },
+    {
+     "label": "What’s items[1].name?",
+     "kind": "text",
+     "accept": [
+      "Poppy rolls",
+      "poppy roll"
+     ],
+     "why": "Lists start at 0."
+    },
+    {
+     "label": "How many boxes in all?",
+     "kind": "number",
+     "accept": [
+      "3"
+     ],
+     "why": "total_boxes."
+    },
+    {
+     "label": "Who’s the driver? (type the name, or: not set)",
+     "kind": "text",
+     "accept": [
+      "not set",
+      "null",
+      "nobody",
+      "none",
+      "no one",
+      "not yet"
+     ],
+     "why": "null: nobody’s been chosen yet. It isn’t an error."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check it against the docs",
+   "prompt": "The docs say: name (text, required), phone (text, required), boxes (number, required), pickup_time (text, required, like 2027-10-11T15:00), notes (text, optional). Mark every line that’ll cause trouble.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "\"name\": \"Ada Brook\",",
+     "bad": false,
+     "why": "Right name, right type."
+    },
+    {
+     "text": "\"Phone\": \"555-0119\",",
+     "bad": true,
+     "why": "A capital P. It’s a different box."
+    },
+    {
+     "text": "\"boxes\": \"2\",",
+     "bad": true,
+     "why": "With quotes, it’s text. They want a number."
+    },
+    {
+     "text": "\"pickup_time\": \"2027-10-11T15:00\",",
+     "bad": false,
+     "why": "Just like the example."
+    },
+    {
+     "text": "\"notes\": null,",
+     "bad": false,
+     "why": "It’s optional, and it’s empty. That’s usually fine."
+    },
+    {
+     "text": "\"gift\": false,",
+     "bad": true,
+     "why": "It isn’t in the docs. They may ignore it, so nobody will know that it’s a gift. And there’s a comma after the last line."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Test a new API",
+   "prompt": "You’ve got docs, a test key and a live key. Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Find the address, the key’s header and the limits in the docs",
+    "Send a GET with the test key",
+    "Copy the docs’ example POST, and send it with no changes",
+    "Put in your own made-up order, and change one thing at a time",
+    "Leave out a required field, and read the error",
+    "Ask the owner to say yes, swap to the live key, and check one real booking by its ID"
+   ],
+   "why": "Look first, then copy, then change, then break it, then go live."
+  },
+  {
+   "type": "choose",
+   "title": "Only fifty?",
+   "prompt": "Bram asks how many deliveries there were in September. The answer has 50 in the list, \"total\": 131 and \"next_page\": 2. What do you tell him?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“50. I counted them.”",
+     "best": false,
+     "feedback": "You counted one page."
+    },
+    {
+     "text": "“131. I’ll get all three pages, and check that they add up.”",
+     "best": true,
+     "feedback": "50 + 50 + 31 = 131."
+    },
+    {
+     "text": "“181.”",
+     "best": false,
+     "feedback": "The 50’s already inside the 131."
+    },
+    {
+     "text": "“The API’s broken, so nobody knows.”",
+     "best": false,
+     "feedback": "It told you, just under the list."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "What’s the next step?",
+   "prompt": "Match each thing that happened to what you do.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "429, with Retry-After: 60",
+     "right": "Wait for a minute, then go slower"
+    },
+    {
+     "left": "A POST got no answer",
+     "right": "GET, and see if it’s already there"
+    },
+    {
+     "left": "200, but \"id\": null",
+     "right": "Read the body for the reason"
+    },
+    {
+     "left": "The same event_id, twice",
+     "right": "Do the work only once"
+    },
+    {
+     "left": "The key was in a screenshot",
+     "right": "Have it replaced, and the old one switched off"
+    }
+   ],
+   "why": "Look at what you’ve been told, before you send anything again."
+  },
+  {
+   "type": "write",
+   "title": "Write to Hopalong",
+   "prompt": "Since 8:00 this morning, Central time, 3 of 11 bookings came back 200 with \"accepted\": false and \"message\": \"zip is not served\". The zip is the same for all three: 55999. It worked for the same zip on Friday (D-5561). Nothing’s changed at Night Owl. Write to support.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says what came back, and how many",
+     "points": 7,
+     "keywords": [
+      "3 of 11",
+      "three",
+      "accepted",
+      "false",
+      "not served",
+      "200"
+     ]
+    },
+    {
+     "criterion": "Gives the zip, and one that worked",
+     "points": 7,
+     "keywords": [
+      "55999",
+      "D-5561",
+      "friday"
+     ]
+    },
+    {
+     "criterion": "Says what hasn’t changed, and asks for something clear",
+     "points": 6,
+     "keywords": [
+      "nothing",
+      "could you",
+      "please",
+      "can you"
+     ]
+    }
+   ],
+   "model": "Hello, this is Mia from Night Owl Bakery. Since 8:00 AM Central today, 3 of our 11 bookings came back with 200, but inside it says \"accepted\": false, \"zip is not served\". All three are for zip 55999. On Friday, a booking to the same zip was accepted: D-5561. Nothing has changed on our side. Could you check if 55999 is still on your list, please, and tell us by noon? I’ve put the three request bodies with this, without the key and the customers’ details. Thank you, Mia"
+  }
+ ],
+ "lesson": "web-tech-10-apis-json",
+ "pass": 80
+}

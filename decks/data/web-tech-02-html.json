@@ -1,0 +1,1231 @@
+{
+ "title": "Web & Tech Tools 2: HTML You Can Read & Safely Change",
+ "course": "Web & Tech Tools",
+ "source": "tvc-original",
+ "track": "WEB TECH TOOLS",
+ "story": {
+  "question": "The new order page is beautiful. And Mr. Lund, who’s ordered cinnamon rolls for nine years, asks for forty of IMG 4471. Why?",
+  "clues": [
+   "Tags come in pairs. What you open, you close.",
+   "A heading’s a label, not big letters.",
+   "A link needs a place to go, and words that make sense alone.",
+   "Look first. Copy it. Change one thing. Look again.",
+   "A picture with no words is a hole in the page."
+  ]
+ },
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Web & Tech Tools Suite · Lesson 2",
+   "title": "Forty of IMG 4471",
+   "art": {
+    "who": "mrlund",
+    "mood": "happy"
+   },
+   "subtitle": "HTML: the page is beautiful, so why’s he asking for a number?",
+   "blocks": [],
+   "part": "The number",
+   "notes": "Welcome back to Night Owl. The website's alive, and there's a new order page. And everybody loves it. And then a man who's ordered cinnamon rolls for nine years calls, and he asks for forty of I M G, four four seven one. And he isn't joking. And nobody in the bakery knows what it is. This lesson's about H T M L. It's what every web page is made of, and it looks a lot scarier than it is. You won't have to build a whole website. But you'll be able to read a page, and find the mistake, and change it without breaking anything. By the end of this lesson, you'll know what the tags mean. You'll know how to look behind a page. You'll know how to change it safely. And you'll know what Mister Lund was asking for."
+  },
+  {
+   "layout": "content",
+   "title": "Forty of What?",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "forty-of-what",
+     "title": "Why’s he asking for a number?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you why, stop and take a guess.",
+   "kicker": "The mystery"
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Why’s He Asking for a Number?",
+   "ask": "Coco’s looking at the page. Every roll’s got a photo, a name and a button. There isn’t a number anywhere.",
+   "options": [
+    {
+     "text": "He’s on the wrong website",
+     "say": "Hold on to that. But he read her the phone number, and it’s ours."
+    },
+    {
+     "text": "He’s having a little joke",
+     "say": "Hold on to that. He does like a joke. But he sounds a bit worried now."
+    },
+    {
+     "text": "His page isn’t the same as hers",
+     "say": "Hold on to that. It’s one page. So how could it be different?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So why's he asking for a number? Is he on the wrong website? Is he having a little joke? Or is his page different from hers? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It’s Wednesday. Mr. Lund’s still on the phone, and he’s being very patient."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. What’s a page made of?",
+      "2. What’s a heading, really?",
+      "3. Where does the button go?",
+      "4. How do you look behind it?",
+      "5. What’s IMG 4471?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. It's Wednesday, and Mister Lund's still on the phone, and he's being very patient about it. There are five clues. What's a page made of? What's a heading, really? Where does the button go? How do you look behind it? And what's I M G, four four seven one?",
+   "kicker": "Web & Tech Tools, Lesson 2"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 2",
+   "title": "Everything’s Shouting",
+   "place": "Minnesota · Wednesday, April 7, 9:30 AM",
+   "art": {
+    "who": "coco",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“It was ONE word,” says Coco. “I only wanted ‘fresh’ to be bold.”"
+    },
+    {
+     "type": "p",
+     "text": "And now half of the page is bold. The prices are bold. The opening hours are bold. The bit about nuts is bold."
+    }
+   ],
+   "notes": "So Mia opens the page. And before she can look for a number, she says, Coco, why's it shouting? And Coco says, it was one word. I only wanted one word to be bold. I wanted fresh. And now it's fresh, and the rolls, and the prices, and the opening hours. And the bit about nuts. All of it's bold, right down to the bottom. And Mia looks behind the page. And she finds the word fresh, and there's a little thing in front of it, and it says, start being bold. And she looks for the other one. The one that says, stop. And it isn't there. So the page is doing just what it was told. It's been told to start. And nobody's ever told it to stop.",
+   "say": [
+    {
+     "who": "coco",
+     "text": "It was ONE word!"
+    }
+   ],
+   "part": "Clue 1: What’s a page made of?"
+  },
+  {
+   "layout": "content",
+   "title": "What You’ll Be Able to Do",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson, you can:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Read the common tags, and say what each one does",
+      "Find and fix a tag that’s never been closed",
+      "Build a clean section, with headings, links and a list",
+      "Look behind a page with the browser’s own tools",
+      "Write words for a picture, for people who can’t see it"
+     ]
+    }
+   ],
+   "notes": "By the end of this lesson, you'll be able to do the following. Read the common tags, and say what each one does. Find and fix a tag that's never been closed. Build a clean section, with headings, and links, and a list. Look behind a page, with the browser's own tools. And write words for a picture, for people who can't see it.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Tags Are Labels",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "tag",
+       "title": "<strong>",
+       "text": "Start being bold"
+      },
+      {
+       "icon": "file-text",
+       "title": "fresh",
+       "text": "Your words"
+      },
+      {
+       "icon": "tag",
+       "title": "</strong>",
+       "text": "Stop. See the little line?"
+      }
+     ],
+     "caption": "Open, words, close. That’s nearly all of it."
+    },
+    {
+     "type": "p",
+     "text": "HTML doesn’t do sums, and it doesn’t think. It puts labels on words, so the browser knows what each bit is."
+    }
+   ],
+   "notes": "A web page is just words, with labels on them. The labels are called tags. This one's called strong, and it makes things bold. There's one in front, and it says, start. Then there are your words. And there's one behind, with a little line in it, and it says, stop. Open, words, close. And that's nearly all of it. H T M L doesn't do sums, and it doesn't think. It only says, this bit's a heading, and this bit's a link. And if you forget to close one, it just keeps going.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The Ones You’ll Meet",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "<h1> to <h6>",
+       "text": "Headings, big to small"
+      },
+      {
+       "title": "<p>",
+       "text": "A paragraph"
+      },
+      {
+       "title": "<strong>",
+       "text": "Important. It looks bold"
+      },
+      {
+       "title": "<a>",
+       "text": "A link"
+      },
+      {
+       "title": "<ul> and <li>",
+       "text": "A list, and each thing in it"
+      },
+      {
+       "title": "<img>",
+       "text": "A picture. There’s nothing inside, so it isn’t closed"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "You don’t have to learn them. You have to recognise them."
+    }
+   ],
+   "notes": "Here are the ones that you'll meet. H one to H six are headings. P's a paragraph. Strong means that it's important, and it looks bold. A's a link, and don't ask me why it's an A. U L's a list, and L I's each thing in the list. And I M G's a picture. And that one's different, because there's nothing inside it. So you don't have to close it. And you don't have to learn these. You only have to recognise them, like faces. You'll see them every day, and after a week, you'll just know them.",
+   "check": {
+    "q": "Half a page turns italic after a small change. What’s the likely cause?",
+    "options": [
+     "A tag was opened, and never closed",
+     "The internet’s slow",
+     "The pictures are too big"
+    ],
+    "answer": 0,
+    "why": "It was told to start. Nobody’s told it to stop."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Boxes Inside Boxes",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "<div class=\"product\">\n  <h3>Cinnamon roll</h3>\n  <p>Six for <strong>$18</strong></p>\n</div>"
+    },
+    {
+     "type": "list",
+     "items": [
+      "A div is a plain box. It groups things together",
+      "A class is a name tag on a box, so CSS can find it",
+      "Close the inside one first: <strong> closes before <p> does",
+      "Delete one </div>, and everything under it can jump to the wrong place"
+     ]
+    }
+   ],
+   "notes": "Real pages look a bit more like this. There's a thing called a div. It's just a box. It doesn't look like anything, and it holds other things together. This one's got a name on it, class equals product, and that's so the styles can find it. And inside, there's a heading, and a paragraph, and inside that, there's a price that's bold. So they're boxes inside boxes. And there's one rule. You close the inside one first. The price closes, and then the paragraph closes, and then the big box closes. And look at the spaces in front of the lines. They don't do anything. They're there so that a person can see what's inside what. So if your whole page has jumped to the left, look for an end div that's gone. Somebody's tidied it up.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Coco’s One Word",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "✗ Before\n<p>Everything’s <strong>fresh<strong> today.</p>\n<p>Six rolls, $18</p>"
+    },
+    {
+     "type": "callout",
+     "text": "✓ After\n<p>Everything’s <strong>fresh</strong> today.</p>\n<p>Six rolls, $18</p>"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The bold starts at “fresh”, so the mistake’s there, or just before it",
+      "The second tag had no little line, so it said “start” again",
+      "One character fixed the whole page"
+     ]
+    }
+   ],
+   "notes": "So here's what Mia did. And this is how you find it, every time. You don't read the whole page. You look for the place where it starts to go wrong. Everything above fresh is fine, and everything after it is bold. So the mistake's right there. And she reads it slowly. Strong. Fresh. Strong. And the second one doesn't have a little line in it. So Coco did close it, or she thought so. She just told it to start again. So Mia puts in one character. One. And then she looks at the whole page, right down to the nuts. And everybody's stopped shouting.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "HTML Is What, CSS Is How",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "tag",
+       "title": "HTML",
+       "text": "This is a heading. This is a list"
+      },
+      {
+       "icon": "palette",
+       "title": "CSS",
+       "text": "Headings are navy blue, and this big"
+      }
+     ],
+     "caption": "Same words. One says what it is, and one says how it looks."
+    },
+    {
+     "type": "callout",
+     "text": "h2 { color: navy; font-size: 28px; }\n.product { padding: 16px; }"
+    },
+    {
+     "type": "p",
+     "text": "The first line changes every h2. The second changes every box with the class “product”. So a small change there can be a big change everywhere."
+    }
+   ],
+   "notes": "And there's a second language, and it's called C S S. H T M L says what a thing is. C S S says how it looks. So let's read these two lines. The first one says, for every H two, make it navy, and make the letters twenty-eight big. The second one starts with a dot, and that means a class. So for everything that's called product, leave some space inside it. So first it says who, and then it says what. And look how small it is. It's one line, and it changes every heading on the site. And that's lovely, and it's dangerous. So if you want to change one word, that's H T M L, and it stays where you put it. And if you want to change a colour everywhere, that's C S S. And you ask the developer first, until you're sure.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Find the Mistake",
+   "ask": "Which of these will make the rest of the page bold?",
+   "options": [
+    {
+     "text": "<strong>fresh</strong> rolls",
+     "say": "That one’s fine. It starts, and it stops."
+    },
+    {
+     "text": "<strong>fresh<strong> rolls",
+     "say": "Look at the second one. There’s no little line. It says “start” twice.",
+     "ok": true
+    },
+    {
+     "text": "fresh rolls",
+     "say": "No tags at all. It’s just some rolls."
+    }
+   ],
+   "blocks": [],
+   "notes": "Look at these three. Which one will make the rest of the page bold? Look very closely at the second tag.",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 2",
+   "title": "It Starts With the Nuts",
+   "place": "Minnesota · Wednesday, April 7, 9:50 AM",
+   "art": {
+    "who": "mrlund",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“I usually jump from heading to heading,” says Mr. Lund. “It’s faster. But on your page, there’s only one. It says, ‘May contain nuts.’”"
+    },
+    {
+     "type": "p",
+     "text": "Coco looks at her page. There are six big titles on it."
+    }
+   ],
+   "notes": "So the bold's fixed, and Mister Lund's still there. He's made himself a coffee. And he says, can I tell you something? I usually jump from heading to heading. It's faster. But on your page, there's only one heading. And it says, may contain nuts. And Coco looks at her screen. And there are six big titles on it. There's Rolls. There's Bread. There's Cakes. They're huge. They're orange. And she says, he can't miss them! And Mia writes that down, just the way he said it. He jumps from heading to heading. And there's only one.",
+   "say": [
+    {
+     "who": "mrlund",
+     "text": "There’s only one heading. It says, ‘May contain NUTS.’"
+    }
+   ],
+   "part": "Clue 2: What’s a heading, really?"
+  },
+  {
+   "layout": "content",
+   "title": "Headings Are a Table of Contents",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "stack",
+     "items": [
+      {
+       "icon": "file-text",
+       "title": "h1",
+       "text": "Order from Night Owl"
+      },
+      {
+       "icon": "files",
+       "title": "h2",
+       "text": "Rolls"
+      },
+      {
+       "icon": "tag",
+       "title": "h3",
+       "text": "Cinnamon, cardamom"
+      },
+      {
+       "icon": "phone",
+       "title": "h2",
+       "text": "Collect your order"
+      }
+     ],
+     "caption": "Read only the headings. Does it still make sense?"
+    },
+    {
+     "type": "p",
+     "text": "One h1 for the page. Then h2 for each part, and h3 inside it. Don’t skip a step."
+    }
+   ],
+   "notes": "Think of it as the list at the front of a book. There's one H one, and that's the name of the page. Then there's an H two for each part. And there's an H three inside that, if you need it. And you don't skip one, because then it sounds like something's missing. And here's a nice test. Read only the headings, and nothing else. Does it still make sense? If it does, then it works for a person who's in a hurry. And it works for search. And it works for Mister Lund.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Six Big Titles",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "✗ Before: it looks like a title\n<p><strong style=\"font-size:40px\">Rolls</strong></p>\n<h2>May contain nuts</h2>"
+    },
+    {
+     "type": "callout",
+     "text": "✓ After: it IS a title\n<h1>Order from Night Owl</h1>\n<h2>Rolls</h2>\n<p><strong>May contain nuts</strong></p>"
+    },
+    {
+     "type": "p",
+     "text": "Coco made words big. Somebody else made the nuts a heading, to get them bold. So the page thought that it was all about nuts."
+    }
+   ],
+   "notes": "So this is what was behind it. Coco typed the word rolls, and she made it bold, and forty big. And to her, it's a heading. But read what it says. It says P, so it's a paragraph. It's just some words. They're large words. And the line about nuts? Somebody wanted that to be bold, so they chose heading two, from the little menu, because it looked nice. So the page thinks that the most important thing in this bakery is nuts. And underneath is how Mia leaves it. There's one H one, and it's the name of the page. Rolls is an H two. And the nuts are a paragraph, and they're bold, because they really are important. They're just not a title. A heading isn't a size. It's a label.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Lists and Tables",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "<table>\n  <tr><th>Box</th><th>Price</th></tr>\n  <tr><td>6 rolls</td><td>$18</td></tr>\n</table>"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "A real list",
+       "text": "<ul>, with an <li> for each thing. Not dashes that you’ve typed"
+      },
+      {
+       "title": "A table",
+       "text": "tr’s a row, th names a column, td’s one box"
+      },
+      {
+       "title": "Never",
+       "text": "A table to make things line up. That’s CSS’s job"
+      }
+     ]
+    }
+   ],
+   "notes": "Lists and tables are the same idea. If it's a list, make it a real list, and don't type six little dashes. Because then the page can say, this is a list, and there are six things. And a table's for facts that have rows and columns. Look at this one. T R's a row. T H is the name of a column, so that's box, and price. And T D's one box with something in it. So when Mister Lund gets to eighteen dollars, his phone can say, price, eighteen dollars. And you don't use a table to push things to the right. People did that for years. It was a dark time.",
+   "check": {
+    "q": "You want a line of text to look bigger. It isn’t a title. What do you use?",
+    "options": [
+     "A style (CSS)",
+     "An h1, because it’s the biggest",
+     "A table with one box"
+    ],
+    "answer": 0,
+    "why": "A heading’s for titles. Looks are for CSS."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "The Sunday Page",
+   "ask": "Coco’s making a page for Sunday brunch. She wants “Opening Hours” to be a title for the second part. What does she choose?",
+   "options": [
+    {
+     "text": "Bold, and size 32",
+     "say": "It’ll look right. And it’ll be just some words."
+    },
+    {
+     "text": "Heading 2",
+     "say": "It’s a new part of the page, and now the page knows it, too.",
+     "ok": true
+    },
+    {
+     "text": "Heading 1, because it’s important",
+     "say": "There’s one of those already. It’s the name of the page."
+    }
+   ],
+   "blocks": [],
+   "notes": "Coco's making a page for Sunday brunch. And she wants opening hours to be the title of the second part. So what does she choose?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 2",
+   "title": "Click Here",
+   "place": "Minnesota · Wednesday, April 7, 10:15 AM",
+   "art": {
+    "who": "mrlund",
+    "mood": "calm",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Then I asked for all the links,” says Mr. Lund. “There are twelve. Would you like to hear them?”"
+    },
+    {
+     "type": "p",
+     "text": "“Click here. Click here. Click here,” he says. “One of them went nowhere at all. I pressed it nine times.”"
+    }
+   ],
+   "notes": "And Mister Lund says, so then I asked for all the links. There are twelve. Would you like to hear them? And Coco says, yes, please. And he says, click here. Click here. Click here. Click here. And Coco puts her hand over her eyes. And he says, and there are eight more, and they all say the same. And then he says, and the last one doesn't go anywhere. I pressed it nine times. I thought that it was me. And it isn't him. Mia looks behind the button, and it says, go to. And then there's a little hash sign. And that means, I'll fill this in later. It was three weeks ago.",
+   "say": [
+    {
+     "who": "mrlund",
+     "text": "Click here. Click here. CLICK here."
+    }
+   ],
+   "part": "Clue 3: Where does the button go?"
+  },
+  {
+   "layout": "content",
+   "title": "Inside a Link",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "<a href=\"/order/rolls\">Order cinnamon rolls</a>"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "href",
+       "text": "Where it goes"
+      },
+      {
+       "title": "The words",
+       "text": "What people see, and hear"
+      },
+      {
+       "title": "href=\"#\"",
+       "text": "Nowhere. Somebody meant to come back"
+      },
+      {
+       "title": "No href",
+       "text": "It looks like a link, and it isn’t one"
+      }
+     ]
+    }
+   ],
+   "notes": "Here's a link, from behind. It starts with A. Then there's a word, H ref. That's where it goes. Then there are the words that people see. And then it closes. And if you see a little hash sign, and nothing else, it goes nowhere. It means that somebody was going to finish it. It's one of the most common broken buttons there is. And it looks perfect. It's orange, and it's got a nice round corner. So you can't see it by looking. You have to press it.",
+   "check": {
+    "q": "A button looks perfect, and nothing happens when you press it. What do you check first?",
+    "options": [
+     "The href: where does it go?",
+     "The colour",
+     "The size of the words"
+    ],
+    "answer": 0,
+    "why": "It may be empty, or only “#”."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Five Places a Link Can Go",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "href=\"/hours\"        a page on this site\nhref=\"https://ovenly.example\"        another site\nhref=\"#rolls\"        a part of this page, with id=\"rolls\"\nhref=\"mailto:hi@nightowl.example\"        an email\nhref=\"tel:+16515550142\"        a phone call"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Forget the “https://”, and the browser looks for that page on your site",
+      "A link that opens a new tab should say so in its words",
+      "On a phone, a “tel:” link calls when you tap it"
+     ]
+    }
+   ],
+   "notes": "And there are five places that a link can go. It can go to a page on your own website, and then it's short, and it starts with a slash. It can go to another website, and then it needs all of it, with the H T T P S at the front. If you forget that bit, the browser looks for it on your own site, and you'll get a four oh four. It's a very common one. It can go to a part of the same page. That's a hash sign, with a name after it, and somewhere on the page, there's something with that name. It can open an email. And it can call a number. And for a bakery, that last one's worth more than all the others. Somebody's standing in the snow, and they tap it, and it rings.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Words That Work Alone",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "x",
+       "title": "Before",
+       "text": "“Click here.” “Read more.” “Here.”"
+      },
+      {
+       "icon": "check",
+       "title": "After",
+       "text": "“Order cinnamon rolls.” “See Sunday hours.”"
+      }
+     ],
+     "caption": "Read only the links. Do you know where each one goes?"
+    },
+    {
+     "type": "p",
+     "text": "Then test every link in five minutes: press it on a computer and a phone, go all the way to the last step, and try it with only the Tab and Enter keys."
+    }
+   ],
+   "notes": "And then there are the words. Click here isn't forbidden, it just doesn't say anything. Because lots of people don't read the sentence before it. They jump from link to link. And then it's twelve doors, and there's nothing on any of them. So write where it goes. Order cinnamon rolls. See Sunday hours. And it's better for everybody. And then test them. Press every one, on a computer and on a phone. Go all the way to the last step. And then put your mouse away, and use the tab key, and enter. Can you still get there? Because some people can't use a mouse. And tell the client before you do a test order. Or somebody will get up at three in the morning, and bake it.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Name the Button",
+   "ask": "The button goes to the page where cafés can order every week. What should it say?",
+   "options": [
+    {
+     "text": "“Click here”",
+     "say": "There are twelve of those already."
+    },
+    {
+     "text": "“Set up a weekly café order”",
+     "say": "You know what’s behind the door before you open it.",
+     "ok": true
+    },
+    {
+     "text": "“Submit”",
+     "say": "To whom? And what happens to you then?"
+    }
+   ],
+   "blocks": [],
+   "notes": "There's a button, and it goes to the page where cafés can order every week. So what should it say?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 2",
+   "title": "The X-Ray",
+   "place": "Minnesota · Wednesday, April 7, 10:40 AM",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“How are you DOING that?” asks Coco. Mia’s changed the title on the page to “Hello, Coco.”"
+    },
+    {
+     "type": "p",
+     "text": "“Is that live?” Coco’s gone white. “No,” says Mia. “It’s only on my screen.”"
+    }
+   ],
+   "notes": "And Coco's watching Mia's screen. And she says, how are you doing that? Because Mia clicked on the page with the other button, and she chose inspect. And now the whole page has come apart, like a clock. You can see all of the insides. And Mia changes the title. And now it says, hello, Coco. And Coco goes white. And she says, is that live? Can people see that? And Mia says, no. It's only on my screen. It's like writing on the window, and not on the shop. Watch. And she loads the page again, and it's gone. And Coco says, do it again.",
+   "say": [
+    {
+     "who": "coco",
+     "text": "Is that LIVE?"
+    }
+   ],
+   "part": "Clue 4: How do you look behind it?"
+  },
+  {
+   "layout": "content",
+   "title": "Look Behind the Page",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Right-click, Inspect",
+       "text": "Shows the tags behind the thing that you’re pointing at"
+      },
+      {
+       "title": "Change it there",
+       "text": "Only you can see it. Reload, and it’s gone"
+      },
+      {
+       "title": "The phone button",
+       "text": "Shows the page at phone size"
+      },
+      {
+       "title": "Console",
+       "text": "Red messages. Copy them for the developer"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Don’t paste code in there that a stranger sends you. It can act as you."
+    }
+   ],
+   "notes": "Every big browser can do this on a computer. You click on something with the other button, and you choose inspect. And it shows you the tags behind it. And you can change things in there, and only you can see it. So it's a very good place to practise. Load the page again, and it's all gone. There's a button to see it at phone size. And there's a part that's called the console. If there are red messages in it, you copy them for the developer, and they'll love you. And there's one rule. If a stranger says, paste this in there, don't. It can do things in your name.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Change It Safely",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "files",
+       "title": "Copy",
+       "text": "The old code, into a file"
+      },
+      {
+       "icon": "pen-line",
+       "title": "Change one",
+       "text": "One thing. Then stop"
+      },
+      {
+       "icon": "eye",
+       "title": "Preview",
+       "text": "Look at all of the page"
+      },
+      {
+       "icon": "smartphone",
+       "title": "Publish",
+       "text": "Look on a phone, too"
+      },
+      {
+       "icon": "undo-2",
+       "title": "Wrong?",
+       "text": "Paste the old one back"
+      }
+     ],
+     "caption": "Small, and one at a time."
+    }
+   ],
+   "notes": "And when you really change it, in the website, do it like this. First, copy all of the old code, and put it in a file. It takes four seconds. Then change one thing. Only one, and then stop. Then preview it. And don't only look at your word. Look at all of the page, right down to the bottom. Coco only looked at fresh. Then publish it, and look on a phone. And if it's wrong, you paste the old one back. And nobody ever knows.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Words Yes, Tags Ask",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "check",
+       "title": "You can do it",
+       "text": "Words, agreed prices, a link, picture words, a heading"
+      },
+      {
+       "icon": "hand",
+       "title": "Ask first",
+       "text": "<script>, <form>, CSS, or anything you can’t name"
+      }
+     ],
+     "caption": "Not sure which side it’s on? Then it’s on the right."
+    },
+    {
+     "type": "callout",
+     "text": "And if it says “do not edit”, somebody’s already found out why."
+    }
+   ],
+   "notes": "So what's yours, and what isn't? Words are yours. So are prices, when they've been agreed, and a link, and the words for a picture. But if you see the word script, stop. That's a little program. If you see form, stop, because that's where the orders come from. And C S S is everywhere at once. So you ask Sveta first. And if you can't name it, don't delete it. It may be the thing that takes the money.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: A Product Section",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "<h2>[Group, e.g. Rolls]</h2>\n<div class=\"product\">\n  <img src=\"[photo address]\" alt=\"[what’s in it]\">\n  <h3>[Product name]</h3>\n  <p>[Size] for <strong>[price]</strong></p>\n  <p>Contains: [nuts, milk, eggs, wheat]</p>\n  <p><a href=\"[order page]\">Order [product name]</a></p>\n</div>"
+    },
+    {
+     "type": "callout",
+     "text": "Copy from <div> to </div> for each new product. Change only what’s in the square brackets."
+    }
+   ],
+   "notes": "And here's one that you can use tomorrow. It's a clean piece of page for one product, and it works for bread, or candles, or dog beds. There's a heading for the group. And then there's a box, and everything about one product's inside it. There's the picture, and it's got words. We'll get to that in a minute. There's the name, as a real heading, and the size, and the price. There's what's in it, as real text, because that can really matter to somebody. And there's a link that says what it does. So you copy it, from div to end div, once for each product. And you only change the bits in the square brackets, and the brackets go, too. And then count. If there are six divs that open, there have to be six that close.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "There’s Something Odd",
+   "ask": "You’re changing a price. Right above it, there’s a long line that starts with <script>. You don’t know what it’s for. What do you do?",
+   "options": [
+    {
+     "text": "Delete it. It looks untidy",
+     "say": "It was the checkout. It’s very tidy now."
+    },
+    {
+     "text": "Leave it, change the price, and ask Sveta about it",
+     "say": "The price is yours. The script’s hers.",
+     "ok": true
+    },
+    {
+     "text": "Close the page, and never come back",
+     "say": "The price is still wrong, though."
+    }
+   ],
+   "blocks": [],
+   "notes": "You're changing a price. And right above it, there's a long line, and it starts with the word script. And you don't know what it's for. So what do you do?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 2",
+   "title": "Say That Again",
+   "place": "Minnesota · Wednesday, April 7, 11:00 AM",
+   "art": {
+    "who": "coco",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Could you read me the first bit?” says Mia. “Just the way you get it.”"
+    },
+    {
+     "type": "p",
+     "text": "“‘Image. I M G 4471 dot jpeg. Click here,’” reads Mr. Lund. “‘Image. I M G 4472.’ Is that the cardamom?”"
+    }
+   ],
+   "notes": "And Mia's got an idea. And she says, Mister Lund, could you read me the first bit? Just the way that you get it. And he says, of course. Image. I M G, four four seven one, dot jay peg. Click here. Image. I M G, four four seven two, dot jay peg. Click here. And then he says, is that the cardamom? And nobody says anything. And Coco looks at the page. She's looking at a photo of a cinnamon roll. It's got icing on it. It's the best photo that she's ever taken. And the name of the roll's in the photo, in beautiful gold letters. And it isn't anywhere else.",
+   "say": [
+    {
+     "who": "mrlund",
+     "text": "Is 4472 the CARDAMOM?"
+    }
+   ],
+   "part": "Clue 5: What’s IMG 4471?"
+  },
+  {
+   "layout": "content",
+   "title": "Words for a Picture",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "<img src=\"IMG_4471.jpg\" alt=\"Cinnamon roll with white icing\">"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "src",
+       "text": "Which picture it is"
+      },
+      {
+       "title": "alt",
+       "text": "What’s in it, in words"
+      },
+      {
+       "title": "No alt at all",
+       "text": "Some screen readers read the file name instead"
+      },
+      {
+       "title": "alt=\"\"",
+       "text": "Empty. “Nothing to see here.” It’s skipped"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "A screen reader’s a program that reads the page out loud. Many people use one every day."
+    }
+   ],
+   "notes": "Here's a picture, from behind. S R C says which picture it is. And then there's alt. That's short for alternative. It's what's in the picture, in words. It's for when the picture doesn't load. And it's for people who use a screen reader. That's a program, and it reads the page to you, out loud. And when it gets to a picture, it reads the alt. And if there isn't one, it does its best. And sometimes, the best that it can do is to read you the name of the file. And empty isn't the same as missing. Two little marks, with nothing between them, means, there's nothing here that you need. So it's skipped.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Four Pictures",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Photo of the roll",
+       "text": "✗ “Picture of our amazing roll!!”   ✓ “Cinnamon roll with white icing”"
+      },
+      {
+       "title": "Gift box that’s a link",
+       "text": "✗ “IMG_4480”   ✓ “Order a gift box of 12 rolls”"
+      },
+      {
+       "title": "Wavy gold line",
+       "text": "✗ “Wavy line”   ✓ empty: alt=\"\""
+      },
+      {
+       "title": "Chart of busy hours",
+       "text": "✗ “Chart”   ✓ “Busiest 7 to 9 AM. Quiet after 2 PM”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Ask, “If I read this page to a friend on the phone, what would I say here?”"
+    }
+   ],
+   "notes": "So let's do four of them. The first one's the roll. And it doesn't need picture of, because it's said that already. And it doesn't need amazing. It needs what it is. The second one's a gift box, and you can press it. So you say what happens when you press it. Order a gift box of twelve rolls. The third one's a wavy gold line. It's only pretty. So it's empty, and nobody has to hear about a wavy line. And the fourth one's the hard one. It's a chart. And if you only write chart, then he knows that there's something there, and that he can't have it. So you write what it says. It's busiest from seven to nine. And here's the trick for all of them. You're on the phone with a friend, and you're reading them the page. So what would you say here?",
+   "check": {
+    "q": "A thin gold line separates two parts of the page. It’s an image. What’s the alt?",
+    "options": [
+     "Empty: alt=\"\"",
+     "“A thin gold line with a soft, warm feeling”",
+     "Leave alt out"
+    ],
+    "answer": 0,
+    "why": "It’s only pretty. Empty tells the screen reader to skip it."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Words Belong in the Page",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "x",
+       "title": "In the photo",
+       "text": "Name, price, “contains nuts”"
+      },
+      {
+       "icon": "check",
+       "title": "On the page",
+       "text": "The same words, as real text"
+      }
+     ],
+     "caption": "If it’s only in the picture, then some people will never get it."
+    },
+    {
+     "type": "p",
+     "text": "Real text can be read out loud, made bigger, translated, and found by search."
+    }
+   ],
+   "notes": "And don't put the important words inside the picture. Coco put the name of each roll in gold letters, in the photo. And it's lovely. But the page doesn't know that it's there. It can't be read out loud. You can't make it bigger, or translate it. Search may not find it. And if there are nuts in it, that really matters. So keep the lovely photo. And then write the name, and the price, and the nuts, as real words, under it.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Every Box Needs a Label",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "✗ <input type=\"text\" placeholder=\"Phone\">"
+    },
+    {
+     "type": "callout",
+     "text": "✓ <label for=\"phone\">Phone number</label>\n<input type=\"tel\" id=\"phone\">"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The grey word inside disappears when you type. And then, what was this box for?",
+      "“for” and “id” have to match, letter for letter",
+      "You check this. The developer changes it, because it’s a form"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Two more checks: is the text dark enough to read, and can you get through the form with Tab?"
+    }
+   ],
+   "notes": "And it isn't only pictures. An order form's full of little boxes, and each one needs a label. Look at the first one. It's only got a grey word inside it, and it says phone. And then you start to type, and the word's gone. And if you get called away, and you come back, you don't know what you were typing. And a screen reader may only say, edit, blank. The second one's got a real label. And look at the two words. For, and I D. They both say phone, so they belong together. And if you press the word, it takes you to the box. Now, this is a form, so you don't change it yourself. But you can see it, and you can tell Sveta just what's missing. And that's worth money.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "The Photo of the Box",
+   "ask": "There’s a photo of a gift box. If you press it, you can order one. Which alt is best?",
+   "options": [
+    {
+     "text": "“IMG_4480”",
+     "say": "Forty of those, please."
+    },
+    {
+     "text": "“Order a gift box of 12 rolls”",
+     "say": "You know what it is, and you know what’ll happen.",
+     "ok": true
+    },
+    {
+     "text": "“Picture of a beautiful, delicious, amazing box”",
+     "say": "It’s a lot of words, and there’s still no box of 12."
+    }
+   ],
+   "blocks": [],
+   "notes": "There's a photo of a gift box. And if you press it, you can order one. So which alt is best?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "What Mia did, and your turn",
+   "title": "Tell Coco What to Fix",
+   "ask": "Write to Coco, and be kind. She’s proud of that page. Tell her what’s missing: the PICTURES have no alt text, so a screen reader reads the file name. Give her one example to copy, for the cinnamon roll. Ask her to put the names and prices on the page as real TEXT. And say when you’ll check it together. Turn all four lights green.",
+   "to": "Coco",
+   "start": "Hi Coco, ",
+   "checks": [
+    {
+     "label": "What’s missing",
+     "any": "(alt|picture|photo|image)[\\s\\S]*(screen reader|file name)|(screen reader|file name)[\\s\\S]*(alt|picture|photo|image)"
+    },
+    {
+     "label": "An example for the cinnamon roll",
+     "any": "cinnamon"
+    },
+    {
+     "label": "Names and prices as real text",
+     "any": "(name|price)[\\s\\S]*(text|words)|(text|words)[\\s\\S]*(name|price)"
+    },
+    {
+     "label": "When you’ll check it",
+     "any": "(today|tomorrow|thursday|friday|this afternoon|at \\d|o.clock|noon)"
+    }
+   ],
+   "model": "Your photos are beautiful, and they’re staying. There’s one thing missing. They’ve got no alt text, so Mr. Lund’s screen reader reads him the file name. For the first one, you could write: “Cinnamon roll with white icing.” Could you do the same for the other eleven? Please put each name and price under the photo as real text, too, because he can’t hear the gold letters. I’ll fix the button that goes nowhere. Shall we check it together tomorrow at 10:00?",
+   "blocks": [],
+   "notes": "Now it's your turn. Write to Coco. Tell her what's missing, and why it matters. Give her one example that she can copy. Ask for the names and the prices, as real text. And say when you'll look at it together. And be kind about the photos. Nothing that you type here is sent or saved."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 2",
+   "title": "The Answer",
+   "place": "Lakeside Café · Thursday, April 8, 10:00 AM",
+   "art": {
+    "who": "mrlund",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mr. Lund’s blind. He’s been blind for eleven years, and he’s ordered from Night Owl for nine. Nobody there knew. He’d always called."
+    },
+    {
+     "type": "p",
+     "text": "His phone reads the page to him. And the page had never told it what was in the picture."
+    }
+   ],
+   "notes": "So here's the answer. Mister Lund isn't on the wrong website, and he isn't joking. He's blind. He's been blind for eleven years. And he's ordered from them for nine, and nobody in the bakery knew, because he'd always called, and it never came up. He was so happy about that page. He'd done it by himself. And his phone reads it to him, and it reads what's there. And what was there was a file name. It was the same page that Coco had. She got it with her eyes, and he got it with his ears, and half of it was missing. And I M G, four four seven one? It's a cinnamon roll, with white icing. It's what he's had for nine years. And on Thursday, he tries it again. And it says, cinnamon roll with white icing. Order cinnamon rolls. And he's very quiet. And then he says, oh, it's got icing on it. Nobody's ever told me that.",
+   "say": [
+    {
+     "who": "mrlund",
+     "text": "It’s got ICING on it? Nobody’s ever told me that."
+    }
+   ]
+  },
+  {
+   "layout": "content",
+   "title": "Three Ways to Read a Page",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "hub",
+     "items": [
+      {
+       "icon": "file-text",
+       "title": "One page",
+       "text": "The same for everybody"
+      },
+      {
+       "icon": "eye",
+       "title": "With eyes",
+       "text": "Does it look right?"
+      },
+      {
+       "icon": "ear",
+       "title": "With ears",
+       "text": "Turn on your phone’s screen reader"
+      },
+      {
+       "icon": "keyboard",
+       "title": "With keys",
+       "text": "Tab, Enter, and no mouse"
+      }
+     ],
+     "caption": "Look at it in all three ways, before you say that it’s finished."
+    }
+   ],
+   "notes": "So this is the last thing. It's one page, and people read it in different ways. Some people look at it. Some people listen to it. And some people can't hold a mouse, so they use the keys. So before you say that it's finished, try all three. And you've got a screen reader already. It's in your phone, in the settings, under accessibility. Learn how to turn it off first! And then close your eyes, and try to buy one cinnamon roll. It takes four minutes. And you'll never forget the alt again.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Looking only at your own word",
+       "text": "Look right down to the bottom"
+      },
+      {
+       "title": "Choosing a heading for its size",
+       "text": "Choose it for its place in the list"
+      },
+      {
+       "title": "Pasting from a document",
+       "text": "Paste as plain text. It brings hidden styles with it"
+      },
+      {
+       "title": "Leaving “https://” out",
+       "text": "Use the full address for other sites"
+      },
+      {
+       "title": "Leaving alt out",
+       "text": "Write it, or make it empty on purpose"
+      },
+      {
+       "title": "Thinking that Inspect saves",
+       "text": "Make the change in the website, too"
+      }
+     ]
+    }
+   ],
+   "notes": "These are the mistakes that people really make. They change one word, and they look at that word, and they don't scroll down. So look right to the bottom. They choose a heading because it's a nice size. Choose it because of where it is in the list. They copy from a document and paste it in, and a lot of hidden styles come with it, and now there are three fonts. So paste it as plain text. They leave the H T T P S off a link, and it's a four oh four. They leave the alt out, because they'll do it later. And they fix it beautifully in inspect, and they tell the client that it's done. And then they load the page again. And it isn't.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "45 minutes, free. Build a small menu page for a made-up café."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Open a plain text editor. Save an empty file as menu.html",
+      "Type <h1> with the café’s name. Use the product template three times, in two groups",
+      "Add an opening-hours table, and a phone link",
+      "Use your own photos, or none. Give each picture an alt",
+      "Open the file in your browser. Press every link, then try Tab",
+      "Paste your code into the W3C’s free checker. Fix what it finds"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check yourself: one h1? As many </div> as <div>? Did your phone’s screen reader make sense?"
+    }
+   ],
+   "notes": "Now build one. It takes about three quarters of an hour. Open a plain text editor, not a word processor, and save an empty file, and call it menu dot H T M L. It'll need to say H T M L at the end. Then type an H one, with the name of a café that you've made up. Then use the template, three times, in two groups. Then make a little table for the opening hours, and a phone link. And give every picture its words. Then open the file with your browser, and there it is. It won't be pretty. It hasn't got any C S S. But it's a real page, and you made it. Then paste your code into the free checker from the W three C. It'll say that a few things are missing at the top, and it tells you which ones, so add them. Then count your divs, and listen to it on your phone. And keep it. When somebody asks, can you do H T M L, you send them this.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "HTML puts labels on words. Open, words, close. Inside ones first",
+      "Half the page changed? Look at the place where it starts",
+      "A heading’s a label, in order: one h1, then h2, then h3",
+      "A link needs an href, and words that make sense alone",
+      "Inspect shows you the insides, and only you see what you change there",
+      "Copy the old code, change one thing, and look at the whole page",
+      "Every picture has alt text, or an empty alt if it’s only pretty"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. HTML puts labels on words. Open, words, close. Inside ones first. Half the page changed? Look at the place where it starts. A heading’s a label, in order: one h1, then h2, then h3. A link needs an href, and words that make sense alone. Inspect shows you the insides, and only you see what you change there. Copy the old code, change one thing, and look at the whole page. Every picture has alt text, or an empty alt if it’s only pretty.",
+   "kicker": "Wrap-Up"
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "web-tech-02-html",
+    "title": "Fix the Order Page",
+    "note": "7 graded tasks"
+   },
+   "title": "Practical: Fix the Order Page",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At Night Owl Bakery, a practice company, you’ll do 7 graded tasks:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Find the broken tags, links and headings",
+      "Write the words for the pictures",
+      "Change a page safely, and report it"
+     ]
+    }
+   ],
+   "notes": "Your turn. In the Skills Lab, there's another page at Night Owl, and there are a few things wrong with it. You'll read the tags. You'll find the ones that aren't closed. You'll put a product together. And you'll write to Sveta, clearly. It's all made up, so you can't break the bread.",
+   "part": "Practicals and Knowledge Check"
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for Web & Tech Tools 2: HTML You Can Read & Safely Change. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 2",
+   "title": "It’s Yesterday Again",
+   "place": "Minnesota · Tuesday, May 11, 7:00 AM",
+   "art": {
+    "who": "coco",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By May, Coco writes a little “Today’s Bake” every evening. She’s very good at it."
+    },
+    {
+     "type": "p",
+     "text": "And every morning, at seven, it’s gone. And yesterday’s is back."
+    }
+   ],
+   "notes": "Well done. And by May, Mister Lund orders every Wednesday, by himself, and he always says something nice about the icing. And Coco's got brave. She's got a page called Today's Bake, and she writes it herself, every evening, before she goes home. She writes what's coming out of the oven in the morning. And people love it. There's only one thing. Every morning, at seven, she opens the shop, and she looks at the page. And it's yesterday's. All her words are gone, and the old ones are back. So she writes it again. And the next morning, it's yesterday again. And nobody's touched it. She's asked everybody. So who keeps putting yesterday back? That's the next lesson.",
+   "say": [
+    {
+     "who": "coco",
+     "text": "It’s YESTERDAY again!"
+    }
+   ]
+  }
+ ]
+}

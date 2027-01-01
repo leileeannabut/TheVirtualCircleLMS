@@ -1,0 +1,149 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "id": "q1",
+   "q": "Strange emails go out from a client’s tool. The login list shows only the client. What do you check next?",
+   "options": [
+    "The strength of the password, and then you ask the client to make a longer one",
+    "Nothing",
+    "API keys and connected apps",
+    "The client’s own computer, because they must have sent them and forgotten about it"
+   ],
+   "answer": 2,
+   "why": "A program can send with a key, and nobody logs in."
+  },
+  {
+   "id": "q2",
+   "q": "A client wants to text you a password. What do you suggest?",
+   "options": [
+    "Sharing it in a password manager",
+    "Sending it in two texts, a few minutes apart, so nobody can read it all at once",
+    "A phone call",
+    "Putting it in a sheet that only the two of you know the name of, just for this week"
+   ],
+   "answer": 0,
+   "why": "They can take it back, and it isn’t left in a chat."
+  },
+  {
+   "id": "q3",
+   "q": "Which second lock protects best against a fake login page?",
+   "options": [
+    "A code in a text message, because it goes to a phone number that belongs to you",
+    "A hint",
+    "Six numbers from an app, because they change every half a minute or so",
+    "A passkey"
+   ],
+   "answer": 3,
+   "why": "It only works with the real site, and you don’t type anything."
+  },
+  {
+   "id": "q4",
+   "q": "You need a key for a tool that only counts orders. What do you choose?",
+   "options": [
+    "Full access, so that nobody has to change it if the tool gets a new feature one day",
+    "Read orders only, with an end date",
+    "No key",
+    "The website’s own key, since it’s been working for two years without any trouble"
+   ],
+   "answer": 1,
+   "why": "If it gets out, nobody can change or delete anything."
+  },
+  {
+   "id": "q5",
+   "q": "A live API key is in a public post. What do you do first?",
+   "options": [
+    "Delete the post as quickly as you can, before anybody has the time to see it",
+    "Have the key switched off",
+    "Wait",
+    "Write to everybody in the group, and ask them not to use the key in the picture"
+   ],
+   "answer": 1,
+   "why": "It may have been copied. A dead key can’t hurt you."
+  },
+  {
+   "id": "q6",
+   "q": "It’s a calm day, and it’s time to change a key. What’s the right order?",
+   "options": [
+    "Old key off, wait for somebody to complain, and then make a new one for them",
+    "Old key off",
+    "Make a new key, and keep both of them working for ever in case one of them breaks",
+    "New key in, test it, then old key off"
+   ],
+   "answer": 3,
+   "why": "Nothing stops, and nobody notices."
+  },
+  {
+   "id": "q7",
+   "q": "A calendar app asks to read, send and delete all your email. What do you do?",
+   "options": [
+    "Say no, and find one that asks for less",
+    "Allow it, because big companies check every app before they let you connect it",
+    "Allow it",
+    "Allow it for now, and change your password afterward so that it can’t get back in"
+   ],
+   "answer": 0,
+   "why": "It doesn’t need your email to show you a calendar."
+  },
+  {
+   "id": "q8",
+   "q": "A developer leaves today. What’s easy to forget?",
+   "options": [
+    "His birthday, which is still in the team’s calendar with a small cake next to it",
+    "His chair",
+    "The API keys that he made",
+    "The name of the person who’s going to take over his work from next Monday morning"
+   ],
+   "answer": 2,
+   "why": "A key may go on working after his account’s closed."
+  },
+  {
+   "id": "q9",
+   "q": "Where should a program’s key live?",
+   "options": [
+    "In a note at the top of the code, so that the next developer can find it easily",
+    "In a chat",
+    "In a shared sheet that’s called something boring, so nobody ever wants to open it",
+    "In the tool’s own secrets box"
+   ],
+   "answer": 3,
+   "why": "Code, chats and sheets get copied."
+  },
+  {
+   "id": "q10",
+   "q": "You send support a screenshot of an error. What do you do first?",
+   "options": [
+    "Cut out the error, and cover any secrets",
+    "Blur your own name, and send the whole page so that they can see everything",
+    "Send it",
+    "Make the picture very small, so that only people with good eyes can read it"
+   ],
+   "answer": 0,
+   "why": "They need the error. They don’t need your key."
+  },
+  {
+   "id": "q11",
+   "q": "The client says, “Our AI tool used 900 tokens.” What are they talking about?",
+   "options": [
+    "Nine hundred people who’ve logged in to the tool with their own keys this month",
+    "A theft",
+    "Pieces of text that the AI counted",
+    "Coins that they’ve bought online, and that they’d like you to sell before Friday"
+   ],
+   "answer": 2,
+   "why": "It’s the same word, but those tokens don’t open anything."
+  },
+  {
+   "id": "q12",
+   "q": "After a leak, you don’t know if the customer list was copied. What do you tell the owner?",
+   "options": [
+    "“It’s fine”, because there’s no reason to worry somebody before you’re sure of it",
+    "“We don’t know yet. I’m checking the log”",
+    "Nothing",
+    "“It was all stolen”, because it’s better to say the worst thing first and be wrong"
+   ],
+   "answer": 1,
+   "why": "Say what you know, and say what you don’t."
+  }
+ ]
+}

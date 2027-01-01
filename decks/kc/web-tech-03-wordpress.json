@@ -1,0 +1,149 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "id": "q1",
+   "q": "A help page talks about a button that the client’s WordPress doesn’t have. What do you check first?",
+   "options": [
+    "If the client’s computer needs a bigger screen for the button",
+    "The weather",
+    "If it’s about .com or .org",
+    "If somebody’s taken the button away to play a joke on you"
+   ],
+   "answer": 2,
+   "why": "Two WordPresses, one name. The instructions are often different."
+  },
+  {
+   "id": "q2",
+   "q": "The phone number’s a synced pattern on six pages. You change it on one. What happens?",
+   "options": [
+    "It changes on all six",
+    "It changes on that page, and the other five stay the same",
+    "Nothing",
+    "WordPress asks each of the six pages if they’d like it too"
+   ],
+   "answer": 0,
+   "why": "One piece, many places. So always ask where else it shows."
+  },
+  {
+   "id": "q3",
+   "q": "The order button’s broken, and there are 30 plugins. What’s the quickest safe way to find the one?",
+   "options": [
+    "Delete them one by one on the live site until the button works",
+    "Wait a week",
+    "Put in a new plugin that fixes all the other plugins for you",
+    "Turn half of them on at a time, on staging"
+   ],
+   "answer": 3,
+   "why": "Halving gets you there in about five tries. And the live shop stays open."
+  },
+  {
+   "id": "q4",
+   "q": "The history says: “admin, 3:08 AM”, “admin, 3:10 AM”, “admin, 3:07 AM”. What does it tell you?",
+   "options": [
+    "It’s a timer, because it always happens in the same hour",
+    "A person does it, by hand",
+    "It’s a hacker",
+    "It’s the host’s backup, because that always runs at night"
+   ],
+   "answer": 1,
+   "why": "A timer’s the same every day. People are a few minutes out."
+  },
+  {
+   "id": "q5",
+   "q": "One page is wrong since last night, and there are 20 new orders. What do you restore?",
+   "options": [
+    "Last night’s backup, because it’s got the right page in it",
+    "That page’s last good revision",
+    "The theme",
+    "Both of them, one after the other, to be completely sure"
+   ],
+   "answer": 1,
+   "why": "A full backup would take the 20 orders away."
+  },
+  {
+   "id": "q6",
+   "q": "“There has been a critical error.” You updated one plugin a minute ago. What now?",
+   "options": [
+    "Update all of the other plugins, in case that helps it",
+    "Buy a new domain",
+    "Delete WordPress, and then put it back from the beginning",
+    "Look for the recovery email"
+   ],
+   "answer": 3,
+   "why": "WordPress may send a safe way in to the site’s admin address."
+  },
+  {
+   "id": "q7",
+   "q": "Somebody looks after orders and products, and never touches plugins. Which role, with WooCommerce?",
+   "options": [
+    "Shop Manager",
+    "Administrator, because orders are really very important",
+    "Subscriber",
+    "Contributor, because they contribute a lot to the shop"
+   ],
+   "answer": 0,
+   "why": "What do they have to do on Tuesday? Give them that."
+  },
+  {
+   "id": "q8",
+   "q": "You’re removing an old user who made most of the pages. What do you do when WordPress asks about the content?",
+   "options": [
+    "Delete all of it, because that person doesn’t work here now",
+    "Press Cancel",
+    "Give it to another user",
+    "Make a new user with the same name, and then delete both"
+   ],
+   "answer": 2,
+   "why": "The pages stay, and they get a new owner."
+  },
+  {
+   "id": "q9",
+   "q": "Two people use one shared login. They both open a page. What’s missing?",
+   "options": [
+    "The Save button, because only one person can have it at once",
+    "The pictures",
+    "The heading, because it’s been locked by the other window",
+    "The warning that somebody’s in there"
+   ],
+   "answer": 3,
+   "why": "WordPress thinks that they’re the same person."
+  },
+  {
+   "id": "q10",
+   "q": "You opened a page this morning. It’s 5:00 PM, and you have to change a price. What do you do first?",
+   "options": [
+    "Reload it",
+    "Save it straight away, so that nobody else can change it",
+    "Log out for ever",
+    "Open it again in a second window, and keep both of them"
+   ],
+   "answer": 0,
+   "why": "Somebody may have changed it since. The last save wins."
+  },
+  {
+   "id": "q11",
+   "q": "Staging was copied on Monday. The shop’s had orders since. How do you move your new theme to live?",
+   "options": [
+    "Push everything, so that both sites are exactly the same",
+    "Don’t move it",
+    "Move only what you’ve changed",
+    "Close the shop, and ask the customers to order once more"
+   ],
+   "answer": 2,
+   "why": "The old database would cover the new orders."
+  },
+  {
+   "id": "q12",
+   "q": "You want to tidy the address of a popular page. What can go wrong?",
+   "options": [
+    "The page’s words will be deleted the next time that you save",
+    "Old links stop working",
+    "Nothing",
+    "The theme will change back to the one that it came with"
+   ],
+   "answer": 1,
+   "why": "Leave it, or ask for a redirect from the old address."
+  }
+ ]
+}

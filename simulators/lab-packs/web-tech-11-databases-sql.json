@@ -1,0 +1,249 @@
+{
+ "title": "Find the Right Number",
+ "skill": "Tables, keys, NULL, counting, JOINs, safe access, and explaining a number",
+ "minutes": 25,
+ "brief": "Bram has more questions. You have a read-only login at Night Owl Bakery, and two small tables. Work out the answers, and make sure that each number says what it means. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "Which word do you need?",
+   "prompt": "Match what Bram says to the SQL that answers it.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "“Only the ones from Port Ray”",
+     "right": "WHERE"
+    },
+    {
+     "left": "“For each month”",
+     "right": "GROUP BY"
+    },
+    {
+     "left": "“How many different people?”",
+     "right": "COUNT(DISTINCT …)"
+    },
+    {
+     "left": "“Biggest first”",
+     "right": "ORDER BY … DESC"
+    },
+    {
+     "left": "“Everybody, even if they’ve bought nothing”",
+     "right": "LEFT JOIN"
+    }
+   ],
+   "why": "Listen for the small words. They tell you what to write."
+  },
+  {
+   "type": "fields",
+   "title": "Be the database",
+   "prompt": "Work out what each query would answer.",
+   "points": 16,
+   "source": {
+    "title": "Two tables",
+    "text": "members\nid | name  | phone\n1  | Ola   | 555-0101\n2  | Priya | NULL\n3  | Sam   | 555-0103\n4  | Tess  | NULL\n\nclasses_booked\nid | member_id | class     | paid\n71 | 1         | Sourdough | 40\n72 | 1         | Rolls     | 25\n73 | 2         | Sourdough | 40\n74 | 1         | Cakes     | NULL"
+   },
+   "fields": [
+    {
+     "label": "SELECT COUNT(*) FROM classes_booked;",
+     "kind": "number",
+     "accept": [
+      "4"
+     ],
+     "why": "Every row."
+    },
+    {
+     "label": "SELECT COUNT(DISTINCT member_id) FROM classes_booked;",
+     "kind": "number",
+     "accept": [
+      "2"
+     ],
+     "why": "Ola and Priya."
+    },
+    {
+     "label": "SELECT SUM(paid) FROM classes_booked WHERE member_id = 1;",
+     "kind": "number",
+     "accept": [
+      "65",
+      "$65",
+      "65.00"
+     ],
+     "why": "40 + 25. It skips the NULL."
+    },
+    {
+     "label": "SELECT COUNT(*) FROM members WHERE phone IS NULL;",
+     "kind": "number",
+     "accept": [
+      "2"
+     ],
+     "why": "Priya and Tess."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Would you run it?",
+   "prompt": "A note from an old helper says, “Useful lines”. Mark every one that you wouldn’t run, or send on.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "SELECT town, COUNT(*) FROM customers GROUP BY town;",
+     "bad": false,
+     "why": "It looks, and there are no names in it."
+    },
+    {
+     "text": "DELETE FROM orders;",
+     "bad": true,
+     "why": "No WHERE. It empties the table."
+    },
+    {
+     "text": "UPDATE customers SET email = NULL;",
+     "bad": true,
+     "why": "No WHERE. Every email’s gone."
+    },
+    {
+     "text": "SELECT item, total FROM orders WHERE total > 40 LIMIT 10;",
+     "bad": false,
+     "why": "Small, and it only looks."
+    },
+    {
+     "text": "SELECT * FROM customers; then email the file to the whole team",
+     "bad": true,
+     "why": "Everybody’s private details, for no reason."
+    },
+    {
+     "text": "SELECT COUNT(*) FROM orders WHERE total IS NULL;",
+     "bad": false,
+     "why": "A very good thing to check."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Why’s it too high?",
+   "prompt": "The list has 60 members. A report says, “Members who booked: 85.” It was made with members JOIN classes_booked, and then COUNT(*). What do you tell the developer?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“The list’s out of date. There must be 85 members by now.”",
+     "best": false,
+     "feedback": "You could check. But look at how it was counted first."
+    },
+    {
+     "text": "“It’s counting bookings. Could we count each member’s ID once?”",
+     "best": true,
+     "feedback": "COUNT(DISTINCT members.id). It’s one word, and it’s polite."
+    },
+    {
+     "text": "“Please delete the 25 extra members.”",
+     "best": false,
+     "feedback": "There aren’t any! You’d be deleting real people."
+    },
+    {
+     "text": "“Please use LEFT JOIN instead.”",
+     "best": false,
+     "feedback": "That would add the ones who never booked. It’d be even higher."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Which number is it?",
+   "prompt": "Bram asks for different things. What should be counted?",
+   "points": 14,
+   "buckets": [
+    "Every row",
+    "Each person once",
+    "The empty boxes"
+   ],
+   "items": [
+    {
+     "text": "“How many loaves of rye did we send out? There’s one row for each loaf.”",
+     "bucket": 0,
+     "why": "One row’s one loaf."
+    },
+    {
+     "text": "“How many people should get a card?”",
+     "bucket": 1,
+     "why": "One card each, if they came once or ten times."
+    },
+    {
+     "text": "“How many customers should Coco ask for an email address?”",
+     "bucket": 2,
+     "why": "email IS NULL."
+    },
+    {
+     "text": "“How many orders did we take on Friday?”",
+     "bucket": 0,
+     "why": "One row’s one order."
+    },
+    {
+     "text": "“How many customers came back in May?”",
+     "bucket": 1,
+     "why": "People, and not visits."
+    },
+    {
+     "text": "“How many orders still need a price?”",
+     "bucket": 2,
+     "why": "total IS NULL."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "A number that you can trust",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Ask what the number’s for, and what exactly to count",
+    "Find the tables, and say what one row is in each",
+    "Write the query on the read-only login, with LIMIT 10",
+    "Take off the limit, and check how many boxes are empty",
+    "Check one person by hand, and compare it with a number that you know",
+    "Send the number, with what it counts, the dates, and what’s left out"
+   ],
+   "why": "First the question, then the table, then the query, then the checks."
+  },
+  {
+   "type": "write",
+   "title": "Explain the number",
+   "prompt": "Bram asked, “How many people took a class this year?” There were 85 bookings, by 52 different people. 4 bookings have no payment written down. Write to him. Give him the number that he asked for, say what 85 is, mention the 4, and say how you checked.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Gives 52 as people, and explains 85 as bookings",
+     "points": 8,
+     "keywords": [
+      "52",
+      "85",
+      "booking",
+      "people"
+     ]
+    },
+    {
+     "criterion": "Mentions the 4 with no payment",
+     "points": 6,
+     "keywords": [
+      "4",
+      "four",
+      "payment",
+      "paid"
+     ]
+    },
+    {
+     "criterion": "Says how it was checked, or what’s included",
+     "points": 6,
+     "keywords": [
+      "checked",
+      "counted",
+      "by hand",
+      "this year",
+      "once"
+     ]
+    }
+   ],
+   "model": "Hi Bram, 52 people took a class this year. You may also see the number 85. That’s bookings, because some people came more than once. I counted each person once, from January to today, and I checked three of them by hand. One thing to look at: 4 bookings have no payment written down. It may be that they paid in cash. Shall I send Coco those four, so she can check? Mia"
+  }
+ ],
+ "lesson": "web-tech-11-databases-sql",
+ "pass": 80
+}
