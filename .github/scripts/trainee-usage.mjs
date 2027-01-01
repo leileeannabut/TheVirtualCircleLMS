@@ -53,7 +53,7 @@ INSERT INTO submissions (trainee_username, activity_id) VALUES ('ann', 1), ('ann
 INSERT INTO simulator_results (username, simulator, created_at) VALUES ('ann', 'calls', '2026-01-01'), ('ann', 'calls', '2026-01-02'), ('ann', 'calls', '2026-01-03');`);
 const env = { DB: d1(acc), TRAINING_DB: d1(trn), SESSION_SECRET: 'test-secret-test-secret-test-secret' };
 const cookieFor = async (username, userType) => 'tvc_session=' + await u.createSessionToken({ username, userType, fullName: username, batchId: 'B1' }, env.SESSION_SECRET);
-const admin = await cookieFor('boss', 'Admin'), annC = await cookieFor('ann', 'Trainee'), beaC = await cookieFor('bea', 'Trainee');
+const admin = await cookieFor('boss', 'Admin'), annC = await cookieFor('ann', 'Trainee');
 const getUsage = async (cookie) => { const r = await usageApi.onRequestGet({ request: new Request('https://p/api/trainee-usage', { headers: cookie ? { cookie } : {} }), env }); return { status: r.status, body: await r.json().catch(() => ({})) }; };
 const beat = (cookie) => beatApi.onRequestPost({ request: new Request('https://p/api/heartbeat', { method: 'POST', headers: { cookie, 'Content-Type': 'application/json' }, body: JSON.stringify({ fullName: 'x' }) }), env });
 const kept = (name) => (acc.prepare(`SELECT last_at FROM last_active WHERE username = ?`).get(name) || {}).last_at;

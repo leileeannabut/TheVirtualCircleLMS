@@ -393,12 +393,10 @@ body.portal-bg-dark {
 .sim-btn { min-height: 42px; padding: 10px 22px; font-size: 14.5px; }
 .cr-go, .hc-go { min-height: 42px; padding: 10px 20px; font-size: 14.5px; }
 .sim-btn:not([disabled]):hover,
-.topic-action-btn:not(.disabled):hover,
 .queue-btn:hover,
 .cr-go:hover, .hc-go:hover,
 .btn-primary:hover, .btn-navy:hover { transform: translateY(-1px); }
 .sim-btn:not([disabled]):active,
-.topic-action-btn:not(.disabled):active,
 .queue-btn:active, .cr-go:active, .hc-go:active,
 .btn-navy:active, .btn-primary:active { transform: translateY(0) scale(.97); }
 .sim-btn:focus-visible, .queue-btn:focus-visible, .cr-go:focus-visible, .hc-go:focus-visible, .btn-navy:focus-visible, .btn-primary:focus-visible, .auth-submit:focus-visible { outline: none; box-shadow: var(--ring); }
@@ -528,11 +526,10 @@ aside.custom-sidebar-panel {
     border-right: 1px solid var(--tvc-line) !important;
     box-shadow: 8px 0 30px -24px rgba(15, 27, 77, .45);
 }
-#sidebar-header, #sidebar-header-admin { border-bottom-color: var(--tvc-line) !important; }
-#sidebar-header-admin .mono, #sidebar-header .mono {
+#sidebar-header-admin { border-bottom-color: var(--tvc-line) !important; }
+#sidebar-header-admin .mono {
     font-family: var(--font-display) !important; font-size: 15px !important; letter-spacing: .14em !important; color: var(--tvc-purple) !important;
 }
-#agency-seal:empty, #agency-seal-admin:empty { display: none !important; }
 .admin-nav-group {
     font-family: var(--font-body); font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--tvc-purple);
     margin: 22px 0 8px 6px;

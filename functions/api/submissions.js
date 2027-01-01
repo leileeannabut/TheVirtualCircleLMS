@@ -104,15 +104,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
     if (!auth.ok) return auth.response;
 
     try {
-        const { action, activityId, activityTitle, notes, answers, submissionId, submissionIds, score, feedback, timeSpentSeconds } = (await request.json().catch(() => null)) || {};
-        // NOTE: timeSpentSeconds arrives from the client (app.js tracks it
-        // from when the activity modal opens to when SUBMIT fires) but is
-        // not yet written to the submissions table below — that needs a
-        // time_spent_seconds column added first. Confirm the live schema
-        // (SELECT sql FROM sqlite_master WHERE type='table' AND
-        // name='submissions') before adding it, rather than guessing
-        // whether it already exists under a different name.
-
+        const { action, activityId, activityTitle, notes, answers, submissionId, submissionIds, score, feedback } = (await request.json().catch(() => null)) || {};
         // 1. Trainee submitting an activity — answered in-page, no file upload.
         if (action === 'SUBMIT') {
             if (!activityId || !activityTitle) {

@@ -13,7 +13,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'visitors-'));
 fs.cpSync('functions', path.join(tmp, 'functions'), { recursive: true });
 fs.writeFileSync(path.join(tmp, 'package.json'), '{"type":"module"}');
 const load = (p) => import(pathToFileURL(path.join(tmp, 'functions', p)).href);
-const u = await load('_utils.js'), v = await load('_visitors.js'), g = await load('_growth.js'), jobs = await load('_growth-jobs.js');
+const u = await load('_utils.js'), v = await load('_visitors.js'), jobs = await load('_growth-jobs.js');
 const visits = await load('api/visits.js'), lead = await load('api/lead.js'), leads = await load('api/growth-leads.js'), funnel = await load('api/funnel.js');
 
 const sql = new DatabaseSync(':memory:');

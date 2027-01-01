@@ -16,7 +16,6 @@ let __activitiesCache = [];
 let __submissionsCache = [];
 let __currentDetailActivity = null;
 // Fallback base64 seal if local favicon file fails to load
-const AGENCY_LOGO = "";   // no seal on this platform
 
 function getSession() {
     try {
@@ -2208,13 +2207,7 @@ async function downloadSubmissionReport(submissionId) {
     doc.text(sub.activity_title || 'Activity', marginX, y);
     y += 22;
 
-    // This is the one piece "Time Spent" is waiting on — the submissions
-    // table doesn't have a time-tracking column yet, so this shows
-    // "Not tracked" until that's added server-side.
     const scoreText = (sub.status === 'Graded' && sub.score !== null && sub.score !== undefined) ? `${sub.score} / 100` : 'Awaiting review';
-    const timeSpentText = (sub.time_spent_seconds !== undefined && sub.time_spent_seconds !== null)
-        ? `${Math.floor(sub.time_spent_seconds / 60)}m ${sub.time_spent_seconds % 60}s`
-        : 'Not tracked';
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(10);
@@ -2223,8 +2216,7 @@ async function downloadSubmissionReport(submissionId) {
         `Trainee: ${sub.trainee_name || sub.trainee_username}`,
         `Submitted: ${formatDate(sub.submitted_at)}`,
         `Status: ${sub.status}`,
-        `Score: ${scoreText}`,
-        `Time Spent: ${timeSpentText}`
+        `Score: ${scoreText}`
     ].forEach(line => { doc.text(line, marginX, y); y += 14; });
 
     y += 8;
@@ -2433,20 +2425,9 @@ function showToast(message, type = 'info', duration = 3500, options = {}) {
     if (!options.skipSound && typeof playToastSound === 'function') playToastSound(type);
 }
 
-// 6. DYNAMIC BRAND MARK INJECTION
-function renderAgencyLogo() {
-    document.querySelectorAll('#agency-seal, #agency-seal-admin, #auth-seal').forEach(el => { el.innerHTML = ''; el.style.display = 'none'; });
-    return;   // no logo or seal on this platform
-    // the standard Virtual Circle logo (/tvc-logo-dark.png, the one logo every Virtual Circle page uses: white outline and wordmark for dark backgrounds), on the sidebar's navy: no white box
-    const imgTag = `<img src="/tvc-logo-dark.svg" onerror="this.src='${AGENCY_LOGO}'" alt="The Virtual Circle" style="width:100%;height:100%;object-fit:contain;">`;
-    document.querySelectorAll('#agency-seal, #agency-seal-admin, #auth-seal').forEach(el => {
-        el.innerHTML = imgTag;
-    });
-}
 
 // BOOTSTRAP INITIALIZATION
 window.addEventListener('DOMContentLoaded', () => {
-    renderAgencyLogo();
     refreshClock();
     applySessionUI();
     loadAnnouncement();

@@ -29,6 +29,7 @@ The landing page, sign-in, registration, claim and referral pages, and their sha
 | `community.css` | 99 | The look shared by The Circle's public pages (theme.css tokens). |
 | `community.js` | 181 | The Circle's public pages in the browser: forms → /api/community, the invite panel, the board and the Radar; server values go through esc(). |
 | `community-admin.html` | 399 | Admin-only desk for The Circle: Members, Role briefs, Jobs and Scam reports tabs (status, note, search, CSV), brief → draft job, the job form, the public alert text. Emails tab: test and send the Job Drop / Radar email. |
+| `monitor.html` | 106 | Admin: today on one phone screen (online, chats, sign-ups, approvals, visitors, leads); what the owner's Android app opens (apps/android, `owner`) |
 | `visitors.html` | 157 | Master Account: where visitors stop and why, each visit step by step, then visitors, views, leads and sign-ups for every page, by day, source and country, and the lead list. Client: `visitors-admin.js`; server: `functions/_journeys.js`, `functions/api/journey.js`, `functions/_visitors.js`, `functions/api/visits.js`, `functions/api/growth-leads.js` |
 | `visit.js` | 133 | On every page but the admin ones, after `funnel.js` (or with `data-quiet` on signed-in pages): counts the visit; with `data-form` / `data-popup` also shows the lead form and the pop-up on leaving (sent to `functions/api/lead.js`) |
 | `join.js` | 35 | 🚪 A new visitor's buttons open sign-up instead of the sign-in page, and what they pressed opens afterwards (`?next=`); "New here?" on the sign-in page. Check: `.github/scripts/join-ui.cjs` |
@@ -264,7 +265,7 @@ Sim results and reviews, program progress, attendance (hidden), the AI gateway a
 | `functions/_community.js` | 148 | The Circle's store: community_members / _briefs / _jobs / _reports (TRAINING_DB, made on first use), the $5 floor, Founding 50 and Circle Insider rules, input cleaning, what a public job / alert may show. Also community_sends, the emails_off / welcome_sent_at columns (added to an older table), COMMUNITY_URL. |
 | `functions/_community-mail.js` | 305 | The Circle's emails: the confirmation (a signed link to the join page, where a button confirms; nothing else is sent to an address until then), the welcome (once per member), the Job Drop and Radar email (items since the last send, 500 a request, resumable, locked), signed member unsubscribe links, the desk's mail state. |
 | `functions/api/community.js` | 356 | The Circle's API: public stats / jobs / radar / member lookup and JOIN / BRIEF / REPORT (origin, trap field, body cap, per-address and daily limits, no IP stored); admin list and MEMBER_ / BRIEF_ / JOB_ / REPORT_ actions. JOIN sends the welcome; admin MAIL_TEST / MAIL_SEND. |
-| `functions/api/sim-ai.js` | 29 | AI endpoint for the Portal's own simulators: session (or guardPublicSim) then runAi with the shared budget. A trainee with no Suite yet has a daily allowance of their own (AI_FREE_ACCOUNT_DAILY). |
+| `functions/api/sim-ai.js` | 29 | AI endpoint for the Portal's own simulators: session, then runAi with the shared budget. A trainee with no Suite yet has a daily allowance of their own (AI_FREE_ACCOUNT_DAILY). |
 | `functions/api/sim-results.js` | 86 | Sim results store (D1 simulator_results): POST saves a run, GET returns admin's latest 200 or the user's own 50. |
 | `functions/api/submissions.js` | 196 | Activity submissions: trainee SUBMIT with server-side objective grading (auto-finalize unless essay), waitUntil AI review, admin GRADE. |
 | `functions/api/topics.js` | 134 | Topic/program access control: public topic list when signed out (unless locked), trainee REQUEST_ACCESS, admin GRANT/APPROVE/DENY/MARK_PASSED (shown as Mark completed; stored status 'Passed' = Completed) with upserts and logging. |
@@ -326,11 +327,9 @@ The Checks suite (node + Playwright) and the Uptime monitor.
 
 ## Flagged for a decision (not changed by the audit)
 
-- **`functions/_sim-guard.js` is effectively unused**: `sim-results.js` and `sim-ai.js` call `guardPublicSim` only when `requireSession` already failed, and the guard re-runs the same check and rejects — so its origin check and per-IP rate limit never apply to anyone, and the guest-identity branches behind it are unreachable. Either wire the guard in for signed-in non-admin sessions (activating the rate limit) or remove it; both change behavior, so neither was done here.
 - **`functions/api/leaderboard.js`** re-implements `progress.js`'s submission aggregation; consolidating risks changing scores, so it stays, noted.
 - **`functions/_attendance.js makeKv`** and **`program-progress.js`'s KV reader** are drifted siblings (throw-on-budget vs skip-and-note); merging them changes failure behavior.
 - **Program-id → KV-prefix maps** exist in `_attendance.js`, `program-progress.js` and `call-results.js` with different shapes.
 - **`functions/_utils.js generateAiReview`** tries Claude first through `_ai-gateway.js callClaude` (loaded with a dynamic import), then keeps its own Gemini key/model fallback outside `_ai-gateway.js`'s budgeted pool.
-- **`wrangler.toml name`** is the CM course's project name, not this Pages project's; renaming could detach the deployment, so it is only noted.
 - **Test-harness duplication**: the D1-over-`node:sqlite` stub (6 node tests) and the static-server/Chromium boilerplate (10 browser tests) are copy-pasted with drift.
 - **Coverage gaps**: no test signs in through `/trainee-login.html`/`/registration.html` end to end, and the Docket/Records/eFiling/Email simulators plus attendance are load-only tested.

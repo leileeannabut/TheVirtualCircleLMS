@@ -1,4 +1,4 @@
-import { json, requireSession, logActivity, MASTER_USERNAME, isMaster } from '../_utils.js';
+import { json, requireSession, logActivity, isMaster } from '../_utils.js';
 
 // POST /api/reinstate-user
 // Reverses a Temporary Revocation (see suspend-user.js): flips a

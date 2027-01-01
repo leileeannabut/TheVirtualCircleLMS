@@ -240,7 +240,7 @@ export async function sendStep(env, base, kind, { subject, intro, by }) {
         if (!items.length) return { ok: false, error: kind === 'jobs' ? 'No jobs have been published since the last Job Drop.' : 'No alerts have been published since the last Radar email.' };
         if (!await audience(db)) return { ok: false, error: 'There are no members to email yet.' };
         // (OR IGNORE: the index allows one 'Sending' row a kind, so of two presses at once only one starts it; the other joins it)
-        const made = await db.prepare(`INSERT OR IGNORE INTO community_sends (kind, subject, intro, items, created_by) VALUES (?, ?, ?, ?, ?)`)
+        await db.prepare(`INSERT OR IGNORE INTO community_sends (kind, subject, intro, items, created_by) VALUES (?, ?, ?, ?, ?)`)
             .bind(kind, subject || defaultSubject(kind, items), intro || null, JSON.stringify(items), by || null).run();
         send = await db.prepare(`SELECT * FROM community_sends WHERE kind = ? AND status = 'Sending' ORDER BY id DESC LIMIT 1`).bind(kind).first();
         if (!send) return { ok: false, busy: true, error: 'This email is being sent right now. Give it a moment.' };

@@ -142,7 +142,7 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     check('the packet downloads named the firm\'s way', /^TVC-2026-MVA-770412_Doe-John_Others_\d{4}-\d\d-\d\d\.pdf$/.test(dl.suggestedFilename()), dl.suggestedFilename());
     const bytes = fs.readFileSync(await dl.path());
     const got = await page.evaluate(async (b) => {
-        const { PDFDocument, PDFName, PDFDict, PDFHexString, PDFString } = PDFLib, d = await PDFDocument.load(new Uint8Array(b));
+        const { PDFDocument, PDFName, PDFHexString } = PDFLib, d = await PDFDocument.load(new Uint8Array(b));
         // the bookmarks, top level and their children
         const ctx = d.context, look = (x) => ctx.lookup(x), title = (o) => { const t = o.get(PDFName.of('Title')); return t ? t.decodeText() : ''; };
         const walk = (first) => { const out = []; let cur = first && look(first); while (cur) { const kids = cur.get(PDFName.of('First')); out.push({ title: title(cur), kids: kids ? walk(kids) : [] }); const n = cur.get(PDFName.of('Next')); cur = n ? look(n) : null; } return out; };

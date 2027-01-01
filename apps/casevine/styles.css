@@ -96,7 +96,6 @@
     .announcement-ticker { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; height: 100%; overflow: hidden; }
     @media (max-width: 700px) { .announcement-tag { display: none; } }
     .announcement-tag { flex-shrink: 0; font-weight: 900; font-size: 10px; letter-spacing: 1.5px; color: var(--orange); }
-    .announcement-ticker.is-alert .announcement-tag { color: #fca5a5; }
     /* 📢 lined up with the case below (#capture-area's p-8: 32px in), and dressed to be seen: an orange
        pill with a pulsing dot, and the message in larger, brighter type */
     #classification-bar { padding-left: 14px; padding-right: 14px; }   /* as #capture-area's sides (the case runs nearly edge to edge) */
@@ -105,15 +104,12 @@
         padding: 6px 12px; border-radius: 999px; box-shadow: 0 0 0 3px rgba(91,63,196,.2), 0 0 14px rgba(91,63,196,.5); }
     .announcement-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: ann-pulse 1.6s ease-in-out infinite; }
     @keyframes ann-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
-    .announcement-ticker.is-alert .announcement-tag { background: #dc2626; color: #fff; box-shadow: 0 0 0 3px rgba(220,38,38,.25), 0 0 14px rgba(220,38,38,.55); }
     @media (prefers-reduced-motion: reduce) { .announcement-tag::before { animation: none; } }
     @media (max-width: 760px) { #classification-bar { padding-left: 12px; padding-right: 12px; } }   /* as #capture-area there */
     .ticker-viewport { flex: 1 1 auto; min-width: 0; overflow: hidden; height: 100%; display: flex; align-items: center; position: relative; }
     .ticker-track { display: inline-block; white-space: nowrap; padding-left: 100%; animation: ticker-scroll 22s linear infinite; font-size: 11px; font-weight: 600; color: #e4e2f0; }
     .ticker-track.paused { animation-play-state: paused; }
-    .announcement-ticker.is-alert .ticker-track { color: #fecaca; font-weight: 800; }
     .ticker-track { font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif; font-size: 13.5px; font-weight: 800; color: #fff7d1; letter-spacing: .01em; text-shadow: 0 0 10px rgba(253,230,138,.45); }
-    .announcement-ticker.is-alert .ticker-track { color: #fecaca; }
     @keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 
     /* the top right of the strip: Download Case Summary, Main Portal, My Dashboard, the Blueprint */
@@ -183,7 +179,6 @@
     .hdr-client { display: grid; grid-template-columns: repeat(3, minmax(110px, 150px)); gap: 8px 12px; align-items: end; flex: 0 0.4 auto; }
     .hdr-client .hdr-name { grid-column: 1 / -1; }
     .hdr-client .hdr-name > label { font-size: 12.5px !important; color: var(--navy-deep) !important; letter-spacing: .06em; }
-    body.bg-photo-active .hdr-client .hdr-name > label, body.bg-photo-active .hdr-id > label { color: #60a5fa !important; }
     .hdr-id > label { color: var(--navy-deep) !important; }
     .hdr-client .hdr-people { display: contents; }
     .hdr-f > label { margin-bottom: 4px; line-height: 1.2; }
@@ -295,7 +290,6 @@
        nothing spills out of the bar. The box is as wide as its hint when there's
        room and gives way to the Type picker on a narrower screen. */
     .bar-data-container { flex-shrink: 1 !important; min-width: 0; }
-    .bar-box.bar-box-location { width: auto !important; flex: 0 1 340px !important; min-width: 220px; }
     #kf-incident-location { white-space: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
     #kf-incident-location:empty { overflow: hidden; text-overflow: ellipsis; }
     #kf-incident-location::-webkit-scrollbar { display: none; }
@@ -397,7 +391,6 @@
 
     /* "Contact" label: darker navy blue by default; shifts to a lighter blue for contrast if a background photo is active */
     .contact-label { color: var(--navy-deep) !important; }
-    body.bg-photo-active .contact-label { color: #60a5fa !important; }
 
     select.prof-input { background: #fbfaff; border: 1px solid #f1effa; border-radius: 4px; padding: 8px 10px; font-size: 13px; font-weight: 700; outline: none; width: 100%; color: #0f1b4d; cursor: pointer; }
 
@@ -424,9 +417,6 @@
     .add-btn:hover { background: var(--gold-btn-hover) !important; color: var(--gold-ink) !important; }
 
     .revert-btn { background: var(--gold-btn); color: var(--gold-ink); font-size: 12px; padding: 4px 8px; border-radius: 6px; cursor: pointer; margin-left: 5px; display: none; font-weight: 900; }
-
-    .repo-card { background: var(--navy) !important; border: 1px solid #1a2350 !important; padding: 12px !important; border-radius: 8px !important; margin-bottom: 10px !important; cursor: pointer !important; position: relative !important; color: white; }
-    .repo-card:hover { border-color: var(--orange) !important; }
 
     /* ===== SIDEBAR ===== */
     #sidebar {
@@ -542,13 +532,8 @@
     .btn-primary:hover { background: var(--navy-deep); }
     .btn-ghost { background: #f4f2fb; color:#5b6178; }
     .btn-ghost:hover { background:#e4e2f0; }
-    #admin-error { color:var(--classified-red); font-size:11px; font-weight:700; margin-bottom:8px; display:none; }
-
-    .admin-panel-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:6px; }
     .admin-tile { background:#fbfaff; border:1px solid #e4e2f0; border-radius:8px; padding:16px; }
     .admin-tile h4 { font-size:10px; text-transform:uppercase; letter-spacing:0.05em; color:#9a9fb8; font-weight:800; margin:0 0 10px; }
-    .admin-stat { font-family:'Plus Jakarta Sans', 'Courier New', monospace; font-size:22px; font-weight:800; color:var(--navy); }
-    .admin-stat-label { font-size:10px; color:#5b6178; font-weight:700; text-transform:uppercase; }
 
     /* ===== AUTH GATE (Login / Register) ===== */
     #auth-gate {
@@ -615,11 +600,7 @@
     .auth-field input:-webkit-autofill,
     .auth-field input:-webkit-autofill:hover,
     .auth-field input:-webkit-autofill:focus,
-    .auth-field input:-webkit-autofill:active,
-    .repo-search-input:-webkit-autofill,
-    .repo-search-input:-webkit-autofill:hover,
-    .repo-search-input:-webkit-autofill:focus,
-    .repo-search-input:-webkit-autofill:active {
+    .auth-field input:-webkit-autofill:active {
         -webkit-box-shadow: 0 0 0 1000px #18245e inset !important;
         box-shadow: 0 0 0 1000px #18245e inset !important;
         -webkit-text-fill-color: #fff !important;
@@ -672,9 +653,6 @@
     .toast-sub { font-size: 10.5px; font-weight: 700; opacity: 0.85; margin-top: 5px; text-transform: uppercase; letter-spacing: 0.03em; }
 
     /* ===== PING RECIPIENT SEARCH DROPDOWN ===== */
-    .ping-user-option { transition: background .1s ease; }
-    .ping-user-option:hover, .ping-user-option.active { background: #f4f2fb; }
-    .ping-user-option:last-child { border-bottom: none !important; }
 
     /* ===== MASTER CONTROL (full page, not a window) ===== */
     #master-control-page {
@@ -846,10 +824,6 @@
     #alert-overlay .alert-dismiss { margin-top:6px; background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.4); color:#fff; padding:9px 22px; border-radius:6px; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; cursor:pointer; }
     #alert-overlay .alert-dismiss:hover { background:rgba(255,255,255,0.28); }
 
-    .swatch-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
-    .swatch { width:28px; height:28px; border-radius:6px; cursor:pointer; border:2px solid transparent; }
-    .swatch.selected { border-color: var(--navy); box-shadow:0 0 0 2px white inset; }
-
     /* ===== TRAINEE DASHBOARD (full page, same pattern as Master Control) ===== */
     #trainee-dashboard-page {
         position: fixed; inset:0; z-index: 1500; display:none;
@@ -906,7 +880,6 @@
     .roster-health-dot.green { background:#16a34a; }
     .roster-health-dot.none { background:#d3d0e6; }
     .roster-name { font-weight:800; color:var(--navy); }
-    .session-via { color:#9a9fb8; font-weight:700; }
     .roster-via { display:inline-block; margin-left:6px; font-size:10.5px; font-weight:700; color:#4a5070; background:#f1effa; border-radius:999px; padding:1px 8px; }
     .roster-trend { display:flex; align-items:center; gap:6px; font-size:11.5px; }
     .roster-trend-arrow { font-weight:900; }
@@ -1063,8 +1036,6 @@
     .gap-box ul { margin: 6px 0 0 18px; padding: 0; list-style: disc; display: flex; flex-direction: column; gap: 3px; }
 
     /* ===== Case Costs on the settlements, additional insurance, the PD claim and photos ===== */
-    .target-net { margin-top: 3px; font-size: 10.5px; font-weight: 700; color: #15803d; line-height: 1.25; }
-    .target-net:empty { display: none; }
     [data-s="costs"][data-auto] { background: #f4f2fb !important; color: #4a5070; cursor: not-allowed; }
     #settlement-extra:empty { display: none; }
     #settlement-extra .se-card { margin: 0 0 14px; }
@@ -1087,22 +1058,11 @@
     .pdp-big svg, .pdp-big img { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; border-radius: 6px; }
     /* the Training Library's realistic photos (library-photos.js): an Admin's buttons in a photo's larger view, the Master Control panel */
     .lp-admin { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
-    .lp-admin button, .lp-btn { font-size: 11px; font-weight: 800; text-transform: uppercase; border-radius: 6px; padding: 8px 12px; cursor: pointer; border: 1px solid #d3d0e6; background: #fbfaff; color: #0f1b4d; }
-    .lp-admin button[data-lp="make"], .lp-btn.lp-go { background: #0c4a6e; border-color: #0c4a6e; color: #fff; }
+    .lp-admin button { font-size: 11px; font-weight: 800; text-transform: uppercase; border-radius: 6px; padding: 8px 12px; cursor: pointer; border: 1px solid #d3d0e6; background: #fbfaff; color: #0f1b4d; }
+    .lp-admin button[data-lp="make"] { background: #0c4a6e; border-color: #0c4a6e; color: #fff; }
     .lp-admin button:disabled { opacity: .55; cursor: wait; }
     .lp-status { font-size: 11.5px; color: #4a5070; flex: 1 1 220px; }
     .lp-note { font-size: 12px; color: #4a5070; margin: 6px 0 10px; line-height: 1.45; }
-    .lp-panel { text-align: left; }
-    .lp-log { font-size: 11.5px; color: #b91c1c; margin-top: 8px; }
-    .lp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .lp-up-head { font-size: 12px; color: #2e3557; margin: 14px 0 8px; padding-top: 12px; border-top: 1px solid #e4e2f0; }
-    .lp-up-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px dashed #e4e2f0; }
-    .lp-up-row img { width: 56px; height: 68px; object-fit: cover; border-radius: 6px; border: 1px solid #d3d0e6; flex-shrink: 0; }
-    .lp-up-main { flex: 1; min-width: 0; }
-    .lp-up-name { font-size: 11.5px; color: #4a5070; margin-bottom: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .lp-up-main select { width: 100%; max-width: 520px; font-size: 12.5px; padding: 5px 6px; border: 1px solid #d3d0e6; border-radius: 6px; background: #fff; color: #0f1b4d; }
-    .lp-up-row + .lp-row { margin-top: 10px; }
-    .lp-btn:disabled { opacity: .5; cursor: not-allowed; }
 
 /* Single sign-on (guest-access.js): locked to the Portal, the Trainee tab has no username, no Log In and no registration,
    only the way to the Portal; the Admin tab is unchanged. */
@@ -1153,7 +1113,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     #tvc-integrated-bar { flex-wrap: wrap !important; padding: 12px !important; gap: 12px !important; }
     .bar-data-container { flex-wrap: wrap; gap: 10px !important; width: 100%; }
     .bar-box { width: calc(50% - 5px) !important; min-width: 0; }
-    .bar-box.bar-box-location { flex: 1 1 100% !important; min-width: 0; }
     /* the tabs' three- and four-column grids go two to a row (a box that spans the row still does), the Profile's cards one */
     #capture-area .grid-cols-3, #capture-area .grid-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     #capture-area .grid { gap: 12px; }
@@ -1616,7 +1575,6 @@ select option:checked { font-weight: 800 !important; }
 
 /* ===== the Date of Loss bar: no white cards; bigger, bolder labels and thicker field lines on the navy ===== */
 #capture-area .header-card #tvc-integrated-bar .bar-box { background: none !important; box-shadow: none !important; padding: 0 !important; width: 190px !important; }
-#capture-area .header-card #tvc-integrated-bar .bar-box.bar-box-location { width: auto !important; flex: 0 1 380px !important; }
 #capture-area .header-card #tvc-integrated-bar .bar-box label { color: #b8a5ff !important; font-size: 13px !important; font-weight: 900 !important; letter-spacing: .08em; margin-bottom: 6px !important; }
 #capture-area .header-card #tvc-integrated-bar .bar-box > div {
     height: 38px !important; padding: 7px 12px !important; line-height: 20px !important; font-size: 15px !important; font-weight: 900 !important; color: #0f1b4d !important;

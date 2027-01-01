@@ -83,7 +83,7 @@ progress: Standard Training by lesson (Reception 4, Calendar Management 5, Intak
   `logoutSession()` is `app.js`'s and clears only the session; the next person to sign in is compared with `TVC_SIM_USER`.)
 - `?program=CM` / `?program=EA` should open that program's content first.
 - Gemini: `Sim.ai({ system, messages:[{role:'user'|'model', text}], json, maxTokens })`
-  → `/api/sim-ai`. Calls go through `functions/_sim-guard.js` (a Portal session, same-origin only, `SIM_RATE_LIMIT`
+  → `/api/sim-ai`. A Portal session is needed (practice emails also go through `functions/_sim-guard.js`: same-origin only, `SIM_RATE_LIMIT`
   requests per connection per 10 minutes, default 400 — a whole class often shares one office connection).
   - **Claude first (primary):** with the secret `ANTHROPIC_API_KEY` set on this Pages project, every text call
     (simulators, the CMS and programs through `/api/ai-gateway`, AI reviews) goes to Claude first: chat on

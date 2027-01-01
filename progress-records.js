@@ -77,13 +77,6 @@ function people() {
         };
     });
 }
-// Every batch this program has (trainees' and feedback's), for the batch filters.
-function batchesOfProgram() {
-    const set = new Set();
-    (P.data.trainees || []).forEach(t => set.add(t.batch || ''));
-    (P.data.traineeFeedback || []).forEach(x => set.add(x.batch || ''));
-    return [...set].sort((a, b) => String(b).localeCompare(String(a), undefined, { numeric: true }));
-}
 const inBatch = (want, b) => !want || (want === '__none' ? !b : b === want);
 function rows() {
     const q = P.q.trim().toLowerCase();

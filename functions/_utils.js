@@ -855,7 +855,7 @@ export async function generateAiReview(env, { submissionId, activityTitle, quest
     const claude = !!String(env.ANTHROPIC_API_KEY || '').trim();
     // Cloudflare Workers AI (the AI binding, free, no key) is the last backup when Claude and Gemini can't review.
     const workers = !!(env.AI && typeof env.AI.run === 'function') && !/^(off|false|0|no)$/i.test(String(env.WORKERS_AI || '').trim());
-    const backup = async () => {
+    const backup = async (prompt) => {
         if (!workers) return '';
         const { callWorkersAi } = await import('./_ai-gateway.js');
         const w = await callWorkersAi(env, { messages: [{ role: 'user', text: prompt }], json: true, maxTokens: 3000 });
@@ -907,7 +907,7 @@ Respond ONLY with a JSON object matching this exact shape, with no other text be
             if (c.ok) rawText = c.text;
             else { claudeError = c.error; console.error('generateAiReview: Claude failed, Gemini takes over:', c.status, c.error); }
         }
-        if (!rawText && !keys.length) rawText = await backup();
+        if (!rawText && !keys.length) rawText = await backup(prompt);
         if (!rawText && !keys.length) return { ok: false, error: claudeError ? 'AI review failed (Claude: ' + claudeError + ').' : 'AI review failed.' };
 
         let res = { ok: true }, errText = '', model = models[0];
@@ -932,7 +932,7 @@ Respond ONLY with a JSON object matching this exact shape, with no other text be
             if (!(limited || badKey)) break;   // only a limit or a bad key is worth the next key
         }
 
-        if (!res.ok) { rawText = await backup(); if (rawText) res = { ok: true }; }
+        if (!res.ok) { rawText = await backup(prompt); if (rawText) res = { ok: true }; }
         if (!res.ok) {
             console.error('generateAiReview: Gemini API error', res.status, errText);
             return { ok: false, error: res.status === 429

@@ -501,18 +501,6 @@ export const PROGRAMS = ['FT', 'CM', 'PD', 'EA'];
 export const PROGRAM_TABS = PROGRAMS.map((k) => Object.assign({ k, label: k, short: k, icon: '📞' }, PROGRAM_NAMES[k] || {}));
 export const programOk = (p) => { const x = String(p == null ? '' : p).trim().toUpperCase(); return PROGRAMS.includes(x) ? x : ''; };
 
-/* The line a Call Sim link asks for: the Portal sends ?track=, and a course's older link ?flow=
-   (standard, cms, reception, intake, calendaring, ea-pa, pd) or ?line= (the line's name). */
-export function trackFromLink(track, line) {
-  const t = String(track == null ? '' : track).trim().toLowerCase(), l = String(line == null ? '' : line).trim().toLowerCase();
-  if (TRACKS[t]) return t;
-  if (/claims mock calls/.test(l)) return 'claims';
-  if (t === 'calendaring' || /calendar/.test(l)) return 'calendar';
-  if (t === 'intake' || /intake/.test(l)) return 'intake';
-  if (t === 'reception' || /reception|front desk/.test(l)) return 'reception';
-  return '';
-}
-
 // What the Portal is told about a graded call: the program it counts in, its line, and its lesson (Standard Training).
 // cmsLine: the CMS line of the call played (a scenario's line), which is the line the other programs count it on, as the
 // CMS's own Call Sim does (call-packs.js courseOf).

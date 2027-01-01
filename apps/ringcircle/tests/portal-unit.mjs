@@ -2,7 +2,7 @@
 // RING CIRCLE sends back to the Portal's course (reportGradedCall, the Call Sim integration): run by tests/run.sh.
 import { createHmac } from 'node:crypto';
 import { verifyLocal, reportGradedCall, splitName } from '../src/portal.js';
-import { courseCall, trackFromLink, programOk } from '../src/scenarios.js';
+import { courseCall, programOk } from '../src/scenarios.js';
 
 const SECRET = 'shared-secret';
 const sign = (body, secret = SECRET) => {
@@ -29,16 +29,6 @@ console.log(`✅ Portal tickets with the shared secret: ${cases.length} cases (t
 
 /* 📞 The Call Sim is RING CIRCLE's: a graded call counts in the trainee's course, so it goes to the Portal's
    /api/call-results with the program, the line and (Standard Training) the lesson the course counts it in. */
-const line = (t, l) => trackFromLink(t, l);
-const lineCases = [
-  ['?track=calendar', line('calendar', ''), 'calendar'],
-  ['a course\'s ?line=', line('', 'Calendar Management Mock Calls'), 'calendar'],
-  ['an older ?flow=calendaring', line('calendaring', ''), 'calendar'],
-  ['the intake line', line('', 'Intake Mock Calls'), 'intake'],
-  ['the reception line', line('reception', ''), 'reception'],
-  ['nothing to go on', line('', ''), '']
-];
-for (const [what, got, want] of lineCases) if (got !== want) { bad++; console.log(`❌ the line a Call Sim link asks for (${what}): ${got || '(none)'} (expected ${want || 'none'})`); }
 const course = [
   ['Standard Training counts a call by its lesson', courseCall('calendar', 'FT'), { program: 'FT', line: 'Calendar Management Mock Calls', lesson: 5 }],
   ['Reception is lesson 4', courseCall('reception', 'FT'), { program: 'FT', line: 'Reception Mock Calls', lesson: 4 }],
@@ -69,5 +59,5 @@ if (incomplete.ok || incomplete.code !== 'incomplete') { bad++; console.log(`❌
 globalThis.fetch = realFetch;
 
 if (bad) process.exit(1);
-console.log(`✅ Graded calls to the Portal's course: ${lineCases.length} link lines, ${course.length} course slots, the gateway call, and nothing sent without the secret`);
+console.log(`✅ Graded calls to the Portal's course: ${course.length} course slots, the gateway call, and nothing sent without the secret`);
 

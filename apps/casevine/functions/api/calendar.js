@@ -1,6 +1,6 @@
 import { json, requireSession } from '../_utils.js';
 import {
-    CALENDARS, CALENDAR_IDS, EVENT_TYPES, conflictsFor, freeSlots, cleanEvent, isDate, addDays, daysBetween, firmToday,
+    CALENDARS, EVENT_TYPES, conflictsFor, freeSlots, cleanEvent, isDate, addDays, daysBetween, firmToday,
     ensureCalendarTables, rowToEvent, visibleEvents, importTrainingEvents, replaceable
 } from '../_calendar.js';
 import { ATTORNEY_CAL, resetTemplate } from '../_attorney_calendar.js';

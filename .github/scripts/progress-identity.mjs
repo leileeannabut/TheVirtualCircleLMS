@@ -38,7 +38,7 @@ if ((pr.portalWork.byId['maria-santos--b100126'] || {}).avgScore !== 100 || (pr.
 // the page (progress-records.js): one row per person = name + batch, each with their own results
 const src = fs.readFileSync('progress-records.js', 'utf8');
 const ctx = {}; vm.createContext(ctx);
-vm.runInContext(src.slice(0, src.indexOf('function batchesOfProgram()')) + '\nthis.P = P; this.people = people;', ctx);
+vm.runInContext(src.slice(0, src.indexOf('const inBatch = ')) + '\nthis.P = P; this.people = people;', ctx);
 ctx.P.data = { trainees: [{ program: 'ft', id: 'maria-santos--b100126', name: 'Maria Santos', batch: 'B100126', status: 'Approved', daysDone: 1, daysTotal: 8 },
     { program: 'cm', id: 'maria-santos--b100126', name: 'Maria Santos', batch: 'B100126', status: 'Approved', daysDone: 2, daysTotal: 5 },
     { program: 'ft', id: 'maria-santos--b110226', name: 'Maria  Santos', batch: 'B110226', status: 'Approved', daysDone: 0, daysTotal: 8 }],
@@ -52,7 +52,7 @@ if (!r2 || !r2.sim || r2.sim.avg !== 45 || r2.work.avgScore !== 20) fail(`the se
 // or whose batch the Portal later changed, is still that account's row, with its results; one person is one row
 {
     const ctx2 = {}; vm.createContext(ctx2);
-    vm.runInContext(src.slice(0, src.indexOf('function batchesOfProgram()')) + '\nthis.P = P; this.people = people;', ctx2);
+    vm.runInContext(src.slice(0, src.indexOf('const inBatch = ')) + '\nthis.P = P; this.people = people;', ctx2);
     sql.exec(`INSERT INTO users VALUES ('solo1', 'Uma', 'Solo', 'B100126'); INSERT INTO simulator_results (username, full_name, simulator, score, created_at) VALUES ('solo1','Uma Solo','Docket System',77,'2026-11-05');`);
     const pr2 = await (await prog.onRequestGet({ request: new Request('https://p/api/program-progress'), env: { TRAINING_DB: d1, DB: d1 } })).json();
     ctx2.P.data = { trainees: [{ program: 'ft', id: 'uma-solo--b10012026', name: 'Uma Solo', batch: 'B10012026', personKey: 'uma-solo--b100126', status: 'Approved', daysDone: 1, daysTotal: 8 },

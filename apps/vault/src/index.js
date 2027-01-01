@@ -3,7 +3,7 @@ import { masterUsername, ensureSchema, getSetting, setSetting, siteLocked, getRe
     READER_COOKIE, ADMIN_COOKIE, TYPES, DEFAULT_COLLECTIONS, LEGACY_COLLECTION, LEGACY_TYPE } from './db.js';
 import { startUpload, putPart, finishUpload, abortUpload, saveFileText, serveFile } from './files.js';
 import { syncCourseHandouts } from './sync.js';
-import { serveVideo, VIDEO_LINK } from './video.js';
+import { serveVideo } from './video.js';
 import { REF_RE, resolveRef, syncBundled, forgetRef, slugOf } from './bundled.js';
 
 // Whoever signs in last is who VAult sees: signing in as a trainee ends an admin's sign-in left on this browser, and the other

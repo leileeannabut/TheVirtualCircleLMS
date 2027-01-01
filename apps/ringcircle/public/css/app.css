@@ -44,7 +44,6 @@ p { margin: 0 0 .7em; }
 .brand-word { font-size: 24px; font-weight: 900; letter-spacing: .12em; line-height: 1;
   background: linear-gradient(180deg, #ffffff 0%, #ffe08a 45%, #f5b915 75%, #d99e06 100%); -webkit-background-clip: text; background-clip: text;
   color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 10px rgba(245, 185, 21, .30)) drop-shadow(0 2px 2px rgba(0, 0, 0, .45)); }
-.brand-word .tm { font-size: .55em; font-weight: 900; letter-spacing: 0; margin-left: .1em; vertical-align: super; line-height: 0; color: #f5b915; -webkit-text-fill-color: #f5b915; }
 .brand small { font-weight: 600; color: #a5abd6; font-size: 12px; }
 .nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
 .nav a { color: #d4d2f0; text-decoration: none; padding: 7px 12px; border-radius: 9px; font-weight: 600; font-size: 14px; white-space: nowrap; position: relative; }
@@ -83,8 +82,6 @@ p { margin: 0 0 .7em; }
 .who-pop .dot-on.busy { background: #f59e0b; }
 .who-pop .none { margin: 0 0 6px; font-size: 13px; color: #5b6178; }
 .who button { background: transparent; border: 1px solid rgba(255, 255, 255, .25); color: #e4e2f0; border-radius: 8px; padding: 5px 10px; cursor: pointer; }
-.who .hdr-btn { border: 1px solid rgba(255, 255, 255, .25); color: #e4e2f0; border-radius: 8px; padding: 4px 9px; text-decoration: none; line-height: 1.3; }
-.who .hdr-btn:hover { background: rgba(255, 255, 255, .08); }
 .who button.hdr-install { background: linear-gradient(180deg, #ffe08a, #f5b915, #d99e06); border-color: #d99e06; color: #0f1b4d; font-weight: 800; }
 .login form.card.pick { box-shadow: 0 0 0 3px rgba(245, 185, 21, .35); border-color: var(--orange); }
 .netbar { background: var(--amber-soft); color: #7c2d12; text-align: center; padding: 6px; font-size: 13px; font-weight: 600; }
@@ -114,8 +111,8 @@ body > main { flex: 1 0 auto; width: 100%; }
 .site-foot .mono { color: #a5abd6; font-weight: 500; }
 main { max-width: 1320px; margin: 0 auto; padding: 22px 20px 60px; }
 /* ☎ The Consoles use the whole screen, with about half an inch each side. */
-main:has(#phoneGrid), main:has(#consoleGrid), main:has(.practice-grid) { max-width: none; padding: 16px 48px 40px; }
-@media (max-width: 760px) { main:has(#phoneGrid), main:has(#consoleGrid), main:has(.practice-grid) { padding: 16px 12px 40px; } }
+main:has(#phoneGrid), main:has(.practice-grid) { max-width: none; padding: 16px 48px 40px; }
+@media (max-width: 760px) { main:has(#phoneGrid), main:has(.practice-grid) { padding: 16px 12px 40px; } }
 @media (max-width: 600px) { main { padding: 16px 12px 60px; } }
 
 /* ---------- cards, buttons, forms ---------- */
@@ -138,8 +135,6 @@ main:has(#phoneGrid), main:has(#consoleGrid), main:has(.practice-grid) { max-wid
 .btn-danger-soft:hover:not(:disabled) { background: #fef2f2; border-color: #f87171; }
 .btn-green { background: var(--green); border-color: var(--green); color: #fff; }
 .btn-green:hover { background: #15803d; }
-.btn-red { background: var(--red); border-color: var(--red); color: #fff; }
-.btn-red:hover { background: #b91c1c; }
 .btn-ghost { background: transparent; border-color: transparent; }
 .btn-sm { padding: 5px 10px; font-size: 13px; border-radius: 8px; }
 .btn-lg { padding: 12px 20px; font-size: 16px; }
@@ -210,7 +205,6 @@ table.list tr.click:hover td { background: #faf9ff; }
 .deck .btn-primary { background: var(--orange); border-color: var(--orange); color: #fff; box-shadow: 0 6px 18px -6px rgba(245, 185, 21, .7); }
 .deck .btn-primary:hover { background: #8a6200; border-color: #8a6200; }
 .deck .btn-green { background: var(--green); border-color: var(--green); color: #fff; }
-.deck .btn-red { background: var(--red); border-color: var(--red); color: #fff; }
 .deck .card { background: rgba(255, 255, 255, .04); border-color: #2c3c8c; color: #d4d2f0; box-shadow: none; }
 .deck .note-box, .deck .warn-box { background: rgba(245, 185, 21, .1); border-color: rgba(245, 185, 21, .45); color: #fde2c8; }
 .deck table td, .deck table th { border-color: #2c3c8c; color: #d4d2f0; }
@@ -245,7 +239,7 @@ table.list tr.click:hover td { background: #faf9ff; }
 .phone-layout { --deck: #121f5a; }
 .phone-layout.with-side.side-folded { column-gap: 18px; }
 .phone-layout.with-side.side-folded { --ts: 52px; }
-.tside .roster .fold-btn, .console-side .roster .fold-btn { font-size: 13px; padding: 7px 12px; border-radius: 10px; }
+.tside .roster .fold-btn { font-size: 13px; padding: 7px 12px; border-radius: 10px; }
 @media (max-width: 1240px) { .phone-layout.with-side { --ts: 220px; } .phone-layout.with-side .work-col { margin-left: 14px; } }
 .phone-layout > * { min-width: 0; }
 .tside { position: sticky; top: 76px; max-height: calc(100vh - 96px); overflow: auto; }
@@ -295,8 +289,6 @@ table.list tr.click:hover td { background: #faf9ff; }
 .bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; vertical-align: middle; }
 .bars i { width: 3px; background: #3a3f63; border-radius: 1px; }
 .bars i:nth-child(1) { height: 25%; } .bars i:nth-child(2) { height: 50%; } .bars i:nth-child(3) { height: 75%; } .bars i:nth-child(4) { height: 100%; }
-.bars.q4 i, .bars.q3 i:nth-child(-n+3), .bars.q2 i:nth-child(-n+2), .bars.q1 i:nth-child(1) { background: #4ade80; }
-.bars.q2 i:nth-child(-n+2) { background: #fbbf24; } .bars.q1 i:nth-child(1) { background: #f87171; }
 .dev-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
 .key { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 0; border-radius: 14px; padding: 12px 6px; background: #1c2b70; color: #e4e2f0; cursor: pointer; font-weight: 600; font-size: 12.5px; transition: background .12s, transform .05s; min-height: 64px; }
 .key .ic { font-size: 20px; line-height: 1; }
@@ -314,10 +306,6 @@ table.list tr.click:hover td { background: #faf9ff; }
 .dev-hint b { color: #a5abd6; font-weight: 600; }
 .dev-foot { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 12px; color: #a5abd6; padding: 0 4px; }
 .dev-foot input[type=range] { flex: 1; accent-color: var(--orange); }
-.dev-status { display: flex; gap: 6px; margin-top: 12px; }
-.dev-status button { flex: 1; border: 1px solid #2c3c8c; background: transparent; color: #a5abd6; padding: 7px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 13px; }
-.dev-status button.on { background: #0f3d2a; border-color: #166534; color: #86efac; }
-.dev-status button.on.away { background: #3f2a06; border-color: #92400e; color: #fcd34d; }
 .dev-msg { margin-top: 12px; background: rgba(255, 255, 255, .06); border-radius: 12px; padding: 10px 12px; font-size: 13px; color: #d4d2f0; }
 .dev-msg b { color: #fff; }
 .dev-msg.coach { background: #083344; color: #a5f3fc; }
@@ -361,14 +349,9 @@ table.list tr.click:hover td { background: #faf9ff; }
 .tx-dept { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 4px 0 10px; }
 .tx-dept select { flex: 1 1 240px; }
 .tx-dept #txDeptWhat { flex: 1 1 100%; }
-.dev-msg .staff-lines { max-height: 180px; margin-top: 8px; background: rgba(255,255,255,.06); border-radius: 8px; font-size: 13px; }
-.dev-msg .staff-lines .tl { color: #0f1b4d; font-size: 13px; }
-.soft.wide { grid-column: 1 / -1; }
-.xfer-panel .staff-lines { max-height: 220px; margin-top: 8px; }
 .tx-review { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
 .tx-item { border: 1px solid var(--line, #e4e2f0); border-radius: 10px; padding: 10px 12px; }
 .tx-item .row { gap: 8px; flex-wrap: wrap; }
-.tx-item .staff-lines { max-height: 240px; margin-top: 8px; }
 .rules li { margin-bottom: 8px; }
 .transcript { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding: 4px; }
 .tl { max-width: 85%; padding: 7px 11px; border-radius: 12px; font-size: 14px; }
@@ -440,60 +423,33 @@ table.list tr.click:hover td { background: #faf9ff; }
    with no gradient seam or shadow where they meet, so they read as a single piece of equipment.
    The shadow falls down and to the right only, away from the join. */
 .console { --deck: #121f5a; }
-.console-side .side-brand, .tside .side-brand { background: var(--deck); box-shadow: none; margin-bottom: 0; border-radius: 18px 0 0 0; padding-bottom: 16px; }
-.console-side .roster, .tside .roster {
+.tside .side-brand { background: var(--deck); box-shadow: none; margin-bottom: 0; border-radius: 18px 0 0 0; padding-bottom: 16px; }
+.tside .roster {
   background: var(--deck); color: #d4d2f0; border: 0;
   border-radius: 0 0 0 18px; box-shadow: -10px 22px 44px -20px rgba(11, 20, 66, .5);
   padding: 4px 14px 16px; display: flex; flex-direction: column;
 }
 /* ▸ N offline pops out over the board like a menu: the board never grows (or splits from the dialer) when it opens */
-.roster details.off-pop { position: relative; margin-top: 10px; }
-.roster details.off-pop > .off-list { position: absolute; left: -6px; right: -6px; top: calc(100% + 6px); z-index: 40;
-  max-height: min(360px, 60vh); overflow-y: auto; padding: 6px; border-radius: 12px;
-  background: #0d1747; border: 1px solid #2c3c8c; box-shadow: 0 18px 40px -10px rgba(0, 0, 0, .6); }
-.dial-stage > .dialer { background: var(--deck); box-shadow: 10px 22px 44px -16px rgba(11, 20, 66, .5); }
 /* nothing scrolls inside the board: it runs as long as the batch does, and the keys follow it */
-.console-side .roster h3, .console-side .roster .nm, .tside .roster h3, .tside .roster .nm { color: #e4e2f0; }
-.console-side .roster .bt, .console-side .roster .muted, .console-side .roster .side-h, .console-side .roster .empty, .tside .roster .bt, .tside .roster .muted, .tside .roster .side-h, .tside .roster .empty, .tside .roster p { color: #a5abd6; }
-.console-side .roster .my-line, .tside .roster .my-line { background: rgba(255, 255, 255, .05); border-color: var(--orange); }
-.console-side .roster .my-line .nm, .tside .roster .my-line .nm { color: #fff; }
-.console-side .roster .tr:hover, .tside .roster .tr:hover { background: rgba(255, 255, 255, .06); }
-.console-side .roster .tr.sel, .tside .roster .tr.sel { background: rgba(245, 185, 21, .18); }
-.console-side .roster .input, .tside .roster .input { background: #0d1747; border-color: #2c3c8c; color: #e4e2f0; }
-.console-side .roster .fold-btn, .tside .roster .fold-btn { background: rgba(245, 185, 21, .14); border-color: var(--orange); color: #f8d670; }
-.console-side .roster .fold-btn:hover, .tside .roster .fold-btn:hover { background: var(--orange); color: #fff; }
-.console-side .roster .btn, .tside .roster .btn { background: transparent; border-color: #2c3c8c; color: #d4d2f0; }
-.console-side .roster .btn-green, .tside .roster .btn-green { background: var(--green); border-color: var(--green); color: #fff; }
-.console-side .roster summary, .tside .roster summary { color: #a5abd6; }
+.tside .roster h3, .tside .roster .nm { color: #e4e2f0; }
+.tside .roster .bt, .tside .roster .muted, .tside .roster .side-h, .tside .roster .empty, .tside .roster p { color: #a5abd6; }
+.tside .roster .my-line { background: rgba(255, 255, 255, .05); border-color: var(--orange); }
+.tside .roster .my-line .nm { color: #fff; }
+.tside .roster .tr:hover { background: rgba(255, 255, 255, .06); }
+.tside .roster .tr.sel { background: rgba(245, 185, 21, .18); }
+.tside .roster .input { background: #0d1747; border-color: #2c3c8c; color: #e4e2f0; }
+.tside .roster .fold-btn { background: rgba(245, 185, 21, .14); border-color: var(--orange); color: #f8d670; }
+.tside .roster .fold-btn:hover { background: var(--orange); color: #fff; }
+.tside .roster .btn { background: transparent; border-color: #2c3c8c; color: #d4d2f0; }
+.tside .roster .btn-green { background: var(--green); border-color: var(--green); color: #fff; }
+.tside .roster summary { color: #a5abd6; }
 /* the phone's left side is open where the board meets it */
-.dial-stage > .dialer { border-top-left-radius: 0; border-bottom-left-radius: 0; }
-@media (max-width: 1140px) {
-  .console-side .side-brand { margin-bottom: 14px; border-radius: 16px; }
-  .console-side .roster { border-radius: var(--radius); }
-  .dial-stage > .dialer { border-radius: 26px; }
-}
 @media (max-width: 1420px) { .console { --sl: 260px; } }
 @media (max-width: 1240px) { .console { --sl: 240px; } }
 @media (max-width: 1140px) { .console { grid-template-columns: minmax(0, 1fr); } }
-.console > *, .dial-stage > *, .dial-side > * { min-width: 0; }
-.console-main { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.console > * { min-width: 0; }
 /* 👁 The trainee's CMS beside the trainer's dialer (console.js syncWatch) */
-.dial-col { min-width: 0; display: flex; flex-direction: column; }
-.dial-col, #cmsWatch { scroll-margin-top: 84px; }
-.dial-stage.solo:not(.has-watch) .dial-col { display: none; }
 /* No call, but a trainee's CMS to watch: the dialer and their CMS side by side */
-.dial-stage.solo.has-watch { grid-template-columns: 360px minmax(0, 1fr); justify-content: stretch; }
-@media (max-width: 1300px) and (min-width: 1101px) { .dial-stage.solo.has-watch { grid-template-columns: 300px minmax(0, 1fr); } }
-@media (max-width: 1100px) { .dial-stage.solo.has-watch { grid-template-columns: minmax(0, 1fr); } }
-.dial-col.watching .dial-side .script-card, .dial-col.watching .dial-side .live-cols { display: none; }
-.dial-col.watching .dial-side > :not(:empty) { margin-bottom: 14px; }
-.dial-col.script-on #cmsWatch { margin-bottom: 16px; }
-.dial-col.script-on #cmsWatch .cms-vp, .dial-col.script-on #cmsWatch .cms-grip, .dial-col.script-on #cmsWatch .cms-zoom { display: none; }
-.dial-col.script-on { flex-direction: column-reverse; justify-content: flex-end; }
-#cmsWatch .cms-vp { height: calc(100vh - 150px); min-height: 480px; }
-.console-side { position: static; }
-.console-side > .card + .card { margin-top: 16px; }
-@media (max-width: 1140px) { .console-side.right { order: 3; } }
 
 /* the two sidebars fold away to a rail, and the trainee's switchboard with them */
 .fold-btn { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--orange); background: var(--orange-soft); color: #8a6200; border-radius: 8px; padding: 4px 9px; line-height: 1; cursor: pointer; font: inherit; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
@@ -515,21 +471,13 @@ table.list tr.click:hover td { background: #faf9ff; }
 .my-line .nm { font-weight: 700; font-size: 14px; }
 .my-line .bt { font-size: 12px; color: var(--muted); }
 .side-h { text-transform: uppercase; letter-spacing: .5px; font-weight: 700; margin: 12px 0 4px; }
-.side-card { margin: 0; }
 /* how the next call is placed, at the foot of the switchboard beside the dialer */
-.board-opts { flex: none; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--orange); }
-.board-opts .side-h:first-child { margin-top: 4px; }
-.board-opts .side-h { margin: 0 0 6px; }
-.board-opts .soft-keys { margin-top: 0; }
 /* the sidebars are narrow: their headings wrap instead of pushing the minimize key off the card */
-.tside .card-head, .console-side .card-head { flex-wrap: wrap; row-gap: 6px; }
-.tside .card-head h3, .console-side .card-head h3 { font-size: 15px; }
-.tside .card-head .spacer, .console-side .card-head .spacer { flex: 1 1 0; }
+.tside .card-head { flex-wrap: wrap; row-gap: 6px; }
+.tside .card-head h3 { font-size: 15px; }
+.tside .card-head .spacer { flex: 1 1 0; }
 
 /* 👥 conference: who is on the line */
-.conf-card { border-color: #a7f3d0; }
-.conf-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f1effa; }
-.conf-row:last-of-type { border-bottom: 0; }
 
 /* 🎭 AI caller setup and other tick lists */
 .ai-setup h4 { margin: 14px 0 6px; }
@@ -547,11 +495,6 @@ table.list tr.click:hover td { background: #faf9ff; }
 .aic .aic-who { flex: 1 1 170px; min-width: 0; }
 .aic:last-child { border-bottom: 0; }
 .aic .nm { font-weight: 600; font-size: 13.5px; } .aic .bt { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.dev-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
-.dev-btns .dev-btn { margin-top: 0; }
-.dev-btns .dev-btn.wide { grid-column: 1 / -1; }
-.dev-btn.ai { border-color: #6d28d9; color: #ddd6fe; } .dev-btn.ai:hover { background: rgba(91, 63, 196, .15); }
-.dev-btn:disabled { opacity: .45; cursor: not-allowed; }
 .tr { display: flex; align-items: center; gap: 10px; padding: 9px 8px; border-radius: 10px; cursor: pointer; }
 .tr:hover { background: #faf9ff; } .tr.sel { background: var(--orange-soft); }
 .tr .nm { font-weight: 600; font-size: 14px; } .tr .bt { font-size: 12px; color: var(--muted); }
@@ -559,46 +502,17 @@ table.list tr.click:hover td { background: #faf9ff; }
 .hand-wave { font-size: 16px; animation: wave 1.4s infinite; display: inline-block; transform-origin: 70% 70%; }
 @keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 20% { transform: rotate(14deg); } 40% { transform: rotate(-8deg); } }
 /* ---------- ☎ the trainer's dialer (a desk phone, like the trainee's) ---------- */
-.dial-stage { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 20px; align-items: start; }
 /* the dialer carries everything a call is placed with, so it is taller than a window: it scrolls with
    the page instead of sticking, or its keypad could never be reached */
-.dial-stage > .dialer { position: static; }
 /* before a call there is nothing beside the dialer: it stands at the board's side */
-.dial-stage.solo { grid-template-columns: 360px; justify-content: start; }
-@media (max-width: 1280px) { .dial-stage { grid-template-columns: 318px minmax(0, 1fr); gap: 16px; } .dial-stage.solo { grid-template-columns: 360px; } }
-@media (max-width: 1100px) { .dial-stage { grid-template-columns: minmax(0, 1fr); } .dial-stage.solo { grid-template-columns: minmax(0, 1fr); } .dialer { width: 100%; max-width: 380px; margin: 0 auto; } }
 @media (max-width: 560px) { .callers .scen .meta { display: none; } }
-.dialer .lcd { min-height: 0; padding: 12px 14px 10px; }
-.dialer .lcd-main { padding: 8px 0 4px; min-height: 118px; }
 .lcd-state.ok { color: #4ade80; } .lcd-state.bad { color: #f87171; }
-.lcd-dial { font-family: var(--mono); font-size: 32px; font-weight: 600; color: #fff; letter-spacing: 5px; min-height: 42px; margin-top: 4px; }
-.lcd-dial .caret { display: inline-block; width: 2px; height: 28px; background: #4ade80; margin-left: 2px; vertical-align: -4px; animation: blink 1s steps(1) infinite; }
-.lcd.live .lcd-dial .caret, .lcd.ended .lcd-dial .caret { display: none; }
-.lcd-name.sm { font-size: 18px; min-height: 24px; margin-top: 0; }
 .lcd-cid { border-top: 1px dashed #1f2e74; margin-top: 8px; padding-top: 7px; font-size: 11.5px; line-height: 1.5; color: #a5abd6; text-align: center; font-family: var(--mono); overflow-wrap: anywhere; }
 .lcd-cid b { color: #e4e2f0; font-weight: 600; }
-.dialpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
-.dk { border: 0; border-radius: 14px; background: #1c2b70; color: #fff; cursor: pointer; padding: 7px 0 5px; display: flex; flex-direction: column; align-items: center; line-height: 1.05; transition: background .1s, transform .05s; font-family: inherit; }
-.dk b { font-size: 22px; font-weight: 600; font-family: var(--mono); }
-.dk small { font-size: 9.5px; letter-spacing: 2px; color: #a5abd6; margin-top: 2px; }
-.dk:hover { background: #2c3c8c; } .dk:active, .dk.press { background: #2f4f94; transform: scale(.96); }
-.dk:focus-visible, .dial-call:focus-visible, .key:focus-visible, .soft:focus-within { outline: 2px solid var(--orange); outline-offset: 2px; }
-.dial-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; margin-top: 10px; align-items: center; }
-.dial-row .key { min-height: 56px; }
-.dial-call { width: 66px; height: 66px; border-radius: 50%; border: 0; background: var(--green); color: #fff; font-size: 28px; cursor: pointer; box-shadow: 0 6px 18px rgba(22, 163, 74, .45); transition: transform .05s, background .1s; }
-.dial-call:hover { background: #15803d; } .dial-call:active { transform: scale(.94); }
+.key:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 .key.spk.on { background: #2545d3; color: #fff; }
 /* The keypad on the trainee's phone: the dialer's own compact screen and a tighter pad, so the
    phone still ends on the same line as the switchboard beside it. */
-.device.pad .lcd { min-height: 0; padding: 12px 14px 10px; }
-.device.pad .lcd-main { min-height: 104px; padding: 8px 0 4px; }
-.device.pad .dialpad { gap: 7px; margin-top: 12px; }
-.device.pad .dk { padding: 5px 0 4px; }
-.device.pad .dk b { font-size: 20px; }
-.device.pad .dev-keys { margin-top: 10px; }
-.dial-call:disabled { background: #1c2b70; color: #5b6178; box-shadow: none; cursor: not-allowed; }
-.lcd-name.sm { font-size: 17px; }
-.lcd-dial.sm { font-size: 22px; letter-spacing: 4px; min-height: 0; margin-top: 8px; }
 .lcd-sub.ok { color: #4ade80; } .lcd-sub.bad { color: #f87171; }
 .key.coach.on, .key.cls.on { background: #0891b2; color: #fff; }
 .dev-keys.two { grid-template-columns: repeat(2, 1fr); }
@@ -607,49 +521,26 @@ table.list tr.click:hover td { background: #faf9ff; }
 .dev-keys.idle-keys { margin-top: 12px; }
 .dev-keys.idle-keys .key { font-size: 11.5px; min-height: 60px; padding: 10px 2px; }
 .dev-keys.idle-keys .key .ic { font-size: 18px; }
-.soft-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
-.soft { position: relative; display: flex; align-items: center; justify-content: center; gap: 5px; border: 1px solid #2c3c8c; border-radius: 10px; padding: 7px 2px; font-size: 12px; font-weight: 600; color: #a5abd6; cursor: pointer; user-select: none; white-space: nowrap; }
-.soft input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
-.soft .dot { width: 7px; height: 7px; border-radius: 50%; background: #4a5070; flex: none; }
-.soft.on { background: #0f3d2a; border-color: #166534; color: #86efac; } .soft.on .dot { background: #4ade80; box-shadow: 0 0 6px #4ade80; }
-.soft.dis { cursor: not-allowed; opacity: .75; }
-.dev-btn { display: block; width: 100%; margin-top: 8px; border: 1px solid #2c3c8c; background: transparent; color: #d4d2f0; border-radius: 10px; padding: 8px; font-weight: 600; font-size: 13px; cursor: pointer; font-family: inherit; text-align: center; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-a.dev-btn:hover { color: #fff; }
-.dev-btn:hover { background: rgba(255, 255, 255, .05); } .dev-btn.on { background: #083344; border-color: #0891b2; color: #67e8f9; }
 .dev-link { background: transparent; border: 0; color: #a5abd6; cursor: pointer; font-size: 12px; font-weight: 600; white-space: nowrap; font-family: inherit; padding: 2px 0; }
 .dev-link:hover { color: #fff; }
 .dev-link.on { color: #67e8f9; }
-.lb.spk { background: #172554; color: #b8c4ff; } .lb.grd { background: #422006; color: #f8d670; }
-.lb.conf { background: #052e16; color: #86efac; }
-.key.conf.on { background: #166534; color: #dcfce7; }
-.dial-side #aiBox:not(:empty) { margin-bottom: 16px; }
+.lb.spk { background: #172554; color: #b8c4ff; }
 .line-keys.two { grid-template-columns: repeat(2, 1fr); }
 .line-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 10px; background: #0d1747; border: 1px solid #1f2e74; border-radius: 11px; padding: 3px; }
 .line-keys button { border: 0; background: transparent; color: #a5abd6; font-weight: 600; font-size: 12px; padding: 6px 2px; border-radius: 8px; cursor: pointer; font-family: inherit; white-space: nowrap; }
 .line-keys button:hover { color: #fff; } .line-keys button.on { background: #2c3c8c; color: #fff; box-shadow: inset 0 -2px 0 var(--orange); }
 .callers { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 8px; margin-top: 12px; }
 @media (max-width: 560px) { .callers { grid-template-columns: minmax(0, 1fr); } }
-.callers .scen.open .cav { background: #0f766e; font-size: 16px; }
-.callers .scen.open.sel .cav { background: var(--orange); }
 .callers .scen { flex-direction: row; align-items: center; gap: 12px; padding: 9px 12px; }
-.callers .scen .cav { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; letter-spacing: .5px; }
-.callers .scen.sel .cav { background: var(--orange); }
-.callers .scen .cbody { flex: 1; min-width: 0; }
 .callers .scen h4 { font-size: 14px; } .callers .scen p { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .callers .scen .meta { flex: none; justify-content: flex-end; }
 /* a line per call, the title and its badges */
 .callers.compact { grid-template-columns: minmax(0, 1fr); gap: 4px; margin-top: 10px; overflow-y: auto; overflow-x: hidden; }
 .callers.compact .scen { padding: 7px 9px; gap: 9px; }
-.callers.compact .scen .cav { width: 28px; height: 28px; font-size: 11px; }
 .callers.compact .scen h4 { font-size: 13.5px; line-height: 1.25; white-space: normal; }
 .callers.compact .scen p { margin-top: 3px; display: flex; gap: 4px; flex-wrap: wrap; white-space: normal; }
-.dial-side > .card + .card { margin-top: 16px; }
-.live-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
-.live-cols .card { margin: 0; }
-@media (max-width: 1500px) { .live-cols { grid-template-columns: 1fr; } }
 .out-row { display: grid; grid-template-columns: 1fr auto; gap: 6px 8px; align-items: end; margin-top: 12px; }
 .out-row label { grid-column: 1 / -1; margin: 0; }
-.script-card { border-left: 4px solid var(--orange); }
 .opening { font-size: 18px; font-weight: 600; color: var(--navy); background: var(--orange-soft); border-radius: 12px; padding: 12px 14px; margin: 8px 0 12px; }
 .opening::before { content: '“'; } .opening::after { content: '”'; }
 .persona { white-space: pre-wrap; font-size: 14px; background: #faf9ff; border-radius: 10px; padding: 10px 12px; border: 1px solid var(--line); }
@@ -660,7 +551,6 @@ a.dev-btn:hover { color: #fff; }
 .live-note .ln { display: grid; grid-template-columns: 150px 1fr; gap: 8px; font-size: 13px; padding: 5px 0; border-bottom: 1px dashed #f1effa; }
 .live-note .ln b { color: var(--muted); font-weight: 600; }
 .live-note .ln.fresh span { background: #fef9c3; transition: background 1.5s; }
-.xfer-panel { background: var(--amber-soft); border: 2px solid #f59e0b; border-radius: 14px; padding: 14px; margin-bottom: 16px; animation: glow 1.2s infinite alternate; }
 @keyframes glow { to { box-shadow: 0 0 0 4px rgba(245, 158, 11, .25); } }
 
 /* ---------- review / scorecard ---------- */
@@ -671,13 +561,9 @@ a.dev-btn:hover { color: #fff; }
 .stat.good .v { color: var(--green); } .stat.bad .v { color: var(--red); }
 .score-big { font-size: 40px; font-weight: 800; font-family: var(--mono); color: var(--navy); line-height: 1; }
 .crit { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
-.crit-head { display: flex; align-items: center; gap: 10px; }
-.crit-head b { flex: 1; }
 .dots { display: inline-flex; gap: 4px; }
 .dots button { width: 30px; height: 30px; border-radius: 8px; border: 1px solid #d4d2f0; background: #fff; font-weight: 700; cursor: pointer; }
 .dots button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
-.dots.ro span { width: 24px; height: 8px; border-radius: 4px; background: #e4e2f0; display: inline-block; }
-.dots.ro span.on { background: var(--orange); }
 .gm { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; border-bottom: 1px dashed #f1effa; font-size: 14px; }
 .gm .mk { flex: none; width: 22px; text-align: center; }
 .seg { display: inline-flex; border: 1px solid #d4d2f0; border-radius: 8px; overflow: hidden; flex: none; }
@@ -732,22 +618,18 @@ table.graded td.gcell.fail b { color: var(--red); }
    phone and board, and on a short screen a compact phone (smaller keys, no hint lines). The CMS has its
    own − / + zoom and fits itself to the room it has (App.grip). */
 @media (max-width: 1500px) {
-  main:has(#phoneGrid), main:has(#consoleGrid) { padding: 12px 24px 32px; }
+  main:has(#phoneGrid) { padding: 12px 24px 32px; }
   .phone-layout { --ph: 330px; }
   .phone-layout.with-side:not(.side-folded) { --ts: 220px; }
 }
 @media (max-width: 1300px) {
-  main:has(#phoneGrid), main:has(#consoleGrid) { padding: 10px 16px 28px; }
+  main:has(#phoneGrid) { padding: 10px 16px 28px; }
   .phone-layout { --ph: 300px; }
   .phone-layout.with-side:not(.side-folded) { --ts: 200px; }
 }
-@media (max-width: 1300px) and (min-width: 1101px) { .dial-stage { grid-template-columns: 300px minmax(0, 1fr); } }
 @media (max-height: 820px) and (min-width: 961px) {
   .device { padding: 12px; }
   .device .lcd { min-height: 0; padding: 10px 12px; }
-  .dialpad, .device.pad .dialpad { gap: 5px; margin-top: 8px; }
-  .dk, .device.pad .dk { padding: 3px 0 2px; }
-  .dk b, .device.pad .dk b { font-size: 18px; }
   .key { padding: 8px 6px; border-radius: 12px; }
   .key .ic { font-size: 17px; }
   .dev-foot { margin-top: 8px; }
@@ -756,9 +638,6 @@ table.graded td.gcell.fail b { color: var(--red); }
 }
 
 /* 🎛 the mock call mode on the top bar (trainers): ☎ Reception · Intake (CMS) or 📅 Calendaring (Calendar Sim) */
-.hdr-mode { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: #d4d2f0; margin: 0 6px; white-space: nowrap; }
-.hdr-mode select { font: inherit; font-weight: 700; color: #f8d670; background: rgba(255,255,255,.06); border: 1px solid rgba(248,214,112,.45); border-radius: 8px; padding: 4px 8px; cursor: pointer; }
-.hdr-mode select option { color: #0f1b4d; }
 
 /* 💬 a trainer's texting threads: a header, stat tiles, filter chips and one card per thread */
 .mt-hero { position: relative; overflow: hidden; padding: 20px 22px; margin-bottom: 14px; border-radius: 16px; color: #fff; background: linear-gradient(120deg, var(--navy-deep) 0%, var(--navy-mid) 60%, #3b2a6b 100%); box-shadow: 0 10px 30px -12px rgba(15, 27, 77, .55); }
@@ -834,7 +713,7 @@ a { color: var(--blue); }
 .nav-pop a:hover { background: var(--lilac-soft); color: var(--ink); }
 .nav-pop a.on { background: var(--butter); color: var(--gold-text); }
 .who { color: rgba(239, 234, 255, .85); }
-.who button.who-btn, .who .hdr-btn, .who button { border-color: rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .08); color: #fff; border-radius: 99px; }
+.who button.who-btn, .who button { border-color: rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .08); color: #fff; border-radius: 99px; }
 .who button.hdr-install { background: var(--gold); border-color: var(--gold); color: var(--ink); }
 .who .who-n { color: #c8f7d6; }
 

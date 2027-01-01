@@ -18,7 +18,7 @@ import { canonicalBatch, logActivity } from './_utils.js';
 import { COURSE_PROGRAMS } from './_programs.js';
 
 export const FT_TOPIC = 'STANDARD TRAINING';
-const PREFIX = 'ft:', BLOCK_KEY = PREFIX + 'access:blocked';
+const PREFIX = 'ft:';
 // 🚫 Every program keeps the same list now, <prefix>access:blocked, and every program's Worker leaves a trainee on it off
 // every roster, Batch Sheet, ranking and scorecard it serves (its listAll), and won't sign them in from a Portal ticket.
 // Program Access → Revoke / Suspend puts them on it (programBlock), Grant / Approve / Restore / Mark Passed takes them off.

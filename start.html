@@ -274,10 +274,8 @@
             learn: ['A personal injury case from intake to settlement', 'Client updates, treatment tracking and follow-ups', 'Requesting records and bills the right way', 'Practice files and calls with instant AI feedback'] },
         'MEDSUM AND DEMAND': { name: 'Medsum & Demand Suite', why: 'You are careful with details and records. Medical summaries and demand packets are specialised, well-paid work that firms struggle to fill.',
             learn: ['Reading medical records like a pro', 'Writing a clean, accurate medical summary', 'Building the demand packet step by step', 'Real-style records to practise on'] },
-        'REVISED EA PA TRAINING': { name: 'EA / PA Suite', why: 'You are organised and good with people. Executive and personal assistants keep a busy attorney\'s day running, and every firm needs one.',
+        'EA  PA TRAINING-OUTSOURCED MANP': { name: 'EA / PA Suite', why: 'You are organised and good with people. Executive and personal assistants keep a busy attorney\'s day running, and every firm needs one.',
             learn: ['Inbox and calendar management for a busy boss', 'Travel, scheduling and follow-ups', 'Professional calls and messages', 'Daily and weekly routines that make you indispensable'] },
-        'CALENDAR MANAGEMENT TRAINING': { name: 'Calendar Management Suite', why: 'You love order and deadlines. Docketing and calendaring keep a firm from missing court dates, a skill firms pay for.',
-            learn: ['Court dates, deadlines and docketing', 'Managing several attorneys\' calendars', 'Reminders and conflict checks', 'Practice in a real-look calendar'] },
         'IMMIGRATION LAW': { name: 'Immigration Law Suite', why: 'You like getting forms and documents exactly right. Immigration practices run on careful, deadline-driven paperwork.',
             learn: ['The main immigration forms and what they need', 'Building and checking a client file', 'Deadlines, receipts and status follow-ups', 'Client communication that builds trust'] },
         'LITIGATION': { name: 'Litigation Suite', why: 'You have a legal background or eye for procedure. Litigation support is the step up from general VA work into core legal tasks.',
@@ -287,20 +285,19 @@
     };
     const FULL = { name: 'Full Suite (every niche)', why: 'You want to be hireable in any legal niche. The Full Suite unlocks every Suite and lesson in one pass, so you can follow the work clients are hiring for.',
         learn: ['Every Suite and every lesson, one payment', 'Personal injury, medical records, liens, immigration, litigation and more', 'Executive / personal assistant and calendaring skills', 'A certificate for every Suite you complete'] };
-    const EAPA = ['REVISED EA PA TRAINING', 'EA  PA TRAINING-OUTSOURCED MANP'];
 
     // ---- 3 questions; each answer adds points to Suites
     const QS = [
         { q: 'Where are you starting from?', hint: 'No experience is fine: everyone starts somewhere.', opts: [
             { e: '🌱', t: 'New to VA work', s: 'I want to learn the ropes properly', p: { 'VA FOUNDATIONS': 4 } },
-            { e: '🗂️', t: 'Admin or customer service', s: 'Office, BPO or call center work', p: { 'REVISED EA PA TRAINING': 2, 'CALENDAR MANAGEMENT TRAINING': 1, 'CM TRAINING': 1, 'VA FOUNDATIONS': 1 } },
+            { e: '🗂️', t: 'Admin or customer service', s: 'Office, BPO or call center work', p: { 'EA  PA TRAINING-OUTSOURCED MANP': 2, 'CM TRAINING': 1, 'VA FOUNDATIONS': 1 } },
             { e: '🩺', t: 'Medical or healthcare', s: 'Nursing, med-tech, records or billing', p: { 'MEDSUM AND DEMAND': 4, 'CM TRAINING': 1 } },
             { e: '⚖️', t: 'Legal or law office', s: 'Law student, paralegal, legal staff', p: { 'LITIGATION': 3, 'CM TRAINING': 2, 'IMMIGRATION LAW': 1 } }] },
         { q: 'Which work sounds most like you?', hint: 'Pick the one you would enjoy most on a Monday morning.', opts: [
             { e: '📞', t: 'Talking to clients and keeping cases moving', p: { 'CM TRAINING': 3, 'PROPERTY DAMAGE': 1 } },
             { e: '📑', t: 'Reading records and writing clear summaries', p: { 'MEDSUM AND DEMAND': 3 } },
-            { e: '📅', t: 'Running a busy boss\'s inbox and calendar', p: { 'REVISED EA PA TRAINING': 3, 'CALENDAR MANAGEMENT TRAINING': 2 } },
-            { e: '📝', t: 'Getting forms, filings and deadlines exactly right', p: { 'IMMIGRATION LAW': 3, 'LITIGATION': 1, 'CALENDAR MANAGEMENT TRAINING': 1 } },
+            { e: '📅', t: 'Running a busy boss\'s inbox and calendar', p: { 'EA  PA TRAINING-OUTSOURCED MANP': 3 } },
+            { e: '📝', t: 'Getting forms, filings and deadlines exactly right', p: { 'IMMIGRATION LAW': 3, 'LITIGATION': 1 } },
             { e: '💡', t: 'Setting up AI agents that do the routine work', p: { 'AGENTIC AI': 7 } }] },
         { q: 'What is your goal right now?', hint: 'We\'ll match the Suite to it.', opts: [
             { e: '🚀', t: 'Land my first VA client fast', p: { 'VA FOUNDATIONS': 2, 'CM TRAINING': 1 } },
@@ -315,7 +312,7 @@
     const live = (key) => !offers || !offers.suites.length || offers.suites.some((s) => s.key === key && (s.php || key === FREE || !offers.suites.some((x) => x.php)));
     const info = (key) => {
         const real = offers && offers.suites.find((s) => s.key === key);
-        return { item: 'topic:' + key, key, ...SUITES[key === EAPA[1] ? EAPA[0] : key], name: (real && real.name) || SUITES[key === EAPA[1] ? EAPA[0] : key].name,
+        return { item: 'topic:' + key, key, ...SUITES[key], name: (real && real.name) || SUITES[key].name,
             php: (real && real.php) || DEF.php, phpWas: real ? (real.php ? real.phpWas : DEF.phpWas) : DEF.phpWas };
     };
 
@@ -336,10 +333,7 @@
         const score = {};
         answers.forEach((a, qi) => { const o = QS[qi].opts[a]; for (const [k, v] of Object.entries(o.p || {})) score[k] = (score[k] || 0) + v; });
         const full = !!QS[QS.length - 1].opts[answers[QS.length - 1]].full;
-        // the site's own EA / PA Suite, whichever of the two it lists
-        const eapa = live(EAPA[0]) ? EAPA[0] : live(EAPA[1]) ? EAPA[1] : null;
-        if (eapa && eapa !== EAPA[0] && score[EAPA[0]]) { score[eapa] = score[EAPA[0]]; delete score[EAPA[0]]; }
-        const order = Object.keys(SUITES).concat(EAPA[1]);   // ties go to the earlier (more general) Suite
+        const order = Object.keys(SUITES);   // ties go to the earlier (more general) Suite
         const best = Object.keys(score).filter(live).sort((a, b) => score[b] - score[a] || order.indexOf(a) - order.indexOf(b))[0] || 'VA FOUNDATIONS';
         return { full, best: live(best) ? best : Object.keys(SUITES).find(live) || 'VA FOUNDATIONS' };
     }

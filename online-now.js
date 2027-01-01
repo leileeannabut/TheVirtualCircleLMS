@@ -6,7 +6,6 @@
 (function () {
     const EVERY = 30000;
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const secsAgo = v => { if (!v) return null; const d = new Date(String(v).replace(' ', 'T') + (/[zZ]|[+-]\d\d:?\d\d$/.test(String(v)) ? '' : 'Z')); return isNaN(d) ? null : Math.max(0, Math.round((Date.now() - d) / 1000)); };
     const agoText = s => s === null ? '' : s < 60 ? 'just now' : Math.floor(s / 60) + ' min ago';
     let rows = [], timer = null;
 

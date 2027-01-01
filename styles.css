@@ -297,23 +297,6 @@
         border-right: 1px solid #0d1c3d;
         position: relative;
     }
-    #sidebar-header {
-        padding: 24px 26px 22px;
-        border-bottom: 1px solid #0d1c3d;
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-        align-items: center;
-        text-align: center;
-    }
-    #agency-seal {
-        width: 88px; height: 88px; aspect-ratio: 1 / 1; border-radius: 0;
-        padding: 6px; box-sizing: border-box;
-        display: flex; align-items: center; justify-content: center;
-        flex-shrink: 0; overflow: hidden; background:#fff;
-    }
-    #agency-seal span { font-size: 40px !important; }
-    #agency-seal img { width: 100%; height: 100%; object-fit: contain; aspect-ratio: 1 / 1; }
 
     .session-user-tag { text-align:center; font-size:10.5px; line-height:1.45; color:#334155; margin-bottom:8px; font-family:'IBM Plex Mono','Courier New',monospace; }
     .session-user-tag b { color:#cbd5e1; font-size:10.5px; font-weight:700; }
@@ -388,7 +371,6 @@
     }
     #auth-gate.open { display: flex; }
 
-    #auth-seal { border-color: var(--auth-accent) !important; transition: border-color 0.4s ease; }
 
     /* Keep browser autofill from flashing white over dark auth/repo inputs */
 

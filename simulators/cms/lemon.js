@@ -5,7 +5,6 @@ const { define, F, H, todo } = CMSCore;
 const ME = 'Me (Lemon Law VA)', ATTY = 'Atty. Ruth Calloway', PARA = 'Theo Marsh (Paralegal)', STAFF = [ME, ATTY, PARA];
 const STAGES = ['New inquiry', 'Collecting records', 'Attorney review', 'Demand sent', 'Offer received', 'Closed'];
 const { said } = H, n = (v) => H.num(v) || 0, usd = (v) => '$' + n(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const daysIn = (D, v) => v.dout && v.din ? D.diff(v.dout, v.din) + 1 : 0;
 
 function seed(D) {
     const c = (id, client, car, vin, bought, price, stage, x) => Object.assign({ id, client, email: `${client.split(' ')[0]}@example.com`.toLowerCase(), phone: '', car, vin, state: 'California', deal: 'New', bought, price, milesat: 12, dealer: 'Pinecrest Corvane', maker: 'Corvane Motors', stage, notes: '' }, x);

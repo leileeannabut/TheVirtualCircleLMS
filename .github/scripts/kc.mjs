@@ -8,7 +8,7 @@
 import { DatabaseSync } from 'node:sqlite';
 import * as kc from '../../functions/api/kc.js';
 import { KC_BANK } from '../../functions/_kc-bank.js';
-import { createSessionToken, upsertSessionHeartbeat, MASTER_USERNAME } from '../../functions/_utils.js';
+import { createSessionToken, upsertSessionHeartbeat } from '../../functions/_utils.js';
 
 const SLUG = 'case-management-training-day-1';   // a paid lesson (VA Foundations is the free tier)
 const FREE_SLUG = 'va-foundations-01-welcome-to-the-va-world';

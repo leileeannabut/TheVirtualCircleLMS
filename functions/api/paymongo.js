@@ -150,10 +150,6 @@ export async function settleCheckout(env, checkout, session, opts = {}) {
     if (!payment) return { state: 'unpaid', recorded: false };
     return settle(env, checkout, payment, { ...opts, session });
 }
-// (kept for callers that already hold the payment) → true if this call unlocked it
-export async function recordPaid(env, checkout, payment) {
-    return (await settle(env, checkout, payment, {})).recorded;
-}
 
 async function settle(env, checkout, payment, opts) {
     const db = env.TRAINING_DB;

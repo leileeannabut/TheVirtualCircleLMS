@@ -178,7 +178,6 @@
         const HEARTBEAT_HIDDEN_MS = 45000;
         const HEARTBEAT_HOLD_S = 29;
         const HEARTBEAT_GRACE_MS = 45000;   // "online" = a heartbeat in the last 90 s (twice this)
-        const ANNOUNCE_KEY = 'TVC_ANNOUNCEMENT_V1';
         // Agency logo is hardcoded (no admin-editable/localStorage-backed
         // system anymore) — a corrupted/truncated localStorage value was
         // previously causing the logo to render as blank space; removing
@@ -482,17 +481,6 @@
             applyPlaceholders(div);
         }
 
-        function addPassenger() {
-            const div = document.createElement('div'); div.className = "pdf-card border-l-4 border-orange-500 relative bg-white p-6 mb-4 shadow-sm";
-            div.innerHTML = `<button onclick="this.parentElement.remove()" class="absolute top-2 right-4 text-slate-300 no-print">×</button>
-                <div class="grid grid-cols-4 gap-6">
-                    <div><label>Full Name</label><div contenteditable="true" data-ph="Enter full name" data-fmt="name"></div></div>
-                    <div><label>DOB</label><div contenteditable="true" data-ph="MM/DD/YYYY" data-fmt="date"></div></div>
-                    <div><label>Contact Info</label><div contenteditable="true" data-ph="Enter contact"></div></div>
-                    <div><label>Injury Sustained</label><div contenteditable="true" data-ph="Enter injury"></div></div>
-                </div>`;
-            document.getElementById('passenger-container').appendChild(div);
-        }
 
         function addDocument(label) {
             const tr = document.createElement('tr');
@@ -819,7 +807,7 @@
                 // Case-deadline date fields: same reasoning as attorney/
                 // caseManager above — captured explicitly by id so the
                 // calendars (functions/_calendar.js)
-                // and /api/export-calendar can query them directly as
+                // can query them directly as
                 // real DB columns instead of parsing them back out of the
                 // saved HTML. These divs are STILL also contenteditable and
                 // still captured by the generic positional array below as
@@ -1154,40 +1142,6 @@
             showToast('Case discarded.', 'info');
         }
 
-        /* ---------- Export My Calendar (.ics) ----------
-           Not a live Google Calendar connection — generates a downloadable
-           .ics file of every date-bearing deadline across cases the
-           logged-in user can see (own cases + all finalized cases, or
-           everything if Admin), which they then import into their own
-           Google Calendar via Settings > Import & export > Import. See
-           functions/api/export-calendar.js for the generation side. */
-        async function exportMyCalendar() {
-            try {
-                const res = await fetch('/api/export-calendar', { credentials: 'include' });
-                if (!res.ok) {
-                    let msg = 'Could not generate calendar (' + res.status + ')';
-                    try { const j = await res.json(); if (j && j.error) msg = j.error; } catch (e) {}
-                    showToast(msg, 'error');
-                    return;
-                }
-                const eventCount = res.headers.get('X-Event-Count');
-                const blob = await res.blob();
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'my-case-calendar.ics';
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-                URL.revokeObjectURL(url);
-                showToast(
-                    (eventCount !== null ? eventCount + ' event(s)' : 'Calendar') + ' downloaded — import it into Google Calendar via Settings > Import & export.',
-                    'info'
-                );
-            } catch (e) {
-                showToast('Network error generating calendar.', 'error');
-            }
-        }
 
         /* ---------- Trainee Dashboard (Phase 1: rule-based automated review) ----------
            Same full-page overlay pattern as Master Control
@@ -2417,14 +2371,12 @@
                     // Permanent Revocation choice, not disappear from the UI.
                     const active = users.filter(u => u.status === 'Approved' || u.status === 'Suspended');
 
-                    const pendingTile = document.getElementById('admin-stat-pending'); if (pendingTile) pendingTile.innerText = pending.length;
                     const badge = document.getElementById('reg-pending-badge');
                     if (badge) { badge.innerText = pending.length > 0 ? ('(' + pending.length + ')') : ''; badge.style.color = pending.length > 0 ? 'var(--classified-red)' : 'inherit'; }
 
                     renderGroupedUserList('registrations-list', pending, true, 'No pending registrations.');
                     renderUsersList(active);
                     _activeUsersCache = active;
-                    populatePingUserSelect();
                 })
                 .catch(err => console.error('Failed to load users:', err));
         }
@@ -2706,8 +2658,6 @@
             const now = Date.now();
             list.forEach(u => u._online = (now - seenAt(u.last_seen)) < HEARTBEAT_GRACE_MS * 2);
             const onlineCount = list.filter(u => u._online).length;
-            const statTile = document.getElementById('admin-stat-online');
-            if (statTile) statTile.innerText = onlineCount;
 
             const container = document.getElementById('monitoring-online-list');
             if (!container) return;
@@ -3206,215 +3156,8 @@
         // which is also what Monitoring reads from, so no separate sync step
         // is needed anymore.
 
-        /* =========================================================
-           ANNOUNCEMENTS (ticker) & ALERTS (full-screen) — both backed
-           by Cloudflare D1 via /api/announcement and /api/alert, and
-           kept in sync for every connected user through /api/state.
-           ========================================================= */
-        function makeAnnouncement() {
-            const text = document.getElementById('announce-text-input').value.trim();
-            if (!text) return;
-            fetch('/api/announcement', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include', body: JSON.stringify({ text }) })
-                .then(r => r.json()).then(() => {
-                    document.getElementById('announce-text-input').value = '';
-                    showToast('Announcement broadcasted.', 'info');
-                    refreshSiteState();
-                }).catch(() => showToast('Network error broadcasting announcement.', 'error'));
-        }
-        function clearAnnouncement() {
-            fetch('/api/announcement', { method: 'DELETE', credentials: 'include' }).then(() => { showToast('Ticker cleared.', 'info'); refreshSiteState(); }).catch(() => {});
-        }
-        // Alerts are no longer composed in the CMS. The overlay still shows one that is
-        // already running or scheduled, and Master Control → Overview can stop it.
-        function stopAlert() {
-            fetch('/api/alert', { method: 'DELETE', credentials: 'include' }).then(() => { showToast('Alert stopped.', 'info'); dismissAlertLocally(); refreshSiteState(); }).catch(() => {});
-        }
         function dismissAlertLocally() {
             document.getElementById('alert-overlay').classList.remove('open');
-        }
-
-        /* =========================================================
-           PING — instant one-shot notification (toast + sound), sent to
-           a specific user or broadcast to everyone. Unlike the Alert
-           overlay it never takes over the screen. It renders with its
-           own 'ping' toast style and its own louder, longer alert tone
-           (see playNotificationSound's 'ping' pattern) so it stands out
-           from ordinary success/info toasts, and always shows who sent
-           it via a "By: ..." line — "By: System Administrator" for the
-           hardcoded Master Account, otherwise "By: Admin <First Name>".
-           Delivered the same way Announcement/Alert are: written
-           server-side via /api/ping (including the "by" attribution),
-           then picked up by every connected browser on the next
-           /api/state poll (see applySiteState -> state.ping).
-           ========================================================= */
-        let pingMode = 'single'; // 'single' (one-or-more specific users) | 'all'
-        let _pingUserListSorted = []; // _activeUsersCache, sorted alphabetically by full name, feeds the search dropdown
-        let pingSelectedUsers = []; // usernames currently selected as recipients, in the order they were picked
-        function setPingMode(mode) {
-            pingMode = mode;
-            const singleBtn = document.getElementById('ping-mode-single-btn');
-            const allBtn = document.getElementById('ping-mode-all-btn');
-            const userRow = document.getElementById('ping-user-row');
-            if (singleBtn) singleBtn.style.background = mode === 'single' ? 'var(--navy)' : '#9a9fb8';
-            if (allBtn) allBtn.style.background = mode === 'all' ? 'var(--navy)' : '#9a9fb8';
-            if (userRow) userRow.style.display = mode === 'single' ? '' : 'none';
-            if (mode !== 'single') closePingUserList();
-        }
-        // Builds the alphabetized (by full name) recipient list used by the
-        // searchable dropdown below. Each row surfaces Full Name, username,
-        // Batch ID, and Type, in that order, so admins can search/scan by any
-        // of them.
-        function populatePingUserSelect() {
-            _pingUserListSorted = (_activeUsersCache || []).slice().sort((a, b) =>
-                (a.full_name || a.username || '').localeCompare(b.full_name || b.username || '', undefined, { sensitivity: 'base' }));
-            // Drop any previously-picked recipients who are no longer in the
-            // active list (e.g. suspended since) rather than silently keep
-            // targeting them.
-            pingSelectedUsers = pingSelectedUsers.filter(uname => _pingUserListSorted.some(u => u.username === uname));
-            syncPingHiddenValue();
-            renderPingUserChips();
-            renderPingUserList(_pingUserListSorted);
-        }
-        function renderPingUserList(list) {
-            const listEl = document.getElementById('ping-user-list');
-            if (!listEl) return;
-            if (!list.length) {
-                listEl.innerHTML = '<div style="padding:10px;font-size:12px;color:#9a9fb8;">No matching users found</div>';
-                return;
-            }
-            listEl.innerHTML = list.map(u => {
-                const uname = u.username || '';
-                const fullName = u.full_name || uname;
-                const batchId = u.batch_id || u.batchId || '\u2014';
-                const type = u.user_type || u.userType || '\u2014';
-                const checked = pingSelectedUsers.includes(uname);
-                return '<div class="ping-user-option' + (checked ? ' active' : '') + '" style="padding:8px 10px;cursor:pointer;border-bottom:1px solid #f4f2fb;display:flex;align-items:center;gap:9px;" ' +
-                    'onclick="togglePingUser(' + escapeHtmlAttr(JSON.stringify(uname)) + ')">' +
-                    '<input type="checkbox" tabindex="-1" style="pointer-events:none;flex-shrink:0;" ' + (checked ? 'checked' : '') + '>' +
-                    '<div style="flex:1;min-width:0;">' +
-                    '<div style="font-weight:700;color:var(--navy);">' + escapeHtmlAttr(fullName) + '</div>' +
-                    '<div style="color:#5b6178;font-size:10.5px;margin-top:2px;">@' + escapeHtmlAttr(uname) +
-                    ' \u00B7 Batch ' + escapeHtmlAttr(String(batchId)) + ' \u00B7 ' + escapeHtmlAttr(type) + '</div>' +
-                    '</div></div>';
-            }).join('');
-        }
-        // Filters by Full Name, username, Batch ID, or Type — whichever the
-        // admin is searching by — while keeping results alphabetical. Typing
-        // to search no longer clears whoever is already selected.
-        function filterPingUserList() {
-            openPingUserList();
-            const q = (document.getElementById('ping-user-search').value || '').trim().toLowerCase();
-            if (!q) { renderPingUserList(_pingUserListSorted); return; }
-            const filtered = _pingUserListSorted.filter(u => {
-                const fullName = (u.full_name || '').toLowerCase();
-                const uname = (u.username || '').toLowerCase();
-                const batchId = String(u.batch_id || u.batchId || '').toLowerCase();
-                const type = (u.user_type || u.userType || '').toLowerCase();
-                return fullName.includes(q) || uname.includes(q) || batchId.includes(q) || type.includes(q);
-            });
-            renderPingUserList(filtered);
-        }
-        // Adds/removes a user from the recipient set. The list stays open
-        // afterwards so the admin can keep picking more people — it only
-        // closes via the outside-click/Escape handlers below, or removePingUser
-        // is not what closes it either.
-        function togglePingUser(username) {
-            const idx = pingSelectedUsers.indexOf(username);
-            if (idx === -1) pingSelectedUsers.push(username); else pingSelectedUsers.splice(idx, 1);
-            syncPingHiddenValue();
-            renderPingUserChips();
-            filterPingUserList(); // re-render against whatever's currently typed in search, preserving checkmarks
-        }
-        function removePingUser(username) {
-            pingSelectedUsers = pingSelectedUsers.filter(u => u !== username);
-            syncPingHiddenValue();
-            renderPingUserChips();
-            filterPingUserList();
-        }
-        function syncPingHiddenValue() {
-            const hidden = document.getElementById('ping-user-select');
-            if (hidden) hidden.value = JSON.stringify(pingSelectedUsers);
-        }
-        // Renders the selected recipients as removable chips above the search box.
-        function renderPingUserChips() {
-            const wrap = document.getElementById('ping-user-chips');
-            if (!wrap) return;
-            if (!pingSelectedUsers.length) { wrap.innerHTML = ''; return; }
-            wrap.innerHTML = pingSelectedUsers.map(uname => {
-                const u = _pingUserListSorted.find(x => x.username === uname);
-                const label = u ? (u.full_name || uname) : uname;
-                return '<span style="display:inline-flex;align-items:center;gap:6px;background:#eef2ff;color:var(--navy);border:1px solid #c7d2fe;border-radius:999px;padding:4px 10px 4px 12px;font-size:11px;font-weight:700;">' +
-                    escapeHtmlAttr(label) +
-                    '<span onclick="removePingUser(' + escapeHtmlAttr(JSON.stringify(uname)) + ')" style="cursor:pointer;font-weight:900;color:#5b6178;line-height:1;">\u00D7</span>' +
-                    '</span>';
-            }).join('');
-        }
-        function openPingUserList() {
-            const listEl = document.getElementById('ping-user-list');
-            if (listEl) listEl.style.display = 'block';
-        }
-        function closePingUserList() {
-            const listEl = document.getElementById('ping-user-list');
-            if (listEl) listEl.style.display = 'none';
-        }
-        // Closing no longer depends on picking a user: clicking anywhere
-        // outside the recipient widget, or pressing Escape, closes the list
-        // regardless of selection state. Uses 'mousedown' + capture so it
-        // fires reliably even if something inside the admin dashboard stops
-        // click-event propagation.
-        document.addEventListener('mousedown', function (e) {
-            const wrap = document.getElementById('ping-user-row');
-            if (wrap && !wrap.contains(e.target)) closePingUserList();
-        }, true);
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') closePingUserList();
-        });
-        // First name of the signed-in admin, used to attribute a ping (e.g.
-        // "Jane Doe" -> "Jane"). Falls back gracefully if a full name isn't set.
-        function firstNameOf(fullName) {
-            const trimmed = String(fullName || '').trim();
-            if (!trimmed) return 'Administrator';
-            return trimmed.split(/\s+/)[0];
-        }
-        function sendPing() {
-            const asTask = !!(document.getElementById('ping-as-task') && document.getElementById('ping-as-task').checked);
-            const typed = document.getElementById('ping-text-input').value.trim();
-            const text = typed && asTask ? '[TASK] ' + typed : typed;
-            if (!text) { showToast('Please enter a ping message.', 'error'); return; }
-            // target is '__all__' for a broadcast, a single username string for
-            // one recipient, or an array of usernames when several are picked —
-            // the backend's /api/ping needs to accept all three shapes.
-            let target = '__all__';
-            if (pingMode === 'single') {
-                if (!pingSelectedUsers.length) { showToast('Select at least one user to ping.', 'error'); return; }
-                target = pingSelectedUsers.length === 1 ? pingSelectedUsers[0] : pingSelectedUsers.slice();
-            }
-            // Attribute the ping: the hardcoded Master Account always shows as
-            // "System Administrator"; any other Admin shows as "Admin <First Name>".
-            const pingSession = getSession();
-            const isMasterSender = !!(pingSession && pingSession.username === 'MASTERLEI');
-            const sentBy = isMasterSender ? 'System Administrator' : ('Admin ' + firstNameOf(pingSession && pingSession.fullName));
-            fetch('/api/ping', {
-                method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
-                body: JSON.stringify({ text, target, by: sentBy })
-            })
-            .then(r => r.json())
-            .then(data => {
-                if (!data || !data.success) { showToast((data && data.error) || 'Failed to send ping.', 'error'); return; }
-                const recipientLabel = pingMode === 'all' ? 'all users' :
-                    (pingSelectedUsers.length === 1 ? pingSelectedUsers[0] : pingSelectedUsers.length + ' users');
-                showToast('Ping sent to ' + recipientLabel + '.', 'success');
-                document.getElementById('ping-text-input').value = '';
-                pingSelectedUsers = [];
-                syncPingHiddenValue();
-                const search = document.getElementById('ping-user-search');
-                if (search) search.value = '';
-                renderPingUserChips();
-                renderPingUserList(_pingUserListSorted);
-                closePingUserList();
-                refreshSiteState();
-            })
-            .catch(() => showToast('Network error sending ping.', 'error'));
         }
 
         /* =========================================================
@@ -3464,8 +3207,6 @@
             const annText = (state.announcement && state.announcement.text) || 'Welcome to the Virtual Circle Training Interface.';
             const tickerText = document.getElementById('ticker-text');
             if (tickerText) tickerText.innerText = annText;
-            const announcePreview = document.getElementById('announce-current-preview');
-            if (announcePreview) announcePreview.innerText = annText;
             // Notification sound for everyone the moment the broadcast actually
             // changes (skipped on first load, so reopening/refreshing the page
             // doesn't replay a sound for an announcement that's been up a while).
@@ -3476,7 +3217,6 @@
 
             // Alert overlay (full screen, separate from ticker)
             if (state.alert && state.alert.active) {
-                const ovState = document.getElementById('ov-alert-state'); if (ovState) ovState.innerText = 'Active';
                 if (lastAlertId !== state.alert.id) {
                     lastAlertId = state.alert.id;
                     const overlay = document.getElementById('alert-overlay');
@@ -3488,7 +3228,6 @@
                     playNotificationSound('alert');
                 }
             } else {
-                const ovState = document.getElementById('ov-alert-state'); if (ovState) ovState.innerText = 'None Active';
                 lastAlertId = null;
                 document.getElementById('alert-overlay').classList.remove('open');
             }
@@ -3506,9 +3245,6 @@
 
             // Pause overlay (freezes, no logout) — admins are exempt so they can always resume
             const pauseOverlay = document.getElementById('pause-overlay');
-            const pauseLabel = document.getElementById('pause-state-label');
-            const pauseBtn = document.getElementById('pause-toggle-btn');
-            const ovPause = document.getElementById('ov-pause-state');
             const sessionForPause = getRealSession();   // Pause never stops a trainer, Trainee view or not
             const isAdminSession = sessionForPause && sessionForPause.userType === 'Admin';
             if (state.paused) {
@@ -3517,14 +3253,8 @@
                 } else {
                     pauseOverlay.classList.add('open');
                 }
-                if (pauseLabel) { pauseLabel.innerText = 'Paused'; pauseLabel.style.color = 'var(--classified-red)'; }
-                if (pauseBtn) pauseBtn.innerText = '\u25B6 Resume Activity';
-                if (ovPause) ovPause.innerText = 'Paused';
             } else {
                 pauseOverlay.classList.remove('open');
-                if (pauseLabel) { pauseLabel.innerText = 'Active (not paused)'; pauseLabel.style.color = '#166534'; }
-                if (pauseBtn) pauseBtn.innerText = '\u23F8 Pause All Activity';
-                if (ovPause) ovPause.innerText = 'Active';
             }
 
             // (Site-state fetch is async: on a fresh page load the first renderRepo() may have run before the
@@ -3542,15 +3272,6 @@
         setInterval(pollSiteState, SITE_STATE_MS);
         document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - _siteStateAt > 5000) { _siteStateAt = Date.now(); refreshSiteState(); } });
 
-        /* =========================================================
-           PAUSE — freezes activity site-wide, no logout, resumable
-           ========================================================= */
-        function togglePause() {
-            fetch('/api/pause', { method: 'POST', credentials: 'include' })
-                .then(r => r.json())
-                .then(data => { showToast(data.paused ? 'Activity paused for all users.' : 'Activity resumed for all users.', 'info'); refreshSiteState(); })
-                .catch(() => showToast('Network error toggling pause.', 'error'));
-        }
 
         // Replaces the old admin-editable, localStorage-backed logo/background
         // system (changeLogo/resetLogo/applyLogo/setBackgroundImage/

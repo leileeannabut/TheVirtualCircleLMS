@@ -129,14 +129,11 @@
        just enough to fit (fitTrackTitles below). */
     /* A Free Upskill track: its badge sits in the card's bottom row, centred between the status and the action, not in the title. */
     /* three labels on one row: on a narrow card they get a size smaller and less air, so all three fit */
-    @container (max-width: 300px) {
-    }
     /* room below the letters: the name is painted with background-clip:text, which only paints inside its box, so at the pill's 1.1 line height
        the tails of g, y and p (Legal, Negotiator, Property) were cut off. The padding gives them room; the negative margin keeps the pill's height. */
     @keyframes tkShine { 0%, 45% { background-position: 100% 0; } 85%, 100% { background-position: 0 0; } }
     @keyframes tkGlow { 0%, 100% { box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 1px color-mix(in srgb, var(--tk) 22%, transparent), 0 8px 18px -10px color-mix(in srgb, var(--tk) 70%, transparent); } 50% { box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 4px color-mix(in srgb, var(--tk) 22%, transparent), 0 0 20px color-mix(in srgb, var(--tk) 42%, transparent); } }
     @keyframes tkBob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-2px) rotate(-6deg); } }
-    .topic-card.tk:not(.live) .tk-name { animation-duration: 9s; }
     /* ⏳ A Coming Soon track steps back so the open programs lead: the card draws smaller inside its grid slot (the grid
        doesn't move), on a softer white with no shadow, a smaller title in a thinner, muted frame, and no shimmer.
        The words keep their full colour, so they still read at WCAG AA. */   /* the same size as an open track's card: it steps back by its softer white, not by shrinking */
@@ -154,8 +151,7 @@
     /* the line under the name, clearer: 2px Virtual Circle navy (it was gold, and a faint 1px grey before that) */
     /* 🎨 The emblem, big, on the card's left the full height of the card (in a soft tile of the set's colour); the name beside it,
        left-aligned; Available / Coming Soon moved aside to the right, beside Enter Program (Free Upskill just before them). */
-    /* Beyond-Legal Skills' cards are five across (narrower): their chips and Enter Program a little tighter so they never clip */   /* never clipped */
-    @media (max-width: 1700px) { #idx-topics .tg-beyond .topic-card.tk:has(.topic-action-btn.primary) .topic-status { display: none; } }   /* a laptop: an open track's gold frame and Enter Program say it's available */
+    /* Beyond-Legal Skills' cards are five across (narrower): their chips and Enter Program a little tighter so they never clip */   /* never clipped */   /* a laptop: an open track's gold frame and Enter Program say it's available */
     /* ▬ the chips and Enter Program never ride up over the line under the name: the name's row never shrinks below the name
        (on a short window, or with a font a little taller, the squeezed row let the name push the line down onto them), and
        the chips keep a clear gap under the line */
@@ -205,8 +201,7 @@
     @media (max-width: 520px) { #dd-pop .dd-head, #dd-pop .dd-body, #dd-pop .dd-foot { padding-left: 16px; padding-right: 16px; } #dd-pop h2 { font-size: 19px; padding-right: 36px; } #dd-pop .dd-q { font-size: 17px; } }
     @media (prefers-reduced-motion: reduce) { #dd-pop .dd-box, #dd-pop .dd-a { animation: none; } }
     .sim-banner { display: flex; align-items: center; gap: 16px; background: linear-gradient(135deg, var(--navy-deep), var(--navy-mid)); color: #fff; border-radius: 18px; padding: 18px 22px; margin-bottom: 28px; text-decoration: none; box-shadow: 0 10px 24px -14px rgba(11, 31, 94,.6); }
-    .sim-banner:hover { transform: translateY(-2px); }
-    .sim-banner-tx .tm { font-size: calc(.72em + 2pt); font-weight: 900; letter-spacing: 0; margin-left: .08em; vertical-align: baseline; position: relative; top: -.62em; line-height: 0; color: #f5c451; -webkit-text-fill-color: #f5c451; }   /* ™ on each tool's name: larger, in gold */
+    .sim-banner:hover { transform: translateY(-2px); }   /* ™ on each tool's name: larger, in gold */
     .sim-banner-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
     .sim-banner-row .sim-banner { margin-bottom: 0; padding: 10px 12px; gap: 10px; border-radius: 14px; }
     /* The name alone — these are signposts to four tools, not the tools'
@@ -355,7 +350,6 @@
     }
     /* 📑 The Virtual Circle training slides on a track's card (decks/data/index.json "track"): plays them right here in #vc-slides-pop */
     /* it sits on the bottom edge of the track's emblem tile (same grid cell, drawn over it), so the card's bottom row keeps its room */
-    .topic-card:not(.tk) .topic-slides { grid-area: auto; grid-column: 1 / -1; justify-self: start; margin: 0; }
 </style>
 <script src="/portal-nav.js"></script>
 <script src="/flashcards-data.js"></script>
@@ -392,7 +386,6 @@
         font-family: var(--font-display); font-size: 19px; font-weight: 700; letter-spacing: -.02em; text-transform: none; line-height: 1.15;
         background: none; color: var(--tvc-navy); -webkit-text-fill-color: currentColor; filter: none;
     }
-    .sim-banner-tx .tm { color: var(--tvc-gold-deep); -webkit-text-fill-color: var(--tvc-gold-deep); font-size: .6em; top: -.7em; }
     .sim-banner-row .sim-banner-go { font-size: 13.5px; padding: 8px 16px; }
 
     .topic-group-head span { color: var(--tvc-muted); font-size: 13px; }
@@ -767,13 +760,13 @@
     // on the white card (the name is drawn in its track's colour, with a light shimmer passing over it).
     const TRACK_LOOK = {
         'VA FOUNDATIONS': ['🌱', '#0f766e'], 'STANDARD TRAINING': ['🧭', '#1c37b4'], 'LIEN NEGOTIATION': ['🤝', '#b45309'], 'MEDSUM AND DEMAND': ['🩺', '#be123c'],
-        'CM TRAINING': ['🗂', '#0f766e'], 'REVISED CM TRAINING': ['🗂', '#0f766e'], 'PROPERTY DAMAGE': ['🏠', '#5b3fc4'],
+        'CM TRAINING': ['🗂', '#0f766e'], 'PROPERTY DAMAGE': ['🏠', '#5b3fc4'],
         'HEALTH SUBRO': ['💊', '#7e22ce'], 'LIEN VERIFICATION': ['🔎', '#0369a1'], 'SETTLEMENTS CLOSING': ['💰', '#15803d'],
         'LITIGATION': ['⚖️', '#334155'], 'MASS TORT': ['🏭', '#9f1239'], 'BUSINESS LAW': ['💼', '#1e40af'],
         'ESTATE PLANNING': ['📜', '#92400e'], 'FAMILY LAW': ['👪', '#be185d'], 'IMMIGRATION LAW': ['🌎', '#0e7490'],
         'INTELLECTUAL PROPERTY LAW': ['💡', '#5b3fc4'], 'REAL ESTATE LAW': ['🏢', '#166534'], 'LEMON LAW': ['🍋', '#a16207'],
-        'EA  PA TRAINING-OUTSOURCED MANP': ['🗓', '#a16207'], 'REVISED EA PA TRAINING': ['🗓', '#a16207'],
-        'FREE UPSKILL PROGRAMS': ['🚀', '#0e7490'], 'CLIENT INTERVIEW PREP': ['🎙', '#4338ca'], 'CALENDAR MANAGEMENT TRAINING': ['📅', '#1c37b4'],
+        'EA  PA TRAINING-OUTSOURCED MANP': ['🗓', '#a16207'],
+        'FREE UPSKILL PROGRAMS': ['🚀', '#0e7490'], 'CLIENT INTERVIEW PREP': ['🎙', '#4338ca'],
         'SOCIAL MEDIA MANAGEMENT': ['📣', '#c026d3'], 'BOOKKEEPING': ['📒', '#4d7c0f'], 'LEAD GENERATION OUTREACH': ['🎯', '#dc2626'],
         'AUTOMATION UPSKILL': ['⚡', '#ca8a04'], 'AGENTIC AI': ['💡', '#6d28d9'], 'WEBSITE MANAGEMENT': ['🌐', '#2545d3'],
         'CUSTOMER SUPPORT': ['🎧', '#0369a1'], 'ECOMMERCE': ['🛒', '#b45309'], 'MEDICAL VA': ['🏥', '#0f766e'], 'RECRUITMENT AND HR': ['📋', '#9d2f5f']
@@ -853,7 +846,7 @@
     // freely requestable regardless of progression.
     const TOPIC_SEQUENCE = [
         'VA FOUNDATIONS', 'AGENTIC AI', 'STANDARD TRAINING', 'LITIGATION', 'MEDSUM AND DEMAND', 'CM TRAINING',
-        'EA  PA TRAINING-OUTSOURCED MANP', 'REVISED EA PA TRAINING', 'REVISED CM TRAINING',
+        'EA  PA TRAINING-OUTSOURCED MANP',
         'BUSINESS LAW', 'ESTATE PLANNING', 'FAMILY LAW',
         'HEALTH SUBRO', 'IMMIGRATION LAW', 'INTELLECTUAL PROPERTY LAW', 'LIEN VERIFICATION', 'LIEN NEGOTIATION', 'SETTLEMENTS CLOSING',
         'MASS TORT', 'PROPERTY DAMAGE', 'REAL ESTATE LAW'
@@ -1180,14 +1173,6 @@
             localStorage.setItem('tvc_paid_seen', JSON.stringify(seen.concat(fresh.map(p => p.id)).slice(-50)));
             showToast('Payment received: ' + fresh.map(p => p.item_label || 'your Suite').join(', ') + (fresh.every(p => String(p.item).startsWith('session:')) ? ' is confirmed.' : ' is unlocked.'), 'success', 8000);
         } catch (e) { /* no storage: nothing to say twice */ }
-    }
-    async function ulAsk(body, done) {
-        try {
-            const r = await postJson('/api/unlocks', body);
-            if (__ul) { if (body.action === 'REQUEST_SUITE') __ul.suite.status = r.status || 'Pending'; else __ul.lessons[body.slug] = r.status || 'Pending'; }
-            showToast(done, 'success');
-            renderPicker(__liveSession || window.__pickSession, document.getElementById('idx-topics'));
-        } catch (e) { showToast(e.message, 'error'); }
     }
     // after a checkout: read the unlocks and payments again, and draw the picker with them
     window.afterCheckout = () => { __ul = null; loadUnlocks(__liveSession || window.__pickSession); };

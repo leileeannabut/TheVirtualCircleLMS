@@ -165,7 +165,7 @@ globalThis.fetch = async (url, init = {}) => { created = JSON.parse(init.body); 
 r = await call(pm, 'paymongo', T.hal, 'POST', { action: 'START', item: CM });
 check(r.status === 200 && created.data.attributes.line_items[0].amount === 14950, 'hal (referred) starts an online checkout for ₱149.50');
 const ck = sql.prepare(`SELECT * FROM paymongo_checkouts WHERE id = 'cs_1'`).get();
-await pm.recordPaid(env, ck, { id: 'pay_1', attributes: { amount: 14950, currency: 'PHP', status: 'paid' } });
+await pm.settleCheckout(env, ck, { id: 'cs_1', attributes: { payments: [{ id: 'pay_1', attributes: { amount: 14950, currency: 'PHP', status: 'paid' } }] } });
 r = await promo('bob');
 check(r.body.me.paidReferrals === 2 && r.body.me.rewards.length === 1 && r.body.me.rewards[0].kind === 'half', 'paid online: bob has 2 paying referrals and a 50% reward');
 p = await price('bob', CM);

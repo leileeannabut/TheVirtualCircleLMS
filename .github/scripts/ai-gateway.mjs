@@ -317,6 +317,11 @@ check(noSecret.status === 501, 'with no gateway secret set the gateway says so')
     fail = null; runs = [];
     x = await gw.generate({ AI, WORKERS_AI: 'off' }, { system: 's', messages: [{ role: 'user', text: 'x' }] });
     check(!x.ok && runs.length === 0, 'WORKERS_AI=off switches the backup off');
+    // the review of a trainee's written answers has the same last backup, and it is given the whole question
+    const { generateAiReview } = await import('../../functions/_utils.js'); let asked = '', saved = '';
+    x = await generateAiReview({ AI: { run: async (m, o) => { asked = JSON.stringify(o); return { response: '{"overall":"Good work"}' }; } }, TRAINING_DB: { prepare: () => ({ bind: (v) => ({ run: async () => { saved = v; } }) }) } },
+        { submissionId: 1, activityTitle: 'Client call', questions: [{ id: 'q1', type: 'essay', question: 'What do you say first?' }], answers: [{ questionId: 'q1', response: 'My name and the firm' }], notes: '' });
+    check(x.ok && /My name and the firm/.test(asked) && /Good work/.test(saved), 'with no Claude or Gemini key, Workers AI reviews the written answers and the review is saved');
     x = await gw.generate({}, { system: 's', messages: [{ role: 'user', text: 'x' }] });
     check(!x.ok && /GEMINI_API_KEY/.test(x.error), 'no AI binding (a branch Preview): nothing changes');
     const u = await gw.usageSummary(db, { AI });

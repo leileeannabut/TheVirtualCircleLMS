@@ -1,5 +1,4 @@
 import { json, requireSession } from '../_utils.js';
-import { guardPublicSim, publicIdentity } from '../_sim-guard.js';
 import { courseTraineeId, ensureSimResultsTable } from './call-results.js';
 
 // Simulator results (Call Simulator, Calendaring, …). The table is created on
@@ -73,21 +72,10 @@ export async function onRequestGet({ request, env }) {
 
 export async function onRequestPost({ request, env }) {
     const auth = await requireSession(request, env);
+    if (!auth.ok) return auth.response;
     let body;
     try { body = await request.json(); } catch (e) { return json({ success: false, error: 'Invalid request body.' }, 400); }
-    let username, fullName;
-    if (auth.ok) {
-        username = auth.session.username;
-        fullName = auth.session.fullName || auth.session.username;
-    } else {
-        const blocked = await guardPublicSim(request, env);
-        if (blocked) return blocked;
-        const who = publicIdentity(body);
-        if (who.name.length < 2) return json({ success: false, error: 'Enter your name to save results.' }, 400);
-        username = `guest:${who.batch || 'no-batch'}:${who.name.toLowerCase()}`.slice(0, 140);
-        fullName = who.batch ? `${who.name} · ${who.batch}` : who.name;
-        body.details = Object.assign({}, body.details || {}, { who });
-    }
+    const username = auth.session.username, fullName = auth.session.fullName || auth.session.username;
     const simulator = String(body.simulator || '').slice(0, 60);
     if (!simulator) return json({ success: false, error: 'simulator is required.' }, 400);
     const score = body.score != null && body.score !== '' && Number.isFinite(Number(body.score)) ? Math.max(0, Math.min(100, Math.round(Number(body.score)))) : null;
@@ -98,10 +86,8 @@ export async function onRequestPost({ request, env }) {
                   String(body.summary || '').slice(0, 600), JSON.stringify(body.details || {}).slice(0, 20000), new Date().toISOString())
             .run();
         let course = null;
-        if (auth.ok) {
-            const who = body.who && typeof body.who === 'object' ? body.who : {};
-            try { course = await toCourse(env, auth.session, who.program, { simulator, scenario: String(body.scenario || '').slice(0, 160), score, at: new Date().toISOString() }); } catch (e) { course = null; }
-        }
+        const who = body.who && typeof body.who === 'object' ? body.who : {};
+        try { course = await toCourse(env, auth.session, who.program, { simulator, scenario: String(body.scenario || '').slice(0, 160), score, at: new Date().toISOString() }); } catch (e) { course = null; }
         return json({ success: true, course });
     } catch (err) {
         return json({ success: false, error: err.message }, 500);

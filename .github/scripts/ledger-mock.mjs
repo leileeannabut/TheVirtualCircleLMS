@@ -20,7 +20,7 @@ const dtUrl = put('_deck-tracks.mjs', fs.readFileSync('functions/_deck-tracks.js
 const pwUrl = put('_paywall.mjs', fs.readFileSync('functions/_paywall.js', 'utf8').replace("'./_deck-tracks.js'", `'${dtUrl}'`));
 const salesUrl = put('_sales.mjs', fs.readFileSync('functions/_sales.js', 'utf8'));
 const promoUrl = put('_promo.mjs', fs.readFileSync('functions/_promo.js', 'utf8').replace("'./_sales.js'", `'${salesUrl}'`));
-const pw = await import(pwUrl);
+await import(pwUrl);
 const emailUrl = put('_email.mjs', fs.readFileSync('functions/_email.js', 'utf8'));
 const notifyUrl = put('_payment-notify.mjs', fs.readFileSync('functions/_payment-notify.js', 'utf8').replace("'./_utils.js'", `'${utilsUrl}'`).replace("'./_email.js'", `'${emailUrl}'`));
 const payUrl = put('payments.mjs', fs.readFileSync('functions/api/payments.js', 'utf8').replace("'../_facilitated.js'", `'${new URL('../../functions/_facilitated.js', import.meta.url).href}'`).replace("'../_utils.js'", `'${utilsUrl}'`).replace("'../_paywall.js'", `'${pwUrl}'`).replace("'../_promo.js'", `'${promoUrl}'`).replace("'../_sales.js'", `'${salesUrl}'`).replace("'../_payment-notify.js'", `'${notifyUrl}'`).replace("'../_email.js'", `'${emailUrl}'`));
@@ -34,7 +34,6 @@ globalThis.fetch = async (url, init = {}) => {
     throw new Error('no network in this check: ' + url);
 };
 const u = await import(utilsUrl);
-const { DECK_TRACKS } = await import(dtUrl);
 
 const sql = new DatabaseSync(':memory:');
 sql.exec(`CREATE TABLE users (id TEXT, username TEXT, status TEXT, user_type TEXT);
@@ -72,7 +71,6 @@ const pay = async (who, body, extra = {}) => {
     if (st.status !== 200) return st;
     return call(who, 'POST', { action: 'SUBMIT', code: st.body.code, sender: SENDER[body.method], receipt: receiptOf(++receiptN), ...body, ...extra });
 };
-const cm = Object.keys(DECK_TRACKS).filter(s => DECK_TRACKS[s] === 'CM TRAINING');
 
 // ================= 🧪 MOCK LEDGER: a busy week of payments, checked against an independent tally =================
 for (const c of ['first_name', 'mi', 'last_name', 'suffix', 'email']) sql.exec(`ALTER TABLE users ADD COLUMN ${c} TEXT`);
