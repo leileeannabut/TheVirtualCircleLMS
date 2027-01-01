@@ -1,0 +1,267 @@
+{
+ "title": "Otto’s Estate",
+ "skill": "Signing day, estate calendars, inventory, claims, and the final account",
+ "minutes": 30,
+ "brief": "You’re the assistant to Mr. Prior, in Tucson, Arizona. There’s a will to sign, and an estate to settle. Everybody here is made up. Use the rules in each source. The attorney gives the advice.",
+ "tasks": [
+  {
+   "type": "spot",
+   "title": "The signing sheet",
+   "prompt": "Diane signed her will today. Mark every line that needs fixing.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Will: 6 pages. Initials on each page: yes",
+     "bad": false,
+     "why": "Good. Page three can’t be swapped."
+    },
+    {
+     "text": "Witness 1: Beth, who works here",
+     "bad": false,
+     "why": "She isn’t in the will."
+    },
+    {
+     "text": "Witness 2: Susan, Diane’s daughter",
+     "bad": true,
+     "why": "She inherits. Somebody else should do it."
+    },
+    {
+     "text": "Staple taken out to scan, and a new one put in",
+     "bad": true,
+     "why": "Four holes. Never."
+    },
+    {
+     "text": "Original: “somewhere safe”",
+     "bad": true,
+     "why": "Which safe? Who’s got the receipt?"
+    },
+    {
+     "text": "Date on page 6: left empty",
+     "bad": true,
+     "why": "No blanks. And nobody fills it in for her later."
+    },
+    {
+     "text": "2:05 PM: Diane alone with Mr. Prior",
+     "bad": false,
+     "why": "That’s a good habit."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "The estate calendar",
+   "prompt": "Work out the days. Dates: YYYY-MM-DD.",
+   "points": 16,
+   "source": {
+    "title": "Estate of June Alder, Arizona",
+    "text": "Appointed: Monday, February 1, 2027.\nFirst newspaper notice: Wednesday, February 10, 2027.\nLetter to her dentist, a known creditor: April 20, 2027.\nFamily: told within 30 days of the appointment.\nInventory: within 90 days of the appointment.\nBills: until 4 months after the first notice.\nKnown creditors: the LATER of those 4 months, or 60 days from the letter."
+   },
+   "fields": [
+    {
+     "label": "What’s the last day to tell the family?",
+     "kind": "date",
+     "accept": [
+      "2027-03-03"
+     ],
+     "why": "February has 27 days left. Three more."
+    },
+    {
+     "label": "What’s the last day for the inventory?",
+     "kind": "date",
+     "accept": [
+      "2027-05-02"
+     ],
+     "why": "27 + 31 + 30 = 88. Two more: May 2."
+    },
+    {
+     "label": "When do the 4 months end?",
+     "kind": "date",
+     "accept": [
+      "2027-06-10"
+     ],
+     "why": "Four months from February 10."
+    },
+    {
+     "label": "What’s the dentist’s last day?",
+     "kind": "date",
+     "accept": [
+      "2027-06-19"
+     ],
+     "why": "60 days from April 20. It’s later than June 10."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "In the estate, or not?",
+   "prompt": "June’s paper trail. What goes in the inventory total, and what goes straight to somebody?",
+   "points": 10,
+   "buckets": [
+    "In the inventory",
+    "Goes straight to somebody"
+   ],
+   "items": [
+    {
+     "text": "House, in June’s name only",
+     "bucket": 0,
+     "why": "Nobody else is on the deed."
+    },
+    {
+     "text": "IRA. The form names her son, Theo",
+     "bucket": 1,
+     "why": "The form decides."
+    },
+    {
+     "text": "Savings account, June’s name only",
+     "bucket": 0,
+     "why": "It’s hers alone."
+    },
+    {
+     "text": "Life insurance. The form names her friend, Ida",
+     "bucket": 1,
+     "why": "It goes to Ida."
+    },
+    {
+     "text": "Her car, her name only",
+     "bucket": 0,
+     "why": "It counts, with its value that day."
+    },
+    {
+     "text": "Checking account, “pay on death: Theo”",
+     "bucket": 1,
+     "why": "It’s got a name on it."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Which bill first?",
+   "prompt": "There isn’t enough money. Put these in Arizona’s order.",
+   "points": 12,
+   "steps": [
+    "Court and attorney costs",
+    "The funeral",
+    "Federal tax that comes first",
+    "The hospital, for the last illness",
+    "The credit card"
+   ],
+   "why": "The costs, then the funeral, federal debts that come first, the last illness, and then the others."
+  },
+  {
+   "type": "fields",
+   "title": "The final account",
+   "prompt": "Do the sums.",
+   "points": 16,
+   "source": {
+    "title": "Estate of June Alder: the money",
+    "text": "In: bank $22,400, house after loan and costs $151,000, car $7,600\nOut: funeral $5,900, court and newspaper $850, attorney $6,000, tax person $500, hospital $1,750\nThe will: $5,000 to Ida. The rest to Theo and Wren, half each."
+   },
+   "fields": [
+    {
+     "label": "What’s the total in?",
+     "kind": "money",
+     "accept": [
+      "181000",
+      "181,000",
+      "$181,000"
+     ],
+     "why": "22,400 + 151,000 + 7,600."
+    },
+    {
+     "label": "What’s the total out?",
+     "kind": "money",
+     "accept": [
+      "15000",
+      "15,000",
+      "$15,000"
+     ],
+     "why": "5,900 + 850 + 6,000 + 500 + 1,750."
+    },
+    {
+     "label": "What’s left before the gifts?",
+     "kind": "money",
+     "accept": [
+      "166000",
+      "166,000",
+      "$166,000"
+     ],
+     "why": "181,000 − 15,000."
+    },
+    {
+     "label": "What does Theo get?",
+     "kind": "money",
+     "accept": [
+      "80500",
+      "80,500",
+      "$80,500"
+     ],
+     "why": "166,000 − 5,000 = 161,000. Half is 80,500."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The nephew’s on the phone",
+   "prompt": "“There’s a mark on the corner, like there was a clip. Was something taken off?” What do you say?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“I’m sure that it’s nothing. People use clips all the time.”",
+     "best": false,
+     "feedback": "You don’t know that. And he knows that you don’t."
+    },
+    {
+     "text": "“Thank you for telling me. Could you send me a photo? I’ll give it to the attorney today.”",
+     "best": true,
+     "feedback": "What he saw, a proof, and a day."
+    },
+    {
+     "text": "“Are you saying that your aunt’s a criminal?”",
+     "best": false,
+     "feedback": "Now it’s a fight."
+    },
+    {
+     "text": "“You’ll have to talk to the court.”",
+     "best": false,
+     "feedback": "You’ve sent him away, and the attorney doesn’t know."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Report to Mr. Prior",
+   "prompt": "Write to Mr. Prior. Wren says that the corner of June’s will has a clip mark. You’ve got a photo. June’s sister Nell found the will on January 4, and brought it in on January 9. The scan from 2021 has no clip mark, and the same 6 pages. Wren wants an answer by Friday, March 12. Say what was seen, who had it, and what the scan shows. Then ask him something.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "What Wren saw",
+     "points": 6,
+     "keywords": [
+      "wren",
+      "clip"
+     ]
+    },
+    {
+     "criterion": "Who had the will, and when",
+     "points": 7,
+     "keywords": [
+      "nell",
+      "january"
+     ]
+    },
+    {
+     "criterion": "What the scan shows, the day, and a question",
+     "points": 7,
+     "keywords": [
+      "scan",
+      "march 12",
+      "could you"
+     ]
+    }
+   ],
+   "model": "Hi Mr. Prior, Wren saw a clip mark on the corner of June’s will, and I’ve attached the photo. Nell found the will on January 4, and she brought it in on January 9. The scan from 2021 has no clip mark, and the same 6 pages. Wren wants an answer by Friday, March 12. Could you talk to Nell, and tell me what you’d like to send?"
+  }
+ ],
+ "lesson": "estate-planning-03-settling",
+ "pass": 80
+}

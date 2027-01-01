@@ -1,14 +1,14 @@
 {
  "title": "Build the Estate File",
  "skill": "Estate roles, inventories, documents and scope",
- "minutes": 15,
- "brief": "You're a legal assistant at an estate planning firm. Client: Maria Lopez, 58, married, two adult children.",
+ "minutes": 25,
+ "brief": "You’re the assistant to Mr. Prior, an estate planning attorney in Arizona. Your client is Maria Lopez, 58, married, with two adult children. Everybody here is made up. The attorney gives the advice.",
  "tasks": [
   {
    "type": "match",
    "title": "Who does what?",
    "prompt": "Match each role.",
-   "points": 18,
+   "points": 12,
    "pairs": [
     {
      "left": "Executor / personal representative",
@@ -20,11 +20,11 @@
     },
     {
      "left": "Health care agent",
-     "right": "Makes medical decisions if the client can't"
+     "right": "Makes medical decisions if the client can’t"
     },
     {
      "left": "Financial agent (durable POA)",
-     "right": "Handles finances if the client can't"
+     "right": "Handles finances if the client can’t"
     },
     {
      "left": "Guardian",
@@ -36,28 +36,38 @@
   {
    "type": "spot",
    "title": "Check the inventory",
-   "prompt": "Maria's goal: everything to her husband, then to her two children. Mark every line to flag.",
-   "points": 20,
+   "prompt": "Maria’s goal: everything to her husband, then to her two children. Mark every line to flag.",
+   "points": 14,
    "segments": [
     {
-     "text": "Home · joint with husband",
+     "text": "Home · joint with husband, right of survivorship",
      "bad": false,
-     "why": "Consistent."
+     "why": "It goes to him. That’s what she wants."
     },
     {
      "text": "Life insurance · beneficiary: ex-husband",
      "bad": true,
-     "why": "Inconsistent with her goals; flag for the attorney."
+     "why": "It doesn’t match her goals. Flag it for the attorney."
     },
     {
-     "text": "401(k) · husband primary, children contingent",
+     "text": "401(k) · husband 100%, then the two children, 50% each",
      "bad": false,
-     "why": "Consistent."
+     "why": "It matches, and there’s a backup."
+    },
+    {
+     "text": "IRA · “see will”",
+     "bad": true,
+     "why": "That isn’t a name. Ask for the beneficiary page."
     },
     {
      "text": "Brokerage account · no beneficiary, value unknown",
      "bad": true,
-     "why": "Missing information; request a statement."
+     "why": "Two things are missing. Ask for a statement and the form."
+    },
+    {
+     "text": "Savings · pay on death: husband",
+     "bad": false,
+     "why": "It matches."
     }
    ]
   },
@@ -65,10 +75,10 @@
    "type": "order",
    "title": "The planning process",
    "prompt": "Put the steps in order.",
-   "points": 18,
+   "points": 12,
    "steps": [
     "Assess assets and liabilities",
-    "Define the client's goals",
+    "Define the client’s goals",
     "Attorney drafts the documents",
     "Signing meeting with the required formalities",
     "Store documents securely",
@@ -80,7 +90,7 @@
    "type": "sort",
    "title": "Your scope",
    "prompt": "Sort each task.",
-   "points": 22,
+   "points": 14,
    "buckets": [
     "Legal assistant can do it",
     "Attorney only"
@@ -104,10 +114,10 @@
     {
      "text": "Decide how assets should be divided",
      "bucket": 1,
-     "why": "The client decides with the attorney's advice."
+     "why": "The client decides with the attorney’s advice."
     },
     {
-     "text": "Prepare a draft from the attorney's approved template",
+     "text": "Prepare a draft from the attorney’s approved template",
      "bucket": 0,
      "why": "Under supervision."
     }
@@ -115,12 +125,12 @@
   },
   {
    "type": "choose",
-   "title": "A question you can't answer",
+   "title": "A question you can’t answer",
    "prompt": "Maria asks: \"Should I leave more to my daughter than my son?\"",
-   "points": 22,
+   "points": 10,
    "options": [
     {
-     "text": "\"That's an important decision for you to discuss with the attorney; I'll add it to your questions for the meeting.\"",
+     "text": "\"That’s an important decision for you to discuss with the attorney; I’ll add it to your questions for the meeting.\"",
      "best": true,
      "feedback": "Stay in scope and help her get the answer."
     },
@@ -130,7 +140,7 @@
      "feedback": "Legal and personal advice: never."
     },
     {
-     "text": "\"Split it equally, it's simplest.\"",
+     "text": "\"Split it equally, it’s simplest.\"",
      "best": false,
      "feedback": "Still advice."
     },
@@ -140,6 +150,89 @@
      "feedback": "Help her bring it to the attorney."
     }
    ]
+  },
+  {
+   "type": "fields",
+   "title": "Ben’s money",
+   "prompt": "Work out who gets what. Use the rule in the source. Numbers only.",
+   "points": 16,
+   "source": {
+    "title": "Ben, Tucson, Arizona. No will",
+    "text": "Wife: Ana. Son from an earlier relationship: Leo.\nBen’s own savings: $84,000\nBen’s half of what he and Ana built together: $130,000\nArizona’s rule, when there’s a child who isn’t the wife’s: she gets half of his own property, and none of his half of the shared property. The rest goes to his child.\nLife insurance: $50,000. Named on the form: Ana."
+   },
+   "fields": [
+    {
+     "label": "How much of his savings does Ana get?",
+     "kind": "money",
+     "accept": [
+      "42000",
+      "42,000",
+      "$42,000"
+     ],
+     "why": "Half of 84,000."
+    },
+    {
+     "label": "How much does Leo get, without the insurance?",
+     "kind": "money",
+     "accept": [
+      "172000",
+      "172,000",
+      "$172,000"
+     ],
+     "why": "42,000 + 130,000."
+    },
+    {
+     "label": "Who gets the insurance?",
+     "kind": "text",
+     "accept": [
+      "Ana"
+     ],
+     "why": "Her name’s on the form. It doesn’t go by the list."
+    },
+    {
+     "label": "How much does Ana get in all?",
+     "kind": "money",
+     "accept": [
+      "92000",
+      "92,000",
+      "$92,000"
+     ],
+     "why": "42,000 + 50,000."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Tell the attorney what you’ve found",
+   "prompt": "Write to Mr. Prior about Maria. Her life insurance still names her ex-husband, on a form from 2003. Her IRA says “see will”. She wants everything to go to her husband, then to her two children. She’s coming in on Thursday. Give facts, and no advice.",
+   "points": 22,
+   "rubric": [
+    {
+     "criterion": "The insurance: who’s named, and when",
+     "points": 8,
+     "keywords": [
+      "ex-husband",
+      "2003"
+     ]
+    },
+    {
+     "criterion": "The IRA: what’s missing",
+     "points": 7,
+     "keywords": [
+      "ira",
+      "form"
+     ]
+    },
+    {
+     "criterion": "The day, and a question for him",
+     "points": 7,
+     "keywords": [
+      "thursday",
+      "could you"
+     ]
+    }
+   ],
+   "model": "Hi Mr. Prior, Maria’s coming in on Thursday. Her life insurance still names her ex-husband, on a form from 2003. Her IRA just says “see will”, so I’ve asked for the beneficiary form. She told me that she wants everything to go to her husband, then to her two children. Could you look at both before you see her?"
   }
  ],
  "lesson": "estate-planning-day-1",

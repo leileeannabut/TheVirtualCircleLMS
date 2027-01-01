@@ -92,6 +92,10 @@
         grubb: { name: 'Mr. Grubb', skin: '#f0c8a9', shade: '#d4a888', hair: '#b9bcc4', top: '#7d5a8c', long: 0, blazer: 1, day: 1 },
         cosmo: { name: 'Cosmo', skin: '#e0ac84', shade: '#c38e68', hair: '#1f1a1c', top: '#e88fa8', long: 0, glasses: 1, day: 1 },
         slade: { name: 'Mr. Slade', skin: '#8a5a3d', shade: '#6f452d', hair: '#17110f', top: '#2f5f8f', long: 0, crop: 1, blazer: 1, day: 1 },
+        // Estate Planning part 3
+        greta: { name: 'Greta', skin: '#f1cfb2', shade: '#d6af90', hair: '#c9ccd6', top: '#4d6b8f', long: 1, glasses: 1, day: 1 },
+        curtis: { name: 'Curtis', skin: '#d9a681', shade: '#bb8662', hair: '#4a3426', top: '#3f6f5a', long: 0, crop: 1, day: 1 },
+        pilar: { name: 'Pilar', skin: '#b97f56', shade: '#9b6542', hair: '#1f1512', top: '#d9813f', long: 1, day: 1 },
         // Property Damage
         sol: { name: 'Sol', skin: '#6f4630', shade: '#583523', hair: '#17110f', top: '#4f7fc0', long: 0, crop: 1, day: 1 },
         joyb: { name: 'Joy', skin: '#d9a47e', shade: '#bd8762', hair: '#231712', top: '#e0a23c', long: 1, day: 1 },

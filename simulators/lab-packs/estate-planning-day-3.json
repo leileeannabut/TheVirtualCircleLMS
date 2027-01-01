@@ -1,14 +1,14 @@
 {
  "title": "Inheritance, Accounts and Directives",
  "skill": "Intestacy, retirement accounts, directives and trust funding",
- "minutes": 15,
- "brief": "You support an estate planning attorney. Clients: John and Maria Lopez, married, two adult children; Maria's mother lives with them.",
+ "minutes": 25,
+ "brief": "You’re the assistant to Mr. Prior, an estate planning attorney in Arizona. You’re helping John and Maria Lopez, and a few other families. Everybody here is made up. The attorney gives the advice.",
  "tasks": [
   {
    "type": "match",
    "title": "Retirement accounts",
    "prompt": "Match each account.",
-   "points": 18,
+   "points": 10,
    "pairs": [
     {
      "left": "Traditional IRA",
@@ -33,7 +33,7 @@
    "type": "spot",
    "title": "Beneficiary review",
    "prompt": "Mark every designation to flag for the attorney.",
-   "points": 22,
+   "points": 14,
    "segments": [
     {
      "text": "401(k): primary John Lopez 100%, contingent: none",
@@ -54,6 +54,16 @@
      "text": "Bank account: POD to John Lopez",
      "bad": false,
      "why": "Consistent."
+    },
+    {
+     "text": "Old 401(k): Maria’s mother 100%. She died in 2021",
+     "bad": true,
+     "why": "She can’t get it. Who’s next?"
+    },
+    {
+     "text": "Term life: Ana 50%, Leo 50%, Kim 50%",
+     "bad": true,
+     "why": "That’s 150%."
     }
    ]
   },
@@ -61,7 +71,7 @@
    "type": "match",
    "title": "Healthcare directives",
    "prompt": "Match each document.",
-   "points": 18,
+   "points": 12,
    "pairs": [
     {
      "left": "Living will",
@@ -73,7 +83,7 @@
     },
     {
      "left": "POLST",
-     "right": "A doctor's order for current treatment wishes, for seriously ill patients"
+     "right": "A doctor’s order for current treatment wishes, for seriously ill patients"
     },
     {
      "left": "Mental health treatment declaration",
@@ -85,8 +95,8 @@
   {
    "type": "sort",
    "title": "Retitle into the trust?",
-   "prompt": "Sort each asset (follow the attorney's plan in real cases).",
-   "points": 20,
+   "prompt": "Sort each asset (follow the attorney’s plan in real cases).",
+   "points": 14,
    "buckets": [
     "Usually retitled",
     "Usually not retitled"
@@ -122,30 +132,114 @@
   {
    "type": "choose",
    "title": "Funding status",
-   "prompt": "Three months after signing, the deed to the trust hasn't been recorded.",
-   "points": 22,
+   "prompt": "Three months after signing, the deed to the trust hasn’t been recorded.",
+   "points": 10,
    "options": [
     {
      "text": "Check the tracker, follow up on the recording, and tell the attorney",
      "best": true,
-     "feedback": "Unfunded assets aren't controlled by the trust."
+     "feedback": "Unfunded assets aren’t controlled by the trust."
     },
     {
-     "text": "Assume it's done",
+     "text": "Assume it’s done",
      "best": false,
      "feedback": "Get proof of recording."
     },
     {
      "text": "Record it yourself without the attorney",
      "best": false,
-     "feedback": "Follow the attorney's process."
+     "feedback": "Follow the attorney’s process."
     },
     {
-     "text": "Tell the client it doesn't matter",
+     "text": "Tell the client it doesn’t matter",
      "best": false,
      "feedback": "It matters a lot."
     }
    ]
+  },
+  {
+   "type": "fields",
+   "title": "Who gets what?",
+   "prompt": "A widow died in Arizona with no will. Work out the shares. Numbers only.",
+   "points": 18,
+   "source": {
+    "title": "Rose Whitlow, Tucson",
+    "text": "No will. Widowed. Parents both died.\nIn her own name: bank $36,000, house $174,000. No loans.\nRetirement account: $50,000. The form names her friend Peg, 100%.\nChildren: Ann (living), Bo (living), Cal (died in 2020).\nCal’s children: Dee and Eli.\nArizona: her children share it equally. A child who’s died is replaced by their own children."
+   },
+   "fields": [
+    {
+     "label": "How much goes by the state’s list?",
+     "kind": "money",
+     "accept": [
+      "210000",
+      "210,000",
+      "$210,000"
+     ],
+     "why": "36,000 + 174,000. The retirement account has its own paper."
+    },
+    {
+     "label": "How much does Ann get?",
+     "kind": "money",
+     "accept": [
+      "70000",
+      "70,000",
+      "$70,000"
+     ],
+     "why": "A third of 210,000."
+    },
+    {
+     "label": "How much does Dee get?",
+     "kind": "money",
+     "accept": [
+      "35000",
+      "35,000",
+      "$35,000"
+     ],
+     "why": "Half of Cal’s 70,000."
+    },
+    {
+     "label": "Who gets the retirement account?",
+     "kind": "text",
+     "accept": [
+      "Peg"
+     ],
+     "why": "She’s named on the form."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Tell the attorney about Hank",
+   "prompt": "Write to Mr. Prior. Paula called at 9:14 about her father, Hank, who’s your client. He’s taken out $6,000 three times since Thanksgiving. A new helper answers his phone. Paula wants you to put her in charge. You told her nothing about his file. Give the facts, and ask him something.",
+   "points": 22,
+   "rubric": [
+    {
+     "criterion": "Who called, about whom, and when",
+     "points": 7,
+     "keywords": [
+      "paula",
+      "hank",
+      "9:14"
+     ]
+    },
+    {
+     "criterion": "What she said, with the amounts",
+     "points": 8,
+     "keywords": [
+      "6,000",
+      "helper"
+     ]
+    },
+    {
+     "criterion": "What you said, and a question for him",
+     "points": 7,
+     "keywords": [
+      "told her nothing",
+      "could you"
+     ]
+    }
+   ],
+   "model": "Hi Mr. Prior, Paula called at 9:14 this morning about her father, Hank, our client. She says that he’s taken out $6,000 three times since Thanksgiving, and that a new helper answers his phone. She wants to be put in charge. I told her nothing about his file. Could you call Hank today, and speak to him alone?"
   }
  ],
  "lesson": "estate-planning-day-3",
