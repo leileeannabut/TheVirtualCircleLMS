@@ -1,14 +1,14 @@
 {
  "title": "Family Law Intake and Trust",
- "skill": "Matter types, intake, process and trust accounting",
- "minutes": 15,
- "brief": "You're a legal assistant at a family law firm in Texas. Fee agreements here are examples.",
+ "skill": "Matter types, conflict checks, safe intake, parenting nights, support sums and trust accounting",
+ "minutes": 30,
+ "brief": "You're a legal assistant at a family law firm in Texas. Fee agreements, people and amounts here are made up.",
  "tasks": [
   {
    "type": "match",
    "title": "Matter types",
    "prompt": "Match each caller to the matter type.",
-   "points": 18,
+   "points": 10,
    "pairs": [
     {
      "left": "\"My husband and I are separating.\"",
@@ -31,30 +31,65 @@
      "right": "Prenuptial agreement"
     }
    ],
-   "why": "Route each matter correctly."
+   "why": "Listen for the matter inside the story: ending a marriage, time with a child, money that wasn't paid, who the father is, or an agreement."
   },
   {
-   "type": "order",
-   "title": "Process flow",
-   "prompt": "Put the steps in order.",
-   "points": 18,
-   "steps": [
-    "Initial contact and intake",
-    "Case assessment and strategy",
-    "Case initiation (petition filed)",
-    "Response from the other party",
-    "Discovery",
-    "Negotiation or mediation",
-    "Hearing or trial",
-    "Post-judgment actions and case closure"
-   ],
-   "why": "The family law process flow."
+   "type": "fields",
+   "title": "Intake notes to form",
+   "prompt": "Read the call notes. Fill in the form.",
+   "points": 14,
+   "source": {
+    "title": "Call notes, Monday 4:10 PM",
+    "text": "Dana Hale, born Dana Ruiz. Wants to divorce Victor Hale, who owns Hale Auto LLC.\nTwo children, 9 and 6. Moved to Harris County, Texas, on August 2.\nHer phone is on his plan and he reads it. New email: d.r@newmail.example. Email is OK any time. No calls, no texts, no mail.\nHis mother, Nora Hale, wants the children too."
+   },
+   "fields": [
+    {
+     "label": "Her name before she married",
+     "kind": "text",
+     "accept": [
+      "Dana Ruiz",
+      "Ruiz"
+     ],
+     "why": "Old names go in the conflict check."
+    },
+    {
+     "label": "The business to check for conflicts",
+     "kind": "text",
+     "accept": [
+      "Hale Auto LLC",
+      "Hale Auto",
+      "Hale Auto, LLC"
+     ],
+     "why": "A company can be a client."
+    },
+    {
+     "label": "The only safe way to contact her",
+     "kind": "text",
+     "accept": [
+      "email",
+      "e-mail",
+      "d.r@newmail.example",
+      "new email",
+      "by email"
+     ],
+     "why": "She said no to calls, texts and mail."
+    },
+    {
+     "label": "How many children?",
+     "kind": "number",
+     "accept": [
+      "2",
+      "two"
+     ],
+     "why": "They're 9 and 6."
+    }
+   ]
   },
   {
    "type": "sort",
    "title": "Safe contact",
    "prompt": "A caller says her spouse checks her phone. Sort each step.",
-   "points": 18,
+   "points": 10,
    "buckets": [
     "Do it",
     "Don't"
@@ -88,10 +123,65 @@
    ]
   },
   {
+   "type": "order",
+   "title": "Process flow",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Initial contact and intake",
+    "Case assessment and strategy",
+    "Case initiation (petition filed)",
+    "Response from the other party",
+    "Discovery",
+    "Negotiation or mediation",
+    "Hearing or trial",
+    "Post-judgment actions and case closure"
+   ],
+   "why": "The conflict check is part of the first contact, and the facts come before the talks. That's the order of a family law case."
+  },
+  {
+   "type": "fields",
+   "title": "Nights and support",
+   "prompt": "Work out the nights, and the Texas guideline amount.",
+   "points": 14,
+   "source": {
+    "title": "The plan and the pay",
+    "text": "Dad: every other weekend, Friday to Monday morning, and every Wednesday night.\nDad's full pay: $5,200 a month. Net resources: $4,000 a month.\nTwo children: 25% of net resources."
+   },
+   "fields": [
+    {
+     "label": "Dad's nights in 14 days",
+     "kind": "number",
+     "accept": [
+      "5",
+      "five"
+     ],
+     "why": "3 weekend nights and 2 Wednesdays."
+    },
+    {
+     "label": "Mom's nights in 14 days",
+     "kind": "number",
+     "accept": [
+      "9",
+      "nine"
+     ],
+     "why": "14 − 5."
+    },
+    {
+     "label": "Guideline support ($ a month)",
+     "kind": "money",
+     "accept": [
+      "1000"
+     ],
+     "why": "25% of $4,000, not of $5,200."
+    }
+   ]
+  },
+  {
    "type": "fields",
    "title": "Evergreen retainer",
    "prompt": "Example terms: replenish to $5,000 when the balance falls below $1,500.",
-   "points": 24,
+   "points": 12,
    "source": {
     "title": "Ledger",
     "text": "Trust balance: $5,000\nMarch billed: $2,775\nApril billed: $900"
@@ -119,7 +209,7 @@
    "type": "choose",
    "title": "Trust funds",
    "prompt": "The attorney asks you to move $2,000 from trust to the operating account today, but no invoice has been sent.",
-   "points": 22,
+   "points": 10,
    "options": [
     {
      "text": "Point out there's no invoice yet and ask how the attorney wants it billed first",
@@ -142,6 +232,41 @@
      "feedback": "Raise it with the attorney first."
     }
    ]
+  },
+  {
+   "type": "write",
+   "title": "Report a ledger problem",
+   "prompt": "The trust total matches the bank ($9,000). But client Ortiz is at minus $400: $2,000 came in, and $2,400 went out. Write a short message to the attorney, Ms. Ferrer. Say what you found, why it matters, and ask what to do.",
+   "points": 18,
+   "rubric": [
+    {
+     "criterion": "Says which client, and how much",
+     "points": 6,
+     "keywords": [
+      "Ortiz",
+      "400"
+     ]
+    },
+    {
+     "criterion": "Says why it matters",
+     "points": 6,
+     "keywords": [
+      "another client",
+      "money"
+     ]
+    },
+    {
+     "criterion": "Asks what to do, and blames nobody",
+     "points": 6,
+     "keywords": [
+      "how would you like",
+      "could you",
+      "what would you like",
+      "please"
+     ]
+    }
+   ],
+   "model": "Hi Ms. Ferrer, I found a problem in the trust ledger. Ortiz paid in $2,000, but $2,400 went out, so the balance is minus $400. The total still matches the bank, so it looks like another client's money covered it. I haven't changed anything. How would you like me to fix it, and could you please look at it today?"
   }
  ],
  "lesson": "family-law-training-day-1",

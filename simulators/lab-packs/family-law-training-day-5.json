@@ -1,14 +1,14 @@
 {
  "title": "Family Law Case Support",
- "skill": "Ethics, roles, disclosures and court forms",
- "minutes": 15,
- "brief": "You support a family law attorney. Client: Ana Lee, filing for divorce with two children.",
+ "skill": "Ethics, roles, disclosures, answer dates and checking service",
+ "minutes": 35,
+ "brief": "You support a family law attorney, Ms. Ferrer, in Texas. Client: Ana Lee, filing for divorce from David Lee. Everybody here is made up.",
  "tasks": [
   {
    "type": "choose",
    "title": "The other spouse",
    "prompt": "David Lee, Ana's husband, calls asking the firm to help them both.",
-   "points": 20,
+   "points": 8,
    "options": [
     {
      "text": "\"Our firm represents Ana, so we can't advise you. You may want your own attorney.\"",
@@ -33,10 +33,38 @@
    ]
   },
   {
+   "type": "choose",
+   "title": "Confidentiality",
+   "prompt": "A friend asks you at dinner whether the Lees are getting divorced; you recognize them as clients.",
+   "points": 8,
+   "options": [
+    {
+     "text": "Say you can't discuss any work matters and change the subject",
+     "best": true,
+     "feedback": "Confidentiality applies everywhere."
+    },
+    {
+     "text": "Confirm it quietly",
+     "best": false,
+     "feedback": "A breach."
+    },
+    {
+     "text": "Say \"no comment\" meaningfully",
+     "best": false,
+     "feedback": "That hints."
+    },
+    {
+     "text": "Share a few details",
+     "best": false,
+     "feedback": "Never."
+    }
+   ]
+  },
+  {
    "type": "sort",
    "title": "Legal assistant or paralegal?",
    "prompt": "Sort each task (typical split; firms vary).",
-   "points": 18,
+   "points": 10,
    "buckets": [
     "Legal assistant",
     "Paralegal"
@@ -73,7 +101,7 @@
    "type": "sort",
    "title": "Financial disclosure",
    "prompt": "Sort each document.",
-   "points": 20,
+   "points": 12,
    "buckets": [
     "Income",
     "Assets",
@@ -113,10 +141,47 @@
    ]
   },
   {
+   "type": "fields",
+   "title": "Monthly income",
+   "prompt": "The form asks for monthly income before tax. Work it out.",
+   "points": 15,
+   "source": {
+    "title": "Pay stubs",
+    "text": "Ana: $1,950 before tax, every two weeks.\nDavid: $2,600 before tax, twice a month (15th and 30th).\nAna's Saturday job: $120 a week."
+   },
+   "fields": [
+    {
+     "label": "Ana's main job ($ a month)",
+     "kind": "money",
+     "accept": [
+      "4225",
+      "4225.00"
+     ],
+     "why": "$1,950 × 26 ÷ 12."
+    },
+    {
+     "label": "David ($ a month)",
+     "kind": "money",
+     "accept": [
+      "5200"
+     ],
+     "why": "$2,600 × 2. Twice a month isn't every two weeks."
+    },
+    {
+     "label": "Ana's Saturday job ($ a month)",
+     "kind": "money",
+     "accept": [
+      "520"
+     ],
+     "why": "$120 × 52 ÷ 12."
+    }
+   ]
+  },
+  {
    "type": "match",
    "title": "Court forms",
    "prompt": "Match each form.",
-   "points": 20,
+   "points": 8,
    "pairs": [
     {
      "left": "Family court cover sheet",
@@ -135,35 +200,81 @@
      "right": "The court's decision on custody and parenting time"
     }
    ],
-   "why": "Know the paperwork."
+   "why": "Each paper does one job: it tells the clerk the case type, asks, answers, or decides."
   },
   {
-   "type": "choose",
-   "title": "Confidentiality",
-   "prompt": "A friend asks you at dinner whether the Lees are getting divorced; you recognize them as clients.",
-   "points": 22,
-   "options": [
+   "type": "spot",
+   "title": "Check the proof of service",
+   "prompt": "Ana's file says: David Lee, 44, lives at 310 Birchwood Lane, Apt 6. Mark every part of this proof of service that doesn't fit, or that isn't finished.",
+   "points": 17,
+   "segments": [
     {
-     "text": "Say you can't discuss any work matters and change the subject",
-     "best": true,
-     "feedback": "Confidentiality applies everywhere."
+     "text": "Case number 2027-04410, Lee and Lee.",
+     "bad": false,
+     "why": "It matches the file."
     },
     {
-     "text": "Confirm it quietly",
-     "best": false,
-     "feedback": "A breach."
+     "text": "I served the papers on Wednesday, March 3, 2027, at 6:20 PM.",
+     "bad": false,
+     "why": "A day and a time. Good."
     },
     {
-     "text": "Say \"no comment\" meaningfully",
-     "best": false,
-     "feedback": "That hints."
+     "text": "I gave them to a man of about 70.",
+     "bad": true,
+     "why": "David's 44. Who was this?"
     },
     {
-     "text": "Share a few details",
-     "best": false,
-     "feedback": "Never."
+     "text": "The address was 301 Birchwood Lane, Apt 6.",
+     "bad": true,
+     "why": "The file says 310. Two numbers are switched."
+    },
+    {
+     "text": "I handed the papers to him in person.",
+     "bad": false,
+     "why": "It says how."
+    },
+    {
+     "text": "The server's name: ________",
+     "bad": true,
+     "why": "It's blank. Somebody has to swear to it."
     }
    ]
+  },
+  {
+   "type": "write",
+   "title": "Stop the default",
+   "prompt": "The judge signs David's default on Friday. You've just found that the papers went to 301 Birchwood Lane. David lives at 310. The man who took them was about 70, and David's 44. Write to the attorney, Ms. Ferrer. Say what's wrong, give both facts, and ask what to do.",
+   "points": 22,
+   "rubric": [
+    {
+     "criterion": "Says which hearing, and that it's urgent",
+     "points": 6,
+     "keywords": [
+      "friday",
+      "default"
+     ]
+    },
+    {
+     "criterion": "Gives both facts",
+     "points": 10,
+     "keywords": [
+      "301",
+      "310",
+      "70",
+      "44"
+     ]
+    },
+    {
+     "criterion": "Asks what to do, and doesn't decide",
+     "points": 6,
+     "keywords": [
+      "hold",
+      "should",
+      "would you like"
+     ]
+    }
+   ],
+   "model": "Hi Ms. Ferrer, this is urgent, before Friday's default in the Lee case. I don't think David was served. The papers went to 301 Birchwood Lane, but our file says that he lives at 310. The server gave them to a man of about 70, and David's 44. Should we hold the default until he's served again? I haven't contacted anybody. Would you like me to call the process server?"
   }
  ],
  "lesson": "family-law-training-day-5",

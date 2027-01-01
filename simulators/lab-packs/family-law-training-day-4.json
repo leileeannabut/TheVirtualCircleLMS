@@ -1,14 +1,14 @@
 {
  "title": "Sensitive Family Matters",
- "skill": "Protective orders, grandparents' rights, surrogacy and cohabitation",
- "minutes": 15,
- "brief": "You're a legal assistant at a family law firm. You handle intake for protective orders, grandparents' rights, surrogacy, cohabitation and juvenile matters.",
+ "skill": "Protective orders, grandparents' rights, surrogacy, cohabitation and child welfare dates",
+ "minutes": 30,
+ "brief": "You're a legal assistant at a family law firm in Texas. You handle intake for protective orders, grandparents' rights, surrogacy, cohabitation and juvenile matters. Everybody here is made up.",
  "tasks": [
   {
    "type": "order",
    "title": "A caller in danger",
    "prompt": "Put the steps in order.",
-   "points": 20,
+   "points": 12,
    "steps": [
     "If in immediate danger, tell them to call 911",
     "Listen calmly without judging",
@@ -23,7 +23,7 @@
    "type": "fields",
    "title": "Hotline",
    "prompt": "Type the National Domestic Violence Hotline phone number.",
-   "points": 14,
+   "points": 4,
    "fields": [
     {
      "label": "Phone number",
@@ -38,39 +38,10 @@
    ]
   },
   {
-   "type": "match",
-   "title": "Matter types",
-   "prompt": "Match each situation.",
-   "points": 20,
-   "pairs": [
-    {
-     "left": "A grandmother wants visitation after her son's divorce",
-     "right": "Grandparents' rights"
-    },
-    {
-     "left": "A couple using a gestational carrier",
-     "right": "Surrogacy and reproductive law"
-    },
-    {
-     "left": "An unmarried couple splitting up who own a house together",
-     "right": "Cohabitation"
-    },
-    {
-     "left": "A 15-year-old charged with shoplifting",
-     "right": "Juvenile law"
-    },
-    {
-     "left": "A spouse fears for her safety",
-     "right": "Protective order"
-    }
-   ],
-   "why": "Route each matter correctly."
-  },
-  {
    "type": "sort",
    "title": "Facts to record",
    "prompt": "Which details belong in the intake note for a protective order inquiry?",
-   "points": 22,
+   "points": 12,
    "buckets": [
     "Record it",
     "Leave out"
@@ -104,10 +75,82 @@
    ]
   },
   {
+   "type": "spot",
+   "title": "Fix the statement",
+   "prompt": "A client drafted her own statement. Mark every part that a judge can't use, because it's an opinion, a guess or a feeling.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "On Sunday, February 7, at about 9:30 PM, we were in the kitchen.",
+     "bad": false,
+     "why": "A date, a time and a place. Keep it."
+    },
+    {
+     "text": "He's a narcissist.",
+     "bad": true,
+     "why": "An opinion, and a diagnosis. Say what he did."
+    },
+    {
+     "text": "He held my wrist against the counter.",
+     "bad": false,
+     "why": "An act. Keep it."
+    },
+    {
+     "text": "He said, \"You won't get out of this house.\"",
+     "bad": false,
+     "why": "His own words. Keep them."
+    },
+    {
+     "text": "He was probably drunk.",
+     "bad": true,
+     "why": "A guess. What did she see or smell?"
+    },
+    {
+     "text": "Our son was in the room.",
+     "bad": false,
+     "why": "Who was there. Keep it."
+    },
+    {
+     "text": "Everybody knows what he's like.",
+     "bad": true,
+     "why": "Who? Nobody can check that."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Matter types",
+   "prompt": "Match each situation.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "A grandmother wants visitation after her son's divorce",
+     "right": "Grandparents' rights"
+    },
+    {
+     "left": "A couple using a gestational carrier",
+     "right": "Surrogacy and reproductive law"
+    },
+    {
+     "left": "An unmarried couple splitting up who own a house together",
+     "right": "Cohabitation"
+    },
+    {
+     "left": "A 15-year-old charged with shoplifting",
+     "right": "Juvenile law"
+    },
+    {
+     "left": "A spouse fears for her safety",
+     "right": "Protective order"
+    }
+   ],
+   "why": "Look for who's asking, and for whom: a grandparent, a couple with a carrier, two people who aren't married, a minor, or somebody who's afraid."
+  },
+  {
    "type": "choose",
    "title": "Legal status",
    "prompt": "A caller says: \"We lived together for 10 years, so we're common-law married, right?\"",
-   "points": 24,
+   "points": 12,
    "options": [
     {
      "text": "\"That depends on your state's law. I'll note your situation and book you with the attorney.\"",
@@ -130,6 +173,76 @@
      "feedback": "Unhelpful."
     }
    ]
+  },
+  {
+   "type": "fields",
+   "title": "Dates in a child welfare case",
+   "prompt": "Texas, as an example. Work out the two dates. Write them like this: May 3.",
+   "points": 14,
+   "source": {
+    "title": "The file",
+    "text": "Child taken into care: Monday, May 3, 2027.\nTemporary order signed: Tuesday, May 11, 2027.\nFull hearing: by the 14th day after the child was taken.\nStatus hearing: by the 60th day after the temporary order."
+   },
+   "fields": [
+    {
+     "label": "Last day for the full hearing",
+     "kind": "text",
+     "accept": [
+      "May 17",
+      "May 17, 2027",
+      "5/17",
+      "5/17/2027",
+      "17 May"
+     ],
+     "why": "3 + 14 = 17."
+    },
+    {
+     "label": "Last day for the status hearing",
+     "kind": "text",
+     "accept": [
+      "July 10",
+      "July 10, 2027",
+      "7/10",
+      "7/10/2027",
+      "10 July"
+     ],
+     "why": "20 days left in May, 30 in June, and 10 in July. It's a Saturday, so tell the attorney."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write the note",
+   "prompt": "Mrs. Ames calls. Her son died in May. His boy, Theo, 8, lived with her for two years. Since June, Theo's mother has said no to visits. His counselor wrote about nightmares. Mrs. Ames says, \"I've got rights!\" Write a short note to the attorney, Ms. Ferrer. Facts only, and what she wants.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says who she is, and that her son died",
+     "points": 6,
+     "keywords": [
+      "son",
+      "died"
+     ]
+    },
+    {
+     "criterion": "Gives the facts about the child",
+     "points": 7,
+     "keywords": [
+      "two years",
+      "counselor"
+     ]
+    },
+    {
+     "criterion": "Says what she wants, and promises nothing",
+     "points": 7,
+     "keywords": [
+      "visits",
+      "attorney",
+      "told her"
+     ]
+    }
+   ],
+   "model": "Mrs. Ames called about her grandson, Theo, 8. Her son, Theo's father, died in May. Theo lived with her for two years. Since June, his mother has said no to visits. His counselor wrote about nightmares since then, and Mrs. Ames can send the letter. She would like regular visits. I told her that it depends on the state and the facts, and that an attorney would call her."
   }
  ],
  "lesson": "family-law-training-day-4",
