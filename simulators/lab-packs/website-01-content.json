@@ -5,29 +5,56 @@
  "brief": "Harbor Yoga is a small studio. Nadia owns it. You have an editor login. A developer, Theo, is available when something needs code.",
  "tasks": [
   {
-   "type": "match",
-   "title": "The three pieces",
-   "prompt": "Match the word to what it is.",
+   "type": "fields",
+   "title": "Read the three bills",
+   "prompt": "Nadia gives you three bills. It’s January 6. Fill in the fact sheet.",
    "points": 12,
-   "pairs": [
+   "source": {
+    "title": "Three bills",
+    "text": "NameHarbor: harboryoga.example. $15 a year. Renews November 14. Renews by itself: ON.\nHosting: $18 a month, on the 5th. Card ends 03/26.\nBooking tool: $96 a year. Renews August 2. Warnings go to: old@harboryoga.example (nobody reads it)"
+   },
+   "fields": [
     {
-     "left": "Domain",
-     "right": "The address people type"
+     "label": "What does it all cost in one year?",
+     "kind": "money",
+     "accept": [
+      "327",
+      "$327"
+     ],
+     "why": "15 + (18 × 12) + 96."
     },
     {
-     "left": "Hosting",
-     "right": "The rented space where the files live"
+     "label": "Which bill is the address people type?",
+     "kind": "text",
+     "accept": [
+      "NameHarbor",
+      "Name Harbor",
+      "domain",
+      "the domain",
+      "the first one"
+     ],
+     "why": "That’s the domain."
     },
     {
-     "left": "Website",
-     "right": "The pages, words and pictures"
+     "label": "Which payment will fail first, if nobody does anything?",
+     "kind": "text",
+     "accept": [
+      "hosting",
+      "the hosting"
+     ],
+     "why": "The card ends in March, and it’s paid every month."
     },
     {
-     "left": "CMS",
-     "right": "The tool you use to edit it"
+     "label": "Which one sends its warnings to nobody?",
+     "kind": "text",
+     "accept": [
+      "booking tool",
+      "the booking tool",
+      "booking"
+     ],
+     "why": "Change that email to one that Nadia reads."
     }
-   ],
-   "why": "Each may be paid to a different company."
+   ]
   },
   {
    "type": "order",

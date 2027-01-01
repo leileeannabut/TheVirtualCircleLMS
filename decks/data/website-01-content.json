@@ -199,6 +199,53 @@
    "notes": "Here they are next to each other. Domain: The address; Renewed yearly. Hosting: The land it stands on; Monthly or yearly. Website: The house itself; Pages and pictures. If the domain expires, the house is fine, but nobody can find it."
   },
   {
+   "layout": "content",
+   "title": "Worked Example: Nadia’s Three Bills",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Weak: “Website: paid.” Useful:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Domain · $15 a year",
+       "text": "NameHarbor. Renews November 14. In Nadia’s name. Renews by itself: yes"
+      },
+      {
+       "title": "Hosting · $18 a month",
+       "text": "Renews on the 5th. In Nadia’s name. Her card ends in March!"
+      },
+      {
+       "title": "Booking tool · $96 a year",
+       "text": "Renews August 2. The login’s an email that nobody reads"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "One year: 15 + (18 × 12) + 96 = $327"
+    },
+    {
+     "type": "callout",
+     "text": "Two problems found, and nothing’s broken yet: the card, and the email."
+    }
+   ],
+   "notes": "Here's what Mia made from those three bills. A weak note says, website, paid. And what can you do with that? So here's the useful one. The address is fifteen dollars a year, and it renews in November, and it's in Nadia's name, and it renews by itself. The land's eighteen dollars a month. But look, her card ends in March. So in April, the payment won't go through, and somebody'll say that the website's broken. And the booking tool is ninety-six dollars, in August, and the warning goes to an email that nobody reads. Then add it up. Fifteen, and two hundred and sixteen, and ninety-six. That's three hundred and twenty-seven dollars a year. Nadia had never known that. So it's one small table, and it's found two problems, before they were problems.",
+   "check": {
+    "q": "The hosting card ends in March, and it’s January. What do you do?",
+    "options": [
+     "Ask Nadia to put in the new card, and check that the next payment goes through",
+     "Wait for the payment to fail",
+     "Put in your own card for now"
+    ],
+    "answer": 0,
+    "why": "She types in her own card. You check the next payment."
+   },
+   "kicker": "Website Management for VAs"
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "Whose Name?",
@@ -315,6 +362,22 @@
    "kicker": "Website Management for VAs"
   },
   {
+   "layout": "content",
+   "title": "Template: The Website Fact Sheet",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "One page for each client. Copy it, and fill it in on your first day."
+    },
+    {
+     "type": "callout",
+     "text": "SITE: address, and what it’s made with\nDOMAIN: company | whose name | renews on | renews by itself?\nHOSTING: company | renews on | card ends | support link\nPAID EXTRAS: what | cost | renews on | warnings go to\nWHO HAS A KEY: name | role | still needed?\nLAST BACKUP: date | where | last time it was opened\nDEVELOPER: name | hours | what’s urgent?\nFORMS AND EMAILS IT SENDS: which | who gets them\nMUST ALWAYS WORK: booking, contact form\nPasswords: in the password manager. NEVER on this page"
+    }
+   ],
+   "notes": "This is the page that you'll make for every client, and it's yours to copy. What's the site, and what's it made with? Who's got the domain, and when does it renew? Who's got the hosting, and when does the card end? What else are they paying for? Who's got a key, and do they still need it? When was the last copy made, and has anybody opened it? Who do you call? Then there's a line that most people leave out. What does the site send? Which forms, and which emails, and who gets them? And what must always work? For Nadia, it's the booking. And look at the last line. The passwords aren't on here. They go in the password manager. This page can be printed, and a password can't. Put a date on it, and look at it again every three months.",
+   "kicker": "Website Management for VAs"
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "Your Key",
@@ -386,6 +449,53 @@
     }
    ],
    "notes": "Five steps. Copy the old text somewhere first, so you can put it back. Make the change as a draft. Preview it on a computer and a phone. Publish. And then look at the live page as a visitor, in a private window. People skip that last one. But you may be looking at an old saved copy, and the change isn't really there.",
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "When the Change Doesn’t Show",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You pressed Publish. It still says 6:00. Check these, in this order:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "1. Is it really published?",
+       "text": "“Save draft” isn’t Publish. Look at the status"
+      },
+      {
+       "title": "2. Is it your browser?",
+       "text": "Open a private window, or use your phone"
+      },
+      {
+       "title": "3. Is it the site’s saved copy?",
+       "text": "Many sites keep one, to be fast. Look for “Clear cache”"
+      },
+      {
+       "title": "4. Is it the right place?",
+       "text": "The footer and the banner often live outside the page"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If a stranger’s phone shows the new one, it’s done. If not, don’t publish again. Find out why."
+    }
+   ],
+   "notes": "This one catches everybody. You press publish, and you look, and it still says six. And people press it again, and again, and nothing happens. So go down the list. One. Is it really published? There's a button that says save draft, and it's very near. Two. Is it your browser? It keeps old pages, to save time. So open a private window, or take out your phone. Three. Is it the site? A lot of sites keep a ready-made copy of each page, so that they're fast, and that copy's called a cache. There's usually a button that says, clear cache. If you can't see one, ask Theo. And four. Did you change the right thing? The bottom of the page isn't on the page! It's often in its own place, called the footer, or the template. So what's the real test? A stranger's phone.",
+   "check": {
+    "q": "It’s new in your private window, but Nadia still sees the old page on her laptop. What is it?",
+    "options": [
+     "Her browser’s kept an old copy",
+     "The change wasn’t published",
+     "The website’s been hacked"
+    ],
+    "answer": 0,
+    "why": "You can see it as a stranger, so it’s live. She can refresh the page, or use a private window."
+   },
    "kicker": "Website Management for VAs"
   },
   {
@@ -494,6 +604,36 @@
   },
   {
    "layout": "content",
+   "title": "Worked Example: The Journey and the Keys",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Before: “Welcome to our journey of mindful movement. Since 2014, we have been passionate about…” (412 words, and then the price)"
+    },
+    {
+     "type": "callout",
+     "text": "Yoga classes in Port Alder\nSmall classes, for people who can’t touch their toes.\n• $18 a class. Your first one’s free.\n• Monday 6:30 PM. 60 minutes. Mats are here.\n• New? Come ten minutes early, and say hello.\n[ Book a class ]"
+    },
+    {
+     "type": "p",
+     "text": "What it is, who it’s for, how much, when, what to do. The story moves to the About page."
+    }
+   ],
+   "notes": "So here's the home page, before and after. Before, it's four hundred and twelve words about a journey. And it's all true, and it's from the heart. And her mother looked for four seconds. Now read the second one. The first line says what it is, and where. The second says who it's for. And it isn't for people who are good at it, and that's the thing that everybody's worried about. Then there are three short lines, and they're the three questions that Nadia gets on the phone. How much? When? What if I'm new? And then there's one button, and it says what it does. And what about the journey? You don't throw it away. It goes on the About page, where people go when they want to know her. And you show Nadia before you publish it. They're her words.",
+   "check": {
+    "q": "A client’s home page starts with the history of the company. What do you suggest?",
+    "options": [
+     "Start with what they sell, the price and a button. Move the history to About",
+     "Delete the history",
+     "Make the history bold"
+    ],
+    "answer": 0,
+    "why": "You’re moving it to where people look for it. Nobody loses their story."
+   },
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
    "title": "Pictures: Smaller, Named, Described",
    "blocks": [
     {
@@ -533,6 +673,57 @@
   },
   {
    "layout": "content",
+   "title": "Worked Example: One Photo, Ready for the Web",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Before",
+       "text": "IMG_4471.jpg · 4000 × 3000 · 9 MB · no alt text"
+      },
+      {
+       "title": "1. Make it smaller",
+       "text": "1600 pixels wide is plenty for a big picture on most pages"
+      },
+      {
+       "title": "2. Compress it",
+       "text": "Save at about 75 to 80% quality. Now it’s 180 KB"
+      },
+      {
+       "title": "3. Name it",
+       "text": "evening-yoga-class.jpg. Small letters, and hyphens"
+      },
+      {
+       "title": "4. Describe it",
+       "text": "“Six people stretching in a bright studio”"
+      },
+      {
+       "title": "5. Ask",
+       "text": "Nadia took it, and the six people said yes"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "9 MB to 180 KB: 50 times smaller. Side by side, can you see a difference? No."
+    }
+   ],
+   "notes": "Let's do one photo, all the way. It comes from Nadia's phone. It's called I M G, four four seven one. It's four thousand pixels wide, and it's nine megabytes. On a phone in a parking lot, that's a long wait. So first, make it smaller. Sixteen hundred pixels is plenty for a big picture. Then compress it, at about seventy-five or eighty percent. There are free tools for that, like Squoosh, and they show you the old one and the new one, side by side. Now it's a hundred and eighty kilobytes. That's fifty times smaller. Then give it a real name, in small letters, with hyphens. Then write what's in it. And then there's the last one. Who took it, and do the people in it know that they're going on a website? Six people stretching are six people. Ask them.",
+   "check": {
+    "q": "Which one do you upload?",
+    "options": [
+     "evening-class.jpg, 1600 wide, 180 KB",
+     "IMG_4471.jpg, 4000 wide, 9 MB",
+     "evening-class.jpg, 200 wide, 8 KB"
+    ],
+    "answer": 0,
+    "why": "The first is sharp and quick. The last one’s too small, and it’ll look blurry."
+   },
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
    "title": "Links and Files",
    "blocks": [
     {
@@ -549,6 +740,34 @@
     }
    ],
    "notes": "Test each link that you add. And look at old ones, too. A broken link is like a locked door with a welcome sign. Before you delete a page, ask who links to it. Then send visitors from the old address to the new one. That's called a redirect. Most tools have a simple setting for it. If yours doesn't, ask the developer.",
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "A New Page, From Email to Live",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Nadia writes: “Can we have a page for beginners?”"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Ask: what should they know, and what should they do next?",
+      "Copy a page that already works, and keep it as a draft",
+      "Address: /beginners. Short, in small letters, and don’t change it later",
+      "One main heading. Then her three questions, with the answers",
+      "One button. Press it yourself, all the way to the end",
+      "Link to it from the home page, or nobody will ever find it",
+      "Phone, private window, then tell Nadia. Write it in the log"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "A page with no links to it is a room with no door."
+    }
+   ],
+   "notes": "In your first month, somebody will ask you for a whole new page. So don't start with an empty one. Ask two questions. What should they know? And what should they do next? Then copy a page that already works, because then the fonts and the colors are right. Keep it as a draft. Choose the address. Beginners is good. Keep it short, and don't change it later, because people save it. Then there's one big heading, and then the questions that people really ask, and the answers. Then one button, and you press it, and you book a class, and you go all the way to the end. And then the part that gets forgotten. You link to it. A page with no links to it is a room with no door. It's there, and it's lovely, and nobody's ever going to see it.",
    "kicker": "Website Management for VAs"
   },
   {
@@ -646,6 +865,32 @@
     }
    ],
    "notes": "Write down each change. The date, the page, what it was, what it is now, and who asked. It takes ten seconds. And on the day when Nadia says, who took my photo off the home page, you'll have a calm answer. When something breaks, the first question is always, what changed? You'll know.",
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Passing It to Theo",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Weak: “Hi Theo, the booking thing’s broken again. Can you look?”"
+    },
+    {
+     "type": "callout",
+     "text": "Booking button does nothing on phones\nWHERE: /schedule, Monday class, the “Book” button\nWHAT I DID: tapped it, on an iPhone and an Android\nWHAT HAPPENED: nothing. No message\nWHAT SHOULD HAPPEN: the form opens\nON A COMPUTER: it works\nSINCE: about 9 AM today. It worked last night at 8\nWHAT CHANGED: I changed the class time on that page at 8:15 PM\nHOW BAD: nobody can book by phone. Today’s class has 4 places left\nPicture attached."
+    }
+   ],
+   "notes": "When it isn't yours, you pass it on. And there's a way to do that so that it gets fixed by lunch. The weak one says, the booking thing's broken again. And Theo has to write back. Which thing? Broken how? And that's a whole morning gone. Now read the good one. Where is it? What did you do? What happened, and what should've happened? Does it work on a computer? Yes! That's a huge clue. When did it start? And what changed? Mia's honest about that one. She'd changed that page, the night before. It might not be her, but it saves him an hour. And then, how bad is it? Nobody can book by phone. So he knows that it's now, and not Thursday. Developers will love you for this. They hardly ever get one.",
+   "check": {
+    "q": "Which line helps a developer most?",
+    "options": [
+     "“It works on a computer, but not on two phones”",
+     "“It’s really urgent!!”",
+     "“I think that the code’s old”"
+    ],
+    "answer": 0,
+    "why": "It tells them where to look."
+   },
    "kicker": "Website Management for VAs"
   },
   {
@@ -780,6 +1025,70 @@
   },
   {
    "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Changing only one place",
+       "text": "Search for the old words first. And the emails that it sends"
+      },
+      {
+       "title": "Working on the live page",
+       "text": "Draft, preview, then publish"
+      },
+      {
+       "title": "Checking while signed in",
+       "text": "Look in a private window. You see things that visitors don’t"
+      },
+      {
+       "title": "Photos straight from the phone",
+       "text": "1600 wide, compressed, named, described"
+      },
+      {
+       "title": "Deleting old pages",
+       "text": "Send people on with a redirect"
+      },
+      {
+       "title": "Guessing what “better” means",
+       "text": "Ask what people should DO first"
+      }
+     ]
+    }
+   ],
+   "notes": "Here are the mistakes that nearly everybody makes in the first month. They change one place, and the other three still say six. And they forget about the emails. They work on the live page, and a customer watches the words move. They check it while they're signed in, and that's a different view, because you see buttons and drafts that visitors don't. They put up photos straight from the phone. They delete an old page, and somebody's saved it. And they guess. They spend three hours on, make it better, and it's the wrong better. So if you only remember one thing, it's the first one. Before you put in the new one, go and look for the old one. Everywhere.",
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "45 minutes, free: playground.wordpress.net opens a real WordPress in your browser, with no sign-up. Use a made-up studio."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Make a Classes page: one heading, the price, the time, a button",
+      "Get one photo ready with Squoosh. Write its name, size and alt text",
+      "Put the class time on the home page, too. Preview it on a phone size. Publish",
+      "Now the class moves by 30 minutes. Search, change both, and check",
+      "Write the log, a fact sheet, and a note to the client",
+      "Take pictures before and after. The playground may forget when you close it"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check it: search for the old time. Nothing? The photo’s under 300 KB? A friend finds the price in 5 seconds?"
+    }
+   ],
+   "notes": "Now do it for real. There's a free one, called WordPress Playground. It opens a real WordPress, in your browser, and you don't have to sign up. You can break it, and nobody minds. So make up a studio. Make a page for the classes, with one heading, and the price, and the time, and a button. Get one photo ready, and write down how big it was, and how big it is now. Then put the time on the home page, as well. And publish. And now the class moves by half an hour. Search for the old time. Change both. Check it. Then write the log, and the fact sheet, and a little note to the client. Take pictures as you go, because the playground can forget everything when you close it. Then search for the old time, one more time. If there's nothing, you've done it. Put the pictures and the log on one page. That's your first piece of work to show.",
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
    "kicker": "Wrap-Up",
    "title": "Key Takeaways",
    "blocks": [
@@ -816,7 +1125,7 @@
     {
      "type": "list",
      "items": [
-      "The three pieces",
+      "Read the three bills",
       "The safe update",
       "You or Theo?",
       "Find every place",

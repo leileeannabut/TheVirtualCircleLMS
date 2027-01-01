@@ -271,6 +271,36 @@
    "kicker": "Customer Support for VAs"
   },
   {
+   "layout": "content",
+   "title": "Worked Example: Mr. Bell’s Ticket",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Weak: “Heating broken?? Old man, very cold, call back.” Useful:"
+    },
+    {
+     "type": "callout",
+     "text": "TICKET 412 | NEW → OPEN | HIGH | Owner: Mia\nWho: Walter Bell, Duluth, Minnesota. On record since 2023\nHe sees: the screen says 90°F\nReally: the house is cold. He’s wearing two coats\nSince: yesterday, after the app update\nTried: turned it up, four times\nReach him: new number, 218-555-0142. Record updated\nNext: Mia calls him by 11:00 tonight"
+    },
+    {
+     "type": "p",
+     "text": "The last line’s the one that people forget. Who does what, and by when?"
+    }
+   ],
+   "notes": "Here's the same voicemail, twice. The first ticket says, heating broken, old man, very cold, call back. And if you open that tomorrow, what do you know? Nothing. Which old man? Call back where? And old isn't a fact about his heating. Now look at the second one. There's a number, and a status, and a priority, and one owner. What he sees, and what's really happening, are on two lines, because they're different, and that's the whole puzzle. There's since when, and there's what he's tried, so nobody tells him to turn it up again. There's his new number, and it says that the record's been updated. And then there's the last line. Mia calls him, by eleven tonight. Without that line, it's a very neat story, and nobody's doing anything about it.",
+   "check": {
+    "q": "Your ticket says, “Customer has a problem with the lamp.” What’s missing most?",
+    "options": [
+     "What they see, and since when",
+     "How they sounded on the phone",
+     "A longer title"
+    ],
+    "answer": 0,
+    "why": "The next person needs facts that they can act on."
+   },
+   "kicker": "Customer Support for VAs"
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "Whose Turn?",
@@ -509,6 +539,108 @@
    "kicker": "Customer Support for VAs"
   },
   {
+   "layout": "content",
+   "title": "Worked Example: Eight Tickets, Ten Minutes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "1. Smoke alarm, no beep",
+       "text": "URGENT · Tier 2. Write back first: use another alarm tonight"
+      },
+      {
+       "title": "2. Front door lock won’t close",
+       "text": "URGENT · Tier 2. “No rush!” It’s a front door"
+      },
+      {
+       "title": "3. Charged twice, $64",
+       "text": "HIGH · Billing"
+      },
+      {
+       "title": "4. Camera dead since Friday",
+       "text": "HIGH · Tier 2"
+      },
+      {
+       "title": "5. “WRONG BLUE!!!”",
+       "text": "NORMAL · Support. Offer an exchange"
+      },
+      {
+       "title": "6. How do I rename a lamp?",
+       "text": "NORMAL · Support. Two minutes: do it now"
+      },
+      {
+       "title": "7. Please make a green one",
+       "text": "LOW · Product ideas. Say thank you"
+      },
+      {
+       "title": "8. “Nice app, thx”",
+       "text": "LOW · Support. Say thank you, and close it"
+      }
+     ]
+    }
+   ],
+   "notes": "Here are eight new tickets, and ten minutes. You don't answer them yet. You sort them. One, the smoke alarm. Urgent, and it goes to tier two, but you write to them first, because tier two might take an hour, and they're going to bed. Two, the door lock. They said no rush, and it's still a front door that won't close. Three and four are money, and something that's dead, so they're high. Five is shouting, and it's a color. That's normal. Six takes two minutes, so when the urgent ones are safe, do it, and it's gone. Seven's an idea. It goes to product ideas, and you say thank you, and you don't promise a green lamp. And eight's just being nice. And look at what we did. We read them all once before we answered one. If you answer them in the order that they came in, the smoke alarm might be number thirty.",
+   "check": {
+    "q": "Two are Urgent, and you’re alone. What do you do first?",
+    "options": [
+     "A short safety message to both, then the details",
+     "Finish one completely, then open the other",
+     "Ask both of them to wait for Tier 2"
+    ],
+    "answer": 0,
+    "why": "Make everybody safe first. That takes two minutes."
+   },
+   "kicker": "Customer Support for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "When You Can’t Tell Yet",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“It’s not working.” That’s the whole message. Don’t guess. Find out:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "WHAT do you see?",
+       "text": "“Is there a light on it? What color?”"
+      },
+      {
+       "title": "WHEN did it start?",
+       "text": "“Did anything change that day? A new router? An update?”"
+      },
+      {
+       "title": "ONE, or all?",
+       "text": "“Is it only this lamp, or the others, too?”"
+      },
+      {
+       "title": "WHAT have you tried?",
+       "text": "“So that I don’t ask you to do it again”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "“All of them” is the internet. “Only this one” is the lamp."
+    }
+   ],
+   "notes": "Lots of tickets say, it's not working. And that's all. So you've got four questions, and they fit nearly everything that you can buy. What do you see? People know if there's a light, and what color it is, even if they don't know what it's called. When did it start, and did anything change that day? Half of all problems start on the day that somebody got a new router. Is it one, or is it all of them? This is the clever one. If all the lamps are off, it isn't the lamps. It's the internet. And if it's one lamp, then it's that lamp. And then, what have you tried? You ask so that you don't tell them to do it again. And put all four in one message. It's the difference between one day, and four days.",
+   "check": {
+    "q": "Three cameras stopped at the same minute. Where do you look first?",
+    "options": [
+     "The internet, or the hub",
+     "The first camera",
+     "The customer’s phone number"
+    ],
+    "answer": 0,
+    "why": "They’ve got one thing in common, so start there."
+   },
+   "kicker": "Customer Support for VAs"
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "Read to the End",
@@ -621,6 +753,53 @@
   },
   {
    "layout": "content",
+   "title": "Worked Example: The Same Answer, Four Ways",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Agnes’s question could come in by any door. The answer’s the same. The shape isn’t."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Email",
+       "text": "Everything in one go: the steps, the link, and what to do if it doesn’t work"
+      },
+      {
+       "title": "Chat",
+       "text": "“Yes, she can! Open the app. Can you see Settings?” Wait. Then the next step"
+      },
+      {
+       "title": "Phone",
+       "text": "“I’ll stay with you. Tell me what’s on your screen.” Then email her the steps"
+      },
+      {
+       "title": "Social media, in public",
+       "text": "“Yes, you can, Agnes! I’ve sent you a message with the steps.” Nothing private out here"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Chat going quiet? “I’m still here. Take your time.” After 5 minutes: “I’ll email you the steps.”"
+    }
+   ],
+   "notes": "The same question can come in by email, or by chat, or by phone, or under a photo where everybody can see it. And the answer's the same, but you give it in a different shape. In an email, they might read it tomorrow, so put everything in. In a chat, they're there. So give one step, and wait. If you paste nine lines into a chat, they'll do line one and lose you. On the phone, they can't see what you can see, so ask them to tell you what's on the screen, and send the steps by email afterwards. And in public, be warm, and be short, and take it somewhere private. You never ask for an address or an order number where everybody can read it. And if a chat goes quiet, they've probably gone to find their glasses. Say that you're still there.",
+   "check": {
+    "q": "Somebody posts under your photo, “Where’s my order 5512?” What do you do in public?",
+    "options": [
+     "Say that you’ll help, and move to a private message",
+     "Post the tracking details",
+     "Ask for their address there"
+    ],
+    "answer": 0,
+    "why": "Anybody can read it, and so can a thief."
+   },
+   "kicker": "Customer Support for VAs"
+  },
+  {
+   "layout": "content",
    "title": "Saved Replies: A Start, Not the End",
    "blocks": [
     {
@@ -667,6 +846,36 @@
     }
    ],
    "notes": "Every extra question costs a day. So ask for everything at once. Not, which model? And then tomorrow, which version? Ask for the model, the version and a photo in one message, and say where to find them. And check the ticket first. Half of the time, they've already told you.",
+   "kicker": "Customer Support for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: The Ticket and the First Reply",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "THE TICKET\nWho: ___ | Record checked? ___ | Best way to reach them: ___\nThey see: ___ | Really: ___ | Since: ___ | Tried: ___\nPriority: ___ because ___ | Team: ___ | Topic: ___\nNext: ___ does ___ by ___"
+    },
+    {
+     "type": "callout",
+     "text": "THE FIRST REPLY\nHello ___,\n(Their problem, in their words) ___\n(The answer, or the questions, all at once)\n1. ___   2. ___   3. ___\nYou’ll hear from me by ___. If ___, reply here."
+    },
+    {
+     "type": "p",
+     "text": "No answer yet? Still send it. “I’ve got it, and I’ll write by 3:00” is an answer."
+    }
+   ],
+   "notes": "Here are two forms, and you can copy them both. The top one's the ticket. Who it is, and if you've checked the record. What they see, and what's really happening, and since when, and what they've tried. Then your four choices, and there's a because next to the priority. If you can't finish that sentence, it's probably the wrong priority. And then there's the last line. Who does what, by when. And the bottom one's the first reply. Their name. Their problem, in their own words, so that they know you read it. Then the answer, or your questions, all at once. And then when they'll hear from you. And you can send that even if you don't know the answer yet. I've got it, and I'll write by three. People can wait for three o'clock. What they can't do is wait for nothing.",
+   "check": {
+    "q": "You don’t know the answer yet. What goes in the first reply?",
+    "options": [
+     "That you’ve got it, and when they’ll hear",
+     "Nothing. Wait until you know",
+     "A guess, so that it’s fast"
+    ],
+    "answer": 0,
+    "why": "A time is an answer, and you can keep it."
+   },
    "kicker": "Customer Support for VAs"
   },
   {
@@ -754,6 +963,42 @@
     ],
     "answer": 0,
     "why": "Whoever controls the email controls the account."
+   },
+   "kicker": "Customer Support for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Is It Really Fabian?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Hi, it’s Fabian Cruz! New email. Please change it, and send me my door code. I’m outside, it’s raining!!”"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Look him up. There’s a Fabian Cruz, with a different email. Anybody can know a name",
+      "Hurry + a new address + a key. That’s three signs",
+      "Write to the OLD address: “Did you ask us to change this?”",
+      "Tell the new one: “I’ve written to the address on the account. Please answer there.”",
+      "Note it in the ticket. Tell Leona"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Answer, 20 minutes later, from the old address: “No! That wasn’t me.”"
+    }
+   ],
+   "notes": "So here's a real one, step by step. It's Fabian, and he's outside, and it's raining, and he'd like his door code. And you want to help him! That's what he's counting on. So you go slowly. You look him up, and there is a Fabian Cruz, but that doesn't prove anything. His name's on his letter box. Then you count the signs. There's a hurry. There's a new address. And he wants a key. Then you write to the address that was there before, and you ask. And you tell the new one that you've done it. You don't say what the old address is, and you don't say what's on the account. And then you write it down, and you tell Leona, because he may try again with somebody else. And twenty minutes later, the real Fabian answers. And he's in bed. And it isn't even raining.",
+   "check": {
+    "q": "He answers from the new address, “I can’t open the old one. Just tell me which email you’ve got.” What do you do?",
+    "options": [
+     "Don’t tell him. Follow the next step in the company’s check",
+     "Tell him, because he’s already guessed the name",
+     "Send him half of it"
+    ],
+    "answer": 0,
+    "why": "Every small fact that you give makes the next lie better."
    },
    "kicker": "Customer Support for VAs"
   },
@@ -846,6 +1091,181 @@
   },
   {
    "layout": "content",
+   "title": "When Two Tickets Are One Story",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "One says cold. One says haunted. Nobody put them side by side. So look for it:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The same time",
+       "text": "Two people, the same evening"
+      },
+      {
+       "title": "The same word",
+       "text": "“By itself.” “After the update.”"
+      },
+      {
+       "title": "The same number",
+       "text": "Both of them said 90"
+      },
+      {
+       "title": "The same change",
+       "text": "An update, a storm, a new delivery company"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "5 or more in an hour? It isn’t five tickets. It’s one big problem. Tell your manager NOW, link the tickets, and send everybody the same honest message."
+    },
+    {
+     "type": "p",
+     "text": "“We know that the app isn’t opening for some people. We’re on it. Next news at 4:00.”"
+    }
+   ],
+   "notes": "Mia had both of the answers, and she'd had them for an hour. They were in two tickets. So from now on, look for the join. Is it the same time? Is it the same word? Is it the same number? They'd both said ninety! And has something changed for everybody, like an update? And when there are two, it's a family. But when there are five in an hour, or twenty, something's broken, and it isn't any of them. So stop answering one by one. Tell your manager now, even if you aren't sure. Link the tickets, so that they all close together. And then everybody gets the same message, and it says three things. We know. We're on it. And this is when you'll hear again. And then, at four o'clock, you write, even if it's still broken.",
+   "check": {
+    "q": "Six people say that the app won’t open, all since 2:00. What’s your first move?",
+    "options": [
+     "Tell your manager, and link the tickets",
+     "Ask each of them to reinstall it",
+     "Answer them in order"
+    ],
+    "answer": 0,
+    "why": "It’s one problem, and it’s on your side."
+   },
+   "kicker": "Customer Support for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Your Shift, From Start to End",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "First 10 minutes",
+       "text": "Read everything that’s new. Sort. Safety messages go out"
+      },
+      {
+       "title": "Then",
+       "text": "Urgent, then promises that are due today, then High, then the oldest"
+      },
+      {
+       "title": "In the middle",
+       "text": "Answer the quick ones in one go: 20 minutes, six tickets"
+      },
+      {
+       "title": "Every 2 hours",
+       "text": "Anything new and dangerous? Anything waiting for me?"
+      },
+      {
+       "title": "Last 15 minutes",
+       "text": "Pending for 3 days? One kind reminder. On hold? Chase it. Then the handover note"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "HANDOVER: 31 solved, 6 open. WATCH: 418, smoke alarm, Tier 2 has it, call by 9:00. PROMISED: Agnes, by noon."
+    }
+   ],
+   "notes": "So what does a whole shift look like? In the first ten minutes, you don't answer anything, apart from the dangerous ones. You read, and you sort. And then you work down. Urgent first. And then promises, because if you said noon, it's noon. Then the high ones, and then the oldest. People always start with the newest, because it's on top, and the man at the bottom's been there since Tuesday. Do the quick ones together, in one go. Look up every two hours. And keep the last fifteen minutes for tidying. Somebody hasn't answered you for three days? Send one kind reminder. Something's on hold? Go and ask. And then write the handover. It's three lines. How many. What to watch. What you promised. And then you can go to bed, and really sleep.",
+   "check": {
+    "q": "Your shift ends in 15 minutes. What’s the best use of them?",
+    "options": [
+     "Chase what’s stuck, and write the handover",
+     "Open one more long ticket",
+     "Mark the open ones as Solved"
+    ],
+    "answer": 0,
+    "why": "The next person starts where you stopped, and nothing falls."
+   },
+   "kicker": "Customer Support for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Newest first",
+       "text": "Sort by danger, then by promises, then by age"
+      },
+      {
+       "title": "“It’s not working” → “Try restarting it”",
+       "text": "Ask what they see, since when, one or all, and what they’ve tried"
+      },
+      {
+       "title": "Marking it Solved because you answered",
+       "text": "It’s solved when THEY’VE got what they need"
+      },
+      {
+       "title": "Pending, when it’s your turn",
+       "text": "Nobody looks at it again. Be honest"
+      },
+      {
+       "title": "Opinions in the ticket",
+       "text": "“Called 3 times since Monday” and not “annoying”"
+      },
+      {
+       "title": "Passing it on, and saying nothing",
+       "text": "Tell the customer who’s got it, and when they’ll hear"
+      }
+     ]
+    }
+   ],
+   "notes": "Here are six mistakes, and everybody makes them in their first week. One, starting with the newest, because it's on top. Two, sending, have you tried restarting it, to somebody who's written that they've restarted it twice. Ask the four questions. Three, pressing solved because you've sent something. You've answered. That isn't the same as helped. Four, putting it on pending, when it's you who owes them something. It goes quiet, and it looks tidy, and somebody's still cold. Five, writing what you think of them. Write what happened. Called three times since Monday tells the next person much more than annoying. And six, sending it to another team, and not telling the customer. From where they're sitting, you've just disappeared.",
+   "check": {
+    "q": "You’ve sent Agnes the steps. She hasn’t answered yet. What’s the honest status?",
+    "options": [
+     "Pending",
+     "Solved",
+     "New"
+    ],
+    "answer": 0,
+    "why": "It’s her turn. When she says that it worked, it’s solved."
+   },
+   "kicker": "Customer Support for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "45 to 60 minutes. Google Sheets, free. Build a small help desk, with made-up names."
+    },
+    {
+     "type": "list",
+     "items": [
+      "New sheet. Columns: No. | In at | Who | They see | Really | Since | Priority | Team | Topic | Status | Owner | Next, by when",
+      "Write 10 messages to a lamp shop. One’s a quiet danger, one’s in capitals, two are the same story",
+      "Turn each into a row. Add drop-downs for Priority and Status (Data → Data validation)",
+      "Write three first replies: a how-to, a complaint, the danger",
+      "End with a three-line handover"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "You’ll have: a ticket sheet and three replies. “This is how I’d run your inbox.”"
+    },
+    {
+     "type": "p",
+     "text": "Check: is the danger on top? Could a stranger take over from the sheet?"
+    }
+   ],
+   "notes": "Now do it for real, with real tools. Open Google Sheets, and make yourself a help desk. Lots of small companies really do start like this. You need twelve columns, and they're the same ones that you've seen all through this lesson. Then invent a lamp shop, and write ten messages, the way that real people write, with no capitals, or only capitals. Hide a danger in one of the polite ones. Make two of them the same story. And then leave it for an hour, and come back, and sort them as if you'd never seen them. Add the drop-down lists, so that nobody can type urgent in five different ways. Write three replies, and then a handover. And then check it. Give it to somebody at home, and ask, what would you do next? If they can tell you, it's good. And keep it. It's something that you can show.",
+   "kicker": "Customer Support for VAs"
+  },
+  {
+   "layout": "content",
    "kicker": "Wrap-Up",
    "title": "Key Takeaways",
    "blocks": [
@@ -890,6 +1310,36 @@
    ],
    "notes": "Now it's your turn. Open Support Circle, the practice help desk of Nimbus Home. Do the first three tasks. Turn a voicemail into a ticket. Answer Agnes with a help article. And sort the four new tickets. Watch for the quiet emergency. Each task is graded out of a hundred and shows you what you missed, and you can try again.",
    "part": "Practicals and Knowledge Check"
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "customer-support-01-tickets",
+    "title": "The Lamp Shop Inbox",
+    "note": "7 tasks · about 25 minutes"
+   },
+   "title": "Practical: The Lamp Shop Inbox",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In the Skills Lab you’ll work through these tasks:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Sort the inbox",
+      "Write the ticket",
+      "One question for everybody",
+      "The man in the rain",
+      "Everybody at once",
+      "Whose turn is it?",
+      "The handover"
+     ]
+    }
+   ],
+   "notes": "Here's a second Practical, in the Skills Lab. It's a new company, called Brightside Lamps, and you're alone on the evening shift. You'll sort the inbox, you'll write a ticket from a phone call, and you'll ask the right questions. Then somebody wants to change an email address, and something goes wrong for everybody at once. And at the end, you write the handover. Every task tells you what was right, and why. You can do it again as often as you like."
   },
   {
    "layout": "kc",

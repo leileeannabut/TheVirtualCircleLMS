@@ -188,6 +188,83 @@
    "kicker": "Website Management for VAs"
   },
   {
+   "layout": "content",
+   "title": "Worked Example: Testing One Backup",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Weak: “Backup: ✓”"
+    },
+    {
+     "type": "callout",
+     "text": "Backup of Jan 21, 3:00 AM. Stored: cloud folder, not the host\nSize: files 412 MB, database 38 MB. (The old one was 0 KB!)\nRestored to: a test site, by Theo. Took 14 minutes\nHome, Schedule, Prices: open, pictures showing ✓\nNewest booking: Jan 20, 9:40 PM ✓\nContact form opens ✓\nChecked by Mia, Jan 21. Next full test: July"
+    },
+    {
+     "type": "p",
+     "text": "The newest booking’s the real proof. It shows that the database is there, and that it’s fresh."
+    }
+   ],
+   "notes": "Here's what a real test looks like when it's written down. The weak one's a tick. And we know about ticks. So first, when's it from, and where does it live? Then how big is it? You don't need to know what the number should be. You only need to know that it isn't nothing, and that it's about the same as last time. Then Theo puts it on a test site, and it takes fourteen minutes. Write that down, because one day, Nadia's going to ask, how long? Then Mia opens three pages. And then she does the clever one. She looks for the newest booking. And it's from twenty to ten, the night before. So the database is in there, and it's fresh. A copy can have every picture, and no bookings at all, and it'll look perfect on the outside.",
+   "check": {
+    "q": "The backup opens, and the pictures are fine. But the newest booking in it is from October. What does that tell you?",
+    "options": [
+     "The database part has been stuck since October",
+     "It’s fine. The pictures are there",
+     "Nobody’s booked since October"
+    ],
+    "answer": 0,
+    "why": "Pictures and bookings are saved separately. One of them has stopped."
+   },
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "When You Have to Go Back",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It broke at 2 PM. The last copy’s from 3 AM. 11 people booked in between."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "If you put back everything",
+       "text": "The site works. And 11 bookings are gone"
+      },
+      {
+       "title": "So first",
+       "text": "Save those 11: download the list, or copy their emails"
+      },
+      {
+       "title": "Then ask",
+       "text": "Can we put back only the piece that broke?"
+      },
+      {
+       "title": "Afterwards",
+       "text": "Add the 11 again. Write to them if you aren’t sure"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "A restore is a time machine. Everything since then un-happens."
+    }
+   ],
+   "notes": "Now here's the hard one, and it's what nobody tells you. You've got a good copy. It's from three in the morning. And at two in the afternoon, something breaks. So you put the copy back, and it works! And eleven people booked between three and two. And they're gone. They've got an email that says, see you on Monday, and you've got nothing. A restore is a time machine. So before you press it, you ask, what's happened since? You save those eleven first. You download the list, or you find the emails. Then you ask Theo, can we put back only the piece that broke? If it's one tool, you don't need to send the whole house back to three in the morning. And then you put the eleven back in, by hand. It takes twenty minutes. And nobody's in the snow.",
+   "check": {
+    "q": "A shop breaks at noon. The last backup’s from midnight, and there were 6 orders this morning. What’s first?",
+    "options": [
+     "Save the 6 orders",
+     "Restore the backup",
+     "Turn off the shop for a week"
+    ],
+    "answer": 0,
+    "why": "The restore would wipe them out. Save them first, then go back."
+   },
+   "kicker": "Website Management for VAs"
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "How Often?",
@@ -266,6 +343,53 @@
     }
    ],
    "notes": "On a site like WordPress, there are three layers. The core, which is the system itself. The theme, which is the look. And plugins, which add things like forms and booking. On Wix or Squarespace the company does most of this for you. On either, old and unused plugins are the weakest point. If you don't use it, ask to remove it.",
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Read It Before You Press It",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Every update has a note. Read it for one minute."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "6.1.2 → 6.1.3",
+       "text": "Usually a small fix. Often for safety. Do it within days"
+      },
+      {
+       "title": "6.1 → 6.2",
+       "text": "Usually something new. Test a little more"
+      },
+      {
+       "title": "6 → 7",
+       "text": "Usually a big change. Ask the developer first"
+      },
+      {
+       "title": "“Security” or “vulnerability”",
+       "text": "Goes to the front of the line, whatever the number"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "WordPress itself counts differently: 6.8 to 6.9 is a BIG one. When you aren’t sure, read the note."
+    }
+   ],
+   "notes": "There's a little note with every update, and nobody reads it. It takes a minute. Look at the number first. If only the last bit's changed, it's usually a small fix, and it's often for safety. Do that one within days. If the middle's changed, there's usually something new. So test a bit more. And if the first number's changed, it's usually big. The buttons may move, and other tools may not like it. So you ask Theo first. And WordPress itself doesn't count like that. Six point eight to six point nine is a big one. That's why you read the words, and not only the number. And look for one word. Security. Or vulnerability. That means that somebody's found a hole, and now everybody knows about it. So that one goes to the front of the line. It still gets a backup first.",
+   "check": {
+    "q": "Two updates are waiting: a slider, 2 → 3, and a form tool, 5.4.1 → 5.4.2, “fixes a security problem”. Which is first?",
+    "options": [
+     "The form tool, after a backup",
+     "The slider, because the number’s bigger",
+     "Both at once, to save time"
+    ],
+    "answer": 0,
+    "why": "A security fix goes first. The big one waits for Theo."
+   },
    "kicker": "Website Management for VAs"
   },
   {
@@ -371,6 +495,22 @@
    "kicker": "Website Management for VAs"
   },
   {
+   "layout": "content",
+   "title": "Template: The Monthly Care Checklist",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "About two hours a month for a small site. Copy it, and put a date next to each line."
+    },
+    {
+     "type": "callout",
+     "text": "EVERY WEEK\n[ ] Backup ran, and it isn’t empty\n[ ] Security updates: backup, one at a time, test\n[ ] Site opens on a phone. Book a test class, then cancel it\nEVERY MONTH\n[ ] Other updates, on a quiet morning\n[ ] Send yourself a message through each form\n[ ] Who has a key? Anybody left?\n[ ] What renews in the next 60 days?\n[ ] Unused tools: ask to remove\n[ ] Short report to the client\nTWICE A YEAR\n[ ] Full restore to a test site. How long did it take?"
+    }
+   ],
+   "notes": "This is the list that you'll use every month, for every client. It's about two hours for a small site. Every week, you look at the backup, and you check that it isn't empty. You do the security updates, one at a time. And you open the site on a phone, and you book a test class, and you cancel it. Every month, you do the other updates, on a quiet morning. You send yourself a message, through each form. You look at who's got a key. You look at what's going to renew in the next sixty days, because that gives you time. You ask about the tools that nobody uses. And you write a short report. And twice a year, you do the big one. The full restore. Put the date next to each line, and not a tick. A date can't lie to you as easily.",
+   "kicker": "Website Management for VAs"
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "It’s Friday, 5:00 PM",
@@ -463,6 +603,74 @@
     }
    ],
    "notes": "How can you tell? Strange pages that you didn't make. Visitors sent to another site. New administrators you don't know. A warning from the browser or from Google. If you see one, don't start deleting. You could destroy the clues, and leave the back door open. Call the developer and the host, take screenshots, and change the passwords from a clean computer.",
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Who’s Got a Key?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "February 2. Before: “4 users.” After:"
+    },
+    {
+     "type": "callout",
+     "text": "NAME | CAN DO | LAST SIGNED IN | NEEDED? | ACTION\nNadia | everything | today | yes | add two-step sign-in\nTheo | everything | Jan 27 | yes | none\nMia | edit pages | today | yes | none\nKevin | everything | Jun 2022 | no | removed Feb 2, pages moved to Nadia\n“info” | everything | never | who? | ask Nadia and Theo today"
+    },
+    {
+     "type": "p",
+     "text": "When you remove somebody, the tool may ask what to do with their pages. Give them to somebody else. Don’t delete them."
+    },
+    {
+     "type": "callout",
+     "text": "Two people can open the roof. Everybody else gets the kitchen."
+    }
+   ],
+   "notes": "Here's that list, done well. Before, it said, four users. So let's ask each one three questions. What can they do? When were they last here? And do they still need it? Nadia, yes, and she needs two-step sign-in. Theo, yes. Mia, yes, and she can only edit pages, and that's right. Kevin hasn't been here since June of twenty twenty-two, so he goes, today. And when you take him away, the tool asks you a question. What about the pages that he made? Be careful! If you press delete, they all go with him. Give them to Nadia. And then there's a fifth one, that nobody had counted. It's called info. It can do everything, and it's never signed in. It may be something that the host made. Or it may not. So you don't guess. You ask, today.",
+   "check": {
+    "q": "You remove a user who wrote 40 posts. The tool asks, “Delete their content, or give it to somebody else?” You choose…",
+    "options": [
+     "Give it to somebody else",
+     "Delete it",
+     "Close the window, and leave the user"
+    ],
+    "answer": 0,
+    "why": "Delete would take 40 posts off the site."
+   },
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "If It Really Is Hacked: The First Hour",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Take pictures of everything strange, with the time",
+      "Call the owner, the developer and the host. Call, don’t email: they may be reading it",
+      "From a clean computer: change the passwords for the site, the host, the domain and the email",
+      "Sign everybody out, and remove the keys that nobody knows",
+      "Ask the developer to put back a copy from BEFORE it started, and then close the hole",
+      "Could they have seen customers’ details? The owner asks a lawyer. There may be a law about telling people",
+      "Write down who did what, and when"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If you clean up and don’t close the hole, they’ll be back on Thursday."
+    }
+   ],
+   "notes": "Let's hope that you never need this. But if you do, here's the first hour. Take pictures, with the time on them. Then call the owner, and the developer, and the host. And I do mean call. If somebody's in the website, they may be in the email, too. Then, from a computer that you trust, change the passwords. And it's all four. The site, the host, the domain, and the email. Then sign everybody out, and take away the keys that nobody knows. Then the developer puts back a copy from before it started. And that's hard, because it may have started weeks ago. And he closes the hole that they came in by. If you don't do that, they'll be back. And then there's one for Nadia. Could they have seen the customers' names and emails? In many places, there's a law about telling people. So she asks a lawyer. You don't decide that, and you don't tell her that it's fine.",
+   "check": {
+    "q": "The strange pages are gone, and the site looks normal. What’s still missing?",
+    "options": [
+     "How they got in, and is it closed?",
+     "A new logo",
+     "Nothing. It looks normal"
+    ],
+    "answer": 0,
+    "why": "If the hole’s still open, they’ll come back."
+   },
    "kicker": "Website Management for VAs"
   },
   {
@@ -804,6 +1012,208 @@
   },
   {
    "layout": "content",
+   "title": "Worked Example: Two Red Envelopes",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "They both say URGENT. Check each one against your list."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Letter A: the eagle",
+       "text": "“Domain Service Bureau. $89 today.”"
+      },
+      {
+       "title": "On the list?",
+       "text": "No. Nadia’s domain is with NameHarbor, $15, November. NOT A BILL"
+      },
+      {
+       "title": "Letter B: the internet company",
+       "text": "“Third notice. $64.20 by February 6.”"
+      },
+      {
+       "title": "On the list?",
+       "text": "Yes! Same company, same account number. Her real account says: overdue. REAL. PAY IT"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Red doesn’t tell you anything. Your list does. Check both, in your own account."
+    }
+   ],
+   "notes": "So now let's look at both of those envelopes, next to each other. They're both red. They both say urgent. And Nadia paid attention to the color. Letter A's got an eagle. Who's it from? Domain Service Bureau. Are they on the list? No. Nadia's domain's with NameHarbor, and it's fifteen dollars, and it isn't until November. So it isn't a bill. Letter B's from the internet company. Are they on the list? Yes. Is it the same account number? Yes. So now Mia signs in, through the front door, and not through the letter, and it says overdue. So it's real. The mistake wasn't throwing away the fake one. That was right! The mistake was making a rule about red. Never pay a red letter's as dangerous as always pay a red letter. The rule is, look at the list.",
+   "check": {
+    "q": "An email from the real hosting company says that the card failed. What do you do?",
+    "options": [
+     "Open the hosting account yourself, and look",
+     "Click the link, because the name’s right",
+     "Throw it away, because it says urgent"
+    ],
+    "answer": 0,
+    "why": "It may be real, and it may be a copy. Your own door tells you which."
+   },
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Down for Some, and Not for Others",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Everyone, or only you?” Sometimes it’s in between."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Only one building",
+       "text": "Their internet. Try a phone with the wifi off"
+      },
+      {
+       "title": "Only one page",
+       "text": "That page, or a link. The house is fine"
+      },
+      {
+       "title": "Only phones",
+       "text": "Something on that page breaks when it’s narrow. To Theo, with the phone’s name"
+      },
+      {
+       "title": "Only some people, after a move",
+       "text": "The new address is still spreading. It can take a day or two. Don’t change it again"
+      },
+      {
+       "title": "Only people who are signed in",
+       "text": "An account or login problem"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Ask two people in two places. Then you know what sort of problem it is."
+    }
+   ],
+   "notes": "Everyone, or only you? That's always the first question. But sometimes, it's somewhere in the middle, and that tells you even more. If it's only one building, it's their internet. And you'll never forget that one now. If it's only one page, then it's that page, and the house is fine. If it's only phones, then something breaks when the page is narrow, and that goes to Theo, with the name of the phone. If you've just moved the site to a new host, and it works for you, and it doesn't work for Nadia, then wait. The new address has to spread round the world, and it can take a day or two. And people panic, and they change it again, and then it starts all over. And if it's only people who are signed in, look at the accounts. So you ask two people, in two places. It costs you two texts.",
+   "check": {
+    "q": "The site moved to a new host this morning. It works for you, and not for Nadia. What do you do?",
+    "options": [
+     "Wait, and check again. It’s still spreading",
+     "Move it back right away",
+     "Change the settings again"
+    ],
+    "answer": 0,
+    "why": "Each new change starts the wait again."
+   },
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Let Something Else Watch",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You sleep. So set up three little alarms:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Is it up?",
+       "text": "An uptime monitor opens the site every few minutes, and emails you if it can’t"
+      },
+      {
+       "title": "Is the lock still good?",
+       "text": "https certificates last months, not years. They should renew by themselves. Get a warning if one doesn’t"
+      },
+      {
+       "title": "What’s about to end?",
+       "text": "Domain, hosting, card: a calendar reminder 60 days before, and 14 days before"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Send each alarm to two people",
+      "Test it once: does the email really arrive?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The goal: you call Nadia, before Nadia calls you."
+    }
+   ],
+   "notes": "You can't look at it all night. So you set up three little alarms. The first one's an uptime monitor. It opens the site, every few minutes, and if it can't, it sends you an email. Many of them have a free plan, but read the rules, because some free ones aren't for business. The second one's the padlock. The certificate behind it only lasts for months now, and it's getting shorter. So it has to renew by itself. Usually it does. And on the day when it doesn't, everybody sees a big warning that says, not secure. So have something that tells you first. And the third's just your calendar. Sixty days before, and fourteen days before. Send each alarm to two people, because one of them'll be on a plane. And then test it. An alarm that you've never heard is only a hope, too.",
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Trusting the green tick",
+       "text": "Open the copy. Find the newest booking"
+      },
+      {
+       "title": "“Update all”",
+       "text": "Backup, one, test. Then the next one"
+      },
+      {
+       "title": "Restoring first, thinking later",
+       "text": "What’s happened since? Save that first"
+      },
+      {
+       "title": "Leaving old keys",
+       "text": "The same day. And keep their pages"
+      },
+      {
+       "title": "Changing things in a panic",
+       "text": "Look, take a picture, and change nothing yet"
+      },
+      {
+       "title": "Going quiet",
+       "text": "Write when you said you would, even with no news"
+      }
+     ]
+    }
+   ],
+   "notes": "These are the ones that cost people a weekend. They trust the tick, and the box is empty. They press update all, and there are ten suspects. They put the copy back right away, and they wipe out the morning's bookings. They leave old keys lying about. And when it goes wrong, they panic, and they start pressing things. And that's the worst one, because now there are two problems, and you can't tell which is which. When it goes wrong, take your hands off. Look, and take a picture. And the last one's going quiet. People can forgive a website that's down. They find it hard to forgive somebody who said eight thirty, and didn't write.",
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "60 minutes, free: playground.wordpress.net. A real WordPress in your browser, with a made-up studio."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Make two pages and one post. Write the time on them",
+      "Download the whole site as a zip. That’s your backup. How big is it?",
+      "Add one free plugin. Test the pages. Write it in the log",
+      "Now break it: delete a page and the post. Take a picture",
+      "Open a fresh playground, and import your zip. Is everything back?",
+      "Write the test note, a list of who has a key, and the message for an outage"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check it: are both pages AND the post back? Does your note have a date, a size, and how long it took?"
+    }
+   ],
+   "notes": "Now do it for real. It's an hour, and it's free, and you can't hurt anything. Open WordPress Playground. Make two pages and a post. Then find the menu that lets you download the whole site as a zip. If the button's moved, look around the site's settings. That zip's your backup. Write down how big it is. Then add one free plugin, test your pages, and write it in the log. And now do something that feels terrible. Delete a page, and delete the post. Take a picture. Then open a fresh playground, and import your zip. And there it all is. You've just done what most people have never done in their lives. You've restored a backup. So write the note. What date, what size, how long, what did you check? Then write the list of keys, and the message that you'd send in an outage. That's three pages that you can show a client.",
+   "kicker": "Website Management for VAs"
+  },
+  {
+   "layout": "content",
    "kicker": "Wrap-Up",
    "title": "Key Takeaways",
    "blocks": [
@@ -840,7 +1250,7 @@
     {
      "type": "list",
      "items": [
-      "The backup plan",
+      "Going back",
       "The update routine",
       "Read the error",
       "Safe or risky?",

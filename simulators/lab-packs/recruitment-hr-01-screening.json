@@ -1,0 +1,306 @@
+{
+ "title": "Hiring for the Juniper Café",
+ "skill": "Must-haves, ads, records, screening and funnels",
+ "minutes": 25,
+ "brief": "Juniper Café is in Portland, Oregon. It needs a morning shift lead. Theresa’s the owner, and she decides. Must-have 1: has led a shift or a team. Must-have 2: can start at 5:30 AM. It pays $22 to $25 an hour.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Theresa’s wishes",
+   "prompt": "Where does each one go?",
+   "points": 14,
+   "buckets": [
+    "Must-have",
+    "We can teach it",
+    "Take it out"
+   ],
+   "items": [
+    {
+     "text": "“Has run a shift before”",
+     "bucket": 0,
+     "why": "They run one on the first morning."
+    },
+    {
+     "text": "“Can be here at 5:30 AM”",
+     "bucket": 0,
+     "why": "The doors open at 6:00."
+    },
+    {
+     "text": "“Knows our coffee machine”",
+     "bucket": 1,
+     "why": "It takes two mornings."
+    },
+    {
+     "text": "“Young, with lots of energy”",
+     "bucket": 2,
+     "why": "That’s a person that she’s pictured."
+    },
+    {
+     "text": "“Lives close by”",
+     "bucket": 2,
+     "why": "She needs them there at 5:30. How they get there is up to them."
+    },
+    {
+     "text": "“Can draw a leaf in the milk”",
+     "bucket": 1,
+     "why": "It’s lovely, and it can be learned."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Mark the ad",
+   "prompt": "Theresa’s written it herself. Mark every line that has to change.",
+   "points": 16,
+   "segments": [
+    {
+     "text": "“Morning Shift Lead, Juniper Café, Portland”",
+     "bad": false,
+     "why": "The job, and the place."
+    },
+    {
+     "text": "“Perfect for a student or recent graduate!”",
+     "bad": true,
+     "why": "It tells older people to stay away."
+    },
+    {
+     "text": "“You open at 5:30, with a team of three”",
+     "bad": false,
+     "why": "A real day."
+    },
+    {
+     "text": "“Competitive pay”",
+     "bad": true,
+     "why": "Put the numbers in: $22 to $25."
+    },
+    {
+     "text": "“Native English speaker”",
+     "bad": true,
+     "why": "Say what the job needs: “You talk to customers, and you write the shift notes”."
+    },
+    {
+     "text": "“Tell us your date of birth and your last salary”",
+     "bad": true,
+     "why": "In Oregon, you can’t ask for either at this point."
+    },
+    {
+     "text": "“Apply by June 12. Everybody hears by June 19”",
+     "bad": false,
+     "why": "Two dates. Good."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "One letter, one record",
+   "prompt": "Fill in the record. Leave out what isn’t about the job.",
+   "points": 16,
+   "source": {
+    "title": "An email, June 2",
+    "text": "“Hi, I’m Viktor Hale. I saw the card in your window. I’ve run the evening shift at a diner for three years, five people. I’m up at 4:00 anyway, because of my insulin, so 5:30’s easy. My number’s 503-555-0116.”"
+   },
+   "fields": [
+    {
+     "label": "How did he find us?",
+     "kind": "text",
+     "accept": [
+      "card in the window",
+      "card",
+      "window",
+      "the card in your window",
+      "saw the card in the window"
+     ],
+     "why": "It tells Theresa which ad works."
+    },
+    {
+     "label": "Must-have 1: how many people has he led?",
+     "kind": "number",
+     "accept": [
+      "5",
+      "five"
+     ],
+     "why": "A shift of five, for three years."
+    },
+    {
+     "label": "Must-have 2: can he start at 5:30? (yes, no or ask)",
+     "kind": "text",
+     "accept": [
+      "yes"
+     ],
+     "why": "“5:30’s easy.”"
+    },
+    {
+     "label": "What do you write about the insulin?",
+     "kind": "text",
+     "accept": [
+      "nothing",
+      "leave it out",
+      "none",
+      "leave out",
+      "nothing at all"
+     ],
+     "why": "It’s about his health. You leave it out."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "The same ruler",
+   "prompt": "Two must-haves: has led a shift or a team, and can start at 5:30 AM.",
+   "points": 16,
+   "buckets": [
+    "Forward",
+    "Not forward",
+    "Ask one question"
+   ],
+   "items": [
+    {
+     "text": "“Led a kitchen of four. 5:30 is fine.”",
+     "bucket": 0,
+     "why": "Both."
+    },
+    {
+     "text": "“I’ve never led anybody, but I’m great! 5:30 is fine.”",
+     "bucket": 1,
+     "why": "Must-have 1 is missing."
+    },
+    {
+     "text": "“Led a team of eight in a shop. Mornings depend on the day.”",
+     "bucket": 2,
+     "why": "Ask: “Could you do 5:30, Monday to Friday?”"
+    },
+    {
+     "text": "“Ran the volunteers at a shelter for two years. Yes to 5:30.”",
+     "bucket": 0,
+     "why": "They weren’t paid. It’s still a team."
+    },
+    {
+     "text": "“Shift lead for six years. I can’t start before 8:00.”",
+     "bucket": 1,
+     "why": "Must-have 2 is missing."
+    },
+    {
+     "text": "“I’ve never led anybody, but I learn fast. 5:30 is fine.”",
+     "bucket": 1,
+     "why": "It’s the same answer as number two, so it’s the same result."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Where did they all go?",
+   "prompt": "Read the numbers.",
+   "points": 12,
+   "source": {
+    "title": "The Juniper funnel",
+    "text": "Came in: 120\nPassed the form: 6\nForward after screening: 5\nInterviewed: 4\nThe form has one question: “Can you start tomorrow?”"
+   },
+   "fields": [
+    {
+     "label": "How many people did the form throw out?",
+     "kind": "number",
+     "accept": [
+      "114"
+     ],
+     "why": "120 - 6."
+    },
+    {
+     "label": "What percent got through the form?",
+     "kind": "number",
+     "accept": [
+      "5",
+      "5%"
+     ],
+     "why": "6 ÷ 120 = 5%."
+    },
+    {
+     "label": "Which step do you look at first?",
+     "kind": "text",
+     "accept": [
+      "the form",
+      "form",
+      "the question",
+      "passed the form"
+     ],
+     "why": "That’s where nearly everybody disappeared."
+    },
+    {
+     "label": "How many from the bin do you read, to start with?",
+     "kind": "number",
+     "accept": [
+      "10"
+     ],
+     "why": "Ten will show you if the question’s wrong."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "I’m not feeling it",
+   "prompt": "Somebody’s got both must-haves. Theresa says, “I don’t know. Not a fit.” What do you say?",
+   "points": 10,
+   "options": [
+    {
+     "text": "“She’s got both must-haves. Is there something that the job needs, and it isn’t on our list? If there is, I’ll check everybody for it.”",
+     "best": true,
+     "feedback": "It finds out if there’s a real reason, and it keeps it fair."
+    },
+    {
+     "text": "“OK. I’ll write: not a fit.”",
+     "best": false,
+     "feedback": "Nobody can check that. And one day, somebody will ask."
+    },
+    {
+     "text": "“You can’t say that!”",
+     "best": false,
+     "feedback": "She’s thinking out loud. Help her to find the words."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Tell Theresa",
+   "prompt": "The form’s one question, “Can you start tomorrow?”, threw out 114 of 120 people. You’ve read ten of them, and four have both must-haves. Tell her, and ask for what you need.",
+   "points": 16,
+   "rubric": [
+    {
+     "criterion": "What’s wrong, with the numbers",
+     "points": 5,
+     "keywords": [
+      "114",
+      "120",
+      "tomorrow"
+     ]
+    },
+    {
+     "criterion": "How you know",
+     "points": 4,
+     "keywords": [
+      "ten",
+      "read",
+      "four"
+     ]
+    },
+    {
+     "criterion": "What you’d like to do",
+     "points": 4,
+     "keywords": [
+      "take",
+      "question out",
+      "screen"
+     ]
+    },
+    {
+     "criterion": "A question that she can say yes to",
+     "points": 3,
+     "keywords": [
+      "may i"
+     ]
+    }
+   ],
+   "model": "Hi Theresa, the question “Can you start tomorrow?” has thrown out 114 of 120 people. I’ve read ten of them, and four have both of your must-haves. Most people have to finish another job first. May I take the question out, and screen all 120 on the two must-haves? You’d have a list by Friday."
+  }
+ ],
+ "lesson": "recruitment-hr-01-screening",
+ "pass": 80
+}
