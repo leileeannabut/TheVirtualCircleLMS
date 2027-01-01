@@ -376,6 +376,104 @@
    "kicker": "Bookkeeping for VAs"
   },
   {
+   "layout": "content",
+   "kicker": "Bookkeeping for VAs",
+   "title": "Debits and Credits, in Two Lines",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Your software does these for you. But you’ll see the words, and the accountant will use them."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Debit makes these go UP",
+       "text": "Things you own, and expenses"
+      },
+      {
+       "title": "Credit makes these go UP",
+       "text": "Things you owe, the owner’s share, and income"
+      },
+      {
+       "title": "Ribbon on the card, $60",
+       "text": "Debit Supplies $60. Credit Credit card $60"
+      },
+      {
+       "title": "A bouquet for cash, $90",
+       "text": "Debit Cash $90. Credit Sales $90"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Every entry’s the same on both sides. If it’s $60 on the left, it’s $60 on the right."
+    }
+   ],
+   "notes": "You'll hear two words that frighten everybody. Debit, and credit. Forget what the bank means by them. Here, they only mean left and right. A debit goes on the left, and it makes two things go up: what you own, and what you've spent. A credit goes on the right, and it makes the others go up: what you owe, the owner's share, and what you've earned. So Lila buys ribbon on the card. Her expenses go up, and that's a debit, sixty dollars. And what she owes goes up, and that's a credit, sixty dollars. And it's the same on both sides, every time. Your software does all of this when you pick a category. But if the accountant says, debit supplies, you'll know what they mean.",
+   "check": {
+    "q": "Lila pays $1,800 rent from the bank. Which one is right?",
+    "options": [
+     "Debit Rent $1,800, credit Cash $1,800",
+     "Debit Cash $1,800, credit Rent $1,800",
+     "Debit Rent $1,800, and nothing else"
+    ],
+    "answer": 0,
+    "why": "An expense goes up on the left. Cash goes down on the right."
+   }
+  },
+  {
+   "layout": "content",
+   "kicker": "Bookkeeping for VAs",
+   "title": "Worked Example: The $400 Loan Payment",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Lila owes the bank $8,000, at 7.2% a year. She pays $400."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad",
+       "text": "Loan payment, $400, expense. Her profit’s too low, and the loan never gets smaller"
+      },
+      {
+       "title": "Step 1: this month’s interest",
+       "text": "$8,000 × 7.2% ÷ 12 = $48"
+      },
+      {
+       "title": "Step 2: the rest is the loan",
+       "text": "$400 − $48 = $352"
+      },
+      {
+       "title": "Good",
+       "text": "Interest expense $48. Loan down $352"
+      },
+      {
+       "title": "She owes now",
+       "text": "$8,000 − $352 = $7,648"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Don’t work it out if you don’t have to. The bank’s statement shows the split. Copy it."
+    }
+   ],
+   "notes": "Let's do the one that nearly everybody gets wrong. Lila owes eight thousand dollars, and she pays the bank four hundred. And the bad way is to call the whole four hundred an expense. Then her profit looks too small, and the loan in her books never goes down. So split it. First, the interest. That's eight thousand, times seven point two percent, divided by twelve months. It's forty-eight dollars, and that's what it costs her to borrow. That's the expense. And the rest, three hundred and fifty-two, pays back the loan. So now she owes seven thousand, six hundred and forty-eight. And here's the good news. You don't usually have to work it out. The bank tells you the split on the statement, every month. Copy it, and check that your loan balance is the same as theirs.",
+   "check": {
+    "q": "A $500 loan payment includes $65 of interest. What's the expense?",
+    "options": [
+     "$65",
+     "$500",
+     "$435"
+    ],
+    "answer": 0,
+    "why": "Only the interest is a cost. The other $435 pays back the loan."
+   }
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "$400 to the Bank",
@@ -509,6 +607,61 @@
    "kicker": "Bookkeeping for VAs"
   },
   {
+   "layout": "content",
+   "kicker": "Bookkeeping for VAs",
+   "title": "Worked Example: One Receipt, Three Categories",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Amazon, $112.90. Ribbon $48.00, printer ink $32.40, a dog toy $23.90, and sales tax $8.60."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad",
+       "text": "Supplies, $112.90. It’s quick, and the shop’s just bought a dog toy"
+      },
+      {
+       "title": "Share out the tax",
+       "text": "8.25% of each one: $3.96, $2.67 and $1.97. That’s $8.60"
+      },
+      {
+       "title": "Supplies",
+       "text": "$48.00 + $3.96 = $51.96"
+      },
+      {
+       "title": "Office expenses",
+       "text": "$32.40 + $2.67 = $35.07"
+      },
+      {
+       "title": "Owner’s draw (Lila’s dog)",
+       "text": "$23.90 + $1.97 = $25.87"
+      },
+      {
+       "title": "Check",
+       "text": "$51.96 + $35.07 + $25.87 = $112.90"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "In your software, look for “Split”. The parts have to add up to the charge."
+    }
+   ],
+   "notes": "Remember the Amazon charge? Here's the receipt. There's ribbon, and there's printer ink. And there's a dog toy, because Lila's got a dog. So you can't put it all in supplies. You split it. Each thing takes its own share of the tax with it. The tax is eight and a quarter percent, so that's three ninety-six for the ribbon, two sixty-seven for the ink, and one ninety-seven for the dog. So supplies is fifty-one ninety-six. Office expenses is thirty-five oh seven. And the dog toy's an owner's draw, because the shop hasn't got a dog. And then you add them up, and it has to come to one hundred and twelve ninety. Exactly. Most bookkeeping software has a button that says split. And if you can't see what was in the order, ask for the order page, because the bank only shows you the total.",
+   "check": {
+    "q": "A $60 receipt: $45 of shop supplies and $15 of snacks for the owner's home. What do you record?",
+    "options": [
+     "Supplies $45, owner's draw $15",
+     "Supplies $60",
+     "Meals $60"
+    ],
+    "answer": 0,
+    "why": "Split it. Her own shopping isn't the shop's expense."
+   }
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "Lunch, $42",
@@ -592,6 +745,59 @@
    ],
    "notes": "Consistency beats perfection. If the website bill is Software in January and Advertising in February, no report will make sense. Keep a short category guide. The first time something new shows up, decide with the owner, write it down, and follow it from then on. That guide is one of the most useful things you'll ever give a client.",
    "kicker": "Bookkeeping for VAs"
+  },
+  {
+   "layout": "content",
+   "kicker": "Bookkeeping for VAs",
+   "title": "Template: The Category Guide",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "One row for each kind of charge. Copy the columns, and fill in your client’s:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Columns",
+       "text": "What it says on the bank line · Who it is · Category · Note needed?"
+      },
+      {
+       "title": "GRNSTEM WHSL",
+       "text": "Green Stem · Flowers (cost of goods) · No"
+      },
+      {
+       "title": "CANVA*",
+       "text": "Canva · Software · No"
+      },
+      {
+       "title": "SHELL OIL",
+       "text": "Gas for the van · Vehicle · No"
+      },
+      {
+       "title": "TST* or SQ*",
+       "text": "A café or a small shop · Ask · Yes: who and why"
+      },
+      {
+       "title": "ONLINE TRANSFER",
+       "text": "Her own accounts · Transfer · No"
+      },
+      {
+       "title": "CARD PAYMENT THANK YOU",
+       "text": "Paying the card · Transfer to the card · No"
+      },
+      {
+       "title": "New ones",
+       "text": "Decided by [name] on [date]"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Ask the accountant to read it once. Then follow it every week."
+    }
+   ],
+   "notes": "Here's the guide itself, and you can copy it into a sheet today. There are four columns. What the bank line says, because it's never the real name. Who it is. Which category it goes in. And does it need a note? So G R N S T E M is Green Stem, and that's flowers, and flowers are the cost of what she sells. Canva is software. Shell is gas for the van. T S T and S Q are card machines in little shops, so you always ask about those. And look at the two near the bottom. A transfer between her own accounts is only a transfer. And so is paying the credit card. Every time that you meet a new one, decide once, and write down who decided, and when. Then ask the accountant to read it. It's an hour of work, and then every week's easier. And if you're ever ill, somebody else can do your job."
   },
   {
    "layout": "content",
@@ -689,6 +895,51 @@
    ],
    "notes": "Let's be clear about your lane, because it protects you and your client. You keep the records accurate and up to date. The accountant or tax professional gives tax advice, files returns and decides how unusual things are treated. If a client asks, can I deduct this, the honest answer is, let me ask your accountant.",
    "kicker": "Bookkeeping for VAs"
+  },
+  {
+   "layout": "content",
+   "kicker": "Bookkeeping for VAs",
+   "title": "What to Ask a New Client For",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Before you enter one line, get these:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Access",
+       "text": "Your own login to the books. View-only for the bank"
+      },
+      {
+       "title": "The start line",
+       "text": "Last month that’s finished, and its closing balances"
+      },
+      {
+       "title": "The accounts",
+       "text": "Every bank account, card, loan and payment app"
+      },
+      {
+       "title": "The people",
+       "text": "The accountant’s name. Who approves payments"
+      },
+      {
+       "title": "The rules",
+       "text": "Cash or accrual? Sales tax? The category guide?"
+      },
+      {
+       "title": "The papers",
+       "text": "Last 3 statements, unpaid invoices, unpaid bills"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Ask: “Is there any account that I haven’t seen?” There nearly always is."
+    }
+   ],
+   "notes": "So a client says yes, and you start on Monday. What do you ask for? First, access. You want your own login to the books, and you want to look at the bank, but not to move money. Then the start line. Which month is really finished, and what were the balances? If nobody knows, that's your first job. Then every account. Every bank account, every card, every loan, and every app that takes payments. Then the people. Who's the accountant, and who says yes to a payment? Then the rules. Cash or accrual? Do they charge sales tax? And then the papers: the last three statements, and what hasn't been paid, both ways. And then ask one more thing. Is there any account that I haven't seen? Because there's nearly always an old card, in a drawer, and it's still paying for something."
   },
   {
    "layout": "content",
@@ -841,6 +1092,57 @@
   },
   {
    "layout": "content",
+   "kicker": "Bookkeeping for VAs",
+   "title": "Sales Tax Was Never Hers",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A $100 vase, and 8.25% sales tax. The customer pays $108.25."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "When she sells it",
+       "text": "Income $100. Sales tax owed $8.25"
+      },
+      {
+       "title": "When she pays the state",
+       "text": "Sales tax owed goes down. It isn’t an expense"
+      },
+      {
+       "title": "If it’s all put in sales",
+       "text": "Income’s too high, and the tax bill’s a horrible surprise"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Use the tax line on the invoice. Don’t add it in by hand",
+      "Rates and rules change by state and by city, and even by product",
+      "Who decides what’s taxed, and when it’s due? The accountant"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "A simple habit: the owner moves the tax to savings every week."
+    }
+   ],
+   "notes": "This one catches so many shops. Lila sells a vase for a hundred dollars, and the sales tax is eight and a quarter percent. So the customer pays one hundred and eight, twenty-five. And how much did she earn? A hundred. The eight twenty-five belongs to the state, and she's only holding it. So it goes in the second pot, things that we owe. And when she sends it to the state, that pot goes down. It isn't an expense. And if you put it all in sales, she thinks that she's richer than she is, and then the tax bill comes. Now, the rates are different in each state, and in each city, and some things aren't taxed at all. So you don't decide that. The accountant does. You keep it on its own line. And a lot of owners like to move it into savings every week, so that they can't spend it by mistake.",
+   "check": {
+    "q": "A customer pays $216.50, and $16.50 of it is sales tax. What's the income?",
+    "options": [
+     "$200.00",
+     "$216.50",
+     "$16.50"
+    ],
+    "answer": 0,
+    "why": "The tax is held for the state, so only $200 is income."
+   }
+  },
+  {
+   "layout": "content",
    "title": "Worked Example: One Monday at Fern and Oak",
    "blocks": [
     {
@@ -870,6 +1172,43 @@
   },
   {
    "layout": "content",
+   "kicker": "Bookkeeping for VAs",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Paying the card = an expense",
+       "text": "The charges are already in. The payment’s a transfer, or you count it twice"
+      },
+      {
+       "title": "Entering only what reached the bank",
+       "text": "Record the full sale, and the fee"
+      },
+      {
+       "title": "“Miscellaneous”",
+       "text": "Ask on Friday. Keep it near zero"
+      },
+      {
+       "title": "A receipt with no note",
+       "text": "Who was it with, and what was it for?"
+      },
+      {
+       "title": "Mixing her things with the shop’s",
+       "text": "Owner’s draw. And suggest a separate card"
+      },
+      {
+       "title": "Waiting until the month’s over",
+       "text": "A little every week. People forget"
+      }
+     ]
+    }
+   ],
+   "notes": "Here are six mistakes that real beginners make. The first one's the biggest. You've put in every charge on the credit card. Then Lila pays the card bill, nine hundred dollars, and you put that in as an expense, too. Now you've counted everything twice! Paying the card is only a transfer. The second one: a customer pays a hundred, and ninety-seven reaches the bank, and you write ninety-seven. You'll see why that's wrong in the next lesson. Third, there's a category called miscellaneous, and it grows. Ask, and keep it near zero. Fourth, a receipt with no note. Fifth, mixing up her shopping with the shop's. Call it an owner's draw, and suggest that she gets a second card, just for the shop. And the last one's waiting. Do a little every week, while people still remember."
+  },
+  {
+   "layout": "content",
    "title": "A Simple Weekly Routine",
    "blocks": [
     {
@@ -892,6 +1231,41 @@
    ],
    "notes": "Here's a routine that keeps any small business under control. It takes an hour or two a week. The secret is the word weekly. A week of receipts is easy. Six months of receipts is a nightmare, because nobody remembers what S Q star one one four seven was.",
    "kicker": "Bookkeeping for VAs"
+  },
+  {
+   "layout": "content",
+   "kicker": "Bookkeeping for VAs",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "45 minutes, in Google Sheets. A made-up shop starts the month with $3,000 in the bank."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Columns: Date, What, Amount, Family, Category, Note",
+      "Enter: sales 900, rent −1,200, bank loan 5,000, ribbon −60, to savings −1,000",
+      "Then: wedding deposit 500, gas −48, sales 1,150, owner takes −300, software −29",
+      "Give each one a family. Add it up: =SUMIF(D2:D11,\"Income\",C2:C11)",
+      "Write the owner three lines: what she made, what’s in the bank, and why they’re different"
+     ]
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "You’ll have",
+       "text": "A small set of books, a category list and a note to the owner. It’s a sample to show a client"
+      },
+      {
+       "title": "Check it",
+       "text": "Income 2,050. Expenses 1,337. Profit 713. The bank’s at 7,913"
+      }
+     ]
+    }
+   ],
+   "notes": "Now do it for real. It takes about forty-five minutes, and you only need Google Sheets. It's a made-up shop, and it's got three thousand dollars in the bank on the first of the month. Make six columns, and put in the ten lines that are on the slide. Money in is a plus, and money out is a minus. Then give each one a family: income, expense, asset, liability, or equity. Be careful with the loan, the savings, the deposit, and the owner's money. Then add up the income, and add up the expenses, with the formula. And check yourself. The income's two thousand and fifty. The expenses are one thousand, three hundred and thirty-seven. So the profit's seven hundred and thirteen. But the bank's at seven thousand, nine hundred and thirteen! So write three lines to the owner, and explain why. If you can do that, you can do this job. And keep it, because it's a sample that you can show."
   },
   {
    "layout": "content",
@@ -920,7 +1294,7 @@
     "tool": "lab",
     "pack": "bookkeeping-01-basics",
     "title": "A Week at Fern and Oak",
-    "note": "7 tasks · about 25 minutes"
+    "note": "8 tasks · about 30 minutes"
    },
    "title": "Practical: A Week at Fern and Oak",
    "blocks": [
@@ -934,6 +1308,7 @@
       "Which family?",
       "Who does it?",
       "Read the receipt",
+      "Split the receipt",
       "Income or not?",
       "Check a week's records",
       "The bank details email",

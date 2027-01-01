@@ -1,0 +1,250 @@
+{
+ "title": "A Week on the Claims Desk",
+ "skill": "Reading an EOB, fixing what comes back, deadlines, and the note to the manager",
+ "minutes": 30,
+ "brief": "You do the claims for Birch Lane Counseling, in Vermont. The plan, Harbor Health, wants claims within 90 days of the visit. Fiona’s the practice manager, and Dr. Amari’s the clinician, and chooses the codes. It’s Monday, August 3. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "What do you do with it?",
+   "prompt": "Six claims came back, or didn’t. Choose the next step.",
+   "points": 14,
+   "buckets": [
+    "Fix it and resend",
+    "Take it to Fiona",
+    "Ask Dr. Amari"
+   ],
+   "items": [
+    {
+     "text": "“Rejected: date of birth doesn’t match.”",
+     "bucket": 0,
+     "why": "Look at the card, and fix it in both places."
+    },
+    {
+     "text": "“Denied: service not covered.”",
+     "bucket": 1,
+     "why": "Somebody read it, and said no."
+    },
+    {
+     "text": "“Rejected: member ID has a missing digit.”",
+     "bucket": 0,
+     "why": "The card has it."
+    },
+    {
+     "text": "The visit has no service code yet.",
+     "bucket": 2,
+     "why": "Only the clinician chooses it."
+    },
+    {
+     "text": "“Denied: sent too late.” You’ve got proof that it went in time.",
+     "bucket": 1,
+     "why": "That’s an appeal, and the manager decides."
+    },
+    {
+     "text": "The code says 45 minutes, and the calendar says 60.",
+     "bucket": 2,
+     "why": "She was there. You weren’t."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Read the EOB",
+   "prompt": "Read the letter from the plan, and work out who owes what.",
+   "points": 16,
+   "source": {
+    "title": "Explanation of benefits: this is not a bill",
+    "text": "Client: Omar T. · Visit: July 7\nCharged: $190.00\nAgreed price: $150.00\nClient’s copay: $25.00\nPaid by the plan: $125.00"
+   },
+   "fields": [
+    {
+     "label": "How much is taken off?",
+     "kind": "money",
+     "accept": [
+      "40"
+     ],
+     "why": "190 − 150."
+    },
+    {
+     "label": "What does Omar owe?",
+     "kind": "money",
+     "accept": [
+      "25"
+     ],
+     "why": "Only his copay."
+    },
+    {
+     "label": "The plan’s payment, the amount taken off, and Omar’s part: what’s the total?",
+     "kind": "money",
+     "accept": [
+      "190"
+     ],
+     "why": "125 + 40 + 25. It matches the charge."
+    },
+    {
+     "label": "Omar paid $30 at the desk. How much goes back to him?",
+     "kind": "money",
+     "accept": [
+      "5"
+     ],
+     "why": "30 − 25. It’s his money."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Find the wrong digit",
+   "prompt": "“Rejected: member not found.” Here are the claim, the record and the card. Find out what’s wrong.",
+   "points": 16,
+   "source": {
+    "title": "Three places",
+    "text": "CLAIM: Dana Ruiz · DOB 11/02/1987 · HHP-6620418\nRECORD: Dana Ruiz · DOB 11/02/1987 · HHP-6620418\nCARD (photo): DANA RUIZ · DOB 11/02/1987 · HHP-6602418"
+   },
+   "fields": [
+    {
+     "label": "The right member ID",
+     "kind": "text",
+     "accept": [
+      "HHP-6602418",
+      "HHP6602418",
+      "HHP 6602418"
+     ],
+     "why": "From the card. The other two are copies."
+    },
+    {
+     "label": "How many places do you have to fix?",
+     "kind": "number",
+     "accept": [
+      "2"
+     ],
+     "why": "The claim AND the record."
+    },
+    {
+     "label": "How many new claims do you make?",
+     "kind": "number",
+     "accept": [
+      "0"
+     ],
+     "why": "You correct the same one."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Which one first?",
+   "prompt": "It’s August 3. Put these claims in the order that you’d work on them.",
+   "points": 12,
+   "steps": [
+    "Visit May 7, rejected, $150: last day is August 5",
+    "Visit May 22, rejected, $150: last day is August 20",
+    "Visit June 10, sent June 12, no answer, $150: call the plan",
+    "Visit July 14, rejected, $300: last day is October 12",
+    "Visit July 30, sent July 31: look again in two weeks"
+   ],
+   "why": "The nearest deadline comes first, and then the one that’s been quiet for too long."
+  },
+  {
+   "type": "spot",
+   "title": "Check the invoices",
+   "prompt": "These go out today. Mark every line that has to be changed.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "“Copay, July 7: $25.00”",
+     "bad": false,
+     "why": "It’s boring, and it’s right."
+    },
+    {
+     "text": "“Copay for grief counseling: $25.00”",
+     "bad": true,
+     "why": "It says why she came."
+    },
+    {
+     "text": "Invoice 2041, and then invoice 2043",
+     "bad": true,
+     "why": "2042’s missing. Find it."
+    },
+    {
+     "text": "“Copay, July 9: $25.00. Paid July 9. Balance: $0.00”",
+     "bad": false,
+     "why": "Paid, with a date."
+    },
+    {
+     "text": "“Balance: $65. Your plan paid less than we wanted.”",
+     "bad": true,
+     "why": "In network, you only bill what the EOB says that they owe."
+    },
+    {
+     "text": "“A small reminder: one copay is open, June 30, $25.00.”",
+     "bad": false,
+     "why": "Friendly and clear."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "It’s been quiet",
+   "prompt": "You sent a claim on June 12. It’s August 3, and there’s no answer. What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Send a new claim.",
+     "best": false,
+     "feedback": "Now there may be two, and both can get stuck."
+    },
+    {
+     "text": "Wait. They’ll write when they’re ready.",
+     "best": false,
+     "feedback": "If it never arrived, the deadline’s still running."
+    },
+    {
+     "text": "Call the plan, ask if they have it, write down the name and the reference number, and set a new date.",
+     "best": true,
+     "feedback": "Either they have it, or you find out in time."
+    },
+    {
+     "text": "Send the bill to the client.",
+     "best": false,
+     "feedback": "Nobody knows yet what they owe."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Tell Fiona about the denial",
+   "prompt": "Dana’s visit on June 16, $150, was denied on July 28: “no approval on file.” When you called the plan on June 2, a man called Ivan said that no approval was needed, reference 7719. You can appeal until September 26. Write to Fiona. Say what happened, what you’ve found, the deadline, and what you need.",
+   "points": 16,
+   "rubric": [
+    {
+     "criterion": "What was denied, and why",
+     "points": 6,
+     "keywords": [
+      "june 16",
+      "$150",
+      "approval"
+     ]
+    },
+    {
+     "criterion": "The proof: the name and the reference number",
+     "points": 7,
+     "keywords": [
+      "ivan",
+      "7719"
+     ]
+    },
+    {
+     "criterion": "The deadline, and one clear question",
+     "points": 7,
+     "keywords": [
+      "september 26",
+      "appeal",
+      "shall i"
+     ]
+    }
+   ],
+   "model": "Hi Fiona, Dana’s visit on June 16, $150, was denied on July 28: no approval on file. I called the plan on June 2, and Ivan told me that no approval was needed. The reference number is 7719. We can appeal until September 26. Shall I prepare the appeal letter with that reference, for you to check? I haven’t sent Dana a bill."
+  }
+ ],
+ "lesson": "medical-va-03-claims-billing",
+ "pass": 80
+}

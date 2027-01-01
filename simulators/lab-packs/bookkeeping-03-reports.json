@@ -1,7 +1,7 @@
 {
  "title": "Get Fern and Oak Paid",
  "skill": "Invoices, late payments, bill approval and month-end reporting",
- "minutes": 30,
+ "minutes": 35,
  "brief": "It's the first week of June. Lila wants customers to pay on time, bills checked before they're paid, and one page that tells her how May went.",
  "tasks": [
   {
@@ -195,30 +195,47 @@
    ]
   },
   {
-   "type": "choose",
-   "title": "What Lila should hear",
-   "prompt": "Cash will be $400 short next Tuesday. When and how do you tell her?",
-   "points": 10,
-   "options": [
+   "type": "fields",
+   "title": "Four weeks of cash",
+   "prompt": "Work out the cash at the end of each week. A customer also says that they’ll pay $800 “soon”. Don’t count it.",
+   "points": 14,
+   "source": {
+    "title": "The next four weeks",
+    "text": "In the bank now: $3,000\nWeek 1: in $500, out $1,200\nWeek 2: in $900, out $2,900\nWeek 3: in $700, out $400\nWeek 4: in $600, out $1,800"
+   },
+   "fields": [
     {
-     "text": "On Tuesday, once you're sure",
-     "best": false,
-     "feedback": "Then it's a crisis."
+     "label": "End of week 1",
+     "kind": "money",
+     "accept": [
+      "2300"
+     ],
+     "why": "3,000 + 500 − 1,200."
     },
     {
-     "text": "Don't. Just pay the suppliers late",
-     "best": false,
-     "feedback": "It's her decision, not yours."
+     "label": "End of week 2",
+     "kind": "money",
+     "accept": [
+      "300"
+     ],
+     "why": "2,300 + 900 − 2,900."
     },
     {
-     "text": "In the month-end report",
-     "best": false,
-     "feedback": "It will be over by then."
+     "label": "End of week 3",
+     "kind": "money",
+     "accept": [
+      "600"
+     ],
+     "why": "300 + 700 − 400."
     },
     {
-     "text": "Today, with the numbers and two options",
-     "best": true,
-     "feedback": "She has time to choose."
+     "label": "How much is she short in week 4?",
+     "kind": "money",
+     "accept": [
+      "600",
+      "-600"
+     ],
+     "why": "600 + 600 − 1,800 = −600. And you can tell her three weeks early."
     }
    ]
   },
@@ -226,7 +243,7 @@
    "type": "write",
    "title": "The one-page note",
    "prompt": "Write Lila's May note. Sales $12,000. Profit $1,800, down from $2,300 last May. Flowers now cost 35% of sales, up from 30%. $1,450 of invoices are late. Wages of $2,900 are due Tuesday.",
-   "points": 20,
+   "points": 14,
    "rubric": [
     {
      "criterion": "Starts with sales and profit, compared with last May",

@@ -1,0 +1,261 @@
+{
+ "title": "Bring In a New Client",
+ "skill": "First calls, records, forms, what a visit costs, and moving a visit",
+ "minutes": 25,
+ "brief": "You’re the new front desk for Birch Lane Counseling, a small practice in Vermont. Visits are 50 minutes. Fiona’s the practice manager, and Dr. Amari’s the clinician. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Yours, or not?",
+   "prompt": "Six things come in this morning. Who do they belong to?",
+   "points": 14,
+   "buckets": [
+    "You do it",
+    "Pass it to Dr. Amari",
+    "Ask Fiona"
+   ],
+   "items": [
+    {
+     "text": "A client wants to move Tuesday’s visit.",
+     "bucket": 0,
+     "why": "The calendar’s yours."
+    },
+    {
+     "text": "“Is it normal to feel sick on this medicine?”",
+     "bucket": 1,
+     "why": "Anything about medicine or symptoms goes to the clinician."
+    },
+    {
+     "text": "A father says, “Don’t send anything to her mother.”",
+     "bucket": 2,
+     "why": "There may be a court paper. The manager decides."
+    },
+    {
+     "text": "A new client hasn’t signed the consent form.",
+     "bucket": 0,
+     "why": "Name the form, and remind them."
+    },
+    {
+     "text": "“Could I pay half the price?”",
+     "bucket": 2,
+     "why": "Money exceptions aren’t yours."
+    },
+    {
+     "text": "“I feel much worse than last week.”",
+     "bucket": 1,
+     "why": "The clinician, right now. You don’t judge it."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Copy the card",
+   "prompt": "Fill in the record from the card. Dates are month first.",
+   "points": 16,
+   "source": {
+    "title": "Photo of the card",
+    "text": "HARBOR HEALTH PLAN\nMember: KATHERINE R. DOYLE\nMember ID: HHP-5083316\nGroup: 20714\nDate of birth: 04/07/1991\nCopay: $25 · Deductible: $600"
+   },
+   "fields": [
+    {
+     "label": "Member ID",
+     "kind": "text",
+     "accept": [
+      "HHP-5083316",
+      "HHP5083316",
+      "HHP 5083316"
+     ],
+     "why": "One character at a time."
+    },
+    {
+     "label": "First name, as the card spells it",
+     "kind": "text",
+     "accept": [
+      "Katherine",
+      "KATHERINE"
+     ],
+     "why": "With a K. The claim has to match the card."
+    },
+    {
+     "label": "Which month was she born in?",
+     "kind": "text",
+     "accept": [
+      "April",
+      "4",
+      "04",
+      "apr"
+     ],
+     "why": "US dates are month first: April 7."
+    },
+    {
+     "label": "Group number",
+     "kind": "text",
+     "accept": [
+      "20714"
+     ],
+     "why": "The plan often asks for it."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "What will she pay?",
+   "prompt": "Katherine’s visit costs $150, at the plan’s agreed price. She’s already paid $540 of her $600 deductible this year. After the deductible, she pays 20%.",
+   "points": 16,
+   "source": {
+    "title": "From the call to the plan",
+    "text": "Active: yes\nDeductible: $600, met: $540\nAfter the deductible: client pays 20%\nVisit: $150\nTalked to: Ron, ref. 88120"
+   },
+   "fields": [
+    {
+     "label": "What’s left of the deductible?",
+     "kind": "money",
+     "accept": [
+      "60"
+     ],
+     "why": "600 − 540."
+    },
+    {
+     "label": "How much of the $150 is over the deductible?",
+     "kind": "money",
+     "accept": [
+      "90"
+     ],
+     "why": "150 − 60."
+    },
+    {
+     "label": "Her 20% of that",
+     "kind": "money",
+     "accept": [
+      "18"
+     ],
+     "why": "20% of 90."
+    },
+    {
+     "label": "What will she pay in all?",
+     "kind": "money",
+     "accept": [
+      "78"
+     ],
+     "why": "60 + 18."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "A new client, step by step",
+   "prompt": "Put the steps in the right order.",
+   "points": 12,
+   "steps": [
+    "Make the record, from the card",
+    "Send the forms, with a day to finish them",
+    "Call the plan, and write down the name and the number",
+    "Tell the client what the visit will cost",
+    "Check that the forms are signed",
+    "Tell the clinician that the file’s ready"
+   ],
+   "why": "The cost comes before the visit, and “sent” comes before “signed”."
+  },
+  {
+   "type": "spot",
+   "title": "Check these messages",
+   "prompt": "Another VA wrote these. Mark every one that has to be changed.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "“Hello Katherine, your visit is on Thursday, June 11, at 2:00 PM, Vermont time.”",
+     "bad": false,
+     "why": "Day, date, time, and whose time."
+    },
+    {
+     "text": "“Hello Katherine, see you Thursday for your anxiety!”",
+     "bad": true,
+     "why": "It says why she’s coming."
+    },
+    {
+     "text": "“Your consent form is still open in the portal. It takes 5 minutes.”",
+     "bad": false,
+     "why": "It names the form."
+    },
+    {
+     "text": "“Good news, it’s covered, so it’s free!”",
+     "bad": true,
+     "why": "Covered isn’t free."
+    },
+    {
+     "text": "“Please finish your paperwork soon.”",
+     "bad": true,
+     "why": "Which paper? By when?"
+    },
+    {
+     "text": "“To change your visit, call us by Wednesday noon.”",
+     "bad": false,
+     "why": "She knows how, and by when."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "She wants another day",
+   "prompt": "Katherine asks to move from Thursday at 2:00 to Friday. On Friday, Dr. Amari has visits at 9:00 and 11:00, and a staff meeting from 1:00 to 2:00. She works 9:00 to 3:00. What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Add a new visit on Friday at 1:00. It’s only a meeting.",
+     "best": false,
+     "feedback": "A meeting blocks the time. And “add” leaves the old one on Thursday."
+    },
+    {
+     "text": "Open Thursday’s visit, move it to Friday at 10:00, and tell Katherine the day, the date and the time.",
+     "best": true,
+     "feedback": "10:00 to 10:50 is free, and there’s still only one visit."
+    },
+    {
+     "text": "Put it at 2:30.",
+     "best": false,
+     "feedback": "It would end at 3:20, and she stops at 3:00."
+    },
+    {
+     "text": "Add one on Friday at 10:00, and keep Thursday, in case she changes her mind.",
+     "best": false,
+     "feedback": "Then Thursday’s a no-show."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Tell her the cost",
+   "prompt": "Write to Katherine before the visit. She has $60 left on her deductible, and then she pays 20%, so the visit should be about $78. Say why, say that the plan decides the final amount, and invite questions. Don’t say why she’s coming.",
+   "points": 16,
+   "rubric": [
+    {
+     "criterion": "Gives the amount",
+     "points": 6,
+     "keywords": [
+      "$78"
+     ]
+    },
+    {
+     "criterion": "Says why, in plain words",
+     "points": 7,
+     "keywords": [
+      "deductible",
+      "20%"
+     ]
+    },
+    {
+     "criterion": "Doesn’t promise, and invites questions",
+     "points": 7,
+     "keywords": [
+      "about",
+      "final",
+      "question"
+     ]
+    }
+   ],
+   "model": "Hello Katherine, I’ve checked with your plan. You have $60 left on your deductible, and after that, you pay 20%. So your visit on Thursday should be about $78. The final amount comes from your plan, after the visit. If you have any questions, just call me, and I’ll be happy to explain. Front office, Birch Lane"
+  }
+ ],
+ "lesson": "medical-va-01-front-office",
+ "pass": 80
+}

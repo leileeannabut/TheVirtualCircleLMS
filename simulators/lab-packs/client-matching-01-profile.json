@@ -1,7 +1,7 @@
 {
  "title": "Build Joy's Profile",
  "skill": "Transferable skills, honest proof, samples, job posts and scams",
- "minutes": 25,
+ "minutes": 30,
  "brief": "Joy worked at a hotel front desk for five years, and has finished legal VA training with practice cases. She's applying for her first VA role. Help her.",
  "tasks": [
   {
@@ -207,10 +207,48 @@
    ]
   },
   {
+   "type": "spot",
+   "title": "Before you press send",
+   "prompt": "It’s Joy’s folder, five minutes before she applies. Mark everything that has to be fixed.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "File name: “Joy_Bautista_VA.pdf”",
+     "bad": false,
+     "why": "Clear, and it’s got her name."
+    },
+    {
+     "text": "The sample link says “Request access”",
+     "bad": true,
+     "why": "The client can’t open it. Share it with anyone who has the link, and test it."
+    },
+    {
+     "text": "Sample 1: a reply to an upset customer. “Sample, invented shop”",
+     "bad": false,
+     "why": "Honest and clear."
+    },
+    {
+     "text": "Sample 2: last year’s real guest list",
+     "bad": true,
+     "why": "It’s private. Make one up."
+    },
+    {
+     "text": "Address: her street and house number",
+     "bad": true,
+     "why": "City and country is enough."
+    },
+    {
+     "text": "“2022: took six months to care for my father.”",
+     "bad": false,
+     "why": "One true line closes the gap."
+    }
+   ]
+  },
+  {
    "type": "write",
    "title": "The application",
    "prompt": "Write Joy's message to the law firm in the job post. Use her true experience.",
-   "points": 20,
+   "points": 16,
    "rubric": [
     {
      "criterion": "Starts with \"blue sky\" and the firm's real problem",

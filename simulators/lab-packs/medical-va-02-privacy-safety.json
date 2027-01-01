@@ -1,0 +1,250 @@
+{
+ "title": "The Phone, the Inbox and the Door",
+ "skill": "Who may know what, reading a release, urgent messages, and honest logs",
+ "minutes": 25,
+ "brief": "You’re the front desk for Birch Lane Counseling, in Vermont. Fiona’s the practice manager, and Dr. Amari’s the clinician. After Dr. Amari, the next person on the urgent list is Dr. Bose, and then Fiona. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "May you answer?",
+   "prompt": "Six people want to know something. What do you do?",
+   "points": 14,
+   "buckets": [
+    "Share what’s needed",
+    "Confirm nothing",
+    "To Fiona, now"
+   ],
+   "items": [
+    {
+     "text": "The client herself, checked by name and birthday, asks for her next visit.",
+     "bucket": 0,
+     "why": "It’s hers."
+    },
+    {
+     "text": "A sister says, “Did she come today?” There’s no release.",
+     "bucket": 1,
+     "why": "You can’t even say that she’s a client."
+    },
+    {
+     "text": "The plan asks for the date and the code of one visit, for the claim.",
+     "bucket": 0,
+     "why": "It needs those to pay. And no more."
+    },
+    {
+     "text": "A police officer asks if somebody’s a patient.",
+     "bucket": 2,
+     "why": "Don’t say yes or no. The manager, now."
+    },
+    {
+     "text": "An emergency contact asks how he’s doing.",
+     "bucket": 1,
+     "why": "A contact isn’t a release."
+    },
+    {
+     "text": "A court paper arrives, and it asks for a file.",
+     "bucket": 2,
+     "why": "It’s got a deadline, and it isn’t yours to answer."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Read the release",
+   "prompt": "Luis Ortega calls about his wife, Nina. It’s October 12. Read her release, and decide.",
+   "points": 16,
+   "source": {
+    "title": "Release of information",
+    "text": "I, Nina Ortega, allow Birch Lane Counseling to share\nwith: Luis Ortega (husband)\nwhat: dates and times of visits. NOT bills. NOT anything about my care.\nfrom: March 1, 2026\nuntil: October 31, 2026\nSigned: N. Ortega"
+   },
+   "fields": [
+    {
+     "label": "He asks when she’s coming. May you tell him? (yes or no)",
+     "kind": "text",
+     "accept": [
+      "yes",
+      "y"
+     ],
+     "why": "Dates and times are on it."
+    },
+    {
+     "label": "He asks what she owes. May you tell him? (yes or no)",
+     "kind": "text",
+     "accept": [
+      "no",
+      "n"
+     ],
+     "why": "It says: not bills."
+    },
+    {
+     "label": "He asks if she’s getting better. May you tell him? (yes or no)",
+     "kind": "text",
+     "accept": [
+      "no",
+      "n"
+     ],
+     "why": "Nothing about her care."
+    },
+    {
+     "label": "The last day that you can use this release",
+     "kind": "text",
+     "accept": [
+      "October 31",
+      "Oct 31",
+      "10/31",
+      "October 31, 2026",
+      "10/31/2026",
+      "Oct 31, 2026"
+     ],
+     "why": "After that, ask Nina for a new one."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The clever one",
+   "prompt": "“So she IS a client,” says the caller. “If she wasn’t, you’d just say no.” What do you say?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“I didn’t say that she’s a client.”",
+     "best": false,
+     "feedback": "Now you’re arguing about her. Stay with the same sentence."
+    },
+    {
+     "text": "“You’re right, sorry. But I can’t tell you more.”",
+     "best": false,
+     "feedback": "“You’re right” is a yes."
+    },
+    {
+     "text": "“I say the same thing about everybody. I can’t confirm or share anything about anyone. May I take your number?”",
+     "best": true,
+     "feedback": "It’s true for everyone, so it tells him nothing. And it’s kind."
+    },
+    {
+     "text": "“No, she isn’t.”",
+     "best": false,
+     "feedback": "It isn’t true. And next week, you’ll need to say it about somebody else."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Which of these points at somebody?",
+   "prompt": "You want to ask other VAs for help. Mark every line that gives a client away.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "“How do you set up two-step login on a portal?”",
+     "bad": false,
+     "why": "It’s about the tool."
+    },
+    {
+     "text": "“My Thursday 10 AM is the mayor’s wife.”",
+     "bad": true,
+     "why": "A time and a person."
+    },
+    {
+     "text": "“Screenshot, name hidden: see the ID in the corner?”",
+     "bad": true,
+     "why": "The ID’s a name, too."
+    },
+    {
+     "text": "“What do you do when a form won’t upload?”",
+     "bad": false,
+     "why": "There’s nobody in it."
+    },
+    {
+     "text": "“Our only client who’s 101 has lost her card.”",
+     "bad": true,
+     "why": "Her age points at her."
+    },
+    {
+     "text": "“How do you stay calm on a hard call?”",
+     "bad": false,
+     "why": "It’s about you."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "The message that can’t wait",
+   "prompt": "10:15 AM. A client writes, “I don’t feel safe.” Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Reply: thank them, say who’s being told, give 911 and 988",
+    "Send the exact words to Dr. Amari, marked urgent",
+    "She hasn’t read it: call her",
+    "No answer: call Dr. Bose",
+    "Dr. Bose says, “I have it.” Write down the time",
+    "Finish the log, and tell Fiona"
+   ],
+   "why": "Reply, tell, call, and go down the list until a person has it."
+  },
+  {
+   "type": "match",
+   "title": "Right now, who or what?",
+   "prompt": "Match each thing to the right first step.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "You sent a form to the wrong client",
+     "right": "Tell Fiona, before you fix anything"
+    },
+    {
+     "left": "Your laptop’s been stolen",
+     "right": "Call Fiona at once, at any hour"
+    },
+    {
+     "left": "An email wants your password",
+     "right": "Don’t click, and report it"
+    },
+    {
+     "left": "A client asks for a copy of her records",
+     "right": "Log the date, and pass it on. There’s a deadline"
+    },
+    {
+     "left": "Another doctor’s office asks about a client",
+     "right": "Call back on their public number, and follow the office’s rule"
+    }
+   ],
+   "why": "Nearly all of these are one quick phone call."
+  },
+  {
+   "type": "write",
+   "title": "Write the log",
+   "prompt": "It’s June 22, 10:40 AM. A man called Aldo says that he’s a client’s brother. He asked, “Is she still seeing you?” There’s no release. You said that you can’t confirm or share anything about anyone, and you took his number. Write the log for Dr. Amari, with facts only.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Who called, and when",
+     "points": 6,
+     "keywords": [
+      "aldo",
+      "june 22",
+      "10:40"
+     ]
+    },
+    {
+     "criterion": "What he asked, and that there’s no release",
+     "points": 7,
+     "keywords": [
+      "asked",
+      "release"
+     ]
+    },
+    {
+     "criterion": "What you said, and that you shared nothing",
+     "points": 7,
+     "keywords": [
+      "confirm",
+      "share",
+      "number"
+     ]
+    }
+   ],
+   "model": "June 22, 10:40 AM. A man called Aldo says that he’s a client’s brother. He asked, “Is she still seeing you?” There’s no signed release for him on file. I said, “I can’t confirm or share anything about anyone.” I shared nothing, and I took his number. Please tell me if you’d like me to do anything else."
+  }
+ ],
+ "lesson": "medical-va-02-privacy-safety",
+ "pass": 80
+}

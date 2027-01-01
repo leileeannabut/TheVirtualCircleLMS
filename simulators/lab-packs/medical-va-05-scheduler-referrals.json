@@ -1,14 +1,14 @@
 {
  "title": "From the Call to the Test",
  "skill": "Urgent calls, referrals, authorizations, orders and getting ready",
- "minutes": 20,
+ "minutes": 25,
  "brief": "You’re the medical scheduler for Cedar Street Family Medicine. The office’s list says: chest pain, trouble breathing, sudden weakness on one side, heavy bleeding, or wanting to die means 911 or 988, and a nurse on the line now. New or getting worse goes to the nurse today. Everybody here is made up.",
  "tasks": [
   {
    "type": "sort",
    "title": "Can it wait?",
    "prompt": "Five calls. Use the office’s list, and decide where each one goes.",
-   "points": 14,
+   "points": 13,
    "buckets": [
     "Emergency steps, now",
     "Nurse, today",
@@ -46,7 +46,7 @@
    "type": "fields",
    "title": "Read the order",
    "prompt": "Read the order and the approval. Fill in what the scheduler needs.",
-   "points": 16,
+   "points": 13,
    "source": {
     "title": "Order and approval",
     "text": "ORDER: Rosa Medina, DOB 04/22/1968\nMRI, LEFT knee, without contrast\nReason: knee pain, 8 weeks\nPatient to wear loose clothes. No metal.\n\nAPPROVAL from Harborview Health\nNumber HV-20917\nMRI left knee, 1 visit, Lakeside Imaging only\nGood from August 10 to September 8"
@@ -114,6 +114,50 @@
    "why": "A visit before the results is a wasted visit."
   },
   {
+   "type": "fields",
+   "title": "Find the days that work",
+   "prompt": "Dr. Sosa will see Ed Novak on Friday, September 25. She wants the results on the day before, and they take 3 working days. The approval’s good from September 14 to 22. The center does this test on Tuesdays and Fridays.",
+   "points": 13,
+   "source": {
+    "title": "September 2026",
+    "text": "Mon 14 · Tue 15 · Wed 16 · Thu 17 · Fri 18\nMon 21 · Tue 22 · Wed 23 · Thu 24 · Fri 25"
+   },
+   "fields": [
+    {
+     "label": "When should the results be back? (the date in September)",
+     "kind": "number",
+     "accept": [
+      "24"
+     ],
+     "why": "The day before the visit."
+    },
+    {
+     "label": "The last day for the test, so that they’re back in time",
+     "kind": "number",
+     "accept": [
+      "21"
+     ],
+     "why": "Count back three working days: 24, 23, 22. So the test’s by the 21st."
+    },
+    {
+     "label": "The first day that works (the date in September)",
+     "kind": "number",
+     "accept": [
+      "15"
+     ],
+     "why": "A Tuesday, and inside the approval."
+    },
+    {
+     "label": "How many days work in all?",
+     "kind": "number",
+     "accept": [
+      "2"
+     ],
+     "why": "Tuesday the 15th and Friday the 18th. Tuesday the 22nd is approved, but it’s too late for the results."
+    }
+   ]
+  },
+  {
    "type": "choose",
    "title": "The place has changed",
    "prompt": "Lakeside Imaging’s full until October. Maple Imaging has Friday free. The approval says “Lakeside Imaging only.” What do you do?",
@@ -145,7 +189,7 @@
    "type": "spot",
    "title": "Check the referral tracker",
    "prompt": "It’s Friday, August 21. Mark every line that needs somebody to do something today.",
-   "points": 14,
+   "points": 13,
    "segments": [
     {
      "text": "Ines Park, heart doctor: sent July 2, no date, nobody has called since",
@@ -207,7 +251,7 @@
    "type": "write",
    "title": "Get Rosa ready",
    "prompt": "Write to Rosa Medina. The MRI’s on Thursday, August 27, at 9:00 AM, at Lakeside Imaging. She should come at 8:40. The order says loose clothes and no metal. Ask her to call with questions. Don’t put the reason in the message.",
-   "points": 20,
+   "points": 12,
    "rubric": [
     {
      "criterion": "Gives the day, the date and the time",

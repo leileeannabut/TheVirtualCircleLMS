@@ -133,38 +133,43 @@
   },
   {
    "type": "sort",
-   "title": "Ask or avoid?",
-   "prompt": "Which questions should Joy ask in the first interview?",
-   "points": 12,
+   "title": "She’s asked you to show her",
+   "prompt": "Dana gives Joy a small task, live: “Find a free hour on Thursday, and write to Mr. Ellis.” Which of these help, and which ones hurt?",
+   "points": 14,
    "buckets": [
-    "Good to ask",
-    "Not now"
+    "Helps",
+    "Hurts"
    ],
    "items": [
     {
-     "text": "\"What would a good first month look like?\"",
+     "text": "“So I find a free hour on Thursday, your time, and I write him a short email. Is that right?”",
      "bucket": 0,
-     "why": "It shows that she's thinking about results."
+     "why": "She’s checked the task before she starts."
     },
     {
-     "text": "\"How soon can I take time off?\"",
+     "text": "She shares her screen, with her own bank page open in another tab.",
      "bucket": 1,
-     "why": "Not as a first question."
+     "why": "Close everything private first."
     },
     {
-     "text": "\"How do you like to get updates?\"",
+     "text": "“I’m looking at the time zone first.”",
      "bucket": 0,
-     "why": "Practical and useful."
+     "why": "Dana can hear her think."
     },
     {
-     "text": "\"What does your firm do?\"",
+     "text": "She can’t find the button, and she goes quiet for a minute.",
      "bucket": 1,
-     "why": "It's on the website."
+     "why": "Say what you’re looking for."
     },
     {
-     "text": "\"Is there anything that makes you unsure about me?\"",
+     "text": "“I haven’t used this calendar. In Google’s, it’s here. Let me look.”",
      "bucket": 0,
-     "why": "A chance to answer it."
+     "why": "It’s honest, and she’s finding it."
+    },
+    {
+     "text": "“Done!” And there’s a wrong date in the email.",
+     "bucket": 1,
+     "why": "Read it once more, out loud."
     }
    ]
   },
@@ -172,7 +177,7 @@
    "type": "write",
    "title": "The mistake question",
    "prompt": "Dana asks, \"Tell me about a mistake you made.\" Joy once forgot a guest's 5 AM wake-up call. The guest nearly missed a flight. She said sorry, called a taxi, and then made a checklist that the team used. Write her answer.",
-   "points": 20,
+   "points": 16,
    "rubric": [
     {
      "criterion": "Owns the mistake, with no excuses or blame",
@@ -225,7 +230,7 @@
    "type": "write",
    "title": "The thank-you note",
    "prompt": "Write Joy's note after the interview. Dana said that callers give up when she's in court, and that she'll decide by Tuesday. Joy has a simple message form to attach.",
-   "points": 20,
+   "points": 16,
    "rubric": [
     {
      "criterion": "Thanks Dana, and mentions one thing that she said",

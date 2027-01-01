@@ -1,7 +1,7 @@
 {
  "title": "A Week at Fern and Oak",
  "skill": "Sorting transactions, categories, records and safe payments",
- "minutes": 25,
+ "minutes": 30,
  "brief": "You keep the books for Fern and Oak, a flower shop owned by Lila. She's on the accrual basis. You record and prepare. Lila approves payments, and her accountant, Mr. Osei, answers tax questions.",
  "tasks": [
   {
@@ -112,6 +112,42 @@
       "Supplies"
      ],
      "why": "Foam and ribbon are used up in the work."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Split the receipt",
+   "prompt": "Lila paid for this with the shop’s card. Split it into the right categories, with the tax shared out. The tax is 10% of each item.",
+   "points": 10,
+   "source": {
+    "title": "Receipt",
+    "text": "CORNER STORE\nFlower wire ........ $30.00\nPrinter paper ...... $20.00\nBirthday cake for Lila’s sister ... $10.00\nSales tax (10%) .... $6.00\nTOTAL .............. $66.00"
+   },
+   "fields": [
+    {
+     "label": "Supplies (the wire, with its tax)",
+     "kind": "money",
+     "accept": [
+      "33"
+     ],
+     "why": "30 + 3."
+    },
+    {
+     "label": "Office expenses (the paper, with its tax)",
+     "kind": "money",
+     "accept": [
+      "22"
+     ],
+     "why": "20 + 2."
+    },
+    {
+     "label": "Owner’s draw (the cake, with its tax)",
+     "kind": "money",
+     "accept": [
+      "11"
+     ],
+     "why": "10 + 1. It’s for her family, not for the shop."
     }
    ]
   },
