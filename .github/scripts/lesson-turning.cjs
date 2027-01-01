@@ -79,7 +79,9 @@ srv.listen(0, async () => {
                 ok(!cut.length, 'nothing runs off an upright phone in ' + d, cut.slice(0, 3)); }
         })(),
         (async () => { // a picture never climbs over the title; a video leaves room for the line under it
-            for (const [d, s] of [['va-foundations-01-welcome-to-the-va-world', 34], ['day-1-crossword-puzzle-legal-terms', 26], ['business-law-training-material', 45]]) { const p = await open({ viewport: { width: 1366, height: 768 } }, s, d);
+            for (const [d, kind] of [['va-foundations-01-welcome-to-the-va-world', 'figure'], ['day-1-crossword-puzzle-legal-terms', 'figure'], ['business-law-training-material', 'video']]) {
+                const s = JSON.parse(fs.readFileSync(`decks/data/${d}.json`)).slides.map((x) => (x.blocks || []).some((y) => y.type === kind)).lastIndexOf(true) + 1; ok(s > 0, 'there is a ' + kind + ' to look at in ' + d);   // found by its kind: the number of a slide changes when a lesson does
+                const p = await open({ viewport: { width: 1366, height: 768 } }, s, d);
                 const g = await p.evaluate(() => { const q = (x) => document.querySelector(x) && document.querySelector(x).getBoundingClientRect(), f = q('.sl .fg ol') || q('.sl-video'), l = q('.st-lights,.sl-lights,[class*="lights"]'); return { head: q('.sl-head').bottom, top: f.top, bottom: f.bottom, room: q('.sl-body').bottom, l: l && l.top }; });
                 ok(g.top >= g.head - 2 && g.bottom <= g.room + 2, 'the picture stays under the title', [d, s, g]); await shot(p, 'pic-' + d.slice(0, 12)); }
         })(),

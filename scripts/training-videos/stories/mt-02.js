@@ -8,7 +8,7 @@ c1:T.cards(P,'The 3M earplugs',[['seed','Two little earplugs','','Two little'],[
 c2:T.talk(C.deep,W('worried',{arm:'phone'}),[['Sgt. Reed','I GO HUNTING! SHOULD I MENTION THAT?','I go hunt'],['','Yes. Always.','Yes.']],{z:58}),
 c3:T.sheet(C.blue,'His hearing tests',['Year','Test','Do we have it?'],[['2006','When he joined','?'],['2009','Yearly test','Yes'],['2012','Yearly test','Yes'],['2014','When he left','Yes']],{marks:[[1,0,'2009',G],[2,0,'2012',G],[3,0,'2014',G],[0,2,"But where's",R]]}),
 gap:T.steps(P,'A missing test is a gap',[['Flag it','Flag it'],['Ask for it','Ask for'],['Don’t guess',"Don't guess"]]),
-c4:T.who(C.bad,D('worried'),[['35 pages','Thirty-five',100],['What do they want?','What do',76],['And WHEN?','And when',110,Y,'pop']]),
+c4:T.who(C.bad,D('worried'),[['39 pages','Thirty-nine',100],['What do they want?','What do',76],['And WHEN?','And when',110,Y,'pop']]),
 c5:T.cards(C.black,'Side by side',[['form','“No claim”','the form','The form'],['mail','“2018”','the letter','The letter'],['type','Ask him in writing','','But this']]),
 reveal:T.mail(C.win,'Sgt. Reed','Re: One question',[['CLAIM? Yes, in 2018.','Claim? Yes'],['I thought that she said [SPAIN].','I thought',1]]),
 why:T.big(C.deep,[['His case is about his HEARING','His case',84],['And we asked him by TELEPHONE',"And we'd",90,Y,'pop']]),

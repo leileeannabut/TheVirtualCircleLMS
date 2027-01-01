@@ -29,10 +29,10 @@ check(shown.slice().sort().join() === N.CHOICES.slice().sort().join(), `the page
 check(w.VCNiche.GROUPS.every((g) => Object.keys(g[2]).length <= 7), 'never more than seven choices on one screen');
 for (const [track, t] of Object.entries(N.TASKS)) { const h = fs.readFileSync(new URL(`simulators/${t.page}.html`, R), 'utf8'), f = /\/simulators\/cms\/(?!cms-)(?!outcomes)([a-z]+)\.js/.exec(h)[1], js = fs.readFileSync(new URL(`simulators/cms/${f}.js`, R), 'utf8');
     if (!N.CHOICES.includes(track) || !js.includes(`'${t.sim}'`) || !new RegExp(`id: ${t.id},[\\s\\S]{0,40}?title: ['"\`]${t.title}`).test(js)) check(false, `${track}: task "${t.title}" of ${t.sim}`); }
-check(N.sampleOf('BUSINESS LAW') === '' && N.sampleOf('VA FOUNDATIONS') === '', 'a one-lesson Suite and a free Suite give no sample');
+check(N.sampleOf('FREE UPSKILL PROGRAMS') === '' && N.sampleOf('VA FOUNDATIONS') === '' && N.sampleOf('BUSINESS LAW') !== '', 'a free Suite gives no sample; a paid one with several lessons does');
 
 check((await post({ track: 'BOOKKEEPING' }, '')).status === 401 && (await post({ track: 'BOOKKEEPING' }, boss)).status === 403 && (await post({ track: 'BOOKKEEPING' }, nora, 'https://evil')).status === 403, 'only a signed-in trainee, from this site');
-for (const b of [{ track: 'VA FOUNDATIONS' }, { track: 'BUSINESS LAW' }, { track: 'nope' }, { track: 5 }, {}]) check((await post(b)).status === 400, 'refused: ' + JSON.stringify(b));
+for (const b of [{ track: 'VA FOUNDATIONS' }, { track: 'FREE UPSKILL PROGRAMS' }, { track: 'nope' }, { track: 5 }, {}]) check((await post(b)).status === 400, 'refused: ' + JSON.stringify(b));
 let d = await get(); check(d.niche === null && d.offer === null && d.card.slug === VA1, 'nobody asked yet: lesson 1 of the free Suite');
 await post({ track: '' }); d = await get(); check(d.niche.track === '' && d.card.slug === VA1, 'not sure yet: the same, and not asked again');
 let r = await post({ track: 'BOOKKEEPING' }); check(r.success && r.slug === BK[0] && await can(BK[0]) && !(await can(BK[1])), 'choosing opens the first lesson of that Suite, and only that');
