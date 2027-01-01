@@ -1,7 +1,7 @@
 {
  "title": "Hernia Mesh Case Desk",
- "skill": "Mass tort process, evidence and accuracy",
- "minutes": 20,
+ "skill": "Product proof, deadlines and honest updates",
+ "minutes": 30,
  "brief": "You're a mass tort legal assistant on hernia mesh cases. Your client, Lisa Grant, had a hernia repair in 2019 and a revision surgery in 2023.",
  "tasks": [
   {
@@ -87,57 +87,95 @@
    ]
   },
   {
-   "type": "choose",
-   "title": "What do you do?",
-   "prompt": "The operative report says only \"mesh placed\". What do you request?",
+   "type": "fields",
+   "title": "Read the sticker page",
+   "prompt": "Copy from the page. Everything here is made up.",
    "points": 20,
-   "options": [
+   "source": {
+    "title": "Prosthesis log, page 1",
+    "text": "Patient: GRANT, LISA   Date of procedure: 03/21/2019\n\nSticker 1: NORTHMOOR MEDICAL · TackRight fixing device · REF TR-30 · LOT 44107 · EXP 2021-09\n\nSticker 2: NORTHMOOR MEDICAL · SoftPatch hernia mesh, 11 x 14 cm · REF 01150 · LOT HU7K80B2 · EXP 2023-04"
+   },
+   "fields": [
     {
-     "text": "The hospital's implant log or sticker sheet for that surgery",
-     "best": true,
-     "feedback": "The implant log identifies the exact product and lot."
+     "label": "The name of the mesh",
+     "kind": "text",
+     "accept": [
+      "SoftPatch",
+      "SoftPatch hernia mesh",
+      "Northmoor SoftPatch"
+     ],
+     "why": "Sticker 2 has the word “mesh”. TackRight is the tool."
     },
     {
-     "text": "The discharge summary again",
-     "best": false,
-     "feedback": "It gives the operation, but not the product’s maker and lot number."
+     "label": "The mesh’s LOT number",
+     "kind": "text",
+     "accept": [
+      "HU7K80B2"
+     ],
+     "why": "Copied exactly, from sticker 2."
     },
     {
-     "text": "A photo from the client",
-     "best": false,
-     "feedback": "A photo of a scar can’t show which product is inside."
+     "label": "The mesh’s REF number",
+     "kind": "text",
+     "accept": [
+      "01150"
+     ],
+     "why": "REF is the model."
     },
     {
-     "text": "Nothing; it's enough",
-     "best": false,
-     "feedback": "Without the exact product, nobody can say who made it."
+     "label": "Date of surgery (MM/DD/YYYY)",
+     "kind": "text",
+     "accept": [
+      "03/21/2019",
+      "3/21/2019"
+     ],
+     "why": "It’s at the top of the page. EXP is only the use-by date."
     }
    ]
   },
   {
-   "type": "match",
-   "title": "Key terms",
-   "prompt": "Match each term.",
+   "type": "fields",
+   "title": "Count the days",
+   "prompt": "The stay on a case is lifted on Monday, June 7. Count each last day. No holidays fall on these dates.",
    "points": 22,
-   "pairs": [
+   "source": {
+    "title": "The order (shortened)",
+    "text": "Within 14 days: letters asking everyone to keep the records.\nWithin 21 days: signed certification.\nWithin 60 days: fact sheet and all medical records.\n\nDon’t count June 7. June has 30 days. July has 31.\nIf the last day is a weekend, it moves to Monday."
+   },
+   "fields": [
     {
-     "left": "MDL",
-     "right": "Similar federal cases grouped before one judge for pretrial proceedings"
+     "label": "Letters: June…",
+     "kind": "number",
+     "accept": [
+      "21"
+     ],
+     "why": "7 + 14 = 21. It’s a Monday."
     },
     {
-     "left": "Plaintiff Fact Sheet",
-     "right": "Court-required questionnaire about the plaintiff"
+     "label": "Certification: June…",
+     "kind": "number",
+     "accept": [
+      "28"
+     ],
+     "why": "7 + 21 = 28. Also a Monday."
     },
     {
-     "left": "Bellwether trial",
-     "right": "A representative trial that informs how other cases may resolve"
+     "label": "Fact sheet: August…",
+     "kind": "number",
+     "accept": [
+      "6"
+     ],
+     "why": "23 days left in June, 31 in July = 54. 60 - 54 = 6. It’s a Friday."
     },
     {
-     "left": "Settlement administrator",
-     "right": "Manages claims and payments in a settlement program"
+     "label": "Another order says 30 days from June 11. July…",
+     "kind": "number",
+     "accept": [
+      "12"
+     ],
+     "why": "July 11 is a Sunday (June 7 is a Monday), so it moves to Monday the 12th."
     }
-   ],
-   "why": "The vocabulary of mass torts."
+   ]
   },
   {
    "type": "spot",
@@ -168,32 +206,56 @@
    ]
   },
   {
-   "type": "choose",
-   "title": "No implant log",
-   "prompt": "The hospital answers: \"We have no implant log for this patient.\" What do you do next?",
+   "type": "write",
+   "title": "Lisa asks when she’ll be paid",
+   "prompt": "Lisa writes: “My sister read that everybody is getting $250,000. Am I in the settlement? When is it my turn?” You don’t know if she’s in it. Dana can call her on Thursday at 10. Write back, in under 90 words.",
    "points": 20,
-   "options": [
+   "rubric": [
     {
-     "text": "Close the request and mark the product as unknown",
-     "best": false,
-     "feedback": "The proof may still be in another department."
+     "criterion": "You don’t give an amount or a date for money",
+     "points": 5,
+     "keywords": [
+      "can't",
+      "cannot",
+      "can’t",
+      "don't know",
+      "don’t know",
+      "won't guess",
+      "don't want to guess",
+      "don’t want to guess"
+     ]
     },
     {
-     "text": "Ask for the operating room record, the nurse's notes and the itemized bill, and log each answer",
-     "best": true,
-     "feedback": "The device is often recorded somewhere else, and the log shows the attorney what you tried."
+     "criterion": "You say that the number comes from other people’s cases, or that it isn’t hers",
+     "points": 5,
+     "keywords": [
+      "other people",
+      "other cases",
+      "trial",
+      "your own case",
+      "your case",
+      "not yours"
+     ]
     },
     {
-     "text": "Write down the brand the client remembers",
-     "best": false,
-     "feedback": "Memory isn't product proof."
+     "criterion": "You say what you’ll check, or ask Dana about",
+     "points": 5,
+     "keywords": [
+      "dana",
+      "attorney",
+      "check"
+     ]
     },
     {
-     "text": "Send the same request again with no changes",
-     "best": false,
-     "feedback": "Ask for something different, by name."
+     "criterion": "She gets a day, and a time",
+     "points": 5,
+     "keywords": [
+      "thursday",
+      "10"
+     ]
     }
-   ]
+   ],
+   "model": "Hi Lisa, it’s good that you asked. That number comes from other people’s cases, and it doesn’t tell us anything about yours. I don’t know yet if you’re part of the settlement, and I don’t want to guess. I’m asking Dana today. She’ll call you on Thursday at 10 to explain where you stand. If a letter about the settlement comes before then, please don’t sign it. Send me a photo. Mia"
   }
  ],
  "lesson": "mass-tort-hernia-mesh-c-r-bard",

@@ -1,140 +1,297 @@
 {
  "title": "Trade Secret Desk",
  "skill": "Trade secret criteria, reasonable measures and misappropriation intake",
- "minutes": 15,
- "brief": "You're an IP legal VA. Client: Lumina Home, whose cleaning-solution formula and supplier pricing are confidential.",
+ "minutes": 40,
+ "brief": "You support Ms. Reyes, an IP attorney. Your client is Lumina Home, which sells lamps and a blue glass cleaner. How the cleaner’s mixed is its secret, and it’s called TS-01. Everybody here is made up.",
  "tasks": [
   {
    "type": "sort",
-   "title": "Trade secret or not?",
-   "prompt": "Sort each item.",
-   "points": 22,
+   "title": "Could it be one?",
+   "prompt": "Lumina’s owner says, “It’s ALL secret!” Sort each piece.",
+   "points": 12,
    "buckets": [
     "Could be a trade secret",
-    "Not a trade secret"
+    "Too late, or never was"
    ],
    "items": [
     {
-     "text": "Lumina's cleaning-solution formula, kept confidential",
+     "text": "The amounts and the heat for the blue cleaner. Three people know",
      "bucket": 0,
-     "why": "Valuable and secret."
+     "why": "Valuable, secret, and kept close."
     },
     {
-     "text": "Its negotiated supplier pricing",
-     "bucket": 0,
-     "why": "Business information with value."
-    },
-    {
-     "text": "The product's ingredient list printed on the label",
+     "text": "The ingredients, printed on the bottle",
      "bucket": 1,
-     "why": "Publicly known."
+     "why": "Anybody can read them."
     },
     {
-     "text": "A customer list, shared freely online",
-     "bucket": 1,
-     "why": "Not kept secret."
-    },
-    {
-     "text": "Internal manufacturing process steps",
+     "text": "What each shop pays. Two people can open the file",
      "bucket": 0,
-     "why": "Process know-how."
+     "why": "A rival would love it."
+    },
+    {
+     "text": "The price sheet, emailed to 212 shops with no NDA",
+     "bucket": 1,
+     "why": "Sent out, with no promise from anybody."
+    },
+    {
+     "text": "Two years of tests that didn’t work, in a locked folder",
+     "bucket": 0,
+     "why": "A rival could skip two years."
+    },
+    {
+     "text": "The folding arm, shown in a published patent",
+     "bucket": 1,
+     "why": "A patent tells everybody."
     }
    ]
   },
   {
-   "type": "match",
-   "title": "The three criteria",
-   "prompt": "Match each criterion.",
-   "points": 18,
-   "pairs": [
+   "type": "fields",
+   "title": "Who hasn’t signed?",
+   "prompt": "Look at the tracker. It’s Monday, May 3, 2027. Everybody here can see TS-01.",
+   "points": 12,
+   "source": {
+    "title": "NDA tracker, TS-01",
+    "text": "Ana · signed 01/04/2026 · first saw it 01/05/2026\nBrightPrint · signed 03/12/2027 · file sent 03/09/2027\nKit · signed 02/03/2025 · first saw it 02/03/2025 · last day 05/14/2027\nOmni Labs · signed 06/01/2024, for 3 years · first saw it 06/10/2024\nNight cleaner · no paper · has a key"
+   },
+   "fields": [
     {
-     "left": "Economic value",
-     "right": "It's valuable because it's secret"
+     "label": "How many people or companies saw it before they signed, or never signed?",
+     "kind": "number",
+     "accept": [
+      "2"
+     ],
+     "why": "BrightPrint and the night cleaner."
     },
     {
-     "left": "Not generally known",
-     "right": "Not easily found or figured out by others"
+     "label": "How many days early did BrightPrint get the file?",
+     "kind": "number",
+     "accept": [
+      "3"
+     ],
+     "why": "March 9 to March 12."
     },
     {
-     "left": "Reasonable measures",
-     "right": "The owner takes steps to keep it secret"
+     "label": "When does Omni Labs’ NDA run out? (YYYY-MM-DD)",
+     "kind": "date",
+     "accept": [
+      "2027-06-01"
+     ],
+     "why": "Three years from June 1, 2024."
+    },
+    {
+     "label": "Whose last-day checklist do you book now?",
+     "kind": "text",
+     "accept": [
+      "Kit"
+     ],
+     "why": "Kit leaves on May 14."
     }
-   ],
-   "why": "All three must be met."
+   ]
   },
   {
-   "type": "sort",
-   "title": "Reasonable measures",
-   "prompt": "Sort each practice.",
-   "points": 20,
-   "buckets": [
-    "Reasonable measure",
-    "Weakens protection"
-   ],
-   "items": [
+   "type": "spot",
+   "title": "Check the NDA",
+   "prompt": "It’s for a new freelancer. Mark each line that Ms. Reyes should look at before it goes out.",
+   "points": 12,
+   "segments": [
     {
-     "text": "NDAs before access",
-     "bucket": 0,
-     "why": "Contractual protection."
+     "text": "Covers Lumina’s formulas, supplier prices and customer terms, in any form",
+     "bad": false,
+     "why": "Clear about what it covers."
     },
     {
-     "text": "Formula emailed to all staff",
-     "bucket": 1,
-     "why": "Too broad."
+     "text": "The promise ends after 2 years",
+     "bad": true,
+     "why": "The formula may be good for 50. Ask."
     },
     {
-     "text": "Access limited by role with MFA",
-     "bucket": 0,
-     "why": "Controls access."
+     "text": "Doesn’t cover what’s already public",
+     "bad": false,
+     "why": "That’s normal, and fair."
     },
     {
-     "text": "No exit process for departing staff",
-     "bucket": 1,
-     "why": "A common leak point."
+     "text": "“The Freelancer may not tell anybody about any crime at the company”",
+     "bad": true,
+     "why": "The federal law protects people who report a crime in confidence, and wants them told so."
+    },
+    {
+     "text": "All copies back within 5 days of the last day, confirmed in writing",
+     "bad": false,
+     "why": "A date, and proof."
+    },
+    {
+     "text": "Signed for “Lumina Lights LLC”",
+     "bad": true,
+     "why": "Wrong company. It’s Lumina Home LLC."
     }
    ]
   },
   {
    "type": "order",
-   "title": "Misappropriation intake",
-   "prompt": "A former employee may have taken the formula. Put the steps in order.",
-   "points": 20,
+   "title": "The first day",
+   "prompt": "It’s May 24. IT has just told you that Kit’s old login downloaded three files. Put the steps in order.",
+   "points": 12,
    "steps": [
-    "Preserve evidence: access logs, emails, devices",
-    "List what was taken and when it was last accessed",
-    "Collect the NDA and other protection measures",
-    "Summarize the facts for the attorney",
-    "The attorney decides on remedies (for example, a demand letter or court action)"
+    "Stop anything from being deleted, and save the access logs",
+    "Call Ms. Reyes, and tell her what the log shows",
+    "Send the hold notice that she’s approved",
+    "Collect the NDA, the trade secret list and the last check",
+    "Put it all in the packet, with what you don’t know",
+    "Ms. Reyes decides: a letter, a court, or nothing yet"
    ],
-   "why": "Preserve, document, report."
+   "why": "Save first, because logs get overwritten. Then the attorney. The deciding comes last, and it isn’t yours."
+  },
+  {
+   "type": "sort",
+   "title": "Which drawer?",
+   "prompt": "Lumina’s new lamp is on the table. Where does each part go?",
+   "points": 12,
+   "buckets": [
+    "USPTO: patents",
+    "USPTO: trademarks",
+    "Copyright Office",
+    "No office: keep it secret"
+   ],
+   "items": [
+    {
+     "text": "The new way that the arm folds",
+     "bucket": 0,
+     "why": "An invention, and anybody who buys one can see it."
+    },
+    {
+     "text": "The name FOLDIE",
+     "bucket": 1,
+     "why": "It says who it’s from."
+    },
+    {
+     "text": "The photos in the booklet",
+     "bucket": 2,
+     "why": "Somebody made them. Ask who."
+    },
+    {
+     "text": "How they stop the paint from cracking",
+     "bucket": 3,
+     "why": "You can’t see it from the lamp."
+    },
+    {
+     "text": "The words in the booklet",
+     "bucket": 2,
+     "why": "Somebody wrote them."
+    },
+    {
+     "text": "The little logo on the switch",
+     "bucket": 1,
+     "why": "It says who it’s from. The drawing may have a copyright, too."
+    }
+   ]
   },
   {
    "type": "choose",
-   "title": "Reverse engineering",
-   "prompt": "A competitor bought Lumina's product and analyzed it to work out the formula independently.",
-   "points": 20,
+   "title": "Just check the spelling",
+   "prompt": "Lumina’s anniversary poster is going to print at 5. Behind Grandpa, there’s a board with numbers and temperatures on it. What do you write?",
+   "points": 10,
    "options": [
     {
-     "text": "Note the facts for the attorney; independent discovery and reverse engineering are generally not misappropriation",
+     "text": "“Please don’t print yet. The board behind Grandpa may show TS-01. Could Ana look before 5? She’s one of the three who’d know.”",
      "best": true,
-     "feedback": "The attorney evaluates the facts."
+     "feedback": "You’ve stopped it, you’ve said where to look, and who can tell."
     },
     {
-     "text": "Tell the client they'll win a lawsuit",
+     "text": "“One typo in line 3. It looks great!”",
      "best": false,
-     "feedback": "Never predict."
+     "feedback": "It was the board that mattered."
     },
     {
-     "text": "Contact the competitor",
+     "text": "“I’ve looked at the numbers, and I don’t think that it’s the formula.”",
      "best": false,
-     "feedback": "Never."
+     "feedback": "You’ve never seen the formula. You can’t know."
     },
     {
-     "text": "Ignore it",
+     "text": "“The board shows our secret formula: see the attached close-up”, to all staff",
      "best": false,
-     "feedback": "Report it."
+     "feedback": "Now everybody’s got it."
     }
    ]
+  },
+  {
+   "type": "choose",
+   "title": "The friendly message",
+   "prompt": "Kit, who’s left, messages you: “Hey! I hear there’s some drama about files? 😊” What do you do?",
+   "points": 10,
+   "options": [
+    {
+     "text": "Save it, don’t discuss it, and tell Ms. Reyes today",
+     "best": true,
+     "feedback": "Right. Anything that you say could end up in the case."
+    },
+    {
+     "text": "Write back: “Did you take them by accident?”",
+     "best": false,
+     "feedback": "You’ve warned Kit, and now you’re a witness."
+    },
+    {
+     "text": "Delete it, so that you aren’t involved",
+     "best": false,
+     "feedback": "Never delete. It may be evidence."
+    },
+    {
+     "text": "Tell Kit that they’ll probably be sued",
+     "best": false,
+     "feedback": "That’s a guess, and it’s legal advice, and it’s a threat."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Tell Ms. Reyes",
+   "prompt": "On May 11, 2027, at 9:52 PM, Kit Marsh’s login downloaded three files from TS-01 (access log, line 88). Kit’s last day was May 14. Kit signed an NDA on February 3, 2025. The client found out on May 24, and says, “Kit stole it! And there’s a new car!” Nobody knows where the files are now. You’ve saved the log. Write a short note.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says what the log shows: the login, the files, the date",
+     "points": 5,
+     "keywords": [
+      "login",
+      "three files",
+      "may 11",
+      "9:52",
+      "log"
+     ]
+    },
+    {
+     "criterion": "Gives the NDA, the last day, and when the client found out",
+     "points": 5,
+     "keywords": [
+      "nda",
+      "february 3",
+      "may 14",
+      "may 24"
+     ]
+    },
+    {
+     "criterion": "Says what isn’t known, and doesn’t accuse anybody",
+     "points": 5,
+     "keywords": [
+      "don't know",
+      "not known",
+      "who",
+      "where the files"
+     ]
+    },
+    {
+     "criterion": "Says what’s been saved, and asks what’s next",
+     "points": 5,
+     "keywords": [
+      "saved",
+      "would you like",
+      "shall i",
+      "hold notice"
+     ]
+    }
+   ],
+   "model": "Ms. Reyes, the access log for TS-01 (line 88) shows that Kit Marsh's login downloaded three files on May 11, 2027, at 9:52 PM. Kit's last day was May 14. Kit signed an NDA on February 3, 2025, attached. The client found out on May 24.\nWe don't know who was using the login, if it was for work, or where the files are now. The client believes it was Kit, but I haven't seen anything else that shows that.\nI've saved the log, and asked IT to stop all deletion. Would you like me to draft a hold notice today?"
   }
  ],
  "lesson": "intellectual-property-law-day-5",

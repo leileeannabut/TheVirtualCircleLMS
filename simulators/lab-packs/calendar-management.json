@@ -2,7 +2,7 @@
  "title": "Run the Calendar",
  "skill": "Prioritizing, time blocking, buffers and rescheduling",
  "minutes": 20,
- "brief": "You manage the calendar for Maria Chen, CEO of a startup in New York (Eastern time). She wants deep work every morning and no meetings on Mondays before 11 AM. You work from Manila.",
+ "brief": "You manage the calendar for Maria Chen, CEO of a startup in Houston, Texas (Central time). She wants deep work every morning and no meetings on Mondays before 11 AM. You work from Manila.",
  "tasks": [
   {
    "type": "sort",
@@ -131,28 +131,28 @@
   {
    "type": "choose",
    "title": "When is it in Manila?",
-   "prompt": "It’s January. Maria’s call with an investor is on Thursday at 2:00 PM Eastern, and she wants you on the line. When is that for you?",
+   "prompt": "It’s January. Maria’s call with an investor is on Thursday at 2:00 PM Central, and she wants you on the line. When is that for you?",
    "points": 12,
    "options": [
     {
-     "text": "Friday, 3:00 AM",
+     "text": "Friday, 4:00 AM",
      "best": true,
-     "feedback": "In winter, Manila is 13 hours ahead of New York. 2:00 PM plus 13 is 3:00 AM, the next day."
+     "feedback": "In winter, Manila is 14 hours ahead of Texas. 2:00 PM plus 14 is 4:00 AM, the next day."
     },
     {
-     "text": "Thursday, 3:00 AM",
+     "text": "Thursday, 4:00 AM",
      "best": false,
      "feedback": "Right hour, wrong day. You’d be a whole day early."
     },
     {
-     "text": "Friday, 2:00 AM",
+     "text": "Friday, 3:00 AM",
      "best": false,
-     "feedback": "That’s right in summer, when it’s 12 hours. In January it’s 13."
+     "feedback": "That’s 13 hours. It’s right from New York in winter, or from Texas in summer. From Texas in January, it’s 14."
     },
     {
      "text": "Thursday, 2:00 PM",
      "best": false,
-     "feedback": "That’s the hour in New York. You’d be asleep for the real one."
+     "feedback": "That’s the hour in Texas. You’d be asleep for the real one."
     }
    ]
   },
@@ -205,8 +205,8 @@
      "keywords": [
       "10:00",
       "10:25",
-      "et",
-      "eastern"
+      "ct",
+      "central"
      ]
     },
     {
@@ -228,7 +228,7 @@
      ]
     }
    ],
-   "model": "Title: Call: Maria and Jun Reyes, office lease. When: Wednesday, 10:00 to 10:25 AM ET (Eastern). Maria calls Jun: 555-0142. Notes: to decide or choose: a lease for 2 years or 3 years? File: Lease, draft 2."
+   "model": "Title: Call: Maria and Jun Reyes, office lease. When: Wednesday, 10:00 to 10:25 AM CT (Central). Maria calls Jun: 555-0142. Notes: to decide or choose: a lease for 2 years or 3 years? File: Lease, draft 2."
   },
   {
    "type": "write",
@@ -236,8 +236,8 @@
    "prompt": "Write the message to Sam Ortiz moving the 2 PM vendor demo.",
    "points": 13,
    "minWords": 25,
-   "context": "Offer Thursday at 11:00 AM or 3:00 PM ET. Apologize for the short notice. Don't share why Maria isn't available.",
-   "model": "Hi Sam, something urgent has come up for Maria at 2:00 PM ET today, so we need to move the demo. Would Thursday at 11:00 AM or 3:00 PM ET work for you? I'm sorry for the short notice, and thank you for your flexibility.",
+   "context": "Offer Thursday at 11:00 AM or 3:00 PM CT. Apologize for the short notice. Don't share why Maria isn't available.",
+   "model": "Hi Sam, something urgent has come up for Maria at 2:00 PM CT today, so we need to move the demo. Would Thursday at 11:00 AM or 3:00 PM CT work for you? I'm sorry for the short notice, and thank you for your flexibility.",
    "rubric": [
     {
      "criterion": "Says the meeting needs to move, without oversharing",
@@ -262,8 +262,8 @@
      "criterion": "Includes the time zone",
      "points": 6,
      "keywords": [
-      "et",
-      "eastern"
+      "ct",
+      "central"
      ]
     },
     {

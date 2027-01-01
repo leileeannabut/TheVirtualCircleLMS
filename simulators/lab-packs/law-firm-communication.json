@@ -1,14 +1,14 @@
 {
  "title": "Communicate Like a Pro",
  "skill": "Empathy, tone, bad news, caller profiles and voicemails",
- "minutes": 15,
+ "minutes": 22,
  "brief": "You handle client calls at Lone Star Injury Law in Dallas. Your number is 214-555-0136.",
  "tasks": [
   {
    "type": "sort",
    "title": "Empathy or sympathy?",
    "prompt": "Sort each statement.",
-   "points": 12,
+   "points": 10,
    "buckets": [
     "Empathy",
     "Sympathy"
@@ -40,7 +40,7 @@
    "type": "order",
    "title": "The sandwich",
    "prompt": "Put the parts in order.",
-   "points": 12,
+   "points": 10,
    "steps": [
     "\"I understand things are tight, and I'm glad you called us first.\"",
     "\"Our firm isn't able to give advances on settlements.\"",
@@ -52,7 +52,7 @@
    "type": "match",
    "title": "Caller profiles",
    "prompt": "Match each caller to the best approach.",
-   "points": 14,
+   "points": 10,
    "pairs": [
     {
      "left": "Analytical: wants facts and details",
@@ -77,7 +77,7 @@
    "type": "spot",
    "title": "Fix the voicemail",
    "prompt": "Mark every problem.",
-   "points": 14,
+   "points": 12,
    "segments": [
     {
      "text": "\"Hi, this is Ana Cruz from Lone Star Injury Law.\"",
@@ -105,10 +105,10 @@
    "type": "choose",
    "title": "The 3C answer",
    "prompt": "A client asks: \"Did you get my new doctor's records?\" Which answer is clear, concise and correct?",
-   "points": 14,
+   "points": 12,
    "options": [
     {
-     "text": "\"Yes, we received them on Tuesday and added them to your file.\"",
+     "text": "\"Yes. They came on Tuesday, and they're in your file.\"",
      "best": true,
      "feedback": "Clear, concise and specific."
     },
@@ -130,17 +130,98 @@
    ]
   },
   {
+   "type": "fields",
+   "title": "Take the message",
+   "prompt": "Read the call. Fill in the message for Dana, in billing.",
+   "points": 14,
+   "source": {
+    "title": "The call",
+    "text": "“Good morning! Halloran Law, this is Mia.”\n“Hi, it’s Henry Lee. That’s L, double E. I paid my bill on the 3rd, and I’ve just had another one!”\n“You paid on the 3rd, and there’s a second bill. I’d be confused too. What’s the best number for you?”\n“614-555-0148.”\n“614… 555… 0148. Thank you. Dana looks after bills. She’ll call you today, before noon.”"
+   },
+   "fields": [
+    {
+     "label": "Caller’s full name",
+     "kind": "text",
+     "accept": [
+      "Henry Lee"
+     ],
+     "why": "He spelled it: L, double E."
+    },
+    {
+     "label": "His number",
+     "kind": "text",
+     "accept": [
+      "614-555-0148",
+      "6145550148",
+      "(614) 555-0148"
+     ],
+     "why": "She said it back in groups."
+    },
+    {
+     "label": "When did he pay? (day only)",
+     "kind": "text",
+     "accept": [
+      "3rd",
+      "the 3rd",
+      "3"
+     ],
+     "why": "Dana needs the date to look it up."
+    },
+    {
+     "label": "When did Mia say that Dana would call? (before…)",
+     "kind": "text",
+     "accept": [
+      "noon",
+      "before noon",
+      "12",
+      "12:00",
+      "12 pm",
+      "today before noon"
+     ],
+     "why": "If it isn’t in the message, nobody keeps the promise."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The sigh",
+   "prompt": "You ask how she’s doing. There’s a long gap, and then a sigh, and then, “I’m fine.” What do you say?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“You sound tired today. How have the nights been?”",
+     "best": true,
+     "feedback": "One thing that you noticed, and one open question."
+    },
+    {
+     "text": "“Great! So, about Friday’s appointment…”",
+     "best": false,
+     "feedback": "The words said fine. The rest of her didn’t."
+    },
+    {
+     "text": "“You sound depressed. Have you seen somebody about it?”",
+     "best": false,
+     "feedback": "You’re not a doctor. Ask, and don’t tell."
+    },
+    {
+     "text": "“Are you angry with us?”",
+     "best": false,
+     "feedback": "That’s a guess, and now she has to look after you."
+    }
+   ]
+  },
+  {
    "type": "write",
    "title": "Deliver bad news",
    "prompt": "Write your reply to a client asking for a $2,000 settlement advance.",
-   "points": 34,
+   "points": 20,
    "minWords": 35,
    "context": "The firm doesn't give advances. Use the sandwich method: a supportive opening, the honest news, and a next step (case manager update this week; a list of local assistance programs).",
    "model": "I understand things are tight right now, and I'm really glad you called us. Our firm isn't able to give advances on settlements. What I can do is ask your case manager to update you on timing this week, and send you a list of local assistance programs. Would that help?",
    "rubric": [
     {
      "criterion": "Supportive opening",
-     "points": 8,
+     "points": 4,
      "keywords": [
       "understand",
       "glad",
@@ -149,7 +230,7 @@
     },
     {
      "criterion": "Honest, clear news",
-     "points": 10,
+     "points": 6,
      "keywords": [
       "not able",
       "unable",
@@ -159,7 +240,7 @@
     },
     {
      "criterion": "Concrete next step",
-     "points": 10,
+     "points": 7,
      "keywords": [
       "case manager",
       "this week",
@@ -169,7 +250,7 @@
     },
     {
      "criterion": "Warm close",
-     "points": 6,
+     "points": 3,
      "keywords": [
       "help",
       "?"

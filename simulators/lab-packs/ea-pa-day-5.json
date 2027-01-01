@@ -1,7 +1,7 @@
 {
  "title": "Run the Household",
  "skill": "Home management, insurance claims, risk and lifestyle support",
- "minutes": 20,
+ "minutes": 25,
  "brief": "You're the personal assistant to Maria and Dan Chen in Boston. You manage their home, vendors, insurance and family calendar. You can approve household spending up to $300.",
  "tasks": [
   {
@@ -65,7 +65,7 @@
    "type": "order",
    "title": "The claim",
    "prompt": "A pipe burst at the Chens' home. Put the steps in order.",
-   "points": 14,
+   "points": 13,
    "steps": [
     "Make sure everyone is safe and the leak is stopped",
     "Photograph and video the damage before cleanup",
@@ -80,7 +80,7 @@
    "type": "fields",
    "title": "Read the policy tracker",
    "prompt": "Today is March 2, 2026. Answer from the tracker.",
-   "points": 14,
+   "points": 13,
    "source": {
     "title": "Policy tracker",
     "text": "Homeowners · Atlas Mutual · Deductible $2,500 · Renews 2026-04-15\nAuto (2 vehicles) · Statewide · Renews 2026-03-10\nUmbrella $2M · Atlas Mutual · Renews 2026-04-15\nJewelry rider · Atlas Mutual · Appraisal dated 2019"
@@ -115,10 +115,52 @@
    ]
   },
   {
+   "type": "fields",
+   "title": "Water, with the sums",
+   "prompt": "Work out the claim. Use numbers only.",
+   "points": 13,
+   "source": {
+    "title": "Claim HO-55812, Atlas Mutual",
+    "text": "Their number to mend it: $6,900.\nDrying on day 1, receipt saved: $640. It's covered.\nDeductible: $2,500.\nThe check that came: $4,400."
+   },
+   "fields": [
+    {
+     "label": "What should the insurance pay?",
+     "kind": "money",
+     "accept": [
+      "5040"
+     ],
+     "why": "$6,900 + $640 = $7,540. Take off the $2,500 deductible: $5,040."
+    },
+    {
+     "label": "How much is missing from the check?",
+     "kind": "money",
+     "accept": [
+      "640"
+     ],
+     "why": "$5,040 − $4,400 = $640. It's the dryers."
+    },
+    {
+     "label": "What do you send them?",
+     "accept": [
+      "the receipt",
+      "receipt",
+      "the drying receipt",
+      "the receipt for the dryers",
+      "the receipt for the drying",
+      "drying receipt",
+      "the $640 receipt",
+      "receipt for drying"
+     ],
+     "why": "The drying receipt, with the claim number."
+    }
+   ]
+  },
+  {
    "type": "sort",
    "title": "Handle or escalate?",
    "prompt": "Sort each issue.",
-   "points": 14,
+   "points": 13,
    "buckets": [
     "Handle it",
     "Escalate to the executive"
@@ -163,14 +205,14 @@
    "points": 12,
    "options": [
     {
-     "text": "\"I just handle scheduling, so I wouldn't know!\" and change the subject",
+     "text": "\"I don't talk about the family. How's your garden?\"",
      "best": true,
-     "feedback": "Friendly, and it confirms nothing."
+     "feedback": "It's kind, it's honest, and it's the same answer whether it's true or not."
     },
     {
-     "text": "\"I can't say anything about that.\"",
+     "text": "\"I wouldn't know!\"",
      "best": false,
-     "feedback": "Sounds like there's something to say."
+     "feedback": "You would, and they'll find out. Don't lie. Close the door kindly."
     },
     {
      "text": "\"Not that I know of.\"",
@@ -188,7 +230,7 @@
    "type": "write",
    "title": "Claim update",
    "prompt": "Write a short update to Maria about the water damage claim.",
-   "points": 22,
+   "points": 12,
    "minWords": 30,
    "context": "Claim HO-55812 is open with Atlas Mutual. The adjuster inspects Thursday at 2 PM. Drying started yesterday. Out-of-pocket so far: $640, and the $2,500 deductible applies. Nothing is needed from her until the estimate arrives.",
    "model": "Hi Maria, quick update on the guest bath water damage: claim HO-55812 is open with Atlas Mutual, drying started yesterday, and the adjuster inspects Thursday at 2 PM. Out-of-pocket so far is $640; the $2,500 deductible applies. Nothing needed from you until the estimate arrives.",

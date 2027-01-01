@@ -1,164 +1,306 @@
 {
  "title": "Document Detective Desk",
  "skill": "Medical documents, PHI and records requests",
- "minutes": 15,
+ "minutes": 25,
  "brief": "You're a medical records specialist VA at an injury firm in Chicago. Your client, Tom Baker, treated at Lakeshore Hospital and Westside Physical Therapy after a crash on 04/02/2026.",
  "tasks": [
   {
    "type": "match",
-   "title": "Which document?",
-   "prompt": "Match each document to its purpose.",
+   "title": "Name the page",
+   "prompt": "You can only see one line of each page. What is it?",
    "points": 14,
    "pairs": [
     {
-     "left": "MEDLOR",
-     "right": "Tells the provider the firm represents the patient and requests records"
+     "left": "“IMPRESSION: no acute fracture.”",
+     "right": "An X-ray report"
     },
     {
-     "left": "Letter of protection",
-     "right": "Promises payment from the settlement so the client can treat now"
+     "left": "“We represent the patient. Please direct all communication to our office.”",
+     "right": "A letter of representation (MedLOR)"
     },
     {
-     "left": "Admission summary",
-     "right": "What happened when the patient arrived at the hospital"
+     "left": "“Your balance will be paid from any settlement.”",
+     "right": "A letter of protection"
     },
     {
-     "left": "X-ray report",
-     "right": "The radiologist's written findings"
+     "left": "“Take with food. See your own doctor in 3 days.”",
+     "right": "Discharge papers"
     },
     {
-     "left": "Itemized bill",
-     "right": "Each charge with its date and code"
+     "left": "“97110 · 2 units · $150.00”",
+     "right": "An itemized bill"
     },
     {
-     "left": "HIPAA authorization",
-     "right": "The patient's signed permission to release records"
+     "left": "“POSTOPERATIVE DIAGNOSIS: the same.”",
+     "right": "An operative report"
+    },
+    {
+     "left": "“I authorize the release of my records to…”",
+     "right": "A HIPAA authorization"
     }
    ],
-   "why": "Every records file uses these documents."
+   "why": "The shape and one line are enough. You don’t have to read the page to name it."
   },
   {
    "type": "sort",
-   "title": "PHI or not?",
-   "prompt": "Sort each item.",
+   "title": "His, not his, or ask?",
+   "prompt": "Your client’s Tom Baker, born 09/14/1985, 18 Elm Street. He was hurt on 04/02/2026: his neck. Whose page is it?",
    "points": 12,
    "buckets": [
-    "PHI",
-    "Not PHI"
+    "Tom’s",
+    "Somebody else’s: stop",
+    "Not sure: ask the clinic"
    ],
    "items": [
     {
-     "text": "Tom Baker's MRI results",
+     "text": "Thomas R. Baker, 09/14/1985, visit 04/02/2026, neck pain, 18 Elm St",
      "bucket": 0,
-     "why": "Health information tied to a patient."
+     "why": "Everything fits. Tom’s just his short name."
     },
     {
-     "text": "Tom's physical therapy visit dates",
-     "bucket": 0,
-     "why": "Treatment dates identify care."
-    },
-    {
-     "text": "Lakeshore Hospital's public fax number",
+     "text": "Tom Baker, 09/14/1958, visit 04/03/2026, hip replacement check, 18 Elm St",
      "bucket": 1,
-     "why": "Public business information."
+     "why": "Another birth year, and another part of the body. It’s probably his father."
     },
     {
-     "text": "An itemized bill with Tom's name",
+     "text": "T. Baker, no birthday, visit 04/10/2026, neck exercises",
+     "bucket": 2,
+     "why": "It’s likely, but likely isn’t enough. Ask them to confirm."
+    },
+    {
+     "text": "Tom Bakker, 09/14/1985, visit 04/09/2026, neck strain, 18 Elm St",
      "bucket": 0,
-     "why": "Bills with a name are PHI."
+     "why": "One letter too many, and everything else fits. Tell them about the typo."
     },
     {
-     "text": "A blank HIPAA authorization form",
+     "text": "Tina Baker, 01/30/1990, visit 04/02/2026, pregnancy check",
      "bucket": 1,
-     "why": "No patient information yet."
+     "why": "Another person’s very private page. Stop reading."
     },
     {
-     "text": "\"Tom has a herniated disc\" in a chat message",
-     "bucket": 0,
-     "why": "A diagnosis tied to a name."
+     "text": "Tom Baker, 09/14/1985, visit 04/11/2026, knee pain",
+     "bucket": 2,
+     "why": "It may be him, with something new. Ask before you file it."
     }
    ]
   },
   {
    "type": "spot",
-   "title": "What's wrong with the request?",
-   "prompt": "Mark every problem in this records request to Westside Physical Therapy.",
+   "title": "Is this file complete?",
+   "prompt": "Mark every line that shows something’s missing. The file has: ER notes, a UB-04 from Lakeshore Hospital, therapy notes from 04/09 to 06/24, and a therapy bill to 05/31.",
    "points": 14,
    "segments": [
     {
-     "text": "On firm letterhead, addressed to Westside PT Records Dept.",
-     "bad": false,
-     "why": "Correct."
-    },
-    {
-     "text": "Patient: Tom Baker, DOB 09/14/1985",
-     "bad": false,
-     "why": "Identifies the patient."
-    },
-    {
-     "text": "Dates of treatment: 01/01/2025 to present",
+     "text": "ER note: “Arrived by ambulance, 6:10 PM.”",
      "bad": true,
-     "why": "Treatment starts after the 04/02/2026 crash; wrong dates cause delays."
+     "why": "There’s no ambulance report, and no ambulance bill."
     },
     {
-     "text": "Requesting: records only",
-     "bad": true,
-     "why": "Request itemized bills too."
-    },
-    {
-     "text": "HIPAA authorization: will send later",
-     "bad": true,
-     "why": "Providers won't release records without it."
-    },
-    {
-     "text": "Please send via fax to (312) 555-0188",
+     "text": "ER note: “Neck pain 7/10 after a car crash.”",
      "bad": false,
-     "why": "Clear return method."
+     "why": "That’s in the file already, and it’s what you’d expect."
+    },
+    {
+     "text": "ER note: “CT of the neck: see report.”",
+     "bad": true,
+     "why": "There’s no CT report here."
+    },
+    {
+     "text": "Discharge: “Follow up with orthopedics.”",
+     "bad": true,
+     "why": "Ask Tom if he went. If he did, it’s a new provider."
+    },
+    {
+     "text": "UB-04: total $3,940.",
+     "bad": true,
+     "why": "That’s the building. Where’s the ER doctor’s own bill?"
+    },
+    {
+     "text": "Therapy note 06/24: “Goals met. Discharged.”",
+     "bad": true,
+     "why": "The bill stops on 05/31, so June’s bill is missing."
+    },
+    {
+     "text": "Therapy note 04/09: “First visit.”",
+     "bad": false,
+     "why": "The notes start where they should."
     }
    ]
   },
   {
    "type": "choose",
-   "title": "Sending records",
-   "prompt": "The case manager asks you to send Tom's hospital records to the demand writer. How?",
+   "title": "The page that isn’t his",
+   "prompt": "On page 7 of Tom’s file, there’s a page about Tina Baker. What do you send to your supervisor?",
    "points": 12,
    "options": [
     {
-     "text": "Through the firm's case system or secure shared folder",
+     "text": "“Page 7 of the Lakeshore file is another patient’s. I’ve stopped reading. It’s only in that PDF, and I haven’t shared it. What does the clinic want us to do?”",
      "best": true,
-     "feedback": "PHI stays in secure, approved channels."
+     "feedback": "What, where, how many copies, and what’s next. And nothing about Tina."
     },
     {
-     "text": "From your personal Gmail",
+     "text": "“Page 7 is about a Tina Baker. She’s pregnant! Should we tell Tom?”",
      "best": false,
-     "feedback": "Never send PHI from personal accounts."
+     "feedback": "Now you’ve shared the most private thing on the page."
     },
     {
-     "text": "As photos in a group chat",
+     "text": "“I found a wrong page, and I’ve deleted it. All good!”",
      "best": false,
-     "feedback": "Chats aren't secure and reach too many people."
+     "feedback": "The clinic decides what happens to it, and they’ll need to know that it happened."
     },
     {
-     "text": "Print and mail them to the writer's home",
+     "text": "Nothing. You put the page at the end of the file, where it doesn’t disturb anybody",
      "best": false,
-     "feedback": "Keep records in the firm's systems."
+     "feedback": "Then it goes out with the file, to the other side’s insurance company."
     }
    ]
   },
   {
    "type": "order",
-   "title": "The records workflow",
+   "title": "The envelope’s here",
    "prompt": "Put the steps in order.",
    "points": 14,
    "steps": [
-    "Confirm each provider and the dates of treatment with the client",
-    "Prepare the MEDLOR with the signed HIPAA authorization",
-    "Send the request and note the date sent",
-    "Calendar a follow-up date",
-    "Follow up until records and itemized bills arrive",
-    "Check what arrived covers every date of treatment, and upload it to the file"
+    "Name each page, and make a map: p. 1–3 ER note, p. 4 X-ray…",
+    "Check that it’s the right person, on every page",
+    "Count the pages, and compare them with the cover letter",
+    "Look for every page that’s mentioned, and isn’t there",
+    "Put the bill next to the notes, date by date",
+    "Write “complete: yes or no”, and ask for what’s missing"
    ],
-   "why": "Confirm, prepare, send, calendar, follow up, check and file."
+   "why": "What is it, whose is it, is it all here, does it match, and then you say so."
+  },
+  {
+   "type": "fields",
+   "title": "The bill against the notes",
+   "prompt": "Compare them, and answer.",
+   "points": 16,
+   "source": {
+    "title": "Tom Baker · Westside Physical Therapy",
+    "text": "NOTES: 04/09 · 04/11 · 04/18 · 04/25 · 04/30 (also: “04/23: patient called, can’t come”)\nBILL:\n04/09 · $220\n04/11 · $150\n04/16 · $220\n04/23 · missed visit fee · $60\n04/25 · $150\n04/30 · $220\nTotal on the bill: $1,020"
+   },
+   "fields": [
+    {
+     "label": "Which date has a charge for treatment, but no note? (MM/DD)",
+     "kind": "text",
+     "accept": [
+      "04/16",
+      "4/16",
+      "april 16"
+     ],
+     "why": "Ask for the note, or ask them to check the charge."
+    },
+    {
+     "label": "Which date has a note, but no charge? (MM/DD)",
+     "kind": "text",
+     "accept": [
+      "04/18",
+      "4/18",
+      "april 18"
+     ],
+     "why": "Ask if it was billed. It could turn up later."
+    },
+    {
+     "label": "How much was charged for a visit that he missed? ($)",
+     "kind": "money",
+     "accept": [
+      "60"
+     ],
+     "why": "It isn’t treatment. Show it to the attorney."
+    },
+    {
+     "label": "Add up the lines yourself. What’s the real total? ($)",
+     "kind": "money",
+     "accept": [
+      "1020"
+     ],
+     "why": "220 + 150 + 220 + 60 + 150 + 220. This time the clinic’s total is right, and now you know it."
+    },
+    {
+     "label": "How many visits have a note AND a charge?",
+     "kind": "number",
+     "accept": [
+      "4"
+     ],
+     "why": "04/09, 04/11, 04/25 and 04/30."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Which rule is it?",
+   "prompt": "It’s August 2027. TOM asked Lakeshore Hospital for his own records on August 2. On August 10, they write to him: “We need more time, because part of your file is in storage. We’ll finish by September 10.” What do you tell your supervisor?",
+   "points": 8,
+   "options": [
+    {
+     "text": "“They wrote within the 15 days, with a reason and a date. I’ve put September 10 on the list.”",
+     "best": true,
+     "feedback": "Right. It’s his own request, so it’s 15 calendar days, plus up to 30 more, once. August 17 plus 30 days is September 16."
+    },
+    {
+     "text": "“They’re late. The law says 15 days, and no more.”",
+     "best": false,
+     "feedback": "There’s one extension of up to 30 days, if they write in time, with a reason and a date."
+    },
+    {
+     "text": "“They always have 60 days.”",
+     "best": false,
+     "feedback": "Not any more. From July 19, 2027, it’s 15 calendar days, and one extension of up to 30."
+    },
+    {
+     "text": "“There’s no deadline for a patient’s own request.”",
+     "best": false,
+     "feedback": "There is, and it’s federal. It’s the firm’s own request that has no HIPAA clock."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Ask for what’s missing",
+   "prompt": "Write to Westside Physical Therapy about Tom Baker (born 09/14/1985). You need their note for April 16. And you want to know if April 18 was billed. Be short, and be nice.",
+   "points": 12,
+   "rubric": [
+    {
+     "criterion": "Who the patient is, with the birthday",
+     "points": 3,
+     "keywords": [
+      "tom baker",
+      "09/14/1985"
+     ]
+    },
+    {
+     "criterion": "The missing note",
+     "points": 3,
+     "keywords": [
+      "april 16",
+      "note"
+     ]
+    },
+    {
+     "criterion": "The visit that isn’t on the bill",
+     "points": 3,
+     "keywords": [
+      "april 18",
+      "bill"
+     ]
+    },
+    {
+     "criterion": "How to send it safely",
+     "points": 2,
+     "keywords": [
+      "portal"
+     ]
+    },
+    {
+     "criterion": "Thanks, and a person to call",
+     "points": 2,
+     "keywords": [
+      "thank",
+      "call"
+     ]
+    }
+   ],
+   "model": "Hi, it’s about Tom Baker, born 09/14/1985. Could you please send us your visit note for April 16? We have the charge, but not the note. And was April 18 billed? We have a note, and I don’t see it on the bill. Please send everything through our secure portal. If it’s easier, call me at 555-0114. Thank you!"
   }
  ],
  "lesson": "medical-records-specialist-training",

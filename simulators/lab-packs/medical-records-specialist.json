@@ -1,86 +1,101 @@
 {
  "title": "The Records Desk",
  "skill": "HIPAA, requests, timelines, red flags and bills",
- "minutes": 20,
+ "minutes": 28,
  "brief": "You're the medical records specialist at an injury firm in Phoenix, Arizona. Your client, Jane Rivera, was rear-ended on 09/03/2026. The at-fault driver's bodily injury limit is $25,000.",
  "tasks": [
   {
    "type": "sort",
-   "title": "HIPAA OK or violation?",
-   "prompt": "Sort each action.",
+   "title": "Safe, or not safe?",
+   "prompt": "Sort each thing that somebody did today.",
    "points": 12,
    "buckets": [
-    "OK",
-    "HIPAA problem"
+    "Fine",
+    "Stop: tell the firm, or don’t do it"
    ],
    "items": [
     {
-     "text": "Uploading Jane's MRI report to the firm's case system",
+     "text": "Uploading Jane’s MRI report to the firm’s case system",
      "bucket": 0,
-     "why": "Secure, approved system."
+     "why": "That’s where it lives."
     },
     {
-     "text": "Emailing her records from your personal Gmail",
+     "text": "Joining two records with a free PDF website",
      "bucket": 1,
-     "why": "Never use personal accounts for PHI."
+     "why": "The website now has her file. Use the firm’s own tool."
     },
     {
-     "text": "Sending a request with her signed HIPAA authorization attached",
+     "text": "Sending a request with her signed, unexpired authorization",
      "bucket": 0,
-     "why": "The authorization allows the release."
+     "why": "The form lets them send it."
     },
     {
-     "text": "Faxing records to a number you didn't double-check",
+     "text": "E-mailing a record to the wrong clinic, and writing “please ignore”",
      "bucket": 1,
-     "why": "Misdirected PHI is a common violation."
+     "why": "Tell the firm at once: what, who, when. The firm decides what’s next."
     },
     {
-     "text": "Discussing her diagnosis with a friend who also works at a law firm",
+     "text": "Using the patient’s own app, because she gave you her password",
      "bucket": 1,
-     "why": "Share only with people working the case."
+     "why": "It’s her login. She can send you what she finds."
     },
     {
-     "text": "Downloading records to your personal laptop to read offline",
+     "text": "Telling the case manager which clinic has the longest wait",
+     "bucket": 0,
+     "why": "That’s about a clinic, and it’s inside the team."
+    },
+    {
+     "text": "Posting: “Client with twins in a tiny town got hit by a truck!”",
      "bucket": 1,
-     "why": "No PHI on personal devices."
+     "why": "Somebody there knows who that is."
     }
    ]
   },
   {
    "type": "spot",
    "title": "Check the request",
-   "prompt": "Mark every problem before this request goes to Spine Chiropractic.",
+   "prompt": "Mark every problem before this goes to Spine Chiropractic. Today’s December 22, 2026. Jane’s accident was on September 3, 2026, and she was born on April 12, 1988.",
    "points": 14,
    "segments": [
     {
-     "text": "Patient: Jane Rivera, DOB 04/12/1988",
-     "bad": false,
-     "why": "Name and DOB included."
-    },
-    {
-     "text": "Dates of service: 09/03/2025 to present",
+     "text": "RE: Jane Rivera, DOB 04/21/1988",
      "bad": true,
-     "why": "Wrong year: the loss was 09/03/2026."
+     "why": "It’s 04/12. They won’t find her under this one."
     },
     {
-     "text": "Requesting: complete medical records",
-     "bad": true,
-     "why": "Also request the itemized bills."
-    },
-    {
-     "text": "Attached: MedLOR on firm letterhead",
+     "text": "Dates of service: 09/03/2026 to today",
      "bad": false,
-     "why": "Correct."
+     "why": "It starts on the day of the accident."
     },
     {
-     "text": "HIPAA authorization: signed by the client's sister",
+     "text": "Please send: complete medical records",
      "bad": true,
-     "why": "The client signs, unless a legal representative is documented."
+     "why": "The itemized bills are missing. That’s a second letter, and a second month."
     },
     {
-     "text": "Return to: records@firm-secure portal",
+     "text": "Attached: letter of representation",
      "bad": false,
-     "why": "Clear secure return."
+     "why": "Right."
+    },
+    {
+     "text": "Attached: authorization, signed 10/01/2025, good for one year",
+     "bad": true,
+     "why": "It ran out on October 1, 2026. Ask her for a new one."
+    },
+    {
+     "text": "Please send to: our secure portal",
+     "bad": false,
+     "why": "Clear, and safe."
+    },
+    {
+     "text": "Under federal law, you must answer us within 15 days.",
+     "bad": true,
+     "why": "That clock is for the patient’s own request, and from July 19, 2027. What applies here is a question for the attorney."
+    },
+    {
+     "text": "Fee over $50? Please call Mia first: 555-0114",
+     "bad": false,
+     "why": "That avoids a surprise."
     }
    ]
   },
@@ -116,45 +131,55 @@
   },
   {
    "type": "spot",
-   "title": "Spot the red flags",
-   "prompt": "Mark every red flag in these record notes.",
+   "title": "What needs a flag?",
+   "prompt": "Mark each line that the case manager should hear about. Jane’s accident was on September 3, 2026.",
    "points": 14,
    "segments": [
     {
-     "text": "ER 09/03: \"Patient denies prior back problems.\"",
+     "text": "ER 09/03, p. 3: “Neck and low back pain after rear-end collision.”",
      "bad": false,
-     "why": "On its own, fine."
+     "why": "That’s what the case is about."
     },
     {
-     "text": "Ortho 10/14: \"Chronic low back pain since 2022.\"",
+     "text": "Dr. Patel 10/14, p. 52: “Low back pain on and off since 2022.”",
      "bad": true,
-     "why": "Inconsistent with the ER history; possible pre-existing condition."
+     "why": "It was there before. The other side will read that line too."
     },
     {
-     "text": "Chiropractic: visits 09/08 to 09/15, then next visit 10/30.",
+     "text": "Chiropractor: visits to 09/15, p. 27. Next visit 10/30, p. 28.",
      "bad": true,
-     "why": "A six-week treatment gap."
+     "why": "44 days in between. Write the dates, and what happened meanwhile."
     },
     {
-     "text": "Ortho note references an MRI; no MRI report in the file.",
+     "text": "Chiropractor 11/02, p. 29: “Fell on the stairs at home last week.”",
      "bad": true,
-     "why": "Missing record: request it."
+     "why": "A second accident. The attorney needs to know today."
     },
     {
-     "text": "Pain Center 11/05: L4-L5 epidural steroid injection performed.",
+     "text": "Dr. Patel 10/14, p. 53: “Reviewed the X-ray from Oak Street Urgent Care.”",
+     "bad": true,
+     "why": "Nobody’s told us about that place. New record, and a new bill."
+    },
+    {
+     "text": "Pain Center 11/05, p. 71: “L4–L5 injection performed.”",
      "bad": false,
-     "why": "Documented treatment."
+     "why": "It’s treatment, and it’s documented."
+    },
+    {
+     "text": "Chiropractor 11/26, p. 46: “Pain 3/10. Discharged.”",
+     "bad": false,
+     "why": "Write it down, but it isn’t a flag."
     }
    ]
   },
   {
    "type": "fields",
-   "title": "Total the bills",
-   "prompt": "Answer from the bills.",
+   "title": "What’s billed, and what’s owed?",
+   "prompt": "Work it out from the list. It’s your note to the case manager.",
    "points": 16,
    "source": {
-    "title": "Bills received",
-    "text": "Metro ER $4,850\nSpine Chiropractic $6,720\nAdvanced Imaging (MRI) $2,400\nDr. Patel, Orthopedics $650\nValley Pain Center $3,900\nAt-fault BI limit: $25,000"
+    "title": "Jane Rivera · balances, December 22",
+    "text": "Metro ER: billed $4,850 · paid by health insurance $1,900 · taken off $1,450\nSpine Chiropractic: billed $6,720 · paid by health insurance $2,100 · taken off $1,900 · paid by Jane $120\nAdvanced Imaging: billed $2,400 · paid by health insurance $900 · taken off $1,500\nDr. Patel: billed $650 · paid by Jane $650\nValley Pain Center (on lien): billed $3,900 · nothing paid\nThe other driver’s policy: $25,000 for each person"
    },
    "fields": [
     {
@@ -166,19 +191,36 @@
      "why": "4,850 + 6,720 + 2,400 + 650 + 3,900."
     },
     {
-     "label": "Room left under the $25,000 limit ($)",
+     "label": "Still owed to Metro ER ($)",
+     "kind": "money",
+     "accept": [
+      "1500"
+     ],
+     "why": "4,850 – 1,900 – 1,450."
+    },
+    {
+     "label": "Still owed to everybody, all together ($)",
+     "kind": "money",
+     "accept": [
+      "8000"
+     ],
+     "why": "1,500 + 2,600 + 0 + 0 + 3,900."
+    },
+    {
+     "label": "Her health insurance has paid, in total ($)",
+     "kind": "money",
+     "accept": [
+      "4900"
+     ],
+     "why": "1,900 + 2,100 + 900. They may ask for it back at the end."
+    },
+    {
+     "label": "Billed is how far under the policy limit? ($)",
      "kind": "money",
      "accept": [
       "6480"
      ],
-     "why": "$25,000 − $18,520."
-    },
-    {
-     "label": "Should you flag this to the case manager now? (yes/no)",
-     "accept": [
-      "yes"
-     ],
-     "why": "Bills are already over 70% of the limit, and treatment may continue."
+     "why": "25,000 – 18,520. She may still need treatment, so tell the case manager now."
     }
    ]
   },
@@ -210,6 +252,94 @@
     }
    ],
    "why": "Review records in order of importance."
+  },
+  {
+   "type": "choose",
+   "title": "Done, or maybe?",
+   "prompt": "The note says: “If PT fails, consider ESI at L4–L5. Discussed risks. RTC 4 wks.” Which line belongs in your summary?",
+   "points": 8,
+   "options": [
+    {
+     "text": "“Doctor may consider an injection at L4–L5, if therapy doesn’t help (p. 52)”",
+     "best": true,
+     "feedback": "Right. It’s a maybe, it has the condition, and it has a page."
+    },
+    {
+     "text": "“Had an injection at L4–L5 on October 14 (p. 52)”",
+     "best": false,
+     "feedback": "Nobody’s touched her. “Consider” isn’t “performed”."
+    },
+    {
+     "text": "“Needs an injection because of the crash (p. 52)”",
+     "best": false,
+     "feedback": "The note doesn’t say “needs”, and it says nothing about the cause."
+    },
+    {
+     "text": "“Injection discussed”",
+     "best": false,
+     "feedback": "Better. But where does it say that, and when would they do it?"
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write the gap note",
+   "prompt": "Jane didn’t go to the chiropractor after September 15 (p. 27) until October 30 (p. 28). In between, she had an MRI on September 29 and saw Dr. Patel on October 14. Nobody wrote down a reason. Write the note for the case manager: dates, days, what happened in between, the reason, and the next step.",
+   "points": 14,
+   "rubric": [
+    {
+     "criterion": "Both dates of the gap",
+     "points": 3,
+     "keywords": [
+      "september 15",
+      "october 30"
+     ]
+    },
+    {
+     "criterion": "How many days",
+     "points": 2,
+     "keywords": [
+      "44",
+      "days"
+     ]
+    },
+    {
+     "criterion": "What happened in between",
+     "points": 3,
+     "keywords": [
+      "mri",
+      "patel"
+     ]
+    },
+    {
+     "criterion": "No reason found in the record",
+     "points": 2,
+     "keywords": [
+      "no reason"
+     ]
+    },
+    {
+     "criterion": "A next step",
+     "points": 3,
+     "keywords": [
+      "ask",
+      "call",
+      "request",
+      "check with"
+     ]
+    },
+    {
+     "criterion": "The pages",
+     "points": 1,
+     "keywords": [
+      "p. 27",
+      "pp. 27",
+      "page 27",
+      "p. 28"
+     ]
+    }
+   ],
+   "model": "GAP: no chiropractic visits between September 15 and October 30, 2026, 44 days in between (pp. 27–28). In between she had an MRI on September 29, and she saw Dr. Patel on October 14. No reason found in the record. Next step: please ask Jane about it, and I’ll call the clinic today to check with them if any notes are missing."
   }
  ],
  "lesson": "medical-records-specialist",

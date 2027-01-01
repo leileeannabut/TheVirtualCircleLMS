@@ -1,14 +1,14 @@
 {
  "title": "The Admin Command Center",
  "skill": "Data entry, files, email triage, privilege and research",
- "minutes": 20,
+ "minutes": 25,
  "brief": "You're the EA to Maria Chen, CEO of Brightline Health in Boston (Eastern time). You manage her inbox with delegated access, her shared drive and her research requests.",
  "tasks": [
   {
    "type": "spot",
    "title": "Data entry check",
    "prompt": "Compare the CRM entry with the business card. Mark every error.",
-   "points": 14,
+   "points": 13,
    "source": {
     "title": "Business card",
     "text": "Dr. Lena Ortiz · Chief Medical Officer · Northside Clinics · (617) 555-0193 · lortiz@northsideclinics.com · Boston, MA"
@@ -45,7 +45,7 @@
    "type": "fields",
    "title": "Name the files",
    "prompt": "Use Client_DocumentType_YYYY-MM-DD_vX. Type each name with no extension.",
-   "points": 14,
+   "points": 13,
    "source": {
     "title": "Files",
     "text": "1. Northside Clinics services agreement, second draft, dated March 4, 2026\n2. Acme partnership proposal, final version, dated February 27, 2026"
@@ -72,10 +72,54 @@
    ]
   },
   {
+   "type": "fields",
+   "title": "The last day to say no",
+   "prompt": "Read the two contracts. Work out the real last day, and what it’s worth. Type dates like this: 2026-03-31.",
+   "points": 13,
+   "source": {
+    "title": "Two contracts",
+    "text": "1. Copier: $310 a month. Ends September 30, 2026. Renews for 12 months, unless we write to them at least 60 days before the end.\n2. Plants: $85 a month. Ends June 30, 2026. Renews for 12 months, unless we write to them at least 30 days before the end."
+   },
+   "fields": [
+    {
+     "label": "Copier: the last day to say no",
+     "kind": "date",
+     "accept": [
+      "2026-08-01"
+     ],
+     "why": "60 days before September 30 is August 1. Put it in the calendar, and a reminder a month before."
+    },
+    {
+     "label": "Copier: what a missed day costs, for the year",
+     "kind": "money",
+     "accept": [
+      "3720"
+     ],
+     "why": "12 × $310 = $3,720."
+    },
+    {
+     "label": "Plants: the last day to say no",
+     "kind": "date",
+     "accept": [
+      "2026-05-31"
+     ],
+     "why": "30 days before June 30 is May 31."
+    },
+    {
+     "label": "Plants: what a missed day costs, for the year",
+     "kind": "money",
+     "accept": [
+      "1020"
+     ],
+     "why": "12 × $85 = $1,020."
+    }
+   ]
+  },
+  {
    "type": "sort",
    "title": "Triage by tier",
    "prompt": "Sort each email.",
-   "points": 14,
+   "points": 13,
    "buckets": [
     "Tier 1: notify now",
     "Tier 2: draft in 2 to 4 hours",
@@ -118,7 +162,7 @@
    "type": "choose",
    "title": "A privileged email",
    "prompt": "Outside counsel emails Maria legal advice about a dispute, marked \"Privileged & Confidential\". A vendor in the thread asks you to forward it to them.",
-   "points": 14,
+   "points": 12,
    "options": [
     {
      "text": "Don't forward it; tell Maria, and let counsel decide what can be shared",
@@ -149,12 +193,11 @@
    "points": 12,
    "fields": [
     {
-     "label": "The exact phrase executive retreat, but not wedding",
+     "label": "In Google: the exact phrase executive retreat, without wedding",
      "accept": [
-      "\"executive retreat\" -wedding",
-      "\"executive retreat\" NOT wedding"
+      "\"executive retreat\" -wedding"
      ],
-     "why": "Quotes for the phrase; minus (or NOT) excludes.",
+     "why": "Quotes for the phrase, and a minus sign (no space after it) to take a word out. Google doesn’t use NOT.",
      "kind": "exact"
     },
     {
@@ -198,7 +241,7 @@
    "type": "write",
    "title": "Morning briefing",
    "prompt": "Write Maria's morning email briefing.",
-   "points": 20,
+   "points": 12,
    "minWords": 35,
    "context": "Overnight: 2 client escalations (you drafted replies), a vendor contract awaiting her approval that expires Friday, a media request from Business Today due tomorrow, 3 meeting confirmations secured, and Finance flagged an $8,450 payment discrepancy.",
    "model": "Good morning, Maria. Needs you: 1. Vendor contract approval, expires Friday. 2. Business Today media request, deadline tomorrow; shall I route it to communications? 3. Finance flagged an $8,450 payment discrepancy. Ready for review: replies drafted for 2 client escalations. Done: 3 meetings confirmed.",

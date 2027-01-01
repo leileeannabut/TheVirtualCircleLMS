@@ -1,14 +1,14 @@
 {
  "title": "Losses, Appeals and Updates",
  "skill": "Mass tort process, evidence and accuracy",
- "minutes": 20,
- "brief": "You support a mass tort team handling many plaintiffs in several litigations.",
+ "minutes": 25,
+ "brief": "You’re the assistant to Dana, a mass tort attorney in Texas. You look after clients in several different cases, and some of the news is hard. Everybody here is made up.",
  "tasks": [
   {
    "type": "order",
    "title": "The process",
    "prompt": "Put the steps in order.",
-   "points": 18,
+   "points": 10,
    "steps": [
     "Judgment or order entered",
     "Appeal deadline calendared the same day",
@@ -22,67 +22,81 @@
   },
   {
    "type": "sort",
-   "title": "Which litigation?",
-   "prompt": "Sort each item.",
-   "points": 18,
+   "title": "Which door?",
+   "prompt": "Six people call. Sort each one by where the claim usually starts.",
+   "points": 12,
    "buckets": [
-    "Product or drug",
-    "Environmental or exposure",
-    "Abuse"
+    "A court case",
+    "A trust, a program or an agency"
    ],
    "items": [
     {
-     "text": "Zantac",
+     "text": "A hernia mesh that had to be taken out",
      "bucket": 0,
-     "why": "Drug."
+     "why": "Many of these are in federal court, in an MDL."
     },
     {
-     "text": "Hernia mesh",
+     "text": "A baby who was ill after a routine vaccine",
+     "bucket": 1,
+     "why": "Most go to the Vaccine Injury Compensation Program first."
+    },
+    {
+     "text": "A port catheter that broke",
      "bucket": 0,
-     "why": "Medical device."
+     "why": "There’s an MDL in Arizona."
     },
     {
-     "text": "AFFF firefighting foam",
+     "text": "A shipyard worker. The asbestos company went bankrupt years ago",
      "bucket": 1,
-     "why": "Exposure."
+     "why": "The company may have left a trust."
     },
     {
-     "text": "Asbestos",
+     "text": "A Marine’s claim about the water at Camp Lejeune",
      "bucket": 1,
-     "why": "Exposure."
+     "why": "The Navy had to get a claim first. New claims are closed now, so the attorney looks at it."
     },
     {
-     "text": "Clergy abuse",
-     "bucket": 2,
-     "why": "Abuse claims."
+     "text": "A woman who was hurt by a coach at her school",
+     "bucket": 0,
+     "why": "Often a state court. Privacy first."
     }
    ]
   },
   {
    "type": "spot",
-   "title": "Check for accuracy",
-   "prompt": "Mark every line that's wrong or risky.",
-   "points": 22,
+   "title": "Check the update before it goes",
+   "prompt": "This is a draft for clients after one bellwether trial was lost. The order covers one plaintiff. Mark every line that’s wrong or risky.",
+   "points": 12,
    "segments": [
     {
-     "text": "\"The first bellwether ended in a defense verdict.\"",
+     "text": "“The first bellwether trial ended with a verdict for the defense.”",
      "bad": false,
-     "why": "Honest fact."
+     "why": "It’s an honest fact."
     },
     {
-     "text": "\"Don't worry, we'll definitely win yours.\"",
+     "text": "“Don’t worry, we’ll definitely win yours.”",
      "bad": true,
-     "why": "Never predict outcomes."
+     "why": "Never predict."
     },
     {
-     "text": "\"Your case is still active.\"",
+     "text": "“It was one person’s case. Yours has its own facts.”",
      "bad": false,
-     "why": "Accurate."
+     "why": "True, and you’ve checked who it covers."
     },
     {
-     "text": "\"The other side cheated, so this doesn't count.\"",
+     "text": "“The jury didn’t understand the science.”",
      "bad": true,
-     "why": "Speculation and unprofessional."
+     "why": "That’s a guess, and it’s unprofessional."
+    },
+    {
+     "text": "“There’ll be a settlement by the summer.”",
+     "bad": true,
+     "why": "Nobody knows that."
+    },
+    {
+     "text": "“We’ll write again by the 15th, even if there’s no news.”",
+     "bad": false,
+     "why": "It’s a promise that you can keep."
     }
    ]
   },
@@ -90,7 +104,7 @@
    "type": "choose",
    "title": "What do you do?",
    "prompt": "A judgment against one plaintiff was entered today. What do you do first?",
-   "points": 20,
+   "points": 10,
    "options": [
     {
      "text": "Calendar the appeal and post-trial motion deadlines with reminders and tell the attorney",
@@ -118,7 +132,7 @@
    "type": "match",
    "title": "Key terms",
    "prompt": "Match each term.",
-   "points": 22,
+   "points": 10,
    "pairs": [
     {
      "left": "MDL",
@@ -135,6 +149,10 @@
     {
      "left": "Settlement administrator",
      "right": "Manages claims and payments in a settlement program"
+    },
+    {
+     "left": "Remand",
+     "right": "A higher court sends the case back, with instructions"
     }
    ],
    "why": "The vocabulary of mass torts."
@@ -142,24 +160,36 @@
   {
    "type": "fields",
    "title": "Appeal deadline",
-   "prompt": "Example rule: the notice of appeal is due 30 days after judgment is entered. Enter each date as YYYY-MM-DD.",
-   "points": 20,
+   "prompt": "Use the federal rules on the sheet. Enter each date as YYYY-MM-DD.",
+   "points": 14,
+   "source": {
+    "title": "Rule sheet",
+    "text": "Nobody’s the government: 30 days after judgment is entered.\nThe United States is a party: 60 days.\nIf the last day is a weekend or a holiday: the next day that the court’s open.\n\nCase A, against a company: signed June 8, 2026. Entered Wednesday, June 10, 2026.\nCase B, against the United States: entered Wednesday, June 10, 2026.\nCase C, against a company: entered Monday, August 3, 2026."
+   },
    "fields": [
     {
-     "label": "Judgment entered 06/10/2026: last day to appeal",
+     "label": "Case A: last day to appeal",
      "kind": "date",
      "accept": [
       "2026-07-10"
      ],
-     "why": "June 10 + 30 days."
+     "why": "June 10 + 30 days. It’s a Friday."
     },
     {
-     "label": "Judgment entered 08/03/2026: last day to appeal",
+     "label": "Case B: last day to appeal",
+     "kind": "date",
+     "accept": [
+      "2026-08-10"
+     ],
+     "why": "Day 60 is August 9, a Sunday. So it’s Monday."
+    },
+    {
+     "label": "Case C: last day to appeal",
      "kind": "date",
      "accept": [
       "2026-09-02"
      ],
-     "why": "August 3 + 30 days."
+     "why": "August 3 + 30 days. It’s a Wednesday."
     }
    ]
   },
@@ -167,7 +197,7 @@
    "type": "choose",
    "title": "A daughter calls",
    "prompt": "A caller says her father, your client, died last week. What do you do first?",
-   "points": 20,
+   "points": 10,
    "options": [
     {
      "text": "Ask her to sign his forms",
@@ -177,10 +207,10 @@
     {
      "text": "Tell her where the case stands",
      "best": false,
-     "feedback": "You can't share the case until her authority is confirmed."
+     "feedback": "You can’t share the case until her authority is confirmed."
     },
     {
-     "text": "Say you're sorry, take the date of death and her details, and tell the attorney today",
+     "text": "Say you’re sorry, take the date of death and her details, and tell the attorney today",
      "best": true,
      "feedback": "Deadlines may run from the date of death, so the attorney needs it today."
     },
@@ -190,6 +220,42 @@
      "feedback": "The claim may continue."
     }
    ]
+  },
+  {
+   "type": "write",
+   "title": "Tell Dana about Elena’s call",
+   "prompt": "Write the note to Dana. Elena called on Friday at 11:57 PM, Manila time. Her father, Mr. Ortiz, died on Tuesday. She and her brother Daniel both want to sign. The offer runs out in 20 days. You told her nothing about the offer. Say what you don’t know, and ask for something.",
+   "points": 22,
+   "rubric": [
+    {
+     "criterion": "Who called, who died, and when",
+     "points": 7,
+     "keywords": [
+      "elena",
+      "ortiz",
+      "tuesday"
+     ]
+    },
+    {
+     "criterion": "Who wants to sign, and what you don’t know yet",
+     "points": 8,
+     "keywords": [
+      "daniel",
+      "both",
+      "authority"
+     ]
+    },
+    {
+     "criterion": "The deadline, what you didn’t share, and what you need",
+     "points": 7,
+     "keywords": [
+      "20 days",
+      "nothing",
+      "could you"
+     ]
+    }
+   ],
+   "model": "Hi Dana, Elena Ortiz called on Friday at 11:57 PM, my time. I’m sorry to say that Mr. Ortiz died on Tuesday, at home. Elena and her brother Daniel both want to sign for him. I don’t know yet who has the authority, and nobody has sent the court’s paper. The offer runs out in 20 days. I told her nothing about it. Could you call her on Monday, after 5 PM?"
   }
  ],
  "lesson": "mass-tort-training-day-5",

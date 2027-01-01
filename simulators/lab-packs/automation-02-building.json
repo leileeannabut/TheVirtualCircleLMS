@@ -144,30 +144,47 @@
    ]
   },
   {
-   "type": "choose",
-   "title": "The double",
-   "prompt": "One family got two welcome emails. The forms said \"Ana Lee\" and \"Anna Lee\", with the same email address. What's the best fix?",
+   "type": "fields",
+   "title": "Will the free plan do?",
+   "prompt": "A gym wants a welcome workflow. Work out if this made-up plan is big enough.",
    "points": 10,
-   "options": [
+   "source": {
+    "title": "The count",
+    "text": "Sign-ups: 60 a month, about 2 a day\nSteps for each: 4 (search, add a row, email, tell the coach)\nThe plan: 200 a month, and it counts every step"
+   },
+   "fields": [
     {
-     "text": "Search by first name only",
-     "best": false,
-     "feedback": "Many people share a first name."
+     "label": "Steps that you need in a month",
+     "kind": "number",
+     "accept": [
+      "240"
+     ],
+     "why": "60 x 4."
     },
     {
-     "text": "Search by email address before adding a row",
-     "best": true,
-     "feedback": "The address is the same, even if the name isn't."
+     "label": "Is the plan big enough? Yes or no",
+     "kind": "text",
+     "accept": [
+      "No"
+     ],
+     "why": "You need 240, and you’ve got 200."
     },
     {
-     "text": "Delete doubles by hand every Friday",
-     "best": false,
-     "feedback": "They've already got two emails."
+     "label": "How many sign-ups before it stops?",
+     "kind": "number",
+     "accept": [
+      "50"
+     ],
+     "why": "200 / 4."
     },
     {
-     "text": "Ask families to spell carefully",
-     "best": false,
-     "feedback": "They won't."
+     "label": "On about which day of the month does it stop?",
+     "kind": "number",
+     "accept": [
+      "25",
+      "25th"
+     ],
+     "why": "50 sign-ups, at 2 a day."
     }
    ]
   },

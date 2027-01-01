@@ -1,43 +1,43 @@
 {
  "title": "Records and Bills from MyChart",
  "skill": "Formal copies and itemized bills in MyChart",
- "minutes": 15,
+ "minutes": 22,
  "brief": "Your client, Jane Rivera, was hurt on 09/03/2026 and is still treating at a health system that uses MyChart. She's on a call with you and has given consent.",
  "tasks": [
   {
    "type": "order",
    "title": "Request a formal copy",
    "prompt": "Put the steps in order.",
-   "points": 25,
+   "points": 10,
    "steps": [
-    "Log in and open the menu",
-    "Find the Sharing Hub and choose \"Yourself\"",
-    "Click Request a formal copy and set the dates",
-    "Choose All Records",
-    "Continue, agree to the terms and send the request",
-    "Later: Document Center › Requested Records › download"
+    "The client signs in and shares her screen",
+    "Find the place where records are requested",
+    "Choose a formal copy, for herself, with the right dates",
+    "Choose all records",
+    "She reads the terms, agrees and sends it",
+    "Later: go back, download it and open it"
    ],
-   "why": "Request now, download when it's ready."
+   "why": "Ask now, and go back for it when it’s ready. The buttons move; the order doesn’t."
   },
   {
    "type": "order",
    "title": "Get the itemized bill",
    "prompt": "Put the steps in order.",
-   "points": 25,
+   "points": 10,
    "steps": [
-    "Open Billing Summary",
-    "Choose the bill and click View Balance Details",
-    "Open the Documents tab and click Get New Itemized Bill",
-    "Set the dates and click Generate",
-    "View the itemized bill PDF, review and save"
+    "The client opens the billing part of the portal",
+    "Choose the right account and open its details",
+    "Look for documents, and ask for an itemized bill",
+    "Set the dates from the day she was hurt",
+    "Open the PDF, check every line and save it"
    ],
-   "why": "The MyChart billing flow."
+   "why": "The short bill only shows what’s owed. Keep going until you’ve got every line."
   },
   {
    "type": "choose",
    "title": "Date range",
    "prompt": "Jane is still treating. Which date range do you request?",
-   "points": 20,
+   "points": 10,
    "options": [
     {
      "text": "09/03/2026 to today",
@@ -65,7 +65,7 @@
    "type": "spot",
    "title": "Check the bill",
    "prompt": "Mark every line that needs attention.",
-   "points": 30,
+   "points": 14,
    "segments": [
     {
      "text": "09/03/2026 · ED visit level 4 · $2,900.00",
@@ -98,7 +98,7 @@
    "type": "fields",
    "title": "Read the itemized bill",
    "prompt": "Jane was hurt on 09/03/2026. Work out the numbers.",
-   "points": 25,
+   "points": 14,
    "source": {
     "title": "From the file",
     "text": "08/15/2026 Office visit: $240.00\n09/03/2026 Emergency visit: $2,900.00\n10/20/2026 MRI lumbar: $1,200.00\nInsurance paid: $1,800.00\nAdjustment: $1,130.00"
@@ -134,10 +134,93 @@
    ]
   },
   {
+   "type": "fields",
+   "title": "Marco’s bill",
+   "prompt": "Marco was hurt on 06/10/2026. Get your ruler.",
+   "points": 16,
+   "source": {
+    "title": "The itemized bill",
+    "text": "05/02/2026 Flu shot: $45.00\n06/10/2026 Emergency visit: $1,250.00\n06/10/2026 X-ray, wrist: $310.00\n06/10/2026 X-ray, wrist: $310.00\n06/24/2026 Follow-up visit: $120.00\nInsurance paid: $900.00\nAdjustment: $435.00"
+   },
+   "fields": [
+    {
+     "label": "Total charges",
+     "kind": "money",
+     "accept": [
+      "2035"
+     ],
+     "why": "45 + 1,250 + 310 + 310 + 120."
+    },
+    {
+     "label": "Charges from the accident on",
+     "kind": "money",
+     "accept": [
+      "1990"
+     ],
+     "why": "Leave out the flu shot, and flag it."
+    },
+    {
+     "label": "How much should you ask about, because it’s there twice?",
+     "kind": "money",
+     "accept": [
+      "310"
+     ],
+     "why": "The same X-ray, on the same day."
+    },
+    {
+     "label": "Balance",
+     "kind": "money",
+     "accept": [
+      "700"
+     ],
+     "why": "2,035 − 900 − 435."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Two lines to flag",
+   "prompt": "Write to Ms. Harper about Marco’s bill. Say what you see, what you don’t know, and what you’d like to do.",
+   "points": 16,
+   "minWords": 30,
+   "context": "Marco was hurt on June 10. The bill has a flu shot on May 2 ($45), and the same wrist X-ray twice on June 10 ($310 each). You don’t know if the second X-ray is real. From the accident on, the charges are $1,990.",
+   "model": "Hi Ms. Harper, I’ve checked Marco’s bill, and I’ve flagged two lines. There’s a flu shot on May 2, $45. It’s before the accident, so I’ve left it out. And the wrist X-ray is there twice on June 10, $310 each. I don’t know if it’s a second X-ray or a mistake. The charges from the accident on are $1,990, or $1,680 if it’s a mistake. Shall I ask the billing office?",
+   "rubric": [
+    {
+     "criterion": "The flu shot: date, and left out",
+     "points": 5,
+     "keywords": [
+      "may",
+      "45",
+      "before"
+     ]
+    },
+    {
+     "criterion": "The X-ray that’s there twice",
+     "points": 6,
+     "keywords": [
+      "twice",
+      "310",
+      "x-ray"
+     ]
+    },
+    {
+     "criterion": "What you don’t know, and what you’ll ask",
+     "points": 5,
+     "keywords": [
+      "shall i",
+      "ask",
+      "billing",
+      "?"
+     ]
+    }
+   ]
+  },
+  {
    "type": "choose",
    "title": "\"Can I just text you my password?\"",
    "prompt": "Jane is busy and offers to text you her MyChart password. What do you say?",
-   "points": 20,
+   "points": 10,
    "options": [
     {
      "text": "\"Thanks, but please keep that private. Let's find ten minutes when you can sign in and share your screen.\"",

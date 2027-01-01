@@ -155,30 +155,48 @@
    ]
   },
   {
-   "type": "choose",
-   "title": "What to do first?",
-   "prompt": "Which one do you build first?",
+   "type": "fields",
+   "title": "Price the build",
+   "prompt": "Work out the price for lesson reminders. Every number here is made up.",
    "points": 10,
-   "options": [
+   "source": {
+    "title": "Your plan",
+    "text": "Map: 1 hour\nBuild: 4 hours\nTest: 2 hours\nHandover: 1 hour\nAdd a quarter for surprises\nYour rate: $14 an hour\nCare: 90 minutes a month"
+   },
+   "fields": [
     {
-     "text": "The yearly tax folder",
-     "best": false,
-     "feedback": "Once a year never pays back."
+     "label": "Hours, before surprises",
+     "kind": "number",
+     "accept": [
+      "8"
+     ],
+     "why": "1 + 4 + 2 + 1. Testing and the handover count, too."
     },
     {
-     "text": "Refund decisions",
-     "best": false,
-     "feedback": "They depend on judgment."
+     "label": "Hours, with a quarter added",
+     "kind": "number",
+     "accept": [
+      "10"
+     ],
+     "why": "8 + 2."
     },
     {
-     "text": "Welcome emails: 25 a week, always the same, easy to correct",
-     "best": true,
-     "feedback": "Four yeses."
+     "label": "Price for the build, in dollars",
+     "kind": "number",
+     "accept": [
+      "140",
+      "$140"
+     ],
+     "why": "10 x $14."
     },
     {
-     "text": "Everything at once",
-     "best": false,
-     "feedback": "You won't know what broke."
+     "label": "Care each month, in dollars",
+     "kind": "number",
+     "accept": [
+      "21",
+      "$21"
+     ],
+     "why": "1.5 hours x $14."
     }
    ]
   },

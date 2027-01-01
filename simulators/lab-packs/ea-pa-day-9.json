@@ -1,45 +1,52 @@
 {
  "title": "Events, CLE and Reputation",
- "skill": "Event registration, CLE tracking, HR discretion and brand stewardship",
- "minutes": 20,
- "brief": "You're the EA to attorney James Hale, managing partner at Hale & Ortiz in Los Angeles (Pacific time). You run the firm's webinars, his CLE tracking and some HR support.",
+ "skill": "Running events, CLE hours, memberships, reputation and HR discretion",
+ "minutes": 35,
+ "brief": "You're the EA to attorney James Hale, managing partner at Hale & Ortiz in Los Angeles (Pacific time). You run the firm's online events, his CLE hours, his memberships and some HR support.",
  "tasks": [
   {
    "type": "order",
-   "title": "Registration workflow",
-   "prompt": "Put the phases in order.",
-   "points": 12,
+   "title": "Work back from the day",
+   "prompt": "The firm's online talk is on April 22. Put the steps in order, from first to last.",
+   "points": 10,
    "steps": [
-    "Planning and intake",
-    "Registration system setup",
-    "Promotion and outreach",
-    "Monitoring and payment reconciliation",
-    "Pre-event confirmations and logistics",
-    "Day-of operations",
-    "Post-event processing and compliance"
+    "Get a yes on the date, the budget and what \"went well\" means",
+    "Open the sign-up page, and turn on payments",
+    "Practice with everybody who's got a job on the day",
+    "Send the reminder, after you've pressed the link yourself",
+    "Log in an hour early, and test the sound",
+    "Send certificates and a six-line report"
    ],
-   "why": "The 7-phase registration workflow."
+   "why": "Decide, open, practice, remind, run, and then finish it properly."
   },
   {
    "type": "fields",
-   "title": "Reconcile",
-   "prompt": "Answer from the numbers.",
+   "title": "Who hasn't paid?",
+   "prompt": "Match the money to the people. Read the notes, and not just the totals.",
    "points": 14,
    "source": {
-    "title": "Webinar",
-    "text": "Seats: 120 · Price: $49\nRegistrations: 126\nPayments received: 118"
+    "title": "Online talk · $49 a seat · 120 seats",
+    "text": "Signed up: 126 people\nMoney in the bank: $5,880\n\nNotes from the payment list:\n· Diaz & Co. paid $245 in one payment, for 5 people who are on the list\n· Rosa Diaz paid twice\n· Ben Ito paid twice"
    },
    "fields": [
     {
-     "label": "How many registrations are over capacity?",
+     "label": "How many seats does the money cover?",
      "kind": "number",
      "accept": [
-      "6"
+      "120"
      ],
-     "why": "126 − 120."
+     "why": "$5,880 ÷ $49."
     },
     {
-     "label": "How many registrations are unpaid?",
+     "label": "How many different people have paid?",
+     "kind": "number",
+     "accept": [
+      "118"
+     ],
+     "why": "120 minus the 2 that were paid twice."
+    },
+    {
+     "label": "How many people still haven't paid?",
      "kind": "number",
      "accept": [
       "8"
@@ -47,27 +54,27 @@
      "why": "126 − 118."
     },
     {
-     "label": "Revenue received so far ($)",
+     "label": "How much do you give back in all ($)?",
      "kind": "money",
      "accept": [
-      "5782"
+      "98"
      ],
-     "why": "118 × $49 = $5,782."
+     "why": "2 × $49."
     }
    ]
   },
   {
    "type": "fields",
    "title": "Read the CLE tracker",
-   "prompt": "Answer from James's tracker.",
+   "prompt": "Work out what James still has to do. The hours below are for practice: for a real lawyer, check the state bar's page.",
    "points": 14,
    "source": {
     "title": "CLE tracker · James Hale",
-    "text": "Requirement this period: 25 hours total, including 4 ethics hours\nCompleted: Ethics in Client Funds, 1.0 ethics · Trial Tech Update, 3.0 general · Settlement Strategy, 6.5 general · AI and Confidentiality, 2.0 ethics"
+    "text": "Needed this period: 25 hours in all, with at least 4 of ethics\nSelf-study: no more than 12.5 can count\n\nDone so far:\nEthics in Client Funds · 1.0 ethics · live\nTrial Tech Update · 3.0 general · live\nSettlement Strategy · 6.5 general · self-study\nAI and Confidentiality · 2.0 ethics · live"
    },
    "fields": [
     {
-     "label": "Total hours completed",
+     "label": "Total hours done",
      "kind": "number",
      "accept": [
       "12.5"
@@ -75,170 +82,218 @@
      "why": "1 + 3 + 6.5 + 2."
     },
     {
-     "label": "Ethics hours still needed",
-     "kind": "number",
-     "accept": [
-      "1"
-     ],
-     "why": "4 required − 3 completed."
-    },
-    {
-     "label": "Total hours still needed",
+     "label": "Total hours still to do",
      "kind": "number",
      "accept": [
       "12.5"
      ],
      "why": "25 − 12.5."
-    }
-   ]
-  },
-  {
-   "type": "sort",
-   "title": "HR: yours or not?",
-   "prompt": "Sort each request.",
-   "points": 12,
-   "buckets": [
-    "You can do it",
-    "Not your role"
-   ],
-   "items": [
-    {
-     "text": "Schedule three interviews for the paralegal role",
-     "bucket": 0,
-     "why": "Scheduling support."
     },
     {
-     "text": "Tell a colleague what the new associate earns",
-     "bucket": 1,
-     "why": "Salary is confidential."
+     "label": "Ethics hours still to do",
+     "kind": "number",
+     "accept": [
+      "1"
+     ],
+     "why": "4 − 3."
     },
     {
-     "text": "Collect onboarding documents from a new hire",
-     "bucket": 0,
-     "why": "Documentation support."
-    },
-    {
-     "text": "Decide whether a complaint is valid",
-     "bucket": 1,
-     "why": "HR's decision."
-    },
-    {
-     "text": "Book the team's harassment-prevention training",
-     "bucket": 0,
-     "why": "Training logistics."
-    },
-    {
-     "text": "Open a performance file you don't need, out of curiosity",
-     "bucket": 1,
-     "why": "Need-to-know only."
-    }
-   ]
-  },
-  {
-   "type": "choose",
-   "title": "The salary sleuth",
-   "prompt": "A coworker asks: \"You do the payroll emails. Did Mark get a bigger raise than me?\"",
-   "points": 12,
-   "options": [
-    {
-     "text": "\"I'm not able to discuss anyone's pay. HR can walk you through how raises are decided.\"",
-     "best": true,
-     "feedback": "Kind, firm, and points to the right place."
-    },
-    {
-     "text": "\"Yes, a bit more.\"",
-     "best": false,
-     "feedback": "A serious confidentiality breach."
-    },
-    {
-     "text": "\"I can't say, but you should ask for more.\"",
-     "best": false,
-     "feedback": "Hints are still disclosures."
-    },
-    {
-     "text": "Ignore the question",
-     "best": false,
-     "feedback": "Answer politely and redirect."
+     "label": "How many MORE self-study hours can count?",
+     "kind": "number",
+     "accept": [
+      "6"
+     ],
+     "why": "12.5 − 6.5."
     }
    ]
   },
   {
    "type": "spot",
-   "title": "Reputation check",
-   "prompt": "Mark every problem in this invite before it goes out under James's name.",
-   "points": 14,
+   "title": "Check the invitation",
+   "prompt": "It goes out under James's name today. Mark every problem.",
+   "points": 12,
    "segments": [
     {
      "text": "Subject: Your Invited to Our Spring Client Breakfast",
      "bad": true,
-     "why": "\"You're\", not \"Your\". One typo can create a \"horns\" effect."
+     "why": "\"You're\". One small mistake, and they wonder about the big things."
     },
     {
-     "text": "Thursday, April 9, 8:00 AM PT, at the Biltmore",
+     "text": "Thursday, April 8, 2027, 8:00 AM PT, at the Harbor Hotel, 200 Main Street",
      "bad": false,
-     "why": "Clear date, time and zone."
+     "why": "The day, the time, the zone and the place."
     },
     {
      "text": "Hosted by James Hale, Managing Partner",
      "bad": false,
-     "why": "Correct title."
+     "why": "Right name, right title."
     },
     {
-     "text": "RSVP to james.hale.personal@gmail.com",
+     "text": "RSVP to jameshale.home@example.com",
      "bad": true,
-     "why": "Use the firm's address, not a personal one."
+     "why": "Use the firm's address, and not his private one."
     },
     {
-     "text": "We'll be discussing our big win in the Ortega case!",
+     "text": "We'll be talking about our big win for the Ortega family!",
      "bad": true,
-     "why": "Client matters need approval before they're publicized."
+     "why": "A client's case. It needs a yes from the client and from James first."
+    },
+    {
+     "text": "Is there anything that you don't eat? Please tell me by April 1.",
+     "bad": false,
+     "why": "Warm, and with a date."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Keep it, or let it go?",
+   "prompt": "Work out the cost each time he used it.",
+   "points": 12,
+   "source": {
+    "title": "James's memberships",
+    "text": "City club · $5,000 a year · used 1 time · renews October 15 · must cancel 30 days before\nTrial lawyers' group · $1,200 a year · used 8 times\nLeaders' circle · $3,500 a year · used 2 times · one visit brought a $40,000 client"
+   },
+   "fields": [
+    {
+     "label": "Trial lawyers' group: cost for each visit ($)",
+     "kind": "money",
+     "accept": [
+      "150"
+     ],
+     "why": "1,200 ÷ 8."
+    },
+    {
+     "label": "Leaders' circle: cost for each visit ($)",
+     "kind": "money",
+     "accept": [
+      "1750"
+     ],
+     "why": "3,500 ÷ 2. But look at what it brought in."
+    },
+    {
+     "label": "Which one would you suggest dropping?",
+     "kind": "text",
+     "accept": [
+      "city club",
+      "the city club",
+      "city"
+     ],
+     "why": "$5,000 for one visit, and nothing came of it."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "HR: yours, or not?",
+   "prompt": "The HR manager's away. Sort each request.",
+   "points": 12,
+   "buckets": [
+    "You can do it",
+    "Not yours"
+   ],
+   "items": [
+    {
+     "text": "Book three interviews, in each person's own time zone",
+     "bucket": 0,
+     "why": "Yes. And give them your number."
+    },
+    {
+     "text": "Tell a friend what the new associate earns",
+     "bucket": 1,
+     "why": "You only saw it because of your job."
+    },
+    {
+     "text": "Collect a new starter's forms, and chase the missing one",
+     "bucket": 0,
+     "why": "Yes. And they still get paid on time."
+    },
+    {
+     "text": "Decide if somebody's complaint is fair",
+     "bucket": 1,
+     "why": "That's for HR. Show them how to start."
+    },
+    {
+     "text": "Put up a notice that bans talking about pay",
+     "bucket": 1,
+     "why": "Check with the lawyer first. Most workers may talk about their own."
+    },
+    {
+     "text": "Send a \"thank you, but no\" that HR has approved",
+     "bucket": 0,
+     "why": "Yes, and send it to everybody who didn't get it."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "\"I WAS there\"",
+   "prompt": "A partner's being checked by the state bar. There's no record of him at a course three years ago. You've looked in the calendar, the receipts and the login list. \"Just print me one,\" he says.",
+   "points": 8,
+   "options": [
+    {
+     "text": "Tell him where you looked, that you can't make one, and offer to ask the bar what he can do",
+     "best": true,
+     "feedback": "Honest, kind, and there's a next step."
+    },
+    {
+     "text": "Print it. He's the partner",
+     "best": false,
+     "feedback": "It's a false document, and your name's on it."
+    },
+    {
+     "text": "Tell the bar that he's lying",
+     "best": false,
+     "feedback": "You don't know that. And he speaks to the bar, not you."
+    },
+    {
+     "text": "Say that you're still looking",
+     "best": false,
+     "feedback": "Then he runs out of time."
     }
    ]
   },
   {
    "type": "write",
-   "title": "No, without burning bridges",
-   "prompt": "James can't speak at the Bar Association's May panel. Write a reply on his behalf.",
-   "points": 22,
-   "minWords": 30,
-   "context": "Thank them, decline for May, suggest a colleague (Partner Lisa Ortiz) or a future date in the fall, and sign \"on behalf of\".",
-   "model": "Dear Ms. Patel, thank you for inviting James to speak on the May panel. Unfortunately, he's committed elsewhere that week. His partner, Lisa Ortiz, would be glad to be considered, and James would welcome an invitation for a fall panel. Best regards, Ana Cruz, on behalf of James Hale.",
+   "title": "A no that they thank you for",
+   "prompt": "James can't speak at the Bar Association's panel in May. He hasn't seen your reply, so sign it the right way. Thank Ms. Patel, say no clearly, and leave her with something: his partner, Lisa Ortiz, or a date in the fall.",
+   "points": 18,
    "rubric": [
     {
-     "criterion": "Thanks them for the invitation",
-     "points": 5,
+     "criterion": "Thanks her",
+     "points": 4,
      "keywords": [
       "thank"
      ]
     },
     {
-     "criterion": "Declines clearly but kindly",
+     "criterion": "Says no clearly",
      "points": 5,
      "keywords": [
-      "unfortunately",
-      "unable",
-      "not able",
-      "committed"
+      "can't",
+      "not able"
      ]
     },
     {
-     "criterion": "Offers an alternative",
-     "points": 7,
+     "criterion": "Leaves her with something",
+     "points": 5,
      "keywords": [
       "lisa",
       "ortiz",
       "fall",
-      "future"
+      "october"
      ]
     },
     {
      "criterion": "Signs on his behalf",
-     "points": 5,
+     "points": 4,
      "keywords": [
       "on behalf"
      ]
     }
-   ]
+   ],
+   "model": "Dear Ms. Patel, thank you for asking James to join the May panel. He can't do May, because he's in trial all month. His partner, Lisa Ortiz, does the same work, and she's free that week. Or James would be happy to come in the fall, in October, if you'd like to hold a place. Best regards, Ana Cruz, on behalf of James Hale",
+   "minWords": 30
   }
  ],
  "lesson": "ea-pa-training-day-9",

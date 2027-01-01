@@ -1,44 +1,54 @@
 {
  "title": "Docs and Sheets on the Job",
  "skill": "Formatting, redaction, formulas and lookups",
- "minutes": 25,
+ "minutes": 35,
  "brief": "You're a legal VA preparing a letter and a bills tracker for client Jane Rivera's case.",
  "tasks": [
   {
    "type": "spot",
-   "title": "Format check",
-   "prompt": "Mark every formatting problem in this draft letter.",
+   "title": "Ready to send?",
+   "prompt": "This letter goes to Mr. Voss in ten minutes. His client hit Maria Lopez on March 3, 2025. Mark everything that has to be fixed first.",
    "points": 12,
    "segments": [
     {
-     "text": "Line spacing: 2.0 throughout",
+     "text": "To: Mr. Vos",
      "bad": true,
-     "why": "Business letters use 1.0 with space after paragraphs."
+     "why": "It’s Voss, with two S’s. No red line will ever tell you that."
     },
     {
-     "text": "Alignment: left",
+     "text": "Re: Maria Lopez · Date of loss: March 3, 2025",
      "bad": false,
-     "why": "Correct for letters."
+     "why": "Her name and the date are right."
     },
     {
-     "text": "Letterhead repeated in the header on every page",
+     "text": "Line spacing 1.0, 8 points after each paragraph",
+     "bad": false,
+     "why": "That’s how a letter should look."
+    },
+    {
+     "text": "The firm’s logo, at the top of pages 1, 2 and 3",
      "bad": true,
-     "why": "Use Different First Page."
+     "why": "Tick “Different First Page”. It belongs on page 1 only."
     },
     {
-     "text": "Enclosures listed as bullets",
-     "bad": false,
-     "why": "A clear list."
-    },
-    {
-     "text": "\"The trail is set for March 3\"",
+     "text": "“We are ready for trail.”",
      "bad": true,
-     "why": "Spell check won't catch \"trail\" for \"trial\"."
+     "why": "A real word, and the wrong one."
     },
     {
-     "text": "Page numbers in the footer from page 2",
+     "text": "Page 2, at the top: Mr. Voss · August 15, 2025 · Page 2",
      "bad": false,
-     "why": "Correct."
+     "why": "So that it finds its way back if it falls out."
+    },
+    {
+     "text": "In the margin of page 2: “Dana, are we sure about this??”",
+     "bad": true,
+     "why": "A comment that he can read. Delete them, and accept the changes."
+    },
+    {
+     "text": "File name: lopez_demand_DRAFT_v3.pdf",
+     "bad": true,
+     "why": "Is it the right version? And he sees the name, too."
     }
    ]
   },
@@ -115,48 +125,61 @@
   },
   {
    "type": "fields",
-   "title": "Predict the result",
-   "prompt": "What does each formula return?",
+   "title": "What will it say?",
+   "prompt": "Jane’s sheet. Work out what each formula gives you.",
    "points": 14,
+   "source": {
+    "title": "Jane’s bills",
+    "text": "Row 4 · Metro ER · billed 4,850 · paid 3,350\nRow 5 · Spine Chiro · billed 6,720 · paid 4,120\nRow 6 · Imaging · billed 2,400 · paid 2,400\nRow 7 · Dr. Patel · billed 650 · paid 650\nRow 8 · Pain Center · billed 3,900 · paid 0\n(Column C = billed, column D = paid. H1 = 25,000)"
+   },
    "fields": [
     {
-     "label": "=10+2*3",
+     "label": "=C4-D4",
      "kind": "number",
      "accept": [
-      "16"
+      "1500"
      ],
-     "why": "Multiplication first: 2×3 = 6, plus 10."
+     "why": "4,850 – 3,350. Still owed."
     },
     {
-     "label": "=(10+2)*3",
+     "label": "=SUM(C4:C8)",
      "kind": "number",
      "accept": [
-      "36"
+      "18520"
      ],
-     "why": "Parentheses first."
+     "why": "All five bills."
     },
     {
-     "label": "=MOD(17,5)",
+     "label": "=SUM(C4:C7)",
      "kind": "number",
      "accept": [
-      "2"
+      "14620"
      ],
-     "why": "17 ÷ 5 leaves a remainder of 2."
+     "why": "It stops one row too early. Would you have noticed?"
     },
     {
-     "label": "=LEN(\"Rivera\")",
+     "label": "=COUNT(C4:C200)",
      "kind": "number",
      "accept": [
-      "6"
+      "5"
      ],
-     "why": "Six characters."
+     "why": "The empty rows don’t count."
     },
     {
-     "label": "=LEFT(\"PIX-20931\",3)",
+     "label": "=COUNTIF(D4:D8,0)",
+     "kind": "number",
      "accept": [
-      "PIX"
+      "1"
      ],
-     "why": "The first three characters."
+     "why": "Only the Pain Center hasn’t had any money."
+    },
+    {
+     "label": "=(C4+C7)/2",
+     "kind": "number",
+     "accept": [
+      "2750"
+     ],
+     "why": "Brackets first: 5,500, and then half."
     }
    ]
   },
@@ -281,6 +304,106 @@
     }
    ],
    "why": "Knowing the error tells you where to look."
+  },
+  {
+   "type": "fields",
+   "title": "The total’s lying",
+   "prompt": "The sheet says TOTAL $8,360. The bar at the top says =SUM(C2:C5). Find out what’s wrong.",
+   "points": 14,
+   "source": {
+    "title": "Ruth Avery’s bills",
+    "text": "Paper bills on the desk: 7\n\nRow 2 · County Hospital · 5,200\nRow 3 · County EMS · 1,340\nRow 4 · Dr. Lin · 420\nRow 5 · City Radiology · 1,400\nRow 6 · Oak Street PT · 2,160\nRow 7 · Oak Street PT · 2,160 (same date, same bill number)\nRow 8 · Hill Pharmacy · 75"
+   },
+   "fields": [
+    {
+     "label": "The total starts at row 2. At which row does it stop?",
+     "kind": "number",
+     "accept": [
+      "5"
+     ],
+     "why": "C2:C5. The bills go on to row 8."
+    },
+    {
+     "label": "Which row is in there twice? (the second one)",
+     "kind": "number",
+     "accept": [
+      "7"
+     ],
+     "why": "Same provider, same date, same bill number. Take one out."
+    },
+    {
+     "label": "How many different bills are in the sheet?",
+     "kind": "number",
+     "accept": [
+      "6"
+     ],
+     "why": "Seven rows, and one’s a double."
+    },
+    {
+     "label": "What’s the right total of those bills? ($)",
+     "kind": "money",
+     "accept": [
+      "10595"
+     ],
+     "why": "5,200 + 1,340 + 420 + 1,400 + 2,160 + 75."
+    },
+    {
+     "label": "How many paper bills still aren’t in the sheet?",
+     "kind": "number",
+     "accept": [
+      "1"
+     ],
+     "why": "There are 7 on the desk, and 6 in the sheet. Go and find it, before you send anything."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Tell the attorney",
+   "prompt": "You found the mistake in Ruth Avery’s sheet. It said $8,360, and the right total for the six bills is $10,595. One paper bill still isn’t in there. Write three or four lines to the attorney: old number, new number, why, and what’s next.",
+   "points": 13,
+   "rubric": [
+    {
+     "criterion": "The old number and the new one",
+     "points": 3,
+     "keywords": [
+      "8,360",
+      "10,595"
+     ]
+    },
+    {
+     "criterion": "Why it was wrong",
+     "points": 3,
+     "keywords": [
+      "row",
+      "stopped"
+     ]
+    },
+    {
+     "criterion": "The bill that was in twice",
+     "points": 2,
+     "keywords": [
+      "twice"
+     ]
+    },
+    {
+     "criterion": "What’s still missing, and when you’ll know",
+     "points": 3,
+     "keywords": [
+      "one more",
+      "today"
+     ]
+    },
+    {
+     "criterion": "How you checked it",
+     "points": 2,
+     "keywords": [
+      "paper",
+      "by hand"
+     ]
+    }
+   ],
+   "model": "The total in Ruth Avery’s sheet was wrong. It said $8,360, and for these six bills it’s $10,595. The formula stopped at row 5, and the bills go on to row 8. One bill from Oak Street PT was in there twice, so I’ve taken one out. I’ve checked each row against the paper, and added it up by hand. There’s one more bill on the desk that isn’t in the sheet yet. I’ll add it today, and send you the final number by 4 PM. Please don’t use the old one."
   }
  ],
  "lesson": "documents-and-spreadsheets",

@@ -205,6 +205,57 @@
   },
   {
    "layout": "content",
+   "title": "Worked Example: Will the Free Plan Do?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "25 forms a week is about 108 a month. Three steps each: search, add a row, send. (Both tools are made up.)"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Tool A: 250 a month",
+       "text": "It counts every STEP. 108 x 3 = 324. Too small. It stops around the 23rd"
+      },
+      {
+       "title": "Tool B: 150 a month",
+       "text": "It counts each RUN. 108. It fits, with room for tests"
+      },
+      {
+       "title": "Bad",
+       "text": "“250 is more than 150, so take A”"
+      },
+      {
+       "title": "Good",
+       "text": "“What does it count? Then how many of those do I need?”"
+      },
+      {
+       "title": "Look for these, too",
+       "text": "How many steps are allowed? How often does it look? What happens at the limit: stop, wait, or a bill?"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Plans change. Read the tool’s own pricing page on the day that you build, and write the date on the build sheet."
+    }
+   ],
+   "notes": "Can you do it on a free plan? Often, yes. But count first. Twenty-five forms a week is about a hundred and eight a month. And each one has three steps. Search, add a row, and send. Now look at two tools. I've made them both up. Tool A gives you two hundred and fifty a month. Tool B only gives you a hundred and fifty. So A's bigger! But A counts every step. So you need three hundred and twenty-four, and it stops around the twenty-third. B counts each run, so you need a hundred and eight, and it fits. The smaller number wins. So always ask, what does it count? And look at how many steps you can have, and how often it looks for something new, and what happens at the limit. And plans change. So read the tool's own page, on the day, and write down the date.",
+   "check": {
+    "q": "40 bookings a month, 5 steps each. The plan counts steps, and gives you 150. Does it fit?",
+    "options": [
+     "No, you need 200",
+     "Yes, 40 is less than 150",
+     "Yes, 45 is less than 150"
+    ],
+    "answer": 0,
+    "why": "40 x 5 = 200."
+   },
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
    "kicker": "Automation for VAs",
    "title": "What Happens When It Runs",
    "blocks": [
@@ -241,7 +292,7 @@
      "caption": "When something looks wrong, open the history first."
     }
    ],
-   "notes": "Here it is as a picture. Follow it from left to right. First: Trigger: When this happens. Connection: Permission to use the account. Fields: Name, email, subject move across. Action: Do that. Last: History: What ran, what failed. When something looks wrong, open the history first."
+   "notes": "Let's follow one family through it, from left to right. Ana Lee sends the form, and that's the trigger. It wakes up. Then it needs permission, and that's the connection. It's allowed to open Bright Path's list, and Bright Path's email. Then the fields move across. Ana's name, her email address, and the word Math. Then the action. It adds a row, and it sends the Math email. And last, it writes it all down in the history. What ran, at what time, and what failed. So when Ana says, I never got it, you don't guess. You don't change anything, either. You open the history, and you look for Ana."
   },
   {
    "layout": "content",
@@ -757,16 +808,20 @@
      "type": "list",
      "items": [
       "1. Search the list for the email address",
-      "2. Found? Update the row. Don't send the welcome again",
+      "2. Found? Update the row. Don’t send the welcome again",
       "3. Not found? Add it, and send the welcome"
      ]
     },
     {
+     "type": "p",
+     "text": "One row for each child? Then search by email AND the child’s name. By email alone, Ana’s row lands on top of Leo’s."
+    },
+    {
      "type": "callout",
-     "text": "Search by email, not by name."
+     "text": "Search by what’s unique to one row. Never by the parent’s name."
     }
    ],
-   "notes": "The same family sends the form twice. It happens each week. So before you add a row, look: is this email already on the list? If yes, update that row. If no, add a new one. Use the email address, not the name. There are a lot of families called Lee, and only one with that address.",
+   "notes": "The same family sends the form twice. It happens each week. So before you add a row, look. Is this one already on the list? If yes, update that row, and don't say welcome again. If no, add a new one, and send it. Search with the email address, and not the parent's name. There are a lot of families called Lee, and only one with that address. But be careful! Remember Mrs. Diaz, with three children, and a row for each one. They've all got the same email address. So if you search by email alone, it finds Leo, and it writes Ana on top of him. And Leo's gone. So in that list, search by the email and the child's name, together. And the question's always the same. What's unique to one row?",
    "kicker": "Automation for VAs"
   },
   {
@@ -821,6 +876,61 @@
     ],
     "answer": 0,
     "why": "Everything before it can still be corrected."
+   },
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: The Old List",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Priya finds an old list: 140 families. “I’ll paste them in!” The workflow starts with “new row in the list”."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad: paste them in",
+       "text": "140 new rows. So 140 welcomes, to people who left two years ago. And this month’s runs are gone"
+      },
+      {
+       "title": "Good: 1. Turn it off first",
+       "text": "Write down the time"
+      },
+      {
+       "title": "2. Add a column: Source",
+       "text": "“Old list” for these 140. “Form” for new ones"
+      },
+      {
+       "title": "3. Add a gate",
+       "text": "Only go on if Source is Form"
+      },
+      {
+       "title": "4. Test one of each",
+       "text": "An old one: no email. A form one: one email"
+      },
+      {
+       "title": "5. Then paste, and turn it on",
+       "text": "And do the forms that came in while it was off"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Better still: start it from the form, not from the list. Then pasting can’t wake it."
+    }
+   ],
+   "notes": "This one's happened to a lot of people. Priya finds an old list, with a hundred and forty families in it. I'll paste them in, she says. And her workflow starts when there's a new row. So what happens? A hundred and forty new rows, and a hundred and forty welcomes, to people who left two years ago. And all of this month's runs are gone by lunch. So do it like this. Turn it off first, and write down the time. Add a column that says where each row came from. Old list, or form. Then add a gate. Only go on if it says form. Test one of each. Then paste them in, and turn it on, and look after any forms that came in between. And here's the better way. Start it from the form, and not from the list. Then you can paste all day, and it won't wake up.",
+   "check": {
+    "q": "A client wants to import 300 old contacts. The workflow starts on “new contact”, and sends a welcome. What's first?",
+    "options": [
+     "Turn it off, and add a way to tell old from new",
+     "Import ten at a time",
+     "Import them at night"
+    ],
+    "answer": 0,
+    "why": "Ten at a time is still 300 welcomes. They'd just be slower."
    },
    "kicker": "Automation for VAs"
   },
@@ -986,6 +1096,55 @@
     }
    ],
    "notes": "Test three was the family who sent it twice. Expected: one row, one email. What happened? Two rows, two emails. Mia looked at the history. The search was looking for the name, and one form said Ana Lee and the other Anna Lee. She changed it to search by email. Then she ran all five tests again, not just the third. Because a fix can break something else.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: The Test Page",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Fill in “should” before you run each test."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "1. Normal",
+       "text": "Test One, Math | Should: 1 row, Math email | Did: same | PASS"
+      },
+      {
+       "title": "2. No email",
+       "text": "Test Two, no address | Should: Needs a Person | Did: same | PASS"
+      },
+      {
+       "title": "3. Same one twice",
+       "text": "Test One again | Should: 1 row, no second email | Did: 2 rows | FAIL"
+      },
+      {
+       "title": "3, after the fix",
+       "text": "Changed: search by email | Did: 1 row, 1 email | PASS"
+      },
+      {
+       "title": "4. Odd name",
+       "text": "José Núñez-O’Brien | Should: name’s right, on a phone | PASS"
+      },
+      {
+       "title": "5. Other",
+       "text": "Trombone | Should: general email, and I’m told | PASS"
+      },
+      {
+       "title": "At the bottom",
+       "text": "All five again: 5 of 5. Date, and your name"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Leave the FAIL in. It shows that you really looked."
+    }
+   ],
+   "notes": "Here's the page that you fill in while you test, and you can copy it. There's one line for each test. What you send. What should happen. What did happen. And pass, or fail. And you write what should happen first, before you press anything. Look at number three. It should've been one row, and it was two. So it says fail. And under it there's what changed, and then a pass. Number four's the beautiful name, and you check that one on a phone. Number five's the trombone. And at the bottom, it says that you ran all five again after the fix, and it's got a date, and your name. And don't rub out the fail! People think that it looks bad. It doesn't. It tells the client that you really looked.",
    "kicker": "Automation for VAs"
   },
   {
@@ -1373,17 +1532,17 @@
     {
      "type": "list",
      "items": [
-      "Same parts in every tool: trigger, actions, connection, fields, history",
-      "Use the client's work account",
-      "Check the field matching with a sample",
-      "Behind each filter: where do the others go?",
-      "Always add \"everything else\"",
-      "Five test families, expected results first",
-      "Green means it ran, not that it's right"
+      "The client’s account, and a build sheet, before you open the tool",
+      "Count what the plan counts: runs, or steps",
+      "Match each field, and check it with a sample. Dates, too",
+      "Gates first, then search, then save. Messages last",
+      "Behind each filter: where do the others go? Always add “everything else”",
+      "Five test families, expected results first. After each fix, all five again",
+      "Green means that it ran. Read what arrived"
      ]
     }
    ],
-   "notes": "Here is what to remember. Same parts in every tool: trigger, actions, connection, fields, history. Use the client's work account. Check the field matching with a sample. Behind each filter: where do the others go?. Always add \"everything else\". Five test families, expected results first. Green means it ran, not that it's right."
+   "notes": "Before you practice, here's the whole case in seven lines. Use the client's account, and fill in the build sheet before you open the tool. Find out what the plan counts, runs or steps, and then count yours. Match each field, and check it with a real sample. And check the dates, and whose clock it is. Put the gates first, then search, then save, and the messages last, because you can't take them back. Behind each filter, ask where the others go, and always have a road for everything else. Make up five families, and write what should happen first. And after every fix, run all five again. And green only means that it ran. So open it, and read it. Ask Mister Lee. Next, in lesson three, you'll keep it awake."
   },
   {
    "layout": "practice",
@@ -1398,7 +1557,7 @@
    "blocks": [
     {
      "type": "p",
-     "text": "In the Skills Lab you'll work through these tasks:"
+     "text": "In the Skills Lab you’ll work through these tasks:"
     },
     {
      "type": "list",
@@ -1408,13 +1567,13 @@
       "Where does it go?",
       "Read the test email",
       "Count them",
-      "The double",
+      "Will the free plan do?",
       "Ready to go live?",
       "The test plan"
      ]
     }
    ],
-   "notes": "Now it's your turn. You're building the welcome workflow for Bright Path. The form asks for parent name, email, phone, child's year and subject. The list has columns: Contact, Email, Mobile, Year, Subject. Each task tells you what was right and why. You can do it again as often as you like.",
+   "notes": "Now it's your turn. You're building the welcome workflow for Bright Path. There are eight tasks. You'll match the fields from the form to the list, and put the work in order. You'll decide where five odd families go. You'll read a test email that's got a green tick, and some problems. You'll count the first week, and find out who's missing. You'll work out if a free plan's big enough, for a gym, and the trick's in what it counts. Then it's ten to ten, and you're nearly live. What isn't ready? And last, you'll write three tests of your own. Each task tells you what was right, and why. You can do it again as often as you like.",
    "part": "Practicals and Knowledge Check"
   },
   {

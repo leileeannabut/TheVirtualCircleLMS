@@ -1,14 +1,14 @@
 {
  "title": "Set Up and Stay Compliant",
  "skill": "Business formation support, compliance calendars, projects and KPIs",
- "minutes": 20,
+ "minutes": 25,
  "brief": "You're the EA to Maria Chen. She's forming Brightline Advisory LLC in Massachusetts with an attorney and a CPA. You organize, track and remind.",
  "tasks": [
   {
    "type": "order",
    "title": "Formation steps",
    "prompt": "Put the LLC formation support steps in order.",
-   "points": 14,
+   "points": 13,
    "steps": [
     "Check the business name is available in the state database",
     "Confirm the registered agent",
@@ -65,8 +65,8 @@
   {
    "type": "fields",
    "title": "Reminder dates",
-   "prompt": "The annual report is due 2026-06-30. Enter each reminder date (YYYY-MM-DD).",
-   "points": 14,
+   "prompt": "Maria also has an older company. It was formed on June 30, so its annual report is due 2026-06-30. Enter each reminder date (YYYY-MM-DD).",
+   "points": 13,
    "fields": [
     {
      "label": "60 days before",
@@ -91,6 +91,49 @@
       "2026-06-23"
      ],
      "why": "June 23."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Check the board",
+   "prompt": "Answer from the board. For numbers, type only the number.",
+   "points": 13,
+   "source": {
+    "title": "The board, and what Mia found",
+    "text": "20 rows say DONE.\nMia opened the links: 15 have this year's receipt for the right company. 2 have last year's receipt. 3 have no link at all.\n\nRow 7: \"Annual report. Owner: Operations. Done.\" No link.\nRow 8: \"City license. Owner: Ana. Sent March 3.\" The city's site says: Submitted, not yet accepted."
+   },
+   "fields": [
+    {
+     "label": "How many of the 20 are really done?",
+     "accept": [
+      "15"
+     ],
+     "why": "Only a right receipt makes it done: this year, this company."
+    },
+    {
+     "label": "What percent is that?",
+     "accept": [
+      "75",
+      "75%"
+     ],
+     "why": "15 ÷ 20 = 75%."
+    },
+    {
+     "label": "Row 7: which word has to change into one person's name?",
+     "accept": [
+      "Operations",
+      "operations"
+     ],
+     "why": "“Operations” is eleven people. It needs one name."
+    },
+    {
+     "label": "Row 8: is it done? (yes or no)",
+     "accept": [
+      "no",
+      "No"
+     ],
+     "why": "Sent isn't filed. Wait until it's accepted, and save the proof."
     }
    ]
   },
@@ -168,8 +211,8 @@
   {
    "type": "choose",
    "title": "Escalation",
-   "prompt": "Five days before the annual report is due, the state website shows the LLC as \"Not in good standing\".",
-   "points": 14,
+   "prompt": "It's June 25, five days before the older company's annual report is due. The state website shows it as \"Not in good standing\".",
+   "points": 13,
    "options": [
     {
      "text": "Tell Maria and the attorney today, with a screenshot, and ask how they want to fix it",
@@ -197,7 +240,7 @@
    "type": "write",
    "title": "The KPI insight",
    "prompt": "Write the insight line for Maria's monthly KPI report.",
-   "points": 22,
+   "points": 12,
    "minWords": 25,
    "context": "Focus time: 14 of 16 planned hours (88%). The 2 lost hours were both taken by last-minute board prep. Next month you plan to block board prep a week earlier.",
    "model": "Focus time was 14 of 16 planned hours (88%). Both lost hours went to last-minute board prep, so next month I'll block board prep a week earlier to protect your focus time.",

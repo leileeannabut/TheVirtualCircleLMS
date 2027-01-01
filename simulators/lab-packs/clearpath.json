@@ -1,17 +1,17 @@
 {
  "title": "Submit a Clearpath Request",
  "skill": "Requesting imaging records through Clearpath",
- "minutes": 15,
+ "minutes": 20,
  "brief": "You need the lumbar MRI report for client Jane Rivera (DOB 04/12/1988), done on 10/20/2026 at Advanced Imaging, North Dallas location.",
  "tasks": [
   {
    "type": "order",
    "title": "The steps",
    "prompt": "Put the steps in order.",
-   "points": 25,
+   "points": 10,
    "steps": [
-    "Log in to the Clearpath portal",
-    "Click Submit Legal Request and enter the patient details",
+    "Put the papers on your desk, then sign in to the portal",
+    "Start a new legal request and enter the patient details",
     "Select the imaging center, case type and date of service",
     "Attach the executed HIPAA",
     "Submit, then log the request and a follow-up date"
@@ -22,7 +22,7 @@
    "type": "spot",
    "title": "Check the request",
    "prompt": "Mark every error.",
-   "points": 30,
+   "points": 14,
    "segments": [
     {
      "text": "Patient: Jane Rivera",
@@ -55,7 +55,7 @@
    "type": "sort",
    "title": "Is the HIPAA usable?",
    "prompt": "Sort each HIPAA.",
-   "points": 25,
+   "points": 12,
    "buckets": [
     "Usable",
     "Not usable"
@@ -87,7 +87,7 @@
    "type": "choose",
    "title": "The request stalls",
    "prompt": "Ten business days later, the request still shows \"Pending\".",
-   "points": 20,
+   "points": 10,
    "options": [
     {
      "text": "Check the request details, then contact the center or portal support and log the follow-up",
@@ -115,7 +115,7 @@
    "type": "fields",
    "title": "Find the details",
    "prompt": "Read the notes and fill in the request.",
-   "points": 25,
+   "points": 12,
    "source": {
     "title": "From the file",
     "text": "Ortho note 10/06/2026: Low back pain persists. Refer for MRI lumbar spine without contrast.\nOrtho note 10/27/2026: MRI of 10/20/2026 reviewed with patient.\nStatement: Advanced Imaging, North Dallas. Patient Jane Rivera, DOB 04/12/1988."
@@ -141,10 +141,95 @@
    ]
   },
   {
+   "type": "fields",
+   "title": "Four checks",
+   "prompt": "Omar’s request came back: “No record found”. Compare what was typed with the papers.",
+   "points": 14,
+   "source": {
+    "title": "What was typed, and the papers",
+    "text": "TYPED: Omar Bell, born 03/06/1979, Lakeside Imaging Frisco, 08/14/2026.\nSIGNED PAPER: Omar Bell, born June 3, 1979.\nNOTE 08/20/2026: MRI right knee of 08/14/2026 reviewed.\nBILL: Lakeside Imaging, Plano. Omar Bell."
+   },
+   "fields": [
+    {
+     "label": "His birthday, typed the US way (MM/DD/YYYY)",
+     "kind": "date",
+     "accept": [
+      "06/03/1979"
+     ],
+     "why": "June 3: month first."
+    },
+    {
+     "label": "Which location should it be?",
+     "kind": "text",
+     "accept": [
+      "Plano",
+      "Lakeside Imaging, Plano",
+      "Lakeside Imaging Plano"
+     ],
+     "why": "The bill names it."
+    },
+    {
+     "label": "Is the scan date right? (yes or no)",
+     "kind": "text",
+     "accept": [
+      "yes"
+     ],
+     "why": "The later note says 08/14."
+    },
+    {
+     "label": "How many things were wrong?",
+     "kind": "number",
+     "accept": [
+      "2",
+      "two"
+     ],
+     "why": "The birthday and the location."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "The line in the log",
+   "prompt": "You called Lakeside Imaging today, December 8. Write the note for the log, so that anybody could carry on tomorrow.",
+   "points": 18,
+   "minWords": 20,
+   "context": "You spoke to Theo. They’ve got Omar Bell’s knee MRI of August 14. They’ve sent the report. The images will be a download link, by Thursday, December 10. The bill comes from another office, and Theo’s asked them. He says to call back on Friday, December 11.",
+   "model": "12/08/2026: Called Lakeside Imaging, Plano. Spoke to Theo. Omar Bell, right knee MRI of 08/14/2026. Report: sent. Images: download link by 12/10. Bill: coming from another office, and Theo has asked them. Still needed: images and bill. Call back Friday, 12/11.",
+   "rubric": [
+    {
+     "criterion": "Who you spoke to, and when",
+     "points": 5,
+     "keywords": [
+      "theo",
+      "12/08",
+      "december 8"
+     ]
+    },
+    {
+     "criterion": "What’s come, and what hasn’t",
+     "points": 7,
+     "keywords": [
+      "report",
+      "images",
+      "bill"
+     ]
+    },
+    {
+     "criterion": "The next date",
+     "points": 6,
+     "keywords": [
+      "friday",
+      "12/11",
+      "december 11"
+     ]
+    }
+   ]
+  },
+  {
    "type": "choose",
    "title": "\"No record found\"",
    "prompt": "You submitted with the right date and location, and the answer is \"No record found\". Jane married last month, and you used her new surname. What do you do?",
-   "points": 20,
+   "points": 10,
    "options": [
     {
      "text": "Resubmit under the name she used on the day of the scan, and note both names in the log",

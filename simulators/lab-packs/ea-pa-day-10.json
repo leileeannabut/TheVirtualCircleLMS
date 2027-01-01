@@ -1,209 +1,248 @@
 {
  "title": "Manage the Executive's Brand",
- "skill": "Social media management, metrics, brand voice and writing",
- "minutes": 20,
- "brief": "You manage the LinkedIn presence of Maria Chen, CEO of Brightline Health. Pillars: patient access, leadership lessons, team wins. Brand voice: warm, clear, practical; never political, never about competitors. Every post needs her approval.",
+ "skill": "Social media, brand voice, writing, content planning and reading the numbers",
+ "minutes": 35,
+ "brief": "You look after the LinkedIn page of Maria Chen, CEO of Brightline Health. She writes about three things: help for small clinics, what she's learned, and the people here. She's warm, plain and a bit funny. Never politics, never other companies, never a patient. She says yes to every post before it goes up.",
  "tasks": [
   {
    "type": "sort",
-   "title": "Management or marketing?",
-   "prompt": "Sort each task.",
+   "title": "Who answers this?",
+   "prompt": "Five minutes with her inbox. Who should deal with each message?",
    "points": 12,
    "buckets": [
-    "Management (admin)",
-    "Marketing (growth)"
+    "You, today",
+    "Somebody else, right away"
    ],
    "items": [
     {
-     "text": "Updating Maria's headline and profile photo",
+     "text": "\"Do you have a clinic in Salem?\"",
      "bucket": 0,
-     "why": "Profile hygiene."
+     "why": "Yes, with the page and the number."
     },
     {
-     "text": "Planning a campaign to grow followers among clinic owners",
-     "bucket": 1,
-     "why": "Growth strategy."
-    },
-    {
-     "text": "Removing spam comments",
+     "text": "\"We had a bucket, too! Loved this.\"",
      "bucket": 0,
-     "why": "Moderation."
+     "why": "A warm thank-you."
     },
     {
-     "text": "Writing a lead magnet for a webinar sign-up",
+     "text": "\"I'm writing a story for the Boston paper.\"",
      "bucket": 1,
-     "why": "Marketing funnel."
+     "why": "The person who handles press."
     },
     {
-     "text": "Checking privacy and security settings",
+     "text": "\"You lost my mother's records.\"",
+     "bucket": 1,
+     "why": "Maria and the privacy person. Nothing about her mother in public."
+    },
+    {
+     "text": "\"The link in your post doesn't work.\"",
      "bucket": 0,
-     "why": "Account admin."
+     "why": "Fix it, and say thank you."
     },
     {
-     "text": "A/B testing two post hooks",
+     "text": "\"My lawyer will be in touch.\"",
      "bucket": 1,
-     "why": "Growth optimization."
-    }
-   ]
-  },
-  {
-   "type": "match",
-   "title": "Which pillar?",
-   "prompt": "Match each post idea to its content pillar.",
-   "points": 12,
-   "pairs": [
-    {
-     "left": "How a new telehealth rule helps rural patients",
-     "right": "Patient access"
-    },
-    {
-     "left": "What Maria learned from a failed product launch",
-     "right": "Leadership lessons"
-    },
-    {
-     "left": "The billing team cut claim errors by 30%",
-     "right": "Team wins"
-    }
-   ],
-   "why": "Pillars keep content consistent."
-  },
-  {
-   "type": "choose",
-   "title": "Read the metrics",
-   "prompt": "Post A: 9,800 impressions, 3 comments, 2 saves. Post B: 4,100 impressions, 41 comments, 37 saves. Which performed better for Maria's reputation?",
-   "points": 12,
-   "options": [
-    {
-     "text": "Post B: fewer people, but far more comments and saves",
-     "best": true,
-     "feedback": "Deeper engagement signals trust and interest."
-    },
-    {
-     "text": "Post A: more impressions",
-     "best": false,
-     "feedback": "Reach alone is a vanity metric."
-    },
-    {
-     "text": "They're equal",
-     "best": false,
-     "feedback": "Engagement differs a lot."
-    },
-    {
-     "text": "Neither; only followers matter",
-     "best": false,
-     "feedback": "Followers lag behind engagement."
+     "why": "The lawyer. Don't answer it yourself."
     }
    ]
   },
   {
    "type": "spot",
-   "title": "Brand-guide check",
-   "prompt": "Mark every line that breaks Maria's brand guide.",
-   "points": 14,
+   "title": "Does it sound like her?",
+   "prompt": "Mark every line that breaks her rules, or doesn't sound like her.",
+   "points": 12,
    "segments": [
     {
-     "text": "\"Our billing team cut claim errors by 30% this quarter.\"",
+     "text": "\"Three people fixed something that I'd stopped noticing.\"",
      "bad": false,
-     "why": "Team win, specific."
+     "why": "Plain, warm, and it makes you want the next line."
+    },
+    {
+     "text": "\"We are thrilled to announce a dynamic new synergy!\"",
+     "bad": true,
+     "why": "Any company could have written it."
     },
     {
      "text": "\"Unlike HealthCo, we actually care about patients.\"",
      "bad": true,
-     "why": "Never about competitors."
+     "why": "Never about other companies."
     },
     {
-     "text": "\"Here's one thing clinic owners can do today: …\"",
+     "text": "\"I bought cake. It was the least that I could do.\"",
      "bad": false,
-     "why": "Practical, on-voice."
+     "why": "You can hear her."
     },
     {
-     "text": "\"Vote no on Measure 12!\"",
+     "text": "\"Everybody should vote no on Measure 12!\"",
      "bad": true,
-     "why": "Never political."
+     "why": "Never politics."
     },
     {
-     "text": "\"LEVERAGE SYNERGIES TO DISRUPT HEALTHCARE!!!\"",
+     "text": "\"Mrs. Diaz from Salem came in with a bad knee, and look at her now!\"",
      "bad": true,
-     "why": "Not warm or clear; avoid all caps and jargon."
+     "why": "Never a patient, unless she's said yes in writing and the lawyer's seen it."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "From an idea to live",
+   "prompt": "Put the steps for one post in order.",
+   "points": 10,
+   "steps": [
+    "Write the draft in the calendar, with the photo",
+    "Ask everybody in the photo if it's OK to use it",
+    "Check the 30% against the report",
+    "Get Maria's yes to the final version",
+    "Press the link, check the account, and post it",
+    "Look at it on your phone, and answer the first comments"
+   ],
+   "why": "Her yes comes after the facts and the permissions, because she's saying yes to the final version."
+  },
+  {
+   "type": "fields",
+   "title": "Read the two posts",
+   "prompt": "Work out which post made more people care.",
+   "points": 14,
+   "source": {
+    "title": "Two posts in May",
+    "text": "Post A · a link to industry news\nSaw it: 10,000 · likes 60 · comments 8 · saved 2 · looked at her page 8\n\nPost B · \"I hired the wrong person\"\nSaw it: 4,000 · likes 90 · comments 40 · saved 30 · looked at her page 64"
+   },
+   "fields": [
+    {
+     "label": "Post A: how many likes, comments and saves in all?",
+     "kind": "number",
+     "accept": [
+      "70"
+     ],
+     "why": "60 + 8 + 2."
+    },
+    {
+     "label": "Post A: what percent of the people who saw it is that?",
+     "kind": "number",
+     "accept": [
+      "0.7",
+      "0.70"
+     ],
+     "why": "70 ÷ 10,000 = 0.7%."
+    },
+    {
+     "label": "Post B: what percent liked, commented or saved?",
+     "kind": "number",
+     "accept": [
+      "4",
+      "4.0"
+     ],
+     "why": "160 ÷ 4,000 = 4%."
+    },
+    {
+     "label": "Which one do you do more of? (A or B)",
+     "kind": "text",
+     "accept": [
+      "b",
+      "post b"
+     ],
+     "why": "More answers, and 64 people looked at her page."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Where do they fall off?",
+   "prompt": "Find the step where most people who WANT to call give up.",
+   "points": 10,
+   "source": {
+    "title": "May",
+    "text": "4,000 saw the post\n400 clicked to the site\n40 started the \"Call me\" form\n6 finished the form"
+   },
+   "fields": [
+    {
+     "label": "What percent of the people who saw it clicked?",
+     "kind": "number",
+     "accept": [
+      "10"
+     ],
+     "why": "400 ÷ 4,000."
+    },
+    {
+     "label": "What percent of the people who started the form finished it?",
+     "kind": "number",
+     "accept": [
+      "15"
+     ],
+     "why": "6 ÷ 40."
+    },
+    {
+     "label": "How many people started the form, and gave up?",
+     "kind": "number",
+     "accept": [
+      "34"
+     ],
+     "why": "40 − 6. They wanted a call. So try the form on a phone."
     }
    ]
   },
   {
    "type": "choose",
-   "title": "A sensitive comment",
-   "prompt": "A commenter on Maria's post claims Brightline mishandled their mother's records.",
-   "points": 14,
+   "title": "It's midnight",
+   "prompt": "Maria sends you a furious, very funny post about another company. \"Post it NOW.\" What do you do?",
+   "points": 10,
    "options": [
     {
-     "text": "Don't argue publicly; flag it to Maria and compliance with a screenshot, and follow their reply plan",
+     "text": "\"I've got it. It's saved for 8:00. Will you look once more, with your coffee?\"",
      "best": true,
-     "feedback": "Health and complaint matters need approved, private handling."
+     "feedback": "She's been heard, and there's a night's sleep in between."
     },
     {
-     "text": "Reply with the patient's file details to prove them wrong",
+     "text": "Post it. She's the boss",
      "best": false,
-     "feedback": "A serious privacy violation."
+     "feedback": "It'll be in the newspaper by breakfast. And it breaks her own rule."
     },
     {
-     "text": "Delete the comment and block them",
+     "text": "\"No. That's a terrible idea.\"",
      "best": false,
-     "feedback": "Can escalate the issue; follow the plan."
+     "feedback": "She'll post it herself."
     },
     {
-     "text": "Ignore it",
+     "text": "Say nothing, and pretend that you were asleep",
      "best": false,
-     "feedback": "Flag it; it's a reputation and compliance risk."
+     "feedback": "She needs to know that it isn't up, and why."
     }
    ]
   },
   {
-   "type": "sort",
-   "title": "Copy or blog?",
-   "prompt": "Sort each line.",
+   "type": "match",
+   "title": "Sell, tell, or ask?",
+   "prompt": "Match each line to what it's for.",
    "points": 12,
-   "buckets": [
-    "Copywriting (sell)",
-    "Blog (tell)"
-   ],
-   "items": [
+   "pairs": [
     {
-     "text": "\"Book by March 31 and get the windows free.\"",
-     "bucket": 0,
-     "why": "Offer, urgency, CTA."
+     "left": "\"Book by March 31, and we'll do the windows free.\"",
+     "right": "Copy: do this now"
     },
     {
-     "text": "\"Start with the room you use most: here's why.\"",
-     "bucket": 1,
-     "why": "Value first."
+     "left": "\"Start at the top. Dust falls. Here's the order we use.\"",
+     "right": "Blog: here's how"
     },
     {
-     "text": "\"Only 12 spots left this month.\"",
-     "bucket": 0,
-     "why": "Scarcity to drive action."
+     "left": "\"Has your roof ever leaked?\"",
+     "right": "A small ask, for people who've just met you"
     },
     {
-     "text": "\"A room-by-room checklist you can print.\"",
-     "bucket": 1,
-     "why": "Useful content."
-    },
-    {
-     "text": "\"Book now.\"",
-     "bucket": 0,
-     "why": "A direct call to action."
+     "left": "\"412 people filled in the form. 371 would come back.\"",
+     "right": "Proof that somebody can check"
     }
-   ]
+   ],
+   "why": "Copy wants one thing today. A blog answers a question. A small ask starts a talk. Proof has numbers in it."
   },
   {
    "type": "write",
-   "title": "Draft a LinkedIn post",
-   "prompt": "Draft a team-win post for Maria's approval.",
-   "points": 24,
-   "minWords": 40,
-   "context": "The billing team (Ana, Raj and Lina) cut claim errors by 30% this quarter by adding a two-step check before submission. They agreed to be named. End with a question to invite comments. Warm, clear, practical; no hashtags overload (two at most).",
-   "model": "Proud moment: our billing team, Ana, Raj and Lina, cut claim errors by 30% this quarter. Their fix was simple: a two-step check before every submission. Fewer errors mean faster answers for patients and less rework for everyone. What's one small habit that made a big difference for your team? #healthcare #teamwork",
+   "title": "Write it like her",
+   "prompt": "Write a post for Maria to say yes to. Ana, Raj and Lina in billing cut mistakes by 30% this quarter. They added a second look before each bill goes out. They've said that you can name them. Make it plain and warm. Don't start with \"thrilled\". End with one question.",
+   "points": 20,
    "rubric": [
     {
-     "criterion": "Names the team and the result",
+     "criterion": "Names the people, and the real number",
      "points": 6,
      "keywords": [
       "ana",
@@ -213,31 +252,33 @@
      ]
     },
     {
-     "criterion": "Explains how they did it",
-     "points": 6,
+     "criterion": "Says how they did it",
+     "points": 5,
      "keywords": [
-      "two-step",
-      "check"
+      "second look",
+      "before"
      ]
     },
     {
-     "criterion": "Ends with a question",
-     "points": 6,
+     "criterion": "Sounds like a person: one small, real detail",
+     "points": 4,
      "keywords": [
-      "?"
+      "cake",
+      "noticing",
+      "used to"
      ]
     },
     {
-     "criterion": "Warm, clear voice",
-     "points": 6,
+     "criterion": "Ends with one question",
+     "points": 5,
      "keywords": [
-      "proud",
-      "thank",
-      "simple",
-      "patients"
+      "?",
+      "your"
      ]
     }
-   ]
+   ],
+   "model": "So one in ten of our bills used to come back wrong, and I'd stopped noticing. Ana, Raj and Lina hadn't. They added a second look before each bill goes out, and mistakes are down 30% this quarter. That's a lot of families who aren't waiting. I bought cake. What's the small thing that your team fixed this year?",
+   "minWords": 40
   }
  ],
  "lesson": "ea-pa-training-day-10",

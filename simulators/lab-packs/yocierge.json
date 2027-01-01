@@ -1,29 +1,29 @@
 {
  "title": "Order Records in YoCierge",
  "skill": "Ordering and checking records through YoCierge",
- "minutes": 15,
+ "minutes": 22,
  "brief": "You need Core PT records for Jane Rivera (DOB 04/12/1988), dates of service 09/08/2026 to 11/24/2026. You have her signed HIPAA.",
  "tasks": [
   {
    "type": "order",
    "title": "Order the records",
    "prompt": "Put the steps in order.",
-   "points": 25,
+   "points": 12,
    "steps": [
-    "Click Order Records and search for the client",
-    "Uncheck the YIPAA box (you're using your own HIPAA)",
-    "Enter the patient's details",
-    "Upload the signed HIPAA",
-    "Select the provider and dates of service",
-    "Audit, then submit"
+    "Fill in your order sheet, and then log in",
+    "Start an order, and check that it’s the right person",
+    "Check whose form it is: untick the portal’s own",
+    "Attach the signed form, and open it to check",
+    "Choose the right clinic and the dates of service",
+    "Read it all through once more, and submit"
    ],
-   "why": "The YoCierge order flow."
+   "why": "Eggs first, and then the order. The buttons may move, but the checks don’t."
   },
   {
    "type": "spot",
    "title": "Input errors",
    "prompt": "Mark every error in this order.",
-   "points": 30,
+   "points": 12,
    "segments": [
     {
      "text": "Patient: Jane Rivera · DOB 04/12/1988",
@@ -56,7 +56,7 @@
    "type": "sort",
    "title": "Check what arrived",
    "prompt": "Sort each finding.",
-   "points": 25,
+   "points": 12,
    "buckets": [
     "Ready to save",
     "Follow up first"
@@ -88,7 +88,7 @@
    "type": "fields",
    "title": "Name the file",
    "prompt": "Use Client_Provider_Type_MM-DD-YYYY_to_MM-DD-YYYY.",
-   "points": 20,
+   "points": 8,
    "fields": [
     {
      "label": "File name",
@@ -103,7 +103,7 @@
    "type": "sort",
    "title": "Who sent a bill?",
    "prompt": "Jane rode in an ambulance to the ER, had a CT, and saw the ER doctor. Sort each bill.",
-   "points": 20,
+   "points": 12,
    "buckets": [
     "Order it for this visit",
     "Not from this visit"
@@ -137,10 +137,86 @@
    ]
   },
   {
+   "type": "fields",
+   "title": "Count three things",
+   "prompt": "Ana Ruiz went to Bright PT. Everything says “Complete”.",
+   "points": 16,
+   "source": {
+    "title": "The three lists",
+    "text": "CHRONOLOGY: 8 visits. 09/02, 09/04, 09/09, 09/11, 09/16, 09/18, 09/23, 09/25\nNOTES RECEIVED: 09/02, 09/04, 09/09, 09/11, 09/18, 09/23, 09/25\nBILL: 09/02, 09/04, 09/09, 09/11, 09/16, 09/18, 09/23, 09/25, 09/30"
+   },
+   "fields": [
+    {
+     "label": "How many notes came?",
+     "kind": "number",
+     "accept": [
+      "7"
+     ],
+     "why": "Count them: seven."
+    },
+    {
+     "label": "Which note’s missing? (MM/DD/2026)",
+     "kind": "date",
+     "accept": [
+      "09/16/2026",
+      "09/16"
+     ],
+     "why": "It’s in the chronology and on the bill."
+    },
+    {
+     "label": "Which day on the bill isn’t in the chronology? (MM/DD/2026)",
+     "kind": "date",
+     "accept": [
+      "09/30/2026",
+      "09/30"
+     ],
+     "why": "Ask: is there a visit that nobody wrote down, or is the bill wrong?"
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Ask for it",
+   "prompt": "Write to Bright PT’s records desk about Ana. Give the exact days, and how you know.",
+   "points": 16,
+   "minWords": 30,
+   "context": "You have notes for seven visits. The note for September 16 is missing, and it’s on their bill. The bill also lists September 30, and your chronology doesn’t. You’d like the notes, or a written answer that there aren’t any.",
+   "model": "Hello, thank you for Ana Ruiz’s records. We have notes for seven visits, from September 2 to September 25. We don’t have the note for September 16, and your bill lists that visit. The bill also lists September 30, and we have no note for it. Could you send both notes, or confirm in writing that there aren’t any? Her signed form is attached again. Thank you.",
+   "rubric": [
+    {
+     "criterion": "Says thank you, and what you’ve got",
+     "points": 4,
+     "keywords": [
+      "thank",
+      "have",
+      "seven"
+     ]
+    },
+    {
+     "criterion": "Both exact days, and the bill",
+     "points": 7,
+     "keywords": [
+      "september 16",
+      "september 30",
+      "bill"
+     ]
+    },
+    {
+     "criterion": "Asks for the notes, or a written no",
+     "points": 5,
+     "keywords": [
+      "send",
+      "confirm",
+      "writing"
+     ]
+    }
+   ]
+  },
+  {
    "type": "choose",
    "title": "The missing visits",
    "prompt": "The bill has 24 visits. The records have 19, with nothing from 10/14 to 10/26. What do you send Core PT?",
-   "points": 20,
+   "points": 12,
    "options": [
     {
      "text": "A message naming the patient, what you received and the exact missing dates",

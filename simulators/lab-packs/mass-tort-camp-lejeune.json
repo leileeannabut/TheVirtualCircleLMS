@@ -1,21 +1,21 @@
 {
  "title": "Camp Lejeune Case Desk",
  "skill": "Mass tort process, evidence and accuracy",
- "minutes": 20,
- "brief": "You're a legal assistant on Camp Lejeune cases. Your client, Michael Ortiz, served at Camp Lejeune in the 1970s and was later diagnosed with an illness.",
+ "minutes": 25,
+ "brief": "You’re a legal assistant on Camp Lejeune cases. Your client, Michael Ortiz, was at the base in 1978 and again in 1980, and he was diagnosed in 2015. You also look after Mrs. Vann. Everybody here is made up.",
  "tasks": [
   {
    "type": "order",
    "title": "The process",
    "prompt": "Put the steps in order.",
-   "points": 18,
+   "points": 8,
    "steps": [
     "Intake interview and eligibility information gathered",
     "Retainer and authorizations signed",
     "Proof of time on base and medical records requested",
     "Medical and exposure chronology built",
     "Administrative claim prepared and filed as the attorney directs",
-    "Litigation and discovery if the claim isn't resolved",
+    "Litigation and discovery if the claim isn’t resolved",
     "Resolution, liens and disbursement"
    ],
    "why": "Each stage builds on the last."
@@ -24,16 +24,16 @@
    "type": "sort",
    "title": "Proof of time on base",
    "prompt": "Sort each item.",
-   "points": 18,
+   "points": 10,
    "buckets": [
     "Useful proof",
     "Not proof"
    ],
    "items": [
     {
-     "text": "DD-214 and service records showing assignment to Camp Lejeune",
+     "text": "Service records showing assignment to Camp Lejeune",
      "bucket": 0,
-     "why": "Military records."
+     "why": "They name the place."
     },
     {
      "text": "Base housing records for a family member",
@@ -48,48 +48,68 @@
     {
      "text": "A photo of the client in uniform with no location or date",
      "bucket": 1,
-     "why": "Doesn't show place or dates."
+     "why": "Doesn’t show place or dates."
     },
     {
-     "text": "A relative's memory with no documents",
+     "text": "A relative’s memory with no documents",
      "bucket": 1,
-     "why": "Needs documentary support."
+     "why": "It tells you where to look. It isn’t enough on its own."
+    },
+    {
+     "text": "Temporary duty orders for February 1980",
+     "bucket": 0,
+     "why": "Orders prove the place, and the dates."
+    },
+    {
+     "text": "A DD-214 that doesn’t name the base",
+     "bucket": 1,
+     "why": "It proves that he served. It doesn’t say where."
     }
    ]
   },
   {
    "type": "spot",
-   "title": "Check the Plaintiff Fact Sheet",
-   "prompt": "Compare with the records. Mark every answer to fix.",
-   "points": 22,
+   "title": "Check the answers before he signs",
+   "prompt": "Michael will swear that these are true. Mark every answer that doesn’t match the file: training orders for June 1 to 20, 1978, temporary duty orders for February 10 to 25, 1980, a pathology report from January 14, 2015, and a VA decision letter.",
+   "points": 12,
    "segments": [
     {
-     "text": "Dates on base: 06/1974 to 11/1976, per service records",
+     "text": "On the base: June 1 to June 20, 1978",
      "bad": false,
-     "why": "Supported."
+     "why": "It matches the training orders."
     },
     {
-     "text": "Diagnosis: from oncology records dated 2019",
+     "text": "On the base: February 10 to February 25, 1980",
      "bad": false,
-     "why": "Supported."
+     "why": "It matches the temporary duty orders."
     },
     {
-     "text": "Dates on base: 1981 to 1983 (no records provided)",
+     "text": "On the base: June 1978 to February 1980, all of it",
      "bad": true,
-     "why": "Needs documentation."
+     "why": "He was at another base in between. It’s two stays."
     },
     {
-     "text": "Prior claims: none (file shows a VA disability claim)",
+     "text": "First diagnosis: January 14, 2015",
+     "bad": false,
+     "why": "It matches the pathology report."
+    },
+    {
+     "text": "Other claims or benefits: none",
      "bad": true,
-     "why": "Disclose the VA claim; flag for the attorney."
+     "why": "The file has a VA decision letter. It has to be there, and the attorney needs to know."
+    },
+    {
+     "text": "Cause of illness: the water",
+     "bad": true,
+     "why": "That’s for the experts."
     }
    ]
   },
   {
    "type": "choose",
    "title": "What do you do?",
-   "prompt": "A client's military records haven't arrived after 60 days. What do you do?",
-   "points": 20,
+   "prompt": "A client’s military records haven’t arrived after 60 days. What do you do?",
+   "points": 8,
    "options": [
     {
      "text": "Follow up on the request, log it, and tell the attorney about the delay",
@@ -114,35 +134,50 @@
    ]
   },
   {
-   "type": "match",
-   "title": "Key terms",
-   "prompt": "Match each term.",
-   "points": 22,
-   "pairs": [
+   "type": "fields",
+   "title": "Read the offer",
+   "prompt": "Use the table. Write amounts as numbers, and the date as YYYY-MM-DD.",
+   "points": 16,
+   "source": {
+    "title": "Mrs. Vann’s offer",
+    "text": "Elective Option table, tier 2:\n30 to 364 days: $100,000\n1 year to 5 years: $250,000\nMore than 5 years: $400,000\nIf the illness caused a death: $100,000 more\n\nMrs. Vann: Parkinson’s disease, which is tier 2.\nHousing record: 14 months on the base.\nThe offer: $100,000. It came on January 14, 2027. She has 60 days to answer."
+   },
+   "fields": [
     {
-     "left": "MDL",
-     "right": "Similar federal cases grouped before one judge for pretrial proceedings"
+     "label": "What does the table say for 14 months?",
+     "kind": "money",
+     "accept": [
+      "250000",
+      "250,000",
+      "$250,000"
+     ],
+     "why": "14 months is more than a year."
     },
     {
-     "left": "Plaintiff Fact Sheet",
-     "right": "Court-required questionnaire about the plaintiff"
+     "label": "How much less is the offer?",
+     "kind": "money",
+     "accept": [
+      "150000",
+      "150,000",
+      "$150,000"
+     ],
+     "why": "250,000 take away 100,000."
     },
     {
-     "left": "Bellwether trial",
-     "right": "A representative trial that informs how other cases may resolve"
-    },
-    {
-     "left": "Settlement administrator",
-     "right": "Manages claims and payments in a settlement program"
+     "label": "What’s day 60?",
+     "kind": "date",
+     "accept": [
+      "2027-03-15"
+     ],
+     "why": "January 14 + 60 days. It’s a Monday."
     }
-   ],
-   "why": "The vocabulary of mass torts."
+   ]
   },
   {
    "type": "fields",
    "title": "Count the days",
    "prompt": "Count both the first and the last day of each stay.",
-   "points": 24,
+   "points": 14,
    "fields": [
     {
      "label": "Stay 1: 06/01/1978 to 06/20/1978. How many days?",
@@ -174,20 +209,20 @@
    "type": "spot",
    "title": "Check the chronology",
    "prompt": "Mark every line that states a conclusion or has no source.",
-   "points": 20,
+   "points": 12,
    "segments": [
     {
-     "text": "1974 to 1976: stationed at Camp Lejeune (assignment orders)",
+     "text": "06/01/1978 to 06/20/1978: Camp Lejeune (training orders)",
      "bad": false,
      "why": "A fact with a source."
     },
     {
-     "text": "1975: became ill because of the water",
+     "text": "1980: started to become ill because of the water",
      "bad": true,
-     "why": "That's a conclusion, and it has no source."
+     "why": "That’s a conclusion, and it has no source."
     },
     {
-     "text": "2015: diagnosis (pathology report, p. 1)",
+     "text": "01/14/2015: first diagnosis (pathology report, p. 1)",
      "bad": false,
      "why": "A fact with a source."
     },
@@ -202,6 +237,40 @@
      "why": "The attorney decides that."
     }
    ]
+  },
+  {
+   "type": "write",
+   "title": "Tell the attorney about the offer",
+   "prompt": "Write to Dana. Mrs. Vann’s offer is $100,000. Her housing record shows 14 months on the base, and the table says $250,000 for that. Day 60 is March 15. You haven’t told her anything about the amount. Give the facts, and ask for something.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "The offer, and what the table says",
+     "points": 7,
+     "keywords": [
+      "100,000",
+      "250,000"
+     ]
+    },
+    {
+     "criterion": "The paper that doesn’t match",
+     "points": 6,
+     "keywords": [
+      "housing record",
+      "14 months"
+     ]
+    },
+    {
+     "criterion": "The deadline, what you haven’t said, and what you need",
+     "points": 7,
+     "keywords": [
+      "march 15",
+      "haven",
+      "could you"
+     ]
+    }
+   ],
+   "model": "Hi Dana, Mrs. Vann’s offer came today. It’s for $100,000. Her housing record shows 14 months on the base, and the table says $250,000 for one to five years. So I think that they may have counted fewer days, or we may have missed something. Day 60 is March 15. I haven’t said anything to her about the amount. Could you look at it today, and could I book a call for her this week?"
   }
  ],
  "lesson": "mass-tort-camp-lejeune",

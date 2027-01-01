@@ -3,147 +3,147 @@
  "questions": [
   {
    "id": "q1",
-   "q": "What line spacing do most business letters use?",
+   "q": "Word shows no red lines in your letter. What do you do before you send it?",
    "options": [
-    "2.0",
-    "1.0, with space after paragraphs",
-    "3.0",
-    "0.5"
+    "Nothing. Word has checked every word in it already",
+    "Read it aloud: names, dates and numbers",
+    "Run the spell check again, to be completely sure",
+    "Change the font, and then look at the red lines"
    ],
    "answer": 1,
-   "why": "Double spacing is for academic writing."
+   "why": "A wrong name, a wrong date and “trail” for “trial” never get a red line."
   },
   {
    "id": "q2",
-   "q": "How do you put the letterhead on page 1 only?",
+   "q": "The firm’s logo is on all nine pages. You want it only on the first. What do you do?",
    "options": [
-    "Delete it by hand from every page after the first",
-    "Use Different First Page for the header",
-    "Use a watermark",
-    "Use a page break"
+    "Delete it by hand on the other eight pages",
+    "Tick “Different First Page”",
+    "Make two documents, and join them later",
+    "Put a page break after the first page"
    ],
    "answer": 1,
-   "why": "Headers repeat on every page by default."
+   "why": "Then page 1 has its own header, and the rest share another one."
   },
   {
    "id": "q3",
-   "q": "Why read a document after spell check?",
+   "q": "You want to replace “Ann” with “Beth” in 40 pages. What do you do first?",
    "options": [
-    "Spell check is always wrong",
-    "It can't catch correctly spelled wrong words, like \"trail\" for \"trial\"",
-    "To make it longer",
-    "It isn't needed"
+    "Press Replace All, and read the whole document afterwards",
+    "Save a copy, and tick “whole words” and “match case”",
+    "Change the font of “Ann”, so that it’s easier to see them",
+    "Make a new document, and type all 40 pages again by hand"
    ],
    "answer": 1,
-   "why": "Spell check compares to a dictionary only."
+   "why": "Or “planned” turns into “plBethed”. And you’ll want a way back."
   },
   {
    "id": "q4",
-   "q": "What's the shortcut for Find and Replace in Word?",
+   "q": "Your title’s bold and blue, but it isn’t in the table of contents. Why?",
    "options": [
-    "Ctrl + F",
-    "Ctrl + H",
-    "Ctrl + R",
-    "Ctrl + P"
+    "It’s longer than one line",
+    "It isn’t set as a heading",
+    "It has the wrong color for a title",
+    "The document has too many pages"
    ],
    "answer": 1,
-   "why": "Ctrl + H opens Find and Replace; Ctrl + F only finds."
+   "why": "Bold is how it looks. “Heading 1” tells Word what it is."
   },
   {
    "id": "q5",
-   "q": "Which is real redaction?",
+   "q": "How do you check that a number’s really gone from a PDF?",
    "options": [
-    "Black highlighting in Word, saved as a PDF",
-    "The PDF Redact tool, then Sanitize",
-    "White font",
-    "A black shape on top"
+    "Print it, and look at the black box",
+    "Try to copy it, and search for it",
+    "Look at it very closely on a big screen",
+    "Ask somebody else if they can see it"
    ],
    "answer": 1,
-   "why": "The text is removed, not hidden."
+   "why": "A black box fools eyes. It doesn’t fool a search."
   },
   {
    "id": "q6",
-   "q": "What does =10+2*3 return?",
+   "q": "A third of two bills, $4,850 and $2,400. Which formula’s right?",
    "options": [
-    "36",
-    "16",
-    "15",
-    "18"
+    "=4850+2400/3",
+    "=(4850+2400)/3",
+    "=4850/3+2400",
+    "=4850+(2400/3.0)"
    ],
    "answer": 1,
-   "why": "Multiplication before addition."
+   "why": "Without the brackets, only one of the two gets divided."
   },
   {
    "id": "q7",
-   "q": "What does $B$1 mean in a formula?",
+   "q": "=C2/H1 works in row 2. You copy it down, and you get #DIV/0!. What’s the fix?",
    "options": [
-    "A currency format",
-    "An absolute reference that doesn't change when copied",
-    "A relative reference",
-    "An error"
+    "=IFERROR(C2/H1,0)",
+    "=C2/$H$1",
+    "=C2/25000, typed in every row",
+    "=$C$2/H1"
    ],
    "answer": 1,
-   "why": "The dollar signs lock the column and row."
+   "why": "The limit has to stay put. Hiding the error wouldn’t fix it, and a typed number has to be changed 40 times."
   },
   {
    "id": "q8",
-   "q": "Which function adds values that meet a condition?",
+   "q": "The total says =SUM(C2:C9), and the last bill’s in row 13. What does that mean?",
    "options": [
-    "COUNTIF",
-    "SUMIF",
-    "LEN",
-    "TRIM"
+    "Three bills aren’t in the total",
+    "Four bills aren’t in the total",
+    "The total counts some bills twice",
+    "Nothing. Excel finds the rest itself"
    ],
    "answer": 1,
-   "why": "SUMIF(range, criteria, sum_range)."
+   "why": "Rows 10, 11, 12 and 13. That’s exactly what happened to Mia."
   },
   {
    "id": "q9",
-   "q": "Why might VLOOKUP fail to return a value to the left of the lookup column?",
+   "q": "A cell says “4850 (est.)”. What does SUM do with it?",
    "options": [
-    "It's too slow",
-    "VLOOKUP only returns columns to the right",
-    "It needs TRUE",
-    "It only works on numbers"
+    "It adds 4,850, and leaves out the word",
+    "It leaves it out, and says nothing",
+    "It shows an error, so that you notice it",
+    "It asks you if it’s meant to be a number"
    ],
    "answer": 1,
-   "why": "Use INDEX MATCH or XLOOKUP instead."
+   "why": "With a word in it, it’s text. Notes need their own column."
   },
   {
    "id": "q10",
-   "q": "What does TRIM do?",
+   "q": "“Core PT” is in both lists, and the lookup says #N/A. What do you check first?",
    "options": [
-    "Deletes the cell",
-    "Removes extra spaces, leaving single spaces between words",
-    "Shortens numbers",
-    "Rounds decimals"
+    "If the cell has the same color",
+    "If there’s a space at the end",
+    "If the list is in alphabetical order",
+    "If the file was saved this morning"
    ],
    "answer": 1,
-   "why": "Great for cleaning pasted lists."
+   "why": "Use LEN to see it, and TRIM to fix it. It’s the most common reason."
   },
   {
    "id": "q11",
-   "q": "#N/A usually means…",
+   "q": "You filter a list, and see 4 of 6 bills. Which total counts only those four?",
    "options": [
-    "The column is too narrow to show it",
-    "A lookup didn't find the value",
-    "Division by zero",
-    "A deleted reference"
+    "=SUM(C2:C7)",
+    "=SUBTOTAL(9,C2:C7)",
+    "=COUNT(C2:C7)",
+    "=SUM(C2:C7)/6*4+0"
    ],
    "answer": 1,
-   "why": "Wrap with IFERROR to show a friendly message."
+   "why": "SUM also adds the rows that the filter hides."
   },
   {
    "id": "q12",
-   "q": "How is SUBTOTAL different from SUM on a filtered list?",
+   "q": "The count’s right, and the total’s right. But the pharmacy bill says $4,850. What happened?",
    "options": [
-    "It isn't",
-    "SUBTOTAL can ignore filtered-out rows; SUM includes them",
-    "SUM ignores hidden rows",
-    "SUBTOTAL only counts"
+    "The formula stops too early",
+    "Somebody sorted only one column",
+    "The pharmacy bill is in there twice",
+    "The amount has been typed as text"
    ],
    "answer": 1,
-   "why": "Use SUBTOTAL for filtered totals."
+   "why": "The prices moved, and the names didn’t. Only the paper bills can show you that."
   }
  ]
 }

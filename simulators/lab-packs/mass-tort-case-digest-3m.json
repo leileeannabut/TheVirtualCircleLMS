@@ -1,14 +1,14 @@
 {
  "title": "3M Earplug Case Desk",
  "skill": "Mass tort process, evidence and accuracy",
- "minutes": 20,
- "brief": "You're a legal assistant on 3M earplug cases. Your client, Sgt. James Reed, served in the Army from 2006 to 2014 and has tinnitus.",
+ "minutes": 25,
+ "brief": "You’re a legal assistant on the earplug cases. Your client, Sgt. James Reed, was in the Army from 2006 to 2014, and his ears ring. He doesn’t hear well on the phone. Everybody here is made up, and the court order is real.",
  "tasks": [
   {
    "type": "order",
    "title": "The process",
    "prompt": "Put the steps in order.",
-   "points": 18,
+   "points": 8,
    "steps": [
     "Screening interview",
     "Onboarding documents signed",
@@ -23,66 +23,82 @@
   },
   {
    "type": "sort",
-   "title": "Key evidence",
-   "prompt": "Sort each item.",
-   "points": 18,
+   "title": "Use, injury, or another cause?",
+   "prompt": "Each thing helps to answer one question. Sort them.",
+   "points": 10,
    "buckets": [
-    "Key evidence",
-    "Not needed"
+    "Did he use it?",
+    "Was he hurt?",
+    "What else could it be?"
    ],
    "items": [
     {
-     "text": "Military audiograms from entry and later service",
+     "text": "A photo from 2008, with the plugs on his uniform",
      "bucket": 0,
-     "why": "Shows hearing changes."
+     "why": "It’s old, and it shows the product."
     },
     {
-     "text": "Recent audiogram from an audiologist",
-     "bucket": 0,
-     "why": "Current status."
-    },
-    {
-     "text": "Tinnitus diagnosis with date",
-     "bucket": 0,
-     "why": "Injury proof."
-    },
-    {
-     "text": "Client's favorite music playlist",
+     "text": "Hearing tests from 2006 and 2014",
      "bucket": 1,
-     "why": "Irrelevant."
+     "why": "Before and after."
     },
     {
-     "text": "Deployment and training records",
+     "text": "He’s hunted every fall since 2015",
+     "bucket": 2,
+     "why": "It’s loud. It has to be written down."
+    },
+    {
+     "text": "His email home in 2007: “these new earplugs hurt”",
      "bucket": 0,
-     "why": "Shows exposure and product use context."
+     "why": "Nobody was thinking about a lawsuit then."
+    },
+    {
+     "text": "A clinic note from 2011: “ears ringing”",
+     "bucket": 1,
+     "why": "He told somebody, years before."
+    },
+    {
+     "text": "Three years in construction",
+     "bucket": 2,
+     "why": "Another noise. The attorney needs to know."
     }
    ]
   },
   {
    "type": "spot",
    "title": "Check the Plaintiff Fact Sheet",
-   "prompt": "Compare with the records. Mark every answer to fix.",
-   "points": 22,
+   "prompt": "The file has: a DD-214 (Army, 2006 to 2014), intake notes (“green one side, yellow the other”, hunts each fall, three years in construction), a clinic note from 2011 (“ears ringing”), and a VA letter from 2018 about a hearing claim. Mark every answer to fix.",
+   "points": 12,
    "segments": [
     {
-     "text": "Service: Army, 2006 to 2014, per DD-214",
+     "text": "Service: Army, 2006 to 2014",
      "bad": false,
-     "why": "Supported."
+     "why": "It matches the DD-214."
     },
     {
-     "text": "Earplugs issued: \"don't remember\" (client described them at intake)",
-     "bad": true,
-     "why": "Reconcile with intake notes."
-    },
-    {
-     "text": "Tinnitus diagnosis: 2016, per VA audiology",
+     "text": "Earplugs: two ends, green and yellow. Issued in 2006",
      "bad": false,
-     "why": "Supported."
+     "why": "It matches his own words at intake."
     },
     {
-     "text": "Other noise exposure: none (intake notes say he works in construction)",
+     "text": "Ears ringing since about 2011",
+     "bad": false,
+     "why": "The clinic note says the same."
+    },
+    {
+     "text": "Earlier hearing claims: none",
      "bad": true,
-     "why": "Must be accurate; flag it."
+     "why": "There’s a VA letter from 2018. Ask him, in writing."
+    },
+    {
+     "text": "Other loud noise: none",
+     "bad": true,
+     "why": "He hunts, and he worked in construction."
+    },
+    {
+     "text": "Cause of hearing loss: 3M’s faulty earplugs",
+     "bad": true,
+     "why": "That’s a conclusion. The experts and the court decide."
     }
    ]
   },
@@ -90,7 +106,7 @@
    "type": "choose",
    "title": "What do you do?",
    "prompt": "A court order requires audiograms by a deadline, and one VA audiogram is missing.",
-   "points": 20,
+   "points": 10,
    "options": [
     {
      "text": "Follow up with the VA, log it, and tell the attorney before the deadline",
@@ -115,35 +131,54 @@
    ]
   },
   {
-   "type": "match",
-   "title": "Key terms",
-   "prompt": "Match each term.",
-   "points": 22,
-   "pairs": [
+   "type": "fields",
+   "title": "Turn the order into dates",
+   "prompt": "Mr. Hill said no to the settlement on Monday, October 2, 2023. His case moved to the active docket on October 16, 2023. Enter each date as YYYY-MM-DD.",
+   "points": 16,
+   "source": {
+    "title": "From the order",
+    "text": "Within 14 days of electing not to settle: move the case to the active docket.\nNo later than 30 days after the case moves to the active docket: send preservation letters to every doctor.\nNo later than 30 days after electing not to settle: fact sheet, records and proof of use.\nNo later than 60 days after electing not to settle: expert reports."
+   },
+   "fields": [
     {
-     "left": "MDL",
-     "right": "Similar federal cases grouped before one judge for pretrial proceedings"
+     "label": "Last day to move the case",
+     "kind": "date",
+     "accept": [
+      "2023-10-16"
+     ],
+     "why": "October 2 + 14 days."
     },
     {
-     "left": "Plaintiff Fact Sheet",
-     "right": "Court-required questionnaire about the plaintiff"
+     "label": "Letters to the doctors",
+     "kind": "date",
+     "accept": [
+      "2023-11-15"
+     ],
+     "why": "This one counts from October 16."
     },
     {
-     "left": "Bellwether trial",
-     "right": "A representative trial that informs how other cases may resolve"
+     "label": "Fact sheet and records",
+     "kind": "date",
+     "accept": [
+      "2023-11-01"
+     ],
+     "why": "October 2 + 30 days."
     },
     {
-     "left": "Settlement administrator",
-     "right": "Manages claims and payments in a settlement program"
+     "label": "Expert reports",
+     "kind": "date",
+     "accept": [
+      "2023-12-01"
+     ],
+     "why": "October 2 + 60 days."
     }
-   ],
-   "why": "The vocabulary of mass torts."
+   ]
   },
   {
    "type": "order",
    "title": "Hearing tests in order",
-   "prompt": "Put James's records in date order.",
-   "points": 18,
+   "prompt": "Put James’s records in date order.",
+   "points": 8,
    "steps": [
     "2006: joining hearing test",
     "2009: yearly test during service",
@@ -157,10 +192,10 @@
    "type": "choose",
    "title": "The hunting question",
    "prompt": "James asks: \"I used to hunt every fall. Should I leave that out?\" What do you say?",
-   "points": 20,
+   "points": 10,
    "options": [
     {
-     "text": "\"Yes, it isn't relevant.\"",
+     "text": "\"Yes, it isn’t relevant.\"",
      "best": false,
      "feedback": "The fact sheet asks about it."
     },
@@ -175,11 +210,45 @@
      "feedback": "Never suggest an answer."
     },
     {
-     "text": "\"Please include it. The answers are given under oath, and it's much better that the attorney knows now.\"",
+     "text": "\"Please include it. The answers are given under oath, and it’s much better that the attorney knows now.\"",
      "best": true,
      "feedback": "Honest answers protect the client."
     }
    ]
+  },
+  {
+   "type": "write",
+   "title": "Tell Dana about line 14",
+   "prompt": "Write to Dana. Sergeant Reed’s fact sheet says that he’s made no earlier hearing claims. There’s a VA letter from 2018 about a hearing claim. He’s told you by email that he misheard the question. You haven’t changed the form. Give the facts, and ask for something.",
+   "points": 26,
+   "rubric": [
+    {
+     "criterion": "What the form says, and what the letter says",
+     "points": 9,
+     "keywords": [
+      "fact sheet",
+      "2018",
+      "va"
+     ]
+    },
+    {
+     "criterion": "What he told you, and how",
+     "points": 8,
+     "keywords": [
+      "misheard",
+      "email"
+     ]
+    },
+    {
+     "criterion": "What you haven’t done, and what you need",
+     "points": 9,
+     "keywords": [
+      "haven",
+      "could you"
+     ]
+    }
+   ],
+   "model": "Hi Dana, Sergeant Reed’s fact sheet says that he’s made no earlier hearing claims, on line 14. But there’s a VA letter in his file about a hearing claim in 2018. I asked him by email, and he says yes, he did make it. He’d misheard the question on the phone. I haven’t changed the form. Could you check the new answer, so that he can read it and sign again? And could we all write to him, and not call?"
   }
  ],
  "lesson": "mass-tort-case-digest-3m",

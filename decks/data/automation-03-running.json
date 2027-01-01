@@ -501,6 +501,61 @@
    "kicker": "Automation for VAs"
   },
   {
+   "layout": "content",
+   "title": "Worked Example: Empty by the 20th",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It’s the 15th. The plan gives you 500 steps a month, and 375 are gone. (Made-up numbers.)"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad",
+       "text": "“There are 125 left. That’s plenty”"
+      },
+      {
+       "title": "Good: 1. How fast?",
+       "text": "375 ÷ 15 days = 25 a day"
+      },
+      {
+       "title": "2. How long?",
+       "text": "125 ÷ 25 = 5 days. It stops on the 20th"
+      },
+      {
+       "title": "3. What’s eating it?",
+       "text": "Welcomes: 10 a day. A report that nobody reads: 15 a day"
+      },
+      {
+       "title": "4. Stop the waste",
+       "text": "Report off. 125 ÷ 10 = 12 days. Now it’s the 27th"
+      },
+      {
+       "title": "5. Ask before it’s empty",
+       "text": "“A bigger plan, or I do the last three days by hand. Which one?”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "It’s the client’s money, so it’s the client’s choice. Look at the tool’s own page for today’s prices."
+    }
+   ],
+   "notes": "Some of them stop because they've run out. So let's catch one before it does. It's the fifteenth. The plan gives you five hundred steps a month, and three hundred and seventy-five have gone. The quick answer is, there are a hundred and twenty-five left, that's plenty. So do the sum. That's twenty-five a day. And a hundred and twenty-five, at twenty-five a day, is five days. So it stops on the twentieth, very quietly. Next, what's eating it? The welcomes use ten a day. And there's a report that uses fifteen, and nobody reads it. So turn that off, and now you've got twelve days. That takes you to the twenty-seventh. It's better, and it isn't enough. So ask Priya now, while there's time. A bigger plan, or I do the last three days by hand? It's her money, so it's her choice.",
+   "check": {
+    "q": "It's the 10th. 300 of your 450 runs are used. When does it stop?",
+    "options": [
+     "Around the 15th",
+     "At the end of the month",
+     "Around the 25th"
+    ],
+    "answer": 0,
+    "why": "300 / 10 = 30 a day. 150 left / 30 = 5 more days."
+   },
+   "kicker": "Automation for VAs"
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "No Errors",
@@ -663,44 +718,6 @@
    "kicker": "Automation for VAs"
   },
   {
-   "layout": "content",
-   "kicker": "Automation for VAs",
-   "title": "When It Breaks",
-   "blocks": [
-    {
-     "type": "figure",
-     "kind": "flow",
-     "items": [
-      {
-       "icon": "circle-stop",
-       "title": "Stop it",
-       "text": "If it's doing harm"
-      },
-      {
-       "icon": "users",
-       "title": "List who's affected"
-      },
-      {
-       "icon": "hand-heart",
-       "title": "Help them by hand"
-      },
-      {
-       "icon": "wrench",
-       "title": "Fix the cause",
-       "text": "Run every test again"
-      },
-      {
-       "icon": "message-circle",
-       "title": "Tell the client",
-       "text": "Add a check"
-      }
-     ],
-     "caption": "People first, then the machine."
-    }
-   ],
-   "notes": "Picture it as a line of boxes. First: Stop it: If it's doing harm. List who's affected. Help them by hand. Fix the cause: Run every test again. Last: Tell the client: Add a check. People first, then the machine."
-  },
-  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "It’s Sending Doubles",
@@ -778,26 +795,38 @@
   },
   {
    "layout": "content",
-   "title": "The One-Page Handover",
+   "title": "Template: The One-Page Handover",
    "blocks": [
+    {
+     "type": "p",
+     "text": "This is Priya’s. Keep the headings, and change the rest."
+    },
     {
      "type": "cards",
      "items": [
       {
        "title": "What it does",
-       "text": "Form to list to welcome email"
+       "text": "New form → checks for a double → adds a row → sends the welcome"
       },
       {
-       "title": "Accounts",
-       "text": "Form, list, email: all under Bright Path"
+       "title": "Owner and accounts",
+       "text": "Priya, then the office manager. All on office@. Passwords: in the password manager"
       },
       {
-       "title": "Usually breaks",
-       "text": "Renamed columns, expired connections"
+       "title": "Every Friday",
+       "text": "Forms = rows + Needs a Person. Read one email. Look at the limit"
       },
       {
-       "title": "Off switch",
-       "text": "Where it is, and how to do it by hand"
+       "title": "If it stops",
+       "text": "“Sign in again”: reconnect office@. Column renamed: match it again. Then test family 1"
+      },
+      {
+       "title": "Off switch, and by hand",
+       "text": "The workflow’s page, top right. Then: add the row, send the saved reply"
+      },
+      {
+       "title": "Ask before you change",
+       "text": "Column names, or the choices in Subject. Last changed: [DATE], [WHAT], [NAME]"
       }
      ]
     },
@@ -806,7 +835,7 @@
      "text": "Could somebody run it without you for a month?"
     }
    ],
-   "notes": "Imagine that you're ill for a month. Could somebody run this? One page. What it does. The map. Which accounts. Where the history is. What usually breaks. How to turn it off, and how to do it by hand. Give it to Priya. It feels as if you're making yourself replaceable. In fact, it's why clients trust you with bigger things.",
+   "notes": "Imagine that you're ill for a month. Could somebody run this? That's what this page is for, and you can copy it. What it does, from the start to the end. Who owns it, and who's next if she's away. Which accounts it uses, and where the passwords are kept. Where they're kept, and not what they are. What to do every Friday. What to do if it stops, and it says what you'll see on the screen, and what to press. Where the off switch is, and how to do the job by hand after that. What nobody should touch without asking. And what was changed last, and by whom. It feels as if you're making yourself replaceable. In fact, it's why clients trust you with bigger things.",
    "kicker": "Automation for VAs"
   },
   {
@@ -848,6 +877,44 @@
     }
    ],
    "notes": "Here are two handover pages, for the same robot. The bad one says, does the emails. Which emails? The good one says where it starts, and each thing that it does, in order. The bad one says, if it breaks, ask Mia. And Mia's on a beach. The good one says what you'll see on the screen, and what to press, and how to check. And the bad one's got the password in it. Never, ever. It's in the school's password manager, and Priya gives access. And then, try it. Pretend that you're on vacation, for one hour. Give Priya the page, and sit on your hands. And everything that she asks you is a line that's missing.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The Handover Call",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "30 minutes. They press the buttons, on their screen. You keep your hands in your lap."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. “Open it, please.” Can they find it, and sign in as the owner?",
+      "2. “Where would you see if it failed?” They open the history",
+      "3. “Send test family 1.” They read the email when it comes",
+      "4. “Now turn it off. Now turn it on.” Most people smile here",
+      "5. “It’s off, and a form’s just come in. What do you do?” They do one by hand",
+      "6. “What are you still worried about?” Write it on the page",
+      "7. Agree: who checks it on Fridays, from [DATE]?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Then send the page, the test page and the invoice. In that order."
+    }
+   ],
+   "notes": "Don't just send the page. Have a call. It's thirty minutes, and they share their screen, and they press the buttons. You don't. Open it, please. Can they find it, and can they sign in, as the owner? Where would you see if it failed? So they find the history. Then they send a test family, and they read what comes. Then they turn it off, and they turn it on again. And most people smile at that bit, because now it's theirs. Then the hard one. It's off, and a form's just come in. What do you do? And they do one by hand, with the page. Then ask what they're still worried about, and write that on the page. And agree who looks at it on Fridays, and from when. And after that, send the page, and the tests, and then the invoice. They've just seen it work. It's the easiest invoice that you'll ever send.",
+   "check": {
+    "q": "On the handover call, who turns the workflow off and on?",
+    "options": [
+     "The client, on their own screen",
+     "You, so that it's quicker",
+     "Nobody, in case it breaks"
+    ],
+    "answer": 0,
+    "why": "They'll only trust a switch that they've pressed."
+   },
    "kicker": "Automation for VAs"
   },
   {
@@ -976,7 +1043,7 @@
    "blocks": [
     {
      "type": "p",
-     "text": "\"March: 108 families got a welcome within 5 minutes (before: the next day). It saved about 6 hours, after my checks and one repair.\""
+     "text": "\"March: 99 families got a welcome within 5 minutes (before: the next day). Nine waited up to two days, and I wrote to them myself. It saved about 6 hours, after my checks and one repair.\""
     },
     {
      "type": "p",
@@ -991,7 +1058,7 @@
      "text": "What changed for the customer, hours saved, one next step."
     }
    ],
-   "notes": "Then say what those hours are for. That's what clients remember. Not, I saved you six hours. But, families now hear from us in five minutes, and not the next day. And with the six hours I called the thirty families who never booked. Eight of them did. Then suggest one next step. Just one.",
+   "notes": "Then say what those hours are for. That's what clients remember. Not, I saved you six hours. But, families now hear from us in five minutes, and not the next day. And with the six hours I called the thirty families who never booked. Eight of them did. Then suggest one next step. Just one. And look at the first line. It doesn't say a hundred and eight. Nine families waited, that week, and she says so. Priya knows about them already. If you leave them out, she'll wonder what else you've left out.",
    "kicker": "Automation for VAs"
   },
   {
@@ -1046,6 +1113,106 @@
    "kicker": "Automation for VAs"
   },
   {
+   "layout": "content",
+   "title": "Worked Example: The Care Price",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia’s rate is $14 an hour. (Made up. Use yours.)"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad",
+       "text": "“$15 a month, and I’ll look after everything”"
+      },
+      {
+       "title": "What happens",
+       "text": "Month two: a repair, a new form, and “one tiny thing”. 5 hours, for $15"
+      },
+      {
+       "title": "Good: count a normal month",
+       "text": "4 checks x 10 = 40 min. Note 20. Small fixes 30. That’s 90 min: $21"
+      },
+      {
+       "title": "Say where it stops",
+       "text": "“Up to 90 minutes. If it needs more, I’ll ask you first. It’s $14 an hour”"
+      },
+      {
+       "title": "Was March inside it?",
+       "text": "52 minutes of checks and repair + 20 for the note = 72. Yes"
+      },
+      {
+       "title": "If they say no",
+       "text": "Hand it over properly, and offer one check in three months"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "“I’ll ask you first” is worth more than a low price."
+    }
+   ],
+   "notes": "So how much is so much a month? The bad one's a round number. Fifteen dollars, and I'll look after everything. And everything's a big word. In month two, there's a repair, and a new form, and one tiny thing. And that's five hours, for fifteen dollars. So count a normal month. Four checks, at ten minutes. Twenty for the note. And thirty, for small fixes. That's ninety minutes, and at fourteen dollars an hour, it's twenty-one. Then say where it stops. Up to ninety minutes, and if it needs more, I'll ask you first. And look back at March. Even with that Wednesday, it was fifty-two minutes, and twenty for the note. Seventy-two. So it fits. And if they don't want the care, that's fine. Hand it over properly, and offer to look at it once, in three months.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Is It Still Worth It?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It’s July. The school’s quiet: 6 forms a week, not 25."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "By hand",
+       "text": "6 x 4 = 24 minutes a week. About 96 a month: $22"
+      },
+      {
+       "title": "The care",
+       "text": "$21 a month, and it’s the same as in March"
+      },
+      {
+       "title": "So it saves",
+       "text": "About $1 a month. And if the tool has a bill, it loses money"
+      },
+      {
+       "title": "Bad",
+       "text": "Say nothing, and send the invoice"
+      },
+      {
+       "title": "Good",
+       "text": "“It’s quiet. Shall we pause the care until September? I’ll check it once, before you’re busy again”"
+      },
+      {
+       "title": "Before you switch it off",
+       "text": "Who still depends on it? Tell them, keep the page, and don’t delete it"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Tell them when to stop paying you. They’ll remember it in September."
+    }
+   ],
+   "notes": "Every three months, do the sum again. It's July, and the school's quiet. There are six forms a week, and not twenty-five. By hand, that's twenty-four minutes a week, so about ninety-six a month. It's about twenty-two dollars. And the care's twenty-one. So it's saving her a dollar. And if the tool's got a bill, it's losing money. Now, you could say nothing. She may never notice. But she might. So say, it's quiet, shall we pause the care until September? I'll check it once, before you're busy again. And if something's really finished, ask who still depends on it, and tell them, and turn it off, and keep the page. Don't delete it. It feels silly, to talk yourself out of twenty-one dollars. But you're the person who told her. And in September, she calls you.",
+   "check": {
+    "q": "A workflow saves $10 a month. The tool and your care cost $25. What do you do?",
+    "options": [
+     "Tell the client, and suggest stopping or pausing it",
+     "Keep it, because it's already built",
+     "Say nothing until they ask"
+    ],
+    "answer": 0,
+    "why": "It costs more than it saves, and it's better that they hear it from you."
+   },
+   "kicker": "Automation for VAs"
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "Which One Would You Read?",
@@ -1056,7 +1223,7 @@
      "say": "It didn’t. And Priya’s fallen asleep."
     },
     {
-     "text": "“108 families heard from you in 5 minutes. It used to be the next day.”",
+     "text": "“99 families heard from you in 5 minutes. It used to be the next day.”",
      "say": "It’s about them, and not about the robot. Now she’ll read line two.",
      "ok": true
     },
@@ -1133,7 +1300,7 @@
    "blocks": [
     {
      "type": "p",
-     "text": "\"Hi Priya, the welcome emails stopped on Monday, because the connection expired. Nine families were affected. I've written to all nine this morning, and it's working again. I've added an alert, so I'll know within an hour next time.\""
+     "text": "\"Hi Priya, no welcome emails have gone out since Sunday night, because the connection expired. Nine families were affected. I've written to all nine this morning, and it's working again. I've added an alert, so I'll know within an hour next time.\""
     },
     {
      "type": "callout",
@@ -1230,16 +1397,16 @@
      "type": "list",
      "items": [
       "Three times? Make a template, with one personal line",
-      "Checklists: one action per line, better after each use",
       "Ten minutes a week: errors, counts, one real email, the limit",
-      "No errors can mean that nothing ran",
+      "No errors can mean that nothing ran. Is it a normal number?",
       "It breaks: people first, then the machine",
-      "Move only the data that a step needs",
-      "Report honest savings, and what they were used for"
+      "Move only the data that a step needs, and know who has the keys",
+      "Hand over a page, and let them press the buttons",
+      "Honest savings, a care price with an edge, and “do we still need it?”"
      ]
     }
    ],
-   "notes": "Here is what to remember. Three times? Make a template, with one personal line. Checklists: one action per line, better after each use. Ten minutes a week: errors, counts, one real email, the limit. No errors can mean that nothing ran. It breaks: people first, then the machine. Move only the data that a step needs. Report honest savings, and what they were used for."
+   "notes": "Before you practice, here's the whole case in seven lines. If you've written it three times, make a template, and leave a hole for one personal line. Look at each robot for ten minutes a week. The errors, the counts, one real email, and the limit. No errors can mean that nothing ran, so ask if it's a normal number. When it breaks, it's people first, and then the machine. Move only the data that a step needs, and know who's got the keys. Hand over one page, and have a call, and let them press the buttons. And then the money. Report honest savings, with the repairs taken off. Say what the care costs, and where it stops. And every three months, ask if you still need it. Next, in lesson four, you'll meet Clem. And we'll build one in Zapier."
   },
   {
    "layout": "practice",
@@ -1254,13 +1421,13 @@
    "blocks": [
     {
      "type": "p",
-     "text": "In the Skills Lab you'll work through these tasks:"
+     "text": "In the Skills Lab you’ll work through these tasks:"
     },
     {
      "type": "list",
      "items": [
       "Fix the template",
-      "What broke it?",
+      "Will it last the month?",
       "The weekly check",
       "How bad is it?",
       "Does the step need it?",
@@ -1270,7 +1437,7 @@
      ]
     }
    ],
-   "notes": "Now it's your turn. The welcome workflow has run for two months at Bright Path. You look after it, and write the templates that the team uses. Priya gets a short note from you each month. Each task tells you what was right and why. You can do it again as often as you like.",
+   "notes": "Now it's your turn. The welcome workflow's been running for two months at Bright Path, and you look after it. There are eight tasks. You'll fix a template that sounds like a machine. You'll work out if the plan will last the month, and be careful with the last one. You'll do a weekly check, and decide how bad five problems are. You'll choose what a step really needs to know. You'll work out an honest saving. Then you'll tell Priya what happened, and you'll write the handover page. Each task tells you what was right, and why. You can do it again as often as you like.",
    "part": "Practicals and Knowledge Check"
   },
   {

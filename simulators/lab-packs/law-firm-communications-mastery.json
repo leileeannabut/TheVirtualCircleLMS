@@ -1,14 +1,14 @@
 {
  "title": "Calls That Protect the Client",
  "skill": "Verification, privilege, de-escalation and documentation",
- "minutes": 15,
+ "minutes": 22,
  "brief": "You handle phones at Lone Star Injury Law (Dallas, Central time). Client on file: Marco Ruiz, DOB 06/22/1981, DOL 08/14/2026, address 112 Oak St.",
  "tasks": [
   {
    "type": "order",
    "title": "Verify the caller",
    "prompt": "Put the steps in order.",
-   "points": 12,
+   "points": 10,
    "steps": [
     "Greet and get the caller's name",
     "Ask for a first identifier (date of birth)",
@@ -22,7 +22,7 @@
    "type": "sort",
    "title": "What can you share?",
    "prompt": "Sort each request.",
-   "points": 14,
+   "points": 12,
    "buckets": [
     "OK to share",
     "Don't share"
@@ -64,7 +64,7 @@
    "type": "choose",
    "title": "De-escalate",
    "prompt": "\"It's been eight months! Nobody tells me anything!\"",
-   "points": 14,
+   "points": 10,
    "options": [
     {
      "text": "\"Eight months is a long time while you're recovering. Your demand went out March 2; I'll have your case manager call you by 4 PM tomorrow.\"",
@@ -117,7 +117,7 @@
    "type": "spot",
    "title": "Fix the call note",
    "prompt": "Mark every weak part.",
-   "points": 14,
+   "points": 12,
    "segments": [
     {
      "text": "12/21/2026 2:15 PM CT · Inbound · Marco Ruiz (verified: DOB, DOL)",
@@ -147,17 +147,93 @@
    ]
   },
   {
+   "type": "choose",
+   "title": "Two for two",
+   "prompt": "“Hi, it’s Marco.” Birthday: right. Accident date: right. Then, quietly: “So, roughly, how much am I getting?” He’s never asked about money before, and there’s somebody whispering behind him. What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“Let me call you straight back, on the number that we’ve got.”",
+     "best": true,
+     "feedback": "If it’s Marco, he’ll pick up. Either way, you’ve given nothing away."
+    },
+    {
+     "text": "Tell him, since both things matched",
+     "best": false,
+     "feedback": "After two, you may share. You don’t have to, and this doesn’t feel right."
+    },
+    {
+     "text": "“You don’t sound like Marco.”",
+     "best": false,
+     "feedback": "You don’t know that, and now he knows what to fix."
+    },
+    {
+     "text": "“What’s the best number to call you on?”",
+     "best": false,
+     "feedback": "It’ll be his own number, whoever he is."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "The call card",
+   "prompt": "You’re about to call the insurance company. Fill in the card from the file.",
+   "points": 14,
+   "source": {
+    "title": "From the file",
+    "text": "Client: Marco Ruiz. Born 07/22/1985. Accident 03/14/2026.\nAcme Insurance, claim number AC-20418. Adjuster: Ted Lowe, 614-555-0166.\nOur letter went out 05/02/2026. They asked for 30 days to answer.\nNote: Marco went back to work part-time last week. He’s worried about money."
+   },
+   "fields": [
+    {
+     "label": "Which number will Ted need?",
+     "kind": "text",
+     "accept": [
+      "AC-20418",
+      "AC 20418",
+      "AC20418"
+     ],
+     "why": "The claim number’s how he finds the file."
+    },
+    {
+     "label": "What date did our letter go out? (MM/DD/2026)",
+     "kind": "date",
+     "accept": [
+      "05/02/2026",
+      "05/02"
+     ],
+     "why": "“Did you get our letter of May 2?”"
+    },
+    {
+     "label": "When are their 30 days up? (MM/DD/2026)",
+     "kind": "date",
+     "accept": [
+      "06/01/2026",
+      "06/01"
+     ],
+     "why": "May has 31 days: 29 left after May 2, and then June 1."
+    },
+    {
+     "label": "Will you tell Ted that Marco’s back at work? (yes or no)",
+     "kind": "text",
+     "accept": [
+      "no"
+     ],
+     "why": "That goes on the “I won’t say” line."
+    }
+   ]
+  },
+  {
    "type": "write",
    "title": "Write the call note",
    "prompt": "Write the CMS note for this call.",
-   "points": 34,
+   "points": 18,
    "minWords": 35,
    "context": "12/21/2026 at 2:15 PM CT, inbound from client Marco Ruiz, verified by DOB and date of loss. He's frustrated: no update in 8 months and he's struggling with bills. You told him the demand went out 03/02 and the firm awaits the adjuster's response. You sent a priority message to case manager L. Gomez; callback promised by 12/22 at 4 PM CT.",
    "model": "12/21/2026 2:15 PM CT · Inbound · Client Marco Ruiz (verified: DOB, DOL). Concern: no update in 8 months; financial stress. Advised the demand was sent 03/02 and we are awaiting the adjuster's response. Sent priority message to CM L. Gomez; callback promised by 12/22, 4 PM CT.",
    "rubric": [
     {
      "criterion": "Date, time, direction and verification",
-     "points": 8,
+     "points": 4,
      "keywords": [
       "12/21",
       "2:15",
@@ -167,7 +243,7 @@
     },
     {
      "criterion": "Client's concern stated objectively",
-     "points": 8,
+     "points": 4,
      "keywords": [
       "8 months",
       "update",
@@ -177,7 +253,7 @@
     },
     {
      "criterion": "What you told him",
-     "points": 8,
+     "points": 4,
      "keywords": [
       "demand",
       "03/02",
@@ -186,7 +262,7 @@
     },
     {
      "criterion": "Action and follow-up commitment",
-     "points": 10,
+     "points": 6,
      "keywords": [
       "gomez",
       "callback",

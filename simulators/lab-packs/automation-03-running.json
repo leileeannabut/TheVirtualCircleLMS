@@ -38,39 +38,55 @@
    ]
   },
   {
-   "type": "sort",
-   "title": "What broke it?",
-   "prompt": "Match each clue to a cause.",
+   "type": "fields",
+   "title": "Will it last the month?",
+   "prompt": "It’s the 12th. Work out when this made-up plan runs out.",
    "points": 12,
-   "buckets": [
-    "A change by a person",
-    "A limit or a connection"
-   ],
-   "items": [
+   "source": {
+    "title": "The plan",
+    "text": "Steps a month: 400\nUsed by the end of the 12th: 240\nOf those, a daily report that nobody reads: 120\nDays in this month: 30"
+   },
+   "fields": [
     {
-     "text": "It stopped after a column was renamed",
-     "bucket": 0,
-     "why": "Connect it to the new name."
+     "label": "Steps used each day",
+     "kind": "number",
+     "accept": [
+      "20"
+     ],
+     "why": "240 / 12."
     },
     {
-     "text": "The history says \"Sign in again\"",
-     "bucket": 1,
-     "why": "The connection expired."
+     "label": "Days until it’s empty",
+     "kind": "number",
+     "accept": [
+      "8"
+     ],
+     "why": "160 left / 20."
     },
     {
-     "text": "Families who choose \"Music\" get no email",
-     "bucket": 0,
-     "why": "A new choice, with no road."
+     "label": "It stops on day…",
+     "kind": "number",
+     "accept": [
+      "20",
+      "20th"
+     ],
+     "why": "12 + 8."
     },
     {
-     "text": "It stopped on the 27th, and started again on the 1st",
-     "bucket": 1,
-     "why": "The monthly limit."
+     "label": "You turn the report off. How many steps a day now?",
+     "kind": "number",
+     "accept": [
+      "10"
+     ],
+     "why": "120 of the 240 were the report. 120 / 12 = 10 a day for the rest."
     },
     {
-     "text": "The form has a new required question",
-     "bucket": 0,
-     "why": "It needs a place to go."
+     "label": "Will it last the month now? Yes or no",
+     "kind": "text",
+     "accept": [
+      "No"
+     ],
+     "why": "160 / 10 = 16 days, so it stops on day 28. Ask the client now: a bigger plan, or two days by hand?"
     }
    ]
   },
@@ -216,7 +232,7 @@
   {
    "type": "write",
    "title": "Tell Priya",
-   "prompt": "The welcome emails stopped on Monday because the connection expired. Nine families were affected. You've written to all nine, and it works again. You've added an alert.",
+   "prompt": "No welcome emails have gone out since Sunday night, because the connection expired. Nine families were affected. You've written to all nine, and it works again. You've added an alert.",
    "points": 20,
    "rubric": [
     {
@@ -224,6 +240,7 @@
      "points": 5,
      "keywords": [
       "stopped",
+      "sunday",
       "monday",
       "expired",
       "connection"
@@ -262,7 +279,7 @@
      ]
     }
    ],
-   "model": "Hi Priya, the welcome emails stopped on Monday because the connection to your email expired. Nine families were affected. I wrote to all nine this morning.\nIt's working again, and I've run all of the tests. I've also added an alert, so next time I'll know within an hour."
+   "model": "Hi Priya, no welcome emails have gone out since Sunday night, because the connection to your email expired. Nine families were affected. I wrote to all nine this morning.\nIt's working again, and I've run all of the tests. I've also added an alert, so next time I'll know within an hour."
   },
   {
    "type": "write",

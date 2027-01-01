@@ -107,57 +107,8 @@
   },
   {
    "layout": "content",
-   "kicker": "Your Goals",
-   "title": "What You'll Be Able to Do",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "By the end of this lesson, you can:"
-    },
-    {
-     "type": "list",
-     "items": [
-      "Get everything ready before you log in",
-      "Order records and bills without delays",
-      "Read each status and know your next step"
-     ]
-    }
-   ],
-   "notes": "By the end of this lesson, you'll be able to do the following. Get everything ready before you log in. Order records and bills without delays. Read each status and know your next step. Keep these in mind as you go. The Practical and the Knowledge Check at the end are built on them."
-  },
-  {
-   "layout": "content",
    "kicker": "Requesting Bills and Records",
    "title": "What YoCierge Is For",
-   "blocks": [
-    {
-     "type": "cards",
-     "items": [
-      {
-       "title": "What you do",
-       "text": "Place the order, attach the signed HIPAA, check the status, download what arrives"
-      },
-      {
-       "title": "What the portal does",
-       "text": "Sends the request to the provider and shows its progress"
-      },
-      {
-       "title": "What stays your job",
-       "text": "The right patient, provider and dates, and checking what comes back"
-      }
-     ]
-    },
-    {
-     "type": "callout",
-     "text": "The portal sends exactly what you type. It can't tell that you picked the wrong clinic."
-    }
-   ],
-   "notes": "YoCierge is an online portal for ordering medical bills and records. Instead of sending a separate letter to every provider and tracking each reply yourself, you place the order in one place, attach the signed authorization, and watch the status there. You're still responsible for the details. The portal sends exactly what you type."
-  },
-  {
-   "layout": "content",
-   "kicker": "Requesting Bills and Records",
-   "title": "Who Does What",
    "blocks": [
     {
      "type": "figure",
@@ -179,10 +130,14 @@
        "text": "Finds the records / Sends them back"
       }
      ],
-     "caption": "The portal can't tell when you've picked the wrong date. You can."
+     "caption": "The portal can’t tell when you’ve picked the wrong date. You can."
+    },
+    {
+     "type": "callout",
+     "text": "It sends exactly what you type. It can’t tell that you picked the wrong clinic."
     }
    ],
-   "notes": "Here they are next to each other. You: Right patient, provider, dates; Signed HIPAA. The portal: Sends the request; Shows the status. The provider: Finds the records; Sends them back. The portal can't tell when you've picked the wrong date. You can."
+   "notes": "Without a portal, you'd write a letter to every clinic, and then you'd have a pile of letters, and you'd have to chase them all. So this does the running about for you. You put in an order, and you put the signed paper on, and it takes it to the clinic, and it tells you how it's going. But look at who does what. The clinic finds the notes. The portal carries them. And you're the only one of the three who knows Jane. So you choose the person, and the place, and the days. And it doesn't check. If you choose the wrong clinic, it'll go there, as fast as it can, and it'll knock on the door. And it'll be ever so proud. So the thinking's still yours. It's only the walking that isn't."
   },
   {
    "layout": "content",
@@ -192,9 +147,9 @@
     {
      "type": "list",
      "items": [
-      "Client's full legal name and date of birth",
+      "Client’s full legal name and date of birth",
       "Signed HIPAA authorization, as a clear PDF",
-      "Provider's full name, address and phone number",
+      "Provider’s full name, address and phone number",
       "First and last date of treatment, from your chronology",
       "What you need: records, itemized bills, or both",
       "Your case number or reference, if the firm uses one"
@@ -206,6 +161,40 @@
     }
    ],
    "notes": "Gather everything first, and the order takes a few minutes. Start it without them and you'll stop halfway to look for a date of birth or an address, and that is when mistakes happen. The provider list comes from your chronology or the client's intake, not from memory."
+  },
+  {
+   "layout": "content",
+   "title": "Template: The Order Sheet",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "One sheet for each place. Fill it in BEFORE you log in."
+    },
+    {
+     "type": "callout",
+     "text": "PATIENT:    ____ | born ____ | other names ____\nPLACE:    ____ | street ____ | phone ____ | how I know: ____\nDAYS:    first ____ | last ____ | how many visits: ____\nI NEED:    records ☐    itemized bill ☐    scans ☐\nSIGNED PAPER:    from ____ | to ____ | covers ____ | ends ____\nAFTER:    order no. ____ | sent ____ | look again ____"
+    },
+    {
+     "type": "callout",
+     "text": "✓ Jane Rivera | 04/12/1988 | Jane Cole, before May 2026\n✓ Core PT | Elm Street | how I know: the top of their bill\n✓ 09/08/2026 | 11/24/2026 | 24 visits"
+    },
+    {
+     "type": "callout",
+     "text": "“How many visits” is the box that finds the hole later."
+    }
+   ],
+   "notes": "These are the eggs. It's one sheet for each place, and you fill it in before you go anywhere near the website. Who is it? And has she ever had another name? Then the place, with the street, because there may be two of them. And then there's a funny little box. How do I know? It's from the top of their bill. Good. It isn't from my memory. Then the days, the first one and the last one. And then it's, how many visits? You count them now, in the chronology. It's twenty-four. And it feels like a waste of time, and it's the most important number on the page. Because in three weeks, when it all comes back, and it's green, you'll have something to count against. Then what you need. Then the signed paper, and the four things on it. And then the bottom line's empty. You fill that in after.",
+   "check": {
+    "q": "Why count the visits before you order?",
+    "options": [
+     "So that you can check what comes back",
+     "Because the website asks for it",
+     "To see if she went often enough"
+    ],
+    "answer": 0,
+    "why": "If you don’t know how many to expect, “Complete” looks complete."
+   },
+   "kicker": "Requesting Bills and Records"
   },
   {
    "layout": "choose",
@@ -282,7 +271,7 @@
       },
       {
        "title": "Emergency physician group",
-       "text": "The doctor's own fee"
+       "text": "The doctor’s own fee"
       },
       {
        "title": "Radiology group",
@@ -292,10 +281,44 @@
     },
     {
      "type": "callout",
-     "text": "Ask of every hospital visit: \"Who else sent a bill for this day?\""
+     "text": "Ask of every hospital visit: “Who else sent a bill for this day?”"
     }
    ],
    "notes": "This surprises almost every new records assistant. One emergency visit can create four or five separate bills, because the hospital, the emergency doctor, the radiologist and the ambulance may all be different companies. Ordering from the hospital alone won't bring you the others. Read the emergency record, list everyone who treated the client, and place an order for each one."
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: One Night, Four Orders",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia reads the emergency record, and looks for everybody who touched Jane."
+    },
+    {
+     "type": "callout",
+     "text": "IT SAYS    |    SO SHE ORDERS FROM\n“Arrived by ambulance, 6:40 PM”    |    Metro Ambulance: run sheet + bill\n“Room 4, IV fluids, CT”    |    City Hospital: record + bill\n“Seen by Dr. Osei, Emergency Group”    |    Emergency Group: bill (notes are in the hospital’s)\n“CT read by Dr. Lam, Lone Star Radiology”    |    Lone Star Radiology: bill"
+    },
+    {
+     "type": "callout",
+     "text": "✗ One order, to City Hospital. Three bills turn up in February, after the letter’s gone"
+    },
+    {
+     "type": "callout",
+     "text": "Look for “arrived by”, “seen by” and “read by”. Each one may be a different company."
+    }
+   ],
+   "notes": "So here's how you find them. You don't ask Jane, because she was lying down. You read the page. And you're looking for three little phrases. Arrived by. Seen by. Read by. Arrived by ambulance, at twenty to seven. So there's an ambulance company, and they write a page about the ride, and they send a bill. Then there's the room, and that's the hospital. Then it says, seen by Doctor Osei, and there's a comma, and it says, Emergency Group. And that comma's worth a lot of money. She doesn't work for the hospital. Her notes are in the hospital's record, so you'll get those. But her bill comes from somewhere else. And then the C T was read by somebody at Lone Star Radiology. And he's the one with the sandwich. So that's four orders. And if you only send one, it all looks fine, until three more bills come, in February. And by then, the letter's gone.",
+   "check": {
+    "q": "The record says, “Read by Dr. Lam, Lone Star Radiology.” What does that tell you?",
+    "options": [
+     "There may be another bill, from Lone Star",
+     "Dr. Lam treated her in the emergency room",
+     "The hospital’s bill includes it"
+    ],
+    "answer": 0,
+    "why": "A different company usually means a different bill. Check, and order it."
+   },
+   "kicker": "Requesting Bills and Records"
   },
   {
    "layout": "content",
@@ -321,10 +344,57 @@
     },
     {
      "type": "callout",
-     "text": "\"Records received\" doesn't mean \"bills received\"."
+     "text": "“Records received” doesn’t mean “bills received”."
     }
    ],
    "notes": "Records show the treatment. Bills show the cost. A demand needs both, for every provider. At many offices they come from two different departments, so one can arrive weeks before the other. Order both at the start, then track them as two separate items, so nobody marks the order finished when only half has arrived."
+  },
+  {
+   "layout": "content",
+   "title": "Some Records Need Another Yes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Therapy notes",
+       "text": "A therapist’s private notes of what was said in the sessions are kept apart. They need their own signed form"
+      },
+      {
+       "title": "Drug or alcohol treatment",
+       "text": "Special US rules. The form usually has to name it"
+      },
+      {
+       "title": "HIV, genetics, mental health",
+       "text": "Some states ask for a tick or initials for each one"
+      },
+      {
+       "title": "The boxes on the form",
+       "text": "No initials next to it? Then it probably won’t be sent"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "✗ “They left out the counseling. I’ll just order it again.”\n✓ “The counseling notes weren’t sent, and the form has no initials there. Do you need them?”"
+    },
+    {
+     "type": "callout",
+     "text": "Ask the attorney if it’s needed first. Then the client decides if she’ll sign."
+    }
+   ],
+   "notes": "Most of what you order is backs and knees. And one day, something won't come, and nobody's made a mistake. There are some things that are more private than the rest. If somebody's been to a therapist, then the therapist may have their own notes, of what was really said in the room. And those are kept apart, and they need a paper all to themselves. If somebody's been treated for drugs, or for drinking, there are special rules about that, for the whole country. And then some states want a little tick, or her initials, next to each one. So if there's a gap, look at the form. Is there a box that she didn't sign? Then don't order it again. And don't ring her up and say, could you just sign this? Ask the attorney, do we need it? It might have nothing to do with the car. And then it's up to her.",
+   "check": {
+    "q": "The clinic leaves out some counseling records. The box for them isn’t initialed. What do you do?",
+    "options": [
+     "Ask the attorney if they’re needed",
+     "Put her initials in the box",
+     "Order everything again"
+    ],
+    "answer": 0,
+    "why": "They may not be needed at all. If they are, the client signs for them herself."
+   },
+   "kicker": "Requesting Bills and Records"
   },
   {
    "layout": "choose",
@@ -384,7 +454,7 @@
    "blocks": [
     {
      "type": "p",
-     "text": "Jane's therapy: first visit 09/08/2026, last visit 11/24/2026, 24 visits."
+     "text": "Jane’s therapy: first visit 09/08/2026, last visit 11/24/2026, 24 visits."
     },
     {
      "type": "cards",
@@ -464,39 +534,69 @@
   },
   {
    "layout": "content",
-   "kicker": "Requesting Bills and Records",
-   "title": "Order Records",
+   "title": "Start the Order: Is It Really Her?",
    "blocks": [
     {
+     "type": "list",
+     "items": [
+      "Start a new records order, and search for the client",
+      "More than one comes up? Check the birthday, and then the case number",
+      "Type the details from your sheet. Don’t trust what fills itself in",
+      "Full legal name, with “Jr.” or “III”, and the other name, if there’s a place for it"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "✗ Jane Rivera, 12/04/1988    ← the first one in the list\n✓ Jane Rivera, 04/12/1988    ← the same as the signed paper"
+    },
+    {
+     "type": "callout",
+     "text": "Two Jane Riveras, in one list. One of them’s yours."
+    },
+    {
      "type": "p",
-     "text": "Click \"Order Records\" and search for the client's name."
+     "text": "The buttons may have other names when you see them. You’re still starting an order, for one person."
     }
    ],
-   "notes": "Search for the client's full name and select the correct profile. If multiple results appear, verify using date of birth or case reference to avoid cross-case contamination."
+   "notes": "So you've got your sheet, and you log in, and you start an order. And it may be called, order records, or it may be called something else by now. And you type in Jane Rivera. And there are two of them! And your finger wants the top one. So look at the birthday. One's the twelfth of April, and one's the fourth of December. And it's the same numbers! It's only the other way round. So you look at the signed paper, and it's April. That's her. If you'd picked the other one, then somebody who's never heard of you would have her records sent to a law firm. That isn't a small mistake. Then go down the details, slowly. Sometimes the boxes fill themselves in, from last time. And last time, it was somebody else. So read each one against your sheet. And if there's a junior, put the junior in. There's often a senior.",
+   "check": {
+    "q": "Two people have the same name. What do you check?",
+    "options": [
+     "The birthday, against the signed paper",
+     "Who’s first in the list",
+     "Who’s got the nearest address"
+    ],
+    "answer": 0,
+    "why": "A name isn’t enough. The birthday on the signed paper is the tie-breaker."
+   },
+   "kicker": "Requesting Bills and Records"
   },
   {
    "layout": "content",
    "kicker": "Requesting Bills and Records",
-   "title": "Uncheck the YIPAA Box",
+   "title": "The Box That’s Already Ticked",
    "blocks": [
     {
      "type": "p",
-     "text": "Uncheck the box labeled \"Check if using YIPAA form.\""
-    }
-   ],
-   "notes": "Uncheck the box labeled \"Check if using YIPAA form.\" We upload our own signed HIPAA authorization instead, which comes in a later step."
-  },
-  {
-   "layout": "content",
-   "kicker": "Requesting Bills and Records",
-   "title": "Enter the Patient's Details",
-   "blocks": [
+     "text": "YIPAA is the portal’s own form. We send our own, the one that Jane signed."
+    },
     {
-     "type": "p",
-     "text": "Enter all the patient's details accurately."
+     "type": "callout",
+     "text": "☑ Check if using YIPAA form    ✗ It says: “I’m using yours”\n☐ Check if using YIPAA form    ✓ It says: “I’m bringing my own”"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The box may look different, or sit somewhere else. The question’s always: whose form is it?",
+      "Is anything else already ticked? Read it before you go on"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If your office does use the portal’s form, then the tick stays. Ask which one."
     }
    ],
-   "notes": "Input all patient information accurately and completely as prompted. Even minor errors (middle initial, suffix, or spacing issues) may prevent provider systems from matching records correctly."
+   "notes": "Now, here's that little box. And it's got a tick in it, before you even got there. And it's called, check if using YIPAA form. And that isn't a spelling mistake. It's their own form, and they've given it a funny name. Some offices do use it. Ours doesn't. We've got a paper, and Jane's signed it. So the tick comes out. If you leave it in, you're saying, I'm using yours. And then you attach yours. And nobody knows what you mean, and it just sits there. Now, they may move the box one day, or call it something else. So don't learn the box. Learn the question. Whose form is it? And it's a good habit, in any website. If something's already ticked, somebody else made that choice for you. So read it. And if you aren't sure which form your office uses, ask, just once, and write it down."
   },
   {
    "layout": "content",
@@ -504,58 +604,86 @@
    "title": "Upload the Signed HIPAA",
    "blocks": [
     {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Signed and dated",
+       "text": "By Jane. Not typed, and not by you"
+      },
+      {
+       "title": "You can read it",
+       "text": "A flat PDF, and not a photo of it on her knee"
+      },
+      {
+       "title": "It isn’t over",
+       "text": "Look for when it ends"
+      },
+      {
+       "title": "It’s for them",
+       "text": "It names this place, or all of her providers"
+      },
+      {
+       "title": "It says enough",
+       "text": "Records, AND bills"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Open it again after you’ve uploaded it. Is it the right file? Is it the right Jane?"
+    }
+   ],
+   "notes": "Then you put the paper on, and there are five things to look at. And it takes you less time than it takes me to say it. Did she sign it, and is there a date? Can you read it? Because people send a photo, and it's on their knee, and there's a thumb. Ask for another one, or scan it flat. Has it run out? Is it for this place? It might name them, or it might say, all of my doctors. And does it say enough? If it only says, records, they may not send you the bill. And then here's the one that nobody does. When you've uploaded it, click on it, and open it. Look at it again, from inside the website. Because there are files called, scan one, and scan two, and scan two's your mother's water bill. If it's wrong, you'll find out now. And if you don't look, you'll find out in three weeks."
+  },
+  {
+   "layout": "content",
+   "title": "Two Clinics, One Name",
+   "blocks": [
+    {
      "type": "p",
-     "text": "Upload the signed HIPAA."
+     "text": "You type “Core PT”, and there are three of them. Which one’s hers?"
+    },
+    {
+     "type": "callout",
+     "text": "THE LIST    |    HER BILL SAYS\nCore PT, Elm Street    |    “Core PT, 210 Elm Street”    ✓\nCore PT, Airport Road\nCore P.T. & Wellness"
     },
     {
      "type": "list",
      "items": [
-      "Fully executed",
-      "Legible",
-      "Within valid authorization dates"
+      "Match the street and the phone number, and not only the name",
+      "Moved since? Ask the clinic where the old notes are kept",
+      "Not in the list at all? Look for “add a provider”, or ask the portal’s help desk",
+      "Then the days: 09/08/2026 to 11/24/2026. Month first. Read them out loud"
      ]
-    }
-   ],
-   "notes": "Upload the signed HIPAA authorization form. Ensure the document is fully executed, legible, and within valid authorization dates. Expired or incomplete HIPAA forms will halt processing."
-  },
-  {
-   "layout": "content",
-   "kicker": "Requesting Bills and Records",
-   "title": "Select the Provider and Dates of Service",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Search for and select the correct provider and input the correct dates of service."
-    }
-   ],
-   "notes": "Search for and select the correct provider from the system database. Many providers operate under similar corporate names, so always confirm using location, specialty, or prior billing information when available. Enter the correct Date(s) of Service (DOS) for the request. Incorrect or overly broad date ranges may delay processing or result in incomplete production; precision improves turnaround time and reduces follow-up cycles."
-  },
-  {
-   "layout": "content",
-   "kicker": "Requesting Bills and Records",
-   "title": "Review and Submit",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Review and hit Submit."
     },
     {
      "type": "callout",
-     "text": "Always perform a final audit before submission. Most record delays are preventable input errors."
+     "text": "The top of the bill is the best address that you’ve got."
     }
    ],
-   "notes": "Review all entries carefully for accuracy, then click Submit. Always perform a final audit before submission. Most record delays are not system failures; they are preventable input errors."
+   "notes": "So you type, Core P T, and there are three. There's one on Elm Street, and there's one by the airport. And there's one that does, wellness, and it's probably got candles. And they've all got nearly the same name. So don't pick. Go and look. Get out her bill, and look at the very top. Two hundred and ten, Elm Street. That's the one. The bill's wonderful, because they want to be paid, so they always get their own address right. Now, sometimes a clinic's moved, and then you call them, and you ask, where do you keep the old notes? And sometimes it isn't in the list at all. So there's usually a way to add it, or there's somebody to ask. Then put in the days, from your sheet. And say them out loud. September the eighth, to November the twenty-fourth. Because a one and a zero sit right next to each other.",
+   "check": {
+    "q": "Three clinics have almost the same name. How do you choose?",
+    "options": [
+     "Match the street on her bill",
+     "Pick the biggest one",
+     "Order from all three"
+    ],
+    "answer": 0,
+    "why": "Ordering from strangers sends her private papers to people who’ve never met her."
+   },
+   "kicker": "Requesting Bills and Records"
   },
   {
    "layout": "content",
    "kicker": "Requesting Bills and Records",
-   "title": "The Final Audit Before Submitting",
+   "title": "The Last Minute Before You Click",
    "blocks": [
     {
      "type": "list",
      "items": [
       "Patient name and DOB match the HIPAA exactly",
-      "\"Check if using YIPAA form\" unchecked when you're uploading your own signed HIPAA",
+      "“Check if using YIPAA form” unchecked when you’re uploading your own signed HIPAA",
       "HIPAA: fully executed, legible, within its valid dates",
       "Provider: the correct facility and location",
       "Dates of service: cover every visit you need, from your chronology",
@@ -572,26 +700,27 @@
   {
    "layout": "content",
    "kicker": "Checking Status",
-   "title": "Open the Client's Profile",
+   "title": "Where Do You Look for the Answer?",
    "blocks": [
     {
-     "type": "p",
-     "text": "To check status, go to the Home Tab and click the client's name."
-    }
-   ],
-   "notes": "Go to the Home Tab and click the client's name. Always verify you are selecting the correct client profile, especially in cases with similar names or multiple active matters. A wrong selection can lead to reviewing an entirely different records file."
-  },
-  {
-   "layout": "content",
-   "kicker": "Checking Status",
-   "title": "Select the Records Matrix",
-   "blocks": [
+     "type": "list",
+     "items": [
+      "Open the client’s page from the home screen. Check the birthday, again",
+      "Look for the list of orders and what’s arrived. It may be called the Records Matrix",
+      "Read along ONE line: who was asked, what’s it waiting for, what’s come in",
+      "Click a document to open it. Then count, before you print or save"
+     ]
+    },
     {
-     "type": "p",
-     "text": "Select the Records Matrix."
+     "type": "callout",
+     "text": "Core PT, records    |    sent ✓    |    received ✓    |    open it\nCore PT, bill    |    sent ✓    |    received –    |    still waiting"
+    },
+    {
+     "type": "callout",
+     "text": "Two lines for one clinic. That’s right: the notes and the bill come on their own."
     }
    ],
-   "notes": "Within the client profile, select the Records Matrix. The Records Matrix is the central tracking hub. It reflects request status, received documents, and pending provider responses."
+   "notes": "A week later, you'd like to know how it's going. So you go to her page, and you check that it's really hers. And somewhere on there is a list, or a table, with all of the orders in it. They call it the records matrix, and it sounds like a film. And it might be called something else, when you see it. But it's only a table. So put your finger on one line, and go along it. Who did we ask? Has it gone? What's it waiting for? Has anything come? And look at this one. Core P T is in there twice. And that isn't a mistake. There's a line for the notes, and there's a line for the bill. The notes are here, and the bill isn't. If you only looked at the first line, you'd think that Core P T was finished. So go along, and then go down."
   },
   {
    "layout": "content",
@@ -615,7 +744,7 @@
       },
       {
        "title": "Some documents received",
-       "text": "Check what's still missing"
+       "text": "Check what’s still missing"
       },
       {
        "title": "Complete",
@@ -625,10 +754,44 @@
     },
     {
      "type": "callout",
-     "text": "An order that's waiting on you is the only kind you can speed up. Clear those first."
+     "text": "An order that’s waiting on you is the only kind you can speed up. Clear those first."
     }
    ],
    "notes": "Looking at the status isn't the same as acting on it. For each order, ask three questions. What is it waiting for? Who has to do something? When will I check again? If it's waiting on you, such as a rejected authorization or a fee to approve, deal with it today. The exact words on the screen can change, so focus on what each status means."
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Six Orders on a Monday",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "1    City Hospital, records: “Received”\n2    City Hospital, bill: “Fee to approve: $38”\n3    Metro Ambulance: “Problem with authorization”\n4    Core PT, records: “Sent” 11/30\n5    Lone Star Radiology: “Sent” 11/09\n6    Emergency Group: “No patient found”"
+    },
+    {
+     "type": "callout",
+     "text": "✗ She starts at the top, opens number 1, and reads for an hour"
+    },
+    {
+     "type": "callout",
+     "text": "✓ 9:00    no. 3: read why. The form had run out. Ask Jane for a new one\n✓ 9:10    no. 2: send the $38 to Ms. Harper. Don’t pay it\n✓ 9:15    no. 6: try “Jane Cole”, and check the birthday\n✓ 9:25    no. 5: four weeks old. Call them\n✓ 9:40    no. 1: now open it, and count. Leave no. 4 until 12/07"
+    },
+    {
+     "type": "callout",
+     "text": "First, what’s waiting for YOU. Then what’s late. Then what’s arrived."
+    }
+   ],
+   "notes": "It's Monday, and there are six. And if you start at the top, there's a big fat record from the hospital, and it's interesting. And an hour later, you're still reading, and nothing's moved. So look down the list, and ask each one, who are you waiting for? Number three's waiting for you. The form had run out. So that's first, because every minute that it sits there is your minute. Number two wants thirty-eight dollars, and that's not yours to pay. So you send it to Ms. Harper, and now it's moving. Number six says that they've never heard of her. And you know about that! Try her other name. Then number five. It only says, sent. But it's been sent for a month. So you call. And now you can open number one, and have a proper look. And number four? It's a week old. Leave it alone. It's half an hour, and four of them are moving.",
+   "check": {
+    "q": "Which order do you do first?",
+    "options": [
+     "The one with a problem with the authorization",
+     "The one that’s just arrived",
+     "The one that you sent yesterday"
+    ],
+    "answer": 0,
+    "why": "Nobody else can fix that one. Until you do, it isn’t moving at all."
+   },
+   "kicker": "Requesting Bills and Records"
   },
   {
    "layout": "choose",
@@ -684,22 +847,6 @@
   },
   {
    "layout": "content",
-   "kicker": "Checking Status and Downloading",
-   "title": "View and Print a Document",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Select a document to view and print."
-    },
-    {
-     "type": "callout",
-     "text": "Confirm the record is complete before printing: some providers upload records in separate batches."
-    }
-   ],
-   "notes": "Select the relevant document from the Records Matrix to view it. From there, you may download or print the record as needed. Always confirm document completeness before printing. Some providers upload records in segmented batches (for example, progress notes separate from imaging or billing), so a single file does not always represent full production."
-  },
-  {
-   "layout": "content",
    "kicker": "Requesting Bills and Records",
    "title": "Checking What Arrived",
    "blocks": [
@@ -710,12 +857,12 @@
       "Does it cover every date of service you requested?",
       "Records and bills: did you get both, if you ordered both?",
       "Are pages missing or out of order? Some providers upload in batches",
-      "Save with a clear name: \"Rivera_CorePT_Records_09-08-2026_to_11-24-2026\""
+      "Save with a clear name: “Rivera_CorePT_Records_09-08-2026_to_11-24-2026”"
      ]
     },
     {
      "type": "callout",
-     "text": "Don't mark a request complete until the documents are checked and saved."
+     "text": "Don’t mark a request complete until the documents are checked and saved."
     }
    ],
    "notes": "When records arrive, check them. Is it the right patient, with the right name and date of birth on every page? Does it cover every date of service you requested? Did you get both records and bills if you ordered both? Are pages missing or out of order, since some providers upload in batches? Then save it with a clear name. Don't mark a request complete until the documents are checked and saved."
@@ -727,7 +874,7 @@
    "blocks": [
     {
      "type": "p",
-     "text": "The portal says \"complete\". 40 pages arrived from Core PT. Check them against the chronology:"
+     "text": "The portal says “complete”. 40 pages arrived from Core PT. Check them against the chronology:"
     },
     {
      "type": "list",
@@ -832,26 +979,146 @@
   {
    "layout": "content",
    "kicker": "Requesting Bills and Records",
-   "title": "Message to a Provider About Missing Records",
+   "title": "Template: Asking for Missing Notes",
    "blocks": [
     {
-     "type": "p",
-     "text": "\"Hello, thank you for the records for Jane Rivera (DOB 04/12/1988), received December 4. We have visit notes through October 13 and from October 27 onward. The bill lists visits on October 15, 16, 19, 21 and 23, and we don't have notes for those dates. Could you send them, or confirm that no notes exist? The signed authorization is attached again for convenience.\""
+     "type": "callout",
+     "text": "“Hello, thank you for the records for ____ (born ____), which came on ____.\nWe have: ____.    We don’t have: ____ (the exact days).\nWe know about them because: ____.\nCould you look under any other therapist or location? Please send them,\nor write back that there aren’t any. The signed form’s attached again.”"
     },
     {
-     "type": "list",
+     "type": "callout",
+     "text": "✓ We have: visit notes to October 13, and from October 27\n✓ We don’t have: October 15, 16, 19, 21 and 23\n✓ We know because: your bill lists those five visits"
+    },
+    {
+     "type": "callout",
+     "text": "“The records are incomplete” gets you the same forty pages again. Send it the safe way that your office uses."
+    }
+   ],
+   "notes": "This is the letter that found Gus, and you can keep it. You say thank you first, because somebody did send you forty pages. Then you say what you've got, and then what you haven't. And you give them the days. Not, some of October. The fifteenth, the sixteenth, the nineteenth, the twenty-first and the twenty-third. Then you say how you know, and it's the best line in it. Your own bill says so. Nobody can argue with their own bill. And then there's a line that Mia didn't have, and she's put it in since. Could you look under any other therapist? And then you give them a way to finish. Send them, or write to say that there aren't any. Because even a no is useful, if it's in writing. And it goes the safe way, the way that your office says. Because it's got her name, and her birthday, and her back."
+  },
+  {
+   "layout": "content",
+   "title": "When They Say There’s Nothing",
+   "blocks": [
+    {
+     "type": "cards",
      "items": [
-      "Say what you received, then exactly what's missing",
-      "Ask for the pages, or a written \"none exist\"",
-      "Send it only through the approved secure channel"
+      {
+       "title": "“We have no records”",
+       "text": "Check the name, the birthday, the days and the address. Then ask for it in writing"
+      },
+      {
+       "title": "“We only keep them for so long”",
+       "text": "Ask for a letter that says so, and ask who has the old ones"
+      },
+      {
+       "title": "“That clinic’s closed”",
+       "text": "Somebody keeps the records. Ask the building, the new owner, or the state’s medical board"
+      },
+      {
+       "title": "“It’ll be $120”",
+       "text": "Ask for an invoice, and send it to your supervisor the same day"
+      },
+      {
+       "title": "“Do you need it certified?”",
+       "text": "A signed page that says it’s a true copy. Ask the attorney, because a court may want it"
+      }
      ]
     },
     {
      "type": "callout",
-     "text": "Specific questions get specific answers."
+     "text": "A written “no” closes the line in your log. A “no” on the phone doesn’t."
     }
    ],
-   "notes": "When you ask for missing pages, make it easy to say yes. Give the patient, the date of birth, what you received, and exactly what's missing. A message that only says the records are incomplete will get you the same forty pages again."
+   "notes": "Sometimes the answer's no. And there are different kinds of no. We haven't got anything. Well, check your four things, and then ask them to put it in writing. Because one day, somebody will ask, did you look? And you'll have a page that says that you did. Or they say, we only keep them for so many years. That's allowed, and it's different in each state. So ask for a letter. Or the clinic's closed, and there's a nail bar there now. But the records went somewhere. Somebody has to look after them. Then there's the money, and you don't say yes to that. You send it up. And then they might ask you, do you need it certified? And it only means that somebody signs a page that says, this is a true copy, it's all here. If it's going to court, the attorney may need that. And it's much easier to ask for it now than to go back.",
+   "check": {
+    "q": "The clinic says on the phone, “We’ve got nothing on her.” What do you do?",
+    "options": [
+     "Check the details, and ask for that in writing",
+     "Close the order, and write “none”",
+     "Ask Jane if she’s sure that she went"
+    ],
+    "answer": 0,
+    "why": "If the details were wrong, you’ll find out now. If they were right, you’ll have proof that you asked."
+   },
+   "kicker": "Requesting Bills and Records"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Logging in first",
+       "text": "Eggs first. Fill in the order sheet"
+      },
+      {
+       "title": "Only asking the hospital",
+       "text": "“Arrived by, seen by, read by.” Who else?"
+      },
+      {
+       "title": "The first name in the list",
+       "text": "The birthday, against the signed paper"
+      },
+      {
+       "title": "Going past the ticked box",
+       "text": "Whose form is it? Read anything that’s already ticked"
+      },
+      {
+       "title": "“Received”, so it’s done",
+       "text": "Notes and bill are two lines. Has the bill come?"
+      },
+      {
+       "title": "Believing the green word",
+       "text": "Chronology, notes, bill. Count all three"
+      }
+     ]
+    }
+   ],
+   "notes": "Six of them, and you've met them all by now. You log in first, and then you go looking for eggs. And it throws you out. Then you ask the hospital, and you feel finished, and there are three other people with a bill in their hand. Then there are two Janes, and you pick the top one. And now somebody else's private life is on its way to you. Then there's the little box, and it's got a tick in it, and it's sat there for three weeks. Then it says, received, and it was. It was the notes. The bill's still in a drawer somewhere. And then it goes green. And green's such a nice color. And you want it to be true. So you count. It's three numbers, and it takes you two minutes. And that's how you find the line that somebody wrote about picking up her daughter.",
+   "check": {
+    "q": "The chronology has 18 visits. There are 18 notes, and the bill has 20. What do you do?",
+    "options": [
+     "Ask about the two extra days on the bill",
+     "Nothing. The notes match the chronology",
+     "Take two visits off the bill"
+    ],
+    "answer": 0,
+    "why": "Either there are two visits that nobody knew about, or the bill’s wrong. Both matter."
+   },
+   "kicker": "Requesting Bills and Records"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Run a whole records order, for somebody invented. About 45 minutes, in a sheet and a document. Stay off the real site."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Invent a patient who went to the emergency room once, and then to therapy 12 times",
+      "Write four lines of the ER record. Hide an “arrived by”, a “seen by” and a “read by” in them",
+      "Fill in an order sheet for each place, from the template",
+      "Make a list of 10 therapy notes, and a bill with 12 visits. Find the two that are missing",
+      "Write the message that asks for them"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "You’ll have the order sheets, a count and a letter. Mark them “sample, made-up patient”."
+    },
+    {
+     "type": "p",
+     "text": "Check it: three numbers for therapy (chronology, notes, bill). Does your letter give both dates, and how you know?"
+    }
+   ],
+   "notes": "So let's make one from nothing. Invent somebody. They went to the emergency room, on one bad night, and then they did twelve lots of exercises. Write a few lines, like a hospital would. And hide three people in there. Somebody who drove, and somebody who looked at her, and somebody who looked at the picture. Then go away, and make a cup of tea. And come back, and be the V A. How many orders is it? Fill in a sheet for each one. Then make the therapy part, and it's two little lists. Ten notes, and twelve on the bill. Put your finger on them, and go down. Which days aren't there? Then write the letter, and give them the days, and say how you know. And when a law office asks you, have you ever ordered records, you can say, not yet, but here's how I'd do it. And you put it on the table. And there's a hole in it, and you found it.",
+   "kicker": "Requesting Bills and Records"
   },
   {
    "layout": "content",
@@ -878,23 +1145,25 @@
     "tool": "lab",
     "pack": "yocierge",
     "title": "Order Records in YoCierge",
-    "note": "6 tasks · about 15 minutes"
+    "note": "8 tasks · about 22 minutes"
    },
    "title": "Practical: Order Records in YoCierge",
    "blocks": [
     {
      "type": "p",
-     "text": "In the Skills Lab you'll order and check records the YoCierge way:"
+     "text": "In the Skills Lab you’ll order and check records the YoCierge way:"
     },
     {
      "type": "list",
      "items": [
-      "Put the ordering steps in order",
-      "Spot the input errors",
-      "Check the records that arrived",
-      "Name the saved file",
-      "Work out who sent a bill for one ER visit",
-      "Ask for the missing visits"
+      "Order the records",
+      "Input errors",
+      "Check what arrived",
+      "Name the file",
+      "Who sent a bill?",
+      "Count three things",
+      "Ask for it",
+      "The missing visits"
      ]
     }
    ],

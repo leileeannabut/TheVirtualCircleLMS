@@ -107,58 +107,87 @@
   },
   {
    "layout": "content",
-   "kicker": "Your Goals",
-   "title": "What You'll Be Able to Do",
+   "title": "What You’ll Be Able to Do",
    "blocks": [
-    {
-     "type": "p",
-     "text": "By the end of this lesson, you can:"
-    },
     {
      "type": "list",
      "items": [
-      "Recognize common medical documents from a description",
-      "Know what each document is used for in a case",
-      "Act quickly if records go to the wrong place"
+      "Pick up any page, and say what it is, in five seconds",
+      "See at once when a page isn’t your client’s. And do the right thing with it",
+      "Put the bills next to the records, line by line, and find what doesn’t match",
+      "Say exactly what’s missing, and ask for it in two sentences"
      ]
+    },
+    {
+     "type": "callout",
+     "text": "In the last lesson, you learned to ask, and to read. Today the envelope’s here. This one’s about checking every page that’s in it."
     }
    ],
-   "notes": "By the end of this lesson, you'll be able to do the following. Recognize common medical documents from a description. Know what each document is used for in a case. Act quickly if records go to the wrong place. Keep these in mind as you go. The Practical and the Knowledge Check at the end are built on them."
+   "notes": "In the last lesson, you wrote to everybody, and you chased them, and you read what came. Now we slow down. Because something's arrived, and everybody's happy, and nobody's really looked at it. And that's where you come in. By the end, you'll pick up a page, and you'll know what it is, before you've read a word. You'll know when it isn't hers. And that's rare, but it happens, and you'll know what to do in the next minute. You'll put a bill next to a record, and go down both with your finger, and you'll find the line that's alone. And then you'll say what's missing. Not, I think there's something missing. You'll say, it's the X-ray from the second of April. And it's a small skill. And firms are always looking for somebody who has it.",
+   "kicker": "Your Goals"
   },
   {
    "layout": "content",
-   "kicker": "Your Goals",
-   "title": "Which Document Answers Which Question?",
+   "title": "Five Seconds for Each Page",
    "blocks": [
     {
-     "type": "figure",
-     "kind": "flow",
+     "type": "p",
+     "text": "Don’t read it. Look at the shape of it. Every kind of page gives itself away."
+    },
+    {
+     "type": "cards",
      "items": [
       {
-       "icon": "ambulance",
-       "title": "ER record",
-       "text": "What happened first?"
+       "title": "Lots of little numbered boxes",
+       "text": "A bill form"
       },
       {
-       "icon": "scan",
-       "title": "Imaging report",
-       "text": "What did it show?"
+       "title": "“FINDINGS”, and then “IMPRESSION”",
+       "text": "A scan, or an X-ray report"
       },
       {
-       "icon": "file-text",
-       "title": "Visit notes",
-       "text": "How is it healing?"
+       "title": "The same four paragraphs, every time",
+       "text": "A visit note. It’s the SOAP note"
       },
       {
-       "icon": "receipt",
-       "title": "Itemized bill",
-       "text": "What did it cost?"
+       "title": "Times down the left side, every 15 minutes",
+       "text": "Nurses’ notes, or the ambulance"
+      },
+      {
+       "title": "“PREOPERATIVE DIAGNOSIS” at the top",
+       "text": "An operative report"
+      },
+      {
+       "title": "“I hereby authorize…”",
+       "text": "A form that she signed"
+      },
+      {
+       "title": "A price on every line",
+       "text": "An itemized bill"
+      },
+      {
+       "title": "“THIS IS NOT A BILL”",
+       "text": "An EOB, from her health insurance"
       }
-     ],
-     "caption": "Know the question, and you'll know what to request."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Write it in the corner of your list: p. 1–3 ER note, p. 4 X-ray, p. 5–9 nurses. Now you’ve got a map."
     }
    ],
-   "notes": "Let's see the whole path at a glance. First: ER record: What happened first? Imaging report: What did it show? Visit notes: How is it healing? Last: Itemized bill: What did it cost? Know the question, and you'll know what to request."
+   "notes": "Here's a trick. Hold a page at the end of your arm, so that you can't read it. And you can still tell what it is! Little boxes with numbers in them, that's a bill. Times down the side, and that's a nurse, or it's somebody in an ambulance. There's one big word, IMPRESSION, near the bottom, and it's an X-ray. You do that with every page, and it's five seconds for each of them. And you write it down. One to three, doctor. Four, X-ray. Five to nine, nurses. And in ten minutes, you've got a map of the whole file. And it's only then that you start reading. And do you know what else happens? When there's a page that doesn't belong, you see it. Because why's there an operation in here? Nobody's had an operation.",
+   "check": {
+    "q": "A page has “FINDINGS” in the middle, and “IMPRESSION” at the bottom. What is it?",
+    "options": [
+     "A scan or X-ray report",
+     "An itemized bill",
+     "A consent form"
+    ],
+    "answer": 0,
+    "why": "Radiologists nearly always write in those two parts."
+   },
+   "kicker": "Your Goals"
   },
   {
    "layout": "choose",
@@ -311,25 +340,58 @@
   },
   {
    "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "HIPAA and PHI: What It Means for You",
+   "title": "Who Gets to See This Page?",
    "blocks": [
     {
-     "type": "list",
+     "type": "p",
+     "text": "The signature opened the door for a reason. So each page goes only where that reason goes."
+    },
+    {
+     "type": "cards",
      "items": [
-      "PHI (protected health information) is any health detail that identifies a patient: name with a diagnosis, dates of treatment, records, bills",
-      "Providers release records to the firm with the client's signed HIPAA authorization",
-      "Send PHI only through the firm's secure channels; never by personal email or chat",
-      "Share only what's needed, only with people working the case",
-      "Lost or misdirected records are reported to your supervisor right away"
+      {
+       "title": "The demand writer",
+       "text": "Yes. They need it for the letter"
+      },
+      {
+       "title": "The case manager",
+       "text": "Yes"
+      },
+      {
+       "title": "The receptionist, who’s curious",
+       "text": "No. She works there, but not on this"
+      },
+      {
+       "title": "The client’s husband, on the phone",
+       "text": "Not unless she’s said so, in writing"
+      },
+      {
+       "title": "The body shop, about the car",
+       "text": "No. They need a claim number, not her wrist"
+      },
+      {
+       "title": "The adjuster",
+       "text": "Only what the attorney sends, and when"
+      }
      ]
     },
     {
      "type": "callout",
-     "text": "Treat every medical record as if it were your own."
+     "text": "Ask yourself: “Does this person need THIS page to do THIS job?” If you need three pages, send three. Not the whole file."
     }
    ],
-   "notes": "HIPAA is the U.S. law that protects patients' health information, and PHI is the information it protects: any health detail that identifies a patient, like a name with a diagnosis, treatment dates, records and bills. Providers release records to the firm because the client signed a HIPAA authorization. For you, that means a few rules. Send PHI only through the firm's secure channels, never by personal email or chat. Share only what's needed, only with people working the case. And if records are lost or sent to the wrong place, tell your supervisor right away. Treat every medical record as if it were your own."
+   "notes": "So she signed a form, and now we've got her life on a table. And who can look at it? You'd think, everybody in the office. But no. It's the people who need it, for her case. So the demand writer, yes. The nice woman at the front, who says, ooh, what happened to her? No. And then the phone rings, and it's the husband. And he's lovely, and he's worried, and he says, what did the doctor write? And you can't tell him. Not unless she's said that it's all right. Because sometimes there's something in there that he doesn't know. So you say, I'd love to help, and I can only talk to her. And then there's one more thing. If somebody needs three pages, you send three. You don't send the file, because it's easier.",
+   "check": {
+    "q": "Her husband calls: “What did the doctor say about her back?” What do you answer?",
+    "options": [
+     "“I can only talk to her about that. Could she call me?”",
+     "“It’s a disc problem, but don’t worry”",
+     "“I’ll e-mail you the report”"
+    ],
+    "answer": 0,
+    "why": "Even a husband needs her permission. Be warm, and be boring about it."
+   },
+   "kicker": "Document Detectives"
   },
   {
    "layout": "choose",
@@ -354,6 +416,40 @@
    "blocks": [],
    "notes": "You're holding a stranger's operation. What do you do first?",
    "clue": 2
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: The Stranger’s Page",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "✗ To the whole team: “OMG you guys, they sent us some guy’s APPENDIX surgery from 1998 😂 see attached”"
+    },
+    {
+     "type": "callout",
+     "text": "✓ To Grace, 10:41:\n“Page 3 of the file from Waco isn’t our client’s.\nIt’s another patient’s medical page. I stopped reading.\nIt’s in one place only: the Waco PDF in Maria’s folder. I haven’t copied it, or sent it.\nShall I move it somewhere locked until the clinic tells us what they want?”"
+    },
+    {
+     "type": "list",
+     "items": [
+      "It says what KIND of page. It doesn’t say what’s on it",
+      "It says where it is, and how many copies there are",
+      "It doesn’t get deleted yet. The clinic says: send it back, or destroy it. Then you write down that you did"
+     ]
+    }
+   ],
+   "notes": "It IS a bit funny. An appendix, from nineteen ninety-eight! And that's exactly why the first message gets written. And now nine people have it. And each of them has it on a phone. So read the second one. It says which page. It says that it isn't hers. It doesn't say appendix! It says, a medical page. And then there's something that people forget, and that's, where is it now? It's in one PDF, in one folder, and nobody's copied it. That's what Grace will be asked. And then, look, it doesn't say, I've deleted it. Because that isn't your decision. The clinic may want it back. They may want you to shred it. They've got to write a report about it, maybe, and they'll ask you what you did. So you wait, you do what they say, and then you write down the time.",
+   "check": {
+    "q": "What should your message to your supervisor NOT contain?",
+    "options": [
+     "What the stranger was treated for",
+     "Which page it is",
+     "How many copies there are"
+    ],
+    "answer": 0,
+    "why": "Grace doesn’t need to know. And neither does anybody who reads her e-mail."
+   },
+   "kicker": "Document Detectives"
   },
   {
    "layout": "scene",
@@ -437,101 +533,127 @@
   },
   {
    "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "A Complete Records Request",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "The MEDLOR or records request letter, on firm letterhead",
-      "The client's signed HIPAA authorization",
-      "Patient name, date of birth and dates of treatment",
-      "What you need: records, itemized bills, or both, and any imaging reports",
-      "Where to send them and how: fax, secure portal or mail",
-      "A follow-up date on your calendar"
-     ]
-    },
-    {
-     "type": "callout",
-     "text": "Most delays come from a missing authorization or the wrong dates of treatment."
-    }
-   ],
-   "notes": "Here's what goes into a complete records request. The MEDLOR or request letter on firm letterhead. The client's signed HIPAA authorization. The patient's name, date of birth and dates of treatment. Exactly what you need: records, itemized bills, or both, plus any imaging reports. Where and how to send them: fax, secure portal or mail. And a follow-up date on your calendar. Most delays come from a missing authorization or the wrong dates of treatment, so check those twice before you send."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "Following Up Without Being a Pest",
+   "title": "The Little Line at the Top",
    "blocks": [
     {
      "type": "p",
-     "text": "\"Hi, this is Sam from Harper Law, following up on a records request for Jane Rivera, date of birth April 12, 1988. We sent it on November 30. Could you check whether you have it?\""
+     "text": "Nearly every page has a tiny line along the edge. Nobody reads it. Read it."
+    },
+    {
+     "type": "callout",
+     "text": "FROM: WACO WALK-IN CLINIC · 08/05 09:12 · PAGE 03 OF 10"
+    },
+    {
+     "type": "list",
+     "items": [
+      "WHO sent it. A fax number, or a clinic’s name. It isn’t always the one that you asked",
+      "WHEN. Is this the new set, or the one from May again?",
+      "PAGE 03 OF 10. So there are ten. Have you got ten?",
+      "“3, 4, 6, 7.” Somebody put two sheets in at once. That’s a missing page, and it isn’t a mystery"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "At the bottom, there’s often another one: “Printed by JT, 08/04”, or “Visit 2 of 3”. Visit 2 of 3! So there should be three."
+    }
+   ],
+   "notes": "There's a tiny gray line along the top of most of these pages. And your eye goes straight past it. It's who sent it, and when, and which page it is. And it's worth more than half of what's underneath! Because it says, page three of ten. So there are ten. Count them. And if it goes, three, four, six, seven, then you know what happened. Two sheets went in together, and nobody noticed. So you don't have to wonder. You call, and you say, could you send me page five again? And it's the nicest kind of call, because it takes them one minute. And then look at the bottom as well. There, it says, visit two of three. And you've got two visits. So where's the third one? Nobody hid it. It just isn't here.",
+   "check": {
+    "q": "The pages are numbered 3, 4, 6, 7. What do you do?",
+    "options": [
+     "Ask the clinic to send page 5 again",
+     "Renumber them",
+     "Assume that page 5 was empty"
+    ],
+    "answer": 0,
+    "why": "Two sheets went through together. It’s a one-minute job for them."
+   },
+   "kicker": "Document Detectives"
+  },
+  {
+   "layout": "content",
+   "title": "The Cover Letter Is a Promise",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "“Enclosed: office notes 03/24, 03/28, 04/02 · billing ledger.\nNot enclosed: 1 X-ray report (separate request needed).\nRecords protected by state law have been withheld.”"
+    },
+    {
+     "type": "p",
+     "text": "Three sentences, and each one’s a job for you:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "“Enclosed.” Tick each one. Is it really in there?",
+      "“Separate request needed.” So the X-ray’s with another department. Write to them today",
+      "“Withheld.” They’ve kept something back, and they’ve told you. Show the attorney. Maybe it needs another signature, and maybe the case doesn’t need it at all"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "✗ “There was some letter on top. I didn’t scan it.”\n✓ The cover letter’s page 1 of the file. Always."
+    }
+   ],
+   "notes": "On top, there's a letter. And it looks like every other letter, so people take it off, and they throw it away, and they scan the rest. And please don't! Because it's a promise. Enclosed, and then there's a list. So you go down the list, and you tick. And then there's the second sentence, and look what it says. They didn't forget the X-ray. They're telling you that it's somewhere else, and that you have to ask again. And if you'd thrown that letter away, you'd have waited for six weeks, for something that was never going to come. And the third one's quiet. Something has been held back. And they don't say what, and you mustn't guess. You show it to the attorney. And it's one line, in gray, in the middle of a page that nobody reads. Except you.",
+   "check": {
+    "q": "The cover letter says: “Some records have been withheld under state law.” What do you do?",
+    "options": [
+     "Show it to the attorney",
+     "Call, and demand everything",
+     "Ignore it. It’s standard"
+    ],
+    "answer": 0,
+    "why": "It may need a special form, or the case may not need it. That’s a legal decision."
+   },
+   "kicker": "Document Detectives"
+  },
+  {
+   "layout": "content",
+   "title": "When a Letter Comes Instead",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You asked for records. You got one page. It’s one of these four, and none of them means “no”."
     },
     {
      "type": "cards",
      "items": [
       {
-       "title": "\"We never got it\"",
-       "text": "Confirm the number, resend now, and ask them to confirm it arrived"
+       "title": "“Your form isn’t valid”",
+       "text": "Which part? Fix THAT, and send it back today"
       },
       {
-       "title": "\"It's in process\"",
-       "text": "Ask for the expected date, and set your next follow-up"
-      }
-     ]
-    }
-   ],
-   "notes": "Providers are busy, and your request is one of hundreds. Call or check on a regular schedule, be friendly, and always have the details ready. If you hear we never got it, don't argue."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "Following Up Without Being a Pest (continued)",
-   "blocks": [
-    {
-     "type": "cards",
-     "items": [
-      {
-       "title": "\"There's a fee\"",
-       "text": "Ask for the invoice in writing, and send it to your supervisor"
+       "title": "“Please pay first”",
+       "text": "Ask today who approves it"
       },
       {
-       "title": "\"We have no record of her\"",
-       "text": "Check the name, date of birth and location, then ask for that answer in writing"
+       "title": "“We have no records”",
+       "text": "Try her other name and the other branch. Then keep the letter"
+      },
+      {
+       "title": "“We need more time”",
+       "text": "Put their date on your list. No date? Ask"
       }
      ]
     },
     {
      "type": "callout",
-     "text": "Log the name, the date and the answer every time. Your notes may be needed later."
+     "text": "If the PATIENT asked: 30 days, and from July 19, 2027, 15 calendar days. Up to 30 more, once, if they write to her in time, with a reason and a date. If the FIRM asked, that clock isn’t ours. Ask the attorney."
     }
    ],
-   "notes": "Confirm the fax number or address, send it again while they're on the phone, and ask them to confirm it arrived. Then write it all down."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "Certified Records and \"No Records\" Letters",
-   "blocks": [
-    {
-     "type": "cards",
-     "items": [
-      {
-       "title": "Certified records",
-       "text": "A signed statement says the copy is true and complete. Often needed for litigation"
-      },
-      {
-       "title": "\"No records\" letter",
-       "text": "The provider confirms in writing that it has nothing for those dates"
-      }
-     ]
-    },
-    {
-     "type": "callout",
-     "text": "Ask the attorney early if records must be certified. Asking later means requesting everything twice."
-    }
-   ],
-   "notes": "Sometimes the attorney needs more than a copy. Certified records come with a signed statement from the provider that they're true and complete, and a court may require it. And when a provider has nothing, ask for that in writing too. A no records letter proves that you asked and closes the line on your tracker. Never decide on your own that a case needs certified copies. Ask the attorney."
+   "notes": "And sometimes you open the envelope, and there's only one sheet of paper in it. And you think, they've said no. They hardly ever say no. They say, your form's no good, and then they say why, in very small letters. So find the why. They say, pay us, and that's fine. They say, there's nobody here with that name, and you already know what to do with that. And then there's the fourth one. We need more time. And there's a rule about that, and it's from the last lesson. If she asked for her own file, they've got thirty days, and from July nineteenth, twenty twenty-seven, it's fifteen. And if they can't do it, they've got to write to her, before the time's up, and say why, and give her a date. But that's when SHE asks. When it's us, you ask the attorney what applies. And either way, get a date.",
+   "check": {
+    "q": "A clinic writes to the PATIENT in August 2027: “We need more time.” What must the letter have in it?",
+    "options": [
+     "A reason, and the date when they’ll finish",
+     "An apology",
+     "A new price"
+    ],
+    "answer": 0,
+    "why": "They can take up to 30 more days, once, if they write to her within the first 15."
+   },
+   "kicker": "Document Detectives"
   },
   {
    "layout": "choose",
@@ -556,6 +678,102 @@
    "blocks": [],
    "notes": "How could this mix-up have been stopped?",
    "clue": 3
+  },
+  {
+   "layout": "content",
+   "title": "Five Things That Make It Her",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "One match isn’t enough, and neither are two. Mario had two."
+    },
+    {
+     "type": "figure",
+     "kind": "stack",
+     "items": [
+      {
+       "icon": "user",
+       "title": "The whole name",
+       "text": "Maria, not M."
+      },
+      {
+       "icon": "calendar",
+       "title": "The birthday",
+       "text": "Day, month and year"
+      },
+      {
+       "icon": "calendar-check",
+       "title": "The days",
+       "text": "Was she there that day?"
+      },
+      {
+       "icon": "stethoscope",
+       "title": "The body",
+       "text": "Is this what’s hurt?"
+      },
+      {
+       "icon": "map-pin",
+       "title": "The address",
+       "text": "Or the last 4 of a number"
+      }
+     ],
+     "caption": "IS IT REALLY HER?"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Name and birthday on EVERY page. Not only on the first one",
+      "If one thing’s wrong, look harder. If two are wrong, stop reading",
+      "“Maria Lopes”, and the rest fits? It’s probably a typing mistake. Tell them, so they can fix it"
+     ]
+    }
+   ],
+   "notes": "Maria and Mario had the same first letter, and the same last name, and they were born on the same day. That's what the clinic looked at. So what would've stopped it? Five things. And the whole name's only the first. Then there's the birthday. And then it gets interesting. Was she in Waco on that day? She wasn't there in nineteen ninety-eight. And then, is this what's wrong with her? We're talking about a wrist, and this is a stomach. And then there's an address, or the end of a number. So you don't need all five to be perfect. People can't spell! If it says Lopes, with an S, and everything else fits, it's her. But if two things are wrong, you stop. And you look at every page. Not the first one, and then you relax. Mario was on page three.",
+   "check": {
+    "q": "The name’s right, and the birthday’s right. But it’s a knee, and your client hurt her neck. What now?",
+    "options": [
+     "Check the visit date and the address, before you go on",
+     "It’s hers. Two things match",
+     "Delete it"
+    ],
+    "answer": 0,
+    "why": "She may have a bad knee too. Or it’s somebody else’s. Two more checks will tell you."
+   },
+   "kicker": "Document Detectives"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Same Person, or Not?",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "OUR CLIENT: Tom Baker · 09/14/1985 · crash 04/02/2026 · neck · 18 Elm St, Chicago"
+    },
+    {
+     "type": "callout",
+     "text": "PAGE A: Thomas R. Baker · 09/14/1985 · 04/02/2026 · neck · 18 Elm St\n✓ HIS. “Thomas” is just Tom, in a suit."
+    },
+    {
+     "type": "callout",
+     "text": "PAGE B: Tom Baker · 09/14/1958 · 04/03/2026 · hip · 18 Elm St\n✗ NOT HIS. Same address! It’s his father. 85 and 58 look alike when you’re tired."
+    },
+    {
+     "type": "callout",
+     "text": "PAGE C: T. Baker · no birthday · 04/10/2026 · neck\n? NOT SURE. Ask the clinic: “Can you confirm the full name and birthday on your page of April 10?”"
+    }
+   ],
+   "notes": "Let's do three. Tom's our client. And page A says Thomas. There's an R in the middle. Is it him? The birthday's right, the day's right, it's his neck, and he lives there. So yes. Nobody's called Tom on their insurance card. And now page B, and this one's nasty. It says Tom Baker! It's even the same address! And look at the year. It isn't eighty-five. It's fifty-eight. And it's a hip. That's his dad. They live together, and they've got the same name, and the clinic's mixed them up. And it happens in a lot of families. And then there's page C. There's a T, and a neck, and no birthday. So it probably is him. And probably isn't good enough. So you ask one question, and you put it on one side until they've answered. Yes, no, and not sure. They're all good answers.",
+   "check": {
+    "q": "Same name, same address. But the birth year’s 1958, and your client was born in 1985. Whose page is it?",
+    "options": [
+     "Probably his father’s. Stop, and tell your supervisor",
+     "His. Somebody typed it wrong",
+     "Nobody’s. Throw it away"
+    ],
+    "answer": 0,
+    "why": "Two numbers swapped might be a mistake. But with a hip as well, it’s another person."
+   },
+   "kicker": "Document Detectives"
   },
   {
    "layout": "scene",
@@ -664,65 +882,132 @@
   },
   {
    "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "The Documents in Your Work",
+   "title": "What Each Page CAN’T Tell You",
    "blocks": [
-    {
-     "type": "cards",
-     "items": [
-      {
-       "title": "Admission summary",
-       "text": "What happened when the patient arrived at the hospital: complaints, first treatment, times. Key for the timeline"
-      },
-      {
-       "title": "X-ray report",
-       "text": "The radiologist's written findings. The report, not the image, is what usually goes in the file"
-      },
-      {
-       "title": "Letter of protection (LOP)",
-       "text": "The firm promises the provider will be paid from the settlement, so the client can treat now"
-      },
-      {
-       "title": "Bills and records",
-       "text": "Itemized bills show charges; records show treatment. A claim needs both, from every provider"
-      },
-      {
-       "title": "MEDLOR",
-       "text": "Medical letter of representation: tells the provider the firm represents the patient and requests records and bills"
-      }
-     ]
-    }
-   ],
-   "notes": "Let's connect the game to the job. An admission summary records what happened when the patient arrived at the hospital: their complaints, the first treatment and the times. It's key for the timeline. An X-ray report is the radiologist's written findings; the report, not the image itself, is what usually goes in the file. A letter of protection is the firm's promise that the provider will be paid from the settlement, so the client can get treatment now. Bills and records go together: itemized bills show the charges, records show the treatment, and a claim needs both from every provider. And a MEDLOR, a medical letter of representation, tells the provider the firm represents the patient and requests the records and bills."
-  },
-  {
-   "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "Two Bill Forms to Recognize",
-   "blocks": [
-    {
-     "type": "cards",
-     "items": [
-      {
-       "title": "UB-04 (also CMS-1450)",
-       "text": "From a hospital or facility: room, supplies, tests"
-      },
-      {
-       "title": "CMS-1500",
-       "text": "From a doctor, therapist or clinic: the professional's own service"
-      }
-     ]
-    },
     {
      "type": "p",
-     "text": "One surgery can create both: a UB-04 from the hospital and a CMS-1500 from the surgeon."
+     "text": "You’ve named all ten. So here’s the other half. Each page is good at one thing, and it’s silent about the rest."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The admission summary",
+       "text": "The first hour. Not how it ended"
+      },
+      {
+       "title": "An X-ray report",
+       "text": "Bones. It can’t say why it hurts"
+      },
+      {
+       "title": "Discharge papers",
+       "text": "Who she SHOULD see next. Not if she went"
+      },
+      {
+       "title": "A letter of protection",
+       "text": "That the clinic will be paid. Not how much"
+      },
+      {
+       "title": "A bill",
+       "text": "That somebody charged for it. Not that it was done"
+      },
+      {
+       "title": "A record",
+       "text": "That it was done. Not what it cost"
+      }
+     ]
     },
     {
      "type": "callout",
-     "text": "Got the hospital's bill for a surgery? Ask yourself where the surgeon's bill is."
+     "text": "So when one page goes quiet, you know which other page to look for."
     }
    ],
-   "notes": "You'll see two standard billing forms again and again in U.S. files. Hospitals use the UB-04, which is for the facility: the room, supplies and tests. Doctors and clinics use the CMS-1500, which is for the professional's own service. So one surgery can create both: a UB-04 from the hospital and a CMS-1500 from the surgeon. If you only have one, ask about the other."
+   "notes": "So we've played the game, and you know all ten of them. And now here's something that isn't in the game. Every one of those pages has a hole in it, and it's always the same hole. The admission summary's the first hour, and it's wonderful, and it has no idea how it ended. The discharge papers say, see a specialist. Did she? They don't know. And then look at the last two. A bill says that somebody wanted money for an X-ray. It doesn't prove that there was one. And the record says that there was one, but it doesn't say what it cost. And so they need each other. And when you've got one, and you haven't got the other, something's wrong. And that's going to be very useful in about ten minutes.",
+   "check": {
+    "q": "The discharge papers say: “See an orthopedic doctor.” What do you know for sure?",
+    "options": [
+     "That somebody told her to go",
+     "That she went",
+     "That she’s better"
+    ],
+    "answer": 0,
+    "why": "Ask her if she went. If she did, that’s a new record, and a new bill."
+   },
+   "kicker": "Document Detectives"
+  },
+  {
+   "layout": "content",
+   "title": "Two Bill Forms, and Which Is Which",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "building",
+       "title": "UB-04",
+       "text": "A hospital, or a surgery center / The room, the tests, the supplies"
+      },
+      {
+       "icon": "stethoscope",
+       "title": "CMS-1500",
+       "text": "A doctor, a therapist, a clinic / That person’s own work"
+      }
+     ],
+     "caption": "WHO’S SENDING IT?"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The UB-04 is wide, with long columns. Look for “Statement covers period”: from, and through",
+      "The CMS-1500 is mostly red boxes. At the bottom, on the right: who wants the money",
+      "One operation makes BOTH. Got the hospital’s? Then where’s the surgeon’s?",
+      "Some small clinics use neither. Their own list’s fine, if each line has a date and a price"
+     ]
+    }
+   ],
+   "notes": "There are two forms that you're going to see every day, and they've got terrible names. U B four, and C M S fifteen hundred. And you only need to know one thing. Is it a building, or is it a person? The first one's the building. It's the hospital, and it wants money for the room, and the bandages. And the other one's a person. The doctor, or the therapist. And it's for what they did, with their own two hands. So if she had an operation, you'll get one from each of them. And if you've only got one, then you know what to look for! Nobody operated on her by themselves. The room didn't do it. And then there's a little clinic, like the one in Waco, and they type it up at home. And that's fine, too.",
+   "check": {
+    "q": "You’ve got a UB-04 for an operation. Which bill’s still missing?",
+    "options": [
+     "The surgeon’s CMS-1500",
+     "Another UB-04",
+     "The X-ray report"
+    ],
+    "answer": 0,
+    "why": "The UB-04 is the building. The surgeon sends their own."
+   },
+   "kicker": "Document Detectives"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Read a CMS-1500",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Box 2–3 · BAKER, TOM · 09/14/1985\nBox 10 · Auto accident? YES · State: IL\nBox 21 · Diagnosis: A = neck strain\nBox 24 · DATE · WHAT · PRICE · UNITS\n04/09/26 · 97110 exercises · $75.00 each · 2 → $150.00\n04/09/26 · 97140 hands-on therapy · $70.00 · 1 → $70.00\n04/11/26 · 97110 exercises · $75.00 each · 2 → $150.00\nBox 28 · TOTAL: $370.00\nBox 29 · Already paid: $0\nBox 33 · Westside Physical Therapy"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The unit’s often 15 minutes. So “2” is half an hour, and not two visits",
+      "So this page is TWO visits, April 9 and 11. Not three",
+      "150 + 70 + 150 = 370 ✓ Box 10 says YES ✓"
+     ]
+    }
+   ],
+   "notes": "Here's one with the boxes that matter. At the top, it's who he is, and you check it. Then there's box ten, and it's a good one. Was it a car accident? Yes. And if that says no, somebody's going to ask why. Then there's what's wrong with him. And then there's box twenty-four, and it's the heart of it. There's a line for each thing that they did. And here's where people trip. There are three lines, so they count three visits. But look at the dates! It's the ninth, and the ninth, and the eleventh. So it's two visits. And then there's a number two, and it isn't two visits, either. It's two times fifteen minutes. And then you add it up, because it's your job. It's three hundred and seventy. And at the bottom, there's who wants it. Ninety seconds, when you've done ten of them.",
+   "check": {
+    "q": "Three lines: April 9, April 9, April 11. How many visits is that?",
+    "options": [
+     "Two",
+     "Three",
+     "Six"
+    ],
+    "answer": 0,
+    "why": "Count the different dates. One visit can have several lines."
+   },
+   "kicker": "Document Detectives"
   },
   {
    "layout": "scene",
@@ -758,26 +1043,62 @@
   },
   {
    "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "What One ER Visit Leaves Behind",
+   "title": "If You See This, There Must Be That",
    "blocks": [
     {
-     "type": "list",
+     "type": "cards",
      "items": [
-      "Ambulance run report",
-      "Triage and nursing notes",
-      "Emergency doctor's notes",
-      "Lab results and imaging reports",
-      "Discharge papers",
-      "Bills: hospital, emergency doctors, radiology, ambulance"
+      {
+       "title": "“Arrived by ambulance”",
+       "text": "An ambulance report, and its bill"
+      },
+      {
+       "title": "“CT: see report”",
+       "text": "A CT report, and who read it"
+      },
+      {
+       "title": "“Labs drawn”",
+       "text": "Results, with numbers"
+      },
+      {
+       "title": "“Given 4 mg of…”",
+       "text": "A list of medicines, with times"
+      },
+      {
+       "title": "“Stitches, 5”",
+       "text": "A procedure note. And later: who took them out?"
+      },
+      {
+       "title": "“Work note given”",
+       "text": "The note. It’s about her wages"
+      },
+      {
+       "title": "“Follow up with…”",
+       "text": "A name. Ask if she went"
+      },
+      {
+       "title": "A bill with a date",
+       "text": "A record with the SAME date"
+      }
      ]
     },
     {
      "type": "callout",
-     "text": "Use it as a checklist. If the notes mention a CT and there's no CT report, that's your next request."
+     "text": "It works both ways. A page that talks about another page is a promise. Go and look for the other one."
     }
    ],
-   "notes": "One emergency visit makes a surprising amount of paper. The ambulance has its own run report. The hospital has triage notes, the doctor's notes, test results and discharge papers. The radiologist has a report. And then there are the bills, often from separate companies. When you review an emergency file, use this list and ask what's missing."
+   "notes": "Pages talk about each other. They do it all the time. Arrived by ambulance. So somewhere, there's a person who wrote that down, in the back of a van. C T, see report. So there's a report! They've just told you. And five stitches. And somebody took those out again, a week later. Where was that? And then there's the work note. It's half a page, and a tired doctor signed it, and it says that she can't work until Monday. And that's money, because somebody didn't pay her for those days. So you don't need to remember a list of what should be in a file. The file tells you! You read a line, and you ask, so where's that one? And if it's there, tick it. And if it isn't, you've got your next phone call.",
+   "check": {
+    "q": "The ER note says: “Labs drawn.” There are no lab results. What does that mean?",
+    "options": [
+     "A page is missing. Ask for the results",
+     "The results were normal",
+     "Nobody took any blood"
+    ],
+    "answer": 0,
+    "why": "Somebody drew blood, so somebody wrote down what was in it."
+   },
+   "kicker": "Document Detectives"
   },
   {
    "layout": "choose",
@@ -805,86 +1126,107 @@
   },
   {
    "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "Finding the Providers Nobody Mentioned",
+   "title": "Worked Example: The Bill Against the Records",
    "blocks": [
     {
-     "type": "list",
-     "items": [
-      "Referrals: \"refer to orthopedics\"",
-      "Results from elsewhere: \"MRI reviewed, City Radiology\"",
-      "Medicines from another doctor",
-      "A primary care doctor listed on the intake form",
-      "Company names on the bills"
-     ]
-    },
-    {
      "type": "p",
-     "text": "Then ask the client: \"I see you were referred to an orthopedic doctor. Did you go?\""
+     "text": "Tom Baker, Westside Physical Therapy. On the left, the notes. On the right, the bill."
     },
     {
      "type": "callout",
-     "text": "Read every record twice: once for the treatment, once for the names."
+     "text": "04/09 · note ✓ · bill $220 ✓\n04/11 · note ✓ · bill $150 ✓\n04/16 · note ✗ · bill $220 → charged, and nobody wrote anything\n04/18 · note ✓ · bill ✗ → he went, and nobody charged him\n04/23 · “Patient called, can’t come” · bill $60 → a fee for a visit that he missed"
+    },
+    {
+     "type": "callout",
+     "text": "✓ “Hi, two questions about Tom Baker, 09/14/1985. Could you send your note for April 16? And was April 18 billed? I don’t see it. Thank you!”"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The $60? Show the attorney. It isn’t treatment"
+     ]
     }
    ],
-   "notes": "Clients forget. They'll tell you about the hospital and the therapist, and forget the X-ray place completely. The records won't forget. Look for referrals, for results that came from somewhere else, for prescriptions from another doctor, and for names on the bills. Every new name goes on the tracker, and then you check with the client."
+   "notes": "This is what I do on a Tuesday, and it's oddly relaxing. You put the notes on the left, and the bill on the right, and you take a ruler. April ninth, and it's on both. April eleventh, both. And then, April sixteenth. There's a price, and there's no note. So did he go, or didn't he? You don't know, and you ask. And then there's the eighteenth, and it's the other way round. He was there, and he did his exercises, and they forgot to charge. And you tell them that, too! Even if it's tempting not to. Because if it turns up later, somebody has to pay it. And then there's sixty dollars for a day when he wasn't there at all. And it's allowed, maybe. But it isn't treatment. So don't just leave it in the total. Somebody else should see that.",
+   "check": {
+    "q": "There’s a note for April 18, but it isn’t on the bill. What do you do?",
+    "options": [
+     "Ask the clinic if it was billed",
+     "Keep quiet. It’s good for the client",
+     "Add $150 yourself"
+    ],
+    "answer": 0,
+    "why": "If it comes later, it comes out of his money. Better to know now."
+   },
+   "kicker": "Document Detectives"
   },
   {
    "layout": "content",
-   "kicker": "Document Detectives",
    "title": "Worked Example: Is This File Complete?",
    "blocks": [
     {
-     "type": "p",
-     "text": "In the file: ER records and bill, PT records to 11/24, PT bill to 10/31."
+     "type": "callout",
+     "text": "IN THE FILE:\nLakeshore Hospital: ER notes, discharge papers, UB-04 for $3,940\nWestside PT: notes 04/09 to 06/24, bill to 05/31"
+    },
+    {
+     "type": "callout",
+     "text": "IN THE ER NOTES: “By ambulance. CT neck: see report. Discharged. F/U: orthopedics.”"
     },
     {
      "type": "list",
      "items": [
-      "The ER notes mention a CT, but there's no CT report: request it",
-      "Discharge papers say \"follow up with orthopedics\": ask the client if they went",
-      "The PT bill stops at 10/31, but visits go on to 11/24: request the rest of the bill"
+      "No ambulance report, no ambulance bill",
+      "A CT, and no report. Also no bill from whoever read it",
+      "A UB-04, so where’s the ER doctor’s CMS-1500?",
+      "“Orthopedics.” Did he go?",
+      "Therapy goes on until June 24. The bill stops on May 31"
      ]
     },
     {
      "type": "callout",
-     "text": "Three gaps, three next steps, all from documents you already had."
+     "text": "✗ “File looks good!”\n✓ “5 things are missing. 4 requests are out, and I’m calling Tom about the orthopedist at 2.”"
     }
    ],
-   "notes": "Let's review one. The ER records say a CT was done, but there's no CT report. The ER discharge papers refer the client to orthopedics, and there's no orthopedic provider in the file. Therapy records run to November 24, but the therapy bill stops on October 31. That's three gaps, and each has a clear next step. This is exactly what a supervisor hopes you'll catch before they do."
+   "notes": "So now let's put it all together. Somebody hands you Tom's file, and says, I think that's everything. And it looks nice! There's a hospital, there's a therapist, and there are bills. And then you read one line in the emergency room's notes, and it all falls apart. By ambulance. Where's the ambulance? C T, see report. We'd love to. And there's a bill from the building, and there's none from the doctor. And he was supposed to see a specialist. And his therapy goes on until the end of June, and the bill thinks that he stopped in May. So that's five. And you didn't need anybody to tell you. It was all in there. And now look at the last two lines. Which of those two would you like to work with?",
+   "check": {
+    "q": "The therapy notes go to June 24. The bill stops on May 31. What’s missing?",
+    "options": [
+     "The June bill",
+     "The June notes",
+     "Nothing. Bills are always a bit late"
+    ],
+    "answer": 0,
+    "why": "If nobody asks, June’s missing from the demand, and it turns up when it’s over."
+   },
+   "kicker": "Document Detectives"
   },
   {
    "layout": "content",
-   "kicker": "Document Detectives",
-   "title": "The Records Tracker",
+   "title": "Template: The Completeness Sheet",
    "blocks": [
     {
-     "type": "p",
-     "text": "Case: Rivera · Date of loss 09/03/2026"
-    },
-    {
-     "type": "cards",
-     "items": [
-      {
-       "title": "Metro ER",
-       "text": "Requested 09/20 · Records in 10/02 · Bill: waiting · Next: 12/08"
-      },
-      {
-       "title": "Core PT",
-       "text": "Requested 11/30 · Records: waiting · Bill: waiting · Next: 12/14"
-      },
-      {
-       "title": "City Radiology",
-       "text": "Not requested yet · Next: today"
-      }
-     ]
-    },
-    {
      "type": "callout",
-     "text": "Every line needs a next date. A line without one is a request that will be forgotten."
+     "text": "CLIENT: [ ] · DOB [ ] · PROVIDER: [ ] · ARRIVED: [ ]\n☐ It’s the right person, on every page\n☐ Page count: cover says [ ], I have [ ]\n☐ Dates asked for: [ ] to [ ]. Dates here: [ ] to [ ]\n☐ Mentioned, but not here: [ ]\n☐ On the bill, but no note: [ ]\n☐ A note, but not on the bill: [ ]\n☐ I added up the bill: $[ ]. Their total: $[ ]\n☐ Withheld, or hard to read: [ ]\n☐ Strange names and new providers: [ ]\nCOMPLETE? yes / no → asked [who], [when]. Next date: [ ]"
+    },
+    {
+     "type": "list",
+     "items": [
+      "One sheet for each provider, on top of their folder"
+     ]
     }
    ],
-   "notes": "This is the tool that separates a good records specialist from a busy one. Every provider gets a line. Records and bills are tracked apart. There's always a next date. Look at the third line. City Radiology has no request date. Somebody noticed the provider but never sent the request. The tracker makes that visible in one second."
+   "notes": "And this is how you never have to think about it again. It's one sheet, for each provider, and you fill it in when the envelope comes. Is it her, on every page? How many pages did they say, and how many have you got? And then it's two and two. The first date that you wanted, and the first one that you have. And the last one, and the last one. And then, is there a page that somebody talks about, and it isn't here? And then the bill and the notes, in both directions. And you add it up. And at the bottom, there's the only line that the demand writer's going to read. Complete? Yes, or no. And if it's no, then it says who you've asked, and when. So a no isn't bad. A no without a date is bad.",
+   "check": {
+    "q": "The sheet says “Complete? NO.” What has to be next to it?",
+    "options": [
+     "Who you asked, and the next date",
+     "An apology",
+     "Nothing. It’s clear"
+    ],
+    "answer": 0,
+    "why": "“No” is useful, as long as everybody can see that somebody’s on it."
+   },
+   "kicker": "Document Detectives"
   },
   {
    "layout": "write",
@@ -951,21 +1293,211 @@
   },
   {
    "layout": "content",
-   "kicker": "Wrap-Up",
+   "title": "Worked Example: Telling Dana",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "✗ “GREAT NEWS!! Her wrist is BROKEN and the ER missed it!! This changes everything 🎉”\n→ It isn’t great for Maria. And “missed it” is a very serious thing to say about a doctor."
+    },
+    {
+     "type": "callout",
+     "text": "✓ “Dana, the missing page from Waco came at 9:00.\nX-ray, left wrist, April 2: “small fracture.” (p. 4)\nThe ER’s X-ray, March 3: “no fracture seen.” (p. 31)\nBoth are in the file. The bill for it was already in: line 6.\nHas Maria’s doctor seen this? I don’t know. Shall I ask her to call them?”"
+    },
+    {
+     "type": "list",
+     "items": [
+      "What it says, word for word, with the date and the page",
+      "The page that says something different, next to it",
+      "No blame from you. But ask if her doctor knows"
+     ]
+    }
+   ],
+   "notes": "So the page is here, and it's big. And everybody wants to shout. But read the first one. Great news. A woman's got a broken wrist, and it's been broken for months. And the emergency room missed it. Did they? You don't know that. Small breaks are often invisible on the first day. That's for doctors, and maybe for Dana, and it's never for an e-mail. So look at the second one. It says what the page says, in its own words. And then it does something really good. It puts the other page next to it. In March, they didn't see anything. And now Dana's got both. And then there's the last line, and it isn't about the case at all. Does her own doctor know? Because Maria's still carrying that baby around. So ask it. It's the kindest thing in the whole file.",
+   "check": {
+    "q": "Two X-rays say two different things. How do you report it?",
+    "options": [
+     "Both, word for word, with dates and pages",
+     "Only the one that helps",
+     "“The first doctor made a mistake”"
+    ],
+    "answer": 0,
+    "why": "What it means is for doctors, and for Dana. You make sure that nobody’s surprised."
+   },
+   "kicker": "Document Detectives"
+  },
+  {
+   "layout": "content",
+   "title": "“But That’s Not What Happened!”",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The harder case. The client reads her own record, and it’s wrong: “It says my RIGHT wrist. It was my LEFT!”"
+    },
+    {
+     "type": "callout",
+     "text": "✗ “Don’t worry, I’ll fix it.”\n✗ “Well, that’s what the doctor wrote.”\n✓ “Thank you for spotting that. I can’t change a record, and neither can the firm. But you can ask the clinic to correct it. I’ll tell the attorney today, and we’ll call you about the next step.”"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Under HIPAA, a patient can ask for her record to be corrected. The clinic may agree, or it may say no, in writing",
+      "What do the other pages say? ER: left. Therapy: left. Waco: left. Make that list for the attorney, with pages",
+      "Never write on the record. Not even a tiny arrow"
+     ]
+    }
+   ],
+   "notes": "And sooner or later, a client reads her own file. And she calls you, and she's upset, because it says right wrist, and it was the left one. And she's correct! Somebody was tired. And you want to help her. So you think, it's one word. But you can't touch it. Nobody in a law office ever changes a medical record. If anybody ever found out that you did, the whole case is gone, and probably the firm with it. But she can ask. It's her record, and the law says that she can ask them to put it right. And they might say no, and then there's a way to write down that she doesn't agree. And in the meantime, here's what you can do. You go through all the other pages, and you write down what each of them says. Left, left, left. And that's a very good list.",
+   "check": {
+    "q": "A record says “right wrist”. It was the left. Who can change it?",
+    "options": [
+     "Only the clinic, if the patient asks and they agree",
+     "You, if the client confirms it",
+     "The attorney"
+    ],
+    "answer": 0,
+    "why": "The firm never touches a record. It makes a list of what all the other pages say."
+   },
+   "kicker": "Document Detectives"
+  },
+  {
+   "layout": "content",
+   "title": "Your First Month With the Envelopes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Day 1",
+       "text": "You watch somebody open one. Ask: “What do you look at first?”"
+      },
+      {
+       "title": "Week 1",
+       "text": "You name pages. You make the map for 5 or 6 files, and somebody checks it"
+      },
+      {
+       "title": "Weeks 2 and 3",
+       "text": "Completeness sheets. About 1 in 2 files has something missing. That isn’t you"
+      },
+      {
+       "title": "Week 4",
+       "text": "Bill against records, by yourself. And you call the clinic about what doesn’t match"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "WHAT THEY’LL NOTICE:\n“You found page 5.” Nobody says it out loud. But next month, they’ll give you the big file."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Slow is fine, for now. 100 pages in an hour is a good first speed",
+      "Saw something sad? You’re allowed to stop for five minutes. Talk to your supervisor. Just don’t say whose it was"
+     ]
+    }
+   ],
+   "notes": "In the first week, you'll just be naming pages. It sounds like nothing. And it's how you learn what normal looks like. And then they'll give you the sheets to fill in, and you'll find something missing in every second file, and you'll think that you've done something wrong. No. It's always been like that. It's just that nobody looked. And don't try to be fast. A hundred pages in an hour's good. And I want to say one more thing, and it isn't about work. You're going to read about people on the worst day of their lives. And most days it's fine, and then there's one that isn't. Maybe it's a child. So stop. Get up, and make a cup of tea. And you can tell somebody that it was a hard file. You just don't say whose.",
+   "check": {
+    "q": "In your second week, half of the files have something missing. What does that mean?",
+    "options": [
+     "It’s normal. That’s why they need you",
+     "You’re doing it wrong",
+     "The clinics are hiding things"
+    ],
+    "answer": 0,
+    "why": "Files have always had holes. You’re the first person who’s looking."
+   },
+   "kicker": "Document Detectives"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Checking the name on page 1 only",
+       "text": "Look at every page. Mario was on page 3"
+      },
+      {
+       "title": "Throwing the cover letter away",
+       "text": "It says what’s in there, and what isn’t"
+      },
+      {
+       "title": "Counting lines, and calling them visits",
+       "text": "Count the different DATES"
+      },
+      {
+       "title": "Writing what was on a stranger’s page",
+       "text": "“Another patient’s page.” That’s enough"
+      },
+      {
+       "title": "Filing a UB-04, and thinking you’re done",
+       "text": "Where’s the person who did it? Look for the CMS-1500"
+      },
+      {
+       "title": "“File’s complete!”, because it’s thick",
+       "text": "Complete means that every page that’s mentioned is there"
+      }
+     ]
+    }
+   ],
+   "notes": "Six things, and I've done four of them myself. You look at the first page, and it's her, and you relax. And Mario's on page three. You take off the letter, because it's only a letter. You see eleven lines on a bill, and you write, eleven visits, and it was five. You want to explain to your supervisor what was on that page, and you don't have to. And then there's the big one from the hospital, and it's nine thousand dollars, and you think, that must be everything. It's the building! Where's the surgeon? And the last one's the most human of them all. The file's heavy. It's this thick! It must be complete. And there's no connection between those two things. None at all.",
+   "kicker": "Document Detectives"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Make a small file with holes in it, then find them. Google Docs and Sheets, 45 minutes."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Invent a patient. Write an ER note with “by ambulance”, “CT: see report” and “see orthopedics”",
+      "Write 5 therapy notes and a 5-line bill. Lose one note, and one charge",
+      "Add one page for somebody with nearly the same name",
+      "Wait a day, or swap with a friend. Then fill in the sheet",
+      "Write to the clinic, and to your supervisor about the stranger’s page"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "You’ll have a sheet and two messages for your portfolio. Write “SAMPLE, not a real patient” on each."
+    },
+    {
+     "type": "p",
+     "text": "Check: did you find all 6 holes? Does the message about the stranger say nothing about what was wrong with them?"
+    }
+   ],
+   "notes": "Now build a trap, and then walk into it. Invent a person, and give her a bad night. And in the doctor's note, you hide three little promises. There was an ambulance, there was a scan, and she should see somebody. And then there's her therapy. It's five visits. But you forget to write one of them down, and you forget to charge for another one. And then there's a page for somebody who's nearly called the same. And then leave it until tomorrow. Or find a friend who's doing this course, and swap! That's much more fun. And then you fill in the sheet. There are six holes. And at the end, you write two short messages. And when somebody asks you in an interview, how do you check a file? You can say, I'll show you.",
+   "kicker": "Document Detectives"
+  },
+  {
+   "layout": "content",
    "title": "Key Takeaways",
    "blocks": [
     {
      "type": "list",
      "items": [
-      "Records prove treatment, bills prove cost: you need both",
-      "Every provider gets a line on the tracker, with a next date",
-      "The records will show you the providers the client forgot",
-      "PHI goes only through secure channels",
-      "\"No records\" is an answer, so get it in writing"
+      "Name the page first. Then you’ll see what’s strange about it",
+      "Check the name, the birthday and the days on EVERY page",
+      "A stranger’s page: stop, tell your supervisor, and don’t say what was on it",
+      "One operation, two forms: the building’s, and the person’s",
+      "Put the bill next to the notes. Whatever’s alone is your next question",
+      "A page that mentions another page is a promise. Go and look for it"
      ]
+    },
+    {
+     "type": "callout",
+     "text": "And nobody in a law office ever changes a record. Not one letter."
     }
    ],
-   "notes": "Let's lock in the takeaways. Records prove treatment and bills prove cost, and you need both. Every provider gets a line on the tracker with a next date. The records show you the providers the client forgot. Protected health information goes only through secure channels. And if a provider has nothing, get that in writing."
+   "notes": "So let's pack it up. First, you say what a page is. And only then do you read it. And you check that it's her, and you check every page, because there might be a Mario. And if there is, you stop, and you tell somebody, and you don't say what you saw. Then there are two bill forms. One's for the building, and one's for the person, and an operation has both. And then the ruler. Notes on the left, bill on the right. And anything that stands there by itself is your next phone call. And every page that talks about another page is giving you a hint. So the best question in the whole job isn't, what does this say? It's, what isn't here? Mia asked that about line six. And it found a broken wrist.",
+   "kicker": "Wrap-Up"
   },
   {
    "layout": "practice",
@@ -974,26 +1506,29 @@
     "tool": "lab",
     "pack": "medical-records-documents",
     "title": "Document Detective Desk",
-    "note": "5 tasks · about 15 minutes"
+    "note": "8 tasks · about 25 minutes"
    },
    "title": "Practical: Document Detective Desk",
    "blocks": [
     {
      "type": "p",
-     "text": "In the Skills Lab you'll use today's documents on real records tasks:"
+     "text": "In the Skills Lab you’ll work through these tasks:"
     },
     {
      "type": "list",
      "items": [
-      "Match each document to its purpose",
-      "Sort what is and isn't PHI",
-      "Spot what's missing from a records request",
-      "Choose how to send records safely",
-      "Put the records workflow in order"
+      "Name the page",
+      "His, not his, or ask?",
+      "Is this file complete?",
+      "The page that isn’t his",
+      "The envelope’s here",
+      "The bill against the notes",
+      "Which rule is it?",
+      "Ask for what’s missing"
      ]
     }
    ],
-   "notes": "Open the Skills Lab for this lesson's first Practical. You'll match documents to their purposes, sort what counts as PHI, spot what's missing from a records request, choose how to send records safely, and put the records workflow in order. Aim for eighty percent.",
+   "notes": "It's your turn to open an envelope. In the Skills Lab, there's a man called Tom Baker, and his file's just arrived. First, you'll name each page, and you'll only see one line of it. Then you'll decide whose page it is, and there's a Tom in there who isn't Tom. You'll look for what's missing. You'll write to your supervisor about a page that should never have come. You'll put the bill next to the notes, and you'll add it up yourself, even if the computer's done it already. There's one question about a deadline, and it's the new rule. And at the end, you'll ask a clinic for one page, nicely. It takes about twenty-five minutes. And read the reasons, even for the ones that you got right.",
    "part": "Practicals and Knowledge Check"
   },
   {

@@ -471,7 +471,7 @@
      "caption": "A rare task with fuzzy rules costs more to automate than to do."
     }
    ],
-   "notes": "One question decides this one. Often, always the same, clear rules, easy to put right? Four yeses: Good first automation. One or more noes: Keep a person on it. A rare task with fuzzy rules costs more to automate than to do."
+   "notes": "Here are the four tests as one question. Does it happen often? Is it always the same? Are the rules clear? And is it easy to put right? If you get four yeses, go left. It's a good first automation. If there's even one no, go right, and keep a person on it. Take the welcome emails. Twenty-five a week, the same words, one page of rules, and a wrong one's only embarrassing. Four yeses. Now take refunds. They happen, and they matter. But each one's different, and money's hard to get back. So that's a person. And remember the line at the bottom. If a task is rare, and its rules are fuzzy, it takes longer to automate than to do."
   },
   {
    "layout": "content",
@@ -569,26 +569,26 @@
    "blocks": [
     {
      "type": "p",
-     "text": "It saves 90 minutes a week. Mia’s paid $8 an hour. The tool costs $20 a month."
+     "text": "It saves 90 minutes a week. Mia’s paid $14 an hour. The tool costs $20 a month."
     },
     {
      "type": "cards",
      "items": [
       {
        "title": "Too quick",
-       "text": "90 x 4 = 360 minutes = 6 hours. 6 x $8 = $48 saved!"
+       "text": "90 x 4 = 360 minutes = 6 hours. 6 x $14 = $84 saved!"
       },
       {
        "title": "The real one",
-       "text": "$48 - $20 for the tool = $28 a month"
+       "text": "$84 - $20 for the tool = $64 a month"
       },
       {
        "title": "The building",
-       "text": "3 hours x $8 = $24, once"
+       "text": "3 hours x $14 = $42, once"
       },
       {
        "title": "So",
-       "text": "Month 1: $28 - $24 = $4. Every month after: $28"
+       "text": "Month 1: $64 - $42 = $22. Every month after: $64"
       }
      ]
     },
@@ -597,7 +597,7 @@
      "text": "And ask what a fast answer’s worth. One new family may pay more than all of it."
     }
    ],
-   "notes": "Here's the question that every client asks. Is it worth it? So let's do it with money. It saves ninety minutes a week. In four weeks, that's six hours. Mia's paid eight dollars an hour, so that's forty-eight dollars. And the quick answer stops there. But that isn't true. The tool costs twenty. So it's twenty-eight a month. And it took her three hours to build, and that's twenty-four dollars, once. So in month one, Priya's four dollars better off. And every month after that, it's twenty-eight. That isn't a fortune. So say so! And then say the other half. Families hear from her in five minutes now, and not the next day. And one extra family pays for the whole year.",
+   "notes": "Here's the question that every client asks. Is it worth it? So let's do it with money. It saves ninety minutes a week. In four weeks, that's six hours. Mia's paid fourteen dollars an hour, so that's eighty-four dollars. And the quick answer stops there. But that isn't true. The tool costs twenty. So it's sixty-four a month. And it took her three hours to build, and that's forty-two dollars, once. So in month one, Priya's twenty-two dollars better off. And every month after that, it's sixty-four. That isn't a fortune. So say so! And then say the other half. Families hear from her in five minutes now, and not the next day. And one extra family pays for the whole year.",
    "check": {
     "q": "It saves $60 of time a month. The tool costs $45. It took $30 of time to build. What about month one?",
     "options": [
@@ -905,41 +905,6 @@
   },
   {
    "layout": "content",
-   "kicker": "Automation for VAs",
-   "title": "Every Automation Has This Shape",
-   "blocks": [
-    {
-     "type": "figure",
-     "kind": "flow",
-     "items": [
-      {
-       "icon": "zap",
-       "title": "Trigger",
-       "text": "A new form arrives"
-      },
-      {
-       "icon": "list-ordered",
-       "title": "Steps",
-       "text": "Check, add, send"
-      },
-      {
-       "icon": "circle-question-mark",
-       "title": "If something is missing",
-       "text": "A person looks at it"
-      },
-      {
-       "icon": "circle-check",
-       "title": "Result",
-       "text": "One row, one email"
-      }
-     ],
-     "caption": "If you can't name the trigger, it isn't ready to automate."
-    }
-   ],
-   "notes": "Here it is as a picture. Follow it from left to right. First: Trigger: A new form arrives. Steps: Check, add, send. If something is missing: A person looks at it. Last: Result: One row, one email. If you can't name the trigger, it isn't ready to automate."
-  },
-  {
-   "layout": "content",
    "title": "Worked Example: Clean It First",
    "blocks": [
     {
@@ -1058,6 +1023,84 @@
   },
   {
    "layout": "content",
+   "title": "Worked Example: Price the Build",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Priya asks, “What will it cost?” Mia’s rate is $14 an hour. (Made up. Use yours.)"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad",
+       "text": "“It’s only a few emails. $10?” It takes 6 hours. That’s under $2 an hour"
+      },
+      {
+       "title": "Good: count every hour",
+       "text": "Map 1 + build 3 + test 1 + handover 1 = 6 hours"
+      },
+      {
+       "title": "Add a quarter for surprises",
+       "text": "6 + 1.5 = 7.5 hours. 7.5 x $14 = $105, once"
+      },
+      {
+       "title": "The care, each month",
+       "text": "Checks 40 min + note 20 + small fixes 30 = 90 min. 1.5 x $14 = $21"
+      },
+      {
+       "title": "Does it pay?",
+       "text": "By hand: 400 min a month = about $93. Less care: $72. Paid back in month two"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The tool’s own bill is separate. The client pays it, from their own account."
+    }
+   ],
+   "notes": "So what do you charge? Mia's rate is fourteen dollars an hour. I've made that up, so use your own. The bad price comes from feeling shy. It's only a few emails, ten dollars? And then it takes six hours. The good one counts every hour. One to map it, three to build it, one to test it, and one to hand it over. That's six. Then add a quarter, because something always surprises you. Seven and a half hours, and that's a hundred and five dollars, once. Then there's the care. Four checks, a note, and some small fixes. Ninety minutes a month, so twenty-one dollars. And is it fair? By hand, it's four hundred minutes a month, and that's about ninety-three dollars. Take away the care, and she's seventy-two better off. So she's got her hundred and five back in the second month. And the tool's own bill goes to her, and not to you.",
+   "check": {
+    "q": "You plan 8 hours, and you add a quarter for surprises. Your rate is $14. What's the price?",
+    "options": [
+     "$140",
+     "$112",
+     "$114"
+    ],
+    "answer": 0,
+    "why": "8 + 2 = 10 hours, and 10 x $14 = $140."
+   },
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: The Half Page, with a Price",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Copy it. Change what’s in the brackets."
+    },
+    {
+     "type": "list",
+     "items": [
+      "I’d like to automate: [welcome emails]",
+      "It starts when: [a family sends the form]. Then it: [adds a row, sends the email for that subject]",
+      "It won’t: [answer questions, or change bookings]",
+      "If something’s missing: [it goes to a list, and I call]",
+      "It uses: [form, list, office email]. It sees: [name, email, subject]",
+      "It saves: about [90] minutes a week, after my checks",
+      "Price: $[105], once. Care: $[21] a month. Tool: [free plan, if the count fits]",
+      "To stop it: [one switch, and I do it by hand]",
+      "Included: [one workflow, five tests, a handover page]. Anything new gets its own page",
+      "OK to build a test by [date]?"
+     ]
+    }
+   ],
+   "notes": "Here's the whole half page, with a price on it. There are ten lines. Say what you'd like to automate. Say what starts it, and what it does. Say what it won't do, because that's what people worry about. Say what happens if something's missing. Say which accounts it uses, and what it can see. Then the time that it saves, and that's after your checks. Then the price. The build's once, the care's each month, and the tool's separate. And don't promise that the free plan's enough until you've counted. We'll do that in the next lesson. Then how to stop it. Then what's included, so that a second workflow isn't a favor. And at the end, one question, with a date in it. A question with a date gets an answer.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
    "title": "When the Client Says “Hmm”",
    "blocks": [
     {
@@ -1101,6 +1144,47 @@
     "answer": 0,
     "why": "Their bad day is your best test case."
    },
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "What They’ll Expect, and When",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Day one",
+       "text": "You ask, and you look. The Sent folder, the tools they pay for, the five questions. You build nothing"
+      },
+      {
+       "title": "Week one",
+       "text": "The log. On Friday, a list with minutes, and one suggestion"
+      },
+      {
+       "title": "Week two",
+       "text": "The map and the half page. Then you wait for the yes"
+      },
+      {
+       "title": "Week three",
+       "text": "Built and tested, with made-up people. Live on a quiet morning"
+      },
+      {
+       "title": "Month one",
+       "text": "It’s running. The client has a handover page, and a note with the real saving"
+      },
+      {
+       "title": "If they want five at once",
+       "text": "“Yes, in this order. The first one pays for the second”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "One that works beats five that nearly do."
+    }
+   ],
+   "notes": "What will a client expect from you, and when? On day one, you ask, and you look. Ask to see the sent folder, and the tools that they pay for. Ask the five questions. And you don't build anything. In week one, you keep the log, and on Friday they get a short list, with minutes, and one suggestion. In week two, it's the map, and the half page, and you wait for the yes. In week three, you build it, and you test it with made-up people, and it goes live on a quiet morning. And by the end of the month, it's running, and they've got a page that explains it, and a note that says what it really saved. And some clients want five at once. Don't say no. Say, yes, in this order. The first one pays for the second.",
    "kicker": "Automation for VAs"
   },
   {
@@ -1265,17 +1349,17 @@
     {
      "type": "list",
      "items": [
-      "When this happens, do that",
+      "When this happens, do that. No clear start, no automation",
       "Look first in the tools they already have",
       "Log a week. Then four tests: often, same, clear, easy to fix",
-      "Count the time, and your checking time",
-      "Keep upset people, money and deleting with a person",
-      "Map it, with \"what if it's missing?\"",
-      "Half a page, then wait for the yes"
+      "Count your checking time, and the tool’s price",
+      "Keep upset people, money and deleting with a person. Automate up to there",
+      "Map it, with “what if it’s missing?”",
+      "Half a page with a price: every hour, plus a quarter. Then wait for the yes"
      ]
     }
    ],
-   "notes": "Here is what to remember. When this happens, do that. Look first in the tools they already have. Log a week. Then four tests: often, same, clear, easy to fix. Count the time, and your checking time. Keep upset people, money and deleting with a person. Map it, with \"what if it's missing?\". Half a page, then wait for the yes."
+   "notes": "Before you practice, here's the whole case in seven lines. When this happens, do that. If you can't say what starts it, it isn't ready. Look first in the tools that they already have. Log a week, and then use the four tests. Often, same, clear, and easy to fix. Count your checking time, and the price of the tool. Keep upset people, money and deleting with a person. The robot can carry things as far as the door. Map it, and don't forget what happens if something's missing. And then write half a page, with a price on it. Count every hour, and add a quarter. And wait for the yes. Next, in lesson two, you'll build it."
   },
   {
    "layout": "practice",
@@ -1290,7 +1374,7 @@
    "blocks": [
     {
      "type": "p",
-     "text": "In the Skills Lab you'll work through these tasks:"
+     "text": "In the Skills Lab you’ll work through these tasks:"
     },
     {
      "type": "list",
@@ -1300,13 +1384,13 @@
       "Do the math",
       "Draw the map",
       "Will it break?",
-      "What to do first?",
+      "Price the build",
       "The half-automation",
       "The proposal"
      ]
     }
    ],
-   "notes": "Now it's your turn. You're the VA for Bright Path, a tutoring company run by Priya. About 25 families a week fill in the enquiry form. Everything after that is done by hand. Each task tells you what was right and why. You can do it again as often as you like.",
+   "notes": "Now it's your turn. You're the VA for Bright Path, and Priya runs it. About twenty-five families a week fill in the form, and everything after that is done by hand. There are eight tasks. You'll sort what to automate, and what to leave alone. You'll do the math, and draw the map, and find the trouble in the form. Then you'll price a build, and every hour counts. You'll choose a half-automation for the complaints. And you'll write the proposal. Each task tells you what was right, and why. You can do it again as often as you like.",
    "part": "Practicals and Knowledge Check"
   },
   {

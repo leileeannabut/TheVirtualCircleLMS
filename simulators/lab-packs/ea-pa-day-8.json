@@ -1,207 +1,261 @@
 {
  "title": "Access, Crisis and Workflow",
- "skill": "Access control, crisis response, donations tracking and workflows",
- "minutes": 20,
- "brief": "You're the EA to Maria Chen, CEO of Brightline Health. You manage account access requests, the donations log and the crisis playbook.",
+ "skill": "Access, donations, crisis response, and finding where work gets stuck",
+ "minutes": 35,
+ "brief": "You're the EA to Maria Chen, CEO of Brightline Health. You keep the access register, the giving log and the crisis playbook.",
  "tasks": [
   {
    "type": "sort",
-   "title": "Least privilege",
-   "prompt": "Lina is a new marketing coordinator. Which access should she get?",
-   "points": 14,
+   "title": "Who gets which key?",
+   "prompt": "Lina is a new marketing coordinator. Her manager's written request covers her own job. What should she get?",
+   "points": 12,
    "buckets": [
     "Give it",
     "Don't give it"
    ],
    "items": [
     {
-     "text": "Company Google Workspace account",
+     "text": "Her own company email account",
      "bucket": 0,
-     "why": "Needed for her job."
+     "why": "She needs it, in her own name."
     },
     {
-     "text": "Canva editor",
+     "text": "Design tool: edit",
      "bucket": 0,
-     "why": "Marketing design."
+     "why": "It's her job."
     },
     {
-     "text": "Payroll system",
-     "bucket": 1,
-     "why": "Not needed for her role."
-    },
-    {
-     "text": "The board's confidential folder",
-     "bucket": 1,
-     "why": "Need-to-know only."
-    },
-    {
-     "text": "Asana marketing project",
+     "text": "Website: draft only",
      "bucket": 0,
-     "why": "Her team's work."
+     "why": "She writes. Somebody else publishes."
     },
     {
-     "text": "Admin rights on all company tools \"just in case\"",
+     "text": "Payroll: look only",
      "bucket": 1,
-     "why": "The opposite of least privilege."
+     "why": "Even looking is too much. It isn't her job."
+    },
+    {
+     "text": "The shared marketing@ admin login",
+     "bucket": 1,
+     "why": "Shared, and admin. Two problems."
+    },
+    {
+     "text": "The board's folder, \"in case\"",
+     "bucket": 1,
+     "why": "\"In case\" isn't a reason."
     }
    ]
   },
   {
    "type": "order",
-   "title": "Offboarding",
-   "prompt": "A contractor's last day is Friday. Put the steps in order.",
-   "points": 12,
+   "title": "The Friday goodbye",
+   "prompt": "Ben's last day is Friday. Put the steps in order.",
+   "points": 10,
    "steps": [
-    "Confirm the end date and the systems they use",
-    "Transfer their file ownership to the manager",
-    "Remove their access at the end of the last day",
-    "Change any shared passwords they knew",
-    "Log what was removed, when, and by whom"
+    "List everything he can open, from the register",
+    "Move his files and meetings to his manager",
+    "Collect the laptop and the door card on Friday afternoon",
+    "Close his login and every other system at 5:00 PM",
+    "Change the shared passwords that he knew",
+    "Write down what was closed, when, and by whom"
    ],
-   "why": "Confirm, transfer, remove, change, log."
-  },
-  {
-   "type": "order",
-   "title": "Crisis response",
-   "prompt": "Maria's email seems hacked. Put the steps in order.",
-   "points": 14,
-   "steps": [
-    "Pause and verify: check sent mail and sign-in activity",
-    "Contain: alert IT to reset access and sign out sessions",
-    "Escalate to Maria and the crisis lead",
-    "Send one approved holding message to affected people",
-    "Document every action with times"
-   ],
-   "why": "Verify, contain, escalate, communicate, document."
+   "why": "Move the files before you close the door. Then change what he knew, and close the line."
   },
   {
    "type": "spot",
-   "title": "Check the donations log",
-   "prompt": "Mark every entry that isn't audit-ready.",
+   "title": "Check the access register",
+   "prompt": "It's July 1. Mark every line with a problem.",
    "points": 14,
    "segments": [
     {
-     "text": "2026-02-03 · Boston Food Bank · $2,500 · approved by M. Chen (email saved) · receipt on file",
+     "text": "Nadia · website · publish · approved by M. Chen · last used June 29",
      "bad": false,
-     "why": "Complete."
+     "why": "Her job, approved, and in use."
     },
     {
-     "text": "2026-02-10 · \"Kids charity\" · $1,000 · approved verbally",
+     "text": "Ben · design tool · edit · left May 28 · last used June 30",
      "bad": true,
-     "why": "Full legal name and written approval needed."
+     "why": "He's left, and it's still open."
     },
     {
-     "text": "2026-02-18 · Harbor Arts Council · $500 · approved by M. Chen (email saved) · no receipt",
+     "text": "office@ · website · admin · used by four people",
      "bad": true,
-     "why": "Get the acknowledgment or receipt."
+     "why": "A shared admin. Nobody can say who did what."
     },
     {
-     "text": "2026-02-25 · City Hospital Foundation · $5,000 · approved by M. Chen and CFO · receipt on file",
+     "text": "Omar · bank · approve payments · moved to sales in April",
+     "bad": true,
+     "why": "He changed jobs. The key should have gone."
+    },
+    {
+     "text": "Ana · client records · edit · approved by Tom · last used June 30",
      "bad": false,
-     "why": "Complete, with dual approval."
+     "why": "All fine."
+    },
+    {
+     "text": "Lina · HR folder · edit · approved by: (blank)",
+     "bad": true,
+     "why": "Nobody said yes."
     }
    ]
+  },
+  {
+   "type": "fields",
+   "title": "Match the two lists",
+   "prompt": "Your giving log and finance's list should match. Find out why they don't.",
+   "points": 12,
+   "source": {
+    "title": "End of March",
+    "text": "Your log:\nFeb 3 · Boston Food Bank · $2,500\nFeb 18 · Harbor Arts Council · $500\nMar 2 · City Hospital Foundation · $5,000\nMar 20 · Elm Street School · $1,500\n\nFinance's list:\nFeb 3 · Boston Food Bank · $2,500\nFeb 19 · Harbor Arts Council · $500\nFeb 26 · Harbor Arts Council · $500\nMar 2 · City Hospital Foundation · $5,000\nMar 22 · Elm Street School · $1,500"
+   },
+   "fields": [
+    {
+     "label": "Total of your log ($)",
+     "kind": "money",
+     "accept": [
+      "9500"
+     ],
+     "why": "2,500 + 500 + 5,000 + 1,500."
+    },
+    {
+     "label": "Total of finance's list ($)",
+     "kind": "money",
+     "accept": [
+      "10000"
+     ],
+     "why": "The same, plus one more $500."
+    },
+    {
+     "label": "How much was paid by mistake ($)?",
+     "kind": "money",
+     "accept": [
+      "500"
+     ],
+     "why": "The Arts Council was paid twice: Feb 19 and Feb 26."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "The first 15 minutes",
+   "prompt": "Clients say that Maria's sending strange links. She's on a plane. Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Call one client, and find out if it's real",
+    "Call IT to change the password and sign everything out",
+    "Call Tom, who's in charge when Maria's away",
+    "Get Tom's yes to one short line",
+    "Send the line from Tom's address",
+    "Ask what we'll change, three days later"
+   ],
+   "why": "Is it real, hold it still, tell the one in charge, one approved line, and then learn from it."
   },
   {
    "type": "choose",
-   "title": "First move",
-   "prompt": "A client calls: they got an email from Maria asking them to pay an invoice to a new bank account. Maria is in a meeting.",
-   "points": 12,
+   "title": "The money's gone",
+   "prompt": "At 4:15 PM, finance finds out that a \"supplier\" who got $38,000 on Tuesday was a thief. What do you do first?",
+   "points": 10,
    "options": [
     {
-     "text": "Tell the client not to pay or click anything, then alert IT and Maria right away",
+     "text": "Call our bank's fraud line, and ask for a recall",
      "best": true,
-     "feedback": "Protect the client first, then contain and escalate."
+     "feedback": "Yes. Every hour counts. Then the boss, ic3.gov, IT, insurance and the lawyer."
     },
     {
-     "text": "Confirm the bank details are correct",
+     "text": "Reply to the supplier's email and ask for it back",
      "best": false,
-     "feedback": "You don't know that; it may be fraud."
+     "feedback": "You'd be writing to the thief."
     },
     {
-     "text": "Wait for Maria's meeting to end",
+     "text": "Write a full report on how it happened",
      "best": false,
-     "feedback": "Minutes matter in a compromise."
+     "feedback": "Later. Right now, the money's moving."
     },
     {
-     "text": "Reply to the suspicious email asking if it's real",
+     "text": "Delete the email, so that nobody else gets caught",
      "best": false,
-     "feedback": "Never reply to a suspected compromised thread."
+     "feedback": "That's the proof. Keep everything."
     }
    ]
   },
   {
-   "type": "match",
-   "title": "Operational maturity",
-   "prompt": "Match each description to the maturity level.",
+   "type": "fields",
+   "title": "Where does it wait?",
+   "prompt": "A chair costs $240, and takes days to come. Read the steps, and find the real problem.",
    "points": 12,
-   "pairs": [
+   "source": {
+    "title": "The chair",
+    "text": "Step 1 · Email to Ana · work 2 min · waits 1 day\nStep 2 · Ana types it in · work 5 min · waits 0 days\nStep 3 · Tom says yes · work 1 min · waits 5 days\nStep 4 · Finance orders it · work 10 min · waits 2 days\nStep 5 · Receipt typed in again · work 7 min · waits 1 day"
+   },
+   "fields": [
     {
-     "left": "Everything is manual and handled by email as it comes",
-     "right": "Reactive"
+     "label": "Total work, in minutes",
+     "kind": "number",
+     "accept": [
+      "25"
+     ],
+     "why": "2 + 5 + 1 + 10 + 7."
     },
     {
-     "left": "Templates and checklists exist for common tasks",
-     "right": "Organized"
+     "label": "Total waiting, in days",
+     "kind": "number",
+     "accept": [
+      "9"
+     ],
+     "why": "1 + 0 + 5 + 2 + 1."
     },
     {
-     "left": "Workflows are documented, measured and partly automated",
-     "right": "Systematic"
-    },
-    {
-     "left": "Problems are predicted and prevented using data",
-     "right": "Strategic"
+     "label": "Which step do you fix first? (number)",
+     "kind": "number",
+     "accept": [
+      "3"
+     ],
+     "why": "Five of the nine days are at step 3."
     }
-   ],
-   "why": "The goal is to move up one level at a time."
+   ]
   },
   {
    "type": "write",
-   "title": "The holding message",
-   "prompt": "Write the short message to clients who received the suspicious email.",
-   "points": 22,
-   "minWords": 25,
-   "context": "Don't speculate about what happened. Tell them not to click the link or pay anything, say you're looking into it, and that you'll follow up today.",
-   "model": "Hello, you may have received an email this morning that appeared to come from Maria Chen asking you to review an invoice. Please don't click the link or make any payment. We're looking into it and will follow up with you today. Thank you for your patience.",
+   "title": "One line for everybody",
+   "prompt": "It's 9:10 AM. An email from Maria's address told 200 people that she's leaving. She isn't. You don't know yet how it was sent. Write the line that goes to staff, the bank and the newspaper. Say that she's here, what you're doing, and when they'll hear more. No guesses, and nothing private.",
+   "points": 18,
    "rubric": [
     {
-     "criterion": "Identifies the email clearly",
+     "criterion": "Says that she's here, or isn't leaving",
      "points": 5,
      "keywords": [
-      "email",
-      "this morning",
-      "appeared"
+      "leaving",
+      "here"
      ]
     },
     {
-     "criterion": "Tells them not to click or pay",
-     "points": 7,
+     "criterion": "Says what you're doing",
+     "points": 5,
      "keywords": [
-      "don't click",
-      "do not click",
-      "make any payment",
-      "don't pay"
+      "finding out",
+      "looking",
+      "checking"
      ]
     },
     {
-     "criterion": "Says you're looking into it and will follow up",
-     "points": 6,
+     "criterion": "Gives a time for the next news",
+     "points": 5,
      "keywords": [
-      "looking into",
-      "investigating",
-      "follow up",
-      "update"
+      "noon",
+      "by"
      ]
     },
     {
-     "criterion": "Calm, no speculation",
-     "points": 4,
+     "criterion": "Says who to ask",
+     "points": 3,
      "keywords": [
-      "thank",
-      "patience"
+      "questions",
+      "call"
      ]
     }
-   ]
+   ],
+   "model": "Maria is here, and she isn't leaving. We're finding out how this morning's email was sent, and we're checking our systems. We'll tell you more by noon. If you have any questions, please call Mia Santos at the front office.",
+   "minWords": 25
   }
  ],
  "lesson": "ea-pa-training-day-8",
