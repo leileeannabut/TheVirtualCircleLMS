@@ -73,7 +73,7 @@
     --font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
     --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
-    --fs-xs: 13px; --fs-sm: 14.5px; --fs-base: 16.5px; --fs-md: 18px; --fs-lg: 21px;
+    --fs-xs: 15px; --fs-sm: 16px; --fs-base: 18px; --fs-md: 19.5px; --fs-lg: 23px;
     --fs-xl: 26px; --fs-2xl: 32px; --fs-3xl: clamp(32px, 3.6vw, 46px); --fs-4xl: clamp(40px, 5.6vw, 72px);
 
     /* shape */
@@ -673,3 +673,8 @@ body { font-weight: 700; }
 :root :is(h1, h2, h3, .sim-brand, .dd-t) :is(small, p) , :root .tools-h span { text-transform: none; font-weight: 700; }
 :root :is(.gm, .gc, .meet) :is(h1, h2, h3) { text-transform: none; font-weight: inherit; }
 ::placeholder { color: #55608a; opacity: 1; }
+/* and big enough to read at a glance */
+.sim-card p, .hub-card .hc-desc, .dash-card p { font-size: 16.5px; }
+.stat-card-v2 .lbl, .sim-muted, .session-user-tag { font-size: 15px; }
+.dash-card-head h3, .hc-head h3 { font-size: 23px; } .queue-card h3, .mc-section-title { font-size: 19px; }
+.tvc-footer { font-size: 16px; }

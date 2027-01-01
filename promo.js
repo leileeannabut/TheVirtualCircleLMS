@@ -19,7 +19,7 @@
     .vp-banner b{color:var(--tvc-gold,#f5b915)} .vp-banner a{display:inline-block;padding:7px 14px;border-radius:999px;background:var(--tvc-gold,#f5b915);color:#0f1b4d;font-weight:800;text-decoration:none;white-space:nowrap}
     .vp-left{display:inline-block;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.16);font-size:12px}
     .vp-card{margin-top:14px;padding:16px;border-radius:18px;background:linear-gradient(160deg,#fffdf0,#f6f3ff);border:1px solid #e4e2f0;font-family:var(--font-body,'Plus Jakarta Sans',system-ui,sans-serif)}
-    .vp-card h3{margin:0 0 4px;font:800 17px var(--font-display,'Outfit',sans-serif);color:#0f1b4d} .vp-card p{margin:0 0 10px;font-size:13.5px;line-height:1.5;color:#434d74}
+    .vp-card h3{margin:0 0 4px;font:800 20px var(--font-display,'Outfit',sans-serif);color:#0f1b4d} .vp-card p{margin:0 0 10px;font-size:16px;line-height:1.5;color:#2b3561}
     .vp-link{display:flex;gap:6px} .vp-link input{flex:1;min-width:0;padding:9px 10px;border:1.5px solid #e4e2f0;border-radius:10px;font:600 13px ui-monospace,monospace;color:#0f1b4d;background:#fff}
     .vp-btn{border:0;border-radius:10px;padding:9px 12px;font:800 13px var(--font-body,'Plus Jakarta Sans',system-ui,sans-serif);cursor:pointer;background:#0f1b4d;color:#fff;white-space:nowrap}
     .vp-bar{height:10px;border-radius:999px;background:#e4e2f0;overflow:hidden;margin:12px 0 6px} .vp-bar i{display:block;height:100%;background:linear-gradient(90deg,#f5b915,#127a52);border-radius:999px}

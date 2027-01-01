@@ -107,3 +107,18 @@ button.lc-h:hover { background: var(--tvc-lilac-50, #f4f0ff); }
     .lc-acts .tp-btn { flex: 1 1 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { .sc-v, .lc-v { transition: none; } }
+
+/* big, bold type on the whole Hub */
+:root .tp-h { font-size: clamp(28px, 2.6vw, 38px); font-weight: 800; } .tp-bar p { font-size: 18px; }
+:root .idx-welcome h2 { font-size: clamp(26px, 2.6vw, 36px); font-weight: 800; } .idx-welcome p { font-size: 18px; } .idx-go { font-size: 18px; } .nf-path { font-size: 17px; } :root .nf-path b.nf-h { font-size: 18px; }
+:root .sg-h, :root .tools-h { font-size: clamp(23px, 1.9vw, 28px); font-weight: 800; } :root .tools-h span { font-size: 17px; }
+.iq b { font-size: 19.5px; } .iq span span { font-size: 16px; }
+:root .sc-t b { font-size: 19px; font-weight: 800; } .sc-t small { font-size: 16px; font-weight: 700; } .sc-c { font-size: 14.5px; }
+:root .lc-t b { font-size: 18px; font-weight: 800; } .lc-t small, .lc-pr small { font-size: 15.5px; font-weight: 700; } .lc-in b, .lc-pr > b { font-size: 17.5px; font-weight: 800; } .lc-in li { font-size: 17px; } .lc-pr a { font-size: 17px; } .lc-n { width: 36px; height: 36px; font-size: 17px; font-weight: 800; }
+.tp-detail .tp-title { font-size: clamp(25px, 2.3vw, 33px); } .tp-eyebrow { font-size: 14px; font-weight: 700; } .tp-note { font-size: 18px; font-weight: 700; } .tp-sub { font-size: 16px; } .tp-chip { font-size: 14.5px; }
+.tp-btn { font-size: 17px; } .tp-btn.sm { font-size: 15.5px; } .tp-ls, .tp-ls.op, .tp-ls.done { font-size: 14px; }
+.tp-suite b { font-size: 19px; } .tp-suite span { font-size: 16px; opacity: 1; } .tp-digest .dd-t { font-size: 19px; } .tp-digest .dd-t small { font-size: 16px; } .tp-digest .dd-c { font-size: 15.5px; }
+:root .tp-admin label { font-size: 17px !important; } .tp-admin input { font-size: 17px; } .tp-search input { font-size: 17px; font-weight: 700; }
+.sim-banner-row .sim-banner-tx b { font-size: 21px; font-weight: 800; } .sim-banner-row.niche .sim-banner-tx b { font-size: 18px; font-weight: 800; } .sim-banner-row.niche .sim-banner-tx span { font-size: 15.5px; font-weight: 700; } .sim-banner-row .sim-banner-go, .sim-banner-row.niche .sim-banner-go { font-size: 15px; }
+@media (max-width: 480px) { .tp-detail .tp-title { font-size: 23px; } .tp-note, .idx-welcome p, .tp-bar p { font-size: 17px; } .sim-banner-row .sim-banner-tx b, .sim-banner-row.niche .sim-banner-tx b { font-size: 17px; } }
+html body .idx-user :is(.pn-pill, .pn-back, a, button):not(.idx-welcome-x) { font-size: 14.5px !important; }
