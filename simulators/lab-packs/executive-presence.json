@@ -1,14 +1,14 @@
 {
  "title": "Show Up Like a Pro",
  "skill": "On-camera presence, confident language and composure",
- "minutes": 15,
+ "minutes": 20,
  "brief": "You're a VA supporting attorney Maria Chen at a U.S. law firm. You meet on video twice a week.",
  "tasks": [
   {
    "type": "spot",
    "title": "Camera check",
    "prompt": "Mark every problem in your setup.",
-   "points": 14,
+   "points": 12,
    "segments": [
     {
      "text": "Laptop flat on the desk, camera looking up at your chin",
@@ -41,7 +41,7 @@
    "type": "sort",
    "title": "Confident or shrinking?",
    "prompt": "Sort each phrase.",
-   "points": 14,
+   "points": 12,
    "buckets": [
     "Confident",
     "Shrinks you"
@@ -83,7 +83,7 @@
    "type": "choose",
    "title": "The upset client",
    "prompt": "\"Why wasn't this done yesterday?\" You missed the agreed deadline.",
-   "points": 14,
+   "points": 12,
    "options": [
     {
      "text": "\"You're right, I missed it. It'll be done by 11 AM, and I'll confirm each one as it's done from now on.\"",
@@ -111,7 +111,7 @@
    "type": "order",
    "title": "Bring a solution",
    "prompt": "Put the parts of a solution-focused update in order.",
-   "points": 12,
+   "points": 10,
    "steps": [
     "The problem, in one sentence",
     "Two or three options",
@@ -124,7 +124,7 @@
    "type": "choose",
    "title": "Best headline",
    "prompt": "Which LinkedIn headline is strongest?",
-   "points": 12,
+   "points": 10,
    "options": [
     {
      "text": "\"Legal Virtual Assistant | Helping U.S. PI firms with intake, records and case management\"",
@@ -149,17 +149,84 @@
    ]
   },
   {
+   "type": "sort",
+   "title": "The end-of-day update",
+   "prompt": "Which line does each one belong on?",
+   "points": 14,
+   "buckets": [
+    "Done",
+    "In progress",
+    "Blocked",
+    "Next"
+   ],
+   "items": [
+    {
+     "text": "“I sent all 12 reminders.”",
+     "bucket": 0,
+     "why": "Finished, with a number."
+    },
+    {
+     "text": "“I’m halfway through the contact list. You’ll have it by 10 AM your time.”",
+     "bucket": 1,
+     "why": "It’s moving, and there’s a time."
+    },
+    {
+     "text": "“I need the password from Joan by 2, so that I can post the photos.”",
+     "bucket": 2,
+     "why": "What, who, by when, and why."
+    },
+    {
+     "text": "“Tomorrow I’ll start with the invoices.”",
+     "bucket": 3,
+     "why": "The plan."
+    },
+    {
+     "text": "“The vendor hasn’t answered. I’ve called twice, and I can’t order without them.”",
+     "bucket": 2,
+     "why": "You can’t go on without somebody else."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "He says no",
+   "prompt": "You said that Friday’s too late. He’s thought about it, and he still wants Friday. What now?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“Understood. Friday it is. I’ll confirm with them by 3, and send you the details.”",
+     "best": true,
+     "feedback": "You raised it, he decided, and now you do it well."
+    },
+    {
+     "text": "“Okay…” and you do it slowly, so that he sees that you were right",
+     "best": false,
+     "feedback": "Now there are two problems, and one of them’s you."
+    },
+    {
+     "text": "“I really think that you’re making a mistake.” For the third time",
+     "best": false,
+     "feedback": "He heard you. It’s his decision."
+    },
+    {
+     "text": "You quietly book Thursday instead",
+     "best": false,
+     "feedback": "That isn’t yours to decide. He’d never trust your calendar again."
+    }
+   ]
+  },
+  {
    "type": "write",
    "title": "Rewrite the email",
    "prompt": "Rewrite this email to be clear and confident.",
-   "points": 34,
+   "points": 18,
    "minWords": 25,
    "context": "\"Hi! Sorry to bother you again, I know you're super busy. I was just wondering if maybe you could look at the Smith letter draft? No worries if not! Sorry!\" The draft is in the case folder; you need approval by 3 PM ET to send it today.",
    "model": "Hi Maria, the Smith letter draft is ready for your review in the case folder. Could you approve it or send changes by 3 PM ET? That lets me send it today.",
    "rubric": [
     {
      "criterion": "No apologies or hedges",
-     "points": 8,
+     "points": 4,
      "keywords": [
       "ready",
       "could you",
@@ -168,7 +235,7 @@
     },
     {
      "criterion": "Names the item and where it is",
-     "points": 8,
+     "points": 4,
      "keywords": [
       "smith",
       "draft",
@@ -177,7 +244,7 @@
     },
     {
      "criterion": "Clear ask with a deadline and time zone",
-     "points": 10,
+     "points": 6,
      "keywords": [
       "3 pm",
       "et",
@@ -186,7 +253,7 @@
     },
     {
      "criterion": "Gives the reason for the deadline",
-     "points": 8,
+     "points": 4,
      "keywords": [
       "today",
       "send"

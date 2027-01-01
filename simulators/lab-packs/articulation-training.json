@@ -1,14 +1,14 @@
 {
  "title": "Speak Clearly",
  "skill": "Sounds, stress, fillers, numbers and structure",
- "minutes": 15,
+ "minutes": 20,
  "brief": "You're an international VA supporting a U.S. law firm by phone and video. Clarity, not accent, is the goal.",
  "tasks": [
   {
    "type": "sort",
    "title": "-ed endings",
    "prompt": "How does each -ed ending sound?",
-   "points": 14,
+   "points": 12,
    "buckets": [
     "T",
     "D",
@@ -51,7 +51,7 @@
    "type": "match",
    "title": "Word stress",
    "prompt": "Match each word to its stressed syllable.",
-   "points": 12,
+   "points": 10,
    "pairs": [
     {
      "left": "calendar",
@@ -76,7 +76,7 @@
    "type": "spot",
    "title": "Spot the fillers",
    "prompt": "Mark every part that's a filler or adds nothing.",
-   "points": 14,
+   "points": 12,
    "segments": [
     {
      "text": "Um,",
@@ -109,7 +109,7 @@
    "type": "fields",
    "title": "Group the number",
    "prompt": "Type how you'd group this phone number when saying it: 2145550193.",
-   "points": 12,
+   "points": 10,
    "fields": [
     {
      "label": "Grouped",
@@ -126,7 +126,7 @@
    "type": "fields",
    "title": "Phonetic alphabet",
    "prompt": "Type the phonetic word for each letter.",
-   "points": 18,
+   "points": 14,
    "fields": [
     {
      "label": "B",
@@ -159,17 +159,96 @@
    ]
   },
   {
+   "type": "fields",
+   "title": "Mark the recording",
+   "prompt": "Somebody else’s practice recording. Play teacher, and fill in the sheet. The clinic really sent 13 pages.",
+   "points": 14,
+   "source": {
+    "title": "What she says",
+    "text": "“So, um, I email the clinic on Monday, and, uh, they send thirty page. And, um, the bill is there, actually.”"
+   },
+   "fields": [
+    {
+     "label": "How many times does she say “um” or “uh”?",
+     "kind": "number",
+     "accept": [
+      "3",
+      "three"
+     ],
+     "why": "Um, uh, um."
+    },
+    {
+     "label": "“I email the clinic on Monday.” Write the verb the way it should sound",
+     "kind": "text",
+     "accept": [
+      "emailed"
+     ],
+     "why": "It’s done, so it needs its ending."
+    },
+    {
+     "label": "“Thirty page.” Write the last word correctly",
+     "kind": "text",
+     "accept": [
+      "pages"
+     ],
+     "why": "There’s more than one."
+    },
+    {
+     "label": "She says thirty. Which digits should she add, for 13? (for example: 5, 0)",
+     "kind": "text",
+     "accept": [
+      "1, 3",
+      "1 3",
+      "one, three",
+      "one three",
+      "1,3",
+      "1-3",
+      "13"
+     ],
+     "why": "Thirteen. One, three."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "They read it back",
+   "prompt": "“So that’s the thirtieth, at two?” It’s the 13th, at two. What do you say?",
+   "points": 10,
+   "options": [
+    {
+     "text": "“Not quite. It’s the thirteenth. One, three. Two o’clock is right. Could you read that back?”",
+     "best": true,
+     "feedback": "You fix the one wrong thing, you split it, and you check it again."
+    },
+    {
+     "text": "“Yes, perfect, thank you so much!”",
+     "best": false,
+     "feedback": "And on the 13th, nobody comes."
+    },
+    {
+     "text": "“No! The THIRTEENTH!”",
+     "best": false,
+     "feedback": "It’s right, and it’s loud, and he may still hear thirtieth. Give him the digits."
+    },
+    {
+     "text": "“Sorry, my accent’s very bad.”",
+     "best": false,
+     "feedback": "He still doesn’t know which day it is."
+    }
+   ]
+  },
+  {
    "type": "write",
    "title": "Point first",
    "prompt": "Rewrite this update so the point comes first, with no fillers.",
-   "points": 30,
+   "points": 18,
    "minWords": 20,
    "context": "\"So, um, I was checking the calendar, and, like, there's a conflict, I think, with Thursday's 2 PM client call and your dentist thing? The client said Friday at 10 could work maybe.\"",
    "model": "Quick update: Thursday's 2 PM client call overlaps your dentist appointment. The client can also do Friday at 10 AM. Shall I move it?",
    "rubric": [
     {
      "criterion": "States the conflict first",
-     "points": 8,
+     "points": 5,
      "keywords": [
       "thursday",
       "2 pm",
@@ -179,7 +258,7 @@
     },
     {
      "criterion": "Offers the alternative",
-     "points": 8,
+     "points": 5,
      "keywords": [
       "friday",
       "10"
@@ -187,7 +266,7 @@
     },
     {
      "criterion": "Ends with a clear question",
-     "points": 8,
+     "points": 5,
      "keywords": [
       "?",
       "shall i",
@@ -197,7 +276,7 @@
     },
     {
      "criterion": "No fillers",
-     "points": 6,
+     "points": 3,
      "keywords": [
       "quick update",
       "update"

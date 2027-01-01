@@ -1,14 +1,14 @@
 {
  "title": "Interview Ready",
  "skill": "STAR answers, introductions, questions, red flags and follow-up",
- "minutes": 15,
+ "minutes": 22,
  "brief": "You have a video interview with Dana Cole, a real estate agent in Phoenix, Arizona, for a part-time VA role (inbox, calendar, CRM).",
  "tasks": [
   {
    "type": "order",
    "title": "Build the STAR answer",
    "prompt": "Put these parts in STAR order.",
-   "points": 14,
+   "points": 12,
    "steps": [
     "\"At my last role, a client emailed angrily that his invoice was wrong.\"",
     "\"I had to fix it the same day without losing him.\"",
@@ -21,7 +21,7 @@
    "type": "spot",
    "title": "Fix the introduction",
    "prompt": "Mark every weak part of this 60-second introduction.",
-   "points": 14,
+   "points": 12,
    "segments": [
     {
      "text": "\"Hi, I'm Ana, a VA based in Singapore.\"",
@@ -54,7 +54,7 @@
    "type": "sort",
    "title": "Questions to ask",
    "prompt": "Sort each question.",
-   "points": 12,
+   "points": 10,
    "buckets": [
     "Good to ask",
     "Avoid"
@@ -91,7 +91,7 @@
    "type": "sort",
    "title": "Real or red flag?",
    "prompt": "Sort each situation.",
-   "points": 14,
+   "points": 12,
    "buckets": [
     "Normal",
     "Red flag"
@@ -128,7 +128,7 @@
    "type": "choose",
    "title": "Interview time",
    "prompt": "The interview is at 9:00 AM Arizona time (MST, UTC-7, no daylight saving) on Tuesday. What time is it in Singapore (UTC+8)?",
-   "points": 12,
+   "points": 10,
    "options": [
     {
      "text": "Midnight (12:00 AM) Wednesday",
@@ -153,24 +153,100 @@
    ]
   },
   {
+   "type": "fields",
+   "title": "Read the post",
+   "prompt": "Before you write one word, take the post to pieces.",
+   "points": 14,
+   "source": {
+    "title": "The job post",
+    "text": "“Small law office in Tucson, Arizona. We open at 8. Callers hang up before we answer, and our calendar is in two places. We need someone four hours a day, Monday to Friday, with great phone English. Experience with Google Calendar is a must. Send a short voice recording. Please start your message with the word BLUE.”"
+   },
+   "fields": [
+    {
+     "label": "What’s the first word of your message?",
+     "kind": "text",
+     "accept": [
+      "blue"
+     ],
+     "why": "It’s a small test: did you read it all?"
+    },
+    {
+     "label": "How many hours a week is it?",
+     "kind": "number",
+     "accept": [
+      "20"
+     ],
+     "why": "Four hours, five days."
+    },
+    {
+     "label": "Which tool do you HAVE to know?",
+     "kind": "text",
+     "accept": [
+      "google calendar"
+     ],
+     "why": "“A must” means that they’ll check."
+    },
+    {
+     "label": "Apart from a message, what do they want you to send?",
+     "kind": "text",
+     "accept": [
+      "voice recording",
+      "a voice recording",
+      "short voice recording",
+      "a short voice recording",
+      "recording"
+     ],
+     "why": "You made one in lesson 1."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "No experience",
+   "prompt": "“So you’ve never been a VA?” You ran the desk at a small clinic for a year.",
+   "points": 12,
+   "options": [
+    {
+     "text": "“Not as a VA, yet. I ran a clinic’s desk for a year: 30 patients a day, the phone and the calendar. May I show you a sample that I made for you?”",
+     "best": true,
+     "feedback": "True, and then the nearest thing, and then proof."
+    },
+    {
+     "text": "“No, sorry. But I’m willing to learn anything!”",
+     "best": false,
+     "feedback": "It’s honest, and it leaves out the clinic!"
+    },
+    {
+     "text": "“Yes, I’ve had a few clients.”",
+     "best": false,
+     "feedback": "“Lovely! Who were they?”"
+    },
+    {
+     "text": "“I’ll work free for a month, so you can see.”",
+     "best": false,
+     "feedback": "Show a small sample. Don’t give away a month."
+    }
+   ]
+  },
+  {
    "type": "write",
    "title": "Thank-you email",
    "prompt": "Write your thank-you email to Dana after the interview.",
-   "points": 34,
+   "points": 18,
    "minWords": 40,
    "context": "Send it the same day. Mention one specific thing from the conversation (her goal of following up with new leads within an hour), restate how you'd help, and say you're available for a trial task.",
    "model": "Subject: Thank you for today's interview. Hi Dana, thank you for taking the time to talk with me today. I enjoyed hearing about your goal of following up with every new lead within an hour. With my experience managing inboxes and CRMs for U.S. agents, I'm confident I can help you hit that. I'd be happy to do a short trial task whenever it suits you. Best regards, Ana",
    "rubric": [
     {
      "criterion": "Clear subject and thanks",
-     "points": 8,
+     "points": 4,
      "keywords": [
       "thank"
      ]
     },
     {
      "criterion": "References something specific from the call",
-     "points": 10,
+     "points": 6,
      "keywords": [
       "lead",
       "within an hour",
@@ -180,7 +256,7 @@
     },
     {
      "criterion": "Restates how you'd help",
-     "points": 8,
+     "points": 4,
      "keywords": [
       "inbox",
       "crm",
@@ -190,7 +266,7 @@
     },
     {
      "criterion": "Offers a next step (trial)",
-     "points": 8,
+     "points": 4,
      "keywords": [
       "trial",
       "available",

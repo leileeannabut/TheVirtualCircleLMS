@@ -1,14 +1,14 @@
 {
  "title": "Land Your First Client",
  "skill": "Offers, proposals, outreach, discovery and safety",
- "minutes": 15,
+ "minutes": 25,
  "brief": "You're a new VA focused on U.S. real estate agents. A job post from Mark Diaz in Austin says: \"Missing new leads after hours. Need someone to respond fast and keep my CRM updated. 15 hrs/week.\"",
  "tasks": [
   {
    "type": "choose",
    "title": "Sharpest offer",
    "prompt": "Which one-sentence offer is best for Mark?",
-   "points": 12,
+   "points": 10,
    "options": [
     {
      "text": "\"I help real estate agents answer every new lead within 15 minutes and keep their CRM up to date.\"",
@@ -36,7 +36,7 @@
    "type": "spot",
    "title": "Fix the proposal",
    "prompt": "Mark every problem in this proposal.",
-   "points": 14,
+   "points": 12,
    "segments": [
     {
      "text": "\"Dear Sir/Madam, Good day!\"",
@@ -74,7 +74,7 @@
    "type": "order",
    "title": "Proposal order",
    "prompt": "Put the parts of a good proposal in order.",
-   "points": 12,
+   "points": 10,
    "steps": [
     "Personalized hook about their need",
     "How you'd solve it",
@@ -87,7 +87,7 @@
    "type": "sort",
    "title": "Outreach etiquette",
    "prompt": "Sort each outreach move.",
-   "points": 12,
+   "points": 10,
    "buckets": [
     "Good practice",
     "Avoid"
@@ -124,7 +124,7 @@
    "type": "sort",
    "title": "Safe or unsafe?",
    "prompt": "Sort each situation.",
-   "points": 14,
+   "points": 12,
    "buckets": [
     "Safe",
     "Unsafe"
@@ -158,17 +158,99 @@
    ]
   },
   {
+   "type": "fields",
+   "title": "The number on your hand",
+   "prompt": "Work out Joy’s floor. She’s asked you to help. All the numbers are made up.",
+   "points": 16,
+   "source": {
+    "title": "Joy’s notes",
+    "text": "“To live: $500 a month. Internet and power: $50. Next laptop: $20. Tax, health and days off: $80 + $70. I can sell 15 hours a week, 4 weeks a month. The platform keeps 10%.”"
+   },
+   "fields": [
+    {
+     "label": "How much does she need each month?",
+     "kind": "money",
+     "accept": [
+      "720"
+     ],
+     "why": "500 + 50 + 20 + 80 + 70."
+    },
+    {
+     "label": "How many hours can she sell in a month?",
+     "kind": "number",
+     "accept": [
+      "60"
+     ],
+     "why": "15 × 4."
+    },
+    {
+     "label": "Her hourly floor, before the fee?",
+     "kind": "money",
+     "accept": [
+      "12"
+     ],
+     "why": "720 ÷ 60."
+    },
+    {
+     "label": "And with the 10% fee? Divide by 0.9. Write dollars and cents",
+     "kind": "money",
+     "accept": [
+      "13.33"
+     ],
+     "why": "12 ÷ 0.9 = 13.33. So she’d never go under $14."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "What do you fix?",
+   "prompt": "Each person’s stuck in a different place. What should they fix first?",
+   "points": 12,
+   "buckets": [
+    "The first line",
+    "The next step",
+    "The call"
+   ],
+   "items": [
+    {
+     "text": "40 sent, 0 replies",
+     "bucket": 0,
+     "why": "Nobody gets past the first line."
+    },
+    {
+     "text": "25 sent, 7 replies, 0 calls",
+     "bucket": 1,
+     "why": "They like it, and nothing happens next. Ask for 15 minutes, with a day and a time."
+    },
+    {
+     "text": "20 sent, 6 replies, 5 calls, 0 clients",
+     "bucket": 2,
+     "why": "They want to talk. Something goes wrong while they do."
+    },
+    {
+     "text": "Every proposal starts with “My name is…”",
+     "bucket": 0,
+     "why": "Start with them."
+    },
+    {
+     "text": "The proposals end with “Hoping for your kind reply”",
+     "bucket": 1,
+     "why": "That isn’t a question. Give them one."
+    }
+   ]
+  },
+  {
    "type": "write",
    "title": "Write the proposal",
    "prompt": "Write a short proposal to Mark.",
-   "points": 36,
+   "points": 18,
    "minWords": 50,
    "context": "Use his name, his need (missing after-hours leads, outdated CRM), how you'd help (respond within 15 minutes, 5 to 9 PM; clean up the CRM in two weeks), one proof point (you kept an agent's response time under 15 minutes for 400+ leads), and a next step (a 15-minute call).",
    "model": "Hi Mark, you mentioned you're missing new leads after hours and your CRM needs updating. I'd respond to every new lead within 15 minutes from 5 to 9 PM your time, and clean up your CRM in the first two weeks. Last year I kept a Phoenix agent's response time under 15 minutes for more than 400 leads. Could we do a 15-minute call this week to see if it's a fit?",
    "rubric": [
     {
      "criterion": "Uses his name and names his need",
-     "points": 8,
+     "points": 3,
      "keywords": [
       "mark",
       "leads",
@@ -178,7 +260,7 @@
     },
     {
      "criterion": "Explains how you'd help",
-     "points": 10,
+     "points": 5,
      "keywords": [
       "15 minutes",
       "respond",
@@ -188,7 +270,7 @@
     },
     {
      "criterion": "Gives specific proof",
-     "points": 10,
+     "points": 6,
      "keywords": [
       "400",
       "last year",
@@ -197,7 +279,7 @@
     },
     {
      "criterion": "Clear next step",
-     "points": 8,
+     "points": 4,
      "keywords": [
       "call",
       "this week",
