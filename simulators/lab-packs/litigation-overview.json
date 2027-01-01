@@ -1,7 +1,7 @@
 {
  "title": "Follow the Lawsuit",
  "skill": "Litigation stages, responses, ADR and deadlines",
- "minutes": 20,
+ "minutes": 25,
  "brief": "You're a litigation VA on Davies v. Northline Freight. Deadline rules here are examples; the attorney confirms the real ones.",
  "tasks": [
   {
@@ -70,16 +70,36 @@
   {
    "type": "fields",
    "title": "Answer deadline",
-   "prompt": "Example rule: 21 days after service.",
+   "prompt": "One lawsuit, three courts. Work out when the answer's due (YYYY-MM-DD). If it lands on a weekend, move it to the next Monday.",
    "points": 14,
+   "source": {
+    "title": "Three example rules",
+    "text": "Papers served by hand on Friday, 03/20/2026.\nA: 21 days after service.\nB: 30 days after service.\nC: Left at the office, and mailed on 03/23/2026. It counts as served 10 days after mailing. Then 30 days."
+   },
    "fields": [
     {
-     "label": "Served 03/20/2026: answer due (YYYY-MM-DD)",
+     "label": "Rule A",
      "kind": "date",
      "accept": [
       "2026-04-10"
      ],
-     "why": "March 20 + 21 days."
+     "why": "21 days after 03/20. It's a Friday."
+    },
+    {
+     "label": "Rule B",
+     "kind": "date",
+     "accept": [
+      "2026-04-20"
+     ],
+     "why": "Day 30 is Sunday, 04/19, so it's Monday."
+    },
+    {
+     "label": "Rule C",
+     "kind": "date",
+     "accept": [
+      "2026-05-04"
+     ],
+     "why": "Served on 04/02. Day 30 is Saturday, 05/02, so it's Monday."
     }
    ]
   },

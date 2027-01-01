@@ -1,7 +1,7 @@
 {
  "title": "Calendar the Case",
  "skill": "Scheduling orders, CMPs and CMCs",
- "minutes": 20,
+ "minutes": 25,
  "brief": "You calendar for Davies v. Northline Freight. Trial is set for 09/14/2026. Rules here are examples; the attorney confirms the real ones.",
  "tasks": [
   {
@@ -148,11 +148,15 @@
   {
    "type": "fields",
    "title": "Trial moves",
-   "prompt": "The new order moves trial to 11/09/2026, and says the deadlines counted from trial move with it. Enter each new date (YYYY-MM-DD).",
+   "prompt": "Practice the other kind of order. Imagine that page 2 had said: “All deadlines counted from trial move with it.” The new trial date is 11/09/2026. Enter each new date (YYYY-MM-DD).",
    "points": 24,
+   "source": {
+    "title": "The new order",
+    "text": "Trial: 11/09/2026.\nExpert disclosures: 90 days before trial.\nDiscovery cut-off: 60 days before trial.\nFinal pretrial conference: 14 days before trial."
+   },
    "fields": [
     {
-     "label": "Expert disclosures: 90 days before trial",
+     "label": "Expert disclosures",
      "kind": "date",
      "accept": [
       "2026-08-11"
@@ -160,7 +164,7 @@
      "why": "Counting back 90 days from November 9."
     },
     {
-     "label": "Discovery cut-off: 60 days before trial",
+     "label": "Discovery cut-off",
      "kind": "date",
      "accept": [
       "2026-09-10"
@@ -168,12 +172,48 @@
      "why": "Counting back 60 days from November 9."
     },
     {
-     "label": "Final pretrial conference: 14 days before trial",
+     "label": "Final pretrial conference",
      "kind": "date",
      "accept": [
       "2026-10-26"
      ],
      "why": "Counting back 14 days from November 9."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "By hand, by email, by mail",
+   "prompt": "Written questions were served on Jordan. Work out each last day to answer (YYYY-MM-DD).",
+   "points": 15,
+   "source": {
+    "title": "Example rules",
+    "text": "Served on Monday, 07/06/2026. 30 days to answer.\nBy email: add 2 court days.\nBy mail: add 5 calendar days."
+   },
+   "fields": [
+    {
+     "label": "By hand",
+     "kind": "date",
+     "accept": [
+      "2026-08-05"
+     ],
+     "why": "July 6 + 30 days. It's a Wednesday."
+    },
+    {
+     "label": "By email",
+     "kind": "date",
+     "accept": [
+      "2026-08-07"
+     ],
+     "why": "August 5, and then two court days: Thursday and Friday."
+    },
+    {
+     "label": "By mail",
+     "kind": "date",
+     "accept": [
+      "2026-08-10"
+     ],
+     "why": "August 5 + 5 days. It's a Monday."
     }
    ]
   },

@@ -1,7 +1,7 @@
 {
  "title": "Draft the Filing Set",
  "skill": "Complaints, summonses, cover sheets and pre-filing checks",
- "minutes": 25,
+ "minutes": 28,
  "brief": "You're preparing the filing set for Davies v. Northline Freight, Inc. in Los Angeles Superior Court. The attorney reviews and signs everything.",
  "tasks": [
   {
@@ -171,6 +171,44 @@
      "text": "\"Defendant's awful behavior ruined everything.\"",
      "bucket": 1,
      "why": "Emotional, and can't be proved."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "The old file",
+   "prompt": "Somebody typed over an old case to make a new complaint for Jordan Davies v. Northline Freight, Inc. Mark every line that still belongs to the old case.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "Caption: JORDAN DAVIES, Plaintiff, v. NORTHLINE FREIGHT, INC., Defendant",
+     "bad": false,
+     "why": "The new case, with the full legal name."
+    },
+    {
+     "text": "Footer on page 4: DAVIS COMPLAINT",
+     "bad": true,
+     "why": "The footer's easy to miss. Davis is the old client."
+    },
+    {
+     "text": "Paragraph 14: “Defendant refused to repair the cabinets.”",
+     "bad": true,
+     "why": "There aren't any cabinets in a truck crash."
+    },
+    {
+     "text": "Paragraph 7: “A truck owned by Defendant entered the intersection against a red light.”",
+     "bad": false,
+     "why": "That's this case."
+    },
+    {
+     "text": "Signature block: “Dated: May __, 2023”",
+     "bad": true,
+     "why": "The old year."
+    },
+    {
+     "text": "File name: Davies_Northline_Complaint.pdf",
+     "bad": false,
+     "why": "The right names."
     }
    ]
   },
