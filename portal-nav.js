@@ -127,30 +127,6 @@ const PortalNav = {
     },
     // Every admin tool lives on ONE page, the Admin Dashboard (core.html), in four groups: Members, Messages & Support,
     // Payments & Growth and System. To add one, add a row to FEATURES in mc-directory.js.
-    // 🧭 Blueprint: the Platform Blueprint, then (for an admin) every program's and tool's own blueprint.
-    // Those decks have no link of their own, so this menu is the only way in — and it lives on the
-    // Virtual Circle Training Hub alone, never on the landing page. /api/launch opens each one signed in.
-    BLUEPRINT_DECKS: [
-        ['Legal VA Foundational Suite', '/api/launch?program=STANDARD%20TRAINING&to=blueprint'],
-        ['Executive/Personal Assistant Suite', '/api/launch?program=EA%20%20PA%20TRAINING-OUTSOURCED%20MANP&to=blueprint'],
-        ['Case Management Suite', '/api/launch?program=CM%20TRAINING&to=blueprint'],
-        ['Property Damage Claims Suite', '/api/launch?program=PROPERTY%20DAMAGE&to=blueprint'],
-        ['Medsum & Demand Suite', '/api/launch?program=MEDSUM%20AND%20DEMAND&to=blueprint'],
-        ['Lien Negotiator Suite', '/api/launch?program=LIEN%20NEGOTIATION&to=blueprint'],
-        ['Closing Specialist Suite', '/api/launch?program=SETTLEMENTS%20CLOSING&to=blueprint'],
-        ['Health Subro Suite', '/api/launch?program=HEALTH%20SUBRO&to=blueprint'],
-        ['Lien Verification Suite', '/api/launch?program=LIEN%20VERIFICATION&to=blueprint'],
-        ['Immigration Law Suite', '/api/launch?program=IMMIGRATION%20LAW&to=blueprint'],   // (no Blueprint of its own yet: opens the course)
-        ['CASE CIRCLE', '/api/launch?tool=cms&to=blueprint'],
-        ['RING CIRCLE', '/api/launch?tool=ringchannel&to=blueprint'],
-        ['VAult', '/api/launch?tool=kb&to=blueprint']
-    ],
-    // The Blueprint pill as a drop-down: the Platform Blueprint first, the program and tool decks under it.
-    blueprintMenuHtml(active, href) {
-        const items = `<a href="${href}">Platform Blueprint</a>`
-            + PortalNav.BLUEPRINT_DECKS.map(([name, url]) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`).join('');
-        return `<button type="button" class="pn-pill${active === 'orient' ? ' on' : ''}" aria-haspopup="true" aria-expanded="false" onclick="PortalNav.toggleMenu(this, event)" title="The Platform Blueprint, and every program's and tool's own blueprint">Blueprint${PortalNav.icon('chevron-down', 'tvc-ico pn-caret')}</button><div class="pn-menu">${items}</div>`;
-    },
     // 👁 Switch view: an admin sees Virtual Circle Training Hub as a trainee does (this tab only).
     traineeView() { try { return sessionStorage.getItem('TVC_VIEW_AS') === 'trainee'; } catch (e) { return false; } },
     switchView() {
@@ -203,8 +179,7 @@ const PortalNav = {
         const switchBtn = PortalNav.switchBtn;
         return back
             + (PortalNav.isMain(backTo) ? '' : pill('home', '/index.html?stay=1', PortalNav.icon('home') + 'Main Portal', 'The Virtual Circle VA Bootcamp landing page'))
-            + (opts.blueprintMenu ? PortalNav.blueprintMenuHtml(active, '/blueprint.html?track=admin')
-                : pill('orient', '/blueprint.html?track=admin', 'Blueprint', 'The Platform Blueprint: how the portal works, for screen sharing'))
+            // (no Blueprint pill: the owner had it removed from the admin bar; /blueprint.html?track=admin stays, by URL)
             + pill('sys', '/core.html#master', 'Admin Dashboard <b class="pn-reg-badge" id="idx-reg-badge"></b>', 'Every admin tool in one place')
             // (no Attendance pill: the bootcamp is self-paced, with no live batch sessions; /attendance.html stays, by URL)
             + PortalNav.moreHtml(active)
@@ -236,7 +211,7 @@ const PortalNav = {
         Promise.race([fetch('/api/logout', { method: 'POST', credentials: 'include' }).catch(() => {}), new Promise(r => setTimeout(r, 2500))])
             .then(() => { location.href = '/index.html?stay=1'; });
     },
-    // ⏱ The next page, made ready as soon as the pointer rests on (or a finger touches) a link to it. BUILD: the browser opens it out of sight,
+    // ⏱ The next page, made ready as soon as the pointer rests on a link to it. BUILD: the browser opens it out of sight,
     // so a press only shows it (presence.js and visit.js count it once it is really shown). FETCH: opening these changes something (a lesson is
     // used, messages are read), so only the page itself is fetched. Never an /api/ address. Chrome and Edge do this; others open it as before.
     BUILD: /^\/(programs|core|live|facilitated|monitor|visitors|growth|referrals|feedback-admin|community-admin|blueprint|simulators|simulators\/my-evaluations|decks)\/?$/,
@@ -249,8 +224,10 @@ const PortalNav = {
         if (!(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules'))) return;
         const s = document.createElement('script'); s.type = 'speculationrules';
         s.textContent = JSON.stringify({ [how]: [{ source: 'list', urls: [u.href], eagerness: 'immediate' }] });
+        if (PortalNav.ahead) PortalNav.ahead();   // one page at a time: the last one is dropped, so crossing a menu never leaves several working at once
         document.head.appendChild(s); asked.add(key);
-        setTimeout(() => { asked.delete(key); s.remove(); }, 20000);   // (a page not opened by then is let go, so what is shown is never old)
+        const drop = PortalNav.ahead = () => { asked.delete(key); s.remove(); clearTimeout(t); if (PortalNav.ahead === drop) PortalNav.ahead = null; };
+        const t = setTimeout(drop, 20000);   // (a page not opened by then is let go, so what is shown is never old)
     },
     closeMenus() {
         document.querySelectorAll('.pn-menu.open').forEach(m => { m.classList.remove('open'); const b = m.previousElementSibling; if (b) b.setAttribute('aria-expanded', 'false'); });
@@ -268,11 +245,11 @@ const PortalNav = {
     }
 };
 document.addEventListener('click', (e) => { if (!e.target.closest || !e.target.closest('.pn-menu')) PortalNav.closeMenus(); });
-(function () {   // (rested on for a moment, not just passed over; a touch or a press at once)
+(function () {   // (rested on for a moment, not just passed over; a press at once. Never for a finger: it also touches links to scroll, and the phone would build pages nobody asked for)
     let t = 0;
     const link = (e) => { const a = e.target.closest && e.target.closest('a[href], [data-goes]'); return a && (a.dataset.goes || a.getAttribute('href')); };
-    document.addEventListener('pointerover', (e) => { clearTimeout(t); const to = link(e); if (to) t = setTimeout(() => PortalNav.getReady(to), 40); }, { passive: true });
-    document.addEventListener('pointerdown', (e) => { const to = link(e); if (to) PortalNav.getReady(to); }, { passive: true });
+    document.addEventListener('pointerover', (e) => { clearTimeout(t); const to = e.pointerType !== 'touch' && link(e); if (to) t = setTimeout(() => PortalNav.getReady(to), 90); }, { passive: true });
+    document.addEventListener('pointerdown', (e) => { const to = e.pointerType !== 'touch' && link(e); if (to) PortalNav.getReady(to); }, { passive: true });
 })();
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') PortalNav.closeMenus(); });
 window.addEventListener('resize', () => PortalNav.closeMenus());

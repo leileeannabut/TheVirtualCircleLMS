@@ -21,7 +21,7 @@ check(list['topic:CM TRAINING'].php === 29900 && list.suite.php === 599900, 'Fin
 sql.prepare(`UPDATE payment_settings SET value = ? WHERE key = 'sale:suite'`).run(JSON.stringify({ pct: 50, until: new Date(Date.now() + 86400000).toISOString() }));
 check((await pricesOf(db)).suite.php === 299900 && (await pricesOf(db))['topic:CM TRAINING'].php === 29900, 'checkout charges the sale price for the Full Suite only');
 const o = await offers(db); check(o.full.php === 299900 && o.full.phpWas === 599900 && !!o.full.sale, 'the public offers show it');
-sql.exec(`CREATE TABLE referrals (referred TEXT PRIMARY KEY, referrer TEXT, joined_at TEXT, paid_at TEXT, payment_id INTEGER); CREATE TABLE IF NOT EXISTS referral_rewards (id INTEGER, username TEXT, kind TEXT, used_at TEXT); INSERT INTO referrals (referred, referrer) VALUES ('ann','bob');`);
+sql.exec(`CREATE TABLE promo_claims (username TEXT, item TEXT); CREATE TABLE referrals (referred TEXT PRIMARY KEY, referrer TEXT, joined_at TEXT, paid_at TEXT, payment_id INTEGER); CREATE TABLE IF NOT EXISTS referral_rewards (id INTEGER, username TEXT, kind TEXT, used_at TEXT); INSERT INTO referrals (referred, referrer) VALUES ('ann','bob');`);
 try { sql.exec('ALTER TABLE payments ADD COLUMN promo TEXT'); } catch (e) { /* has it */ }
 check((await offerFor(db, 'ann', 'suite', null)) === null, "a friend's 50% never stacks on the sale");
 check((await offerFor(db, 'ann', 'topic:CM TRAINING', null))?.pct === 50, '… and still applies to a single Suite');

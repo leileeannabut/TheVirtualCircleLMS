@@ -135,8 +135,7 @@ h3{font-size:19px;margin:0 0 6px}
 .g-crumb{font-size:14px;margin:0 0 10px}.g-crumb a{color:#c7d0f5}
 .g-draft{background:#fff0bf;color:#0f1b4d;text-align:center;padding:8px;font-weight:800;font-size:14px}
 `;
-export const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">`;
+export const FONTS = `<link rel="stylesheet" href="/fonts.css">`;
 
 // page: as headTags, + scripts (extra HTML at the end of <body>), banner (HTML above the header)
 export function shell(ctx, page, body) {

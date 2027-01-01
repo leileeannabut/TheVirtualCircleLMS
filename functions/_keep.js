@@ -6,6 +6,7 @@
 // trainers' material and every page, lesson and API answer stay as they were: never kept.
 const TRAINERS = /^\/simulators\/drafting\/trainers\//i, MEMBERS = /^\/(simulators|decks|videos|flashcards)(\/|$)/i;
 const LETTERS = /^\/simulators\/drafting\/templates\/[^/]+\.docx$/i;   // (the blank letters: 400 KB each)
+const FONTS = /^\/fonts\/[\w-]+\.woff2$/;   // (the letters, /fonts.css: a changed one gets a new name)
 const plain = (p) => { try { return decodeURIComponent(p); } catch (e) { return p; } };
 
 // The request as the site should see it: a page is always sent whole (its links change when a file does, so "not changed" would be wrong).
@@ -47,7 +48,7 @@ export function keepFiles(request, res, versions) {
     }
     if (TRAINERS.test(path) || path.startsWith('/api/') || res.headers.has('set-cookie')) return res;
     const mine = MEMBERS.test(path) ? 'private' : 'public';
-    const keep = versions[path] && url.searchParams.get('v') === versions[path] ? `${mine}, max-age=31536000, immutable` : /^image\//i.test(type) || LETTERS.test(path) ? `${mine}, max-age=86400` : '';
+    const keep = FONTS.test(path) || (versions[path] && url.searchParams.get('v') === versions[path]) ? `${mine}, max-age=31536000, immutable` : /^image\//i.test(type) || LETTERS.test(path) ? `${mine}, max-age=86400` : '';
     if (!keep) return res;
     const out = new Response(res.body, res);
     out.headers.set('Cache-Control', keep);

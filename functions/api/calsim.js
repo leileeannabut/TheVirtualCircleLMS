@@ -33,8 +33,9 @@ export async function onRequestGet({ request, env }) {
     if (admin && url.searchParams.get('all') === '1') {
         const { results } = await db.prepare(`SELECT username, data, updated_at FROM calsim_records ORDER BY updated_at DESC LIMIT 500`).all();
         const people = {};
+        const users = Object.fromEntries(((await env.DB.prepare(`SELECT username, first_name, last_name, batch_id FROM users`).all()).results || []).map((u) => [u.username, u]));
         for (const r of results || []) {
-            const u = await env.DB.prepare(`SELECT first_name, last_name, batch_id, status FROM users WHERE username = ?`).bind(r.username).first();
+            const u = users[r.username];
             people[r.username] = u ? { name: [u.first_name, u.last_name].filter(Boolean).join(' ') || r.username, batch: u.batch_id || '' } : { name: r.username, batch: '' };
         }
         return json({ success: true, me, rows: (results || []).map(r => ({ username: r.username, name: people[r.username].name, batch: people[r.username].batch, updatedAt: r.updated_at, data: parse(r.data) })) });

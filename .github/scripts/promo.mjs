@@ -275,5 +275,15 @@ check(has('checkout.js', 'renderFree') && has('finance-admin.js', 'promoTab'), '
     check(a.status === 409 && !sql.prepare(`SELECT 1 AS ok FROM promo_claim_connections WHERE username = 'jo'`).get(), 'launch: a claim with no slot left does not use up the connection');
 }
 
+// ⏱ One trainee's prices take a handful of questions however many Suites there are. (It was two or three for every Suite, one after another:
+// over a hundred, and the Training Hub waited four seconds for it every time.)
+{
+    const P = await import(promoUrl); let n = 0;
+    const row = () => ({ bind: row, first: async () => { n++; return null; }, all: async () => { n++; return { results: [] }; } });
+    const many = Object.fromEntries(Array.from({ length: 50 }, (_, i) => ['topic:S' + i, { php: 39900, usd: 700 }]));
+    const got = await P.personalPrices({ prepare: row }, 'ann', many);
+    check(Object.keys(got).length === 50 && n <= 8, `one trainee's prices for 50 Suites take ${n} questions`);
+}
+
 console.log(failed ? `\n${failed} check(s) FAILED` : '\nAll promo checks passed.');
 process.exit(failed ? 1 : 0);

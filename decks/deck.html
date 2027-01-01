@@ -8,9 +8,7 @@
 (function () { var d = (new URLSearchParams(location.search).get('d') || '').replace(/[^a-z0-9-]/gi, ''); if (d) { window.EARLY_DECK = fetch('/decks/data/' + d + '.json', { credentials: 'include' }); window.EARLY_DECK.catch(function () {}); } })();
 </script>
 <link rel="icon" type="image/png" href="/img/virtual-circle-mark.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts.css">
 <link rel="stylesheet" href="/decks/deck.css">
 <link rel="stylesheet" href="/decks/story.css">
 <link rel="manifest" href="/manifest.webmanifest">

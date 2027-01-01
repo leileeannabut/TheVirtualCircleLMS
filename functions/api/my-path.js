@@ -25,9 +25,11 @@ export async function onRequestGet({ request, env }) {
     const noStore = { 'Cache-Control': 'no-store' }, me = auth.session.username, db = env.TRAINING_DB;
     if (!db) return json({ success: true, lessons: {}, card: null, next: null }, 200, noStore);
     await ensureLessonOpens(db); await ensureKcTable(db);
-    const [opens, checks] = await Promise.all([
+    const isAdmin = auth.session.userType === 'Admin';
+    const [opens, checks, mine] = await Promise.all([
         db.prepare(`SELECT slug, COALESCE(last_at, first_at) AS at FROM lesson_opens WHERE username = ? ORDER BY at DESC`).bind(me).all(),
-        db.prepare(`SELECT slug, MAX(score) AS best, MAX(passed) AS passed FROM kc_attempts WHERE username = ? GROUP BY slug`).bind(me).all()
+        db.prepare(`SELECT slug, MAX(score) AS best, MAX(passed) AS passed FROM kc_attempts WHERE username = ? GROUP BY slug`).bind(me).all(),
+        isAdmin ? null : nicheOf(db, me).catch(() => null)
     ]);
     const lessons = {};
     const at = (slug) => (lessons[slug] = lessons[slug] || { opened: true, best: null, passed: false });
@@ -35,8 +37,9 @@ export async function onRequestGet({ request, env }) {
     for (const r of read) at(r.slug);
     for (const r of checks.results || []) if (has(DECK_TRACKS, r.slug)) Object.assign(at(r.slug), { best: Number(r.best), passed: !!r.passed });
 
-    const isAdmin = auth.session.userType === 'Admin';
-    const open = async (slug) => isAdmin || !!(await lessonUnlocked(env, auth.session, slug));
+    // (each lesson and Suite is asked about once, however many steps below need it)
+    const asked = {}, once = (k, go) => asked[k] || (asked[k] = go());
+    const open = async (slug) => isAdmin || !!(await once('l:' + slug, () => lessonUnlocked(env, auth.session, slug)));
     // the lesson that follows, in teaching order; `fresh` skips the ones already passed
     const following = (slug, fresh) => { const list = suiteOf(slug), i = list.indexOf(slug); return list.slice(i + 1).find((s) => !fresh || !(lessons[s] && lessons[s].passed)) || null; };
 
@@ -46,14 +49,16 @@ export async function onRequestGet({ request, env }) {
 
     // 🎯 the work they chose: its free first lesson, one practice task, then the rest of the Suite
     let niche = null, offer = null;
-    const mine = isAdmin ? null : await nicheOf(db, me).catch(() => null);
     if (mine && !mine.track) niche = { track: '' };
     else if (mine && has(DECK_TRACKS, mine.slug)) {
         const list = lessonsOf(mine.track), t = TASKS[mine.track], l = lessons[mine.slug];
-        let done = false;
-        if (t) try { done = !!(await db.prepare(`SELECT 1 AS x FROM simulator_results WHERE username = ? AND simulator = ? AND scenario LIKE 'Task %' AND score >= 80 LIMIT 1`).bind(me, t.sim).first()); } catch (e) { /* no practice saved yet */ }
+        // (asked together, with the two lessons the card below may need)
+        if (read.length) open(read[0].slug).catch(() => {});
+        open(mine.slug).catch(() => {});
+        const [done, unlocked] = await Promise.all([t ? db.prepare(`SELECT 1 AS x FROM simulator_results WHERE username = ? AND simulator = ? AND scenario LIKE 'Task %' AND score >= 80 LIMIT 1`).bind(me, t.sim).first().then(Boolean, () => false) : false,   // (no practice saved yet: no table)
+            trackUnlocked(env, auth.session, mine.track)]);
         niche = { track: mine.track, slug: mine.slug, title: titleOf(mine.slug), opened: !!l, passed: !!(l && l.passed), lessons: list.length, passedCount: list.filter((s) => lessons[s] && lessons[s].passed).length,
-            unlocked: await trackUnlocked(env, auth.session, mine.track), task: t ? { title: t.title, href: `/simulators/${t.page}.html?task=${t.id}`, done } : null };
+            unlocked, task: t ? { title: t.title, href: `/simulators/${t.page}.html?task=${t.id}`, done } : null };
         if (niche.passed && !niche.unlocked) offer = { track: mine.track, left: list.filter((s) => s !== mine.slug).map(titleOf), task: niche.task };
     }
     const sample = niche && niche.track && !niche.passed && await open(niche.slug) ? niche : null;

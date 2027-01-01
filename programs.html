@@ -11,10 +11,7 @@
 </script>
 <title>Virtual Circle Training Hub — The Virtual Circle VA Bootcamp</title>
 <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/fonts.css">
 <link rel="stylesheet" href="styles.css">
 <style>
     :root {
@@ -1013,7 +1010,7 @@
         if (session.userType === 'Admin') {
             const userEl = document.getElementById('idx-user');
             // One admin bar on every main page (portal-nav.js); everything else is under System Management.
-            if (userEl) userEl.innerHTML = PortalNav.adminHtml('', { back: '/index.html?stay=1', blueprintMenu: true });
+            if (userEl) userEl.innerHTML = PortalNav.adminHtml('', { back: '/index.html?stay=1' });
             // 📢 the announcement is edited in the Admin Dashboard → Broadcast & Ping: ✏️ Edit on the ticker goes straight there
             // (no ✏️ Edit button: a trainer clicks the Announcement pill itself to open the editor; a trainee's pill does nothing)
             if (!asTrainee) { const tk = document.getElementById('announcement-ticker'), tag = document.getElementById('announcement-tag');
@@ -1059,7 +1056,7 @@
             if (!asTrainee) renderQueue(session);
             // a trainee's own prices, unlocks and progress first, so no button changes under their finger
             window.__pickSession = session;
-            if (session.userType === 'Trainee') await atMost(Promise.all([unlocks, __pathReady]), 4000);
+            if (session.userType === 'Trainee') await atMost(Promise.all([unlocks, __pathReady]), 2000);
             showHub();
             renderTopics(session);
             startLiveAccess(session);

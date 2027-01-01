@@ -35,7 +35,7 @@ else {
     if (!v.ok || !v.admin || v.name !== 'Coach Ana') fail(`the admin's ticket RING CIRCLE gets: ${JSON.stringify(v)}`);
 }
 // ... every training program too (single sign-on for trainers: no second password), with the blueprint landing kept:
-// the programs carry no Blueprint link of their own, so the Main Portal's 🧭 Blueprint menu is the way into each deck.
+// the programs carry no Blueprint link of their own, so each deck opens by its own link.
 for (const key of Object.keys(SSO_PROGRAMS)) {
     const o = await go(admin, 'program=' + encodeURIComponent(key) + '&to=blueprint');
     const ou = o.at ? new URL(o.at) : null;
@@ -58,19 +58,12 @@ for (const q of ['tool=cms', 'tool=kb', 'tool=ringchannel']) {
     const o = await go(admin, q + '&to=blueprint');
     if (!/\?ticket=[^#&]+#\/blueprint$/.test(o.at || '')) fail(`an admin's ${q} blueprint link: ${o.at}`);
 }
-// The 🧭 Blueprint menu holds them all: the Platform Blueprint, then every program's and tool's deck. It lives on
-// Virtual Circle Training Hub's admin bar (portal-nav.js) and nowhere else — the landing page carries no Blueprint link.
+// The 🧭 Blueprint menu is gone from the admin bar (the owner's wish). The links above still open each deck, by URL; no page lists them.
 const nav = readFileSync(new URL('../../portal-nav.js', import.meta.url), 'utf8');
-const dir = readFileSync(new URL('../../programs.html', import.meta.url), 'utf8');
 const ix = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
-if (!/BLUEPRINT_DECKS/.test(nav)) fail('Virtual Circle Training Hub has no 🧭 Blueprint menu');
-if (!/blueprintMenu:\s*true/.test(dir)) fail('the Virtual Circle Training Hub\'s admin bar does not open the 🧭 Blueprint menu');
-if (!nav.includes("'/blueprint.html?track=admin'")) fail("the 🧭 Blueprint menu has no Platform Blueprint");
-if (/blueprint\.html/.test(ix)) fail('the landing page still links to a blueprint: the menu belongs to Virtual Circle Training Hub only');
-for (const q of ['tool=cms', 'tool=ringchannel', 'tool=kb', ...Object.keys(SSO_PROGRAMS).map((k) => 'program=' + encodeURIComponent(k))]) {
-    if (!nav.includes(`/api/launch?${q}&to=blueprint`)) fail(`the 🧭 Blueprint menu has no ${q} blueprint`);
-}
-// ... and the 🧭 Blueprint page itself still links no deck inside a program or a tool (the menu is the one way in).
+if (/to=blueprint|blueprintMenu|track=admin'/.test(nav)) fail('the admin bar has the 🧭 Blueprint menu again');
+if (/blueprint\.html/.test(ix)) fail('the landing page still links to a blueprint');
+// ... and the 🧭 Blueprint page itself still links no deck inside a program or a tool .
 const bp = readFileSync(new URL('../../blueprint.html', import.meta.url), 'utf8');
 if (/to=blueprint/.test(bp)) fail("the 🧭 Blueprint page links a blueprint inside a program or a tool");
 // 3. signed out: no way in
@@ -99,4 +92,4 @@ for (const f of ['programs.html']) if (!readFileSync(new URL('../../' + f, impor
 if (readFileSync(new URL('../../core.html', import.meta.url), 'utf8').includes('/api/launch?tool=ringchannel')) fail('the admin sidebar links to RING CIRCLE again (it was taken out deliberately)');
 
 if (failures.length) { console.log(`${failures.length} failure(s):`); failures.forEach((f, i) => console.log(`${i + 1}. ${f}`)); process.exit(1); }
-console.log('RING CIRCLE test passed (trainees and admins open it signed in, admins every program, the CMS and VAult too; every blueprint reached from the Virtual Circle Training Hub\'s 🧭 Blueprint menu; linked from the Directory, and no longer from the admin sidebar).');
+console.log('RING CIRCLE test passed (trainees and admins open it signed in, admins every program, the CMS and VAult too; every blueprint opens by its link).');

@@ -77,46 +77,46 @@ export async function codeOf(db, username) {
 }
 export const cleanCode = (v) => { const s = String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return /^[A-Z0-9]{6}$/.test(s) ? s : ''; };
 
-// The offer a trainee has on an item right now (null = none): { kind: 'launch' | 'reward' | 'friend', pct, rewardId?, label }.
-// `prior`: whether they have a payment already (a friend's 50% is for their first Suite only).
-export async function offerFor(db, username, item, launch) {
-    if (/^session(:|$)/.test(String(item || ''))) return null;   // (a facilitated session's fee is never discounted)
-    const topic = String(item || '').startsWith('topic:');
-    if (launch && launch.on && item === launch.item) {
-        const mine = await db.prepare(`SELECT 1 FROM promo_claims WHERE username = ?`).bind(username).first();
-        if (!mine) return { kind: 'launch', pct: 100, label: 'Launch promo: free' };
-    }
-    if (topic) {
-        // a reward not used yet, and not already on a payment waiting to be confirmed
-        const rw = await db.prepare(`SELECT id, kind FROM referral_rewards r WHERE username = ? AND used_at IS NULL
+// What decides a trainee's offers, read once: whether they took the launch Suite, a reward not used yet (and not already on a payment waiting
+// to be confirmed), who referred them, the sales, and whether they have a payment already (a friend's 50% is for their first Suite only).
+// (It was read again for every Suite, one question after another: over a hundred of them, and the Hub waited for it.)
+async function offerFacts(db, username) {
+    const [took, rw, ref] = await Promise.all([db.prepare(`SELECT 1 FROM promo_claims WHERE username = ?`).bind(username).first(),
+        db.prepare(`SELECT id, kind FROM referral_rewards r WHERE username = ? AND used_at IS NULL
             AND NOT EXISTS (SELECT 1 FROM payments p WHERE p.username = r.username AND p.status = 'Submitted' AND p.promo = 'reward:' || r.id)
-            ORDER BY CASE kind WHEN 'free' THEN 0 ELSE 1 END, id LIMIT 1`).bind(username).first();
-        if (rw) return { kind: 'reward', pct: rw.kind === 'free' ? 100 : 50, rewardId: rw.id, label: rw.kind === 'free' ? 'Referral reward: free' : 'Referral reward: 50% off' };
-    }
-    const ref = await db.prepare(`SELECT referrer FROM referrals WHERE referred = ? AND paid_at IS NULL`).bind(username).first();
+            ORDER BY CASE kind WHEN 'free' THEN 0 ELSE 1 END, id LIMIT 1`).bind(username).first(),
+        db.prepare(`SELECT referrer FROM referrals WHERE referred = ? AND paid_at IS NULL`).bind(username).first()]);
+    const [sales, paid] = ref ? await Promise.all([salesOf(db),
+        db.prepare(`SELECT 1 FROM payments WHERE username = ? AND item NOT LIKE 'session:%' AND (status = 'Verified' AND amount > 0 OR status = 'Submitted' AND promo = 'friend')`).bind(username).first()]) : [{}, null];
+    return { took, rw, ref, sales, paid };
+}
+// The offer on one item (null = none): { kind: 'launch' | 'reward' | 'friend', pct, rewardId?, label }.
+function offerOn({ launch, took, rw, ref, sales, paid }, item) {
+    if (/^session(:|$)/.test(String(item || ''))) return null;   // (a facilitated session's fee is never discounted)
+    if (launch && launch.on && item === launch.item && !took) return { kind: 'launch', pct: 100, label: 'Launch promo: free' };
+    if (rw && String(item || '').startsWith('topic:')) return { kind: 'reward', pct: rw.kind === 'free' ? 100 : 50, rewardId: rw.id, label: rw.kind === 'free' ? 'Referral reward: free' : 'Referral reward: 50% off' };
     // (an item already on sale for as much or more keeps its sale price: one offer per purchase, never both)
-    const sale = ref ? (await salesOf(db))[item] : null;
-    if (ref && !(sale && sale.pct >= FRIEND_PCT)) {
-        const paid = await db.prepare(`SELECT 1 FROM payments WHERE username = ? AND item NOT LIKE 'session:%' AND (status = 'Verified' AND amount > 0 OR status = 'Submitted' AND promo = 'friend')`).bind(username).first();
-        if (!paid) return { kind: 'friend', pct: FRIEND_PCT, label: 'Referral: 50% off your first Suite' };
-    }
+    const sale = sales[item];
+    if (ref && !paid && !(sale && sale.pct >= FRIEND_PCT)) return { kind: 'friend', pct: FRIEND_PCT, label: 'Referral: 50% off your first Suite' };
     return null;
 }
+export const offerFor = async (db, username, item, launch) => offerOn({ launch, ...await offerFacts(db, username) }, item);
 export const promoTag = (o) => !o ? null : o.kind === 'reward' ? 'reward:' + o.rewardId : o.kind;
 // an amount after the offer (whole centavos / cents)
 export const applyPct = (minor, pct) => minor ? Math.round(minor * (100 - (pct || 0)) / 100) : minor;
 
+// (`prices` may still be on its way: the three are read at the same time)
 // The prices one trainee sees and pays: each item's price after their best offer; the list price shows struck through.
 export async function personalPrices(db, username, prices) {
-    const launch = await launchState(db), out = {};
-    for (const [item, p] of Object.entries(prices || {})) {
-        const o = await offerFor(db, username, item, launch);
+    const [list, launch, mine] = await Promise.all([prices, launchState(db), offerFacts(db, username)]), facts = { launch, ...mine }, out = {};
+    for (const [item, p] of Object.entries(list || {})) {
+        const o = offerOn(facts, item);
         if (!o) { out[item] = p; continue; }
         out[item] = { ...p, php: applyPct(p.php, o.pct), usd: applyPct(p.usd, o.pct), phpWas: p.phpWas || p.php, usdWas: p.usdWas || p.usd,
             promo: { kind: o.kind, pct: o.pct, label: o.label }, free: o.pct >= 100 };
     }
     // the launch Suite is free during the launch even with no price set
-    if (launch.on && !out[launch.item]) { const o = await offerFor(db, username, launch.item, launch); if (o) out[launch.item] = { php: 0, usd: 0, promo: { kind: o.kind, pct: 100, label: o.label }, free: true }; }
+    if (launch.on && !out[launch.item]) { const o = offerOn(facts, launch.item); if (o) out[launch.item] = { php: 0, usd: 0, promo: { kind: o.kind, pct: 100, label: o.label }, free: true }; }
     return out;
 }
 

@@ -20,12 +20,24 @@ export async function pageContext(env, request) {
 
 // The same for the two busiest pages (/ and /start), which only need it for their <head>: kept in memory, so a visitor never waits for
 // the database when this copy of the site has answered before. Over a minute old, it is read again behind the visitor's back.
+// A fresh copy of the site (Cloudflare starts many a day) begins from the one in COURSE_KV, written only when something in it changed.
 let kept = null;
+const HEAD_KEY = 'growth:head-context:1';
 export async function headContext({ request, env, waitUntil }) {
-    const db = env.TRAINING_DB, read = () => pageContext(env, null).then((ctx) => { kept = { db, at: Date.now(), ctx }; return ctx; });
+    const db = env.TRAINING_DB, kv = env.COURSE_KV, later = (p) => { p = p.catch(() => {}); if (waitUntil) waitUntil(p); };
+    const read = () => pageContext(env, null).then((ctx) => {
+        const text = JSON.stringify({ ...ctx, codes: undefined }), was = kept && kept.db === db ? kept.text : '';
+        kept = { db, at: Date.now(), ctx, text };
+        if (kv && text !== was) later(kv.get(HEAD_KEY).then((t) => t === text ? null : kv.put(HEAD_KEY, text, { expirationTtl: 86400 })));
+        return ctx;
+    });
     let ctx = kept && kept.db === db && Date.now() - kept.at < 3600000 ? kept.ctx : null;
+    if (!ctx && kv) try {
+        const text = await kv.get(HEAD_KEY);
+        if (text) { ctx = JSON.parse(text); kept = { db, at: Date.now(), ctx, text }; later(read()); }
+    } catch (e) { ctx = null; }
     if (!ctx) ctx = await read();
-    else if (Date.now() - kept.at > 60000) { kept.at = Date.now(); const again = read().catch(() => {}); if (waitUntil) waitUntil(again); }
+    else if (Date.now() - kept.at > 60000) { kept.at = Date.now(); later(read()); }
     return { ...ctx, base: baseUrl(ctx.settings, request), codes: new Set() };
 }
 

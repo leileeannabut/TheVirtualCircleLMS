@@ -91,9 +91,9 @@ function view(r, s) {
 async function withNames(env, s, list) {   // (an admin sees who each person is)
     if (s.userType !== 'Admin') return list;
     const names = {};
-    for (const u of [...new Set(list.filter((m) => m.username).map((m) => m.username))]) {
+    await Promise.all([...new Set(list.filter((m) => m.username).map((m) => m.username))].map(async (u) => {
         try { names[u] = u === MASTER_USERNAME ? 'Master Account' : buildFullName(await env.DB.prepare(`SELECT first_name, mi, last_name, suffix FROM users WHERE username = ?`).bind(u).first()) || u; } catch (e) { names[u] = u; }
-    }
+    }));
     return list.map((m) => (m.username ? { ...m, name: names[m.username] } : m));
 }
 const TODO = `(m.status IN ('waiting', 'hidden') OR (m.status = 'shown' AND EXISTS (SELECT 1 FROM room_reports r WHERE r.message_id = m.id)))`;   // what an admin should look at

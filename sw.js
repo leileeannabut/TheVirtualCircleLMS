@@ -6,13 +6,14 @@ const VERSION = 'tvc-app-v1';
 const KEEP = ['/offline.html', '/img/app/icon-192.png', '/img/app/icon-512.png', '/img/virtual-circle-round.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(KEEP)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {
-    e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+    e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.registration.navigationPreload && self.registration.navigationPreload.enable()).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', (e) => {
     const r = e.request;
     if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
     // a page: always from the network; offline, the offline page
-    if (r.mode === 'navigate') { e.respondWith(fetch(r).catch(() => caches.match('/offline.html'))); return; }
+    // (asked for while the phone is still waking this file up, so the app's pages never wait for it)
+    if (r.mode === 'navigate') { e.respondWith(Promise.resolve(e.preloadResponse).then((p) => p || fetch(r)).catch(() => caches.match('/offline.html'))); return; }
     // the few kept files: from the keep, else the network
     if (KEEP.includes(new URL(r.url).pathname)) e.respondWith(caches.match(r).then((hit) => hit || fetch(r)));
 });

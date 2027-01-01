@@ -13,9 +13,7 @@
 <meta name="description" content="The first Multi-Niche Virtual Assistant Full Suite Bootcamp: personal injury, medical records, property damage, liens, immigration, executive support and more. Enrol per Suite, or unlock the Full Suite.">
 <meta name="theme-color" content="#0a1442">
 <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts.css">
 <style>
     /* The landing page. Colours, type and shared components come from theme.css's
        design system; the hero, the promo cards, the niches, How it works and the
@@ -34,7 +32,7 @@
     .wrap { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 40px); }
 
     /* ===== NAV ===== */
-    nav { position: sticky; top: 0; z-index: 50; background: rgba(240, 247, 255, .88); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 14px 30px -24px rgba(37, 69, 211, .45); }
+    nav { position: sticky; top: 0; z-index: 50; background: rgba(240, 247, 255, .97); box-shadow: 0 14px 30px -24px rgba(37, 69, 211, .45); }
     nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--tvc-grad-rule); }
     .nav-inner { position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; padding: 14px clamp(16px, 3vw, 40px) 16px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .brand { display: flex; align-items: center; gap: 14px; color: var(--tvc-navy); text-decoration: none; min-width: 0; }
@@ -271,7 +269,7 @@
             <g class="spin rev"><circle cx="320" cy="320" r="190" stroke="#b8a5ff" stroke-opacity=".22" stroke-width="1"/><circle cx="130" cy="320" r="3" fill="#b8a5ff"/></g>
             <circle cx="320" cy="320" r="130" stroke="#ffffff" stroke-opacity=".06" stroke-width="1"/>
         </svg>
-        <div class="lp-noise"></div>
+        
     </div>
 
     <div class="lp-hero-main">
@@ -378,7 +376,7 @@
 
 <!-- ============================ WHY: the flashing promo cards -->
 <section class="lp-dark lp-why lp-sec" id="why" data-loop>
-    <div class="lp-bg" aria-hidden="true"><div class="lp-orb o1"></div><div class="lp-orb o3"></div><div class="lp-grid"></div><div class="lp-noise"></div></div>
+    <div class="lp-bg" aria-hidden="true"><div class="lp-orb o1"></div><div class="lp-orb o3"></div><div class="lp-grid"></div></div>
     <div class="wrap">
         <div class="lp-head" data-reveal>
             <span class="lp-kicker">Why it's the first of its kind</span>
@@ -541,7 +539,7 @@
 
 <!-- ============================ THE TOOLKIT: four tools and the niche systems, one sign-in -->
 <section class="lp-dark lp-tools lp-sec" id="tools" data-loop>
-    <div class="lp-bg" aria-hidden="true"><div class="lp-grid"></div><div class="lp-noise"></div></div>
+    <div class="lp-bg" aria-hidden="true"><div class="lp-grid"></div></div>
     <div class="wrap">
         <div class="lp-head center" data-reveal>
             <span class="lp-kicker">Inside the Bootcamp</span>
@@ -682,7 +680,7 @@
 </section>
 
 <section class="lp-dark lp-final lp-sec" id="enrol" data-loop>
-    <div class="lp-bg" aria-hidden="true"><div class="lp-mesh"></div><div class="lp-orb o2"></div><div class="lp-grid"></div><div class="lp-noise"></div></div>
+    <div class="lp-bg" aria-hidden="true"><div class="lp-mesh"></div><div class="lp-orb o2"></div><div class="lp-grid"></div></div>
     <div class="wrap" data-reveal>
         <div class="lp-badges"><span class="lp-badge first">First of its kind</span><span class="lp-badge hot">Self-paced</span></div>
         <h2 class="lp-h2">Be among the first in the <span class="lp-grad">first <span class="lp-nw">Multi-Niche</span></span> Virtual Assistant <span class="lp-nw">Full Suite</span> Bootcamp.</h2>

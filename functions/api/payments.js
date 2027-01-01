@@ -411,10 +411,10 @@ export async function onRequestGet({ request, env }) {
             if (!m) return json({ success: false, error: 'No receipt for this payment.' }, 404, noCache);
             return new Response(Uint8Array.from(atob(m[2]), (c) => c.charCodeAt(0)), { headers: { 'Content-Type': m[1], 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'" } });
         }
-        const [settings, prices, mine] = await Promise.all([settingsOf(db, isMaster(me)), pricesOf(db, { regular: isMaster(me) }),
+        const asked = pricesOf(db, { regular: isMaster(me) });
+        const [settings, prices, own, mine] = await Promise.all([settingsOf(db, isMaster(me)), asked, me.userType === 'Trainee' ? personalPrices(db, me.username, asked) : asked,
             db.prepare(`SELECT id, item, item_label, currency, amount, method, reference, status, note, submitted_at, decided_at FROM payments WHERE username = ? ORDER BY id DESC LIMIT 100`).bind(me.username).all()]);
         settings.online = onlineEnabled(env);   // 🌐 pay on the website through PayMongo (functions/api/paymongo.js): off until switched on
-        const own = me.userType === 'Trainee' ? await personalPrices(db, me.username, prices) : prices;
         const out = { success: true, master: isMaster(me), settings, prices: own, listPrices: prices, mine: mine.results || [] };
         const ledger = new URL(request.url).searchParams.get('view') === 'ledger';
         if (ledger && !isMaster(me)) return json({ success: false, error: 'The financials are for the Master Account only.' }, 403, noCache);

@@ -16,6 +16,14 @@ const pages = execSync("git ls-files '*.html'").toString().split('\n').filter(f 
 const missing = pages.filter(f => { const s = readFileSync(f, 'utf8'); return !s.includes('/manifest.webmanifest') || !s.includes('/pwa.js'); });
 ok(missing.length === 0, 'every page links the manifest and pwa.js' + (missing.length ? ': ' + missing.join(', ') : ''));
 
+// 📱 What made phones wait: letters fetched from Google before a page could show, and the service worker waking up before asking for the page.
+const google = execSync("git ls-files '*.html' '*.js' '*.css'").toString().split('\n').filter(f => f && !/^(apps|scripts|\.github)\//.test(f) && /fonts\.googleapis\.com\/css/.test(readFileSync(f, 'utf8')));
+ok(!google.length, 'no page asks Google for its letters' + (google.length ? ': ' + google.join(', ') : ''));
+const letters = [...readFileSync('fonts.css', 'utf8').matchAll(/url\(\/(fonts\/[\w-]+\.woff2)\)/g)].map(m => m[1]);
+ok(letters.length > 8 && letters.every(f => existsSync(f)), 'every file named in fonts.css exists');
+ok(/navigationPreload\.enable\(\)/.test(sw) && /preloadResponse/.test(sw), 'the service worker asks for a page while it wakes up');
+ok((readFileSync('portal-nav.js', 'utf8').match(/pointerType !== 'touch'/g) || []).length === 2, 'a finger that scrolls never makes the phone build a page');
+
 const res = await onRequestGet({ env: {} });
 const body = await res.json();
 ok(res.headers.get('Content-Type') === 'application/json', 'assetlinks is served as JSON');
