@@ -1,0 +1,276 @@
+{
+ "title": "One Message, Five Shapes",
+ "skill": "Formats, posts, flyers, slides and safe resizing",
+ "minutes": 25,
+ "brief": "You design for Wormhole Mini Golf, in Ohio. Barnaby makes the posts, Dolores prints, and Gwen does the talking. Everything here is made up.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "The right shape",
+   "prompt": "Match each job to the shape that it needs.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "A flyer for a school in Ohio",
+     "right": "Letter, 8.5 × 11 in"
+    },
+    {
+     "left": "A story that lasts for a day",
+     "right": "1080 × 1920 px"
+    },
+    {
+     "left": "A tall post in the feed",
+     "right": "1080 × 1350 px"
+    },
+    {
+     "left": "Slides for a talk",
+     "right": "1920 × 1080 px"
+    },
+    {
+     "left": "A profile picture that’s shown as a circle",
+     "right": "1080 × 1080 px, nothing in the corners"
+    }
+   ],
+   "why": "The place decides the shape."
+  },
+  {
+   "type": "fields",
+   "title": "The sums",
+   "prompt": "The winter party’s picture is 2000 px wide and 1000 px high. An app will cut it to a square in the middle. And there’s a poster that people will scan from 4 feet away.",
+   "points": 14,
+   "source": {
+    "title": "Notes",
+    "text": "Wide picture: 2000 × 1000 px\nThe word FREE: from 80 px to 420 px\nThe date: from 700 px to 1300 px\nPoster: scanned from 4 feet (1 foot = 12 inches)"
+   },
+   "fields": [
+    {
+     "label": "How many px are cut from each side?",
+     "kind": "number",
+     "accept": [
+      "500"
+     ],
+     "why": "2000 − 1000 = 1000, and half of that’s 500."
+    },
+    {
+     "label": "Is the word FREE still there? (yes or no)",
+     "kind": "text",
+     "accept": [
+      "no",
+      "No",
+      "n"
+     ],
+     "why": "It ends at 420, and everything up to 500’s gone."
+    },
+    {
+     "label": "Is the date still there? (yes or no)",
+     "kind": "text",
+     "accept": [
+      "yes",
+      "Yes",
+      "y"
+     ],
+     "why": "It’s in the middle, between 500 and 1500."
+    },
+    {
+     "label": "How wide should the code be, in inches, at least? (one decimal)",
+     "kind": "number",
+     "accept": [
+      "4.8",
+      "5"
+     ],
+     "why": "4 × 12 = 48, and one tenth’s 4.8."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Barnaby’s dragon, in six pages",
+   "prompt": "Put the carousel in a good order.",
+   "points": 12,
+   "steps": [
+    "How do you teach a dragon to blow smoke?",
+    "You start with a hair dryer",
+    "Then it catches fire. A bit",
+    "Grandpa’s trick: dry ice, and a fan",
+    "Now he does it every 20 minutes",
+    "Come and meet him. Book at the link"
+   ],
+   "why": "Page 1 makes you swipe, the best bit’s on page 3, and the last page has one thing to do."
+  },
+  {
+   "type": "sort",
+   "title": "Picture, caption or notes?",
+   "prompt": "Where does each part go?",
+   "points": 12,
+   "buckets": [
+    "In the picture",
+    "In the caption",
+    "In the speaker’s notes"
+   ],
+   "items": [
+    {
+     "text": "“The dragon’s back!”",
+     "bucket": 0,
+     "why": "Three words. It stops the thumb."
+    },
+    {
+     "text": "The prices for three age groups",
+     "bucket": 1,
+     "why": "Details go in the caption."
+    },
+    {
+     "text": "How the dragon got his name, for Gwen to tell on Thursday",
+     "bucket": 2,
+     "why": "She says it. The slide shows him."
+    },
+    {
+     "text": "The street, and where to park",
+     "bucket": 1,
+     "why": "People look for it when they’ve decided."
+    },
+    {
+     "text": "One line on a slide: “2 hours. $9. Pizza’s in it.”",
+     "bucket": 0,
+     "why": "That’s what the slide shows."
+    },
+    {
+     "text": "The answer, in case a parent asks about allergies",
+     "bucket": 2,
+     "why": "She needs it. The room doesn’t have to read it."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the poster",
+   "prompt": "This poster’s going to the library. Mark every line that needs fixing.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "WINTER GLOW PARTY, across the top, 6 inches high",
+     "bad": false,
+     "why": "You can read it from across the street."
+    },
+    {
+     "text": "Saturday, December 12, 2026, 4 to 7 PM",
+     "bad": false,
+     "why": "December 12, 2026 is a Saturday."
+    },
+    {
+     "text": "Link in bio!",
+     "bad": true,
+     "why": "Paper hasn’t got a bio. Write the address."
+    },
+    {
+     "text": "QR code: 1 inch wide, at the top, 7 feet up",
+     "bad": true,
+     "why": "Too small, and too high."
+    },
+    {
+     "text": "The code goes to wormhole.example/winter. Tested with two phones",
+     "bad": false,
+     "why": "Lovely."
+    },
+    {
+     "text": "NO in the left corner, and OUTSIDE FOOD in the middle",
+     "bad": true,
+     "why": "Lose the corner, and it says OUTSIDE FOOD. Keep the words together."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Gwen’s next slide",
+   "prompt": "Gwen’s got one slide about safety. Which one do you give her?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“One adult for every 10 kids. And the lights come on in 1 second.” One photo of Barnaby with the switch",
+     "best": true,
+     "feedback": "The heading says the two things that parents worry about."
+    },
+    {
+     "text": "“Safety”, and 110 words from the insurance",
+     "best": false,
+     "feedback": "They’ll read, and they won’t listen. Send it as a handout."
+    },
+    {
+     "text": "“Safety First!!!”, in Bouncy Castle",
+     "best": false,
+     "feedback": "It doesn’t say anything. And it lives on hole eleven."
+    },
+    {
+     "text": "A photo of the dark, with no words",
+     "best": false,
+     "feedback": "That’s exactly what they’re worried about."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Which one’s still true?",
+   "prompt": "Each picture’s been cut to a square. Here’s what’s left of four of them. Which one’s safe to post?",
+   "points": 12,
+   "options": [
+    {
+     "text": "CLOSED TUESDAYS, whole, in the middle",
+     "best": true,
+     "feedback": "Nothing that mattered was at the edge."
+    },
+    {
+     "text": "KIDS PLAY FREE, and “on their birthday” has been cut off",
+     "best": false,
+     "feedback": "Now everybody’s child is free."
+    },
+    {
+     "text": "$9, and “+ tax” has been cut off",
+     "best": false,
+     "feedback": "The price isn’t right any more."
+    },
+    {
+     "text": "OPEN UNTIL 9, and the days have been cut off",
+     "best": false,
+     "feedback": "They aren’t open every day."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "A caption for the winter party",
+   "prompt": "Write the caption for the tall post. The picture only says “WINTER GLOW PARTY”. Give the day and the time (Saturday, December 12, 4 to 7 PM), the price ($9), the place (40 Mill Street), and one thing to do (book at wormhole.example/winter).",
+   "points": 12,
+   "rubric": [
+    {
+     "criterion": "The day and the time",
+     "points": 4,
+     "keywords": [
+      "december 12",
+      "dec 12",
+      "saturday"
+     ]
+    },
+    {
+     "criterion": "The price and the place",
+     "points": 4,
+     "keywords": [
+      "$9",
+      "mill street"
+     ]
+    },
+    {
+     "criterion": "One thing to do",
+     "points": 4,
+     "keywords": [
+      "book at",
+      "book your",
+      "wormhole.example/winter",
+      "link"
+     ]
+    }
+   ],
+   "model": "It’s dark, it’s warm, and everything glows. Come to our Winter Glow Party on Saturday, December 12, from 4 to 7 PM. It’s $9 each, and pizza’s in it. We’re at 40 Mill Street, next to the library. There are 80 places. Book at wormhole.example/winter. And yes, the dragon will be there. He’s been told to behave."
+  }
+ ],
+ "lesson": "graphic-design-02-social-print-slides",
+ "pass": 80
+}

@@ -12,7 +12,10 @@
         ['Car cases', 'Lemon law, repairs and damage claims', { 'LEMON LAW': 'Lemon law', 'PROPERTY DAMAGE': 'Property damage' }],
         ['Business support', 'Executives, hiring, books and customers', { 'EA  PA TRAINING-OUTSOURCED MANP': 'Executive assistant', 'BOOKKEEPING': 'Bookkeeping', 'CUSTOMER SUPPORT': 'Customer support', 'MEDICAL VA': 'Medical office', 'RECRUITMENT AND HR': 'Recruitment and HR' }],
         ['Systems and automation', 'Connecting tools, Zapier, AI and better processes', { 'AUTOMATION UPSKILL': 'Zapier and automation', 'SYSTEMS INTEGRATION': 'Systems integrator', 'AGENTIC AI': 'Agentic AI', 'WEB TECH TOOLS': 'Web and tech tools', 'LEAN SIX SIGMA': 'Lean Six Sigma' }],
-        ['Marketing and websites', 'Social media, funnels, search and online stores', { 'SOCIAL MEDIA MANAGEMENT': 'Social media', 'LEAD GENERATION OUTREACH': 'Lead generation', 'WEBSITE MANAGEMENT': 'Websites', 'FUNNELS SEO GEO': 'Funnels, SEO and GEO', 'ECOMMERCE': 'Online stores', 'CLIENT INTERVIEW PREP': 'Winning clients' }]
+        ['Marketing and websites', 'Social media, funnels, search and online stores', { 'SOCIAL MEDIA MANAGEMENT': 'Social media', 'LEAD GENERATION OUTREACH': 'Lead generation', 'WEBSITE MANAGEMENT': 'Websites', 'FUNNELS SEO GEO': 'Funnels, SEO and GEO', 'ECOMMERCE': 'Online stores', 'CLIENT INTERVIEW PREP': 'Winning clients' }],
+        ['Property and insurance', 'Agents, rentals and insurance offices', { 'REAL ESTATE VA': 'Real estate agents', 'INSURANCE VA': 'Insurance offices' }],
+        ['Creative work', 'Design, video and podcasts', { 'GRAPHIC DESIGN': 'Graphic design' }],
+        ['More law firms', 'Work injuries, jobs, benefits, debt and criminal cases', { 'WORKERS COMPENSATION': 'Workers’ compensation', 'CRIMINAL DEFENSE': 'Criminal defense' }]
     ];
     const name = (track) => { for (const g of GROUPS) if (Object.prototype.hasOwnProperty.call(g[2], track)) return g[2][track]; return ''; };
     const CSS = `

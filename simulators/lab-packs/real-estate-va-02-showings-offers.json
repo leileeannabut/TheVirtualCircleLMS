@@ -1,0 +1,249 @@
+{
+ "title": "Three Offers for Verbena Way",
+ "skill": "Showings, feedback, comparing offers, and follow-up",
+ "minutes": 25,
+ "brief": "You’re the VA for Quill & Bray Homes in Kentucky. Dev’s the agent for Philippa’s house on Verbena Way. She needs two hours' notice, and no visits before 10:00 AM. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "What kind of answer is it?",
+   "prompt": "Five things that people said about the house this week. What do you do with each one?",
+   "points": 14,
+   "buckets": [
+    "A pattern: tell the agent",
+    "One person’s taste: write it down",
+    "Not yours to answer: pass it to the agent"
+   ],
+   "items": [
+    {
+     "text": "“The kitchen’s too small” (three people)",
+     "bucket": 0,
+     "why": "Three the same means that something’s going on."
+    },
+    {
+     "text": "“I don’t like yellow” (one person)",
+     "bucket": 1,
+     "why": "It’s a taste. See if anybody else says it."
+    },
+    {
+     "text": "“What’s the lowest that she’d take?”",
+     "bucket": 2,
+     "why": "That’s a negotiation."
+    },
+    {
+     "text": "“It was hard to park” (four people)",
+     "bucket": 0,
+     "why": "Maybe the showing notes should say where."
+    },
+    {
+     "text": "“Are there other offers?”",
+     "bucket": 2,
+     "why": "Only the agent says what can be shared."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Page six",
+   "prompt": "Read the offer. Work out what the seller would keep, before her loan, the taxes and the team’s fee.",
+   "points": 16,
+   "source": {
+    "title": "Offer D for Verbena Way (parts of it)",
+    "text": "Page 1: Price: $450,000\nPage 2: Earnest money: $5,000\nPage 4: Loan, 10% down. Lender’s letter dated April 28\nPage 6: Seller to pay $9,000 of buyer’s closing costs\nPage 7: Inspection: 10 days\nPage 9: Seller to pay buyer’s agent 3%\nPage 11: Offer ends May 4, 12:00 noon"
+   },
+   "fields": [
+    {
+     "label": "How much is the buyer’s agent’s fee?",
+     "kind": "money",
+     "accept": [
+      "13500",
+      "13,500",
+      "$13,500"
+     ],
+     "why": "450,000 × 0.03."
+    },
+    {
+     "label": "What’s left for the seller?",
+     "kind": "money",
+     "accept": [
+      "427500",
+      "427,500",
+      "$427,500"
+     ],
+     "why": "450,000 − 9,000 − 13,500."
+    },
+    {
+     "label": "Another offer leaves $430,950. How much more is that?",
+     "kind": "money",
+     "accept": [
+      "3450",
+      "3,450",
+      "$3,450"
+     ],
+     "why": "430,950 − 427,500."
+    },
+    {
+     "label": "When does this offer end? (date and time)",
+     "kind": "text",
+     "accept": [
+      "May 4, 12:00 noon",
+      "May 4 noon",
+      "May 4, noon",
+      "May 4 12:00",
+      "May 4, 12:00 PM",
+      "May 4 12 PM",
+      "May 4 at noon"
+     ],
+     "why": "Put it in the calendar, with two reminders."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "An offer arrives",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Log who sent it, and the exact time",
+    "Send it to the agent",
+    "Check that every page and signature’s there",
+    "Pull the facts, with page numbers",
+    "Work out what the seller would keep",
+    "The agent goes through the table with the seller"
+   ],
+   "why": "The agent gets it straight away. The table comes after."
+  },
+  {
+   "type": "choose",
+   "title": "The best route",
+   "prompt": "Three showings on Saturday, 30 minutes each. Oak (opens at 11:00), Pine (any time), and Verbena (Philippa: not before 10:00). Every drive takes 20 minutes. Which plan works?",
+   "points": 12,
+   "options": [
+    {
+     "text": "10:00 Verbena, 10:30 Pine, 11:00 Oak",
+     "best": false,
+     "feedback": "There’s no time to drive."
+    },
+    {
+     "text": "9:30 Verbena, 10:20 Pine, 11:10 Oak",
+     "best": false,
+     "feedback": "Philippa said not before 10:00."
+    },
+    {
+     "text": "10:00 Pine, 10:50 Oak, 11:40 Verbena",
+     "best": false,
+     "feedback": "Oak doesn’t open until 11:00."
+    },
+    {
+     "text": "10:00 Verbena, 10:50 Pine, 11:40 Oak",
+     "best": true,
+     "feedback": "30 + 20 is 50 minutes between starts, and everybody’s hours are right."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the offer table",
+   "prompt": "Mia’s helper made this table. Mark every line that has to change before the seller sees it.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Offer A: price $455,000 (page 1)",
+     "bad": false,
+     "why": "It’s a fact, with its page."
+    },
+    {
+     "text": "Offer B: “★ BEST ONE ★”",
+     "bad": true,
+     "why": "That’s advice. Take it off."
+    },
+    {
+     "text": "Offer C: proof of funds: (blank)",
+     "bad": true,
+     "why": "Write “not in the offer”, or ask for it."
+    },
+    {
+     "text": "Offer A: must sell own home first (page 8)",
+     "bad": false,
+     "why": "It’s a fact, and it matters."
+    },
+    {
+     "text": "Offer A: “lovely family, three kids, see photo”",
+     "bad": true,
+     "why": "It doesn’t belong in the choice. Give it to the agent."
+    },
+    {
+     "text": "Offer B: ends today, 6:00 PM",
+     "bad": false,
+     "why": "Good. It’s on the clock."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Say it in plain words",
+   "prompt": "Match each word to what it means.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Earnest money",
+     "right": "A deposit that shows that the buyer’s serious"
+    },
+    {
+     "left": "Contingency",
+     "right": "A way out, if something goes wrong"
+    },
+    {
+     "left": "Counteroffer",
+     "right": "“Nearly. How about this?” It’s a new offer"
+    },
+    {
+     "left": "Backup offer",
+     "right": "Second in line, in writing"
+    },
+    {
+     "left": "Pre-approval",
+     "right": "A lender’s looked at the buyer’s money, and said how much"
+    }
+   ],
+   "why": "You find these. The agent explains them."
+  },
+  {
+   "type": "write",
+   "title": "The kind no",
+   "prompt": "Owen Castile made an offer on Verbena Way. Philippa chose another one. He loved the big kitchen. Dev can show him a house with a big kitchen in 40302 on Thursday at 1:00 PM. Write to Owen.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Tells him kindly",
+     "points": 6,
+     "keywords": [
+      "sorry",
+      "another offer",
+      "chose"
+     ]
+    },
+    {
+     "criterion": "Says one true thing that he loved",
+     "points": 6,
+     "keywords": [
+      "kitchen"
+     ]
+    },
+    {
+     "criterion": "Gives him one next step, with a time",
+     "points": 8,
+     "keywords": [
+      "thursday",
+      "1:00",
+      "book",
+      "40302"
+     ]
+    }
+   ],
+   "model": "Hi Owen, I’ve got news about Verbena Way. The seller chose another offer, and I’m sorry. I know how much you loved that kitchen. There’s another house with a big kitchen in 40302, and Dev can show it to you on Thursday at 1:00 PM. Shall I book it for you? Mia, Quill & Bray Homes"
+  }
+ ],
+ "lesson": "real-estate-va-02-showings-offers",
+ "pass": 80
+}

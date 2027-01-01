@@ -29,6 +29,11 @@ INSERT INTO topics (key, name, sort_order) VALUES
 ('MEDICAL VA', 'Medical VA Suite', 0),
 ('RECRUITMENT AND HR', 'Recruitment & HR Suite', 0),
 ('WEB TECH TOOLS', 'Web & Tech Tools Suite', 0),
+('REAL ESTATE VA', 'Real Estate VA Suite', 0),
+('GRAPHIC DESIGN', 'Graphic Design with Canva Suite', 0),
+('WORKERS COMPENSATION', 'Workers’ Compensation Suite', 0),
+('INSURANCE VA', 'Insurance VA Suite', 0),
+('CRIMINAL DEFENSE', 'Criminal Defense Suite', 0),
 ('LEAN SIX SIGMA', 'Lean Six Sigma Suite', 0),
 ('SYSTEMS INTEGRATION', 'Business Systems Integrator Suite', 0),
 ('FUNNELS SEO GEO', 'Funnels, SEO & GEO Suite', 0),
@@ -111,3 +116,16 @@ INSERT INTO prices (item, php, usd, updated_by, updated_at)
 SELECT column1, column2, column3, 'first prices', datetime('now') FROM (VALUES
 ('topic:WEB TECH TOOLS', 39900, 700)) WHERE NOT EXISTS (SELECT 1 FROM site_settings WHERE key = 'seed_prices_7');
 INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES ('seed_prices_7', 'done', 'deploy', datetime('now'));
+-- Real Estate VA Suite, Graphic Design with Canva Suite: ₱399 or $7, set once in the same way.
+INSERT INTO prices (item, php, usd, updated_by, updated_at)
+SELECT column1, column2, column3, 'first prices', datetime('now') FROM (VALUES
+('topic:REAL ESTATE VA', 39900, 700),
+('topic:GRAPHIC DESIGN', 39900, 700)) WHERE NOT EXISTS (SELECT 1 FROM site_settings WHERE key = 'seed_prices_8');
+INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES ('seed_prices_8', 'done', 'deploy', datetime('now'));
+-- Workers’ Compensation Suite, Insurance VA Suite, Criminal Defense Suite: ₱399 or $7, set once in the same way.
+INSERT INTO prices (item, php, usd, updated_by, updated_at)
+SELECT column1, column2, column3, 'first prices', datetime('now') FROM (VALUES
+('topic:WORKERS COMPENSATION', 39900, 700),
+('topic:INSURANCE VA', 39900, 700),
+('topic:CRIMINAL DEFENSE', 39900, 700)) WHERE NOT EXISTS (SELECT 1 FROM site_settings WHERE key = 'seed_prices_9');
+INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES ('seed_prices_9', 'done', 'deploy', datetime('now'));

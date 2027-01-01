@@ -3,6 +3,7 @@
 // anyone can watch the video again from the welcome box. The test's Chromium can't play H.264, so a stand-in answers play().
 // Run: node .github/scripts/front-desk.cjs [shots folder]
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+const KINDS = (/const GROUPS = \[([\s\S]*?)\n    \];/.exec(require('fs').readFileSync(require('path').join(__dirname, '../../niche.js'), 'utf8'))[1].match(/\n        \['/g) || []).length;
 const ROOT = path.join(__dirname, '../..'), SHOTS = process.argv[2], T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png' };
 let bad = 0, n = 0; const ok = (m, v) => { n++; if (!v) { bad++; console.error('✗ ' + m); } };
 const L1 = 'va-foundations-01-welcome-to-the-va-world', ME = { username: 'nora', fullName: 'Nora Vale', userType: 'Trainee', batchId: 'B1' };
@@ -33,7 +34,7 @@ const srv = http.createServer((q, r) => fs.readFile(path.join(ROOT, path.normali
         await p.click('.fd-play'); ok(mode + ': one press plays it', await p.evaluate(() => window.__played === 1) && await p.isHidden('.fd-play') && await p.evaluate(() => document.querySelector('.fd-tv video').controls));
         await fire('error'); ok(mode + ': if it can’t play, it says so and they can go on', /can’t play/.test(await p.innerText('.fd-err')) && await p.isVisible('[data-fd=on]'));
         await fire('ended'); await p.waitForSelector('.fd-pick');
-        ok(mode + ': when it ends, it asks what work they want, in seven choices', /What kind of work/.test(await p.textContent('.fd-card')) && await p.locator('.fd-pick button').count() === 7 && await fits('.fd-card')); await shot('1-ask');
+        ok(mode + ': when it ends, it asks what work they want: every kind in niche.js, and “not sure”', /What kind of work/.test(await p.textContent('.fd-card')) && await p.locator('.fd-pick button').count() === KINDS + 1 && await fits('.fd-card')); await shot('1-ask');
         await p.click('[data-track=""]'); await p.waitForSelector('[data-fd=lesson]');
         ok(mode + ': then it takes them to lesson 1', /all set, Nora[\s\S]*VA Foundations 1[\s\S]*Start lesson 1/.test(await p.textContent('.fd-card')) && await p.evaluate(() => document.activeElement.dataset.fd === 'lesson')); await shot('2-end');
         await p.click('[data-fd=close]');

@@ -100,6 +100,33 @@
         sveta: { name: 'Sveta', skin: '#f3d6c1', shade: '#d9b8a0', hair: '#2a2f45', top: '#5b6fd0', long: 1, glasses: 1, day: 1 },
         coco: { name: 'Coco', skin: '#7a4b31', shade: '#623923', hair: '#1a1110', top: '#f0b93a', long: 0, day: 1 },
         mrlund: { name: 'Mr. Lund', skin: '#f0cfb6', shade: '#d4b094', hair: '#c9ccd6', top: '#4f7f6b', long: 0, blazer: 1, day: 1 },
+        // Real Estate VA: Quill & Bray Homes
+        colette: { name: 'Colette', skin: '#8a563a', shade: '#704229', hair: '#1c1311', top: '#b45309', long: 1, blazer: 1, day: 1 },
+        devan: { name: 'Dev', skin: '#b9805a', shade: '#9c6644', hair: '#17110f', top: '#3c6e8f', long: 0, glasses: 1, day: 1 },
+        marisaq: { name: 'Marisa', skin: '#e6b895', shade: '#c9976f', hair: '#6a2f1e', top: '#5d7a4a', long: 1, day: 1 },
+        philippa: { name: 'Philippa', skin: '#f2d0b6', shade: '#d6af91', hair: '#e4e4ea', top: '#b04a6e', long: 0, day: 1 },
+        nasser: { name: 'Ms. Nasser', skin: '#c9926a', shade: '#ab754f', hair: '#211613', top: '#7d5fb8', long: 0, day: 1 },
+        // Graphic Design: Wormhole Mini Golf
+        gwen: { name: 'Gwen', skin: '#8a583b', shade: '#70452c', hair: '#1a1210', top: '#7ed957', long: 1, day: 1 },
+        barnaby: { name: 'Barnaby', skin: '#eec3a2', shade: '#d2a482', hair: '#b04a24', top: '#5b4b9a', long: 0, crop: 1, day: 1 },
+        dolores: { name: 'Dolores', skin: '#d5a077', shade: '#b8835b', hair: '#d5d7df', top: '#3c4454', long: 0, glasses: 1, day: 1 },
+        perry: { name: 'Perry', skin: '#f0cbae', shade: '#d6ac8c', hair: '#7d5a3a', top: '#2f6fa0', long: 0, crop: 1, day: 1 },
+        // Workers’ Compensation: Vega Law, and a pier
+        vega: { name: 'Ms. Vega', skin: '#b07a52', shade: '#935f3c', hair: '#221713', top: '#27506b', long: 1, blazer: 1, day: 1 },
+        ziggy: { name: 'Ziggy', skin: '#eec3a0', shade: '#d2a27e', hair: '#c9743a', top: '#e8b23a', long: 0, crop: 1, day: 1 },
+        gwenda: { name: 'Gwenda', skin: '#f0cdb0', shade: '#d6ad8c', hair: '#dcdce2', top: '#2f8f8a', long: 0, glasses: 1, day: 1 },
+        pettibone: { name: 'Mr. Pettibone', skin: '#8b5b3e', shade: '#6f452d', hair: '#3a3a40', top: '#6b6f86', long: 0, crop: 1, blazer: 1, glasses: 1, day: 1 },
+        // Insurance VA: Sunny Umbrella Insurance
+        delphine: { name: 'Delphine', skin: '#9c6644', shade: '#805033', hair: '#231712', top: '#e9b23c', long: 1, blazer: 1, day: 1 },
+        ferris: { name: 'Ferris', skin: '#f1cdb3', shade: '#d6ae92', hair: '#c56a35', top: '#4f86a8', long: 0, glasses: 1, day: 1 },
+        augie: { name: 'Augie', skin: '#dba680', shade: '#be8963', hair: '#3b2a20', top: '#5d9150', long: 0, crop: 1, day: 1 },
+        pettigrew: { name: 'Mrs. Pettigrew', skin: '#f2d3be', shade: '#d8b49d', hair: '#e4e0ee', top: '#b06aa8', long: 0, glasses: 1, day: 1 },
+        // Criminal Defense: Thorne Defense
+        thorne: { name: 'Ms. Thorne', skin: '#8a5a3c', shade: '#70462d', hair: '#2a1c18', top: '#3b3f63', long: 0, blazer: 1, glasses: 1, day: 1 },
+        dario: { name: 'Dario', skin: '#cf9a70', shade: '#b27e56', hair: '#1f1613', top: '#4f6f9a', long: 0, crop: 1, day: 1 },
+        pilar: { name: 'Pilar', skin: '#d3a077', shade: '#b6825b', hair: '#5a3a2c', top: '#b0506a', long: 1, day: 1 },
+        ruben: { name: 'Ruben', skin: '#a86f4a', shade: '#8b5838', hair: '#8f9098', top: '#5f7a52', long: 0, crop: 1, day: 1 },
+        tully: { name: 'Mr. Tully', skin: '#eec7a6', shade: '#d2a683', hair: '#dadbe0', top: '#6b5a48', long: 0, crop: 1, glasses: 1, day: 1 },
         // Property Damage
         sol: { name: 'Sol', skin: '#6f4630', shade: '#583523', hair: '#17110f', top: '#4f7fc0', long: 0, crop: 1, day: 1 },
         joyb: { name: 'Joy', skin: '#d9a47e', shade: '#bd8762', hair: '#231712', top: '#e0a23c', long: 1, day: 1 },

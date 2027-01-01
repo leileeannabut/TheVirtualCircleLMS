@@ -28,6 +28,7 @@
     .fd-card p{margin:0 0 14px;font-size:15.5px;line-height:1.55;color:#334155}.fd-card svg{width:120px;height:auto;margin:0 auto 10px;display:block}
     .fd-pick{display:grid;gap:8px;margin:0 0 14px}.fd-pick button{min-height:48px;padding:10px 16px;border:1.5px solid #cbd5e1;border-radius:14px;background:#fff;color:#0f1b4d;font:700 15.5px/1.3 var(--font-body,'Plus Jakarta Sans',sans-serif);text-align:left;cursor:pointer}
     .fd-pick button:hover,.fd-pick button:focus-visible{border-color:#2545d3;background:#f3f5ff}.fd-pick small{display:block;font-weight:500;font-size:13.5px;color:#475569}.fd-pick.two{grid-template-columns:1fr 1fr}.fd-err{color:#b42318!important;font-weight:700}
+    .fd-card.mid.many{width:min(680px,calc(100vw - 24px))}.many .fd-pick{grid-template-columns:1fr 1fr}@media (max-width:640px){.fd-card.mid.many{padding:14px 16px}.many svg{display:none}.many .fd-pick{grid-template-columns:1fr;gap:6px;margin-bottom:8px}.many .fd-pick button{padding:5px 14px}.many .fd-pick small{font-size:13px;line-height:1.25}.many p{margin-bottom:10px}}
     .fd-b{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.fd-card.mid .fd-b{justify-content:center}
     .fd-b button{font:800 15px/1.2 var(--font-body,'Plus Jakarta Sans',sans-serif);min-height:44px;padding:11px 20px;border-radius:999px;border:1.5px solid #cbd5e1;background:#fff;color:#0f1b4d;cursor:pointer}
     .fd-b .go{background:linear-gradient(135deg,#f5b915,#ffd24d);border-color:#f5b915}.fd-b .skip{border-color:transparent;text-decoration:underline;padding:11px 8px;font-weight:700}
@@ -49,7 +50,7 @@
         if (i < 0 || i === last) { e.preventDefault(); b[e.shiftKey ? b.length - 1 : 0].focus(); }   // (between them, the video's own controls keep their Tab)
     }
     function draw(card, wide) {
-        ui.innerHTML = `<div class="fd-veil"></div><div class="fd-card mid${wide ? ' wide' : ''}" role="dialog" aria-modal="true" aria-labelledby="fd-h">${card}</div>`;
+        ui.innerHTML = `<div class="fd-veil"></div><div class="fd-card mid${wide === true ? ' wide' : wide ? ' ' + wide : ''}" role="dialog" aria-modal="true" aria-labelledby="fd-h">${card}</div>`;
         const go = ui.querySelector('.go,.fd-play'); if (go) go.focus({ preventScroll: true });
     }
     const lesson = () => (who.card && who.card.kind !== 'done' ? who.card : null);
@@ -72,7 +73,7 @@
     function ask(group, err) {
         const N = window.VCNiche, g = N.GROUPS[group];
         draw(g ? `<h2 id="fd-h">${esc(g[0])}</h2><p>Pick one. Its first lesson opens free.</p>${err ? `<p class="fd-err" role="alert">${esc(err)}</p>` : ''}<div class="fd-pick two">${Object.entries(g[2]).map(([k, v]) => `<button type="button" data-track="${esc(k)}">${esc(v)}</button>`).join('')}</div><div class="fd-b"><button type="button" data-fd="ask">Back</button></div>`
-            : `${DESK}<h2 id="fd-h">What’s your work${who.name ? ', ' + esc(who.name) : ''}?</h2><p>What kind of work do you want to do? We’ll open its first lesson for you, free.</p>${err ? `<p class="fd-err" role="alert">${esc(err)}</p>` : ''}<div class="fd-pick">${N.GROUPS.map((x, i) => `<button type="button" data-work="${i}">${esc(x[0])}<small>${esc(x[1])}</small></button>`).join('')}<button type="button" data-track="">I’m not sure yet<small>Start with the free basics</small></button></div><div class="fd-b"><button type="button" class="skip" data-fd="close">Not now</button></div>`);
+            : `${DESK}<h2 id="fd-h">What’s your work${who.name ? ', ' + esc(who.name) : ''}?</h2><p>What kind of work do you want to do? We’ll open its first lesson for you, free.</p>${err ? `<p class="fd-err" role="alert">${esc(err)}</p>` : ''}<div class="fd-pick">${N.GROUPS.map((x, i) => `<button type="button" data-work="${i}">${esc(x[0])}<small>${esc(x[1])}</small></button>`).join('')}<button type="button" data-track="">I’m not sure yet<small>Start with the free basics</small></button></div><div class="fd-b"><button type="button" class="skip" data-fd="close">Not now</button></div>`, g ? '' : 'many');
         const f = ui.querySelector('.fd-pick button'); if (f) f.focus({ preventScroll: true });
     }
     async function pick(track) {

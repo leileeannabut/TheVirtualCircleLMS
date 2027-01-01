@@ -303,7 +303,7 @@ body.embed .dk-bar { padding: 8px 12px; }
 .fg-funnel .fg-w b, .fg-funnel .fg-t { color: #fff; } .fg-funnel .fg-b:nth-child(4) .fg-w b, .fg-funnel .fg-b:nth-child(4) .fg-t { color: var(--blue-deep); }
 .fg-hub ol { grid-template-columns: repeat(calc(var(--n) - 1), minmax(0, 1fr)); gap: 2.2em 1em; }
 .fg-hub .fg-b:first-child { grid-column: 1 / -1; justify-self: center; flex-direction: row; padding: .7em 1.8em; border-color: var(--blue-deep); background: var(--blue-deep); }
-.fg-hub .fg-b:first-child b { color: #fff; font-size: 1.25em; } .fg-hub .fg-b:first-child .fg-c { background: var(--gold); color: var(--blue-deep); }
+.fg-hub .fg-b:first-child b { color: #fff; font-size: 1.25em; } .fg-hub .fg-b:first-child .fg-t { color: #fff; } .fg-hub .fg-b:first-child .fg-c { background: var(--gold); color: var(--blue-deep); }
 .fg-hub .fg-b:not(:first-child)::before, .fg-choose .fg-b:not(:first-child)::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 5px; height: 1.15em; margin-left: -2px; background: var(--gold-deep); }
 .fg-hub .fg-b:not(:first-child)::after, .fg-choose .fg-b:not(:first-child)::after { content: ""; position: absolute; left: 50%; right: calc(-50% - 1em - 6px); bottom: calc(100% + 1.1em); height: 5px; background: var(--gold-deep); }
 .fg-hub .fg-b.last::after, .fg-choose .fg-b.last::after { display: none; }

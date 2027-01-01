@@ -1,0 +1,239 @@
+{
+ "title": "Three Endings",
+ "skill": "Offers, trial prep, sentencing and clean records",
+ "minutes": 20,
+ "brief": "You’re the assistant at Thorne Defense. Everybody here is made up. Ms. Thorne advises and signs. You keep it on time, and true.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Log the offer",
+   "prompt": "It’s just come in.",
+   "points": 16,
+   "source": {
+    "title": "Email from the prosecutor, Mon, April 3, 2028, 8:55 AM",
+    "text": "Re: State v. Becker. If Mr. Becker pleads guilty to theft under $500, the State will recommend 12 months of probation, 40 hours of community service, and $389 in restitution. No jail. This offer ends on Friday, April 7, at 12:00 PM."
+   },
+   "fields": [
+    {
+     "label": "What time does it end on April 7?",
+     "kind": "text",
+     "accept": [
+      "12:00 pm",
+      "12:00",
+      "noon",
+      "12 pm",
+      "12"
+     ],
+     "why": "Noon, and not 5:00. Look twice."
+    },
+    {
+     "label": "How much restitution?",
+     "kind": "money",
+     "accept": [
+      "389"
+     ],
+     "why": "That’s what he pays back."
+    },
+    {
+     "label": "How many hours of community service?",
+     "kind": "number",
+     "accept": [
+      "40"
+     ],
+     "why": "They go in the log, too."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Who does what?",
+   "prompt": "Put each one in the right place.",
+   "points": 14,
+   "buckets": [
+    "The client",
+    "Ms. Thorne",
+    "You"
+   ],
+   "items": [
+    {
+     "text": "Decides how to plead",
+     "bucket": 0,
+     "why": "Always his."
+    },
+    {
+     "text": "Explains what a plea could do to his job",
+     "bucket": 1,
+     "why": "That’s legal advice."
+    },
+    {
+     "text": "Logs the offer, and its end date",
+     "bucket": 2,
+     "why": "In minutes."
+    },
+    {
+     "text": "Decides if he’ll speak at his own trial",
+     "bucket": 0,
+     "why": "His right, and his choice."
+    },
+    {
+     "text": "Signs the objection to the report",
+     "bucket": 1,
+     "why": "She’s the attorney."
+    },
+    {
+     "text": "Checks that every exhibit’s in the notebook",
+     "bucket": 2,
+     "why": "And that it plays."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "What does it mean?",
+   "prompt": "Match each word to its meaning.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Restitution",
+     "right": "Paying back what was lost"
+    },
+    {
+     "left": "Probation",
+     "right": "He’s free, with rules"
+    },
+    {
+     "left": "Sealed",
+     "right": "It exists, but the public can’t see it"
+    },
+    {
+     "left": "Certified copy",
+     "right": "The court says that it’s a true copy"
+    },
+    {
+     "left": "Dismissed",
+     "right": "The charge is dropped"
+    }
+   ],
+   "why": "Each state has its own rules about all five."
+  },
+  {
+   "type": "order",
+   "title": "Clear a record",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Get the real record from the court",
+    "The attorney checks the state’s rule",
+    "File the form, with the fee or a waiver",
+    "Get certified copies of the signed order",
+    "Send them out, and look again in 60 to 90 days"
+   ],
+   "why": "The last step’s the one that people forget."
+  },
+  {
+   "type": "spot",
+   "title": "The night before",
+   "prompt": "This message is ready to go to a client. Mark the lines that need to be fixed.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "“Be at the north door at 8:15.”",
+     "bad": false,
+     "why": "A door, and a time."
+    },
+    {
+     "text": "“You’re going to win, don’t worry.”",
+     "bad": true,
+     "why": "Nobody can promise that."
+    },
+    {
+     "text": "“Bring your ID, and your inhaler.”",
+     "bad": false,
+     "why": "Good. Somebody remembered."
+    },
+    {
+     "text": "“Be friendly to people in the corridor.”",
+     "bad": true,
+     "why": "They could be the jury."
+    },
+    {
+     "text": "“Please text me OK.”",
+     "bad": false,
+     "why": "Then you know that he’s seen it."
+    },
+    {
+     "text": "“If you see the witness, go over what he’ll say.”",
+     "bad": true,
+     "why": "Never. It could be a crime."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Which letter goes in the folder?",
+   "prompt": "Lucas is going to be sentenced. Which letter helps the most?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“I run the Monday group. Lucas has come for 11 weeks. He knows that I’m writing this, and I know about the theft. He puts the chairs away.”",
+     "best": true,
+     "feedback": "It’s true, it’s exact, and it shows who he is."
+    },
+    {
+     "text": "“Lucas would never steal anything.”",
+     "best": false,
+     "feedback": "He’s pleaded guilty. It makes the writer look as if she doesn’t know."
+    },
+    {
+     "text": "“Jail would be stupid. Headphones are cheap.”",
+     "best": false,
+     "feedback": "It tells the judge that it didn’t matter."
+    },
+    {
+     "text": "“He’s a good boy. Sincerely, his aunt.”",
+     "best": false,
+     "feedback": "It’s kind. But there’s nothing that the judge can use."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write the dispute",
+   "prompt": "Write it for Mrs. Gray to sign. A company called TrueView says that she had a case in 1999 (no. 99-310). A court expunged it on April 4, 2027. Say what’s wrong, say what you’ve attached, and ask them to delete it, and to send a corrected report to her and to her new employer.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says what’s wrong, with the number and the date",
+     "points": 8,
+     "keywords": [
+      "99-310",
+      "april 4, 2027",
+      "expunged"
+     ]
+    },
+    {
+     "criterion": "Says what’s attached",
+     "points": 5,
+     "keywords": [
+      "attached",
+      "copy",
+      "order"
+     ]
+    },
+    {
+     "criterion": "Asks for it to be deleted, and corrected reports sent",
+     "points": 7,
+     "keywords": [
+      "delete",
+      "corrected",
+      "employer",
+      "writing"
+     ]
+    }
+   ],
+   "model": "To TrueView, Disputes. My name is Helen Gray. Your report shows a 1999 case, no. 99-310. This is wrong. A court expunged it on April 4, 2027. A copy of the order is attached. Please delete it from my file. Please send a corrected report to me and to my new employer, and tell me the result in writing. Thank you. Helen Gray"
+  }
+ ],
+ "lesson": "criminal-defense-03-plea-to-clean-slate",
+ "pass": 80
+}

@@ -1,0 +1,253 @@
+{
+ "title": "Launch 91 Foundry Street",
+ "skill": "Listing facts, fair housing words, checking a live listing, and new leads",
+ "minutes": 25,
+ "brief": "You’re the VA for Quill & Bray Homes in Kentucky. Dev’s the agent for the south side (403xx), and Marisa’s the agent for the north side (402xx). Colette leads the team. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Who does it?",
+   "prompt": "Five things that came in this morning. Who should do each one?",
+   "points": 14,
+   "buckets": [
+    "You",
+    "The licensed agent"
+   ],
+   "items": [
+    {
+     "text": "Order the photos for Foundry Street",
+     "bucket": 0,
+     "why": "It’s planning, and it’s yours."
+    },
+    {
+     "text": "Tell a seller whether to drop the price",
+     "bucket": 1,
+     "why": "That’s advice about value."
+    },
+    {
+     "text": "Check the size in the tax record, and write down the source",
+     "bucket": 0,
+     "why": "It’s a fact, and you can look it up."
+    },
+    {
+     "text": "Explain what a line in the contract means",
+     "bucket": 1,
+     "why": "That needs a license, or an attorney."
+    },
+    {
+     "text": "Put a new lead in the system, and send it to the right agent",
+     "bucket": 0,
+     "why": "That’s the heart of your job."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "The red pen",
+   "prompt": "Here’s a draft ad. Mark every line that can’t stay.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Two bedrooms, one bath, 1,280 square feet on one floor",
+     "bad": false,
+     "why": "They’re facts about the house."
+    },
+    {
+     "text": "Perfect for a young family",
+     "bad": true,
+     "why": "It says who should live there."
+    },
+    {
+     "text": "One-car garage with power",
+     "bad": false,
+     "why": "It’s a feature, if somebody’s checked it."
+    },
+    {
+     "text": "A safe street, close to a lovely church",
+     "bad": true,
+     "why": "Don’t rate safety, and don’t use religion to sell."
+    },
+    {
+     "text": "New roof!",
+     "bad": true,
+     "why": "When? Put the year, and keep the receipt."
+    },
+    {
+     "text": "The kitchen faces east",
+     "bad": false,
+     "why": "Anybody can check it with a compass."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Read it back",
+   "prompt": "Here’s the signed-off sheet, and here’s what the website shows. Find what’s wrong.",
+   "points": 16,
+   "source": {
+    "title": "91 Foundry Street",
+    "text": "LISTING SHEET\nPrice: $289,000 (signed agreement)\nBeds 2 · Baths 1 · Garage 1\nSize: 1,280 sq ft (tax record)\nYear: 1926 (tax record)\nZIP: 40310\n\nON THE WEBSITE\n$289,000 · 2 beds · 1 bath\n128 sq ft · $2,258 per sq ft\nGarage: 1 · Built 1962\nZIP: 40310"
+   },
+   "fields": [
+    {
+     "label": "What should the size be?",
+     "kind": "number",
+     "accept": [
+      "1280",
+      "1,280",
+      "1280 sq ft",
+      "1,280 sq ft"
+     ],
+     "why": "The website’s lost a zero."
+    },
+    {
+     "label": "There’s a second mistake. Which box is it in?",
+     "kind": "text",
+     "accept": [
+      "year",
+      "year built",
+      "built",
+      "the year",
+      "the year built"
+     ],
+     "why": "The sheet says 1926, and the website says 1962."
+    },
+    {
+     "label": "What should the price per square foot be, to the nearest dollar?",
+     "kind": "money",
+     "accept": [
+      "226",
+      "$226",
+      "225.78",
+      "$225.78"
+     ],
+     "why": "289,000 ÷ 1,280 = 225.78."
+    },
+    {
+     "label": "Where do you fix both of them?",
+     "kind": "text",
+     "accept": [
+      "MLS",
+      "the MLS",
+      "in the MLS",
+      "mls"
+     ],
+     "why": "The website copies from the MLS."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "From napkin to live",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Get the listing agreement signed by every owner",
+    "Collect the facts, with a source for each one",
+    "Brief the photographer, and check the pictures",
+    "Fill in the MLS boxes as a draft",
+    "A second person reads the numbers back",
+    "Go live, and search for it like a buyer an hour later"
+   ],
+   "why": "Nothing starts without the signatures. And the last step’s the one that people skip."
+  },
+  {
+   "type": "choose",
+   "title": "Who’s first?",
+   "prompt": "It’s 9:00 AM. You’ve got four things to do. Which one’s first?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Choose a new font for the newsletter.",
+     "best": false,
+     "feedback": "It’ll still be there at four."
+    },
+    {
+     "text": "A buyer filled in the form three minutes ago, and she’d like to see a house today.",
+     "best": true,
+     "feedback": "She’s holding her phone. Answer her now."
+    },
+    {
+     "text": "Yesterday’s sold house needs its photo taken off the website.",
+     "best": false,
+     "feedback": "Do it today. It’s second."
+    },
+    {
+     "text": "Dev’s mother would like to know if there’s any news.",
+     "best": false,
+     "feedback": "She’s lovely. She can wait."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Say it in plain words",
+   "prompt": "Match each word to what it means.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "MLS",
+     "right": "The shared list where agents put their listings"
+    },
+    {
+     "left": "Listing agreement",
+     "right": "The owner hires the team to sell the house"
+    },
+    {
+     "left": "Disclosure",
+     "right": "What the seller knows about the house, in writing"
+    },
+    {
+     "left": "Under contract",
+     "right": "An offer’s been accepted"
+    },
+    {
+     "left": "Action plan",
+     "right": "Messages that go out to a lead by themselves"
+    }
+   ],
+   "why": "You’ll hear all five before lunch on your first morning."
+  },
+  {
+   "type": "write",
+   "title": "The first reply",
+   "prompt": "A lead came in two minutes ago. Ravi Menon wants three bedrooms and a yard in 40221, up to $350,000. He asked for a text. Write the text. Marisa’s free at 11:00 AM or 4:00 PM today.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Uses what he asked for",
+     "points": 7,
+     "keywords": [
+      "three bedrooms",
+      "3 bedrooms",
+      "yard",
+      "40221"
+     ]
+    },
+    {
+     "criterion": "Asks one easy question",
+     "points": 6,
+     "keywords": [
+      "?",
+      "which",
+      "would you",
+      "do you"
+     ]
+    },
+    {
+     "criterion": "Gives the agent’s name and two times",
+     "points": 7,
+     "keywords": [
+      "marisa",
+      "11",
+      "4:00",
+      "4 pm"
+     ]
+    }
+   ],
+   "model": "Hello Ravi, this is Mia, with Marisa’s team at Quill & Bray Homes. You’re looking for three bedrooms and a yard in 40221, up to $350,000. Is the yard for a dog, or for a garden? Marisa knows the north side well, and she can talk today at 11:00 AM or 4:00 PM. Which is better for you?"
+  }
+ ],
+ "lesson": "real-estate-va-01-listings-leads",
+ "pass": 80
+}

@@ -1,0 +1,269 @@
+{
+ "title": "Two Offers and a Hearing",
+ "skill": "Final reports, ratings, hearing folders, settlement sheets, and closing a file",
+ "minutes": 30,
+ "brief": "Rosalind Okafor’s hand is as good as it’ll get. Dr. Hale-Brown’s final report came on April 3, 2028. There are two offers. The sums here use California’s rules, and an example fee of 15%. Everybody is made up.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Percent to dollars",
+   "prompt": "Work out what the rating’s worth.",
+   "points": 16,
+   "source": {
+    "title": "Rating: 14%\n",
+    "text": "Each 1% up to 9.75% = 3 weeks\nFrom there to 14.75%, each 1% = 4 weeks\nWeekly amount: $290\n\nAlready paid: 2 weeks × $290"
+   },
+   "fields": [
+    {
+     "label": "Weeks for the first 9.75%",
+     "kind": "number",
+     "accept": [
+      "29.25"
+     ],
+     "why": "9.75 × 3."
+    },
+    {
+     "label": "Weeks for the rest (14 − 9.75)",
+     "kind": "number",
+     "accept": [
+      "17",
+      "17.0",
+      "17.00"
+     ],
+     "why": "4.25 × 4."
+    },
+    {
+     "label": "The total in dollars",
+     "kind": "money",
+     "accept": [
+      "13412.50",
+      "13,412.50",
+      "$13,412.50",
+      "13412.5"
+     ],
+     "why": "46.25 × 290."
+    },
+    {
+     "label": "How much has been paid already?",
+     "kind": "money",
+     "accept": [
+      "580",
+      "$580",
+      "580.00"
+     ],
+     "why": "It comes off the total. It isn’t extra."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "The report on one page",
+   "prompt": "Find what the attorney needs.",
+   "points": 12,
+   "source": {
+    "title": "Dr. Hale-Brown, final report (parts)",
+    "text": "p. 18: Permanent and stationary as of March 27, 2028.\np. 19: 7% whole person. All of it is from the burn of July 8, 2027.\np. 20: No contact with heat. No gripping over 10 lb, left hand.\np. 20: She can’t return to work as a line cook.\np. 21: It’s probable that she’ll need one more skin graft within five years.\n\nThe report came on April 3. Time to object: 20 days from then."
+   },
+   "fields": [
+    {
+     "label": "Which page has future care?",
+     "kind": "number",
+     "accept": [
+      "21"
+     ],
+     "why": "The dull one. It’s the one that matters."
+    },
+    {
+     "label": "The most that she can grip, in pounds",
+     "kind": "number",
+     "accept": [
+      "10"
+     ],
+     "why": "For good, left hand."
+    },
+    {
+     "label": "The last day to object (month and day)",
+     "kind": "text",
+     "accept": [
+      "April 23",
+      "4/23",
+      "Apr 23",
+      "April 23, 2028"
+     ],
+     "why": "April 4 is day 1. It’s a Sunday, so don’t wait for it."
+    },
+    {
+     "label": "Can she be a line cook again? (yes or no)",
+     "kind": "text",
+     "accept": [
+      "no"
+     ],
+     "why": "So ask about another job, or the voucher."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the rating sheet",
+   "prompt": "The adjuster’s sent a rating sheet. Mark every line that needs a question.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Date of injury: July 8, 2027",
+     "bad": false,
+     "why": "That’s right."
+    },
+    {
+     "text": "Occupation: cashier",
+     "bad": true,
+     "why": "She’s a line cook. It can change the rating."
+    },
+    {
+     "text": "Impairment: 7% whole person",
+     "bad": false,
+     "why": "It’s what the doctor wrote, on page 19."
+    },
+    {
+     "text": "Less 20% for “earlier burn, 2021”",
+     "bad": true,
+     "why": "That was her RIGHT hand. And the doctor said that it’s all from this burn."
+    },
+    {
+     "text": "Body parts: left hand",
+     "bad": true,
+     "why": "Where’s the wrist? It was added last July."
+    },
+    {
+     "text": "Weekly amount: $290",
+     "bad": false,
+     "why": "That’s the top, and she’s there."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Get the folder to the judge",
+   "prompt": "Put these in order.",
+   "points": 12,
+   "steps": [
+    "Write the questions that the judge has to answer",
+    "Collect every record that helps to answer them",
+    "Name each exhibit, and number the pages",
+    "The attorney checks the folder",
+    "File it with the board, and send the others a copy",
+    "Sign the proof of service, and save the receipt"
+   ],
+   "why": "Questions first. They decide what goes in."
+  },
+  {
+   "type": "sort",
+   "title": "Open or closed?",
+   "prompt": "Rosalind asks what each thing does. Sort them.",
+   "points": 14,
+   "buckets": [
+    "Stipulated award",
+    "One payment (compromise and release)",
+    "Both"
+   ],
+   "items": [
+    {
+     "text": "It’s paid every two weeks",
+     "bucket": 0,
+     "why": "Bit by bit, at the weekly amount."
+    },
+    {
+     "text": "Her future care usually ends",
+     "bucket": 1,
+     "why": "She’d pay for the graft."
+    },
+    {
+     "text": "A judge has to approve it",
+     "bucket": 2,
+     "why": "Nothing’s final before that."
+    },
+    {
+     "text": "She can ask again if it gets worse, inside 5 years",
+     "bucket": 0,
+     "why": "From the day of the injury."
+    },
+    {
+     "text": "It’s one payment, and it’s finished",
+     "bucket": 1,
+     "why": "It’s almost never undone."
+    },
+    {
+     "text": "The attorney’s fee comes out of it",
+     "bucket": 2,
+     "why": "And the judge decides how much."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "“What would you do?”",
+   "prompt": "Rosalind’s two offers are on the table. She says, “You’ve got a sister my age. What would you tell her?” What do you say?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“I’d tell her to keep the care open.”",
+     "best": false,
+     "feedback": "It may be wise. It’s still advice, and it’s in disguise."
+    },
+    {
+     "text": "“I’d tell her to ask the attorney about the skin graft on page 21, and I’d write the question down with her.”",
+     "best": true,
+     "feedback": "It’s a fact and a question. And the choice stays hers."
+    },
+    {
+     "text": "“I’d tell her to take the money.”",
+     "best": false,
+     "feedback": "You’ve just closed her hand for her."
+    },
+    {
+     "text": "“I can’t talk to you about that.”",
+     "best": false,
+     "feedback": "She asked for help. You can give her facts."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "The page for the meeting",
+   "prompt": "Write to Ms. Vega. Offer 1: stipulated, $13,412.50, care stays open. Offer 2: one payment of $28,000, care closes. Give what’s left from each after the $580 already paid and a 15% fee: $10,820.63 and $23,220. Point to page 21. Mention one thing that’s wrong on the rating sheet. And don’t say which is better.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "What’s left from each offer",
+     "points": 8,
+     "keywords": [
+      "10,820",
+      "23,220"
+     ]
+    },
+    {
+     "criterion": "What stays open and what closes, and page 21",
+     "points": 6,
+     "keywords": [
+      "open",
+      "close",
+      "21",
+      "graft"
+     ]
+    },
+    {
+     "criterion": "The mistake on the sheet, with no advice",
+     "points": 6,
+     "keywords": [
+      "cashier",
+      "cook",
+      "wrist",
+      "2021"
+     ]
+    }
+   ],
+   "model": "Hi Ms. Vega, for Rosalind’s meeting. Offer 1, stipulated: $13,412.50 on the front, $10,820.63 still to come, and her care stays open. Offer 2, one payment: $28,000 on the front, $23,220 to her, and her future care would close. Page 21 says that one more skin graft’s probable within five years. I’ve asked the clinic for an estimate. The rating sheet has two slips: it says cashier, and she’s a line cook, and the wrist’s missing. The sums use an example fee of 15%. Her question: “Who pays for the graft?” Mia"
+  }
+ ],
+ "lesson": "workers-compensation-03-rating-settlement",
+ "pass": 80
+}
