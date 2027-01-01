@@ -1,0 +1,149 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "id": "q1",
+   "q": "A caller says it's \"just a quick check.\" What do you ask first?",
+   "options": [
+    "Whether they'd mind waiting in the lobby a little longer",
+    "Which color of slot they like",
+    "What it's for, and if they've been here before",
+    "Nothing. Book the shortest visit that is open today"
+   ],
+   "answer": 2,
+   "why": "\"Quick\" doesn't tell you the visit type."
+  },
+  {
+   "id": "q2",
+   "q": "What does a template tell you?",
+   "options": [
+    "Which visits go where, and how long they are",
+    "Which patients have paid their bills this month and which haven't",
+    "What the doctor thinks of each patient",
+    "The password for the calendar"
+   ],
+   "answer": 0,
+   "why": "It's the doctor's normal day, drawn in advance."
+  },
+  {
+   "id": "q3",
+   "q": "A slot is marked \"held, same-day.\" It's Monday, and a follow-up wants it for Friday. What do you do?",
+   "options": [
+    "Give it away, because an empty slot is a wasted slot",
+    "Delete the hold",
+    "Book it and hope nobody gets sick on Friday morning",
+    "Offer another slot that fits"
+   ],
+   "answer": 3,
+   "why": "It's kept for people who wake up sick."
+  },
+  {
+   "id": "q4",
+   "q": "A patient says, \"My stomach hurts after I eat.\" What goes in the reason box?",
+   "options": [
+    "Probably an ulcer, needs medicine as soon as possible",
+    "Stomach pain after eating",
+    "Diet problem",
+    "Nothing, because reasons are private even from the doctor"
+   ],
+   "answer": 1,
+   "why": "Their words, short. Never a diagnosis."
+  },
+  {
+   "id": "q5",
+   "q": "You have two patients named Luis Ortega. How do you find the right one?",
+   "options": [
+    "Read him both birthdays and let him choose the right one",
+    "Ask him to say his date of birth",
+    "Open the first one",
+    "Ask which one he thinks he is, and trust his answer"
+   ],
+   "answer": 1,
+   "why": "The patient says it. You check it."
+  },
+  {
+   "id": "q6",
+   "q": "You can't find a patient by last name. What do you do before adding a new chart?",
+   "options": [
+    "Add the chart now, and clean up any doubles at the end of the year",
+    "Use a similar patient's chart",
+    "Ask them to call back when the system has found them",
+    "Search again by date of birth"
+   ],
+   "answer": 3,
+   "why": "People change names. They may already be there."
+  },
+  {
+   "id": "q7",
+   "q": "You find two charts for the same person. What do you do?",
+   "options": [
+    "Tell the office which two",
+    "Delete the older one, because nobody needs two charts",
+    "Join them together yourself",
+    "Book in both charts, so that at least one of them is right"
+   ],
+   "answer": 0,
+   "why": "Joining charts isn't the scheduler's job."
+  },
+  {
+   "id": "q8",
+   "q": "New patients need 45 minutes. Which opening fits?",
+   "options": [
+    "10:00 to 10:15, because the patient promised to talk quickly",
+    "11:45 to 12:00",
+    "10:30 to 11:15",
+    "9:00 to 9:30, if the doctor skips her first break today"
+   ],
+   "answer": 2,
+   "why": "Only one of them is 45 minutes long."
+  },
+  {
+   "id": "q9",
+   "q": "A patient will be in another state during a video visit. What do you do?",
+   "options": [
+    "Book it, because a video visit works the same from anywhere",
+    "Tell them that it's illegal",
+    "Ask them to say that they're at home when the doctor asks",
+    "Check with the office before booking"
+   ],
+   "answer": 3,
+   "why": "The state where the patient sits matters."
+  },
+  {
+   "id": "q10",
+   "q": "The patient's plan is out of network. What do you say?",
+   "options": [
+    "\"You may pay more. Would you like to check first?\"",
+    "\"Don't worry about it, the plan always pays in the end if you ask them nicely.\"",
+    "\"It'll be exactly $90.\"",
+    "\"We don't see people like that here, so please try another office in town.\""
+   ],
+   "answer": 0,
+   "why": "Tell them before you book, and don't promise a price."
+  },
+  {
+   "id": "q11",
+   "q": "Which ending is best?",
+   "options": [
+    "\"See you next Tuesday at the usual place! Call us if you forget anything about it, all right?\"",
+    "\"You're all set!\"",
+    "\"Tuesday, May 5, at 2:00 PM, at Cedar Street. Can you say that back?\"",
+    "\"It's in the system.\""
+   ],
+   "answer": 2,
+   "why": "Day, date, time, place, and the patient says it back."
+  },
+  {
+   "id": "q12",
+   "q": "Three new patients are booked into 15-minute slots. Each needs 45. How late is the doctor after the third?",
+   "options": [
+    "15 minutes, because the others catch up",
+    "90 minutes",
+    "45 minutes",
+    "She isn't late, because nobody was double-booked that day"
+   ],
+   "answer": 1,
+   "why": "Thirty minutes over, three times."
+  }
+ ]
+}

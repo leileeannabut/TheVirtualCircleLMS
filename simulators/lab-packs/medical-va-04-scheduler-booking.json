@@ -1,0 +1,246 @@
+{
+ "title": "Run the Cedar Street Schedule",
+ "skill": "Visit types, templates, finding the right patient, and confirming a visit",
+ "minutes": 20,
+ "brief": "You’re the medical scheduler for Cedar Street Family Medicine in Ohio. Dr. Sosa’s rules: new patients and annual visits get 45 minutes, follow-ups get 15, and sick visits go in the held same-day slots. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Which visit is it?",
+   "prompt": "Five calls this morning. Choose the visit type for each.",
+   "points": 14,
+   "buckets": [
+    "New patient (45 min)",
+    "Follow-up (15 min)",
+    "Same-day sick visit"
+   ],
+   "items": [
+    {
+     "text": "“I just moved here. I’ve never seen Dr. Sosa.”",
+     "bucket": 0,
+     "why": "Never been here: a new patient."
+    },
+    {
+     "text": "“She asked me to come back in two weeks about my blood pressure.”",
+     "bucket": 1,
+     "why": "A known problem, and the doctor asked for it."
+    },
+    {
+     "text": "“I’ve been your patient for years. I woke up with an earache.”",
+     "bucket": 2,
+     "why": "A new problem, today."
+    },
+    {
+     "text": "“It’s just a quick check. My last visit was in 2018, I think.”",
+     "bucket": 0,
+     "why": "More than three years ago: usually new again. Check with the office if you’re unsure."
+    },
+    {
+     "text": "“I’m due to go over my new medicine with her.”",
+     "bucket": 1,
+     "why": "A known patient and a planned check."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Read the template",
+   "prompt": "A new patient, Devon Shaw, wants Thursday morning. Find the time that fits.",
+   "points": 16,
+   "source": {
+    "title": "Thursday, Dr. Sosa",
+    "text": "9:00–9:45 New patient: BOOKED\n9:45–10:00 Follow-up: open\n10:00–10:15 Follow-up: BOOKED\n10:15–10:30 Held, same-day\n10:30–11:15 New patient: open\n11:15–11:30 Follow-up: open\n11:30–12:00 Blocked: charts"
+   },
+   "fields": [
+    {
+     "label": "Start time for Devon",
+     "kind": "text",
+     "accept": [
+      "10:30",
+      "10:30 AM",
+      "10:30am"
+     ],
+     "why": "The only open 45-minute slot."
+    },
+    {
+     "label": "How many minutes is it?",
+     "kind": "number",
+     "accept": [
+      "45"
+     ],
+     "why": "10:30 to 11:15."
+    },
+    {
+     "label": "How many follow-up slots are still open?",
+     "kind": "number",
+     "accept": [
+      "2"
+     ],
+     "why": "9:45 and 11:15. The held slot isn’t for follow-ups."
+    },
+    {
+     "label": "When should Devon arrive, 15 minutes early?",
+     "kind": "text",
+     "accept": [
+      "10:15",
+      "10:15 AM",
+      "10:15am"
+     ],
+     "why": "Fifteen minutes before 10:30."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Two of them",
+   "prompt": "A caller says, “This is Maria Santos. I need to move my visit.” There are two in the system. What do you say?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“Are you the one born in 1990?”",
+     "best": false,
+     "feedback": "You’ve just shared somebody’s information, and she may say yes to be polite."
+    },
+    {
+     "text": "“Can you tell me your date of birth, please?”",
+     "best": true,
+     "feedback": "She says it. You check it."
+    },
+    {
+     "text": "“I’ll move both, to be safe.”",
+     "best": false,
+     "feedback": "Now two people are in the wrong place."
+    },
+    {
+     "text": "“Which doctor do you like best?”",
+     "best": false,
+     "feedback": "It doesn’t tell you who she is."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "From hello to booked",
+   "prompt": "Put the steps of a good booking call in order.",
+   "points": 12,
+   "steps": [
+    "Ask what the visit’s for, and if they’ve been here before",
+    "Find the patient by name and date of birth",
+    "Check the plan, the doctor and the place",
+    "Offer a slot that fits the visit type",
+    "Read back the day, date, time and place",
+    "Send the written confirmation"
+   ],
+   "why": "Reason and person first. The calendar comes after that."
+  },
+  {
+   "type": "spot",
+   "title": "Check the booking sheet",
+   "prompt": "Another scheduler left this sheet. Mark every line that breaks a rule.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Lena Ortiz, new patient, 45-minute slot, 9:00 AM",
+     "bad": false,
+     "why": "The right size."
+    },
+    {
+     "text": "Omar Haddad, new patient, 15-minute follow-up slot, 9:45 AM",
+     "bad": true,
+     "why": "A new patient needs 45 minutes."
+    },
+    {
+     "text": "Reason for visit: “sore throat, 3 days”",
+     "bad": false,
+     "why": "The patient’s own words, short."
+    },
+    {
+     "text": "Reason for visit: “looks like depression”",
+     "bad": true,
+     "why": "That’s a diagnosis. It isn’t ours to write."
+    },
+    {
+     "text": "Held same-day slot for Friday given to a follow-up on Monday",
+     "bad": true,
+     "why": "Held slots are for people who get sick that day."
+    },
+    {
+     "text": "Confirmed: Thursday, August 20, 2:00 PM, Cedar Street",
+     "bad": false,
+     "why": "Day, date, time and place."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "The right words",
+   "prompt": "Match each word to what it means.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Template",
+     "right": "The doctor’s normal day, drawn in advance"
+    },
+    {
+     "left": "Held slot",
+     "right": "Kept empty for people who get sick today"
+    },
+    {
+     "left": "In network",
+     "right": "The office has an agreement with the plan"
+    },
+    {
+     "left": "Duplicate chart",
+     "right": "One person with two records"
+    },
+    {
+     "left": "Follow-up",
+     "right": "A short visit for a known problem"
+    }
+   ],
+   "why": "You’ll use these five every day."
+  },
+  {
+   "type": "write",
+   "title": "Confirm a first visit",
+   "prompt": "Write a short message to Devon Shaw, a new patient. The visit is Thursday, August 20, at 10:30 AM, at 12 Cedar Street. Ask for the forms and the insurance card, and say how to change it. Don’t say why Devon’s coming.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Gives the day, date and time",
+     "points": 7,
+     "keywords": [
+      "thursday",
+      "august 20",
+      "10:30"
+     ]
+    },
+    {
+     "criterion": "Gives the place, and when to arrive or what to bring",
+     "points": 7,
+     "keywords": [
+      "cedar street",
+      "10:15",
+      "early",
+      "insurance card",
+      "forms",
+      "photo id"
+     ]
+    },
+    {
+     "criterion": "Says how to change or cancel",
+     "points": 6,
+     "keywords": [
+      "call",
+      "change",
+      "cancel",
+      "reschedule"
+     ]
+    }
+   ],
+   "model": "Hello Devon, welcome to Cedar Street Family Medicine. Your first visit is on Thursday, August 20, at 10:30 AM, at 12 Cedar Street. Please come at 10:15, so there’s time for the forms, and bring your insurance card and a photo ID. If you need to change it, please call us by Wednesday noon and we’ll find another time. See you soon. Front office, Cedar Street"
+  }
+ ],
+ "lesson": "medical-va-04-scheduler-booking",
+ "pass": 80
+}

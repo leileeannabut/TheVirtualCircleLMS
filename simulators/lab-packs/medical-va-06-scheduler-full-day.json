@@ -1,0 +1,242 @@
+{
+ "title": "Keep the Day Full",
+ "skill": "Reminders, no-shows, waitlists, moving a day, and recalls",
+ "minutes": 20,
+ "brief": "You’re the medical scheduler for Cedar Street Family Medicine. Dr. Sosa’s at 12 Cedar Street, except on Tuesday afternoons, when she’s at 40 Elm Street. New patients get 45 minutes, and follow-ups get 15. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "spot",
+   "title": "Check the reminders",
+   "prompt": "These go out tonight. Mark every one that has to be fixed.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "“Cedar Street Family Medicine: Wed, Sept 23, 9:00 AM, 12 Cedar Street. Reply 1 for yes, 2 to change.”",
+     "bad": false,
+     "why": "Who, when, where, and how to answer."
+    },
+    {
+     "text": "“Cedar Street Family Medicine: Tue, Sept 22, 2:00 PM, 12 Cedar Street. Reply 1 for yes, 2 to change.”",
+     "bad": true,
+     "why": "On Tuesday afternoons, she’s at 40 Elm Street."
+    },
+    {
+     "text": "“Time for your blood-sugar check! Wed, Sept 23, 10:00 AM, 12 Cedar Street. Reply 1 for yes, 2 to change.”",
+     "bad": true,
+     "why": "It says why they’re coming."
+    },
+    {
+     "text": "“Cedar Street Family Medicine: see you Thursday!”",
+     "bad": true,
+     "why": "No time, no place, and no way to answer."
+    },
+    {
+     "text": "“Cedar Street Family Medicine: Tue, Sept 22, 3:00 PM, 40 Elm Street. Reply 1 for yes, 2 to change.”",
+     "bad": false,
+     "why": "The right building for a Tuesday afternoon."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Find the pattern",
+   "prompt": "Last month’s no-shows: Mon 8:00 Ada (“the bus doesn’t run that early”), Mon 8:00 Ravi (“no bus yet”), Wed 1:00 June (“I forgot”), Mon 8:00 Theo (“missed the first bus”). What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Charge all four of them.",
+     "best": false,
+     "feedback": "It won’t make the bus come."
+    },
+    {
+     "text": "Ask people who come by bus if 8:00 on a Monday works, and tell the manager what you found.",
+     "best": true,
+     "feedback": "Three out of four have the same reason. Now somebody can fix it."
+    },
+    {
+     "text": "Stop all visits on Mondays.",
+     "best": false,
+     "feedback": "It’s only 8:00, and only for people who come by bus."
+    },
+    {
+     "text": "Send them more reminders.",
+     "best": false,
+     "feedback": "They remembered. They couldn’t get there."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Fill the 10:30",
+   "prompt": "It’s 9:40 on Wednesday. The 10:30 new-patient slot has opened, and it’s 45 minutes. Read the waitlist, and choose.",
+   "points": 16,
+   "source": {
+    "title": "Waitlist",
+    "text": "1. Opal Bell, follow-up (15 min), any day, 60 minutes away, added Sept 1, calls every day\n2. Ken Ito, new patient (45 min), mornings, 10 minutes away, added Aug 20\n3. Lia Cruz, new patient (45 min), afternoons only, 5 minutes away, added Aug 12\n4. Max Reed, new patient (45 min), any day, 20 minutes away, added Sept 9"
+   },
+   "fields": [
+    {
+     "label": "Who do you call first? (last name)",
+     "kind": "text",
+     "accept": [
+      "Ito",
+      "Ken Ito",
+      "Mr. Ito"
+     ],
+     "why": "New patient, free in the morning, close, and waiting longer than Max."
+    },
+    {
+     "label": "If there’s no answer, who’s next? (last name)",
+     "kind": "text",
+     "accept": [
+      "Reed",
+      "Max Reed",
+      "Mr. Reed"
+     ],
+     "why": "It fits, and he can be here by 10:30."
+    },
+    {
+     "label": "How many minutes does Lia need?",
+     "kind": "number",
+     "accept": [
+      "45"
+     ],
+     "why": "The length fits. But she can only come in the afternoon."
+    },
+    {
+     "label": "How many people on the list does this slot really fit?",
+     "kind": "number",
+     "accept": [
+      "2"
+     ],
+     "why": "Ken and Max."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "The doctor’s away",
+   "prompt": "It’s 7:05 AM, and Dr. Sosa can’t come in. Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Close today’s schedule",
+    "Send the list to the nurse, and she marks who can’t wait",
+    "Give the marked patients the open slots with another doctor",
+    "Call everybody else, starting with the soonest visit",
+    "Try again for anyone you haven’t reached",
+    "Tell the nurse and the manager that everybody’s been reached"
+   ],
+   "why": "Close it, let a clinician sort it, and then call."
+  },
+  {
+   "type": "sort",
+   "title": "What kind of next step?",
+   "prompt": "Five people are leaving today. What do you do for each?",
+   "points": 14,
+   "buckets": [
+    "Book it now",
+    "Recall list",
+    "Nurse or doctor"
+   ],
+   "items": [
+    {
+     "text": "“Come back in two weeks.” The calendar’s open.",
+     "bucket": 0,
+     "why": "Find a day before they go."
+    },
+    {
+     "text": "“Come back in six months.” The calendar’s open for three.",
+     "bucket": 1,
+     "why": "On your list, with a date. And tell them."
+    },
+    {
+     "text": "You’ve called three times about an overdue test. No answer.",
+     "bucket": 2,
+     "why": "The clinician decides what happens next."
+    },
+    {
+     "text": "“My yearly visit’s due in May.” It’s September.",
+     "bucket": 1,
+     "why": "Put it on the list, and check the plan’s dates."
+    },
+    {
+     "text": "“It’s got worse since I booked.”",
+     "bucket": 2,
+     "why": "New or worse goes to the nurse, now."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "What they said, and what helps",
+   "prompt": "Match each reason for a missed visit to the best next step.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "“I had no ride.”",
+     "right": "Ask the office if a video visit’s possible"
+    },
+    {
+     "left": "“I can’t leave work.”",
+     "right": "Offer the first or the last slot of the day"
+    },
+    {
+     "left": "“I’m scared of what she’ll say.”",
+     "right": "Tell the nurse, and offer a call"
+    },
+    {
+     "left": "“I couldn’t find you.”",
+     "right": "Check the address on the reminder"
+    },
+    {
+     "left": "“I didn’t know that I had to fast.”",
+     "right": "Explain how to get ready, and have them say it back"
+    }
+   ],
+   "why": "A reason’s only useful if you ask for it."
+  },
+  {
+   "type": "write",
+   "title": "Move a visit",
+   "prompt": "Dr. Sosa’s away today. Write to Priya Nair, whose visit was at 11:00 this morning. Offer Monday, September 21, at 9:00 AM, or Wednesday, September 23, at 11:15 AM. Ask if anything’s changed since she booked. Don’t say why the doctor’s away.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says sorry, and that today’s visit has to move",
+     "points": 6,
+     "keywords": [
+      "sorry",
+      "move",
+      "away today",
+      "reschedule"
+     ]
+    },
+    {
+     "criterion": "Offers both times, with the dates",
+     "points": 8,
+     "keywords": [
+      "monday",
+      "september 21",
+      "9:00",
+      "wednesday",
+      "september 23",
+      "11:15"
+     ]
+    },
+    {
+     "criterion": "Asks if anything’s changed or got worse, and says how to reach the office",
+     "points": 6,
+     "keywords": [
+      "changed",
+      "worse",
+      "call us",
+      "reply"
+     ]
+    }
+   ],
+   "model": "Hello Priya, I’m sorry, but Dr. Sosa’s away today and we have to move your 11:00 visit. I can offer you Monday, September 21, at 9:00 AM, or Wednesday, September 23, at 11:15 AM, at 12 Cedar Street. Which one’s better for you? And if anything has changed or got worse since you booked, please call us now, and I’ll put you through to the nurse. Mia, Cedar Street Family Medicine"
+  }
+ ],
+ "lesson": "medical-va-06-scheduler-full-day",
+ "pass": 80
+}

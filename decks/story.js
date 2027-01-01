@@ -74,6 +74,10 @@
         drlin: { name: 'Dr. Lin', skin: '#efcfae', shade: '#d3ae8a', hair: '#16120f', top: '#7fb7a6', long: 0, blazer: 1, glasses: 1, day: 1 },
         marta: { name: 'Marta', skin: '#d3a077', shade: '#b8845c', hair: '#5a3420', top: '#c86f98', long: 1, day: 1 },
         gloria: { name: 'Gloria', skin: '#a9714b', shade: '#8c5a39', hair: '#cfd2da', top: '#3f6fb5', long: 0, day: 1 },
+        // Medical scheduler: Cedar Street Family Medicine
+        pam: { name: 'Pam', skin: '#edc6a5', shade: '#d2a684', hair: '#b9783f', top: '#3f8f8a', long: 0, glasses: 1, day: 1 },
+        walt: { name: 'Walt', skin: '#efcaab', shade: '#d3ac8b', hair: '#e6e7ec', top: '#7a5a3c', long: 0, blazer: 1, day: 1 },
+        drsosa: { name: 'Dr. Sosa', skin: '#b87b50', shade: '#9b623b', hair: '#2a1a14', top: '#f4f6fa', long: 1, blazer: 1, day: 1 },
         // Property Damage
         sol: { name: 'Sol', skin: '#6f4630', shade: '#583523', hair: '#17110f', top: '#4f7fc0', long: 0, crop: 1, day: 1 },
         joyb: { name: 'Joy', skin: '#d9a47e', shade: '#bd8762', hair: '#231712', top: '#e0a23c', long: 1, day: 1 },

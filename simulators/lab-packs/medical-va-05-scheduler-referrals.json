@@ -1,0 +1,245 @@
+{
+ "title": "From the Call to the Test",
+ "skill": "Urgent calls, referrals, authorizations, orders and getting ready",
+ "minutes": 20,
+ "brief": "You’re the medical scheduler for Cedar Street Family Medicine. The office’s list says: chest pain, trouble breathing, sudden weakness on one side, heavy bleeding, or wanting to die means 911 or 988, and a nurse on the line now. New or getting worse goes to the nurse today. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Can it wait?",
+   "prompt": "Five calls. Use the office’s list, and decide where each one goes.",
+   "points": 14,
+   "buckets": [
+    "Emergency steps, now",
+    "Nurse, today",
+    "Next slot that fits"
+   ],
+   "items": [
+    {
+     "text": "“My arm went weak this morning, and my words sound funny.”",
+     "bucket": 0,
+     "why": "Sudden weakness on one side is on the list."
+    },
+    {
+     "text": "“I can’t catch my breath, even sitting down.”",
+     "bucket": 0,
+     "why": "Trouble breathing is on the list."
+    },
+    {
+     "text": "“The cut on my leg’s gone red and hot since yesterday.”",
+     "bucket": 1,
+     "why": "New, and getting worse: the nurse, today."
+    },
+    {
+     "text": "“My rash is much worse than last week.”",
+     "bucket": 1,
+     "why": "Getting worse: the nurse, today."
+    },
+    {
+     "text": "“I’d like to talk about my knee. It’s been the same for a year.”",
+     "bucket": 2,
+     "why": "The same for a long time. Book it."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Read the order",
+   "prompt": "Read the order and the approval. Fill in what the scheduler needs.",
+   "points": 16,
+   "source": {
+    "title": "Order and approval",
+    "text": "ORDER: Rosa Medina, DOB 04/22/1968\nMRI, LEFT knee, without contrast\nReason: knee pain, 8 weeks\nPatient to wear loose clothes. No metal.\n\nAPPROVAL from Harborview Health\nNumber HV-20917\nMRI left knee, 1 visit, Lakeside Imaging only\nGood from August 10 to September 8"
+   },
+   "fields": [
+    {
+     "label": "Which knee?",
+     "kind": "text",
+     "accept": [
+      "left",
+      "left knee",
+      "the left"
+     ],
+     "why": "Copied from the order."
+    },
+    {
+     "label": "With or without contrast?",
+     "kind": "text",
+     "accept": [
+      "without",
+      "without contrast",
+      "no contrast"
+     ],
+     "why": "One small word, and it’s a different test."
+    },
+    {
+     "label": "Approval number",
+     "kind": "text",
+     "accept": [
+      "HV-20917",
+      "HV20917",
+      "HV 20917"
+     ],
+     "why": "You’ll need it if the plan asks."
+    },
+    {
+     "label": "Last day the test can be done",
+     "kind": "text",
+     "accept": [
+      "September 8",
+      "Sept 8",
+      "Sep 8",
+      "9/8",
+      "09/08",
+      "September 8th",
+      "9/8/2026"
+     ],
+     "why": "After that, the yes is a no."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Count back",
+   "prompt": "Dr. Sosa wants to see Rosa with the results. Put the steps in the order that they have to happen.",
+   "points": 12,
+   "steps": [
+    "Read the order, to the last line",
+    "Get the plan’s approval, and write down its dates",
+    "Book the MRI inside those dates",
+    "Tell Rosa how to get ready, and have her say it back",
+    "Get the results back",
+    "Rosa sees Dr. Sosa"
+   ],
+   "why": "A visit before the results is a wasted visit."
+  },
+  {
+   "type": "choose",
+   "title": "The place has changed",
+   "prompt": "Lakeside Imaging’s full until October. Maple Imaging has Friday free. The approval says “Lakeside Imaging only.” What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Book Maple. An MRI’s an MRI.",
+     "best": false,
+     "feedback": "The plan said yes to one place. At another one, it may say no."
+    },
+    {
+     "text": "Wait for October.",
+     "best": false,
+     "feedback": "The approval runs out on September 8."
+    },
+    {
+     "text": "Call the plan, ask them to change the place to Maple, and write down the new approval. Then book.",
+     "best": true,
+     "feedback": "You fix the yes first, and then you use it."
+    },
+    {
+     "text": "Let Rosa decide what to do.",
+     "best": false,
+     "feedback": "She can choose the day. Sorting out the plan is your job."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the referral tracker",
+   "prompt": "It’s Friday, August 21. Mark every line that needs somebody to do something today.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Ines Park, heart doctor: sent July 2, no date, nobody has called since",
+     "bad": true,
+     "why": "More than six weeks, and no date. Call today."
+    },
+    {
+     "text": "Greg Lowe, skin doctor: visit booked August 27, patient told",
+     "bad": false,
+     "why": "It’s moving. Check after the 27th."
+    },
+    {
+     "text": "Tia Brooks, eye doctor: seen July 20, no report back",
+     "bad": true,
+     "why": "The doctor still doesn’t know what they found."
+    },
+    {
+     "text": "Sam Ruiz, physical therapy: report back, read by Dr. Sosa",
+     "bad": false,
+     "why": "Closed."
+    },
+    {
+     "text": "Ed Novak, surgeon: approval runs out Monday, no date yet",
+     "bad": true,
+     "why": "On Monday, the yes turns into a no."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Who says it?",
+   "prompt": "Match each thing to where it comes from.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "A referral",
+     "right": "The doctor"
+    },
+    {
+     "left": "A prior authorization",
+     "right": "The insurance plan"
+    },
+    {
+     "left": "How to get ready for a test",
+     "right": "The order, or the place that does the test"
+    },
+    {
+     "left": "An answer about a morning pill",
+     "right": "The nurse"
+    },
+    {
+     "left": "The side: left or right",
+     "right": "The order. If it’s missing, ask for it"
+    }
+   ],
+   "why": "You pass things on exactly. You don’t make them up."
+  },
+  {
+   "type": "write",
+   "title": "Get Rosa ready",
+   "prompt": "Write to Rosa Medina. The MRI’s on Thursday, August 27, at 9:00 AM, at Lakeside Imaging. She should come at 8:40. The order says loose clothes and no metal. Ask her to call with questions. Don’t put the reason in the message.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Gives the day, the date and the time",
+     "points": 7,
+     "keywords": [
+      "thursday",
+      "august 27",
+      "9:00"
+     ]
+    },
+    {
+     "criterion": "Gives the place, and when to arrive",
+     "points": 5,
+     "keywords": [
+      "lakeside",
+      "8:40"
+     ]
+    },
+    {
+     "criterion": "Says how to get ready, in plain words",
+     "points": 8,
+     "keywords": [
+      "loose",
+      "metal",
+      "jewelry",
+      "clothes"
+     ]
+    }
+   ],
+   "model": "Hello Rosa, your test is on Thursday, August 27, at 9:00 AM, at Lakeside Imaging. Please come at 8:40. Wear loose clothes, and leave anything metal at home, like jewelry. Bring your insurance card and a photo ID. If you have any questions, or something at home makes this difficult, please call us and we’ll help. Front office, Cedar Street"
+  }
+ ],
+ "lesson": "medical-va-05-scheduler-referrals",
+ "pass": 80
+}
