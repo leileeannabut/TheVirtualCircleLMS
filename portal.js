@@ -81,11 +81,12 @@ function submitRegistration() {
             // A trainee is let in straight away (status 'Approved'): there is no approval to wait for. Only a sign-up
             // the server held back is checked by an administrator first ('Pending').
             const ready = data.status !== 'Pending';
-            const loginPage = '/trainee-login.html';
+            const loginPage = '/trainee-login.html' + location.search;   // (?next= and a referral go along)
+            if (window.VCJoin) VCJoin.remember();
             if (data.signedIn && data.user) {   // signed in already: straight to the Training Hub, where lesson 1 is waiting
                 setSession(data.user);
                 say('success', "Your account is ready. Opening your first lesson page...");
-                setTimeout(() => { window.location.href = '/programs.html'; }, 900);
+                setTimeout(() => { window.location.href = (window.VCJoin && VCJoin.next()) || '/programs.html'; }, 900);
             } else if (ready) {
                 say('success', "Your account is ready. Sign in now with the username and password you just chose. Taking you to the sign-in page...");
                 showToast("Your account is ready. You can sign in now.", 'success');
@@ -198,10 +199,9 @@ function attemptLogin(switched) {
             // CM Training dashboard is just one entry a trainee clicks
             // into from there, not the only destination this login serves.
             // ?next= : the page they asked for before signing in (Virtual Circle Training Hub sends visitors here).
-            let next = '/programs.html';
-            // (a page on this site only, its query kept: a simulator a course opened, e.g. /simulators/gcal.html?program=FT&track=activity)
-            try { const n = new URLSearchParams(location.search).get('next'); const u = n ? new URL(n, location.origin) : null;
-                if (u && /^\/(?![\/\\])/.test(n) && !/[\u0000-\u001f\u007f\\]/.test(n) && u.origin === location.origin && !/^\/[\/\\]/.test(u.pathname)) next = u.pathname + u.search; } catch (e) { /* the Directory then */ }
+            // (a page on this site only, its query kept: join.js)
+            const next = (window.VCJoin && VCJoin.next()) || '/programs.html';
+            if (window.VCJoin) VCJoin.remember();
             setTimeout(() => {
                 window.location.href = next;
             }, 900);

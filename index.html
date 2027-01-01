@@ -745,12 +745,13 @@
 <!-- 📈 the sales funnel (funnel.js): this visit counts once as "landing"; the quiz link keeps the ad's ?ref= / utm_* tags -->
 <script src="/funnel.js" data-step="landing"></script>
 <script>(function () { const a = document.getElementById('lp-quiz'); if (a && window.VCFunnel) a.href = VCFunnel.carry('/start.html'); })();</script>
+<script src="/join.js"></script>
 <script>
 // Log In or Log Out in the header, from who is signed in on this browser (the cookie, via /api/me).
 // The 🧭 Blueprint menu is not here: the Platform Blueprint and the program and tool decks all open
 // from Virtual Circle Training Hub's own bar (portal-nav.js), and nowhere else.
 fetch('/api/me', { credentials: 'include', cache: 'no-store' }).then(r => r.json()).then(d => {
-    if (!d || !d.success) return;
+    if (!d || !d.success) { if (window.VCJoin) VCJoin.links(); return; }   // nobody signed in: the buttons open sign-up (join.js)
     document.getElementById('pill-login').hidden = true;
     document.getElementById('pill-logout').hidden = false;
 }).catch(() => {});

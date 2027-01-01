@@ -49,7 +49,8 @@
             <div class="role-badge" data-role-badge>✨ New Account</div>
             <div id="auth-form-content">
                 <h2>Create Your Account</h2>
-                <p class="sub">Fill this in once. Your trainee account is ready as soon as you submit it, and you sign in right after.</p>
+                <p class="sub"><b>Free. No card needed.</b> Your account is ready as soon as you submit this, and the free lessons are open straight away.</p>
+                <div class="auth-switch" style="margin:0 0 16px;text-align:left">Already have an account? <a href="/trainee-login.html">Log in</a></div>
 
                 <div id="auth-register-msg" class="auth-msg"></div>
 
@@ -80,7 +81,6 @@
                 <!-- Cloudflare's "I am human" box. Empty and hidden unless it is switched on (portal.js asks GET /api/register). -->
                 <div id="reg-turnstile" style="display:none;margin:4px 0 14px;"></div>
                 <button class="auth-submit" onclick="submitRegistration()">Create My Account</button>
-                <div class="auth-switch">Already have an account? <a href="/trainee-login.html">Log in</a></div>
             </div>
 
             <div id="auth-locked-notice" style="display:none">
@@ -101,7 +101,8 @@
 </script>
 <script src="/portal-nav.js"></script>
 <script src="app.js"></script>
-<script src="portal.js?v=20261218"></script>
+<script src="/join.js"></script>
+<script src="portal.js?v=20270101"></script>
 <script src="/promo.js"></script>
 <!-- 📈 the sales funnel (funnel.js): "register_view" here; "registered" once a trainee's account is made (portal.js) -->
 <script src="/funnel.js" data-step="register_view"></script>

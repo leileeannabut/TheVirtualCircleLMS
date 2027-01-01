@@ -240,6 +240,10 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
         run: node --no-warnings .github/scripts/visitors.mjs && node .github/scripts/visitors-ui.cjs
+      - name: A new visitor's buttons open sign-up, not the sign-in page, and what they pressed opens after it
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/join-ui.cjs
       - name: Email practice opens where the step needs it (?email= a scenario, ?inbox= an inbox)
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
