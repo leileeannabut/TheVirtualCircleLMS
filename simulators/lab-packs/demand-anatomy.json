@@ -1,7 +1,7 @@
 {
  "title": "Draft the Demand Sections",
  "skill": "Demand letter anatomy, documents, tone and damages",
- "minutes": 20,
+ "minutes": 25,
  "brief": "You're drafting the demand for Jane Rivera (DOL 09/03/2026), rear-ended by Kevin Tran, insured by Atlas Mutual (BI limit $50,000).",
  "tasks": [
   {
@@ -137,6 +137,67 @@
       "20544.91"
      ],
      "why": "13,970 + 3,500 + 2,960 + 114.91."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Section nine",
+   "prompt": "The client said: “I sit on the stairs, and Theo holds my sleeve. It takes eleven minutes.” Her record says: no lifting over 10 pounds. Mark every line that can't stay.",
+   "points": 10,
+   "segments": [
+    {
+     "text": "Her son weighs 31 pounds, and she was told not to lift more than 10 (p. 71).",
+     "bad": false,
+     "why": "A fact, and its page."
+    },
+    {
+     "text": "She struggles bravely every single day.",
+     "bad": true,
+     "why": "Nobody can check it, and she didn't say it."
+    },
+    {
+     "text": "They live on the second floor. The stairs take eleven minutes now (Ex. 10).",
+     "bad": false,
+     "why": "Her own words, and something you can count."
+    },
+    {
+     "text": "She can no longer cook, clean or sleep.",
+     "bad": true,
+     "why": "She never said that. Don't add to her life."
+    },
+    {
+     "text": "Her son holds her sleeve (Ex. 10).",
+     "bad": false,
+     "why": "Small, and true."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The first line",
+   "prompt": "The letter goes to the client's OWN insurer, because the other driver had no insurance. Which line's right?",
+   "points": 8,
+   "options": [
+    {
+     "text": "“Mr. Kerr had no insurance on June 9, 2026 (Ex. 2). Ms. Cole claims under her own UM coverage (Ex. 9).”",
+     "best": true,
+     "feedback": "It proves the extra thing, and it names her policy."
+    },
+    {
+     "text": "“Your insured caused this crash, and you must pay.”",
+     "best": false,
+     "feedback": "Their insured is our client now."
+    },
+    {
+     "text": "“We hope that you'll look after a loyal customer.”",
+     "best": false,
+     "feedback": "It's friendly, and it asks for nothing."
+    },
+    {
+     "text": "“Mr. Kerr must pay Ms. Cole for her injuries.”",
+     "best": false,
+     "feedback": "He's got no insurance, and he isn't reading this."
     }
    ]
   },

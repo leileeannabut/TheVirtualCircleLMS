@@ -1,7 +1,7 @@
 {
  "title": "Medicare and Medicaid Liens",
  "skill": "Medicare, Medicaid, collateral source and dual eligibility",
- "minutes": 20,
+ "minutes": 28,
  "brief": "You handle government liens at a PI firm. Client Robert Hayes, 70, was hurt in a crash on 05/10/2026. The attorney confirms which state rules apply.",
  "tasks": [
   {
@@ -130,6 +130,75 @@
      "text": "Wait for them to contact you",
      "best": false,
      "feedback": "Open them early."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Medicare's share of the fee",
+   "prompt": "Work out what Medicare wants back.",
+   "points": 12,
+   "source": {
+    "title": "Rosa Lindqvist",
+    "text": "Settlement: $50,000\nAttorney's fee: $16,666.67 · Costs: $1,333.33\nMedicare's list: $6,800, and two lines came off: $210 and $390"
+   },
+   "fields": [
+    {
+     "label": "Medicare's amount after the dispute ($)",
+     "kind": "money",
+     "accept": [
+      "6200"
+     ],
+     "why": "6,800 − 210 − 390."
+    },
+    {
+     "label": "Fee and costs, as a percentage of the settlement (%)",
+     "kind": "number",
+     "accept": [
+      "36"
+     ],
+     "why": "18,000 ÷ 50,000."
+    },
+    {
+     "label": "What Medicare wants back ($)",
+     "kind": "money",
+     "accept": [
+      "3968"
+     ],
+     "why": "6,200 − 36% of 6,200."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "The hospital and the Medicare patient",
+   "prompt": "A hospital treated a Medicare patient 14 months ago, and it never billed Medicare. There's no settlement yet. Mark every sentence that's wrong.",
+   "points": 10,
+   "segments": [
+    {
+     "text": "“The time to bill Medicare is over.”",
+     "bad": false,
+     "why": "It's 12 months from the visit."
+    },
+    {
+     "text": "“The patient has to pay the full $900 herself.”",
+     "bad": true,
+     "why": "Mostly it can't bill her, except for her usual share."
+    },
+    {
+     "text": "“The hospital's lost every right to the settlement, for certain.”",
+     "bad": true,
+     "why": "Medicare's manual says that a lien may still stand, if the state allows it."
+    },
+    {
+     "text": "“The attorney should see this letter today.”",
+     "bad": false,
+     "why": "Yes. With both dates on it."
+    },
+    {
+     "text": "“Medicare will pay it now, if we ask nicely.”",
+     "bad": true,
+     "why": "It's too late to bill it."
     }
    ]
   },

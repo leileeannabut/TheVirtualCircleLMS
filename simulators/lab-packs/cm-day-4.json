@@ -1,7 +1,7 @@
 {
  "title": "The Side Processes",
  "skill": "Property damage, medical chronologies, subrogation and lost wages",
- "minutes": 20,
+ "minutes": 25,
  "brief": "You're the case manager for Rosa Diaz, rear-ended on 09/03/2026 in Dallas. All figures are examples.",
  "tasks": [
   {
@@ -150,6 +150,42 @@
     }
    ],
    "why": "The source affects the paperwork and the timing."
+  },
+  {
+   "type": "fields",
+   "title": "Ben's total loss",
+   "prompt": "Work out what Ben gets.",
+   "points": 12,
+   "source": {
+    "title": "The offer",
+    "text": "Value of the car: $10,600\nSales tax: 8%\nTitle and fees: $48\nLoan still owed to the bank: $7,350"
+   },
+   "fields": [
+    {
+     "label": "Sales tax ($)",
+     "kind": "money",
+     "accept": [
+      "848"
+     ],
+     "why": "8% of 10,600."
+    },
+    {
+     "label": "Total offer ($)",
+     "kind": "money",
+     "accept": [
+      "11496"
+     ],
+     "why": "10,600 + 848 + 48."
+    },
+    {
+     "label": "Ben gets, after the bank ($)",
+     "kind": "money",
+     "accept": [
+      "4146"
+     ],
+     "why": "11,496 − 7,350."
+    }
+   ]
   },
   {
    "type": "write",

@@ -1,7 +1,7 @@
 {
  "title": "Your First Client File",
  "skill": "The case management roadmap, client-centered care and documentation",
- "minutes": 20,
+ "minutes": 25,
  "brief": "You're the case manager at Lone Star Injury Law in Dallas, Texas (Central time). Your new client, Rosa Diaz, was rear-ended on 09/03/2026.",
  "tasks": [
   {
@@ -154,6 +154,62 @@
      "text": "\"Don't accept the adjuster's offer.\"",
      "bucket": 1,
      "why": "Legal advice; the attorney advises."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Four messages",
+   "prompt": "It's 8:30 AM. Put these in the order that you'd handle them.",
+   "points": 12,
+   "steps": [
+    "A client writes that her arm has gone numb since last night",
+    "A case has 9 days left to file, and nothing's been filed",
+    "An adjuster asks for a recorded statement by noon",
+    "A clinic sends an updated bill"
+   ],
+   "why": "People first, then the clock, then the other side, then paper."
+  },
+  {
+   "type": "sort",
+   "title": "Yours, or not?",
+   "prompt": "Six clients ask you something. Who answers?",
+   "points": 14,
+   "buckets": [
+    "You can answer",
+    "The attorney",
+    "The doctor"
+   ],
+   "items": [
+    {
+     "text": "“When's my next therapy visit?”",
+     "bucket": 0,
+     "why": "It's a fact, and it's in the calendar."
+    },
+    {
+     "text": "“Is $8,000 a good offer?”",
+     "bucket": 1,
+     "why": "Value is the attorney's."
+    },
+    {
+     "text": "“Can I stop taking the pills?”",
+     "bucket": 2,
+     "why": "Only the doctor changes treatment."
+    },
+    {
+     "text": "“Have you asked for my ER records?”",
+     "bucket": 0,
+     "why": "That's a status update."
+    },
+    {
+     "text": "“An adjuster wants to record me. Should I?”",
+     "bucket": 1,
+     "why": "The attorney decides about statements."
+    },
+    {
+     "text": "“Do I need surgery?”",
+     "bucket": 2,
+     "why": "That's medical advice."
     }
    ]
   },

@@ -1,7 +1,7 @@
 {
  "title": "Set Up and Review the Lien",
  "skill": "HI subro setup, ledgers, removals and final liens",
- "minutes": 20,
+ "minutes": 28,
  "brief": "You handle HI subrogation for Jane Rivera (DOL 09/03/2026), insured by BlueCross. Figures are examples.",
  "tasks": [
   {
@@ -119,6 +119,63 @@
       "2688"
      ],
      "why": "$6,720 − $4,032."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Which letter?",
+   "prompt": "Match what you've found with what you send.",
+   "points": 10,
+   "pairs": [
+    {
+     "left": "The plan doesn't know that we represent her",
+     "right": "Letter of representation, with the HIPAA form"
+    },
+    {
+     "left": "They want the other driver's policy number, and the attorney says no",
+     "right": "Lien protection letter"
+    },
+    {
+     "left": "A bill shows that the plan paid, and it isn't on the list",
+     "right": "Abundance letter, if the attorney agrees"
+    },
+    {
+     "left": "A line from before the crash",
+     "right": "Request for removal"
+    },
+    {
+     "left": "The hospital's billing her, and not the plan",
+     "right": "Billing letter, with the card"
+    }
+   ],
+   "why": "Four letters to the plan, and one to the hospital. Pick it first, and then write."
+  },
+  {
+   "type": "fields",
+   "title": "From current to final",
+   "prompt": "Work out the final amount, and how long it's good for.",
+   "points": 10,
+   "source": {
+    "title": "Paul Reed, BC-60114",
+    "text": "Current amount on March 3: $6,520\nNew: one doctor's visit at $155, two therapy visits at $85 each\nFinal letter dated June 8, 2027. “Valid for 60 days.”"
+   },
+   "fields": [
+    {
+     "label": "Final amount ($)",
+     "kind": "money",
+     "accept": [
+      "6845"
+     ],
+     "why": "6,520 + 155 + 170."
+    },
+    {
+     "label": "Last day that it's good (YYYY-MM-DD)",
+     "kind": "text",
+     "accept": [
+      "2027-08-07"
+     ],
+     "why": "22 days left in June, 31 in July, and 7 more."
     }
    ]
   },

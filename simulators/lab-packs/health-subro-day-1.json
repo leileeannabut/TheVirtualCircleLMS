@@ -1,7 +1,7 @@
 {
  "title": "Open Subrogation",
  "skill": "Identifying and opening health insurance subrogation",
- "minutes": 15,
+ "minutes": 25,
  "brief": "You handle health insurance subrogation for Jane Rivera, rear-ended on 09/03/2026. She has employer health insurance through BlueCross.",
  "tasks": [
   {
@@ -146,6 +146,67 @@
      "text": "The firm's settlement strategy",
      "bucket": 1,
      "why": "Never shared."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Count the last day",
+   "prompt": "Use a calendar or a date tool. Don't count the day of the visit.",
+   "points": 10,
+   "source": {
+    "title": "From the file",
+    "text": "Visit 1: August 15, 2026. The plan's limit: 180 days.\nVisit 2: October 1, 2026. The plan's limit: 90 days."
+   },
+   "fields": [
+    {
+     "label": "Last day to bill visit 1 (YYYY-MM-DD)",
+     "kind": "text",
+     "accept": [
+      "2027-02-11"
+     ],
+     "why": "16 days left in August, then count to February 11."
+    },
+    {
+     "label": "Last day to bill visit 2 (YYYY-MM-DD)",
+     "kind": "text",
+     "accept": [
+      "2026-12-30"
+     ],
+     "why": "30 in October, 30 in November, 30 in December."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Who heard that?",
+   "prompt": "Mark everything that gives away a client's health information.",
+   "points": 10,
+   "segments": [
+    {
+     "text": "“I'm on a call until three. Can I ring you back?”",
+     "bad": false,
+     "why": "Nothing about anybody."
+    },
+    {
+     "text": "In the elevator: “Did you see the crane driver's X-ray?”",
+     "bad": true,
+     "why": "No name, and people can still work it out."
+    },
+    {
+     "text": "To the attorney, in her office: “Ms. Rivera's MRI is in.”",
+     "bad": false,
+     "why": "She's on the case, and the door's closed."
+    },
+    {
+     "text": "A photo of your new desk online, with an open file on it.",
+     "bad": true,
+     "why": "Zoom in, and you can read it."
+    },
+    {
+     "text": "To a caller: “Yes, she's a client, but I can't say more.”",
+     "bad": true,
+     "why": "You've just said that she's a client."
     }
    ]
   },

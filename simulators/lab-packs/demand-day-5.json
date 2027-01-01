@@ -1,7 +1,7 @@
 {
  "title": "Send, Track and Close",
  "skill": "Sending demands, deadlines, responses, releases and closing",
- "minutes": 25,
+ "minutes": 28,
  "brief": "You're the demand specialist on Jane Rivera v. Atlas Mutual (Claim AM-77812). The adjuster is Ms. Lin.",
  "tasks": [
   {
@@ -22,14 +22,14 @@
   {
    "type": "fields",
    "title": "The deadline",
-   "prompt": "The letter gives 30 days from delivery. Delivery was Thursday 03/05/2026.",
+   "prompt": "The letter gives 30 days from delivery. Delivery was Thursday 03/04/2027.",
    "points": 12,
    "fields": [
     {
      "label": "Response deadline (YYYY-MM-DD)",
      "kind": "date",
      "accept": [
-      "2026-04-04"
+      "2027-04-03"
      ],
      "why": "30 days after March 5."
     },
@@ -37,9 +37,9 @@
      "label": "14-day reminder (YYYY-MM-DD)",
      "kind": "date",
      "accept": [
-      "2026-03-21"
+      "2027-03-20"
      ],
-     "why": "14 days before April 4."
+     "why": "14 days before April 3."
     }
    ]
   },
@@ -154,13 +154,49 @@
    "why": "Terms, release, funds, liens, disbursement, closing."
   },
   {
+   "type": "fields",
+   "title": "Take the offer apart",
+   "prompt": "The insurer explains its number. Work it out.",
+   "points": 12,
+   "source": {
+    "title": "Their letter",
+    "text": "You sent bills of $10,855.\nNot accepted: 10 therapy visits at $140 each, and the MRI at $1,900.\nLost pay accepted: $1,440\nPain: $3,400"
+   },
+   "fields": [
+    {
+     "label": "Value of the 10 visits ($)",
+     "kind": "money",
+     "accept": [
+      "1400"
+     ],
+     "why": "10 × 140."
+    },
+    {
+     "label": "Bills that they accept ($)",
+     "kind": "money",
+     "accept": [
+      "7555"
+     ],
+     "why": "10,855 − 1,400 − 1,900."
+    },
+    {
+     "label": "The whole offer ($)",
+     "kind": "money",
+     "accept": [
+      "12395"
+     ],
+     "why": "7,555 + 1,440 + 3,400."
+    }
+   ]
+  },
+  {
    "type": "write",
    "title": "Confirm the extension",
-   "prompt": "The attorney approved extending the deadline to Friday, April 17, 2026. Write the confirmation email to Ms. Lin.",
+   "prompt": "The attorney approved extending the deadline to Friday, April 16, 2027. Write the confirmation email to Ms. Lin.",
    "points": 24,
    "minWords": 30,
    "context": "Claim AM-77812, client Jane Rivera. Thank her for the call; confirm the new date; offer help with anything else needed.",
-   "model": "Hi Ms. Lin, thank you for the call today. As discussed, our office agrees to extend the response deadline on the Jane Rivera demand (Claim AM-77812) to Friday, April 17, 2026. Please let me know if anything else is needed for your review.",
+   "model": "Hi Ms. Lin, thank you for the call today. As discussed, our office agrees to extend the response deadline on the Jane Rivera demand (Claim AM-77812) to Friday, April 16, 2027. Please let me know if anything else is needed for your review.",
    "rubric": [
     {
      "criterion": "Thanks her and references the call",
@@ -182,8 +218,8 @@
      "criterion": "States the new deadline exactly",
      "points": 8,
      "keywords": [
-      "april 17",
-      "04/17"
+      "april 16",
+      "04/16"
      ]
     },
     {

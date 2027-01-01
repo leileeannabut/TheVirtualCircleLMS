@@ -1,7 +1,7 @@
 {
  "title": "The Litigation Desk",
  "skill": "Service, deadlines, discovery, depositions and file maintenance",
- "minutes": 25,
+ "minutes": 30,
  "brief": "You're the case manager on Davies v. Northline Freight, now in litigation. Attorney: Ms. Hale. Deadline rules here are examples; the attorney confirms the real ones.",
  "tasks": [
   {
@@ -182,6 +182,39 @@
      "text": "$2,000",
      "best": false,
      "feedback": "That's the difference, not the award."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Read the service log",
+   "prompt": "A judge will read this log. Mark every line that wouldn't help.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "03/05, 10:05 AM · 14 Elm St · no answer, gray Honda in the drive",
+     "bad": false,
+     "why": "Date, time, place, and what was seen."
+    },
+    {
+     "text": "Tried again a few days later. Same thing.",
+     "bad": true,
+     "why": "No date, no time, no place."
+    },
+    {
+     "text": "03/11, 10:00 AM · 14 Elm St · mail has been taken in since the last visit",
+     "bad": false,
+     "why": "A fact that shows somebody lives there."
+    },
+    {
+     "text": "He's obviously hiding from us.",
+     "bad": true,
+     "why": "That's a feeling, not a fact."
+    },
+    {
+     "text": "03/20, 6:04 AM · handed to Edward Webb in person, at the door",
+     "bad": false,
+     "why": "Who, when, where and how."
     }
    ]
   },

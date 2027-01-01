@@ -1,8 +1,8 @@
 {
  "title": "Audit, Negotiate, Settle",
  "skill": "Pre-demand audits, PIP set-offs, bracketing and settlement math",
- "minutes": 25,
- "brief": "You're the case manager on John Doe v. Apex Delivery. An Apex truck ran a red light on 09/03/2026. John treated for 5 months. The attorney is Ms. Hale.",
+ "minutes": 30,
+ "brief": "You're the case manager on John Doe v. Apex Delivery. An Apex truck ran a red light on 10/01/2026. John had one hole in his treatment, at the start. The attorney is Ms. Hale.",
  "tasks": [
   {
    "type": "spot",
@@ -11,19 +11,19 @@
    "points": 14,
    "segments": [
     {
-     "text": "ER visit on 09/03/2026, the day of the crash",
+     "text": "ER visit on 10/01/2026, the day of the crash",
      "bad": false,
      "why": "Prompt treatment helps."
     },
     {
-     "text": "No treatment from 10/01 to 10/15",
+     "text": "No treatment from 10/02 to 10/14",
      "bad": true,
-     "why": "A 14-day gap: explain it."
+     "why": "Nearly two weeks with nothing: explain it."
     },
     {
      "text": "2018 records show a lower back strain",
      "bad": true,
-     "why": "Pre-existing condition argument; get the doctor's aggravation opinion."
+     "why": "Pre-existing condition argument; get the doctor's opinion on what's worse now."
     },
     {
      "text": "MRI on 10/20 shows an L4-L5 herniation",
@@ -33,12 +33,17 @@
     {
      "text": "Police report lists the date of loss as 09/30",
      "bad": true,
-     "why": "Date mismatch: get it amended or explained."
+     "why": "Date mismatch: get it corrected or explained."
     },
     {
      "text": "Orthopedist recommends injections",
      "bad": false,
      "why": "Supports future care."
+    },
+    {
+     "text": "The demand's total is $41,400, but the bills add up to $40,900",
+     "bad": true,
+     "why": "Add them yourself. A wrong total makes every other number look wrong."
     }
    ]
   },
@@ -186,54 +191,80 @@
    ]
   },
   {
+   "type": "choose",
+   "title": "It's 4:55 PM",
+   "prompt": "The adjuster emails: “$55,000. Sign in five minutes, or the offer's gone.” What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Forward it to the attorney now, and reply: “Received. Ms. Hale will answer you. Nothing will be signed today.”",
+     "best": true,
+     "feedback": "It reaches the person who can act, and you promised nothing."
+    },
+    {
+     "text": "Call John, and help him sign quickly.",
+     "best": false,
+     "feedback": "The attorney explains an offer first. Pressure isn't a reason to skip that."
+    },
+    {
+     "text": "Say no. It's an insult.",
+     "best": false,
+     "feedback": "It's the client's decision, with the attorney's advice."
+    },
+    {
+     "text": "Ignore it. They always say that.",
+     "best": false,
+     "feedback": "Every offer has to reach the attorney and the client."
+    }
+   ]
+  },
+  {
    "type": "write",
    "title": "Explain the gap",
    "prompt": "Write the short paragraph for the demand explaining John's treatment gap.",
    "points": 24,
    "minWords": 35,
-   "context": "From 10/01 to 10/15, John's car was in the repair shop after the crash and he had no other way to get to PT. The therapist's 10/16 note records ongoing pain. He resumed PT on 10/16 and treated consistently through 01/31/2027. Facts only.",
-   "model": "Mr. Doe's physical therapy paused from October 1 to October 15, 2026, because his only vehicle was in the repair shop for crash damage and he had no other transportation. He resumed therapy on October 16; his therapist's note that day documents ongoing pain. He then treated consistently through January 31, 2027.",
+   "context": "ER on 10/01/2026. No treatment until 10/15. Dr. Lim's note of 10/15 (page 6): since the crash he couldn't get into a car, hardly slept, and didn't answer the phone; he walked to the visit with his sister; neck and back pain ongoing. From 10/15, he was treated every week through 12/30/2026. Facts only.",
+   "model": "After the ER visit on October 1, 2026, Mr. Doe had no treatment until October 15. Dr. Lim's note of October 15 (page 6) records that since the crash he could not get into a car and was hardly sleeping, and that he walked to the visit with his sister. The same note documents ongoing neck and back pain. He was then treated every week through December 30, 2026.",
    "rubric": [
     {
      "criterion": "States the gap dates",
      "points": 6,
      "keywords": [
       "october 1",
-      "10/01",
       "october 15",
+      "10/01",
       "10/15"
      ]
     },
     {
-     "criterion": "Gives the reason (car in repair, no transport)",
+     "criterion": "Gives the reason (couldn't get into a car, not sleeping)",
      "points": 6,
      "keywords": [
-      "repair",
-      "vehicle",
       "car",
-      "transportation",
-      "ride"
+      "sleep",
+      "walked",
+      "sister"
      ]
     },
     {
-     "criterion": "Cites the therapist's note of ongoing pain",
+     "criterion": "Cites the doctor's note of ongoing pain",
      "points": 6,
      "keywords": [
-      "therapist",
       "note",
-      "ongoing pain",
-      "10/16",
-      "october 16"
+      "page 6",
+      "pain",
+      "dr. lim"
      ]
     },
     {
      "criterion": "Shows consistent treatment after",
      "points": 6,
      "keywords": [
-      "consistently",
-      "resumed",
-      "january 31",
-      "01/31"
+      "every week",
+      "december 30",
+      "12/30",
+      "treated"
      ]
     }
    ]

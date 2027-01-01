@@ -1,7 +1,7 @@
 {
  "title": "Injuries in the Records",
  "skill": "Common MVA injuries, tests and treatment paths",
- "minutes": 15,
+ "minutes": 20,
  "brief": "You're a medical summary writer reviewing records for a rear-end collision client.",
  "tasks": [
   {
@@ -149,6 +149,67 @@
      "text": "The patient's favorite TV show",
      "bucket": 1,
      "why": "Irrelevant."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Did it come from the page?",
+   "prompt": "The MRI says: “C5-C6 disc bulge, mild. Multilevel degenerative changes. No cord compression.” Mark every line that the page doesn't support.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "C5-C6 disc bulge, mild",
+     "bad": false,
+     "why": "Word for word."
+    },
+    {
+     "text": "Severe neck injury from the crash",
+     "bad": true,
+     "why": "“Severe” and “from the crash” aren't on the page."
+    },
+    {
+     "text": "C5-C6 herniation",
+     "bad": true,
+     "why": "The page says bulge."
+    },
+    {
+     "text": "Multilevel degenerative changes",
+     "bad": false,
+     "why": "It isn't helpful, and it's on the page. Copy it."
+    },
+    {
+     "text": "No cord compression",
+     "bad": false,
+     "why": "Copied."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "My knee, by the way",
+   "prompt": "On the phone, the client says that her right knee hurts on the stairs. It isn't in any record. What do you do?",
+   "points": 10,
+   "options": [
+    {
+     "text": "Write a dated note of what she said, suggest that she tells her doctor, and tell the attorney",
+     "best": true,
+     "feedback": "It's recorded, she gets help, and the summary stays honest."
+    },
+    {
+     "text": "Add “right knee injury” to the medical summary",
+     "best": false,
+     "feedback": "The summary comes from records, and there isn't one yet."
+    },
+    {
+     "text": "Tell her that it's probably from the dashboard",
+     "best": false,
+     "feedback": "That's a diagnosis, and now it's in her head."
+    },
+    {
+     "text": "Wait, and see if it turns up in the records",
+     "best": false,
+     "feedback": "If nobody tells the doctor, it never will."
     }
    ]
   },

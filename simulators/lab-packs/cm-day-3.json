@@ -1,7 +1,7 @@
 {
  "title": "UM, Liens and the Net",
  "skill": "UM/UIM claims, liens, reductions and net sheets",
- "minutes": 25,
+ "minutes": 30,
  "brief": "You're the case manager on John Doe v. Apex Delivery. All figures are examples; the attorney confirms which rules apply.",
  "tasks": [
   {
@@ -119,17 +119,17 @@
    "points": 14,
    "segments": [
     {
-     "text": "09/03/2026 · ER visit, level 4 · $2,900",
+     "text": "10/01/2026 · ER visit, level 4 · $2,900",
      "bad": false,
      "why": "Matches the records."
     },
     {
-     "text": "09/03/2026 · CT scan, head · $1,950",
+     "text": "10/01/2026 · CT scan, head · $1,950",
      "bad": false,
      "why": "In the records."
     },
     {
-     "text": "09/03/2026 · CT scan, head · $1,950",
+     "text": "10/01/2026 · CT scan, head · $1,950",
      "bad": true,
      "why": "Duplicate charge."
     },
@@ -139,7 +139,7 @@
      "why": "Before the accident; not related."
     },
     {
-     "text": "09/04/2026 · Pharmacy, muscle relaxant · $85",
+     "text": "10/02/2026 · Pharmacy, muscle relaxant · $85",
      "bad": false,
      "why": "Prescribed in the ER."
     }
@@ -178,6 +178,50 @@
       "45416.67"
      ],
      "why": "$85,000 − $28,333.33 − $1,450 − $9,800."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Share it fairly",
+   "prompt": "The attorney says these three share what's left, pro rata.",
+   "points": 14,
+   "source": {
+    "title": "Numbers",
+    "text": "Left for the clinics: $9,000\nHospital billed: $8,000\nSurgeon billed: $4,000\nTherapy billed: $3,000"
+   },
+   "fields": [
+    {
+     "label": "Total billed ($)",
+     "kind": "money",
+     "accept": [
+      "15000"
+     ],
+     "why": "8,000 + 4,000 + 3,000."
+    },
+    {
+     "label": "Each clinic's share (%)",
+     "kind": "number",
+     "accept": [
+      "60"
+     ],
+     "why": "9,000 ÷ 15,000 = 60%."
+    },
+    {
+     "label": "Offer to the hospital ($)",
+     "kind": "money",
+     "accept": [
+      "4800"
+     ],
+     "why": "60% of 8,000."
+    },
+    {
+     "label": "Offer to therapy ($)",
+     "kind": "money",
+     "accept": [
+      "1800"
+     ],
+     "why": "60% of 3,000."
     }
    ]
   },

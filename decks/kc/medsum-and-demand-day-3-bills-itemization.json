@@ -15,15 +15,15 @@
   },
   {
    "id": "q2",
-   "q": "What does a CPT code describe?",
+   "q": "You need the CPT codes. What do you ask the clinic for?",
    "options": [
-    "A diagnosis",
-    "A procedure or service performed",
-    "The provider's license and specialty",
-    "A lien"
+    "A statement with the balance that's due",
+    "The itemized bill, or the CMS-1500 or UB-04 form",
+    "A receipt for the last payment",
+    "A letter that says how much treatment cost"
    ],
    "answer": 1,
-   "why": "ICD-10 codes describe diagnoses."
+   "why": "A statement only shows what's owed. The itemized bill and the two forms have the codes."
   },
   {
    "id": "q3",
@@ -39,15 +39,15 @@
   },
   {
    "id": "q4",
-   "q": "A bill has the same charge twice on one date. You…",
+   "q": "The same code's on a therapy bill twice, on one date. What do you do first?",
    "options": [
-    "Include both",
-    "Flag it as a possible duplicate",
-    "Delete the bill",
-    "Ignore it"
+    "Cross one of them out",
+    "Check the note, and then ask the clinic",
+    "Leave both in, since it's on the bill",
+    "Take the whole visit out of the table"
    ],
    "answer": 1,
-   "why": "Duplicates inflate totals and hurt credibility."
+   "why": "It may be two units, or a mistake. You don't change a bill. You ask, and write down that you asked."
   },
   {
    "id": "q5",
@@ -63,15 +63,15 @@
   },
   {
    "id": "q6",
-   "q": "Under the multiplier method, $10,000 in bills × 2 equals…",
+   "q": "There's one bill for an ER visit: the hospital's. The record names a doctor's group, and a radiology company. What now?",
    "options": [
-    "$12,000",
-    "$20,000",
-    "$5,000",
-    "$10,002"
+    "Nothing. The hospital's bill covers everybody",
+    "Ask both of them for their own bills",
+    "Add a fair amount for each of them",
+    "Write that the visit had no other costs"
    ],
    "answer": 1,
-   "why": "Bills times the multiplier."
+   "why": "One ER visit often makes three or four bills, each from a different company."
   },
   {
    "id": "q7",
@@ -87,15 +87,15 @@
   },
   {
    "id": "q8",
-   "q": "Which is a non-economic damage?",
+   "q": "The offer's $30,000. The fee's $9,900, costs are $100, and $10,000 is still owed. What would the client take home?",
    "options": [
-    "Lost wages",
-    "Pain and suffering",
-    "The hospital's bills",
-    "Mileage"
+    "$20,000",
+    "$10,000",
+    "$30,000",
+    "$19,900"
    ],
    "answer": 1,
-   "why": "Not tied to a receipt."
+   "why": "30,000 − 9,900 − 100 − 10,000. That's the net, and it's the number that matters to the client."
   },
   {
    "id": "q9",

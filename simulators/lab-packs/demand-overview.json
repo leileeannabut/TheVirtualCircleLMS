@@ -1,7 +1,7 @@
 {
  "title": "Build the Demand",
  "skill": "BI vs UM/UIM, letter structure, records workflow and tone",
- "minutes": 20,
+ "minutes": 27,
  "brief": "You're a demand specialist. Client: Jane Rivera, rear-ended on 09/03/2026 by Kevin Tran on Elm St.; Mr. Tran was cited for following too closely.",
  "tasks": [
   {
@@ -128,6 +128,84 @@
      "text": "Close the file",
      "best": false,
      "feedback": "The claim is still open."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Read the two policies",
+   "prompt": "Answer from the two pages. The losses come to about $90,000.",
+   "points": 12,
+   "source": {
+    "title": "Two policies",
+    "text": "Mr. Tran (at fault): BI $25,000 / $50,000\nMs. Cole (our client): BI $50,000 / $100,000 · UM/UIM $100,000 / $300,000 · MedPay $2,500"
+   },
+   "fields": [
+    {
+     "label": "The most that his policy can pay her ($)",
+     "kind": "money",
+     "accept": [
+      "25000"
+     ],
+     "why": "BI, the first number: one person."
+    },
+    {
+     "label": "The limit of her own UIM for one person ($)",
+     "kind": "money",
+     "accept": [
+      "100000"
+     ],
+     "why": "The UM/UIM line, and not her BI."
+    },
+    {
+     "label": "What she can use now, whoever's fault it was ($)",
+     "kind": "money",
+     "accept": [
+      "2500"
+     ],
+     "why": "MedPay."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Has it got a paper?",
+   "prompt": "Sort each sentence from a draft.",
+   "points": 10,
+   "buckets": [
+    "Keep it",
+    "Fix it, or take it out"
+   ],
+   "items": [
+    {
+     "text": "“Ms. Vega had 14 visits (Ex. 5, pp. 41 to 66).”",
+     "bucket": 0,
+     "why": "There's the exhibit, and the pages."
+    },
+    {
+     "text": "“She's always in pain.”",
+     "bucket": 1,
+     "why": "Always? Use a date, a score and a page."
+    },
+    {
+     "text": "“Your insured was cited (Ex. 1, p. 2).”",
+     "bucket": 0,
+     "why": "It can be checked in ten seconds."
+    },
+    {
+     "text": "“She'll certainly need surgery.” (The record says “may need”.)",
+     "bucket": 1,
+     "why": "“May” stays “may”."
+    },
+    {
+     "text": "“In 2024 she had four visits for a stiff neck, and was discharged pain-free (Ex. 9).”",
+     "bucket": 0,
+     "why": "The hard part, said first, with the paper."
+    },
+    {
+     "text": "“Everybody knows that this street is dangerous.”",
+     "bucket": 1,
+     "why": "Who says so? If there's a report, use that."
     }
    ]
   },

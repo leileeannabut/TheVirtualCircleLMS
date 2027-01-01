@@ -1,7 +1,7 @@
 {
  "title": "Read the Chart",
  "skill": "Medical abbreviations, directions and regions",
- "minutes": 15,
+ "minutes": 20,
  "brief": "You're a medical summary writer at a PI firm. Read each record the way the provider wrote it.",
  "tasks": [
   {
@@ -138,6 +138,111 @@
      "text": "L5-S1 radiculopathy",
      "bucket": 2,
      "why": "Lumbosacral."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "The prescription, and the visits",
+   "prompt": "Answer from the note.",
+   "points": 12,
+   "source": {
+    "title": "Plan, 04/16/2026",
+    "text": "“Naproxen 500 mg PO BID PRN. Cyclobenzaprine 10 mg QHS x 10 d. PT 3x/wk x 5 wks.”\nVisit notes in the box: 11"
+   },
+   "fields": [
+    {
+     "label": "Most naproxen pills in one day",
+     "kind": "number",
+     "accept": [
+      "2"
+     ],
+     "why": "BID is twice a day, and PRN is only if needed."
+    },
+    {
+     "label": "Cyclobenzaprine pills in all",
+     "kind": "number",
+     "accept": [
+      "10"
+     ],
+     "why": "One at bedtime, for 10 days."
+    },
+    {
+     "label": "PT visits ordered",
+     "kind": "number",
+     "accept": [
+      "15"
+     ],
+     "why": "3 × 5."
+    },
+    {
+     "label": "PT visits with no note in the box",
+     "kind": "number",
+     "accept": [
+      "4"
+     ],
+     "why": "15 − 11. Ask about them."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Found, or looked for?",
+   "prompt": "The exam says: “+ TTP L-spine. – SLR B/L. ROM WNL. R/O L5 fx, XR ordered.” Mark every line that's wrong.",
+   "points": 10,
+   "segments": [
+    {
+     "text": "The low back is tender when pressed.",
+     "bad": false,
+     "why": "Plus: they found it."
+    },
+    {
+     "text": "The leg raise test was positive on both sides.",
+     "bad": true,
+     "why": "It's a minus. They looked, and it wasn't there."
+    },
+    {
+     "text": "Range of motion is normal.",
+     "bad": false,
+     "why": "WNL: within normal limits."
+    },
+    {
+     "text": "There's a fracture at L5.",
+     "bad": true,
+     "why": "R/O means that they're checking."
+    },
+    {
+     "text": "An X-ray's been ordered.",
+     "bad": false,
+     "why": "XR ordered."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "A smudge",
+   "prompt": "There's a tiny mark next to a word, on a bad copy. It could be a plus, a minus, or dirt. What do you do?",
+   "points": 8,
+   "options": [
+    {
+     "text": "Copy the word, write “[mark, unclear, p. 88]”, and ask for a better copy",
+     "best": true,
+     "feedback": "Everybody can see that there's a question, and where."
+    },
+    {
+     "text": "Leave the mark out",
+     "best": false,
+     "feedback": "If it's a minus, you've just turned the line round."
+    },
+    {
+     "text": "Read the rest of the note, and choose the most likely one",
+     "best": false,
+     "feedback": "It's still a guess, and nobody will know that you made it."
+    },
+    {
+     "text": "Leave out the whole line",
+     "best": false,
+     "feedback": "Then nobody will ever ask."
     }
    ]
   },

@@ -1,7 +1,7 @@
 {
  "title": "Itemize the Bills",
  "skill": "Bill extraction, totals, billing errors and damages math",
- "minutes": 20,
+ "minutes": 25,
  "brief": "You're building the itemization for Jane Rivera (DOL 09/03/2026). All figures are examples; the attorney sets the final numbers.",
  "tasks": [
   {
@@ -170,6 +170,70 @@
      "text": "Emotional distress",
      "bucket": 1,
      "why": "Non-economic."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "The offer changes",
+   "prompt": "The bills are the same. The offer's smaller. Work out the net, before and after the attorney talks to the clinics.",
+   "points": 12,
+   "source": {
+    "title": "Scenario",
+    "text": "Offer: $45,000\nFee: 33%\nCosts: $300\nOwed to clinics: $18,000 · they agree to take $12,000\nHealth insurer wants: $3,200 · it agrees to take $2,000"
+   },
+   "fields": [
+    {
+     "label": "The fee ($)",
+     "kind": "money",
+     "accept": [
+      "14850"
+     ],
+     "why": "33% of 45,000."
+    },
+    {
+     "label": "Net before they agree ($)",
+     "kind": "money",
+     "accept": [
+      "8650"
+     ],
+     "why": "45,000 − 14,850 − 300 − 18,000 − 3,200."
+    },
+    {
+     "label": "Net after they agree ($)",
+     "kind": "money",
+     "accept": [
+      "15850"
+     ],
+     "why": "45,000 − 14,850 − 300 − 12,000 − 2,000."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "“So how much will I get?”",
+   "prompt": "The client calls. The offer came this morning, and you've got the net sheet open. What do you say?",
+   "points": 8,
+   "options": [
+    {
+     "text": "“There's an offer, and you'll see every line of it. I'll have the attorney call you today. Is 3:00 good?”",
+     "best": true,
+     "feedback": "It's honest, it's quick, and the advice comes from the attorney."
+    },
+    {
+     "text": "“About $15,850, but don't tell anybody that I said so”",
+     "best": false,
+     "feedback": "It isn't final, and it isn't yours to tell."
+    },
+    {
+     "text": "“I'm not allowed to talk about that”",
+     "best": false,
+     "feedback": "True, and cold. They'll worry all day."
+    },
+    {
+     "text": "“It's a good offer. I'd take it”",
+     "best": false,
+     "feedback": "That's legal advice, and it's their case."
     }
    ]
   },

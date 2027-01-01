@@ -1,7 +1,7 @@
 {
  "title": "Plans, Networks and Vendors",
  "skill": "Health plan types, networks and subrogation companies",
- "minutes": 15,
+ "minutes": 25,
  "brief": "You manage health insurance subrogation for several clients at a PI firm.",
  "tasks": [
   {
@@ -105,6 +105,103 @@
      "text": "Ask the at-fault driver's insurer",
      "best": false,
      "feedback": "They don't know the client's plan."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "What's hers, and what's the lien?",
+   "prompt": "Work out who pays what.",
+   "points": 12,
+   "source": {
+    "title": "From the plan",
+    "text": "Hospital's full price: $4,850\nAgreed (in-network) price: $2,910\nDeductible left this year: $600\nCoinsurance after the deductible: 20%"
+   },
+   "fields": [
+    {
+     "label": "Jane pays ($)",
+     "kind": "money",
+     "accept": [
+      "1062"
+     ],
+     "why": "600 + 20% of 2,310."
+    },
+    {
+     "label": "The plan pays, so the lien is ($)",
+     "kind": "money",
+     "accept": [
+      "1848"
+     ],
+     "why": "2,910 − 1,062."
+    },
+    {
+     "label": "Written off by the hospital ($)",
+     "kind": "money",
+     "accept": [
+      "1940"
+     ],
+     "why": "4,850 − 2,910."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Is this bill a problem?",
+   "prompt": "Jane got four bills. Which one do you flag first as a surprise bill that may not be allowed?",
+   "points": 10,
+   "options": [
+    {
+     "text": "The ER doctor, out of network: $540 more than the plan paid",
+     "best": true,
+     "feedback": "It was an emergency. The No Surprises Act may stop it."
+    },
+    {
+     "text": "Her own copay: $250",
+     "best": false,
+     "feedback": "That's her normal share. Save the receipt for her claim."
+    },
+    {
+     "text": "A massage that she booked herself",
+     "best": false,
+     "feedback": "She chose it, and it wasn't an emergency."
+    },
+    {
+     "text": "The ground ambulance's extra $580",
+     "best": false,
+     "feedback": "Worth asking about, but the federal law doesn't cover ground ambulances. Some states do."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "The friendly call",
+   "prompt": "The recovery company calls. Mark every answer that gives away too much.",
+   "points": 10,
+   "segments": [
+    {
+     "text": "“I can't talk about her treatment, but I can take a message.”",
+     "bad": false,
+     "why": "Kind, and closed."
+    },
+    {
+     "text": "“She's much better now, thanks.”",
+     "bad": true,
+     "why": "That's about her health."
+    },
+    {
+     "text": "“We think that it'll settle for about forty.”",
+     "bad": true,
+     "why": "Now they know how much there is."
+    },
+    {
+     "text": "“Could you send the ledger, with the dates and codes?”",
+     "bad": false,
+     "why": "That's what the call's for."
+    },
+    {
+     "text": "“The other driver's with Atlas Mutual.”",
+     "bad": true,
+     "why": "The attorney decides that."
     }
    ]
   },
