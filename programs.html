@@ -7,7 +7,9 @@
     // ⏱ The Suites and the lessons are asked for now, while the page is still being read (loadTrainingIndex uses them, once).
     window.EARLY = { topics: fetch('/api/topics', { credentials: 'include' }), decks: fetch('/decks/data/index.json', { credentials: 'include' }) };
     Object.values(EARLY).forEach((p) => p.catch(() => {}));
-    window.early = (k, again) => { const p = EARLY[k]; EARLY[k] = null; return p ? p.catch(again) : again(); };
+    // (an answer that takes over four seconds is asked for a second time, and the first of the two to come is used: one stuck question never holds the page)
+    window.early = (k, again) => { const p = EARLY[k]; EARLY[k] = null; const one = p ? p.catch(again) : again();
+        return Promise.any([one, new Promise((r) => setTimeout(r, 4000)).then(again)]).catch(() => one); };
 </script>
 <title>Virtual Circle Training Hub — The Virtual Circle VA Bootcamp</title>
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -902,11 +904,13 @@
         try {
             const r = await early('decks', () => fetch('/decks/data/index.json', { credentials: 'include', cache: 'no-store' }));
             if (!r.ok) return;
-            const list = await r.json();
+            useDecks(await r.json());
+        } catch (e) { /* no slides on the cards */ }
+    }
+    function useDecks(list) {
             TRACK_DECKS = {};
             (Array.isArray(list) ? list : []).forEach((d) => { if (d && d.track) (TRACK_DECKS[d.track] = TRACK_DECKS[d.track] || []).push(d); });
             Object.values(TRACK_DECKS).forEach((a) => a.sort((x, y) => (x.order || 0) - (y.order || 0) || String(x.title).localeCompare(String(y.title), undefined, { numeric: true })));
-        } catch (e) { /* no slides on the cards */ }
     }
 
     let __topicsCache = [];
@@ -993,6 +997,12 @@
     }
     const session0 = () => getSession() || { userType: 'Public' };
     const pathChip = (slug) => { const m = MY_PATH[slug]; return !m ? '' : m.passed ? `<span class="tp-ls done">✓ Passed ${m.best}%</span>` : `<span class="tp-ls op">${m.best == null ? 'Opened' : `Best ${m.best}%`}</span>`; };
+    const HUB_KEPT = 'tvc_hub_kept';
+    function useTopics(data) {
+        __topicsCache = (data.topics || []).map(t => PROGRAM_NAMES[t.key] ? { ...t, name: PROGRAM_NAMES[t.key] } : t);
+        EXTRA_PROGRAMS.forEach(x => { if (!__topicsCache.some(t => t.key === x.key)) __topicsCache.push({ ...x }); });
+        SSO_PROGRAMS = Array.isArray(data.programs) ? data.programs : [];
+    }
     async function loadTrainingIndex() {
         // Trainees and admins sign in on this portal. A trainee's session opens the programs from here
         // (no second sign-in inside them); an admin's adds the approval queue and the Admin Dashboard link.
@@ -1041,16 +1051,22 @@
             if (headingEl) headingEl.innerHTML = 'Virtual Circle Training <span>Hub</span> — Admin View';
         }
 
+        // ⏱ An admin's Suites show at once, as they were on the last visit; the answer then only changes what is new. (A trainee's page waits
+        // for their own unlocks and prices. Kept: the names of the Suites and lessons, nothing about a person.)
+        const isAdmin = session.userType === 'Admin' && !asTrainee; let drawn = '';
+        if (isAdmin) try {
+            const kept = localStorage.getItem(HUB_KEPT), k = kept && JSON.parse(kept);
+            if (k && k.topics && k.topics.length) { useTopics(k); TRACK_DECKS = k.decks || {}; window.__pickSession = session; showHub(); renderTopics(session); drawn = kept; }
+        } catch (e) { /* nothing kept: as on a first visit */ }
+
         try {
             // (a trainee's own unlocks are asked for at the same time, not after)
             const unlocks = session.userType === 'Trainee' ? loadUnlocks(session) : null, decks = session.userType !== 'Public' ? loadTrackDecks() : null;
             const res = await early('topics', () => fetch('/api/topics', { credentials: 'include' }));
             const data = await res.json().catch(() => ({}));
             if (!data.success) throw new Error(data.error || 'The programs did not load. Please try again in a minute.');
-            __topicsCache = (data.topics || []).map(t => PROGRAM_NAMES[t.key] ? { ...t, name: PROGRAM_NAMES[t.key] } : t);
-            EXTRA_PROGRAMS.forEach(x => { if (!__topicsCache.some(t => t.key === x.key)) __topicsCache.push({ ...x }); });
+            useTopics(data);
             __accessCache = data.access || [];
-            SSO_PROGRAMS = Array.isArray(data.programs) ? data.programs : [];
             await decks;
             if (unlocks) unlocks.then(buyNow);   // (?unlock=1 needs the Suites too)
             if (!asTrainee) renderQueue(session);
@@ -1058,7 +1074,9 @@
             window.__pickSession = session;
             if (session.userType === 'Trainee') await atMost(Promise.all([unlocks, __pathReady]), 2000);
             showHub();
-            renderTopics(session);
+            const now = isAdmin ? JSON.stringify({ topics: data.topics, programs: data.programs, decks: TRACK_DECKS }) : '';
+            if (!now || now !== drawn) renderTopics(session);   // (an admin's page drawn from the last visit, and nothing new: left as it is)
+            if (now) try { localStorage.setItem(HUB_KEPT, now); } catch (e) { /* no storage: the next visit waits for the answer */ }
             startLiveAccess(session);
         } catch (e) {
             showHub();

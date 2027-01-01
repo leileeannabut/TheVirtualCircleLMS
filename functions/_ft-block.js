@@ -245,6 +245,7 @@ const SWEEP_KEY = 'portal:ftsweep:at', SWEEP_EVERY_MS = 15 * 60 * 1000;
 export async function autoSweep(env, db, session, waitUntil) {
     const kv = env.COURSE_KV;
     if (!kv) return;
+    if (typeof waitUntil === 'function') await new Promise((r) => setTimeout(r, 3000));   // (the page's own questions first: this reads every course's trainees)
     const last = await kv.get(SWEEP_KEY).catch(() => null);
     if (last && Date.now() - Date.parse(last) < SWEEP_EVERY_MS) return;
     await kv.put(SWEEP_KEY, new Date().toISOString()).catch(() => {});

@@ -24,6 +24,9 @@ ok(letters.length > 8 && letters.every(f => existsSync(f)), 'every file named in
 ok(/navigationPreload\.enable\(\)/.test(sw) && /preloadResponse/.test(sw), 'the service worker asks for a page while it wakes up');
 ok((readFileSync('portal-nav.js', 'utf8').match(/pointerType !== 'touch'/g) || []).length === 2, 'a finger that scrolls never makes the phone build a page');
 
+const hub = readFileSync('programs.html', 'utf8');
+ok(/Promise\.any\(\[one,/.test(hub) && /localStorage\.getItem\(HUB_KEPT\)/.test(hub), 'one stuck answer never holds the Training Hub, and an admin sees the Suites at once');
+
 const res = await onRequestGet({ env: {} });
 const body = await res.json();
 ok(res.headers.get('Content-Type') === 'application/json', 'assetlinks is served as JSON');
