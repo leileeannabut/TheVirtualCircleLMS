@@ -1,7 +1,7 @@
 {
  "title": "Manage Up",
  "skill": "Clarity, communication, credibility and decision compression",
- "minutes": 20,
+ "minutes": 25,
  "brief": "You're the hybrid EA/PA to Maria Chen, CEO of Brightline Health in Boston (Eastern time). You can approve spending under $1,000 on your own; $1,000 to $5,000 needs a quick check with Maria; anything above goes to Maria and the CFO.",
  "tasks": [
   {
@@ -51,7 +51,7 @@
    "type": "choose",
    "title": "Reactive or proactive?",
    "prompt": "Maria's 3 PM investor call conflicts with her daughter's recital. Which update is best?",
-   "points": 12,
+   "points": 13,
    "options": [
     {
      "text": "\"Your 3 PM investor call overlaps the recital. The investor can also do 11 AM tomorrow; shall I move it?\"",
@@ -109,10 +109,53 @@
    ]
   },
   {
+   "type": "sort",
+   "title": "How loud?",
+   "prompt": "You’ve got news for Maria. How does each one get to her?",
+   "points": 14,
+   "buckets": [
+    "Call her now",
+    "Its own message, today",
+    "A line in the Morning Five"
+   ],
+   "items": [
+    {
+     "text": "A client’s lawyer writes: “We will file a lawsuit on Friday”",
+     "bucket": 0,
+     "why": "Legal, with a clock on it. Call, and tell the company’s lawyer."
+    },
+    {
+     "text": "The finance slides will be a day late, and the board meets in a week",
+     "bucket": 1,
+     "why": "It costs a day, and she may want to change something."
+    },
+    {
+     "text": "The Denver hotel’s booked",
+     "bucket": 2,
+     "why": "It’s done. One line."
+    },
+    {
+     "text": "A reporter’s asking about a complaint",
+     "bucket": 0,
+     "why": "Her name’s in it. Call, before anybody answers."
+    },
+    {
+     "text": "The office lease ends in 60 days",
+     "bucket": 2,
+     "why": "It’s coming, and it isn’t here yet. “Next” is the right line."
+    },
+    {
+     "text": "The caterer for Thursday has canceled, and the new one’s $1,400",
+     "bucket": 1,
+     "why": "Over $1,000, so it needs a check, with your choice in it."
+    }
+   ]
+  },
+  {
    "type": "match",
    "title": "Which tone?",
    "prompt": "Match each message to its mode.",
-   "points": 12,
+   "points": 13,
    "pairs": [
     {
      "left": "Email to the board chair moving a meeting",
@@ -164,57 +207,50 @@
   {
    "type": "write",
    "title": "Write a decision brief",
-   "prompt": "Write a decision brief for Maria about the summit venue.",
-   "points": 26,
-   "minWords": 45,
-   "context": "Option A: Harbor Hotel, $18,400, holds 200, walkable from the office. Option B: Lakeside Center, $14,900, holds 150, 25-minute drive. Registrations: 162 and growing. Harbor holds the date until Friday. Walking saves about $1,200 in shuttles. You recommend A. You need a yes or no by Friday noon.",
-   "model": "Decision: which venue for the March client summit? A: Harbor Hotel, $18,400, holds 200, walkable. B: Lakeside Center, $14,900, holds 150, 25-minute drive. We already have 162 registrations, so B is too small. I recommend A; walking also saves about $1,200 in shuttles. Harbor holds the date until Friday, so I need a yes or no by Friday noon.",
+   "prompt": "Twelve new sales people start on Tuesday, June 1. It’s Thursday, May 20, and they need phones. Option A: Northline, $9,600, here in 3 days, repairs for 2 years. Option B: Bay Mobile, $8,400, here in 3 weeks, repairs for 1 year. Northline’s price is good until Wednesday at noon. You’d take A. Write Maria a brief that she can answer in a minute.",
+   "points": 20,
    "rubric": [
     {
-     "criterion": "States the decision clearly",
+     "criterion": "Says what has to be decided",
      "points": 5,
      "keywords": [
       "decision",
-      "venue",
-      "which"
+      "which",
+      "phones"
      ]
     },
     {
-     "criterion": "Gives both options with cost and capacity",
+     "criterion": "Both choices, with price and how long they take",
+     "points": 8,
+     "keywords": [
+      "9,600",
+      "8,400",
+      "3 days",
+      "3 weeks"
+     ]
+    },
+    {
+     "criterion": "The fact that decides it: they start on June 1",
+     "points": 6,
+     "keywords": [
+      "june 1",
+      "start",
+      "late"
+     ]
+    },
+    {
+     "criterion": "What you’d do, and by when you need an answer",
      "points": 7,
      "keywords": [
-      "18,400",
-      "14,900",
-      "200",
-      "150"
-     ]
-    },
-    {
-     "criterion": "Includes the key fact (registrations)",
-     "points": 5,
-     "keywords": [
-      "162",
-      "registrations"
-     ]
-    },
-    {
-     "criterion": "Makes a recommendation with a reason",
-     "points": 5,
-     "keywords": [
+      "i’d",
+      "i'd",
       "recommend",
-      "suggest",
-      "too small"
-     ]
-    },
-    {
-     "criterion": "Gives the deadline",
-     "points": 4,
-     "keywords": [
-      "friday",
+      "wednesday",
       "noon"
      ]
     }
-   ]
+   ],
+   "model": "Decision: which phones for the 12 new sales people? A: Northline, $9,600, here in 3 days, 2 years of repairs. B: Bay Mobile, $8,400, here in 3 weeks, 1 year. They start on June 1, so B would come too late. I’d take A, and I recommend it even at $1,200 more. The price is good until Wednesday at noon. Yes or no by then?"
   }
  ],
  "lesson": "ea-pa-training-day-2",

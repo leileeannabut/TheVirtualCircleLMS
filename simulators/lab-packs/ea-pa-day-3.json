@@ -1,7 +1,7 @@
 {
  "title": "The Executive Communicator",
  "skill": "BLUF, minutes, time entries, video calls and influence",
- "minutes": 20,
+ "minutes": 25,
  "brief": "You're the EA to Maria Chen, CEO of Brightline Health in Boston (Eastern time). You also do part-time billing entries for the company's outside law firm, Hale & Ortiz.",
  "tasks": [
   {
@@ -75,10 +75,43 @@
    ]
   },
   {
+   "type": "spot",
+   "title": "Check the robot",
+   "prompt": "The AI wrote this from Maria’s call. Next to it are your own notes: “Budget 15k. Hale & Ortiz send contract Fri. Ana: what if we move the offsite? (idea). Priya calls bank. Next: May 6.” Mark every line that has to be fixed before you send it.",
+   "points": 13,
+   "segments": [
+    {
+     "text": "The budget is $50,000.",
+     "bad": true,
+     "why": "Your notes say 15. “Fifteen” and “fifty” sound the same. Listen again, and ask."
+    },
+    {
+     "text": "Hale & Ortiz will send the contract on Friday.",
+     "bad": false,
+     "why": "It matches your notes."
+    },
+    {
+     "text": "Decision: the offsite will be moved.",
+     "bad": true,
+     "why": "Ana only had an idea. Nobody decided it."
+    },
+    {
+     "text": "Ken will call the bank.",
+     "bad": true,
+     "why": "Your notes say Priya. Ken was talking about her."
+    },
+    {
+     "text": "The next meeting is on May 6.",
+     "bad": false,
+     "why": "It matches."
+    }
+   ]
+  },
+  {
    "type": "fields",
    "title": "Time in tenths",
    "prompt": "Convert each task to tenths of an hour (6-minute rule, rounding up).",
-   "points": 16,
+   "points": 13,
    "fields": [
     {
      "label": "Phone call, 5 minutes",
@@ -108,7 +141,7 @@
      "why": "31 to 36 minutes is 0.6."
     },
     {
-     "label": "Calendaring, 12 minutes",
+     "label": "Email to a client about a hearing, 12 minutes",
      "kind": "number",
      "accept": [
       "0.2",
@@ -139,9 +172,9 @@
      "why": "Internal."
     },
     {
-     "text": "Calendaring a client's hearing",
+     "text": "Drafting answers to the other side's questions in a client's case",
      "bucket": 0,
-     "why": "Client matter work."
+     "why": "Skilled work for one client's case. (Putting a date in the calendar is often clerical: ask the firm.)"
     },
     {
      "text": "Fixing your own computer",
@@ -164,7 +197,7 @@
    "type": "spot",
    "title": "Video-call mistakes",
    "prompt": "Mark every mistake you made before Maria's investor call.",
-   "points": 14,
+   "points": 13,
    "segments": [
     {
      "text": "Joined 5 minutes early to check the link",
@@ -226,52 +259,54 @@
   {
    "type": "write",
    "title": "Write the minutes",
-   "prompt": "Turn these notes into clean minutes.",
-   "points": 22,
-   "minWords": 40,
-   "context": "Leadership meeting, March 3, 2026, 10:00 to 10:45 AM ET on video. Present: M. Chen (chair), R. Patel, L. Gomez. Absent: J. Kim. Decided: lift the hiring freeze for two engineering roles; move the offsite to May 14 to 15. Actions: R. Patel posts both roles by March 7; L. Gomez confirms the venue by March 10. Next meeting March 17 at 10 AM ET.",
-   "model": "Leadership Meeting, March 3, 2026, 10:00 to 10:45 AM ET (video). Present: M. Chen (chair), R. Patel, L. Gomez. Absent: J. Kim. Decisions: 1. Hiring freeze lifted for two engineering roles. 2. Offsite moved to May 14 to 15. Actions: R. Patel to post both roles by March 7. L. Gomez to confirm the venue by March 10. Next meeting: March 17, 10:00 AM ET.",
+   "prompt": "Turn these notes into clean minutes. Notes: “Clinic planning. Thu Apr 8, 2:00 to 2:40 pm ET, video. MC chair, Tom Reed, Priya Shah. Dev Rao – sick. Open June 1 YES. Paint – Priya says blue, MC laughs, not decided → next wk. Tom: no more than $30k!! Tom signs lease by 15th. Priya gets 3 quotes for signs by 20th. Tom a bit grumpy. Next: Apr 15, 2pm.”",
+   "points": 13,
    "rubric": [
     {
-     "criterion": "Header: meeting, date, time with zone, attendees and absent",
+     "criterion": "The top: meeting, date, time with its zone, who was there and who wasn’t",
      "points": 6,
      "keywords": [
-      "march 3",
-      "10:00",
+      "april 8",
+      "2:00",
       "et",
+      "there",
       "present",
-      "absent"
+      "absent",
+      "dev"
      ]
     },
     {
-     "criterion": "Both decisions recorded",
+     "criterion": "What was decided, and the limit",
      "points": 6,
      "keywords": [
-      "hiring",
-      "freeze",
-      "offsite",
-      "may 14"
+      "june 1",
+      "30,000",
+      "$30"
      ]
     },
     {
-     "criterion": "Actions with owners and dates",
+     "criterion": "Each job, with a name and a date",
      "points": 6,
      "keywords": [
-      "patel",
-      "march 7",
-      "gomez",
-      "march 10"
+      "tom",
+      "priya",
+      "april 15",
+      "april 20",
+      "lease",
+      "quotes"
      ]
     },
     {
-     "criterion": "Next meeting",
+     "criterion": "What’s not decided, and nothing about moods",
      "points": 4,
      "keywords": [
-      "next meeting",
-      "march 17"
+      "not decided",
+      "paint",
+      "color"
      ]
     }
-   ]
+   ],
+   "model": "Clinic planning, Thursday, April 8, 2:00 to 2:40 PM ET, by video. Present: M. Chen (chair), T. Reed, P. Shah. Absent: Dev Rao. Decided: 1. The clinic opens on June 1. 2. Spend no more than $30,000. To do: Tom signs the lease by April 15. Priya gets three quotes for the signs by April 20. Not decided: the paint color; we’ll talk about it next week. Next meeting: April 15, 2:00 PM ET."
   }
  ],
  "lesson": "ea-pa-training-day-3",

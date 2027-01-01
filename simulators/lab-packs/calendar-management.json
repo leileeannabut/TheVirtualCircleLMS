@@ -1,14 +1,14 @@
 {
  "title": "Run the Calendar",
  "skill": "Prioritizing, time blocking, buffers and rescheduling",
- "minutes": 15,
- "brief": "You manage the calendar for Maria Chen, CEO of a startup in New York (Eastern time). She wants deep work every morning and no meetings on Mondays before 11 AM.",
+ "minutes": 20,
+ "brief": "You manage the calendar for Maria Chen, CEO of a startup in New York (Eastern time). She wants deep work every morning and no meetings on Mondays before 11 AM. You work from Manila.",
  "tasks": [
   {
    "type": "sort",
    "title": "Eisenhower matrix",
    "prompt": "Sort each item.",
-   "points": 14,
+   "points": 13,
    "buckets": [
     "Do now",
     "Schedule",
@@ -66,7 +66,7 @@
    "type": "spot",
    "title": "Calendar check",
    "prompt": "Mark every problem in Maria's Monday.",
-   "points": 14,
+   "points": 13,
    "segments": [
     {
      "text": "8:00 to 10:00 AM · Deep work (protected)",
@@ -129,6 +129,34 @@
    ]
   },
   {
+   "type": "choose",
+   "title": "When is it in Manila?",
+   "prompt": "It’s January. Maria’s call with an investor is on Thursday at 2:00 PM Eastern, and she wants you on the line. When is that for you?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Friday, 3:00 AM",
+     "best": true,
+     "feedback": "In winter, Manila is 13 hours ahead of New York. 2:00 PM plus 13 is 3:00 AM, the next day."
+    },
+    {
+     "text": "Thursday, 3:00 AM",
+     "best": false,
+     "feedback": "Right hour, wrong day. You’d be a whole day early."
+    },
+    {
+     "text": "Friday, 2:00 AM",
+     "best": false,
+     "feedback": "That’s right in summer, when it’s 12 hours. In January it’s 13."
+    },
+    {
+     "text": "Thursday, 2:00 PM",
+     "best": false,
+     "feedback": "That’s the hour in New York. You’d be asleep for the real one."
+    }
+   ]
+  },
+  {
    "type": "match",
    "title": "Which technique?",
    "prompt": "Match each situation to the technique.",
@@ -159,9 +187,54 @@
   },
   {
    "type": "write",
+   "title": "The box for Jun",
+   "prompt": "Maria says: “Put in the thing with Jun, Wednesday at ten.” You’ve found out that it’s Jun Reyes, about the office lease. It’s 25 minutes, and she calls him on 555-0142. She has to choose 2 years or 3. Write the event: title, time and notes. It has to pass the stranger test.",
+   "points": 13,
+   "rubric": [
+    {
+     "criterion": "Full name, and what it’s about",
+     "points": 6,
+     "keywords": [
+      "jun reyes",
+      "lease"
+     ]
+    },
+    {
+     "criterion": "When it starts and ends, with the time zone",
+     "points": 6,
+     "keywords": [
+      "10:00",
+      "10:25",
+      "et",
+      "eastern"
+     ]
+    },
+    {
+     "criterion": "Who calls whom, and the number",
+     "points": 6,
+     "keywords": [
+      "calls",
+      "555-0142"
+     ]
+    },
+    {
+     "criterion": "What she has to decide",
+     "points": 6,
+     "keywords": [
+      "2 years",
+      "3",
+      "decide",
+      "choose"
+     ]
+    }
+   ],
+   "model": "Title: Call: Maria and Jun Reyes, office lease. When: Wednesday, 10:00 to 10:25 AM ET (Eastern). Maria calls Jun: 555-0142. Notes: to decide or choose: a lease for 2 years or 3 years? File: Lease, draft 2."
+  },
+  {
+   "type": "write",
    "title": "The reschedule message",
    "prompt": "Write the message to Sam Ortiz moving the 2 PM vendor demo.",
-   "points": 24,
+   "points": 13,
    "minWords": 25,
    "context": "Offer Thursday at 11:00 AM or 3:00 PM ET. Apologize for the short notice. Don't share why Maria isn't available.",
    "model": "Hi Sam, something urgent has come up for Maria at 2:00 PM ET today, so we need to move the demo. Would Thursday at 11:00 AM or 3:00 PM ET work for you? I'm sorry for the short notice, and thank you for your flexibility.",

@@ -1,14 +1,14 @@
 {
  "title": "EA or PA?",
  "skill": "Role boundaries, confidentiality, authority and gatekeeping",
- "minutes": 20,
+ "minutes": 25,
  "brief": "You support Maria Chen, CEO of Brightline Health in Boston (Eastern time), in a hybrid EA/PA role. Your written scope covers her business calendar, travel and inbox, plus family scheduling. You can approve spending up to $500.",
  "tasks": [
   {
    "type": "sort",
    "title": "EA, PA or hybrid?",
    "prompt": "Sort each task.",
-   "points": 14,
+   "points": 13,
    "buckets": [
     "EA (business)",
     "PA (personal)",
@@ -51,7 +51,7 @@
    "type": "sort",
    "title": "Classify the information",
    "prompt": "Sort each item.",
-   "points": 14,
+   "points": 13,
    "buckets": [
     "Strictly confidential",
     "Sensitive: need-to-know",
@@ -94,7 +94,7 @@
    "type": "choose",
    "title": "Outside your authority",
    "prompt": "A vendor needs approval today for a $2,400 rush order. Maria is in meetings until 3 PM.",
-   "points": 14,
+   "points": 13,
    "options": [
     {
      "text": "Get the facts and deadline, and send Maria a one-line decision request",
@@ -119,10 +119,38 @@
    ]
   },
   {
+   "type": "choose",
+   "title": "Is it inside your limit?",
+   "prompt": "Your limit is $500. A tool that the team needs costs $49 a month, and it’s billed for a year. The seller says that he can split it into two bills. What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Ask Maria. It’s $588 for the year, and that’s over the limit",
+     "best": true,
+     "feedback": "12 times $49 is $588. Count the whole thing, and never split a bill to get under a limit."
+    },
+    {
+     "text": "Buy it. $49 is under $500",
+     "best": false,
+     "feedback": "You’re agreeing to a year. That’s $588."
+    },
+    {
+     "text": "Take the two bills. Each one’s under $500",
+     "best": false,
+     "feedback": "That’s splitting a bill to get around the rule. People lose their jobs for it."
+    },
+    {
+     "text": "Buy it on your own card, and ask for the money back later",
+     "best": false,
+     "feedback": "It still needs the same yes. Now it’s your money, too."
+    }
+   ]
+  },
+  {
    "type": "sort",
    "title": "Prioritize the morning",
    "prompt": "Sort each item.",
-   "points": 14,
+   "points": 13,
    "buckets": [
     "Do now",
     "Schedule",
@@ -189,9 +217,53 @@
   },
   {
    "type": "write",
+   "title": "Ask in one line",
+   "prompt": "It’s 10:40 AM. Maria’s in a meeting until 1:00 PM. The caterer for tomorrow’s client lunch has canceled. Another one can do it for $780, if you say yes by noon. Your limit is $500. A café can do sandwiches for $310. Write her a message that she can answer with one word.",
+   "points": 12,
+   "rubric": [
+    {
+     "criterion": "What’s happened, and why it matters",
+     "points": 5,
+     "keywords": [
+      "cancel",
+      "lunch",
+      "client"
+     ]
+    },
+    {
+     "criterion": "Both choices, with the prices",
+     "points": 6,
+     "keywords": [
+      "780",
+      "310"
+     ]
+    },
+    {
+     "criterion": "By when",
+     "points": 5,
+     "keywords": [
+      "noon",
+      "12"
+     ]
+    },
+    {
+     "criterion": "What you’d do, and a quick question",
+     "points": 5,
+     "keywords": [
+      "i’d",
+      "i'd",
+      "recommend",
+      "ok?"
+     ]
+    }
+   ],
+   "model": "The caterer canceled for tomorrow’s client lunch. Another one can do it for $780, if we say yes by noon (12:00). Or a café can do sandwiches for $310. I’d take the $780 one, because it’s a new client. OK?"
+  },
+  {
+   "type": "write",
    "title": "The persistent vendor",
    "prompt": "Jordan from CloudSoft has emailed Maria directly three times asking for a meeting. Write your reply.",
-   "points": 22,
+   "points": 12,
    "minWords": 30,
    "context": "Maria isn't interested right now but might be in Q2. Keep the relationship positive.",
    "model": "Hi Jordan, thanks for reaching out. I manage Maria's schedule, so I'm the best person to contact. She isn't able to take on new vendor meetings this quarter, but I'd be glad to keep your summary on file and revisit in Q2. Feel free to send a one-page overview to me directly.",
