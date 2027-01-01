@@ -35,6 +35,7 @@ const server = http.createServer((req, res) => {
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
         return res.end(`<!doctype html><title>drafting (fixture)</title><body>
         <script src="${JSPDF}"></script>
+        <script src="/simulators/case-file.js"></script>
         <script src="/simulators/records-docs.js"></script>
         <script src="/simulators/drafting-docs.js"></script>
         <script>${LETTER}

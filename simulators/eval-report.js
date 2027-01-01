@@ -46,5 +46,10 @@ const EvalReport = (function () {
     const css = `.ev-rep{font-size:14px;line-height:1.5;color:#1f1f1f;overflow-wrap:anywhere} .ev-meta{font-size:12.5px;color:#64748b;margin-bottom:8px} .ev-sum{margin:6px 0 10px;font-size:14.5px}
         .ev-rep h4{margin:14px 0 4px;font-size:14px} .ev-l{margin:0;padding-left:18px} .ev-l li{margin:4px 0} .ev-l.ok li::marker{color:#188038} .ev-l.mid li::marker{color:#e37400} .ev-l.no li::marker{color:#d93025}
         .ev-none{color:#64748b;font-size:13px;margin:2px 0} .ev-notes{margin:4px 0 8px;white-space:normal}`;
-    return { esc, when, html, pdf, css };
+    // a report is ready once the AI has written it (or failed); which ones were already read is kept in this browser, for both pages
+    const ready = (r) => !!r && !!r.aiStatus && r.aiStatus !== 'pending';
+    const SEEN = 'tvc_gcal_seen';
+    const seenFinal = (id) => { try { return (JSON.parse(localStorage.getItem(SEEN) || '[]')).includes(id); } catch (e) { return true; } };
+    const markSeen = (id) => { try { const a = JSON.parse(localStorage.getItem(SEEN) || '[]'); if (!a.includes(id)) { a.push(id); localStorage.setItem(SEEN, JSON.stringify(a.slice(-200))); } } catch (e) { /* storage blocked */ } };
+    return { esc, when, html, pdf, css, ready, seenFinal, markSeen };
 })();

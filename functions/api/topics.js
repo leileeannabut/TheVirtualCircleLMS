@@ -1,5 +1,5 @@
 import { json, requireSession, logActivity, getSiteState, isMaster } from '../_utils.js';
-import { FREE_TRACKS } from '../_paywall.js';
+import { FREE_TRACKS, cleanPaymentUrl } from '../_paywall.js';
 import { PROGRAM_PREFIX, programBlock, programUnblock, programSweepClosed, ftSweep, autoSweep } from '../_ft-block.js';
 
 // Topic access. The platform is pay per view: a paid Suite opens when its payment is confirmed (paymongo.js by itself, or the Master
@@ -39,12 +39,6 @@ async function ensurePaymentColumn(db) {
     try { await db.prepare(`SELECT payment_url FROM topics LIMIT 1`).first(); }
     catch (e) { try { await db.prepare(`ALTER TABLE topics ADD COLUMN payment_url TEXT`).run(); } catch (e2) { /* added meanwhile */ } }
     paymentColumnOk = true;
-}
-// Only a plain https address (a Stripe Payment Link, PayPal, ...); '' clears it.
-function cleanPaymentUrl(v) {
-    const t = String(v == null ? '' : v).trim();
-    if (!t) return '';
-    try { const u = new URL(t); return u.protocol === 'https:' && t.length <= 500 ? u.href : null; } catch (e) { return null; }
 }
 
 export async function onRequestGet({ request, env, waitUntil }) {

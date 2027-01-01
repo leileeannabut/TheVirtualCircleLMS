@@ -167,10 +167,10 @@ const PortalNav = {
         const tv = PortalNav.traineeView();
         return `<button type="button" class="${cls}" onclick="PortalNav.switchView()" title="${tv ? 'Back to the admin view' : 'See Virtual Circle Training Hub as a trainee does'}"${tv ? ' aria-pressed="true"' : ''}>${cls ? '' : PortalNav.icon('eye')}${tv ? 'Admin view' : 'Switch view'}</button>`;
     },
+    esc: (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'),
     // More: the dashboard's groups, and the pages that are not on it (also in the dashboard's own top bar, core.html)
     moreHtml(active) {
-        const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-        const item = (id, href, icon, label, title) => `<a href="${href}"${active === id ? ' class="on" aria-current="page"' : ''} title="${esc(title)}">${PortalNav.icon(icon)}${label}</a>`;
+        const item = (id, href, icon, label, title) => `<a href="${href}"${active === id ? ' class="on" aria-current="page"' : ''} title="${PortalNav.esc(title)}">${PortalNav.icon(icon)}${label}</a>`;
         const moreOn = active === 'decks' || active === 'referrals' || active === 'growth' || active === 'visitors' || active === 'chat' || active === 'live' || active === 'monitor';
         const master = PortalNav.isMasterView();
         return `<button type="button" class="pn-pill pn-more${moreOn ? ' on' : ''}" aria-haspopup="true" aria-expanded="false" onclick="PortalNav.toggleMenu(this, event)" title="Members, Member Monitoring, Chat Inbox, Training Decks and more">More${PortalNav.icon('chevron-down', 'tvc-ico pn-caret')}</button>`
@@ -193,8 +193,7 @@ const PortalNav = {
     // while the trainee view is on, so the way back is never hidden).
     adminHtml(active, opts) {
         opts = opts || {};
-        const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-        const pill = (id, href, label, title) => `<a class="pn-pill${active === id ? ' on' : ''}" href="${href}"${active === id ? ' aria-current="page"' : ''} title="${esc(title)}">${label}</a>`;
+        const pill = (id, href, label, title) => `<a class="pn-pill${active === id ? ' on' : ''}" href="${href}"${active === id ? ' aria-current="page"' : ''} title="${PortalNav.esc(title)}">${label}</a>`;
         const backTo = opts.back === false ? '' : (opts.back || '/programs.html');
         const back = backTo ? `<a class="pn-back" onclick="PortalNav.back('${backTo}')" title="Go back">← Back</a>` : '';
         // Back and Main Portal sat side by side on the pages whose Back goes to the landing

@@ -65,7 +65,8 @@ export const matches = (all, people) => all.filter(({ rec }) => people.some(p =>
 // Portal works out the ids its forms of their name give (a middle initial or not, the first and last word only) in the
 // batch's forms (B103026, and as it was typed) and reads each one. A name that matched no record before (a list cut short,
 // a record whose name the course keeps in another form) is still found by its id.
-const slug = (t) => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+const rows = async (d, sql) => { try { return (await d.prepare(sql).all()).results || []; } catch (e) { return []; } };   // (a missing table: no rows)
+export const slug = (t) => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 export function courseIdsFor(name, batch) {
     const words = String(name || '').split(' · ')[0].replace(/[.,]/g, ' ').split(/\s+/).filter(Boolean);
     const core = words.filter(w => w.length > 1 && !SUFFIXES.has(w.toLowerCase()));
@@ -167,7 +168,6 @@ export async function programUnblock(env, prefix, user) {
 export async function programSweepClosed(env, db, tdb) {
     const kv = env.COURSE_KV;
     if (!kv || !tdb) return { blocked: [] };
-    const rows = async (d, sql) => { try { return (await d.prepare(sql).all()).results || []; } catch (e) { return []; } };
     const keys = Object.keys(PROGRAM_PREFIX).filter(k => k !== FT_TOPIC);
     const closed = await rows(tdb, `SELECT trainee_username, topic_key, status FROM trainee_topic_access WHERE topic_key IN (${keys.map(k => `'${k}'`).join(', ')}) AND (status = 'Denied' OR status LIKE 'Suspended%')`);
     if (!closed.length) return { blocked: [] };
@@ -202,7 +202,6 @@ export async function ftBlockRevoked(env, db, user, by) {
 export async function ftSweep(env, db, tdb) {
     const kv = env.COURSE_KV;
     if (!kv) return { connected: false, blocked: [] };
-    const rows = async (d, sql) => { try { return (await d.prepare(sql).all()).results || []; } catch (e) { return []; } };
     const [revoked, active, closed] = await Promise.all([
         rows(db, `SELECT username, full_name, batch_id, deleted_at FROM deleted_users WHERE user_type IS NULL OR user_type <> 'Admin'`),
         rows(db, `SELECT username, first_name, mi, last_name, suffix, batch_id, status FROM users`),

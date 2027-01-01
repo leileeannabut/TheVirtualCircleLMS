@@ -95,7 +95,7 @@ const rows = async (stmt) => {
 };
 const marks = (list) => list.map(() => '?').join(', ');
 const chunks = (list, n) => { const out = []; for (let i = 0; i < list.length; i += n) out.push(list.slice(i, i + n)); return out; };
-const low = (s) => String(s == null ? '' : s).trim().toLowerCase();
+export const low = (s) => String(s == null ? '' : s).trim().toLowerCase();
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const cleanEmail = (v) => { const e = low(v); return e.length <= 200 && EMAIL_RE.test(e) ? e : ''; };
 
@@ -282,12 +282,13 @@ export async function sendTest(env, base, to, step) {
 }
 
 /* ------------------------------------------------------------------ the run */
-async function readState(db) {
-    try { const r = await db.prepare(`SELECT value FROM growth_settings WHERE key = ?`).bind(STATE_KEY).first(); return r && r.value ? JSON.parse(r.value) : {}; } catch (e) { return {}; }
+// (kept in growth_settings under the job's own key; _learner-mail.js keeps its own the same way)
+export async function readState(db, key = STATE_KEY) {
+    try { const r = await db.prepare(`SELECT value FROM growth_settings WHERE key = ?`).bind(key).first(); return r && r.value ? JSON.parse(r.value) : {}; } catch (e) { return {}; }
 }
-async function writeState(db, state) {
+export async function writeState(db, state, key = STATE_KEY) {
     await db.prepare(`INSERT INTO growth_settings (key, value, updated_at) VALUES (?, ?, datetime('now')) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`)
-        .bind(STATE_KEY, JSON.stringify(state)).run();
+        .bind(key, JSON.stringify(state)).run();
 }
 const stop = (db, row, status, reason, now, back) => db.prepare(`UPDATE signup_followup SET status = ?, next_at = NULL, stopped_at = ?, stop_reason = ?, checked_at = ?,
     returned_at = CASE WHEN ? = 1 AND last_sent_at IS NOT NULL AND returned_at IS NULL THEN ? ELSE returned_at END WHERE id = ? AND status = 'active'`).bind(status, now, reason, now, back ? 1 : 0, now, row.id).run();

@@ -23,7 +23,7 @@ const fix = (t) => t.replace("'../_utils.js'", `'${utilsUrl}'`).replace("'../_pa
 const launchUrl = put('launch.mjs', fix(fs.readFileSync('functions/api/launch.js', 'utf8')));
 const vtUrl = put('verify-ticket.mjs', fix(fs.readFileSync('functions/api/verify-ticket.js', 'utf8')));
 const tlUrl = put('ticket-login.mjs', fix(fs.readFileSync('functions/api/ticket-login.js', 'utf8')).replace("'./verify-ticket.js'", `'${vtUrl}'`));
-const scUrl = put('sso-check.mjs', fix(fs.readFileSync('functions/api/sso-check.js', 'utf8')).replace("'./launch.js'", `'${launchUrl}'`));
+const scUrl = put('sso-check.mjs', fix(fs.readFileSync('functions/api/sso-check.js', 'utf8')).replace("'../_growth.js'", `'${new URL('../../functions/_growth.js', import.meta.url).href}'`).replace("'./launch.js'", `'${launchUrl}'`));
 const launch = await import(launchUrl);
 const vt = await import(vtUrl);
 const tl = await import(tlUrl);

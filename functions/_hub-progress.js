@@ -8,7 +8,7 @@ import { personKeyOf } from './api/call-results.js';
 export const HUB = { id: 'hub', label: 'Training Hub', days: 0, unit: 'opened lessons passed' };
 const iso = (t) => { const s = String(t || ''); if (!s) return null; return /Z|[+-]\d\d:?\d\d$/.test(s) ? s : s.replace(' ', 'T') + 'Z'; };
 const titleOf = (slug) => (Object.prototype.hasOwnProperty.call(KC_BANK, slug) && KC_BANK[slug].title) || slug.replace(/-/g, ' ');
-const avg = (xs) => xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : null;
+export const avg = (xs) => xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : null;
 
 export async function hubTrainees(env) {
     const all = async (db, q) => { try { return (await db.prepare(q).all()).results || []; } catch (e) { return []; } };   // (a table not made yet: nobody has done that)

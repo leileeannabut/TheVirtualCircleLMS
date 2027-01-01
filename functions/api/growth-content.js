@@ -6,7 +6,7 @@
 // POST { action: 'BLOG_SAVE', id?, title, slug?, description, body }   edit an article (or write one by hand: no id)
 // POST { action: 'BLOG_PUBLISH' | 'BLOG_UNPUBLISH' | 'BLOG_DELETE', id }   publishing pings IndexNow
 // POST { action: 'BLOG_PREVIEW', article }   → { html }
-import { json, requireSession, isMaster, logActivity } from '../_utils.js';
+import { json, logActivity, requireMaster } from '../_utils.js';
 import { ensureGrowthTables, getSettings, baseUrl, cleanSlug, slugify, clip } from '../_growth.js';
 import { publishArticle } from '../_growth-jobs.js';
 import { pageContext, articlePage } from '../_growth-pages.js';
@@ -14,15 +14,8 @@ import { pageContext, articlePage } from '../_growth-pages.js';
 const noCache = { 'Cache-Control': 'no-store' };
 const MAX_BODY = 96 * 1024;
 
-async function master(request, env) {
-    const auth = await requireSession(request, env);
-    if (!auth.ok) return { res: auth.response };
-    if (!isMaster(auth.session)) return { res: json({ success: false, error: 'For the Master Account only.' }, 403, noCache) };
-    return { me: auth.session };
-}
-
 export async function onRequestGet({ request, env }) {
-    const m = await master(request, env);
+    const m = await requireMaster(request, env);
     if (m.res) return m.res;
     const db = env.TRAINING_DB, q = new URL(request.url).searchParams;
     try {
@@ -41,7 +34,7 @@ export async function onRequestGet({ request, env }) {
 }
 
 export async function onRequestPost({ request, env }) {
-    const m = await master(request, env);
+    const m = await requireMaster(request, env);
     if (m.res) return m.res;
     const db = env.TRAINING_DB, me = m.me;
     let body; try { const t = await request.text(); if (t.length > MAX_BODY) return json({ success: false, error: 'Too large.' }, 413, noCache); body = JSON.parse(t); }

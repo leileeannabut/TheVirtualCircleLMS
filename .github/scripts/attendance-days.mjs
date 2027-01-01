@@ -12,7 +12,8 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'att-'));
 const put = (name, text) => { const p = path.join(tmp, name); fs.writeFileSync(p, text); return pathToFileURL(p).href; };
 put('_programs.js', fs.readFileSync('functions/_programs.js', 'utf8'));
 const utilsUrl = put('_utils.mjs', fs.readFileSync('functions/_utils.js', 'utf8'));
-const att = await import(put('_attendance.mjs', fs.readFileSync('functions/_attendance.js', 'utf8').replace("'./_utils.js'", `'${utilsUrl}'`)));
+const ftUrl = put('_ft-block.mjs', fs.readFileSync('functions/_ft-block.js', 'utf8').replace("'./_utils.js'", `'${utilsUrl}'`));
+const att = await import(put('_attendance.mjs', fs.readFileSync('functions/_attendance.js', 'utf8').replace("'./_ft-block.js'", `'${ftUrl}'`)));
 const P = (id) => att.PROGRAMS.find((p) => p.id === id);
 
 const ft = P('ft');

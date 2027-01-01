@@ -9,7 +9,7 @@
 //
 // Days are Manila days, like the ledger's.
 import { ensureGrowthTables } from './_growth.js';
-import { ensureFunnelTables } from './api/funnel.js';
+import { ensureFunnelTables, pct as rate } from './api/funnel.js';
 import { sendTransactionalEmail, mailProvider, NOT_SET_UP } from './_email.js';
 import { notifyAddress } from './_payment-notify.js';
 import { journeyReport } from './_journeys.js';
@@ -56,7 +56,6 @@ export function cleanPath(v) {
 export const pageName = (p) => PAGES[p] || (p.startsWith('/go/') ? 'Funnel: ' + p.slice(4) : p.startsWith('/suites/') ? 'Suite: ' + p.slice(8).replace(/-/g, ' ') : p.startsWith('/blog/') ? 'Blog: ' + p.slice(6).replace(/-/g, ' ') : p);
 
 const all = async (q) => (await q.all()).results || [];
-const rate = (n, of) => of > 0 ? Math.round((n / of) * 1000) / 10 : null;
 // a lead's created_at is UTC ('YYYY-MM-DD HH:MM:SS'): its Manila day, in SQL
 const LEAD_DAY = `date(created_at, '+8 hours')`;
 

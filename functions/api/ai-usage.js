@@ -1,10 +1,10 @@
+import { esc } from '../_growth.js';
 import { requireSession } from '../_utils.js';
 import { usageSummary, MODULES } from '../_ai-gateway.js';
 import { controlRoomPage } from '../_control-room.js';
 
 // Admin-only page: today's use of the shared AI budget, flow by flow (the AI gateway, functions/_ai-gateway.js).
 // GET /api/ai-usage   (signed in as an admin)
-const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const NAMES = { standard: 'Standard', cms: 'CMS', reception: 'Reception', intake: 'Intake', calendaring: 'Calendaring', 'ea-pa': 'EA / PA', pd: 'Property Damage', medsum: 'Med Sum & Demand', portal: 'Other Portal tools' };
 const pct = (a, b) => b ? Math.min(100, Math.round(a * 100 / b)) : 0;
 const bar = (v) => `<div class="cr-bar"><i style="width:${v}%;background:${v >= 90 ? '#dc2626' : v >= 60 ? '#d97706' : '#16a34a'}"></i></div>`;

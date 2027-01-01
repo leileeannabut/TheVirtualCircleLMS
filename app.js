@@ -466,7 +466,7 @@ async function renderActivityLogs() {
     const seq = ++__alSeq;
 
     try {
-        if (!(__usersCache && __usersCache.length)) await loadUsersData();
+        if (!(__usersCache && __usersCache.length)) await loadUsersDataOnce();
         const ql = q.toLowerCase();
         const named = q ? (__usersCache || []).filter(u => String(u.fullName || '').toLowerCase().includes(ql)).slice(0, 25).map(u => u.username) : [];
         const params = new URLSearchParams();
@@ -696,7 +696,7 @@ async function loadServerLogs() {
     container.innerHTML = `<p class="pa-empty">Loading…</p>`;
 
     try {
-        const [res] = await Promise.all([fetch('/api/server-logs', { credentials: 'include' }), (__usersCache && __usersCache.length) ? null : loadUsersData()]);
+        const [res] = await Promise.all([fetch('/api/server-logs', { credentials: 'include' }), (__usersCache && __usersCache.length) ? null : loadUsersDataOnce()]);
         const data = await res.json();
         if (!res.ok || !data.success) {
             container.innerHTML = `<p class="pa-empty" style="color:#b91c1c;">${escapeHtml((data && data.error) || 'Failed to load server logs.')}</p>`;
@@ -887,95 +887,6 @@ function openAddActivityModal() {
     document.getElementById('modal-add-activity').classList.add('open');
 }
 function openAddLectureModal() { document.getElementById('modal-add-lecture').classList.add('open'); }
-
-// Was this objective answer right? An admin has the answer key (q.correctAnswer); a trainee doesn't (it is stripped from what
-// they get), so a graded submission carries the server's verdict per question (sub.question_results[id].correct).
-// null: not known (a trainee's submission not graded yet).
-function answerIsCorrect(sub, q, given) {
-    const r = sub && sub.question_results && sub.question_results[q.id];
-    if (r && typeof r.correct === 'boolean') return r.correct;
-    if (q.correctAnswer === undefined) return null;
-    return given !== undefined && String(given).trim().toLowerCase() === String(q.correctAnswer || '').trim().toLowerCase();
-}
-
-// Builds the per-question answer breakdown HTML for a submission — shared
-// by the admin grade modal, the trainee's own read-only detail view, and
-// the PDF report generator, so all three always show the same thing.
-function renderSubmissionAnswersHtml(sub, activity) {
-    const questions = activity && Array.isArray(activity.questions) ? activity.questions : [];
-    const answers = Array.isArray(sub.answers) ? sub.answers : [];
-    const answerByQ = new Map(answers.map(a => [a.questionId, a.response]));
-
-    let html = '';
-    if (questions.length === 0) {
-        const generalAnswer = answerByQ.get('general') || '(no response recorded)';
-        html = `<div class="admin-tile" style="text-align:left;"><div style="font-weight:800;font-size:11px;color:var(--navy);margin-bottom:4px;">Response</div><div style="font-size:12px;white-space:pre-wrap;">${escapeHtml(generalAnswer)}</div></div>`;
-    } else {
-        html = questions.map((q, i) => {
-            const given = answerByQ.get(q.id);
-            let correctness = '';
-            if (q.type !== 'essay') {
-                const isCorrect = answerIsCorrect(sub, q, given);
-                correctness = given === undefined
-                    ? `<span style="color:#94a3b8;font-weight:800;font-size:10px;">NOT ANSWERED</span>`
-                    : isCorrect === null
-                        ? `<span style="color:#94a3b8;font-weight:800;font-size:10px;">AWAITING GRADING</span>`
-                    : isCorrect
-                        ? `<span style="color:#166534;font-weight:800;font-size:10px;">\u2713 CORRECT</span>`
-                        : `<span style="color:#b91c1c;font-weight:800;font-size:10px;">\u2717 INCORRECT${q.correctAnswer !== undefined ? ` &middot; Answer key: ${escapeHtml(q.correctAnswer || '')}` : ''}</span>`;
-            }
-            return `
-                <div class="admin-tile" style="text-align:left;margin-bottom:8px;">
-                    ${q.scenario ? `<div style="font-size:11px;color:#64748b;font-style:italic;white-space:pre-wrap;margin-bottom:6px;border-left:3px solid #cbd5e1;padding-left:8px;">${escapeHtml(q.scenario)}</div>` : ''}
-                    <div style="font-weight:800;font-size:11px;color:var(--navy);margin-bottom:4px;">${i + 1}. ${escapeHtml(q.prompt)} <span style="color:#94a3b8;font-weight:600;">(${q.points} pt${q.points === 1 ? '' : 's'})</span></div>
-                    <div style="font-size:12px;white-space:pre-wrap;margin-bottom:4px;">${escapeHtml(given !== undefined ? given : '(no response)')}</div>
-                    ${correctness}
-                </div>
-            `;
-        }).join('');
-    }
-
-    if (sub.notes) {
-        html += `<div class="admin-tile" style="text-align:left;margin-top:8px;"><div style="font-weight:800;font-size:11px;color:var(--navy);margin-bottom:4px;">Trainee Notes</div><div style="font-size:12px;">${escapeHtml(sub.notes)}</div></div>`;
-    }
-
-    return html;
-}
-
-// Plain-text (non-HTML) version of the same breakdown, for the PDF report.
-function buildSubmissionReportLines(sub, activity) {
-    const questions = activity && Array.isArray(activity.questions) ? activity.questions : [];
-    const answers = Array.isArray(sub.answers) ? sub.answers : [];
-    const answerByQ = new Map(answers.map(a => [a.questionId, a.response]));
-    const lines = [];
-
-    if (questions.length === 0) {
-        lines.push({ type: 'label', text: 'Response' });
-        lines.push({ type: 'body', text: answerByQ.get('general') || '(no response recorded)' });
-    } else {
-        questions.forEach((q, i) => {
-            const given = answerByQ.get(q.id);
-            lines.push({ type: 'question', text: `${i + 1}. ${q.prompt} (${q.points} pt${q.points === 1 ? '' : 's'})` });
-            if (q.scenario) lines.push({ type: 'scenario', text: q.scenario });
-            lines.push({ type: 'body', text: `Answer: ${given !== undefined ? given : '(no response)'}` });
-            if (q.type !== 'essay') {
-                const isCorrect = answerIsCorrect(sub, q, given);
-                if (given === undefined) lines.push({ type: 'status-neutral', text: 'NOT ANSWERED' });
-                else if (isCorrect === null) lines.push({ type: 'status-neutral', text: 'AWAITING GRADING' });
-                else if (isCorrect) lines.push({ type: 'status-good', text: 'CORRECT' });
-                else lines.push({ type: 'status-bad', text: q.correctAnswer !== undefined ? `INCORRECT \u2014 Answer key: ${q.correctAnswer || ''}` : 'INCORRECT' });
-            }
-            lines.push({ type: 'spacer' });
-        });
-    }
-
-    if (sub.notes) {
-        lines.push({ type: 'label', text: 'Trainee Notes' });
-        lines.push({ type: 'body', text: sub.notes });
-    }
-
-    return lines;
-}
 
 // The activities are stored under 'Day N'; the course is self-paced, so everybody reads 'Part N'.
 function partLabel(t) { return String(t || '').replace(/^Day(?= \d)/, 'Part'); }

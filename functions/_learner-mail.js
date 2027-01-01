@@ -45,7 +45,7 @@
 import { marketingConfigured, sendMarketingEmail, sendMarketingBatch, GMAIL_LIMIT_NOTE } from './_email.js';
 import { ensureGrowthTables, unsubToken, esc } from './_growth.js';
 import { ensureLessonOpens } from './_lesson-opens.js';
-import { accounts, allowedIn, cleanEmail, hello, signedUpAt, PROBES, SITE } from './_follow-through.js';
+import { accounts, allowedIn, cleanEmail, hello, signedUpAt, PROBES, SITE, low, readState, writeState } from './_follow-through.js';
 import { DECK_TRACKS } from './_deck-tracks.js';
 import { lessonUnlocked } from './_paywall.js';
 import { nicheOf } from './_niche.js';
@@ -101,7 +101,6 @@ const rows = async (stmt) => {
     catch (e) { if (/no such table/i.test(String((e && e.message) || e))) return []; throw e; }
 };
 const marks = (list) => list.map(() => '?').join(', ');
-const low = (s) => String(s == null ? '' : s).trim().toLowerCase();
 // D1 keeps datetime('now') as "YYYY-MM-DD HH:MM:SS" (UTC) and the code's own times as ISO: both → ms (0 when missing)
 export const ms = (v) => {
     if (!v) return 0;
@@ -164,13 +163,6 @@ export async function setKind(db, kind, on) {
     cur[kind] = !!on;
     await db.prepare(`INSERT INTO growth_settings (key, value, updated_at) VALUES (?, ?, datetime('now')) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`).bind(KINDS_KEY, JSON.stringify(cur)).run();
     return true;
-}
-async function readState(db) {
-    try { const r = await db.prepare(`SELECT value FROM growth_settings WHERE key = ?`).bind(STATE_KEY).first(); return r && r.value ? JSON.parse(r.value) : {}; } catch (e) { return {}; }
-}
-async function writeState(db, state) {
-    await db.prepare(`INSERT INTO growth_settings (key, value, updated_at) VALUES (?, ?, datetime('now')) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`)
-        .bind(STATE_KEY, JSON.stringify(state)).run();
 }
 
 /* ------------------------------------------------------------------ the unsubscribe link */
@@ -394,7 +386,7 @@ export async function runLearnerMail(env, base, { manual = false, only = '', now
     if (!db || !env.DB) return { status: 'skipped', note: 'No database.' };
     await ensureLearnerTables(db);
     const nowMs = now.getTime(), iso = now.toISOString(), day = iso.slice(0, 10);
-    const before = await readState(db);
+    const before = await readState(db, STATE_KEY);
     if (!manual && !only && before.at && nowMs - Date.parse(before.at) < MIN_GAP_MINUTES * 60000) return { status: 'ok', note: 'Checked a short while ago.', changed: 0 };
     const state = { ...before, at: iso, by: manual ? 'run now' : 'schedule', fails: before.fails || {} };
     if (!state.milestonesFrom) state.milestonesFrom = iso;   // (milestones from before this first ran are never sent)
@@ -408,7 +400,7 @@ export async function runLearnerMail(env, base, { manual = false, only = '', now
     const finish = async (status, note, changed = 0) => {
         state.status = status; state.note = note;
         if (SWITCHES.some((k) => sent[k])) state.lastSentAt = iso;
-        if (!only) await writeState(db, state).catch(() => {});
+        if (!only) await writeState(db, state, STATE_KEY).catch(() => {});
         return { status, note, changed, sent };
     };
     // announcements older than ANNOUNCE_DAYS are dropped whatever else happens (old news)
@@ -699,7 +691,7 @@ export async function summary(env) {
     const emails = async (kind, more = '', ...a) => count(`SELECT COUNT(*) AS n FROM (SELECT DISTINCT username, sent_at FROM learner_mail_sends WHERE kind = ? AND done = 1${more})`, kind, ...a);
     const on = await kindSwitches(db);
     const job = await db.prepare(`SELECT enabled FROM growth_jobs WHERE job = 'learner_mail'`).first().catch(() => null);
-    const state = await readState(db);
+    const state = await readState(db, STATE_KEY);
     const kinds = {};
     for (const k of SWITCHES) {
         if (k === 'announce') kinds[k] = { on: on[k], sent: await count(`SELECT COUNT(*) AS n FROM learner_announce_sends WHERE done = 1`), today: await count(`SELECT COUNT(*) AS n FROM learner_announce_sends WHERE done = 1 AND sent_at >= ?`, day) };

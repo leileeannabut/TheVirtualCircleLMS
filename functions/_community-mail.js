@@ -11,7 +11,7 @@
 // the send starts (community_sends.items), and it goes out in steps of STEP members a request (the desk repeats the request
 // until it is done), so a long list never runs into the Worker's limits and a send that stops half-way carries on where it was.
 import { marketingConfigured, sendMarketingEmail, sendMarketingBatch, BATCH_MAX } from './_email.js';
-import { unsubToken, esc } from './_growth.js';
+import { unsubToken, esc, b64u } from './_growth.js';
 import { MIN_RATE_CENTS, COMMUNITY_URL, INSIDER_INVITES, rateLabel, line, clip } from './_community.js';
 
 export const SITE = 'The Virtual Circle';
@@ -32,7 +32,6 @@ function circleKey(env) {
     }
     return keyOnce;
 }
-const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const sign = async (env, what, m) => b64u(await crypto.subtle.sign('HMAC', await circleKey(env), new TextEncoder().encode(what + ':' + m.id + ':' + String(m.email).toLowerCase()))).slice(0, 32);
 const same = (want, got) => {
     got = String(got || '');

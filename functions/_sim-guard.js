@@ -1,4 +1,5 @@
 import { json, getSiteState, requireSession } from './_utils.js';
+import { clean } from './_ai-gateway.js';
 
 // Guard for the simulators' endpoints. Everyone signs in on the Portal, and a valid
 // Portal session is required here (an outsider gets 401). On top of that:
@@ -50,7 +51,6 @@ export async function guardPublicSim(request, env) {
 
 // A visitor's self-reported identity for saving results (no account here).
 export function publicIdentity(body) {
-    const clean = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
     const who = (body && body.who) || {};
     return { name: clean(who.name, 80), batch: clean(who.batch, 40), program: clean(who.program, 20) };
 }

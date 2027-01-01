@@ -1,4 +1,4 @@
-import { json, requireSession } from '../_utils.js';
+import { json, requireSession, isPreviewHost } from '../_utils.js';
 import { PROGRAMS, DATE, KEY, str, cleanBatch, batchKeyOf, lessons, defaultTraining, makeKv, checkins, cleanFields, saveRows } from '../_attendance.js';
 
 // Attendance for every program (/attendance.html), admins only. The records are the courses' own
@@ -10,7 +10,6 @@ import { PROGRAMS, DATE, KEY, str, cleanBatch, batchKeyOf, lessons, defaultTrain
 //   POST { program, batch: <key>, batchLabel, date, head: { day, training }, rows: { <id>: { name, training, timeIn, timeOut, status, note } } }
 //        → re-reads the day and changes only the fields sent.
 const noStore = { 'Cache-Control': 'no-store' };
-const isPreviewHost = (host) => /\.pages\.dev$/.test(host) && host.split('.').length > 3;
 
 async function guard(request, env) {
     const auth = await requireSession(request, env, { adminOnly: true });

@@ -1507,7 +1507,7 @@ async function submitEval() {
         finally { EV.busy = false; }
     }, 'Get feedback');
 }
-const evReady = (r) => !!r && !!r.aiStatus && r.aiStatus !== 'pending';   // automatic feedback only: ready once the AI has written it (or failed)
+const { ready: evReady, seenFinal, markSeen } = EvalReport;   // (eval-report.js, shared with My Evaluations)
 async function retryEval(id) {
     try {
         const res = await Sim.fetchRetry(EV_API, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'retry', id }) });
@@ -1527,9 +1527,6 @@ async function loadEvals() {
     // While AI feedback is still being written, look again every 8 seconds (not in a background tab).
     if (EV.list.some(r => !evReady(r))) EV.timer = setTimeout(() => { if (!document.hidden) loadEvals(); else document.addEventListener('visibilitychange', function v() { if (!document.hidden) { document.removeEventListener('visibilitychange', v); loadEvals(); } }); }, 8000);
 }
-const SEEN = 'tvc_gcal_seen';
-const seenFinal = (id) => { try { return (JSON.parse(localStorage.getItem(SEEN) || '[]')).includes(id); } catch (e) { return true; } };
-const markSeen = (id) => { try { const a = JSON.parse(localStorage.getItem(SEEN) || '[]'); if (!a.includes(id)) { a.push(id); localStorage.setItem(SEEN, JSON.stringify(a.slice(-200))); } } catch (e) { /* storage blocked */ } };
 const evWhen = (t) => { try { return new Date(t).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return t; } };
 const reportHtml = (r) => EvalReport.html(r);
 function evalsHtml() {

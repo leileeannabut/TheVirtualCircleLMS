@@ -56,6 +56,7 @@
 <script src="/simulators/sim.js"></script>
 <script src="/simulators/eval-report.js"></script>
 <script>
+const { ready, seenFinal, markSeen } = EvalReport;   // (eval-report.js, shared with the calendar simulator)
 (function () {
 const API = '/api/gcal-reviews';
 const TRACKS = [
@@ -66,9 +67,6 @@ const TRACKS = [
 ];
 const trackOf = (id) => TRACKS.find(t => t.id === id) || TRACKS[0];
 const esc = EvalReport.esc, when = EvalReport.when, $ = (s) => document.querySelector(s);
-const SEEN = 'tvc_gcal_seen';   // the same list the simulator keeps: a report read in either place is no longer new
-const seenFinal = (id) => { try { return JSON.parse(localStorage.getItem(SEEN) || '[]').includes(id); } catch (e) { return true; } };
-const markSeen = (id) => { try { const a = JSON.parse(localStorage.getItem(SEEN) || '[]'); if (!a.includes(id)) { a.push(id); localStorage.setItem(SEEN, JSON.stringify(a.slice(-200))); } } catch (e) { /* storage blocked */ } };
 const M = { list: null, drafts: {}, open: null, err: '', signedOut: false, timer: null };
 async function get(q) {
     const res = await Sim.fetchRetry(API + q, { credentials: 'include', cache: 'no-store' });
@@ -88,7 +86,6 @@ async function load() {
     if (M.list && M.list.some(r => !ready(r))) M.timer = setTimeout(() => { if (!document.hidden) load(); else document.addEventListener('visibilitychange', function v() { if (!document.hidden) { document.removeEventListener('visibilitychange', v); load(); } }); }, 8000);
 }
 // automatic feedback only: a calendar's feedback is ready once the AI has written it (or failed: then it can be tried again)
-const ready = (r) => !!r && !!r.aiStatus && r.aiStatus !== 'pending';
 function status(r) {
     if (r.aiStatus === 'error') return '<span class="chip err">⚠ The AI feedback couldn’t be written</span>';
     if (ready(r)) return `<span class="chip ready">✅ AI feedback ready</span>${seenFinal(r.id) ? '' : '<span class="chip new">New</span>'}`;

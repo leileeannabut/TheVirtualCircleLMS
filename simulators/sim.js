@@ -73,6 +73,10 @@ const Sim = {
     // A trainee signed in to the Portal is who they are signed in as: their name and batch always come from
     // the account (a name typed earlier in this browser, or passed by a link, never replaces it: their results were saved under that other
     // name). Only the program (?program=) is kept from the link.
+    // the signed-in trainee's name as a key, for what a page keeps in this browser for each trainee
+    whoKey() { return (Sim.who().name || 'practice').toLowerCase().replace(/\s+/g, ' ').trim(); },
+    longToday() { return new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); },
+    saveFile(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); },
     who() { const w = Sim.whoRaw(), s = Sim.session(); if (s && s.userType === 'Trainee' && (s.fullName || s.username)) return Object.assign({}, w, { name: String(s.fullName || s.username).slice(0, 80), batch: String(s.batchId || '').slice(0, 40), skipped: false }); return w; },
     setWho(w) { try { localStorage.setItem('TVC_SIM_WHO', JSON.stringify(Object.assign(Sim.whoRaw(), w))); } catch (e) {} },
     // A program can pass who is practicing: /simulators/email.html?program=CM&name=Jane%20Doe&batch=B-2026-014

@@ -18,16 +18,15 @@
 
 import { canonicalBatch } from './_utils.js';
 import { COURSE_PROGRAMS } from './_programs.js';
-import { directMatches, matches, liveAccounts, recEnds, batchForm as ftBatchForm } from './_ft-block.js';
+import { directMatches, matches, liveAccounts, recEnds, batchForm, slug } from './_ft-block.js';
 
 // every program in the one list (_programs.js): a program added there is wiped on a revocation too
 const PROGRAMS = COURSE_PROGRAMS.map(({ id, label, prefix }) => ({ id, label, prefix }));
 // The courses key their records by their own trainee id, not by the Portal's
 // username, so a person is found in them by name and batch: findCourseRecords() below.
-const nameKey = (s) => String(s || '').split(' · ')[0].trim().toLowerCase().replace(/\s+/g, ' ');
+export const nameKey = (s) => String(s || '').split(' · ')[0].trim().toLowerCase().replace(/\s+/g, ' ');
 const fullName = (u) => [u.first_name, u.mi, u.last_name, u.suffix].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
 // a batch in its one form (B103026 and B10302026 are the same batch)
-const batchForm = (b) => canonicalBatch(b) || String(b || '').trim().toUpperCase();
 
 const KV_BUDGET = 800;          // Workers KV allows 1,000 operations per request: room left for the D1 reads beside it (revoke-user.js collect)
 
@@ -116,12 +115,11 @@ async function listEveryKey(kv, budget) {
 // The course trainee id a person would have in a batch, the way the courses build it (candidateIds: their first and last name
 // as the Portal's ticket sends them, the batch in its one form), to find a course's alias for them. With no first and last
 // name (a tombstone keeps only the full name), the full name less a middle initial and a suffix (Jr, Sr, II…).
-const slugPartP = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 function courseIdOf(person, batch) {
     const name = person.first && person.last ? `${person.first} ${person.last}`
         : String(person.name || '').replace(/,/g, ' ').replace(/\s+/g, ' ').trim().split(' ').filter((w, i, a) => i === 0 || i === a.length - 1 || !/^[A-Za-z]\.?$/.test(w)).filter((w, i) => i === 0 || !/^(jr|sr|ii|iii|iv)\.?$/i.test(w)).join(' ');
     if (name.split(' ').length < 2) return '';
-    const s = slugPartP(name).slice(0, 40), b0 = batch == null ? person.batch : batch, b = slugPartP(canonicalBatch(b0) || b0).slice(0, 20);
+    const s = slug(name).slice(0, 40), b0 = batch == null ? person.batch : batch, b = slug(canonicalBatch(b0) || b0).slice(0, 20);
     return s ? (b ? `${s}--${b}` : s) : '';
 }
 export async function findCourseRecords(env, people, live, budget = KV_BUDGET) {
@@ -129,7 +127,7 @@ export async function findCourseRecords(env, people, live, budget = KV_BUDGET) {
     if (!kv || !people.length) return { course, skipped };
     let ops = 0;
     const ownedByLive = (rec) => live.some(x => recEnds(rec).includes(x.e)
-        && (!x.b || [rec.batch, rec.batchFrom].filter(Boolean).map(ftBatchForm).includes(x.b)));
+        && (!x.b || [rec.batch, rec.batchFrom].filter(Boolean).map(batchForm).includes(x.b)));
     const hits = [];      // { p: program, person, id, rec }
     // 1. their ids, read straight: a few reads a person a program
     for (const p of PROGRAMS) for (const person of people) {
@@ -140,7 +138,6 @@ export async function findCourseRecords(env, people, live, budget = KV_BUDGET) {
     }
     // 2. each program's list, searched by the names in its keys (an id is the name slugged, then '--' and the batch), so only
     //    the records that could be theirs are read; then matched on the record itself
-    const slug = (t) => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
     const ends = (sl) => { const w = sl.split('-').filter(x => x.length > 1 && !['jr', 'sr', 'ii', 'iii', 'iv'].includes(x)); return w.length > 1 ? w[0] + '-' + w[w.length - 1] : w.join('-'); };
     const want = people.map(person => ends(slug(person.name)));
     for (const p of PROGRAMS) {

@@ -102,11 +102,10 @@ function freshPacket(type) {
 
 /* ---------- the trainee's packets, in this browser ---------- */
 const S = { type: 'demand', packets: {}, built: null, busy: '' };
-const slot = () => (Sim.who().name || 'practice').toLowerCase().replace(/\s+/g, ' ').trim();
 const P = () => S.packets[S.type] || (S.packets[S.type] = freshPacket(S.type));
 function load() {
     try {
-        const mine = JSON.parse(localStorage.getItem(KEY) || '{}')[slot()];
+        const mine = JSON.parse(localStorage.getItem(KEY) || '{}')[Sim.whoKey()];
         if (mine) { S.type = TYPES[mine.type] ? mine.type : 'demand'; S.packets = mine.packets || {}; }
     } catch (e) { /* a first run, or storage turned off */ }
 }
@@ -117,7 +116,7 @@ function save(changed) {
     saveTimer = setTimeout(() => {
         try {
             const all = JSON.parse(localStorage.getItem(KEY) || '{}');
-            all[slot()] = { type: S.type, packets: S.packets };
+            all[Sim.whoKey()] = { type: S.type, packets: S.packets };
             localStorage.setItem(KEY, JSON.stringify(all));
         } catch (e) { /* private window: kept for this visit only */ }
     }, 250);
@@ -201,7 +200,6 @@ const coverMade = () => P().cover.mode === 'make';
 const pipMade = () => P().pip.mode === 'make';
 const money = (v) => { const n = Number(String(v == null ? '' : v).replace(/[$,\s]/g, '')); return isFinite(n) ? n : NaN; };
 const usd = (n) => '$' + (isFinite(n) ? n : 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const today = () => new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 const todayShort = () => { const d = new Date(); return `${pad2(d.getMonth() + 1)}/${pad2(d.getDate())}/${d.getFullYear()}`; };
 const pipRows = () => P().pip.rows.filter(r => r.provider || r.billed || r.pip);
 const pipTot = (k) => pipRows().reduce((a, r) => a + (isFinite(money(r[k])) ? money(r[k]) : 0), 0);
@@ -292,7 +290,7 @@ async function coverPdf(layout) {
     if (c.firm) W.line(c.firm, { font: f.b, size: 15, center: true });
     if (c.firmAddress) W.line(c.firmAddress.replace(/\n/g, ' · '), { size: 10, center: true });
     if (c.firm || c.firmAddress) { W.gap(4); W.rule(); }
-    W.gap(6); W.line(today()); W.gap(12);
+    W.gap(6); W.line(Sim.longToday()); W.gap(12);
     W.line(c.email ? 'VIA E-MAIL: ' + c.email : 'VIA E-MAIL', { font: f.b, size: 10.5 }); W.gap(8);
     [c.adjuster, c.carrier].concat(String(c.address || '').split('\n')).filter(x => String(x || '').trim()).forEach(l => W.line(l));
     W.gap(14);
@@ -398,7 +396,7 @@ async function pipPdf() {
     row(['Total', '', usd(pipTot('billed')), usd(pipTot('pip')), '', usd(pipTot('other')), usd(pipRows().reduce((a, r) => a + balance(r), 0))], true);
     const lim = money(p.limit);
     if (p.limit && isFinite(lim)) { W.gap(10); W.line(`PIP remaining: ${usd(lim)} limit - ${usd(pipTot('pip'))} paid = ${usd(lim - pipTot('pip'))}`, { font: f.hb, size: 10.5 }); }
-    W.gap(6); W.line('Prepared ' + today() + (c.sender ? ' by ' + c.sender : '') + '.', { font: f.h, size: 9 });
+    W.gap(6); W.line('Prepared ' + Sim.longToday() + (c.sender ? ' by ' + c.sender : '') + '.', { font: f.h, size: 9 });
     return doc;
 }
 function balance(r) {
@@ -558,13 +556,6 @@ async function assemble() {
     const bytes = await out.save();
     return { bytes, total, parts: parts.map(p => ({ sec: p.sec.id, title: p.sec.title, what: p.what, doc: p.doc ? p.doc.id : null, from: p.from, to: p.to })),
         rows: idxPart ? rowsFor(p => ({ from: p.from, to: p.to })) : [] };
-}
-
-function download(blob, name) {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = name;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 
 /* ---------- ✔ Check my packet ---------- */
@@ -1000,8 +991,8 @@ const API = {
                     z.file(`${pad2(i + 1)} - ${g.title.replace(/[\\/:*?"<>|]/g, '')}.pdf`, await one.save());
                 }
                 z.file(name + '.pdf', r.bytes);
-                download(await z.generateAsync({ type: 'blob' }), name + '.zip');
-            } else if (mode !== 'none') download(new Blob([r.bytes], { type: 'application/pdf' }), name + '.pdf');
+                Sim.saveFile(await z.generateAsync({ type: 'blob' }), name + '.zip');
+            } else if (mode !== 'none') Sim.saveFile(new Blob([r.bytes], { type: 'application/pdf' }), name + '.pdf');
             S.busy = ''; render();
             const prev = document.getElementById('pk-prev'); if (prev && mode !== 'none') prev.scrollIntoView({ behavior: 'smooth', block: 'start' });
             return { total: r.total, rows: r.rows, parts: r.parts };
@@ -1021,7 +1012,7 @@ const API = {
         const lines = [['Section', 'Exhibit', 'Description', 'Date', 'Source', 'Pages', 'Bates'].map(q).join(',')];
         let cur = '';
         rows.forEach(r => { if (r.section) cur = r.section; else lines.push([cur, r.ex, r.desc, r.date, r.source, r.pages, r.bates].map(q).join(',')); });
-        download(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv' }), fileName() + ' - Index.csv');
+        Sim.saveFile(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv' }), fileName() + ' - Index.csv');
     },
     // save: the button (not the tests' or the page's own look) also keeps the score in the trainee's record
     check(save) {

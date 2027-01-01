@@ -155,49 +155,8 @@
     .treat-table tbody tr { transition: background 0.12s ease; }
     .treat-table tbody tr:hover { background: #fafaf9; }
 
-    /* ===== DASHBOARD HERO BANNER ===== */
-    .dash-hero {
-        position: relative; overflow: hidden; border-radius: 22px;
-        background: linear-gradient(120deg, var(--navy-deep), var(--navy-mid));
-        padding: 30px 32px; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 24px;
-        box-shadow: 0 16px 40px rgba(11, 31, 94, 0.22);
-    }
-    .dash-hero-rings { position: absolute; top: 50%; right: -60px; transform: translateY(-50%); width: 260px; height: 260px; opacity: 0.5; pointer-events: none; }
-    .dash-hero-copy { position: relative; z-index: 1; max-width: 460px; }
-    .dash-hero-copy .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange-soft, var(--tvc-lilac, #b8a5ff)); margin-bottom: 8px; }
-    .dash-hero-copy h2 { font-size: 22px; font-weight: 800; margin: 0 0 8px; letter-spacing: -0.01em; }
-    .dash-hero-copy p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.55; margin: 0; }
-    .dash-hero-stats { position: relative; z-index: 1; display: flex; gap: 22px; flex-shrink: 0; }
-    .dash-hero-stat { text-align: center; }
-    .dash-hero-stat .num { font-size: 24px; font-weight: 800; color: var(--orange, var(--tvc-purple, #5b3fc4)); }
-    .dash-hero-stat .lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(255,255,255,0.5); margin-top: 2px; }
-
-    /* ===== STAT CARDS WITH COLORED ICON BADGES ===== */
-    .stat-cards-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    @media (max-width: 900px) { .stat-cards-row { grid-template-columns: repeat(2, 1fr); } }
-    .stat-card-v2 {
-        background: #fff; border-radius: 18px; padding: 18px 20px; display: flex; align-items: center; gap: 14px;
-        border: 1px solid rgba(24, 42, 122,0.06); box-shadow: 0 6px 18px rgba(24, 42, 122,0.05);
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .stat-card-v2:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(24, 42, 122,0.09); }
-    .stat-icon-badge {
-        width: 46px; height: 46px; border-radius: 13px; flex-shrink: 0;
-        display: flex; align-items: center; justify-content: center; font-size: 19px; color: #fff;
-    }
-    .stat-icon-badge.navy { background: linear-gradient(135deg, var(--navy), var(--navy-mid)); }
-    .stat-icon-badge.orange { background: linear-gradient(135deg, var(--tvc-purple, #5b3fc4), var(--tvc-lilac, #b8a5ff)); }
-    .stat-icon-badge.green { background: linear-gradient(135deg, #15803d, #22c55e); }
-    .stat-icon-badge.red { background: linear-gradient(135deg, #b91c1c, #ef4444); }
-    .stat-card-v2 .val { font-size: 20px; font-weight: 800; color: var(--navy); line-height: 1.1; }
-    .stat-card-v2 .lbl { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: #334155; margin-top: 2px; }
-
     /* ===== DASHBOARD SECTION CARD (replaces bare .pdf-card in dashboard views) ===== */
     .dash-card { background: #fff; border-radius: 18px; padding: 22px; border: 1px solid rgba(24, 42, 122,0.06); box-shadow: 0 6px 18px rgba(24, 42, 122,0.05); }
-    .dash-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-    .dash-card-head h3 { font-size: 14px; font-weight: 800; color: var(--navy); margin: 0; }
-    .dash-live-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #166534; }
-    .dash-live-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; animation: pulse 1.6s infinite; }
 
     /* Progress bars, softened */
 
@@ -371,7 +330,6 @@
     }
     #auth-gate.open { display: flex; }
 
-
     /* Keep browser autofill from flashing white over dark auth/repo inputs */
 
     /* (.auth-submit, .auth-switch, .auth-msg: the sign-in card's styles live in auth.css only; the copy that was here was
@@ -526,15 +484,15 @@
     }
 
 /* ===== Program Access: bigger, bolder tables; one retractable section per batch, trainers on their own ===== */
-#admin-dash-program-access .mc-table, #admin-dash-registrations .mc-table, #admin-dash-monitoring .mc-table, #admin-dash-server-logs .mc-table, #admin-dash-activity-logs .mc-table { font-size:14px; }
-#admin-dash-program-access .mc-table th, #admin-dash-registrations .mc-table th, #admin-dash-monitoring .mc-table th, #admin-dash-server-logs .mc-table th, #admin-dash-activity-logs .mc-table th { font-size:12px; color:var(--tvc-ink, #0f1b4d); background:#e2e8f0; border-bottom:2px solid #94a3b8; padding:11px 14px; }
-#admin-dash-program-access .mc-table td, #admin-dash-registrations .mc-table td, #admin-dash-monitoring .mc-table td, #admin-dash-server-logs .mc-table td, #admin-dash-activity-logs .mc-table td { padding:11px 14px; color:var(--tvc-ink, #0f1b4d); font-weight:500; }
-#admin-dash-program-access .mc-table .mc-sub, #admin-dash-registrations .mc-table .mc-sub, #admin-dash-monitoring .mc-table .mc-sub, #admin-dash-server-logs .mc-table .mc-sub, #admin-dash-activity-logs .mc-table .mc-sub { font-size:13px; color:#334155; }
-#admin-dash-program-access .mc-table .mc-actions button, #admin-dash-registrations .mc-table .mc-actions button, #admin-dash-monitoring .mc-table .mc-actions button, #admin-dash-server-logs .mc-table .mc-actions button, #admin-dash-activity-logs .mc-table .mc-actions button { font-size:12.5px; font-weight:800; padding:7px 13px; }
-#admin-dash-program-access .mc-pill, #admin-dash-registrations .mc-pill, #admin-dash-monitoring .mc-pill, #admin-dash-server-logs .mc-pill, #admin-dash-activity-logs .mc-pill { font-size:11.5px; padding:4px 10px; border:1px solid currentColor; }
-#admin-dash-program-access .btn-ghost, #admin-dash-registrations .btn-ghost, #admin-dash-monitoring .btn-ghost, #admin-dash-server-logs .btn-ghost, #admin-dash-activity-logs .btn-ghost { color:var(--tvc-ink, #0f1b4d); background:#e2e8f0; border:1px solid #94a3b8; }
-#admin-dash-program-access .btn-ghost.btn-danger-ghost, #admin-dash-registrations .btn-ghost.btn-danger-ghost, #admin-dash-monitoring .btn-ghost.btn-danger-ghost, #admin-dash-server-logs .btn-ghost.btn-danger-ghost, #admin-dash-activity-logs .btn-ghost.btn-danger-ghost { color:#991b1b; background:#fff; border:1.5px solid #b91c1c; }
-#admin-dash-program-access .mc-section-sub, #admin-dash-registrations .mc-section-sub, #admin-dash-monitoring .mc-section-sub, #admin-dash-server-logs .mc-section-sub, #admin-dash-activity-logs .mc-section-sub { font-size:13px; color:var(--tvc-ink, #0f1b4d); }
+#admin-dash-program-access .mc-table, #admin-dash-registrations .mc-table, #admin-dash-server-logs .mc-table, #admin-dash-activity-logs .mc-table { font-size:14px; }
+#admin-dash-program-access .mc-table th, #admin-dash-registrations .mc-table th, #admin-dash-server-logs .mc-table th, #admin-dash-activity-logs .mc-table th { font-size:12px; color:var(--tvc-ink, #0f1b4d); background:#e2e8f0; border-bottom:2px solid #94a3b8; padding:11px 14px; }
+#admin-dash-program-access .mc-table td, #admin-dash-registrations .mc-table td, #admin-dash-server-logs .mc-table td, #admin-dash-activity-logs .mc-table td { padding:11px 14px; color:var(--tvc-ink, #0f1b4d); font-weight:500; }
+#admin-dash-program-access .mc-table .mc-sub, #admin-dash-registrations .mc-table .mc-sub, #admin-dash-server-logs .mc-table .mc-sub, #admin-dash-activity-logs .mc-table .mc-sub { font-size:13px; color:#334155; }
+#admin-dash-program-access .mc-table .mc-actions button, #admin-dash-registrations .mc-table .mc-actions button, #admin-dash-server-logs .mc-table .mc-actions button, #admin-dash-activity-logs .mc-table .mc-actions button { font-size:12.5px; font-weight:800; padding:7px 13px; }
+#admin-dash-program-access .mc-pill, #admin-dash-registrations .mc-pill, #admin-dash-server-logs .mc-pill, #admin-dash-activity-logs .mc-pill { font-size:11.5px; padding:4px 10px; border:1px solid currentColor; }
+#admin-dash-program-access .btn-ghost, #admin-dash-registrations .btn-ghost, #admin-dash-server-logs .btn-ghost, #admin-dash-activity-logs .btn-ghost { color:var(--tvc-ink, #0f1b4d); background:#e2e8f0; border:1px solid #94a3b8; }
+#admin-dash-program-access .btn-ghost.btn-danger-ghost, #admin-dash-registrations .btn-ghost.btn-danger-ghost, #admin-dash-server-logs .btn-ghost.btn-danger-ghost, #admin-dash-activity-logs .btn-ghost.btn-danger-ghost { color:#991b1b; background:#fff; border:1.5px solid #b91c1c; }
+#admin-dash-program-access .mc-section-sub, #admin-dash-registrations .mc-section-sub, #admin-dash-server-logs .mc-section-sub, #admin-dash-activity-logs .mc-section-sub { font-size:13px; color:var(--tvc-ink, #0f1b4d); }
 .pa-toolbar { display:flex; gap:8px 14px; margin:0 0 10px; flex-wrap:wrap; align-items:center; }
 #admin-dash-program-access .mc-section-sub { font-size:16px; font-weight:900; }
 #admin-dash-program-access .mc-section-title { font-size:17px; font-weight:900; }
@@ -563,8 +521,6 @@
 .pa-table td.pa-who { vertical-align:top; background:#fffdf0; border-right:1px solid #e2e8f0; }
 .pa-name { font-size:15px; font-weight:900; color:var(--navy); }
 .pa-user { font-size:13px; font-weight:600; color:#334155; margin-top:2px; }
-.pa-prog { font-weight:700; }
-.pa-none { color:#475569; font-style:italic; }
 /* 📊 usage at a glance in each trainee's cell (app.js paUsageHtml): green active in the last 3 days, amber 3 to 14, grey older or never */
 .pa-usage { margin-top:10px; font-size:13px; color:#334155; line-height:1.4; }
 .pa-act { display:flex; align-items:center; gap:6px; font-weight:800; }
@@ -598,23 +554,20 @@ button.pa-suite.more { border-color:#a9b4f0; background:#fff; color:#1e40af; cur
 .pa-view select { padding:7px 8px; border:1.5px solid #94a3b8; border-radius:8px; font-size:14px; font-weight:600; color:var(--tvc-ink, #0f1b4d); background:#fff; }
 #admin-dash-program-access .pa-usage { font-size:14.5px; } #admin-dash-program-access .pa-counts { font-size:13.5px; }
 /* Program Access, Users, Registrations, Monitoring, Activity Logs, Server Logs: bigger, bolder rows */
-#admin-dash-program-access .pa-table, #admin-dash-registrations .pa-table, #admin-dash-monitoring .pa-table, #admin-dash-activity-logs .pa-table, #admin-dash-server-logs .pa-table { font-size:16px; }
-#admin-dash-program-access .pa-table th, #admin-dash-registrations .pa-table th, #admin-dash-monitoring .pa-table th, #admin-dash-activity-logs .pa-table th, #admin-dash-server-logs .pa-table th { font-size:14px; font-weight:900; padding:13px 16px; }
-#admin-dash-program-access .pa-table td, #admin-dash-registrations .pa-table td, #admin-dash-monitoring .pa-table td, #admin-dash-activity-logs .pa-table td, #admin-dash-server-logs .pa-table td { font-size:16px; font-weight:600; padding:13px 16px; }
-#admin-dash-program-access .pa-table .mc-sub, #admin-dash-registrations .pa-table .mc-sub, #admin-dash-monitoring .pa-table .mc-sub, #admin-dash-activity-logs .pa-table .mc-sub, #admin-dash-server-logs .pa-table .mc-sub { font-size:15px; }
-#admin-dash-program-access .pa-name, #admin-dash-registrations .pa-name, #admin-dash-monitoring .pa-name, #admin-dash-activity-logs .pa-name, #admin-dash-server-logs .pa-name { font-size:18px; font-weight:900; }
-#admin-dash-program-access .pa-user, #admin-dash-registrations .pa-user, #admin-dash-monitoring .pa-user, #admin-dash-activity-logs .pa-user, #admin-dash-server-logs .pa-user { font-size:15px; font-weight:700; }
-#admin-dash-program-access .pa-prog, #admin-dash-registrations .pa-prog, #admin-dash-monitoring .pa-prog, #admin-dash-activity-logs .pa-prog, #admin-dash-server-logs .pa-prog { font-weight:800; }
-#admin-dash-program-access .pa-none, #admin-dash-registrations .pa-none, #admin-dash-monitoring .pa-none, #admin-dash-activity-logs .pa-none, #admin-dash-server-logs .pa-none { font-size:16px; }
-#admin-dash-program-access .pa-table .mc-pill, #admin-dash-registrations .pa-table .mc-pill, #admin-dash-monitoring .pa-table .mc-pill, #admin-dash-activity-logs .pa-table .mc-pill, #admin-dash-server-logs .pa-table .mc-pill { font-size:14px; font-weight:800; padding:5px 12px; }
-#admin-dash-program-access .pa-table .mc-actions button, #admin-dash-registrations .pa-table .mc-actions button, #admin-dash-monitoring .pa-table .mc-actions button, #admin-dash-activity-logs .pa-table .mc-actions button, #admin-dash-server-logs .pa-table .mc-actions button { font-size:15px; font-weight:900; padding:9px 16px; }
-#admin-dash-program-access .pa-title, #admin-dash-registrations .pa-title, #admin-dash-monitoring .pa-title, #admin-dash-activity-logs .pa-title, #admin-dash-server-logs .pa-title { font-size:19px; }
-#admin-dash-program-access .pa-chip, #admin-dash-registrations .pa-chip, #admin-dash-monitoring .pa-chip, #admin-dash-activity-logs .pa-chip, #admin-dash-server-logs .pa-chip { font-size:14px; padding:4px 12px; }
-#admin-dash-program-access .pa-caret, #admin-dash-registrations .pa-caret, #admin-dash-monitoring .pa-caret, #admin-dash-activity-logs .pa-caret, #admin-dash-server-logs .pa-caret { font-size:14px; }
-#admin-dash-registrations .pa-toolbar button, #admin-dash-monitoring .pa-toolbar button, #admin-dash-activity-logs .pa-toolbar button, #admin-dash-server-logs .pa-toolbar button { padding:9px 18px; font-size:15px; font-weight:900; }
-#admin-dash-registrations .pa-empty, #admin-dash-monitoring .pa-empty, #admin-dash-activity-logs .pa-empty, #admin-dash-server-logs .pa-empty { font-size:16px; font-weight:600; }
-#admin-dash-registrations .mc-section-title, #admin-dash-monitoring .mc-section-title, #admin-dash-activity-logs .mc-section-title { font-size:17px; font-weight:900; }
-#admin-dash-monitoring .admin-tile h4 { font-size:17px; font-weight:900; }
+#admin-dash-program-access .pa-table, #admin-dash-registrations .pa-table, #admin-dash-activity-logs .pa-table, #admin-dash-server-logs .pa-table { font-size:16px; }
+#admin-dash-program-access .pa-table th, #admin-dash-registrations .pa-table th, #admin-dash-activity-logs .pa-table th, #admin-dash-server-logs .pa-table th { font-size:14px; font-weight:900; padding:13px 16px; }
+#admin-dash-program-access .pa-table td, #admin-dash-registrations .pa-table td, #admin-dash-activity-logs .pa-table td, #admin-dash-server-logs .pa-table td { font-size:16px; font-weight:600; padding:13px 16px; }
+#admin-dash-program-access .pa-table .mc-sub, #admin-dash-registrations .pa-table .mc-sub, #admin-dash-activity-logs .pa-table .mc-sub, #admin-dash-server-logs .pa-table .mc-sub { font-size:15px; }
+#admin-dash-program-access .pa-name, #admin-dash-registrations .pa-name, #admin-dash-activity-logs .pa-name, #admin-dash-server-logs .pa-name { font-size:18px; font-weight:900; }
+#admin-dash-program-access .pa-user, #admin-dash-registrations .pa-user, #admin-dash-activity-logs .pa-user, #admin-dash-server-logs .pa-user { font-size:15px; font-weight:700; }
+#admin-dash-program-access .pa-table .mc-pill, #admin-dash-registrations .pa-table .mc-pill, #admin-dash-activity-logs .pa-table .mc-pill, #admin-dash-server-logs .pa-table .mc-pill { font-size:14px; font-weight:800; padding:5px 12px; }
+#admin-dash-program-access .pa-table .mc-actions button, #admin-dash-registrations .pa-table .mc-actions button, #admin-dash-activity-logs .pa-table .mc-actions button, #admin-dash-server-logs .pa-table .mc-actions button { font-size:15px; font-weight:900; padding:9px 16px; }
+#admin-dash-program-access .pa-title, #admin-dash-registrations .pa-title, #admin-dash-activity-logs .pa-title, #admin-dash-server-logs .pa-title { font-size:19px; }
+#admin-dash-program-access .pa-chip, #admin-dash-registrations .pa-chip, #admin-dash-activity-logs .pa-chip, #admin-dash-server-logs .pa-chip { font-size:14px; padding:4px 12px; }
+#admin-dash-program-access .pa-caret, #admin-dash-registrations .pa-caret, #admin-dash-activity-logs .pa-caret, #admin-dash-server-logs .pa-caret { font-size:14px; }
+#admin-dash-registrations .pa-toolbar button, #admin-dash-activity-logs .pa-toolbar button, #admin-dash-server-logs .pa-toolbar button { padding:9px 18px; font-size:15px; font-weight:900; }
+#admin-dash-registrations .pa-empty, #admin-dash-activity-logs .pa-empty, #admin-dash-server-logs .pa-empty { font-size:16px; font-weight:600; }
+#admin-dash-registrations .mc-section-title, #admin-dash-activity-logs .mc-section-title { font-size:17px; font-weight:900; }
 /* Master Control Overview: bigger, bolder tiles */
 #admin-dash-overview .admin-tile h4 { font-size:14px; font-weight:900; color:var(--tvc-ink, #0f1b4d); }
 #admin-dash-overview .admin-stat { font-size:30px; font-weight:900; }
@@ -624,7 +577,7 @@ button.pa-suite.more { border-color:#a9b4f0; background:#fff; color:#1e40af; cur
 #admin-dash-server-logs h2 { font-size:24px; font-weight:900; }
 #admin-dash-server-logs .sub { font-size:14px; font-weight:800; }
 #admin-dash-server-logs .modal-btn-row button { font-size:15px; font-weight:900; }
-#admin-dash-registrations .pa-table td.pa-who, #admin-dash-monitoring .pa-table td.pa-who, #admin-dash-server-logs .pa-table td.pa-who, #admin-dash-activity-logs .pa-table td.pa-who { vertical-align:middle; }
+#admin-dash-registrations .pa-table td.pa-who, #admin-dash-server-logs .pa-table td.pa-who, #admin-dash-activity-logs .pa-table td.pa-who { vertical-align:middle; }
 /* Server Logs: the event label, coloured by what happened; accounts no longer listed get a grey header */
 .sl-ev { font-weight:800; }
 #admin-dash-server-logs .pa-table, #admin-dash-activity-logs .pa-table { table-layout:fixed; }

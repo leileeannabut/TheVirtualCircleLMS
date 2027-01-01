@@ -1,3 +1,4 @@
+import { esc } from '../_growth.js';
 import { requireSession, courseUrl } from '../_utils.js';
 import { makeTicket, SSO_PROGRAMS } from './launch.js';
 
@@ -12,7 +13,6 @@ import { makeTicket, SSO_PROGRAMS } from './launch.js';
 //   NOT LOCKED YET    the program has no PORTAL_SSO_SECRET / admin password set, so it ignores tickets
 //   (anything else)   the program answered something unexpected, shown as is
 // Nothing is changed or stored anywhere; the session token a program returns is discarded.
-const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 export function describe(status, body) {
     if (status === 200 && body && body.token) return ['OK', 'ok', 'The program accepted the Portal\'s ticket.'];

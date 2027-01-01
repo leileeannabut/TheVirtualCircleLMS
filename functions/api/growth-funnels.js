@@ -11,7 +11,7 @@
 // POST { action: 'SAVE', id?, title, slug, seo_title, seo_desc, blocks }   create (no id) or update; → { funnel }
 // POST { action: 'PUBLISH' | 'UNPUBLISH' | 'DELETE' | 'DUPLICATE', id }     PUBLISH pings IndexNow (/go/<slug>, the sitemap pages)
 // POST { action: 'PREVIEW', funnel: { title, slug, blocks, … } }           → the page's HTML (the editor's live preview; not stored)
-import { json, requireSession, isMaster, logActivity } from '../_utils.js';
+import { json, logActivity, requireMaster } from '../_utils.js';
 import { ensureGrowthTables, getSettings, baseUrl, cleanSlug, slugify, clip, pingIndexNow, syncLeadStatuses } from '../_growth.js';
 import { cleanBlocks, starterBlocks, BLOCK_TYPES } from '../_growth-render.js';
 import { pageContext, loadCodes, funnelPage } from '../_growth-pages.js';
@@ -21,12 +21,6 @@ const noCache = { 'Cache-Control': 'no-store' };
 const RESERVED = new Set(['admin', 'api', 'growth', 'blog', 'about', 'start', 'login', 'register']);
 const MAX_BODY = 64 * 1024;
 
-async function master(request, env) {
-    const auth = await requireSession(request, env);
-    if (!auth.ok) return { res: auth.response };
-    if (!isMaster(auth.session)) return { res: json({ success: false, error: 'For the Master Account only.' }, 403, noCache) };
-    return { me: auth.session };
-}
 const parse = (f) => { if (!f) return f; try { f.blocks = JSON.parse(f.blocks || '[]'); } catch (e) { f.blocks = []; } return f; };
 const blockTypes = () => Object.fromEntries(Object.entries(BLOCK_TYPES).map(([k, v]) => [k, v.label]));
 
@@ -56,7 +50,7 @@ export async function stats(env, slugs, days) {
 }
 
 export async function onRequestGet({ request, env }) {
-    const m = await master(request, env);
+    const m = await requireMaster(request, env);
     if (m.res) return m.res;
     const db = env.TRAINING_DB, q = new URL(request.url).searchParams;
     try {
@@ -74,7 +68,7 @@ export async function onRequestGet({ request, env }) {
 }
 
 export async function onRequestPost({ request, env }) {
-    const m = await master(request, env);
+    const m = await requireMaster(request, env);
     if (m.res) return m.res;
     const db = env.TRAINING_DB, me = m.me;
     const len = parseInt(request.headers.get('Content-Length') || '0', 10);

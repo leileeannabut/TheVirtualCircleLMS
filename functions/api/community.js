@@ -19,7 +19,7 @@
 // POST { action: 'MAIL_TEST', kind: 'jobs' | 'radar', to, subject?, intro? }      one copy to look at        (admins)
 // POST { action: 'MAIL_SEND', kind, subject?, intro? } → { done, sent, skipped, left }   the next 500 members; the desk
 //      repeats it until done. Joining sends the welcome email (functions/_community-mail.js).                (admins)
-import { json, originAllowed, requireSession, logActivity } from '../_utils.js';
+import { json, addressLimit, originAllowed, requireSession, logActivity } from '../_utils.js';
 import {
     ensureCommunityTables, MIN_RATE_CENTS, FOUNDING_CAP, INSIDER_INVITES, ISLANDS, EXPERIENCE, NICHES, MEMBER_STATUSES, BRIEF_STATUSES,
     JOB_STATUSES, REPORT_KINDS, REPORT_STATUSES, ROLE_TYPES, clip, line, pick, cleanCode, cleanEmail, cleanUrl, cents, newCode,
@@ -31,17 +31,9 @@ import { notifyAddress } from '../_payment-notify.js';
 
 const MAX_BODY = 8192, DAY_CAP = 1000, PER_ADDR = 6, WINDOW_MS = 10 * 60 * 1000;
 const noCache = { 'Cache-Control': 'no-store' };
-const recent = new Map();   // address → [times]: memory only, never written anywhere
-export const _resetLimits = () => recent.clear();   // (the checks)
+export const _resetLimits = () => limited.reset();   // (the checks)
 
-function limited(request) {
-    const addr = request.headers.get('CF-Connecting-IP') || '';
-    if (!addr) return false;
-    const now = Date.now(), list = (recent.get(addr) || []).filter((t) => now - t < WINDOW_MS);
-    list.push(now); recent.set(addr, list);
-    if (recent.size > 5000) for (const k of recent.keys()) { recent.delete(k); if (recent.size < 2500) break; }
-    return list.length > PER_ADDR;
-}
+const limited = addressLimit(PER_ADDR, WINDOW_MS);
 const ok = (data) => json({ success: true, ...data }, 200, noCache);
 const bad = (error, status = 400) => json({ success: false, error }, status, noCache);
 const consented = (b) => b.consent === true || b.consent === 'yes' || b.consent === 'on';

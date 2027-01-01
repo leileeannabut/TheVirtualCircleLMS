@@ -12,7 +12,7 @@ import { pathToFileURL } from 'url';
 const src = fs.readFileSync('functions/api/drafting-drafts.js', 'utf8')
     .replace("from '../_ft-block.js'", `from '${pathToFileURL(path.resolve('functions/_ft-block.js')).href}'`)
     .replace("from './call-results.js'", `from '${pathToFileURL(path.resolve('functions/api/call-results.js')).href}'`)
-    .replace("import { json, requireSession } from '../_utils.js';", "const json=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{'Content-Type':'application/json'}});let CUR=null;const requireSession=async()=>CUR?{ok:true,session:CUR}:{ok:false,response:json({success:false,code:'NOT_AUTHENTICATED'},401)};globalThis.__setSession=(x)=>{CUR=x};");
+    .replace("import { json, requireSession, rowsChanged } from '../_utils.js';", "const json=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{'Content-Type':'application/json'}});let CUR=null;const requireSession=async()=>CUR?{ok:true,session:CUR}:{ok:false,response:json({success:false,code:'NOT_AUTHENTICATED'},401)};globalThis.__setSession=(x)=>{CUR=x};" + `import { rowsChanged } from '${pathToFileURL(path.resolve('functions/_utils.js')).href}';`);
 if (!/globalThis.__setSession/.test(src)) throw new Error('the test could not stand in for the session: update it with drafting-drafts.js');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'dd-')); fs.writeFileSync(path.join(tmp, 'drafting-drafts.mjs'), src);
 const m = await import(pathToFileURL(path.join(tmp, 'drafting-drafts.mjs')).href);

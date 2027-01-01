@@ -1,4 +1,4 @@
-import { json, requireSession } from '../_utils.js';
+import { json, requireSession, rowsChanged } from '../_utils.js';
 import { courseIdsFor } from '../_ft-block.js';
 import { courseTraineeId } from './call-results.js';
 
@@ -30,7 +30,6 @@ const maxOf = (letter) => FILE.test(letter) ? MAX_PDF : MAX;
 const LETTER = /^[\w:.\-]{1,160}$/;
 const clean = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, '').trim().slice(0, n);
 const nowIso = () => new Date().toISOString();
-const changed = (r) => { const n = r && r.meta && r.meta.changes != null ? r.meta.changes : r && r.changes; return n == null || n > 0; };
 
 async function ensure(db) {
     await db.prepare(`CREATE TABLE IF NOT EXISTS drafting_drafts (username TEXT NOT NULL, letter TEXT NOT NULL, data TEXT NOT NULL,
@@ -132,7 +131,7 @@ export async function onRequestPost({ request, env }) {
     const w = await db.prepare(`INSERT INTO drafting_drafts (username, letter, data, updated_at) VALUES (?, ?, ?, ?)
         ON CONFLICT(username, letter) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at
         WHERE ? IS NULL OR drafting_drafts.updated_at <= ?`).bind(s.username, letter, data, at, base, base).run();
-    if (!changed(w)) {
+    if (!rowsChanged(w)) {
         const cur = await db.prepare(`SELECT updated_at FROM drafting_drafts WHERE username = ? AND letter = ?`).bind(s.username, letter).first();
         return json({ success: false, code: 'DRAFT_NEWER', error: 'A newer copy of this letter is saved to your account (from another tab or device).', updatedAt: cur ? cur.updated_at : null }, 409);
     }

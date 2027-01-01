@@ -42,10 +42,9 @@ const S = { tab: TEMPLATES[0].id, caseNo: 0, prov: 0, kind: 'medlor', answers: {
 const LETTER_KIND = { medlor: 'Medical LOR + Unsworn Declaration', lienbv: 'Lien Balance Verification' };
 
 /* ---------- the trainee's own drafts, in their browser ---------- */
-const slot = () => (Sim.who().name || 'practice').toLowerCase().replace(/\s+/g, ' ').trim();
 function load() {
     try {
-        const all = JSON.parse(localStorage.getItem(KEY) || '{}'), mine = all[slot()];
+        const all = JSON.parse(localStorage.getItem(KEY) || '{}'), mine = all[Sim.whoKey()];
         if (mine) {
             S.answers = mine.answers || {}; S.caseNo = mine.caseNo || 0; S.savedAt = mine.savedAt || null;
             if (Number.isInteger(mine.assigned)) { S.assigned = mine.assigned; S.caseNo = mine.assigned; }
@@ -59,7 +58,7 @@ function save() {
     const mine = { answers: S.answers, caseNo: S.caseNo, prov: S.prov, kind: S.kind, savedAt: S.savedAt, assigned: S.assigned };
     try {
         const all = JSON.parse(localStorage.getItem(KEY) || '{}');
-        all[slot()] = mine;
+        all[Sim.whoKey()] = mine;
         localStorage.setItem(KEY, JSON.stringify(all));
     } catch (e) { /* private window: the draft lives for this visit only */ }
     cloudQueue('_state', JSON.stringify(mine));
@@ -71,14 +70,18 @@ function save() {
    newer of the two copies, so a letter follows the trainee to any browser or computer they sign in on. A copy saved from
    another tab or device after this one was opened is never overwritten (409 DRAFT_NEWER). Signed out, it stays in the browser. */
 const CLOUD_API = '/api/drafting-drafts';
-const CLOUD = { base: {}, pending: {}, timers: {}, busy: {}, off: false };
+const CLOUD = { base: {}, pending: {}, timers: {}, busy: {}, off: false, opening: {} };
+// The page is drawn twice as it opens (at once, and when the account has answered): what it asked the first time serves both.
+function cloudAsk(url) {
+    const get = async () => { const res = await Sim.fetchRetry(url, { credentials: 'include', cache: 'no-store' }); return { status: res.status, d: await res.json().catch(() => null) }; };
+    return CLOUD.opening ? (CLOUD.opening[url] = CLOUD.opening[url] || get()) : get();
+}
 const cloudOn = () => { const s = Sim.session(); return !!(s && s.username) && !CLOUD.off; };
 async function cloudGet(letter) {
     if (!cloudOn()) return null;
     try {
-        const res = await Sim.fetchRetry(CLOUD_API + '?letter=' + encodeURIComponent(letter), { credentials: 'include', cache: 'no-store' });
-        if (res.status === 401) { CLOUD.off = true; return null; }
-        const d = await res.json().catch(() => null);
+        const { status, d } = await cloudAsk(CLOUD_API + '?letter=' + encodeURIComponent(letter));
+        if (status === 401) { CLOUD.off = true; return null; }
         if (!d || !d.success) return null;
         CLOUD.base[letter] = d.updatedAt || null;
         return d.data ? JSON.parse(d.data) : null;
@@ -95,7 +98,7 @@ async function cloudSend(letter, keep) {
     const data = CLOUD.pending[letter];
     if (data == null || !cloudOn()) return;
     if (CLOUD.busy[letter]) { CLOUD.timers[letter] = setTimeout(() => cloudSend(letter), 800); return; }
-    CLOUD.busy[letter] = true;
+    CLOUD.busy[letter] = true; CLOUD.opening = null;
     delete CLOUD.pending[letter];
     let msg = null;
     try {
@@ -120,7 +123,7 @@ async function cloudState() {
         if (S.assigned != null) S.caseNo = S.assigned;
         if (c.prov != null) S.prov = c.prov;
         if (c.kind) S.kind = c.kind;
-        try { const all = JSON.parse(localStorage.getItem(KEY) || '{}'); all[slot()] = c; localStorage.setItem(KEY, JSON.stringify(all)); } catch (e) { /* none */ }
+        try { const all = JSON.parse(localStorage.getItem(KEY) || '{}'); all[Sim.whoKey()] = c; localStorage.setItem(KEY, JSON.stringify(all)); } catch (e) { /* none */ }
         return true;
     }
     if (S.savedAt && (!c || !c.savedAt || S.savedAt > c.savedAt)) cloudQueue('_state', JSON.stringify({ answers: S.answers, caseNo: S.caseNo, prov: S.prov, kind: S.kind, savedAt: S.savedAt, assigned: S.assigned }));
@@ -149,7 +152,6 @@ const origName = (t) => t.file.split('/').pop();
 const key = (tid, f) => tid + ':' + f;
 const answer = (tid, f) => S.answers[key(tid, f)] || '';
 // The letter's date is the day it is drafted, as a template editor fills it in.
-const today = () => new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 function fieldsOf(t) {
     const out = [];
     t.blocks.forEach(b => { if (b.t === 'p') b.runs.forEach(r => { if (r.f) out.push(r); }); });
@@ -161,7 +163,7 @@ const doneCount = (t) => theirFields(t).filter(r => String(answer(t.id, r.f)).tr
 
 function runHtml(t, r) {
     if (!r.f) return esc(r.x).replace(/\n/g, '<br>') === '' ? '' : (r.b ? `<b>${esc(r.x).replace(/\n/g, '<br>')}</b>` : esc(r.x).replace(/\n/g, '<br>'));
-    if (r.k === 'date') return `<span class="dr-auto" title="The date the letter is drafted — filled in for you, as a template editor does">${esc(today())}</span>`;
+    if (r.k === 'date') return `<span class="dr-auto" title="The date the letter is drafted — filled in for you, as a template editor does">${esc(Sim.longToday())}</span>`;
     const v = answer(t.id, r.f), filled = String(v).trim() ? ' filled' : '';
     const title = r.k === 'manual'
         ? 'The firm highlighted this line, but it is not a placeholder: type how the letter actually goes out.'
@@ -212,13 +214,13 @@ const DOCS = 'TVC_DRAFTING_DOCS_V1';
 function docsAll() { try { return JSON.parse(localStorage.getItem(DOCS) || '{}'); } catch (e) { return {}; } }
 const inflate = async (d) => { try { return await (await JSZip.loadAsync(d.z, { base64: true })).file('d').async('string'); } catch (e) { return null; } };
 function keepLocal(tid, d) {
-    const all = docsAll(), mine = all[slot()] = all[slot()] || {};
+    const all = docsAll(), mine = all[Sim.whoKey()] = all[Sim.whoKey()] || {};
     mine[tid] = d;
     localStorage.setItem(DOCS, JSON.stringify(all));
 }
 // The letter as last uploaded: this browser's copy or the account's, whichever is newer.
 async function loadDoc(tid) {
-    const local = (docsAll()[slot()] || {})[tid] || null;
+    const local = (docsAll()[Sim.whoKey()] || {})[tid] || null;
     const cloud = await cloudGet(tid);
     let pick = local && local.z ? local : null;
     if (cloud && cloud.z && (!pick || String(cloud.at || '') > String(pick.at || ''))) {
@@ -385,7 +387,7 @@ async function runChecks(t, a) {
     else add(!a.highlighted.length, 'No highlighted text left', a.highlighted.length ? 'Still highlighted: ' + clip(a.highlighted) + '. Select it and choose Text Highlight Color › No Color.' : '', 2);
     const notes = (text.match(/\[[^\]\n]*\]|PLS UPDATE[^\n]*|\(Use this address[^)]*\)/gi) || []);
     add(!notes.length, 'No template instructions or [brackets] left', notes.length ? 'Remove: ' + clip(notes) : '', 2);
-    add(text.indexOf(today()) >= 0, `The letter is dated today (${today()})`, text.indexOf(today()) >= 0 ? '' : 'Type the date the letter goes out, the firm\'s way: Month D, YYYY.');
+    add(text.indexOf(Sim.longToday()) >= 0, `The letter is dated today (${Sim.longToday()})`, text.indexOf(Sim.longToday()) >= 0 ? '' : 'Type the date the letter goes out, the firm\'s way: Month D, YYYY.');
     const dbl = a.paras.filter(p => /\S {2,}\S/.test(p));
     add(!dbl.length, 'No double spaces between words', dbl.length ? 'In: ' + clip(dbl.map(p => p.match(/.{0,25}\S {2,}\S.{0,15}/)[0])) + '. ¶ Show/Hide shades every space.' : '');
     if (a.fonts) {          // a PDF doesn't say which font a line was typed in reliably, so this is checked on Word uploads only
@@ -747,8 +749,7 @@ async function showSaved(t) {
     const box = document.querySelector('#dr-edit [data-saved]'); if (!box || !cloudOn()) return;
     const at = {};
     try {
-        const res = await Sim.fetchRetry(CLOUD_API, { credentials: 'include', cache: 'no-store' });
-        const d = await res.json().catch(() => null);
+        const { d } = await cloudAsk(CLOUD_API);
         ((d && d.success && d.letters) || []).forEach(x => { if (x.letter === fileKey(t, 'docx')) at.docx = x.updatedAt; if (x.letter === fileKey(t, 'pdf')) at.pdf = x.updatedAt; });
     } catch (e) { /* offline: say nothing is known */ }
     if (!document.body.contains(box) || tpl().id !== t.id) return;
@@ -833,19 +834,13 @@ async function keepFile(t, kind, file, bytes) {
     let b64 = '';
     for (let i = 0; i < bytes.length; i += 0x8000) b64 += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
     try {
+        CLOUD.opening = null;
         const res = await Sim.fetchRetry(CLOUD_API, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ action: 'draft', letter: fileKey(t, kind), data: JSON.stringify({ name: file.name, b64: btoa(b64), at: new Date().toISOString() }), base: null }) });
         const d = await res.json().catch(() => ({}));
         if (!res.ok || !d.success) return 'Not kept on the platform: ' + (d.error || 'it did not take it (' + res.status + ').');
     } catch (e) { return 'Not kept on the platform — check your connection and upload it again.'; }
     return '';
-}
-function fileOut(blob, name) {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = name;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 function say(msg) { const s = document.querySelector('#dr-status [data-say]'); if (s) { s.textContent = msg; clearTimeout(say.t); say.t = setTimeout(() => { s.textContent = ''; }, 5000); } }
 const API = {
@@ -964,7 +959,7 @@ const API = {
                 blob = draft ? await TVCDraftingDocx.pack(bytes, draft) : new Blob([bytes], { type: MIME.docx });
             }
             const left = LETTER[t.id] && LETTER[t.id].highlighted ? LETTER[t.id].highlighted.length : 0;
-            fileOut(blob, saveAs(t) + '.docx');
+            Sim.saveFile(blob, saveAs(t) + '.docx');
             if (CUR && CUR.mode === 'edit' && left) say(`Downloaded · ${left} highlighted piece${left === 1 ? '' : 's'} still in it`);
         } catch (e) { alert('It could not be downloaded: ' + (e && e.message || e)); }
     },
@@ -989,14 +984,14 @@ const API = {
         if (a === 'download') return API.download();
         if (a === 'check') return API.checkHere();
         if (a === 'save') { if (CUR && CUR.mode === 'edit') { await keepDraft(t, CUR.ed); cloudSend(t.id); } return; }
-        if (a === 'template') { fileOut(new Blob([await templateBytes(t)], { type: MIME.docx }), origName(t)); return; }
+        if (a === 'template') { Sim.saveFile(new Blob([await templateBytes(t)], { type: MIME.docx }), origName(t)); return; }
         if (a === 'reset') {
             if (!confirm('Start over from the firm\'s template? Your draft of this letter is deleted (what you uploaded stays).')) return;
             delete LETTER[t.id];
-            try { const all = docsAll(), mine = all[slot()]; if (mine) { delete mine[t.id]; localStorage.setItem(DOCS, JSON.stringify(all)); } } catch (e) { /* none */ }
+            try { const all = docsAll(), mine = all[Sim.whoKey()]; if (mine) { delete mine[t.id]; localStorage.setItem(DOCS, JSON.stringify(all)); } } catch (e) { /* none */ }
             delete CLOUD.pending[t.id]; clearTimeout(CLOUD.timers[t.id]);
             if (cloudOn()) {
-                try { await Sim.fetchRetry(CLOUD_API, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'delete', letter: t.id }) }); } catch (e) { /* offline */ }
+                CLOUD.opening = null; try { await Sim.fetchRetry(CLOUD_API, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'delete', letter: t.id }) }); } catch (e) { /* offline */ }
                 delete CLOUD.base[t.id];
             }
             render();
@@ -1041,6 +1036,6 @@ Sim.restore().then(async () => {
     document.getElementById('topbar').innerHTML = Sim.topbar('drafting');
     S.packet = await Sim.packetAccess();
     const pt = document.querySelector('[data-packet]'); if (pt) pt.outerHTML = packetTabHtml();
-});
+}).finally(() => { CLOUD.opening = null; });
 load(); fromLink(); render();
 }());

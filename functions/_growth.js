@@ -21,9 +21,10 @@ import { runAll } from './_utils.js';
 import { offers } from './api/funnel.js';
 import { noteFor, featuredFirst, SITE_NAME, DEFAULT_DESCRIPTION, DEFAULT_KEYWORDS } from './_growth-facts.js';
 import { launchState } from './_promo.js';
+import { clip } from './_community.js';
 
 export const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-export const clip = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim().slice(0, n);
+export { clip };
 export const slugify = (v) => String(v || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
 export const today = () => new Date().toISOString().slice(0, 10);
 export const nowIso = () => new Date().toISOString();
@@ -188,7 +189,7 @@ async function secret(env, name, bytes) {
 export const indexNowKey = (env) => secret(env, 'indexnow-key', 16);   // 32 hex characters (IndexNow wants 8 to 128)
 
 /* ------------------------------------------------------------------ the unsubscribe link (signed: nobody can unsubscribe someone else by guessing) */
-const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+export const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 export async function unsubToken(env, lead) {
     const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(await secret(env, 'unsub-key', 32)), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
     return b64u(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode('unsub:' + lead.id + ':' + String(lead.email).toLowerCase()))).slice(0, 32);

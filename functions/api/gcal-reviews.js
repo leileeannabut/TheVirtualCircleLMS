@@ -1,4 +1,4 @@
-import { json, requireSession } from '../_utils.js';
+import { json, requireSession, rowsChanged } from '../_utils.js';
 import { runAi } from '../_ai-gateway.js';
 import { toCourseFor } from './sim-results.js';
 import '../_ft-facilitator-dna.js';   // the facilitator's feedback DNA (Michelle's: copied from the Foundational Training's js/ft-facilitator-dna.js): globalThis.FT_FACILITATOR_DNA
@@ -75,7 +75,6 @@ function view(r, full) {
     return out;
 }
 const one = (db, id) => db.prepare(`SELECT * FROM gcal_reviews WHERE id = ?`).bind(id).first();
-const changed = (r) => { const n = r && r.meta && r.meta.changes != null ? r.meta.changes : r && r.changes; return n == null || n > 0; };
 const nap = (ms) => new Promise(res => setTimeout(res, ms));
 // While a review is pending, updated_at is the run's own mark (the finished review is written only if it still matches), so the
 // trainer's feedback and the other actions leave it alone until the run has ended.
@@ -309,7 +308,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
         const t = typeof b.base === 'string' ? Date.parse(b.base) : NaN, base = Number.isFinite(t) ? new Date(t).toISOString() : null;
         const w = await db.prepare(`INSERT INTO gcal_drafts (username, track, data, updated_at) VALUES (?, ?, ?, ?)
             ON CONFLICT(username, track) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at WHERE ? IS NULL OR gcal_drafts.updated_at <= ?`).bind(s.username, track, data, at, base, base).run();
-        if (!changed(w)) {
+        if (!rowsChanged(w)) {
             const cur = await db.prepare(`SELECT updated_at FROM gcal_drafts WHERE username = ? AND track = ?`).bind(s.username, track).first();
             return json({ success: false, code: 'DRAFT_NEWER', error: 'A newer copy of this calendar is saved to your account (from another tab or device).', updatedAt: cur ? cur.updated_at : null }, 409);
         }
@@ -359,7 +358,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
             if (!stale(row)) return json({ success: false, error: 'The AI review is still being written.' }, 409);
             // it was cut off: record that, so it can be sent without it (or run again)
             const w = await db.prepare(`UPDATE gcal_reviews SET ai_status = 'error', ai = ?, updated_at = ? WHERE id = ? AND ai_status = 'pending' AND updated_at = ?`).bind(JSON.stringify({ error: TOO_LONG, at: nowIso() }), nowIso(), id, row.updated_at).run();
-            if (!changed(w)) return json({ success: false, error: 'The AI review is still being written.' }, 409);
+            if (!rowsChanged(w)) return json({ success: false, error: 'The AI review is still being written.' }, 409);
         }
         await db.prepare(`UPDATE gcal_reviews SET status = ?, finalized_at = ?, finalized_by = ?, ${TOUCH} WHERE id = ?`)
             .bind(fin ? 'final' : 'submitted', fin ? nowIso() : null, fin ? clean(s.fullName || 'Trainer', 120) : null, nowIso(), id).run();
@@ -380,7 +379,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
         const at = nowIso();
         const w = await db.prepare(`UPDATE gcal_reviews SET ai_status = 'pending', updated_at = ? WHERE id = ? AND status != 'final' AND (ai_status IS NOT 'pending' OR updated_at < ?)`)
             .bind(at, id, new Date(Date.now() - STALE_MS).toISOString()).run();
-        if (!changed(w)) return json({ success: false, error: 'The AI review is already being written.' }, 409);
+        if (!rowsChanged(w)) return json({ success: false, error: 'The AI review is already being written.' }, 409);
         await later(review(env, id, at));
         return json({ success: true });
     }

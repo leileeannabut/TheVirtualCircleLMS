@@ -1002,8 +1002,8 @@
         let stored = getSession();
         if (!stored) {   // a new tab (back from a program, a bookmark): the cookie says who is signed in even though this tab has no copy yet
             try {
-                const me = await fetch('/api/me', { credentials: 'include', cache: 'no-store' });
-                if (me.ok) { const d = await me.json(); if (d && d.user) { setSession(d.user); stored = d.user; if (typeof startHeartbeat === 'function') startHeartbeat(); } }
+                const d = await (window.__meAsked || (window.__meAsked = fetch('/api/me', { credentials: 'include', cache: 'no-store' }).then((r) => r.ok ? r.json() : null).finally(() => setTimeout(() => { window.__meAsked = null; }, 2000))));   // (chat-widget.js asks the same way: one request for both)
+                if (d && d.user) { setSession(d.user); stored = d.user; if (typeof startHeartbeat === 'function') startHeartbeat(); }
             } catch (e) { /* signed out: the directory shows its public view */ }
         }
         const session = (stored && (stored.userType === 'Admin' || stored.userType === 'Trainee')) ? stored : { userType: 'Public' };

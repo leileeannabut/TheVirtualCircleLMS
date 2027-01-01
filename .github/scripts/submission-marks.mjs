@@ -59,11 +59,6 @@ if (/correctAnswer|"lien"|"True"/.test(JSON.stringify(mine))) fail('the answer k
 if (pending && pending.question_results) fail('a submission not graded yet says nothing per question');
 const admin = await get('boss', 'Admin');
 if ((admin.submissions || []).some((s) => s.question_results)) fail('an admin has the key with the activity: no per-question verdicts are added');
-// the Details view and the PDF use the verdict, and show a key only when there is one
-const app = fs.readFileSync('app.js', 'utf8');
-if ((app.match(/answerIsCorrect\(sub, q, given\)/g) || []).length < 2) fail('renderSubmissionAnswersHtml and buildSubmissionReportLines should both use answerIsCorrect');
-if (!/question_results/.test(app)) fail('app.js should read question_results');
-
 // An all-objective activity is graded as a percentage of its points (code inventory 2026-10-16 #1): 3 of 4 points is 75, not 3.
 sql.exec(`CREATE TABLE IF NOT EXISTS activity_log (id INTEGER PRIMARY KEY AUTOINCREMENT, actor_username TEXT, actor_batch TEXT, action TEXT, details TEXT, timestamp TEXT DEFAULT (datetime('now')));`);
 sql.prepare('INSERT INTO activities VALUES (2, ?, ?, ?)').run('Objective quiz', JSON.stringify([

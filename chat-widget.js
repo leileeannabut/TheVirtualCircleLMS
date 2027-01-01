@@ -29,8 +29,7 @@
         // a simulator page already asks /api/me once (Sim.ready): wait for that answer instead of asking again
         try { if (typeof Sim !== "undefined" && Sim && Sim.ready) { const r = await Sim.ready; s = (r && r.userType) ? r : session(); return s && s.userType ? s : { userType: '' }; } } catch (e) { /* ask below */ }
         try {
-            const r = await fetch('/api/me', { credentials: 'include', cache: 'no-store' });
-            const d = r.ok ? await r.json() : null;
+            const d = await (window.__meAsked || (window.__meAsked = fetch('/api/me', { credentials: 'include', cache: 'no-store' }).then((r) => r.ok ? r.json() : null).finally(() => setTimeout(() => { window.__meAsked = null; }, 2000))));   // (programs.html asks the same thing as it opens: one request for both)
             return d && d.success ? d.user : { userType: '' };
         } catch (e) { return null; }
     }

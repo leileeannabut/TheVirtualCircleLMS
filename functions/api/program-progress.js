@@ -1,8 +1,9 @@
 import { readList } from '../_ft-block.js';
-import { json, requireSession, logActivity } from '../_utils.js';
+import { nameKey } from '../_purge.js';
+import { json, requireSession, logActivity, isPreviewHost } from '../_utils.js';
 import { driveConfigured, saveBatchToDrive } from '../_drive.js';
 import { personKeyOf } from './call-results.js';
-import { HUB, hubTrainees } from '../_hub-progress.js';
+import { HUB, hubTrainees, avg } from '../_hub-progress.js';
 
 // All-program trainee progress and feedback for admins (no page of its own since January 2027: the records are kept, and this answers for them).
 //
@@ -52,7 +53,6 @@ const PROGRAMS = [
 // large roster would go over, the response says which parts were skipped.
 const KV_BUDGET = 950;
 
-const avg = (xs) => xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : null;
 const num = (v) => typeof v === 'number' && Number.isFinite(v);
 const str = (v, n) => String(v == null ? '' : v).slice(0, n);
 const list = (v, n) => (Array.isArray(v) ? v : []).slice(0, 6).map(x => str(x, n));
@@ -181,7 +181,6 @@ async function archivedBatches(db, program) {
 const batchKey = (b) => String(b || '').trim();
 
 // visitors are saved as "Name · Batch"; records are matched to trainees by name
-const nameKey = (s) => String(s || '').split(' · ')[0].trim().toLowerCase().replace(/\s+/g, ' ');
 /* 🪪 Who a result belongs to (code inventory 2026-10-16 #5): a result saved under a Portal account is filed by that account's course
    trainee id (courseTraineeId: first + last name + batch, the id every course keys its trainee by), so two trainees with the same
    name in different batches are two people (byId). Only a result with no Portal account behind it (a visitor's "Name · Batch",
@@ -379,7 +378,6 @@ export async function onRequestGet({ request, env }) {
 //   { action: 'ARCHIVE_BATCH' | 'RESTORE_BATCH', program, batch }
 // Pages preview deployments (<hash-or-branch>.<project>.pages.dev) share this
 // project's bindings, i.e. the live course data, so they never write to it.
-const isPreviewHost = (host) => /\.pages\.dev$/.test(host) && host.split('.').length > 3;
 
 export async function onRequestPost({ request, env }) {
     const auth = await requireSession(request, env, { adminOnly: true });

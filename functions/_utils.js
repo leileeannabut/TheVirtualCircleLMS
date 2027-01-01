@@ -585,11 +585,8 @@ export async function doorOpen(request, env) {
 // limit are ever compared. A try that turns out right is given back (attemptGiveBack), so the owner's own sign-ins
 // never use up their tries.
 const doorBucket = () => Math.floor(Date.now() / 600000);
-async function attemptTable(db) {
-    await db.prepare(`CREATE TABLE IF NOT EXISTS login_failures (k TEXT NOT NULL, bucket INTEGER NOT NULL, hits INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (k, bucket))`).run();
-}
 async function attemptTake(db, k) {
-    await attemptTable(db);
+    await ensureLoginTable(db);
     const b = doorBucket();
     const row = await db.prepare(`INSERT INTO login_failures (k, bucket, hits) VALUES (?, ?, 1) ON CONFLICT(k, bucket) DO UPDATE SET hits = hits + 1 RETURNING hits`).bind(k, b).first();
     const before = await db.prepare(`SELECT COALESCE(SUM(hits), 0) AS n FROM login_failures WHERE k = ? AND bucket = ?`).bind(k, b - 1).first();
@@ -1006,3 +1003,29 @@ export function gradeAsPercent(sub, questions) {
     const total = questions.reduce((n, q) => n + ((q && q.points) || 1), 0);
     return total > 0 ? Math.round((100 * Number(sub.score)) / total) : sub.score;
 }
+
+// The Master Account, signed in: { me }; anyone else: { res }, the answer to send back.
+export async function requireMaster(request, env) {
+    const auth = await requireSession(request, env);
+    if (!auth.ok) return { res: auth.response };
+    if (!isMaster(auth.session)) return { res: json({ success: false, error: 'For the Master Account only.' }, 403, { 'Cache-Control': 'no-store' }) };
+    return { me: auth.session };
+}
+// At most `per` tries from one address in `windowMs`. Memory only, never written anywhere. .reset() is for the checks.
+export function addressLimit(per, windowMs) {
+    const recent = new Map();   // address → [times]
+    const limited = (request) => {
+        const addr = request.headers.get('CF-Connecting-IP') || '';
+        if (!addr) return false;
+        const now = Date.now(), list = (recent.get(addr) || []).filter((t) => now - t < windowMs);
+        list.push(now); recent.set(addr, list);
+        if (recent.size > 5000) for (const k of recent.keys()) { recent.delete(k); if (recent.size < 2500) break; }
+        return list.length > per;
+    };
+    limited.reset = () => recent.clear();
+    return limited;
+}
+// Did a write change a row? (a database that doesn't say counts as yes)
+export const rowsChanged = (r) => { const n = r && r.meta && r.meta.changes != null ? r.meta.changes : r && r.changes; return n == null || n > 0; };
+// A branch preview's address (it shares the live data, so it must not write).
+export const isPreviewHost = (host) => /\.pages\.dev$/.test(host) && host.split('.').length > 3;

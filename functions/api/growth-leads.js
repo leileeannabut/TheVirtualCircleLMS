@@ -8,23 +8,17 @@
 // POST { action: 'CONTACTED', id, on }             the owner got in touch with this lead (or not)
 // POST { action: 'UNSUBSCRIBE' | 'DELETE', id }    stop a lead's emails / remove the lead entirely
 // Leads hold only what the person typed (first name, email), the funnel, the traffic source tag and their consent: no IP address.
-import { json, requireSession, isMaster, logActivity } from '../_utils.js';
+import { json, logActivity, requireMaster } from '../_utils.js';
 import { ensureGrowthTables, syncLeadStatuses, clip } from '../_growth.js';
 
 const noCache = { 'Cache-Control': 'no-store' };
 const STATUSES = ['active', 'registered', 'paid', 'completed', 'unsubscribed'];
 
-async function master(request, env) {
-    const auth = await requireSession(request, env);
-    if (!auth.ok) return { res: auth.response };
-    if (!isMaster(auth.session)) return { res: json({ success: false, error: 'For the Master Account only.' }, 403, noCache) };
-    return { me: auth.session };
-}
 // a CSV cell (a formula-looking value gets a leading ' so a spreadsheet doesn't run it)
 const cell = (v) => { let s = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
 
 export async function onRequestGet({ request, env }) {
-    const m = await master(request, env);
+    const m = await requireMaster(request, env);
     if (m.res) return m.res;
     const db = env.TRAINING_DB, q = new URL(request.url).searchParams;
     try {
@@ -46,7 +40,7 @@ export async function onRequestGet({ request, env }) {
 }
 
 export async function onRequestPost({ request, env }) {
-    const m = await master(request, env);
+    const m = await requireMaster(request, env);
     if (m.res) return m.res;
     const db = env.TRAINING_DB;
     let body; try { body = await request.json(); } catch (e) { return json({ success: false, error: 'Invalid request body.' }, 400, noCache); }

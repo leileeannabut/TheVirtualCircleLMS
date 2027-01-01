@@ -6,13 +6,14 @@
 //       rows: { <trainee id>: { name, training, timeIn, timeOut, status, note, at, by } }, updatedAt }
 //     written by /attendance.html (the one place attendance is taken) and the Google Sheet, and, for one
 //     field, by Foundational's Admin → 🕘 Attendance ✍ manual override (its worker.js setTimeIn, which
-//     re-reads the day and sets only that trainee's timeIn). The courses' old js/attendance.js is gone. The batch key is the course's slugPart(cleanBatch(batch)),
+//     re-reads the day and sets only that trainee's timeIn). The courses' old js/attendance.js is gone. The batch key is the course's slug(cleanBatch(batch)),
 //     "_none" for no batch.
 //   <prefix>checkin:<YYYY-MM-DD>:<trainee id> = { timeIn, at, name, batch, training }, metadata { t: timeIn }
 //     the automatic Time In: the course Worker records it the first time a trainee opens the course that
 //     day (Eastern time). Kept 40 days. A Time In in the attendance record wins over it.
 // The lessons are the courses' own (their DAYS), for the Training list and each batch's default training;
 // keep them in step with the courses. A course with no lessons here gets a free-text Training.
+import { slug } from './_ft-block.js';
 export const PROGRAMS = [
     { id: 'ft', label: 'Standard Foundational Training', prefix: 'ft:', named: true, openLessons: true,
         // (the old 'Setting of Expectations & Tech Set-up' item left the programme; a day already saved with it keeps that name)
@@ -54,8 +55,7 @@ export const str = (v, n) => String(v == null ? '' : v).slice(0, n);
 
 // The courses' batch rules (cleanBatch, slugPart), so the keys match theirs.
 export const cleanBatch = (b) => { const v = String(b || '').trim(); return /^[A-Za-z0-9][A-Za-z0-9 _\-]{0,23}$/.test(v) ? v : ''; };
-const slugPart = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-export const batchKeyOf = (label) => slugPart(cleanBatch(label)) || '_none';
+export const batchKeyOf = (label) => slug(cleanBatch(label)) || '_none';
 const lessonName = (p, i) => p.named ? p.days[i] : `${p.dayLabel || 'Day'} ${i + 1}: ${p.days[i]}`;
 export const lessons = (p) => [...(p.before || []), ...(p.orientation ? [p.orientation] : []), ...p.days.map((_, i) => lessonName(p, i))];
 

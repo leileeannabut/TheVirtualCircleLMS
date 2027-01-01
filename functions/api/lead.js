@@ -11,7 +11,7 @@
 //   → { success } (also for an address already on the list, so the form can't be used to test who signed up)
 // Refused: another site's post (403), a body over 2 KB (413), no consent / a bad email (400), too many from one address (429),
 // more than DAY_CAP sign-ups today (429). The first email of the sequence goes out at once when email is set up.
-import { json, originAllowed } from '../_utils.js';
+import { json, addressLimit, originAllowed } from '../_utils.js';
 import { ensureGrowthTables, getSettings, jobStates, cleanSlug, clip, nowIso } from '../_growth.js';
 import { cleanSrc } from './funnel.js';
 import { cleanPath, pageName } from '../_visitors.js';
@@ -21,18 +21,10 @@ import { runNurture, nextDue, jobBase } from '../_growth-jobs.js';
 
 const MAX_BODY = 2048, DAY_CAP = 2000, CLIENT_MAILS = 30, PER_ADDR = 5, WINDOW_MS = 10 * 60 * 1000;
 const noCache = { 'Cache-Control': 'no-store' };
-const recent = new Map();   // address → [times]: memory only, never written anywhere
-export const _resetLimits = () => recent.clear();   // (the checks)
+export const _resetLimits = () => limited.reset();   // (the checks)
 export const EMAIL_RE = /^[^\s@<>()",;:]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
 
-function limited(request) {
-    const addr = request.headers.get('CF-Connecting-IP') || '';
-    if (!addr) return false;
-    const now = Date.now(), list = (recent.get(addr) || []).filter((t) => now - t < WINDOW_MS);
-    list.push(now); recent.set(addr, list);
-    if (recent.size > 5000) for (const k of recent.keys()) { recent.delete(k); if (recent.size < 2500) break; }
-    return list.length > PER_ADDR;
-}
+const limited = addressLimit(PER_ADDR, WINDOW_MS);
 
 export async function onRequestPost(context) {
     const { request, env } = context;

@@ -11,7 +11,8 @@ import { pathToFileURL } from 'node:url';
 const failures = []; const fail = (m) => failures.push(m);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pid-'));
 const pp = fs.readFileSync('functions/api/program-progress.js', 'utf8')
-    .replace("import { json, requireSession, logActivity } from '../_utils.js';", "const json=(d,s=200,h={})=>new Response(JSON.stringify(d),{status:s,headers:{'Content-Type':'application/json',...h}});const requireSession=async()=>({ok:true,session:{username:'boss',userType:'Admin'}});const logActivity=async()=>{};")
+    .replace("import { json, requireSession, logActivity, isPreviewHost } from '../_utils.js';", "const json=(d,s=200,h={})=>new Response(JSON.stringify(d),{status:s,headers:{'Content-Type':'application/json',...h}});const requireSession=async()=>({ok:true,session:{username:'boss',userType:'Admin'}});const logActivity=async()=>{};" + `import { isPreviewHost } from '${pathToFileURL(path.resolve('functions/_utils.js')).href}';`)
+    .replace("from '../_purge.js'", `from '${pathToFileURL(path.resolve('functions/_purge.js')).href}'`)
     .replace("import { driveConfigured, saveBatchToDrive } from '../_drive.js';", "const driveConfigured=()=>false;const saveBatchToDrive=async()=>({});")
     .replace("import { personKeyOf } from './call-results.js';", `import { personKeyOf } from '${pathToFileURL(path.resolve('functions/api/call-results.js')).href}';`)
     .replace("import { readList } from '../_ft-block.js';", "const readList=async()=>({});")

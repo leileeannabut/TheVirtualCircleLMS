@@ -25,10 +25,7 @@
    name CASE CIRCLE checks (caseFileName in its app.js — the one source of truth) is the name this
    produces. Nothing here scores: production is production. */
 const MRDocs = (function () {
-const E = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const money = (n) => '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const mdy = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '')); return m ? `${m[2]}/${m[3]}/${m[1]}` : String(iso || ''); };
-const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const { E, money, mdy, today, JS, ascii, canSend, NO_LISTENER } = CaseFile;   // (simulators/case-file.js, loaded before this file)
 
 /* ---------- where the trainee came from ----------
    Each platform keeps its own case file; a request made from one belongs there. The key comes from
@@ -47,41 +44,12 @@ const DESTS = {
 const BY_PROGRAM = { cm: 'cm', 'case management': 'cm', md: 'md', medsum: 'md', 'medsum and demand': 'md', cms: 'cms' };
 const CASE_KEY = 'TVC_RECORDS_DEST_V1';
 
-function dest() {
-    const q = new URLSearchParams(location.search);
-    const raw = (q.get('from') || q.get('dest') || q.get('program') || '').trim().toLowerCase();
-    const key = DESTS[raw] ? raw : (BY_PROGRAM[raw] || 'portal');
-    const d = Object.assign({}, DESTS[key]);
-    // The Case ID: what the launcher passed, else what the trainee typed here before.
-    let saved = null;
-    try { saved = JSON.parse(localStorage.getItem(CASE_KEY) || 'null'); } catch (e) { /* first visit */ }
-    d.caseId = (q.get('case') || q.get('caseId') || '').trim() || ((saved && saved.key === key && saved.caseId) || '');
-    d.fromUrl = q.get('return') || d.url;
-    return d;
-}
-function setCaseId(id) {
-    const d = dest();
-    try { localStorage.setItem(CASE_KEY, JSON.stringify({ key: d.key, caseId: String(id || '').trim() })); } catch (e) { /* private window */ }
-}
+const { dest, setCaseId } = CaseFile.destination(DESTS, BY_PROGRAM, CASE_KEY);
 
-/* ---------- the firm's file name ----------
-   The same parts, slugged the same way, as CASE CIRCLE' caseFileName: a name produced here is a name
-   CASE CIRCLE accepts. The date is the real day it is produced, because that is the day it is filed. */
-const part = (v, max) => String(v || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/&/g, ' and ')
-    .replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, max || 40).replace(/-+$/, '');
-function lastFirst(name) {
-    const words = String(name || '').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
-    while (words.length > 1 && /^(jr|sr|ii|iii|iv)\.?$/i.test(words[words.length - 1])) words.pop();
-    return words.length ? part([words[words.length - 1]].concat(words.slice(0, -1)).join(' ')) : 'No-Client-Name';
-}
 // The Doc Hub category each production is filed under: the Type in the name is that category.
 const CATEGORY = { records: 'Medical Records', psych: 'Medical Records', images: 'Medical Records', cert: 'Medical Records', bill: 'Bills' };
 const category = (kind) => CATEGORY[kind] || 'Medical Records';
-function fileName(doc) {
-    const id = String(doc.caseId || '').trim();
-    const caseId = /\d/.test(id) && /^[A-Za-z0-9-]+$/.test(id) ? part(id) : 'NO-CASE-ID';
-    return [caseId, lastFirst(doc.patient.name), part(category(doc.kind)), today()].join('_') + '.pdf';
-}
+const fileName = (doc) => CaseFile.fileName(doc.caseId, doc.patient.name, category(doc.kind));
 
 /* ---------- building the document ----------
    The provider's own production, from the scenario's chart and ledger. Records come out as chart
@@ -150,10 +118,6 @@ function billHtml(doc) {
 }
 
 /* ---------- the same document as a PDF ---------- */
-const JS = () => (window.jspdf && window.jspdf.jsPDF) || null;
-// jsPDF's standard fonts draw Latin-1: straighten the typography, drop what can't be drawn.
-const ascii = (x) => String(x == null ? '' : x).replace(/[   ]/g, ' ').replace(/[‘’]/g, "'")
-    .replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/…/g, '...').replace(/[^\x20-\x7e\xa1-\xff\n]/g, '');
 function pdfDoc(doc) {
     const J = JS(); if (!J) return null;
     const p = new J({ unit: 'pt', format: 'letter' }), W = 612, M = 54; let y = 56;
@@ -209,48 +173,9 @@ function pdfDoc(doc) {
         + 'under the firm\'s confidentiality rules. Training document - not a real patient record.', 8.5, false, [100, 116, 139]);
     return p;
 }
-function download(doc, onError) {
-    const p = pdfDoc(doc);
-    if (!p) { (onError || alert)('The PDF maker didn\'t load. Reload the page and try the download again.'); return false; }
-    p.save(doc.name);
-    return true;
-}
-
-/* ---------- filing it into the case file the trainee came from ----------
-   The platform that opened this simulator frames or opens it, so it is window.parent (⧉ Side by side,
-   the course's tool frame) or window.opener (New tab). Either way it is asked in CASE CIRCLE' own
-   protocol — {tvc:'cms-doc-file', name, category, bytes} answered with {tvc:'cms-doc-filed'} — so a
-   platform that already files the course's documents files this one with nothing new to learn.
-   Nobody listening is not a failure: the trainee downloads it and adds it on Files themselves. */
-const NO_LISTENER = 'nothing-listening';
-function targets() {
-    const out = [];
-    try { if (window.parent && window.parent !== window) out.push(window.parent); } catch (e) { /* cross-origin */ }
-    try { if (window.opener && window.opener !== window) out.push(window.opener); } catch (e) { /* cross-origin */ }
-    return out;
-}
-const canSend = () => targets().length > 0;
-function send(doc) {
-    const p = pdfDoc(doc);
-    if (!p) return Promise.resolve({ ok: false, error: 'The PDF maker didn\'t load. Reload the page and try again.' });
-    const bytes = p.output('arraybuffer');
-    const to = targets();
-    if (!to.length) return Promise.resolve({ ok: false, reason: NO_LISTENER,
-        error: `This simulator wasn't opened from ${doc.dest.name}, so there is nowhere to file it. Download it and add it on ${doc.dest.files}.` });
-    const id = 'mrd' + Math.random().toString(36).slice(2, 10);
-    const msg = { tvc: 'cms-doc-file', id, name: doc.name, category: doc.category, original: doc.name,
-        mime: 'application/pdf', summary: `${doc.title.toLowerCase().replace(/^./, c => c.toUpperCase())} — ${doc.provider.name} (${doc.reqNo})`, bytes };
-    return new Promise(res => {
-        let done = false;
-        const on = (e) => { if (!e.data || e.data.tvc !== 'cms-doc-filed' || e.data.id !== id) return;
-            done = true; window.removeEventListener('message', on); res(e.data); };
-        window.addEventListener('message', on);
-        // The bytes are transferred, so each target needs its own copy.
-        to.forEach(w => { try { w.postMessage(Object.assign({}, msg, { bytes: bytes.slice(0) }), '*'); } catch (err) { /* that one can't be reached */ } });
-        setTimeout(() => { if (done) return; window.removeEventListener('message', on);
-            res({ ok: false, reason: NO_LISTENER, error: `${doc.dest.name} didn't answer. Is your own case open in it? You can download the file and add it on ${doc.dest.files} instead.` }); }, 20000);
-    });
-}
+const download = (doc, onError) => CaseFile.save(pdfDoc(doc), doc.name, onError);
+const send = (doc) => CaseFile.send(pdfDoc(doc), doc, { name: doc.name, category: doc.category, original: doc.name,
+    summary: `${doc.title.toLowerCase().replace(/^./, c => c.toUpperCase())} — ${doc.provider.name} (${doc.reqNo})` }, 'simulator', 'it');
 
 const css = `
 .mrd-paper { border: 1px solid #cbd5e1; border-radius: 10px; background: #fffdf8; padding: 18px 20px; font-family: Georgia, 'Times New Roman', serif; font-size: 13px; line-height: 1.55; }

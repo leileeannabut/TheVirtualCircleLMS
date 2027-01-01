@@ -13,7 +13,7 @@
 // POST { action: 'TICK_KEY' }                           make a new key for the outside cron (POST /api/growth/tick, X-Growth-Key):
 //                                                       → { key } shown this once (only its hash is kept); the old key stops working
 import { connected } from '../_growth-publish.js';
-import { json, requireSession, isMaster, logActivity } from '../_utils.js';
+import { json, logActivity, requireMaster } from '../_utils.js';
 import { ensureGrowthTables, getSettings, putSetting, cleanSettings, jobStates, baseUrl, JOBS, pingIndexNow, logRun, clip, indexNowKey, makeTickKey, tickKeySet, NETWORKS } from '../_growth.js';
 import { tickMinutes } from '../_growth-tick.js';
 import { runJob, aiAvailable } from '../_growth-jobs.js';
@@ -22,15 +22,8 @@ import { cleanCode, isPaying, setLaunch, launchable } from '../_promo.js';
 
 const noCache = { 'Cache-Control': 'no-store' };
 
-async function master(request, env) {
-    const auth = await requireSession(request, env);
-    if (!auth.ok) return { res: auth.response };
-    if (!isMaster(auth.session)) return { res: json({ success: false, error: 'For the Master Account only.' }, 403, noCache) };
-    return { me: auth.session };
-}
-
 export async function onRequestGet({ request, env }) {
-    const m = await master(request, env);
+    const m = await requireMaster(request, env);
     if (m.res) return m.res;
     const db = env.TRAINING_DB;
     try {
@@ -56,7 +49,7 @@ export async function onRequestGet({ request, env }) {
 }
 
 export async function onRequestPost({ request, env }) {
-    const m = await master(request, env);
+    const m = await requireMaster(request, env);
     if (m.res) return m.res;
     const db = env.TRAINING_DB, me = m.me;
     let body; try { body = await request.json(); } catch (e) { return json({ success: false, error: 'Invalid request body.' }, 400, noCache); }

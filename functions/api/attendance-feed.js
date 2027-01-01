@@ -1,4 +1,4 @@
-import { json, sameSecret } from '../_utils.js';
+import { json, sameSecret, isPreviewHost } from '../_utils.js';
 import { PROGRAMS, DATE, KEY, str, cleanBatch, batchKeyOf, makeKv, checkins, cleanFields, saveRows } from '../_attendance.js';
 
 // The attendance Google Sheet's link to the platform (attendance-sync.gs, in the sheet's Apps Script).
@@ -12,7 +12,6 @@ import { PROGRAMS, DATE, KEY, str, cleanBatch, batchKeyOf, makeKv, checkins, cle
 // The records are the courses' own (see ../_attendance.js).
 const noStore = { 'Cache-Control': 'no-store' };
 const etDate = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
-const isPreviewHost = (host) => /\.pages\.dev$/.test(host) && host.split('.').length > 3;
 
 function guard(request, env) {
     if (!env.ATTENDANCE_FEED_KEY) return json({ success: false, error: 'The attendance feed isn’t set up: add the ATTENDANCE_FEED_KEY secret to this Pages project.' }, 404, noStore);
