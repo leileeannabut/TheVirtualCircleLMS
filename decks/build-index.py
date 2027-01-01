@@ -1,7 +1,7 @@
 """Rebuild decks/data/index.json from every deck file in decks/data/. Run: python3 decks/build-index.py
 
 Each entry carries `track`, the Training Directory card it shows on (programs.html, the topics table's key),
-and `pptx`, whether decks/pptx/<slug>.pptx exists (built by decks/build-pptx.js) for the Download PowerPoint button.
+and `pptx`, whether decks/pptx/<slug>.pptx exists (built by decks/build-pptx.js) (false unless the copies were built).
 A deck can name its card itself with "track" in its JSON; otherwise its course is looked up in TRACKS.
 
 🧪 `practice`: the lesson's Practical (its "layout": "practice" slides), so the track's Practice Lab card lists it.

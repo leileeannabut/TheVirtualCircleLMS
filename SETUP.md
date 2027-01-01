@@ -9,8 +9,8 @@ with any other platform, and nothing else reads or writes its data.
   `#f5c451` / `#e0a43a` / `#fde7b0` (primary buttons, active nav pill), light purple `#7c3aed` / `#a78bfa` / `#c4b5fd` /
   `#ddd6fe` / `#f5f3ff` (accents, chips, highlights) and light yellow `#fffdf0` / `#fefce8` / `#fef9c3` (page
   backgrounds). The simulators' Google screens (Mail, Calendar, Drive) keep Google's colors on purpose.
-- **Training decks.** `decks/` holds every training deck as data (`decks/data/*.json`), as PowerPoint files
-  (`decks/pptx/`) and in the in-browser player (`decks/deck.html`), opened from each track card's slides button.
+- **Training decks.** `decks/` holds every training deck as data (`decks/data/*.json`), shown in the in-browser player
+  (`decks/deck.html`; `node decks/build-pptx.js` makes PowerPoint copies when they are wanted, and they are not kept here), opened from each track card's slides button.
 
 ## Its own data
 
