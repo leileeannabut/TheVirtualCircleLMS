@@ -1,0 +1,149 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "id": "q1",
+   "q": "What does a filter do when its rule isn't true?",
+   "options": [
+    "It sends the run to the next path, and it writes an error in the history",
+    "It deletes the row",
+    "It stops the run there",
+    "It waits until the rule becomes true, and then it goes on"
+   ],
+   "answer": 2,
+   "why": "Nothing after it runs."
+  },
+  {
+   "id": "q2",
+   "q": "The rule is: Animal is not Cat OR Animal is not Bird. A cat's booked. What happens?",
+   "options": [
+    "It goes through",
+    "It stops, because the first half of the rule names it exactly",
+    "It waits",
+    "It goes to the fallback, because a cat isn't a dog or a bird"
+   ],
+   "answer": 0,
+   "why": "A cat isn't a bird, so one half is true. Use AND."
+  },
+  {
+   "id": "q3",
+   "q": "A booking shouldn't go on, but the customer needs an answer. What do you use?",
+   "options": [
+    "A filter, because the customer will work it out after a few days",
+    "A longer delay",
+    "Nothing, because a Zap can only ever have one road",
+    "A path of its own, with a kind reply"
+   ],
+   "answer": 3,
+   "why": "A filter only stops. A path can answer."
+  },
+  {
+   "id": "q4",
+   "q": "The shop is closed on Sundays and Mondays. Which rule finds those days?",
+   "options": [
+    "Day is Sunday AND Day is Monday, so that you catch both of them",
+    "Day is Sunday OR Day is Monday",
+    "Day is not Tuesday",
+    "Day exists AND Day is Sunday AND Day is Monday"
+   ],
+   "answer": 1,
+   "why": "No day is both, so it has to be OR."
+  },
+  {
+   "id": "q5",
+   "q": "Path A: less than 50. Path B: greater than 50. There's no fallback. A dog weighs 50. What happens?",
+   "options": [
+    "Path A runs, because it comes first and 50 is close enough",
+    "Neither path runs",
+    "Both paths run",
+    "Path B runs, because the number 50 is written in its rule"
+   ],
+   "answer": 1,
+   "why": "Always test the number at the edge."
+  },
+  {
+   "id": "q6",
+   "q": "What is a fallback path for?",
+   "options": [
+    "Records that came first, before the other paths had been switched on",
+    "The best customers",
+    "Records that the Zap has already finished with and can forget",
+    "Records that fit no other path"
+   ],
+   "answer": 3,
+   "why": "It catches everything you didn't think of."
+  },
+  {
+   "id": "q7",
+   "q": "What's the safest step to put on a fallback?",
+   "options": [
+    "A note to a person to look at it",
+    "A friendly email to the customer, so that they never feel forgotten",
+    "A refund",
+    "Another fallback, so that nothing is ever decided too quickly"
+   ],
+   "answer": 0,
+   "why": "You don't know who will be on it."
+  },
+  {
+   "id": "q8",
+   "q": "The rule is: contains \"came\". Which note gets a thank-you by mistake?",
+   "options": [
+    "Here, and very happy, with a big smile",
+    "no-show",
+    "never came",
+    "Arrived at ten, and was good for once"
+   ],
+   "answer": 2,
+   "why": "It looks for the letters, not for the meaning."
+  },
+  {
+   "id": "q9",
+   "q": "People type the status in ten different ways. What's the best fix?",
+   "options": [
+    "A rule for each way, and a new one each time that somebody invents another",
+    "A stricter rule",
+    "An email to everybody that asks them to please type more carefully",
+    "A dropdown with a few choices"
+   ],
+   "answer": 3,
+   "why": "Clean it at the start."
+  },
+  {
+   "id": "q10",
+   "q": "You cleaned the weight with Formatter, but the filter still fails. What do you check first?",
+   "options": [
+    "Which weight field the filter uses",
+    "Whether Formatter needs a longer wait before the filter starts",
+    "The dog's breed",
+    "Whether the sheet has too many rows for the filter to read"
+   ],
+   "answer": 0,
+   "why": "The dirty field's still in the list, next to the clean one."
+  },
+  {
+   "id": "q11",
+   "q": "How do you stop a second card for the same customer?",
+   "options": [
+    "Search by the dog's name, because owners often change their email",
+    "Delete all cards weekly",
+    "Search by email before you create",
+    "Turn the Zap off on the days when regular customers usually book"
+   ],
+   "answer": 2,
+   "why": "An email belongs to one person."
+  },
+  {
+   "id": "q12",
+   "q": "A Zap waits two days, then sends a review request. What should happen after the wait?",
+   "options": [
+    "Send it straight away, because the customer has waited long enough",
+    "Check that it's still right to send",
+    "Wait two more days",
+    "Send it to everybody in the list, in case somebody's changed their mind"
+   ],
+   "answer": 1,
+   "why": "Things change while it waits."
+  }
+ ]
+}

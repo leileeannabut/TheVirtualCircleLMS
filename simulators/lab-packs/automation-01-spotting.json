@@ -1,7 +1,7 @@
 {
  "title": "Find Bright Path's Best Automation",
  "skill": "Spotting repeat work, time math, mapping and proposals",
- "minutes": 25,
+ "minutes": 30,
  "brief": "You're the VA for Bright Path, a tutoring company run by Priya. About 25 families a week fill in the enquiry form. Everything after that is done by hand.",
  "tasks": [
   {
@@ -179,6 +179,34 @@
      "text": "Everything at once",
      "best": false,
      "feedback": "You won't know what broke."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The half-automation",
+   "prompt": "Priya wants complaints answered faster, but each one’s different. Which plan is best?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Send every complaint a polite automatic answer, and close it.",
+     "best": false,
+     "feedback": "They’ll complain about that, too."
+    },
+    {
+     "text": "Collect the lesson, the dates and the last emails. Draft a reply. Stop, and tell Priya.",
+     "best": true,
+     "feedback": "The ten boring minutes are gone, and a person still decides."
+    },
+    {
+     "text": "Leave it. It can’t be automated.",
+     "best": false,
+     "feedback": "The deciding can’t. The collecting can."
+    },
+    {
+     "text": "Let it choose: a refund for angry ones, and a discount for the others.",
+     "best": false,
+     "feedback": "That’s money and judgment. Keep both with a person."
     }
    ]
   },

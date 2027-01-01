@@ -162,6 +162,49 @@
   },
   {
    "layout": "content",
+   "title": "Which Tool Should You Use?",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "What’s already there",
+       "text": "Form emails, calendar reminders, email rules. Free, and fewer things to break"
+      },
+      {
+       "title": "A connector",
+       "text": "Zapier, Make, Power Automate. It joins apps that don’t know each other"
+      },
+      {
+       "title": "A person",
+       "text": "Rare, or it depends. Keep the checklist"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Before you choose a connector, check five things: Does it have BOTH apps? Can it do the trigger that you need? How many runs a month? Is there a history? Can the client own it?"
+    },
+    {
+     "type": "callout",
+     "text": "If the calendar can send the reminder itself, let it."
+    }
+   ],
+   "notes": "So which tool? Always start with what's already there. A form can often send its own email. A calendar can send its own reminders. It's free, and there's one less thing to break. If that can't do it, you want a connector, and that's a tool that joins up two apps that don't know each other. Zapier's one. Make's one. Power Automate's Microsoft's. And before you choose, check five things. Does it have both of the apps? Can it do the trigger that you need? Some can see a new row, and not a changed one. How many runs will it be a month? Is there a history? And can the client own it? And if it's rare, or it depends, the best tool's a person with a checklist.",
+   "check": {
+    "q": "The client's calendar can already send reminders. What do you do?",
+    "options": [
+     "Use the calendar's own reminders",
+     "Build it in a connector anyway",
+     "Send them by hand"
+    ],
+    "answer": 0,
+    "why": "The simplest tool has the fewest things to break."
+   },
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
    "kicker": "Automation for VAs",
    "title": "What Happens When It Runs",
    "blocks": [
@@ -229,6 +272,59 @@
     "answer": 0,
     "why": "The client must keep control when you leave."
    },
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: The Build Sheet",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Fill this in before you open the tool. One page, one workflow."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Name",
+       "text": "Enquiry form → list → welcome email"
+      },
+      {
+       "title": "Owner, and who’s told",
+       "text": "Priya owns it. Errors go to Mia"
+      },
+      {
+       "title": "Trigger",
+       "text": "New answer in the form “Enquiries 2026”"
+      },
+      {
+       "title": "Steps",
+       "text": "1. Search by email 2. Add row 3. Send welcome"
+      },
+      {
+       "title": "If something’s missing",
+       "text": "No email: Needs a Person, and message Mia"
+      },
+      {
+       "title": "Accounts",
+       "text": "Form, list, email: office@ (Bright Path)"
+      },
+      {
+       "title": "Off switch",
+       "text": "The tool’s page, top right. Then by hand"
+      },
+      {
+       "title": "Tested, and live since",
+       "text": "5 of 5 on Feb 24. Live Feb 26"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If you can’t fill in a line, you aren’t ready to build."
+    }
+   ],
+   "notes": "Before you open the tool, fill in this page. It's called a build sheet, and it's got eight lines. The name, and it says what goes where. The owner, and who's told when there's an error. The trigger, and it's exact. It's the name of the form. The steps, with numbers. What happens if something's missing. Which accounts it uses, and they're the client's. Where the off switch is, and what you do after that. And when it was tested, and when it went live. And that last one's empty today, and it's lovely to fill in. If there's a line that you can't fill in, don't build. Go and ask. And when you've finished, you've already written half of the handover.",
    "kicker": "Automation for VAs"
   },
   {
@@ -313,6 +409,108 @@
     }
    ],
    "notes": "This is where most mistakes happen. The form says parent name. The list has a column called contact. You have to tell the tool which goes where. It's called mapping. Go one by one, slowly. And look at a real example while you do it, or you'll greet a mother with her phone number. Hello, five five five, zero one four two!",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: One Box, Two Names",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The form has one box: Parent’s full name. The email needs a first name."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "First try",
+       "text": "Take the word before the first space"
+      },
+      {
+       "title": "“Ana Lee”",
+       "text": "Hi Ana. Good"
+      },
+      {
+       "title": "“Mr. John Lee”",
+       "text": "Hi Mr. Bad"
+      },
+      {
+       "title": "“maria santos”",
+       "text": "Hi maria. Nearly"
+      },
+      {
+       "title": "“Mary Ann Cruz”",
+       "text": "Hi Mary. Is she Mary, or Mary Ann?"
+      },
+      {
+       "title": "The better fix",
+       "text": "Change the form: two boxes. “What should we call you?”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If the form’s yours, fix the form. A clever step is the second choice."
+    }
+   ],
+   "notes": "Here's a small thing that catches everybody. The form's got one box, for the full name. And the email wants to say, hi Ana. So you tell the tool, take the word before the first space. And for Ana Lee, it's perfect. Then there's Mister John Lee, and it says, hi Mister. Then there's Maria, who didn't use a capital, so it says hi maria, with a small m. And then there's Mary Ann. Is she Mary? Nobody knows! You can write a clever rule for each one. Or you can change the form. Two boxes. And the second one says, what should we call you? And now everybody's told you. If the form's yours, fix the form. The clever step's only for when you can't.",
+   "check": {
+    "q": "The form is a partner's, and you can't change it. Names come in as \"Mr. John Lee.\" What's the safest greeting?",
+    "options": [
+     "Hello Mr. John Lee",
+     "Hi Mr.",
+     "Hi John, and hope"
+    ],
+    "answer": 0,
+    "why": "The full name, as they wrote it, is never wrong."
+   },
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Clean It on the Way",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Spaces",
+       "text": "“ ana@example.com ” → “ana@example.com”. A hidden space can stop a match"
+      },
+      {
+       "title": "Capitals",
+       "text": "“MARIA SANTOS” → “Maria Santos”"
+      },
+      {
+       "title": "Phones",
+       "text": "“(555) 0142” and “555-0142” → one shape for all"
+      },
+      {
+       "title": "Money",
+       "text": "“$1,200” → 1200, so it adds up"
+      },
+      {
+       "title": "Empty",
+       "text": "No first name? Use “Hi there”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Clean first, then search, then save. In that order."
+    }
+   ],
+   "notes": "People type in all sorts of ways, so you clean it on the way. Most tools have a step for that. Take off the extra spaces. You can't see them, but a hidden space can make two addresses look different to a computer. Fix the capitals. Put all of the phone numbers in the same shape. Take the dollar sign and the comma out of the money, so that it's a number, and it adds up. And decide what to do with an empty one. If there's no first name, say hi there. It's much better than hi, and then nothing. And the order matters. Clean it first, then search, and then save. If you search first, you're searching for the dirty one.",
+   "check": {
+    "q": "You search for a duplicate, then clean the email address. What can go wrong?",
+    "options": [
+     "The search misses a match because of a hidden space",
+     "The email is sent twice as fast",
+     "Nothing"
+    ],
+    "answer": 0,
+    "why": "Clean first, or the same person looks new."
+   },
    "kicker": "Automation for VAs"
   },
   {
@@ -510,6 +708,49 @@
   },
   {
    "layout": "content",
+   "title": "When There’s More Than One",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mrs. Diaz fills in one form, for three children. What should be in the list?"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "One row: “Leo, Ana, Sam”",
+       "text": "Easy to build. But Leo’s Math, and Ana’s Reading. Which email?"
+      },
+      {
+       "title": "Three rows, one each",
+       "text": "Each child has a year, a subject and a tutor"
+      },
+      {
+       "title": "One email",
+       "text": "The mother’s one person. Don’t send her three"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Ask: what’s one row ABOUT? A parent, a child or a lesson? Decide before you build."
+    }
+   ],
+   "notes": "Now here's a harder one. Mrs. Diaz has three children, and she fills in one form. So what goes in the list? You could do one row, with three names in it. It's easy. But Leo wants math, and Ana wants reading. So which email do they get? And you can't sort it, and you can't count it. So it's three rows, one for each child. Many tools have a step for this, and it's usually called a loop. It does the same thing for each one. But look out! If the welcome email's inside that loop, she gets three. She's one person. So that goes outside, after it. And the question to ask at the start is, what's one row about? A parent, or a child, or a lesson? Decide that first.",
+   "check": {
+    "q": "A loop adds a row for each of three children. Where does the one welcome email go?",
+    "options": [
+     "After the loop, once",
+     "Inside the loop",
+     "Before the form"
+    ],
+    "answer": 0,
+    "why": "Inside the loop, she'd get three."
+   },
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
    "title": "Stop the Doubles",
    "blocks": [
     {
@@ -526,6 +767,61 @@
     }
    ],
    "notes": "The same family sends the form twice. It happens each week. So before you add a row, look: is this email already on the list? If yes, update that row. If no, add a new one. Use the email address, not the name. There are a lot of families called Lee, and only one with that address.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Four Forms, Two Orders",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The same four steps. In the bad order, Ana gets two emails, and Ben’s lost."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad order",
+       "text": "Send the welcome → search → add a row → check for an email address"
+      },
+      {
+       "title": "What happened",
+       "text": "Ana sent it twice: two welcomes. Ben had no address: the run failed, with no row"
+      },
+      {
+       "title": "Good order",
+       "text": "Check the address → search → add a row → send the welcome"
+      },
+      {
+       "title": "Ana (twice)",
+       "text": "Row 1, welcome. Second time: found, updated, no email"
+      },
+      {
+       "title": "Ben (no address)",
+       "text": "Needs a Person. Mia calls him"
+      },
+      {
+       "title": "Cara (Music)",
+       "text": "Row, general email, and Mia’s told"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Gates first. Then search. Then save. Messages last, because you can’t take them back."
+    }
+   ],
+   "notes": "This is the same workflow, with the same four steps. Only the order's different. In the bad one, the welcome goes first. So Ana sends her form twice, and she gets two welcomes, and then it finds out that it knows her. And Ben hasn't got an address. So it tries to send to nobody, and it stops, right there. There isn't even a row. He's gone. In the good order, you check the address first. Ben goes to Needs a Person, and Mia calls him. Then it searches, so the second Ana's just an update. Then it saves. And the message goes last. Why last? Because a row can be changed, and an email can't be taken back.",
+   "check": {
+    "q": "Why does the email step go last?",
+    "options": [
+     "You can't take an email back",
+     "It's the slowest step",
+     "Tools don't allow it earlier"
+    ],
+    "answer": 0,
+    "why": "Everything before it can still be corrected."
+   },
    "kicker": "Automation for VAs"
   },
   {
@@ -629,6 +925,47 @@
   },
   {
    "layout": "content",
+   "title": "The Tests That People Forget",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The very long one",
+       "text": "A message of 900 words. Does it fit?"
+      },
+      {
+       "title": "The ALL CAPITALS one",
+       "text": "And “ ANA@Example.com ”. Is she still Ana?"
+      },
+      {
+       "title": "The one at 11:55 PM",
+       "text": "Which day does the row say?"
+      },
+      {
+       "title": "Two at the same moment",
+       "text": "Send two forms together. Two rows?"
+      },
+      {
+       "title": "The one who changes their mind",
+       "text": "Same address, new subject"
+      },
+      {
+       "title": "The one with two children",
+       "text": "One email, two rows?"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "You don’t need them all each time. Pick the two that would hurt most."
+    }
+   ],
+   "notes": "Five test families are a good start. But here are six more, and they're the ones who turn up in real life. Somebody writes nine hundred words, and the box is too small. Somebody's left the capitals on, and there's a space in the address. Is she still Ana? Somebody books at five to midnight. So which day does the row say? Two people send it at the same moment. Somebody comes back, with the same address, and a new subject. And somebody's got two children. You don't need all six, every time. Think about your client, and pick the two that would hurt most. For a tutoring school, it's midnight, and it's two children.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
    "title": "Worked Example: What Test Three Found",
    "blocks": [
     {
@@ -726,6 +1063,46 @@
   },
   {
    "layout": "content",
+   "title": "The Go-Live Hour",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "stack",
+     "items": [
+      {
+       "icon": "trash-2",
+       "title": "9:45 Clean",
+       "text": "Delete the test families from the real list"
+      },
+      {
+       "icon": "user-check",
+       "title": "9:55 Swap",
+       "text": "Real addresses in. Your test address out"
+      },
+      {
+       "icon": "zap",
+       "title": "10:00 On",
+       "text": "Tell Priya: “It’s live. I’m watching it”"
+      },
+      {
+       "icon": "eye",
+       "title": "10:00 to 11:00 Watch",
+       "text": "Open each run as it comes"
+      },
+      {
+       "icon": "clipboard-check",
+       "title": "4:00 Count",
+       "text": "Forms, rows, emails. The same number?"
+      }
+     ],
+     "caption": "Tuesday, 10:00 AM. Never Friday at 5:00."
+    }
+   ],
+   "notes": "This is what going live looks like. It's a Tuesday, at ten in the morning. It's never a Friday at five. At a quarter to ten, clean up. Take the made-up families out of the real list, or somebody's going to call one of them. At five to, swap. Look for your own test address, and take it out. People forget that, and then you get all the emails. At ten, turn it on, and tell Priya. It's live, and I'm watching it. Then for an hour, you really do watch. Open each run as it comes. And at four, count. Forms, rows, emails. Is it the same number?",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
    "title": "The First Week",
    "blocks": [
     {
@@ -743,6 +1120,69 @@
     }
    ],
    "notes": "Tell Priya the day and the time. For the first week, look at every single run. Compare the number of forms with the number of rows. Twenty-four forms, twenty-four rows? Good. Twenty-four and twenty-three? Find the missing family today. Keep the old way ready for a week or two. And know where the off switch is.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Find the Missing Family",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Friday. 30 forms. 26 rows. 2 in Needs a Person. 26 emails."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "1. Do the sum",
+       "text": "26 + 2 = 28. So two are missing"
+      },
+      {
+       "title": "2. Put the lists side by side",
+       "text": "Sort both by email. Carl Ong and Dee Park aren’t in the rows"
+      },
+      {
+       "title": "3. Look for them in the history",
+       "text": "Carl: no run at all. Dee: “stopped at the filter”"
+      },
+      {
+       "title": "4. So it’s two problems",
+       "text": "Carl came while it was off, for ten minutes. Dee wrote “maths”"
+      },
+      {
+       "title": "5. People first",
+       "text": "Write to both today. Then fix the list of subjects"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Bad: “It’s only two. It’s probably the count.” It’s never the count."
+    }
+   ],
+   "notes": "So it's Friday, and you count. Thirty forms. Twenty-six rows, and two in Needs a Person. That's twenty-eight. So two are missing. And the bad answer is, it's only two, it's probably the count. It's never the count. So put the two lists side by side, and sort them both by email. And now you can see the holes. Carl, and Dee. Then look for them in the history. Carl hasn't got a run at all. And you remember that you turned it off on Tuesday, for ten minutes. And Dee's there, and it says, stopped at the filter. She'd written maths, with an s. So it's two different problems. Write to both of them today. And then fix the list.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "If You Have to Go Back",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Turn it off, and write down the time",
+      "2. Keep the list. Don’t delete any rows",
+      "3. Go back to the last version that worked, if the tool keeps them",
+      "4. Everything that came in since: by hand, from the form’s own answers",
+      "5. Tell the client: “I’ve gone back to the old way today. Nobody’s been missed”"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The form keeps every answer. So nothing’s lost, as long as you can get to the form."
+    }
+   ],
+   "notes": "And what if it goes badly? Then you go back. That isn't failing. It's what the plan's for. Turn it off, and write down the time, because you'll need it in a minute. Keep the list. Don't tidy up, and don't delete anything. If the tool keeps old versions, go back to the last one that worked. And then look at everything that's come in since, and do those by hand. You'll find them in the form's own answers. It keeps every one. And then tell the client. I've gone back to the old way today, and nobody's been missed. And people really like that sentence. It makes them trust you more, not less.",
    "kicker": "Automation for VAs"
   },
   {
@@ -859,6 +1299,74 @@
   },
   {
    "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Testing with your own perfect data",
+       "text": "Test with messy people. They’re the real ones"
+      },
+      {
+       "title": "Building all of it, then testing",
+       "text": "One step, one test"
+      },
+      {
+       "title": "Leaving the test address in",
+       "text": "Look at each “To” box before you go live"
+      },
+      {
+       "title": "Ignoring the time zone",
+       "text": "Set it in the form, the list and the tool"
+      },
+      {
+       "title": "A filter with nowhere to go",
+       "text": "The rest go to Needs a Person"
+      },
+      {
+       "title": "Changing it live, on a Friday",
+       "text": "Copy it, test the copy, and swap on a quiet morning"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Each of these has cost somebody a weekend."
+    }
+   ],
+   "notes": "Six mistakes, and each one's cost somebody a weekend. Testing with your own perfect data. You spell everything correctly! Real people don't, so test with messy ones. Building the whole thing, and then testing. One step, one test. Leaving the test address in. So look at each box that says to, before you go live. Ignoring the time zone, and you know about that one. Ask Mister Lee. A filter with nowhere to go, so that people fall through the floor. Send them to a person. And changing it live, on a Friday afternoon. Make a copy, and test the copy, and swap them on a quiet morning.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "60 minutes. A free Google account. Every family’s made up."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Make a Google Form: first name, email, child’s year, subject (a dropdown)",
+      "2. In Responses, link it to a sheet",
+      "3. Write a build sheet for it, all eight lines",
+      "4. Turn on the form’s own email copy for the person who answers. Or use a connector’s free plan",
+      "5. Send in five test families. Use your own email address for each",
+      "6. Make a test page: case, expected, what happened, pass or fail"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check it: five forms, five rows? Does each email have the right name? Keep the form’s link, the build sheet and the test page together."
+    }
+   ],
+   "notes": "Now build one. It's about an hour, and it's free. Make a Google form, with a first name, an email, the child's year, and a subject. Make the subject a dropdown. Go to responses, and link it to a sheet. So that's a trigger and an action already, and you didn't need a tool. Write the build sheet, with all eight lines. Then the email. The form can send people a copy of their answers, by itself. Or if you'd like to try a connector, use its free plan. Then send in five families. Use your own address for each. And make a page for the tests. The case, what you expected, what happened, and pass or fail. Keep it all together. That page says more about you than a certificate.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
    "kicker": "Wrap-Up",
    "title": "Key Takeaways",
    "blocks": [
@@ -901,7 +1409,7 @@
       "Read the test email",
       "Count them",
       "The double",
-      "After the fix",
+      "Ready to go live?",
       "The test plan"
      ]
     }

@@ -14,7 +14,7 @@
    "subtitle": "Looking after it: no errors, no alarms, and nine families waiting",
    "blocks": [],
    "part": "It’s so quiet",
-   "notes": "Welcome to the last automation lesson. It's Monday, and it's lovely and quiet at Bright Path. The robot's running. There isn't one error. And nine families have filled in the form, and they're sitting at home, and they're wondering why nobody's written to them. By the end of this lesson, you'll know how to write a template that sounds like a person. You'll know how to look after a robot in ten minutes a week. You'll know what to do first when it breaks. You'll know how to keep it safe, and how to hand it over. You'll know how to tell a client what it's really worth. And you'll know how nine families disappeared without one error."
+   "notes": "Welcome back. It's Monday, and it's lovely and quiet at Bright Path. The robot's running. There isn't one error. And nine families have filled in the form, and they're sitting at home, and they're wondering why nobody's written to them. By the end of this lesson, you'll know how to write a template that sounds like a person. You'll know how to look after a robot in ten minutes a week. You'll know what to do first when it breaks. You'll know how to keep it safe, and how to hand it over. You'll know how to tell a client what it's really worth. And you'll know how nine families disappeared without one error."
   },
   {
    "layout": "content",
@@ -195,6 +195,49 @@
   },
   {
    "layout": "content",
+   "title": "Worked Example: A Cold One, Warmed Up",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Cold",
+       "text": "“Dear Customer, we acknowledge receipt of your request. Rescheduling is subject to our policy. Kindly advise.”"
+      },
+      {
+       "title": "Warm",
+       "text": "“Hi [NAME], of course we can move it. It just has to be a day before. I’ve got [TIME 1] or [TIME 2]. Which is better?”"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "“Dear Customer” → their name",
+      "“Subject to our policy” → the rule, in one line",
+      "“Kindly advise” → a question that they can answer in one word"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Read it aloud. Would you say it on the phone? If not, write what you’d say."
+    }
+   ],
+   "notes": "Let's warm one up. The cold one says, dear customer, we acknowledge receipt of your request. Rescheduling is subject to our policy. Kindly advise. And it's polite. And nobody knows what to do next! So go through it. Dear customer turns into a name. Subject to our policy turns into the real rule, and it's only one line. It has to be a day before. And kindly advise turns into a question. I've got this time, or that time. Which is better? And they can answer that in one word, from the bus. Then read it aloud. Would you say it on the phone? If you wouldn't, write down what you'd say. That's the template.",
+   "check": {
+    "q": "Which ending gets the fastest answer?",
+    "options": [
+     "\"Tuesday at 4 or Thursday at 5?\"",
+     "\"Kindly advise at your convenience.\"",
+     "\"Please see our policy.\""
+    ],
+    "answer": 0,
+    "why": "It can be answered in one word."
+   },
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
    "title": "Checklists for the Big Jobs",
    "blocks": [
     {
@@ -212,6 +255,44 @@
     }
    ],
    "notes": "Pilots use them, and so do surgeons. Not because they don't know the job. Because they do, and that's when people skip a step. One action per line, beginning with a verb. In the order that you do it. And short enough to use. If you never look at it, it's too long.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: A Checklist That Works",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "New tutor starts. Day 1 is [DATE]."
+    },
+    {
+     "type": "list",
+     "items": [
+      "☐ 7 days before: get the signed agreement (Priya)",
+      "☐ 5 days before: add to the tutor list and the calendar (Mia)",
+      "☐ 3 days before: send the welcome, with the first three lessons (Mia)",
+      "☐ 1 day before: ask, “Have you got everything?” (Mia)",
+      "☐ Day 1, 30 minutes before: check that the class link opens (Mia)",
+      "☐ Day 1, after the lesson: call the tutor (Priya)",
+      "☐ Day 14: take away any access that wasn’t used (Mia)"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "When, a verb, one thing, and a name. If two people own it, nobody does."
+    }
+   ],
+   "notes": "Here's one that you can copy. It's for when a new tutor starts, but you can use it for anybody. Each line's got four things. When. A verb. One thing. And a name. Seven days before, get the signed agreement, and that's Priya. Five days before, add them to the list and the calendar. Three days before, send the welcome, with their first three lessons. The day before, ask if they've got everything. On the day, half an hour before, check that the link opens. After the lesson, somebody calls. That isn't a robot's job. And two weeks later, take away any access that wasn't used. And there's only one name on each line. If two people own it, nobody does.",
+   "check": {
+    "q": "A line says: \"Sort out the tutor's accounts (team).\" What's wrong with it?",
+    "options": [
+     "No time, more than one thing, and no name",
+     "It's too short",
+     "It should be longer and more polite"
+    ],
+    "answer": 0,
+    "why": "Nobody can tick it, because nobody owns it."
+   },
    "kicker": "Automation for VAs"
   },
   {
@@ -332,6 +413,94 @@
    "kicker": "Automation for VAs"
   },
   {
+   "layout": "content",
+   "title": "Worked Example: Four Fridays",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Forms in, and welcome emails out. What do you see?"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Week 1",
+       "text": "Forms 26, emails 26, errors 0"
+      },
+      {
+       "title": "Week 2",
+       "text": "Forms 24, emails 24, errors 0"
+      },
+      {
+       "title": "Week 3",
+       "text": "Forms 11, emails 11, errors 0"
+      },
+      {
+       "title": "Week 4",
+       "text": "Forms 25, emails 19, errors 0"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Week 4: six are missing. Easy. But week 3? It matches, and it’s HALF. The form’s link on the website was broken."
+    },
+    {
+     "type": "callout",
+     "text": "Check two things: do they match, and is it a normal number?"
+    }
+   ],
+   "notes": "This is four weeks of Friday checks. And there isn't one error. Week one, twenty-six and twenty-six. Fine. Week two, twenty-four and twenty-four. And then week four, twenty-five forms, and only nineteen emails. So six people are missing, and you'd see that. But look at week three. Eleven, and eleven. It matches! And most people tick it, and they go home. But it's half of a normal week. So where's everybody gone? And when Mia looked, somebody had changed the website, and the link to the form was broken. The robot was fine. There was nothing coming in. So check two things. Do they match? And is it a normal number?",
+   "check": {
+    "q": "A normal week has 25 forms. This week: 9 forms, 9 emails, 0 errors. What do you do?",
+    "options": [
+     "Open the form from the website, and see if it works",
+     "Nothing, because the numbers match",
+     "Turn the workflow off"
+    ],
+    "answer": 0,
+    "why": "They match, but the number's strange. Look before the trigger."
+   },
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Two Kinds of Alarm",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "bell",
+       "title": "The loud one",
+       "text": "“A run failed.” The tool sends it. To whom?"
+      },
+      {
+       "icon": "moon",
+       "title": "The quiet one",
+       "text": "“Nothing’s run since yesterday.” You have to make it"
+      }
+     ],
+     "caption": "Most people only have the first one. Nine families needed the second."
+    },
+    {
+     "type": "list",
+     "items": [
+      "The loud one goes to a person who reads it today, not to an old address",
+      "The quiet one: a daily email at 4:00 with one number in it: “Forms today: 5”",
+      "No email at 4:00? That’s an alarm, too"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "An alarm that goes off every day is just a noise. Keep two or three."
+    }
+   ],
+   "notes": "There are two kinds of alarm. The loud one says, a run's failed. Most tools send it. But who do they send it to? Very often, it's somebody who left in March. So check. And then there's the quiet one, and nobody has it. It says, nothing's run since yesterday. That's what Priya needed! And you have to make it yourself. The easy way's a small email, every day at four, with one number in it. Forms today, five. And if it says zero, you look. And if the email doesn't come at all, you look. And don't make twenty of these. An alarm that goes off every day's just a noise. Two or three, and they all mean something.",
+   "kicker": "Automation for VAs"
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "No Errors",
@@ -403,6 +572,94 @@
     }
    ],
    "notes": "It's Wednesday, and no welcome emails have gone out since Monday. Don't start clicking. First, stop it, if it's doing harm. Second, find out who's affected. Third, look after those people by hand, now. Fourth, fix the cause, and test. Fifth, tell Priya. Notice the order. People first, then the machine.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "How Bad Is It?",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Stop it NOW",
+       "text": "Wrong person, wrong price, money, or hundreds of messages"
+      },
+      {
+       "title": "Within the hour",
+       "text": "Customers are waiting, and they don’t know why"
+      },
+      {
+       "title": "Today",
+       "text": "It’s late, but nobody’s hurt. A report didn’t come"
+      },
+      {
+       "title": "This week",
+       "text": "It’s ugly. A capital letter’s wrong"
+      },
+      {
+       "title": "And always",
+       "text": "Private information went to the wrong person? Call the client first. Right away"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Ask: who’s hurt, and does it get worse while I think?"
+    }
+   ],
+   "notes": "Not everything's an emergency. So before you run, ask how bad it is. Stop it now, if it's going to the wrong person, or it's the wrong price, or it's money, or it's hundreds of messages. Within the hour, if there are customers waiting, and they don't know why. Today, if it's late, but nobody's hurt. And this week, if it's only ugly. And there's one more, and it's different. If somebody's private information went to the wrong person, don't fix it quietly. Call the client, right away. They may have to tell people, and there may be a law about how fast. And you ask yourself two things. Who's hurt? And does it get worse while I'm thinking?",
+   "check": {
+    "q": "An email with a child's health note went to the wrong parent. What's first?",
+    "options": [
+     "Stop it, and call the client right away",
+     "Fix it quietly, and say nothing",
+     "Put it on this week's list"
+    ],
+    "answer": 0,
+    "why": "Private information is the client's to handle, and fast."
+   },
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Change It Without Breaking It",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad: 4:55 PM, Friday",
+       "text": "Opens the live one, changes the email step, saves it, and goes home"
+      },
+      {
+       "title": "Good: 1. Write down why",
+       "text": "“Music starts on April 6. It needs its own email”"
+      },
+      {
+       "title": "2. Copy it",
+       "text": "Change the copy. The live one keeps working"
+      },
+      {
+       "title": "3. Test the new case, and the old five",
+       "text": "6 out of 6"
+      },
+      {
+       "title": "4. Swap",
+       "text": "Tuesday, 10:00. Old one off, new one on. Never both"
+      },
+      {
+       "title": "5. Note it",
+       "text": "“March 24: added Music. Mia”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "When something breaks, the first question’s “What changed?” Your note is the answer."
+    }
+   ],
+   "notes": "Most things don't break by themselves. Somebody changes them. So here's how to change one. Write down why. Music starts on the sixth of April, and it needs its own email. Then make a copy, and change the copy. And the live one just keeps going, and nobody notices. Then test the new case, and test the old five as well, because you can break an old thing with a new one. Then swap, on a quiet morning. The old one goes off, and the new one goes on. Never both, or everybody gets two. And then one line in your notes. The date, what you did, and your name. And when something breaks in June, and somebody says, what changed? You'll know.",
    "kicker": "Automation for VAs"
   },
   {
@@ -553,6 +810,86 @@
    "kicker": "Automation for VAs"
   },
   {
+   "layout": "content",
+   "title": "Worked Example: Two Handover Pages",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad: What it does",
+       "text": "“Does the emails”"
+      },
+      {
+       "title": "Good: What it does",
+       "text": "“New enquiry form → checks for a double → adds a row → sends the welcome for that subject”"
+      },
+      {
+       "title": "Bad: If it breaks",
+       "text": "“Ask Mia”"
+      },
+      {
+       "title": "Good: If it breaks",
+       "text": "“History says ‘Sign in again’: Connections, office@, Reconnect. Then send test family 1”"
+      },
+      {
+       "title": "Bad: Passwords",
+       "text": "“It’s Tutor2024!”"
+      },
+      {
+       "title": "Good: Passwords",
+       "text": "“In the school’s password manager. Priya gives access”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Try it: be on vacation for one hour. Can Priya run a test with only the page?"
+    }
+   ],
+   "notes": "Here are two handover pages, for the same robot. The bad one says, does the emails. Which emails? The good one says where it starts, and each thing that it does, in order. The bad one says, if it breaks, ask Mia. And Mia's on a beach. The good one says what you'll see on the screen, and what to press, and how to check. And the bad one's got the password in it. Never, ever. It's in the school's password manager, and Priya gives access. And then, try it. Pretend that you're on vacation, for one hour. Give Priya the page, and sit on your hands. And everything that she asks you is a line that's missing.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Who Has the Keys?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Four times a year. It takes 20 minutes."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Who can sign in to the tool? Does each one still work here?",
+      "Which accounts are connected? Is each one still used?",
+      "Is anything connected with somebody’s personal email?",
+      "Which shared links are open to anybody?",
+      "Who owns it, if the owner’s away? Name two people"
+     ]
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Found in April",
+       "text": "Last year’s tutor could still open the list. 140 families are in it"
+      },
+      {
+       "title": "Done",
+       "text": "Access removed that day, and Priya told"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "You have to be somebody who tells them. Nobody else is looking."
+    }
+   ],
+   "notes": "Four times a year, ask who's got the keys. It takes about twenty minutes. Who can sign in, and do they all still work here? Which accounts are connected, and do we still use them? Is anything running on somebody's own email? Which links can anybody open? And who's in charge, if the owner's away? You want two names. And Mia did this in April. And there was a tutor from last year, and she could still open the whole list. A hundred and forty families! She hadn't done anything wrong. Nobody had ever taken the key back. So it was gone that day, and Priya knew. And you have to be the one who looks, because nobody else is looking.",
+   "kicker": "Automation for VAs"
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "What Does the Email Need?",
@@ -655,6 +992,57 @@
     }
    ],
    "notes": "Then say what those hours are for. That's what clients remember. Not, I saved you six hours. But, families now hear from us in five minutes, and not the next day. And with the six hours I called the thirty families who never booked. Eight of them did. Then suggest one next step. Just one.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Selling the Care, Not the Robot",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You built it once. Somebody has to look after it, and that’s a monthly service."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Every week",
+       "text": "The ten-minute check, and anything that broke"
+      },
+      {
+       "title": "Every month",
+       "text": "One note: what it did, hours saved, one idea"
+      },
+      {
+       "title": "Every three months",
+       "text": "The keys, the limits, and “Do we still need this?”"
+      },
+      {
+       "title": "Not included",
+       "text": "New workflows. Those get their own half page"
+      },
+      {
+       "title": "If it’s urgent",
+       "text": "“I answer within 2 hours, Monday to Friday, 9 to 5 New York”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "“The building’s one price. The looking after is so much a month.” Say both on day one."
+    }
+   ],
+   "notes": "Here's something that beginners forget, and it's how this turns into steady work. You build it once. But somebody has to look after it, every week, for ever. And that's a service. So write down what's in it. Every week, the ten-minute check, and you fix whatever broke. Every month, one note. Every three months, the keys, and the limits, and do we still need this at all? And write down what isn't in it. A new workflow isn't. That gets its own half page. And say how fast you answer, and in which hours, and whose clock. And say all of it on the first day. The building's one price. And the looking after is so much a month.",
+   "check": {
+    "q": "The client asks for a second workflow \"as part of the monthly care.\" What do you say?",
+    "options": [
+     "\"Happy to. That's a new build, so I'll send you half a page\"",
+     "\"Of course, it's free\"",
+     "\"No\""
+    ],
+    "answer": 0,
+    "why": "Care keeps what's there working. New work gets its own yes."
+   },
    "kicker": "Automation for VAs"
   },
   {
@@ -767,6 +1155,74 @@
   },
   {
    "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Building it, and never looking again",
+       "text": "Ten minutes, every Friday, in the calendar"
+      },
+      {
+       "title": "Trusting “0 errors”",
+       "text": "Count what went in, and what came out"
+      },
+      {
+       "title": "Fixing first, and people second",
+       "text": "Who’s waiting? Write to them. Then fix"
+      },
+      {
+       "title": "Alerts to an address that nobody reads",
+       "text": "Send yourself a test alert today"
+      },
+      {
+       "title": "Reporting “hours saved” with no repairs in it",
+       "text": "Take them away, and say so"
+      },
+      {
+       "title": "Keeping a robot that nobody needs",
+       "text": "Ask every three months. Then switch it off"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "A quiet robot isn’t always a happy one."
+    }
+   ],
+   "notes": "So here are six mistakes. Building it, and never looking again. Put ten minutes in the calendar, every Friday. Trusting zero errors. Count what went in, and what came out. Fixing the machine first, and the people second. Somebody's waiting, so write to them, and then fix it. Sending the alerts to an address that nobody reads. Send yourself a test one, today. Reporting the hours that you saved, and leaving out the repairs. Take them away, and say so. And keeping a robot that nobody needs. Ask every three months, and if nobody can say what it's for, switch it off. And remember Priya's Monday. A quiet robot isn't always a happy one.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "45 minutes. Google Sheets and Docs, free. Use the form from lesson 2, or made-up numbers."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Make a sheet: week, forms in, rows, needs a person, emails, minutes of care",
+      "2. Add a column: =B2-C2-D2. That’s “missing”. It should be 0",
+      "3. Color it red when it isn’t 0 (Format, Conditional formatting)",
+      "4. Fill in four weeks. Hide one problem in week 3, and write what you’d do",
+      "5. In a doc, write the one-page handover",
+      "6. Under it, write the monthly note: what changed, hours saved, one next step"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check it: does week 3 turn red? Give the page to a friend. What did they have to ask you? Add that line."
+    }
+   ],
+   "notes": "Now do it for real. It takes about forty-five minutes. Make a sheet, with one line for each week. Forms in, rows, needs a person, emails, and your minutes. Then add a column that does the sum. Forms, minus rows, minus needs a person. It should be zero. And make it turn red when it isn't. It's under format, and then conditional formatting. Put in four weeks, and hide a problem in week three, and write down what you'd do about it. Then open a doc, and write the handover, on one page. And under that, the monthly note. To check it, give it to a friend. What did they have to ask you? That's the line that's missing. And now you've got a care pack to show a client.",
+   "kicker": "Automation for VAs"
+  },
+  {
+   "layout": "content",
    "kicker": "Wrap-Up",
    "title": "Key Takeaways",
    "blocks": [
@@ -806,7 +1262,7 @@
       "Fix the template",
       "What broke it?",
       "The weekly check",
-      "When it breaks",
+      "How bad is it?",
       "Does the step need it?",
       "The honest saving",
       "Tell Priya",
@@ -852,7 +1308,7 @@
      "text": "And one of them was the mother from Monday."
     }
    ],
-   "notes": "Well done. That's the whole Suite. So what did she do with the six hours? She called people. There were thirty families, who'd filled in the form, and who'd never booked. And she just talked to them. A robot can't do that. And eight of them said yes. And one of those was the mother from that Monday. I thought that you didn't want us, she said. And Priya told her all about the dog. And it's ten past six now, on the last day of March, and the school's dark. There isn't a light on. And Mia's phone buzzes, and it's a photo. There's a little boy in bed, and there's a book, and there's half of Priya's face. And under it, she's written, he asked me who the robot was. I said, she's called Mia. I hope that you don't mind.",
+   "notes": "Well done. You can find the right job, and test it, and keep it awake. So what did she do with the six hours? She called people. There were thirty families, who'd filled in the form, and who'd never booked. And she just talked to them. A robot can't do that. And eight of them said yes. And one of those was the mother from that Monday. I thought that you didn't want us, she said. And Priya told her all about the dog. And it's ten past six now, on the last day of March, and the school's dark. There isn't a light on. And Mia's phone buzzes, and it's a photo. There's a little boy in bed, and there's a book, and there's half of Priya's face. And under it, she's written, he asked me who the robot was. I said, she's called Mia. I hope that you don't mind. And there's one more message, underneath. I've told a friend about you, it says. He's called Clem. He's got a dog-grooming shop, and he's got something called Zapier, and he's scared of it. So that's the next lesson. We're going to build one.",
    "say": [
     {
      "who": "priya",

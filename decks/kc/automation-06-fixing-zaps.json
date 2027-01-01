@@ -1,0 +1,149 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "id": "q1",
+   "q": "A Zap is sending message after message. What do you do first?",
+   "options": [
+    "Delete it, so that it can never send another message to anybody",
+    "Email the customer",
+    "Turn it off",
+    "Read through each step until you've found out why it's happening"
+   ],
+   "answer": 2,
+   "why": "Stop it first. Find out why when it's quiet."
+  },
+  {
+   "id": "q2",
+   "q": "Why shouldn't you delete a Zap that's gone wrong?",
+   "options": [
+    "You lose the evidence of what happened",
+    "Deleting a Zap sends all of its messages again, one more time",
+    "It costs money",
+    "Zapier doesn't let you build a second Zap with the same name"
+   ],
+   "answer": 0,
+   "why": "You need it to find the cause."
+  },
+  {
+   "id": "q3",
+   "q": "Zap 3 adds a customer to a list. Zap 4 listens for changes in that list, and then writes in it. What's the risk?",
+   "options": [
+    "Zap 3 will stop, because two Zaps can't use the same list",
+    "None",
+    "Zap 4 will run only once, and then it'll need a new list",
+    "Zap 4 can start itself"
+   ],
+   "answer": 3,
+   "why": "It listens to the list that it touches."
+  },
+  {
+   "id": "q4",
+   "q": "The error says that \"To\" is missing. Somebody types an address in the box, and it turns green. What now?",
+   "options": [
+    "It's fixed, because the history doesn't show the error any more",
+    "Every email goes to that one address",
+    "Nothing's sent",
+    "Zapier replaces the typed address as soon as it finds the right one"
+   ],
+   "answer": 1,
+   "why": "Green isn't fixed. Map the field again."
+  },
+  {
+   "id": "q5",
+   "q": "A loop ran every 15 minutes from 1:00 to 3:00, both included, with 2 actions. How many tasks?",
+   "options": [
+    "16, because there are eight quarter-hours in two hours",
+    "18",
+    "9",
+    "27, because the trigger counts as a task in every run"
+   ],
+   "answer": 1,
+   "why": "8 gaps + 1 = 9 runs. 9 x 2 = 18."
+  },
+  {
+   "id": "q6",
+   "q": "Which Zap could start itself?",
+   "options": [
+    "New row: send a thank-you email to the customer's own address",
+    "Every Monday: email Clem",
+    "New payment: add a line to the sheet where we keep the payments",
+    "Updated row: write the date in that row"
+   ],
+   "answer": 3,
+   "why": "It listens to the same row that it changes."
+  },
+  {
+   "id": "q7",
+   "q": "How do you stop a second email for the same row?",
+   "options": [
+    "A mark, and a filter that checks for it",
+    "A longer wait between the trigger and the step that sends the email",
+    "A mark, on its own",
+    "A second Zap that watches the first, and counts what it's sent"
+   ],
+   "answer": 0,
+   "why": "A mark only helps if something looks for it."
+  },
+  {
+   "id": "q8",
+   "q": "Where does the filter \"only if Thanked is empty\" go?",
+   "options": [
+    "After the email step, so that the email has already been sent",
+    "In another Zap",
+    "Before the email step",
+    "At the very end, after the step that writes the time in the sheet"
+   ],
+   "answer": 2,
+   "why": "Check first, then act."
+  },
+  {
+   "id": "q9",
+   "q": "Every customer gets two emails at the same minute. What's the likeliest reason?",
+   "options": [
+    "Customers have signed up twice, with two different addresses",
+    "The emails are too long",
+    "The trigger checks for new rows twice as often as it should do",
+    "Two Zaps with the same trigger are on"
+   ],
+   "answer": 3,
+   "why": "Look for a copy, and an original that wasn't turned off."
+  },
+  {
+   "id": "q10",
+   "q": "Two runs start two seconds apart. Both find \"Sent\" empty, and both send. Why?",
+   "options": [
+    "Both looked before either had written",
+    "The filter doesn't work with two different dogs in one sheet",
+    "The mark was too short",
+    "The first run deleted the mark when it had finished its work"
+   ],
+   "answer": 0,
+   "why": "Use a queue, or write the mark before you send."
+  },
+  {
+   "id": "q11",
+   "q": "What should you ask before you press Replay?",
+   "options": [
+    "Is it after five o'clock, so that fewer people are going to notice?",
+    "What color is it?",
+    "Is it still right, and has it been done already?",
+    "How many other runs are there, and can I do them all at once?"
+   ],
+   "answer": 2,
+   "why": "A replay can really send something."
+  },
+  {
+   "id": "q12",
+   "q": "You've fixed the loop, and one test email came. What's the test that matters now?",
+   "options": [
+    "Send the same email to five different people to see if it arrives",
+    "Change the same row again: nothing should be sent",
+    "Look at the email's spelling",
+    "Turn the Zap off and on again, and see if the switch still works"
+   ],
+   "answer": 1,
+   "why": "The loop only shows on the second time."
+  }
+ ]
+}

@@ -1,0 +1,1544 @@
+{
+ "title": "Automation 4: Your First Zap, From Trigger to Turned On",
+ "course": "Automation",
+ "source": "tvc-original",
+ "track": "AUTOMATION UPSKILL",
+ "story": {
+  "question": "Fourteen people booked. Fourteen emails went out. And not one person’s answered. Where are the emails?",
+  "clues": [
+   "One thing starts it. Know what, and how soon.",
+   "A test uses one old record. And it really does it.",
+   "Typed stays the same. Mapped changes every time.",
+   "Saved isn’t on. And on only sees what’s new.",
+   "Success means that it ran. Open one, and read what went in."
+  ]
+ },
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Zapier & Automation Suite · Lesson 4",
+   "title": "A Dog Called Biscuit",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "subtitle": "Your first Zap: fourteen emails, every one of them sent, and nobody’s got one",
+   "blocks": [],
+   "part": "The fourteen emails",
+   "notes": "Welcome back. You know what an automation is now. You've mapped one, and you've tested one, and you've seen one fall asleep. So now we're going to build one, in a real tool, that lots of clients already have. It's called Zapier. And this is Muddy Paws. It's a dog-grooming shop, in Vermont. Mia's built a little Zap for it. It's on. It's sent fourteen emails, and each one asks a question. And it's Friday night, and nobody's answered. So where are the emails? By the end of this lesson, you'll know how to choose a trigger, and how to use a test record. You'll know the difference between typing something and mapping it. You'll know what turning it on really does. And you'll know what happened to a dog called Biscuit."
+  },
+  {
+   "layout": "content",
+   "title": "All Sent",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "a-dog-called-biscuit",
+     "title": "Where are the emails?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you where the emails are, stop and take a guess.",
+   "kicker": "The mystery"
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Where Are the Emails?",
+   "ask": "Fourteen bookings. Fourteen emails. The page says “Success”, fourteen times. And nobody’s answered.",
+   "options": [
+    {
+     "text": "They went to spam",
+     "say": "Hold on to that. All fourteen? Mr. Ngo’s looked. He’s looked twice."
+    },
+    {
+     "text": "They all went to the same place",
+     "say": "Hold on to that. Fourteen different people, and one address?"
+    },
+    {
+     "text": "They never left",
+     "say": "Hold on to that. But then why does it say Success?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So where are the emails? Did they go to spam? Did they all go to the same place? Or did they never leave? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The email asks one thing: “Is your dog all right with a dryer?” Tomorrow’s Saturday. Nobody knows."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. What starts it?",
+      "2. What did you test it with?",
+      "3. Did you type it, or map it?",
+      "4. Is it really on?",
+      "5. What did it actually do?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. The email asks one thing. Is your dog all right with a dryer? Because some of them really aren't. And tomorrow's Saturday, and there are fourteen dogs, and nobody knows. There are five clues. What starts it? What did you test it with? Did you type it, or map it? Is it really on? And what did it actually do?",
+   "kicker": "Automation, Lesson 4"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 4",
+   "title": "Don’t Touch the Orange Thing",
+   "place": "Vermont · Monday, April 13, 9:00 AM",
+   "art": {
+    "who": "clem",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Clem’s got a shop, a van and eleven towels. And he’s got Zapier. His nephew put it in."
+    },
+    {
+     "type": "p",
+     "text": "“I don’t touch it,” says Clem. “It’s like the boiler.”"
+    }
+   ],
+   "notes": "This is Clem. He's got a shop, and a van, and eleven towels. And he's got Zapier. His nephew put it in, two years ago, and then his nephew went to college. And Clem's never touched it. It's like the boiler, he says. And Mia has a look. And there's nothing in it! It's never done anything at all. And she says, what would you like it to do? And Clem says, people book on the website, and it goes into the sheet. And then I have to write to every one of them, and ask about the dryer. And Mia says, and what happens first? And he says, I have a coffee. And she says, before that.",
+   "say": [
+    {
+     "who": "clem",
+     "text": "I don’t touch it. It’s like the BOILER."
+    }
+   ],
+   "part": "Clue 1: What starts it?"
+  },
+  {
+   "layout": "content",
+   "title": "What You'll Be Able to Do",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson, you can:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Choose the trigger, and know how soon it’ll notice",
+      "Test with a record that you made up",
+      "Map fields, so each person gets their own email",
+      "Turn it on, and know which rows it’ll see",
+      "Open the history, and check what really happened"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "We aren’t connected with Zapier, and it hasn’t approved this lesson. Its screens change, so yours may look a little different."
+    }
+   ],
+   "notes": "By the end of this lesson, you'll be able to do the following. Choose the trigger, and know how soon it'll notice. Test with a record that you made up. Map fields, so that each person gets their own email. Turn it on, and know which rows it'll see. And open the history, and check what really happened. We aren't connected with Zapier, by the way, and it hasn't approved this lesson. And its screens change quite often. So if yours looks a little different, look for the same idea.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Zapier’s Words",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Zap",
+       "text": "One automation"
+      },
+      {
+       "title": "Trigger",
+       "text": "The one thing that starts it"
+      },
+      {
+       "title": "Action",
+       "text": "Something that it does next"
+      },
+      {
+       "title": "Connection",
+       "text": "Its permission to use an app"
+      },
+      {
+       "title": "Run",
+       "text": "One time that it went"
+      },
+      {
+       "title": "Task",
+       "text": "One action that worked. Plans count them"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "You know the ideas already. These are just the names."
+    }
+   ],
+   "notes": "You know all of these ideas already. These are just the names. A Zap's one automation. It's got one trigger, and that's the thing that starts it. Then it's got one action, or a few. A connection's its permission to use an app, like the sheet, or the email. Every time it goes, that's a run. And a task is one action that worked. It's how Zapier counts what you've used. The trigger doesn't count.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Get the Sheet Ready First",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Row 1",
+       "text": "One heading in each column: Dog, Owner, Email, Day, Time"
+      },
+      {
+       "title": "No gaps",
+       "text": "No empty rows in the middle. No second row of headings"
+      },
+      {
+       "title": "New ones at the bottom",
+       "text": "Don’t sort it, and don’t add a row in the middle"
+      },
+      {
+       "title": "Plain names",
+       "text": "“Bookings 2026”, with no colons or other signs"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Need to rename a column? Turn the Zap off, change it, test the trigger and the steps again, match the fields, then turn it on."
+    },
+    {
+     "type": "callout",
+     "text": "Tell everybody who uses the sheet. Most broken Zaps start with somebody tidying up."
+    }
+   ],
+   "notes": "Before you open Zapier, look at the sheet. Zapier's fussy about sheets, and it tells you so, in its own help pages. Row one has to be the headings, and there's only one row of them. Don't leave empty rows in the middle. New bookings go at the bottom. And don't sort it while the Zap's on, and don't put a row in the middle, because it may not know what's new any more. Keep the name plain, with no odd signs. And if you have to rename a column, turn the Zap off first. Change it, test it again, match the fields, and turn it back on. And tell everybody. Most broken Zaps start with a kind person who was only tidying up.",
+   "check": {
+    "q": "Rhea wants to sort the bookings sheet by dog's name. The Zap's watching it. What do you suggest?",
+    "options": [
+     "Make a copy to sort, and leave the real one alone",
+     "Sort it, and see what happens",
+     "Sort it twice"
+    ],
+    "answer": 0,
+    "why": "Sorting moves rows, and the trigger can get confused."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "How Soon Will It Notice?",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "phone-incoming",
+       "title": "Instant",
+       "text": "The app calls Zapier, the moment that it happens"
+      },
+      {
+       "icon": "repeat",
+       "title": "Polling",
+       "text": "Zapier asks the app every few minutes: “Anything new?”"
+      }
+     ],
+     "caption": "You don’t choose which kind. The app does."
+    },
+    {
+     "type": "callout",
+     "text": "Nothing’s happened yet? Wait a few minutes before you change anything."
+    }
+   ],
+   "notes": "There are two kinds of trigger. With an instant one, the app calls Zapier, the moment that something happens. With the other one, Zapier has to ask. Every few minutes, it knocks on the door and says, anything new? That's called polling. And you don't get to choose. It depends on the app. So when you've put in a row, and nothing's happened, don't start changing things. Put the kettle on. It may not have knocked yet.",
+   "check": {
+    "q": "You add a row, and after one minute, nothing's happened. What do you do first?",
+    "options": [
+     "Wait a few minutes, and look again",
+     "Build the Zap again",
+     "Add the row five more times"
+    ],
+    "answer": 0,
+    "why": "Many triggers only look every few minutes."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Choose the Trigger That You Mean",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "New row",
+       "text": "Somebody’s just booked. Once for each booking"
+      },
+      {
+       "title": "New or updated row",
+       "text": "Booked, or changed, or a typo’s been fixed"
+      },
+      {
+       "title": "On a schedule",
+       "text": "Every Monday at 8:00"
+      },
+      {
+       "title": "New email",
+       "text": "Somebody’s written to the shop"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Clem wants to ask each person once. So it’s “new row”."
+    }
+   ],
+   "notes": "Read the trigger's name slowly, because one word can change everything. New row means once, when somebody books. New or updated row means that it starts again every time that somebody touches that row. Even if Clem's just fixing a spelling mistake. Clem wants to ask each person once. So it's new row. And remember the other one. It comes back, in lesson six, in the middle of the night.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: From a Wish to a Zap",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Clem: “When people book, ask them about the dryer.”"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Trigger",
+       "text": "Google Sheets: new row. Sheet: Bookings 2026"
+      },
+      {
+       "title": "Action",
+       "text": "Gmail: send an email"
+      },
+      {
+       "title": "To",
+       "text": "[Email]"
+      },
+      {
+       "title": "Subject",
+       "text": "One question about [Dog]"
+      },
+      {
+       "title": "Words",
+       "text": "“Is [Dog] all right with a dryer? Just reply YES or NO”"
+      },
+      {
+       "title": "Not in this Zap",
+       "text": "Reading the answers. Rhea does that, every morning"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "One wish, one trigger, one action. Finish that before you dream about the next one."
+    }
+   ],
+   "notes": "Let's turn a wish into a Zap. Clem says, when people book, ask them about the dryer. So when people book is the trigger. That's Google Sheets, new row, in the sheet called Bookings twenty twenty-six. Ask them is the action. That's Gmail, send an email. Who's it to? It's the email field, from that row. The subject's got the dog's name in it, because people open that. And the words are short, and they can answer with just one word. And then look at the last card. It says what isn't in this Zap. It doesn't read the answers. Rhea does, every morning. And you want to write that down, because Clem thinks that it does everything.",
+   "check": {
+    "q": "\"When a customer pays, put it in the sheet and thank them.\" What's the trigger?",
+    "options": [
+     "A new payment",
+     "A new row in the sheet",
+     "Sending the thank-you"
+    ],
+    "answer": 0,
+    "why": "It starts with the payment. The rest are actions."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "What Starts It?",
+   "ask": "People book on the website, and each booking’s a new row in the sheet. Clem wants to ask about the dryer once. What’s the trigger?",
+   "options": [
+    {
+     "text": "A new or updated row",
+     "say": "So when Clem fixes a spelling, they get asked about the dryer again."
+    },
+    {
+     "text": "A new row",
+     "say": "One booking, one row, one question.",
+     "ok": true
+    },
+    {
+     "text": "Every hour, on the hour",
+     "say": "And what would it do at three in the morning? Think about dryers?"
+    }
+   ],
+   "blocks": [],
+   "notes": "People book on the website. And each booking's a new row in the sheet. And Clem wants to ask about the dryer, once. So what's the trigger?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 4",
+   "title": "Biscuit",
+   "place": "Manila · Tuesday, April 14, 10:20 PM",
+   "art": {
+    "who": "mia",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Zapier wants a row to practice on. So Mia makes one up. “Biscuit. Spaniel. Saturday, 10:00.”"
+    },
+    {
+     "type": "p",
+     "text": "And for the email, she puts in the shop’s old spare address. Nobody’s opened it since 2019."
+    }
+   ],
+   "notes": "On Tuesday night, she starts. And Zapier says, show me a row, so that I know what a booking looks like. And Mia doesn't want to use a real person. She's learned that one. So she makes one up. His name's Biscuit, and he's a spaniel, and he's coming on Saturday at ten. And she gets rather fond of him. And he needs an email address. So she asks Clem, and he's got a spare one. It's from the old website. Nobody's opened it since twenty nineteen. Perfect! So Biscuit's got a name, and a time, and an address. And she presses test. And an email really goes.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "His name’s BISCUIT. He isn’t real."
+    }
+   ],
+   "part": "Clue 2: What did you test it with?"
+  },
+  {
+   "layout": "content",
+   "title": "The Test Record",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "table",
+       "title": "Your app",
+       "text": "Has some rows"
+      },
+      {
+       "icon": "search",
+       "title": "Zapier takes one",
+       "text": "As an example"
+      },
+      {
+       "icon": "list-checks",
+       "title": "You build with it",
+       "text": "Name, time, email"
+      },
+      {
+       "icon": "users",
+       "title": "Later",
+       "text": "Real people take its place"
+      }
+     ],
+     "caption": "One old record stands in for everybody who’s coming later."
+    },
+    {
+     "type": "callout",
+     "text": "The test record’s only an example. Live runs use the real one."
+    }
+   ],
+   "notes": "When you test the trigger, Zapier goes to the sheet, and it brings back a record or two. That's your test record. It's an example. So now it knows that there's a column called Dog, and one called Time, and one called Email. And you build the rest of the Zap while you're looking at it. So you'll see Biscuit everywhere. That's fine. He's only holding the place. When it's live, somebody real stands there.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "A Test Really Does It",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "A test email",
+       "text": "Really lands in somebody’s inbox"
+      },
+      {
+       "title": "A test row",
+       "text": "Really goes in the sheet"
+      },
+      {
+       "title": "A test invoice",
+       "text": "Really gets made. Delete it after"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "So test with a made-up person, and an address that’s yours."
+    },
+    {
+     "type": "p",
+     "text": "And if the field that you need isn’t there, add a full test row, and test the trigger again."
+    }
+   ],
+   "notes": "Here's something that surprises everybody. A test isn't pretend. If you test the email step, an email goes. If you test a step that makes an invoice, there's an invoice. So never test with a real customer. Make somebody up, and use an address that belongs to you. And fill in every column. Because Zapier only shows you what it's seen. If Biscuit hasn't got a phone number, you won't see one.",
+   "check": {
+    "q": "You press \"test\" on an email step. What happens?",
+    "options": [
+     "A real email is sent",
+     "Nothing leaves Zapier",
+     "It's sent, but only when the Zap is on"
+    ],
+    "answer": 0,
+    "why": "A test performs the real action."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "When the Test Goes Wrong",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "“No data found”",
+       "text": "There’s nothing there yet. Add a made-up row, and test the trigger again"
+      },
+      {
+       "title": "“Required field is missing”",
+       "text": "A box with a star is empty. Or that dog has no email"
+      },
+      {
+       "title": "A column isn’t in the list",
+       "text": "It’s new. Test the trigger again, so that Zapier sees it"
+      },
+      {
+       "title": "“You don’t have access”",
+       "text": "The wrong account’s connected, or it can only look"
+      },
+      {
+       "title": "It worked, but nothing came",
+       "text": "Look in Sent. Then in spam. Then at the “To” box"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Read the whole message. Then change ONE thing, and test again."
+    }
+   ],
+   "notes": "Your first test will probably fail, and that's fine. Here's what it's telling you. No data found means that the sheet's empty, so add a made-up dog, and test the trigger again. Required field's missing means that there's a box with a star, and nothing's in it. If a column isn't in the list, it's because Zapier hasn't seen it yet. So test the trigger again. You don't have access means the wrong account, or one that can only look, and can't change. And if it says that it worked, and nothing came, look in sent, then in spam, and then at the box that says to. Read the whole message. And then change one thing. If you change three, you'll never know which one it was.",
+   "check": {
+    "q": "You add a Phone column to the sheet, but Zapier doesn't show it. What do you do?",
+    "options": [
+     "Test the trigger again",
+     "Build a new Zap",
+     "Type the phone number in"
+    ],
+    "answer": 0,
+    "why": "Zapier only offers what it saw in the last test."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Who Do You Test It On?",
+   "ask": "The email step’s ready. Zapier’s brought back a real row: Mr. Ngo’s. It says “Test”. What do you do?",
+   "options": [
+    {
+     "text": "Press it. It’s only a test",
+     "say": "And Mr. Ngo gets a very odd email, at ten o’clock at night."
+    },
+    {
+     "text": "Skip the test. It looks fine",
+     "say": "It looked fine last time. And then it was four in the morning."
+    },
+    {
+     "text": "Add a made-up dog, with your own address, and test with that",
+     "say": "Biscuit won’t mind.",
+     "ok": true
+    }
+   ],
+   "blocks": [],
+   "notes": "The email step's ready. And Zapier's brought back a real row. It's Mister Ngo's. And there's a button that says, test. So what do you do?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 4",
+   "title": "Dear Biscuit’s Family",
+   "place": "Vermont · Wednesday, April 15, 10:00 AM",
+   "art": {
+    "who": "rhea",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“It says ‘Dear Biscuit’s family’,” says Rhea. She’s holding a wet poodle. “Who’s Biscuit?”"
+    },
+    {
+     "type": "p",
+     "text": "Mia had typed it. She’d typed his name, with her own ten fingers."
+    }
+   ],
+   "notes": "On Wednesday, she shows it to Rhea. Rhea's the groomer. She's holding a wet poodle. And she reads it out. Dear Biscuit's family. And she says, who's Biscuit? And Mia explains. And Rhea says, and what will it say when it's Waffles? And there's a silence. Because Mia had typed it. She'd sat there, and she'd typed his name, with her own ten fingers. So it'd say Biscuit to everybody, for ever. So she takes the word out, and she puts the field in. And it turns into a little colored box. And now it'll say Waffles. And she feels very clever. And she's fixed the name. And she doesn't look any higher up the page.",
+   "say": [
+    {
+     "who": "rhea",
+     "text": "And what will it say when it’s WAFFLES?"
+    }
+   ],
+   "part": "Clue 3: Did you type it, or map it?"
+  },
+  {
+   "layout": "content",
+   "title": "Typed, or Mapped?",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "keyboard",
+       "title": "You typed it",
+       "text": "The same for everybody, for ever"
+      },
+      {
+       "icon": "link",
+       "title": "You mapped it",
+       "text": "This person’s own, every time"
+      }
+     ],
+     "caption": "One of these is right for a thank-you. The other’s right for a name."
+    },
+    {
+     "type": "p",
+     "text": "Dear [Dog]’s family, thank you for booking at Muddy Paws."
+    },
+    {
+     "type": "callout",
+     "text": "In the classic editor, a mapped field looks like a little colored box."
+    }
+   ],
+   "notes": "There are only two kinds of thing that you can put in a box. You can type words. And those words are the same for everybody, for ever. Or you can map a field from a step before. And then it's that person's own name, every time. In the classic editor, a mapped one looks like a little colored box. Most messages need both. Thank you for booking's typed. The dog's name is mapped. The trouble is that in a test, they look exactly the same.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Same Test, Different Zap",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "In the test, typed",
+       "text": "Dear Biscuit’s family"
+      },
+      {
+       "title": "In the test, mapped",
+       "text": "Dear Biscuit’s family"
+      },
+      {
+       "title": "On Saturday, typed",
+       "text": "Dear Biscuit’s family"
+      },
+      {
+       "title": "On Saturday, mapped",
+       "text": "Dear Waffles’s family"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "One test can’t tell them apart. Two can. Use two different dogs."
+    }
+   ],
+   "notes": "Look at this. In the test, the typed one says, Dear Biscuit's family. And the mapped one says, Dear Biscuit's family. You can't tell! And then a real dog comes, and one of them's wrong. So one test isn't enough. Make up two dogs, and give them everything different. A different name, a different time, a different address. And if something's the same in both of them, you've found it.",
+   "check": {
+    "q": "You test with two made-up dogs, and both emails say \"10:00\". The dogs have different times. What's wrong?",
+    "options": [
+     "The time was typed, not mapped",
+     "The sheet is broken",
+     "Nothing, 10:00 is a good time"
+    ],
+    "answer": 0,
+    "why": "If it doesn't change with the record, it isn't mapped."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Check Every Box",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Who it goes to",
+      "The subject",
+      "Names, dates and times",
+      "Prices, links and addresses",
+      "Anything that you typed “just for now”"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Go through each box and ask: should this be the same for everybody?"
+    }
+   ],
+   "notes": "So before you finish, go through every single box, from the top. And ask one question. Should this be the same for everybody? The subject? Probably. The shop's address? Yes. The time? No. And look hard for anything that you typed just for now. Just for now is the most expensive thing that you'll ever type.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: One Email, Two Ways",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad: Subject",
+       "text": "Booking confirmation 48213"
+      },
+      {
+       "title": "Good: Subject",
+       "text": "One question about [Dog], for [Day]"
+      },
+      {
+       "title": "Bad: Words",
+       "text": "“Dear customer, please advise re: dryer”"
+      },
+      {
+       "title": "Good: Words",
+       "text": "“Hi [Owner], we’ll see [Dog] on [Day] at [Time]. Is he or she all right with a dryer? Just reply YES or NO”"
+      },
+      {
+       "title": "Bad: The end",
+       "text": "(nothing)"
+      },
+      {
+       "title": "Good: The end",
+       "text": "“Rhea, Muddy Paws, 555-0142”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "In the good one, four things change for each dog. Count yours."
+    }
+   ],
+   "notes": "This is the same step, twice. In the bad one, the subject's a number, so nobody'll open it. And the words don't say which dog, or which day. In the good one, the subject's got the dog, and the day. And the words have got the owner's name, and the dog, and the day, and the time. And one question, and how to answer it, and who's asking, and a real number to call. And look at he or she. The sheet doesn't know, so you don't guess. Now count. Four different things change, for each dog. The owner, the dog, the day, and the time. If yours has only got one, look again.",
+   "check": {
+    "q": "The sheet has Dog, Owner, Email, Day, Time. Your email only uses [Dog]. What's the risk?",
+    "options": [
+     "Everything else was typed, so it's the same for everybody",
+     "It's too personal",
+     "None"
+    ],
+    "answer": 0,
+    "why": "The day and the time should change as well."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The Boxes That People Skip",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "From name",
+       "text": "“Muddy Paws”, not “office7”"
+      },
+      {
+       "title": "Reply to",
+       "text": "An inbox that Rhea really reads"
+      },
+      {
+       "title": "Plain or HTML?",
+       "text": "If you see <b> in the email, this box is wrong"
+      },
+      {
+       "title": "Attachments",
+       "text": "Map the file itself, not its name"
+      },
+      {
+       "title": "Copy to yourself",
+       "text": "For week one. Then take it out"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Send it to your own phone. Most people will read it there."
+    }
+   ],
+   "notes": "Then there are the boxes that people skip, because they don't have a star. From name. It's what people see first, so it should say Muddy Paws. Reply to. If you've asked a question, where does the answer go? It has to be an inbox that somebody reads. Then there's one that says plain, or HTML. If your email arrives with funny signs in it, like a b in pointy brackets, that's the box. Attachments. Map the file, not the file's name, or they'll get a lovely word, and no picture. And send a copy to yourself, for the first week. Then take it out. And look at it on your phone, because that's where Mister Ngo's going to read it.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "When a Box Is Empty",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Somebody books without giving the dog’s name. “Is  all right with a dryer?”"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Best: stop it at the door",
+       "text": "Make Dog a required question on the form"
+      },
+      {
+       "title": "Good: a default",
+       "text": "A Formatter step: if it’s empty, use “your dog”"
+      },
+      {
+       "title": "If it’s the email",
+       "text": "Don’t send. A person calls"
+      },
+      {
+       "title": "Never",
+       "text": "“Dear [blank]”, and hope"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "For each mapped box, ask: what if this one’s empty? Then test a dog with no name."
+    }
+   ],
+   "notes": "And here's the harder case. Somebody books, and they don't give a name for the dog. And the email says, is, and then a hole, and then all right with a dryer. So for each box that you've mapped, ask, what if this one's empty? The best place to fix it is the door. Make it a required question on the form. If you can't, Zapier's got a step called Formatter, and it can put something in when there's nothing there. So it says, is your dog all right with a dryer? And nobody'd ever know. But if it's the email address that's empty, don't invent one. A person calls. And then make up a dog with no name, and test him, too.",
+   "check": {
+    "q": "Two people booked with no email address. What should the Zap do?",
+    "options": [
+     "Not send, and tell a person to call them",
+     "Use the shop's own address",
+     "Use the last customer's address"
+    ],
+    "answer": 0,
+    "why": "There's nowhere to send it, so somebody has to call."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Same for Everybody?",
+   "ask": "Which of these boxes is right?",
+   "options": [
+    {
+     "text": "“See you at 10:00”, typed",
+     "say": "Lovely for Biscuit. Waffles is at nine."
+    },
+    {
+     "text": "“See you at [Time]”, mapped from the booking",
+     "say": "Each dog gets its own time.",
+     "ok": true
+    },
+    {
+     "text": "“See you soon!”",
+     "say": "It’s never wrong. It’s never any help, either."
+    }
+   ],
+   "blocks": [],
+   "notes": "So which of these boxes is right? See you at ten o'clock, typed? See you at the time, mapped from the booking? Or, see you soon?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 4",
+   "title": "The Little Switch",
+   "place": "Vermont · Thursday, April 16, 8:30 AM",
+   "art": {
+    "who": "clem",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“It’s finished!” says Mia. “So it’s working?” asks Clem. Mia looks. It’s a draft."
+    },
+    {
+     "type": "p",
+     "text": "She turns it on. And then she looks at the six people who booked last night."
+    }
+   ],
+   "notes": "On Thursday, it's finished. So it's working, says Clem? And she's about to say yes. And she looks at the top. And it's a draft. It's saved, and it's lovely, and it isn't on. So nothing's going to happen at all. And she turns it on. And Clem claps. And then she thinks, hang on. Six people booked last night. Has it seen them? And it hasn't. It's only looking for new ones. So she writes to those six herself. And by Friday night, fourteen more have booked. And fourteen emails have gone. And nobody's answered. Well. Six people have. It's the six that Mia wrote to.",
+   "say": [
+    {
+     "who": "clem",
+     "text": "So it’s WORKING?"
+    }
+   ],
+   "part": "Clue 4: Is it really on?"
+  },
+  {
+   "layout": "content",
+   "title": "Draft, Published, On",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "pen-line",
+       "title": "Draft",
+       "text": "You can change it. It does nothing"
+      },
+      {
+       "icon": "upload",
+       "title": "Publish",
+       "text": "This is the version to use"
+      },
+      {
+       "icon": "zap",
+       "title": "On",
+       "text": "It’s watching for new ones"
+      }
+     ],
+     "caption": "Three different things. Only the last one does any work."
+    },
+    {
+     "type": "callout",
+     "text": "If you change it later, the old version runs until you publish again."
+    }
+   ],
+   "notes": "These are three different things. A draft's yours to play with. It doesn't do anything. Publishing it says, this is the one to use. And on means that it's watching. In Zapier, publishing usually turns it on as well, but look. Always look. And if you come back next week, and you change something, your change is only a draft again. The old one keeps running until you publish. That's nice, really. You can't break it by accident.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: The Zap Plan",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "One page for each Zap. Copy it, and keep it in the client’s folder."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Name",
+       "text": "[When] → [what]: “New booking → dryer question”"
+      },
+      {
+       "title": "Starts when",
+       "text": "New row, sheet “Bookings 2026”"
+      },
+      {
+       "title": "Does",
+       "text": "1. Email the owner"
+      },
+      {
+       "title": "Changes each time",
+       "text": "To, Owner, Dog, Day, Time"
+      },
+      {
+       "title": "Always the same",
+       "text": "The question, Rhea’s name, 555-0142"
+      },
+      {
+       "title": "If it’s empty",
+       "text": "No dog’s name: “your dog”. No email: Rhea calls"
+      },
+      {
+       "title": "Tested with",
+       "text": "Biscuit and Pickle, April 18"
+      },
+      {
+       "title": "On since, and by",
+       "text": "April 16, fixed April 18, Mia. Gap looked after: 6 people"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Name it so that a stranger knows what it does. Not “My Zap 4 (copy)”."
+    }
+   ],
+   "notes": "Here's a page that you can copy, and use for every Zap. Start with the name. When, and then what. New booking, dryer question. A stranger should know what it does, and not have to open it. Then what starts it, and what it does. Then two lists. What changes each time, and what's always the same. And you've just checked typed and mapped, without even trying. What happens if something's empty. Who you tested it with. And when it went on, and who turned it on, and who was in the gap. It takes five minutes. And when Clem's nephew comes home for the holidays, and says, what's all this? Clem can show him.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "When You Add a Second Step",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "table",
+       "title": "1. New booking",
+       "text": "The trigger"
+      },
+      {
+       "icon": "mail",
+       "title": "2. Email the owner",
+       "text": "Needs: Email, Dog"
+      },
+      {
+       "icon": "message-circle",
+       "title": "3. Message Rhea",
+       "text": "“Asked about [Dog]”"
+      }
+     ],
+     "caption": "Steps run in order. If one fails, the ones after it usually don’t run."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Put the one that matters most first",
+      "Step 3 can use what step 2 gave back, as well as the trigger’s fields",
+      "Test each step by itself, and then test them all",
+      "More than one action may need a paid plan. Check before you promise it"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Need something from a step? It has to come before, not after."
+    }
+   ],
+   "notes": "Once one step works, you'll want another. So here's how they fit together. They go in order, from the top. And if one fails, the ones after it usually don't run. So put the important one first. If Rhea doesn't get her message, that's a pity. If the owner doesn't get the question, that's a wet, frightened dog. A later step can use things from any step before it. So the message to Rhea can have the dog's name in it. But it can't use something from a step that comes after. Test each one by itself, and then all of them together. And check your client's plan, because more than one action may cost money. Check before you promise it.",
+   "check": {
+    "q": "Step 2 makes an invoice. Step 3 emails it. Step 2 fails. What happens to step 3?",
+    "options": [
+     "It usually doesn't run",
+     "It sends last month's invoice",
+     "It runs twice"
+    ],
+    "answer": 0,
+    "why": "There's nothing to send, and the run stops."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "It Only Sees What’s New",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Before you turned it on",
+       "text": "It won’t go back for those"
+      },
+      {
+       "title": "While it was off",
+       "text": "Don’t count on those, either"
+      },
+      {
+       "title": "After you turned it on",
+       "text": "Yes. These are the ones"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "So, each time you turn a Zap on, ask: who’s already waiting?"
+    },
+    {
+     "type": "callout",
+     "text": "Look after them by hand."
+    }
+   ],
+   "notes": "And here's the other thing. When you turn it on, it starts from now. It doesn't go back and do the old ones. And that's good! Otherwise, two hundred people would get a welcome today, and some of them came in March. But it means that there's usually somebody in the gap. So every time that you turn one on, ask yourself, who's already waiting? And look after those people by hand.",
+   "check": {
+    "q": "You turn a Zap on at noon. Five people booked that morning. What happens to them?",
+    "options": [
+     "Nothing, so you write to them yourself",
+     "The Zap emails them in order",
+     "The Zap emails only the last one"
+    ],
+    "answer": 0,
+    "why": "It starts from now. The gap is yours."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Two Ways to Build a Zap",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "list-checks",
+       "title": "Classic",
+       "text": "You add each step, and choose each field"
+      },
+      {
+       "icon": "message-circle",
+       "title": "Next Gen",
+       "text": "You say what you want, and it builds the steps"
+      }
+     ],
+     "caption": "The words are the same in both. So are the mistakes."
+    },
+    {
+     "type": "callout",
+     "text": "If it built the steps for you, you still test it with two made-up dogs."
+    }
+   ],
+   "notes": "You may see two kinds of Zap in a client's account. In a classic one, you add each step yourself. In the newer kind, you describe what you want, in words, and it builds the steps for you. It's quick. And it's still got a trigger, and actions, and fields, and a history. So everything in this lesson's still true. And somebody still has to check if it's typed or mapped. That's you.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Who’s in the Gap?",
+   "ask": "You’ve turned the Zap on. Six people booked last night, before it was on. What do you do?",
+   "options": [
+    {
+     "text": "Nothing. It’ll get to them",
+     "say": "It won’t. It isn’t looking behind it."
+    },
+    {
+     "text": "Ask all six to book again",
+     "say": "They’ve done their bit. This one’s ours."
+    },
+    {
+     "text": "Write to those six yourself",
+     "say": "It’s six emails. And then the gap’s closed.",
+     "ok": true
+    }
+   ],
+   "blocks": [],
+   "notes": "You've turned the Zap on. And six people booked last night, before it was on. So what do you do?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 4",
+   "title": "Success, Success, Success",
+   "place": "Manila · Friday, April 17, 11:40 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“I never got it,” says Mr. Ngo, on the phone. “I’ve looked in the other place, too.”"
+    },
+    {
+     "type": "p",
+     "text": "The history says “Success”. It says it fourteen times. So Mia opens one."
+    }
+   ],
+   "notes": "So it's Friday, and it's twenty to midnight in Manila. And Mister Ngo's called the shop. He's got a poodle, called Waffles. And he says, Clem told me that there'd be an email. I never got it. I've looked in the other place, too. And Mia opens the history. And it says, success. It says it fourteen times. And last time, she'd have stopped there. But she's been doing this for a while now. Success means that it ran. So she clicks on one. It's Mister Ngo's. And it opens up, and there's what went in, and there's what came out. And she reads it from the very top. And the first line says, To.",
+   "say": [
+    {
+     "who": "ngo",
+     "text": "I’ve looked in the OTHER place, too."
+    }
+   ],
+   "part": "Clue 5: What did it actually do?"
+  },
+  {
+   "layout": "content",
+   "title": "Open a Run",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "stack",
+     "items": [
+      {
+       "icon": "phone-incoming",
+       "title": "What started it",
+       "text": "The row, with its columns"
+      },
+      {
+       "icon": "arrow-right",
+       "title": "What went in",
+       "text": "What each step was given"
+      },
+      {
+       "icon": "reply",
+       "title": "What came out",
+       "text": "What each app did with it"
+      },
+      {
+       "icon": "circle-check",
+       "title": "The status",
+       "text": "Did it finish?"
+      }
+     ],
+     "caption": "Read one run from top to bottom, like a receipt."
+    }
+   ],
+   "notes": "Every run's kept in the history. And you can open it. It's like a receipt. At the top, there's what started it. That's Mister Ngo's row, with his name, and his dog, and his address. And then, for each step, there's what went in. And that's the gold. It isn't what you meant to send. It's what you really sent. And then there's what came out. Look at what went in, and you'll find nearly everything.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The First Ten Runs",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Open each one. Don’t just count them",
+      "Look at who it went to, and what it said",
+      "Open the other app, too. Is it really there?",
+      "Ask one customer: “Did you get it?”"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "“Success” only says that nothing stopped it."
+    }
+   ],
+   "notes": "So for the first ten runs, open every one. Don't just count them. Look at who it went to, and what it said. Then go to the other app, and see if it's really there. And ask one person, did you get it? It's an old trick, and it takes a minute. Because success only says that nothing stopped it. A letter to the wrong house is a success, too. It arrived.",
+   "check": {
+    "q": "The history says \"Success\", and the customer got nothing. What do you look at?",
+    "options": [
+     "What went into the email step, starting with \"To\"",
+     "The color of the status",
+     "Whether the trigger is instant"
+    ],
+    "answer": 0,
+    "why": "What went in shows what was really sent."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "It Says Success",
+   "ask": "Fourteen runs. Fourteen successes. Mr. Ngo’s got no email. What do you do first?",
+   "options": [
+    {
+     "text": "Tell him to check his spam again",
+     "say": "He’s checked it. He’s checked his neighbor’s."
+    },
+    {
+     "text": "Turn it off and on again",
+     "say": "It’ll do the same thing. But it’ll feel fresher."
+    },
+    {
+     "text": "Open his run, and read who it went to",
+     "say": "The answer’s written down. It’s been there since Thursday.",
+     "ok": true
+    }
+   ],
+   "blocks": [],
+   "notes": "There are fourteen runs, and fourteen successes. And Mister Ngo's got no email. So what do you do first?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "What Mia did, and your turn",
+   "title": "Tell Clem",
+   "ask": "All fourteen emails went to our old test address. It was our mistake. It’s fixed, and you’ve tested it with two made-up dogs. You’ve written to all fourteen people yourself, tonight. Turn all four lights green.",
+   "to": "Clem",
+   "start": "Hi Clem, ",
+   "checks": [
+    {
+     "label": "What happened",
+     "any": "(test address|old address|spare address|wrong address|one address|same address)"
+    },
+    {
+     "label": "How many people",
+     "any": "(14|fourteen)"
+    },
+    {
+     "label": "You’ve looked after them",
+     "any": "(written to|emailed|wrote to|contacted|messaged|i.ve asked)"
+    },
+    {
+     "label": "It’s fixed, and tested",
+     "any": "(fixed|tested|corrected)"
+    }
+   ],
+   "model": "Hi Clem, the dryer emails didn’t reach anybody. I’d typed our old test address in the “To” box, and all 14 went there. That was my mistake. I’ve written to all 14 people tonight, and I’ll have a list of dryer answers for Rhea by 8:00. It’s fixed, and I’ve tested it with two made-up dogs at two different addresses.",
+   "blocks": [],
+   "notes": "Now it's your turn. Write to Clem. Tell him what happened, in plain words. All fourteen went to the test address. Tell him how many people. Tell him that you've written to them yourself. And tell him that it's fixed, and how you know. Nothing that you type here is sent or saved."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 4",
+   "title": "The Answer",
+   "place": "Manila · Friday, April 17, 11:52 PM",
+   "art": {
+    "who": "mia",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The “To” box was typed. It said Biscuit’s address. So every single email went to a dog who doesn’t exist."
+    },
+    {
+     "type": "p",
+     "text": "She’d fixed his name on Wednesday. And she never looked one line higher."
+    }
+   ],
+   "notes": "So here's the answer. They all went to the same place. Remember Biscuit, and the shop's old spare address? When Mia built the email, she had to put something in the box that says, to. And she typed it, just for now. And on Wednesday, she changed the name. That was the box that Rhea could see. And she didn't look one line higher. So Mister Ngo booked. And the email said, Dear Waffles's family. It was perfect. And it went to Biscuit. And so did the next one. And the next. Fourteen times. And every one of them was a success. So she opens the old inbox. And there they all are, in a row, and nobody's read them. And she laughs until her mother knocks on the wall. And then she writes to fourteen people.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "You’ve got fourteen letters, BISCUIT."
+    }
+   ]
+  },
+  {
+   "layout": "content",
+   "title": "Two Dogs, Not One",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "grid",
+     "items": [
+      {
+       "icon": "user",
+       "title": "Biscuit",
+       "text": "Saturday, 10:00. Address one"
+      },
+      {
+       "icon": "user",
+       "title": "Pickle",
+       "text": "Tuesday, 3:30. Address two"
+      },
+      {
+       "icon": "circle-check",
+       "title": "Different in both?",
+       "text": "It’s mapped"
+      },
+      {
+       "icon": "triangle-alert",
+       "title": "Same in both?",
+       "text": "It’s typed. Should it be?"
+      }
+     ],
+     "caption": "Everything that should change has to change."
+    },
+    {
+     "type": "callout",
+     "text": "Want to try it? In a free account, send yourself an email for each new row in your own sheet. Make up two dogs."
+    }
+   ],
+   "notes": "So now there are two dogs. There's Biscuit, and there's Pickle. And everything's different. Their names, their times, and their addresses. And when Mia's built something, she sends them both through. And she puts the two emails next to each other. If it's different, it's mapped. If it's the same, she asks, should it be? And you can try this tonight. Make a free account, and a little sheet of your own. And let it write to you when there's a new row. And make up two dogs.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Reading One Run",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This is the run that Mia opened. The status says Success."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Trigger: what came in",
+       "text": "Dog: Waffles. Owner: P. Ngo. Email: ngo@… Time: 9:00"
+      },
+      {
+       "title": "Step 2: what went in",
+       "text": "To: spare@… Subject: One question about Waffles"
+      },
+      {
+       "title": "Compare them",
+       "text": "Subject: matches. To: doesn’t"
+      },
+      {
+       "title": "So",
+       "text": "The dog was mapped. The address was typed"
+      },
+      {
+       "title": "How many?",
+       "text": "Open two more. The same “To” in all three: it’s all 14"
+      },
+      {
+       "title": "The fix",
+       "text": "Map it, test two dogs, publish. Then write to 14 people"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Put what came in next to what went out. Any line that should match, and doesn’t, is your bug."
+    }
+   ],
+   "notes": "So let's read it slowly, the way that Mia did. First, what came in. That's the trigger. The dog's Waffles, and there's Mister Ngo's real address. And then, what went into step two. The subject says Waffles. Good. That matches. And the to box says, spare. And that doesn't match anything. So now you know. The dog was mapped, and the address was typed. But how many people is it? Open two more. And if it's the same address in all three, it's all fourteen. So then you fix it. Map it, and test it with two dogs, and publish it. And then the people. And that's how you read any run, in any Zap. Put what came in next to what went out. And if a line should match, and it doesn't, you've found it.",
+   "check": {
+    "q": "Trigger says Day: Tuesday. The email step says \"See you Saturday.\" What do you know?",
+    "options": [
+     "The day was typed in the email step",
+     "The sheet's wrong",
+     "The trigger failed"
+    ],
+    "answer": 0,
+    "why": "What came in was right. What went out wasn't."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Testing on a real customer",
+       "text": "A made-up dog, and your own address"
+      },
+      {
+       "title": "Typing “just for now”",
+       "text": "Map it now. You won’t remember later"
+      },
+      {
+       "title": "One test, and it’s on",
+       "text": "Two dogs, different in every way"
+      },
+      {
+       "title": "Going on without looking",
+       "text": "Is it published? Is it ON? Who’s in the gap?"
+      },
+      {
+       "title": "Connecting your own Gmail",
+       "text": "The shop’s account, or it stops when you leave"
+      },
+      {
+       "title": "Believing “Success”",
+       "text": "Open the first ten runs, and ask one customer"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Mia’s made four of these six. She’s still very good."
+    }
+   ],
+   "notes": "Six mistakes, and Mia's made four of them. Testing on a real customer. Use a made-up dog, and your own address. Typing something, just for now. Map it now, because you won't remember later. Nobody ever does. Doing one test, and turning it on. Use two dogs, and make them different in every way. Walking away without looking. Is it published? Is it on? And who's in the gap? Connecting your own email. It has to be the shop's, or it all stops on the day that you leave. And believing the word success. Open the first ten, and ask one customer if they got it. And she's still very good. She just checks now.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "45 minutes. A free Zapier account and a free Google account. One trigger and one action fit the free plan today, but check."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Make a sheet: Dog, Owner, Email, Day, Time. Headings in row 1",
+      "2. Fill in a Zap Plan page",
+      "3. Add Biscuit, with your own email. Build: new row → send an email",
+      "4. Map To, Owner, Dog, Day and Time. Test it",
+      "5. Publish it. Add Pickle: another name, day and time",
+      "6. Wait a few minutes. Then put the two emails side by side",
+      "7. Open Pickle’s run. Take a screenshot. Turn the Zap off"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check it: five things are different in the two emails. If one’s the same, it’s typed. Keep the plan and two screenshots for your portfolio."
+    }
+   ],
+   "notes": "Now build it for real. It takes about forty-five minutes. Make a free account, and a sheet with five headings. Fill in the plan first. Then add Biscuit, with your own email, and build it. New row, send an email. A Zap with one trigger and one action fits the free plan today, but check, because plans change. Map the five things, and test it. And then publish it, and add Pickle, with everything different. And wait. It may take some minutes. Then put the two emails next to each other, and count what's different. It should be five things. If one's the same, you typed it. Then open Pickle's run, and take a picture. And turn it off, when you've finished. Now you've got a plan, and two screenshots, and you can show somebody that you've really done this.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "A Zap has one trigger. Read its name slowly",
+      "Nothing yet? Some triggers only look every few minutes",
+      "A test really does it. Use a made-up person and your own address",
+      "Typed is the same for everybody. Mapped is this person’s own",
+      "Turning it on starts from now. Look after the people in the gap",
+      "“Success” means that it ran. Open a run, and read what went in",
+      "Test with two records that are different in every way"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. A Zap has one trigger. Read its name slowly. Nothing yet? Some triggers only look every few minutes. A test really does it. Use a made-up person and your own address. Typed is the same for everybody. Mapped is this person’s own. Turning it on starts from now. Look after the people in the gap. “Success” means that it ran. Open a run, and read what went in. Test with two records that are different in every way.",
+   "kicker": "Wrap-Up"
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "automation-04-first-zap",
+    "title": "Build the Booking Zap",
+    "note": "8 graded tasks"
+   },
+   "title": "Practical: Build the Booking Zap",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At Muddy Paws, a practice shop, you’ll do 8 graded tasks:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Choose the trigger, and map the fields",
+      "Find the box that was typed “just for now”",
+      "Read a run, and tell Clem what happened"
+     ]
+    }
+   ],
+   "notes": "Your turn. In the Skills Lab, you'll build a Zap for Muddy Paws, on paper. Choose the trigger. Decide what's typed, and what's mapped. Then something's gone wrong, and you'll read the run and find it. You don't need an account for this. Everybody in there is made up. So are the dogs.",
+   "part": "Practicals and Knowledge Check"
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for Automation 4: Your First Zap, From Trigger to Turned On. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 4",
+   "title": "We Miss You, Waffles",
+   "place": "Vermont · Friday, May 8, 11:15 AM",
+   "art": {
+    "who": "ngo",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It works. Nobody’s surprised by a dryer. So Clem wants a second Zap, for the dogs who don’t turn up."
+    },
+    {
+     "type": "p",
+     "text": "Waffles is in the bath. He’s covered in foam. And Mr. Ngo’s phone goes. “We miss you, Waffles!”"
+    }
+   ],
+   "notes": "Well done. And after that, it just works. Everybody gets asked, and everybody answers. And Clem's so pleased that he wants another one. And this one's for after. If the dog came, say thank you. And if he didn't, say that we miss him. And it's lovely. And it's Friday, the eighth of May. And Waffles is in the bath. Rhea's got him by the collar. He's covered in foam. And Mister Ngo's sitting outside, with a magazine. He can hear him. And his phone goes. And it says, we miss you, Waffles! It's been too long! So who told the Zap that Waffles hadn't come? That's the next lesson.",
+   "say": [
+    {
+     "who": "ngo",
+     "text": "But he’s in the BATH."
+    }
+   ]
+  }
+ ]
+}
