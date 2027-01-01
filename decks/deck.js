@@ -130,6 +130,11 @@
     // Shrink a slide's body text step by step until it fits (long slides from the source decks).
     function fit(stage) {
         if (isReader()) return;
+        stage.querySelectorAll('[data-fit]').forEach((t) => {
+            t.style.fontSize = '';
+            let size = parseFloat(getComputedStyle(t).fontSize);
+            while (t.scrollHeight > size * 1.1 * 3 + 4 && size > 48) { size -= 4; t.style.fontSize = size + 'px'; }
+        });
         const body = stage.querySelector('[data-body]');
         if (body && !body.querySelector('.sl-video')) {
             const over = () => body.scrollHeight > body.clientHeight + 2 || [...body.querySelectorAll('.fg-w b,.fg-t')].some((e) => e.scrollWidth > e.clientWidth)   // or a word wider than its picture box
@@ -152,10 +157,6 @@
         }
         const film = body && body.querySelector('.sl-video video');
         if (film) for (let w = 1180; body.scrollHeight > body.clientHeight + 2 && w > 760; w -= 30) { film.style.width = w + 'px'; film.style.height = w * 9 / 16 + 'px'; }   // under a long title the video is a little smaller
-        stage.querySelectorAll('[data-fit]').forEach((t) => {
-            let size = parseFloat(getComputedStyle(t).fontSize);
-            while (t.scrollHeight > size * 1.1 * 3 + 4 && size > 48) { size -= 4; t.style.fontSize = size + 'px'; }
-        });
     }
 
     let wasReader = false;
@@ -548,6 +549,8 @@
         else if (k === 'f' || k === 'F') toggleFull();
     });
     window.addEventListener('resize', scaleStage);
+    // the letters came after the slide was measured (a slow phone's first visit): they are wider or taller, so it is measured again
+    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { const st = $('dk-stage'); if (deck && st && st.firstElementChild) fit(st); });
     document.addEventListener('fullscreenchange', scaleStage);
     let touch = null;
     $('dk-wrap').addEventListener('touchstart', (e) => { touch = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }, { passive: true });

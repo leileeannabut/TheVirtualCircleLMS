@@ -23,9 +23,11 @@ let n = 0, bad = 0; const ok = (t, name, more) => { n++; if (!t) { bad++; consol
 setTimeout(() => { console.log('FAIL the check took more than two minutes: something never answered'); process.exit(1); }, 120000).unref();
 srv.listen(0, async () => {
     const base = 'http://127.0.0.1:' + srv.address().port, b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
-    const open = async (o, s, d = D) => { const c = await b.newContext({ serviceWorkers: 'block', ...o }), p = await c.newPage(); p.setDefaultTimeout(8000);
+    const open = async (o, s, d = D) => { const c = await b.newContext({ serviceWorkers: 'block', ...o, slowFonts: undefined }), p = await c.newPage(); p.setDefaultTimeout(8000);
         await p.route('**/*', (r) => r.request().url().startsWith(base) ? r.continue() : r.abort());
         await p.addInitScript(() => { window.SpeechSynthesisUtterance = function (t) { this.text = t; }; Object.defineProperty(window, 'speechSynthesis', { value: { getVoices: () => [], cancel() {}, speak() {} } }); });
+        if (o.slowFonts) await p.route('**/fonts/*.woff2', async (r) => { await new Promise((t) => setTimeout(t, 700)); await r.continue(); });
+        if (o.slowFonts) await p.route('**/decks/deck.css*', async (r) => r.fulfill({ contentType: 'text/css', body: fs.readFileSync('decks/deck.css', 'utf8').replace(/'Cambria', /g, '') }));   // (Android has no Cambria: the titles are in Merriweather, which is wider)
         await p.goto(`${base}/decks/deck.html?d=${d}&s=${s}`); await p.waitForSelector('.sl'); return p; };
     const at = (p) => p.evaluate(() => +new URL(location.href).searchParams.get('s')), v = (p) => p.evaluate(() => { const x = document.querySelector('.sl-video video'); return x && { t: x.currentTime, on: !x.paused, w: Math.round(x.getBoundingClientRect().width), h: Math.round(x.getBoundingClientRect().height) }; });
     const start = (p) => p.evaluate(async () => { const x = document.querySelector('.sl-video video'); x.muted = true; await x.play(); x.currentTime = 6; }), shot = (p, f) => process.env.SHOTS && p.screenshot({ path: `${process.env.SHOTS}/${f}.png` });
@@ -81,7 +83,8 @@ srv.listen(0, async () => {
         (async () => { // a picture never climbs over the title; a video leaves room for the line under it
             for (const [d, kind] of [['va-foundations-01-welcome-to-the-va-world', 'figure'], ['day-1-crossword-puzzle-legal-terms', 'figure'], ['business-law-training-material', 'video']]) {
                 const s = JSON.parse(fs.readFileSync(`decks/data/${d}.json`)).slides.map((x) => (x.blocks || []).some((y) => y.type === kind)).lastIndexOf(true) + 1; ok(s > 0, 'there is a ' + kind + ' to look at in ' + d);   // found by its kind: the number of a slide changes when a lesson does
-                const p = await open({ viewport: { width: 1366, height: 768 } }, s, d);
+                const p = await open({ viewport: { width: 1366, height: 768 }, slowFonts: true }, s, d);   // (the letters come after the slide was measured, as on a slow phone: it is measured again)
+                await p.waitForTimeout(900); await p.evaluate(() => document.fonts.ready.then(() => new Promise((r) => setTimeout(r, 100))));
                 const g = await p.evaluate(() => { const q = (x) => document.querySelector(x) && document.querySelector(x).getBoundingClientRect(), f = q('.sl .fg ol') || q('.sl-video'), l = q('.st-lights,.sl-lights,[class*="lights"]'); return { head: q('.sl-head').bottom, top: f.top, bottom: f.bottom, room: q('.sl-body').bottom, l: l && l.top }; });
                 ok(g.top >= g.head - 2 && g.bottom <= g.room + 2, 'the picture stays under the title', [d, s, g]); await shot(p, 'pic-' + d.slice(0, 12)); }
         })(),
