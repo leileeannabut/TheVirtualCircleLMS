@@ -1,152 +1,262 @@
 {
  "title": "Trademark Desk",
- "skill": "Distinctiveness, clearance searches, filing and maintenance",
- "minutes": 15,
- "brief": "You're an IP legal VA. Client: Lumina Home wants to register LUMINA HOME for home cleaning products.",
+ "skill": "Distinctiveness, searches, filing details, deadlines, fees and enforcement",
+ "minutes": 35,
+ "brief": "You support Ms. Reyes, a trademark attorney. Your main client is Lumina Home, which sells lamps and glass cleaner. Everybody here is made up, and the fees are the USPTO’s on January 1, 2027.",
  "tasks": [
   {
-   "type": "sort",
-   "title": "Distinctiveness",
-   "prompt": "Sort each mark for home cleaning products.",
-   "points": 22,
-   "buckets": [
-    "Strong (fanciful/arbitrary/suggestive)",
-    "Weak or unprotectable (descriptive/generic)"
+   "type": "order",
+   "title": "From weak to strong",
+   "prompt": "Put the candle names in order, from the weakest kind to the strongest.",
+   "points": 10,
+   "steps": [
+    "“Candle”",
+    "“Long Burn”",
+    "“Slow Evening”",
+    "“Otter”",
+    "“Zolvee”"
    ],
-   "items": [
-    {
-     "text": "\"Zorvex\" (invented word)",
-     "bucket": 0,
-     "why": "Fanciful."
-    },
-    {
-     "text": "\"Glacier\" for soap",
-     "bucket": 0,
-     "why": "Arbitrary or suggestive."
-    },
-    {
-     "text": "\"Clean Floors\" for floor cleaner",
-     "bucket": 1,
-     "why": "Descriptive."
-    },
-    {
-     "text": "\"Soap\" for soap",
-     "bucket": 1,
-     "why": "Generic: never protectable."
-    },
-    {
-     "text": "\"Shinemaster\" for polish",
-     "bucket": 0,
-     "why": "Suggestive."
-    }
-   ]
+   "why": "The thing itself, then what it does, then a hint, then a real word in the wrong place, then a made-up one."
   },
   {
    "type": "sort",
-   "title": "Search variations",
-   "prompt": "Which should you search for LUMINA?",
-   "points": 18,
+   "title": "What would you type?",
+   "prompt": "You’re checking LUMINA HOME for lamps. Which searches help?",
+   "points": 12,
    "buckets": [
-    "Search it",
-    "Not needed"
+    "Search this",
+    "Doesn’t help"
    ],
    "items": [
     {
-     "text": "LUMINA (exact)",
+     "text": "“lumena home”",
      "bucket": 0,
-     "why": "Exact mark."
+     "why": "One letter out. It sounds the same."
     },
     {
-     "text": "LUMENA, LOOMINA (spelling and sound-alikes)",
+     "text": "“loomina”",
      "bucket": 0,
-     "why": "Similar marks."
+     "why": "That’s how somebody would spell it on the phone."
     },
     {
-     "text": "Lumina in related classes",
+     "text": "“luminahome”",
      "bucket": 0,
-     "why": "Related goods."
+     "why": "Joined up."
     },
     {
-     "text": "Unrelated words like \"Tiger\"",
+     "text": "“lumina”, with lamps and lighting",
+     "bucket": 0,
+     "why": "Take off the plain word, and keep the strong one."
+    },
+    {
+     "text": "“nice lamps in Ohio”",
      "bucket": 1,
-     "why": "Not similar."
+     "why": "It won’t find a name."
+    },
+    {
+     "text": "The client’s own website",
+     "bucket": 1,
+     "why": "It’s ours."
     }
    ]
   },
   {
    "type": "fields",
-   "title": "Maintenance windows",
-   "prompt": "Registered 2020-06-15. Enter the dates (YYYY-MM-DD).",
-   "points": 20,
+   "title": "Count the dates and the fees",
+   "prompt": "Write each date as YYYY-MM-DD, and each amount as a number.",
+   "points": 22,
+   "source": {
+    "title": "LUMINA HOME, and two others",
+    "text": "Fees: application $350 a class. Section 8 $325 a class.\nA. New application: 2 classes, all in the ID Manual’s own words, nothing missing.\nB. Office action issued May 4, 2027. No extension bought.\nC. LUMINA HOME: registered June 15, 2022, in 2 classes.\nD. A name too close to ours: published April 6, 2027."
+   },
    "fields": [
     {
-     "label": "Section 8 window opens (5th anniversary)",
-     "kind": "date",
+     "label": "A: the fee",
+     "kind": "money",
      "accept": [
-      "2025-06-15"
+      "700"
      ],
-     "why": "The 5th anniversary."
+     "why": "2 × $350."
     },
     {
-     "label": "Section 8 window closes (6th anniversary, before grace)",
+     "label": "B: answer due",
      "kind": "date",
      "accept": [
-      "2026-06-15"
+      "2027-08-04"
      ],
-     "why": "The 6th anniversary."
+     "why": "Three months."
     },
     {
-     "label": "Renewal window opens (9th anniversary)",
+     "label": "C: first day to file Section 8",
      "kind": "date",
      "accept": [
-      "2029-06-15"
+      "2027-06-15"
      ],
-     "why": "The 9th anniversary."
+     "why": "Five years after it was registered."
+    },
+    {
+     "label": "C: last day, with no late fee",
+     "kind": "date",
+     "accept": [
+      "2028-06-15"
+     ],
+     "why": "Six years after."
+    },
+    {
+     "label": "C: the Section 8 fee, on time",
+     "kind": "money",
+     "accept": [
+      "650"
+     ],
+     "why": "2 × $325."
+    },
+    {
+     "label": "D: last day to oppose, or ask for more time",
+     "kind": "date",
+     "accept": [
+      "2027-05-06"
+     ],
+     "why": "Thirty days."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the application",
+   "prompt": "A colleague’s filled this in. Mark every line that has to be fixed before the attorney sees it.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Owner: “Joy”. The company papers say Lumina Home LLC.",
+     "bad": true,
+     "why": "The wrong owner can’t easily be fixed later."
+    },
+    {
+     "text": "Mark: LUMINA HOME, in plain words.",
+     "bad": false,
+     "why": "Fine."
+    },
+    {
+     "text": "Class 11: table lamps.",
+     "bad": false,
+     "why": "Clear, and it’s the right class."
+    },
+    {
+     "text": "Class 3: “cleaning and other stuff”.",
+     "bad": true,
+     "why": "Use the ID Manual’s words."
+    },
+    {
+     "text": "Basis: in use now. Photo: a drawing of next year’s box.",
+     "bad": true,
+     "why": "It has to be a real photo of the real thing."
+    },
+    {
+     "text": "Signature: typed in by Mia for Ms. Reyes.",
+     "bad": true,
+     "why": "The signer has to enter it herself."
+    },
+    {
+     "text": "Fee: 2 classes, $700.",
+     "bad": false,
+     "why": "2 × $350."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "“Is it free?”",
+   "prompt": "The client writes: “I need to print the boxes TODAY. Is the name free or not?” You’ve done half the searches, and found one that’s close. What do you send?",
+   "points": 10,
+   "options": [
+    {
+     "text": "“Please don’t print yet. I’ve found one that the attorney needs to look at. I’ll ask her today, and write to you by 5.”",
+     "best": true,
+     "feedback": "It’s honest, it’s quick, and nobody prints 4,000 boxes."
+    },
+    {
+     "text": "“It looks fine so far!”",
+     "best": false,
+     "feedback": "She’ll only hear “fine”."
+    },
+    {
+     "text": "“No, somebody’s got it.”",
+     "best": false,
+     "feedback": "That’s the attorney’s answer to give."
+    },
+    {
+     "text": "“I can’t say anything.”",
+     "best": false,
+     "feedback": "Then she’ll print them."
     }
    ]
   },
   {
    "type": "order",
-   "title": "Application steps",
+   "title": "You’ve found a copycat",
    "prompt": "Put the steps in order.",
-   "points": 20,
+   "points": 12,
    "steps": [
-    "Clearance search and report to the attorney",
-    "Determine the filing basis (use or intent to use)",
-    "Select goods/services and classes",
-    "Gather the owner's information and specimens",
-    "Attorney reviews and files with the USPTO",
-    "Track examination and respond to office actions by the deadline"
+    "Save the page: link, screenshots, date and time",
+    "Check our own registration: live, right goods, right owner",
+    "Ask the client if they know the seller",
+    "Make the side-by-side",
+    "Send it to the attorney",
+    "The attorney chooses: a letter, a takedown, or the USPTO"
    ],
-   "why": "Clear, prepare, file, track."
+   "why": "Save it first. Check our own side before we point at theirs."
   },
   {
-   "type": "choose",
-   "title": "Stay in scope",
-   "prompt": "The client asks: \"Is our mark safe to use?\"",
+   "type": "write",
+   "title": "Tell the attorney what you found",
+   "prompt": "The client wants SLOW EVENING for candles. You searched the exact words on uspto.gov, and two other spellings. You found SLOW EVENINGS, live, for body lotion. The owner also sells candles on its website. You haven’t checked the state lists. Write to Ms. Reyes in 50 to 90 words.",
    "points": 20,
-   "options": [
+   "rubric": [
     {
-     "text": "\"I'll include your question in the search report for the attorney, who will advise you.\"",
-     "best": true,
-     "feedback": "VAs report findings; attorneys give opinions."
+     "criterion": "Says what you searched",
+     "points": 5,
+     "keywords": [
+      "searched",
+      "spelling"
+     ]
     },
     {
-     "text": "\"Yes, no exact matches.\"",
-     "best": false,
-     "feedback": "A legal opinion; similar marks matter too."
+     "criterion": "Says what you found, and that it’s live",
+     "points": 5,
+     "keywords": [
+      "evenings",
+      "live",
+      "lotion"
+     ]
     },
     {
-     "text": "\"No, change it.\"",
-     "best": false,
-     "feedback": "Also an opinion."
+     "criterion": "Says the owner sells candles too",
+     "points": 4,
+     "keywords": [
+      "candles",
+      "website"
+     ]
     },
     {
-     "text": "Ignore the question",
-     "best": false,
-     "feedback": "Route it."
+     "criterion": "Says what you haven’t done",
+     "points": 3,
+     "keywords": [
+      "haven’t",
+      "haven't",
+      "not yet",
+      "state"
+     ]
+    },
+    {
+     "criterion": "Asks, and doesn’t decide",
+     "points": 3,
+     "keywords": [
+      "could you",
+      "should"
+     ]
     }
-   ]
+   ],
+   "model": "Hi Ms. Reyes, I searched SLOW EVENING on uspto.gov today, live and dead, with the exact spelling and two others. The closest is SLOW EVENINGS. It’s live, and it’s registered for body lotion. The owner also sells candles on its own website, and I’ve saved the page. I haven’t checked the state lists yet, and I’ll do that this afternoon. Could you look at this one first? I’ve asked the client not to print anything."
   }
  ],
  "lesson": "intellectual-property-law-day-3",

@@ -1,115 +1,274 @@
 {
  "title": "Patent Desk",
- "skill": "Patent types, requirements, applications and deadlines",
- "minutes": 15,
- "brief": "You're an IP legal VA. Client: inventor Sam Ortiz, who designed a new kitchen tool.",
+ "skill": "Patent types, disclosure, deadlines, fees, inventors and claim charts",
+ "minutes": 35,
+ "brief": "You support Ms. Reyes, a patent attorney. She’s checked that you’re allowed to work on this file. Your client is Sam Ortiz, who’s made a new fruit peeler. Everybody here is made up, and the fees are the USPTO’s on January 1, 2027.",
  "tasks": [
   {
    "type": "match",
-   "title": "Patent types",
-   "prompt": "Match each invention.",
-   "points": 20,
+   "title": "Which kind is it?",
+   "prompt": "Match each thing of Sam’s to what might protect it.",
+   "points": 12,
    "pairs": [
     {
-     "left": "A new mechanism that peels fruit faster",
+     "left": "A new way for the blade to turn with the fruit",
      "right": "Utility patent"
     },
     {
-     "left": "The unique ornamental shape of the tool's handle",
+     "left": "The curved shape of the handle",
      "right": "Design patent"
     },
     {
-     "left": "A new asexually reproduced rose variety",
-     "right": "Plant patent"
+     "left": "The name PEELIO",
+     "right": "Trademark"
+    },
+    {
+     "left": "The photos on the box",
+     "right": "Copyright"
+    },
+    {
+     "left": "A steel recipe that nobody can work out",
+     "right": "Trade secret"
     }
    ],
-   "why": "Each type protects something different."
-  },
-  {
-   "type": "match",
-   "title": "Requirements",
-   "prompt": "Match each requirement.",
-   "points": 20,
-   "pairs": [
-    {
-     "left": "Novelty",
-     "right": "Not already known in the prior art"
-    },
-    {
-     "left": "Non-obviousness",
-     "right": "Not an obvious step to a skilled person"
-    },
-    {
-     "left": "Utility",
-     "right": "Has a useful purpose"
-    },
-    {
-     "left": "Adequate disclosure",
-     "right": "Described well enough for others to make and use it"
-    }
-   ],
-   "why": "An invention must meet all of them."
+   "why": "One product can have all five. So ask, “Which bit?”"
   },
   {
    "type": "fields",
-   "title": "Provisional deadline",
-   "prompt": "A provisional was filed 2026-03-02.",
+   "title": "Sam’s clocks",
+   "prompt": "Use the facts. Write each date as YYYY-MM-DD, and the fee as a number.",
    "points": 20,
+   "source": {
+    "title": "Dates and fees in Sam’s file",
+    "text": "A. Provisional filed: Tuesday, March 2, 2027.\nB. Office action dated: Tuesday, June 6, 2028. Three months to answer. With fees, never later than six.\nC. Patent granted: Tuesday, September 4, 2029.\nD. Sam’s a small entity. First maintenance fee: $2,150 large, $860 small, $430 micro."
+   },
    "fields": [
     {
-     "label": "Non-provisional filing deadline (YYYY-MM-DD)",
+     "label": "A: last day to file the real one",
      "kind": "date",
      "accept": [
-      "2027-03-02"
+      "2028-03-02"
      ],
-     "why": "12 months later; the attorney confirms."
+     "why": "Twelve months."
+    },
+    {
+     "label": "B: the answer’s due",
+     "kind": "date",
+     "accept": [
+      "2028-09-06"
+     ],
+     "why": "Three months."
+    },
+    {
+     "label": "B: the cliff",
+     "kind": "date",
+     "accept": [
+      "2028-12-06"
+     ],
+     "why": "Six months. Nobody can go past it."
+    },
+    {
+     "label": "C: first day to pay the first big fee",
+     "kind": "date",
+     "accept": [
+      "2032-09-04"
+     ],
+     "why": "Three years from the grant."
+    },
+    {
+     "label": "C: last day, with nothing extra",
+     "kind": "date",
+     "accept": [
+      "2033-03-04"
+     ],
+     "why": "Three and a half years."
+    },
+    {
+     "label": "D: how much, in dollars",
+     "kind": "money",
+     "accept": [
+      "860"
+     ],
+     "why": "Small."
     }
    ]
   },
   {
    "type": "order",
-   "title": "Patent process",
+   "title": "From the kitchen to the patent",
    "prompt": "Put the steps in order.",
-   "points": 20,
+   "points": 12,
    "steps": [
-    "Invention conception and documentation",
-    "Prior art search and patentability assessment",
-    "Decide the application type",
-    "Draft the application",
-    "File with the USPTO",
-    "Examination and office action responses",
-    "Allowance and issuance",
-    "Maintenance fees"
+    "Fill in the disclosure form: who, what, when, who’s seen it",
+    "Look for older ones, and log the search",
+    "File the provisional",
+    "File the real one, within 12 months",
+    "Answer the office action",
+    "Pay the issue fee, within 3 months",
+    "Pay the first maintenance fee"
    ],
-   "why": "From idea to maintained patent."
+   "why": "Each step has its own clock."
+  },
+  {
+   "type": "spot",
+   "title": "Check the disclosure form",
+   "prompt": "Sam’s filled in the form. Mark every line that the attorney has to hear about today.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "“The blade turns with the fruit, so you don’t have to.”",
+     "bad": false,
+     "why": "That’s what it is."
+    },
+    {
+     "text": "“Seen by: nobody. Well, I offered 50 to a shop in May.”",
+     "bad": true,
+     "why": "An offer to sell can start the clock."
+    },
+    {
+     "text": "“Inventors: me. Tina thought of the spring.”",
+     "bad": true,
+     "why": "Tina may be an inventor."
+    },
+    {
+     "text": "“I work for myself.”",
+     "bad": false,
+     "why": "Good. One less question."
+    },
+    {
+     "text": "“Coming up: a TV show on Friday.”",
+     "bad": true,
+     "why": "Something may have to be filed before then."
+    },
+    {
+     "text": "“There’s one a bit like it in Germany, but let’s not say.”",
+     "bad": true,
+     "why": "It has to be told to the USPTO. The attorney handles it."
+    },
+    {
+     "text": "“Sketches: 14, all dated.”",
+     "bad": false,
+     "why": "Lovely."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Is it “out”?",
+   "prompt": "Sort each one. Could it start the clock?",
+   "points": 12,
+   "buckets": [
+    "Could start the clock",
+    "Usually doesn’t"
+   ],
+   "items": [
+    {
+     "text": "A video with 212 views",
+     "bucket": 0,
+     "why": "Anybody could see it."
+    },
+    {
+     "text": "A stand at a small fair",
+     "bucket": 0,
+     "why": "It was public."
+    },
+    {
+     "text": "An email to a shop: “50 at $20 each?”",
+     "bucket": 0,
+     "why": "An offer to sell."
+    },
+    {
+     "text": "A meeting with an engineer who’d signed an NDA first",
+     "bucket": 1,
+     "why": "He’d promised to keep it secret."
+    },
+    {
+     "text": "A sketch in a locked drawer",
+     "bucket": 1,
+     "why": "Nobody’s seen it."
+    },
+    {
+     "text": "A talk at a conference",
+     "bucket": 0,
+     "why": "Everybody in the room heard it."
+    }
+   ]
   },
   {
    "type": "choose",
-   "title": "A planned launch",
-   "prompt": "Sam plans to show the tool at a trade show next month, before any filing.",
-   "points": 20,
+   "title": "The claim chart",
+   "prompt": "The patent says, “(b) an elongate handle having a textured grip portion”. The other peeler has a long handle with bumps. Which row’s right?",
+   "points": 10,
    "options": [
     {
-     "text": "Flag it to the attorney right away, since disclosure before filing can affect patent rights",
+     "text": "LEFT: “(b) an elongate handle having a textured grip portion”. RIGHT: “Photo 2: handle, 18 cm, raised dots. Box: ‘easy-grip dots’. Bought March 9, 2027.”",
      "best": true,
-     "feedback": "Timing matters; the attorney advises."
+     "feedback": "Word for word on the left. A place to look on the right."
     },
     {
-     "text": "Tell him it's fine",
+     "text": "LEFT: “Long bumpy handle”. RIGHT: “Yes”.",
      "best": false,
-     "feedback": "That's a legal judgment."
+     "feedback": "The claim’s been changed, and there’s nothing to look at."
     },
     {
-     "text": "Tell him to cancel",
+     "text": "LEFT: “(b) handle”. RIGHT: “Copied from us”.",
      "best": false,
-     "feedback": "Also a legal judgment."
+     "feedback": "That’s for the attorney to say."
     },
     {
-     "text": "Ignore it",
+     "text": "LEFT: “(b) an elongate handle having a textured grip portion”. RIGHT: “Same”.",
      "best": false,
-     "feedback": "Flag it now."
+     "feedback": "The left’s right. But where do we look?"
     }
    ]
+  },
+  {
+   "type": "write",
+   "title": "Tell the attorney today",
+   "prompt": "It’s Monday, February 1, 2027. Sam says that he launched in September. You’ve found an email from February 19, 2026, offering 50 to a shop. There was no NDA. Nothing’s been filed yet. Write to Ms. Reyes in 40 to 90 words.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Gives the first date",
+     "points": 5,
+     "keywords": [
+      "february 19"
+     ]
+    },
+    {
+     "criterion": "Says what it was",
+     "points": 4,
+     "keywords": [
+      "offer",
+      "email"
+     ]
+    },
+    {
+     "criterion": "Says when the year’s up, or how many days are left",
+     "points": 5,
+     "keywords": [
+      "18 days",
+      "2027"
+     ]
+    },
+    {
+     "criterion": "Says that nothing’s filed, or there’s no NDA",
+     "points": 3,
+     "keywords": [
+      "filed",
+      "nda"
+     ]
+    },
+    {
+     "criterion": "Asks for something today",
+     "points": 3,
+     "keywords": [
+      "could you",
+      "today"
+     ]
+    }
+   ],
+   "model": "Hi Ms. Reyes, this one’s urgent. Sam said that he launched in September, but I’ve found an email from February 19, 2026, with an offer to sell 50 to a shop. There was no NDA, and nothing’s been filed yet. If the year runs from that offer, it’s up on Friday, February 19, 2027, so that’s 18 days. The email’s attached. Could you call Sam today?"
   }
  ],
  "lesson": "intellectual-property-law-day-4",

@@ -1,133 +1,245 @@
 {
  "title": "Copyright Desk",
- "skill": "Copyright scope, registration and infringement intake",
- "minutes": 15,
- "brief": "You support an IP attorney. Client: Lumina Home, a home-goods company with a blog, product photos and a training video series.",
+ "skill": "Scope, licenses, evidence, takedowns, duration and who owns it",
+ "minutes": 35,
+ "brief": "You support Ms. Reyes, an IP attorney. Your client is Lumina Home, which sells lamps and cleaning kits, and has a blog, photos and training videos. Everybody here is made up.",
  "tasks": [
   {
    "type": "sort",
    "title": "Protected by copyright?",
-   "prompt": "Sort each item.",
-   "points": 22,
+   "prompt": "Sort each item for Lumina Home.",
+   "points": 12,
    "buckets": [
     "Copyright can protect it",
     "Not by copyright"
    ],
    "items": [
     {
-     "text": "Lumina's product photos",
+     "text": "Lumina’s product photos",
      "bucket": 0,
-     "why": "Original creative works."
-    },
-    {
-     "text": "Its training video series",
-     "bucket": 0,
-     "why": "Audiovisual work."
+     "why": "Somebody took them. That’s enough."
     },
     {
      "text": "The idea of a cleaning checklist",
      "bucket": 1,
-     "why": "Ideas aren't protected."
+     "why": "Ideas are free."
     },
     {
-     "text": "The slogan \"Shine Bright\"",
-     "bucket": 1,
-     "why": "Short slogans may be trademarks instead."
-    },
-    {
-     "text": "The written checklist text",
+     "text": "The words of Lumina’s own checklist",
      "bucket": 0,
-     "why": "Original expression."
+     "why": "That’s how THEY said it."
+    },
+    {
+     "text": "The slogan “Shine Bright”",
+     "bucket": 1,
+     "why": "Too short. It may be a trademark."
+    },
+    {
+     "text": "The training videos",
+     "bucket": 0,
+     "why": "Films are covered."
+    },
+    {
+     "text": "The fact that vinegar cleans glass",
+     "bucket": 1,
+     "why": "Nobody owns a fact."
     }
    ]
   },
   {
    "type": "match",
-   "title": "Exclusive rights",
-   "prompt": "Match each right.",
-   "points": 20,
+   "title": "Which key did they use?",
+   "prompt": "Match what the copycat did to the right.",
+   "points": 12,
    "pairs": [
     {
-     "left": "Reproduce",
-     "right": "Make copies"
+     "left": "Printed the photo on 500 mugs",
+     "right": "Copy it"
     },
     {
-     "left": "Distribute",
-     "right": "Sell or share copies to the public"
+     "left": "Sold the mugs at a market",
+     "right": "Hand out copies to the public"
     },
     {
-     "left": "Prepare derivative works",
-     "right": "Adapt, like turning a blog post into a video"
+     "left": "Turned the blog post into a cartoon",
+     "right": "Make something new from it"
     },
     {
-     "left": "Display publicly",
-     "right": "Show the work, like a photo on a website"
+     "left": "Put the photo on their home page",
+     "right": "Show it in public"
+    },
+    {
+     "left": "Played the training film at a fair",
+     "right": "Perform it in public"
     }
    ],
-   "why": "The owner controls these rights."
+   "why": "One copycat can use several keys. List each one."
+  },
+  {
+   "type": "fields",
+   "title": "Count the years",
+   "prompt": "Use the facts. Write each date as YYYY-MM-DD, and the amount as a number.",
+   "points": 18,
+   "source": {
+    "title": "Four Lumina files",
+    "text": "A. Blog photos by Ana Ruiz, working alone. First posted May 3, 2027.\nB. A song by one writer, who died on June 4, 2010.\nC. A training film made for hire in 1990 and published in 1995.\nD. One photo, one author, who owns it all, not for hire. Online fee after January 5, 2027: $55. Everything else online: $85."
+   },
+   "fields": [
+    {
+     "label": "A: last day to register and be covered from the start",
+     "kind": "date",
+     "accept": [
+      "2027-08-03"
+     ],
+     "why": "Three months after it was first posted."
+    },
+    {
+     "label": "B: last day of copyright",
+     "kind": "date",
+     "accept": [
+      "2080-12-31"
+     ],
+     "why": "2010 and 70 years, to the end of the year."
+    },
+    {
+     "label": "C: last day of copyright",
+     "kind": "date",
+     "accept": [
+      "2090-12-31"
+     ],
+     "why": "95 years from 1995 comes before 120 from 1990."
+    },
+    {
+     "label": "D: the fee, in dollars",
+     "kind": "money",
+     "accept": [
+      "55"
+     ],
+     "why": "One work, one author, the same owner, not for hire."
+    }
+   ]
   },
   {
    "type": "order",
    "title": "Infringement intake",
-   "prompt": "A competitor copied Lumina's photos. Put the steps in order.",
-   "points": 20,
+   "prompt": "A competitor copied Lumina’s photos. Put the steps in order.",
+   "points": 12,
    "steps": [
-    "Screenshot the copies with URLs and dates",
-    "Gather the originals with creation dates and creator info",
-    "Check whether the photos are registered",
-    "Summarize the facts for the attorney",
-    "The attorney decides next steps (for example, a takedown notice or demand letter)"
+    "Save the pages: screenshots, addresses, date and time",
+    "Get the originals, with the dates they were made",
+    "Find out who took the photos, and the paper that says who owns them",
+    "Look up if they’re registered, and when",
+    "Write the summary for the attorney, with the log attached",
+    "The attorney decides: a letter, a takedown, or court"
    ],
-   "why": "Preserve evidence, document ownership, let the attorney decide."
+   "why": "Catch it, prove it, check who owns it. Then the attorney decides."
   },
   {
-   "type": "choose",
-   "title": "Registration",
-   "prompt": "Lumina wants to sue over copied photos that aren't registered.",
-   "points": 18,
-   "options": [
+   "type": "spot",
+   "title": "Check the takedown",
+   "prompt": "A colleague’s drafted this. Mark every line that has to be fixed before the attorney sees it.",
+   "points": 14,
+   "segments": [
     {
-     "text": "Flag to the attorney that registration is generally required before suing for U.S. works",
-     "best": true,
-     "feedback": "The attorney decides on registering first."
+     "text": "“The work: photo ‘Lemon Tower’, by Dee Park, 2025.”",
+     "bad": false,
+     "why": "It says what’s ours."
     },
     {
-     "text": "Tell the client they can't do anything",
-     "best": false,
-     "feedback": "Registration can still be pursued."
+     "text": "“Your user has copied it. It’s on your site somewhere.”",
+     "bad": true,
+     "why": "They need the full address of the page."
     },
     {
-     "text": "File the lawsuit yourself",
-     "best": false,
-     "feedback": "Never."
+     "text": "“Contact: Abara Law, address, phone, email.”",
+     "bad": false,
+     "why": "They can reach us."
     },
     {
-     "text": "Ignore it",
-     "best": false,
-     "feedback": "Flag it."
+     "text": "“I have a good faith belief that this use isn’t authorized by the owner, its agent, or the law.”",
+     "bad": false,
+     "why": "The law asks for this."
+    },
+    {
+     "text": "“This is probably accurate.”",
+     "bad": true,
+     "why": "It has to say that it’s accurate, and under penalty of perjury that the signer’s authorized."
+    },
+    {
+     "text": "“Signed: Mia, assistant, for Dee.”",
+     "bad": true,
+     "why": "The owner or somebody authorized signs, and the attorney checks it first."
     }
    ]
   },
   {
-   "type": "match",
-   "title": "Treaties",
-   "prompt": "Match each agreement.",
+   "type": "choose",
+   "title": "“But we paid for it!”",
+   "prompt": "Lumina paid a freelancer $900 for its logo. There’s no contract. The owner says: “So it’s ours, right?” What do you say?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“Let me check what was signed. The attorney will tell you who owns it, and how to fix it if we need to.”",
+     "best": true,
+     "feedback": "It’s honest, and there’s a next step."
+    },
+    {
+     "text": "“Yes, you paid for it.”",
+     "best": false,
+     "feedback": "Paying doesn’t move the copyright."
+    },
+    {
+     "text": "“No, you’ve lost it.”",
+     "best": false,
+     "feedback": "One signed page could fix this."
+    },
+    {
+     "text": "“Just put a © on it.”",
+     "best": false,
+     "feedback": "It doesn’t change who owns it."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Before the letter goes",
+   "prompt": "The letter to the copycat says that Lumina owns the lamp photo. You’ve found out that Dana Park, a freelancer, took it. There’s an invoice, and no contract. Write to the attorney, Ms. Reyes, in 40 to 80 words.",
    "points": 20,
-   "pairs": [
+   "rubric": [
     {
-     "left": "Berne Convention",
-     "right": "International copyright protection without formalities among member countries"
+     "criterion": "Asks her to hold the letter",
+     "points": 5,
+     "keywords": [
+      "hold",
+      "wait"
+     ]
     },
     {
-     "left": "TRIPS",
-     "right": "WTO agreement setting minimum IP standards"
+     "criterion": "Says who took it, and that she’s a freelancer",
+     "points": 5,
+     "keywords": [
+      "dana",
+      "freelance"
+     ]
     },
     {
-     "left": "WIPO treaties",
-     "right": "Address copyright in the digital environment"
+     "criterion": "Says what’s in the file, and what isn’t",
+     "points": 5,
+     "keywords": [
+      "invoice",
+      "contract",
+      "signed"
+     ]
+    },
+    {
+     "criterion": "Asks for one clear thing",
+     "points": 5,
+     "keywords": [
+      "should i"
+     ]
     }
    ],
-   "why": "Copyright crosses borders."
+   "model": "Hi Ms. Reyes, please hold the lamp photo letter. Dana Park took that photo in May 2024, and she’s a freelancer. There’s an invoice for $300 in the file, but no contract and nothing signed, so I can’t find a paper that says Lumina owns it. Should I ask Dana if she’d sign an assignment, if you’d like to draft one? The evidence log is saved, so we won’t lose anything if we wait."
   }
  ],
  "lesson": "intellectual-property-law-day-2",
