@@ -68,7 +68,7 @@
 </div>
 <div class="sim-wrap">
     <section class="sim-hero">
-        <div class="eyebrow">System Management · Help Chat</div>
+        <div class="eyebrow">Messages & Support · Help Chat</div>
         <h1>Chat Inbox</h1>
         <p>Every learner's conversation with TVC Help, the assistant. Chats it handed to a person (payments, problems, "talk to a person") are at the top, and you're emailed about each one. <b>Take over</b> any chat at any time: the assistant stays quiet while you have it, and the learner sees your replies in their chat. <b>Hand back</b> when you're done, or <b>Close</b> it. <b>Website visitors</b> who start a live chat are here too: no assistant answers them, only you.</p>
     </section>
@@ -85,7 +85,7 @@
     'use strict';
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const when = (v) => { const d = new Date(String(v || '').replace(' ', 'T') + 'Z'); return isNaN(d) ? '' : d.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); };
-    let threads = [], cur = Number(new URLSearchParams(location.search).get('thread')) || 0, curThread = null, lastId = 0, filter = 'open', tList = null, tChat = null;
+    let threads = [], cur = Number(new URLSearchParams(location.search).get('thread')) || 0, curThread = null, lastId = 0, filter = 'open', sending = false, tList = null, tChat = null;
     const api = async (body) => {
         const r = await fetch('/api/chat', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
         const d = await r.json().catch(() => ({})); if (!r.ok || !d.success) throw new Error(d.error || 'That did not work.'); return d;
@@ -113,14 +113,15 @@
             <span>${esc(t.last || '')}</span>${tag(t)}${t.reason && t.waiting ? `<span>${esc(t.reason)}</span>` : ''}</button>`).join('') : '<div class="ci-empty">Nothing here.</div>';
     }
     async function openChat(id, keep) {
-        if (!keep) { cur = id; lastId = 0; history.replaceState(null, '', '?thread=' + id); }
+        if (!keep) { cur = id; lastId = 0; curThread = null; const m = document.getElementById('ci-main'); m.innerHTML = '<div class="ci-empty">Loading…</div>'; history.replaceState(null, '', '?thread=' + id); }
         try {
             const d = await (await fetch(`/api/chat?view=inbox&thread=${cur}&since=${lastId}`, { credentials: 'include', cache: 'no-store' })).json().catch(() => ({}));
+            if (cur !== id) return;   // another chat was opened while this one was on its way
             if (!d.success) throw new Error(d.error || 'The chats did not load. Trying again soon.');
             curThread = d.thread;
             if (!keep || !document.getElementById('ci-log')) drawChat(d.record);
             addMsgs(d.messages); drawActs();
-        } catch (e) { document.getElementById('ci-main').innerHTML = `<div class="ci-empty">${esc(e.message || 'Could not open the chat.')}</div>`; }
+        } catch (e) { if (cur !== id) return; if (!curThread) document.getElementById('ci-main').innerHTML = `<div class="ci-empty">${esc(e.message || 'Could not open the chat.')}</div>`; }   // (a missed look never wipes the chat, or the reply being written)
         clearTimeout(tChat); if (!document.hidden) tChat = setTimeout(() => openChat(cur, true), 4000);
         drawList();
     }
@@ -129,27 +130,31 @@
         document.getElementById('ci-main').innerHTML = `<div class="ci-h"><div><b>${esc(t.name)}</b> <span class="fi-muted" style="font-size:12px;color:#434d74">${esc(t.visitor ? t.email || '' : t.username)} · started ${when(t.created_at)}</span>${t.reason ? `<div style="font-size:12.5px;color:#b42318;font-weight:700">${esc(t.reason)}</div>` : ''}</div><div class="ci-acts" id="ci-acts"></div></div>
             <div class="ci-log" id="ci-log"></div>
             ${record ? `<pre class="ci-rec"><b>${t.visitor ? 'About this visitor' : 'What the assistant knows about them'}</b>\n${esc(record)}</pre>` : ''}
-            <form class="ci-in" id="ci-form"><textarea id="ci-text" maxlength="2000" placeholder="Reply as yourself. Sending takes over the chat."></textarea><button type="submit" class="sim-btn primary">Send</button></form>`;
+            <form class="ci-in" id="ci-form"><textarea id="ci-text" maxlength="2000" placeholder="Reply as yourself. Enter sends and takes over the chat; Shift + Enter for a new line."></textarea><button type="submit" class="sim-btn primary">Send</button></form>`;
         document.getElementById('ci-form').onsubmit = async (e) => {
-            e.preventDefault(); const ta = document.getElementById('ci-text'), text = ta.value.trim(); if (!text) return;
-            try { const d = await api({ action: 'REPLY', thread: cur, text }); ta.value = ''; curThread = Object.assign(curThread, d.thread); addMsgs(d.messages); drawActs(); loadList(); } catch (err) { alert(err.message); }
+            e.preventDefault(); const ta = document.getElementById('ci-text'), text = ta.value.trim(); if (!text || sending) return;
+            const id = cur; sending = true; ta.disabled = true;
+            try { const d = await api({ action: 'REPLY', thread: id, text }); loadList(); if (cur !== id) return; ta.value = ''; curThread = Object.assign(curThread, d.thread); addMsgs(d.messages); drawActs(); } catch (err) { alert(err.message); }
+            finally { sending = false; ta.disabled = false; if (cur === id) ta.focus(); }
         };
-        document.getElementById('ci-text').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) document.getElementById('ci-form').requestSubmit(); });
+        document.getElementById('ci-text').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); document.getElementById('ci-form').requestSubmit(); } });
     }
     function drawActs() {
         const t = curThread, a = document.getElementById('ci-acts'); if (!a) return;
-        a.innerHTML = (t.status === 'human' && t.agent ? t.visitor ? '' : `<button type="button" class="sim-btn ghost" data-a="HAND_BACK">Hand back to the assistant</button>` : t.status !== 'closed' ? `<button type="button" class="sim-btn orange" data-a="TAKE_OVER">Take over</button>` : '')
+        const html = (t.status === 'human' && t.agent ? t.visitor ? '' : `<button type="button" class="sim-btn ghost" data-a="HAND_BACK">Hand back to the assistant</button>` : t.status !== 'closed' ? `<button type="button" class="sim-btn orange" data-a="TAKE_OVER">Take over</button>` : '')
             + (t.status !== 'closed' ? `<button type="button" class="sim-btn ghost" data-a="CLOSE">Close</button>` : '');
+        if (a.dataset.h !== html) { a.dataset.h = html; a.innerHTML = html; }
     }
     function addMsgs(msgs) {
         const log = document.getElementById('ci-log'); if (!log) return;
+        const atEnd = !lastId || log.scrollHeight - log.scrollTop - log.clientHeight < 60; let fresh = false;
         for (const m of msgs || []) {
             if (log.querySelector(`[data-id="${m.id}"]`)) continue;
             const d = document.createElement('div'); d.className = 'ci-m ' + m.role; d.dataset.id = m.id;
             d.innerHTML = (m.role === 'user' ? `<small>${esc(curThread.name)}${m.lesson ? ' · on ' + esc(m.lesson) : ''} · ${when(m.created_at)}</small>` : m.role === 'bot' ? `<small>TVC Help (assistant) · ${when(m.created_at)}</small>` : m.role === 'admin' ? `<small>${esc(m.author || 'You')} · ${when(m.created_at)}</small>` : '') + esc(m.text);
-            log.appendChild(d); if (m.id > lastId) lastId = m.id;
+            log.appendChild(d); fresh = true; if (m.id > lastId) lastId = m.id;
         }
-        log.scrollTop = log.scrollHeight;
+        if (fresh && (atEnd || (msgs || []).some((m) => m.role === 'admin'))) log.scrollTop = log.scrollHeight;   // (reading further up is left alone)
     }
     document.addEventListener('click', async (e) => {
         const f = e.target.closest('[data-f]'); if (f) { filter = f.dataset.f; drawList(); return; }

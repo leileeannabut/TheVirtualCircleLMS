@@ -1,9 +1,9 @@
-// 👥 Access Control's panels (Log-in Approvals, Program Access & Accounts, Site Lock & Pause) carry the same strip of tabs across
+// 👥 The Members panels (Log-in Approvals, Members & Access) carry the same strip of tabs across
 // their top. Accounts is not a panel of its own: its list (every login, with Edit, Suspend, Restore and Revoke) and both clean-up
 // buttons sit at the foot of Program Access, so who can open what and the accounts themselves are on one page. #users and the
-// dashboard's Accounts open that page at that section.
+// search's Accounts open that page at that section.
 (function () {
-    const TABS = [['registrations', '📝 Log-in Approvals'], ['program-access', '🔑 Program Access & Accounts'], ['access', '🔒 Site Lock & Pause']];
+    const TABS = [['registrations', '📝 Log-in Approvals'], ['program-access', '🔑 Members & Access']];
     const PANES = TABS.map(t => t[0]).concat('users');
 
     // 👥 Accounts: the Users panel's list and wipe button, moved to the foot of Program Access (their ids are unchanged, so
@@ -45,7 +45,7 @@
         const orig = window.showAdminDashTab;
         if (typeof orig !== 'function' || orig.__people) return;
         const w = function (tab) {
-            if (tab === 'users') { mergeAccounts(); const r = orig.call(this, 'program-access'); decorate('program-access'); toAccounts(); document.querySelectorAll('.mc-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.mc === 'users')); return r; }   // Users lives in Program Access now
+            if (tab === 'users') { mergeAccounts(); const r = orig.call(this, 'program-access'); decorate('program-access'); toAccounts(); document.querySelectorAll('.mc-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.mc === 'program-access')); return r; }   // Users lives in Program Access now
             const r = orig.apply(this, arguments); decorate(tab); return r; };
         w.__people = true; window.showAdminDashTab = w;
     };

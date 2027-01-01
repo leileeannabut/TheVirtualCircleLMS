@@ -151,7 +151,7 @@ trainee: [
     'Suites are grouped: Start Here: VA Foundations (the general beginner VA Foundational Suite, for any niche), Personal Injury Mastery, Cross-Practice Legal VA Mastery, and Multi-Niche Mastery (EA PA, Communication Mastery (marked Free Upskill), Client Matching Essentials Suite, Agentic AI, Automation, Lead Generation, Social Media Management, Bookkeeping, Website Management, Customer Support, E-commerce, Medical VA and Recruitment & HR, and 📬 Your Daily Digest).',
     'The VA Foundational and Communication Mastery Suites are free: start there.',
     'A locked Suite shows its price. Pay for it, or for the Full Suite, and it opens once your payment is confirmed.',
-    'Read the lessons opens the Suite. Each lesson shows what you have opened and passed.',
+    'Press a Suite card to see its lessons. Each lesson shows what you have opened and passed; press it to see what is inside, then start it.',
     'Programs open now: ' + PROGRAMS_LIVE + '.'],
   where: 'Virtual Circle Training Hub (/programs.html), straight after you log in.',
   tip: 'New here? Press Start lesson 1 in the banner at the top.' },
@@ -162,7 +162,7 @@ trainee: [
     "🎯 Review Feedback: notes on your work — strengths, areas to build and what to focus on next.",
     '💬 Your feedback: rate the lessons and the training. You can send it anonymously.',
     '🎓 Certificate: unlocks when you complete the program.'],
-  where: 'Virtual Circle Training Hub → your Suite → Read the lessons.',
+  where: 'Virtual Circle Training Hub → your Suite → a lesson.',
   tip: 'Leave the portal tab open. It is what signs you in to the Program, REALeX and VAult.' },
 { icon: '🛠', title: 'Practice on REALeX', points: [
     'REALeX lets you practice real work safely, with fictional cases, and save your scores to your record.',
@@ -216,20 +216,19 @@ admin: [
   where: 'Your private administrator sign-in address (ask the site owner).',
   tip: 'Sign in before you start screen sharing, never during it.' },
 { icon: '📚', title: 'Virtual Circle Training Hub, admin view', points: [
-    'Every Suite opens directly for you with Read the lessons.',
+    'Every Suite is a card. Press one to see its lessons, then press a lesson to see what is inside and start it.',
     "Pending Topic Requests: approve or deny trainees' program requests. An approved Suite opens for the trainee without a refresh.",
-    'Mark a program completed for a trainee in the Admin Dashboard → Access Control → Program Access when they complete a program; they can then download its certificate from Virtual Circle Training Hub.',
+    'Mark a program completed for a trainee in the Admin Dashboard → Members → Members & Access when they complete a program; they can then download its certificate from Virtual Circle Training Hub.',
     'Switch view shows Virtual Circle Training Hub exactly as a trainee sees it (this tab only); press it again to come back.'],
   where: 'Virtual Circle Training Hub (/programs.html), with the admin bar across the top.',
   tip: 'Press Switch view before a demo so you see Virtual Circle Training Hub as trainees will see it; press it again to get your admin view back.' },
 { icon: '🛡', title: 'Admin Dashboard: every tool in four groups', points: [
-    "🔒 Access Control: log-in approvals, program access and requests, accounts, and the site lock.",
-    "📝 Registrations: new trainees are let in as soon as they sign up, so there is usually nothing to approve. An older sign-up still waiting, or one that was held back, is approved or declined here. Administrator accounts are made in Users, not by signing up.",
-    '👥 Users and 🔑 Program Access: revoke access, or change which programs a trainee can open.',
-    '📈 Growth and 💳 Finance: for the Master Account only.',
-    '⚙ System Management: grades, who is online, broadcasts, the Chat Inbox, trainee feedback and AI usage.'],
+    '👥 Members: log-in approvals (usually empty), Members & Access (every account, and the Suites each one can open), Member Monitoring (who is online and what they did), grades and facilitated sessions.',
+    '💬 Messages & Support: the Chat Inbox, the Community Chat, broadcasts and pings, and trainee feedback. The Dashboard counts the chats waiting for a person.',
+    '📈 Payments & Growth: Finance, Visitors & Leads and the growth tools, for the Master Account only.',
+    '⚙ System: the site lock, the activity and server logs, and AI usage.'],
   where: 'Admin Dashboard in the admin bar (/core.html).',
-  tip: "Trainees get in by themselves when they register. To stop someone, use Suspend or Revoke in Users." },
+  tip: "Trainees get in by themselves when they register. To stop someone, use Suspend or Revoke in Members & Access." },
 { icon: '📈', title: 'Trainee Monitoring: every trainee on one page', points: [
     'A tab per program, with every trainee in one list.',
     'For each trainee: days completed, Knowledge Check and practice averages, Admin Feedback, their own feedback, Sim scores, and when they were last active.',
@@ -345,7 +344,7 @@ if (!isAdmin()) { delete SLIDES.admin; document.querySelectorAll('.or-tabs').for
 })();
 </script>
 <script src="/tvc-blueprint.js"></script>
-<script src="/chat-widget.js?v=20261221" defer></script>
+<script src="/chat-widget.js?v=20270101" defer></script>
 <!-- 👀 counts this page's visitors and asks for an email (visit.js) -->
 <script src="/funnel.js" defer></script>
 <script src="/visit.js" defer data-form="va" data-popup></script>

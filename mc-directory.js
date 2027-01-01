@@ -1,125 +1,123 @@
 /* The Virtual Circle VA Bootcamp — the admin dashboard (core.html, admins only): one place for every admin tool, in four groups:
-   Access Control · Growth · Finance · System Management (Growth and Finance show for the Master Account only).
+   Members · Messages & Support · Payments & Growth · System (Payments & Growth shows for the Master Account only).
+   One job, one entry. A tool that is a tab of another one (sub: true: Ledger, Funnels…) has no line of its own; "Find a tool" finds it.
    - #ov-directory: the dashboard, a card a group and a line a tool, with its live count and a ⓘ pop-out with the steps.
    - #admin-nav: the menu on the left, drawn from the same list, so the two never differ.
    - Every panel gets a bar at its top: its name, ⓘ How to use, and 🧭 Dashboard.
    To add a tool: add a row to FEATURES. Nothing else needs changing. */
 (function () {
-    // The four jobs of the admin dashboard. master: only the Master Account sees the group (the server refuses everyone else anyway).
+    // The jobs of the admin dashboard. master: only the Master Account sees the group (the server refuses everyone else anyway).
     const GROUPS = [
-        { id: 'access', title: 'Access Control', note: 'who can sign in, and what they can open', icon: 'lock', color: '#2545d3' },
-        { id: 'growth', title: 'Growth', note: 'finding new trainees and following up', icon: 'trend', color: '#5b3fc4', master: true },
-        { id: 'finance', title: 'Finance', note: 'prices, payments and promos', icon: 'landmark', color: '#b98a00', master: true },
-        { id: 'system', title: 'System Management', note: 'grades, activity and messages', icon: 'sliders', color: '#0d9488' }
+        { id: 'members', title: 'Members', note: 'who they are, what they can open, how they are doing', icon: 'users', color: '#2545d3' },
+        { id: 'messages', title: 'Messages & Support', note: 'answer trainees and tell everyone something', icon: 'message', color: '#0d9488' },
+        { id: 'growth', title: 'Payments & Growth', note: 'money in, and finding new trainees', icon: 'trend', color: '#b98a00', master: true },
+        { id: 'system', title: 'System', note: 'the site lock, the logs and the AI budget', icon: 'sliders', color: '#5b3fc4' }
     ];
     const isMaster = () => typeof PortalNav !== 'undefined' && !!PortalNav.isMasterView && PortalNav.isMasterView();
     const groups = () => GROUPS.filter(g => !g.master || isMaster());
     // go: a Master Control panel (mc), a workspace view (view), a function name (fn) or a page (href)
     // Each feature's emoji is drawn as the platform's line icon (PortalNav.icon); the emoji itself only where portal-nav.js isn't loaded.
-    const ICON_OF = {"📝": "file", "🎬": "video", "🎓": "grad", "📚": "book", "🛰": "satellite", "🟢": "dot", "🗂": "briefcase", "📢": "megaphone", "🤖": "bot", "🔐": "lock", "🧭": "compass", "🔒": "lock", "📋": "clipboard", "🕘": "clock", "📈": "trend", "📊": "chart", "🤝": "user-plus", "🔑": "key", "👥": "users", "🔎": "search", "📨": "mail", "📇": "user", "🏷": "sheet", "💳": "cards", "🎁": "sparkle", "🛡": "shield", "💬": "message", "⭐": "check-circle"};
+    const ICON_OF = {"📝": "file", "🎬": "video", "🎓": "grad", "📚": "book", "🛰": "satellite", "🟢": "dot", "🗂": "briefcase", "📢": "megaphone", "🤖": "bot", "🔐": "lock", "🧭": "compass", "🔒": "lock", "📋": "clipboard", "🕘": "clock", "📈": "trend", "📊": "chart", "🤝": "user-plus", "🔑": "key", "👥": "users", "🔎": "search", "📨": "mail", "📇": "user", "🏷": "sheet", "💳": "cards", "🎁": "sparkle", "🛡": "shield", "💬": "message", "⭐": "check-circle", "👀": "eye", "🗨": "message"};
     const ico = (e) => (typeof PortalNav !== 'undefined' && PortalNav.icon && ICON_OF[e]) ? PortalNav.icon(ICON_OF[e]) : e + ' ';
     const FEATURES = [
-        // ---- Access Control
-        { g: 'access', id: 'registrations', icon: '📝', name: 'Log-in Approvals', go: { mc: 'registrations' }, stat: () => count('admin-stat-pending', 'waiting', true),
+        // ---- Members
+        { g: 'members', id: 'registrations', icon: '📝', name: 'Log-in Approvals', go: { mc: 'registrations' }, stat: () => count('admin-stat-pending', 'waiting', true),
           what: 'Usually empty: new trainees are let in by themselves.',
-          steps: ['Open Log-in Approvals: admins are listed first, then trainees (oldest first). It is usually empty.', 'Check the name and email.', 'Press Approve (the login turns on) or Decline.', 'Need an account for someone? Use + Create account at the top right: it works at once.', 'To stop an account that is already in, use Suspend or Revoke under Accounts.'] },
-        { g: 'access', id: 'program-access', icon: '🔑', name: 'Program Access & Requests', go: { fn: 'openAccessRequests' }, stat: () => count('access-req-badge-side', 'waiting', true),
-          what: 'Who has which Suite; suspend, restore or revoke one.',
-          steps: ['Search for the trainee by name or username.', '⏸ Suspend pauses a Suite (nothing removed); ▶ Restore gives back what they had; Revoke closes it (only the Master Account can undo that).',
-                  'Paid by GCash or bank outside the site? Record the payment in Finance and the Suite opens.', 'Suspending or revoking takes them off that program’s sheets and records; restoring brings them back.', 'A request from before this rule still shows under 🙋 Access Requests: press Approve or Deny.', 'For the whole account at once, use Accounts instead.'] },
-        { g: 'access', id: 'users', icon: '👥', name: 'Accounts', go: { mc: 'users' }, stat: () => count('admin-stat-total-users', 'accounts'),
+          steps: ['Open Log-in Approvals: admins are listed first, then trainees (oldest first). It is usually empty.', 'Check the name and email.', 'Press Approve (the login turns on) or Decline.', 'Need an account for someone? Use + Create account at the top right: it works at once.', 'To stop an account that is already in, use Suspend or Revoke in Members & Access.'] },
+        { g: 'members', id: 'program-access', icon: '🔑', name: 'Members & Access', go: { fn: 'openAccessRequests' }, stat: () => [count('access-req-badge-side', 'waiting', true), count('admin-stat-total-users', 'members')].filter(Boolean).join(' · '),
+          what: 'Every account, and which Suites each one can open.',
+          steps: ['Search for a member by name or username.', 'One Suite: ⏸ Suspend pauses it (nothing removed), ▶ Restore gives back what they had, Revoke closes it (only the Master Account can undo that).',
+                  'The whole account: scroll to Accounts. Edit changes name, email or password; Suspend blocks sign-in for now; Revoke removes the person from every program (records are filed first).', 'Paid by GCash or bank outside the site? Record the payment in Finance and the Suite opens.', 'A request from before pay per view still shows under 🙋 Access Requests: press Approve or Deny.'] },
+        { g: 'members', id: 'users', sub: true, icon: '👥', name: 'Accounts', go: { mc: 'users' }, stat: () => count('admin-stat-total-users', 'accounts'),
           what: 'Edit, suspend, restore or revoke a whole account.',
           steps: ['Trainees are listed by name, admins in a section of their own (click a section to open it).', 'Edit changes name, email, username or password.', 'Suspend blocks sign-in for now; Restore undoes it.', 'Revoke removes the trainee from every program (records are filed to the records folder first).'] },
-        { g: 'access', id: 'live', icon: '👀', name: 'Online Now & Trainee Activity', go: { href: '/live.html' }, stat: () => count('admin-stat-online', 'online'),
-          what: 'Who is online, the page and step each one is on, and everything a trainee did after signing up.',
-          steps: ['Open Online Now & Trainee Activity.', 'Press See their page to open the same page and step they are on.', 'Press any trainee for their full history, and the steps chart to see where people stop.'] },
-        { g: 'access', id: 'facilitated', icon: '🎓', name: 'Facilitated Sessions', go: { href: '/facilitated.html' }, stat: () => '',
+        { g: 'members', id: 'live', icon: '🛰', name: 'Member Monitoring', go: { href: '/live.html' }, stat: () => count('admin-stat-online', 'online'),
+          what: 'Who is online, the page and step they are on, and everything each trainee did.',
+          steps: ['Open Member Monitoring. Online now is at the top and refreshes by itself.', 'Press See their page to open the same page and step they are on.', 'Press any trainee for their full history, and the steps chart to see where people stop.'] },
+        { g: 'members', id: 'admin-grades', icon: '📊', name: 'Grades & Progress', go: { view: 'admin-grades' }, stat: () => '',
+          what: 'Scores in every program, and each trainee’s progress.',
+          steps: ['Open Grades & Progress: the 📊 Grades Report tab shows each trainee (by name) with their average in each program; hover a score for its parts.', 'Search by name; Download CSV for the whole report.', 'The 📈 Progress & Feedback tab opens every trainee’s day-by-day progress and the admins’ and trainees’ feedback, program by program.'] },
+        { g: 'members', id: 'facilitated', icon: '🎓', name: 'Facilitated Sessions', go: { href: '/facilitated.html' }, stat: () => '',
           what: 'Weekend sessions trainees ask for: accept, decline, send the link.',
           steps: ['Open Facilitated Sessions. New requests are at the top; you also get an email for each one.', 'Paste your meeting link and press Accept. The trainee gets an email to pay the fee.', 'When the payment comes in, verify it in Finance: the session is confirmed and the trainee gets the link.'] },
-        { g: 'access', id: 'access', icon: '🔒', name: 'Site Lock & Pause', go: { mc: 'access' }, stat: () => [text('ov-lock-state', ''), text('ov-pause-state', '')].filter(Boolean).join(' · '),
-          what: 'Pause activity, lock the site, check the admin password.',
-          steps: ['Open Site Lock & Pause, then 🔒 Open Access Control.', 'Pause stops activity for everyone; Resume brings it back.', 'Lock closes the site (Master Account only); Unlock opens it.',
-                  '🔐 Admin password check (same panel): type the admin password once and press Check every platform. Any platform marked INCORRECT or NOT SET needs its MASTER_ADMIN_PASSWORD set to the same value.'] },
-        // ---- Growth (visitors.html and growth.html, Master Account)
+        // ---- Messages & Support
+        { g: 'messages', id: 'chat', icon: '💬', name: 'Chat Inbox', go: { href: '/chat-inbox.html' }, stat: () => count('admin-stat-chats', 'waiting', true),
+          what: 'Help Chat: trainees and visitors who asked for a person.',
+          steps: ['Open Chat Inbox. The people waiting for you are at the top.', 'Pick a conversation and take it over to reply yourself. Enter sends.', 'Hand it back when you are done.'] },
+        { g: 'messages', id: 'room', icon: '🗨', name: 'Community Chat', go: { href: '/community-chat.html' }, stat: () => '',
+          what: 'The trainees’ chat room: read, post, and check what waits for you.',
+          steps: ['Open Community Chat.', 'Messages with links, or that people reported, are listed at the top: press Allow or Delete.', 'Press ⋯ on any message to reply, pin it, delete it, or mute the person.'] },
+        { g: 'messages', id: 'announce', icon: '📢', name: 'Broadcast & Ping', go: { mc: 'announce' }, stat: () => { const a = text('ov-alert-state', ''); return a === 'None Active' ? '' : a; },
+          what: 'Announcements, full-screen alerts and pings.',
+          steps: ['Announcement: type it and press 📢 Broadcast (it scrolls in the top bar).', 'Alert: covers every screen until stopped or expired. Set text, color, duration, then ⚠ Set Alert.', 'Ping: pick users (or All) and send a toast with a loud tone.'] },
+        { g: 'messages', id: 'feedback', icon: '⭐', name: 'Platform Feedback', go: { href: '/feedback-admin.html' }, stat: () => '',
+          what: 'Ratings from trainees: choose what shows on the home page.',
+          steps: ['Open Platform Feedback.', 'Read each rating.', 'Approve the ones to show on the home page.'] },
+        // ---- Payments & Growth (Master Account). Finance and Growth Tools are one panel and one page with tabs; their tabs are the sub rows
+        { g: 'growth', id: 'finance', icon: '💳', name: 'Finance', go: { run: () => window.openFinance('overview') }, stat: () => count('fin-pending-badge', 'to check', true),
+          what: 'Payments to check, the ledger, prices, payment methods, promos and the email monitor.',
+          steps: ['Choose a tab at the top: Overview, Ledger, Suite prices, Payment methods, Monitor, Promo or Funnel.', 'Payments waiting for you are counted on Overview.', 'The Monitor shows every automated email, sent or not, and why.'] },
         { g: 'growth', id: 'visitors', icon: '👀', name: 'Visitors & Leads', go: { href: '/visitors.html' }, stat: () => '',
-          what: 'How many people open each page, and who left their email.',
-          steps: ['Open Visitors & Leads.', 'Choose the period: see visitors, views and leads for every page.', 'Under Leads, email someone, then mark them as contacted.'] },
-        { g: 'growth', id: 'funnels', icon: '🗂', name: 'Funnels', go: { href: '/growth.html#funnels' }, stat: () => '',
-          what: 'Landing pages that collect sign-ups.',
-          steps: ['Open Funnels.', 'Build a page from blocks, then Publish it.', 'Share its link; the people who sign up show under Leads.'] },
-        { g: 'growth', id: 'seo', icon: '🔎', name: 'SEO & AI Search', go: { href: '/growth.html#seo' }, stat: () => '',
-          what: 'How search engines find the site.',
-          steps: ['Open SEO & AI Search.', 'Fill in the site name, address and description.', 'Press Save, then submit the sitemap.'] },
-        { g: 'growth', id: 'auto', icon: '🤖', name: 'Auto Marketer', go: { href: '/growth.html#auto' }, stat: () => '',
-          what: 'Posts, blog articles and campaigns written for you to approve.',
-          steps: ['Open Auto Marketer.', 'Switch each job on or off, or press Run now.', 'Read what is waiting, then approve it.'] },
-        { g: 'growth', id: 'followup', icon: '📨', name: 'Follow-up Emails', go: { href: '/growth.html#followup' }, stat: () => '',
-          what: 'Emails to people who signed up but have not started, and Send me a test.',
-          steps: ['Open Follow-up Emails.', 'Type your email address and press Send me a test: it says at once whether email works.', 'Below it, see each person, what they were sent and when the next one is due.'] },
-        { g: 'growth', id: 'leads', icon: '📇', name: 'Leads', go: { href: '/growth.html#leads' }, stat: () => '',
-          what: 'People who left their email on a funnel.',
-          steps: ['Open Leads.', 'Search, or filter by status and funnel.', 'Export CSV saves the list.'] },
+          what: 'Where visitors stop, what stops them from signing up, and who left their email.',
+          steps: ['Open Visitors & Leads.', 'Choose the period. Where visitors stop shows each step from the first page to the first free lesson, and what is stopping them.', 'Under Visits, one by one, press a visit to see everything they did in order.', 'Under Leads, email someone, then mark them as contacted.'] },
+        { g: 'growth', id: 'growth', icon: '📈', name: 'Growth Tools', go: { href: '/growth.html' }, stat: () => '',
+          what: 'Funnels, SEO, the Auto Marketer and follow-up emails.',
+          steps: ['Open Growth Tools.', 'Choose a tab at the top: Funnels, SEO & AI Search, Auto Marketer, Follow-up Emails or Leads.', 'Nothing the Auto Marketer writes goes out until you approve it.'] },
         { g: 'growth', id: 'referrals', icon: '🤝', name: 'Referrals', go: { href: '/referrals.html' }, stat: () => '',
           what: 'People referred with a CV before, kept here. The form is closed now: trainees share their own link instead (Finance, Promo).',
           steps: ['Open Referrals.', 'Read each referral and download the CV.', 'Follow up outside the portal, then mark it as handled.'] },
-        // ---- Finance (finance-admin.js, Master Account). One panel; each row opens it on its own tab
-        { g: 'finance', id: 'fin-overview', icon: '📊', name: 'Overview', go: { run: () => window.openFinance('overview') }, stat: () => count('fin-pending-badge', 'to check', true),
+        { g: 'growth', id: 'funnels', sub: true, icon: '🗂', name: 'Funnels', go: { href: '/growth.html#funnels' }, stat: () => '',
+          what: 'Landing pages that collect sign-ups.',
+          steps: ['Open Funnels.', 'Build a page from blocks, then Publish it.', 'Share its link; the people who sign up show under Leads.'] },
+        { g: 'growth', id: 'seo', sub: true, icon: '🔎', name: 'SEO & AI Search', go: { href: '/growth.html#seo' }, stat: () => '',
+          what: 'How search engines find the site.',
+          steps: ['Open SEO & AI Search.', 'Fill in the site name, address and description.', 'Press Save, then submit the sitemap.'] },
+        { g: 'growth', id: 'auto', sub: true, icon: '🤖', name: 'Auto Marketer', go: { href: '/growth.html#auto' }, stat: () => '',
+          what: 'Posts, blog articles and campaigns written for you to approve.',
+          steps: ['Open Auto Marketer.', 'Switch each job on or off, or press Run now.', 'Read what is waiting, then approve it.'] },
+        { g: 'growth', id: 'followup', sub: true, icon: '📨', name: 'Follow-up Emails', go: { href: '/growth.html#followup' }, stat: () => '',
+          what: 'Emails to people who signed up but have not started, and Send me a test.',
+          steps: ['Open Follow-up Emails.', 'Type your email address and press Send me a test: it says at once whether email works.', 'Below it, see each person, what they were sent and when the next one is due.'] },
+        { g: 'growth', id: 'leads', sub: true, icon: '📇', name: 'Leads', go: { href: '/growth.html#leads' }, stat: () => '',
+          what: 'People who left their email on a funnel.',
+          steps: ['Open Leads.', 'Search, or filter by status and funnel.', 'Export CSV saves the list.'] },
+        { g: 'growth', id: 'fin-overview', sub: true, icon: '📊', name: 'Overview', go: { run: () => window.openFinance('overview') }, stat: () => '',
           what: 'Money received, and payments waiting for you to check.',
           steps: ['Open Overview.', 'Read the totals.', 'A payment waiting to be checked is listed here: Verify it or Reject it.'] },
-        { g: 'finance', id: 'fin-ledger', icon: '📋', name: 'Ledger', go: { run: () => window.openFinance('ledger') }, stat: () => '',
+        { g: 'growth', id: 'fin-ledger', sub: true, icon: '📋', name: 'Ledger', go: { run: () => window.openFinance('ledger') }, stat: () => '',
           what: 'Every payment, with refunds and a CSV.',
           steps: ['Open Ledger.', 'Filter by status, or search.', 'Record a payment made outside the site, refund one, or download the CSV.'] },
-        { g: 'finance', id: 'fin-prices', icon: '🏷', name: 'Suite Prices', go: { run: () => window.openFinance('prices') }, stat: () => '',
+        { g: 'growth', id: 'fin-prices', sub: true, icon: '🏷', name: 'Suite Prices', go: { run: () => window.openFinance('prices') }, stat: () => '',
           what: 'The price of each Suite and the Full Suite.',
           steps: ['Open Suite Prices.', 'Change a price and save it.', 'The site shows the new price at once.'] },
-        { g: 'finance', id: 'fin-settings', icon: '💳', name: 'Payment Methods', go: { run: () => window.openFinance('settings') }, stat: () => '',
+        { g: 'growth', id: 'fin-settings', sub: true, icon: '💳', name: 'Payment Methods', go: { run: () => window.openFinance('settings') }, stat: () => '',
           what: 'GCash, GoTyme, bank, Wise and PayPal details.',
           steps: ['Open Payment Methods.', 'Fill in the ways to pay you accept, with a QR if there is one.', 'Press Save payment details.'] },
-        { g: 'finance', id: 'fin-promo', icon: '🎁', name: 'Promo', go: { run: () => window.openFinance('promo') }, stat: () => '',
+        { g: 'growth', id: 'fin-promo', sub: true, icon: '🎁', name: 'Promo', go: { run: () => window.openFinance('promo') }, stat: () => '',
           what: 'Sales, discounts and promo codes.',
           steps: ['Open Promo.', 'Set the discount and its dates, or a code.', 'Save it, then check the price on the main page.'] },
-        { g: 'finance', id: 'fin-funnel', icon: '📈', name: 'Sales Funnel', go: { run: () => window.openFinance('funnel') }, stat: () => '',
+        { g: 'growth', id: 'fin-funnel', sub: true, icon: '📈', name: 'Sales Funnel', go: { run: () => window.openFinance('funnel') }, stat: () => '',
           what: 'How many visitors sign up, open checkout and pay.',
           steps: ['Open Sales Funnel.', 'Choose the number of days.', 'Look for the step where most people stop.'] },
-        { g: 'finance', id: 'fin-monitor', icon: '🛡', name: 'Payment & Email Monitor', go: { run: () => window.openFinance('monitor') }, stat: () => '',
+        { g: 'growth', id: 'fin-monitor', sub: true, icon: '🛡', name: 'Payment & Email Monitor', go: { run: () => window.openFinance('monitor') }, stat: () => '',
           what: 'Checkout attempts, and every automated email: sent or not, and why.',
           steps: ['Open Payment & Email Monitor.', 'Under Automated emails, choose Not sent only.', 'The Status column says what to fix. Old rows stay as history.'] },
-        { g: 'finance', id: 'finance', hidden: true, icon: '💳', name: 'Finance', go: { run: () => window.openFinance('overview') }, stat: () => '',
-          what: 'Prices, payments, promos and the payment and email monitor. Master Account only.',
-          steps: ['Choose a tab at the top: Overview, Ledger, Suite prices, Payment methods, Monitor, Promo or Funnel.', 'Payments waiting for you are counted on Overview.', 'The Monitor shows every automated email, sent or not, and why.'] },
-        // ---- System Management
-        { g: 'system', id: 'admin-grades', icon: '📊', name: 'Grades & Progress', go: { view: 'admin-grades' }, stat: () => '',
-          what: 'Scores in every program, and each trainee’s progress.',
-          steps: ['Open Grades & Progress: the 📊 Grades Report tab shows each trainee (by name) with their average in each program; hover a score for its parts.', 'Search by name; Download CSV for the whole report.', 'The 📈 Progress & Feedback tab opens every trainee’s day-by-day progress and the admins’ and trainees’ feedback, program by program.'] },
-        { g: 'system', id: 'online-activity', icon: '🛰', name: 'Online & Activity', go: { fn: 'openOnlineActivity' }, stat: () => count('admin-stat-online', 'online'),
-          what: 'Who is signed in now, and the log of what happened.',
-          steps: ['🟢 Who’s Online: admins first, then trainees by name; each row shows what they are viewing and when their page last checked in.', '🗂 Activity Logs: search by name, action or date; admins’ uploads and gradings, then the trainees’ submissions.'] },
-        { g: 'system', id: 'announce', icon: '📢', name: 'Broadcast & Ping', go: { mc: 'announce' }, stat: () => text('ov-alert-state', 'None Active'),
-          what: 'Announcements, full-screen alerts and pings.',
-          steps: ['Announcement: type it and press 📢 Broadcast (it scrolls in the top bar).', 'Alert: covers every screen until stopped or expired. Set text, color, duration, then ⚠ Set Alert.', 'Ping: pick users (or All) and send a toast with a loud tone.'] },
-        { g: 'system', id: 'chat', icon: '💬', name: 'Chat Inbox', go: { href: '/chat-inbox.html' }, stat: () => '',
-          what: 'Trainees’ Help Chat conversations.',
-          steps: ['Open Chat Inbox.', 'Pick a conversation and take it over to reply yourself.', 'Hand it back when you are done.'] },
-        { g: 'system', id: 'room', icon: '🗨', name: 'Community Chat', go: { href: '/community-chat.html' }, stat: () => '',
-          what: 'The trainees’ chat room: read, post, and check what waits for you.',
-          steps: ['Open Community Chat.', 'Messages with links, or that people reported, are listed at the top: press Allow or Delete.', 'Press ⋯ on any message to reply, pin it, delete it, or mute the person.'] },
-        { g: 'system', id: 'feedback', icon: '⭐', name: 'Platform Feedback', go: { href: '/feedback-admin.html' }, stat: () => '',
-          what: 'Ratings from trainees: choose what shows on the home page.',
-          steps: ['Open Platform Feedback.', 'Read each rating.', 'Approve the ones to show on the home page.'] },
+        // ---- System
+        { g: 'system', id: 'access', icon: '🔒', name: 'Site Lock & Pause', go: { mc: 'access' }, stat: () => [text('ov-lock-state', ''), text('ov-pause-state', '')].filter(Boolean).join(' · '),
+          what: 'Pause activity, lock the site, check the admin password.',
+          steps: ['Open Site Lock & Pause, then 🔒 Open Access Control.', 'Pause stops activity for everyone; Resume brings it back.', 'Lock closes the site (Master Account only); Unlock opens it.',
+                  '🔐 Admin password check (same panel): type the admin password once and press Check every platform. Any platform marked INCORRECT or NOT SET needs its MASTER_ADMIN_PASSWORD set to the same value.'] },
+        { g: 'system', id: 'activity-logs', icon: '🗂', name: 'Activity & Server Logs', go: { mc: 'activity-logs' }, stat: () => '',
+          what: 'What happened and when: uploads, gradings, submissions, sign-ins.',
+          steps: ['Shows the latest 100, admins and trainees apart.', 'Search by name, username or activity title to look through all of them.', 'Server Logs, at the top, lists every sign-in and sign-out.'] },
         { g: 'system', id: 'ai-usage', icon: '🤖', name: 'AI Usage', go: { href: '/api/ai-usage' }, stat: () => '',
           what: 'Today’s use of the shared AI budget, flow by flow.',
           steps: ['Open AI Usage.', 'Read today’s requests and tokens for each call flow, then the last 7 days.'] },
         // (hidden: panels with no row of their own; each names its panel bar and its ⓘ How to use)
-        { g: 'system', id: 'progress', hidden: true, icon: '📈', name: 'Progress & Feedback', go: { href: '/progress.html' }, stat: () => '',
+        { g: 'members', id: 'progress', hidden: true, icon: '📈', name: 'Progress & Feedback', go: { href: '/progress.html' }, stat: () => '',
           what: 'Every trainee’s progress and feedback, in every program.',
           steps: ['Open Progress & Feedback (its own page).', 'Choose a program.', 'Open a trainee to see their scores and leave feedback.'] },
-        { g: 'system', id: 'monitoring', hidden: true, icon: '🟢', name: 'Who’s Online', go: { mc: 'monitoring' }, stat: () => count('admin-stat-online', 'online'),
-          what: 'Who is signed in right now, what they are viewing, and the server logs.',
-          steps: ['Admins first, then the trainees in one table.', '“Page open, not in use” means the tab is in the background or nothing was pressed for 3 minutes. “Away” means the page was closed.', 'Press ↻ Refresh to reload; Server Logs shows every sign-in and sign-out.'] },
-        { g: 'system', id: 'activity-logs', hidden: true, icon: '🗂', name: 'Activity Logs', go: { mc: 'activity-logs' }, stat: () => '',
-          what: 'Audit trail: uploads and gradings (admins), submissions (trainees).',
-          steps: ['Shows the latest 100, admins and trainees apart.', 'Search by name, username or activity title to look through all of them.', 'Expand all / Collapse all opens or closes every group.'] },
-        { g: 'system', id: 'admin-activities', hidden: true, icon: '📋', name: 'Lesson Decks & Activities', go: { view: 'admin-activities' }, stat: () => count('admin-stat-total-activities', 'published'),
+        { g: 'system', id: 'admin-activities', hidden: true, icon: '📋', name: 'Lesson Decks & Activities', go: { view: 'admin-activities' }, stat: () => '',
           what: 'Add, publish and archive lesson decks and activities.',
           steps: ['Open Lesson Decks & Activities.', 'Press Add New Activity, fill in the title, instructions and files.', 'Publish it to show it to trainees; Archive hides an old one without deleting it.'] },
         { g: 'system', id: 'admin-lectures', hidden: true, icon: '🎬', name: 'Manage Lectures', go: { view: 'admin-lectures' }, stat: () => '',
@@ -150,7 +148,7 @@
         const q = ((document.getElementById('ov-dir-find') || {}).value || '').trim().toLowerCase();
         const match = (f, g) => !q || (g.title + ' ' + f.name + ' ' + f.what + ' ' + f.steps.join(' ')).toLowerCase().includes(q);
         const body = groups().map(g => {
-            const rows = FEATURES.filter(f => f.g === g.id && !f.hidden && match(f, g));
+            const rows = FEATURES.filter(f => f.g === g.id && !f.hidden && (q || !f.sub) && match(f, g));
             if (!rows.length) return '';
             return `<section class="ov-card" id="ov-g-${g.id}" style="--ac:${g.color}"><header><span class="ov-ic">${typeof PortalNav !== 'undefined' ? PortalNav.icon(g.icon) : ''}</span><div><h3>${esc(g.title)}</h3><p>${esc(g.note)}</p></div></header>`
                 + rows.map(f => `<div class="ov-row" data-g="${g.id}"><button type="button" class="ov-tool" data-open="${f.id}"><b>${ico(f.icon)}${esc(f.name)}</b><small>${esc(f.what)}</small></button><span class="ov-stat" data-stat="${f.id}">${f.stat() || ''}</span><button type="button" class="ov-info" data-guide="${f.id}" aria-expanded="false" aria-label="How to use ${esc(f.name)}">ⓘ</button></div>`).join('') + '</section>';
@@ -158,11 +156,11 @@
         box.innerHTML = body || '<p style="color:#475569;font-size:14px">No tool matches that. Try another word, like grades, revoke or price.</p>';
     }
     // the menu on the left: the same groups and tools, in the same order (NAV_ID and BADGES: what app.js and portal.js look for)
-    const NAV_ID = { 'admin-grades': 'nav-admin-grades' }, BADGES = { registrations: 'reg-pending-badge-side', 'program-access': 'access-req-badge-side', 'fin-overview': 'fin-pending-badge' };
+    const NAV_ID = { 'admin-grades': 'nav-admin-grades' }, BADGES = { registrations: 'reg-pending-badge-side', 'program-access': 'access-req-badge-side', finance: 'fin-pending-badge', chat: 'chat-wait-badge-side' };
     function paintMenu() {
         const nav = document.getElementById('admin-nav'); if (!nav) return;
         const btn = (f) => `<button type="button" class="side-nav-btn ${f.go.view ? 'view-nav-btn' : 'mc-nav-btn'}" data-open="${f.id}" data-mc="${f.go.mc || f.id}"${NAV_ID[f.id] ? ` id="${NAV_ID[f.id]}"` : ''} title="${esc(f.what)}"><span>${ico(f.icon)}</span> ${esc(f.name)}${BADGES[f.id] ? ` <span id="${BADGES[f.id]}" class="admin-nav-badge"></span>` : ''}</button>`;
-        nav.innerHTML = btn(byId('overview')) + groups().map(g => `<div class="admin-nav-group">${esc(g.title)}</div>` + FEATURES.filter(f => f.g === g.id && !f.hidden).map(btn).join('')).join('');
+        nav.innerHTML = btn(byId('overview')) + groups().map(g => `<div class="admin-nav-group">${esc(g.title)}</div>` + FEATURES.filter(f => f.g === g.id && !f.hidden && !f.sub).map(btn).join('')).join('');
     }
     function refreshStats() { document.querySelectorAll('#ov-directory [data-stat]').forEach(td => { const f = byId(td.dataset.stat); const h = (f && f.stat()) || ''; if (td.innerHTML !== h) td.innerHTML = h; }); }
 
@@ -176,7 +174,7 @@
         const g = GROUPS.find(x => x.id === f.g);
         pop.setAttribute('aria-label', 'How to use ' + f.name);
         pop.innerHTML = `<button type="button" class="x" data-guide-close aria-label="Close">×</button><h4>${ico(f.icon)}${esc(f.name)}</h4>
-            <div class="where">${g && !f.hidden ? `Menu: ${esc(g.title)} → ${esc(f.name)}` : ''}</div><p>${esc(f.what)}</p>
+            <div class="where">${g && !f.hidden && !f.sub ? `Menu: ${esc(g.title)} → ${esc(f.name)}` : ''}</div><p>${esc(f.what)}</p>
             <ol>${f.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
             ${f.id === currentPane() ? '' : `<button type="button" class="ov-open" data-open="${f.id}">Open ${esc(f.name)} →</button>`}`;
         pop.classList.add('open');
@@ -215,7 +213,7 @@
         paintDirectory(); addBars();
         const find = document.getElementById('ov-dir-find'); if (find) find.addEventListener('input', paintDirectory);
         // the live status column follows the KPI strip and the menu badges as app.js / portal.js update them
-        const watch = ['admin-stat-pending', 'access-req-badge-side', 'fin-pending-badge', 'admin-stat-total-users', 'admin-stat-submissions', 'admin-stat-total-activities', 'admin-stat-online', 'ov-alert-state', 'ov-lock-state', 'ov-pause-state'];
+        const watch = ['admin-stat-pending', 'access-req-badge-side', 'fin-pending-badge', 'admin-stat-total-users', 'admin-stat-online', 'admin-stat-chats', 'ov-alert-state', 'ov-lock-state', 'ov-pause-state'];
         if (typeof MutationObserver === 'function') {
             const mo = new MutationObserver(refreshStats);
             watch.forEach(id => { const el = document.getElementById(id); if (el) mo.observe(el, { childList: true, characterData: true, subtree: true }); });

@@ -8,7 +8,7 @@
 <!-- A link straight into Master Control (/core.html#registrations, #site-lock, …): hide the page from the first paint until that panel
      is open, so the workspace underneath never flashes for a moment first (the opener below shows it again; 6 s at most). -->
 <script src="/admin-session.js"></script>
-<script>(function(){var h=(location.hash||'').slice(1);if(/^(|finance(-[a-z]+)?|master|registrations|users|access|access-control|system|growth|access-requests|monitoring|announce|site-lock|people)$/.test(h)){document.documentElement.classList.add('mc-opening');setTimeout(function(){document.documentElement.classList.remove('mc-opening');},9000);}})();</script>
+<script>(function(){var h=(location.hash||'').slice(1);if(/^(|finance(-[a-z]+)?|master|registrations|users|access|access-control|members|messages|activity-logs|system|growth|access-requests|monitoring|announce|site-lock|people)$/.test(h)){document.documentElement.classList.add('mc-opening');setTimeout(function(){document.documentElement.classList.remove('mc-opening');},9000);}})();</script>
 <style>html.mc-opening body{visibility:hidden;}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,10 +55,10 @@
     /* 🧭 Dashboard & Directory (Admin Dashboard → Overview) and the ⓘ How to use pop-outs (mc-directory.js).
        Built to fit one wide screen: one line of live counts, then every admin feature in one table. */
     body.admin-merged .mc-body { padding: 16px 22px 72px; }   /* room under the last row, so the floating Back button never sits on its Open and ⓘ buttons */
-    .ov-kpis { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
-    @media (max-width: 1500px) { .ov-kpis { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    .ov-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
     @media (max-width: 900px) { .ov-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .ov-kpi { background: #fff; border: 1px solid #e2e8f0; border-left: 4px solid var(--navy); border-radius: 10px; padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .ov-kpi { background: #fff; border: 1px solid #e2e8f0; border-left: 4px solid var(--navy); border-radius: 10px; padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; font: inherit; text-align: left; color: inherit; cursor: pointer; }
+    .ov-kpi:hover { border-color: #2545d3; } .ov-kpi:focus-visible { outline: 3px solid #2545d3; outline-offset: 2px; }
     .ov-kpi.good { border-left-color: #16a34a; } .ov-kpi.warn { border-left-color: var(--orange); }
     .ov-kpi span { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: #334155; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     #admin-dash-overview .ov-kpi .admin-stat { font-size: 22px; font-weight: 900; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -178,7 +178,7 @@
                 </div>
             </div>
             <div class="p-6 flex-1 overflow-y-auto custom-scrollbar space-y-2" id="admin-nav">
-                <!-- drawn by mc-directory.js: Dashboard, then Access Control, Growth, Finance and System Management -->
+                <!-- drawn by mc-directory.js: Dashboard, then Members, Messages & Support, Payments & Growth and System -->
             </div>
             <div id="session-footer-admin" style="margin:16px;"></div>
         </aside>
@@ -216,17 +216,16 @@
         </ol>
         <p style="margin:0;">Forgot the word? Change or delete <code>ADMIN_DOOR</code> in Cloudflare and redeploy. You cannot be locked out: with the setting deleted, the sign-in works at its usual address again.</p>
     </div>
-                <div class="ov-kpis" role="list" aria-label="Live counts">
-                    <div class="ov-kpi" role="listitem" title="Published activities trainees can see"><span>Assigned Activities</span><b class="admin-stat" id="admin-stat-total-activities">0</b></div>
-                    <div class="ov-kpi" role="listitem" title="Every trainee upload"><span>Submissions</span><b class="admin-stat" id="admin-stat-submissions">0</b></div>
-                    <div class="ov-kpi" role="listitem" title="Approved admin + trainee accounts"><span>Total Users</span><b class="admin-stat" id="admin-stat-total-users">0</b></div>
-                    <div class="ov-kpi good" role="listitem" title="Active in the last 60 seconds"><span>Online</span><b class="admin-stat" id="admin-stat-online">0</b></div>
-                    <div class="ov-kpi" role="listitem" title="Approved accounts not currently active"><span>Offline</span><b class="admin-stat" id="admin-stat-offline">0</b></div>
-                    <div class="ov-kpi warn" role="listitem" title="Registrations still waiting for a decision (Log-in Approvals). New trainees are let in at sign-up, so this is usually 0."><span>Pending Registration</span><b class="admin-stat" id="admin-stat-pending">0</b></div>
-                    <div class="ov-kpi" role="listitem" title="Pause / Resume from Site Lock &amp; Access Control"><span>Activity State</span><b class="admin-stat" id="ov-pause-state">Active</b></div>
-                    <div class="ov-kpi" role="listitem" title="Lock / Unlock from Site Lock &amp; Access Control"><span>Access State</span><b class="admin-stat" id="ov-lock-state">Unlocked</b></div>
-                    <div class="ov-kpi" role="listitem" title="Manage from Broadcast &amp; Ping"><span>Current Alert</span><b class="admin-stat" id="ov-alert-state">None Active</b></div>
+                <!-- what needs an answer first, then how busy the site is; each number opens its tool (mc-directory.js) -->
+                <div class="ov-kpis" aria-label="Live counts">
+                    <button type="button" class="ov-kpi warn" data-open="chat" title="Help Chat conversations waiting for a person"><span>Chats waiting</span><b class="admin-stat" id="admin-stat-chats">0</b></button>
+                    <button type="button" class="ov-kpi warn" data-open="registrations" title="Sign-ups waiting for a decision. New trainees are let in at sign-up, so this is usually 0."><span>Log-ins waiting</span><b class="admin-stat" id="admin-stat-pending">0</b></button>
+                    <button type="button" class="ov-kpi good" data-open="live" title="Using the site right now"><span>Online now</span><b class="admin-stat" id="admin-stat-online">0</b></button>
+                    <button type="button" class="ov-kpi" data-open="program-access" title="Approved admin and trainee accounts"><span>Members</span><b class="admin-stat" id="admin-stat-total-users">0</b></button>
+                    <button type="button" class="ov-kpi" data-open="admin-grades" title="Every trainee upload"><span>Submissions</span><b class="admin-stat" id="admin-stat-submissions">0</b></button>
                 </div>
+                <!-- shown on their tools' own lines below (Site Lock & Pause, Broadcast & Ping); portal.js keeps them current -->
+                <div hidden><b id="ov-pause-state">Active</b><b id="ov-lock-state">Unlocked</b><b id="ov-alert-state">None Active</b></div>
                 <div class="ov-dir-head">
                     <input type="search" id="ov-dir-find" placeholder="Find a tool (e.g. grades, revoke, price)…" aria-label="Find a tool" autocomplete="off">
                     <span class="ov-dir-tip">Click a tool to open it. <b>ⓘ</b> shows how to use it.</span>
@@ -237,7 +236,7 @@
             <!-- REGISTRATIONS -->
             <div class="mc-pane" id="admin-dash-registrations">
                 <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;">
-                    <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin:0;">New trainees are let in as soon as they sign up, and an account you make with <b>+ Create account</b> works at once, so this list is usually empty. What can still wait here: an older registration, or a sign-up that was held back. (The public sign-up form makes trainee accounts only: make an administrator account with <b>+ Create account</b>. An older Admin registration here came from the old public form, so decline it unless you know this person: approving it makes a real administrator.) <b>Approve</b> turns the login on and moves the account into the <b>Users</b> tab; <b>Decline</b> keeps it out. To stop an account that is already in, use <b>Suspend</b> or <b>Revoke</b> in <b>Users</b>.</p>
+                    <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin:0;">Usually empty: new trainees are let in as soon as they sign up, and an account you make with <b>+ Create account</b> works at once. <b>Approve</b> turns a waiting login on; <b>Decline</b> keeps it out. Decline an Admin registration unless you know the person: approving it makes a real administrator. To stop an account that is already in, use <b>Members &amp; Access</b>.</p>
                     <button class="btn-primary" style="padding:10px 18px;font-size:15px;font-weight:900;border-radius:8px;flex-shrink:0;" onclick="openCreateUser()">+ Create account</button>
                 </div>
                 <div id="registrations-list"></div>
@@ -253,27 +252,13 @@
                 <div id="users-list"></div>
             </div>
 
-            <!-- MONITORING -->
-            <div class="mc-pane" id="admin-dash-monitoring">
-                <div class="mc-section-title"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg>Users Online</div>
-                <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin-bottom:16px;">Who is signed in to this page: 🧑‍🏫 admins on their own, then the trainees in one table by name (click a section to open or close it). Each row shows what they are viewing and when their page last checked in. <b>Away</b> means no check-in for over 90 seconds: the tab was closed or went to sleep without logging out. <b>↻ Refresh</b> reloads the list.</p>
-                <div id="monitoring-online-list"></div>
-
-                <div class="mc-section-title"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="7" rx="1.5"/><rect x="3.5" y="13" width="17" height="7" rx="1.5"/><path d="M7.5 7.5h.01M7.5 16.5h.01"/></svg>Server Logs</div>
-                <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin-bottom:16px;">Timestamped log of log-ins, log-outs, and the functions used by Admins and Trainees on this page.</p>
-                <div class="admin-tile" style="cursor:pointer;" onclick="openServerLogs()" onkeydown="if(event.key==='Enter')openServerLogs()" tabindex="0" role="button">
-                    <h4>Server Logs</h4>
-                    <p style="font-size:15px;color:var(--navy);font-weight:800;margin:0;">Click to view the full activity record &rarr;</p>
-                </div>
-            </div>
-
             <!-- ACTIVITY LOGS -->
             <div class="mc-pane" id="admin-dash-activity-logs">
                 <div class="mc-section-title"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18"/></svg>Activity Logs</div>
                 <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin-bottom:16px;">Audit trail of activity and lecture uploads and gradings (by admins) and submissions (by trainees), each timestamped as it happens: 🧑‍🏫 admins on their own, then the trainees in one table (click a section to open or close it). Shows the latest 100; a search looks through all of them.</p>
                 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;">
                     <input type="text" id="activity-logs-search" oninput="activityLogsSearchSoon()" placeholder="Search name, username or activity title" autocomplete="off" style="flex:1;min-width:220px;max-width:460px;padding:12px 14px;border:1.5px solid #94a3b8;border-radius:8px;font-size:16px;font-weight:600;color:#0f1b4d;outline:none;">
-                    <div class="pa-toolbar" style="margin:0;"><button class="btn-primary" onclick="renderActivityLogs()">↻ Refresh</button><button class="btn-ghost" onclick="paExpandAll(true, 'activity-logs-list')">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false, 'activity-logs-list')">Collapse all</button></div>
+                    <div class="pa-toolbar" style="margin:0;"><button class="btn-primary" onclick="renderActivityLogs()">↻ Refresh</button><button class="btn-primary" onclick="openServerLogs()" title="Every sign-in, sign-out and function used, with its time">Server Logs</button><button class="btn-ghost" onclick="paExpandAll(true, 'activity-logs-list')">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false, 'activity-logs-list')">Collapse all</button></div>
                 </div>
                 <div id="activity-logs-list">
                 </div>
@@ -972,7 +957,6 @@
     <script src="portal.js?v=20261218"></script>
     <script src="/mc-directory.js"></script>
     <script src="/people-access.js"></script>
-    <script src="/online-activity.js"></script>
     <script src="/grades-report.js"></script>
     <script src="/unlocks-admin.js"></script>
     <script src="/finance-admin.js"></script>
@@ -982,10 +966,11 @@
 // /core.html#master, #registrations, #users, #access, #access-requests, #people, #monitoring, #announce and #site-lock (🔒 Site Lock & Admin Password) (📢 Broadcast & Ping) open Master Control (the admin screen, not the trainee workspace) on that tab:
 // the admin bar's System Management menu (portal-nav.js) uses them.
 (function go() {
-    // (no #name: the dashboard. #access-control, #growth and #system: the dashboard, at that group. #finance-monitor: Finance, on that tab)
+    // (no #name: the dashboard. #members (or #access-control), #messages, #growth and #system: the dashboard, at that group. #finance-monitor: Finance, on that tab)
     const asked = (location.hash || '').replace('#', '') || 'master';
     const want = asked.startsWith('finance') && !(typeof PortalNav !== 'undefined' && PortalNav.isMasterView()) ? 'master' : asked.replace(/^finance-.*/, 'finance');
-    const tabs = { master: 'overview', 'access-control': 'overview', growth: 'overview', system: 'overview', finance: 'finance', registrations: 'registrations', users: 'users', access: 'program-access', 'access-requests': 'program-access', people: 'program-access', monitoring: 'monitoring', announce: 'announce', 'site-lock': 'access' };
+    if (asked === 'monitoring') { location.replace('/live.html'); return; }   // (Who's Online is part of Member Monitoring now)
+    const tabs = { master: 'overview', members: 'overview', messages: 'overview', 'access-control': 'overview', growth: 'overview', system: 'overview', finance: 'finance', registrations: 'registrations', users: 'users', access: 'program-access', 'access-requests': 'program-access', people: 'program-access', 'activity-logs': 'activity-logs', announce: 'announce', 'site-lock': 'access' };
     if (!go.on) { go.on = true; window.addEventListener('hashchange', go); }   // a link to another panel, pressed while already here
     const show = () => document.documentElement.classList.remove('mc-opening');
     if (!tabs[want]) { show(); return; }
@@ -993,7 +978,7 @@
         if (typeof openAdminDashboard !== 'function' || typeof showAdminDashTab !== 'function' || !document.getElementById('admin-dash-' + tabs[want])) return false;
         openAdminDashboard();
         if (want === 'finance' && window.openFinance) window.openFinance(asked.slice(8) || 'overview'); else showAdminDashTab(tabs[want]);
-        if (['access-control', 'growth', 'system'].includes(want)) setTimeout(() => { const el = document.getElementById(want === 'access-control' ? 'ov-g-access' : 'ov-g-' + want); if (el) el.scrollIntoView({ block: 'start' }); }, 700);
+        if (['access-control', 'members', 'messages', 'growth', 'system'].includes(want)) setTimeout(() => { const el = document.getElementById(want === 'access-control' ? 'ov-g-members' : 'ov-g-' + want); if (el) el.scrollIntoView({ block: 'start' }); }, 700);
         // 🙋 Access Requests and 🔑 Program Access are one panel: #access-requests opens it at the requests, as the admin menu's entry does
         if (want === 'access-requests') setTimeout(() => { const el = document.getElementById('access-requests-list'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start' }); }, 900);
         return true;

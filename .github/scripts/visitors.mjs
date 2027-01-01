@@ -28,7 +28,7 @@ INSERT INTO users VALUES ('1','ann','ann@x.example','Approved','Trainee'), ('2',
 const stmt = (q) => { let a = []; const o = { bind: (...x) => { a = x.map((y) => y === undefined ? null : typeof y === 'boolean' ? Number(y) : y); return o; },
     run: async () => { const r = sql.prepare(q).run(...a); return { meta: { changes: Number(r.changes), last_row_id: Number(r.lastInsertRowid) } }; },
     first: async () => sql.prepare(q).get(...a) || null, all: async () => ({ results: sql.prepare(q).all(...a) }) }; return o; };
-const env = { DB: { prepare: stmt }, TRAINING_DB: { prepare: stmt }, SESSION_SECRET: 'test-secret' };
+const env = { DB: { prepare: stmt }, TRAINING_DB: { prepare: stmt, batch: async (l) => { const out = []; for (const q of l) out.push(await q.run()); return out; } }, SESSION_SECRET: 'test-secret' };
 const mailed = [];
 globalThis.fetch = async (url, init) => { mailed.push(JSON.parse(init.body)); return new Response('{"ErrorCode":0,"MessageID":"m"}', { status: 200 }); };
 
@@ -114,5 +114,37 @@ for (const f of every.filter((f) => !ADMIN.includes(f) && !OTHER.includes(f))) {
 }
 check(['visitors.html', 'core.html', 'growth.html'].every((f) => !read(f).includes('visit.js"')), `every page counts its visitors (${every.length - ADMIN.length - OTHER.length} pages); the admin pages do not`);
 check(/\|visitors\|/.test(read('functions/_middleware.js')) && read('functions/_growth-seo.js').includes("'/visitors'"), 'the dashboard is an admin page, kept out of search');
+// ---- 🧭 journeys: where each visit stopped (functions/_journeys.js, api/journey.js)
+const journey = await load('api/journey.js'), J = await load('_journeys.js');
+const id = (n) => 'page-view-' + String(n).padStart(6, '0'), go = (n, pv, path, acts = [], more = {}, h, who) => call(journey, who || null, 'POST', '/api/journey', { pv: id(pv), visit: 'visit-' + sid(n), sid: 'j' + sid(n), path, src: 'facebook.com', phone: true, secs: 20, depth: 50, sections: 1, acts, ...more }, h);
+const pv = () => sql.prepare(`SELECT COUNT(*) AS n FROM visitor_pages`).get().n;
+await go(1, 1, '/', [[0, 2, 'section', 'Every niche'], [1, 5, 'press', 'Free Suites']]); await go(1, 2, '/trainee-login');                                        // sent to sign in, no account
+await go(2, 3, '/registration', [[0, 3, 'field', 'Email'], [1, 9, 'field', 'Password']]);                                                                        // quit at the password
+await go(3, 4, '/registration', [[0, 3, 'field', 'Username'], [1, 9, 'send', 'Create'], [2, 10, 'error', 'That username is already taken.']]);                    // refused
+await go(4, 5, '/registration', [[0, 3, 'field', 'Email'], [1, 9, 'send', 'Create']]); sql.prepare(`INSERT INTO funnel_events (sid, step, src, day) VALUES (?, 'registered', 'x', date('now'))`).run('j' + sid(4));
+await go(4, 6, '/programs', [], {}, {}, ann); await go(4, 7, '/decks/deck', [[0, 0, 'lesson', 'Lesson 1'], [1, 4, 'press', 'Next slide']], {}, {}, ann);                     // the whole way
+await go(5, 8, '/', [], { secs: 3 }); await go(6, 9, '/programs', [], {}, {}, ann);                                                                              // gone in 3 seconds; a member from before
+const n0 = pv(); await go(7, 20, '/', [], {}, { 'User-Agent': 'Googlebot/2.1' }); await go(7, 21, '/', [], {}, {}, boss); await go(7, 22, '/core.html');
+check(n0 === 9 && pv() === 9, 'journeys: a bot, an administrator and an admin page are not kept');
+check((await go(7, 23, '/', [], {}, { Origin: 'https://evil.example' })).status === 403 && (await go(7, 'x'.repeat(99), '/')).status === 400, 'journeys: another site and a bad id are refused');
+await go(1, 1, '/', [[1, 5, 'press', 'Free Suites'], [2, 30, 'press', 'Mail me: someone@x.example or +63 917 123 4567']], { secs: 41, depth: 90 });
+let row = sql.prepare(`SELECT * FROM visitor_pages WHERE pv = ?`).get(id(1));
+check(pv() === 9 && row.secs === 41 && row.depth === 90 && sql.prepare(`SELECT COUNT(*) AS n FROM visitor_acts WHERE pv = ?`).get(id(1)).n === 3, 'journeys: a page sent again is updated, and nothing counts twice');
+check(!/someone|917/.test(JSON.stringify(sql.prepare(`SELECT * FROM visitor_acts`).all())), 'journeys: an email address or a phone number is never kept');
+await go(99, 1, '/', [], { secs: 7000 }); check(sql.prepare(`SELECT secs FROM visitor_pages WHERE pv = ?`).get(id(1)).secs === 41, 'journeys: another browser cannot write over a page');
+check(!sql.prepare(`SELECT 1 FROM visitor_acts WHERE pv = ? AND kind = 'press'`).get(id(7)) && !/"ann"/.test(JSON.stringify(sql.prepare(`SELECT * FROM visitor_pages`).all())), 'journeys: once signed in, only the lesson opened is kept, never who it was or what they press');
+check((await call(journey, null, 'GET', '/api/journey')).status === 401 && (await call(journey, boss, 'GET', '/api/journey')).status === 403, 'journeys: only the Master Account reads them');
+let rep = (await call(journey, master, 'GET', '/api/journey?days=7')).body.report; const at = Object.fromEntries(rep.steps.map((s) => [s.step, s.count]));
+check(JSON.stringify(at) === '{"visit":5,"opened":3,"began":3,"sent":2,"joined":1,"hub":1,"lesson":1}' && rep.members === 1, 'journeys: each step counts people once; someone who had an account before is left out ' + JSON.stringify(at));
+check(rep.loginOnly === 1 && rep.bounced === 1 && rep.fields.length === 1 && rep.fields[0].what === 'Password' && rep.errors[0].what === 'That username is already taken.' && rep.errors[0].later === 0, 'journeys: the sign-in detour, the last box reached and the message that refused them');
+check(rep.findings.some((f) => /sign-in page/.test(f.title)) && rep.findings.some((f) => /Password/.test(f.why)) && rep.findings.some((f) => /already taken/.test(f.why)), 'journeys: and it says so in words');
+let list = (await call(journey, master, 'GET', '/api/journey?view=visits&filter=form')).body.visits;
+check(list.length === 2 && !('sid' in list[0]) && (await call(journey, master, 'GET', '/api/journey?view=visits&filter=joined')).body.visits.length === 1 && (await call(journey, master, 'GET', '/api/journey?view=visits')).body.visits.length === 6, 'journeys: the visits, by where they stopped, without the browser\'s id');
+const walk = (await call(journey, master, 'GET', '/api/journey?view=visit&id=visit-' + sid(4))).body.pages;
+check(walk.map((x) => x.path).join() === '/registration,/programs,/decks' && walk[0].acts.map((x) => x.kind).join() === 'field,send', 'journeys: one visit, page by page, in order');
+sql.prepare(`UPDATE visitor_pages SET day = '2026-01-01' WHERE pv = ?`).run(id(1)); await J.dropOldJourneys(env.TRAINING_DB);
+check(pv() === 8 && !sql.prepare(`SELECT 1 FROM visitor_acts WHERE pv = ?`).get(id(1)), 'journeys: old ones are deleted');
+check(J.findings({ steps: rep.steps.map((s) => ({ ...s, count: Math.min(s.count, 2) })), ends: [], fields: [], errors: [], devices: [] }).length === 0, 'journeys: two visitors are never called a pattern');
+
 console.log(failed ? `\n${failed} check(s) FAILED` : '\nAll visitor and lead checks passed.');
 process.exit(failed ? 1 : 0);

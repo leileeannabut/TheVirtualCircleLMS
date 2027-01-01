@@ -12,6 +12,7 @@ import { ensureGrowthTables } from './_growth.js';
 import { ensureFunnelTables } from './api/funnel.js';
 import { sendTransactionalEmail, mailProvider, NOT_SET_UP } from './_email.js';
 import { notifyAddress } from './_payment-notify.js';
+import { journeyReport } from './_journeys.js';
 
 export const KEEP_DAYS = 400;
 let ok = false;
@@ -93,9 +94,12 @@ export async function runVisitorDigest(env, base) {
     const day = dayBefore(manilaDay(), 1), r = await visitReport(db, day, day), before = await visitReport(db, dayBefore(day, 1), dayBefore(day, 1));
     if (!r.visitors && !r.leads) return { status: 'ok', note: `No visitors or leads on ${day}, so no summary was sent.` };
     const fresh = await all(db.prepare(`SELECT first_name, email, kind, page, note FROM growth_leads WHERE ${LEAD_DAY} = ? ORDER BY id DESC LIMIT 25`).bind(day));
+    // 🧭 the week's biggest reasons people stop (one day is too few to say)
+    let stops = []; try { stops = (await journeyReport(db, dayBefore(day, 6), day)).findings.slice(0, 3); } catch (e) { /* the summary goes out without them */ }
     const text = [`${day} (Manila time)`, '', `Visitors: ${r.visitors} (the day before: ${before.visitors})`, `Page views: ${r.views}`,
         `New leads: ${r.leads}${r.leads ? ` (${r.vaLeads} VA, ${r.clientLeads} client)` : ''}`,
         '', 'Top pages', ...r.pages.filter((p) => p.visitors).slice(0, 8).map((p) => `- ${p.name}: ${p.visitors} visitor${p.visitors === 1 ? '' : 's'}${p.leads ? `, ${p.leads} lead${p.leads === 1 ? '' : 's'}` : ''}`),
+        ...(stops.length ? ['', 'Where visitors stop (last 7 days)', ...stops.map((f) => `- ${f.title}. ${f.why} ${f.fix}`)] : []),
         ...(fresh.length ? ['', 'New leads', ...fresh.map((l) => `- ${l.kind === 'client' ? 'Client' : 'VA'}: ${l.first_name || 'No name'}, ${l.email}${l.page ? `, from ${pageName(l.page)}` : ''}${l.note ? `\n  "${String(l.note).replace(/\s+/g, ' ').slice(0, 200)}"` : ''}`)] : []),
         ...(base ? ['', 'Open the dashboard:', base + '/visitors.html'] : [])].join('\n');
     const sent = await sendTransactionalEmail(env, { to: notifyAddress(env), tag: 'visitor-digest', log: { kind: 'visitor-digest', ref: day }, text,

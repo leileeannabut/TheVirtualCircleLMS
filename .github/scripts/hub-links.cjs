@@ -1,8 +1,7 @@
 // Training Hub (programs.html): the things that look like links are links.
 //   1. every "Contact us" button opens an email to the bootcamp (a real link, with a subject, reachable by keyboard),
 //      and the address is written nowhere except in those links
-//   2. "Open slides" in the lessons pop-up shows the slides (they were clipped out of sight), and a lesson's title in
-//      the Hub's list opens that lesson
+//   2. a Suite's card drops its lessons open, a lesson's card drops open too, and its Start button shows the slides
 //   3. the "online" dot pulses without redrawing the page (transform and opacity only)
 // Usage: node .github/scripts/hub-links.cjs   (from the repository root; needs `npm i playwright`)
 const { chromium } = require('playwright');
@@ -42,7 +41,7 @@ const KEYS = [...new Set([...src.slice(src.indexOf('const TOPIC_GROUPS')).split(
 const topics = KEYS.map((k, i) => ({ id: i + 1, key: k, name: k, description: '', sort_order: i, payment_url: '' }));
 const deckIndex = JSON.parse(fs.readFileSync(path.join(ROOT, 'decks/data/index.json'), 'utf8'));
 const withLessons = KEYS.filter(k => deckIndex.some(d => d.track === k));
-const PAUSED = KEYS.find(k => k !== 'STANDARD TRAINING' && k !== withLessons[0]) || KEYS[1];
+const PAUSED = 'LIEN NEGOTIATION';   // (a paid Suite: a free one is never paused)
 let session = null;
 function api(method, p) {
     if (method !== 'GET') return { success: true };
@@ -76,7 +75,7 @@ const server = http.createServer((req, res) => {
         page.on('pageerror', e => check(false, `page error on programs.html: ${e.message}`));
         page.on('dialog', d => d.dismiss().catch(() => {}));
         await page.goto(base + '/programs.html', { waitUntil: 'load' });
-        await page.waitForSelector('#tp-detail', { timeout: 15000 }); await page.waitForTimeout(1200);
+        await page.waitForSelector('#idx-topics .sc', { timeout: 15000 }); await page.waitForTimeout(1200);
         return { ctx, page };
     }
 
@@ -128,21 +127,14 @@ const server = http.createServer((req, res) => {
             return r;
         };
         const good = (d) => d.page && d.slides && /Back to Training Hub/.test(d.back || '') && d.href === '/programs.html' && d.backHome;
-        if (await rows.count() > 1) {
-            const slug = await rows.nth(1).getAttribute('data-slug');
-            await rows.nth(1).click();
-            const d = await lessonPage(slug);
-            check(good(d), `${vp.width}px: pressing a lesson's title opens that lesson's page, with Back to Training Hub (${JSON.stringify(d)})`);
-            await page.waitForFunction(() => window.VCLessons && typeof pickTraining === 'function');
-            await page.evaluate((k) => pickTraining(k), key); await page.waitForTimeout(500);
-        }
-        await page.locator('#tp-detail .tp-actions .tp-btn.gold').first().click();   // Read the lessons
-        await page.waitForSelector('#vl-sheet .vl-card', { timeout: 8000 });
-        const closed = await page.evaluate(() => [...document.querySelectorAll('#vl-sheet .vl-card')].map(c => Math.round(c.getBoundingClientRect().height)));
-        check(Math.min(...closed) >= 50, `${vp.width}px: the lesson rows keep their height in a long list (${closed.slice(0, 6).join(', ')})`);
-        await page.locator('#vl-sheet .vl-card-head').first().click();
-        const d = await lessonPage();
-        check(good(d), `${vp.width}px: "Open slides" opens the lesson's page, with Back to Training Hub (${JSON.stringify(d)})`);
+        const slug = await rows.nth(1).getAttribute('data-slug'), start = page.locator(`.lc[data-lesson="${slug}"] .lc-acts .tp-btn.gold`);
+        await rows.nth(1).click(); await start.click();
+        let d = await lessonPage(slug);
+        check(good(d), `${vp.width}px: a lesson's Start button opens that lesson's page, with Back to Training Hub (${JSON.stringify(d)})`);
+        await page.waitForSelector('#idx-topics .sc'); await page.evaluate((k) => pickTraining(k), key);   // (this check clears the remembered Suite on every load)
+        await page.locator('#tp-detail .tp-actions .tp-btn.gold').first().click();
+        d = await lessonPage();
+        check(good(d), `${vp.width}px: the Suite's main button opens its next lesson, with Back to Training Hub (${JSON.stringify(d)})`);
         await ctx.close();
     }
 

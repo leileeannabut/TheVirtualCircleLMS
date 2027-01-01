@@ -7,8 +7,10 @@
 //   POST { action: 'SEND', text, lesson?, page? }  → { messages (new), thread }  (the bot answers in the same call unless a
 //                                          person has the chat; lesson: the deck they're on, for the tutor, only if unlocked)
 //   POST { action: 'HUMAN', text? }      → asks for a person (handoff)
+//   POST { action: 'BOT' }               → back to the assistant, while no person has joined yet
 //   POST { action: 'NEW' }               → closes their thread and starts a fresh one
 // Admins (the Chat Inbox):
+//   GET  ?view=waiting                   → { waiting, unread }  (the counts on the admin dashboard; two small queries)
 //   GET  ?view=inbox                     → { threads: [{ id, username, name, status, needs_human, agent, last, unread, updated_at }] }
 //   GET  ?view=inbox&thread=<id>&since=<id> → { thread, messages, record (the learner's record, as the bot sees it) }
 //   POST { action: 'TAKE_OVER' | 'HAND_BACK' | 'CLOSE', thread }    POST { action: 'REPLY', thread, text } (takes it over too)
@@ -34,6 +36,10 @@ export const MAX_TEXT = 1000, MSG_LIMIT = 20, BOT_DAILY = 120, CHAT_EMAIL_MINUTE
 const noCache = { 'Cache-Control': 'no-store' };
 // a question about paying (not about a price): straight to a person, without asking the AI
 export const PAYMENT_RE = /\b(how (do|can|should) i pay|where (do|can|should) i (pay|send)|pay(ing)? (by|with|through|via|using)|send (the |my )?payment|account (number|no)|gcash (number|no|qr)|qr ?code|refund|reference (number|no)|receipt|i (already )?paid|nag ?bayad|magbayad|paano (mag)?bayad|bayaran|wrong amount|double (paid|payment|charged)|fake payment|payment (problem|issue|failed|pending|not))\b/i;
+// On a lesson, "refund", "receipt" or "QR code" is usually the lesson's own subject (Bookkeeping, E-commerce, Customer Support):
+// there only a question about the learner's OWN payment goes to a person.
+export const OWN_PAYMENT_RE = /\b(how (do|can|should) i pay|where (do|can|should) i (pay|send)|i (already |have |just )*(paid|pay|sent)|i'?ve (already |just )*paid|my (\w+ )?(payment|receipt|refund|reference|gcash|gotyme)|refund me|(want|get|need|like) (a|my) refund|(your|the) (gcash|account) (number|no|qr)|nag ?bayad|magbayad|paano (mag)?bayad|bayaran|double (paid|payment|charged))\b/i;
+export const isPaymentQuestion = (text, onLesson) => PAYMENT_RE.test(text) && (!onLesson || OWN_PAYMENT_RE.test(text));
 export const HUMAN_RE = /\b(talk|speak|chat) (to|with) (a |an )?(person|human|agent|admin|someone|staff|lei)\b|\b(real person|human please|customer service|live agent)\b/i;
 export const HANDOFF_NOTE = 'I\'ve passed this to our team. A person from The Virtual Circle will reply right here in this chat, usually within the day, and you\'ll see it when you open the chat.';
 
@@ -134,6 +140,19 @@ async function lessonContent(env, request, session, slug) {
         return parts.join('\n').slice(0, LESSON_CHARS);
     } catch (e) { return null; }
 }
+// The assistant's answer as { reply, handoff, reason }. An answer cut off at the length limit, or with words around its JSON, still
+// gives its sentence: the learner never sees raw JSON.
+export function readAnswer(raw) {
+    const s = String(raw || '').trim().replace(/^```(json)?\s*/i, '').replace(/```\s*$/, ''), a = s.indexOf('{'), b = s.lastIndexOf('}');
+    if (a >= 0 && b > a) try { const o = JSON.parse(s.slice(a, b + 1)); if (o && typeof o === 'object') return o; } catch (e) { /* read it by hand */ }
+    const m = /"reply"\s*:\s*"((?:[^"\\]|\\.)*)/s.exec(s);
+    if (m) {
+        let reply = m[1];
+        try { reply = JSON.parse('"' + reply.replace(/\r?\n/g, '\\n').replace(/\t/g, '\\t') + '"'); } catch (e) { reply = reply.replace(/\\n/g, '\n').replace(/\\(.)/g, '$1'); }
+        return { reply, handoff: /"handoff"\s*:\s*true/.test(s), reason: (/"reason"\s*:\s*"([^"]*)"/.exec(s) || [])[1] };
+    }
+    return { reply: a === 0 ? '' : s.slice(0, 2000), handoff: false };
+}
 async function botAnswer(env, request, session, thread, lesson) {
     const db = env.TRAINING_DB;
     const { results: hist } = await db.prepare(`SELECT role, text FROM chat_messages WHERE thread_id = ? AND role IN ('user', 'bot', 'admin') ORDER BY id DESC LIMIT ?`).bind(thread.id, HISTORY).all();
@@ -143,8 +162,7 @@ async function botAnswer(env, request, session, thread, lesson) {
         content ? 'LESSON CONTENT (the lesson the learner has open; tutor from this):\n' + content : 'LESSON CONTENT: none (the learner is not on a lesson page, or it is locked for them).'].join('\n\n');
     const r = await runAi(db, env, { module: 'portal', user: session.username, system, messages, json: true, maxTokens: 700, review: false });
     if (r.status !== 200) return { reply: 'Sorry, I can\'t answer right now. Try again in a minute, or tap "Talk to a person" and our team will reply here.', handoff: false, failed: true };
-    let out = null;
-    try { let t = String(r.body.text || '').trim().replace(/^```json\s*/i, '').replace(/^```\s*/, '').replace(/```\s*$/, ''); const i = t.indexOf('{'); out = JSON.parse(i > 0 ? t.slice(i) : t); } catch (e) { out = { reply: String(r.body.text || '').slice(0, 2000), handoff: false }; }
+    const out = readAnswer(r.body.text);
     return { reply: clip(out.reply, 3000) || 'Could you say that another way?', handoff: !!out.handoff, reason: clip(out.reason, 200) };
 }
 
@@ -182,7 +200,8 @@ export async function learnerGet(env, session, url) {
         AND EXISTS (SELECT 1 FROM chat_messages m WHERE m.thread_id = t.id AND m.role = 'admin' AND (m.id > t.learner_seen OR m.created_at > datetime('now', '-1 day'))) AND t.id = (SELECT MAX(id) FROM chat_threads WHERE username = t.username) LIMIT 1`).bind(session.username).first();
     if (!t) return json({ success: true, thread: null, messages: [] }, 200, noCache);
     const since = Math.max(0, parseInt(url.searchParams.get('since'), 10) || 0);
-    const { results } = await db.prepare(`SELECT id, role, text, author, created_at FROM chat_messages WHERE thread_id = ? AND id > ? ORDER BY id LIMIT 200`).bind(t.id, since).all();
+    // the newest 200, in order (the oldest 200 would hide the latest replies of a long chat)
+    const results = ((await db.prepare(`SELECT id, role, text, author, created_at FROM chat_messages WHERE thread_id = ? AND id > ? ORDER BY id DESC LIMIT 200`).bind(t.id, since).all()).results || []).reverse();
     const last = (results || []).length ? results[results.length - 1].id : since;
     const unread = (await db.prepare(`SELECT COUNT(*) AS n FROM chat_messages WHERE thread_id = ? AND role = 'admin' AND id > ?`).bind(t.id, t.learner_seen).first()).n;
     if (url.searchParams.get('seen') === '1' && last > t.learner_seen) await db.prepare(`UPDATE chat_threads SET learner_seen = ? WHERE id = ?`).bind(last, t.id).run();
@@ -194,6 +213,15 @@ async function learnerPost(env, request, session, body) {
         await db.prepare(`UPDATE chat_threads SET status = 'closed' WHERE username = ? AND status != 'closed'`).bind(session.username).run();
         const t = await openThread(db, session.username);
         return json({ success: true, thread: pub(t), messages: [] });
+    }
+    if (action === 'BOT') {   // nobody has joined yet: the learner can go on with the assistant meanwhile
+        let t = await openThread(db, session.username, false);
+        if (!t || t.status !== 'human') return json({ success: true, thread: pub(t), messages: [] });
+        const back = await db.prepare(`UPDATE chat_threads SET status = 'bot', needs_human = 0 WHERE id = ? AND status = 'human' AND agent IS NULL`).bind(t.id).run();
+        if (!back.meta.changes) return json({ success: true, thread: pub(await openThread(db, session.username, false)), messages: [] });   // someone joined just now
+        const m = await addMsg(db, t, 'system', 'You\'re back with the assistant. Our team still has your message and can reply here. Tap "Talk to a person" any time.');
+        t = await openThread(db, session.username, false);
+        return json({ success: true, thread: pub(t), messages: [m] });
     }
     const text = clip(body.text, MAX_TEXT);
     if (action === 'SEND' && !text) return json({ success: false, error: 'Type a message first.' }, 400);
@@ -208,7 +236,7 @@ async function learnerPost(env, request, session, body) {
         if (!t.agent) await tellTeam(env, request, t, session.username, text, false);
         return json({ success: true, thread: pub(t), messages: out });
     }
-    const wantsHuman = action === 'HUMAN' || HUMAN_RE.test(text), payment = PAYMENT_RE.test(text);
+    const wantsHuman = action === 'HUMAN' || HUMAN_RE.test(text), payment = isPaymentQuestion(text, !!lesson);
     if (wantsHuman || payment) {
         await handoff(env, request, t, session.username, wantsHuman ? 'Asked for a person' : 'A question about paying', text || '(asked for a person)');
         out.push(await addMsg(db, t, 'bot', (payment && !wantsHuman ? 'Payments are handled by our team directly, so I won\'t guess on that. ' : '') + HANDOFF_NOTE));
@@ -255,6 +283,11 @@ async function inboxPost(env, session, body) {
     const t = await db.prepare(`SELECT * FROM chat_threads WHERE id = ?`).bind(id).first();
     if (!t) return json({ success: false, error: 'No such chat.' }, 404);
     const me = session.fullName || session.username, out = [];
+    // a closed chat the learner has since replaced: an answer here would never be seen
+    if (t.status === 'closed' && ['TAKE_OVER', 'REPLY', 'HAND_BACK'].includes(action)) {
+        const now = await openThread(db, t.username, false);
+        if (now) return json({ success: false, error: 'This chat is closed and they have a newer one open. Answer them there.', newer: now.id }, 409);
+    }
     const take = async () => {
         if (t.agent === session.username && t.status === 'human') return;
         await db.prepare(`UPDATE chat_threads SET status = 'human', agent = ?, agent_name = ? WHERE id = ?`).bind(session.username, me, id).run();
@@ -286,6 +319,12 @@ export async function onRequestGet({ request, env }) {
     try {
         await ensureChatTables(env.TRAINING_DB);
         const url = new URL(request.url), s = auth.session;
+        if (url.searchParams.get('view') === 'waiting') {
+            if (s.userType !== 'Admin') return json({ success: false, error: 'The Chat Inbox is for the team.' }, 403, noCache);
+            const w = await env.TRAINING_DB.prepare(`SELECT COUNT(*) AS n FROM chat_threads WHERE status = 'human' AND agent IS NULL`).first();
+            const u = await env.TRAINING_DB.prepare(`SELECT COUNT(*) AS n FROM chat_threads t WHERE t.status = 'human' AND t.agent IS NOT NULL AND EXISTS (SELECT 1 FROM chat_messages m WHERE m.thread_id = t.id AND m.role = 'user' AND m.id > t.admin_seen)`).first();
+            return json({ success: true, waiting: Number(w.n) || 0, unread: Number(u.n) || 0 }, 200, noCache);
+        }
         if (url.searchParams.get('view') === 'inbox') return s.userType === 'Admin' ? inboxGet(env, url) : json({ success: false, error: 'The Chat Inbox is for the team.' }, 403, noCache);
         if (s.userType !== 'Trainee') return json({ success: true, thread: null, messages: [], team: true }, 200, noCache);
         return learnerGet(env, s, url);

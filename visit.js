@@ -23,6 +23,17 @@
             body: JSON.stringify({ path: location.pathname, sid: F.sid(), src: F.src() }) }).catch(() => {});
     } catch (e) { /* never in the way */ }
 
+    // 🧭 how far this visit gets, and where it stops (journey.js); and a line that says so, at the foot of the page
+    if (!('quiet' in me.dataset)) {
+        const j = document.createElement('script'); j.src = '/journey.js'; document.head.appendChild(j);
+        const note = () => {   // (after load: some pages' footer is made by portal-nav.js)
+            const all = document.querySelectorAll('footer'), foot = all[all.length - 1]; if (!foot) return;
+            const p = document.createElement('p'); p.style.cssText = 'margin:8px 0 0;font-size:13px;line-height:1.5;font-weight:500';
+            p.textContent = 'To improve this site we record, without your name, the pages and buttons people use here. Never what you type.'; foot.appendChild(p);
+        };
+        if (document.readyState === 'complete') note(); else addEventListener('load', note);
+    }
+
     const form = me.dataset.form || '', popup = 'popup' in me.dataset ? me.dataset.popup || form : '', before = me.dataset.before || 'footer';
     const signedIn = () => { for (const s of ['sessionStorage', 'localStorage']) { try { const v = window[s].getItem('TVC_SESSION_V1'); if (v && v !== 'null') return true; } catch (e) { /* blocked */ } } return false; };
     const LEFT = 'tvc_lead_done', SEEN = 'tvc_lead_seen', DAYS = 14;

@@ -139,5 +139,30 @@ r = await call(ann, 'POST', { action: 'SEND', text: 'one more' });
 check(r.status === 429, `more than ${chat.MSG_LIMIT} messages in 10 minutes are refused`);
 check(chat.PAYMENT_RE.test('how do I pay?') && chat.PAYMENT_RE.test('I already paid but it is locked') && !chat.PAYMENT_RE.test('how much is the CM Suite?'), 'paying questions go to a person; a price question doesn\'t');
 
+// on a lesson about payments, the lesson's own words stay with the tutor; the learner's own payment still goes to a person
+check(!chat.isPaymentQuestion('What is a refund request in this lesson?', true) && chat.isPaymentQuestion('I already paid but it is locked', true) && chat.isPaymentQuestion('how do I pay?', true) && chat.isPaymentQuestion('refund please', false), 'on a lesson, only their own payment goes to a person');
+// an answer cut off, or wrapped in words, is never shown as raw JSON
+check(chat.readAnswer('```json\n{"reply":"Hi","handoff":false}\n```').reply === 'Hi' && chat.readAnswer('{"reply":"Line one\\nand mo').reply === 'Line one\nand mo' && chat.readAnswer('Plain words').reply === 'Plain words' && chat.readAnswer('{"rep').reply === '', 'a cut-off or wrapped answer still reads as a sentence');
+// waiting counts for the dashboard, and back to the assistant while nobody has joined
+sql.prepare(`DELETE FROM chat_messages WHERE text = 'spam'`).run();
+const waiting = async () => (await call(lei, 'GET', null, '?view=waiting')).body.waiting, w0 = await waiting();
+r = await call(bob, 'POST', { action: 'HUMAN' }); const bobs = r.body.thread.id;
+check(await waiting() === w0 + 1 && (await call(bob, 'GET', null, '?view=waiting')).status === 403, 'the dashboard counts the chats waiting; a learner cannot ask');
+r = await call(bob, 'POST', { action: 'BOT' });
+check(r.body.thread.status === 'bot' && await waiting() === w0, 'nobody has joined: the learner goes back to the assistant');
+r = await call(bob, 'POST', { action: 'SEND', text: 'What does the Case Management Suite teach?' });
+check(r.body.messages.some((m) => m.role === 'bot'), 'and it answers again');
+await call(bob, 'POST', { action: 'HUMAN' }); await call(lei, 'POST', { action: 'TAKE_OVER', thread: bobs });
+r = await call(bob, 'POST', { action: 'BOT' });
+check(r.body.thread.status === 'human', 'once a person has joined, the chat stays with them');
+// an answer in a chat the learner has since replaced would never be seen
+await call(bob, 'POST', { action: 'NEW' });
+r = await call(lei, 'POST', { action: 'REPLY', thread: bobs, text: 'Hello?' });
+check(r.status === 409 && r.body.newer && r.body.newer !== bobs, 'a reply to a replaced chat points to the newer one');
+// a long chat shows its newest messages
+const cur = r.body.newer; for (let i = 0; i < 230; i++) sql.prepare(`INSERT INTO chat_messages (thread_id, role, text) VALUES (?, 'bot', ?)`).run(cur, 'm' + i);
+r = await call(bob, 'GET', null, '?since=0');
+check(r.body.messages.length === 200 && r.body.messages[199].text === 'm229', 'a long chat shows its newest 200 messages, in order');
+
 console.log(failed ? `\n${failed} failed` : '\nHelp Chat test passed (bot answers with the learner\'s own record and lessons, payment hand-offs, emails, take over and hand back, privacy, limits).');
 process.exit(failed ? 1 : 0);

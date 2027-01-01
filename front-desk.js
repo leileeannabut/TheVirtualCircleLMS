@@ -9,7 +9,7 @@
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const $ = (s) => document.querySelector(s);
     const CSS = `
-    body.fd-new:not(.fd-all) :is(#idx-free,#tp-refer,#practice-tools,#practice-tools + .sim-banner-row,#niche-tools,#niche-tools + .sim-banner-row){display:none!important}
+    body.fd-new:not(.fd-all) :is(#tp-refer,#practice-tools,#practice-tools + .sim-banner-row,#niche-tools,#niche-tools + .sim-banner-row){display:none!important}
     body.fd-new #idx-welcome:not([hidden]) ~ #idx-nudge{display:none!important}
     .fd-more,.fd-again{font:700 15px/1.2 var(--font-body,'Plus Jakarta Sans',sans-serif);min-height:44px;padding:11px 20px;border-radius:999px;cursor:pointer}
     .fd-more{display:none;margin:18px auto 6px;border:1.5px solid #0f1b4d;background:#fff;color:#0f1b4d}body.fd-new:not(.fd-all) .fd-more{display:block}

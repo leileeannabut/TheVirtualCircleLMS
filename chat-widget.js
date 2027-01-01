@@ -3,7 +3,8 @@
    anything it can't answer go to a person, who can take the chat over from the Chat Inbox (/chat-inbox.html); their replies
    show up here. Admins don't see this button (they answer from the Chat Inbox).
    Requests: none until the chat is opened; while a person has the chat, it checks for replies every 5 s when open and every
-   30 s when closed (for the unread badge); otherwise the bot answers in the same request as the message. */
+   30 s when closed (for the unread badge); open with the bot, every 20 s (a person may step in). The bot answers in the same
+   request as the message. Check: .github/scripts/chat-ui.cjs. */
 (function () {
     'use strict';
     if (window.VCChat) return;
@@ -14,6 +15,9 @@
     const fmt = (s) => esc(s).replace(/(^|\s)(\/[a-z0-9\-/]+\.html)(?=[\s.,)]|$)/gi, '$1<a href="$2">$2</a>').replace(/\n/g, '<br>');
     const lesson = /^\/decks\/deck(\.html)?$/.test(path) ? (new URLSearchParams(location.search).get('d') || '').replace(/[^a-z0-9-]/g, '') : '';
     let box = null, thread = null, lastId = 0, open = false, timer = null, busy = false;
+    const queue = [];   // messages written while an answer is still on its way: sent next, in order
+    const HUMAN = 'TVC_CHAT_HUMAN';   // whose chat a person has (or has replied in): looked at on the next page, and the next visit
+    let me = '';
 
     function session() {
         try { if (typeof getSession === 'function') return getSession() || null; } catch (e) { /* app.js not here */ }
@@ -24,12 +28,10 @@
         if (s && s.userType) return s;
         // a simulator page already asks /api/me once (Sim.ready): wait for that answer instead of asking again
         try { if (typeof Sim !== "undefined" && Sim && Sim.ready) { const r = await Sim.ready; s = (r && r.userType) ? r : session(); return s && s.userType ? s : { userType: '' }; } } catch (e) { /* ask below */ }
-        try { const c = sessionStorage.getItem('TVC_CHAT_ME'); if (c) return JSON.parse(c); } catch (e) { /* none */ }
         try {
             const r = await fetch('/api/me', { credentials: 'include', cache: 'no-store' });
-            const d = r.ok ? await r.json() : null, u = d && d.success ? d.user : { userType: '' };
-            try { sessionStorage.setItem('TVC_CHAT_ME', JSON.stringify(u)); } catch (e) { /* private mode */ }
-            return u;
+            const d = r.ok ? await r.json() : null;
+            return d && d.success ? d.user : { userType: '' };
         } catch (e) { return null; }
     }
 
@@ -40,7 +42,7 @@
     #vcc-btn i{position:absolute;top:-4px;right:-2px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#b42318;color:#fff;font:800 11px/20px system-ui,sans-serif;font-style:normal;text-align:center}
     #vcc{position:fixed;right:18px;bottom:84px;z-index:2147480001;width:380px;max-width:calc(100vw - 24px);height:min(600px,calc(100vh - 110px));display:none;flex-direction:column;
       background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(15,27,77,.35);font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#0f1b4d}
-    #vcc.open{display:flex}
+    #vcc.open{display:flex}#vcc *{box-sizing:border-box}#vcc button:focus-visible,#vcc-btn:focus-visible{outline:3px solid #b8a5ff;outline-offset:2px}
     .vcc-top{display:flex;align-items:center;gap:10px;padding:14px 14px 12px;background:linear-gradient(135deg,#0f1b4d,#2545d3);color:#fff;border-bottom:3px solid #f5c451}
     .vcc-top img{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#fff}
     .vcc-top b{display:block;font-size:15px}.vcc-top small{display:block;font-size:12px;color:#d6dcff;font-weight:600}
@@ -54,6 +56,7 @@
     .vcc-m.admin{align-self:flex-start;background:#fff6cf;border:1px solid #f2d98a;border-bottom-left-radius:4px}
     .vcc-m small{display:block;font-size:11px;font-weight:800;color:#5b3fc4;margin-bottom:2px}
     .vcc-m.system{align-self:center;max-width:95%;background:none;color:#434d74;font-size:12px;font-weight:700;text-align:center;padding:2px 8px}
+    .vcc-m.fail{background:#fff;color:#0f1b4d;border:1.5px solid #b42318}.vcc-m.fail small{color:#b42318;margin:6px 0 0}.vcc-m.fail button{border:0;background:none;padding:0;font:inherit;color:#2545d3;text-decoration:underline;cursor:pointer}
     .vcc-typing{align-self:flex-start;font-size:12px;font-weight:700;color:#434d74}
     .vcc-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px;background:#fffcf0}
     .vcc-chips button{border:1.5px solid #d9d4f0;background:#fff;border-radius:999px;padding:7px 11px;font:700 12.5px 'Plus Jakarta Sans',system-ui,sans-serif;color:#0f1b4d;cursor:pointer}
@@ -61,10 +64,9 @@
     .vcc-in textarea{flex:1;resize:none;height:42px;max-height:120px;padding:10px 12px;border:1.5px solid #d9d4f0;border-radius:14px;font:600 14px 'Plus Jakarta Sans',system-ui,sans-serif;color:#0f1b4d}
     .vcc-in textarea:focus{outline:none;border-color:#2545d3}
     .vcc-in button{border:0;border-radius:14px;padding:0 14px;font:800 13px system-ui,sans-serif;background:#0f1b4d;color:#fff;cursor:pointer}
-    .vcc-in button:disabled{opacity:.5}
     .vcc-foot{padding:0 12px 10px;font-size:11px;color:#434d74;background:#fff;text-align:center}
     body.vcc-deck #vcc-btn{bottom:74px}body.vcc-deck #vcc{bottom:140px;height:min(560px,calc(100vh - 170px))}
-    @media (max-width:520px){#vcc{right:0;left:0;bottom:0;width:100%;max-width:100%;height:calc(100vh - 60px);border-radius:20px 20px 0 0}#vcc-btn{right:12px;bottom:12px}}`;
+    @media (max-width:520px){#vcc{right:0;left:0;bottom:0;width:100%;max-width:100%;height:calc(100vh - 60px);height:calc(100dvh - 60px);border-radius:20px 20px 0 0}.vcc-in textarea{font-size:16px}#vcc-btn{right:12px;bottom:12px}}`;
 
     function build() {
         const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
@@ -84,14 +86,19 @@
             const v = e.target.closest('[data-v]'); if (!v) return;
             e.preventDefault();
             if (v.dataset.v === 'close') toggle(false);
-            else if (v.dataset.v === 'new') { if (confirm('Start a new chat? This one is closed.')) post({ action: 'NEW' }, true); }
-            else if (v.dataset.v === 'human') post({ action: 'HUMAN', text: 'I\'d like to talk to a person, please.' });
+            else if (v.dataset.v === 'new') { if (confirm('Start a new chat? This one will be closed.')) post({ action: 'NEW' }, true); }
+            else if (v.dataset.v === 'human') send('I\'d like to talk to a person, please.', 'HUMAN');
+            else if (v.dataset.v === 'bot') post({ action: 'BOT' });
+            else if (v.dataset.v === 'retry') { const t = v.dataset.text, a = v.dataset.action; v.closest('.vcc-m').remove(); send(t, a); }
             else if (v.dataset.v === 'chip') send(v.dataset.text);
         });
-        box.querySelector('#vcc-f').onsubmit = (e) => { e.preventDefault(); const t = box.querySelector('#vcc-t'); const v = t.value.trim(); if (v) { t.value = ''; send(v); } };
-        box.querySelector('#vcc-t').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); box.querySelector('#vcc-f').requestSubmit(); } });
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) toggle(false); });
+        box.querySelector('#vcc-f').onsubmit = (e) => { e.preventDefault(); const t = box.querySelector('#vcc-t'); const v = t.value.trim(); if (v) { t.value = ''; grow(t); send(v); } };
+        box.querySelector('#vcc-t').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); box.querySelector('#vcc-f').requestSubmit(); } });
+        box.querySelector('#vcc-t').addEventListener('input', (e) => grow(e.target));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { toggle(false); document.getElementById('vcc-btn').focus(); } });
     }
+    function grow(t) { t.style.height = ''; if (t.scrollHeight > t.clientHeight) t.style.height = Math.min(120, t.scrollHeight + 3) + 'px'; }
+    function remember(on) { try { if (on) localStorage.setItem(HUMAN, me); else localStorage.removeItem(HUMAN); } catch (e) { /* private mode */ } }
     function status() {
         const el = box.querySelector('#vcc-st');
         el.textContent = thread && thread.status === 'closed' ? 'This chat is closed. Write again to start a new one.' : !thread || thread.status === 'bot' ? 'Your assistant · a person can join' : thread.agent ? `${thread.agent} from The Virtual Circle is here` : 'Waiting for a person from our team…';
@@ -99,20 +106,25 @@
         const empty = !box.querySelector('.vcc-m:not(.system):not(.hello)');
         const list = empty ? [lesson ? ['Explain this lesson simply', 'Explain the main ideas of this lesson simply, with an example.'] : null, lesson ? ['Quiz me on this lesson', 'Quiz me on this lesson, one question at a time.'] : null,
             ['What can I learn here?', 'What Suites are there, and what does each one teach?'], ['What have I unlocked?', 'What have I unlocked, and how am I doing so far?'], ['How do the Knowledge Checks work?', 'How do the Practicals and Knowledge Checks work?']].filter(Boolean) : [];
+        // waiting for a person nobody has joined yet: the assistant can still help meanwhile
+        if (thread && thread.status === 'human' && !thread.agent) { chips.innerHTML = '<button type="button" data-v="bot">Keep asking the assistant</button>'; return; }
         chips.innerHTML = list.map(([l, t]) => `<button type="button" data-v="chip" data-text="${esc(t)}">${esc(l)}</button>`).join('');
     }
     function add(msgs) {
-        const log = box.querySelector('#vcc-log');
+        const log = box.querySelector('#vcc-log'), atEnd = log.scrollHeight - log.scrollTop - log.clientHeight < 60;
+        let fresh = false;
         for (const m of msgs || []) {
             if (m.id && box.querySelector(`[data-id="${m.id}"]`)) continue;
             const d = document.createElement('div');
             d.className = 'vcc-m ' + (m.role === 'admin' ? 'admin' : m.role === 'user' ? 'user' : m.role === 'system' ? 'system' : 'bot');
             if (m.id) d.dataset.id = m.id;
             d.innerHTML = (m.role === 'admin' ? `<small>${esc(m.author || 'The Virtual Circle')}</small>` : m.role === 'bot' ? '<small>TVC Help</small>' : '') + fmt(m.text);
-            log.appendChild(d);
+            const typing = log.querySelector('.vcc-typing');
+            log.insertBefore(d, typing); fresh = true;
             if (m.id > lastId) lastId = m.id;
         }
-        log.scrollTop = log.scrollHeight;
+        // (a look for replies that found none leaves the page where the reader put it)
+        if (fresh && (atEnd || (msgs || []).some((m) => m.role === 'user'))) log.scrollTop = log.scrollHeight;
         status();
     }
     function hello() {
@@ -129,49 +141,62 @@
             const d = await r.json();
             if (!d.success) return;
             thread = d.thread;
-            if (open) add(d.messages); else { if (d.messages && d.messages.length) lastId = Math.max(lastId, ...d.messages.map((m) => m.id)); badge(d.unread); }
-            try { sessionStorage.setItem('TVC_CHAT_HUMAN', thread && thread.status === 'human' ? '1' : ''); } catch (e) { /* private mode */ }
-            schedule();
-        } catch (e) { /* try again later */ }
+            // closed: only the badge. What came in is NOT counted as shown (lastId stays), so opening the chat shows it
+            if (open) { const first = !lastId; add(d.messages); if (first) { const log = box.querySelector('#vcc-log'); log.scrollTop = log.scrollHeight; } } else badge(d.unread);
+            remember(!!thread && (thread.status === 'human' || d.unread > 0));
+        } catch (e) { /* the next look */ }
+        schedule();
     }
     function badge(n) { const b = document.getElementById('vcc-btn'); let i = b.querySelector('i'); if (n > 0) { if (!i) { i = document.createElement('i'); b.appendChild(i); } i.textContent = n; } else if (i) i.remove(); }
     function schedule() {
         clearTimeout(timer);
         const human = thread && thread.status === 'human';
-        if (!human || document.hidden) return;
-        timer = setTimeout(() => load(open), open ? 5000 : 30000);
+        if (document.hidden || (!human && !open)) return;
+        timer = setTimeout(() => load(open), !open ? 30000 : human ? 5000 : 20000);
     }
     async function post(body, reset) {
-        if (busy) return; busy = true;
-        const log = box.querySelector('#vcc-log'), btn = box.querySelector('#vcc-s');
-        btn.disabled = true;
+        if (busy) { queue.push([body, reset]); return; } busy = true;
+        const log = box.querySelector('#vcc-log');
         let typing = null;
-        if (body.action !== 'NEW' && (!thread || thread.status === 'bot')) { typing = document.createElement('div'); typing.className = 'vcc-typing'; typing.textContent = 'TVC Help is typing…'; log.appendChild(typing); log.scrollTop = log.scrollHeight; }
+        if (!['NEW', 'BOT'].includes(body.action) && (!thread || thread.status === 'bot')) { typing = document.createElement('div'); typing.className = 'vcc-typing'; typing.textContent = 'TVC Help is typing…'; log.appendChild(typing); log.scrollTop = log.scrollHeight; }
         try {
-            const r = await fetch('/api/chat', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ lesson: lesson || undefined, page: location.pathname }, body)) });
+            const r = await fetch('/api/chat', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ lesson: lesson || undefined, page: location.pathname }, body, { mine: undefined })) });
             const d = await r.json().catch(() => ({}));
             if (typing) typing.remove();
-            if (!r.ok || !d.success) { add([{ role: 'system', text: d.error || 'That didn\'t send. Please try again.' }]); return; }
+            if (!r.ok || !d.success) { notSent(body, r.status === 401 ? 'You were signed out. Sign in again, then send it.' : d.error || 'That didn\'t send.'); return; }
+            if (body.mine) body.mine.remove();   // (the saved copy takes its place)
             if (reset) { log.innerHTML = ''; lastId = 0; hello(); }
-            thread = d.thread; add(d.messages); schedule();
-        } catch (e) { if (typing) typing.remove(); add([{ role: 'system', text: 'You seem to be offline. Please try again.' }]); }
-        finally { busy = false; btn.disabled = false; }
+            thread = d.thread; add(d.messages); remember(!!thread && thread.status === 'human');
+        } catch (e) { if (typing) typing.remove(); notSent(body, 'You seem to be offline.'); }
+        finally { busy = false; schedule(); if (queue.length) post(...queue.shift()); }
     }
-    function send(text) { add([{ role: 'user', text, id: 0 }]); const last = box.querySelector('#vcc-log').lastElementChild; post({ action: 'SEND', text }).then(() => { if (last && !last.dataset.id) last.remove(); }); }
+    // what they wrote is never lost: it stays, marked, with Send again
+    function notSent(body, why) {
+        const d = body.mine;
+        if (!d) { add([{ role: 'system', text: why + ' Please try again.' }]); return; }
+        d.classList.add('fail');
+        d.insertAdjacentHTML('beforeend', `<small>${esc(why)} <button type="button" data-v="retry" data-action="${esc(body.action)}" data-text="${esc(body.text)}">Send again</button></small>`);
+        const log = box.querySelector('#vcc-log'); log.scrollTop = log.scrollHeight;
+    }
+    function send(text, action) {
+        add([{ role: 'user', text, id: 0 }]);
+        const mine = [...box.querySelectorAll('.vcc-m.user:not([data-id])')].pop();
+        post({ action: action || 'SEND', text, mine });
+    }
     function toggle(force) {
         open = force === undefined ? !open : force;
         box.classList.toggle('open', open);
         if (open) { hello(); badge(0); load(true); setTimeout(() => box.querySelector('#vcc-t').focus(), 50); } else schedule();
     }
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) schedule(); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else if (box && (open || (thread && thread.status === 'human'))) load(open); });
 
     async function start() {
         const u = await who();
         if (!u || u.userType !== 'Trainee') return;
-        build(); if (lesson) document.body.classList.add('vcc-deck'); status();
+        me = u.username || ''; build(); if (lesson) document.body.classList.add('vcc-deck'); status();
         // a chat a person has: check now for their replies (the badge)
-        let human = ''; try { human = sessionStorage.getItem('TVC_CHAT_HUMAN') || ''; } catch (e) { /* none */ }
-        if (human) load(false);
+        let human = null; try { human = localStorage.getItem(HUMAN); } catch (e) { /* none */ }
+        if (human !== null && human === me) load(false);
         window.VCChat = { open: () => toggle(true) };
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

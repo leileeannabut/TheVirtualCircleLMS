@@ -188,10 +188,14 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
         run: node .github/scripts/pending-note.cjs
-      - name: Lessons open on a phone (every lesson card shows whole, with its open button, and tapping one shows its slides)
+      - name: "Lessons: every Suite and lesson is a card that drops open, on a phone and a computer"
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
-        run: node .github/scripts/lessons-popup.cjs
+        run: node .github/scripts/lessons-cards.cjs
+      - name: "Help Chat in a browser: nothing typed is lost, replies show, the inbox keeps its draft"
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/chat-ui.cjs
       - name: Lesson slides fit (every slide of every lesson, in the player, with no text cut off)
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules

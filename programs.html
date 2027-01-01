@@ -401,41 +401,10 @@
     #dd-pop .dd-q { font-family: var(--font-display); font-size: 22px; color: var(--tvc-navy); }
     #dd-pop .dd-a { border-left-color: var(--tvc-gold); background: var(--tvc-butter); border-color: #f3dc8a; color: var(--tvc-ink); font-size: 16.5px; }
     #dd-pop .dd-deck { background: var(--tvc-lilac-soft); color: var(--tvc-purple); border-color: var(--tvc-line-strong); }
-    /* 💳 The Training Picker (renderPicker): dropdowns on the left, the chosen training in one panel; one screen, no scrolling. */
-
-    /* 🆓 Free banner (top of the page) and the Practice tools row (bottom) */
-    .free-banner { margin: 0 0 16px; padding: 14px 16px; border-radius: var(--r-lg, 16px); border: 1px solid var(--tvc-gold, #f5b915);
-        background: linear-gradient(135deg, #fff6cf, #fffcf0); box-shadow: var(--sh-1); }
-    .free-banner[hidden] { display: none; }
-    .free-banner-h { margin: 0 0 10px; font: 800 15px var(--font-display, inherit); color: var(--tvc-navy, #182a7a); }
-    .free-banner-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
-    .free-card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; text-align: left; cursor: pointer; font: inherit; color: var(--tvc-ink, #0f1b4d);
-        background: #fff; border: 1px solid var(--tvc-line, #e2dcf7); border-radius: var(--r-md, 12px); }
-    .free-card:hover, .free-card:focus-visible { border-color: var(--tvc-blue, #2545d3); outline: 0; box-shadow: var(--sh-2); }
-    .free-card b { display: block; font-size: 16px; color: var(--tvc-navy, #182a7a); }
-    .free-card small { color: var(--tvc-muted, #434d74); }
-    .free-card .fc-tx { flex: 1; min-width: 0; }
-    .free-badge { flex: none; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 900; letter-spacing: .08em;
-        background: var(--tvc-ok, #15803d); color: #fff; }
+    /* The Suites as cards, each dropping open its lessons, are styled in lessons.css. */
     .tools-h { margin: 26px 0 10px; font: 800 17px var(--font-display, inherit); color: var(--tvc-navy, #182a7a); }
     .tools-h span { display: block; margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--tvc-muted, #434d74); }
-    #idx-topics.tp { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 20px; align-items: stretch; margin-top: 14px; }
-    .tp-pick, .tp-detail { background: #fff; border: 1px solid var(--tvc-line, #e2dcf7); border-radius: var(--r-lg, 16px); box-shadow: var(--sh-1); }
-    .tp-pick { padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 14px; min-height: 0; overflow: auto; border-top: 3px solid var(--tvc-gold, #f5b915); }
     .tp-eyebrow { font-family: var(--font-mono, monospace); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--tvc-purple, #5b3fc4); }
-    .tp-h { margin: -6px 0 2px; font-family: var(--font-display, inherit); font-size: var(--fs-xl, 26px); font-weight: 700; letter-spacing: -.02em; color: var(--tvc-ink, #0f1b4d); }
-    .tp-field { display: flex; flex-direction: column; gap: 6px; }
-    .tp-field > span { font-size: var(--fs-sm, 14.5px); font-weight: 800; color: var(--tvc-navy, #182a7a); }
-    .tp-select { width: 100%; font: inherit; font-size: 15.5px; font-weight: 600; color: var(--tvc-ink, #0f1b4d); padding: 12px 40px 12px 14px; border-radius: var(--r-md, 12px);
-        border: 1.5px solid var(--tvc-line-strong, #c9bff0); background: var(--tvc-cream, #fffcf0) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23182a7a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;
-        appearance: none; -webkit-appearance: none; cursor: pointer; }
-    .tp-select:focus-visible { outline: none; box-shadow: var(--ring); border-color: var(--tvc-blue, #2545d3); }
-    .tp-select:not([value=""]):has(option:checked:not([value=""])) { border-color: var(--tvc-blue, #2545d3); background-color: #fff; }
-    .tp-digest { margin-top: auto; display: flex !important; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 14px 16px !important; border-radius: var(--r-md, 12px) !important;
-        border: 1px solid var(--tvc-line, #e2dcf7) !important; background: var(--tvc-grad-lilac, #f6f3ff) !important; cursor: pointer; font: inherit; color: var(--tvc-ink, #0f1b4d) !important; }
-    .tp-digest .dd-t { font-weight: 800; font-size: var(--fs-sm, 14.5px); }
-    .tp-digest .dd-c { font-weight: 800; font-size: 13px; padding: 6px 12px; border-radius: 999px; background: var(--tvc-ink, #0f1b4d); color: var(--tvc-gold-text, #ffd24d); }
-    .tp-detail { position: relative; padding: 0; min-height: 0; overflow: auto; display: flex; flex-direction: column; }
     .tp-head { display: flex; align-items: center; gap: 18px; padding: 26px 30px; background: var(--tvc-grad-hero, #0f1b4d); border-radius: var(--r-lg, 16px) var(--r-lg, 16px) 0 0; border-bottom: 2px solid var(--tvc-gold, #f5b915); }
     .idx-welcome { display: flex; align-items: flex-start; gap: 14px; margin: 0 0 16px; padding: 20px 24px; border-radius: var(--r-lg, 16px); background: var(--tvc-grad-hero, #0f1b4d); border-bottom: 3px solid var(--tvc-gold, #f5b915); color: #fff; }
     .idx-welcome[hidden] { display: none; }
@@ -476,21 +445,8 @@
     .tp-btn:focus-visible { outline: none; box-shadow: var(--ring); }
     a.tp-btn.tvc-contact { cursor: pointer; text-decoration: none; }   /* "Contact us" looks as it did, and now opens an email */
     a.tp-btn.tvc-contact:hover { text-decoration: underline; }
-    .tp-lessons { margin: 24px 30px 0; padding-top: 18px; border-top: 1px solid var(--tvc-line, #e2dcf7); }
+    .tp-lessons { margin: 20px 30px 0; padding-top: 18px; border-top: 1px solid var(--tvc-line, #e2dcf7); }
     .tp-sub { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--tvc-navy, #182a7a); margin-bottom: 10px; }
-    .tp-lessons button.tp-lo { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: var(--tvc-blue, #2545d3); text-align: left; cursor: pointer; border-radius: 4px; text-decoration: underline; text-underline-offset: 3px; }
-    .tp-lessons button.tp-lo:hover { color: var(--tvc-navy, #182a7a); }
-    .tp-lessons button.tp-lo:focus-visible { outline: 2px solid var(--tvc-blue, #2545d3); outline-offset: 2px; }
-    .tp-lessons ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px 18px; counter-reset: l; }
-    .tp-lessons li { counter-increment: l; display: flex; gap: 10px; align-items: baseline; font-size: 15px; font-weight: 600; color: var(--tvc-text, #16214f); }
-    .tp-lessons li::before { content: counter(l, decimal-leading-zero); font-family: var(--font-mono, monospace); font-size: 12px; font-weight: 600; color: var(--tvc-gold-deep, #b98100); }
-    .tp-lessons li.lk { color: var(--tvc-muted, #434d74); }
-    .tp-lessons li.more::before { content: ''; }
-    .tp-ll { grid-template-columns: 1fr !important; gap: 0 !important; max-height: none; overflow: visible; padding-right: 4px !important; }
-    .tp-ll li { align-items: center !important; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--tvc-line, #e2dcf7); }
-    .tp-ll li:last-child { border-bottom: 0; }
-    .tp-lt { flex: 1; min-width: 0; }
-    .tp-ll li.lk .tp-lt::after { content: ' 🔒'; font-size: 12px; }
     .tp-ls { font-size: 12px; font-weight: 800; color: var(--tvc-muted, #434d74); flex-shrink: 0; }
     .tp-ls.ok { color: #127a52; }
     .tp-btn.sm { padding: 9px 14px; font-size: 13px; }
@@ -508,25 +464,19 @@
     .tp-admin > div { display: flex; gap: 10px; }
     .tp-admin input { flex: 1; min-width: 0; font: inherit; font-size: 15px; padding: 11px 14px; border-radius: var(--r-md, 12px); border: 1.5px solid var(--tvc-line-strong, #c9bff0); background: var(--tvc-cream, #fffcf0); }
     .tp-admin input:focus-visible { outline: none; box-shadow: var(--ring); }
-    .tp-empty { margin: 40px; font-weight: 700; color: var(--tvc-muted, #434d74); }
     .tp-detail > :last-child:not(.tp-admin) { margin-bottom: 26px; }
-    /* With the free banner above and the tools below, the Suites keep their full height and the page scrolls (it was locked to one screen). */
-    @media (min-width: 1001px) and (min-height: 700px) {
-        body:has(#idx-topics.tp) { height: auto; min-height: 100vh; overflow: visible; }
-        #idx-topics.tp { flex: 1 0 auto; }
-        #idx-topics.tp .tp-pick { overflow: visible; }
-    }
+    body:has(#idx-topics.tp) { height: auto; min-height: 100vh; overflow: visible; }   /* the page scrolls: every Suite is on it */
+    #idx-topics.tp { flex: 1 0 auto; display: block; overflow: visible; }
     @media (max-width: 1000px) {
-        #idx-topics.tp { grid-template-columns: 1fr; }
         .tp-head { padding: 20px; gap: 14px; flex-wrap: wrap; }
         .tp-note, .tp-actions, .tp-lessons { margin-left: 20px; margin-right: 20px; }
         .tp-admin { margin: 0 20px; }
         .tp-emblem { width: 52px; height: 52px; }
     }
 </style>
-<link rel="stylesheet" href="/lessons.css?v=20261218">
+<link rel="stylesheet" href="/lessons.css?v=20270101">
 <script src="/decks/practice-tools.js?v=20261221" defer></script>
-<script src="/lessons.js?v=20261221" defer></script>
+<script src="/lessons.js?v=20270101"></script>
 <script src="/checkout.js" defer></script>
 <script src="/facilitated.js" defer></script>
 <script src="/niche.js" defer></script>
@@ -589,7 +539,6 @@
         <div class="idx-welcome-tx"><h2 id="idx-welcome-h"></h2><p id="idx-welcome-p"></p><a class="idx-go" id="idx-go" hidden></a></div>
         <button type="button" class="idx-welcome-x" id="idx-welcome-x" aria-label="Close the welcome">✕</button>
     </div>
-    <div id="idx-free" class="free-banner" hidden></div>
     <!-- 🗨 the way into the community chat (community-chat.html): shown to anyone signed in, with how many messages are new to them -->
     <a class="idx-room" id="idx-room" href="/community-chat.html" hidden><span><b>Community Chat</b> <span id="idx-room-p">Talk with other trainees and our trainers</span></span><i>Open</i></a>
     <div id="idx-queue-wrap"></div>
@@ -948,7 +897,7 @@
                 go.hidden = false;
             } else if (c) p.textContent = 'You passed every Knowledge Check in this Suite. Press Help to ask for your certificate, or pick your next Suite below.';
             MY_NICHE = d.niche || null;
-            if (document.getElementById('tp-detail')) renderPickDetail(window.__pickSession || session0());
+            redrawPicker();
             const tx = document.querySelector('#idx-welcome .idx-welcome-tx');
             if (window.VCNiche && tx) { VCNiche.path(tx, MY_NICHE); const b = tx.querySelector('[data-nf="change"]'); if (b) b.onclick = () => VCFrontDesk.choose(); }
             // 🛎 the Front Desk (front-desk.js): the welcome video, and a calmer page until the first lesson is opened
@@ -960,7 +909,7 @@
     async function nicheChosen(track, slug) {
         if (track) { __pick = track; try { localStorage.setItem('tvc_pick', track); } catch (e) { /* this visit only */ } }
         if (__ul && slug) { __ul.lessons = __ul.lessons || {}; __ul.lessons[slug] = 'Approved'; }
-        const g = document.getElementById('idx-topics'); if (g && g.classList.contains('tp')) renderPicker(window.__pickSession || session0(), g);
+        redrawPicker();
         await loadMyPath();
     }
     async function trySample(track) {
@@ -1125,13 +1074,13 @@
         window.__pickSession = session;
         renderPicker(session, grid);
     }
-    // 💳 The Training Picker: every training and playbook in a dropdown (one per group), and the chosen one in a single panel beside
-    // it, so the whole Training Hub is one screen. A Suite paid online (PayMongo) unlocks by itself as soon as the payment is
-    // confirmed (functions/api/paymongo.js); a payment by typed reference or by the old payment link is checked by hand; free ones are open. Its lessons are written out on lesson cards (lessons.js), and
+    // 💳 The Suites: every one is a card on the page, in its group. Pressing a card drops it open under its row (#tp-detail): what it costs
+    // or how to open it, and its lessons, each a card of its own that drops open too (lessons.js). A Suite paid online (PayMongo) unlocks by itself as soon as the payment is
+    // confirmed (functions/api/paymongo.js); a payment by typed reference or by the old payment link is checked by hand; free ones are open. 
     // the server keeps a locked training's lessons closed too (functions/_paywall.js).
     const FREE_TRACKS = ['VA FOUNDATIONS', 'FREE UPSKILL PROGRAMS'];   // 🆓 whole Suites that are free (functions/_paywall.js FREE_TRACKS); other Suites keep a free lesson (index.json "free")
-    let __pick = null;
-    try { __pick = localStorage.getItem('tvc_pick') || null; } catch (e) { /* no storage: start on the first training */ }
+    let __pick = null, __find = '';   // the Suite dropped open (or none), and what is typed in the search
+    try { __pick = localStorage.getItem('tvc_pick') || null; } catch (e) { /* no storage: every card starts closed */ }
     // a link to one Suite (/programs.html?suite=AGENTIC%20AI, from the landing page) opens on it, and is remembered past the sign-in
     const linkedSuite = new URLSearchParams(location.search).get('suite');
     if (linkedSuite && PROGRAM_NAMES[linkedSuite]) { __pick = linkedSuite; try { localStorage.setItem('tvc_pick', __pick); } catch (e) { /* this visit only */ } }
@@ -1219,17 +1168,18 @@
             <div class="tp-suite-act">${st === 'pending' ? '<span class="tp-btn off sm">Payment being confirmed</span>'
                 : `${url ? `<a class="tp-btn gold sm" href="${escapeHtml(url)}" target="_blank" rel="noopener">Pay in full &rarr;</a>` : `<a class="tp-btn off sm tvc-contact" href="${contactHref('Full Suite: how do I pay?')}">Contact us</a>`}<a class="tp-btn ghost sm" href="${contactHref('I have paid for the Full Suite')}">Already paid? Tell us</a>`}</div></div>`;
     }
-    // 🆓 the free Suites, as a banner at the top of the page with a FREE badge (trainees skip the slides, so make the free ones easy to find)
-    function renderFreeBanner(session, all) {
-        const box = document.getElementById('idx-free'); if (!box) return;
-        const free = FREE_TRACKS.map(k => all.find(t => t.key === k)).filter(Boolean);
-        if (!free.length) { box.hidden = true; return; }
-        box.hidden = false;
-        box.innerHTML = '<h2 class="free-banner-h">Start here, it\'s free</h2><div class="free-banner-row">' + free.map(t => {
-            const n = (TRACK_DECKS[t.key] || []).length;
-            return `<button type="button" class="free-card" onclick="pickTraining('${escapeJs(t.key)}'); document.getElementById('tp-detail').scrollIntoView({behavior:'smooth', block:'start'})">
-                <span class="free-badge">FREE</span><span class="fc-tx"><b>${escapeHtml(t.name)}</b><small>${n ? n + ' lesson' + (n > 1 ? 's' : '') + ' · ' : ''}free for every trainee</small></span><span aria-hidden="true">&rarr;</span></button>`;
-        }).join('') + '</div>';
+    // a Suite's card: its picture, name, how many lessons, and whether it is open to them (or how far they have got)
+    function suiteTile(session, t) {
+        const s = pickerState(session, t), decks = TRACK_DECKS[t.key] || [], look = TRACK_LOOK[t.key], on = t.key === __pick;
+        const passed = decks.filter(d => MY_PATH[d.slug] && MY_PATH[d.slug].passed).length, started = decks.some(d => MY_PATH[d.slug]);
+        const label = s.free ? 'Free' : s.isPublic ? '' : s.isAdmin ? '' : s.st === 'passed' ? 'Completed' : s.unlocked ? 'Unlocked' : s.st === 'pending' ? 'Pending' : s.st.startsWith('suspended') ? 'Paused' : decks.some(d => lessonStatus(d.slug) === 'approved') ? '1 lesson free' : 'Locked';
+        const n = decks.length ? (passed ? `${passed} of ${decks.length} passed` : `${decks.length} lesson${decks.length > 1 ? 's' : ''}${started ? ' · started' : ''}`) : s.isPublic ? 'Sign in to see its lessons' : SSO_PROGRAMS.includes(t.key) ? 'Program' : 'Coming soon';
+        return `<button type="button" class="sc${on ? ' on' : ''}" id="sc-${escapeHtml(t.key.replace(/[^A-Z0-9]+/gi, '-'))}" data-key="${escapeHtml(t.key)}" data-find="${escapeHtml((t.name + ' ' + decks.map(d => d.title).join(' ')).toLowerCase())}" aria-expanded="${on}"${on ? ' aria-controls="tp-detail"' : ''} style="--tk:${look ? escapeHtml(look[1]) : '#2545d3'}">
+            <span class="sc-e" aria-hidden="true">${look ? emblem(look[0]) : '📘'}</span>
+            <span class="sc-t"><b>${escapeHtml(t.name)}</b><small>${n}</small></span>
+            <span class="sc-v" aria-hidden="true"></span>
+            ${label ? `<span class="sc-c ${s.free ? 'open' : label === '1 lesson free' ? 'free' : s.tone}">${label}</span>` : ''}
+            ${passed ? `<i class="sc-p" style="--w:${Math.round(passed / decks.length * 100)}%"></i>` : ''}</button>`;
     }
     function renderPicker(session, grid) {
         const all = orderedTopics().filter(t => !HIDDEN_TRACKS.includes(t.key) && !PORTAL_TOOLS[t.key]);
@@ -1239,37 +1189,61 @@
         const rest = all.filter(t => !used.has(t.key));
         if (rest.length) groups.push({ title: 'More Training & Resources', items: rest });
         const live = groups.filter(g => g.items.length);
-        const keys = live.flatMap(g => g.items.map(t => t.key));
-        if (!keys.includes(__pick)) __pick = keys[0] || null;
-        const optText = (t) => { const s = pickerState(session, t); const n = (TRACK_DECKS[t.key] || []).length;
-            return `${t.name}${n ? ` · ${n} lesson${n > 1 ? 's' : ''}` : ''}${s.free ? ' · FREE' : s.isPublic || s.isAdmin ? '' : s.unlocked ? ' · Unlocked' : s.st === 'pending' ? ' · Pending' : ' · Locked'}`; };
+        if (!live.some(g => g.items.some(t => t.key === __pick))) __pick = null;
+        // drawn again while someone is using it (their unlocks arrived, a payment was confirmed): the keyboard stays where it was
+        const was = grid.contains(document.activeElement) ? document.activeElement : null, at = was && (was.id ? '#' + CSS.escape(was.id) : was.dataset.slug ? `[data-slug="${was.dataset.slug}"]` : ''), sel = was && was.id === 'tp-find' ? was.selectionStart : null;
+        const count = live.reduce((n, g) => n + g.items.length, 0);
         grid.className = 'tp';
         grid.innerHTML = `
-            <aside class="tp-pick" aria-label="Choose a training">
-                <div class="tp-eyebrow">Suites &amp; mastery</div>
-                <h2 class="tp-h">Choose what to learn</h2>
-                ${live.map((g, i) => `<label class="tp-field"><span>${escapeHtml(g.title)}</span>
-                    <select class="tp-select" data-group="${i}" onchange="pickTraining(this.value)">
-                        <option value="">Choose a Suite…</option>
-                        ${g.items.map(t => `<option value="${escapeHtml(t.key)}"${t.key === __pick ? ' selected' : ''}>${escapeHtml(optText(t))}</option>`).join('')}
-                    </select></label>`).join('')}
-                ${suiteCard(session)}
-                <div id="tp-refer"></div>
+            <div class="tp-bar"><div><div class="tp-eyebrow">${count} Suites</div><h2 class="tp-h">Choose what to learn</h2><p>Press a Suite to see its lessons. Press a lesson to see what is inside.</p></div>
+                <label class="tp-search"><span class="lc-sr">Find a Suite or lesson</span><input type="search" id="tp-find" placeholder="Find a Suite or lesson…" autocomplete="off" value="${escapeHtml(__find)}"></label></div>
+            <div class="tp-side">${suiteCard(session)}
                 <button type="button" class="tp-digest dd-open" onclick="openDailyDigest()" aria-haspopup="dialog" title="Today's flash card: one a day, a few minutes of the legal industry">
-                    <span class="dd-t">Your Daily Digest</span><span class="dd-c">Open</span></button>
-            </aside>
-            <section class="tp-detail" id="tp-detail" aria-live="polite"></section>`;
-        renderFreeBanner(session, all);
-        renderPickDetail(session);
+                    <span class="dd-t">Your Daily Digest<small>One flash card a day</small></span><span class="dd-c">Open</span></button></div>
+            <div id="tp-refer"></div>
+            ${live.map(g => `<section class="sg"><h3 class="sg-h">${escapeHtml(g.title)}</h3><div class="sg-grid">${g.items.map(t => suiteTile(session, t)).join('')}</div></section>`).join('')}
+            <p class="tp-none" id="tp-none" role="status" hidden>No Suite or lesson matches that. Try another word.</p>`;
+        placeDetail(session);
+        findSuites();
+        if (at) { const el = grid.querySelector(at); if (el) { el.focus({ preventScroll: true }); if (sel != null) try { el.setSelectionRange(sel, sel); } catch (e) { /* not a text box */ } } }
         if (linkedSuite === __pick && !__moved) showPicked();
         loadUnlocks(session);
         // 🤝 Refer & earn (promo.js), once the trainee's own prices are in
         if (__ul && window.VCPromo && session && session.userType === 'Trainee') VCPromo.mount(document.getElementById('tp-refer'));
     }
+    const redrawPicker = () => { const g = document.getElementById('idx-topics'); if (g && g.classList.contains('tp')) renderPicker(window.__pickSession || session0(), g); };
+    // the opened Suite's panel, under its own card (the grid gives it the full width, below the card's row)
+    function placeDetail(session) {
+        const old = document.getElementById('tp-detail'); if (old) old.remove();
+        document.querySelectorAll('#idx-topics .sc').forEach(b => { const on = b.dataset.key === __pick; b.classList.toggle('on', on); b.setAttribute('aria-expanded', String(on)); if (on) b.setAttribute('aria-controls', 'tp-detail'); else b.removeAttribute('aria-controls');
+            if (on) b.insertAdjacentHTML('afterend', `<section class="tp-detail" id="tp-detail" aria-label="${escapeHtml(b.querySelector('b').textContent)}"></section>`); });
+        renderPickDetail(session);
+    }
+    // what is typed in the search: the Suites whose name or lessons have it
+    function findSuites() {
+        const q = __find.trim().toLowerCase(); let n = 0;
+        document.querySelectorAll('#idx-topics .sg').forEach(g => { let k = 0;
+            g.querySelectorAll('.sc').forEach(b => { const hit = !q || b.dataset.find.includes(q); b.hidden = !hit; if (hit) k++; });
+            g.hidden = !k; n += k; });
+        const d = document.getElementById('tp-detail'); if (d) d.hidden = !!(d.previousElementSibling && d.previousElementSibling.hidden);
+        const none = document.getElementById('tp-none'); if (none) none.hidden = n > 0;
+    }
+    document.addEventListener('input', e => { if (e.target.id === 'tp-find') { __find = e.target.value; findSuites(); } });
+    document.addEventListener('click', e => { const b = e.target.closest('#idx-topics .sc'); if (!b) return;
+        const q = __find; __find = ''; pickTraining(b.dataset.key === __pick ? null : b.dataset.key); __find = q; findSuites();   // (what is typed in the search stays)
+        const d = __pick && document.getElementById('tp-detail');   // (what dropped open is below the screen: bring its card to the top)
+        if (d && d.getBoundingClientRect().bottom > innerHeight) b.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+    // the lesson the big button goes to: the first one open to them that they have not passed yet
+    function nextLesson(decks, s) {
+        const mine = decks.filter(d => s.unlocked || lessonStatus(d.slug) === 'approved'); if (!mine.length) return '';
+        const d = mine.find(x => !(MY_PATH[x.slug] && MY_PATH[x.slug].passed)) || mine[0], n = decks.indexOf(d) + 1, p = MY_PATH[d.slug];
+        const word = p && p.passed ? 'Open the lessons again' : p ? `Continue lesson ${n}` : !s.unlocked ? 'Start the free lesson' : `Start lesson ${n}`;
+        return `<a class="tp-btn gold" href="/decks/deck.html?d=${encodeURIComponent(d.slug)}&amp;from=hub">${word} &rarr;</a>`;
+    }
     function renderPickDetail(session) {
         const box = document.getElementById('tp-detail'); if (!box) return;
         const t = __topicsCache.find(x => x.key === __pick);
-        if (!t) { box.innerHTML = '<p class="tp-empty">Choose a training on the left.</p>'; return; }
+        if (!t) return;
         const s = pickerState(session, t);
         const group = (TOPIC_GROUPS.find(g => g.keys.includes(t.key)) || {}).title || 'Training';
         const look = TRACK_LOOK[t.key];
@@ -1283,13 +1257,9 @@
         } else {
             const cert = __certs[t.key];
             if (cert) actions.push(`<a class="tp-btn gold" href="/certificate.html?code=${encodeURIComponent(cert)}" target="_blank" rel="noopener">🎓 View my certificate</a>`);
-            const mine = s.unlocked ? [] : decks.filter(d => lessonStatus(d.slug) === 'approved').map(d => d.slug);
-            window.__myLessons = mine;
-            if (decks.length) actions.push(s.unlocked
-                ? `<button type="button" class="tp-btn gold" onclick="VCLessons.open('${k}', '${name}')">Read the lessons &rarr;</button>`
-                : mine.length ? `<button type="button" class="tp-btn gold" onclick="VCLessons.open('${k}', '${name}', window.__myLessons)">${mine.every(x => isFreeLesson(x) || (MY_NICHE && MY_NICHE.slug === x)) ? 'Read the free lesson' : `Read my ${mine.length} open lesson${mine.length > 1 ? 's' : ''}`} &rarr;</button>`
-                : canSample(t.key) && !s.st.startsWith('suspended') ? `<button type="button" class="tp-btn gold" onclick="trySample('${k}')">Try lesson 1 free</button>`
-                : `<span class="tp-btn off" aria-disabled="true">Lessons locked</span>`);
+            if (decks.length) actions.push(nextLesson(decks, s)
+                || (canSample(t.key) && !s.st.startsWith('suspended') ? `<button type="button" class="tp-btn gold" onclick="trySample('${k}')">Try lesson 1 free</button>`
+                : `<span class="tp-btn off" aria-disabled="true">Lessons locked</span>`));
             if (built && !decks.length && s.unlocked && (s.isAdmin || s.suite || s.st === 'approved' || s.st === 'passed')) actions.push(`<a class="tp-btn blue" href="${programHref(t.key)}" target="_blank" rel="noopener">Enter program &rarr;</a>`);
             if (built && !decks.length && s.free && !s.isAdmin && s.st !== 'approved' && s.st !== 'passed' && !s.st.startsWith('suspended')) actions.push(`<button type="button" class="tp-btn blue" onclick="requestTopicAccess('${k}')">Join the program (free)</button>`);
             if (!s.unlocked && !s.free) {
@@ -1321,37 +1291,28 @@
             <p class="tp-note">${escapeHtml(note)}</p>
             <div class="tp-actions">${actions.join('')}</div>
             ${decks.length ? `<div class="tp-lessons"><div class="tp-sub">${decks.length} lesson${decks.length > 1 ? 's' : ''}${s.unlocked ? '' : ' · unlock the Suite to read them all'}</div>
-                <ol class="tp-ll">${decks.map(d => lessonRow(d, s)).join('')}</ol></div>` : ''}
+                <ol class="tp-ll">${decks.map((d, i) => lessonRow(d, s, i + 1)).join('')}</ol></div>` : ''}
             ${s.isAdmin ? `<form class="tp-admin" onsubmit="return savePaymentLink(event, '${k}')">
                 <label for="tp-pay">Payment link for this training <small>(Stripe Payment Link, PayPal, …)</small></label>
                 <div><input id="tp-pay" type="url" inputmode="url" placeholder="https://…" value="${escapeHtml(pay)}" maxlength="500"><button type="submit" class="tp-btn blue">Save</button></div>
             </form>` : ''}`;
+        if (window.VCLessons) VCLessons.redraw();
     }
-    // one lesson (day) in the detail panel: open, or locked until its Suite is paid for (payment is per Suite, never per day)
-    // A lesson the person may read is a button that opens it on its own card; a locked one (and every one for a visitor) stays plain text.
-    function lessonRow(d, s) {
-        const t = escapeHtml(d.title);
-        const go = `<button type="button" class="tp-lt tp-lo" data-slug="${escapeHtml(d.slug)}" onclick="openPickLesson(this.dataset.slug)" title="Open this lesson">${t}</button>`;
-        if (s.isPublic) return `<li><span class="tp-lt">${t}</span></li>`;
-        if (s.free) return `<li class="op">${go}${pathChip(d.slug) || '<span class="tp-ls ok">Free</span>'}</li>`;
-        if (s.isAdmin || s.unlocked) return `<li>${go}${pathChip(d.slug)}</li>`;
-        if (lessonStatus(d.slug) === 'approved') return `<li class="op">${go}${pathChip(d.slug) || '<span class="tp-ls ok">Free preview</span>'}</li>`;
-        return `<li class="lk"><span class="tp-lt">${t}</span></li>`;
-    }
-    function openPickLesson(slug) {
-        const t = __topicsCache.find(x => x.key === __pick);
-        if (!t || !window.VCLessons) return;
-        const mine = window.__myLessons || [];   // (set by the panel: the lessons open to someone who has not unlocked the whole Suite)
-        VCLessons.open(t.key, t.name, mine.length ? mine : undefined, slug);
+    // one lesson (day): a card that drops open (lessons.js), or a locked one until its Suite is paid for (payment is per Suite, never per day)
+    function lessonRow(d, s, n) {
+        const ok = !s.isPublic && (s.free || s.isAdmin || s.unlocked || lessonStatus(d.slug) === 'approved'), p = MY_PATH[d.slug];
+        return VCLessons.card(d, n || 1, { open: ok, passed: !!(p && p.passed), started: !!p, lock: s.isPublic ? 'Sign in to open this lesson' : 'Locked: unlock the Suite to open this lesson',
+            chip: !ok ? '' : pathChip(d.slug) || (s.free || s.isAdmin || s.unlocked ? '' : '<span class="tp-ls ok">Free preview</span>') });
     }
     // "Contact us" opens an email to the bootcamp, with the subject already filled in
     function contactHref(subject) { return 'mailto:thevirtualcirclevabootcamp@gmail.com?subject=' + encodeURIComponent(subject); }
+    // drops a Suite's card open (and closes the one that was); null closes it
     function pickTraining(key) {
-        if (!key) return;
-        __pick = key;
-        try { localStorage.setItem('tvc_pick', key); } catch (e) { /* remembered for this visit only */ }
-        document.querySelectorAll('.tp-select').forEach(s => { if (s.value !== key) s.value = ''; });
-        renderPickDetail(__liveSession || window.__pickSession || { userType: 'Public' });
+        __pick = key || null;
+        try { if (key) localStorage.setItem('tvc_pick', key); else localStorage.removeItem('tvc_pick'); } catch (e) { /* remembered for this visit only */ }
+        if (key && __find) { __find = ''; const q = document.getElementById('tp-find'); if (q) q.value = ''; }
+        placeDetail(__liveSession || window.__pickSession || session0());
+        findSuites();
     }
     async function savePaymentLink(ev, key) {
         ev.preventDefault();
@@ -1368,13 +1329,13 @@
 
     // The cards are grouped by practice area: everything personal injury is in one place.
     const TOPIC_GROUPS = [
-        { title: 'Start Here: VA Foundations', note: '', keys: ['VA FOUNDATIONS'] },   // the general beginner Suite, for any niche
+        { title: 'Start here: free for everyone', note: '', keys: ['VA FOUNDATIONS', 'FREE UPSKILL PROGRAMS'] },   // the two free Suites (FREE_TRACKS), for any niche
         { title: 'Personal Injury Mastery', note: '',
           keys: ['STANDARD TRAINING', 'LIEN NEGOTIATION', 'MEDSUM AND DEMAND', 'CM TRAINING', 'PROPERTY DAMAGE', 'HEALTH SUBRO', 'LIEN VERIFICATION', 'SETTLEMENTS CLOSING'] },
         { title: 'Cross-Practice Legal VA Mastery', note: '',
           keys: ['LITIGATION', 'MASS TORT', 'BUSINESS LAW', 'ESTATE PLANNING', 'FAMILY LAW', 'IMMIGRATION LAW', 'INTELLECTUAL PROPERTY LAW', 'REAL ESTATE LAW', 'LEMON LAW'] },
         { title: 'Multi-Niche Mastery', note: '',
-          keys: ['AGENTIC AI', 'EA  PA TRAINING-OUTSOURCED MANP', 'FREE UPSKILL PROGRAMS', 'CLIENT INTERVIEW PREP',
+          keys: ['AGENTIC AI', 'EA  PA TRAINING-OUTSOURCED MANP', 'CLIENT INTERVIEW PREP',
                  'FLASH CARDS', 'BOOKKEEPING', 'WEBSITE MANAGEMENT', 'SOCIAL MEDIA MANAGEMENT', 'LEAD GENERATION OUTREACH', 'AUTOMATION UPSKILL', 'CUSTOMER SUPPORT', 'ECOMMERCE', 'MEDICAL VA', 'RECRUITMENT AND HR'] }   // (📬 Your Daily Digest in Social Media Management's old place, the trainer's swap)
     ];
 

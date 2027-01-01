@@ -125,8 +125,8 @@ const PortalNav = {
         const back = backTo ? `<a class="pn-back${cls}" onclick="PortalNav.back('${backTo}')" title="Go back">← Back</a>` : '';
         return back + links.map(([id, href, label]) => `<a class="${active === id ? 'on' : ''}${cls}" href="${href}"${active === id ? ' aria-current="page"' : ''}>${label}</a>`).join('');
     },
-    // Every admin tool lives on ONE page, the Admin Dashboard (core.html), in four groups: Access Control, Growth, Finance and
-    // System Management. To add one, add a row to FEATURES in mc-directory.js.
+    // Every admin tool lives on ONE page, the Admin Dashboard (core.html), in four groups: Members, Messages & Support,
+    // Payments & Growth and System. To add one, add a row to FEATURES in mc-directory.js.
     // 🧭 Blueprint: the Platform Blueprint, then (for an admin) every program's and tool's own blueprint.
     // Those decks have no link of their own, so this menu is the only way in — and it lives on the
     // Virtual Circle Training Hub alone, never on the landing page. /api/launch opens each one signed in.
@@ -171,15 +171,17 @@ const PortalNav = {
     moreHtml(active) {
         const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
         const item = (id, href, icon, label, title) => `<a href="${href}"${active === id ? ' class="on" aria-current="page"' : ''} title="${esc(title)}">${PortalNav.icon(icon)}${label}</a>`;
-        const moreOn = active === 'decks' || active === 'referrals' || active === 'growth' || active === 'visitors' || active === 'chat';
+        const moreOn = active === 'decks' || active === 'referrals' || active === 'growth' || active === 'visitors' || active === 'chat' || active === 'live';
         const master = PortalNav.isMasterView();
-        return `<button type="button" class="pn-pill pn-more${moreOn ? ' on' : ''}" aria-haspopup="true" aria-expanded="false" onclick="PortalNav.toggleMenu(this, event)" title="Access Control, Growth, Finance, System Management, Training Decks, Switch view">More${PortalNav.icon('chevron-down', 'tvc-ico pn-caret')}</button>`
+        return `<button type="button" class="pn-pill pn-more${moreOn ? ' on' : ''}" aria-haspopup="true" aria-expanded="false" onclick="PortalNav.toggleMenu(this, event)" title="Members, Member Monitoring, Chat Inbox, Training Decks and more">More${PortalNav.icon('chevron-down', 'tvc-ico pn-caret')}</button>`
             + `<div class="pn-menu">`
-            + item('access', '/core.html#access-control', 'lock', 'Access Control', 'Log-ins, program access, accounts and the site lock')
+            + item('access', '/core.html#members', 'users', 'Members', 'Log-ins, accounts, what each member can open, and grades')
+            + item('live', '/live.html', 'eye', 'Member Monitoring', 'Who is online, and what each trainee did')
+            + item('chat', '/chat-inbox.html', 'message', 'Chat Inbox', 'Trainees and visitors who asked for a person')
             + (master ? item('visitors', '/visitors.html', 'chart', 'Visitors & Leads', 'How many people open each page, and who left their email (Master Account)')
                 + item('growth', '/growth.html', 'trend', 'Growth', 'Funnels, SEO, the Auto Marketer, follow-up emails and leads (Master Account)')
                 + item('finance', '/core.html#finance', 'landmark', 'Finance', 'Prices, payments, promos and the payment and email monitor (Master Account)') : '')
-            + item('system', '/core.html#system', 'sliders', 'System Management', 'Grades, who is online, broadcasts, the Chat Inbox, feedback and AI usage')
+            + item('system', '/core.html#system', 'sliders', 'System', 'The site lock, the logs and AI usage')
             + item('decks', '/decks/', 'slides', 'Training Decks', 'Every training deck, in The Virtual Circle look')
             + (PortalNav.traineeView() ? '' : PortalNav.switchBtn(''))
             + `</div>`;
@@ -203,7 +205,7 @@ const PortalNav = {
             + (PortalNav.isMain(backTo) ? '' : pill('home', '/index.html?stay=1', PortalNav.icon('home') + 'Main Portal', 'The Virtual Circle VA Bootcamp landing page'))
             + (opts.blueprintMenu ? PortalNav.blueprintMenuHtml(active, '/blueprint.html?track=admin')
                 : pill('orient', '/blueprint.html?track=admin', 'Blueprint', 'The Platform Blueprint: how the portal works, for screen sharing'))
-            + pill('sys', '/core.html#master', 'Admin Dashboard <b class="pn-reg-badge" id="idx-reg-badge"></b>', 'Every admin tool: Access Control, Growth, Finance and System Management')
+            + pill('sys', '/core.html#master', 'Admin Dashboard <b class="pn-reg-badge" id="idx-reg-badge"></b>', 'Every admin tool in one place')
             // (no Attendance pill: the bootcamp is self-paced, with no live batch sessions; /attendance.html stays, by URL)
             + PortalNav.moreHtml(active)
             + (tv ? switchBtn('pn-pill on') : '')

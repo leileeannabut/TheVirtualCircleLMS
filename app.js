@@ -316,7 +316,7 @@ function exitMasterControl() {
 }
 const MC_TAB_LABELS = {
     overview: 'Admin Dashboard — Overview', registrations: 'Admin Dashboard — Registrations',
-    users: 'Admin Dashboard — Users', monitoring: 'Admin Dashboard — Monitoring',
+    users: 'Admin Dashboard — Users',
     'activity-logs': 'Admin Dashboard — Activity Logs', announce: 'Admin Dashboard — Announcements & Alerts',
     finance: 'Admin Dashboard — Finance', access: 'Admin Dashboard — Access Control', 'program-access': 'Admin Dashboard — Program Access & Access Requests'
 };
@@ -332,7 +332,6 @@ function showAdminDashTab(tab) {
     if (tab === 'overview') { loadUsersDataOnce(); loadOverviewStatsOnce(); mcShared('badge', refreshAccessRequestBadge); }   // the Dashboard's counts: accounts, log-ins waiting, access requests waiting
     if (tab === 'registrations' || tab === 'users') loadUsersDataOnce();
     if (tab === 'activity-logs') renderActivityLogs();
-    if (tab === 'monitoring') loadMonitoringData();
 }
 
 // Overview's 6 top tiles and 3 site-status tiles were mostly decorative —
@@ -343,12 +342,13 @@ function showAdminDashTab(tab) {
 // off to be kept current by the existing Lock/Pause/Alert polling in
 // portal.js, since that's where the live data already lives.
 async function loadOverviewStats() {
-    try {
-        const res = await fetch('/api/activities', { credentials: 'include' });
+    try {   // 💬 Help Chat conversations waiting for a person: on the dashboard, and beside Chat Inbox in the menu
+        const res = await fetch('/api/chat?view=waiting', { credentials: 'include', cache: 'no-store' });
         const data = await res.json().catch(() => null);
         if (data && data.success) {
-            const el = document.getElementById('admin-stat-total-activities');
-            if (el) el.textContent = data.activities.filter(a => a.status === 'Published').length;
+            const n = Number(data.waiting) || 0, el = document.getElementById('admin-stat-chats'), side = document.getElementById('chat-wait-badge-side');
+            if (el) el.textContent = n;
+            if (side) side.textContent = n > 0 ? n : '';
         }
     } catch (e) { /* leave whatever was last shown */ }
 
@@ -368,10 +368,6 @@ async function loadOverviewStats() {
             const onlineEl = document.getElementById('admin-stat-online');
             const here = rows.filter(r => r.status === 'online').length;   // (the server says who is using a page right now: functions/_presence.js)
             if (onlineEl) onlineEl.textContent = here;
-
-            const approvedCount = __usersCache.filter(u => u.status === 'Approved').length;
-            const offlineEl = document.getElementById('admin-stat-offline');
-            if (offlineEl) offlineEl.textContent = Math.max(0, approvedCount - here);
         }
     } catch (e) { /* leave whatever was last shown */ }
 
@@ -593,83 +589,6 @@ async function renderActivityLogs() {
     } catch (e) {
         if (seq === __alSeq) container.innerHTML = '<p class="pa-empty" style="color:#b91c1c;">Network error loading activity logs.</p>';
     }
-}
-
-// =========================================================
-// MONITORING (Master Control: who's online right now)
-// GET /api/heartbeat returns a bare array with raw (snake_case) SQL
-// column names — unlike users.js, this endpoint does no camelCase
-// aliasing, so fields are read as full_name/batch_id/user_type/
-// current_case, not fullName/batchId/userType.
-// =========================================================
-// Same layout as Users and Program Access: the trainers online in a section of their own, then the trainees in
-// one retractable table by name. Each row says what the person is viewing and when their page last checked in:
-// a heartbeat older than the server's grace window (HEARTBEAT_GRACE_SECONDS in functions/_utils.js, 150 s) means the
-// tab was closed or went to sleep without logging out, so that row reads Away rather than Online.
-const MON_GRACE_SECONDS = 150;
-function monSecondsAgo(v) {
-    if (!v) return null;
-    const d = new Date(String(v).replace(' ', 'T') + (/[zZ]|[+-]\d\d:?\d\d$/.test(String(v)) ? '' : 'Z'));
-    return isNaN(d) ? null : Math.max(0, Math.round((Date.now() - d.getTime()) / 1000));
-}
-function monAgoText(s) {
-    if (s === null) return '—';
-    if (s < 60) return s + 's ago';
-    if (s < 3600) return Math.floor(s / 60) + ' min ago';
-    if (s < 86400) return Math.floor(s / 3600) + ' h ago';
-    return Math.floor(s / 86400) + ' d ago';
-}
-async function loadMonitoringData() {
-    const container = document.getElementById('monitoring-online-list');
-    if (!container) return;
-
-    try {
-        const res = await fetch('/api/heartbeat', { credentials: 'include' });
-        const rows = await res.json().catch(() => null);
-        if (!Array.isArray(rows)) {
-            container.innerHTML = '<p class="pa-empty">Failed to load online users.</p>';
-            return;
-        }
-        renderMonitoring(rows);
-    } catch (e) {
-        container.innerHTML = '<p class="pa-empty">Network error loading online users.</p>';
-    }
-}
-function renderMonitoring(rows) {
-    const container = document.getElementById('monitoring-online-list');
-    if (!container) return;
-    const toolbar = `<div class="pa-toolbar"><button class="btn-primary" onclick="loadMonitoringData()">↻ Refresh</button><a class="btn-primary" href="/live.html">See what trainees are doing</a><button class="btn-ghost" onclick="paExpandAll(true, 'monitoring-online-list')">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false, 'monitoring-online-list')">Collapse all</button></div>`;
-    if (rows.length === 0) { container.innerHTML = toolbar + '<p class="pa-empty">No one is currently online.</p>'; return; }
-
-    const isOpen = (key) => __paOpen.has(key) ? __paOpen.get(key) : true;
-    const byName = (a, b) => String(a.full_name || a.username).localeCompare(String(b.full_name || b.username));
-    const ago = r => r.ago == null ? monSecondsAgo(r.last_seen) : r.ago;
-    const live = r => r.status === 'online';
-    const trainers = rows.filter(r => r.user_type === 'Admin').sort(byName);
-    const trainees = rows.filter(r => r.user_type !== 'Admin').sort(byName);
-
-    const row = (r, isTrainer) => {
-        const s = ago(r), on = live(r);
-        return `<tr>
-            <td class="pa-who"><div class="pa-name">${escapeHtml(r.full_name || r.username)}</div></td>
-            <td>${escapeHtml(r.username)}</td>
-            <td>${r.label || r.current_case ? `<span class="pa-prog">${escapeHtml(r.label || r.current_case)}</span>${r.step ? `<div class="mc-sub">${escapeHtml(r.step)}</div>` : ''}` : '<span class="pa-none">Nothing recorded</span>'}</td>
-            <td><span class="mc-pill ${on ? 'approved' : 'pending'}">${on ? '● Online' : r.status === 'idle' ? 'Page open, not in use' : 'Away'}</span></td>
-            <td class="mc-sub" title="${escapeHtml(r.last_seen || '')} UTC">${monAgoText(s)}</td>
-        </tr>`;
-    };
-    const section = (key, title, cls, list, isTrainer) => {
-        const on = list.filter(live).length, away = list.length - on;
-        return `<details class="pa-batch ${cls}" data-key="${escapeHtml(key)}" ontoggle="paToggle(this)"${isOpen(key) ? ' open' : ''}>
-            <summary><span class="pa-caret" aria-hidden="true">▶</span><span class="pa-title">${escapeHtml(title)}</span>
-                ${on ? `<span class="pa-chip ok">${on} online</span>` : ''}${away ? `<span class="pa-chip warn">${away} away</span>` : ''}</summary>
-            <div class="mc-table-wrap pa-table-wrap"><table class="mc-table pa-table">
-                <thead><tr><th style="width:24%;">${isTrainer ? 'Admin' : 'Trainee'}</th><th>Username</th><th>Currently viewing</th><th>Status</th><th>Last seen</th></tr></thead>
-                <tbody>${list.map(r => row(r, isTrainer)).join('')}</tbody></table></div></details>`;
-    };
-    container.innerHTML = toolbar
-        + (trainers.length ? section('mon:trainers', '🧑‍🏫 Admins', 'pa-trainers', trainers, true) : '')
-        + (trainees.length ? section('mon:trainees', '🎓 Trainees', '', trainees, false) : '');
 }
 
 // One row of the Users tab's tables (trainees and trainers alike: name, username, email, status, actions).

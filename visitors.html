@@ -60,6 +60,18 @@
     .gr-t th.n { text-align: right; } .gr-t td small { color: #5b6487; } .gr-t .note { max-width: 46ch; overflow-wrap: anywhere; }
     .gr-pill.client { background: #dbe5ff; color: #1c37b4; }
     .gr-in.auto { width: auto; }
+    .vj { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 20px 32px; }
+    .vj-steps, .vj-why { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; align-content: start; }
+    .vj-steps li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; font-size: 14.5px; font-weight: 700; color: #0f1b4d; }
+    .vj-steps b { font-variant-numeric: tabular-nums; } .vj-steps i { grid-column: 1 / -1; height: 12px; border-radius: 4px; background: #ece6ff; overflow: hidden; } .vj-steps i::before { content: ""; display: block; height: 100%; width: var(--w); background: #2545d3; }
+    .vj-steps small { grid-column: 1 / -1; font-size: 13px; font-weight: 600; color: #434d74; } .vj-steps small.big { color: #b42318; font-weight: 800; }
+    .vj-why li { padding: 12px 14px; border: 1px solid #e2dcf7; border-radius: 12px; background: #fffcf0; } .vj-why b { display: block; font-size: 15px; color: #0f1b4d; } .vj-why span { display: block; margin-top: 3px; font-size: 14px; color: #434d74; } .vj-why em { display: block; margin-top: 6px; font-style: normal; font-size: 14px; font-weight: 700; color: #0f5132; }
+    .vj-three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 8px 32px; }
+    .vj-v { border-top: 1px solid #e2dcf7; } .vj-v summary { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 12px 4px; cursor: pointer; font-size: 14px; color: #16214f; list-style: none; } .vj-v summary::-webkit-details-marker { display: none; }
+    .vj-v summary:hover { background: #f6f3ff; } .vj-v summary:focus-visible { outline: 3px solid #2545d3; outline-offset: -2px; } .vj-v summary small { display: block; font-size: 13px; color: #5b6487; } .vj-v summary b { overflow-wrap: anywhere; }
+    .vj-t { margin: 0 4px 14px; padding: 4px 16px 12px; border-radius: 12px; background: #f9f7ff; } .vj-t h4 { margin: 12px 0 4px; font-size: 14.5px; color: #0f1b4d; } .vj-t h4 small { font-weight: 600; color: #5b6487; }
+    .vj-t ul { list-style: none; margin: 0; padding: 0; } .vj-t li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; padding: 3px 0; font-size: 14px; color: #16214f; overflow-wrap: anywhere; } .vj-t li.error { color: #b42318; font-weight: 700; } .vj-t time { color: #5b6487; font-variant-numeric: tabular-nums; }
+    @media (max-width: 640px) { .vj-v summary { grid-template-columns: minmax(0, 1fr) auto; } .vj-v summary > span:first-child { grid-column: 1 / -1; } }
     @media (max-width: 640px) {
         #l-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #l-table, #l-table tbody, #l-table tr, #l-table td { display: block; }
         #l-table tr { padding: 10px 0; border-bottom: 1px solid #e2dcf7; } #l-table td { padding: 3px 0; border: 0; }
@@ -92,7 +104,7 @@
     <section class="sim-hero cr-hero gr-hero">
         <div class="cr-hero-text">
             <h1>Visitors &amp; Leads</h1>
-            <p>How many people open each page, and who left their email. Your own visits as an administrator are not counted.</p>
+            <p>How many people open each page, where they stop, and who left their email. Your own visits as an administrator are not counted.</p>
         </div>
         <select class="gr-in auto" id="v-days" aria-label="Period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 365 days</option></select>
     </section>
@@ -100,6 +112,17 @@
     <div class="gr-main">
         <p class="gr-msg" id="v-msg" role="status"></p>
         <div class="gr-card vi-kpis" id="v-kpis" aria-live="polite"></div>
+        <div class="gr-card" id="stops">
+            <h2>Where visitors stop</h2>
+            <p class="d" id="j-note">From the first page to the first free lesson. People who already had an account are left out.</p>
+            <div class="vj"><ol class="vj-steps" id="j-steps"></ol><div><h3 style="margin-top:0">What is stopping them</h3><ol class="vj-why" id="j-why"></ol></div></div>
+            <div class="vj-three" id="j-more"></div>
+        </div>
+        <div class="gr-card" id="visits">
+            <div class="gr-row" style="justify-content:space-between"><div><h2>Visits, one by one</h2><p class="d">The latest 40. Press one to see everything they did, in order. No names: visitors are anonymous.</p></div>
+                <div class="gr-row" id="j-filter" role="group" aria-label="Which visits"><button type="button" class="gr-btn" data-j="stopped" aria-pressed="true">Left without an account</button><button type="button" class="gr-btn ghost" data-j="form" aria-pressed="false">Quit the sign-up form</button><button type="button" class="gr-btn ghost" data-j="joined" aria-pressed="false">Signed up</button><button type="button" class="gr-btn ghost" data-j="" aria-pressed="false">All</button></div></div>
+            <div id="j-visits" aria-live="polite"></div>
+        </div>
         <div class="gr-card">
             <h2>Visitors each day</h2>
             <p class="vi-tip" id="v-tip"></p>
@@ -107,8 +130,8 @@
         </div>
         <div class="gr-card">
             <h2>Pages</h2>
-            <p class="d">Visitors are different browsers. One person who opens three pages counts once on each page, and once in the total.</p>
-            <div class="gr-table-wrap"><table class="gr-t"><thead><tr><th>Page</th><th class="n">Visitors</th><th class="n">Views</th><th class="n">Leads</th><th class="n">Became leads</th><th class="n">Registered</th></tr></thead><tbody id="v-pages"></tbody></table></div>
+            <p class="d">Visitors are different browsers. One person who opens three pages counts once on each page, and once in the total. “Left from here” is visits that ended on the page without an account.</p>
+            <div class="gr-table-wrap"><table class="gr-t"><thead><tr><th>Page</th><th class="n">Visitors</th><th class="n">Views</th><th class="n">Leads</th><th class="n">Became leads</th><th class="n">Registered</th><th class="n">Time on it</th><th class="n">Read down to</th><th class="n">Left from here</th></tr></thead><tbody id="v-pages"></tbody></table></div>
         </div>
         <div class="vi-two">
             <div class="gr-card"><h2>Where they came from</h2><ul class="vi-list" id="v-src"></ul></div>
@@ -129,6 +152,6 @@
 
 <script src="/app.js"></script>
 <script src="/portal.js?v=20261218"></script>
-<script src="/visitors-admin.js"></script>
+<script src="/visitors-admin.js?v=20270101"></script>
 </body>
 </html>

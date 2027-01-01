@@ -16,7 +16,7 @@ export async function onRequestGet({ request, env }) {
     const by = Object.fromEntries(u.today.map(r => [r.module, r]));
     const rows = MODULES.map(m => by[m] || { module: m, calls: 0, tokens: 0, errors: 0, refused: 0 });
     const top = Math.max(pct(u.total.calls, u.limits.dailyCalls), pct(u.total.tokens, u.limits.dailyTokens));
-    const html = controlRoomPage('AI usage', 'System Management · AI usage', `Shared AI budget: ${esc(u.day)}`,
+    const html = controlRoomPage('AI usage', 'System · AI usage', `Shared AI budget: ${esc(u.day)}`,
         `Every call flow draws from the same ${u.keys} Gemini key${u.keys === 1 ? '' : 's'} held on the Portal. One flow can use at most ${Math.round(u.limits.moduleShare * 100)}% of the day, so none starves the others. Limits: ${u.limits.dailyCalls.toLocaleString()} requests and ${u.limits.dailyTokens.toLocaleString()} tokens a day, ${u.limits.minuteCalls} requests a minute, ${u.limits.user10} per person every 10 minutes (change them with the AI_* variables on the Portal).`,
         `<div class="cr-kpis">
 <div class="cr-kpi"><span>Requests today</span><b>${u.total.calls.toLocaleString()}</b><small>of ${u.limits.dailyCalls.toLocaleString()}</small></div>

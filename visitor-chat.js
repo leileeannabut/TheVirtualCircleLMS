@@ -5,7 +5,8 @@
 (function () {
     'use strict';
     if (window.TVCVisitorChat || window.VCChat) return;
-    try { var s = sessionStorage.getItem('TVC_SESSION_V1') || localStorage.getItem('TVC_SESSION_V1'); if (s && s !== 'null') return; } catch (e) { /* private mode */ }
+    let stored = false;
+    try { const s = sessionStorage.getItem('TVC_SESSION_V1') || localStorage.getItem('TVC_SESSION_V1'); stored = !!s && s !== 'null'; } catch (e) { /* private mode */ }
     window.TVCVisitorChat = true;
     const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const HAS = 'TVC_VISITOR_CHAT';   // this browser has a chat: look for replies (the chat itself is behind an HttpOnly cookie)
@@ -116,6 +117,10 @@
         setTimeout(() => $(thread || has() ? '#tvl-t' : '#tvl-n').focus(), 50);
     }
     document.addEventListener('visibilitychange', () => { if (!document.hidden && box && has()) load(); });
-    function start() { build(); if (has()) load(); }
+    async function start() {
+        // a sign-in remembered by this browser may have ended: only someone really signed in goes without this chat
+        if (stored) try { const r = await fetch('/api/me', { credentials: 'include', cache: 'no-store' }); if (r.status !== 401) return; } catch (e) { return; }
+        build(); if (has()) load();
+    }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
