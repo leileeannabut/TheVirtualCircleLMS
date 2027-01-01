@@ -1,0 +1,252 @@
+{
+ "title": "Go Live at Bramble",
+ "skill": "Cleaning data, practice moves, checking counts, the switch, and handing over",
+ "minutes": 20,
+ "brief": "You’re the systems integrator for Bramble Event Rentals. Viggo’s old sheet is moving into a new stock system. Hattie’s the owner, and she decides. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Keep, fix, or leave behind?",
+   "prompt": "Five rows from the old sheet. Hattie’s agreed that things they don’t own any more stay behind.",
+   "points": 14,
+   "buckets": [
+    "Keep",
+    "Fix first",
+    "Leave behind"
+   ],
+   "items": [
+    {
+     "text": "TENT-02 · Big tent · 2 · good",
+     "bucket": 0,
+     "why": "It’s clear, it’s got an ID, and they use it."
+    },
+    {
+     "text": "“chair wht”, and also “White chairs”, for the same chairs",
+     "bucket": 1,
+     "why": "It’s a double with two spellings. Make it one."
+    },
+    {
+     "text": "Small tent. Note: “burned down, 2019”",
+     "bucket": 2,
+     "why": "They don’t own it. It’s saved in the copy."
+    },
+    {
+     "text": "LAMP-07 · Garden lamp · 24 · good",
+     "bucket": 0,
+     "why": "Nothing to fix."
+    },
+    {
+     "text": "Long table. Quantity: empty",
+     "bucket": 1,
+     "why": "Ask Viggo. Don’t guess."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Did it all arrive?",
+   "prompt": "Read the report from the practice move. Fill in what you’d tell Hattie.",
+   "points": 16,
+   "source": {
+    "title": "Practice move, August 31",
+    "text": "BEFORE (clean sheet)\nRows: 412\nWhite chairs: 300\nKinds of tent: 5\n\nAFTER (new system)\nRows: 409\nWhite chairs: 300\nKinds of tent: 4\nMessage: Import complete\n\nRows with no ID in the clean sheet: 3"
+   },
+   "fields": [
+    {
+     "label": "How many rows are missing?",
+     "kind": "number",
+     "accept": [
+      "3",
+      "three"
+     ],
+     "why": "412 − 409."
+    },
+    {
+     "label": "How many kinds of tent are missing?",
+     "kind": "number",
+     "accept": [
+      "1",
+      "one"
+     ],
+     "why": "Five before, and four after."
+    },
+    {
+     "label": "What did the missing rows not have?",
+     "kind": "text",
+     "accept": [
+      "ID",
+      "an ID",
+      "IDs",
+      "no ID",
+      "id number",
+      "an id number"
+     ],
+     "why": "Three rows had no ID, and three are missing."
+    },
+    {
+     "label": "Is it ready to go live? (yes or no)",
+     "kind": "text",
+     "accept": [
+      "no"
+     ],
+     "why": "Give them IDs, and practice again."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "The switch",
+   "prompt": "Put the steps of the switch in order.",
+   "points": 12,
+   "steps": [
+    "Freeze the old sheet, and save a copy",
+    "Move the data into the new system",
+    "Count the rows, add up the chairs, and open five",
+    "Viggo does five real jobs in it",
+    "Hattie decides: stay, or go back",
+    "Lock the old sheet, and put up a sign to the new one"
+   ],
+   "why": "Copy first. Close the old door last, once you know that you’re staying."
+  },
+  {
+   "type": "choose",
+   "title": "It’s 2:45",
+   "prompt": "It’s Thursday, 2:45 PM. The plan says, “If orders can’t be seen by 3:00, we go back. Hattie decides.” Orders can’t be seen. The help desk says, “Maybe in an hour.” What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Wait, and don’t tell anybody yet.",
+     "best": false,
+     "feedback": "At four o’clock, it’ll be harder to go back, and she’ll ask why you waited."
+    },
+    {
+     "text": "Call Hattie now. Tell her what works, what doesn’t, and what the plan says. Let her decide.",
+     "best": true,
+     "feedback": "It’s her decision, and she’s got 15 minutes to make it."
+    },
+    {
+     "text": "Go back to the old sheet by yourself.",
+     "best": false,
+     "feedback": "It may be right. But you aren’t the one who decides."
+    },
+    {
+     "text": "Try changing some settings, quickly.",
+     "best": false,
+     "feedback": "Never at ten to three."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Who’s been forgotten?",
+   "prompt": "Here’s the training list for the new system. Mark every line that isn’t finished.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Odalys: shown on Thursday, tried it herself",
+     "bad": false,
+     "why": "She’s ready."
+    },
+    {
+     "text": "Gordy, Saturdays only: not in the room",
+     "bad": true,
+     "why": "Show him before Saturday."
+    },
+    {
+     "text": "The accountant: looks at the old sheet twice a year, hasn’t been told",
+     "bad": true,
+     "why": "Outside people need to know, too."
+    },
+    {
+     "text": "Viggo: did five real jobs in it, and said yes",
+     "bad": false,
+     "why": "He’s ready."
+    },
+    {
+     "text": "Nell, spare driver: “Somebody will tell her”",
+     "bad": true,
+     "why": "Somebody’s nobody. Give it a name and a day."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "The first week",
+   "prompt": "It’s Friday, the day after the switch. Sort the problem list.",
+   "points": 12,
+   "buckets": [
+    "Red: fix it now",
+    "Yellow: fix it this week",
+    "Green: write it down"
+   ],
+   "items": [
+    {
+     "text": "Nobody can open tomorrow’s truck list",
+     "bucket": 0,
+     "why": "Work stops without it."
+    },
+    {
+     "text": "The labels print in the wrong order, but they’re all there",
+     "bucket": 1,
+     "why": "It’s slower, and there’s a way around it."
+    },
+    {
+     "text": "“I’d like the buttons to be blue”",
+     "bucket": 2,
+     "why": "It’s a wish."
+    },
+    {
+     "text": "The system shows 2 big tents ready, and one has a hole in it",
+     "bucket": 0,
+     "why": "Somebody could rent it today."
+    },
+    {
+     "text": "It takes 3 clicks to find a lamp, and it used to take 1",
+     "bucket": 1,
+     "why": "It’s annoying, and it isn’t stopping anybody."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Tell Hattie where we are",
+   "prompt": "It’s Friday, the day after the switch. Write to Hattie. Say what the counts show (412 rows before, 412 after), what you still have to do (show Gordy and Nell, and lock the old sheet), and when it’ll be done (today).",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Gives the counts, as proof",
+     "points": 7,
+     "keywords": [
+      "412",
+      "rows",
+      "before",
+      "after"
+     ]
+    },
+    {
+     "criterion": "Says what’s still to do, with names",
+     "points": 7,
+     "keywords": [
+      "gordy",
+      "nell",
+      "old sheet",
+      "lock"
+     ]
+    },
+    {
+     "criterion": "Says when it’ll be done",
+     "points": 6,
+     "keywords": [
+      "today",
+      "by 5",
+      "this afternoon",
+      "tonight"
+     ]
+    }
+   ],
+   "model": "Hello Hattie, the move went well. There were 412 rows before, and there are 412 after, and the chairs add up to 300 in both. There are two things that I still have to do, and I’ll finish them today. Gordy and Nell weren’t here on Thursday, so I’ll call them this afternoon and show them the new list. And I’ll lock the old sheet and put a sign on it, so that nobody prints from it on Saturday. I’ll write again when both are done. Mia"
+  }
+ ],
+ "lesson": "systems-integrator-03-going-live",
+ "pass": 80
+}

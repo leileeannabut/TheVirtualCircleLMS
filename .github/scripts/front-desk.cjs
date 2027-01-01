@@ -33,7 +33,7 @@ const srv = http.createServer((q, r) => fs.readFile(path.join(ROOT, path.normali
         await p.click('.fd-play'); ok(mode + ': one press plays it', await p.evaluate(() => window.__played === 1) && await p.isHidden('.fd-play') && await p.evaluate(() => document.querySelector('.fd-tv video').controls));
         await fire('error'); ok(mode + ': if it can’t play, it says so and they can go on', /can’t play/.test(await p.innerText('.fd-err')) && await p.isVisible('[data-fd=on]'));
         await fire('ended'); await p.waitForSelector('.fd-pick');
-        ok(mode + ': when it ends, it asks what work they want, in six choices', /What kind of work/.test(await p.textContent('.fd-card')) && await p.locator('.fd-pick button').count() === 6 && await fits('.fd-card')); await shot('1-ask');
+        ok(mode + ': when it ends, it asks what work they want, in seven choices', /What kind of work/.test(await p.textContent('.fd-card')) && await p.locator('.fd-pick button').count() === 7 && await fits('.fd-card')); await shot('1-ask');
         await p.click('[data-track=""]'); await p.waitForSelector('[data-fd=lesson]');
         ok(mode + ': then it takes them to lesson 1', /all set, Nora[\s\S]*VA Foundations 1[\s\S]*Start lesson 1/.test(await p.textContent('.fd-card')) && await p.evaluate(() => document.activeElement.dataset.fd === 'lesson')); await shot('2-end');
         await p.click('[data-fd=close]');

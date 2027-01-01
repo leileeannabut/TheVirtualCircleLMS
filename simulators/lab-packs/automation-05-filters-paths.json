@@ -1,0 +1,282 @@
+{
+ "title": "Send Each Dog Down the Right Road",
+ "skill": "Filters, paths, clean data, search steps and delays",
+ "minutes": 30,
+ "brief": "You look after the Zaps at Muddy Paws, a dog-grooming shop. After each visit, Rhea writes a status in the sheet, and a Zap decides what the owner hears. Everybody here is made up, and you don’t need a Zapier account.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Does it get through?",
+   "prompt": "The rule is: Status (text) exactly matches “Came”. Which notes get through?",
+   "points": 14,
+   "buckets": [
+    "Gets through",
+    "Doesn’t"
+   ],
+   "items": [
+    {
+     "text": "Came",
+     "bucket": 0,
+     "why": "Exactly the same."
+    },
+    {
+     "text": "came, such a sweetie!!",
+     "bucket": 1,
+     "why": "There’s more than the word."
+    },
+    {
+     "text": "Arrived",
+     "bucket": 1,
+     "why": "We know what it means. The rule doesn’t."
+    },
+    {
+     "text": "(empty)",
+     "bucket": 1,
+     "why": "There’s nothing to match."
+    },
+    {
+     "text": "CAME (bit me)",
+     "bucket": 1,
+     "why": "The extra words stop it. Put “bit me” in a notes column."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Count the messages",
+   "prompt": "Read the paths, then work out how many messages go out.",
+   "points": 16,
+   "source": {
+    "title": "Paths and bookings",
+    "text": "PATH A: Weight greater than 40 → “Please bring a towel.”\nPATH B: Weight greater than 60 → “The van will come to you.”\nPATH C: Weight less than 20 → “We have a small bath ready.”\nFALLBACK → a note to Mia\n\nBOOKINGS (weight)\nWaffles 48 | Duke 75 | Pip 12 | Olive 30"
+   },
+   "fields": [
+    {
+     "label": "How many messages does Duke’s owner get?",
+     "kind": "number",
+     "accept": [
+      "2"
+     ],
+     "why": "75 is over 40, and it’s over 60. Both paths run."
+    },
+    {
+     "label": "How many messages does Waffles’s owner get?",
+     "kind": "number",
+     "accept": [
+      "1"
+     ],
+     "why": "48 is over 40, but not over 60."
+    },
+    {
+     "label": "Which dog goes to the fallback?",
+     "kind": "text",
+     "accept": [
+      "Olive"
+     ],
+     "why": "30 isn’t over 40, and it isn’t under 20."
+    },
+    {
+     "label": "How many messages do the four owners get in all?",
+     "kind": "number",
+     "accept": [
+      "4"
+     ],
+     "why": "Duke 2, Waffles 1, Pip 1. Olive’s note goes to Mia."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Stop the double",
+   "prompt": "Duke’s owner got two messages. He should only get the one about the van. What do you change?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Delete Path A.",
+     "best": false,
+     "feedback": "Then Waffles’s owner never hears about the towel."
+    },
+    {
+     "text": "Path A: greater than 40 AND less than 61.",
+     "best": true,
+     "feedback": "Now each dog fits on one road only."
+    },
+    {
+     "text": "Put Path B first.",
+     "best": false,
+     "feedback": "The order doesn’t stop the other one."
+    },
+    {
+     "text": "Path A: greater than 40 OR less than 61.",
+     "best": false,
+     "feedback": "Every dog fits that. Say it out loud."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Which step do you need?",
+   "prompt": "Match each wish to the step.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "“Only go on if it’s a dog.”",
+     "right": "Filter"
+    },
+    {
+     "left": "“Came, no-show or canceled: each gets something different.”",
+     "right": "Paths"
+    },
+    {
+     "left": "“Cut off the extra spaces, and find the number.”",
+     "right": "Formatter"
+    },
+    {
+     "left": "“Use their card if they’ve got one. Make one if they haven’t.”",
+     "right": "Find or create"
+    },
+    {
+     "left": "“Say thank you at 6:00, not while he’s still wet.”",
+     "right": "Delay"
+    }
+   ],
+   "why": "Each step does one small job."
+  },
+  {
+   "type": "spot",
+   "title": "Check the Zap",
+   "prompt": "This Zap asks owners for a review. Mark every line that could go wrong.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Trigger: Status changes in the bookings sheet",
+     "bad": false,
+     "why": "That’s when a visit has news."
+    },
+    {
+     "text": "Rule: Status contains “came”. Rhea types freely.",
+     "bad": true,
+     "why": "“Never came” has it in, too. Use a dropdown, and match it exactly."
+    },
+    {
+     "text": "Wait two days",
+     "bad": false,
+     "why": "A kind pause."
+    },
+    {
+     "text": "Then send. No check after the wait.",
+     "bad": true,
+     "why": "Look again: is it still right to send?"
+    },
+    {
+     "text": "Fallback: email the customer, “We miss you!”",
+     "bad": true,
+     "why": "You don’t know who’s on it. Tell a person."
+    },
+    {
+     "text": "Find the customer by email before you add a card",
+     "bad": false,
+     "why": "One owner, one card."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "After the wait",
+   "prompt": "Put the steps of a safe thank-you in order.",
+   "points": 12,
+   "steps": [
+    "The status changes to Came",
+    "Wait until 6:00 PM",
+    "Find the row again, and read what it says now",
+    "Go on only if it’s still Came, and Don’t Message isn’t ticked",
+    "Send the thank-you"
+   ],
+   "why": "Wait, look again, and only then speak."
+  },
+  {
+   "type": "fields",
+   "title": "Test the edges",
+   "prompt": "Read the rules. Say what happens to each dog.",
+   "points": 12,
+   "source": {
+    "title": "Paths for bath times",
+    "text": "PATH A: Weight less than 20 → small bath\nPATH B: Weight greater than 20 AND less than 60 → medium bath\nPATH C: Weight greater than 50 → big bath\nFALLBACK → a note to Rhea\n\nPip 12 | Olive 20 | Waffles 48 | Duke 55 | Bruno 88"
+   },
+   "fields": [
+    {
+     "label": "Which dog goes to the fallback?",
+     "kind": "text",
+     "accept": [
+      "Olive"
+     ],
+     "why": "20 isn’t less than 20, and it isn’t greater than 20."
+    },
+    {
+     "label": "Which dog gets two messages?",
+     "kind": "text",
+     "accept": [
+      "Duke"
+     ],
+     "why": "55 is between 20 and 60, and it’s over 50."
+    },
+    {
+     "label": "Path C should start above which number?",
+     "kind": "number",
+     "accept": [
+      "59"
+     ],
+     "why": "B takes dogs up to 59. “Greater than 59” takes 60 and up."
+    },
+    {
+     "label": "How many of the five dogs go down exactly one path (not the fallback)?",
+     "kind": "number",
+     "accept": [
+      "3"
+     ],
+     "why": "Pip, Waffles and Bruno."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write to an owner",
+   "prompt": "Mrs. Hall got “We miss you, Pip!” an hour after Pip’s visit. Our note said “here :)” and the Zap didn’t understand it. It’s fixed. Pip was very brave about the nail clippers. Write her a short, warm message.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says sorry, and that it was our mistake",
+     "points": 7,
+     "keywords": [
+      "sorry",
+      "our mistake",
+      "our system",
+      "our fault"
+     ]
+    },
+    {
+     "criterion": "Says that it’s fixed, in plain words",
+     "points": 6,
+     "keywords": [
+      "fixed",
+      "won't happen",
+      "won’t happen",
+      "put right"
+     ]
+    },
+    {
+     "criterion": "Says something real about Pip’s visit",
+     "points": 7,
+     "keywords": [
+      "pip",
+      "brave",
+      "nail"
+     ]
+    }
+   ],
+   "model": "Dear Mrs. Hall, I’m sorry about the message this afternoon. Of course we don’t miss Pip, because we’d only just seen him! It was our mistake: our system didn’t understand our own note. It’s fixed now, and it won’t happen again. Pip was very brave about the nail clippers today. We’ll see you both next month."
+  }
+ ],
+ "lesson": "automation-05-filters-paths",
+ "pass": 80
+}

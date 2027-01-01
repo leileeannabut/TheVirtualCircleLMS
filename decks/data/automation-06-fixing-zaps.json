@@ -1,0 +1,1478 @@
+{
+ "title": "Automation 6: When a Zap Goes Wrong: Loops, Repeats & Repairs",
+ "course": "Automation",
+ "source": "tvc-original",
+ "track": "AUTOMATION UPSKILL",
+ "story": {
+  "question": "Forty-seven thank-yous, in one night, to one man. Everybody was asleep. So who kept pressing the button?",
+  "clues": [
+   "Off first. Questions after. And never delete it.",
+   "The history’s a diary. Read the times.",
+   "What does it listen to, and what does it touch?",
+   "Leave a mark. Then look for the mark.",
+   "Look before you replay. And tell them first."
+  ]
+ },
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Zapier & Automation Suite · Lesson 6",
+   "title": "Forty-Seven Thank-Yous",
+   "art": {
+    "who": "ngo",
+    "mood": "worried"
+   },
+   "subtitle": "Loops, repeats and repairs: everybody was asleep, and something kept pressing the button",
+   "blocks": [],
+   "part": "The night of the thank-yous",
+   "notes": "Welcome back, to the last lesson in this Suite. And it starts at six in the morning. Mister Ngo turns his phone over, and he's got forty-seven messages from a dog groomer. They all say, thank you, Waffles. The first one came at twenty past ten at night. And then there was one every ten minutes, until the morning. And nobody was awake. Rhea was in bed. Clem was in bed. And Mia was at work, doing something else. And the history's completely green. So who kept pressing the button? By the end of this lesson, you'll know how to stop something that won't stop. You'll know how to read its diary. You'll know what a loop is, and how to make one impossible. And you'll know how to turn it back on, without doing it all again."
+  },
+  {
+   "layout": "content",
+   "title": "One Every Ten Minutes",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "forty-seven-thank-yous",
+     "title": "Who kept pressing the button?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you who kept pressing the button, stop and take a guess.",
+   "kicker": "The mystery"
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Who Kept Pressing the Button?",
+   "ask": "It starts when somebody changes the sheet. From 10:20 PM to 6:00 AM, somebody changed it 47 times. Everybody was asleep.",
+   "options": [
+    {
+     "text": "Rhea’s computer was still open",
+     "say": "Hold on to that. It was. But it was only sitting there."
+    },
+    {
+     "text": "There are two Zaps, and they’re both doing it",
+     "say": "Hold on to that. It’s a good thought. It’s often true. Mia counted them, though."
+    },
+    {
+     "text": "It was the Zap",
+     "say": "Hold on to that. But how does a Zap press its own button?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So who kept pressing the button? Was it Rhea's computer, because she'd left it open? Are there two Zaps, and they're both doing it? Or was it the Zap? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It’s just after 6:00 in the morning. The next one’s due at 6:10. And there are nine other dogs in that sheet."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. How do you stop it?",
+      "2. What does its diary say?",
+      "3. What does it touch?",
+      "4. How does it know that it’s done?",
+      "5. Is it safe to turn it back on?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. It's just after six in the morning, and the next one's due at ten past. And there are nine other dogs in that sheet. There are five clues. How do you stop it? What does its diary say? What does it touch? How does it know that it's done? And is it safe to turn it back on?",
+   "kicker": "Automation, Lesson 6"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 6",
+   "title": "Turn Off the Tap",
+   "place": "Vermont · Friday, June 12, 6:05 AM",
+   "art": {
+    "who": "clem",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“DELETE it!” says Clem. He’s in his pajamas. “Delete ALL of it!”"
+    },
+    {
+     "type": "p",
+     "text": "“No,” says Mia. She turns one switch. And it’s quiet."
+    }
+   ],
+   "notes": "At five past six, Clem's on the phone. He's in his pajamas. And he says, delete it! Delete all of it! Take the computer outside! And Mia says, no. And she opens the list, and she finds the one that says, thank you, and she turns one little switch. And then they wait. It should go at ten past. And Clem's watching the clock, and he's holding his breath. And it's ten past. And it's eleven minutes past. And nothing comes. And he says, so can we delete it now? And she says, Clem, it's the only one who knows what happened.",
+   "say": [
+    {
+     "who": "clem",
+     "text": "DELETE it! Delete ALL of it!"
+    }
+   ],
+   "part": "Clue 1: How do you stop it?"
+  },
+  {
+   "layout": "content",
+   "title": "What You'll Be Able to Do",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson, you can:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Stop a runaway Zap in one minute, and keep the evidence",
+      "Read a run’s status, and know what to do about it",
+      "Spot a loop before it’s built",
+      "Add a mark and a filter, so that it only happens once",
+      "Repair it, replay with care, and tell people"
+     ]
+    }
+   ],
+   "notes": "By the end of this lesson, you'll be able to do the following. Stop a runaway Zap in one minute, and keep the evidence. Read a run's status, and know what to do about it. Spot a loop before it's built. Add a mark and a filter, so that it only happens once. And repair it, and replay it with care, and tell people.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The First Five Minutes",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "circle-stop",
+       "title": "Off",
+       "text": "One switch. Don’t delete"
+      },
+      {
+       "icon": "history",
+       "title": "Check",
+       "text": "Has it really stopped?"
+      },
+      {
+       "icon": "camera",
+       "title": "Keep",
+       "text": "A screenshot of what it did"
+      },
+      {
+       "icon": "phone",
+       "title": "Tell",
+       "text": "Your client, in one line"
+      }
+     ],
+     "caption": "In this order. Even if somebody’s shouting."
+    },
+    {
+     "type": "callout",
+     "text": "Turning it off keeps the history. Deleting it can lose the whole story."
+    }
+   ],
+   "notes": "So when something's running away, there are four things to do, and you do them in this order. Turn it off. One switch. Then check that it's really stopped. Wait for the next one, and see that it doesn't come. Then take a picture of what it did. And then tell your client, in one line. I've turned it off. I'm finding out why. And don't delete it. If you delete it, it's quiet, and you'll never know. And then you'll build it again next month, just the same.",
+   "check": {
+    "q": "A Zap is sending too many emails. What's the first thing to do?",
+    "options": [
+     "Turn it off",
+     "Delete it",
+     "Find out why, and then decide"
+    ],
+    "answer": 0,
+    "why": "Stop it first. You can find out why when it's quiet."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Off Has a Price, Too",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "While it’s off",
+       "text": "Nobody gets a thank-you. That’s fine"
+      },
+      {
+       "title": "But what else did it do?",
+       "text": "Did it send invoices? Or reminders?"
+      },
+      {
+       "title": "So",
+       "text": "Somebody does that by hand today"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Before you walk away, write down: “Off since 6:05. Who’s covering it?”"
+    }
+   ],
+   "notes": "And when it's off, it's off. It won't do the bad thing. But it won't do the good thing, either. If it's only thank-yous, nobody's going to be hurt. But if it was sending the reminders, somebody has to do that by hand today. So write two things down. It's been off since five past six. And who's covering it? Because the worst thing is a Zap that everybody thinks is on.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "It’s Due in Four Minutes",
+   "ask": "It’s 6:06. The next message goes at 6:10. What do you do?",
+   "options": [
+    {
+     "text": "Open it, and start reading the steps",
+     "say": "By the time you find it, he’s got fifty-one."
+    },
+    {
+     "text": "Turn it off, and check at 6:11 that nothing went",
+     "say": "Quiet first. Clever later.",
+     "ok": true
+    },
+    {
+     "text": "Write to Mr. Ngo, and say sorry",
+     "say": "Lovely. And then number 48 comes, right underneath."
+    }
+   ],
+   "blocks": [],
+   "notes": "It's six minutes past six. And the next message goes at ten past. So what do you do?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 6",
+   "title": "Green, Green, Green",
+   "place": "Manila · Friday, June 12, 6:30 PM",
+   "art": {
+    "who": "mia",
+    "mood": "calm"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia scrolls. Green, green, green. All the way down. There isn’t one error."
+    },
+    {
+     "type": "p",
+     "text": "So she stops looking at the colors. And she looks at the times."
+    }
+   ],
+   "notes": "So now it's quiet, and she can think. It's half past six in the evening for her. And she opens the history, and it's green. And it's green, and it's green. There are forty-seven of them, and there isn't one error. So the colors can't help her. So she looks at the times instead. Twenty past ten. Ten thirty. Ten forty. Ten fifty. And people don't do things like that. People do things at ten seventeen, and then they have a sandwich. Only a machine does things every ten minutes. And so she knows that it wasn't Rhea. And it wasn't anybody.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Who does ANYTHING every ten minutes?"
+    }
+   ],
+   "part": "Clue 2: What does its diary say?"
+  },
+  {
+   "layout": "content",
+   "title": "What the Words Mean",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Success",
+       "text": "It ran. Check that it was right"
+      },
+      {
+       "title": "Filtered",
+       "text": "A rule stopped it. Should it have?"
+      },
+      {
+       "title": "Errored, or Failed",
+       "text": "A step couldn’t finish. Open it"
+      },
+      {
+       "title": "On hold",
+       "text": "It’s waiting for you. Maybe to sign in again"
+      },
+      {
+       "title": "Delayed",
+       "text": "It’s asleep, on purpose"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The words may be a little different in your client’s account."
+    }
+   ],
+   "notes": "Each run's got one word next to it. Success means that it ran, and you know about that one. Filtered means that a rule stopped it. Errored, or failed, means that a step couldn't finish. So open it, and it usually says why. On hold means that it's waiting for you. Very often, somebody's changed a password, and it needs you to sign in again. And delayed means that it's asleep, on purpose. The words are a little different, between the two kinds of Zap. But it's always one of these ideas.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Five Errors That You’ll Really Meet",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "“Authentication”, “sign in again”",
+       "text": "The connection’s dropped. Reconnect with the SAME account"
+      },
+      {
+       "title": "“Required field is missing”",
+       "text": "A box was empty. Which row? Fix it at the door, or give it a default"
+      },
+      {
+       "title": "“Not found”",
+       "text": "Somebody’s renamed, moved or deleted it"
+      },
+      {
+       "title": "“Too many requests”, “throttled”",
+       "text": "Too much at once. It may try again by itself. Space them out"
+      },
+      {
+       "title": "“Invalid email”, “invalid date”",
+       "text": "Something’s the wrong shape. Look at what went in"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The first word tells you whose job it is: the connection, the data, or the speed."
+    }
+   ],
+   "notes": "Errors look frightening, but there are only about five of them. If it says authentication, or sign in again, the connection's dropped. So connect it again, and use the same account, or it'll start writing in somebody else's sheet. If it says, a required field's missing, a box was empty. Find the row, and then stop it from happening again. If it says, not found, somebody's renamed it, or moved it. If it says, too many requests, or throttled, you did too much at once. Very often, it tries again by itself. But if it happens each week, space them out. And if it says that something's invalid, it's the wrong shape. An email with a comma in it. So look at what went in. And then you know whose job it is.",
+   "check": {
+    "q": "The error says: \"Invalid email: ana@example,com\". What's the problem?",
+    "options": [
+     "The data: there's a comma in the address",
+     "The connection",
+     "Too many runs"
+    ],
+    "answer": 0,
+    "why": "What went in has the wrong shape."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Read the Times",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "user",
+       "title": "People",
+       "text": "10:17, 10:19, 11:42. Messy"
+      },
+      {
+       "icon": "repeat",
+       "title": "A machine",
+       "text": "10:20, 10:30, 10:40. Perfect"
+      }
+     ],
+     "caption": "The same number of runs. Two different stories."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Two at the very same time?",
+       "text": "Maybe two Zaps, doing the same job"
+      },
+      {
+       "title": "All at once, on Monday?",
+       "text": "Maybe somebody pasted in a list"
+      },
+      {
+       "title": "None since Tuesday?",
+       "text": "That’s a story, too"
+      }
+     ]
+    }
+   ],
+   "notes": "The times tell you who did it. People are messy. Ten seventeen. Ten nineteen. Then nothing, until lunch. But a machine's perfect. Every ten minutes, all night long. And if there are two at the very same time, maybe there are two Zaps, doing the same job. That happens when somebody copies one, and forgets to turn off the old one. And if there are two hundred, all at once, somebody's pasted in a list. And if there's been nothing since Tuesday, that's a story as well.",
+   "check": {
+    "q": "Each customer gets two of everything, at the same minute. What do you check first?",
+    "options": [
+     "Whether two Zaps are on with the same trigger",
+     "Whether the customers have two phones",
+     "Whether the trigger is slow"
+    ],
+    "answer": 0,
+    "why": "A copy, and an original that's still on, is a very common reason."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "When It Says Error",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Open the run. Find the first step that went wrong",
+      "Read the message. All of it. Slowly",
+      "Ask: what’s changed? A column? A password? A name?",
+      "Fix that one thing, and test it"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "A Zap that keeps failing may turn itself off. So an old error can turn into a silence."
+    }
+   ],
+   "notes": "And sometimes, it does say error. And that's good! It's telling you. So open it, and find the first step that went wrong. The ones after it are only upset because of that one. And read the message. All of it. People read two words, and they close it. And then ask, what's changed? Nine times out of ten, somebody's renamed a column. And don't leave it until Monday, because if it keeps failing, it may turn itself off. And then there's no error any more. There's just nothing.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: One Error, Start to Finish",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Errored. Step 2, Send email: required field ‘To’ is missing.” Since 2:00 PM on Tuesday."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "What changed?",
+       "text": "At 1:50, Rhea renamed “Email” to “Owner email”"
+      },
+      {
+       "title": "Bad fix",
+       "text": "Type an address in the box. The error’s gone! And everybody’s email goes to one place"
+      },
+      {
+       "title": "Good fix",
+       "text": "Off. Test the trigger. Map the new column. Test two dogs. Publish"
+      },
+      {
+       "title": "Who was missed?",
+       "text": "3 people since 2:00 PM. Write to them, or replay if it’s still right"
+      },
+      {
+       "title": "So it can’t come back",
+       "text": "A note in row 1: “Tell Mia before you rename”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "An error that goes away isn’t the same as a thing that’s fixed."
+    }
+   ],
+   "notes": "Here's one, from the start to the finish. It says, step two, required field, to, is missing. And it's been saying that since two o'clock on Tuesday. So what changed? At ten to two, Rhea renamed a column. Now, here's the bad fix. You type an address in the empty box. And the error's gone! It's green again! And every single email goes to one place. And we've had that lesson. So here's the good one. Turn it off. Test the trigger, so that it sees the new column. Map it. Test two dogs, and publish. And then, who did we miss? Three people. So look after them. And put a note in row one. And remember this. An error that's gone away isn't the same as something that's fixed.",
+   "check": {
+    "q": "You make an error disappear by typing a value in the empty box. What have you done?",
+    "options": [
+     "Hidden the problem, and made every run the same",
+     "Fixed it",
+     "Made it faster"
+    ],
+    "answer": 0,
+    "why": "It's green, but every run now uses what you typed."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Read the Diary",
+   "ask": "The runs are at 10:20, 10:30, 10:40, 10:50. All night. What does that tell you?",
+   "options": [
+    {
+     "text": "Somebody’s awake, and very organized",
+     "say": "Nobody’s that organized. Not at ten to five."
+    },
+    {
+     "text": "Something automatic is starting it",
+     "say": "People are messy. This is perfect.",
+     "ok": true
+    },
+    {
+     "text": "It’s only a slow connection",
+     "say": "Slow would be late. This is never late."
+    }
+   ],
+   "blocks": [],
+   "notes": "The runs are at twenty past ten, and half past, and twenty to, and ten to. And it goes on all night. So what does that tell you?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 6",
+   "title": "One Tiny Thing",
+   "place": "Manila · Friday, June 12, 7:15 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“What did we change?” she asks herself. And she looks back. It was on Wednesday. It was tiny."
+    },
+    {
+     "type": "p",
+     "text": "She’d added one last step. “When you’ve said thank you, write the time in the sheet.”"
+    }
+   ],
+   "notes": "And then she asks the best question that there is. What did we change? Because it was fine for a month. So she looks back. And it was on Wednesday. And it was tiny. Rhea had said, how do I know who's been thanked? And Mia had said, oh, that's easy. And she'd added one last step. When you've sent the thank-you, write the time in the sheet, next to the dog. It took her four minutes. And she'd tested it once. And it worked. And it was lovely. And she hadn't watched it for eleven minutes. So now there's a Zap that listens to the sheet. And it writes in the sheet.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "It was ONE tiny step!"
+    }
+   ],
+   "part": "Clue 3: What does it touch?"
+  },
+  {
+   "layout": "content",
+   "title": "What’s a Loop?",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "cycle",
+     "items": [
+      {
+       "icon": "bell",
+       "title": "It hears a change",
+       "text": "“A row’s been updated!”"
+      },
+      {
+       "icon": "mail",
+       "title": "It does its job",
+       "text": "Thank you, Waffles!"
+      },
+      {
+       "icon": "pen-line",
+       "title": "It writes it down",
+       "text": "In the same row"
+      },
+      {
+       "icon": "repeat",
+       "title": "That’s a change",
+       "text": "So it hears it"
+      }
+     ],
+     "caption": "Nothing’s broken. That’s why it never stops."
+    },
+    {
+     "type": "callout",
+     "text": "A loop is a Zap that starts itself."
+    }
+   ],
+   "notes": "This is called a loop. Here's a Zap, and it's listening for a change. And it hears one, and it does its job. And then it writes something down. And writing something down is a change. So it hears it! And it does its job. And it writes it down. And nothing's broken. Every step's perfect. And that's why it never stops, and that's why it's green. A loop's just a Zap that starts itself.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Count the Damage",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia makes a small table before she calls anybody."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "How long?",
+       "text": "10:20 PM to 6:00 AM. 7 hours 40 minutes"
+      },
+      {
+       "title": "How many runs?",
+       "text": "460 minutes ÷ 10 = 46 gaps. So 47 runs"
+      },
+      {
+       "title": "How many people?",
+       "text": "One: Mr. Ngo. The other nine dogs weren’t touched"
+      },
+      {
+       "title": "How many tasks?",
+       "text": "2 actions x 47 = 94. The trigger doesn’t count"
+      },
+      {
+       "title": "What else did it change?",
+       "text": "One cell: the time, written over 47 times"
+      },
+      {
+       "title": "What needs putting right?",
+       "text": "One apology. One cell. Nothing else"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "“It sent a lot” makes a client panic. “47 messages, to one person, and it’s stopped” doesn’t."
+    }
+   ],
+   "notes": "Before she calls anybody, Mia makes a small table. How long was it? From twenty past ten until six. That's seven hours and forty minutes, or four hundred and sixty minutes. Every ten minutes, so that's forty-six gaps, and one more for the first one. Forty-seven. How many people? She looks, and it's only Mister Ngo. The other nine dogs are all right. How many tasks? There are two actions in each run, so that's ninety-four. And she looks at what else it changed. One cell, written over, again and again. So what needs putting right? One apology, and one cell. And now she can call Clem. If you say, it sent a lot, he'll panic. If you say, forty-seven, to one person, and it's stopped, he'll put the kettle on.",
+   "check": {
+    "q": "A loop ran every 5 minutes from 1:00 to 2:00, both included. How many runs?",
+    "options": [
+     "13",
+     "12",
+     "60"
+    ],
+    "answer": 0,
+    "why": "60 / 5 = 12 gaps, and one more for the first run."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Listen and Touch",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "For each Zap, write two short lists. What does it listen to? What does it touch?"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Listens to: bookings sheet. Touches: email",
+       "text": "Safe"
+      },
+      {
+       "title": "Listens to: bookings sheet. Touches: bookings sheet",
+       "text": "Stop, and think"
+      },
+      {
+       "title": "Listens to: every email. Sends: an email",
+       "text": "Stop, and think"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If the same name’s on both sides, it may be able to start itself."
+    }
+   ],
+   "notes": "So here's how you see one before it happens. Take a bit of paper, and make two short lists. What does it listen to? And what does it touch? If it listens to the sheet, and it touches the email, that's fine. If it listens to the sheet, and it touches the sheet, stop, and think. And email can do it, too. Imagine something that answers every new email. And its own answer's a new email. They'll be very polite to each other, all night.",
+   "check": {
+    "q": "A Zap starts when a contact is updated, and then it updates the same contact. What could happen?",
+    "options": [
+     "It could start itself again and again",
+     "It will only run on weekends",
+     "Nothing, because it's the same contact"
+    ],
+    "answer": 0,
+    "why": "Its own update is an update."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Two Zaps Can Do It Together",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "table",
+       "title": "Zap one",
+       "text": "New card in the shop’s list? Add to the van’s list"
+      },
+      {
+       "icon": "arrow-right",
+       "title": "And then",
+       "text": "The van’s list has a new card"
+      },
+      {
+       "icon": "car",
+       "title": "Zap two",
+       "text": "New card in the van’s list? Add to the shop’s list"
+      },
+      {
+       "icon": "repeat",
+       "title": "And then",
+       "text": "The shop’s list has a new card…"
+      }
+     ],
+     "caption": "Each one’s fine on its own."
+    },
+    {
+     "type": "callout",
+     "text": "So look at all the Zaps together. Not just the one that you’re building."
+    }
+   ],
+   "notes": "And here's a sneaky one. Two Zaps can do it together. Zap one says, if there's a new card in the shop's list, put it in the van's list. That's helpful. And zap two says, if there's a new card in the van's list, put it in the shop's list. That's helpful, too! And they're both right. And on Monday, there are nine hundred Waffleses. So when you make your two little lists, do it for all the Zaps together. That's why it goes in the handover page.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: All of Clem’s Zaps, on One Page",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Listens to → touches. Draw a line when one touches what another listens to."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "1. Dryer question",
+       "text": "Bookings (new row) → email"
+      },
+      {
+       "title": "2. Thank-you",
+       "text": "Visits (updated) → email, Visits"
+      },
+      {
+       "title": "3. New customer",
+       "text": "Bookings (new row) → customer list"
+      },
+      {
+       "title": "4. Birthday card",
+       "text": "Customer list (updated) → email, customer list"
+      },
+      {
+       "title": "5. Friday list",
+       "text": "The clock → Rhea’s email"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "2 and 4 touch what they listen to. They need a mark and a filter",
+      "3 wakes up 4: each new customer starts the birthday Zap. Is that what we want?",
+      "1 and 5 are safe"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Number 4 hadn’t gone wrong yet. That’s the best day to find it."
+    }
+   ],
+   "notes": "So Mia puts all of Clem's Zaps on one page. For each one, what does it listen to, and what does it touch? And then she draws lines. Number two's the one that got away. It listens to visits, and it touches visits. And look at number four. It sends a birthday card, and then it writes, card sent, in the customer list. And it's listening to the customer list. It's the same mistake! It just hasn't happened yet. And look at number three. It adds a new customer. And that wakes up number four. So does everybody get a birthday card on the day that they join? She checks. One and five are fine. It took her fifteen minutes. And the best day to find a loop is the day before.",
+   "check": {
+    "q": "Zap A adds a row to List 1. Zap B listens to List 1 and adds a row to List 2. When is that a loop?",
+    "options": [
+     "If something that listens to List 2 touches List 1's trigger again",
+     "Always",
+     "Never"
+    ],
+    "answer": 0,
+    "why": "Follow the line. If it comes back to the start, it's a loop."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Spot the Loop",
+   "ask": "One of these could start itself. Which one?",
+   "options": [
+    {
+     "text": "New row in the sheet: send an email to the owner",
+     "say": "It listens to the sheet. It touches the email. It’s fine."
+    },
+    {
+     "text": "Every Friday at 4:00: count the rows, and tell Clem",
+     "say": "It listens to the clock. And it can’t touch the clock."
+    },
+    {
+     "text": "Updated row in the sheet: write today’s date in that row",
+     "say": "It’s just updated the row. So here it comes again.",
+     "ok": true
+    }
+   ],
+   "blocks": [],
+   "notes": "One of these could start itself. A new row in the sheet, and it sends an email. Every Friday at four, and it counts the rows. Or, an updated row in the sheet, and it writes today's date in that row. So which one is it?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 6",
+   "title": "The Blue Ribbon",
+   "place": "Vermont · Friday, June 12, 9:00 AM",
+   "art": {
+    "who": "rhea",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“When I’ve finished a dog, I put a blue ribbon on him,” says Rhea. “So nobody washes him again.”"
+    },
+    {
+     "type": "p",
+     "text": "Mia writes that down. It’s the best thing that anybody’s said all day."
+    }
+   ],
+   "notes": "At nine o'clock, Rhea comes in, and somebody tells her. And she says, well, doesn't it look for the ribbon? And Mia says, what ribbon? And Rhea says, when I've finished a dog, I put a blue ribbon on him. So nobody washes him again. And if he's got a ribbon, you leave him alone. And there's a long silence, all the way to Manila. Because that's it. That's the whole thing. The Zap was putting a ribbon on him, every ten minutes. It wrote the time, every time. But nobody had ever told it to look.",
+   "say": [
+    {
+     "who": "rhea",
+     "text": "If he’s got a ribbon, LEAVE him."
+    }
+   ],
+   "part": "Clue 4: How does it know that it’s done?"
+  },
+  {
+   "layout": "content",
+   "title": "Mark It, and Look for the Mark",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "phone-incoming",
+       "title": "Row’s updated",
+       "text": "Waffles: Came"
+      },
+      {
+       "icon": "filter",
+       "title": "Filter",
+       "text": "Only go on if Thanked is empty"
+      },
+      {
+       "icon": "mail",
+       "title": "Say thank you",
+       "text": "Once"
+      },
+      {
+       "icon": "badge-check",
+       "title": "Mark it",
+       "text": "Thanked: 10:20 PM"
+      }
+     ],
+     "caption": "Two small things. You need them both."
+    },
+    {
+     "type": "callout",
+     "text": "It still wakes up again. But it sees the ribbon, and it stops."
+    }
+   ],
+   "notes": "So here's the repair, and it's two small things. There's a column called Thanked. And after the email, the Zap writes the time in it. That's the ribbon. It was doing that already. But now there's a filter as well, near the top. Only go on if Thanked is empty. So it says thank you, and it writes it down. And then the row's changed, so it wakes up again. And it looks. And there's a ribbon. So it stops. One thank-you. And then it says, filtered, in the history, and that's exactly right.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Even Better: Don’t Wake It",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Use “new row”, if once is enough",
+       "text": "Then an update can’t start it"
+      },
+      {
+       "title": "Watch only one column",
+       "text": "If the app lets you, only Status"
+      },
+      {
+       "title": "Write your notes somewhere else",
+       "text": "In another sheet, called Done"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The best loop is the one that can’t start. Then keep the ribbon, too."
+    }
+   ],
+   "notes": "But it's even better if it never wakes up. So there are three ways to do that. If once is enough, use, new row. Then an update can't start it. Or some triggers let you watch just one column. So it only wakes up when the status changes, and it doesn't care about the others. Or write your notes in another sheet. Then it's never talking to itself. And do one of those, and keep the ribbon as well. You lock the door, and you still put the chain on.",
+   "check": {
+    "q": "What does a \"Thanked\" column do if there's no filter that looks at it?",
+    "options": [
+     "It doesn't stop anything",
+     "It stops the second email",
+     "It turns the Zap off"
+    ],
+    "answer": 0,
+    "why": "A mark only helps if something checks for it."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The Hard One: Two at the Same Time",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Rhea changes a row at 2:00:00. And again at 2:00:02. Two runs start. Both look for the ribbon. There isn’t one yet. So both of them send."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The mark isn’t enough",
+       "text": "They both looked before either one wrote"
+      },
+      {
+       "title": "Put them in a line",
+       "text": "In classic Zaps, Delay has “after queue”: one at a time"
+      },
+      {
+       "title": "Look again, just before you send",
+       "text": "Read the row again. Is it still empty?"
+      },
+      {
+       "title": "Write “Sending” first",
+       "text": "Then send. Then write “Sent”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "It’s rare. For a thank-you, live with it. For an invoice, use the queue, and a person checks."
+    }
+   ],
+   "notes": "Here's the hard one. Rhea changes a row, and two seconds later, she changes it again. So two runs start, nearly together. The first one looks for a ribbon. There isn't one. And the second one looks, and there isn't one, either, because the first one hasn't tied it yet. So they both send. And the mark was there, and the filter was there, and it still happened. So what do you do? Put them in a line. In classic Zaps, the Delay step has a choice called after queue, and it lets them through one at a time. And read the row again, just before you send. And write, sending, first, and then send, and then write, sent. None of it's perfect. So think about what it costs. Two thank-yous is funny. Two invoices isn't.",
+   "check": {
+    "q": "Two runs both found \"Sent\" empty and both sent. Why didn't the filter stop it?",
+    "options": [
+     "They both looked before either had written",
+     "The filter was switched off",
+     "The column had the wrong color"
+    ],
+    "answer": 0,
+    "why": "A mark only works if it's written before the next one looks."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Where’s the Ribbon?",
+   "ask": "You’ve added the filter: “Only go on if Thanked is empty.” Where should it go?",
+   "options": [
+    {
+     "text": "Right after the trigger, before the email",
+     "say": "Look for the ribbon before you run the bath.",
+     "ok": true
+    },
+    {
+     "text": "Right at the end, after the email",
+     "say": "He’s clean. He’s very clean. And now you look."
+    },
+    {
+     "text": "In a different Zap",
+     "say": "Then this one will never see it."
+    }
+   ],
+   "blocks": [],
+   "notes": "You've made the filter. Only go on if Thanked is empty. So where should it go?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 6",
+   "title": "The Replay Button",
+   "place": "Vermont · Friday, June 12, 10:00 AM",
+   "art": {
+    "who": "clem",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "There’s one more red line in the history. It’s from Monday. One dog never got her thank-you."
+    },
+    {
+     "type": "p",
+     "text": "“There’s a button,” says Clem. “It says Replay. Shall I press it?”"
+    }
+   ],
+   "notes": "So it's fixed. And Clem's feeling brave. He's looking over her shoulder, on the screen. And he's found a red one. It's from Monday. And it's for a dog called Olive, and she never got her thank-you. And next to it, there's a button. And it says, replay. And Clem's never touched the orange thing in his life. And he says, shall I press it? And Mia says, what will it do? And Clem takes his finger away, very slowly. And he says, that's what I should've asked my nephew.",
+   "say": [
+    {
+     "who": "clem",
+     "text": "It says REPLAY. Shall I press it?"
+    }
+   ],
+   "part": "Clue 5: Is it safe to turn it back on?"
+  },
+  {
+   "layout": "content",
+   "title": "Before You Press Replay",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "What will it do?",
+       "text": "The steps that didn’t finish. Maybe more"
+      },
+      {
+       "title": "Has somebody already done it?",
+       "text": "Rhea may have called her on Tuesday"
+      },
+      {
+       "title": "Is it still right?",
+       "text": "Monday’s “See you tomorrow!” isn’t"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "One at a time. Look at the first one before you do the next."
+    }
+   ],
+   "notes": "Replay means, try that run again. And it's very useful. If the connection was broken for a day, you fix it, and you replay the ones that failed. But stop, and ask three things. What's it going to do? Has somebody already done it, by hand? And is it still right? Because if Monday's message says, see you tomorrow, and it's Friday, that's not a repair. That's a new problem. So do one. Go and look at it. And then do the next.",
+   "check": {
+    "q": "A reminder failed on Monday: \"See you tomorrow!\" It's Friday now. What do you do?",
+    "options": [
+     "Don't replay it, and check what happened on Tuesday",
+     "Replay it, because it's better late than never",
+     "Replay it twice"
+    ],
+    "answer": 0,
+    "why": "The message isn't true any more."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Turn It On Like It’s New",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Test one dog with no ribbon. One email?",
+      "Change that row again. Nothing?",
+      "Turn it on. Watch for longer than one turn",
+      "Who’s in the gap since 6:05? Look after them",
+      "Look again after an hour, and tomorrow morning"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Mia tested it once. The second time was the one that mattered."
+    }
+   ],
+   "notes": "And then you turn it on, as if it were brand new. So test a dog who's got no ribbon, and he gets one email. And then change that row again. And nothing should happen. That's the test that she didn't do on Wednesday. And then turn it on, and don't walk away. If it goes every ten minutes, watch it for twenty-five. And then there's the gap. Who came in since five past six? And look again in an hour, and again tomorrow. Make a cup of tea. It's the cheapest thing that you'll do all day.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Your First Month with Somebody’s Zaps",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Day 1",
+       "text": "List them all. On or off? Who owns each one? Change nothing"
+      },
+      {
+       "title": "Week 1",
+       "text": "Listens to, touches. Open three runs of each. Ask, “Who reads the errors?”"
+      },
+      {
+       "title": "Week 2",
+       "text": "Fix the worst one. Only one. Tell the client"
+      },
+      {
+       "title": "Week 3",
+       "text": "Turn off what nobody needs. Don’t delete. Wait a month"
+      },
+      {
+       "title": "Month 1",
+       "text": "One page for each Zap, and a short report: runs, errors, tasks used, one idea"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "You’ll find one that belongs to somebody who left. Move it first, before their account’s closed."
+    }
+   ],
+   "notes": "Most clients already have some Zaps, and nobody knows what they do. So here's your first month. On day one, make a list. Which ones are on, and who owns them? And don't change anything. In week one, write down what each one listens to, and what it touches. Open three runs of each. And ask who reads the errors. And there'll be a silence. In week two, fix the worst one. Only one. In week three, turn off the ones that nobody needs, and wait for a month, before you delete them. And then write it up. One page each, and a short report. And you'll find at least one that belongs to somebody who's left. Do that one first, before somebody closes their account, and it all goes quiet.",
+   "check": {
+    "q": "On day one, you find a Zap that nobody understands. What do you do?",
+    "options": [
+     "Write it down, and change nothing yet",
+     "Turn it off",
+     "Delete it"
+    ],
+    "answer": 0,
+    "why": "Find out what depends on it before you touch it."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The Fuse Box",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "A weekly look",
+       "text": "Is the number of runs about the same?"
+      },
+      {
+       "title": "A count",
+       "text": "Ten dogs came. So about ten thank-yous"
+      },
+      {
+       "title": "Zapier’s own emails",
+       "text": "Send them to a person who reads them"
+      },
+      {
+       "title": "One page",
+       "text": "Each Zap: what it listens to, what it touches, and who turns it off"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "“There were 47 runs, and there was one dog.” You don’t need to be technical to see that."
+    }
+   ],
+   "notes": "And last, a few things that would've caught it. Look once a week, and ask if the number's about the same. If ten dogs came, there should be about ten thank-yous. Zapier sends emails when something's wrong, so make sure they go to somebody who reads them. And there's one page, with each Zap on it. What it listens to, what it touches, and who's allowed to turn it off. And that last one matters. At six in the morning, in his pajamas, Clem could've done it himself.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Is It Ready?",
+   "ask": "The filter’s in. You’ve tested it once, and one email came. What else, before you go to bed?",
+   "options": [
+    {
+     "text": "Nothing. It worked",
+     "say": "It worked on Wednesday, too."
+    },
+    {
+     "text": "Turn it on, and check on Monday",
+     "say": "That’s about four hundred thank-yous."
+    },
+    {
+     "text": "Change that same row again, and see that nothing’s sent",
+     "say": "That’s the test that matters.",
+     "ok": true
+    }
+   ],
+   "blocks": [],
+   "notes": "The filter's in. And you've tested it once, and one email came. So what else do you do, before you go to bed?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "What Mia did, and your turn",
+   "title": "Write to Mr. Ngo",
+   "ask": "He got 47 thank-yous in one night. Say sorry, and how many. Say why, in plain words: our system was starting itself. Say that it’s off, or fixed. And give him a person to call. Turn all four lights green.",
+   "to": "Mr. Ngo",
+   "start": "Dear Mr. Ngo, ",
+   "checks": [
+    {
+     "label": "You’re sorry, and how many",
+     "any": "(47|forty-seven)"
+    },
+    {
+     "label": "Why, in plain words",
+     "any": "(start(ed|ing)? itself|our (system|mistake|automatic)|by itself|over and over|again and again)"
+    },
+    {
+     "label": "It’s stopped",
+     "any": "(stopped|turned (it )?off|switched off|fixed|won.t happen)"
+    },
+    {
+     "label": "A person to call",
+     "any": "(call (me|us|clem|rhea)|phone|reach me|talk to)"
+    }
+   ],
+   "model": "I’m very sorry. We sent you 47 messages last night, and you only needed one. Our system was starting itself, again and again. I turned it off at 6:05 this morning, and we’ve fixed it. If you get one more, please call Clem at the shop, at any time. And we really are grateful. Just not that grateful.",
+   "blocks": [],
+   "notes": "Now it's your turn. Write to Mister Ngo. Say sorry, and say the number. He's counted. Say why, in words that he'd use himself. Our system was starting itself. Say that it's stopped. And give him a person, in case there's one more. Nothing that you type here is sent or saved."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 6",
+   "title": "The Answer",
+   "place": "Manila · Friday, June 12, 7:20 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It wasn’t Rhea. It wasn’t two Zaps. It was the Zap, writing down that it had said thank you."
+    },
+    {
+     "type": "p",
+     "text": "It changed the sheet. So it heard a change. So it said thank you. And it wrote that down."
+    }
+   ],
+   "notes": "So here's the answer. It was the Zap. It was pressing its own button. At twenty past ten on Thursday night, Rhea was at home, and she was filling in the sheet. And she put, came, next to Waffles. And then she fell asleep, before she got to the second dog. And the Zap heard it, and it said, thank you, Waffles. And then it did Mia's tiny new step. It wrote the time in the sheet. And that's a change. And ten minutes later, it looked at the sheet, and it said, oh, something's changed! It's Waffles! He came! Thank you, Waffles! And it wrote that down. And it did that forty-seven times, in the dark, all by itself. And it was happy. It was never wrong. It just didn't know that it was talking to itself.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "It was talking to ITSELF."
+    }
+   ]
+  },
+  {
+   "layout": "content",
+   "title": "Before You Add One Tiny Thing",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "stack",
+     "items": [
+      {
+       "icon": "ear",
+       "title": "What does it listen to?",
+       "text": "Say it out loud"
+      },
+      {
+       "icon": "pen-line",
+       "title": "What does it touch?",
+       "text": "Each step, one by one"
+      },
+      {
+       "icon": "equal",
+       "title": "Is it the same thing?",
+       "text": "Then add a mark, and a filter"
+      },
+      {
+       "icon": "repeat",
+       "title": "Test it twice",
+       "text": "The same row, two times"
+      }
+     ],
+     "caption": "Thirty seconds, each time that you change a Zap."
+    },
+    {
+     "type": "callout",
+     "text": "Try it: in your own sheet, mark each row after an email to yourself. The filter goes first. (Filters may need a paid plan.)"
+    }
+   ],
+   "notes": "So now there's a little card, above Mia's desk. And it's for when somebody says, can you just add one tiny thing? What does it listen to? What does it touch? Is it the same thing? And test it twice, with the same row. It takes thirty seconds. And you can try it, if your plan's got filters. Make a sheet, and email yourself, and mark the row. But put the filter in first! And watch it, and turn it off when you've finished. You don't want forty-seven emails from yourself. You'd have to answer them.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: The Incident Report",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Half a page, the same day. Copy the eight lines."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "What happened",
+       "text": "47 thank-yous to one customer"
+      },
+      {
+       "title": "When",
+       "text": "June 11, 10:20 PM to June 12, 6:00 AM. Off at 6:05"
+      },
+      {
+       "title": "Who",
+       "text": "Mr. Ngo. Nobody else"
+      },
+      {
+       "title": "Why",
+       "text": "The Zap wrote in the sheet that it was listening to"
+      },
+      {
+       "title": "We fixed",
+       "text": "Added a filter: only if Thanked is empty"
+      },
+      {
+       "title": "We tested",
+       "text": "New row: 1 email. Same row again: 0"
+      },
+      {
+       "title": "We put right",
+       "text": "Apology sent at 9:40 AM. Clem called at noon"
+      },
+      {
+       "title": "So it can’t happen again",
+       "text": "The “tiny thing” card. All five Zaps checked"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "No blame, and no hard words. Someone who wasn’t there should understand it."
+    }
+   ],
+   "notes": "When it's over, write it down, the same day. It's half a page, and it's got eight lines, and you can copy them. What happened, in one line, with a number. When it started, and when it stopped. Who it touched. Why, in words that Clem would use. What you fixed. How you tested it, and you put the numbers. What you did for the person. And what you've changed, so that it can't happen again. There's no blame in it. It doesn't say, Mia forgot. It says, the Zap wrote in the sheet that it was listening to. And that's true, and it's more useful. And in a year, when somebody says, didn't something happen with the thank-yous, it'll take you one minute to find it.",
+   "check": {
+    "q": "Which line belongs in an incident report?",
+    "options": [
+     "\"Same row changed again: 0 emails sent\"",
+     "\"Mia should have been more careful\"",
+     "\"The system had issues\""
+    ],
+    "answer": 0,
+    "why": "It's a fact that somebody can check."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Deleting it in a panic",
+       "text": "Turn it off. Keep the history"
+      },
+      {
+       "title": "“I’ll only add one tiny thing”",
+       "text": "Listens to? Touches? Then test the same row twice"
+      },
+      {
+       "title": "A mark that nobody looks at",
+       "text": "The filter goes before the message"
+      },
+      {
+       "title": "Replaying everything",
+       "text": "One at a time. Is it still right?"
+      },
+      {
+       "title": "The old copy’s still on",
+       "text": "After every swap, look at the whole list"
+      },
+      {
+       "title": "Saying sorry, and not why",
+       "text": "The number, the reason, and who to call"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "You won’t be remembered for the mistake. You’ll be remembered for the next hour."
+    }
+   ],
+   "notes": "Six mistakes. Deleting it, in a panic. Turn it off, and keep the history. Adding one tiny thing. What does it listen to, and what does it touch? And then test the same row, twice. Having a mark, and nobody looks at it. The filter goes before the message. Replaying everything, all at once. Do one, and ask if it's still right. Leaving the old copy on, so that everybody gets two. After every swap, look at the whole list. And saying sorry, and not saying why. People want the number, and the reason, and somebody to call. And here's a nice thing. Nobody remembers that you made a mistake. They remember what you did in the next hour.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "60 minutes. Google Sheets and Docs, free. If your Zapier plan has filters, do step 6, too."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Make a “history” sheet: Time, Zap, Status, Who. Add 30 made-up runs",
+      "2. Hide three problems: a loop (every 15 minutes), a double, and a day with nothing",
+      "3. Count them: =COUNTIF(D:D,\"Pip\"). Color the repeats",
+      "4. On a second tab, list five made-up Zaps: listens to, touches, safe?",
+      "5. In a doc, write the incident report, all eight lines",
+      "6. With filters: new or updated row → only if Sent is empty → email yourself → write Sent. Filter FIRST. Change one row twice. Then turn it off"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check it: does your count match? Can a friend read the report and say what went wrong? Keep both pages."
+    }
+   ],
+   "notes": "And now the last one. It takes about an hour. Make a sheet that looks like a history. The time, the Zap, the status, and who. Put in thirty runs, and hide three problems. A loop, a double, and a whole day with nothing. Then pretend that you've never seen it, and find them. There's a little formula that counts how many times a name's there. On the second tab, list five Zaps, and say what each one listens to, and what it touches. Then write the report. And if your plan's got filters, build the real thing. Put the filter in first, please. Then change the same row twice, and see that you only get one. And turn it off. To check it, give the report to a friend, and ask them what went wrong. And then put it with the others. That's six things that you've really made.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Turn it off first. Don’t delete it",
+      "Check that it’s really stopped, and say who’s covering it",
+      "Read the times. People are messy, and machines aren’t",
+      "A loop is a Zap that starts itself. Nothing looks wrong",
+      "What does it listen to? What does it touch?",
+      "Leave a mark, and check for the mark before you act",
+      "Test the same row twice, and look before you replay"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. Turn it off first. Don’t delete it. Check that it’s really stopped, and say who’s covering it. Read the times. People are messy, and machines aren’t. A loop is a Zap that starts itself. Nothing looks wrong. What does it listen to? What does it touch?. Leave a mark, and check for the mark before you act. Test the same row twice, and look before you replay.",
+   "kicker": "Wrap-Up"
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "automation-06-fixing-zaps",
+    "title": "Stop the Runaway Zap",
+    "note": "8 graded tasks"
+   },
+   "title": "Practical: Stop the Runaway Zap",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At Muddy Paws, a practice shop, you’ll do 8 graded tasks:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Stop it, and read the history",
+      "Find the Zaps that could start themselves",
+      "Repair it, test it twice, and tell people"
+     ]
+    }
+   ],
+   "notes": "Your turn. In the Skills Lab, something's running away. Stop it. Read its history, and count what it did. Look at all the shop's Zaps, and find the ones that could start themselves. Put in the ribbon, and the filter. And then write to somebody who's got far too many emails. Everybody in there is made up.",
+   "part": "Practicals and Knowledge Check"
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for Automation 6: When a Zap Goes Wrong: Loops, Repeats & Repairs. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 6",
+   "title": "Go Home, Clem",
+   "place": "Vermont · Friday, June 26, 4:00 PM",
+   "art": {
+    "who": "clem",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Clem’s made one himself. It listens to the clock. It touches his phone. He checked. Twice."
+    },
+    {
+     "type": "p",
+     "text": "Every Friday, at four: “Go home, Clem.”"
+    }
+   ],
+   "notes": "Two weeks later, Clem calls. And he says, I've touched it. And Mia says, you've touched what? And he says, the orange thing. And there's a pause. And he says, I made one. It listens to the clock, and it touches my phone. They aren't the same thing. I checked. I tested it twice! And it's Friday, and it's four o'clock. And his phone goes. And he holds it up, so that she can see. And it says, go home, Clem. And he turns off the light, and he does. And Waffles got one thank-you. And that's the whole Suite. You can find the right job, and build it, and test it. You can keep it awake. And when it runs away at six in the morning, you know which switch. Well done. Go home.",
+   "say": [
+    {
+     "who": "clem",
+     "text": "I made one MYSELF."
+    }
+   ]
+  }
+ ]
+}

@@ -22,12 +22,15 @@ INSERT INTO topics (key, name, sort_order) VALUES
 ('SOCIAL MEDIA MANAGEMENT', 'Social Media Management Suite', 0),
 ('BOOKKEEPING', 'Bookkeeping Suite', 0),
 ('LEAD GENERATION OUTREACH', 'Lead Generation & Outreach Suite', 0),
-('AUTOMATION UPSKILL', 'Automation Upskill Suite', 0),
+('AUTOMATION UPSKILL', 'Zapier & Automation Suite', 0),
 ('WEBSITE MANAGEMENT', 'Website Management Suite', 0),
 ('CUSTOMER SUPPORT', 'Customer Support Suite', 0),
 ('ECOMMERCE', 'E-commerce Suite', 0),
 ('MEDICAL VA', 'Medical VA Suite', 0),
 ('RECRUITMENT AND HR', 'Recruitment & HR Suite', 0),
+('LEAN SIX SIGMA', 'Lean Six Sigma Suite', 0),
+('SYSTEMS INTEGRATION', 'Business Systems Integrator Suite', 0),
+('FUNNELS SEO GEO', 'Funnels, SEO & GEO Suite', 0),
 ('FLASH CARDS', 'Flash Cards', 0),
 ('LITIGATION', 'Litigation Suite', 14),
 ('MASS TORT', 'Mass Tort Suite', 15),
@@ -38,6 +41,8 @@ INSERT INTO topics (key, name, sort_order) VALUES
 ('HANDOUTS', 'Handouts', 19),
 ('TRAINING TOOLS AND RESOURCES', 'Training Tools and Resources', 20),
 ('OTHER RESOURCES', 'Other Resources', 21);
+-- The Automation Suite's new name (only over its old one, so a name the Master Account gives it stays).
+UPDATE topics SET name = 'Zapier & Automation Suite' WHERE key = 'AUTOMATION UPSKILL' AND name = 'Automation Upskill Suite';
 -- The first prices (in centavos): ₱299 for every paid Suite that has lessons, ₱5,999 for the Full Suite. Set once: the marker below makes
 -- every later deploy skip this, so prices changed or cleared in Financials stay. A Suite with no lessons yet gets no price (it cannot be sold empty).
 INSERT INTO prices (item, php, updated_by, updated_at)
@@ -90,3 +95,13 @@ INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES ('seed_pri
 INSERT INTO prices (item, php, usd, updated_by, updated_at)
 SELECT 'topic:RECRUITMENT AND HR', 39900, 700, 'first prices', datetime('now') WHERE NOT EXISTS (SELECT 1 FROM site_settings WHERE key = 'seed_prices_5');
 INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES ('seed_prices_5', 'done', 'deploy', datetime('now'));
+-- Lean Six Sigma, Business Systems Integrator, and Funnels, SEO & GEO: ₱499 or $9 each, and Zapier & Automation goes from ₱399 to ₱499 with
+-- its three new lessons. All set once in the same way, so a later change in Financials stays.
+UPDATE prices SET php = 49900, updated_by = 'new lessons', updated_at = datetime('now') WHERE item = 'topic:AUTOMATION UPSKILL'
+AND NOT EXISTS (SELECT 1 FROM site_settings WHERE key = 'seed_prices_6');
+INSERT INTO prices (item, php, usd, updated_by, updated_at)
+SELECT column1, column2, column3, 'first prices', datetime('now') FROM (VALUES
+('topic:LEAN SIX SIGMA', 49900, 900),
+('topic:SYSTEMS INTEGRATION', 49900, 900),
+('topic:FUNNELS SEO GEO', 49900, 900)) WHERE NOT EXISTS (SELECT 1 FROM site_settings WHERE key = 'seed_prices_6');
+INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES ('seed_prices_6', 'done', 'deploy', datetime('now'));

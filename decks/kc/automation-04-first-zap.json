@@ -1,0 +1,149 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "id": "q1",
+   "q": "Rhea wants to sort the sheet that a Zap's watching. What do you suggest?",
+   "options": [
+    "Sort it quickly, while there aren't any new bookings coming in",
+    "Sort it at night",
+    "Sort a copy, and leave the real one alone",
+    "Add an empty row at the top first, so that the Zap has more room"
+   ],
+   "answer": 2,
+   "why": "Moving rows can confuse the trigger."
+  },
+  {
+   "id": "q2",
+   "q": "Clem wants one email for each booking. Each booking is a new row. Which trigger fits?",
+   "options": [
+    "New row",
+    "New or updated row, so that the Zap never misses a small change",
+    "New spreadsheet",
+    "Every hour, so that it looks at the whole sheet again and again"
+   ],
+   "answer": 0,
+   "why": "\"Updated\" would start it again each time somebody edits the row."
+  },
+  {
+   "id": "q3",
+   "q": "You added a row two minutes ago, and nothing's happened. What's the most likely reason?",
+   "options": [
+    "The sheet can't be used with any automation tool at all",
+    "Your plan has ended",
+    "The Zap has deleted the row because it was only a test",
+    "The trigger only checks every few minutes"
+   ],
+   "answer": 3,
+   "why": "That's polling. Wait, then look again."
+  },
+  {
+   "id": "q4",
+   "q": "You add a Phone column to the sheet, and Zapier doesn't show it. What do you do?",
+   "options": [
+    "Type each phone number into the step until the column appears",
+    "Test the trigger again",
+    "Make a new account",
+    "Rename the Email column to Phone, because Zapier knows that one"
+   ],
+   "answer": 1,
+   "why": "Zapier offers the fields that it saw in its last test."
+  },
+  {
+   "id": "q5",
+   "q": "What should you test with?",
+   "options": [
+    "The newest real customer, because their details are the most complete",
+    "A made-up person, with your own address",
+    "The boss's best client",
+    "An empty row, so that nothing private can go to the wrong person"
+   ],
+   "answer": 1,
+   "why": "Real people shouldn't get your tests."
+  },
+  {
+   "id": "q6",
+   "q": "A customer leaves the dog's name empty. What's the best fix?",
+   "options": [
+    "Let the email go out, and hope that the customer doesn't notice",
+    "Delete the booking",
+    "Use the name of the last dog, because it's probably the same one",
+    "Make it a required question on the form"
+   ],
+   "answer": 3,
+   "why": "Stop it at the door. Then add a default as well."
+  },
+  {
+   "id": "q7",
+   "q": "How do you make each email use the right dog's name?",
+   "options": [
+    "Map the name field from the trigger",
+    "Type each dog's name in the box, and put a comma between them all",
+    "Make one Zap per dog",
+    "Leave it empty, and ask the customer to fill in the name later"
+   ],
+   "answer": 0,
+   "why": "A mapped field brings each record's own value."
+  },
+  {
+   "id": "q8",
+   "q": "You test with two different dogs, and both emails say \"Saturday\". One dog is coming on Tuesday. What does that tell you?",
+   "options": [
+    "The second test didn't run, so it showed you the first one again",
+    "Tuesdays are full",
+    "The day was typed, not mapped",
+    "Zapier always shows the same day until the Zap's been turned on"
+   ],
+   "answer": 2,
+   "why": "What should change, and doesn't, isn't mapped."
+  },
+  {
+   "id": "q9",
+   "q": "You turn a Zap on at noon. Who gets an email?",
+   "options": [
+    "Everybody in the sheet, starting with the very first row",
+    "Nobody, until tomorrow",
+    "Everybody who's booked since the start of the week, in order",
+    "People who book after noon"
+   ],
+   "answer": 3,
+   "why": "It starts from now, so the morning is yours."
+  },
+  {
+   "id": "q10",
+   "q": "You change a live Zap, but you don't publish it. What runs?",
+   "options": [
+    "The old version",
+    "The new version, but only for the customers that you choose",
+    "Nothing at all",
+    "Both versions, one after the other, until you delete one of them"
+   ],
+   "answer": 0,
+   "why": "Your change is a draft until you publish."
+  },
+  {
+   "id": "q11",
+   "q": "The trigger says Day: Tuesday. The email says \"See you Saturday.\" What's wrong?",
+   "options": [
+    "The customer chose the wrong day, and then changed it again",
+    "The sheet's broken",
+    "The day was typed in the email step",
+    "The trigger was too slow, so it used the day of the last booking"
+   ],
+   "answer": 2,
+   "why": "What came in was right. What went out wasn't."
+  },
+  {
+   "id": "q12",
+   "q": "Which box should usually be typed, not mapped?",
+   "options": [
+    "The customer's email address, because you've only got one test",
+    "The shop's own phone number",
+    "The time of the visit",
+    "The dog's name, because it's quicker than looking for the field"
+   ],
+   "answer": 1,
+   "why": "It's the same for everybody."
+  }
+ ]
+}

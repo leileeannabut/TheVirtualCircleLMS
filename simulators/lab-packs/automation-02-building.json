@@ -172,30 +172,40 @@
    ]
   },
   {
-   "type": "choose",
-   "title": "After the fix",
-   "prompt": "You've fixed the duplicate check. What do you do next?",
+   "type": "spot",
+   "title": "Ready to go live?",
+   "prompt": "It’s 9:50 on Tuesday. You go live at 10:00. Mark each thing that must be fixed first.",
    "points": 10,
-   "options": [
+   "segments": [
     {
-     "text": "Run all five tests again",
-     "best": true,
-     "feedback": "A fix can break something else."
+     "text": "Five tests: 5 out of 5, since the last change",
+     "bad": false,
+     "why": "Good. All of them, after the last fix."
     },
     {
-     "text": "Go live now",
-     "best": false,
-     "feedback": "Not tested yet."
+     "text": "“Test Parent One” is still in the real list",
+     "bad": true,
+     "why": "Somebody will call them. Delete the test rows."
     },
     {
-     "text": "Ask a real family to try it",
-     "best": false,
-     "feedback": "Never test on customers."
+     "text": "The welcome email’s “To” box: mia.test@example.com",
+     "bad": true,
+     "why": "Then every family’s email comes to you."
     },
     {
-     "text": "Test only the duplicate",
-     "best": false,
-     "feedback": "You'd miss a new problem."
+     "text": "The form’s time zone: New York. The tool’s: UTC",
+     "bad": true,
+     "why": "Ask Mr. Lee about 4:00 AM."
+    },
+    {
+     "text": "Priya knows that it’s today, and where the off switch is",
+     "bad": false,
+     "why": "Good."
+    },
+    {
+     "text": "The old way of doing it is written down",
+     "bad": false,
+     "why": "Good. You may need it."
     }
    ]
   },

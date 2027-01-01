@@ -1,0 +1,1320 @@
+{
+ "title": "Lean Six Sigma 5: Control & Keeping It Fixed",
+ "course": "Lean Six Sigma",
+ "source": "tvc-original",
+ "track": "LEAN SIX SIGMA",
+ "story": {
+  "question": "Every time Frankie shouts, the next week’s better. Every time he buys pizza, it’s worse. So does shouting work?",
+  "clues": [
+   "Put it on a line, in order. Then stand back.",
+   "Every number wobbles. Work out how much.",
+   "Inside the lines, leave it alone. Outside, go and look.",
+   "Who looks, how often, and what do they do?",
+   "Count what you saved. Then take off what it cost."
+  ]
+ },
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Lean Six Sigma Suite · Lesson 5",
+   "title": "The Pizza Problem",
+   "art": {
+    "who": "frankie",
+    "mood": "happy"
+   },
+   "subtitle": "Control: shouting works, pizza doesn’t, and the chart agrees",
+   "blocks": [],
+   "part": "The pizza problem",
+   "notes": "Welcome to the last lesson of the Suite. It's November, and things are going well. There used to be ten things going wrong every week, and now it's about four. And Frankie's got a chart on the wall, and a theory. When it's a bad week, he shouts. And the next week's always better. And when it's a good week, he buys pizza. And the next one's worse. He's got it in writing. So does shouting work? Should he stop buying pizza? By the end of this lesson, you'll know how to draw a chart that tells you when to worry. You'll know when to leave things alone. You'll know how to hand something over, so that it stays fixed. And you'll know what was wrong with the pizza."
+  },
+  {
+   "layout": "content",
+   "title": "He’s Got a Chart",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "the-pizza-problem",
+     "title": "Does shouting work?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you if shouting works, stop and take a guess.",
+   "kicker": "The mystery"
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Does Shouting Work?",
+   "ask": "Four bad weeks. He shouted four times. And four times, the next week was better.",
+   "options": [
+    {
+     "text": "Yes. People work harder",
+     "say": "Hold on to that. Moses says that he just walks around the block."
+    },
+    {
+     "text": "It would’ve got better anyway",
+     "say": "Hold on to that. Why would it do that?"
+    },
+    {
+     "text": "It’s the pizza that’s wrong",
+     "say": "Hold on to that. It was quite good pizza."
+    }
+   ],
+   "blocks": [],
+   "notes": "So does shouting work? Do people work harder? Would it have got better anyway? Or is there something wrong with the pizza? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If you think that shouting works, you’ll do it again. And one day, your best driver will drive home."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. What’s the whole picture?",
+      "2. How much does it always move?",
+      "3. When should you do something?",
+      "4. Who keeps watching?",
+      "5. What was it worth?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. If you think that shouting works, you'll do it again. And one day, your best driver will just drive home. There are five clues. What's the whole picture? How much does it always move? When should you do something? Who keeps watching? And what was it worth?",
+   "kicker": "Lean Six Sigma, Lesson 5"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lean Six Sigma, Lesson 5",
+   "title": "Good Week, Bad Week",
+   "place": "Oregon · Monday, November 9, 9:15 AM",
+   "art": {
+    "who": "moses",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Seven!” says Frankie. “Seven things! Last week it was four!” That was in September. He shouted for ten minutes."
+    },
+    {
+     "type": "p",
+     "text": "The next week, it was three. “See?” said Frankie. And he’s been doing it ever since."
+    }
+   ],
+   "notes": "It started in September. There'd been four things wrong, in one week. And the next week, there were seven. Seven, said Frankie! It was four! And he shouted for ten minutes. He shouted at Moses, and he shouted at the boxes. And the week after that, it was three. See, said Frankie? And he's been doing it ever since. And Mia says to Moses, what did you do differently, in that week? And Moses thinks about it. He's an honest man. Nothing, he says. I went for a walk around the block, and then I did what I always do.",
+   "say": [
+    {
+     "who": "moses",
+     "text": "I did what I ALWAYS do."
+    }
+   ],
+   "part": "Clue 1: What’s the whole picture?"
+  },
+  {
+   "layout": "content",
+   "title": "What You'll Be Able to Do",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson, you can:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Put numbers on a line, in order, and read them",
+      "Work out how much they always wobble",
+      "Know when to act, and when to leave it alone",
+      "Write a control plan on one page",
+      "Say what the work was worth, honestly"
+     ]
+    }
+   ],
+   "notes": "By the end of this lesson, you'll be able to do the following. Put numbers on a line, in order, and read them. Work out how much they always wobble. Know when to act, and when to leave it alone. Write a control plan, on one page. And say what the work was worth, honestly.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Two Numbers Aren’t a Story",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "arrow-up-down",
+       "title": "This week, last week",
+       "text": "4, then 7. “It’s getting worse!”"
+      },
+      {
+       "icon": "activity",
+       "title": "The last ten weeks",
+       "text": "4, 7, 3, 5, 2, 6, 3, 4, 5, 1"
+      }
+     ],
+     "caption": "It’s the same week. It’s two completely different stories."
+    },
+    {
+     "type": "callout",
+     "text": "With two numbers, one’s always bigger. It doesn’t mean anything yet."
+    }
+   ],
+   "notes": "Frankie was looking at two numbers. It was four, and now it's seven. And if you've only got two numbers, one of them's nearly always bigger. So there's always a story. And it's always a drama. But put ten weeks next to each other. Four, seven, three, five, two, six, three, four, five, one. And now what do you see? It goes up, and it goes down. And it goes up. And the seven isn't a disaster. It's just the top of a bump.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Draw It in Order",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Put time along the bottom: week 1, week 2, week 3",
+      "One dot for each week, and join them up",
+      "Add a line for the average",
+      "Don’t sort them. The order’s the whole point"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "10 weeks, and 40 things went wrong. So the average’s 4 a week."
+    },
+    {
+     "type": "callout",
+     "text": "It’s called a run chart. Any spreadsheet can draw it."
+    }
+   ],
+   "notes": "So draw it. Put the weeks along the bottom, in order. One dot for each week, and join them up. And then add one more line, straight across, for the average. In ten weeks, there were forty things. So it's four a week. And now half of the dots are over the line, and half of them are under it, more or less. Of course they are! That's what an average is. Somebody's going to be told off, every week, for being on the wrong side of an average.",
+   "check": {
+    "q": "Last month you had 6 errors. This month it's 8. What should you do first?",
+    "options": [
+     "Look at the last ten months or so",
+     "Tell the team off",
+     "Celebrate last month"
+    ],
+    "answer": 0,
+    "why": "Two numbers can't tell you if anything has changed."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: One Week, Two Reports",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Late replies, for the last ten weeks: 9, 12, 8, 11, 10, 7, 12, 9, 10, 12."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad report",
+       "text": "“Late replies UP 20% this week!! Everybody, please work harder”"
+      },
+      {
+       "title": "Good report",
+       "text": "“12 this week. The average’s 10, and it’s been between 7 and 12 for ten weeks. Nothing’s changed”"
+      },
+      {
+       "title": "What happens after the bad one",
+       "text": "A meeting, a new rule, and a tired team"
+      },
+      {
+       "title": "What happens after the good one",
+       "text": "“So how do we get it to 5?” That’s the right question"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Before you write “up” or “down”, look at where it usually is."
+    }
+   ],
+   "notes": "Here are two reports about the same week. The late replies went from ten to twelve. So the bad one says, late replies are up twenty percent this week! Everybody, please work harder. And it's true. Ten to twelve is twenty percent. And now there's a meeting, and there's a new rule, and everybody's tired. And the good one says, it's twelve this week. The average's ten, and it's been between seven and twelve for ten weeks, so nothing's changed. And do you see what happens next? The boss stops asking, what went wrong this week? And he starts asking, how do we get it down to five? And that's a much better question, because that's about how the work's done. So before you write the word up, or the word down, have a look at where it usually is.",
+   "check": {
+    "q": "Sales calls: 40, 46, 38, 44, 41, and now 37. What do you report?",
+    "options": [
+     "\"37, and it's usually between about 38 and 46\"",
+     "\"Calls have crashed by 10%\"",
+     "\"The team's getting lazy\""
+    ],
+    "answer": 0,
+    "why": "It's very close to the usual range, and it gives no false alarm."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "It’s Gone Up!",
+   "ask": "Late replies went from 9 to 12 this week. The boss is worried. What do you send him?",
+   "options": [
+    {
+     "text": "An apology",
+     "say": "For what? You don’t know if anything’s happened."
+    },
+    {
+     "text": "The last twelve weeks, on one chart",
+     "say": "And 12’s happened three times before. He goes and has his lunch.",
+     "ok": true
+    },
+    {
+     "text": "A plan to fix it",
+     "say": "You’re going to fix a bump."
+    }
+   ],
+   "blocks": [],
+   "notes": "Late replies went from nine to twelve, this week. And the boss is worried. So what do you send him?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lean Six Sigma, Lesson 5",
+   "title": "How Long’s Your Drive?",
+   "place": "Oregon · Tuesday, November 10",
+   "art": {
+    "who": "edith",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“How long does it take you to get to work?” asks Mia. “Twenty minutes,” says Edith. “Well. Seventeen. Or twenty-four.”"
+    },
+    {
+     "type": "p",
+     "text": "“If it’s twenty-three, do you call the police?” “No!” says Edith. “That’s just a Tuesday.”"
+    }
+   ],
+   "notes": "On Tuesday, Mia tries to explain it to Edith. And she says, how long does it take you to get to work? And Edith says, twenty minutes. Well. Seventeen. Or twenty-four, if there's a school bus. And Mia says, so if it takes twenty-three, do you call the police? No, says Edith! That's just a Tuesday. And Mia says, and what if it takes you two hours? And Edith says, then something's happened. And they look at each other. And Edith says, oh. Oh, I see. He's been calling the police about a school bus.",
+   "say": [
+    {
+     "who": "edith",
+     "text": "He’s calling the police about a SCHOOL BUS."
+    }
+   ],
+   "part": "Clue 2: How much does it always move?"
+  },
+  {
+   "layout": "content",
+   "title": "Two Kinds of Change",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "activity",
+       "title": "Common",
+       "text": "Red lights, a slow elevator. Lots of little things"
+      },
+      {
+       "icon": "triangle-alert",
+       "title": "Special",
+       "text": "The bridge is closed. One big thing"
+      }
+     ],
+     "caption": "The first one’s always there. The second one’s got a story."
+    }
+   ],
+   "notes": "So there are two kinds of up and down. The first kind's always there. It's red lights, and slow elevators, and somebody's got a cold. It's lots of little things, and nobody can point at one of them. It's called common cause. And the second kind's different. The bridge is closed. Something's happened, and you could tell a story about it. It's called a special cause. And they look just the same, when it's only a number. So how do you tell which one you've got? You need two more lines.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The Two Lines",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "math",
+     "items": [
+      {
+       "icon": "target",
+       "title": "4",
+       "text": "The average"
+      },
+      {
+       "icon": "calculator",
+       "title": "√4 = 2",
+       "text": "Its square root"
+      },
+      {
+       "icon": "repeat",
+       "title": "3 × 2 = 6",
+       "text": "How far it wobbles"
+      },
+      {
+       "icon": "chart-column",
+       "title": "4 + 6 = 10",
+       "text": "The top line"
+      }
+     ],
+     "caption": "For counts like these: three times the square root of the average, up and down."
+    },
+    {
+     "type": "p",
+     "text": "The bottom line would be 4 − 6. You can’t have less than none, so it’s 0."
+    }
+   ],
+   "notes": "So here's how you get them. Take the average. That's four. Take the square root of it. And that's two. And times it by three. That's six. Now add that on. Four and six is ten. That's your top line. And take it away. And that's less than nothing, so your bottom line's zero. And that's for counting things, like mistakes in a week. There are other sums for other kinds of numbers, and a spreadsheet can do them. And now look. He shouted about seven. And anything from nought to ten's just a Tuesday.",
+   "check": {
+    "q": "The average is 9 mistakes a week. What's the top line? (9 + 3 × the square root of 9)",
+    "options": [
+     "18",
+     "12",
+     "27"
+    ],
+    "answer": 0,
+    "why": "The square root of 9 is 3, times 3 is 9, and 9 + 9 is 18."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Build It in Google Sheets",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A2 to A11 are the weeks. B2 to B11 are 4, 7, 3, 5, 2, 6, 3, 4, 5, 1."
+    },
+    {
+     "type": "list",
+     "items": [
+      "C1: Average. C2: =AVERAGE($B$2:$B$11). It’s 4",
+      "D1: Top. D2: =C2+3*SQRT(C2). It’s 10",
+      "E1: Bottom. E2: =MAX(0,C2-3*SQRT(C2)). It’s 0",
+      "Copy C2, D2 and E2 down to row 11",
+      "Pick A1 to E11. Insert, Chart, Line chart",
+      "F2: =IF(OR(B2>D2,B2<E2),\"LOOK\",\"\"), and copy it down"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "When you add week 11, don’t change the average. You want to compare new weeks with the old lines."
+    }
+   ],
+   "notes": "Let's build it. It's ten minutes. Put the weeks in column A, and the counts in column B. Then column C's the average, and it's four, the whole way down. Column D's the top line. It's the average, plus three times the square root of the average. And that's ten. And E's the bottom line. And we say max zero, so that it can't go under nothing. Copy them all down, and then select the lot, and insert a line chart. And there it is. One wiggly line, and three straight ones. And column F's a bonus. It writes the word look, if a week's outside the lines. And there's a mistake that everybody makes, so watch out. When you add a new week, don't put it into the average. If you do, a terrible week lifts up its own line, and it hides. Keep the old lines, and see where the new dot lands.",
+   "check": {
+    "q": "You add a very bad week, and include it in the average. What goes wrong?",
+    "options": [
+     "The top line moves up and can hide it",
+     "The chart gets longer",
+     "Nothing"
+    ],
+    "answer": 0,
+    "why": "The bad week changes the line that should catch it."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "When It’s Not a Simple Count",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The square root’s for counts, like “mistakes each week”. For others, use these:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "A share: 8% of 100 orders are late",
+       "text": "Wobble: 3 × √(0.08 × 0.92 ÷ 100) = about 8%. So the lines are 0% and 16%"
+      },
+      {
+       "title": "Time: reply hours 5, 6, 4, 5, 7, 3",
+       "text": "Average 5. The jumps are 1, 2, 1, 2, 4, and the average jump’s 2"
+      },
+      {
+       "title": "Lines for time",
+       "text": "Average ± 2.66 × the average jump. 5 + 5.3 = 10.3, and the bottom’s 0"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Is the amount of work very different each week? Use the share, not the count."
+    }
+   ],
+   "notes": "Now the harder bit, because it isn't always mistakes in a week. Sometimes it's a share. Eight percent of a hundred orders are late. Then you take nought point nought eight, times nought point nine two, and divide by a hundred, and take the square root, and times it by three. And it's about eight percent. So your lines are at nought, and at sixteen percent. And sometimes it's a time. Replies took five hours, six, four, five, seven, three. So the average's five. And now look at the jumps, from each one to the next. One, two, one, two, four. They're ten, all together, so the average jump's two. And you times that by two point six six. It's a number from a table, and you don't have to know why. It's five point three. So the top's ten point three. And which one do you need? If you're counting things, use the square root. If some weeks have got a lot more work in them, use the share. And if it's time, or money, use the jumps.",
+   "check": {
+    "q": "Orders go from 50 one week to 400 the next. What should you put on the chart?",
+    "options": [
+     "The share of orders with a mistake",
+     "The number of mistakes",
+     "The number of orders"
+    ],
+    "answer": 0,
+    "why": "With eight times more orders, more mistakes would be normal."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Is It a Tuesday?",
+   "ask": "The average’s 4. The top line’s 10. This week, it’s 8. What does that tell you?",
+   "options": [
+    {
+     "text": "It’s twice as bad as usual",
+     "say": "It sounds awful, doesn’t it? And it’s inside the lines."
+    },
+    {
+     "text": "It’s probably just the usual wobble",
+     "say": "It’s a school bus. Write it down, and carry on.",
+     "ok": true
+    },
+    {
+     "text": "The chart’s wrong",
+     "say": "It’s doing what it’s for. It’s stopping you from shouting."
+    }
+   ],
+   "blocks": [],
+   "notes": "The average is four, and the top line's ten. And this week, it's eight. So what does that tell you?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lean Six Sigma, Lesson 5",
+   "title": "Eleven",
+   "place": "Oregon · Monday, November 23, 8:45 AM",
+   "art": {
+    "who": "yara",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Eleven,” says Mia. Frankie takes a big breath. And then he stops. “That’s over the line,” he says."
+    },
+    {
+     "type": "p",
+     "text": "“So it’s not a Tuesday,” says Mia. “Something’s happened. Yara, what was different last week?”"
+    }
+   ],
+   "notes": "Two weeks later, it's Monday morning. And Mia says, eleven. And Frankie takes a big breath. And everybody looks at the floor. And then he stops. And he looks at the wall. That's over the line, he says. And Mia says, yes. So it's not a Tuesday. Something's happened. And she doesn't say, who? She says, Yara, what was different last week? And Yara says, well, the ramp on truck two snapped. So we were carrying everything over the gap. And Frankie says, why didn't you tell me? And Yara looks at him for quite a long time. And then she says, because you shout.",
+   "say": [
+    {
+     "who": "yara",
+     "text": "Because you SHOUT."
+    }
+   ],
+   "part": "Clue 3: When should you do something?"
+  },
+  {
+   "layout": "content",
+   "title": "When to Go and Look",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "grid",
+     "items": [
+      {
+       "icon": "triangle-alert",
+       "title": "One dot outside the lines",
+       "text": "Something happened. Ask what"
+      },
+      {
+       "icon": "trending-up",
+       "title": "8 in a row on one side",
+       "text": "Something’s changed. Better, or worse"
+      },
+      {
+       "icon": "circle-check",
+       "title": "Inside, up and down",
+       "text": "Leave it alone"
+      }
+     ],
+     "caption": "Anything else is a Tuesday."
+    }
+   ],
+   "notes": "So here's when you do something. One. A dot's outside the lines. That's eleven, when the line's at ten. Something's happened, so go and ask what was different. Two. There are eight dots in a row, and they're all on the same side of the average. None of them's very big. But it's like tossing a coin, and getting heads eight times. Something's changed. And it might be something good! And if it's neither of those, leave it alone. There are some more rules, in the big books. But these two will take you a long way.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: The Week of the Eleven",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A dot’s over the line. This is the note that goes next to the chart:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "What we saw",
+       "text": "Week of Nov 16: 11 things went wrong. The top line’s 10"
+      },
+      {
+       "title": "What was different?",
+       "text": "7 of the 11 were broken things, all on truck 2"
+      },
+      {
+       "title": "What we found",
+       "text": "The ramp snapped on Tuesday. They lifted everything by hand"
+      },
+      {
+       "title": "What we did",
+       "text": "New ramp on Friday. Ramps are on the Monday check now"
+      },
+      {
+       "title": "What we didn’t do",
+       "text": "No new rules for trucks 1 and 3"
+      },
+      {
+       "title": "Did it work?",
+       "text": "The next two weeks: 3 and 4. Same lines as before"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "One week, one cause, one fix. And keep the 11 out of the average, because you’ve found the reason."
+    }
+   ],
+   "notes": "So what do you do with the eleven? You write a note, and it goes next to the chart. What did we see? Eleven, and the line's at ten. What was different? They looked at the eleven things, and seven of them were broken things, and they were all on truck two. What did we find? The ramp had snapped, on the Tuesday, and they'd lifted everything by hand. What did we do? A new ramp, by Friday. And ramps get looked at every Monday now. And the next line's my favorite. What didn't we do? We didn't make a new rule for everybody else. The other trucks were fine. And did it work? The next two weeks were three and four. And when you've found the reason, and you've fixed it, leave that week out of your average. It isn't what's normal. And in six months, somebody'll ask about that spike, and it's all there.",
+   "check": {
+    "q": "One dot was high because a server was down for a day. What do you do?",
+    "options": [
+     "Fix that cause, and note it on the chart",
+     "Give the whole team new rules",
+     "Raise the top line"
+    ],
+    "answer": 0,
+    "why": "One special cause gets one fix."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "If You Want Fewer Bumps",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "One dot outside",
+       "text": "Find the one thing, and fix it. The ramp"
+      },
+      {
+       "title": "Always too high, and steady",
+       "text": "Don’t chase the dots. Change how the work’s done"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "If 4 a week’s too many, shouting at a 7 won’t help. You go back to lesson three."
+    },
+    {
+     "type": "callout",
+     "text": "When you chase every dot, you make it wobble more."
+    }
+   ],
+   "notes": "And what if it's steady, and it's still too high? Four a week, every week, inside the lines. And you don't want four. You want one. Well, you can't get there by chasing the dots. There isn't a story behind each one. You've got to change how the work's done. So you go back to the fishbone, and you go round again. And if you do chase every dot, and you change something every Monday, do you know what happens? It wobbles more. It's like a shower in a cheap hotel.",
+   "check": {
+    "q": "Errors have been between 2 and 9 a week for months, inside the lines. The boss wants fewer. What do you do?",
+    "options": [
+     "Change how the work is done",
+     "Ask why it was 9 last week",
+     "Shout when it's over 5"
+    ],
+    "answer": 0,
+    "why": "It's steady, so no single week has a special reason."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "When Do You Draw New Lines?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You’ve changed how the work’s done, and it’s better. Now the old lines are too high to catch anything."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Wait for 8 in a row on the good side, and know why",
+      "Take the average of the new weeks only",
+      "Work out the new lines. Draw them from that week on",
+      "Keep the old lines on the left, so that people can see the step"
+     ]
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Before",
+       "text": "Average 9. Lines at 0 and 18"
+      },
+      {
+       "title": "After",
+       "text": "Average 4. Lines at 0 and 10. A 12 was normal once. Now it’s an alarm"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Never draw new lines because you don’t like a dot."
+    }
+   ],
+   "notes": "And what happens when you really have made it better? Say that you used to get nine mistakes a week, and the top line was eighteen. And now it's about four. If you keep the old line, you could have a week of twelve, and the chart wouldn't say a word. So you draw new ones. But wait until you've got eight in a row on the good side, and you know why. Then take the average of just the new weeks. Four. And the new top line's ten. And draw them from that week on, and leave the old ones where they were. And it makes a step, going down. And I promise you, that's the best picture that you'll ever put in front of a client. But there's one rule. Never draw new lines because you don't like a dot. Draw them because the work has changed.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "It’s Over the Line",
+   "ask": "The dot’s outside the line, for the first time in months. What do you ask the team?",
+   "options": [
+    {
+     "text": "“Who did this?”",
+     "say": "And from now on, nobody’ll ever tell you about a ramp."
+    },
+    {
+     "text": "“What was different last week?”",
+     "say": "It’s about the week, and not about them. And so they tell you.",
+     "ok": true
+    },
+    {
+     "text": "Nothing. It’ll come down again",
+     "say": "It might. And the ramp’ll still be broken."
+    }
+   ],
+   "blocks": [],
+   "notes": "The dot's outside the line, for the first time in months. So what do you ask the team?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lean Six Sigma, Lesson 5",
+   "title": "When I’m on Holiday",
+   "place": "Manila · Tuesday, December 1, 12:30 AM",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia’s going home for Christmas. Two weeks. And she asks herself, who’ll look at the chart?"
+    },
+    {
+     "type": "p",
+     "text": "In 2016, somebody made a poster with four steps on it. It was a good poster. It’s behind the coffee machine."
+    }
+   ],
+   "notes": "It's December, and Mia's going home to her mother's for Christmas. It's two weeks. And she's thinking about the chart. Who's going to put the dot on it? And what'll they do, if it's over the line? And do you remember the poster, from twenty sixteen? It had four steps on it, and it was a good one. And then the person who'd made it left. And now it's behind the coffee machine. Nobody took it down. They just stopped looking. And Mia thinks, that's what happens. It isn't that it breaks. It's that one day, nobody's job is to look.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "One day, it’s nobody’s JOB to look."
+    }
+   ],
+   "part": "Clue 4: Who keeps watching?"
+  },
+  {
+   "layout": "content",
+   "title": "The Control Plan",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "What do we watch?",
+       "text": "Things that went wrong, each week"
+      },
+      {
+       "title": "How do we count it?",
+       "text": "The rule, at the top of the sheet"
+      },
+      {
+       "title": "Who, and when?",
+       "text": "Edith. Mondays, 8:30"
+      },
+      {
+       "title": "When do we act?",
+       "text": "Over 10, or 8 in a row"
+      },
+      {
+       "title": "And then what?",
+       "text": "Ask what was different. Tell Frankie"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If there’s no name on it, it won’t get done."
+    }
+   ],
+   "notes": "So you write a control plan. It's five questions, on one page. What do we watch? How do we count it? Who does it, and when? When do we do something? And then, what do we do? And that last one's the one that people leave out. It's easy to say, we'll keep an eye on it. But if it goes over the line, on a Monday, and Mia's on a beach, what does Edith do? It should say. And there's got to be a name. If it's everybody's job, it's nobody's job.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: The Control Plan, Filled In",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "We watch",
+       "text": "[Late replies], each [week]"
+      },
+      {
+       "title": "The rule",
+       "text": "[Not answered in 4 working hours]"
+      },
+      {
+       "title": "Where it’s from",
+       "text": "[Help desk, “Late” report]"
+      },
+      {
+       "title": "Who, and who else",
+       "text": "[Edith]. If she’s away: [Moses]"
+      },
+      {
+       "title": "When",
+       "text": "[Mondays, 8:30]. Takes [5] minutes"
+      },
+      {
+       "title": "The lines",
+       "text": "[0 and 10]. Last drawn: [date]"
+      },
+      {
+       "title": "If it’s outside",
+       "text": "1. Ask what was different. 2. Write the note. 3. Tell [Frankie] by [10:00]"
+      },
+      {
+       "title": "If it’s 8 in a row",
+       "text": "Good or bad, find out why. New lines?"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Read it as if it’s your first day. Could you do it on Monday?"
+    }
+   ],
+   "notes": "Here's one that you can copy, and change what's in the brackets. What do we watch, and how often? What's the rule? Where does the number come from, and which report do I click on? Who does it? And who does it when they're away? That's the one that saves you. When is it, and how long does it take? Where are the lines, and when were they last drawn? Then, what do you do if it's outside? And it's three steps. Ask what was different. Write the note. And tell this person, by this time. And what about eight in a row? Good or bad, find out why. And then give it to somebody who's never seen it, and ask, could you do this on Monday? If they ask you a question, the answer goes on the page.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Hand It Over",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "file-text",
+       "title": "Write it",
+       "text": "One page"
+      },
+      {
+       "icon": "eye",
+       "title": "They watch you",
+       "text": "Once"
+      },
+      {
+       "icon": "user-check",
+       "title": "You watch them",
+       "text": "Twice"
+      },
+      {
+       "icon": "calendar",
+       "title": "They do it alone",
+       "text": "You’re there to ask"
+      },
+      {
+       "icon": "handshake",
+       "title": "It’s theirs",
+       "text": "Put their name on it"
+      }
+     ],
+     "caption": "They do it while you’re still there. Then you go."
+    }
+   ],
+   "notes": "And then hand it over, properly. You don't send a file, with good luck, and a smiley face. They watch you do it, once. And then you watch them, and you keep your hands in your lap. Twice. And then they do it alone, and you're there if they want to ask. And then it's theirs. And put their name on it, where yours was. That's a hard bit, by the way. You made it. But if it only works when you're there, then you haven't fixed it. You've just been holding it up.",
+   "check": {
+    "q": "You've handed a weekly check to a teammate. How do you know that it's really handed over?",
+    "options": [
+     "They've done it alone, and they know what to do if it goes wrong",
+     "You sent them the file",
+     "They said thanks"
+    ],
+    "answer": 0,
+    "why": "They need to have done it, including the bad day."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Who’ll Do It?",
+   "ask": "You’re away for two weeks. Who’ll look at the chart?",
+   "options": [
+    {
+     "text": "“Everybody, keep an eye on it!”",
+     "say": "Everybody thinks that everybody else is doing it."
+    },
+    {
+     "text": "“Edith, on Mondays at 8:30. And if it’s over 10, she calls Frankie”",
+     "say": "A name, a time, and what to do. Now you can go to the beach.",
+     "ok": true
+    },
+    {
+     "text": "Nobody. It’ll be fine for two weeks",
+     "say": "It was fine for two weeks in 2016, as well."
+    }
+   ],
+   "blocks": [],
+   "notes": "You're away for two weeks. So who'll look at the chart?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lean Six Sigma, Lesson 5",
+   "title": "What Was It Worth?",
+   "place": "Oregon · Wednesday, December 2",
+   "art": {
+    "who": "frankie",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“How much have we saved?” says Frankie. “I want to put it on a poster.”"
+    },
+    {
+     "type": "p",
+     "text": "“Do you want the big number,” says Mia, “or the true one?”"
+    }
+   ],
+   "notes": "And then Frankie says, so how much have we saved? I want to put it on a poster. And Mia's got two numbers, and she's been waiting for this. And she says, do you want the big number, or the true one? And he says, what's the difference? And she says, the big one's what we don't spend on broken lamps any more. And the true one's that, and then you take off the time that it costs us to do it. And he thinks about the last poster. It said ninety-six percent. And it's still folded up, in his drawer. And he says, give me the true one.",
+   "say": [
+    {
+     "who": "frankie",
+     "text": "Give me the TRUE one."
+    }
+   ],
+   "part": "Clue 5: What was it worth?"
+  },
+  {
+   "layout": "content",
+   "title": "An Honest Saving",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "math",
+     "items": [
+      {
+       "icon": "triangle-alert",
+       "title": "6 fewer × $210",
+       "text": "$1,260 not spent"
+      },
+      {
+       "icon": "clock",
+       "title": "− 10 hours × $25",
+       "text": "Photos: $250"
+      },
+      {
+       "icon": "equal",
+       "title": "= $1,010",
+       "text": "A month"
+      }
+     ],
+     "caption": "Broken things only. Each month."
+    },
+    {
+     "type": "p",
+     "text": "It was 9 a month, and now it’s 3. Three minutes of photos, on 200 jobs, is 600 minutes. That’s 10 hours."
+    }
+   ],
+   "notes": "So here's the sum. Nine things used to break every month, and now it's three. That's six fewer. And each one costs about two hundred and ten dollars. So that's one thousand, two hundred and sixty. That's the big number. But the photos take three minutes, and there are two hundred jobs. That's six hundred minutes. It's ten hours, at twenty-five dollars. So you take off two hundred and fifty. And it's one thousand and ten dollars, every month. It's smaller. And nobody can ever knock it over.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "And the Things You Can’t Add Up",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "For the customers",
+       "text": "About 24 fewer bad days a month"
+      },
+      {
+       "title": "For the crew",
+       "text": "Nobody’s holding half a lamp"
+      },
+      {
+       "title": "For Yara",
+       "text": "Three jobs a day. And her name’s off the sheet"
+      },
+      {
+       "title": "For Frankie",
+       "text": "His weekends. No more quotes"
+      }
+     ]
+    }
+   ],
+   "notes": "And there are things that don't go in a sum. So put them underneath, in words. There are about twenty-four fewer bad days a month, for somebody. Nobody's standing on a doorstep with half a lamp. Yara's got three jobs a day, like everybody else. And Frankie's got his weekends back. Don't make up a price for those. People can smell it. Just say them. And that's how you show what you're worth, by the way. What was it, and what is it now? What did it save, and what did it cost? And who feels better?",
+   "check": {
+    "q": "A fix saves $800 a month and takes 8 hours a month at $20 an hour. What's the honest saving?",
+    "options": [
+     "$640",
+     "$800",
+     "$960"
+    ],
+    "answer": 0,
+    "why": "8 times $20 is $160, and $800 minus $160 is $640."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: The One-Page Result",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad",
+       "text": "“We did lots of improvements, and the team’s much happier!”"
+      },
+      {
+       "title": "The problem",
+       "text": "In May, 9 of 200 moves had something broken"
+      },
+      {
+       "title": "What we found",
+       "text": "Lamps and mirrors were loaded last, in a rush"
+      },
+      {
+       "title": "What we changed",
+       "text": "5 photos, lamps first, a strap on the door"
+      },
+      {
+       "title": "The result",
+       "text": "3 of 190 in September. Loading takes 3 minutes more"
+      },
+      {
+       "title": "What it’s worth",
+       "text": "$1,260 saved, less $250 of time: $1,010 a month"
+      },
+      {
+       "title": "Who’s watching",
+       "text": "Edith, Mondays, 8:30"
+      },
+      {
+       "title": "What’s next",
+       "text": "Wrong bills: 7 in May"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Problem, cause, change, result, worth, who, next. Seven lines, and it’s your best advert."
+    }
+   ],
+   "notes": "And this is what you send at the end. The bad one says, we did lots of improvements, and the team's much happier. And that's nice. But what did I pay for? So do it in seven lines. What was the problem? Nine out of two hundred. What did we find? Lamps and mirrors went in last, in a rush. What did we change? Five photos, lamps first, and a strap. What's the result? It's three out of a hundred and ninety, and it takes three more minutes, and you say that, too. What's it worth? One thousand and ten dollars a month, after the cost. Who's watching it now? Edith, on Mondays. And what's next? And look at that last one. You've just told the client what your next project is. Take the names out, and ask if it's okay, and it goes in your portfolio. It's worth more than any certificate.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Which Number?",
+   "ask": "You’ve saved $900 a month. It takes you 10 hours a month, at $15. What do you tell the client?",
+   "options": [
+    {
+     "text": "“I’ve saved you $900!”",
+     "say": "And then they see your invoice."
+    },
+    {
+     "text": "“$900 saved, less $150 of my time. So it’s $750 a month”",
+     "say": "They’ll believe the next number that you give them, too.",
+     "ok": true
+    },
+    {
+     "text": "“I’ve saved you about $11,000”",
+     "say": "It’s a year. And it’s the big one. And they’ll ask."
+    }
+   ],
+   "blocks": [],
+   "notes": "You've saved nine hundred dollars a month. And it takes you ten hours a month, at fifteen dollars. So what do you tell the client?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "What Mia did, and your turn",
+   "title": "Write to Frankie",
+   "ask": "Tell him about the shouting. In ten weeks, the average was 4, and it always wobbled between 0 and 10. After a high week, the next one’s usually lower anyway. Ask him to only act when it’s over 10, or 8 in a row. And then to ask, “What was different?” Turn all four lights green.",
+   "to": "Frankie",
+   "start": "Hi Frankie, ",
+   "checks": [
+    {
+     "label": "It always wobbles",
+     "any": "(wobbl|up and down|average|between 0 and 10|between zero and ten)"
+    },
+    {
+     "label": "It would’ve come down anyway",
+     "any": "(anyway|by itself|on its own|without)"
+    },
+    {
+     "label": "When to act",
+     "any": "(over 10|above 10|over ten|8 in a row|eight in a row|outside the line)"
+    },
+    {
+     "label": "What to ask",
+     "any": "(what was different|what.s different|what changed)"
+    }
+   ],
+   "model": "I looked at the ten weeks together. The average’s 4, and it always goes up and down, between 0 and 10. So after a high week, the next one’s usually lower anyway. It wasn’t the shouting. And it wasn’t the pizza. Could we only stop and look when it’s over 10, or when there are 8 in a row on one side? And then ask everybody, “What was different?” I think they’ll tell you more that way. And please keep buying the pizza.",
+   "blocks": [],
+   "notes": "Now it's your turn. This one needs care. Write to Frankie about the shouting. Tell him that it always wobbles. Tell him that it would've come down anyway. Say when he should act. And give him something better to ask. Be kind. He's trying. Nothing that you type here is sent or saved."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lean Six Sigma, Lesson 5",
+   "title": "The Answer",
+   "place": "Oregon · Thursday, December 3, 9:00 AM",
+   "art": {
+    "who": "frankie",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "After a very high week, the next one’s usually lower. After a very low one, it’s usually higher. That’s all it was."
+    },
+    {
+     "type": "p",
+     "text": "“So it wasn’t me,” says Frankie. And then, more quietly, “So I shouted at them for nothing.”"
+    }
+   ],
+   "notes": "So here's the answer. Shouting doesn't work. And there's nothing wrong with the pizza. When you've just had a very bad week, the next one's probably going to be more ordinary. And so it's better. And when you've just had a very good week, the next one's probably going to be more ordinary, too. So it's worse. And it'd do that if Frankie was on the moon. But he only shouted after the bad ones. So it got better every time. And he only bought pizza after the good ones. So it always got worse. He'd have seen the same thing if he'd danced. And he reads Mia's message twice. And he says, so it wasn't me. And then he says, much more quietly, so I shouted at them for nothing. And then he gets up, and he goes out to the yard. And he's gone for quite a long time.",
+   "say": [
+    {
+     "who": "frankie",
+     "text": "So I shouted at them for NOTHING."
+    }
+   ]
+  },
+  {
+   "layout": "content",
+   "title": "It’s Everywhere",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "A terrible call",
+       "text": "The next one’s usually better"
+      },
+      {
+       "title": "A brilliant month",
+       "text": "The next one’s usually more normal"
+      },
+      {
+       "title": "A new app, in the worst week",
+       "text": "It’d have got better anyway"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "It’s called going back to the average. It fools doctors, coaches and parents."
+    },
+    {
+     "type": "callout",
+     "text": "Before you say “it worked”, ask: “Did I only try it when things were at their worst?”"
+    }
+   ],
+   "notes": "And now that you've seen it, you'll see it everywhere. You have a terrible call. And the next one's better. You have a brilliant month. And the next one's just a month. It's called going back to the average. And it fools everybody. It fools teachers. They tell a child off, after the worst day. And the next day's better. So they think that telling off works. And they say well done, after the best day. And it gets worse. So they stop saying well done. Isn't that sad? So say well done. It's free. And it was never the pizza.",
+   "check": {
+    "q": "Sales were awful in May, so the boss changed the logo. June was normal. What can you say?",
+    "options": [
+     "June might have been normal anyway",
+     "The logo worked",
+     "The logo made it worse"
+    ],
+    "answer": 0,
+    "why": "After a very bad month, an ordinary one is likely."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Reacting to every dot",
+       "text": "Act outside the lines, or at 8 in a row"
+      },
+      {
+       "title": "Using your target as the line",
+       "text": "The lines come from the numbers. The target’s what you want"
+      },
+      {
+       "title": "Putting the new week into the average",
+       "text": "Keep the old lines until the work changes"
+      },
+      {
+       "title": "A plan with no stand-in",
+       "text": "Write who does it when they’re away"
+      },
+      {
+       "title": "Claiming every dollar",
+       "text": "Take off the time and the tools"
+      },
+      {
+       "title": "Praising or blaming luck",
+       "text": "Look at ten weeks before you say “it worked”"
+      }
+     ]
+    }
+   ],
+   "notes": "Here are the last six. They react to every dot. Wait for the lines, or for eight in a row. They draw the top line at the target. But the target's what you want, and the lines are what you've got. If you want five, and the process gives you ten, drawing a line at five won't change it. They put the new week into the average, and it hides itself. They write a plan, and there's nobody to do it when Edith's on holiday. They claim every dollar, and then the client sees the invoice. And they praise luck, or they shout at it. So look at ten weeks, before you say that it worked. And now you know more about this than a lot of managers do. Be kind about it.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "45 minutes, in Google Sheets and Docs. Ten weeks of wrong orders in a made-up shop: 5, 3, 4, 6, 2, 4, 14, 3, 5, 4."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Build the chart: average, top line, bottom line",
+      "Find the week that needs a look. Make up a reason, and write the note",
+      "Leave that week out, and work out the new average and top line",
+      "Write the control plan, with a stand-in",
+      "Write the one-page result. Put it with your work from lessons 1 to 4"
+     ]
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "You’ll have",
+       "text": "A full project, from the map to the control plan. It’s a case study that you can show"
+      },
+      {
+       "title": "Check it",
+       "text": "First lines: average 5, top 11.7, and week 7 is outside. Without it: average 4, top 10"
+      }
+     ]
+    }
+   ],
+   "notes": "And this is the last one, and it finishes your project. It's forty-five minutes. You've got ten weeks of wrong orders, and they're on the slide. Build the chart. And one of those weeks is going to stick out. So make up a good reason for it, and write the note. Then take that week out, and work out the lines again. Write the control plan, and don't forget the stand-in. And then write the one-page result. Here's how you check it. The first time, the average's five, and the top line's eleven point seven. So the fourteen's outside. And when you take it out, there are thirty-six left, in nine weeks. So the average's four, and the top line's ten. And now get out your map, and your count sheet, and your chart, and your test plan. Put them in one folder. That's a whole project. Say that it's made-up data, and show it to somebody.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Two numbers aren’t a story. Put ten on a line",
+      "Everything wobbles. Work out how much",
+      "Outside the lines, or 8 in a row? Go and look",
+      "Ask “what was different?” and never “who?”",
+      "A control plan has a name, a time, and what to do next",
+      "Count the saving, and take off the cost",
+      "After a very bad week, the next one’s usually better anyway"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. Two numbers aren’t a story. Put ten on a line. Everything wobbles. Work out how much. Outside the lines, or 8 in a row? Go and look. Ask “what was different?” and never “who?”. A control plan has a name, a time, and what to do next. Count the saving, and take off the cost. After a very bad week, the next one’s usually better anyway.",
+   "kicker": "Wrap-Up"
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "lean-six-sigma-05-control",
+    "title": "Keep It Fixed",
+    "note": "8 graded tasks"
+   },
+   "title": "Practical: Keep It Fixed",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At Halfway Home Movers, a practice company, you’ll do 8 graded tasks:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Work out the lines, and read a chart",
+      "Decide when to act, and when to leave it",
+      "Write a control plan, and an honest saving"
+     ]
+    }
+   ],
+   "notes": "This is the last Practical. In the Skills Lab, Mia's on a beach, and you've got the chart. Work out the lines. Decide which weeks need you, and which ones are just a Tuesday. And then write up what it was all worth, honestly. Everybody in there is made up.",
+   "part": "Practicals and Knowledge Check"
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for Lean Six Sigma 5: Control & Keeping It Fixed. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lean Six Sigma, Lesson 5",
+   "title": "Eight in a Row",
+   "place": "Oregon · Monday, February 1, 8:30 AM",
+   "art": {
+    "who": "edith",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Edith puts the dot on the chart. It’s a two. And she stops, with the pen in her hand."
+    },
+    {
+     "type": "p",
+     "text": "“It’s eight,” she says. “Eight in a row, under the line.” Nobody’s shouted since December."
+    }
+   ],
+   "notes": "Well done. That's the whole Suite. So it's the first of February, and it's half past eight, and it's Edith's job now. And she puts her dot on the chart. It's a two. And she's just about to put the pen down. And then she stops, and she counts. Three, two, three, one, two, three, two, two. It's eight, she says. Eight in a row, and they're all under the line. So something's changed. And it isn't luck. And Frankie says, what was different? He's been practicing. And they all think about it. And then Yara says, well. People tell you things now. The ramp on truck three was going, last week. And I just told you. And nobody says anything. And then Frankie goes red, right up to his ears. And he says, who wants pizza? And in Manila, it's half past midnight. And Mia gets a photo. It's nine people, and three boxes. And there's a poster on the wall behind them. It's a new one. And it says, what was different?",
+   "say": [
+    {
+     "who": "edith",
+     "text": "EIGHT. Eight in a row."
+    }
+   ]
+  }
+ ]
+}

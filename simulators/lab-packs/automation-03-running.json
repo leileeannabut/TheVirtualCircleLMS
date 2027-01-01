@@ -103,18 +103,42 @@
    ]
   },
   {
-   "type": "order",
-   "title": "When it breaks",
-   "prompt": "Put the steps in order.",
+   "type": "sort",
+   "title": "How bad is it?",
+   "prompt": "Five things have gone wrong today. How fast do you move?",
    "points": 10,
-   "steps": [
-    "Stop it, if it's doing harm",
-    "List who's affected",
-    "Look after them by hand",
-    "Fix the cause, and run all of the tests",
-    "Tell Priya, and add a check"
+   "buckets": [
+    "Stop it now",
+    "Within the hour",
+    "This week"
    ],
-   "why": "People first, then the machine."
+   "items": [
+    {
+     "text": "Every family’s getting the same email again and again",
+     "bucket": 0,
+     "why": "It gets worse while you think."
+    },
+    {
+     "text": "An invoice run is sending the wrong price",
+     "bucket": 0,
+     "why": "It’s money, and it’s going out."
+    },
+    {
+     "text": "Six families have waited since this morning for the link to a lesson at 4:00",
+     "bucket": 1,
+     "why": "People are waiting. Write to them first."
+    },
+    {
+     "text": "The name “Ana” has a small a in an email to the team",
+     "bucket": 2,
+     "why": "It’s ugly, and nobody’s hurt."
+    },
+    {
+     "text": "A child’s health note is going to the wrong parents",
+     "bucket": 0,
+     "why": "Stop it, and call the client right away."
+    }
+   ]
   },
   {
    "type": "sort",

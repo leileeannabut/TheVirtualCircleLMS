@@ -78,6 +78,28 @@
         pam: { name: 'Pam', skin: '#edc6a5', shade: '#d2a684', hair: '#b9783f', top: '#3f8f8a', long: 0, glasses: 1, day: 1 },
         walt: { name: 'Walt', skin: '#efcaab', shade: '#d3ac8b', hair: '#e6e7ec', top: '#7a5a3c', long: 0, blazer: 1, day: 1 },
         drsosa: { name: 'Dr. Sosa', skin: '#b87b50', shade: '#9b623b', hair: '#2a1a14', top: '#f4f6fa', long: 1, blazer: 1, day: 1 },
+        // Lean Six Sigma: Halfway Home Movers
+        frankie: { name: 'Frankie', skin: '#e2b08a', shade: '#c69069', hair: '#8f3f22', top: '#e0752f', long: 0, crop: 1, day: 1 },
+        moses: { name: 'Moses', skin: '#7a4c32', shade: '#613a24', hair: '#1a1310', top: '#3f78b5', long: 0, crop: 1, day: 1 },
+        edith: { name: 'Edith', skin: '#f1cfb4', shade: '#d7b092', hair: '#dcdee5', top: '#7f9a4f', long: 0, glasses: 1, day: 1 },
+        yara: { name: 'Yara', skin: '#c48c62', shade: '#a7714a', hair: '#241610', top: '#c24d7e', long: 1, day: 1 },
+        // Systems Integrator: Bramble Event Rentals
+        hattie: { name: 'Hattie', skin: '#8f5d3f', shade: '#754930', hair: '#1c1310', top: '#d9a032', long: 0, blazer: 1, day: 1 },
+        viggo: { name: 'Viggo', skin: '#f2d0b6', shade: '#d8b093', hair: '#d9b46a', top: '#4a6c8c', long: 0, day: 1 },
+        odalys: { name: 'Odalys', skin: '#d8a47d', shade: '#bb8660', hair: '#35201a', top: '#3f9a86', long: 1, glasses: 1, day: 1 },
+        // Zapier: Muddy Paws, a dog-grooming shop
+        clem: { name: 'Clem', skin: '#ecc19c', shade: '#d0a27c', hair: '#a8572e', top: '#5b8f4e', long: 0, crop: 1, day: 1 },
+        rhea: { name: 'Rhea', skin: '#a66e48', shade: '#895636', hair: '#16100e', top: '#8d5bb8', long: 1, day: 1 },
+        ngo: { name: 'Mr. Ngo', skin: '#efcda6', shade: '#d3ad84', hair: '#a5a8b2', top: '#4f7d9a', long: 0, glasses: 1, day: 1 },
+        // Funnels, SEO and GEO: Slow River Pottery
+        ingrid: { name: 'Ingrid', skin: '#f3d4bd', shade: '#d9b59c', hair: '#e3c27a', top: '#3f7f92', long: 1, day: 1 },
+        tobias: { name: 'Tobias', skin: '#84543a', shade: '#6b402a', hair: '#1b1411', top: '#c96f3a', long: 0, glasses: 1, day: 1 },
+        faye: { name: 'Faye', skin: '#e6b591', shade: '#ca9771', hair: '#5f3322', top: '#b5446b', long: 0, day: 1 },
+        // Web & Tech Tools: Night Owl Bakery
+        bram: { name: 'Bram', skin: '#eac09b', shade: '#cda07b', hair: '#7b4a2a', top: '#c9503f', long: 0, crop: 1, day: 1 },
+        sveta: { name: 'Sveta', skin: '#f3d6c1', shade: '#d9b8a0', hair: '#2a2f45', top: '#5b6fd0', long: 1, glasses: 1, day: 1 },
+        coco: { name: 'Coco', skin: '#7a4b31', shade: '#623923', hair: '#1a1110', top: '#f0b93a', long: 0, day: 1 },
+        mrlund: { name: 'Mr. Lund', skin: '#f0cfb6', shade: '#d4b094', hair: '#c9ccd6', top: '#4f7f6b', long: 0, blazer: 1, day: 1 },
         // Property Damage
         sol: { name: 'Sol', skin: '#6f4630', shade: '#583523', hair: '#17110f', top: '#4f7fc0', long: 0, crop: 1, day: 1 },
         joyb: { name: 'Joy', skin: '#d9a47e', shade: '#bd8762', hair: '#231712', top: '#e0a23c', long: 1, day: 1 },

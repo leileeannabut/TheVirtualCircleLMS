@@ -1,0 +1,267 @@
+{
+ "title": "Stop the Runaway Zap",
+ "skill": "Stopping, reading the history, finding loops, repairing and telling people",
+ "minutes": 30,
+ "brief": "It’s 7:00 on a Monday morning at Muddy Paws, a dog-grooming shop. Mrs. Hall’s had the same message all night, and it’s still going. You look after the shop’s Zaps. Everybody here is made up, and you don’t need a Zapier account.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "The first hour",
+   "prompt": "Put the steps in the best order.",
+   "points": 12,
+   "steps": [
+    "Turn the Zap off",
+    "Wait past the next turn, and check that nothing went",
+    "Tell Clem in one line: it’s off, and I’m finding out why",
+    "Read the history, and ask what changed",
+    "Repair it, and test the same row twice",
+    "Turn it on, and look after anybody in the gap"
+   ],
+   "why": "Quiet first. Then find out why, then repair."
+  },
+  {
+   "type": "fields",
+   "title": "Read the history",
+   "prompt": "Read the history, and fill in what you find.",
+   "points": 16,
+   "source": {
+    "title": "History: “Visit thank-you”",
+    "text": "TRIGGER: New or updated row in “Visits”\nSTEP 2: Send email to the owner\nSTEP 3: Update the same row: Thanked = time now\n\nRUNS\n1:00 AM  Success  Pip (Hall)\n1:15 AM  Success  Pip (Hall)\n1:30 AM  Success  Pip (Hall)\n… every 15 minutes, no gaps …\n6:45 AM  Success  Pip (Hall)\n7:00 AM  Success  Pip (Hall)\n\nTurned off: 7:04 AM"
+   },
+   "fields": [
+    {
+     "label": "How many minutes are there between two runs?",
+     "kind": "number",
+     "accept": [
+      "15"
+     ],
+     "why": "1:00, 1:15, 1:30. Only a machine’s that tidy."
+    },
+    {
+     "label": "How many emails did Mrs. Hall get?",
+     "kind": "number",
+     "accept": [
+      "25"
+     ],
+     "why": "From 1:00 to 7:00 is 6 hours. That’s 24 gaps of 15 minutes, and one more for the first."
+    },
+    {
+     "label": "Steps 2 and 3 both worked each time. How many tasks is that?",
+     "kind": "number",
+     "accept": [
+      "50"
+     ],
+     "why": "25 runs, with 2 actions in each. The trigger doesn’t count."
+    },
+    {
+     "label": "Which step starts it again? (number)",
+     "kind": "number",
+     "accept": [
+      "3"
+     ],
+     "why": "It changes the row, and the trigger’s listening for a change."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Could it start itself?",
+   "prompt": "Look at what each Zap listens to, and what it touches.",
+   "points": 14,
+   "buckets": [
+    "It could start itself",
+    "It’s safe"
+   ],
+   "items": [
+    {
+     "text": "Updated row in “Visits”: write the date in the same row",
+     "bucket": 0,
+     "why": "It listens to the row that it changes."
+    },
+    {
+     "text": "New row in “Bookings”: send an email",
+     "bucket": 1,
+     "why": "It listens to the sheet, and it touches the email."
+    },
+    {
+     "text": "Any new email: send an automatic answer, and the answers are new emails, too",
+     "bucket": 0,
+     "why": "It can hear its own answers."
+    },
+    {
+     "text": "Every Friday at 4:00: text Clem",
+     "bucket": 1,
+     "why": "It can’t change the clock."
+    },
+    {
+     "text": "New row in “Waiting list”: add a row to “Waiting list”",
+     "bucket": 0,
+     "why": "Its own row is a new row."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "What does the word mean?",
+   "prompt": "Match each status to what you do.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Success",
+     "right": "Check that it was right, as well as finished"
+    },
+    {
+     "left": "Filtered",
+     "right": "Ask if the rule stopped the right one"
+    },
+    {
+     "left": "Errored",
+     "right": "Open it, and read the first step that went wrong"
+    },
+    {
+     "left": "On hold",
+     "right": "See what it’s waiting for, such as signing in again"
+    },
+    {
+     "left": "Delayed",
+     "right": "Leave it. It’s asleep on purpose"
+    }
+   ],
+   "why": "One word tells you where to look next."
+  },
+  {
+   "type": "choose",
+   "title": "The best repair",
+   "prompt": "Which repair stops the loop, and still tells Rhea who’s been thanked?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Delete step 3.",
+     "best": false,
+     "feedback": "It stops the loop. But now Rhea can’t see who’s been thanked."
+    },
+    {
+     "text": "Keep step 3, and add a filter before the email: only go on if Thanked is empty.",
+     "best": true,
+     "feedback": "There’s a mark, and something looks for it."
+    },
+    {
+     "text": "Add a filter after the email: only go on if Thanked is empty.",
+     "best": false,
+     "feedback": "Too late. The email’s already gone."
+    },
+    {
+     "text": "Wait one hour before each email.",
+     "best": false,
+     "feedback": "Then it’s the same loop, only slower."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Is it safe to turn it on?",
+   "prompt": "Mark every line that isn’t safe.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "The filter’s before the email step",
+     "bad": false,
+     "why": "Look for the mark first."
+    },
+    {
+     "text": "Tested one row, one time. It worked",
+     "bad": true,
+     "why": "A loop shows on the second time. Change the row again."
+    },
+    {
+     "text": "The old copy of this Zap is still on",
+     "bad": true,
+     "why": "Then everybody gets two."
+    },
+    {
+     "text": "Replay all of last night’s runs, to be sure",
+     "bad": true,
+     "why": "They all worked. That’s the problem. She’d get them again."
+    },
+    {
+     "text": "List of visits since 7:04, to thank by hand",
+     "bad": false,
+     "why": "That’s the gap. It’s yours."
+    },
+    {
+     "text": "A note in the diary: look again in one hour",
+     "bad": false,
+     "why": "Cheap, and very wise."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The error that went away",
+   "prompt": "At 2:00 PM, the dryer Zap began to fail: “To” is missing. At 1:50, somebody had renamed “Email” to “Owner email”. Three bookings came in after that. What’s the complete fix?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Type an address in the box. The error stops.",
+     "best": false,
+     "feedback": "It’s green, and every email goes to one place."
+    },
+    {
+     "text": "Rename the column back, and say nothing.",
+     "best": false,
+     "feedback": "It may still need a new test, and three people are waiting."
+    },
+    {
+     "text": "Turn it off. Test the trigger, map the new column, test two dogs, publish. Write to the three people.",
+     "best": true,
+     "feedback": "The cause, the test and the people."
+    },
+    {
+     "text": "Replay all of this week’s runs.",
+     "best": false,
+     "feedback": "The ones that worked would be sent again."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write to Mrs. Hall",
+   "prompt": "She got 25 thank-yous in one night. It’s off, and it’s fixed. Write a short, kind message, in plain words.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says sorry, and how many",
+     "points": 7,
+     "keywords": [
+      "sorry",
+      "25",
+      "twenty-five"
+     ]
+    },
+    {
+     "criterion": "Says why, without hard words",
+     "points": 6,
+     "keywords": [
+      "itself",
+      "our system",
+      "our mistake",
+      "again and again"
+     ]
+    },
+    {
+     "criterion": "Says that it’s stopped, and who to call",
+     "points": 7,
+     "keywords": [
+      "stopped",
+      "turned off",
+      "fixed",
+      "call"
+     ]
+    }
+   ],
+   "model": "Dear Mrs. Hall, I’m very sorry. We sent you 25 messages last night, and you only needed one. It was our mistake: our system was starting itself, again and again. I’ve turned it off and fixed it. If you get another one, please call Clem at the shop. Thank you for being so kind about it, and please give Pip a biscuit from us."
+  }
+ ],
+ "lesson": "automation-06-fixing-zaps",
+ "pass": 80
+}

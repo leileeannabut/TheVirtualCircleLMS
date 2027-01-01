@@ -1,0 +1,1451 @@
+{
+ "title": "Lean Six Sigma 2: Define & Measure",
+ "course": "Lean Six Sigma",
+ "source": "tvc-original",
+ "track": "LEAN SIX SIGMA",
+ "story": {
+  "question": "Every step’s 96% right. And nearly one customer in five is furious. How can both be true?",
+  "clues": [
+   "Say what’s wrong, where, and how big. Not why, and not who.",
+   "Ask the customer what “good” is. Then make it a number.",
+   "If two people would count it differently, it isn’t a number yet.",
+   "Measure it before you touch it.",
+   "Don’t ask how the steps did. Ask how the customer did."
+  ]
+ },
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Lean Six Sigma Suite · Lesson 2",
+   "title": "Ninety-Six",
+   "art": {
+    "who": "frankie",
+    "mood": "worried"
+   },
+   "subtitle": "Define and Measure: everything’s right, and everybody’s cross",
+   "blocks": [],
+   "part": "Ninety-six percent",
+   "notes": "Welcome back. So it's May, and there's a poster in the window of Halfway Home Movers. Ninety-six percent right, it says. And it's true! Mia counted. There are five steps in every move, and every one of them goes right ninety-six times in a hundred. And on Frankie's desk, there's a pile of letters. Nearly one customer in five is angry about something. So is Mia's number wrong? Are the customers making it up? By the end of this lesson, you'll know how to say what a problem is, without blaming anybody. You'll know how to find out what good means, and how to count it. You'll know a few numbers that sound very clever, and aren't hard at all. And you'll know how ninety-six percent can go so wrong."
+  },
+  {
+   "layout": "content",
+   "title": "96% Right",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "ninety-six",
+     "title": "How can both be true?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you how both can be true, stop and take a guess.",
+   "kicker": "The mystery"
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "How Can Both Be True?",
+   "ask": "Every step’s 96% right. And nearly one customer in five writes a letter.",
+   "options": [
+    {
+     "text": "Mia counted it wrong",
+     "say": "Hold on to that. She counted it twice. Edith counted it once. It’s 96."
+    },
+    {
+     "text": "Some people always complain",
+     "say": "Hold on to that. One in five of them?"
+    },
+    {
+     "text": "It’s right at every step, and wrong by the end",
+     "say": "Hold on to that. How does that work?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So how can both be true? Did Mia count it wrong? Do some people always complain? Or is it right at every step, and wrong by the end? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If you can’t say what’s wrong, you can’t fix it. And if you can’t count it, you’ll never know if you did."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. What’s the problem?",
+      "2. What does the customer call good?",
+      "3. What counts as wrong?",
+      "4. How bad is it today?",
+      "5. What are we counting?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. If you can't say what's wrong, you can't fix it. And if you can't count it, you'll never know if you did. There are five clues. What's the problem? What does the customer call good? What counts as wrong? How bad is it today? And what are we counting?",
+   "kicker": "Lean Six Sigma, Lesson 2"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lean Six Sigma, Lesson 2",
+   "title": "It’s the New Guys",
+   "place": "Oregon · Monday, May 4, 9:30 AM",
+   "art": {
+    "who": "frankie",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“I know what the problem is,” says Frankie. “It’s the new guys. They don’t care.”"
+    },
+    {
+     "type": "p",
+     "text": "Mia writes that down. Then she looks at it. It’s got a reason, and somebody to blame. It hasn’t got a problem in it."
+    }
+   ],
+   "notes": "It's Monday morning, and Frankie's read the first page of Mr. Bloom's letter. And he says, I know what the problem is. It's the new guys. They don't care. And Mia writes that down, because she writes everything down. And then she looks at it. It's got a reason in it. And it's got somebody to blame. And do you know what it hasn't got? A problem. What happened to Mr. Bloom? It doesn't say. How many people did it happen to? It doesn't say. And the new guys only started on Thursday. And Mr. Bloom moved in March.",
+   "say": [
+    {
+     "who": "frankie",
+     "text": "It’s the NEW GUYS. They don’t care."
+    }
+   ],
+   "part": "Clue 1: What’s the problem?"
+  },
+  {
+   "layout": "content",
+   "title": "What You'll Be Able to Do",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson, you can:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Write a problem in two sentences, with no blame in it",
+      "Turn “good service” into something that you can count",
+      "Agree on what’s wrong, so that two people count the same",
+      "Take a baseline before you change anything",
+      "Work out yield, and defects per million"
+     ]
+    }
+   ],
+   "notes": "By the end of this lesson, you'll be able to do the following. Write a problem in two sentences, with no blame in it. Turn good service into something that you can count. Agree on what's wrong, so that two people count the same. Take a baseline before you change anything. And work out yield, and defects per million.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "A Good Problem Statement",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "grid",
+     "items": [
+      {
+       "icon": "triangle-alert",
+       "title": "What",
+       "text": "Moves where something went wrong"
+      },
+      {
+       "icon": "map-pin",
+       "title": "Where",
+       "text": "All three crews"
+      },
+      {
+       "icon": "calendar",
+       "title": "When",
+       "text": "Since January"
+      },
+      {
+       "icon": "chart-column",
+       "title": "How big",
+       "text": "About 1 in 5"
+      },
+      {
+       "icon": "heart-crack",
+       "title": "So what",
+       "text": "Refunds and bad reviews"
+      }
+     ],
+     "caption": "Two sentences. And a stranger would understand them."
+    }
+   ],
+   "notes": "A good problem statement says five things. What's wrong? Where? When did it start? How big is it? And so what? Who's it hurting? And that's all. It's two sentences. So try this. Since January, about one in five of our moves has had something go wrong, in all three crews. It's costing us refunds and bad reviews. There. A stranger could read that, and they'd know what you're talking about. And nobody in it has been told off.",
+   "check": {
+    "q": "Which one is a good problem statement?",
+    "options": [
+     "\"Since January, about 1 in 5 moves has had something go wrong.\"",
+     "\"The new crew doesn't care.\"",
+     "\"We need a better app.\""
+    ],
+    "answer": 0,
+    "why": "It says what, when and how big, with no blame and no answer."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Two Things to Leave Out",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "No cause",
+       "text": "“Because the new guys don’t care.” You don’t know that yet"
+      },
+      {
+       "title": "No answer",
+       "text": "“We need an app.” That’s lesson four"
+      },
+      {
+       "title": "No names",
+       "text": "A person isn’t a problem statement"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If your answer’s in the first sentence, you’ve stopped looking."
+    }
+   ],
+   "notes": "And there are two things that want to get in, and you've got to keep them out. The first one's the cause. Because the new guys don't care. Well, maybe. But you don't know that, and now everybody's looking at the new guys. And the second one's the answer. The problem is that we haven't got an app. No. That isn't a problem. That's a shopping list. If your answer's already in the first sentence, you've stopped looking, before you've started.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The One-Page Charter",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Problem",
+       "text": "Two sentences"
+      },
+      {
+       "title": "Goal",
+       "text": "From what, to what, by when"
+      },
+      {
+       "title": "In and out",
+       "text": "We’ll look at moves. Not storage"
+      },
+      {
+       "title": "Who",
+       "text": "Who owns it, who helps"
+      },
+      {
+       "title": "Why now",
+       "text": "What it’s costing"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "“Cut moves with a problem from about 18% to 9% by August 31.”"
+    }
+   ],
+   "notes": "Then put it on one page, and it's called a charter. The problem. The goal. What's in, and what's out. Who owns it, and who's helping. And why we're bothering. The goal's got three numbers in it. From what, to what, and by when. And look at the in and out. Somebody will say, while you're there, could you look at the storage as well? And you can say, it isn't on the page. It's the most useful piece of paper you'll ever make.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Mending a Problem Statement",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An online shop says: “Returns are a mess because Joy’s too slow. We need an app.”"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "“A mess”",
+       "text": "How many? 24 of 160 returns took over 10 days"
+      },
+      {
+       "title": "“Because”",
+       "text": "Take it out. We don’t know why yet"
+      },
+      {
+       "title": "“Joy”",
+       "text": "Take the name out"
+      },
+      {
+       "title": "“We need an app”",
+       "text": "Take it out. It’s an answer"
+      },
+      {
+       "title": "What’s missing?",
+       "text": "When, and what it costs: March. 9 bad reviews"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "“In March, 24 of our 160 returns (15%) took more than 10 days. We got 9 bad reviews about it.”"
+    }
+   ],
+   "notes": "Let's mend one together. An online shop tells you, returns are a mess, because Joy's too slow, and we need an app. That's what clients really say. So take it one bit at a time. A mess. Well, how many? You look, and it's twenty-four returns, out of a hundred and sixty, that took more than ten days. Because. Take that out. We don't know why yet. Joy. Take her name out. We need an app. Take that out, it's an answer. And what's missing? When was it, and what did it cost? It was March, and there were nine bad reviews. And now read it again. In March, twenty-four of our hundred and sixty returns, that's fifteen percent, took more than ten days, and we got nine bad reviews about it. Nobody's going to argue with that. And you've said nothing that isn't true.",
+   "check": {
+    "q": "Which words should go? \"Since May, 1 in 6 orders is late because the warehouse is lazy.\"",
+    "options": [
+     "\"because the warehouse is lazy\"",
+     "\"since May\"",
+     "\"1 in 6 orders\""
+    ],
+    "answer": 0,
+    "why": "It's a cause, it's blame, and nobody's checked it."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: The One-Page Charter",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Problem: In [month], [number] of [total] [things] [went wrong how]. It cost [money, reviews, time].",
+      "Goal: from [today’s number] to [new number], by [date].",
+      "In: [first step] to [last step]. Out: [what we won’t touch].",
+      "Owner: [who can say yes]. Team: [who does the work]. Me: [what I’ll do].",
+      "How we count: [the rule]. From: [which system].",
+      "Check-ins: every [day], for [15] minutes. Done by: [date].",
+      "Signed off by: [owner], on [date]."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Send it before you start. “Is this what you want me to fix?”"
+    }
+   ],
+   "notes": "And here's a charter that you can copy. Put your own words where the brackets are. The problem, with the month and the number, and what it cost. The goal, from this number, to that number, by this date. What's in, and what's out. Who the owner is, and that's the one who can say yes. Who does the work, and what you'll do. How we count it, and where the numbers come from. When we'll talk, and when it's done. And then get the owner to say yes to it, in writing. Send it with one question. Is this what you want me to fix? It takes you twenty minutes. And it's the difference between a project, and a favor that never ends.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Say It Again",
+   "ask": "“The problem’s that Edith sends the wrong address.” What’s wrong with that sentence?",
+   "options": [
+    {
+     "text": "Nothing. She did it once",
+     "say": "Once. In two hundred moves. And now she’s in a sentence by herself."
+    },
+    {
+     "text": "It’s got a person in it, and no number",
+     "say": "Try: “In April, 8 of 200 crews left with a wrong detail.” Now you can work on it.",
+     "ok": true
+    },
+    {
+     "text": "It’s too short",
+     "say": "Short’s good. Short and unfair isn’t."
+    }
+   ],
+   "blocks": [],
+   "notes": "The problem is that Edith sends the wrong address. So what's wrong with that sentence?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lean Six Sigma, Lesson 2",
+   "title": "Three Pages, Underlined",
+   "place": "Oregon · Tuesday, May 5",
+   "art": {
+    "who": "edith",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Edith reads them Mr. Bloom’s letter. They’d broken a lamp, and they’d paid for it. He isn’t cross about the lamp."
+    },
+    {
+     "type": "p",
+     "text": "“Nobody TOLD me,” it says. It’s underlined, twice. “I found it in the box, at midnight.”"
+    }
+   ],
+   "notes": "On Tuesday, Edith reads it out. They'd broken a lamp. And they'd paid for it, and they'd been very quick. So why's he so angry? And Edith gets to page two. And it says, nobody told me. It's underlined. Twice. I found it in the box at midnight, it says, and it was my mother's. And it goes very quiet. Because they've been counting broken things. They've got a sheet for it. And nobody's ever counted how many people got told. It isn't on the sheet. They never knew that it mattered.",
+   "say": [
+    {
+     "who": "edith",
+     "text": "“Nobody TOLD me.” It’s underlined twice."
+    }
+   ],
+   "part": "Clue 2: What does the customer call good?"
+  },
+  {
+   "layout": "content",
+   "title": "Listen First",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "What they write",
+       "text": "Letters, reviews, emails"
+      },
+      {
+       "title": "What they say",
+       "text": "Call five, and ask"
+      },
+      {
+       "title": "What they do",
+       "text": "Who never came back?"
+      },
+      {
+       "title": "What they ask",
+       "text": "“Where’s my truck?”"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "“What nearly made you not choose us again?”"
+    }
+   ],
+   "notes": "People have a name for this. They call it the voice of the customer. And it just means, go and listen. Read the letters, and the reviews. Call five people, and ask. Look at who came back, and who didn't. And look at what they keep asking you. If twelve people a week ring up and say, where's my truck, they've told you what they want to know. And here's a good question for a call. What nearly made you not choose us again? And then wait.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: From Comments to Numbers",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A cleaning company gives you 40 comments. You read them all, and you tag each one."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "“Nobody told me that they’d be late” (17)",
+       "text": "They need: a warning → Count: late visits with a text 30 minutes before"
+      },
+      {
+       "title": "“They missed the bathroom” (11)",
+       "text": "They need: everything done → Count: visits with every room ticked"
+      },
+      {
+       "title": "“Who do I call?” (8)",
+       "text": "They need: one answer → Count: messages answered within 2 hours"
+      },
+      {
+       "title": "“The cleaner was lovely” (4)",
+       "text": "Keep it. Tell the cleaner"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "17 of the 40 aren’t about being late. They’re about not being told."
+    }
+   ],
+   "notes": "So how do you do that with a real pile? A cleaning company gives you forty comments, and you read every one. And you give each one a tag. Seventeen say, nobody told me that they'd be late. So what do they need? A warning. And what can you count? Late visits where we sent a text, thirty minutes before. Eleven say that something got missed. So you count the visits with every room ticked. Eight say, who do I call? So you count the messages that got an answer within two hours. And four of them say that the cleaner was lovely. Don't throw those away. Send them to the cleaner. And look at the big one. The boss thinks that it's about being late. But they're not asking for that. They're asking to be told. And that's a lot cheaper to fix.",
+   "check": {
+    "q": "A customer writes, \"I had to explain it to three different people.\" What could you count?",
+    "options": [
+     "Cases solved by the first person",
+     "How many people work there",
+     "How long each call is"
+    ],
+    "answer": 0,
+    "why": "They need to tell it once."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Turn It Into a Number",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "message-circle",
+       "title": "They say",
+       "text": "“Be on time”"
+      },
+      {
+       "icon": "heart",
+       "title": "They mean",
+       "text": "“I’ve taken the day off”"
+      },
+      {
+       "icon": "target",
+       "title": "You count",
+       "text": "Truck there within 15 minutes of the time we said"
+      }
+     ],
+     "caption": "“On time” isn’t a number. “Within 15 minutes” is."
+    }
+   ],
+   "notes": "Now turn it into something that you can count. They say, be on time. Well, what's on time? Ask them. And they'll say, I'd taken a day off work, I just wanted to know that you were coming. So you say, the truck's there within fifteen minutes of the time that we gave them. And that, you can count. In the books, it's called critical to quality. It means, this is the bit that they really care about. And there are usually only three or four of them.",
+   "check": {
+    "q": "\"The crew should be friendly.\" How could you count that?",
+    "options": [
+     "Ask each customer one question with a score",
+     "Count the crew's jokes",
+     "You can't, so leave it out"
+    ],
+    "answer": 0,
+    "why": "You can count what the customer says about it."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "What Did He Want?",
+   "ask": "Mr. Bloom’s lamp was broken, and it was paid for in two days. He’s still angry. What do you start counting?",
+   "options": [
+    {
+     "text": "How quickly you pay",
+     "say": "You’re already good at that. He isn’t angry about that."
+    },
+    {
+     "text": "How many customers are told about damage on the day",
+     "say": "That’s the thing that he underlined.",
+     "ok": true
+    },
+    {
+     "text": "How many lamps there are",
+     "say": "Thank you, but no."
+    }
+   ],
+   "blocks": [],
+   "notes": "Mr. Bloom's lamp was broken, and it was paid for in two days. And he's still angry. So what do you start counting?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lean Six Sigma, Lesson 2",
+   "title": "Is a Scratch Broken?",
+   "place": "Oregon · Wednesday, May 6",
+   "art": {
+    "who": "moses",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia asks Moses and Edith to count the broken things in April. Moses says 3. Edith says 14."
+    },
+    {
+     "type": "p",
+     "text": "“A scratch isn’t BROKEN,” says Moses. “It is if it’s my table,” says Edith."
+    }
+   ],
+   "notes": "On Wednesday, Mia asks two people to do the same job. It's an easy one. How many things got broken in April? And they've both got the same two hundred job sheets. And Moses comes back, and he says three. And Edith comes back, and she says fourteen. And neither of them's lying! A scratch isn't broken, says Moses. It is if it's my table, says Edith. And they look at each other. And Mia thinks, so what did my ninety-six percent mean, then? And she's glad that she'd asked now, and not in August.",
+   "say": [
+    {
+     "who": "moses",
+     "text": "A scratch isn’t BROKEN."
+    }
+   ],
+   "part": "Clue 3: What counts as wrong?"
+  },
+  {
+   "layout": "content",
+   "title": "Say What a Defect Is",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A defect’s anything that isn’t what the customer needs. Now write the rule:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "It counts",
+       "text": "Any new mark that you can see from one step away"
+      },
+      {
+       "title": "It doesn’t",
+       "text": "Marks that were in the “before” photos"
+      },
+      {
+       "title": "Who decides",
+       "text": "The photo, not the crew"
+      },
+      {
+       "title": "When",
+       "text": "On the day, before they leave"
+      }
+     ]
+    }
+   ],
+   "notes": "So you write a rule. A defect's anything that isn't what the customer needs. That's the big idea. And then you make it small. Any new mark that you can see from one step away. That counts. A mark that was in the photo from before? That doesn't. And who decides? The photo does. So nobody has to argue on a doorstep. Write it down, and put it at the top of the sheet. It takes ten minutes, and it'll save you a whole summer.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Two People, One Number",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "files",
+       "title": "Same 20 jobs",
+       "text": "Both get them"
+      },
+      {
+       "icon": "users",
+       "title": "Count alone",
+       "text": "No talking"
+      },
+      {
+       "icon": "equal",
+       "title": "Compare",
+       "text": "Did they match?"
+      },
+      {
+       "icon": "pen-line",
+       "title": "Fix the rule",
+       "text": "And try again"
+      }
+     ],
+     "caption": "If they don’t agree, fix the rule. Not the people."
+    }
+   ],
+   "notes": "And then you test it. Give two people the same twenty jobs. They count them alone, with no talking. And then you compare. Did they get the same answer? If they did, you've got a number. And if they didn't, don't ask who was right. Ask what wasn't clear. Fix the rule, and do it again. It took Moses and Edith two goes, and I'll show you both of them.",
+   "check": {
+    "q": "Two people count the same jobs and get 3 and 14. What do you do?",
+    "options": [
+     "Make the rule clearer, and count again",
+     "Use the average",
+     "Use the lower one"
+    ],
+    "answer": 0,
+    "why": "The rule isn't clear yet, so neither number means much."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Testing the Rule on 20 Jobs",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The first rule",
+       "text": "“Count anything that’s broken”"
+      },
+      {
+       "title": "First go",
+       "text": "Same answer on 14 of 20 jobs. That’s 70%"
+      },
+      {
+       "title": "The six they argued about",
+       "text": "Four scratches, a wet box, a missing screw"
+      },
+      {
+       "title": "The new rule",
+       "text": "“Any new mark that you can see from one step away, or any part that’s missing”"
+      },
+      {
+       "title": "Second go",
+       "text": "20 new jobs. Same answer on 19. That’s 95%"
+      },
+      {
+       "title": "Good enough?",
+       "text": "Yes. Under 90%, mend the rule again"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Look at the ones that they argued about. That’s where your rule has a hole in it."
+    }
+   ],
+   "notes": "Here's how Moses and Edith really did it. The first rule said, count anything that's broken. They both looked at the same twenty jobs, alone, and they got the same answer on fourteen of them. Fourteen out of twenty's seventy percent. So Mia only talked about the other six. Four were scratches, and there was a wet box, and a missing screw. And each one of those showed her a hole in the rule. So she wrote a new one. Any new mark that you can see from one step away, or any part that's missing. And then they did twenty different jobs. And this time, it was nineteen out of twenty. That's ninety-five percent. It's good enough. If it's under ninety, mend the rule, and go again. And then they counted all of April. And they both said eight.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Three, or Fourteen?",
+   "ask": "Moses says 3. Edith says 14. Frankie wants a number for the poster. What do you give him?",
+   "options": [
+    {
+     "text": "Three. It looks better",
+     "say": "It does. And then Mr. Bloom walks past the window."
+    },
+    {
+     "text": "Eight and a half",
+     "say": "You’ve worked out the middle of two different questions."
+    },
+    {
+     "text": "“Not yet. We’re agreeing on what counts”",
+     "say": "One more day. And then the number means something.",
+     "ok": true
+    }
+   ],
+   "blocks": [],
+   "notes": "Moses says three, and Edith says fourteen. And Frankie wants a number for his poster. So what do you give him?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lean Six Sigma, Lesson 2",
+   "title": "Don’t Touch Anything",
+   "place": "Oregon · Thursday, May 7",
+   "art": {
+    "who": "frankie",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Right!” says Frankie. “New boxes! New tape! I’ve ordered four hundred.”"
+    },
+    {
+     "type": "p",
+     "text": "“Can it wait a day?” says Mia. “If we change it now, we’ll never know what it was.”"
+    }
+   ],
+   "notes": "On Thursday, Frankie comes in, and he's had an idea in the shower. New boxes, he says! New tape! I've ordered four hundred. And Mia says, can it wait for a day? And he says, why? I want to fix it. And she says, so do I. But if we change it now, we'll never know what it was. And he thinks about that. It's like when I go on a diet, he says. And I won't stand on the scale first. And Mia says, yes. It's exactly like that. And Edith says, is that what happened to the cookies?",
+   "say": [
+    {
+     "who": "frankie",
+     "text": "But I’ve ordered four HUNDRED."
+    }
+   ],
+   "part": "Clue 4: How bad is it today?"
+  },
+  {
+   "layout": "content",
+   "title": "Take a Baseline",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A baseline’s how it is today, before you’ve touched anything."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Use the rule that you agreed on",
+      "Take enough: a normal month, not one day",
+      "Take all sorts: each crew, busy days and quiet ones",
+      "Write down what you left out, and why"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "April was 200 moves. That’s the baseline."
+    }
+   ],
+   "notes": "A baseline's how it is today, before you've touched anything. It's the scale, before the diet. And you've got to be fair about it. Take enough. One day isn't enough, because it might've been a lucky one. Take all sorts. Each crew. Busy Saturdays, and quiet Tuesdays. And if you leave something out, write down what it was. They took April. All of it. It was two hundred moves, and it was a very ordinary April. And that's just what you want.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The Count Sheet",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "One row for each job. Put the rule at the top. Here’s a piece of Mia’s:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Columns",
+       "text": "Date · Job · Crew · Price · Details · Truck · Broken · Bill · Note"
+      },
+      {
+       "title": "Apr 3 · #0412 · Crew 2",
+       "text": "0 · 0 · 1 · 0 · 0 · “40 minutes late, bridge”"
+      },
+      {
+       "title": "Apr 3 · #0413 · Crew 1",
+       "text": "0 · 0 · 0 · 0 · 0"
+      },
+      {
+       "title": "Apr 4 · #0414 · Crew 3",
+       "text": "0 · 0 · 0 · 1 · 1 · “Lamp. Charged twice”"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "1 is wrong, 0 is right. Never leave it empty",
+      "Defects: =SUM(D2:H201)",
+      "Something wrong? In J2: =IF(SUM(D2:H2)>0,1,0). Then copy it down, and add it up"
+     ]
+    }
+   ],
+   "notes": "You need a sheet to put it in. Here's a piece of Mia's. There's one row for each job. There's the date, the job number, and the crew. And then there are five columns, one for each thing that can go wrong, and a note. One means wrong, and zero means right. And never leave it empty, because an empty box could mean right, or it could mean that nobody looked. Look at job four one four. There's a one under broken, and a one under bill. That's two defects, but it's only one unhappy customer. So you need two sums. To get the defects, you add up everything from D2 to H201. And to get the customers, you put a little formula in column J. If there's anything wrong in the row, it's a one. And then you add those up. Forty defects, and thirty-seven customers. It's the same sheet.",
+   "check": {
+    "q": "A row has two 1s in it. How many defects, and how many unhappy customers?",
+    "options": [
+     "2 defects, 1 customer",
+     "1 defect, 2 customers",
+     "2 defects, 2 customers"
+    ],
+    "answer": 0,
+    "why": "A row is one customer, however many things went wrong."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "How Many Is Enough?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You can’t always count everything. A small sample only gives you a rough answer."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "50 jobs, 9 had a problem",
+       "text": "18%. But the real number could be from about 7% to 29%"
+      },
+      {
+       "title": "200 jobs, 37 had a problem",
+       "text": "18.5%. The real number’s probably from about 13% to 24%"
+      },
+      {
+       "title": "How to pick them",
+       "text": "Every 5th job, not the ones on top of the pile"
+      },
+      {
+       "title": "What to spread it over",
+       "text": "Each crew, each weekday, the start and end of the month"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "For a yes-or-no count, try for 100 or more. And say “about”."
+    }
+   ],
+   "notes": "And what if there are ten thousand? You don't count them all. You take a sample. But you've got to know how rough it is. Say that you look at fifty jobs, and nine have a problem. That's eighteen percent. But with only fifty, the real number could be anywhere from about seven to twenty-nine. That's huge! With two hundred, it's about thirteen to twenty-four. It's better. It's still not exact. So for a yes or no kind of count, try for a hundred or more. And how do you pick them? Take every fifth one. Don't take the ones on top, because they're all from today. And spread it out, over every crew, and every day of the week. And when you tell people, say about. About eighteen percent. It's honest, and it'll save you, when it's seventeen next month.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "What Mia Counted",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Five things have to go right in each move. 200 moves. So 1,000 chances."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Price was right",
+       "text": "192 of 200"
+      },
+      {
+       "title": "Details were right",
+       "text": "192 of 200"
+      },
+      {
+       "title": "Truck on time",
+       "text": "192 of 200"
+      },
+      {
+       "title": "Nothing broken",
+       "text": "192 of 200"
+      },
+      {
+       "title": "Bill was right",
+       "text": "192 of 200"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "192 out of 200 is 96%. So that’s where the poster came from."
+    }
+   ],
+   "notes": "So here's what she counted. There are five things that have to go right. The price. The details. The truck's on time. Nothing's broken. And the bill's right. That's five chances to get it wrong, in every move. And each one went right a hundred and ninety-two times, out of two hundred. And that's ninety-six percent. All five of them! It's spooky. And it means that each one went wrong eight times. So that's forty things that went wrong, in one month. And do you see where it's going?",
+   "check": {
+    "q": "200 moves, and 5 chances in each. How many chances is that?",
+    "options": [
+     "1,000",
+     "205",
+     "40"
+    ],
+    "answer": 0,
+    "why": "200 times 5."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Defects per Million",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "math",
+     "items": [
+      {
+       "icon": "triangle-alert",
+       "title": "40 defects",
+       "text": "In April"
+      },
+      {
+       "icon": "target",
+       "title": "÷ 1,000",
+       "text": "Chances"
+      },
+      {
+       "icon": "calculator",
+       "title": "× 1,000,000",
+       "text": "So you can compare"
+      },
+      {
+       "icon": "chart-column",
+       "title": "= 40,000",
+       "text": "Per million"
+      }
+     ],
+     "caption": "It lets you compare a small job with a huge one."
+    },
+    {
+     "type": "p",
+     "text": "That’s a bit over 3 sigma. “Six Sigma” is 3.4 per million."
+    }
+   ],
+   "notes": "Now here's the famous number. You take the defects, forty. You divide by the chances, a thousand. And you times it by a million. And that's forty thousand defects, for every million chances. It's called D P M O. It's so that you can compare a little moving company with an airline. And there's a table that turns it into a sigma score. Forty thousand's about three and a quarter. And Six Sigma, the thing that it's all named after? That's three point four mistakes. In a million. You don't need to be there, to move sofas. You just need to know which way you're going.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Look Up Your Sigma",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Find your number. This uses the usual “1.5 shift”, because things drift over time."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "2 sigma",
+       "text": "308,538 per million. About 69% right"
+      },
+      {
+       "title": "3 sigma",
+       "text": "66,807. About 93% right"
+      },
+      {
+       "title": "3.25 sigma",
+       "text": "40,000. 96% right. That’s Halfway Home"
+      },
+      {
+       "title": "4 sigma",
+       "text": "6,210. About 99.4% right"
+      },
+      {
+       "title": "5 sigma",
+       "text": "233"
+      },
+      {
+       "title": "6 sigma",
+       "text": "3.4"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "In Google Sheets: =NORM.S.INV(1-0.04)+1.5 gives you 3.25."
+    },
+    {
+     "type": "callout",
+     "text": "Always say what you counted as a chance. More chances make any score look better."
+    }
+   ],
+   "notes": "Here's the table that everybody uses. You find your number, and you read off the sigma. Forty thousand's between three and four, and it's about three and a quarter. And you can see how fast it gets hard. At four sigma, it's about six thousand. And at six, it's three point four. And there's a small thing in there called the one point five shift. It's a habit, because things drift over time, and everybody's table has got it in. You can do it in a spreadsheet, too. It's on the slide. You put in your share of defects, and for us that's nought point nought four. And be careful with one thing. If you say that there are fifty chances in every move, and not five, your score goes up, and nothing's got better. So always say what you counted.",
+   "check": {
+    "q": "A company goes from 5 chances per job to 20 in its sums, with the same mistakes. What happens to its DPMO?",
+    "options": [
+     "It goes down, but nothing really got better",
+     "It goes up",
+     "It stays the same"
+    ],
+    "answer": 0,
+    "why": "You divide by more chances, so the number looks better."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "New Boxes!",
+   "ask": "Frankie wants to start using new boxes today. You haven’t counted April yet. What do you say?",
+   "options": [
+    {
+     "text": "“Great, let’s go!”",
+     "say": "And in June, he says, “Did it work?” And nobody knows."
+    },
+    {
+     "text": "“Give me until tomorrow. I need the before, so we can see the after”",
+     "say": "One day. And then you’ll both know.",
+     "ok": true
+    },
+    {
+     "text": "“No. No boxes”",
+     "say": "They might be very good boxes. Just not today."
+    }
+   ],
+   "blocks": [],
+   "notes": "Frankie wants to start using new boxes today. And you haven't counted April yet. So what do you say?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lean Six Sigma, Lesson 2",
+   "title": "Start to Finish",
+   "place": "Manila · Friday, May 8, 12:40 AM",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia’s got five columns, and they’re all nearly perfect. So she turns the sheet on its side."
+    },
+    {
+     "type": "p",
+     "text": "She stops looking down the columns. And she looks along a row. One row’s one family."
+    }
+   ],
+   "notes": "It's twenty to one in the morning. And Mia's got five columns, and each one's nearly perfect. And she's looked at it for an hour. And then she does something silly. She tilts her head. And she looks at it sideways. And she's been looking down the columns. That's the step. And now she's looking along a row. And a row's a family. There's the price, and the details, and the truck, and the boxes, and the bill. And she looks at row fourteen, and there's a red square in it. And row nineteen. And row twenty-three. And they're all different colors. And she picks up her pen.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "I’ve been looking DOWN. I should’ve looked ALONG."
+    }
+   ],
+   "part": "Clue 5: What are we counting?"
+  },
+  {
+   "layout": "content",
+   "title": "Steps, or People?",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "arrow-up-down",
+       "title": "Down the columns",
+       "text": "How did each step do?"
+      },
+      {
+       "icon": "arrow-right",
+       "title": "Along the rows",
+       "text": "How did each customer do?"
+      }
+     ],
+     "caption": "The same sheet. Two completely different answers."
+    },
+    {
+     "type": "callout",
+     "text": "A customer never buys a step. They buy the whole trip."
+    }
+   ],
+   "notes": "So there are two ways to read the same sheet. You can look down the columns. How did each step do? And that's useful, when you're fixing a step. And you can look along the rows. How did each customer do? And that's the one that they write letters about. Because nobody ever buys a step. Nobody says, my truck was on time, so I don't mind about the bill. They buy the whole trip. And it's only perfect if all five of them are.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Count Along, Not Down",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A move’s “right first time” when all five things are right."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Put one row for each customer",
+      "Mark each thing: right, or not",
+      "Count the rows with no marks at all",
+      "Divide by all of the rows"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "It’s called yield. You’ll do the sum for April in a minute."
+    }
+   ],
+   "notes": "So count them along. One row, one customer. Mark each of the five things, right or not. And then count the rows that have got no marks on them at all. That's the number of people who had a perfect day. And divide it by everybody. And it's got a name. It's called yield. And when there are lots of steps, people call it rolled yield, because it rolls up all of the steps into one. And I'm not going to tell you April's yet. But you've probably started to guess.",
+   "check": {
+    "q": "10 customers. 2 had a wrong bill, and 1 other had a late truck. How many had a perfect day?",
+    "options": [
+     "7",
+     "8",
+     "9"
+    ],
+    "answer": 0,
+    "why": "Three different customers each had a problem, so seven didn't."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The Average Can Hide It",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Five customers wait for an answer: 1 hour, 1 hour, 1 hour, 1 hour, 16 hours."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The average",
+       "text": "4 hours. Nobody waited for 4 hours"
+      },
+      {
+       "title": "The middle one",
+       "text": "1 hour. That’s what’s usual"
+      },
+      {
+       "title": "The worst",
+       "text": "16 hours. That’s who writes the review"
+      },
+      {
+       "title": "How many within 2 hours?",
+       "text": "4 of 5. That’s 80%"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "In Sheets: =AVERAGE(), =MEDIAN(), =MAX()",
+      "Within 2 hours: =COUNTIF(B2:B6,\"<=2\")/COUNT(B2:B6)"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "For time, report the middle, the worst, and how many kept the promise."
+    }
+   ],
+   "notes": "One more trap, and it's about time. Five customers write in. Four of them get an answer in one hour. And one waits for sixteen. So what's the average? It's twenty hours, divided by five. So it's four. And nobody waited for four hours! It's a number about nobody. So look at the middle one. It's called the median, and it's one hour. That's what usually happens. And look at the worst, and it's sixteen, and that's the person who's writing your review right now. And the best one of all is, how many of them got what we promised? We said two hours. So it's four out of five, and that's eighty percent. All of the formulas are on the slide. So when a client asks how fast you are, give them three numbers. The middle, the worst, and the share that kept the promise.",
+   "check": {
+    "q": "Replies take 1, 1, 2, 2 and 24 hours. The promise is 4 hours. What's the most honest report?",
+    "options": [
+     "\"80% within 4 hours. The slowest took 24\"",
+     "\"The average is 6 hours\"",
+     "\"Most are 1 hour\""
+    ],
+    "answer": 0,
+    "why": "It gives the promise and the worst case."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Which Number?",
+   "ask": "Frankie wants to know how happy his customers are. Which number do you show him?",
+   "options": [
+    {
+     "text": "96%, for each step",
+     "say": "It’s true. And he’ll put it on a bigger poster."
+    },
+    {
+     "text": "The share of customers who had nothing go wrong at all",
+     "say": "That’s the customer’s number. It isn’t as pretty.",
+     "ok": true
+    },
+    {
+     "text": "The number of letters",
+     "say": "Most people don’t write. They just tell eleven friends."
+    }
+   ],
+   "blocks": [],
+   "notes": "Frankie wants to know how happy his customers are. So which number do you show him?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "What Mia did, and your turn",
+   "title": "Write the Problem Statement",
+   "ask": "In April, 37 of 200 moves had something go wrong. It was in all three crews. It’s costing refunds and bad reviews. The goal: cut it in half by August 31. Don’t say why, and don’t blame anybody. Turn all four lights green.",
+   "to": "Frankie",
+   "start": "Hi Frankie, ",
+   "checks": [
+    {
+     "label": "How many, out of how many",
+     "any": "(37[\\s\\S]*200|18\\.5 ?%|one in five|1 in 5)"
+    },
+    {
+     "label": "When, or where",
+     "any": "(april|three crews|3 crews)"
+    },
+    {
+     "label": "What it costs",
+     "any": "(refund|review)"
+    },
+    {
+     "label": "The goal, with a date",
+     "any": "(half|august)"
+    }
+   ],
+   "model": "Here’s the problem in two sentences. In April, 37 of our 200 moves had at least one thing go wrong, across all three crews. It’s costing us refunds and bad reviews. I’d like us to aim to cut that in half by August 31. I don’t know why it happens yet, so I’m not going to guess. That’s the next step.",
+   "blocks": [],
+   "notes": "Now it's your turn. Write the problem for Frankie. Say how many, out of how many. Say when, or where. Say what it's costing. And give him a goal, with a date. And don't say why it happens, because you don't know yet. Nothing that you type here is sent or saved."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lean Six Sigma, Lesson 2",
+   "title": "The Answer",
+   "place": "Oregon · Friday, May 8, 10:00 AM",
+   "art": {
+    "who": "frankie",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "37 families out of 200 had something go wrong. Five steps, each 96% right. And only 163 perfect days."
+    },
+    {
+     "type": "p",
+     "text": "“So that’s not ninety-six,” says Frankie. “It’s eighty-one and a half,” says Mia."
+    }
+   ],
+   "notes": "So here's the answer. Every step was right ninety-six times in a hundred. But there are five steps, and they don't all go wrong for the same people. One family gets a wrong bill. And another one gets a late truck. And another one gets a scratch. And it adds up. Well, it multiplies. So out of two hundred families, a hundred and sixty-three had a perfect day. And thirty-seven didn't. And three of those had two things go wrong, on the same day. So that isn't ninety-six percent. It's eighty-one and a half. And Frankie doesn't say anything for a while. And then he goes to the window, and he takes down the poster. And he folds it up, quite carefully. And he says, I was so proud of that.",
+   "say": [
+    {
+     "who": "frankie",
+     "text": "I was so PROUD of that."
+    }
+   ]
+  },
+  {
+   "layout": "content",
+   "title": "It Multiplies",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "math",
+     "items": [
+      {
+       "icon": "target",
+       "title": "0.96",
+       "text": "One step"
+      },
+      {
+       "icon": "repeat",
+       "title": "× 0.96, 4 more times",
+       "text": "Five steps"
+      },
+      {
+       "icon": "equal",
+       "title": "= 0.815",
+       "text": "81.5%"
+      },
+      {
+       "icon": "users",
+       "title": "163 of 200",
+       "text": "A perfect day"
+      }
+     ],
+     "caption": "Every extra step takes its own little bite."
+    },
+    {
+     "type": "callout",
+     "text": "Ten steps at 96% would be about 66%. That’s one in three with a problem."
+    }
+   ],
+   "notes": "Here's the sum. It's nought point nine six, times nought point nine six, and you do that for all five steps. And it comes to nought point eight one five. Eighty-one and a half percent. And if there were ten steps, it'd be about sixty-six. So one customer in three would have something go wrong, and every single step would have a poster in the window. That's why you take steps out, in lesson one. There's nothing to get wrong in a step that isn't there.",
+   "check": {
+    "q": "Two steps are each right 90% of the time. About how many customers get both right?",
+    "options": [
+     "81%",
+     "90%",
+     "180%"
+    ],
+    "answer": 0,
+    "why": "0.9 times 0.9 is 0.81."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Putting the cause in the problem",
+       "text": "Stop the sentence before “because”"
+      },
+      {
+       "title": "Counting before there’s a rule",
+       "text": "Two people, 20 jobs, 90% the same"
+      },
+      {
+       "title": "Leaving boxes empty",
+       "text": "0 for right, 1 for wrong, always"
+      },
+      {
+       "title": "Fixing things while you count",
+       "text": "Count first. Write your ideas on another page"
+      },
+      {
+       "title": "Only counting complaints",
+       "text": "Most people don’t complain. Count all the jobs"
+      },
+      {
+       "title": "Showing only the average",
+       "text": "Add the worst, and the share that kept the promise"
+      }
+     ]
+    }
+   ],
+   "notes": "Six mistakes, and what to do about them. People put the cause into the problem. So stop before the word because. They start counting before there's a rule, and then they've got to do it all again. Two people, twenty jobs, and ninety percent the same. They leave boxes empty. Put a zero. They start fixing things in the middle of the count, and then it isn't a baseline any more. Write your ideas on another page. They only count the complaints. But most unhappy people never say a word. They just don't come back. So count all of the jobs. And they show an average, and it hides the person who waited for sixteen hours.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "45 minutes, in Google Sheets. You’ll make up 100 orders for a shop, and take a baseline."
+    },
+    {
+     "type": "list",
+     "items": [
+      "A1 to F1: Order, Right item, On time, Not damaged, Right bill, Any problem. Number the orders 1 to 100",
+      "In B2: =IF(RAND()<0.05,1,0). Copy it to B2:E101. Then copy, and paste as values only",
+      "In F2: =IF(SUM(B2:E2)>0,1,0), and copy it down",
+      "Work out the defects, the DPMO, and the share of perfect orders",
+      "Write the charter, with your numbers in it"
+     ]
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "You’ll have",
+       "text": "A count sheet, a baseline and a one-page charter"
+      },
+      {
+       "title": "Check it",
+       "text": "Chances = 400. Perfect orders should be near 0.95 × 0.95 × 0.95 × 0.95 = 81%. Yours will wobble by a few"
+      }
+     ]
+    }
+   ],
+   "notes": "Now do it for real. It's forty-five minutes, in Google Sheets, and you're going to make up a shop. Make six columns, and number a hundred orders. Then put in the formula that's on the slide. It makes about five in every hundred go wrong, by chance. Copy it across all four columns, and then paste it back as values only, so that it stops changing. Then add the any problem column. Now work it out. How many defects are there? What's the DPMO? And how many orders were perfect? Then write the charter, with your own numbers. And here's how you check it. You've got four hundred chances. And the perfect orders should be somewhere near eighty-one, because it's ninety-five percent, four times. It won't be exactly that. But if it's fifty, something's wrong with your formula.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "A problem says what, where, when and how big. Never who",
+      "Leave out the cause and the answer, because you don’t know yet",
+      "Turn “good” into something that you can count",
+      "If two people count it differently, fix the rule",
+      "Measure it before you touch it",
+      "Look along the row. A customer buys the whole trip",
+      "Small misses multiply: five steps at 96% is 81.5%"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. A problem says what, where, when and how big. Never who. Leave out the cause and the answer, because you don’t know yet. Turn “good” into something that you can count. If two people count it differently, fix the rule. Measure it before you touch it. Look along the row. A customer buys the whole trip. Small misses multiply: five steps at 96% is 81.5%.",
+   "kicker": "Wrap-Up"
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "lean-six-sigma-02-define-measure",
+    "title": "Put a Number on It",
+    "note": "8 graded tasks"
+   },
+   "title": "Practical: Put a Number on It",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At Halfway Home Movers, a practice company, you’ll do 8 graded tasks:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Fix problem statements, and write a clear rule",
+      "Work out yield, and defects per million",
+      "Write a charter in a few lines"
+     ]
+    }
+   ],
+   "notes": "Your turn. In the Skills Lab, it's the storage side of Halfway Home Movers. Somebody's got a feeling that it isn't going well. Turn the feeling into a number. You'll need a calculator, and that's allowed. Everybody in there is made up.",
+   "part": "Practicals and Knowledge Check"
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for Lean Six Sigma 2: Define & Measure. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lean Six Sigma, Lesson 2",
+   "title": "Her Name’s on All of Them",
+   "place": "Oregon · Monday, June 1, 9:00 AM",
+   "art": {
+    "who": "yara",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia’s counted May. There were 18 late trucks. And there’s a name on every one: Yara."
+    },
+    {
+     "type": "p",
+     "text": "“That can’t be right,” says Yara. “I’m never late. I’m at the yard at six.” And she is."
+    }
+   ],
+   "notes": "Well done. So now it's June, and they know how big it is. And it's time to ask why. And Mia's counted May, and it's the late trucks that stand out. There were eighteen. And she looks at who was driving. And it's Yara. And it's Yara. And it's Yara. It's the same name on all eighteen. And Frankie says, well, there's your answer. And then Yara comes in. And she's got mud on her boots, and she looks as if somebody's slapped her. That can't be right, she says. I'm never late. And she isn't. She's at the yard at six every morning. Moses says so. Edith says so. So how can she be never late, and always late? That's the next lesson.",
+   "say": [
+    {
+     "who": "yara",
+     "text": "I’m never LATE. Ask anybody."
+    }
+   ]
+  }
+ ]
+}

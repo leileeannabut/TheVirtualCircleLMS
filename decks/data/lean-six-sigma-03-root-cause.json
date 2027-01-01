@@ -1,0 +1,1346 @@
+{
+ "title": "Lean Six Sigma 3: Finding the Real Cause",
+ "course": "Lean Six Sigma",
+ "source": "tvc-original",
+ "track": "LEAN SIX SIGMA",
+ "story": {
+  "question": "Eighteen trucks were late in May. Yara’s name’s on all of them. And Yara’s never late. How?",
+  "clues": [
+   "Start with the biggest bar.",
+   "Look on all sides, before you look at a person.",
+   "Keep asking why, until you get to something you can change.",
+   "Split it every way that you can. Where’s it different?",
+   "A cause isn’t a cause until you’ve switched it off."
+  ]
+ },
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Lean Six Sigma Suite · Lesson 3",
+   "title": "Never Late",
+   "art": {
+    "who": "yara",
+    "mood": "worried"
+   },
+   "subtitle": "Analyze: eighteen late trucks, one name, and she’s never late",
+   "blocks": [],
+   "part": "The name on the sheet",
+   "notes": "Welcome back. So it's June in Oregon, and it's time to find out why. Eighteen trucks were late in May. And when you look at who was driving, there's only one name. It's Yara. All eighteen. And everybody's got the same idea, and nobody's saying it. But Yara's never late. She's at the yard at six, with her own coffee. So how can it be her, and not be her? By the end of this lesson, you'll know how to choose what to work on. You'll know how to look for causes on every side. You'll know how to ask why, and when to stop. You'll know how to tell a real cause from a coincidence. And you'll know who was putting Yara's name on that sheet."
+  },
+  {
+   "layout": "content",
+   "title": "Eighteen Times",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "never-late",
+     "title": "How can it be her?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you how it can be her, stop and take a guess.",
+   "kicker": "The mystery"
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "How Can It Be Her?",
+   "ask": "Eighteen late trucks. One name. And three people who’ll swear that she’s never late.",
+   "options": [
+    {
+     "text": "She’s covering something up",
+     "say": "Hold on to that. Moses sees her at six every morning."
+    },
+    {
+     "text": "It’s the rain",
+     "say": "Hold on to that. Twelve of those days were wet. It’s Oregon."
+    },
+    {
+     "text": "She’s got more than her share",
+     "say": "Hold on to that. Who’d give her more? Nobody remembers doing it."
+    }
+   ],
+   "blocks": [],
+   "notes": "So how can it be her? Is she covering something up? Is it the rain? Or has she got more than her share? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If you stop at a name, you’ll lose a good person. And the trucks will still be late."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. What’s the biggest problem?",
+      "2. What could cause it?",
+      "3. Why? And why’s that?",
+      "4. When does it happen, and when doesn’t it?",
+      "5. How do we know?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. If you stop at a name, you'll lose a good person. And the trucks will still be late. There are five clues. What's the biggest problem? What could cause it? Why? And why's that? When does it happen, and when doesn't it? And how do we know?",
+   "kicker": "Lean Six Sigma, Lesson 3"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lean Six Sigma, Lesson 3",
+   "title": "Forty Things",
+   "place": "Oregon · Monday, June 1, 9:40 AM",
+   "art": {
+    "who": "frankie",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Forty things went wrong in May. Frankie wants to fix them all. Today."
+    },
+    {
+     "type": "p",
+     "text": "“Which one first?” says Mia. “All of them!” says Frankie. He’s got a list. It starts with the light in the restroom."
+    }
+   ],
+   "notes": "Forty things went wrong in May, and Frankie's got a list. And he wants to fix all of them. Today. And Mia says, which one first? And he says, all of them! And she looks at his list, and the first thing's the light in the restroom. And that isn't even one of the forty. So she says, give me ten minutes. And she makes five piles. Late trucks. Broken things. Wrong bills. Wrong prices. Wrong details. And one pile's nearly as big as all of the others together. And she says, this one. And Frankie says, but what about the light?",
+   "say": [
+    {
+     "who": "frankie",
+     "text": "But what about the LIGHT?"
+    }
+   ],
+   "part": "Clue 1: What’s the biggest problem?"
+  },
+  {
+   "layout": "content",
+   "title": "What You'll Be Able to Do",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson, you can:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Choose where to start, with a Pareto chart",
+      "Look for causes on every side, with a fishbone",
+      "Ask “why?” until you reach something you can change",
+      "Split the numbers, to see where it’s different",
+      "Test a cause, and not just believe it"
+     ]
+    }
+   ],
+   "notes": "By the end of this lesson, you'll be able to do the following. Choose where to start, with a Pareto chart. Look for causes on every side, with a fishbone. Ask why, until you reach something that you can change. Split the numbers, to see where it's different. And test a cause, and not just believe it.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The Biggest Bar First",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "stack",
+     "items": [
+      {
+       "icon": "clock",
+       "title": "Late trucks",
+       "text": "18"
+      },
+      {
+       "icon": "triangle-alert",
+       "title": "Broken things",
+       "text": "9"
+      },
+      {
+       "icon": "receipt",
+       "title": "Wrong bills",
+       "text": "7"
+      },
+      {
+       "icon": "dollar-sign",
+       "title": "Wrong prices",
+       "text": "4"
+      },
+      {
+       "icon": "file-x",
+       "title": "Wrong details",
+       "text": "2"
+      }
+     ],
+     "caption": "May: 40 defects. The top three make up 34 of them. That’s 85%."
+    }
+   ],
+   "notes": "So here are the five piles, from the biggest to the smallest. Late trucks, eighteen. Broken things, nine. Wrong bills, seven. Wrong prices, four. And wrong details, two. That's forty. And look at the top three. Eighteen and nine and seven is thirty-four. That's eighty-five percent of everything that went wrong, from three things. It's called a Pareto chart, after an Italian man who noticed it with land. It's nearly always like this. A few causes make most of the trouble.",
+   "check": {
+    "q": "50 complaints: 30 about late replies, 12 about wrong prices, 8 about other things. Where do you start?",
+    "options": [
+     "Late replies",
+     "Wrong prices",
+     "The 8 other things"
+    ],
+    "answer": 0,
+    "why": "It's the biggest pile, so a fix there helps the most people."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: A Pareto in a Spreadsheet",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Column A’s the problem, B’s the count, C’s the share, D’s the running total."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Late trucks",
+       "text": "18 · 45% · 45%"
+      },
+      {
+       "title": "Broken things",
+       "text": "9 · 22.5% · 67.5%"
+      },
+      {
+       "title": "Wrong bills",
+       "text": "7 · 17.5% · 85%"
+      },
+      {
+       "title": "Wrong prices",
+       "text": "4 · 10% · 95%"
+      },
+      {
+       "title": "Wrong details",
+       "text": "2 · 5% · 100%"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Sort by B, Z to A. Then C2: =B2/SUM($B$2:$B$6)",
+      "D2: =C2. D3: =D2+C3, and copy it down",
+      "Insert, Chart, Combo chart: columns for B, a line for D on the right axis"
+     ]
+    }
+   ],
+   "notes": "Let's build it. You've got the five problems in column A, and how many in column B. Sort it by B, from big to small. Then column C's the share. It's the count, divided by all of them. Late trucks are eighteen out of forty, and that's forty-five percent. And column D's the running total. You just keep adding. Forty-five. And then twenty-two and a half more is sixty-seven and a half. And then it's eighty-five. And ninety-five. And a hundred. Then you insert a chart, and you pick the combo chart. The counts are columns, and the running total's a line, and you put the line on the right-hand axis. And now you can say one very strong sentence. Three problems make up eighty-five percent of what goes wrong. The formulas are on the slide, and it'll take you ten minutes.",
+   "check": {
+    "q": "20 errors: 10 dates, 6 names, 4 others. What's the running total after names?",
+    "options": [
+     "80%",
+     "30%",
+     "60%"
+    ],
+    "answer": 0,
+    "why": "50% and 30% make 80%."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Count It, or Cost It?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The biggest bar can change when you put money in. Here’s May again:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Late trucks",
+       "text": "18 × $40 back to the customer = $720"
+      },
+      {
+       "title": "Broken things",
+       "text": "9 × $210 each = $1,890"
+      },
+      {
+       "title": "Wrong bills",
+       "text": "7 × $30 to put right = $210"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "By count, it’s late trucks. By cost, it’s broken things. Show both, and let the owner choose."
+    },
+    {
+     "type": "callout",
+     "text": "They began with late trucks: the most people, and one clear pattern. Broken things come next."
+    }
+   ],
+   "notes": "And here's the harder bit. Is the biggest pile always the most important one? Let's put some money in. When a truck's late, they give forty dollars back. Eighteen of those is seven hundred and twenty. When something's broken, it's about two hundred and ten dollars. And nine of those is one thousand, eight hundred and ninety! And a wrong bill costs thirty dollars of somebody's time, so that's two hundred and ten. So if you count people, it's late trucks. And if you count money, it's broken things. So which one's right? They both are. So show the owner both, and let them choose. Here, they started with the late trucks. It's the most customers, and there was one very clear pattern. And then they'll do the broken things. That's the next lesson.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Make One in Five Minutes",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Give each problem one short name",
+      "Count them, and sort from big to small",
+      "Draw a bar for each one",
+      "Ask: if we fixed only the first bar, how much would go away?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Big isn’t the only thing. One broken safety strap beats ten late trucks."
+    }
+   ],
+   "notes": "You can make one of these in five minutes, in any spreadsheet. Give each kind of problem a short name. Count them. Sort them, from big to small. And put a bar next to each one. And then ask, if we only fixed the first bar, how much would go away? But use your head, as well. Big isn't the only thing that matters. If one of the small ones could hurt somebody, it goes first. One broken strap beats ten late trucks.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Forty Problems",
+   "ask": "There were 40 defects in May. Frankie wants to start on all of them. What do you say?",
+   "options": [
+    {
+     "text": "“Let’s all work harder”",
+     "say": "On what? They’ll work harder on forty things, and finish none."
+    },
+    {
+     "text": "“18 of the 40 are late trucks. Let’s start there”",
+     "say": "One thing, and it’s nearly half of it.",
+     "ok": true
+    },
+    {
+     "text": "“Let’s start with the easiest one”",
+     "say": "That’s the light in the restroom. It’s quick. Nobody’s written a letter about it."
+    }
+   ],
+   "blocks": [],
+   "notes": "There were forty defects in May. And Frankie wants to start on all of them. So what do you say?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lean Six Sigma, Lesson 3",
+   "title": "It’s Obvious",
+   "place": "Oregon · Tuesday, June 2",
+   "art": {
+    "who": "yara",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“So it’s me,” says Yara. Nobody says anything. Edith looks at her shoes."
+    },
+    {
+     "type": "p",
+     "text": "Mia draws a fish on the screen. “There are six bones,” she says. “You’re one. Let’s do the other five.”"
+    }
+   ],
+   "notes": "On Tuesday, they have a meeting. And there's the sheet, and there's Yara's name, eighteen times. And she says, so it's me. And nobody says anything. And Edith looks at her shoes. And then Mia shares her screen, and she's drawn a fish. And it isn't a good fish. And she says, this is late trucks, and it's the head. And it's got six bones. And people's only one of them. So let's do the other five. And Moses says, well. There's the bridge. And Edith says, the form's funny. And Yara says, I've had four jobs. Most days. And everybody looks at her. Four, says Moses? I've never had four.",
+   "say": [
+    {
+     "who": "moses",
+     "text": "FOUR? I’ve never had four."
+    }
+   ],
+   "part": "Clue 2: What could cause it?"
+  },
+  {
+   "layout": "content",
+   "title": "The Fishbone",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "grid",
+     "items": [
+      {
+       "icon": "users",
+       "title": "People",
+       "text": "New? Tired? Never shown?"
+      },
+      {
+       "icon": "route",
+       "title": "Method",
+       "text": "How jobs are booked"
+      },
+      {
+       "icon": "wrench",
+       "title": "Tools",
+       "text": "The trucks. The form"
+      },
+      {
+       "icon": "package",
+       "title": "Materials",
+       "text": "Boxes, straps"
+      },
+      {
+       "icon": "chart-column",
+       "title": "Measurement",
+       "text": "Is “late” clear?"
+      },
+      {
+       "icon": "umbrella",
+       "title": "Surroundings",
+       "text": "Rain. The bridge"
+      }
+     ],
+     "caption": "Write one idea on each bone before you argue about any of them."
+    }
+   ],
+   "notes": "It's called a fishbone. The problem's the head, and there are six bones. People. Method, that's how we do it. Tools. Materials. Measurement. And the surroundings, like the weather. And the rule's very simple. You've got to put something on every bone, before anybody's allowed to argue. Because everybody starts with people. It's the easiest bone. And it stops you from looking at the others. And write them all down as questions, because that's what they are. Nobody's proved anything yet.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: The Fish, Filled In",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An idea’s no good until you know how you’d check it. Here’s Mia’s list:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "People: is Yara slow?",
+       "text": "Check: first-job start times → 8:00, every day. No"
+      },
+      {
+       "title": "Method: are the jobs too close?",
+       "text": "Check: jobs each day → she had 4, others 2 or 3. Look here!"
+      },
+      {
+       "title": "Tools: is it her truck?",
+       "text": "Check: same truck on other days → no breakdowns. No"
+      },
+      {
+       "title": "Measurement: is “late” clear?",
+       "text": "Check: the rule → 15 minutes, same for all. No"
+      },
+      {
+       "title": "Surroundings: is it the rain?",
+       "text": "Check: late and wet days → not checked yet"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Idea, check, result. Three columns, and the fish turns into a to-do list."
+    }
+   ],
+   "notes": "A fish full of ideas is only a picture. So next to every idea, write down how you'd check it. Here's Mia's. Is Yara slow? Well, what time did she start her first job? Eight o'clock, every single day. So no. Are the jobs too close together? How many did she have in a day? Four. And the others had two or three. So look there! Is it her truck? Other people drove it, and it was fine. Is late clear? Yes, it's fifteen minutes, and it's the same for everybody. And is it the rain? She hasn't checked that one yet, so she writes that. Not checked. So that's an idea, a check, and a result. And now the fish isn't a picture any more. It's a list of things to do, and you can cross them off.",
+   "check": {
+    "q": "\"Maybe the new staff don't know the price list.\" What's the best way to check?",
+    "options": [
+     "Compare mistakes by new staff and by old staff",
+     "Ask the boss",
+     "Send everybody the price list"
+    ],
+    "answer": 0,
+    "why": "If it's true, new staff should have a bigger share of mistakes."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Ask the Room",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Ask the ones who do it",
+       "text": "They know things that aren’t written down"
+      },
+      {
+       "title": "One idea each",
+       "text": "So the quiet ones get a turn"
+      },
+      {
+       "title": "No “but”",
+       "text": "You can argue later"
+      },
+      {
+       "title": "Write it as a question",
+       "text": "“Is it the bridge?”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Edith said, “The form’s funny.” Nobody asked her what she meant. Did you?"
+    }
+   ],
+   "notes": "And get the right people in the room. It's the ones who do the work, and not only the ones who talk about it. Go round, one idea each, so that the quiet ones get a turn. And nobody's allowed to say but. Not yet. And you'll hear small things, and they'll go past you very fast. Edith said that the form's funny. And nobody said, funny how? And Mia wrote it down. And she didn't ask, either. Did you notice?",
+   "check": {
+    "q": "In a fishbone meeting, everybody starts blaming one person. What do you do?",
+    "options": [
+     "Fill in the other bones first",
+     "Write the name in the head",
+     "End the meeting"
+    ],
+    "answer": 0,
+    "why": "People are one bone of six."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "The Name on the Sheet",
+   "ask": "Yara’s name is on all 18 late jobs. What does that tell you?",
+   "options": [
+    {
+     "text": "It’s Yara’s fault",
+     "say": "It tells you where it happens. It doesn’t tell you why."
+    },
+    {
+     "text": "Something about Yara’s jobs is different. Go and find out what",
+     "say": "The name’s where you start looking. It isn’t where you stop.",
+     "ok": true
+    },
+    {
+     "text": "Nothing. It’s a coincidence",
+     "say": "Eighteen times out of eighteen? No. It’s telling you something."
+    }
+   ],
+   "blocks": [],
+   "notes": "Yara's name is on all eighteen late jobs. So what does that tell you?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lean Six Sigma, Lesson 3",
+   "title": "And Why’s That?",
+   "place": "Oregon · Wednesday, June 3",
+   "art": {
+    "who": "edith",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Why was it late?” says Mia. “It was her fourth job,” says Edith. “Why’s she got four?”"
+    },
+    {
+     "type": "p",
+     "text": "“I’ve got a grandson who does this,” says Edith. “He’s three.”"
+    }
+   ],
+   "notes": "On Wednesday, Mia and Edith sit down with one late truck. It's from the twelfth of May. And Mia says, why was it late? And Edith says, it was her fourth job of the day. And Mia says, why did she have four? And Edith looks it up. And she says, well, nobody picked a crew for that one. So it went to her. And Mia says, why does it go to her? And Edith laughs. I've got a grandson who does this, she says. He's three. And Mia says, he sounds very clever. Why does it go to her? And Edith stops laughing. I don't know, she says. It just does.",
+   "say": [
+    {
+     "who": "edith",
+     "text": "I’ve got a grandson who does this. He’s THREE."
+    }
+   ],
+   "part": "Clue 3: Why? And why’s that?"
+  },
+  {
+   "layout": "content",
+   "title": "Five Whys",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "clock",
+       "title": "Late. Why?",
+       "text": "It was the 4th job"
+      },
+      {
+       "icon": "circle-question-mark",
+       "title": "4 jobs. Why?",
+       "text": "One had no crew picked"
+      },
+      {
+       "icon": "user",
+       "title": "So why Yara?",
+       "text": "It goes to her by itself"
+      },
+      {
+       "icon": "settings",
+       "title": "Why’s that?",
+       "text": "…"
+      },
+      {
+       "icon": "circle-question-mark",
+       "title": "And why?",
+       "text": "…"
+      }
+     ],
+     "caption": "Each answer’s the next question."
+    }
+   ],
+   "notes": "It's called the five whys, and it's the cheapest tool that there is. Take one real case. Ask why. And whatever they say, ask why about that. It isn't always five. Sometimes it's three, and sometimes it's seven. And do it with one real truck, on one real day, or you'll just get opinions. And look at these last two boxes. They're empty. We've got to, it goes to her by itself. And nobody knows why. So are we finished? No. We've just got to the good bit.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "When Do You Stop?",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Too early",
+       "text": "“Because Yara was late”"
+      },
+      {
+       "title": "Too early",
+       "text": "“Because people forget”"
+      },
+      {
+       "title": "Too far",
+       "text": "“Because of the economy”"
+      },
+      {
+       "title": "Just right",
+       "text": "Something that we can change, in how we work"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If your last answer’s a person, ask once more. “Why was it easy to get wrong?”"
+    }
+   ],
+   "notes": "So when do you stop? You stop when you get to something that you can change. If your last answer's a person, you've stopped too early. Because people forget? Of course they do. So ask once more. Why was it so easy to forget? And you can go too far, as well. Because of the economy. Well, you aren't going to fix that by Friday. You want the one in the middle. It's a thing, in the way that we work, and we could change it.",
+   "check": {
+    "q": "\"Why did the client get the wrong file?\" \"Because Ben picked the wrong one.\" What's the next question?",
+    "options": [
+     "\"Why was it easy to pick the wrong one?\"",
+     "\"Why is Ben so careless?\"",
+     "\"Who's going to tell Ben?\""
+    ],
+    "answer": 0,
+    "why": "It takes you from a person to the way the work is set up."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Five Whys, Bad and Good",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A client got the wrong file. Two VAs ask why."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad",
+       "text": "Wrong file. Why? Ben sent it. Why? He wasn’t careful. So: “Ben, be careful”"
+      },
+      {
+       "title": "Good, 1 and 2",
+       "text": "Wrong file. Why? He sent last month’s. Why? Both were called “Report final”"
+      },
+      {
+       "title": "Good, 3 and 4",
+       "text": "Why? Everybody names their own files. Why? There’s no rule for names"
+      },
+      {
+       "title": "The fix",
+       "text": "“2026-05 Report ClientName”. And old ones go in an Archive folder"
+      },
+      {
+       "title": "Read it backward",
+       "text": "No rule → same names → wrong one picked → wrong file. It makes sense"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Read it backward, and say “so” between each one. If it sounds silly, a step’s wrong."
+    }
+   ],
+   "notes": "Look at these two. A client got the wrong file. And the bad one goes, why? Ben sent it. Why? He wasn't careful. So they tell Ben to be careful. And next month, it happens to somebody else. Now look at the good one. Why did they get the wrong file? Because Ben sent last month's. Why? Because there were two files, and they were both called report final. Why? Because everybody makes up their own names. And why's that? Because there isn't a rule. And now there's something to fix. You put the year and the month first, and then the client, and the old ones go in an archive. And here's how you check it. You read it backward, and you say so. There's no rule, so the names were the same, so he picked the wrong one, so the client got the wrong file. It works. If it sounds silly backward, one of your whys is wrong.",
+   "check": {
+    "q": "Read it backward: \"It was Monday, so the form was long, so she forgot a field.\" What's wrong?",
+    "options": [
+     "Monday doesn't make a form long",
+     "Nothing",
+     "It needs two more whys"
+    ],
+    "answer": 0,
+    "why": "One link doesn't follow, so that why is wrong."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "When There’s More Than One Cause",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Real problems often have two or three. So let the whys split, like a tree."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The problem",
+       "text": "A customer waited 3 days for an answer"
+      },
+      {
+       "title": "Branch 1: nobody saw it",
+       "text": "→ it went to a shared inbox → nobody’s job to look on weekends"
+      },
+      {
+       "title": "Branch 2: nobody passed it on",
+       "text": "→ the first reader didn’t know the answer → no list of who knows what"
+      },
+      {
+       "title": "Then ask",
+       "text": "“If we fixed only this one, would it still have happened?”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If the answer’s yes, you need the other branch, too."
+    }
+   ],
+   "notes": "Now, real life isn't always one neat line. Sometimes there are two things, and they both had to go wrong. So let it split, like a tree. A customer waited for three days. Why? Well, for one thing, nobody saw it. It went to a shared inbox, on a Saturday, and it's nobody's job to look. And for another thing, when somebody did see it, they didn't know the answer, and they didn't know who would. So they left it. So that's two branches. And here's the question that tells you what to do. If we'd fixed only this one, would it still have happened? If somebody had been looking on Saturday, would she still have waited? Yes, because they wouldn't have known who to ask. So you need both. But fix them one at a time, and count in between. Or you won't know which one helped.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Because They Forgot",
+   "ask": "“Why was no crew picked?” “Because Edith forgot.” What do you ask next?",
+   "options": [
+    {
+     "text": "“Edith, can you be more careful?”",
+     "say": "She’ll be very careful. Until the phone rings."
+    },
+    {
+     "text": "“Why does the form let you leave it empty?”",
+     "say": "Now you’ve moved from Edith to the form. And you can change a form.",
+     "ok": true
+    },
+    {
+     "text": "Nothing. You’ve found it",
+     "say": "You’ve found Edith. She was there all the time."
+    }
+   ],
+   "blocks": [],
+   "notes": "Why was no crew picked? Because Edith forgot. So what do you ask next?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lean Six Sigma, Lesson 3",
+   "title": "The Fourth Job",
+   "place": "Manila · Thursday, June 4, 2:10 AM",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia splits it by weather. 12 of the 18 were on wet days. Aha! And then she counts the wet days. 16 out of 24."
+    },
+    {
+     "type": "p",
+     "text": "So she splits it by something else. First job, second job, third job, fourth."
+    }
+   ],
+   "notes": "It's ten past two in the morning, and Mia's got eighteen late trucks, and she's cutting them up like a cake. First she tries the weather. And twelve of them were on a wet day! Twelve out of eighteen! It's the rain! And she's just about to write to Frankie. And then she counts the wet days. And it rained on sixteen days, out of twenty-four. And twelve out of eighteen's two thirds. And sixteen out of twenty-four's two thirds. It isn't the rain. It's just Oregon. So she tries again. Was it the first job of the day? The second? The third? And there's nothing. There's nothing, there's nothing, and then there are eighteen, all in one column. They were all the fourth job.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "It isn’t the rain. It’s just OREGON."
+    }
+   ],
+   "part": "Clue 4: When does it happen, and when doesn’t it?"
+  },
+  {
+   "layout": "content",
+   "title": "Cut It Up",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "grid",
+     "items": [
+      {
+       "icon": "calendar",
+       "title": "By day",
+       "text": "Same every day"
+      },
+      {
+       "icon": "umbrella",
+       "title": "By weather",
+       "text": "Same as the weather"
+      },
+      {
+       "icon": "map-pin",
+       "title": "By town",
+       "text": "Same"
+      },
+      {
+       "icon": "list-ordered",
+       "title": "By job of the day",
+       "text": "All 18 were the 4th"
+      }
+     ],
+     "caption": "Keep cutting until one piece looks different from the rest."
+    }
+   ],
+   "notes": "When you've got a pile, cut it up. By day. By weather. By town. By who, and by what. And you're looking for the cut where one piece suddenly looks different from all of the others. Mostly, you'll get nothing, and that's fine. That's another thing that it isn't. And then you cut it by which job of the day it was. And it isn't spread out at all. They're all in the last piece. So it isn't Yara. It's the fourth job. And Yara's the only one who ever gets one.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Compared With What?",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "umbrella",
+       "title": "Late trucks on wet days",
+       "text": "12 of 18: two thirds"
+      },
+      {
+       "icon": "calendar",
+       "title": "All days that were wet",
+       "text": "16 of 24: two thirds"
+      }
+     ],
+     "caption": "The second number’s the one that everybody forgets."
+    },
+    {
+     "type": "callout",
+     "text": "Never say “most of them were…” until you know how many of everything were."
+    }
+   ],
+   "notes": "And be careful with this one, because it catches clever people. Twelve of the eighteen late trucks were on a wet day. It sounds like an answer. But how many days were wet? If it rains on two thirds of the days, then two thirds of everything happens in the rain. Two thirds of birthdays do. So whenever you hear, most of them were something, ask, compared with what? It's three words. And it'll make you the most useful person in the meeting. And possibly the most annoying.",
+   "check": {
+    "q": "8 of 10 unhappy customers had paid by card. Before you blame cards, what do you need to know?",
+    "options": [
+     "How many of ALL customers pay by card",
+     "Which bank they use",
+     "How unhappy they were"
+    ],
+    "answer": 0,
+    "why": "If 8 in 10 of all customers pay by card, it means nothing."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Cutting It Up with a Pivot Table",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "May’s 200 jobs are in a sheet. One row each: Crew, Job of the day, Wet day?, Late (1 or 0)."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Click in the data. Insert, Pivot table, New sheet, Create",
+      "Rows: Job of the day. Values: Late, by SUM. Values again: Late, by COUNTA",
+      "The late share: SUM ÷ COUNTA"
+     ]
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "1st job",
+       "text": "0 late of 72 · 0%"
+      },
+      {
+       "title": "2nd job",
+       "text": "0 of 68 · 0%"
+      },
+      {
+       "title": "3rd job",
+       "text": "0 of 40 · 0%"
+      },
+      {
+       "title": "4th job",
+       "text": "18 of 20 · 90%"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Change the row to Crew: Yara 18 of 88, and the others 0 of 112. Same jobs, worse question."
+    }
+   ],
+   "notes": "And here's how she did it, and you can learn this in an afternoon. All two hundred jobs are in a sheet, with one row for each. There's the crew, which job of the day it was, if it was wet, and a one if it was late. You click on the data, and you choose insert, and then pivot table. Then you say what you want in the rows. She put in job of the day. And for the values, she put in late, twice. One's the sum, and that's how many were late. And one's the count, and that's how many jobs there were. And then you divide. And look at it! The first job's zero. The second's zero. The third's zero. And the fourth is eighteen out of twenty. That's ninety percent. Now change one word, and put crew in the rows. And it says, Yara, eighteen out of eighty-eight. It's the same data. And it tells you who, and it doesn't tell you why. So keep changing that one word, until something jumps out.",
+   "check": {
+    "q": "New staff: 6 errors in 30 orders. Old staff: 12 errors in 120 orders. Who has the bigger share?",
+    "options": [
+     "New staff: 20% against 10%",
+     "Old staff: 12 is more than 6",
+     "They're the same"
+    ],
+    "answer": 0,
+    "why": "6 of 30 is 20%, and 12 of 120 is 10%."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Most of Them Were Mondays",
+   "ask": "“Six of our ten mistakes were on a Monday!” says Frankie. What do you ask?",
+   "options": [
+    {
+     "text": "“Shall we close on Mondays?”",
+     "say": "He’d do it. He’d buy a sign."
+    },
+    {
+     "text": "“How much of our work is on a Monday?”",
+     "say": "It’s 60%. So it’s got nothing to do with Mondays.",
+     "ok": true
+    },
+    {
+     "text": "“Who works on Mondays?”",
+     "say": "And now there’s a person on the fishbone again."
+    }
+   ],
+   "blocks": [],
+   "notes": "Six of our ten mistakes were on a Monday, says Frankie! So what do you ask?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lean Six Sigma, Lesson 3",
+   "title": "Turn It Off",
+   "place": "Oregon · Friday, June 5, 9:15 AM",
+   "art": {
+    "who": "frankie",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“So we’ve got it!” says Frankie. “Jobs go to Yara by themselves. Let’s buy a new system!”"
+    },
+    {
+     "type": "p",
+     "text": "“Can we turn it off for two weeks first?” says Mia. “And see if the late ones stop?”"
+    }
+   ],
+   "notes": "So it's Friday, and Mia's told them about the fourth job. And Frankie's delighted. So we've got it, he says! Jobs go to Yara all by themselves. Let's buy a new system! And he's got a catalog. And Mia says, I think that we've got it. I don't know that we've got it. And he says, what's the difference? And she says, about nine thousand dollars. So can we turn it off for two weeks? If I'm right, the late ones will stop. And if they don't stop, I'm wrong, and you've still got nine thousand dollars. And Frankie puts the catalog down. But he keeps his finger in the page.",
+   "say": [
+    {
+     "who": "frankie",
+     "text": "What’s the DIFFERENCE?"
+    }
+   ],
+   "part": "Clue 5: How do we know?"
+  },
+  {
+   "layout": "content",
+   "title": "Together Isn’t Because",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "They happen together",
+       "text": "Ice cream and sunburn"
+      },
+      {
+       "title": "One doesn’t cause the other",
+       "text": "It’s the sun"
+      },
+      {
+       "title": "So ask",
+       "text": "“If I change this one, does the other one change?”"
+      },
+      {
+       "title": "And ask",
+       "text": "“Could something else cause both?”"
+      }
+     ]
+    }
+   ],
+   "notes": "Ice cream and sunburn go up on the same days. But ice cream doesn't burn you. It's the sun. It's doing both. So when two things happen together, it's a clue. It isn't an answer. And there are two questions that you can ask. If I change this one, does the other one change? And could there be something else, that's causing both of them? And you'll hear it in the news every single night, by the way. People who drink coffee live longer. Maybe. Or maybe people who feel well go out for coffee.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Switch It Off",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "lightbulb",
+       "title": "Say it",
+       "text": "“If I’m right, late trucks drop”"
+      },
+      {
+       "icon": "settings",
+       "title": "Change one thing",
+       "text": "Only one"
+      },
+      {
+       "icon": "calendar",
+       "title": "Wait",
+       "text": "Long enough to see it"
+      },
+      {
+       "icon": "chart-column",
+       "title": "Count",
+       "text": "The same way as before"
+      }
+     ],
+     "caption": "Say what you expect before you start. Or you’ll believe anything."
+    }
+   ],
+   "notes": "So here's how you find out. Say what you expect, out loud, before you start. If I'm right, late trucks will drop. Then change one thing. Only one. If you change two, and it works, you won't know which one did it. Wait for long enough. And then count, in exactly the same way that you counted before. And if it doesn't work, that's all right. You've crossed something off. And it was cheap. That's what a test's for.",
+   "check": {
+    "q": "You think slow replies are caused by a full inbox. How do you test it?",
+    "options": [
+     "Clear the inbox rule for two weeks, and count reply times",
+     "Ask the team if they agree",
+     "Buy a new email tool"
+    ],
+    "answer": 0,
+    "why": "Change one thing, then count the same way as before."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: The Cause Test",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "We think that [problem] happens because [cause].",
+      "If we’re right, then when we change [one thing], [number] will go from [now] to about [expected].",
+      "We’ll change it from [date] to [date]. We won’t change anything else.",
+      "We’ll count [what], with the same rule as before.",
+      "We’re wrong if it’s still above [number].",
+      "We’ll stop early if [something bad] happens.",
+      "Who says yes: [owner]."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Mia’s: “If we’re right, late trucks will go from about 9 in two weeks to 2 or fewer. We’re wrong if it’s still above 6.”"
+    },
+    {
+     "type": "callout",
+     "text": "Write the “we’re wrong if” line first. It’s the one that keeps you honest."
+    }
+   ],
+   "notes": "Here's one to copy, and it's only seven lines. We think that this problem happens, because of this cause. If we're right, then when we change this one thing, this number will go from here to about here. We'll do it from this date to that date, and we won't change anything else. We'll count it with the same rule. We're wrong if it's still above this. We'll stop early if something bad happens. And this is who says yes. And look at Mia's. It was eighteen late trucks in a month, so it's about nine in two weeks. And if she's right, it'll be two, or fewer. And she's wrong if it's still more than six. She wrote that down before she started. Because afterward, you can talk yourself into anything.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "We’ve Got It!",
+   "ask": "You’re nearly sure what the cause is. Frankie wants to spend $9,000. What do you say?",
+   "options": [
+    {
+     "text": "“I’m nearly sure. Go ahead”",
+     "say": "Nearly sure costs nine thousand dollars."
+    },
+    {
+     "text": "“Let’s change one thing for two weeks, and count”",
+     "say": "It’s free. And then you won’t be nearly sure. You’ll know.",
+     "ok": true
+    },
+    {
+     "text": "“Let’s have another meeting”",
+     "say": "You’ve had the meeting. There was a fish."
+    }
+   ],
+   "blocks": [],
+   "notes": "You're nearly sure what the cause is. And Frankie wants to spend nine thousand dollars. So what do you say?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "What Mia did, and your turn",
+   "title": "Write to Yara",
+   "ask": "Everybody thought it was Yara. Tell her that it wasn’t. All 18 late trucks were a fourth job. The booking form gave her every job that had no crew picked: 20 of them. The box starts empty now, and you have to choose. Say sorry, and thank her. Turn all four lights green.",
+   "to": "Yara",
+   "start": "Hi Yara, ",
+   "checks": [
+    {
+     "label": "It wasn’t her",
+     "any": "(wasn.t you|not you|isn.t you|wasn.t your fault|not your fault|nothing to do with you)"
+    },
+    {
+     "label": "What they had in common",
+     "any": "(fourth|4th)"
+    },
+    {
+     "label": "The real cause",
+     "any": "form"
+    },
+    {
+     "label": "An apology, or a thank you",
+     "any": "(apolog|i.m sorry|we.re sorry|i am sorry|we are sorry|thank)"
+    }
+   ],
+   "model": "It wasn’t you. All 18 late trucks in May were a fourth job, and nobody can do four. When nobody picked a crew, the booking form put your name in by itself. It did that 20 times. The box starts empty now, and we have to choose somebody. I’m sorry that your name was up on that screen before we’d looked. And thank you for telling us about the four jobs. That’s what cracked it.",
+   "blocks": [],
+   "notes": "Now it's your turn. Write to Yara. Tell her that it wasn't her. Say what the late trucks all had in common. Tell her about the form. And then say sorry, or say thank you. You could do both. Nothing that you type here is sent or saved."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lean Six Sigma, Lesson 3",
+   "title": "The Answer",
+   "place": "Oregon · Friday, June 5, 11:00 AM",
+   "art": {
+    "who": "yara",
+    "mood": "calm"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It was the form. If nobody picked a crew, it picked one for you. It picked the first name on the list."
+    },
+    {
+     "type": "p",
+     "text": "Yara’s was the first name. In 2017, when they built the form, she was the only crew they had."
+    }
+   ],
+   "notes": "So here's the answer. There's a little box on the booking form, and it says, crew. And if you don't touch it, it isn't empty. It says, Yara. Because in twenty seventeen, when somebody's nephew built that form, there was only one truck. And Yara was driving it. So she was the only name on the list. And then they bought two more trucks, and they put two more names under hers. And nobody ever changed the box. So every time that the phone rang, and somebody forgot to pick, it went to Yara. Twenty times, in May. And she never said no. She just drove faster. And so they made the box empty. And now you can't save it, until you've chosen. And in the next two weeks, there was one late truck. It'd been nine. And Yara says, I thought that I was getting old.",
+   "say": [
+    {
+     "who": "yara",
+     "text": "I thought I was getting OLD."
+    }
+   ]
+  },
+  {
+   "layout": "content",
+   "title": "All Five Whys",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "clock",
+       "title": "Late. Why?",
+       "text": "4th job"
+      },
+      {
+       "icon": "calendar",
+       "title": "4 jobs. Why?",
+       "text": "One with no crew picked"
+      },
+      {
+       "icon": "user",
+       "title": "Why Yara?",
+       "text": "The form fills her in"
+      },
+      {
+       "icon": "settings",
+       "title": "Why’s that?",
+       "text": "First name on the list"
+      },
+      {
+       "icon": "history",
+       "title": "Why’s she first?",
+       "text": "2017. One truck"
+      }
+     ],
+     "caption": "The name was at the top. The cause was at the bottom."
+    }
+   ],
+   "notes": "So now you can fill in the last two boxes. Why does the form fill her in? Because she's the first name on the list. And why's she first? Because in twenty seventeen, she was the only one. And that's something that you can change. It took Edith four minutes. So look at the top, and look at the bottom. At the top, it says Yara. And at the bottom, it's a box on a form, that nobody had looked at for nine years. If they'd stopped at the top, they'd have lost the best driver that they've got.",
+   "check": {
+    "q": "Why did fixing the form work, when talking to Yara wouldn't have?",
+    "options": [
+     "The form was causing it, and it would've gone on doing it",
+     "Yara doesn't listen",
+     "Forms are easier to talk to"
+    ],
+    "answer": 0,
+    "why": "The cause was in how the work was set up, not in the person."
+   },
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Starting with the easiest one",
+       "text": "Start with the biggest bar, by count or by cost"
+      },
+      {
+       "title": "Stopping at a name",
+       "text": "Ask: “Why was it easy to get wrong?”"
+      },
+      {
+       "title": "Five whys from your chair",
+       "text": "Ask the person who was there, about one real case"
+      },
+      {
+       "title": "Counting without “out of how many”",
+       "text": "Always work out the share"
+      },
+      {
+       "title": "Changing three things at once",
+       "text": "One change, one count"
+      },
+      {
+       "title": "Falling in love with your idea",
+       "text": "Write “we’re wrong if…” before you start"
+      }
+     ]
+    }
+   ],
+   "notes": "Here are the six that catch people. They start with the easiest one. Start with the biggest bar, and check the cost, too. They stop at a name. Ask why it was easy to get wrong. They do the five whys from their chair, and they make up the answers. Ask the person who was there, about one real case. They count, and they don't say out of how many. Eighteen sounds awful, until you know that it's out of two thousand. They change three things at once, and it works, and they've no idea why. And they fall in love with their own idea. So write down, we're wrong if, before you start. Everybody does that last one. Even people who've done this for thirty years.",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "60 minutes, in Google Sheets. You run a made-up online shop, and 40 orders went wrong."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Make 40 rows: Problem, Day, Packed by. Problems: 20 late, 10 wrong item, 6 damaged, 4 wrong bill",
+      "Of the 20 late ones, put 16 on a Friday. Share the rest out evenly",
+      "Make the Pareto: count, share, running total, and the chart",
+      "Make a pivot table: Rows: Problem. Columns: Day. Values: Problem, by COUNTA",
+      "Write five whys for the Friday ones, and fill in the cause test"
+     ]
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "You’ll have",
+       "text": "A chart, a pivot table, a chain of whys and a test plan"
+      },
+      {
+       "title": "Check it",
+       "text": "The shares are 50, 25, 15 and 10. The last why is something you can change, and it makes sense backward"
+      }
+     ]
+    }
+   ],
+   "notes": "Now do it for real. It's about an hour, in Google Sheets. You've got a made-up shop, and forty orders went wrong. So make forty rows. Twenty were late, ten were the wrong item, six were damaged, and four had the wrong bill. And put sixteen of the late ones on a Friday, so that there's something to find. Then make your Pareto, with the chart. Make a pivot table, with the problem down the side, and the day along the top. And the Fridays will jump out. And then you've got to think. What could happen on a Friday? Write your whys, and make it a sensible story. And fill in the cause test. To check it, your shares should be fifty, twenty-five, fifteen and ten. And read your whys backward. And in real life, remember to ask how many orders there were on a Friday. Compared with what?",
+   "kicker": "Lean Six Sigma for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Start with the biggest bar, unless a small one’s dangerous",
+      "Put an idea on every bone. People’s only one of them",
+      "A name tells you where to look. It isn’t the answer",
+      "Ask why, until you reach something that you can change",
+      "Cut the numbers up. And ask, compared with what?",
+      "Together isn’t because",
+      "Change one thing, and count. Then you know"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. Start with the biggest bar, unless a small one’s dangerous. Put an idea on every bone. People’s only one of them. A name tells you where to look. It isn’t the answer. Ask why, until you reach something that you can change. Cut the numbers up. And ask, compared with what?. Together isn’t because. Change one thing, and count. Then you know.",
+   "kicker": "Wrap-Up"
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "lean-six-sigma-03-root-cause",
+    "title": "Who Did It? What Did It?",
+    "note": "8 graded tasks"
+   },
+   "title": "Practical: Who Did It? What Did It?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At Halfway Home Movers, a practice company, you’ll do 8 graded tasks:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Find the biggest bar, and sort the causes",
+      "Ask why, and compare the right numbers",
+      "Plan a small test"
+     ]
+    }
+   ],
+   "notes": "Your turn. In the Skills Lab, it's the wrong bills at Halfway Home Movers. And there's a name on them, and it's Edith's. You know what to do. Cut it up, ask why, and find out what's really going on. Everybody in there is made up.",
+   "part": "Practicals and Knowledge Check"
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for Lean Six Sigma 3: Finding the Real Cause. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Lean Six Sigma, Lesson 3",
+   "title": "It Worked on Tuesday",
+   "place": "Oregon · Monday, August 3, 9:00 AM",
+   "art": {
+    "who": "moses",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Next, the broken things. Mia made a checklist. Moses tried it on four Tuesdays. Nothing broke. Not one thing."
+    },
+    {
+     "type": "p",
+     "text": "So in July, everybody used it. And in July, they broke more than ever."
+    }
+   ],
+   "notes": "Well done. And Yara's name's off the sheet, and she brought doughnuts. And next, it was the broken things. There were nine, in May. So Mia made a checklist, for the crews. And Moses tried it for her, on four Tuesdays. And nothing broke! Not a cup! It was perfect. So they printed a hundred, and they gave it to everybody, and that was July. And now it's August, and Mia's counted. And it isn't nine any more. It's eleven. They broke more things with the checklist than they did without it. And Moses says, but it worked. It worked on Tuesday. So what went wrong? That's the next lesson.",
+   "say": [
+    {
+     "who": "moses",
+     "text": "But it WORKED. It worked on Tuesday."
+    }
+   ]
+  }
+ ]
+}

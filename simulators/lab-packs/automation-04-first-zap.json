@@ -1,0 +1,278 @@
+{
+ "title": "Build the Booking Zap",
+ "skill": "Triggers, test records, mapping, turning on and reading a run",
+ "minutes": 30,
+ "brief": "Muddy Paws is a dog-grooming shop. People book on its website, and each booking becomes a new row in a sheet: Dog, Owner, Email, Day, Time, Breed. You’re building a Zap that asks each owner, once, if the dog’s all right with a dryer. Everybody here is made up, and you don’t need a Zapier account.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "Choose the trigger",
+   "prompt": "Match each wish to the trigger that fits.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "“Ask each person once, when they book.”",
+     "right": "New row in the bookings sheet"
+    },
+    {
+     "left": "“Tell me whenever a booking’s added or changed.”",
+     "right": "New or updated row in the bookings sheet"
+    },
+    {
+     "left": "“Send me Monday’s list at 7:00.”",
+     "right": "A schedule: every Monday at 7:00"
+    },
+    {
+     "left": "“Save every photo that people email us.”",
+     "right": "New email in the shop’s inbox"
+    },
+    {
+     "left": "“Ring a bell when somebody pays.”",
+     "right": "New payment in the payment app"
+    }
+   ],
+   "why": "Read the trigger’s name slowly. “Updated” is a big word."
+  },
+  {
+   "type": "sort",
+   "title": "Typed or mapped?",
+   "prompt": "You’re filling in the email step. What do you do with each box?",
+   "points": 14,
+   "buckets": [
+    "Map it from the booking",
+    "Type it"
+   ],
+   "items": [
+    {
+     "text": "To: the owner’s email address",
+     "bucket": 0,
+     "why": "It’s different for everybody. This is the one that people forget."
+    },
+    {
+     "text": "The dog’s name in the first line",
+     "bucket": 0,
+     "why": "Each dog has its own."
+    },
+    {
+     "text": "“Thank you for booking with Muddy Paws”",
+     "bucket": 1,
+     "why": "The same for everybody."
+    },
+    {
+     "text": "The day and the time",
+     "bucket": 0,
+     "why": "From this booking."
+    },
+    {
+     "text": "The shop’s address and phone number",
+     "bucket": 1,
+     "why": "The same for everybody."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Build it safely",
+   "prompt": "Put the steps in the best order.",
+   "points": 12,
+   "steps": [
+    "Connect the shop’s own account, not yours",
+    "Choose the trigger, and add a made-up dog to test with",
+    "Set up the email, and map each field that should change",
+    "Test it with a second made-up dog, and compare the two emails",
+    "Publish it, and check that it’s on",
+    "Write by hand to anybody who booked before it was on",
+    "Open the first ten runs, and read them"
+   ],
+   "why": "Test with two before it’s on, and look after the gap when it is."
+  },
+  {
+   "type": "fields",
+   "title": "Read a run",
+   "prompt": "This run says “Success”. But Mr. Ngo’s got no email. Read it, and fill in what you find.",
+   "points": 16,
+   "source": {
+    "title": "One run, from the history",
+    "text": "STATUS: Success\nTRIGGER: New row\n  Dog: Waffles\n  Owner: Peter Ngo\n  Email: peter.ngo@example.com\n  Day: Saturday  Time: 9:00\nSTEP 2: Send email. What went in:\n  To: spare@muddypaws.example\n  Subject: One question about Waffles\n  Body: Hi Peter, see you Saturday at 10:00. Is Waffles all right with a dryer?"
+   },
+   "fields": [
+    {
+     "label": "Where should it have gone?",
+     "kind": "text",
+     "accept": [
+      "peter.ngo@example.com"
+     ],
+     "why": "It’s in the trigger: the owner’s email."
+    },
+    {
+     "label": "Where did it really go?",
+     "kind": "text",
+     "accept": [
+      "spare@muddypaws.example"
+     ],
+     "why": "It was typed in the “To” box."
+    },
+    {
+     "label": "What time did Waffles book?",
+     "kind": "text",
+     "accept": [
+      "9:00",
+      "9",
+      "9:00 AM",
+      "9 AM",
+      "9am"
+     ],
+     "why": "From the trigger."
+    },
+    {
+     "label": "What time does the email say?",
+     "kind": "text",
+     "accept": [
+      "10:00",
+      "10",
+      "10:00 AM",
+      "10 AM",
+      "10am"
+     ],
+     "why": "So the time was typed as well. Where there’s one, look for two."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the Zap before it goes on",
+   "prompt": "Mark every line that has to be fixed first.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Trigger: New row in “Bookings”",
+     "bad": false,
+     "why": "Once for each booking."
+    },
+    {
+     "text": "Connection: Mia’s own personal email",
+     "bad": true,
+     "why": "Use the shop’s account. It has to keep working without her."
+    },
+    {
+     "text": "To: [Email]",
+     "bad": false,
+     "why": "Mapped from the booking."
+    },
+    {
+     "text": "Body: “See you on Saturday!”",
+     "bad": true,
+     "why": "Typed. Not everybody’s coming on Saturday."
+    },
+    {
+     "text": "Tested with: Mr. Ngo’s real booking",
+     "bad": true,
+     "why": "He’s had a test email. Use a made-up dog."
+    },
+    {
+     "text": "Body: “Muddy Paws, 8 Mill Road”",
+     "bad": false,
+     "why": "The same for everybody, so it’s right to type it."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "It’s on. Who’s missing?",
+   "prompt": "You turned the Zap on at noon on Thursday. Nine people booked on Thursday: four in the morning, and five in the afternoon. What do you expect?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Nine emails, all from the Zap.",
+     "best": false,
+     "feedback": "It doesn’t go back for the morning."
+    },
+    {
+     "text": "Five from the Zap. I write to the other four myself.",
+     "best": true,
+     "feedback": "It starts from now. The gap’s yours."
+    },
+    {
+     "text": "None until Friday.",
+     "best": false,
+     "feedback": "It’s on. It’s watching now."
+    },
+    {
+     "text": "Four from the Zap.",
+     "best": false,
+     "feedback": "Those four booked before it was on."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "When the test fails",
+   "prompt": "You test the email step. It says: “Required field ‘To’ is missing.” The test dog is Pickle. What do you do first?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Type your own address in the box, so that the test passes.",
+     "best": false,
+     "feedback": "And then every owner’s email goes to you. We’ve seen that one."
+    },
+    {
+     "text": "Look at Pickle’s row. Is the Email cell empty?",
+     "best": true,
+     "feedback": "The box is mapped, so the hole’s in the data. Fill it in, test the trigger again, and then the step."
+    },
+    {
+     "text": "Turn the Zap on, because real customers will have an address.",
+     "best": false,
+     "feedback": "One of them won’t."
+    },
+    {
+     "text": "Build the whole Zap again.",
+     "best": false,
+     "feedback": "The same row would fail again."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Tell Clem",
+   "prompt": "Eight emails went out with “See you on Saturday”, but three of those dogs are booked for Tuesday. You’ve fixed the Zap, tested it with two made-up dogs, and written to all three owners. Tell Clem, in a few plain sentences.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says what went wrong, in plain words",
+     "points": 7,
+     "keywords": [
+      "saturday",
+      "wrong day",
+      "tuesday",
+      "the day"
+     ]
+    },
+    {
+     "criterion": "Says how many people, and that they’ve been told",
+     "points": 7,
+     "keywords": [
+      "three",
+      "3",
+      "written to",
+      "emailed",
+      "told"
+     ]
+    },
+    {
+     "criterion": "Says that it’s fixed, and how you checked",
+     "points": 6,
+     "keywords": [
+      "fixed",
+      "tested",
+      "two",
+      "checked"
+     ]
+    }
+   ],
+   "model": "Hi Clem, three people got an email with the wrong day. I’d typed “Saturday” instead of using each booking’s own day, so that was my mistake. I’ve written to all three, and told them that they’re booked for Tuesday. It’s fixed now. I tested it with two made-up dogs on two different days, and I checked that both emails were right."
+  }
+ ],
+ "lesson": "automation-04-first-zap",
+ "pass": 80
+}

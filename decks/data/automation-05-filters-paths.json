@@ -1,0 +1,1503 @@
+{
+ "title": "Automation 5: Filters, Paths & Clean Data in Zapier",
+ "course": "Automation",
+ "source": "tvc-original",
+ "track": "AUTOMATION UPSKILL",
+ "story": {
+  "question": "Waffles is in the bath, covered in foam. So why’s Zapier telling his owner, “We miss you”?",
+  "clues": [
+   "Filtered isn’t broken. But somebody stopped there.",
+   "Write down where each road goes. And who’s on the last one.",
+   "It doesn’t read. It compares.",
+   "Look before you add.",
+   "After a wait, look again. Things change."
+  ]
+ },
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Zapier & Automation Suite · Lesson 5",
+   "title": "We Miss You, Waffles",
+   "art": {
+    "who": "ngo",
+    "mood": "worried"
+   },
+   "subtitle": "Filters, paths and clean data: he’s in the bath, and his owner’s just been told that we miss him",
+   "blocks": [],
+   "part": "The dog in the bath",
+   "notes": "Welcome back. So there's a poodle in the bath, at Muddy Paws. He's called Waffles. And his owner's sitting outside, and he can hear him. And his phone says, we miss you, Waffles! It's been too long! The Zap ran. There wasn't an error. Every step did just what it was told. So who told it that Waffles hadn't come? By the end of this lesson, you'll know how to let some things through, and stop the rest. You'll know how to send them down different roads. You'll know why the computer can't read Rhea's notes. You'll know how to look before you add. And you'll know what went wrong in the bath."
+  },
+  {
+   "layout": "content",
+   "title": "He Can Hear Him",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "we-miss-you-waffles",
+     "title": "Who told it that he hadn’t come?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you who told it, stop and take a guess.",
+   "kicker": "The mystery"
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Who Told It That He Hadn’t Come?",
+   "ask": "If he came, say thank you. If he didn’t, say we miss him. He came. He’s in the bath. And it said, “We miss you.”",
+   "options": [
+    {
+     "text": "It’s the wrong Waffles",
+     "say": "Hold on to that. There’s only one Waffles. There’s only one like him, anyway."
+    },
+    {
+     "text": "Rhea forgot to write it down",
+     "say": "Hold on to that. But she did write something. It’s in the sheet."
+    },
+    {
+     "text": "It couldn’t read what she wrote",
+     "say": "Hold on to that. It’s typed. How can a computer not read typing?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So who told it that he hadn't come? Is it the wrong Waffles? Did Rhea forget to write it down? Or could it not read what she wrote? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mr. Ngo laughed. But eleven more went out this week. And one of those dogs had died."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Who goes through?",
+      "2. Which road do they take?",
+      "3. What does it actually say?",
+      "4. Have we met before?",
+      "5. Is it still true?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. Mister Ngo laughed. But eleven more of those went out this week. And one of them was about a dog who'd died. So it matters. There are five clues. Who goes through? Which road do they take? What does it actually say? Have we met before? And is it still true?",
+   "kicker": "Automation, Lesson 5"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 5",
+   "title": "Cats",
+   "place": "Vermont · Monday, May 4, 9:30 AM",
+   "art": {
+    "who": "clem",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“I only want the big dogs in the van,” says Clem. “And no cats.”"
+    },
+    {
+     "type": "p",
+     "text": "“Do people book cats?” asks Mia. Clem shows her his arm."
+    }
+   ],
+   "notes": "It's Monday, the fourth of May. And Clem's got a list of wishes. He wants a message when there's a big dog, because the big ones go in the van. And no cats, he says. And Mia says, do people book cats? And Clem rolls up his sleeve, and he shows her his arm. So yes. So she puts a little gate in the Zap. It only goes on if the animal's a dog. And it works! And on Tuesday, somebody books a cat called Gerald. And the Zap stops at the gate. There's no error. It just stops. And nobody tells Gerald.",
+   "say": [
+    {
+     "who": "clem",
+     "text": "Do people book CATS? Look at my arm."
+    }
+   ],
+   "part": "Clue 1: Who goes through?"
+  },
+  {
+   "layout": "content",
+   "title": "What You'll Be Able to Do",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson, you can:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Use a filter, and look after the ones that it stops",
+      "Use paths, and choose what “everything else” does",
+      "Write rules that match what people really type",
+      "Search first, so that nobody’s in there twice",
+      "Wait, and then check that it’s still true"
+     ]
+    }
+   ],
+   "notes": "By the end of this lesson, you'll be able to do the following. Use a filter, and look after the ones that it stops. Use paths, and choose what everything else does. Write rules that match what people really type. Search first, so that nobody's in there twice. And wait, and then check that it's still true.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The Filter Step",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "phone-incoming",
+       "title": "New booking",
+       "text": "Every animal"
+      },
+      {
+       "icon": "filter",
+       "title": "Filter",
+       "text": "Only go on if Animal is Dog"
+      },
+      {
+       "icon": "message-circle",
+       "title": "Tell Clem",
+       "text": "Only for dogs"
+      }
+     ],
+     "caption": "Put it as early as you can. Everything after it depends on it."
+    },
+    {
+     "type": "callout",
+     "text": "In the history, a stopped run says “Filtered”. That isn’t an error."
+    }
+   ],
+   "notes": "In Zapier, a gate's called a filter. It's a step, and you can put it in anywhere. You give it three things. Which field to look at, how to compare it, and what to compare it with. Only go on if animal is dog. If it's true, the Zap goes on. If it isn't, the whole run stops, right there. And in the classic history, it says, filtered. That isn't an error. Nobody gets an email about it. It did just what you asked.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Where Does Gerald Go?",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Filter",
+       "text": "One road, and a gate. The rest stop"
+      },
+      {
+       "title": "Paths",
+       "text": "Two roads or more. Everybody goes somewhere"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "“If I stop it here, does anybody need to know?”"
+    },
+    {
+     "type": "callout",
+     "text": "If a person’s waiting for an answer, don’t use a filter on its own."
+    }
+   ],
+   "notes": "So here's the question to ask, each time that you use a filter. If I stop it here, does anybody need to know? If it's a spam email, no. Stop it, and forget it. But Gerald's owner is a person, and she's booked, and she's waiting. So she needs an answer. Sorry, we don't do cats, but here's somebody who does. And a filter can't do that. It can only stop. So when everybody needs something, you need roads, not a gate.",
+   "check": {
+    "q": "A filter stops a booking, and the customer's waiting for an answer. What's the problem?",
+    "options": [
+     "Nobody tells the customer",
+     "The Zap has an error",
+     "The filter is in the wrong color"
+    ],
+    "answer": 0,
+    "why": "A filter just stops. It doesn't tell anybody."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Two Rules: And, Or",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "AND",
+       "text": "All of them have to be true"
+      },
+      {
+       "title": "OR",
+       "text": "One of them’s enough"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Big dogs for the van: Animal is Dog AND Weight is greater than 60."
+    },
+    {
+     "type": "p",
+     "text": "Days off: Day is Sunday OR Day is Monday."
+    },
+    {
+     "type": "callout",
+     "text": "Say it out loud. “Sunday AND Monday” is a day that doesn’t exist."
+    }
+   ],
+   "notes": "You can have more than one rule. And then there's a little word between them, and it changes everything. And means that they all have to be true. It's a dog, and it's over sixty pounds. Or means that one's enough. It's Sunday, or it's Monday. Say it out loud before you choose. If you say, Sunday and Monday, you're waiting for a day that's both. And you'll wait for a long time.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Say It, Then Build It",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Clem: “No cats, no birds, and only on days that we’re open.”"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad",
+       "text": "Animal does not exactly match Cat OR Animal does not exactly match Bird"
+      },
+      {
+       "title": "What a cat does",
+       "text": "It isn’t a bird. So one rule’s true, and in comes Gerald"
+      },
+      {
+       "title": "Good",
+       "text": "Animal does not exactly match Cat AND Animal does not exactly match Bird"
+      },
+      {
+       "title": "Better",
+       "text": "Animal exactly matches Dog. One rule, and no surprises"
+      },
+      {
+       "title": "And the days",
+       "text": "AND Day is not in: Sunday, Monday"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "With “not”, you nearly always want AND. Better still, say what you DO want."
+    }
+   ],
+   "notes": "Clem says, no cats, no birds, and only on days that we're open. So Mia writes, animal isn't a cat, or animal isn't a bird. It sounds right! Now send Gerald through. Is he not a cat? No, he's a cat. Is he not a bird? That's true. He isn't a bird. And it says or, so one's enough. And in he comes. In fact, everything comes in, because nothing's a cat and a bird. So with not, you nearly always want and. He isn't a cat, and he isn't a bird. But there's a better way. Say what you do want. Animal is dog. It's one rule. And when somebody books a rabbit, you don't need a new one. Then add the days. And the day isn't in this little list.",
+   "check": {
+    "q": "The rule: Day is not Sunday OR Day is not Monday. Who gets through?",
+    "options": [
+     "Everybody, every day",
+     "Nobody",
+     "Only Tuesdays"
+    ],
+    "answer": 0,
+    "why": "Sunday isn't Monday, so one half is always true."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Poor Gerald",
+   "ask": "The filter stops cats. On Tuesday, somebody books a cat. What’s the best way to handle it?",
+   "options": [
+    {
+     "text": "Leave it. The filter’s working",
+     "say": "It is. And there’s a lady in the parking lot, with a cat in a box."
+    },
+    {
+     "text": "Take the filter off",
+     "say": "Clem’s only got two arms."
+    },
+    {
+     "text": "Send cats down their own road: a kind “sorry”, and somebody who can help",
+     "say": "Everybody gets an answer. Even Gerald.",
+     "ok": true
+    }
+   ],
+   "blocks": [],
+   "notes": "The filter stops cats. And on Tuesday, somebody books a cat. So what's the best way to handle it?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 5",
+   "title": "If He Came",
+   "place": "Manila · Tuesday, May 5, 9:45 PM",
+   "art": {
+    "who": "mia",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Two roads. If the dog came, say thank you. If he didn’t, say we miss him."
+    },
+    {
+     "type": "p",
+     "text": "“And everybody else?” asks the screen. Mia thinks. There isn’t anybody else. He came, or he didn’t."
+    }
+   ],
+   "notes": "So on Tuesday night, she builds the one for after the visit. And it's got two roads. Rhea writes in the sheet when a dog's been. So road one says, if the status is came, send a thank-you. And then she needs the other one. And there's a choice, and it's called fallback. It's for everybody who doesn't fit anywhere else. And Mia thinks about it. There isn't anybody else, is there? He came, or he didn't. So she puts, we miss you, on the fallback. It's neat. It's only two roads. And she goes to bed. And she should have asked one more question. Who could end up on that road by mistake?",
+   "say": [
+    {
+     "who": "mia",
+     "text": "He came, or he DIDN’T. …Right?"
+    }
+   ],
+   "part": "Clue 2: Which road do they take?"
+  },
+  {
+   "layout": "content",
+   "title": "The Paths Step",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "grid",
+     "items": [
+      {
+       "icon": "check",
+       "title": "Path A",
+       "text": "Status is Came: say thank you"
+      },
+      {
+       "icon": "x",
+       "title": "Path B",
+       "text": "Status is No-show: ask if they’re OK"
+      },
+      {
+       "icon": "circle-question-mark",
+       "title": "Fallback",
+       "text": "Anything else: tell Mia"
+      }
+     ],
+     "caption": "Each road has a rule, and its own steps."
+    },
+    {
+     "type": "callout",
+     "text": "They’re checked one by one. If two rules are true, both roads run."
+    }
+   ],
+   "notes": "In Zapier, roads are called paths. Each path's got a rule, and its own steps. And there's a special one, called the fallback. It runs when none of the others do. Now, here's the thing that catches people. It doesn't stop at the first one that fits. If two rules are true, both roads run, one after the other. So if path A's for dogs over forty pounds, and path B's for dogs over sixty, a big dog goes down both. And gets two messages.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Paths That Don’t Overlap",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Small dogs: 30 minutes. Medium: 60. Big: 90. Test with 19, 20, 45, 60 and 61 lb."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad: three rules",
+       "text": "Less than 20 | Greater than 20 | Greater than 60"
+      },
+      {
+       "title": "What happens",
+       "text": "45: one. 61: TWO messages. 20: nobody!"
+      },
+      {
+       "title": "Good: Small",
+       "text": "Less than 20"
+      },
+      {
+       "title": "Good: Medium",
+       "text": "Greater than 19.9 AND less than 60.1"
+      },
+      {
+       "title": "Good: Big",
+       "text": "Greater than 60"
+      },
+      {
+       "title": "Fallback",
+       "text": "No weight, or “about 40”: tell Rhea"
+      },
+      {
+       "title": "A tiny overlap?",
+       "text": "60.05 fits two. So ask for whole pounds"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The trouble’s at the edges. Test the number itself, one below and one above."
+    }
+   ],
+   "notes": "Small dogs take thirty minutes, medium ones take sixty, and big ones take ninety. So Mia makes three rules. Less than twenty. Greater than twenty. Greater than sixty. Now test them. Forty-five's fine. Sixty-one's greater than twenty, and it's greater than sixty. Two messages. And twenty? It isn't less than twenty, and it isn't greater than twenty. So nobody gets him! So each road needs two ends. The medium one's greater than nineteen point nine, and less than sixty point one. And is there still a tiny overlap? At sixty and a bit, there is, and he'd get two. So ask for whole pounds on the form, and then it can't happen. And no weight at all goes to Rhea. The trouble's always at the edges. So test the number itself, and one below, and one above.",
+   "check": {
+    "q": "Path A: less than 50. Path B: greater than 50. A dog weighs exactly 50. Where does he go?",
+    "options": [
+     "To the fallback, or nowhere",
+     "Path A",
+     "Both"
+    ],
+    "answer": 0,
+    "why": "50 isn't less than 50, and it isn't greater than 50."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "A Table Instead of Ten Paths",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Ten breeds, ten bath times. Ten paths? No. A Formatter step can look it up in a table."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Poodle",
+       "text": "90 minutes"
+      },
+      {
+       "title": "Spaniel",
+       "text": "60 minutes"
+      },
+      {
+       "title": "Pug",
+       "text": "30 minutes"
+      },
+      {
+       "title": "Anything else",
+       "text": "60 minutes, and tell Rhea"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Paths: when people need different STEPS",
+      "A table: when it’s the same step, with a different WORD or NUMBER"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "One email that says “about [minutes] minutes”. One place to change it."
+    }
+   ],
+   "notes": "Sometimes, it only looks as if you need paths. There are ten breeds, and each one takes a different time. And you could build ten paths, with the same email in each one. And then Clem changes the phone number, and you've got ten emails to fix. So use a table. Zapier's Formatter has one, and it's called a lookup table. Poodle goes in, and ninety comes out. And there's a place for anything that isn't in it, so a breed that nobody's heard of gets sixty, and Rhea gets told. And then there's one email. So how do you choose? If people need different steps, use paths. If it's the same step, with a different word or number in it, use a table.",
+   "check": {
+    "q": "Each of eight services has its own price. The email's the same except for the price. What do you use?",
+    "options": [
+     "A lookup table",
+     "Eight paths",
+     "Eight Zaps"
+    ],
+    "answer": 0,
+    "why": "The same step with a different number is a table."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "What Goes on the Fallback?",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Good",
+       "text": "Tell a person: “This one didn’t fit”"
+      },
+      {
+       "title": "Good",
+       "text": "Put it in a list called Needs a Person"
+      },
+      {
+       "title": "Risky",
+       "text": "A message to the customer"
+      },
+      {
+       "title": "Worst",
+       "text": "Nothing at all"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The fallback’s for surprises. Never send a surprise to a customer."
+    }
+   ],
+   "notes": "So what do you put on the fallback? Think about who's going to be on it. It's everybody that you didn't think of. It's the empty ones, and the typing mistakes, and the cats. You don't know anything about them. So don't say anything to them! Tell a person. Send yourself a note. This one didn't fit, have a look. And then you look, and nine times out of ten, it's nothing. And once, it's Waffles.",
+   "check": {
+    "q": "What's the safest thing to put on a fallback path?",
+    "options": [
+     "A note to yourself to look at it",
+     "A \"we miss you\" email to the customer",
+     "A refund"
+    ],
+    "answer": 0,
+    "why": "You don't know who'll be on it, so let a person look."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Forty and Sixty",
+   "ask": "Path A: weight over 40, “bring a towel.” Path B: weight over 60, “the van’s coming.” A dog weighs 75. What happens?",
+   "options": [
+    {
+     "text": "Path B only. It’s the closest",
+     "say": "It doesn’t look for the closest. It just asks each one, yes or no."
+    },
+    {
+     "text": "Both paths run",
+     "say": "Two messages. He’ll be very clean.",
+     "ok": true
+    },
+    {
+     "text": "Path A only. It’s first",
+     "say": "It doesn’t stop at the first one."
+    }
+   ],
+   "blocks": [],
+   "notes": "Path A's for a weight over forty. And path B's for a weight over sixty. And there's a dog who weighs seventy-five. So what happens?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 5",
+   "title": "Came, Such a Sweetie!!",
+   "place": "Vermont · Wednesday, May 6, 4:00 PM",
+   "art": {
+    "who": "rhea",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Rhea writes in the sheet with one wet finger. “Came”. “came, such a sweetie!!” “here :)” “CAME (bit me)”."
+    },
+    {
+     "type": "p",
+     "text": "“I’ve written down every single one,” she says. And she has."
+    }
+   ],
+   "notes": "Now look at this from the other side. This is Rhea. It's her job to write it down. And she does it! She does it with one wet finger, in between dogs. She's never missed one. So on Monday, she writes, came. And on Tuesday, she writes, came, such a sweetie, and there are two exclamation marks. And then, here, with a smile. And then, came, bit me. And anybody who can read would say, yes, that dog came. I've written down every single one, she says. And she's proud of it. And Mia looks at the column, and it's lovely. It's like a diary. And nobody asks who's going to read it.",
+   "say": [
+    {
+     "who": "rhea",
+     "text": "“Came, bit me.” That’s a YES."
+    }
+   ],
+   "part": "Clue 3: What does it actually say?"
+  },
+  {
+   "layout": "content",
+   "title": "It Doesn’t Read. It Compares",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The rule is: Status (text) exactly matches “Came”."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Came",
+       "text": "Goes through"
+      },
+      {
+       "title": "came, such a sweetie!!",
+       "text": "Stops"
+      },
+      {
+       "title": "here :)",
+       "text": "Stops"
+      },
+      {
+       "title": "Arrived",
+       "text": "Stops"
+      },
+      {
+       "title": "(empty)",
+       "text": "Stops"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "“Exactly” means every letter. Not “more or less”."
+    }
+   ],
+   "notes": "You and I can read. If somebody writes, came, such a sweetie, we know. But Zapier doesn't read. It compares. And exactly matches means just that. Every letter. So came goes through. And came, such a sweetie, doesn't. It's got more letters. And here doesn't. And arrived doesn't. And an empty box doesn't. It isn't being difficult. You told it, exactly.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Choose the Right Comparison",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Exactly matches",
+       "text": "For a choice from a list"
+      },
+      {
+       "title": "Contains",
+       "text": "The word’s in there somewhere. “Came” is in “became”, too"
+      },
+      {
+       "title": "Exists",
+       "text": "There’s something in the box"
+      },
+      {
+       "title": "Greater than",
+       "text": "Only for real numbers: 75, not “about 75 lb”"
+      },
+      {
+       "title": "After, before",
+       "text": "Only for real dates"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Each rule’s made for text, a number or a date. Use the wrong kind, and it may never be true."
+    }
+   ],
+   "notes": "There's a whole list of comparisons. Exactly matches is good when people choose from a list. Contains is looser. It looks for the word, anywhere. But be careful, because came is inside became. Exists only asks if there's anything there at all. And for numbers and dates, there are special ones. And they want a real number. Seventy-five's a number. About seventy-five pounds isn't. It's a sentence. And then the rule's just never true, and nobody knows why.",
+   "check": {
+    "q": "The weight box says \"about 75 lb.\" The rule is \"greater than 60.\" What's the risk?",
+    "options": [
+     "It isn't a clean number, so the rule may not work",
+     "The dog is too heavy",
+     "Nothing, Zapier works it out"
+    ],
+    "answer": 0,
+    "why": "Number rules need just the number."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Clean It First",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "list-checks",
+       "title": "1. A list to choose from",
+       "text": "Came, No-show, Canceled"
+      },
+      {
+       "icon": "settings",
+       "title": "2. Formatter",
+       "text": "Cuts spaces, fixes capitals, finds the number"
+      },
+      {
+       "icon": "filter",
+       "title": "3. Then the rule",
+       "text": "Now there’s something to match"
+      }
+     ],
+     "caption": "Best of all: don’t let it get dirty."
+    },
+    {
+     "type": "callout",
+     "text": "In the sheet, one dropdown fixed more than ten clever rules would have."
+    }
+   ],
+   "notes": "So you clean it before you compare it. And the best place to do that is right at the start. Give Rhea a list to choose from. Came. No-show. Canceled. She can do that with one wet finger, and there's another column for bit me. And if you can't change the sheet, there's a step called Formatter. It can cut off the extra spaces, and make the capitals all the same, and pull a number out of a sentence. And then you've got something that a rule can use.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Five Small Jobs for Formatter",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Cut the spaces",
+       "text": "“ Came ” → “Came”"
+      },
+      {
+       "title": "Fix the capitals",
+       "text": "“WAFFLES” → “Waffles”"
+      },
+      {
+       "title": "Find the number",
+       "text": "“about 75 lb” → 75"
+      },
+      {
+       "title": "Make a date readable",
+       "text": "2026-05-09 → Saturday, May 9"
+      },
+      {
+       "title": "Fill a hole",
+       "text": "(empty) → “your dog”"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Then use what Formatter gives you in the next step. Not the old, dirty field."
+    },
+    {
+     "type": "callout",
+     "text": "That last one’s the mistake that everybody makes. They clean it, and then they map the dirty one."
+    }
+   ],
+   "notes": "Formatter's a step that does small, boring jobs. It cuts off the extra spaces. It fixes the capitals. It finds a number in the middle of a sentence. It turns a computer's date into one that a person says. And it puts something in when there's nothing there. And it's lovely, and there's one trap. When it's finished, there are two of everything. There's the old weight, and that still says, about seventy-five pounds. And there's the clean one, and it comes out of the Formatter step. And they're both in the list, and they look nearly the same. So people clean it, and then they map the dirty one. And they say, it isn't working. So look at which step it's come from.",
+   "check": {
+    "q": "You clean the weight with Formatter, but the filter still fails. What do you check?",
+    "options": [
+     "Whether the filter uses Formatter's result or the old field",
+     "Whether the dog's been weighed twice",
+     "Whether Zapier's open"
+    ],
+    "answer": 0,
+    "why": "The dirty field's still in the list, next to the clean one."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Rhea’s Notes, Sorted",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Five notes, and two rules. Who gets a thank-you?"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Rule 1: contains “came”",
+       "text": "came, such a sweetie! ✓ | never came ✓ (!) | here :) ✗"
+      },
+      {
+       "title": "Two are wrong",
+       "text": "“Never came” gets a thank-you. “Here” gets nothing"
+      },
+      {
+       "title": "Rule 2: a dropdown, exactly “Came”",
+       "text": "Came ✓ | No-show → its own path | Canceled → its own path"
+      },
+      {
+       "title": "The notes?",
+       "text": "In another column: “bit me”, “ears were sore”"
+      },
+      {
+       "title": "Old rows",
+       "text": "Rhea fixes the last two weeks by hand. It takes her 10 minutes"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "A looser rule doesn’t fix messy data. It only makes different mistakes."
+    }
+   ],
+   "notes": "When exactly is too strict, people try contains. So let's test it. Contains came. Came, such a sweetie, goes through. Good. And then there's, never came. And that's got came in it! So a dog who never came gets a thank-you. And here, with a smile, still gets nothing. So it's wrong in two places now, and they're different places. A looser rule doesn't fix a mess. So here's the one that works. A dropdown, with three words. Came, no-show, canceled. And each has its own path. And the lovely things that she writes go in another column, and nobody loses them. And the old rows? Rhea fixes the last two weeks. It's ten minutes. And then it's clean.",
+   "check": {
+    "q": "The rule is: contains \"paid\". Which note gets through by mistake?",
+    "options": [
+     "not paid yet",
+     "waiting for the check",
+     "owes $40"
+    ],
+    "answer": 0,
+    "why": "\"Not paid yet\" has \"paid\" in it."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Rhea’s Diary",
+   "ask": "The rule needs “Came”. Rhea writes what she likes. What’s the best fix?",
+   "options": [
+    {
+     "text": "Tell Rhea to be more careful",
+     "say": "She’s got a wet dog in one hand. She IS careful."
+    },
+    {
+     "text": "Make a rule for each thing that she’s ever written",
+     "say": "And on Friday, she’ll write something new."
+    },
+    {
+     "text": "A dropdown with three choices, and a separate column for notes",
+     "say": "She’s quicker, the rule works, and we keep “bit me”.",
+     "ok": true
+    }
+   ],
+   "blocks": [],
+   "notes": "The rule needs the word, came. And Rhea writes what she likes. So what's the best fix?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 5",
+   "title": "Four Waffleses",
+   "place": "Vermont · Thursday, May 7, 10:30 AM",
+   "art": {
+    "who": "clem",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Clem’s looking at his customer list. “We’ve got FOUR Waffleses,” he says."
+    },
+    {
+     "type": "p",
+     "text": "There’s only one. He’s had four baths. And each time, the Zap made him a new card."
+    }
+   ],
+   "notes": "On Thursday, Clem's looking at his customer list. And he says, we've got four Waffleses. And Mia says, have we? And he says, they've all got the same phone number. And there's only one of him. But he's had four baths. And each time that he booked, the Zap made him a new card. It never looked to see if he was there. It just said, hello, you must be new. And so his birthday's on card one. And his allergy's on card three. And nobody at the front desk knows which one to open. And that's how you get shampoo in the wrong dog.",
+   "say": [
+    {
+     "who": "clem",
+     "text": "We’ve got FOUR Waffleses."
+    }
+   ],
+   "part": "Clue 4: Have we met before?"
+  },
+  {
+   "layout": "content",
+   "title": "Search, and Then Add",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "search",
+       "title": "Look for them",
+       "text": "By email or phone"
+      },
+      {
+       "icon": "circle-check",
+       "title": "Found?",
+       "text": "Use that card"
+      },
+      {
+       "icon": "user",
+       "title": "Not found?",
+       "text": "Make a new one"
+      },
+      {
+       "icon": "link",
+       "title": "Go on",
+       "text": "With one card, not five"
+      }
+     ],
+     "caption": "“Find or create” does both, where the app has it."
+    },
+    {
+     "type": "callout",
+     "text": "Search by something that only they have. Never just the dog’s name."
+    }
+   ],
+   "notes": "So before you add somebody, look. Lots of apps have a search step for this. It's called something like, find contact. And many of them have a little choice that says, if you can't find one, create it. So it looks for the email. If it's there, it uses that card. If it isn't, it makes one. And search for something that only they have. An email, or a phone number. If you search for a dog called Bella, you'll find nine of them.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "When the Search Finds Nothing",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "It creates one",
+       "text": "Good for new customers"
+      },
+      {
+       "title": "It stops",
+       "text": "Good when they really should be there"
+      },
+      {
+       "title": "It goes on anyway",
+       "text": "Then the next steps have empty boxes"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Test both: a dog who’s in the list, and a dog who isn’t."
+    },
+    {
+     "type": "callout",
+     "text": "An email to an empty box doesn’t go anywhere. Or it stops the run."
+    }
+   ],
+   "notes": "And decide what should happen when it can't find them. Sometimes it should make a new one. Sometimes it should stop, because if they've had a bath, they ought to be in there, and something's odd. What you don't want is for it to just carry on with nothing in its hands. Then there's an email to nobody. So test it twice. Once with a dog who's there. And once with a dog who isn't. People always test the first one.",
+   "check": {
+    "q": "You want one card per customer. What do you search by?",
+    "options": [
+     "Their email or phone number",
+     "The dog's name",
+     "The day that they booked"
+    ],
+    "answer": 0,
+    "why": "Lots of dogs share a name. An email is theirs alone."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Four Cards, One Dog",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Card 1",
+       "text": "March. Birthday: June 3"
+      },
+      {
+       "title": "Card 2",
+       "text": "March. Empty"
+      },
+      {
+       "title": "Card 3",
+       "text": "April. Allergy: oatmeal shampoo"
+      },
+      {
+       "title": "Card 4",
+       "text": "May. New phone number"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Turn the Zap off. Or there’ll be a fifth",
+      "2. Choose the one to keep: the oldest",
+      "3. Copy the birthday, the allergy and the NEWEST phone number into it",
+      "4. Move the visits over",
+      "5. Archive the other three. Don’t delete them yet",
+      "6. Change the Zap: find by email, or create. Test it with Waffles"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Ask the owner if two cards disagree. Don’t guess about an allergy."
+    }
+   ],
+   "notes": "So how do you clean up four Waffleses? Slowly. First, turn the Zap off, or there'll be a fifth while you're doing it. Then choose which one to keep, and the oldest one's usually best. Then copy the good things across. The birthday's on card one. The allergy's on card three, and that one matters. And take the newest phone number, not the first one. Move his visits over. Then put the other three in the archive. Don't delete them today, because you may have missed something. And only then, change the Zap. Find by email, or create. And test it with Waffles. And if two cards disagree, ask Mister Ngo. You can guess about a birthday. You don't guess about an allergy.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Nine Bellas",
+   "ask": "A booking comes in for Bella. There are nine Bellas in the list. How should the Zap find the right one?",
+   "options": [
+    {
+     "text": "Take the first Bella",
+     "say": "She’s a very small Bella. This one’s a Great Dane."
+    },
+    {
+     "text": "Search by the owner’s email",
+     "say": "One owner, one card.",
+     "ok": true
+    },
+    {
+     "text": "Make a new Bella. It’s safer",
+     "say": "And now there are ten."
+    }
+   ],
+   "blocks": [],
+   "notes": "A booking comes in for Bella. And there are nine Bellas in the list. So how should the Zap find the right one?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 5",
+   "title": "Too Soon",
+   "place": "Vermont · Friday, May 8, 11:20 AM",
+   "art": {
+    "who": "rhea",
+    "mood": "calm"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“He only got here at eleven,” says Rhea. “I’d just written him in. I hadn’t even got his ears wet.”"
+    },
+    {
+     "type": "p",
+     "text": "So it ran the moment that she touched the sheet. It didn’t wait to see how the story ended."
+    }
+   ],
+   "notes": "And then it's Friday. And we know what happens on Friday. And Mia calls the shop, and Rhea's got her on speaker. And there's a lot of splashing. He only got here at eleven, says Rhea. I'd just written him in. I hadn't even got his ears wet! So the Zap had started the moment that she touched the sheet. And it had decided, right then. It hadn't waited until the end of the day, to see how the story ended. So that's one thing wrong. But it isn't everything. Because she'd written him in. So what had she written?",
+   "say": [
+    {
+     "who": "rhea",
+     "text": "I hadn’t even got his EARS wet."
+    }
+   ],
+   "part": "Clue 5: Is it still true?"
+  },
+  {
+   "layout": "content",
+   "title": "The Delay Step",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Delay for",
+       "text": "Wait three hours. Wait two days"
+      },
+      {
+       "title": "Delay until",
+       "text": "Wait until tomorrow at 9:00"
+      }
+     ]
+    },
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "clock",
+       "title": "Wait",
+       "text": "Until 6:00 PM"
+      },
+      {
+       "icon": "search",
+       "title": "Look again",
+       "text": "What does the row say now?"
+      },
+      {
+       "icon": "filter",
+       "title": "Still true?",
+       "text": "Only then go on"
+      }
+     ],
+     "caption": "Then look again, before you speak."
+    },
+    {
+     "type": "callout",
+     "text": "After a wait, what you know is old."
+    }
+   ],
+   "notes": "Zapier can wait. There's a step called Delay. It can wait for three hours, or until tomorrow at nine. And it's lovely for thank-yous, because nobody wants one while they're still wet. But there's a catch. When it wakes up, it's still holding the old row, from before it went to sleep. And things have changed. So after a wait, look again. Go and find the row, and read what it says now. And then decide. Is it still true? Then go on.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "What If It Changed?",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "They canceled while it was waiting",
+      "They’ve already paid, or already answered",
+      "The dog’s moved to another day",
+      "Something sad has happened"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "“If this were sent right now, would it be kind, and would it be true?”"
+    },
+    {
+     "type": "callout",
+     "text": "Give the team one box that stops everything: “Don’t message.”"
+    }
+   ],
+   "notes": "So think about what could change while it's asleep. They've canceled. They've already paid. They've moved to Thursday. Or something sad's happened. And then there's one more thing that Mia puts in the sheet. It's a little box, and it says, don't message. And anybody in the shop can tick it, for any reason. And each Zap looks at that box, last of all, before it says anything to anybody. It took her five minutes. It's the best thing in the whole sheet.",
+   "check": {
+    "q": "A Zap waits two days, then sends a \"please pay\" email. What should it do just before it sends?",
+    "options": [
+     "Check again if they've paid",
+     "Wait one more day",
+     "Send it twice, to be sure"
+    ],
+    "answer": 0,
+    "why": "After a wait, look again. They may have paid yesterday."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Not at 3:00 in the Morning",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "A dog comes in at 9:40 PM",
+       "text": "The Zap’s ready at once. So is the text"
+      },
+      {
+       "title": "Quiet hours",
+       "text": "Decide them: only 9:00 AM to 7:00 PM"
+      },
+      {
+       "title": "How",
+       "text": "Delay until the next 9:00 AM. Then check again, then send"
+      },
+      {
+       "title": "Whose 9:00?",
+       "text": "The customer’s. Look at the time zone in the Zap’s own settings"
+      },
+      {
+       "title": "Urgent things",
+       "text": "“Your dog’s ready” can’t wait until tomorrow. Its own path, and no delay"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Texts to customers have rules, too. Ask the client: did they say yes to texts? And how do they stop them?"
+    }
+   ],
+   "notes": "A Zap doesn't sleep, and it doesn't know that you do. So if Rhea writes up her notes at twenty to ten at night, off go the texts. So choose some quiet hours. Nine in the morning to seven in the evening. And if it's later than that, wait until nine, and check again, and then send. But whose nine? Zapier's got a time zone in its settings, and it may not be Vermont's. So look. And some things can't wait. If your dog's ready, and he's sitting there with a bow on, you want to know now. So that's its own path, with no delay. And texts have rules, as well. People have to have said yes. And they have to be able to stop them. Ask the client how they do that.",
+   "check": {
+    "q": "\"Your dog is ready\" texts are waiting until 9:00 the next morning. What's wrong?",
+    "options": [
+     "An urgent message went down the quiet-hours road",
+     "The dog isn't ready",
+     "Nothing"
+    ],
+    "answer": 0,
+    "why": "Urgent messages need their own path, with no delay."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Two Days Later",
+   "ask": "The Zap waits for two days, and then asks for a review. In between, the owner’s called, very upset. What should have been there?",
+   "options": [
+    {
+     "text": "A longer wait",
+     "say": "She’ll be just as upset on Thursday."
+    },
+    {
+     "text": "A nicer email",
+     "say": "It was a very nice email. That’s what made it worse."
+    },
+    {
+     "text": "A check, after the wait: “Is Don’t Message ticked?”",
+     "say": "One box. Somebody ticks it, and it’s quiet.",
+     "ok": true
+    }
+   ],
+   "blocks": [],
+   "notes": "The Zap waits for two days, and then it asks for a review. And in between, the owner's called, and she's very upset. So what should've been there?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "What Mia did, and your turn",
+   "title": "Write to Mr. Ngo",
+   "ask": "He got “We miss you” while Waffles was in the bath. Say sorry, and that it was our mistake: our system didn’t understand our own note. Say that it’s fixed. And say something real about Waffles. Turn all four lights green.",
+   "to": "Mr. Ngo",
+   "start": "Dear Mr. Ngo, ",
+   "checks": [
+    {
+     "label": "You’re sorry",
+     "any": "(sorry|apolog).{0,40}(message|text|email|that we|miss)"
+    },
+    {
+     "label": "It was our mistake",
+     "any": "(our (mistake|fault|error|system|own)|my (mistake|fault|error))"
+    },
+    {
+     "label": "It’s fixed",
+     "any": "(fixed|won.t happen|put (it|that) right|corrected|changed)"
+    },
+    {
+     "label": "Something about Waffles",
+     "any": "waffles"
+    }
+   ],
+   "model": "I’m sorry about that message. You were sitting outside, and we told you that we missed him! It was our mistake: our system didn’t understand our own note. We’ve fixed it, and it won’t happen again. Waffles was very good today, and Rhea says that he only ate one sponge. We hope to see you both in June.",
+   "blocks": [],
+   "notes": "Now it's your turn. Write to Mister Ngo. Say that you're sorry. Say that it was our mistake. Our system didn't understand our own note. Say that it's fixed. And then say one real thing, about Waffles. A Zap couldn't have written that line. Nothing that you type here is sent or saved."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 5",
+   "title": "The Answer",
+   "place": "Vermont · Friday, May 8, 11:10 AM",
+   "art": {
+    "who": "rhea",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "She’d written it. She’d written, “came, he’s such a good boy today!”"
+    },
+    {
+     "type": "p",
+     "text": "The rule said: exactly “Came”. So he didn’t fit. And everybody who didn’t fit was “missed”."
+    }
+   ],
+   "notes": "So here's the answer. It couldn't read what she wrote. At ten past eleven, Rhea wrote, came, he's such a good boy today. And the rule said, exactly, came. And it isn't exactly came. It's came, and then it's a whole lot of love. So he didn't fit on road one. And where do you go when you don't fit? You go to the fallback. And Mia had put, we miss you, on the fallback. Because he came, or he didn't. But there was a third kind. There was, he came, and a person wrote it down. So now there's a dropdown. And there's a rule for no-show. And the fallback only ever talks to Mia. And nobody gets missed while they're wet.",
+   "say": [
+    {
+     "who": "rhea",
+     "text": "But I WROTE it! I wrote that he was good."
+    }
+   ]
+  },
+  {
+   "layout": "content",
+   "title": "Every Road, and Who’s on It",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "stack",
+     "items": [
+      {
+       "icon": "check",
+       "title": "Came",
+       "text": "Wait until 6:00 PM, check again, say thank you"
+      },
+      {
+       "icon": "x",
+       "title": "No-show",
+       "text": "A person calls: “Is everything OK?”"
+      },
+      {
+       "icon": "calendar",
+       "title": "Canceled",
+       "text": "Offer a new day"
+      },
+      {
+       "icon": "circle-question-mark",
+       "title": "Anything else",
+       "text": "Tell Mia. Nothing to the customer"
+      }
+     ],
+     "caption": "Draw this before you build the paths."
+    },
+    {
+     "type": "callout",
+     "text": "Try it yourself: a sheet with a dropdown, and a Zap that emails only you. Some steps may need a paid plan, so check first."
+    }
+   ],
+   "notes": "So here's the picture that she should have drawn on Tuesday night. Every road, and who's on it. If he came, wait until six, look again, and say thank you. If he didn't, a person calls. Not a Zap. A person. If he canceled, offer another day. And anything else goes to Mia, and nobody else. And then she makes up five dogs, and she sends one down each road, and one who's empty. Try it with a sheet of your own. Some steps may need a paid plan, so check that first. You can always build it on paper.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: The Rules Sheet",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "One row for each road. Fill it in BEFORE you build. This is Mia’s."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Came",
+       "text": "Rule: Status exactly Came | Wait: until 6 PM | Check again: still Came, and not Don’t Message | Send: Thank you | Test: Biscuit"
+      },
+      {
+       "title": "No-show",
+       "text": "Rule: exactly No-show | Wait: none | A person calls | Test: Pickle"
+      },
+      {
+       "title": "Canceled",
+       "text": "Rule: exactly Canceled | Wait: until 9 AM | Send: a new day | Test: Olive"
+      },
+      {
+       "title": "Anything else",
+       "text": "Rule: fallback | To: Mia only | Test: a dog with an empty box"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Columns: Road, Rule, Wait, Check again, What happens, Test dog, Pass?"
+    }
+   ],
+   "notes": "Here's the sheet that Mia fills in now, before she builds anything with a path in it. Each road's got one row. And there are seven columns. The name of the road. The exact rule, word for word. How long it waits. What it checks when it wakes up. What happens. Which dog you'll test it with. And did it pass? So came waits until six, and looks again, and says thank you. And no-show doesn't wait, and it doesn't send. Somebody picks up the phone. And the last one's for anything else, and it only ever goes to Mia. Copy the columns. And show it to your client before you build. Clem can't read a Zap. But he can read this, and he said, hang on, what about cats?",
+   "check": {
+    "q": "Which row do people forget?",
+    "options": [
+     "Anything else",
+     "Came",
+     "The first one"
+    ],
+    "answer": 0,
+    "why": "The empty and strange ones need a road and a test, too."
+   },
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "“Exactly” on something that people type",
+       "text": "Use a dropdown, or clean it first"
+      },
+      {
+       "title": "“Not this OR not that”",
+       "text": "Use AND. Or say what you do want"
+      },
+      {
+       "title": "Forgetting the exact number",
+       "text": "Test 60, and 59, and 61"
+      },
+      {
+       "title": "A message to customers on the fallback",
+       "text": "Only to a person on the team"
+      },
+      {
+       "title": "Searching by name",
+       "text": "By email or phone"
+      },
+      {
+       "title": "Sending straight after a wait",
+       "text": "Look again first"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Each of these is silent. The history says Success, or Filtered, and nobody’s wrong. Except the customer."
+    }
+   ],
+   "notes": "Here are the six that catch people. Using exactly, on something that somebody types. Give them a dropdown, or clean it first. Saying, not this, or not that. And then everything comes in. Use and, or say what you do want. Forgetting the exact number. If the line's at sixty, test sixty, and fifty-nine, and sixty-one. Putting a customer's message on the fallback. It's only ever for a person on the team. Searching by name, and there are nine Bellas. And sending something straight after a wait, and not looking again. And what's nasty about all six is that they're silent. There's no error. The history's happy. And the only person who knows is the customer.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "60 minutes. Google Sheets, free. Filters and paths may need a paid Zapier plan, so you’ll build the same thinking in the sheet."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Make a sheet: Dog, Weight, Status, Notes, Road",
+      "2. Select the Status cells. Data, Data validation: a dropdown with Came, No-show, Canceled",
+      "3. In Road: =IFS(C2=\"Came\",\"Thank you\", C2=\"No-show\",\"Call\", C2=\"Canceled\",\"New day\", TRUE,\"Tell Mia\")",
+      "4. Add 10 dogs. Leave one Status empty",
+      "5. Now type over one with “came!!”, and see where it goes",
+      "6. Fill in a Rules Sheet with a test dog for each road",
+      "7. Got filters in your plan? Build one road, and email only yourself"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check it: every dog has one road, and the empty one says Tell Mia. Keep the sheet and the rules page."
+    }
+   ],
+   "notes": "Now do it for real. It takes about an hour. Filters and paths may need a paid plan, so you're going to do the same thinking in a Google sheet, and that's free. Make five columns. And turn status into a dropdown, with data validation. Then there's one formula, and it's just like the paths. If it's came, thank you. If it's no-show, call. If it's canceled, a new day. And the last one says true, and that's your fallback. Everything else goes to Mia. Put in ten dogs, and leave one of them empty. And then be naughty. Type came, with two exclamation marks, and see where it goes. Then fill in the rules sheet. To check it, look down the last column. Everybody's got one road. And now you can show somebody exactly how you think.",
+   "kicker": "Zapier for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "A filter stops the run. Ask who needs to know",
+      "“And” means all of them. “Or” means that one’s enough",
+      "If two paths are true, both of them run",
+      "The fallback’s for surprises, so send it to a person",
+      "It doesn’t read. It compares. Clean it first, or give people a list",
+      "Search by email before you add anybody",
+      "After a wait, look again. Is it still true?"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. A filter stops the run. Ask who needs to know. “And” means all of them. “Or” means that one’s enough. If two paths are true, both of them run. The fallback’s for surprises, so send it to a person. It doesn’t read. It compares. Clean it first, or give people a list. Search by email before you add anybody. After a wait, look again. Is it still true?.",
+   "kicker": "Wrap-Up"
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "automation-05-filters-paths",
+    "title": "Send Each Dog Down the Right Road",
+    "note": "8 graded tasks"
+   },
+   "title": "Practical: Send Each Dog Down the Right Road",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At Muddy Paws, a practice shop, you’ll do 8 graded tasks:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Work out what each rule lets through",
+      "Choose the right path, and a safe fallback",
+      "Fix a rule, and write to a customer"
+     ]
+    }
+   ],
+   "notes": "Your turn. In the Skills Lab, you've got Rhea's real notes, and a few rules. Work out who gets through, and who doesn't. Put each dog on the right road. Find the paths that'll send two messages. And then write to somebody who got the wrong one. Everybody in there is made up, and you don't need an account.",
+   "part": "Practicals and Knowledge Check"
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for Automation 5: Filters, Paths & Clean Data in Zapier. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Automation, Lesson 5",
+   "title": "Forty-Seven",
+   "place": "Vermont · Friday, June 12, 6:00 AM",
+   "art": {
+    "who": "ngo",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Waffles had his June bath on Thursday. He was very good. And at twenty past ten, Mr. Ngo got a thank-you."
+    },
+    {
+     "type": "p",
+     "text": "And at half past. And at twenty to. It’s morning now. He’s got forty-seven."
+    }
+   ],
+   "notes": "Well done. And for a month, everybody's on the right road. And in June, Mia adds one last thing. It's tiny. And on Thursday, the eleventh, Waffles has his bath. And at twenty past ten that night, Mister Ngo gets a thank-you. That's nice, he thinks. And at half past, he gets another one. And at twenty to. And he turns his phone over. And at six in the morning, he turns it back. And he's got forty-seven. Thank you, Waffles! Thank you, Waffles! Thank you, Waffles! And the history's completely green. So who's pressing the button? That's the last lesson.",
+   "say": [
+    {
+     "who": "ngo",
+     "text": "They’re very GRATEFUL."
+    }
+   ]
+  }
+ ]
+}

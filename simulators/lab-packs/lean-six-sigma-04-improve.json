@@ -1,0 +1,287 @@
+{
+ "title": "Try It Small",
+ "skill": "Choosing an idea, mistake-proofing, fair tests, before and after, and standard work",
+ "minutes": 25,
+ "brief": "In September, the crews at Halfway Home Movers went to the wrong address 8 times in 200 jobs. Edith types the address while she’s on the phone. You’re going to fix it. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Big or small? Easy or hard?",
+   "prompt": "Put each idea in the right box.",
+   "points": 12,
+   "buckets": [
+    "Do it now (big, easy)",
+    "Plan it (big, hard)",
+    "No (small, hard)"
+   ],
+   "items": [
+    {
+     "text": "Send the customer a text with the address, and ask them to say yes",
+     "bucket": 0,
+     "why": "It’s free, and it catches nearly all of them."
+    },
+    {
+     "text": "The form only takes an address from the map list",
+     "bucket": 0,
+     "why": "It’s a setting, and a wrong street can’t be saved."
+    },
+    {
+     "text": "Connect the booking form to the truck’s GPS",
+     "bucket": 1,
+     "why": "It’d help a lot, and it needs somebody to build it."
+    },
+    {
+     "text": "Paint every truck the same blue",
+     "bucket": 2,
+     "why": "It’s a lot of work, and it doesn’t touch the cause."
+    },
+    {
+     "text": "Move the office closer to the customers",
+     "bucket": 2,
+     "why": "Very hard, and the address would still be typed wrong."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Up the ladder",
+   "prompt": "Put these fixes in order, from the weakest to the strongest.",
+   "points": 9,
+   "steps": [
+    "A sign on Edith’s desk: “Check the address!”",
+    "The address is shown in large letters before you save",
+    "The form turns red if the street isn’t on the map",
+    "The form won’t save unless the street’s on the map"
+   ],
+   "why": "At the top of the ladder, nobody has to remember anything."
+  },
+  {
+   "type": "choose",
+   "title": "A fair test",
+   "prompt": "You want to test the text message. Which test is the best?",
+   "points": 9,
+   "options": [
+    {
+     "text": "Edith’s three favorite customers, on a Tuesday.",
+     "best": false,
+     "feedback": "They’d say yes to anything."
+    },
+    {
+     "text": "All customers, for ever, from tomorrow.",
+     "best": false,
+     "feedback": "It isn’t a test. If it’s wrong, it’s wrong for everybody."
+    },
+    {
+     "text": "50 bookings in a row, and that includes a Saturday and the end of the month.",
+     "best": true,
+     "feedback": "It’s small, and it’s real."
+    },
+    {
+     "text": "Ask the crews if they like the idea.",
+     "best": false,
+     "feedback": "It’s kind. But it isn’t a test."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "What could go wrong?",
+   "prompt": "Score the text message before you start. Multiply the three scores for each one. Then use the rule of three.",
+   "points": 13,
+   "source": {
+    "title": "Three things that could go wrong",
+    "text": "Customer never answers the text: bad 5, often 6, hard to spot 2\nText goes to the wrong number: bad 7, often 2, hard to spot 8\nEdith forgets to send it: bad 5, often 4, hard to spot 7\n\nThe old rate of wrong addresses: 4%"
+   },
+   "fields": [
+    {
+     "label": "Never answers",
+     "kind": "number",
+     "accept": [
+      "60"
+     ],
+     "why": "5 × 6 × 2."
+    },
+    {
+     "label": "Wrong number",
+     "kind": "number",
+     "accept": [
+      "112"
+     ],
+     "why": "7 × 2 × 8."
+    },
+    {
+     "label": "Edith forgets",
+     "kind": "number",
+     "accept": [
+      "140"
+     ],
+     "why": "5 × 4 × 7. Look at this one first. Could the form send it by itself?"
+    },
+    {
+     "label": "Clean jobs you’d need, by the rule of three",
+     "kind": "number",
+     "accept": [
+      "75"
+     ],
+     "why": "3 ÷ 0.04."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Did it work?",
+   "prompt": "Work out the share, before and after.",
+   "points": 16,
+   "source": {
+    "title": "Wrong addresses",
+    "text": "BEFORE: September, 200 jobs, 8 wrong addresses\nAFTER: October, 150 jobs, 3 wrong addresses\nThe rule was the same: the truck went to a place that wasn’t the customer’s"
+   },
+   "fields": [
+    {
+     "label": "Before, in percent",
+     "kind": "number",
+     "accept": [
+      "4",
+      "4%"
+     ],
+     "why": "8 ÷ 200."
+    },
+    {
+     "label": "After, in percent",
+     "kind": "number",
+     "accept": [
+      "2",
+      "2%"
+     ],
+     "why": "3 ÷ 150."
+    },
+    {
+     "label": "If nothing had changed, how many would you expect in 150 jobs?",
+     "kind": "number",
+     "accept": [
+      "6"
+     ],
+     "why": "4% of 150."
+    },
+    {
+     "label": "How many jobs are in both months together?",
+     "kind": "number",
+     "accept": [
+      "350"
+     ],
+     "why": "200 + 150."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the new page",
+   "prompt": "This is the new page for taking an address. Mark every line that should be changed.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "Title: Taking an address. Written by Edith and Yara. October 5.",
+     "bad": false,
+     "why": "It says who, and when."
+    },
+    {
+     "text": "1. Be careful.",
+     "bad": true,
+     "why": "Nobody can DO that. Say what to do."
+    },
+    {
+     "text": "2. Pick the street from the list. If it isn’t there, ask for the zip code.",
+     "bad": false,
+     "why": "One action, and what to do if it doesn’t work."
+    },
+    {
+     "text": "3. Use your judgment about the rest.",
+     "bad": true,
+     "why": "The next person won’t know what that means."
+    },
+    {
+     "text": "4. Press “Send text”, and wait for the customer’s yes.",
+     "bad": false,
+     "why": "Clear."
+    },
+    {
+     "text": "This page must never be changed.",
+     "bad": true,
+     "why": "It’s the best way so far. It has to be able to change."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "What do you do next?",
+   "prompt": "Match each result to what you’d do next.",
+   "points": 9,
+   "pairs": [
+    {
+     "left": "It’s worse than before",
+     "right": "Go back to the old way today, and say why"
+    },
+    {
+     "left": "Nothing’s changed, and they did do it",
+     "right": "Look for a different cause"
+    },
+    {
+     "left": "Nothing’s changed, and nobody did it",
+     "right": "Ask what’s getting in their way"
+    },
+    {
+     "left": "It works, but calls take much longer",
+     "right": "Change it, and test again"
+    },
+    {
+     "left": "It works for Edith, and not for the others",
+     "right": "Find out what Edith does, and put it on the page"
+    }
+   ],
+   "why": "Every result tells you something, even the bad ones."
+  },
+  {
+   "type": "write",
+   "title": "Tell Frankie how it went",
+   "prompt": "Write to Frankie. Before the text message, 8 of 200 jobs went to the wrong address. After, it was 3 of 150. That’s from 4% to 2%. It’s good, but it’s early, so you want to count for one more month. Edith says that it adds one minute to each call. Be honest.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Gives before and after, as a share",
+     "points": 8,
+     "keywords": [
+      "4%",
+      "2%",
+      "8 of 200",
+      "3 of 150",
+      "8 of our 200",
+      "3 of our 150"
+     ]
+    },
+    {
+     "criterion": "Says that it’s early, and what’s next",
+     "points": 6,
+     "keywords": [
+      "early",
+      "one more month",
+      "another month",
+      "keep counting",
+      "november"
+     ]
+    },
+    {
+     "criterion": "Says what it costs, or what got harder",
+     "points": 6,
+     "keywords": [
+      "one minute",
+      "1 minute",
+      "edith"
+     ]
+    }
+   ],
+   "model": "Hi Frankie, the text message is looking good. Before, 8 of 200 jobs went to the wrong address, and that’s 4%. In October, it was 3 of 150, and that’s 2%. It’s early, and the numbers are small, so I’d like to keep counting for one more month before we say that it’s fixed. Edith says it adds one minute to each call. She thinks it’s worth it. Mia"
+  }
+ ],
+ "lesson": "lean-six-sigma-04-improve",
+ "pass": 80
+}
