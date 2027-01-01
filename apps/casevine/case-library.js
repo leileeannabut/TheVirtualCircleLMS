@@ -465,7 +465,7 @@
     // password, so the password manager shouldn't pair the two any more.
     // One being typed in (focused) is left alone. styles.css starts the tvcAutofill animation on
     // any autofilled box, which is how the page hears of it.
-    const SEARCHES = 'input[type="search"], .fdd-search, #case-logs-search, #ping-user-search';
+    const SEARCHES = 'input[type="search"], .fdd-search, #case-logs-search';
     document.addEventListener('animationstart', (e) => {
         const el = e.target;
         // (Chrome can keep what it filled in hidden from the page until you click or type: it's emptied either way)

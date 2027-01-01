@@ -44,7 +44,7 @@ const failures = []; const fail = (m) => failures.push(m);
 // The endpoints that take no session on purpose: signing in, signing out, the public status and the
 // calendar feeds a URL alone opens. Every other endpoint must go through requireSession, which is
 // where the account check lives — so a new one can't quietly skip it.
-const PUBLIC = new Set(['calendar-feed.js', 'export-trainees.js', 'login.js', 'logout.js', 'portal-login.js', 'register.js', 'site-config.js', 'state.js', 'status.js', 'training-calendar.js']);
+const PUBLIC = new Set(['calendar-feed.js', 'export-trainees.js', 'login.js', 'logout.js', 'portal-login.js', 'register.js', 'site-config.js', 'state.js', 'training-calendar.js']);
 
 (async () => {
     const utils = await import(pathToFileURL(path.join(ROOT, 'functions/_utils.js')).href);

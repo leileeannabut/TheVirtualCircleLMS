@@ -24,7 +24,6 @@ const LOCK_SECONDS = 90;
 // the Growth suite's own signing secret (one read), then every member's token is worked out here: a 500-member step must not
 // cost 500 reads of the secret.
 let keyOnce = null;
-export const _resetKey = () => { keyOnce = null; };   // (the checks)
 function circleKey(env) {
     if (!keyOnce) {
         keyOnce = unsubToken(env, { id: 'circle-key', email: 'the-circle' })

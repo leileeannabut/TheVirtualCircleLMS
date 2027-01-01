@@ -73,7 +73,7 @@ const traineeTicket = (o) => mint({ first: 'Tia', last: 'Trainee', b: 'B300926' 
     // Nothing may go out to the Portal while the CMS holds the secret.
     const realFetch = globalThis.fetch;
     let wentOut = 0;
-    globalThis.fetch = async (url, init) => { wentOut++; throw new Error('the CMS asked the Portal to check a ticket it can check itself: ' + url); };
+    globalThis.fetch = async (url, init) => { if (/\/api\/account-status$/.test(String(url))) throw new Error('offline'); /* asking if the account is still open is right (functions/_still.js); asking about the ticket is not */ wentOut++; throw new Error('the CMS asked the Portal to check a ticket it can check itself: ' + url); };
 
     /* ---------------- the API ---------------- */
     const post = async (ticket) => {
