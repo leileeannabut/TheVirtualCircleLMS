@@ -280,6 +280,7 @@
     .iq[hidden] { display: none; } .iq:hover { border-color: var(--tvc-blue, #2545d3); box-shadow: var(--sh-2, 0 8px 20px rgba(15, 27, 77, .14)); } .iq:focus-visible { outline: 3px solid #2545d3; outline-offset: 3px; }
     .iq i { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: #f5b915; color: #0f1b4d; } .iq i svg { width: 24px; height: 24px; margin: 0; }
     .iq > span { min-width: 0; } .iq b { display: block; font: 800 17px/1.2 var(--font-display, inherit); text-transform: capitalize; } .iq span span { display: block; margin-top: 3px; font-size: 14px; line-height: 1.35; color: var(--tvc-muted, #2b3561); }
+    .iq-circle { background: linear-gradient(180deg, #2c4379, #0f1b4d 60%); border-color: #0f1b4d; color: #fff; } .iq-circle:hover { border-color: #f5b915; } .iq-circle:focus-visible { outline-color: #f5b915; } .iq.iq-circle span span { color: #dbe2ff; }
     body.fd-new:not(.fd-all) .iq:not(#idx-room) { display: none; }   /* (a calm page until the first lesson is opened: front-desk.js) */
     @media (max-width: 900px) { .idx-hi { grid-template-columns: minmax(0, 1fr); } .idx-quick { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); } }
     .idx-user .pn-pill { font-size: 11.5px !important; padding: 5px 10px !important; }
@@ -904,6 +905,8 @@
             PortalNav.isMasterView() ? ['/visitors.html', 'chart', 'Visitors & Leads', 'Where visitors stop, and why'] : ['/core.html#members', 'users', 'Members', 'Accounts, access and grades']]
             : [['/simulators.html', 'sliders', 'Practice Tools', 'Calls, records, calendars and more'], ['/kb.html', 'slides', 'VAult', 'Look up how anything is done']];
         room.insertAdjacentHTML('afterend', cards.map(c => `<a class="iq" href="${c[0]}"><i aria-hidden="true">${PortalNav.icon(c[1])}</i><span><b>${escapeHtml(c[2])}</b><span>${c[3]}</span></span></a>`).join(''));
+        // 💛 trainees are invited to the free VA community (its own site, in a new tab)
+        if (!admin) room.insertAdjacentHTML('afterend', `<a class="iq iq-circle" id="idx-circle" href="https://thevirtualcircle.pages.dev/join" target="_blank" rel="noopener" title="The Virtual Circle VA community (opens in a new tab)"><i aria-hidden="true">${PortalNav.icon('users')}</i><span><b>Join The Virtual Circle</b><span>Meet other VAs, find jobs. It is free</span></span></a>`);
     }
     // 🧭 The one next step, in the banner, and how far each lesson has got (/api/my-path)
     let MY_PATH = {}, __pathReady = null;

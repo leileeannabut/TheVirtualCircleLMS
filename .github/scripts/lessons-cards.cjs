@@ -40,6 +40,7 @@ const server = http.createServer((q, s) => {
         ok(who + ': while it loads, only the loading line shows', String(await shown()) === 'idx-topics' && /^Loading/.test((await p.innerText('#idx-topics')).trim()), await shown()); go();
         await p.waitForSelector('.sc'); ok(who + ': then the welcome, the Suites and the tools, together', (await shown()).includes('idx-hi') && (await shown()).includes('idx-topics'), await shown());
         ok(who + ': the video is apart from the welcome, with shortcut cards under it', await p.locator('#idx-film .fd-film').count() === 1 && await p.locator('#idx-welcome .fd-film').count() === 0 && await p.locator('#idx-quick .iq').count() >= 3);
+        ok(who + ': a trainee is invited to the VA community, in a new tab, with nothing cut off', await p.$eval('#idx-circle', (a) => a.href === 'https://thevirtualcircle.pages.dev/join' && a.target === '_blank' && /noopener/.test(a.rel) && !!a.offsetParent && a.scrollWidth <= a.clientWidth + 1).catch(() => false));
         ok(who + ': titles have a capital on each word, and are extra bold', await p.$$eval('#idx-wrap h2, #idx-wrap h3, .sc-t b', (l) => l.every((e) => { const c = getComputedStyle(e); return c.textTransform === 'capitalize' && +c.fontWeight >= 800; })));
         await p.waitForTimeout(1200);
         const cards = await p.$$eval('.sc', (l) => l.map((c) => ({ open: c.getAttribute('aria-expanded'), cut: c.scrollWidth > c.clientWidth + 1 || c.scrollHeight > c.clientHeight + 1, h: c.offsetHeight, name: c.querySelector('b').textContent })));
