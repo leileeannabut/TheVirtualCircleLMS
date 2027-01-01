@@ -1,0 +1,241 @@
+{
+ "skill": "Reading a release, checks, closing statements, trust ledgers and closing a file",
+ "brief": "You’re the closing specialist. The client, Irene, has settled for $48,000. All figures are made up, and you work under the attorney.",
+ "tasks": [
+  {
+   "type": "spot",
+   "title": "Mark the release",
+   "prompt": "Irene’s crash was on February 8. She settled with one driver, for $48,000. Mark each line that the attorney has to see.",
+   "points": 16,
+   "segments": [
+    {
+     "text": "Releasor: Irene Moss. Accident: February 8",
+     "bad": false,
+     "why": "The facts are right."
+    },
+    {
+     "text": "“…releases Mr. Dell, and any and all other persons and insurers”",
+     "bad": true,
+     "why": "It may let go of her own insurance, or somebody else."
+    },
+    {
+     "text": "Amount: $48,000.00",
+     "bad": false,
+     "why": "It matches."
+    },
+    {
+     "text": "“Releasor’s attorneys shall indemnify Releasee for all liens”",
+     "bad": true,
+     "why": "The firm can’t promise that. Red flag."
+    },
+    {
+     "text": "“Payment within 20 days of the signed release”",
+     "bad": false,
+     "why": "That’s good. Put it in the calendar."
+    },
+    {
+     "text": "“Releasor shall dismiss the case within 3 days of signing”",
+     "bad": true,
+     "why": "It closes the case before the money’s come."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The third name",
+   "prompt": "Irene’s check is made out to her, the firm, “AND Lakeside Ortho”. Nobody at the firm knows that name. What’s first?",
+   "points": 10,
+   "options": [
+    {
+     "text": "Ask the insurer for the letter that it got from Lakeside",
+     "best": true,
+     "feedback": "It tells you who it is, and how much they want."
+    },
+    {
+     "text": "Sign for Lakeside, and put it in",
+     "best": false,
+     "feedback": "That’s forgery."
+    },
+    {
+     "text": "Send the check back, and ask for a new one",
+     "best": false,
+     "feedback": "Maybe later. First find out who it is."
+    },
+    {
+     "text": "Put it in with two signatures, and hope",
+     "best": false,
+     "feedback": "“AND” means that all three sign."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Places and bills",
+   "prompt": "Each record is in Irene’s file. Match it to the bill that you’d look for.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "ER visit",
+     "right": "The hospital, and a separate ER doctor"
+    },
+    {
+     "left": "MRI report",
+     "right": "The clinic with the machine, and the doctor who read it"
+    },
+    {
+     "left": "Ambulance sheet",
+     "right": "The ambulance company, or the city"
+    },
+    {
+     "left": "Operation note",
+     "right": "The surgeon, the hospital, and who put her to sleep"
+    }
+   ],
+   "why": "One visit can make two or three bills. A record with no bill is a bill that hasn’t come yet."
+  },
+  {
+   "type": "fields",
+   "title": "Irene’s statement",
+   "prompt": "Her agreement says: fee one third, worked out before the costs.",
+   "points": 16,
+   "source": {
+    "title": "The papers",
+    "text": "Settlement: $48,000\nCosts, 5 receipts: $1,300\nHospital, final letter: $7,400\nLakeside Ortho, final letter: $2,100\nSurgeon, final letter: $4,000"
+   },
+   "fields": [
+    {
+     "label": "Fee ($)",
+     "kind": "money",
+     "accept": [
+      "16000"
+     ],
+     "why": "$48,000 ÷ 3."
+    },
+    {
+     "label": "All the bills ($)",
+     "kind": "money",
+     "accept": [
+      "13500"
+     ],
+     "why": "$7,400 + $2,100 + $4,000."
+    },
+    {
+     "label": "To Irene ($)",
+     "kind": "money",
+     "accept": [
+      "17200"
+     ],
+     "why": "$48,000 − $16,000 − $1,300 − $13,500."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Her page in the trust account",
+   "prompt": "Put these in the order that they happen.",
+   "points": 12,
+   "steps": [
+    "The check’s read, copied and signed by everybody on it",
+    "It goes into the trust account",
+    "The bank clears it, by the firm’s rule",
+    "Irene signs the closing statement",
+    "The checks go out, each with its letter",
+    "Everybody’s cashed theirs, and the page says $0.00"
+   ],
+   "why": "In, cleared, signed, out, cashed, zero."
+  },
+  {
+   "type": "sort",
+   "title": "Fine, or stop?",
+   "prompt": "Sort each one.",
+   "points": 16,
+   "buckets": [
+    "Fine",
+    "Stop, and tell the attorney"
+   ],
+   "items": [
+    {
+     "text": "Holding $600 that Irene’s arguing about, and paying the rest",
+     "bucket": 0,
+     "why": "Only the part that’s argued about waits."
+    },
+    {
+     "text": "Borrowing from trust for the office rent, until Friday",
+     "bucket": 1,
+     "why": "Never. It’s other people’s money."
+    },
+    {
+     "text": "Paying on the day that the bank’s app shows the deposit",
+     "bucket": 1,
+     "why": "Shown isn’t cleared."
+    },
+    {
+     "text": "Writing each move in the ledger on the same day",
+     "bucket": 0,
+     "why": "That’s the rule."
+    },
+    {
+     "text": "A client’s page that says −$40",
+     "bucket": 1,
+     "why": "She’d be spending somebody else’s money."
+    },
+    {
+     "text": "Calling a clinic that hasn’t cashed its check",
+     "bucket": 0,
+     "why": "It may be lost."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Tell Irene",
+   "prompt": "Lakeside’s bill turned up late. They’ve agreed in writing to $2,100. Irene’s part goes from $19,300 to $17,200. Write to her, in four or five sentences.",
+   "points": 18,
+   "rubric": [
+    {
+     "criterion": "Who it is, and what for",
+     "points": 4,
+     "keywords": [
+      "lakeside",
+      "knee",
+      "treated",
+      "clinic",
+      "bill"
+     ]
+    },
+    {
+     "criterion": "The old number and the new one",
+     "points": 6,
+     "keywords": [
+      "19,300",
+      "17,200"
+     ]
+    },
+    {
+     "criterion": "The proof",
+     "points": 4,
+     "keywords": [
+      "letter",
+      "writing",
+      "attached"
+     ]
+    },
+    {
+     "criterion": "What’s next, and when",
+     "points": 4,
+     "keywords": [
+      "call",
+      "thursday",
+      "friday",
+      "sign"
+     ]
+    }
+   ],
+   "model": "Dear Irene, your part has changed, and I want you to hear it from me. Lakeside is the clinic that treated your knee, and its bill came late. It has agreed in writing to take $2,100, and the letter is attached. So your part goes from $19,300 to $17,200. I’ll call you on Thursday to go through the page before you sign."
+  }
+ ],
+ "title": "The Last Mile",
+ "minutes": 35,
+ "lesson": "settlement-negotiation-part-2",
+ "pass": 80
+}

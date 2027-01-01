@@ -1,14 +1,14 @@
 {
  "title": "ERISA and Government Liens",
  "skill": "Identifying ERISA plans, government liens and escalation",
- "minutes": 20,
+ "minutes": 30,
  "brief": "You negotiate liens at a PI firm. The attorney confirms which laws and plan terms apply.",
  "tasks": [
   {
    "type": "sort",
    "title": "ERISA clues",
    "prompt": "Sort each clue.",
-   "points": 14,
+   "points": 13,
    "buckets": [
     "Points to self-funded ERISA",
     "Points away from ERISA"
@@ -45,7 +45,7 @@
    "type": "match",
    "title": "Government plans",
    "prompt": "Match each plan.",
-   "points": 14,
+   "points": 13,
    "pairs": [
     {
      "left": "Medicare",
@@ -74,7 +74,7 @@
    "type": "order",
    "title": "Medicare steps",
    "prompt": "Put the steps in order.",
-   "points": 14,
+   "points": 13,
    "steps": [
     "Identify Medicare involvement",
     "Report the claim to the BCRC",
@@ -86,10 +86,47 @@
    "why": "The Medicare recovery process."
   },
   {
+   "type": "fields",
+   "title": "Medicare’s share of the fee",
+   "prompt": "The final demand is coming. Work out what it should say, in three steps.",
+   "points": 13,
+   "source": {
+    "title": "Mr. Hayes",
+    "text": "Settlement: $75,000\nFees and costs: $26,250\nMedicare’s list: $8,400\nTaken off, not from the crash: $2,410"
+   },
+   "fields": [
+    {
+     "label": "Medicare’s list, after the two lines ($)",
+     "kind": "money",
+     "accept": [
+      "5990"
+     ],
+     "why": "$8,400 − $2,410."
+    },
+    {
+     "label": "Fees and costs, as a percent of the settlement",
+     "accept": [
+      "35",
+      "35%"
+     ],
+     "why": "$26,250 ÷ $75,000."
+    },
+    {
+     "label": "What Medicare should ask for ($)",
+     "kind": "money",
+     "accept": [
+      "3893.50",
+      "3893.5"
+     ],
+     "why": "$5,990 − 35%."
+    }
+   ]
+  },
+  {
    "type": "order",
    "title": "ERISA escalation",
    "prompt": "The adjuster refuses any reduction. Put the escalation steps in order.",
-   "points": 14,
+   "points": 12,
    "steps": [
     "Ask for the plan language relied on",
     "Present the settlement and hardship facts in writing",
@@ -99,10 +136,38 @@
    "why": "Facts, then supervisor, then attorney."
   },
   {
+   "type": "choose",
+   "title": "The offer that leaves nothing",
+   "prompt": "The offer is $30,000. Fees and costs are $11,000. A self-funded plan has paid $21,500, and its papers say “first, and in full”. The client wants to say yes today. What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Show the attorney the sum now, with the plan’s page, before the client accepts",
+     "best": true,
+     "feedback": "Before he signs, the plan needs this settlement too. That’s the best time to ask for less."
+    },
+    {
+     "text": "Let him sign, and negotiate with the plan afterwards",
+     "best": false,
+     "feedback": "After he’s signed, it’s only a favor. And he may get $0."
+    },
+    {
+     "text": "Tell him that Texas law will protect him",
+     "best": false,
+     "feedback": "With a self-funded plan, it often won’t. And it isn’t yours to say."
+    },
+    {
+     "text": "Tell him to refuse the offer",
+     "best": false,
+     "feedback": "That’s his decision, with the attorney’s advice."
+    }
+   ]
+  },
+  {
    "type": "spot",
    "title": "VA charges",
    "prompt": "Injury: right knee from a 05/10/2026 crash. Mark every charge to dispute.",
-   "points": 14,
+   "points": 12,
    "segments": [
     {
      "text": "05/10/2026 · VA ER · right knee X-ray · $640",
@@ -130,7 +195,7 @@
    "type": "write",
    "title": "Lien summary line",
    "prompt": "Write the lien summary line for the Medicare lien.",
-   "points": 30,
+   "points": 12,
    "minWords": 25,
    "context": "Medicare conditional payments: $8,400. Two unrelated lines ($2,410 total) disputed on 03/04. Final demand requested; not yet received. Proof: conditional payment letter dated 02/20.",
    "model": "Medicare: conditional payments $8,400; two unrelated lines totaling $2,410 disputed 03/04; final demand requested, not yet received. Source: conditional payment letter dated 02/20. Hold funds until the final demand is paid.",

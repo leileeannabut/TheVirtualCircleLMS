@@ -1,0 +1,234 @@
+{
+ "skill": "Special cases: children, Medicare, long payouts, several clients, delays and hard calls",
+ "brief": "You’re the closing specialist. It’s Monday, and your desk is full of the cases that don’t go in a straight line. All of it’s made up, and you work under the attorney.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "Who can say yes?",
+   "prompt": "Match each client to the person whose yes counts.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Leo, 9, broke his wrist",
+     "right": "Often a judge, and not only his parents"
+    },
+    {
+     "left": "Mr. Abbott, who died in May",
+     "right": "The person that the court named for his estate"
+    },
+    {
+     "left": "Rita, 44, in good health",
+     "right": "Rita"
+    },
+    {
+     "left": "Mr. Cole, in a bankruptcy since April",
+     "right": "Maybe the bankruptcy trustee: ask the attorney"
+    }
+   ],
+   "why": "If the wrong person agrees, it isn’t an agreement."
+  },
+  {
+   "type": "spot",
+   "title": "Read the child’s papers",
+   "prompt": "The packet for Leo, 9, goes to the judge on Thursday. Mark everything that isn’t ready.",
+   "points": 16,
+   "segments": [
+    {
+     "text": "Summary on top, with page numbers",
+     "bad": false,
+     "why": "Good. The judge has 20 minutes."
+    },
+    {
+     "text": "Doctor’s letter: from 14 months ago",
+     "bad": true,
+     "why": "The judge will ask how he is NOW."
+    },
+    {
+     "text": "Health plan: final letter attached, $2,300",
+     "bad": false,
+     "why": "That’s done."
+    },
+    {
+     "text": "“The balance will be paid to the minor.”",
+     "bad": true,
+     "why": "Where? When? To whom?"
+    },
+    {
+     "text": "Fee and costs, with the agreement and 4 receipts",
+     "bad": false,
+     "why": "Good."
+    },
+    {
+     "text": "Plan for the money: “to be decided”",
+     "bad": true,
+     "why": "It’s the most important page in there."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "What’s left for Leo?",
+   "prompt": "Work it out, and then look at the plan.",
+   "points": 16,
+   "source": {
+    "title": "Leo’s numbers",
+    "text": "Settlement: $40,000\nFee, 25%: the judge agreed\nCosts: $700\nHealth plan: $2,300\nPlan: $6,000 at 18, 19, 20 and 21, and $12,000 at 25"
+   },
+   "fields": [
+    {
+     "label": "Fee ($)",
+     "kind": "money",
+     "accept": [
+      "10000"
+     ],
+     "why": "$40,000 × 25%."
+    },
+    {
+     "label": "For Leo today ($)",
+     "kind": "money",
+     "accept": [
+      "27000"
+     ],
+     "why": "$40,000 − $10,000 − $700 − $2,300."
+    },
+    {
+     "label": "What the plan pays in all ($)",
+     "kind": "money",
+     "accept": [
+      "36000"
+     ],
+     "why": "4 × $6,000 + $12,000."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "He changes his mind on Tuesday",
+   "prompt": "He’s signing the release on Thursday. He’d now like the money every month, for ten years. What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Tell the attorney today, before he signs",
+     "best": true,
+     "feedback": "It has to be set up before the release, and before the money’s paid."
+    },
+    {
+     "text": "Put the whole check in trust, and pay him monthly",
+     "best": false,
+     "feedback": "The firm isn’t a bank, and the tax benefit would usually be lost."
+    },
+    {
+     "text": "Tell him that it’s too late",
+     "best": false,
+     "feedback": "It isn’t. It’s Tuesday."
+    },
+    {
+     "text": "Let him sign, and ask afterwards",
+     "best": false,
+     "feedback": "Then it usually IS too late."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Can you say it?",
+   "prompt": "The same firm has three clients from one crash. Sort each sentence.",
+   "points": 12,
+   "buckets": [
+    "Fine to say",
+    "Don’t say it"
+   ],
+   "items": [
+    {
+     "text": "“I can’t talk about anybody else’s case. Shall we go through yours?”",
+     "bucket": 0,
+     "why": "It keeps the secret, and it helps him."
+    },
+    {
+     "text": "“She’s getting a bit more than you”",
+     "bucket": 1,
+     "why": "That’s her business."
+    },
+    {
+     "text": "“Two of you agree, so that’s settled”",
+     "bucket": 1,
+     "why": "Nobody can be outvoted."
+    },
+    {
+     "text": "“I’ll ask the attorney to talk to each of you about the offer”",
+     "bucket": 0,
+     "why": "One offer for several people has special rules."
+    },
+    {
+     "text": "“I won’t talk about your case to them, either”",
+     "bucket": 0,
+     "why": "It shows him that the rule protects him."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "The call to somebody who’s been waiting",
+   "prompt": "Put your five sentences in order.",
+   "points": 12,
+   "steps": [
+    "“I’m sorry. Nobody called you, and that was me.”",
+    "“You haven’t lost. The number’s the same.”",
+    "“The judge wants a better plan for when it’s paid.”",
+    "“We see him again on the 14th.”",
+    "“I’ll call you on Tuesday at four, even if there’s nothing new.”"
+   ],
+   "why": "Sorry, the answer, why, what’s next, and when you’ll call."
+  },
+  {
+   "type": "write",
+   "title": "The Friday message",
+   "prompt": "Mr. Olsen’s been waiting for Medicare’s final number since June 2. It usually takes some weeks. You’ve called them today. You don’t need anything from him. Write his Friday message, in four or five sentences.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Where we are, in plain words",
+     "points": 5,
+     "keywords": [
+      "settled",
+      "trust",
+      "safe",
+      "money"
+     ]
+    },
+    {
+     "criterion": "What we’re waiting for, and since when",
+     "points": 6,
+     "keywords": [
+      "medicare",
+      "june 2",
+      "final"
+     ]
+    },
+    {
+     "criterion": "What’s next",
+     "points": 5,
+     "keywords": [
+      "when",
+      "then",
+      "pay",
+      "call"
+     ]
+    },
+    {
+     "criterion": "What you need from him, and when you’ll write again",
+     "points": 4,
+     "keywords": [
+      "nothing",
+      "friday"
+     ]
+    }
+   ],
+   "model": "Hi Mr. Olsen, here’s your Friday update. Your case has settled, and your money is safe in the trust account. We’ve been waiting for Medicare’s final number since June 2, and I called them again today. When it comes, we pay them, and then we can pay you. I need nothing from you this week, and I’ll write again next Friday, even if nothing’s changed."
+  }
+ ],
+ "title": "The Cases That Don’t Go Straight",
+ "minutes": 35,
+ "lesson": "settlement-negotiation-part-3",
+ "pass": 80
+}

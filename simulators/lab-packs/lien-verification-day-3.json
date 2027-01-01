@@ -1,14 +1,14 @@
 {
  "title": "Duplicates and ChartSwap",
  "skill": "Lienholders, duplicate liens and ChartSwap requests",
- "minutes": 15,
- "brief": "You verify liens for Jane Rivera (DOL 09/03/2026). Several entities have sent lien notices.",
+ "minutes": 30,
+ "brief": "You verify liens for Jane Rivera (accident 09/03/2026). Several offices have written to you. It’s March 2027. All names and figures are made up.",
  "tasks": [
   {
    "type": "match",
    "title": "Lienholders",
    "prompt": "Match each lienholder to its typical claim.",
-   "points": 16,
+   "points": 13,
    "pairs": [
     {
      "left": "Hospital",
@@ -37,7 +37,7 @@
    "type": "spot",
    "title": "Spot the duplicate",
    "prompt": "Mark the entries that may be the same debt twice.",
-   "points": 20,
+   "points": 13,
    "segments": [
     {
      "text": "Core PT · DOS 09/08 to 11/24/2026 · $3,100",
@@ -62,10 +62,45 @@
    ]
   },
   {
+   "type": "fields",
+   "title": "Find the line that’s different",
+   "prompt": "Two offices want money for the same months. Compare their lists.",
+   "points": 13,
+   "source": {
+    "title": "Side by side",
+    "text": "Clinic: September $1,250 · October $1,000 · November $850 · Total $3,100\nCompany: September $1,250 · October $1,000 · November $400 · Total $2,650\nNote from the clinic: “Patient paid us in December. Not yet posted.”"
+   },
+   "fields": [
+    {
+     "label": "Which month is different?",
+     "accept": [
+      "November"
+     ],
+     "why": "$850 and $400."
+    },
+    {
+     "label": "How much did the patient pay? ($)",
+     "kind": "money",
+     "accept": [
+      "450"
+     ],
+     "why": "$850 − $400."
+    },
+    {
+     "label": "The right balance ($)",
+     "kind": "money",
+     "accept": [
+      "2650"
+     ],
+     "why": "It’s one debt, after the payment."
+    }
+   ]
+  },
+  {
    "type": "order",
    "title": "Duplicate check",
    "prompt": "Put the steps in order.",
-   "points": 20,
+   "points": 13,
    "steps": [
     "Compare provider, dates and amounts across lien notices",
     "Call the original provider to ask whether the account was sold or assigned",
@@ -79,7 +114,7 @@
    "type": "order",
    "title": "ChartSwap request",
    "prompt": "Put the ChartSwap steps in order.",
-   "points": 20,
+   "points": 12,
    "steps": [
     "Sign in to ChartSwap",
     "Start a new request and identify the provider",
@@ -91,10 +126,48 @@
    "why": "The ChartSwap request flow."
   },
   {
+   "type": "spot",
+   "title": "The last page",
+   "prompt": "The checks go out tomorrow. Mark every line that isn’t ready.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "Advanced Imaging · $2,400.00 · letter 03/19/2027, signed",
+     "bad": false,
+     "why": "A number, a date, a name."
+    },
+    {
+     "text": "Metro ER · $0.00 · paid by health plan · plan not asked about repayment",
+     "bad": true,
+     "why": "Ask the plan, and add its own line."
+    },
+    {
+     "text": "Pike Recovery (was Metro EMS) · $1,223.21 · letter 03/15/2027",
+     "bad": false,
+     "why": "One debt, and today’s holder."
+    },
+    {
+     "text": "Therapy funding · $2,650.00 · “good through 03/20/2027”",
+     "bad": true,
+     "why": "It’s the 25th. Ask for a new one."
+    },
+    {
+     "text": "Pain Center · $1,450.00 · “told by phone”",
+     "bad": true,
+     "why": "Get it in writing."
+    },
+    {
+     "text": "Two lines for the same Core PT visits",
+     "bad": true,
+     "why": "One debt, one line."
+    }
+   ]
+  },
+  {
    "type": "choose",
    "title": "Who gets paid?",
-   "prompt": "Core PT confirms in writing that it sold Jane's account to MedRecovery Funding on 12/15/2026.",
-   "points": 24,
+   "prompt": "Core PT confirmed $3,100 on 03/17/2027. Then it confirms in writing that it sold Jane's account to MedRecovery Funding on 03/19/2027. Money goes out on 03/26/2027.",
+   "points": 12,
    "options": [
     {
      "text": "Pay MedRecovery Funding the verified balance, once, and note the assignment in the file",
@@ -117,6 +190,56 @@
      "feedback": "The debt still has to be resolved."
     }
    ]
+  },
+  {
+   "type": "write",
+   "title": "Ask who holds it",
+   "prompt": "Write to Core PT’s billing office. Two offices want $3,100 for Jane Rivera’s visits from 09/08 to 11/24/2026. Find out who should be paid. Don’t accuse anybody.",
+   "points": 12,
+   "rubric": [
+    {
+     "criterion": "Says what you see: two offices, the same visits",
+     "points": 5,
+     "keywords": [
+      "two",
+      "both",
+      "same",
+      "also"
+     ]
+    },
+    {
+     "criterion": "Asks if it was sold, to whom and when",
+     "points": 6,
+     "keywords": [
+      "sold",
+      "sell",
+      "assign",
+      "transfer"
+     ]
+    },
+    {
+     "criterion": "Asks for the signed proof",
+     "points": 5,
+     "keywords": [
+      "proof",
+      "copy",
+      "signed",
+      "assignment",
+      "in writing"
+     ]
+    },
+    {
+     "criterion": "Gives a date to answer by",
+     "points": 4,
+     "keywords": [
+      "thursday",
+      "friday",
+      "this week",
+      "answer by"
+     ]
+    }
+   ],
+   "model": "Hello, we represent Jane Rivera, DOB 04/12/1988. We’ve had two letters asking for $3,100 for the same visits, 09/08 to 11/24/2026: one from you, and one from MedRecovery Funding. Did you sell or assign this account? If so, to whom, and on what date? Please send us a copy of the signed assignment, and tell us in writing who should be paid. We’d like to pay the right office this week, so could you answer by Thursday? Thank you."
   }
  ],
  "lesson": "lien-balance-verification-day-3",

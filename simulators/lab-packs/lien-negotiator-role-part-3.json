@@ -1,0 +1,240 @@
+{
+ "skill": "Sharing a small settlement fairly, checking hospital liens, answering a no, tracking",
+ "brief": "You’re the lien negotiator. The client, Ray, has a small settlement, and there isn’t enough for everybody. All figures are made up, and the attorney approves every agreement.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "How much is in the pot?",
+   "prompt": "Work out what there is to share.",
+   "points": 14,
+   "source": {
+    "title": "Ray’s case",
+    "text": "Settlement: $45,000 (policy limit)\nFee: one third\nCosts: $1,200\nBills: hospital $22,000 · surgeon $12,000 · therapy $6,000"
+   },
+   "fields": [
+    {
+     "label": "Fee ($)",
+     "kind": "money",
+     "accept": [
+      "15000"
+     ],
+     "why": "$45,000 ÷ 3."
+    },
+    {
+     "label": "What’s in the pot ($)",
+     "kind": "money",
+     "accept": [
+      "28800"
+     ],
+     "why": "$45,000 − $15,000 − $1,200."
+    },
+    {
+     "label": "All the bills together ($)",
+     "kind": "money",
+     "accept": [
+      "40000"
+     ],
+     "why": "$22,000 + $12,000 + $6,000."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Share it out",
+   "prompt": "The attorney and Ray have agreed: $8,800 for Ray, and $20,000 for the bills. Everybody gets the same percent.",
+   "points": 16,
+   "source": {
+    "title": "The bills",
+    "text": "For the bills: $20,000\nAll the bills: $40,000\nHospital $22,000 · surgeon $12,000 · therapy $6,000"
+   },
+   "fields": [
+    {
+     "label": "Everybody’s percent",
+     "accept": [
+      "50",
+      "50%"
+     ],
+     "why": "$20,000 ÷ $40,000."
+    },
+    {
+     "label": "Hospital ($)",
+     "kind": "money",
+     "accept": [
+      "11000"
+     ],
+     "why": "$22,000 × 50%."
+    },
+    {
+     "label": "Surgeon ($)",
+     "kind": "money",
+     "accept": [
+      "6000"
+     ],
+     "why": "$12,000 × 50%."
+    },
+    {
+     "label": "Therapy ($)",
+     "kind": "money",
+     "accept": [
+      "3000"
+     ],
+     "why": "$6,000 × 50%."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the hospital’s lien",
+   "prompt": "Ray was hit on March 3, and hurt his shoulder. Mark everything that you’d show the attorney.",
+   "points": 16,
+   "segments": [
+    {
+     "text": "Arrived at the hospital on March 3, at 7:40 PM",
+     "bad": false,
+     "why": "The same day."
+    },
+    {
+     "text": "Lien filed at the county on June 20. The insurer paid on June 2",
+     "bad": true,
+     "why": "It was filed after the money was paid. The attorney needs to see that."
+    },
+    {
+     "text": "Name on the lien: Raymond Cole, March 3",
+     "bad": false,
+     "why": "It’s him, and it’s the right day."
+    },
+    {
+     "text": "Line 9: shoulder X-ray, $480",
+     "bad": false,
+     "why": "That’s the injury."
+    },
+    {
+     "text": "Line 17: pregnancy test, $95",
+     "bad": true,
+     "why": "Somebody else’s line, or a wrong code."
+    },
+    {
+     "text": "Line 22: shoulder X-ray, $480, same minute as line 9",
+     "bad": true,
+     "why": "It looks like it’s in there twice."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "What kind of no is it?",
+   "prompt": "Match what they say to what it means.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "“What are the others getting?”",
+     "right": "It’s about being fair: show the page"
+    },
+    {
+     "left": "“I can only do 10 percent”",
+     "right": "The wrong person: who signs?"
+    },
+    {
+     "left": "“Everybody says there’s no money”",
+     "right": "They don’t believe it: send proof"
+    },
+    {
+     "left": "“Call me after the 1st”",
+     "right": "Not now: get a day and a time"
+    }
+   ],
+   "why": "Different kinds of no need different answers. More money only helps with one of them."
+  },
+  {
+   "type": "choose",
+   "title": "One of them wants more",
+   "prompt": "You’ve told three providers, “Everybody gets 50 percent.” The therapist will only take 60. What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Tell the attorney, and if it’s agreed, change the page for everybody to see",
+     "best": true,
+     "feedback": "It may still be worth it. But the page has to be true."
+    },
+    {
+     "text": "Say yes, and don’t mention it",
+     "best": false,
+     "feedback": "Then there’s a sentence with the firm’s name on it that isn’t true."
+    },
+    {
+     "text": "Tell the therapist that nobody else complained",
+     "best": false,
+     "feedback": "It’s a bit of pressure, and it doesn’t answer anything."
+    },
+    {
+     "text": "Take the extra from the surgeon’s share, quietly",
+     "best": false,
+     "feedback": "He agreed to 50, and so does his letter."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "The last check",
+   "prompt": "Every yes is in. Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Check each letter: in full, signed, right account",
+    "Check that none of them has run out",
+    "Add up the page: it makes the whole settlement",
+    "The client sees it, and signs",
+    "The attorney says go",
+    "Pay everybody on the same day"
+   ],
+   "why": "Papers, then dates, then math, then people, then money."
+  },
+  {
+   "type": "write",
+   "title": "Answer the hospital",
+   "prompt": "The hospital asks, “What’s everybody else getting?” Ray and the attorney have said that you can share the page. Write back, in four or five sentences.",
+   "points": 18,
+   "rubric": [
+    {
+     "criterion": "Everybody gets the same share",
+     "points": 6,
+     "keywords": [
+      "same",
+      "every",
+      "50"
+     ]
+    },
+    {
+     "criterion": "The settlement, and what’s left for bills",
+     "points": 4,
+     "keywords": [
+      "45,000",
+      "20,000"
+     ]
+    },
+    {
+     "criterion": "The hospital’s number, in full",
+     "points": 5,
+     "keywords": [
+      "11,000",
+      "full"
+     ]
+    },
+    {
+     "criterion": "The page, and a clear question",
+     "points": 3,
+     "keywords": [
+      "attached",
+      "page",
+      "accept",
+      "would you"
+     ]
+    }
+   ],
+   "model": "Thank you for asking. Every provider is getting the same share, 50 percent of what it’s owed. The case settled for the policy limit of $45,000, and $20,000 is left for all the bills. For the hospital, that’s $11,000. The page is attached, with no names on it. Would you accept $11,000 as payment in full?"
+  }
+ ],
+ "title": "Share Out a Small Settlement",
+ "minutes": 30,
+ "lesson": "lien-negotiator-role-part-3",
+ "pass": 80
+}

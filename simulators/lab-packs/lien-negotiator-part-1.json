@@ -1,14 +1,14 @@
 {
  "title": "Find and Negotiate Liens",
  "skill": "Lien discovery, negotiation steps and provider reductions",
- "minutes": 20,
- "brief": "You're the lien negotiator on Jane Rivera's case. Settlement: $40,000 (policy limits). Figures are examples; the attorney approves every agreement.",
+ "minutes": 30,
+ "brief": "You’re the lien negotiator on Walter’s case. He’s the baker whose van was hit. Settlement: $40,000 (policy limits). All figures are made up. The attorney approves every agreement.",
  "tasks": [
   {
    "type": "match",
    "title": "Who recovers what?",
    "prompt": "Match each lienholder.",
-   "points": 14,
+   "points": 13,
    "pairs": [
     {
      "left": "Health insurer",
@@ -37,7 +37,7 @@
    "type": "sort",
    "title": "Audit findings",
    "prompt": "Sort each finding.",
-   "points": 14,
+   "points": 13,
    "buckets": [
     "Possible lien: add to tracker",
     "Not a lien"
@@ -74,7 +74,7 @@
    "type": "order",
    "title": "Negotiation steps",
    "prompt": "Put the steps in order.",
-   "points": 14,
+   "points": 13,
    "steps": [
     "Identify every third-party payor and lienholder",
     "Get verified, itemized balances",
@@ -88,21 +88,37 @@
   },
   {
    "type": "fields",
-   "title": "The offer",
-   "prompt": "Work out an offer at 60% of the balance.",
-   "points": 14,
+   "title": "The fair number",
+   "prompt": "Core PT’s bill, and what you found when you called three clinics. Work out what Dana asked for.",
+   "points": 13,
    "source": {
-    "title": "Core PT",
-    "text": "LOP balance: $6,720"
+    "title": "Your notes",
+    "text": "Core PT: 24 visits at $280 each\nCash prices nearby: $110, $125, $140\nDana: “They waited a year. Ask for $168 a visit.”"
    },
    "fields": [
     {
-     "label": "Offer ($)",
+     "label": "The bill ($)",
+     "kind": "money",
+     "accept": [
+      "6720"
+     ],
+     "why": "24 × $280."
+    },
+    {
+     "label": "What you’ll ask for ($)",
      "kind": "money",
      "accept": [
       "4032"
      ],
-     "why": "$6,720 × 60%."
+     "why": "24 × $168."
+    },
+    {
+     "label": "As a percent of the bill",
+     "accept": [
+      "60",
+      "60%"
+     ],
+     "why": "$4,032 ÷ $6,720."
     }
    ]
   },
@@ -110,7 +126,7 @@
    "type": "choose",
    "title": "The counteroffer",
    "prompt": "Core PT replies: \"We'll accept $5,000.\"",
-   "points": 14,
+   "points": 12,
    "options": [
     {
      "text": "Thank them and say you'll confirm with the attorney, then bring it to the attorney",
@@ -135,13 +151,87 @@
    ]
   },
   {
+   "type": "spot",
+   "title": "Read the letter",
+   "prompt": "Marcy’s letter has come. Mark everything that has to be fixed before anybody pays.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "“Patient: Walter. Dates of service: April 14 to September 2.”",
+     "bad": false,
+     "why": "It’s him, and it’s all the visits."
+    },
+    {
+     "text": "“We agree to accept $4,032.00.”",
+     "bad": false,
+     "why": "It’s the number that you agreed."
+    },
+    {
+     "text": "“…as a payment on the account.”",
+     "bad": true,
+     "why": "It has to say “in full satisfaction” or “paid in full”."
+    },
+    {
+     "text": "“Balance due: $6,720.00”",
+     "bad": true,
+     "why": "The old number is still at the bottom. Ask for a corrected letter."
+    },
+    {
+     "text": "“Payment must arrive within 30 days.”",
+     "bad": false,
+     "why": "That’s fine. Put the date in the calendar today."
+    },
+    {
+     "text": "No signature, and no date",
+     "bad": true,
+     "why": "Somebody has to sign it."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Walter’s net sheet",
+   "prompt": "The corrected letter is here. Do the whole sheet again.",
+   "points": 12,
+   "source": {
+    "title": "The numbers",
+    "text": "Settlement: $40,000\nFees and costs: $14,000\nHealth plan: $5,700\nFunding company: $2,500\nGeorge Fenwick: $1,000\nCore PT: $4,032 (was $6,720)"
+   },
+   "fields": [
+    {
+     "label": "All the liens together ($)",
+     "kind": "money",
+     "accept": [
+      "13232"
+     ],
+     "why": "$5,700 + $2,500 + $1,000 + $4,032."
+    },
+    {
+     "label": "Walter takes home ($)",
+     "kind": "money",
+     "accept": [
+      "12768"
+     ],
+     "why": "$40,000 − $14,000 − $13,232."
+    },
+    {
+     "label": "How much more than before? ($)",
+     "kind": "money",
+     "accept": [
+      "2688"
+     ],
+     "why": "$6,720 − $4,032."
+    }
+   ]
+  },
+  {
    "type": "write",
    "title": "Request a reduction",
    "prompt": "Write the core of the reduction request to Core PT.",
-   "points": 30,
+   "points": 12,
    "minWords": 40,
-   "context": "Patient Jane Rivera. LOP balance $6,720. Case settled for $40,000 policy limits; fees and costs $14,000; other liens $9,200. Ask them to accept $4,032 in full satisfaction, paid within 10 days of agreement. Thank them for treating Jane.",
-   "model": "Thank you for the care you provided to our client, Jane Rivera. Her case has resolved for the $40,000 policy limits, with $14,000 in fees and costs and $9,200 in other liens. Given the limited recovery, would you accept $4,032 in full satisfaction of the $6,720 balance? We can pay within 10 days of your written agreement.",
+   "context": "Patient: Walter, our client. LOP balance $6,720. Case settled for $40,000 policy limits; fees and costs $14,000; other liens $9,200. Ask them to accept $4,032 in full satisfaction, paid within 10 days of agreement. Thank them for treating Walter.",
+   "model": "Thank you for the care you provided to our client, Walter. His case has resolved for the $40,000 policy limits, with $14,000 in fees and costs and $9,200 in other liens. Given the limited recovery, would you accept $4,032 in full satisfaction of the $6,720 balance? We can pay within 10 days of your written agreement.",
    "rubric": [
     {
      "criterion": "Thanks the provider",

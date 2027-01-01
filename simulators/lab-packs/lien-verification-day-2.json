@@ -1,14 +1,14 @@
 {
  "title": "Track and Confirm",
  "skill": "ROIs, the verification process, trackers and final ledgers",
- "minutes": 15,
- "brief": "You verify lien balances for Jane Rivera (DOB 04/12/1988). Today is 03/18/2026.",
+ "minutes": 30,
+ "brief": "You verify lien balances for Jane Rivera (DOB 04/12/1988, accident 09/03/2026). Today is 03/18/2027. All names and figures are made up.",
  "tasks": [
   {
    "type": "spot",
    "title": "Check the ROI",
    "prompt": "Mark every problem.",
-   "points": 20,
+   "points": 13,
    "segments": [
     {
      "text": "Patient: Jane M. Rivera · DOB 04/12/1988",
@@ -26,6 +26,11 @@
      "why": "Complete."
     },
     {
+     "text": "This authorization ends on 12/31/2026",
+     "bad": true,
+     "why": "It’s March 2027. It’s already over."
+    },
+    {
      "text": "Signature: blank",
      "bad": true,
      "why": "Must be signed by the client."
@@ -41,7 +46,7 @@
    "type": "order",
    "title": "Process flow",
    "prompt": "Put the steps in order.",
-   "points": 20,
+   "points": 13,
    "steps": [
     "Pull the provider's contact details from the CMS",
     "Generate the verification letter from the template and update it",
@@ -56,7 +61,7 @@
    "type": "fields",
    "title": "Read the tracker",
    "prompt": "Answer from the tracker.",
-   "points": 20,
+   "points": 13,
    "source": {
     "title": "Tracker",
     "text": "Metro EMS · confirmed $0.00 on 03/10\nCore PT · confirmed $3,100.00 on 03/17\nAdvanced Imaging · requested 03/02, followed up 03/09 · pending\nPain Center · confirmed $1,450.00 on 03/12"
@@ -83,44 +88,160 @@
    "type": "fields",
    "title": "Name the file",
    "prompt": "Use Client_Provider_BalanceVerification_YYYY-MM-DD.",
-   "points": 15,
+   "points": 13,
    "fields": [
     {
-     "label": "Core PT confirmation received 2026-03-17",
+     "label": "Core PT confirmation received 2027-03-17",
      "accept": [
-      "Rivera_CorePT_BalanceVerification_2026-03-17"
+      "Rivera_CorePT_BalanceVerification_2027-03-17"
      ],
      "why": "Client, provider, type, date."
     }
    ]
   },
   {
-   "type": "choose",
-   "title": "A $0 balance",
-   "prompt": "Metro EMS tells you on the phone that Jane's balance is $0.",
-   "points": 25,
-   "options": [
+   "type": "fields",
+   "title": "Read the ledger",
+   "prompt": "Check the clinic’s sum, and add what the client tells you.",
+   "points": 12,
+   "source": {
+    "title": "Ledger and the client’s email",
+    "text": "Charges: $5,200.00\nInsurance payments: $1,850.00\nAdjustments: $1,600.00\nBalance: $1,750.00\n\nClient: “I paid $25 at the desk ten times. Here are the receipts.”"
+   },
+   "fields": [
     {
-     "text": "Note the call, then ask for a written confirmation of the $0 balance and save it",
-     "best": true,
-     "feedback": "Phone confirmations still need written proof."
+     "label": "Payments that are missing from the ledger ($)",
+     "kind": "money",
+     "accept": [
+      "250"
+     ],
+     "why": "10 × $25."
     },
     {
-     "text": "Mark it done; it's zero",
-     "best": false,
-     "feedback": "Without proof, a bill can reappear later."
-    },
-    {
-     "text": "Remove the provider from the tracker",
-     "best": false,
-     "feedback": "Keep the record of the confirmation."
-    },
-    {
-     "text": "Ask the client",
-     "best": false,
-     "feedback": "The provider confirms balances."
+     "label": "What the balance should be ($)",
+     "kind": "money",
+     "accept": [
+      "1500"
+     ],
+     "why": "$1,750 − $250."
     }
    ]
+  },
+  {
+   "type": "choose",
+   "title": "The collector on the phone",
+   "prompt": "A man says that he’s from a recovery company, and that Jane owes $1,223.21. He wants a card number today. What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Be polite, take his details, find the company’s number yourself, and ask for it in writing. Tell the attorney today",
+     "best": true,
+     "feedback": "He may be right. You still need the paper, and there’s a time limit to dispute it."
+    },
+    {
+     "text": "Hang up. They’re all thieves",
+     "best": false,
+     "feedback": "If he’s real, the debt’s still there, and you’ve lost the trail."
+    },
+    {
+     "text": "Pay it, so that he stops calling",
+     "best": false,
+     "feedback": "Nobody pays from a phone call."
+    },
+    {
+     "text": "Give him Jane’s number, so they can sort it out",
+     "best": false,
+     "feedback": "He should talk to her attorney’s office."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "What does the zero mean?",
+   "prompt": "Four letters say $0. Sort each one by what really happened.",
+   "points": 12,
+   "buckets": [
+    "Paid",
+    "Moved to somebody else",
+    "You can’t tell yet"
+   ],
+   "items": [
+    {
+     "text": "“$0.00. Health plan payment posted 10/21/2026.”",
+     "bucket": 0,
+     "why": "It says who paid, and when. Now ask if the plan wants it back."
+    },
+    {
+     "text": "“$0.00. Status: transferred.”",
+     "bucket": 1,
+     "why": "Ask who has it now."
+    },
+    {
+     "text": "“$0.00.” Signed and dated, nothing else",
+     "bucket": 2,
+     "why": "Ask: paid or moved?"
+    },
+    {
+     "text": "“$0.00. Placed with an agency on 01/08/2027.”",
+     "bucket": 1,
+     "why": "Get the agency’s name and number."
+    },
+    {
+     "text": "“No balance at this office.”",
+     "bucket": 2,
+     "why": "At THIS office. So is there another one?"
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "The email after the call",
+   "prompt": "You’ve just spoken to Ray in billing at Metro EMS. He says that Jane Rivera’s balance is $0. Write the email that turns it into proof. Ask the question from this lesson.",
+   "points": 12,
+   "rubric": [
+    {
+     "criterion": "Says when you spoke, and to whom",
+     "points": 5,
+     "keywords": [
+      "today",
+      "call",
+      "spoke",
+      "spoken",
+      "ray"
+     ]
+    },
+    {
+     "criterion": "Names the client and the amount",
+     "points": 5,
+     "keywords": [
+      "rivera",
+      "jane",
+      "$0",
+      "zero"
+     ]
+    },
+    {
+     "criterion": "Asks if it was paid or moved",
+     "points": 6,
+     "keywords": [
+      "paid",
+      "transferred",
+      "moved",
+      "another company"
+     ]
+    },
+    {
+     "criterion": "Asks for a written answer",
+     "points": 4,
+     "keywords": [
+      "reply",
+      "confirm",
+      "writing",
+      "write back"
+     ]
+    }
+   ],
+   "model": "Hi Ray, thank you for speaking with me on the phone today. You told me that the balance for Jane Rivera (DOB 04/12/1988, accident 09/03/2026) is $0. Could you reply to confirm that in writing, and tell me if it was paid, or if it was transferred to another company? If it moved, please send me the name and the date. I’ll call on Friday if I haven’t heard from you. Thank you!"
   }
  ],
  "lesson": "medical-lien-balance-verification-day-2",

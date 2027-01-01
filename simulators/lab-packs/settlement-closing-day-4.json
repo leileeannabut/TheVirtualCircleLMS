@@ -1,14 +1,61 @@
 {
  "title": "Close the Settlement",
  "skill": "Closing steps, liens, releases, net sheets and ethics",
- "minutes": 20,
- "brief": "You're the closing specialist on John Doe's case: $40,000 settlement, one-third fee. Figures are examples; you work under attorney supervision.",
+ "minutes": 30,
+ "brief": "You’re the closing specialist on Mr. Reyes’s case: a $40,000 settlement, and a one-third fee. All figures are made up, and you work under the attorney.",
  "tasks": [
+  {
+   "type": "write",
+   "title": "The offer note",
+   "prompt": "An offer has just come in. Tell the attorney, Dana, in four or five sentences.",
+   "points": 13,
+   "rubric": [
+    {
+     "criterion": "Who, how much, and by when",
+     "points": 8,
+     "keywords": [
+      "atlas",
+      "40,000",
+      "20"
+     ]
+    },
+    {
+     "criterion": "What he’d take home, as an estimate",
+     "points": 8,
+     "keywords": [
+      "15,940",
+      "estimate"
+     ]
+    },
+    {
+     "criterion": "What isn’t final yet",
+     "points": 7,
+     "keywords": [
+      "bills",
+      "final",
+      "reduc",
+      "liens"
+     ]
+    },
+    {
+     "criterion": "You haven’t answered them",
+     "points": 7,
+     "keywords": [
+      "replied",
+      "answered",
+      "haven"
+     ]
+    }
+   ],
+   "model": "Hi Dana, Atlas Mutual has offered $40,000 by email today, and they’d like an answer by March 20. My estimate is that Mr. Reyes would take home $15,940, after the fee, the costs and $10,000 in bills. The bills aren’t final, and I haven’t asked anybody for reductions yet. I haven’t replied to them. When would you like to call him?",
+   "minWords": 35,
+   "context": "Atlas Mutual (Mr. Tran’s insurer) emailed at 4:10 PM: $40,000, answer wanted by March 20. Fee $13,333.33. Costs $726.67. Bills $10,000, not final. Nobody has asked for reductions. You haven’t replied."
+  },
   {
    "type": "order",
    "title": "Settled to disbursed",
    "prompt": "Put the steps in order.",
-   "points": 14,
+   "points": 13,
    "steps": [
     "Acceptance confirmed in writing",
     "Release reviewed with the client and signed",
@@ -54,29 +101,39 @@
   },
   {
    "type": "fields",
-   "title": "Pro-rata reduction",
-   "prompt": "Work it out.",
-   "points": 16,
+   "title": "The math for the chiropractor",
+   "prompt": "Work out the pro-rata ask: the bill, less its share of what it cost to get the money.",
+   "points": 13,
    "source": {
-    "title": "Example",
-    "text": "Gross settlement: $25,000\nFees and costs: $8,750 (35%)\nLien: $6,000"
+    "title": "Mr. Reyes",
+    "text": "Settlement: $40,000\nFee: $13,333.33\nCosts: $726.67\nChiropractor’s bill: $3,600"
    },
    "fields": [
     {
-     "label": "Reduction (35% of the lien) ($)",
+     "label": "Fee and costs together ($)",
      "kind": "money",
      "accept": [
-      "2100"
+      "14060"
      ],
-     "why": "$6,000 × 35%."
+     "why": "$13,333.33 + $726.67. That’s 35.15% of $40,000."
     },
     {
-     "label": "Reduced lien ($)",
+     "label": "The chiropractor’s share ($)",
      "kind": "money",
      "accept": [
-      "3900"
+      "1265.40",
+      "1265.4"
      ],
-     "why": "$6,000 − $2,100."
+     "why": "$3,600 × 35.15%."
+    },
+    {
+     "label": "What you ask for ($)",
+     "kind": "money",
+     "accept": [
+      "2334.60",
+      "2334.6"
+     ],
+     "why": "$3,600 − $1,265.40."
     }
    ]
   },
@@ -84,7 +141,7 @@
    "type": "spot",
    "title": "Release review",
    "prompt": "Mark every point to flag for the attorney.",
-   "points": 16,
+   "points": 13,
    "segments": [
     {
      "text": "Releases Kevin Tran and Atlas Mutual",
@@ -117,7 +174,7 @@
    "type": "fields",
    "title": "Reconcile",
    "prompt": "Work out the final net.",
-   "points": 16,
+   "points": 12,
    "source": {
     "title": "Closing statement",
     "text": "Gross: $40,000.00 · Fee: $13,333.33 · Costs: $726.67\nLiens after written reductions: $7,300.00"
@@ -134,10 +191,38 @@
    ]
   },
   {
+   "type": "choose",
+   "title": "Two days before Friday",
+   "prompt": "The payout’s on Friday. Today a letter says that another client owes $3,200 in child support. He’s already seen his closing statement. What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Hold $3,200 in trust, tell the attorney, get the number in writing, and show him a new statement",
+     "best": true,
+     "feedback": "That part waits, and nobody’s surprised on Friday."
+    },
+    {
+     "text": "Pay him on Friday, as promised",
+     "best": false,
+     "feedback": "The state has a claim on that money. It can come back to him, and to the firm."
+    },
+    {
+     "text": "Take $3,200 off, and explain it on Friday",
+     "best": false,
+     "feedback": "A number that changes by itself is what made Mr. Reyes put down the pen."
+    },
+    {
+     "text": "Stop the whole payout until summer",
+     "best": false,
+     "feedback": "Only the part that isn’t settled has to wait."
+    }
+   ]
+  },
+  {
    "type": "sort",
    "title": "The ethical line",
    "prompt": "Sort each action.",
-   "points": 26,
+   "points": 12,
    "buckets": [
     "Fine",
     "Crosses the line"

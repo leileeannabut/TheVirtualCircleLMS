@@ -1,7 +1,7 @@
 {
  "title": "Verify the Balances",
  "skill": "Lien types, verification requests and settlement math",
- "minutes": 15,
+ "minutes": 25,
  "brief": "You verify lien balances at a PI firm. Client: Jane Rivera (DOB 04/12/1988, DOL 09/03/2026). Figures are examples.",
  "tasks": [
   {
@@ -59,7 +59,7 @@
    "type": "fields",
    "title": "Net with verified balances",
    "prompt": "Work out the client's net.",
-   "points": 16,
+   "points": 13,
    "source": {
     "title": "Settlement",
     "text": "Gross: $50,000.00\nAttorney fee: $16,666.67\nCosts: $850.00\nVerified liens: Metro ER $0 · Core PT $3,100 · Advanced Imaging $2,400"
@@ -87,7 +87,7 @@
    "type": "spot",
    "title": "Check the request",
    "prompt": "Mark every problem.",
-   "points": 16,
+   "points": 13,
    "segments": [
     {
      "text": "Re: Patient Jane Rivera, DOB 04/12/1988",
@@ -132,32 +132,105 @@
    "why": "Data, authorization, request, follow-up, proof, tracker."
   },
   {
-   "type": "choose",
-   "title": "Confirmation",
-   "prompt": "Which counts as a confirmed lien balance?",
-   "points": 32,
-   "options": [
+   "type": "fields",
+   "title": "Do the billing sum",
+   "prompt": "The clinic sent its figures. Check that they add up before you save them.",
+   "points": 13,
+   "source": {
+    "title": "Statement as of March 9, 2027",
+    "text": "Total charges: $3,640.00\nInsurance payments: $1,120.00\nPatient payments: $180.00\nAdjustments: $1,290.00"
+   },
+   "fields": [
     {
-     "text": "A written, dated statement from the provider showing the current balance",
-     "best": true,
-     "feedback": "Written and current."
+     "label": "Payments, all together ($)",
+     "kind": "money",
+     "accept": [
+      "1300"
+     ],
+     "why": "$1,120 + $180."
     },
     {
-     "text": "The original bill from six months ago",
-     "best": false,
-     "feedback": "Out of date; payments may have been made."
-    },
-    {
-     "text": "The client's memory of what they owe",
-     "best": false,
-     "feedback": "Not reliable."
-    },
-    {
-     "text": "A phone call with no notes",
-     "best": false,
-     "feedback": "Get it in writing."
+     "label": "Balance today ($)",
+     "kind": "money",
+     "accept": [
+      "1050"
+     ],
+     "why": "$3,640 − $1,300 − $1,290."
     }
    ]
+  },
+  {
+   "type": "spot",
+   "title": "Is it an answer?",
+   "prompt": "Four letters came back today. Mark each one that isn’t finished yet.",
+   "points": 13,
+   "segments": [
+    {
+     "text": "“Current balance $2,400.00 as of March 8, 2027. R. Cole, Billing.”",
+     "bad": false,
+     "why": "A number, a date and a name."
+    },
+    {
+     "text": "“Please see attached.” The statement is from October 2026",
+     "bad": true,
+     "why": "It’s the old number again. Ask for the balance as of today."
+    },
+    {
+     "text": "“No lien is claimed on this account.” Nothing else",
+     "bad": true,
+     "why": "No lien isn’t the same as no balance. Ask."
+    },
+    {
+     "text": "“$900.00 as of today. Her next visit is Thursday.”",
+     "bad": true,
+     "why": "It isn’t final. Ask again after the last visit."
+    },
+    {
+     "text": "“Balance $0.00 as of March 10, 2027. Paid by insurance.”",
+     "bad": false,
+     "why": "Clear, dated, and it says who paid."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Call the client back",
+   "prompt": "Jane wants to know, today, how much she’ll get. Two of three places have answered. Write her a short message: what you know, what you’re waiting for, and when you’ll write again. Don’t give her a final amount.",
+   "points": 12,
+   "rubric": [
+    {
+     "criterion": "Says that you’re still waiting for somebody",
+     "points": 7,
+     "keywords": [
+      "waiting",
+      "still",
+      "not answered",
+      "one more"
+     ]
+    },
+    {
+     "criterion": "Says when you’ll write again",
+     "points": 7,
+     "keywords": [
+      "friday",
+      "tomorrow",
+      "monday",
+      "by "
+     ]
+    },
+    {
+     "criterion": "Doesn’t promise an amount, and says why",
+     "points": 6,
+     "keywords": [
+      "final",
+      "can't",
+      "can’t",
+      "until",
+      "confirm"
+     ]
+    }
+   ],
+   "model": "Hi Jane, two of the three places have answered, and it’s good news so far. I’m still waiting for one more letter, so I can’t give you a final amount until it’s confirmed. I’ll write to you again by Friday, even if it hasn’t come. Thank you for waiting."
   }
  ],
  "lesson": "lien-balance-verification-day-1",
