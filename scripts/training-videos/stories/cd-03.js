@@ -8,6 +8,6 @@ c1:T.who(C.deep,D('worried'),[['An offer: no jail',"There's an offer",80],['Over
 c2:T.who(C.blue,U('happy'),[['“Somebody always forgets the SHOES.”','Somebody always',76],['So he’s brought some','So he',72],['14 trials','fourteen trials',110,Y]]),
 c3:T.cards(C.deep,'Lucas',[['warn','He took headphones','','He took some'],['heart','He’s sorry','',"and he's sorry"],['who','The rest of him','','So show']]),
 c4:T.cards(C.blue,'The order’s signed!',[['who','The police','','The police?','Told?',R,'The police?'],['lock','The jail','','The jail?','Told?',R,'The jail?'],['q','Anybody?','','Anybody?','Told?',R,'Anybody?']]),
-c5:T.who(C.black,M('think'),[['They’re looking at his NAME',"Everybody's looking",72],['Mia’s looking at the BOTTOM',"And Mia's",78,Y],['Tiny gray letters',"There's a line",56,'#b9c0d6']]),
+c5:T.who(C.black,M('calm'),[['They’re looking at his NAME',"Everybody's looking",72],['Mia’s looking at the BOTTOM',"And Mia's",78,Y],['Tiny gray letters',"There's a line",56,'#b9c0d6']]),
 end:T.cards(C.bad,'The same case',[['law','The court','','The court says','NOTHING',G,"there's nothing"],['house','The landlord','','And there it is','THERE IT IS',R,'And there it is']]),
 turn:T.turn(5,'Find the five','Who did nobody <em>tell?</em>','And then ask')};

@@ -8,6 +8,6 @@ c1:T.talk(C.blue,M('calm',{arm:'phone'}),[['Pilar','I’ll tell you what happene
 c2:T.sheet(C.deep,'In custody',['Row','Name'],[['7','Reed, M.'],['8','Rey, Paul'],['9','Reyna Soto, Dario']],{marks:[[2,1,'And there he is',Y]],end:['He isn’t on the list… or is he?',"He isn't",64]}),
 c3:T.cards(C.blue,'Who needs him?',[['form','A job','',"He's got a job"],['heart','His gran','',"He's got a grandmother"],['who','The under-7s','They run like bees','And he coaches']]),
 c4:T.talk(C.deep,H('worried',{arm:'phone'}),[['Dario','I need to explain…','I need'],['Ms. Thorne','STOP!','Stop!'],['Ms. Thorne','Tell me about the weather.','Tell me about']]),
-c5:T.who(C.black,W('ruben')('think'),[['A camera, across the street',"There's a camera",76],['It keeps SEVEN days','It keeps',80],['It’s been TWO',"And it's been",104,Y]]),
+c5:T.who(C.black,W('ruben')('calm'),[['A camera, across the street',"There's a camera",76],['It keeps SEVEN days','It keeps',80],['It’s been TWO',"And it's been",104,Y]]),
 end:T.who(C.bad,A('worried'),[['She didn’t tell a soul',"Pilar didn't",76],['She was ALONE','She was alone',88],['And they had every word','And they had',84,Y]]),
 turn:T.turn(5,'Find the five','Who else was <em>there?</em>','And then ask')};
