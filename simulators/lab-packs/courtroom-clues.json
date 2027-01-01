@@ -1,14 +1,14 @@
 {
  "title": "Courtroom Clues on the Job",
- "skill": "Courts, removal and remand, dockets and e-filing",
- "minutes": 15,
+ "skill": "Using court words correctly: in emails, notes and calendar entries",
+ "minutes": 30,
  "brief": "You're a litigation VA at a firm in Dallas, Texas. You support attorneys on cases in Texas state courts and in federal court.",
  "tasks": [
   {
    "type": "match",
    "title": "Which court?",
    "prompt": "Match each court to what it does.",
-   "points": 14,
+   "points": 12,
    "pairs": [
     {
      "left": "Trial court",
@@ -24,7 +24,7 @@
     },
     {
      "left": "Criminal court",
-     "right": "Charges brought by the prosecutor"
+     "right": "Charges brought by the government"
     },
     {
      "left": "Highest court",
@@ -77,10 +77,96 @@
    ]
   },
   {
+   "type": "spot",
+   "title": "Mark the wrong words",
+   "prompt": "This draft update is for the attorney. It's a civil case. Mark each sentence that uses a court word wrongly.",
+   "points": 13,
+   "segments": [
+    {
+     "text": "We filed the petition on June 2, and it was accepted at 10:14 AM.",
+     "bad": false,
+     "why": "You file with the court. Right."
+    },
+    {
+     "text": "The process server served the court on June 9.",
+     "bad": true,
+     "why": "He served the DEFENDANT. Nobody serves the court."
+    },
+    {
+     "text": "The defendant filed an answer on June 28.",
+     "bad": false,
+     "why": "That's what the first reply is called."
+    },
+    {
+     "text": "The judge signed the motion for more time on August 2.",
+     "bad": true,
+     "why": "The judge signed an ORDER. A motion only asks."
+    },
+    {
+     "text": "So the August 12 hearing continues, and we should all be there.",
+     "bad": true,
+     "why": "It was continued TO September 9. Nobody should go on August 12."
+    },
+    {
+     "text": "The driver was found guilty in our case.",
+     "bad": true,
+     "why": "In a civil case, he's found LIABLE."
+    },
+    {
+     "text": "Both sides signed a stipulation about the medical bills.",
+     "bad": false,
+     "why": "They agreed on something. That's the right word."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Which \"no\" is it?",
+   "prompt": "Each message sounds like no. What happens next?",
+   "points": 12,
+   "buckets": [
+    "Fix the page, and file again now",
+    "The case goes on without it",
+    "The case is over, for now or for good: tell the attorney this minute"
+   ],
+   "items": [
+    {
+     "text": "Clerk: \"Returned for correction. The PDF isn't searchable.\"",
+     "bucket": 0,
+     "why": "It's about the page. Fix it, and send it again today."
+    },
+    {
+     "text": "Judge: \"The motion for more time is DENIED.\"",
+     "bucket": 1,
+     "why": "You don't get what you asked for. The case carries on, with the old date."
+    },
+    {
+     "text": "Judge: \"This case is DISMISSED WITH PREJUDICE.\"",
+     "bucket": 2,
+     "why": "It can't be brought again."
+    },
+    {
+     "text": "Judge, in a trial: \"Objection OVERRULED.\"",
+     "bucket": 1,
+     "why": "The question can be asked. The trial goes on."
+    },
+    {
+     "text": "Judge: \"DISMISSED WITHOUT PREJUDICE.\"",
+     "bucket": 2,
+     "why": "It may be possible to file again, and there may be very little time."
+    },
+    {
+     "text": "Clerk: \"Rejected. The filing fee wasn't paid.\"",
+     "bucket": 0,
+     "why": "Pay it, and file again today."
+    }
+   ]
+  },
+  {
    "type": "fields",
    "title": "Read the docket",
    "prompt": "Answer from the docket report.",
-   "points": 16,
+   "points": 13,
    "source": {
     "title": "Docket: Garcia v. Northline Freight, No. 3:26-cv-0418",
     "text": "1 · 10/02/2026 · Notice of Removal, filed by Defendant\n2 · 10/09/2026 · Answer, filed by Defendant\n3 · 10/30/2026 · Motion to Remand, filed by Plaintiff\n4 · 11/13/2026 · Response to Motion to Remand, filed by Defendant\n5 · 11/20/2026 · Order setting hearing on Motion to Remand for 12/10/2026"
@@ -125,7 +211,7 @@
    "type": "choose",
    "title": "The e-filing receipt",
    "prompt": "You e-filed a motion at 4:55 PM and got a confirmation receipt. What do you do next?",
-   "points": 12,
+   "points": 10,
    "options": [
     {
      "text": "Save the receipt and the filed-stamped copy to the case file, and tell the attorney it's filed",
@@ -153,7 +239,7 @@
    "type": "order",
    "title": "E-filing steps",
    "prompt": "Put the e-filing steps in order.",
-   "points": 12,
+   "points": 10,
    "steps": [
     "Confirm the court, case number and document type",
     "Check the formatting: margins, headings, signature block",
@@ -163,6 +249,61 @@
     "Calendar any new dates from the docket"
    ],
    "why": "Check, upload, pay, save, calendar."
+  },
+  {
+   "type": "write",
+   "title": "Ask the right question",
+   "prompt": "You're reading an order in the Tran case, dated July 6. Page 1 says, \"All deadlines are stayed pending mediation.\" There are three July deadlines in the calendar. Write to the attorney, Ms. Reyes. Give her the exact words and where they are, what you think \"stayed\" means, what you'd do, and one yes-or-no question.",
+   "points": 18,
+   "rubric": [
+    {
+     "criterion": "Says which case, and where the words are",
+     "points": 3,
+     "keywords": [
+      "tran",
+      "july 6",
+      "page 1"
+     ]
+    },
+    {
+     "criterion": "Quotes the exact words",
+     "points": 4,
+     "keywords": [
+      "stayed pending mediation"
+     ]
+    },
+    {
+     "criterion": "Says what you think it means",
+     "points": 4,
+     "keywords": [
+      "i think",
+      "stop",
+      "on hold",
+      "pause"
+     ]
+    },
+    {
+     "criterion": "Says what you'd do with the three dates",
+     "points": 3,
+     "keywords": [
+      "three",
+      "3",
+      "july",
+      "hold"
+     ]
+    },
+    {
+     "criterion": "Ends with a question, and changes nothing until she answers",
+     "points": 4,
+     "keywords": [
+      "is that right",
+      "correct",
+      "until you",
+      "confirm"
+     ]
+    }
+   ],
+   "model": "Hi Ms. Reyes, this is about Tran, the order of July 6, page 1. It says, \"All deadlines are stayed pending mediation.\" I think it means that our deadlines stop, and everything's on hold, until the mediation's finished. So I'd mark our three July dates \"on hold\", and I wouldn't delete them. Is that right? I won't change anything until you confirm."
   }
  ],
  "lesson": "day-3-courtroom-clues-what-am-i",

@@ -1,14 +1,14 @@
 {
  "title": "Legal Terms on the Job",
  "skill": "Core personal injury and litigation terms",
- "minutes": 20,
+ "minutes": 25,
  "brief": "You've just joined a personal injury firm as a VA. Use the right legal term in every conversation.",
  "tasks": [
   {
    "type": "match",
    "title": "Match the term",
    "prompt": "Match each term to its meaning.",
-   "points": 14,
+   "points": 11,
    "pairs": [
     {
      "left": "Statute of limitations",
@@ -41,7 +41,7 @@
    "type": "fields",
    "title": "Finish the conversation",
    "prompt": "Type the missing term.",
-   "points": 18,
+   "points": 15,
    "fields": [
     {
      "label": "Client: \"Do I sign something to hire you?\" Attorney: \"Yes, the ___ agreement.\"",
@@ -91,7 +91,7 @@
    "type": "sort",
    "title": "Who handles it?",
    "prompt": "Sort each task.",
-   "points": 12,
+   "points": 10,
    "buckets": [
     "Reception",
     "Intake",
@@ -134,7 +134,7 @@
    "type": "choose",
    "title": "The most urgent date",
    "prompt": "A new client was hurt almost two years ago. Which date must the firm confirm first?",
-   "points": 14,
+   "points": 12,
    "options": [
     {
      "text": "The statute of limitations",
@@ -162,7 +162,7 @@
    "type": "order",
    "title": "From call to resolution",
    "prompt": "Put these steps of a typical case in order.",
-   "points": 12,
+   "points": 10,
    "steps": [
     "Reception answers the call",
     "Intake screens the case",
@@ -174,10 +174,55 @@
    "why": "If no settlement is reached, the firm may file a complaint and go to trial."
   },
   {
+   "type": "fields",
+   "title": "Where does the money go?",
+   "prompt": "A case has settled. Use the page to work out what's left for the client. The numbers are made up.",
+   "points": 13,
+   "source": {
+    "title": "Settlement page, draft for the attorney",
+    "text": "Settlement: $30,000\nAttorney's fee: 30% of the settlement (from the signed agreement)\nCosts (records, filing): $850\nLien, Cedar Hospital: $3,150"
+   },
+   "fields": [
+    {
+     "label": "The attorney's fee ($)",
+     "kind": "money",
+     "accept": [
+      "9000"
+     ],
+     "why": "30% of 30,000 is 9,000."
+    },
+    {
+     "label": "Which word means that the hospital has a right to be paid from this money?",
+     "kind": "text",
+     "accept": [
+      "lien",
+      "a lien"
+     ],
+     "why": "Lien. It's paid before the client gets hers."
+    },
+    {
+     "label": "What's left for the client ($)?",
+     "kind": "money",
+     "accept": [
+      "17000"
+     ],
+     "why": "30,000 - 9,000 - 850 - 3,150 = 17,000."
+    },
+    {
+     "label": "If the lien comes down to $2,000, what's left ($)?",
+     "kind": "money",
+     "accept": [
+      "18150"
+     ],
+     "why": "1,150 less for the hospital is 1,150 more for her."
+    }
+   ]
+  },
+  {
    "type": "spot",
    "title": "The computer wrote it down",
    "prompt": "Mark every word or phrase that the phone system got wrong.",
-   "points": 14,
+   "points": 12,
    "segments": [
     {
      "text": "The client signed the container agreement on Monday.",
@@ -220,11 +265,11 @@
    "type": "write",
    "title": "“So how long do I have?”",
    "prompt": "A caller, Ruth Avery, was hit by a city bus in Austin, Texas, on February 18. She asks how long she has. Write the message to attorney Dana Reyes. Don’t guess the deadline.",
-   "points": 20,
+   "points": 17,
    "rubric": [
     {
      "criterion": "Who and what happened, with the city bus",
-     "points": 6,
+     "points": 4,
      "keywords": [
       "avery",
       "bus",
@@ -242,7 +287,7 @@
     },
     {
      "criterion": "Asks the attorney to confirm the deadline",
-     "points": 5,
+     "points": 4,
      "keywords": [
       "confirm",
       "deadline",

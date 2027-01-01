@@ -1,208 +1,292 @@
 {
  "title": "CPAP Case Desk",
- "skill": "Mass tort process, evidence and accuracy",
- "minutes": 20,
- "brief": "You're a mass tort legal assistant on recalled CPAP cases. Your client, Tom Baker, used a recalled device for several years.",
+ "skill": "Safety first, one machine at a time, and every date",
+ "minutes": 30,
+ "brief": "You’re a mass tort legal assistant on recalled breathing machines. Your client, Tom Baker, used one from 2017 to 2021. All the people and numbers here are made up.",
  "tasks": [
   {
    "type": "order",
-   "title": "The process",
-   "prompt": "Put the steps in order.",
-   "points": 18,
+   "title": "The road a claim takes",
+   "prompt": "A new person calls about a recalled machine. Put the steps in order.",
+   "points": 10,
    "steps": [
-    "Help the client register the device with the recall program",
-    "Intake interview and consultation",
-    "Collect proof of device use and medical records",
-    "Document economic losses",
-    "File the complaint; case enters the MDL",
-    "Complete and submit the Plaintiff Fact Sheet",
-    "Register for the settlement program and submit claim documents",
-    "Resolve liens and distribute funds"
+    "Ask if anybody’s still using it. If so: a doctor, today",
+    "Ask if they’ve signed anything, or been paid",
+    "Attorney looks at the details, the same day",
+    "Agreement and privacy forms are signed",
+    "Photos, serial number, and the papers that match it",
+    "Sort the papers: money, or health",
+    "Send the claim or the fact sheet, and save the receipt",
+    "Check the status every week until it’s finished"
    ],
-   "why": "Each stage builds on the last."
+   "why": "Safety comes before the claim. The release question comes early, because it can change everything after it."
   },
   {
    "type": "sort",
-   "title": "Proof of use",
-   "prompt": "Sort each item.",
-   "points": 18,
+   "title": "What does each paper prove?",
+   "prompt": "Each paper is real. What does it prove best?",
+   "points": 12,
    "buckets": [
-    "Proves device use",
-    "Doesn't prove use"
+    "Which machine it was",
+    "That it was used",
+    "Neither, for this client"
    ],
    "items": [
     {
-     "text": "Photo of the device label showing the model and serial number",
+     "text": "Close-up photo of the label, with SN",
      "bucket": 0,
-     "why": "Identifies the device."
+     "why": "One serial number, one machine."
     },
     {
-     "text": "Supplier invoices for masks and filters over 4 years",
+     "text": "Supplier’s delivery slip with the serial number",
      "bucket": 0,
-     "why": "Shows ongoing use."
+     "why": "It ties that machine to his address."
     },
     {
-     "text": "Compliance data report from the device",
-     "bucket": 0,
-     "why": "Shows actual usage."
-    },
-    {
-     "text": "A news article about the recall",
+     "text": "Report from the machine: hours for each night",
      "bucket": 1,
-     "why": "General, not about this client."
+     "why": "The machine counted. It’s the best proof of use."
     },
     {
-     "text": "Client's statement with no documents",
+     "text": "14 orders for masks and filters, 2017 to 2021",
      "bucket": 1,
-     "why": "Needs support."
+     "why": "Nobody buys masks for a machine that they don’t use. But they don’t say which machine."
+    },
+    {
+     "text": "News story: “561 deaths”",
+     "bucket": 2,
+     "why": "It isn’t about him, and a report isn’t proof of a cause."
+    },
+    {
+     "text": "The FDA’s list of recalled models",
+     "bucket": 2,
+     "why": "It tells you which models were recalled. It doesn’t say that he had one."
     }
    ]
   },
   {
    "type": "spot",
-   "title": "Check the Plaintiff Fact Sheet",
-   "prompt": "Compare with the records. Mark every answer to fix.",
-   "points": 22,
+   "title": "Check the fact sheet",
+   "prompt": "The records: slip 04/18/2017, SN NB417205774. Report: used on 1,402 of 1,532 days. Specialist’s report: diagnosis 02/2022. Doctor’s note: “smoked for 20 years, stopped 2009”. Mark every answer that needs fixing.",
+   "points": 12,
    "segments": [
     {
-     "text": "Device serial number matches the recall registration",
+     "text": "Machine delivered April 18, 2017. Delivery slip, p. 1",
      "bad": false,
-     "why": "Consistent."
+     "why": "It matches the slip."
     },
     {
-     "text": "Use: 2015 to 2021 (supplier invoices start in 2017)",
+     "text": "Serial number: HX621933086",
      "bad": true,
-     "why": "Use dates must be supported; reconcile with the client."
+     "why": "That’s the new machine. The recalled one is NB417205774."
     },
     {
-     "text": "Diagnosis date: 08/2022, per pulmonology records",
+     "text": "I used it every single night",
+     "bad": true,
+     "why": "The report shows 1,402 of 1,532 days. He tells you what’s true, and you don’t rewrite it for him."
+    },
+    {
+     "text": "Diagnosed in February 2022. Specialist’s report, p. 1",
      "bad": false,
-     "why": "Supported."
+     "why": "It matches, and it has its page."
     },
     {
-     "text": "Smoking history: none (records note 20 years of smoking)",
+     "text": "Have you ever smoked? No",
      "bad": true,
-     "why": "Contradicts the records; flag it."
+     "why": "The doctor’s note says 20 years. He signs this under oath, so ask him about it."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Two numbers, side by side",
+   "prompt": "Read the papers, and fill in the sheet. Copy the numbers exactly.",
+   "points": 14,
+   "source": {
+    "title": "Five papers",
+    "text": "Delivery slip, 04/18/2017: SN NB417205774\nRecall confirmation, 07/02/2021: SN NB417205774\nUsage report, to 06/27/2021: SN NB417205774\nReceipt, 07/09/2021: SN HX621933086\nLabel on the machine in our office: SN HX621933086"
+   },
+   "fields": [
+    {
+     "label": "Serial number of the recalled machine",
+     "kind": "text",
+     "accept": [
+      "NB417205774"
+     ],
+     "why": "Three papers agree, and one is the recall confirmation."
+    },
+    {
+     "label": "Serial number of the machine in our office",
+     "kind": "text",
+     "accept": [
+      "HX621933086"
+     ],
+     "why": "It’s on the label, and on the receipt for the new one."
+    },
+    {
+     "label": "How many machines are there?",
+     "kind": "number",
+     "accept": [
+      "2",
+      "two"
+     ],
+     "why": "Two numbers, and each one is on more than one paper."
+    },
+    {
+     "label": "Date that he got the new one (MM/DD/YYYY)",
+     "kind": "text",
+     "accept": [
+      "07/09/2021",
+      "7/9/2021"
+     ],
+     "why": "The receipt."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Read the usage report",
+   "prompt": "Do the sums that the attorney needs.",
+   "points": 14,
+   "source": {
+    "title": "Usage report, and two receipts",
+    "text": "Days in the report: 1,532\nDays with use: 1,402\nGap: 01/10/2019 to 02/20/2019, counting both dates\n\nOld machine: $860. Insurance paid $688.\nNew machine: $920. Insurance paid $0."
+   },
+   "fields": [
+    {
+     "label": "Days with no use",
+     "kind": "number",
+     "accept": [
+      "130"
+     ],
+     "why": "1,532 - 1,402 = 130."
+    },
+    {
+     "label": "Length of the gap, in days",
+     "kind": "number",
+     "accept": [
+      "42"
+     ],
+     "why": "January 10 to 31 is 22 days. February 1 to 20 is 20. 22 + 20 = 42."
+    },
+    {
+     "label": "Days with no use, outside that gap",
+     "kind": "number",
+     "accept": [
+      "88"
+     ],
+     "why": "130 - 42 = 88. So ask about more than the hospital."
+    },
+    {
+     "label": "What Tom paid for the two machines",
+     "kind": "money",
+     "accept": [
+      "1092",
+      "1,092",
+      "$1,092"
+     ],
+     "why": "860 - 688 = 172. Then 172 + 920 = 1,092."
     }
    ]
   },
   {
    "type": "choose",
-   "title": "What do you do?",
-   "prompt": "The client threw the device away after the recall. What now?",
-   "points": 20,
+   "title": "Your list and their list",
+   "prompt": "It’s March 10. Adams: sent, and received. Cole: sent, and not on the website. Dunn: “waiting for client”, and the website says deficient since March 1, with 21 days to fix it. Evans: on the website, and not on our list. What do you tell Dana first?",
+   "points": 10,
    "options": [
     {
-     "text": "Look for other proof: prescription, supplier and insurance records, recall registration and compliance data",
+     "text": "“Dunn has a deadline on March 22, and we didn’t know. Cole may never have arrived. And who’s Evans?”",
      "best": true,
-     "feedback": "Other records can prove use; never invent details."
+     "feedback": "The running clock comes first. Then the claim that’s missing, then the name that we don’t know."
     },
     {
-     "text": "Close the case",
+     "text": "“The totals match, so everything’s fine.”",
      "best": false,
-     "feedback": "Other records may still prove the device. Look before you close."
+     "feedback": "Count the names. Three of them have a problem."
     },
     {
-     "text": "Ask the client to buy a new one",
+     "text": "“I’ve opened Evans’s file to see who it is.”",
      "best": false,
-     "feedback": "A new device proves nothing about the old one, and it costs the client money."
+     "feedback": "It may be another firm’s client. Ask first. That information’s private."
     },
     {
-     "text": "Make up a serial number",
+     "text": "“I’ve sent Cole’s again. I’ll look at the others next month.”",
      "best": false,
-     "feedback": "That is false evidence. It can end the case, and your job."
+     "feedback": "Dunn’s 21 days will be over by then."
     }
    ]
   },
   {
    "type": "match",
-   "title": "Key terms",
-   "prompt": "Match each term.",
-   "points": 22,
+   "title": "Read the release",
+   "prompt": "These lines are from the release that the court copied into its May 2026 paper. Match each one to what it means for a client.",
+   "points": 12,
    "pairs": [
     {
-     "left": "MDL",
-     "right": "Similar federal cases grouped before one judge for pretrial proceedings"
+     "left": "“whether known or unknown”",
+     "right": "It covers things that you haven’t found out about yet"
     },
     {
-     "left": "Plaintiff Fact Sheet",
-     "right": "Court-required questionnaire about the plaintiff"
+     "left": "“irrevocable and unconditional”",
+     "right": "You can’t change your mind later"
     },
     {
-     "left": "Bellwether trial",
-     "right": "A representative trial that informs how other cases may resolve"
+     "left": "“does not include… a cancer that is unknown… as of the Registration Deadline”",
+     "right": "This one thing is left outside"
     },
     {
-     "left": "Settlement administrator",
-     "right": "Manages claims and payments in a settlement program"
+     "left": "“opportunity to obtain advice of counsel”",
+     "right": "You had the chance to ask a lawyer first"
     }
    ],
-   "why": "The vocabulary of mass torts."
+   "why": "You find the words, and the attorney explains them before anybody signs."
   },
   {
-   "type": "sort",
-   "title": "Which claim does it support?",
-   "prompt": "Sort each document.",
-   "points": 20,
-   "buckets": [
-    "Economic loss",
-    "Injury"
+   "type": "write",
+   "title": "Mrs. Lund’s message",
+   "prompt": "It’s 4:50 on Friday. Mrs. Lund writes: “I’m still sleeping with my recalled machine. I’ve had a cough since June. Should I stop?” Write back, in under 90 words. You can call her at 5:30.",
+   "points": 16,
+   "rubric": [
+    {
+     "criterion": "You don’t say stop, and you don’t say go on. You say why",
+     "points": 4,
+     "keywords": [
+      "can’t tell you",
+      "can't tell you",
+      "can’t say",
+      "can't say",
+      "risks too",
+      "has risks"
+     ]
+    },
+    {
+     "criterion": "A doctor, today, who’s told that it was recalled",
+     "points": 4,
+     "keywords": [
+      "doctor",
+      "today",
+      "recall"
+     ]
+    },
+    {
+     "criterion": "911 if she can’t breathe well",
+     "points": 4,
+     "keywords": [
+      "911"
+     ]
+    },
+    {
+     "criterion": "A time for your next call, and the attorney knows",
+     "points": 4,
+     "keywords": [
+      "5:30",
+      "attorney",
+      "dana"
+     ]
+    }
    ],
-   "items": [
-    {
-     "text": "Receipt for a replacement machine",
-     "bucket": 0,
-     "why": "Money spent because of the device."
-    },
-    {
-     "text": "Lung specialist's report",
-     "bucket": 1,
-     "why": "Shows a health condition."
-    },
-    {
-     "text": "Invoice for renting the recalled device",
-     "bucket": 0,
-     "why": "Cost of the device."
-    },
-    {
-     "text": "Hospital discharge summary",
-     "bucket": 1,
-     "why": "Shows treatment for an illness."
-    },
-    {
-     "text": "Bill for a biopsy",
-     "bucket": 1,
-     "why": "A treatment cost linked to an injury."
-    }
-   ]
-  },
-  {
-   "type": "choose",
-   "title": "A worried client",
-   "prompt": "Tom calls: \"I found my old recalled machine and I've started using it again. Is that okay?\" What do you say?",
-   "points": 20,
-   "options": [
-    {
-     "text": "\"Stop using it right now.\"",
-     "best": false,
-     "feedback": "That's medical advice, and stopping treatment has risks."
-    },
-    {
-     "text": "\"If you feel fine, it should be okay.\"",
-     "best": false,
-     "feedback": "You can't judge that."
-    },
-    {
-     "text": "\"I can't advise on that. Please call your doctor today and tell them it was recalled. I'll let the attorney know too.\"",
-     "best": true,
-     "feedback": "Medical questions go to the doctor, and the attorney needs to know."
-    },
-    {
-     "text": "\"Please throw it away.\"",
-     "best": false,
-     "feedback": "The device is evidence. It must be kept."
-    }
-   ]
+   "model": "Hi Mrs. Lund, I’m glad that you wrote. I can’t tell you to stop or to go on, because stopping has risks too. Please call your doctor today, even if it’s the after-hours line. Tell them about the cough, and that your machine was recalled. If it gets hard to breathe, call 911 right away. I’m telling Dana, our attorney, now. I’ll call you at 5:30 to see how you got on. Please keep the machine. Mia"
   }
  ],
  "lesson": "mass-tort-philips-recalled-cpap-bi-level-pap-and-mechanical-ventilator",
