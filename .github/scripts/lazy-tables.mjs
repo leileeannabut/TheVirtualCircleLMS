@@ -25,4 +25,8 @@ check(go('/programs.html?a=1') === '/programs?a=1' && go('/decks/index.html') ==
 check(go('/programs.html', '') === null && go('/programs') === null && go('//evil.example/x.html') === null && go('/x.html?ticket=1') === null && go('/x.html', 'tvc_session=x', 'POST') === null, 'and nothing else is sent on');
 const app = fs.readFileSync(new URL('../../app.js', import.meta.url), 'utf8'), page = fs.readFileSync(new URL('../../core.html', import.meta.url), 'utf8');
 check(!/\.download\s*=/.test(app), 'revoking never downloads a file by itself'); check(/id="pa-search"[^>]*readonly/.test(page) && /!find\.dataset\.used\) find\.value = ''/.test(app), 'the password filler can not filter the member list');
+const nav = fs.readFileSync(new URL('../../portal-nav.js', import.meta.url), 'utf8'), rule = (n) => eval(new RegExp(n + ': (/.+/),\\n').exec(nav)[1]), build = rule('BUILD'), fetched = rule('FETCH');
+check(['/live', '/core', '/programs', '/simulators'].every((p) => build.test(p)), 'the menu pages are built ahead of a press');
+check(['/decks/deck', '/community-chat', '/chat-inbox', '/flashcards'].every((p) => !build.test(p) && fetched.test(p)) && !['/api/logout', '/api/launch', '/decks/data/x', '/door/x', '/admin-login'].some((p) => build.test(p) || fetched.test(p)), 'a page whose opening changes something is never built ahead, and no /api/ address is ever asked for');
+for (const f of ['app.js', 'presence.js', 'visit.js']) check(/document\.prerendering/.test(fs.readFileSync(new URL('../../' + f, import.meta.url), 'utf8')), f + ' reports nothing for a page built ahead');
 console.log(bad ? bad + ' failed' : 'ok: set-up in the background, short addresses, the member list'); process.exit(bad ? 1 : 0);
