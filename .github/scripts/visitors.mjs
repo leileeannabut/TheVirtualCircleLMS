@@ -105,7 +105,7 @@ check(!rows().some((x) => x.day === '2020-01-01'), 'visits older than 400 days a
 
 // ---- the pages
 const read = (f) => fs.readFileSync(f, 'utf8');
-const ADMIN = ['admin-login', 'attendance', 'chat-inbox', 'community-admin', 'core', 'facilitated', 'feedback-admin', 'growth', 'handover', 'live', 'progress', 'referrals', 'system', 'visitors'];
+const ADMIN = ['admin-login', 'attendance', 'chat-inbox', 'community-admin', 'core', 'facilitated', 'feedback-admin', 'growth', 'handover', 'live', 'monitor', 'progress', 'referrals', 'system', 'visitors'];
 const OTHER = ['offline', 'orientation'];   // (shown without a connection; sends straight on to the Blueprint)
 const every = [...fs.readdirSync('.'), ...fs.readdirSync('decks').map((f) => 'decks/' + f), ...fs.readdirSync('simulators').map((f) => 'simulators/' + f)].filter((f) => f.endsWith('.html')).map((f) => f.slice(0, -5));
 for (const f of every.filter((f) => !ADMIN.includes(f) && !OTHER.includes(f))) {   // (a new page without the counter fails here)
