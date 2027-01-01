@@ -157,6 +157,7 @@ function startHeartbeat() {
     const sendHeartbeat = () => {
         const session = getSession();
         if (!session) { stopHeartbeat(); return; }
+        if (document.prerendering) return;   // (built ahead of a click: presence.js sends it once the page is really shown)
 
         fetch('/api/heartbeat', {
             method: 'POST',
@@ -1811,6 +1812,13 @@ let __paTopics = [], __paAccess = [];
 // (decks/data/index.json, read once a page load): both in the same load as the access list, never one request a person
 let __paUsage = null, __paLessons = null, __paUsageWait = false;
 let __paLoading = false;
+// ⏱ The two slowest panels of the admin page are filled while nobody is waiting, so a press on them shows them at once (and still asks for anything newer)
+window.addEventListener('load', () => setTimeout(() => {
+    if (!document.getElementById('program-access-list') || !document.getElementById('admin-nav')) return;
+    if (!__paTopics.length && !__paLoading) window.loadProgramAccess('nav');
+    const fin = document.getElementById('finance-panel');
+    if (fin && !fin.childElementCount && window.fiReload && PortalNav.isMasterView()) window.fiReload();
+}, 700));
 async function loadProgramAccess(why) {   // ('nav': the panel was only opened, so lists that just arrived will do; anything else asks again)
     const box = document.getElementById('program-access-list');
     if (box && !__paTopics.length) box.innerHTML = '<p class="pa-empty">Loading…</p>';

@@ -33,7 +33,7 @@
     }
     const body = (state) => { const s = session() || {}; return JSON.stringify({ fullName: s.fullName || s.username, currentCase: where().label, presence: now(state) }); };
     function beat() {
-        if (!session()) return;
+        if (!session() || document.prerendering) return;   // (a page built ahead of a click is nobody's place yet: portal-nav.js)
         sent = Date.now(); last = JSON.stringify([where(), active()]); gone = false;
         if (typeof window.__sendHeartbeat === 'function') { window.__sendHeartbeat(); return; }
         fetch('/api/heartbeat', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: body(), keepalive: true }).catch(() => {});
@@ -51,10 +51,11 @@
     }, true);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) used = Date.now(); else if (gone) return; beat(); });   // (closing: 'left' is already sent)
     addEventListener('pagehide', () => {
-        if (gone || !session()) return; gone = true;
+        if (gone || document.prerendering || !session()) return; gone = true;
         try { navigator.sendBeacon('/api/heartbeat', new Blob([body('left')], { type: 'application/json' })); } catch (e) { /* it reads as away a little later */ }
     });
     addEventListener('pageshow', (e) => { if (e.persisted) { used = Date.now(); beat(); } });
+    document.addEventListener('prerenderingchange', () => { used = tick = Date.now(); secs = 0; beat(); });   // (and now they are on it)
     setInterval(changed, 5000);
     window.TVCPresence = { now, beat };
     const start = () => { beat(); if (typeof window.__sendHeartbeat !== 'function') setInterval(() => { if (Date.now() - sent >= BEAT_MS - 1000) beat(); }, BEAT_MS); };

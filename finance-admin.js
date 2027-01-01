@@ -523,7 +523,8 @@
         window.openFinance = (k) => {
             if (typeof window.mcGo === 'function') window.mcGo('finance');
             markMenu(k || 'overview');
-            if (data) window.fiTab(k || 'overview'); else { tab = k || 'overview'; load().then(() => { if (data && tab === (k || 'overview')) window.fiTab(tab); }); }
+            if (data) { window.fiTab(k || 'overview'); load(); }   // (shown at once, then anything newer)
+            else { tab = k || 'overview'; load().then(() => { if (data && tab === (k || 'overview')) window.fiTab(tab); }); }
         };
         // the payments waiting to be checked, counted on the menu from the start (the Master Account only: nobody else is asked)
         // (a moment later, and the count alone, unless Finance is what opened: the panel itself is read when it is opened)

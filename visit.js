@@ -18,10 +18,11 @@
     const F = 'quiet' in me.dataset ? { sid: () => (/^[A-Za-z0-9_-]{12,40}$/.test(ls.get('tvc_fsid')) ? ls.get('tvc_fsid') : 'q' + Array.from({ length: 3 }, () => Math.random().toString(36).slice(2, 9).padEnd(7, '0')).join('')), src: () => ls.get('tvc_fsrc') || 'direct' } : window.VCFunnel;
     if (!F) return;
     window.VCVisit = true;
-    try {
+    const seen = () => { try {
         fetch('/api/visits', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, credentials: 'same-origin',
             body: JSON.stringify({ path: location.pathname, sid: F.sid(), src: F.src() }) }).catch(() => {});
-    } catch (e) { /* never in the way */ }
+    } catch (e) { /* never in the way */ } };
+    if (document.prerendering) document.addEventListener('prerenderingchange', seen, { once: true }); else seen();   // (built ahead of a click: counted only if it is opened)
 
     // 🧭 how far this visit gets, and where it stops (journey.js); and a line that says so, at the foot of the page
     if (!('quiet' in me.dataset)) {
