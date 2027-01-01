@@ -26,10 +26,12 @@
     // 🧭 how far this visit gets, and where it stops (journey.js); and a line that says so, at the foot of the page
     if (!('quiet' in me.dataset)) {
         const j = document.createElement('script'); j.src = '/journey.js'; document.head.appendChild(j);
+        // (public pages only: the Training Hub has its own line about this, and the lesson player's footer is its controls)
         const note = () => {   // (after load: some pages' footer is made by portal-nav.js)
+            if (/^\/(programs|decks)\b/.test(location.pathname)) return;
             const all = document.querySelectorAll('footer'), foot = all[all.length - 1]; if (!foot) return;
-            const p = document.createElement('p'); p.style.cssText = 'margin:8px 0 0;font-size:13px;line-height:1.5;font-weight:500';
-            p.textContent = 'To improve this site we record, without your name, the pages and buttons people use here. Never what you type.'; foot.appendChild(p);
+            const p = document.createElement('p'); p.style.cssText = 'flex:0 0 100%;margin:8px 0 0;font-size:13px;line-height:1.5;font-weight:500';
+            p.textContent = 'To improve this site we record, without your name, the pages and buttons people use here. Never what you type.'; if (innerWidth < 700) p.style.marginBottom = '64px';   /* (clear of the chat button) */ foot.style.flexWrap = 'wrap'; foot.appendChild(p);
         };
         if (document.readyState === 'complete') note(); else addEventListener('load', note);
     }

@@ -19,7 +19,7 @@
 
 /* a group of Suites; the opened one's panel takes the whole row under its card, and the cards after it fill the row it left */
 .sg { margin: 22px 0 0; }
-.sg-h { margin: 0 0 10px; font: 800 17px var(--font-display, inherit); color: var(--tvc-navy, #182a7a); }
+.sg-h { margin: 0 0 10px; font: 800 21px/1.25 var(--font-display, inherit); color: var(--tvc-navy, #182a7a); }
 .sg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(255px, 100%), 1fr)); grid-auto-flow: dense; gap: 12px; }
 .sc { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-content: space-between; gap: 10px 12px; padding: 14px; overflow: hidden; text-align: left; font: inherit; cursor: pointer; color: var(--tvc-ink, #0f1b4d);
     background: #fff; border: 1px solid var(--tvc-line, #e2dcf7); border-radius: var(--r-lg, 16px); box-shadow: var(--sh-1, 0 2px 8px rgba(15, 27, 77, .08)); scroll-margin-top: 12px; touch-action: manipulation; }

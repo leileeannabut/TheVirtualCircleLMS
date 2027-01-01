@@ -16,7 +16,7 @@ lines[-1]['dur']+=1.3
 t=0
 for e in lines: e['n']=round((t+e['dur'])*FPS)-round(t*FPS); e['at']=round(t*FPS)/FPS; t+=e['dur']
 TOTAL=sum(e['n'] for e in lines)/FPS
-KEEP={'gold','ask2','pick','quick2','sim3','sim4','lab2','help','kc2'}
+KEEP={'gold','lesson','ask2','pick','quick2','sim3','sim4','lab2','help','kc2'}
 ease=lambda x:(lambda v:v*v*(3-2*v))(min(1,max(0,x)))
 S=1920/W
 def cam_for(f,ring,zoom):
@@ -77,12 +77,14 @@ if len(sys.argv)>2:
         if int(acc*of/tot)==part: mine.append(i)
         acc+=s['n']
     ff=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-threads','1','-preset','veryfast','-crf','12','-pix_fmt','yuv420p',f'seg/{part}.mp4'],stdin=subprocess.PIPE)
-    XF=7
+    XF=7; BLUE=Image.new('RGB',(W,H),(15,27,77))
     for i in mine:
-        s=SH[i]; prev=frame(SH[i-1],SH[i-1]['n']-1) if i else Image.new('RGB',(W,H),(15,27,77))
+        s=SH[i]
         for k in range(s['n']):
             im=frame(s,k)
-            if k<XF: im=Image.blend(prev,im,ease((k+1)/(XF+1)))
+            # never two screens at once (their words would lie over each other): a cut, or to and from a title card through plain blue
+            if i and (s['big'] or SH[i-1]['big']) and k<XF: im=Image.blend(BLUE,im,ease((k+1)/(XF+1)))
+            if i+1<len(SH) and (s['big'] or SH[i+1]['big']) and s['n']-k<=5: im=Image.blend(BLUE,im,(s['n']-k-1)/5)
             if i==len(SH)-1 and s['n']-k<=12: im=Image.blend(Image.new('RGB',(W,H),(15,27,77)),im,(s['n']-k-1)/12)
             ff.stdin.write(im.tobytes())
     ff.stdin.close(); ff.wait(); print(part,len(mine)); sys.exit()

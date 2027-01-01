@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="styles.css">
 <style>
@@ -271,9 +271,17 @@
     .idx-title { flex: 0 1 auto; margin: 0 auto 0 0; font-size: clamp(16px, 2vw, 28px); font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: #fff; white-space: nowrap; }
     .idx-title span { background: linear-gradient(180deg, #fff3cf 0%, #f5c451 50%, #e0a43a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }   /* "Index" in Virtual Circle gold */
     .idx-user { gap: 6px; }
-    .idx-room { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; padding: 12px 18px; border-radius: 16px; background: #0f1b4d; color: #fff; text-decoration: none; font-size: 15px; line-height: 1.45; }
-    .idx-room[hidden] { display: none; } .idx-room > span { flex: 1; min-width: 0; } .idx-room b { display: block; font-size: 17px; } .idx-room i { flex: none; font-style: normal; font-weight: 800; padding: 8px 18px; border-radius: 99px; background: #f5b915; color: #0f1b4d; }
-    .idx-room:focus-visible { outline: 3px solid #2545d3; outline-offset: 3px; }
+    /* the top of the page: the welcome with shortcut cards under it, and the welcome video in a card of its own beside them */
+    .idx-hi { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 27vw, 400px); gap: 16px; margin: 0 0 18px; }
+    .idx-hi:not(:has(#idx-film .fd-film)), .idx-hi.shut { grid-template-columns: minmax(0, 1fr); } .idx-hi.shut #idx-film { display: none; }
+    .idx-hi-l { display: flex; flex-direction: column; min-width: 0; } .idx-hi #idx-film { display: grid; }
+    .idx-quick { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 12px; }
+    .iq { display: flex; align-items: center; gap: 12px; min-height: 76px; padding: 12px 16px; border: 1px solid var(--tvc-line-strong, #c9bff0); border-radius: 16px; background: #fff; color: var(--tvc-navy, #182a7a); text-decoration: none; box-shadow: var(--sh-1, 0 2px 8px rgba(15, 27, 77, .08)); }
+    .iq[hidden] { display: none; } .iq:hover { border-color: var(--tvc-blue, #2545d3); box-shadow: var(--sh-2, 0 8px 20px rgba(15, 27, 77, .14)); } .iq:focus-visible { outline: 3px solid #2545d3; outline-offset: 3px; }
+    .iq i { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: #f5b915; color: #0f1b4d; } .iq i svg { width: 24px; height: 24px; margin: 0; }
+    .iq > span { min-width: 0; } .iq b { display: block; font: 800 17px/1.2 var(--font-display, inherit); text-transform: capitalize; } .iq span span { display: block; margin-top: 3px; font-size: 14px; line-height: 1.35; color: var(--tvc-muted, #2b3561); }
+    body.fd-new:not(.fd-all) .iq:not(#idx-room) { display: none; }   /* (a calm page until the first lesson is opened: front-desk.js) */
+    @media (max-width: 900px) { .idx-hi { grid-template-columns: minmax(0, 1fr); } .idx-quick { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); } }
     .idx-user .pn-pill { font-size: 11.5px !important; padding: 5px 10px !important; }
     .idx-user .pn-back { font-size: 12px; font-weight: 700; padding: 5px 10px !important; }
     @media (max-width: 1400px) { .idx-title { white-space: normal; max-width: 11em; line-height: 1.1; } }
@@ -361,6 +369,7 @@
        colour and a coloured edge down its left side. */
     .idx-ticker-bar { background: var(--tvc-ink); }
     .idx-ticker-bar .top-clock { color: #dfe4ff; font-size: 12.5px; }
+    @media (max-width: 400px) { .idx-ticker-bar .top-clock { white-space: normal; } }   /* (a wide fallback font pushed the page sideways) */
     .idx-top { border-bottom: 0; }
     .idx-wrap { padding-top: 18px; }
 
@@ -402,8 +411,11 @@
     #dd-pop .dd-a { border-left-color: var(--tvc-gold); background: var(--tvc-butter); border-color: #f3dc8a; color: var(--tvc-ink); font-size: 16.5px; }
     #dd-pop .dd-deck { background: var(--tvc-lilac-soft); color: var(--tvc-purple); border-color: var(--tvc-line-strong); }
     /* The Suites as cards, each dropping open its lessons, are styled in lessons.css. */
-    .tools-h { margin: 26px 0 10px; font: 800 17px var(--font-display, inherit); color: var(--tvc-navy, #182a7a); }
-    .tools-h span { display: block; margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--tvc-muted, #434d74); }
+    /* the page comes in once, whole: until the Suites are ready only this one line shows, so nothing is drawn over it or jumps (showHub) */
+    .idx-wrap:not(.ready) > :not(#idx-topics) { display: none !important; }
+    .idx-wait { grid-column: 1 / -1; margin: 0; padding: 18vh 20px; text-align: center; font-size: 20px; font-weight: 800; color: var(--tvc-navy, #182a7a); }
+    .tools-h { margin: 26px 0 10px; font: 800 21px/1.25 var(--font-display, inherit); color: var(--tvc-navy, #182a7a); }
+    .tools-h span { display: block; margin-top: 2px; font-size: 15px; font-weight: 700; color: var(--tvc-muted, #434d74); }
     .tp-eyebrow { font-family: var(--font-mono, monospace); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--tvc-purple, #5b3fc4); }
     .tp-head { display: flex; align-items: center; gap: 18px; padding: 26px 30px; background: var(--tvc-grad-hero, #0f1b4d); border-radius: var(--r-lg, 16px) var(--r-lg, 16px) 0 0; border-bottom: 2px solid var(--tvc-gold, #f5b915); }
     .idx-welcome { display: flex; align-items: flex-start; gap: 14px; margin: 0 0 16px; padding: 20px 24px; border-radius: var(--r-lg, 16px); background: var(--tvc-grad-hero, #0f1b4d); border-bottom: 3px solid var(--tvc-gold, #f5b915); color: #fff; }
@@ -474,7 +486,7 @@
         .tp-emblem { width: 52px; height: 52px; }
     }
 </style>
-<link rel="stylesheet" href="/lessons.css?v=20270101">
+<link rel="stylesheet" href="/lessons.css?v=20270102">
 <script src="/decks/practice-tools.js?v=20261221" defer></script>
 <script src="/lessons.js?v=20270102"></script>
 <script src="/checkout.js" defer></script>
@@ -533,17 +545,19 @@
     </div>
 </div>
 
-<div class="idx-wrap">
+<div class="idx-wrap" id="idx-wrap">
     <!-- 👋 the welcome banner: filled in once we know who is here (loadTrainingIndex); ✕ puts it away until the next sign-in -->
+    <div class="idx-hi" id="idx-hi"><div class="idx-hi-l">
     <div class="idx-welcome" id="idx-welcome" hidden>
         <div class="idx-welcome-tx"><h2 id="idx-welcome-h"></h2><p id="idx-welcome-p"></p><a class="idx-go" id="idx-go" hidden></a></div>
         <button type="button" class="idx-welcome-x" id="idx-welcome-x" aria-label="Close the welcome">✕</button>
     </div>
     <!-- 🗨 the way into the community chat (community-chat.html): shown to anyone signed in, with how many messages are new to them -->
-    <a class="idx-room" id="idx-room" href="/community-chat.html" hidden><span><b>Community Chat</b> <span id="idx-room-p">Talk with other trainees and our trainers</span></span><i>Open</i></a>
+    <div class="idx-quick" id="idx-quick"><a class="iq" id="idx-room" href="/community-chat.html" hidden><i aria-hidden="true"></i><span><b>Community Chat</b><span id="idx-room-p">Talk with other trainees and our trainers</span></span></a></div>
+    </div><div id="idx-film"></div></div>
     <div id="idx-queue-wrap"></div>
     <div id="idx-topics" class="topic-grid">
-        <div style="grid-column:1/-1; font-size:13px; color:#334155; padding:20px;">Loading programs...</div>
+        <p class="idx-wait" role="status">Loading your lessons…</p>
     </div>
     <div id="idx-facilitated"></div>
     <h2 class="tools-h" id="practice-tools">Practice tools <span>REALeX simulators and resources to use alongside your Suites</span></h2>
@@ -868,7 +882,7 @@
         const box = document.getElementById('idx-welcome'), h = document.getElementById('idx-welcome-h'), p = document.getElementById('idx-welcome-p');
         if (!box || !h || !p) return;
         const key = 'tvc_welcome_off:' + (session.username || session.userType);
-        try { if (sessionStorage.getItem(key)) { if (session.userType === 'Trainee') loadMyPath(); return; } } catch (e) { /* no storage: it just shows */ }
+        try { if (sessionStorage.getItem(key)) { if (session.userType === 'Trainee') __pathReady = loadMyPath(); return; } } catch (e) { /* no storage: it just shows */ }
         const first = String(session.fullName || session.username || '').trim().split(/\s+/)[0].slice(0, 40);
         h.textContent = '';
         if (session.userType === 'Public' || !first) h.textContent = 'Welcome to The Virtual Circle';
@@ -877,12 +891,25 @@
             : session.userType === 'Admin' && !asTrainee ? 'Every Suite is open to you. Pick one below to see it as your trainees do.'
             : 'Pick a Suite below. Your practice tools are further down, under your lessons.';
         box.hidden = false;
-        if (window.VCFrontDesk && session.userType !== 'Public') VCFrontDesk.film(box);   // 🎬 the welcome video
-        if (session.userType === 'Trainee') loadMyPath();
-        document.getElementById('idx-welcome-x').onclick = () => { box.hidden = true; try { sessionStorage.setItem(key, '1'); } catch (e) { /* stays closed until the page is opened again */ } };
+        if (window.VCFrontDesk && session.userType !== 'Public') VCFrontDesk.film(document.getElementById('idx-film'));   // 🎬 the welcome video, in its own card
+        if (session.userType === 'Trainee') __pathReady = loadMyPath();
+        document.getElementById('idx-welcome-x').onclick = () => { box.hidden = true; document.getElementById('idx-hi').classList.add('shut'); try { sessionStorage.setItem(key, '1'); } catch (e) { /* stays closed until the page is opened again */ } };
+    }
+    // the shortcut cards under the welcome: what an admin, or a trainee, opens most
+    function quickCards(session, asTrainee) {
+        if (session.userType === 'Public') return;
+        const room = document.getElementById('idx-room'), admin = session.userType === 'Admin' && !asTrainee;
+        room.querySelector('i').innerHTML = PortalNav.icon('message');
+        const cards = admin ? [['/live.html', 'eye', 'Member Monitoring', 'Who is online and what they did'], ['/chat-inbox.html', 'users', 'Chat Inbox', 'People waiting for an answer'],
+            PortalNav.isMasterView() ? ['/visitors.html', 'chart', 'Visitors & Leads', 'Where visitors stop, and why'] : ['/core.html#members', 'users', 'Members', 'Accounts, access and grades']]
+            : [['/simulators.html', 'sliders', 'Practice Tools', 'Calls, records, calendars and more'], ['/kb.html', 'slides', 'VAult', 'Look up how anything is done']];
+        room.insertAdjacentHTML('afterend', cards.map(c => `<a class="iq" href="${c[0]}"><i aria-hidden="true">${PortalNav.icon(c[1])}</i><span><b>${escapeHtml(c[2])}</b><span>${c[3]}</span></span></a>`).join(''));
     }
     // 🧭 The one next step, in the banner, and how far each lesson has got (/api/my-path)
-    let MY_PATH = {};
+    let MY_PATH = {}, __pathReady = null;
+    const showHub = () => { const w = document.getElementById('idx-wrap'); if (w) w.classList.add('ready'); };
+    // (the page waits for these, but never longer than this)
+    const atMost = (p, ms) => Promise.race([Promise.resolve(p).catch(() => {}), new Promise((r) => setTimeout(r, ms))]);
     async function loadMyPath() {
         try {
             const r = await fetch('/api/my-path', { credentials: 'include', cache: 'no-store' }), d = await r.json();
@@ -968,6 +995,7 @@
             fetch('/api/room?count=1', { credentials: 'include', cache: 'no-store' }).then((r) => r.json()).then((d) => { const n = d.unread > 99 ? '99+' : d.unread, p = document.getElementById('idx-room-p');
                 if (d.waiting) p.textContent = `${d.waiting} waiting for your OK`; else if (d.unread) p.textContent = n === 1 ? '1 new message' : `${n} new messages`; }).catch(() => {}); }
         welcomeBanner(session, asTrainee);
+        quickCards(session, asTrainee);
         // 🧑‍🏫 a one-hour session with a facilitator, on a weekend (facilitated.js)
         if (session.userType === 'Trainee') { const show = () => window.VCFacilitated && VCFacilitated.mount(document.getElementById('idx-facilitated')); if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show(); }
         // The hero bar is gone; the page's name lives in the top bar, so the admin view renames that.
@@ -986,9 +1014,14 @@
             SSO_PROGRAMS = Array.isArray(data.programs) ? data.programs : [];
             if (session.userType !== 'Public') await loadTrackDecks();
             if (!asTrainee) renderQueue(session);
+            // a trainee's own prices, unlocks and progress first, so no button changes under their finger
+            window.__pickSession = session;
+            if (session.userType === 'Trainee') await atMost(Promise.all([loadUnlocks(session), __pathReady]), 4000);
+            showHub();
             renderTopics(session);
             startLiveAccess(session);
         } catch (e) {
+            showHub();
             const grid = document.getElementById('idx-topics');
             if (grid) grid.innerHTML = `<div style="grid-column:1/-1; font-size:13px; color:#b91c1c; padding:20px; background:#fff; border-radius:12px;">${escapeHtml(e.message)} <button type="button" onclick="location.reload()" style="margin-left:8px; font:inherit; font-weight:700; padding:5px 12px; border-radius:8px; border:1px solid currentColor; background:#fff; color:inherit; cursor:pointer;">Try again</button></div>`;
         }

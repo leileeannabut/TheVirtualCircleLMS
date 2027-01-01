@@ -15,9 +15,9 @@
     .fd-more{display:none;margin:18px auto 6px;border:1.5px solid #0f1b4d;background:#fff;color:#0f1b4d}body.fd-new:not(.fd-all) .fd-more{display:block}
     .fd-again[hidden]{display:none}.fd-again{margin:12px 0 0 8px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff}
     .fd-veil{position:fixed;inset:0;z-index:2147483100;background:rgba(15,27,77,.78)}
-    .fd-film{flex:none;position:relative;width:min(300px,100%);padding:0;border:2px solid rgba(255,255,255,.35);border-radius:14px;overflow:hidden;background:#0f1b4d;color:#fff;cursor:pointer;text-align:left;font:700 14.5px/1.3 var(--font-body,'Plus Jakarta Sans',sans-serif)}
-    .fd-film:hover,.fd-film:focus-visible{border-color:#f5b915}.fd-film img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.fd-film span{display:block;padding:9px 12px}
-    .fd-film i,.fd-play i{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#f5b915;box-shadow:0 8px 26px rgba(15,27,77,.5)}.fd-film i{width:48px;height:48px;margin:-42px 0 0 -24px}
+    .fd-film{display:flex;flex-direction:column;width:100%;padding:0;border:0;border-bottom:3px solid #f5b915;border-radius:16px;overflow:hidden;background:#0f1b4d;color:#fff;cursor:pointer;text-align:left;font:800 17px/1.3 var(--font-display,'Outfit',sans-serif)}
+    .fd-film:hover,.fd-film:focus-visible{outline:3px solid #2545d3;outline-offset:3px}.fd-film em{display:block;position:relative}.fd-film img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.fd-film span{flex:1;display:flex;align-items:center;padding:12px 16px;text-transform:capitalize}
+    .fd-film i,.fd-play i{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#f5b915;box-shadow:0 8px 26px rgba(15,27,77,.5)}.fd-film i{top:57%;width:52px;height:52px;margin:-26px 0 0 -26px}
     .fd-film i::after,.fd-play i::after{content:'';position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);border:solid transparent;border-width:12px 0 12px 19px;border-left-color:#0f1b4d}.fd-film i::after{border-width:9px 0 9px 15px}
     .fd-tv{position:relative;margin:0 0 14px;border-radius:14px;overflow:hidden;background:#0f1b4d;aspect-ratio:16/9}.fd-tv video{display:block;width:100%;height:100%}
     .fd-play{position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:pointer}.fd-play:focus-visible{outline:4px solid #f5b915;outline-offset:-4px}
@@ -31,7 +31,7 @@
     .fd-b{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.fd-card.mid .fd-b{justify-content:center}
     .fd-b button{font:800 15px/1.2 var(--font-body,'Plus Jakarta Sans',sans-serif);min-height:44px;padding:11px 20px;border-radius:999px;border:1.5px solid #cbd5e1;background:#fff;color:#0f1b4d;cursor:pointer}
     .fd-b .go{background:linear-gradient(135deg,#f5b915,#ffd24d);border-color:#f5b915}.fd-b .skip{border-color:transparent;text-decoration:underline;padding:11px 8px;font-weight:700}
-    @media (max-width:760px){.idx-welcome{flex-wrap:wrap}.fd-film{order:3;width:100%}}`;
+    `;
     // the desk, with its bell
     const DESK = `<svg viewBox="0 0 160 100" aria-hidden="true"><rect x="8" y="58" width="144" height="36" rx="8" fill="#0f1b4d"/><rect x="2" y="50" width="156" height="12" rx="6" fill="#2545d3"/><circle cx="58" cy="20" r="12" fill="#f3c9a5"/><path d="M45 19a13 13 0 0 1 26 0c-6-1-9-4-12-7-3 4-8 6-14 7z" fill="#3b2a20"/><path d="M36 50c0-12 9-17 22-17s22 5 22 17z" fill="#5b3fc4"/><path d="M104 46a14 14 0 0 1 28 0z" fill="#f5b915"/><rect x="100" y="46" width="36" height="4" rx="2" fill="#b98a00"/><circle cx="118" cy="30" r="2.6" fill="#b98a00"/><text x="80" y="82" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Outfit,sans-serif">FRONT DESK</text></svg>`;
     let who = {}, ui = null, back = null;
@@ -104,12 +104,12 @@
         document.addEventListener('keydown', keys); show();
     }
     function style() { if ($('#fd-css')) return; const st = document.createElement('style'); st.id = 'fd-css'; st.textContent = CSS; document.head.appendChild(st); }
-    // the video's picture in the welcome box
+    // the video's picture, in its own card beside the welcome
     function film(box) {
         if (!box || $('#fd-film')) return; style();
         const b = document.createElement('button'); b.type = 'button'; b.className = 'fd-film'; b.id = 'fd-film';
-        b.innerHTML = '<img src="/videos/welcome.jpg" alt="" width="640" height="360"><i></i><span>Watch: how it all works (5 minutes)</span>';
-        b.onclick = () => open(() => watch(false)); box.insertBefore(b, box.querySelector('.idx-welcome-x'));
+        b.innerHTML = '<em><img src="/videos/welcome.jpg" alt="" width="640" height="360"><i></i></em><span>Watch: how it all works (5 minutes)</span>';
+        b.onclick = () => open(() => watch(false)); box.appendChild(b);
     }
     // the welcome box's second button: choose the work, until they have
     function chooser() {

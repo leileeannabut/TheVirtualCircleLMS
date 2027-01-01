@@ -83,7 +83,7 @@ body.embed .dk-bar { padding: 8px 12px; }
     color: var(--blue-mid); margin-bottom: 20px;
 }
 .sl-kicker::before { content: ""; width: 72px; height: 6px; background: var(--gold); }
-.sl-title { margin: 0; font-family: 'Cambria', 'Merriweather', Georgia, serif; font-weight: 900; font-size: 76px; line-height: 1.12; color: var(--blue-deep); }
+.sl-title { text-transform: capitalize; margin: 0; font-family: 'Cambria', 'Merriweather', Georgia, serif; font-weight: 900; font-size: 76px; line-height: 1.12; color: var(--blue-deep); }
 .sl-head .sl-h { margin-top: 16px; color: var(--blue-mid); }
 .sl-rule { height: 40px; }   /* space only: no line under the title */
 .sl-body { position: relative; flex: 1; display: flex; flex-direction: column; gap: calc(24px * var(--k, 1)); min-height: 0; }

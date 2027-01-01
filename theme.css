@@ -52,7 +52,7 @@
     --tvc-cream: #fffcf0;        /* page background */
     /* neutrals */
     --tvc-text: #16214f;
-    --tvc-muted: #434d74;        /* secondary text (8.6:1 on white, 7.9:1 on cream) */
+    --tvc-muted: #2b3561;        /* secondary text: dark enough to read at a glance */
     --tvc-line: #e2dcf7;         /* hairlines on light surfaces */
     --tvc-line-strong: #c9bff0;
     --tvc-white: #ffffff;
@@ -664,3 +664,12 @@ body.auth-uni[data-role="register"] .auth-form-side { padding-bottom: 48px; }
 /* the picture sits in the middle of its tile */
 .hc-icon { display: grid !important; place-items: center; flex: none; }
 .hc-icon .tvc-ico { margin: 0 !important; }
+
+/* ------------------------------------------------- titles and bold type, everywhere
+   Every title has a capital on each word and is extra bold; all other text is bold. The pages ask Google Fonts for the
+   bold weights only, so a rule that still says 400 to 600 is drawn bold too. Simulator screens that look like Google's keep their own. */
+body { font-weight: 700; }
+:root :is(h1, h2, h3, .sim-brand, .tp-title, .sc-t b, .lc-t b, .idx-room b, .sim-banner b, .dd-t) { text-transform: capitalize; font-weight: 800; }
+:root :is(h1, h2, h3, .sim-brand, .dd-t) :is(small, p) , :root .tools-h span { text-transform: none; font-weight: 700; }
+:root :is(.gm, .gc, .meet) :is(h1, h2, h3) { text-transform: none; font-weight: inherit; }
+::placeholder { color: #55608a; opacity: 1; }

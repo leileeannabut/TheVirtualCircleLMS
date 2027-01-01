@@ -39,3 +39,7 @@ button.go{background:#f5b915;border-color:#f5b915;font-weight:800}button.bad{col
 .cc-join h2{margin:0 0 8px;font:800 24px/1.25 Outfit,sans-serif}.cc-join p{margin:0 0 12px;color:#334155}.cc-join ul{margin:0 0 16px;padding:0 0 0 20px;color:#334155}.cc-join li{margin:0 0 6px}
 .cc-join label{display:block;font-weight:800}.cc-join input{display:block;width:100%;margin:6px 0 4px;padding:12px 14px;border:1.5px solid #94a3b8;border-radius:12px;font-size:17px}.cc-join small{display:block;margin:0 0 14px;color:#475569;font-size:14px}
 @media (max-width:480px){.cc-av{width:32px;height:32px;font-size:14px}.cc-m{gap:7px}.cc-log{padding:10px 10px 16px}}
+
+/* titles and bold type, as on every page (theme.css) */
+body { font-weight: 700; }
+body :is(h1, h2, h3) { text-transform: capitalize; font-weight: 800; }

@@ -93,6 +93,10 @@ const ONE = { success: true, pages: [{ path: '/', name: 'Main page', secs: 50, d
             const { p, sent, cx } = await open('/index.html', { username: 'ann', userType: 'Trainee', fullName: 'Ann' }); await p.evaluate(() => { document.querySelector('.lp-badge').click(); dispatchEvent(new Event('pagehide')); }); await p.waitForTimeout(4200);
             check(sent.j.every((x) => x.member && !x.acts.length), `${name}: somebody signed in: the page only, nothing they press`); await cx.close();
         }
+        {   // never in the lesson player: its footer is its controls
+            const { p, cx } = await open('/decks/deck.html?d=lemon-law-01-basics&s=7'), { p: h, cx: c2 } = await open('/programs.html', { username: 'ann', userType: 'Trainee', fullName: 'Ann' });
+            check(await p.getByText('we record, without your name').count() === 0 && await h.getByText('we record, without your name').count() === 0, `${name}: the line stays out of the lesson player and the Training Hub`); await cx.close(); await c2.close();
+        }
         {   // a signed-in page
             const { p, sent, cx } = await open('/simulators.html'); const kept = await p.evaluate(() => Object.keys(localStorage).filter((k) => /^tvc_(f|lead)/.test(k)));
             check(sent.visits.length === 1 && /^q/.test(sent.visits[0].sid) && !kept.length && await p.locator('.vl').count() === 0, `${name}: a simulator page is counted, keeps nothing in the browser and asks nothing`); await cx.close();

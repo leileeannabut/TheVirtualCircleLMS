@@ -4,6 +4,7 @@
 //   3. pressing a lesson drops it open in place, with what it covers, Start, the video, the text and its practice; it opens nothing else
 //   4. a locked lesson, and every lesson for a visitor, is plain text with a lock, never a button
 //   5. the search finds a Suite by its name or by a lesson's title
+//   0. while it loads only one line shows; then everything comes in at once, titles capitalised and bold
 //   6. a page drawn again (unlocks arriving) keeps the keyboard where it was and what was dropped open
 // Usage: node .github/scripts/lessons-cards.cjs   (from the repository root; needs `npm i playwright`)
 const { chromium } = require('playwright');
@@ -32,7 +33,15 @@ const server = http.createServer((q, s) => {
         await ctx.route(/^https:/, (r) => r.fulfill({ contentType: 'text/css', body: '' }));
         await ctx.addInitScript((s) => sessionStorage.setItem('TVC_SESSION_V1', s), JSON.stringify(me));
         const p = await ctx.newPage(); p.on('pageerror', (e) => ok(who + ': page error ' + e.message, false));
-        await p.goto(B + '/programs.html'); await p.waitForSelector('.sc'); await p.waitForTimeout(1200);
+        // while the Suites are on their way, one line shows and nothing else (the tools' title used to be drawn over it); then the page comes in whole
+        let go; const wait = new Promise((r) => { go = r; }); await p.route('**/api/topics', async (r) => { await wait; await r.continue(); });
+        await p.goto(B + '/programs.html'); await p.waitForTimeout(500);
+        const shown = () => p.evaluate(() => [...document.getElementById('idx-wrap').children].filter((e) => e.getClientRects().length).map((e) => e.id || e.className));
+        ok(who + ': while it loads, only the loading line shows', String(await shown()) === 'idx-topics' && /^Loading/.test((await p.innerText('#idx-topics')).trim()), await shown()); go();
+        await p.waitForSelector('.sc'); ok(who + ': then the welcome, the Suites and the tools, together', (await shown()).includes('idx-hi') && (await shown()).includes('idx-topics'), await shown());
+        ok(who + ': the video is apart from the welcome, with shortcut cards under it', await p.locator('#idx-film .fd-film').count() === 1 && await p.locator('#idx-welcome .fd-film').count() === 0 && await p.locator('#idx-quick .iq').count() >= 3);
+        ok(who + ': titles have a capital on each word, and are extra bold', await p.$$eval('#idx-wrap h2, #idx-wrap h3, .sc-t b', (l) => l.every((e) => { const c = getComputedStyle(e); return c.textTransform === 'capitalize' && +c.fontWeight >= 800; })));
+        await p.waitForTimeout(1200);
         const cards = await p.$$eval('.sc', (l) => l.map((c) => ({ open: c.getAttribute('aria-expanded'), cut: c.scrollWidth > c.clientWidth + 1 || c.scrollHeight > c.clientHeight + 1, h: c.offsetHeight, name: c.querySelector('b').textContent })));
         ok(who + ': every Suite is a card, closed to begin with', cards.length === KEYS.length && cards.every((c) => c.open === 'false') && !await p.$('#tp-detail'), cards.length + ' of ' + KEYS.length);
         ok(who + ': no card is clipped', cards.every((c) => !c.cut && c.h >= 48), cards.filter((c) => c.cut || c.h < 48));
