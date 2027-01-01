@@ -196,22 +196,6 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
         run: node .github/scripts/chat-ui.cjs
-      - name: Lesson slides fit (every slide of every lesson, in the player, with no text cut off)
-        env:
-          NODE_PATH: ${{ runner.temp }}/pw/node_modules
-        run: node .github/scripts/lesson-fit.cjs
-      - name: The lesson player as a learner uses it (quick checks, saved place, read-aloud, readable on a phone)
-        env:
-          NODE_PATH: ${{ runner.temp }}/pw/node_modules
-        run: node .github/scripts/lesson-player.cjs
-      - name: Videos on the full screen, a phone turned round, and the keyboard in the Knowledge Check
-        env:
-          NODE_PATH: ${{ runner.temp }}/pw/node_modules
-        run: node .github/scripts/lesson-turning.cjs
-      - name: Story lessons played by a learner (choices, clue lights, the message, read-aloud), on a computer and a phone
-        env:
-          NODE_PATH: ${{ runner.temp }}/pw/node_modules
-        run: node .github/scripts/story-player.cjs
       - name: The practice simulators on a phone in Manila (dates, exact answers, a refresh, marking offline, forms that fit, each person's own docket)
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
@@ -256,7 +240,36 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
         run: node .github/scripts/sim-identity.cjs
-  # The browser tests are in two jobs that run side by side, so that neither gets near its time limit.
+  # The browser tests are in three jobs that run side by side, so that none gets near its time limit. The lessons have their own (there are over 200).
+  smoke3:
+    name: Smoke test in a browser, part 3 (the lessons)
+    runs-on: ubuntu-24.04   # (Playwright 1.56 has no Chromium for ubuntu-latest, now 26.04)
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/pw" playwright@1.56.1 jspdf@4.2.1
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Lesson slides fit (every slide of every lesson, in the player, with no text cut off)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/lesson-fit.cjs
+      - name: The lesson player as a learner uses it (quick checks, saved place, read-aloud, readable on a phone)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/lesson-player.cjs
+      - name: Videos on the full screen, a phone turned round, and the keyboard in the Knowledge Check
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/lesson-turning.cjs
+      - name: Story lessons played by a learner (choices, clue lights, the message, read-aloud), on a computer and a phone
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/story-player.cjs
   smoke2:
     name: Smoke test in a browser, part 2
     runs-on: ubuntu-24.04   # (Playwright 1.56 has no Chromium for ubuntu-latest, now 26.04)
