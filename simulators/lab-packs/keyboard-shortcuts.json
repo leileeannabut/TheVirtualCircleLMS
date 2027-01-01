@@ -1,7 +1,7 @@
 {
  "title": "Keyboard Speed Run",
  "skill": "Windows, browser and Google shortcuts",
- "minutes": 15,
+ "minutes": 20,
  "brief": "You're a VA working on a Windows laptop in Chrome, handling a client's Google Docs, Sheets and Gmail. Answer with the Windows shortcut unless a task says otherwise.",
  "tasks": [
   {
@@ -206,6 +206,58 @@
      "feedback": "That reopens closed tabs, not deleted text."
     }
    ]
+  },
+  {
+   "type": "spot",
+   "title": "Before you press “Replace all”",
+   "prompt": "You’re changing “Ana” to “Anna” everywhere in a list. Mark every cell that it would damage.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "First name: Ana",
+     "bad": false,
+     "why": "That’s the one you want to change."
+    },
+    {
+     "text": "First name: Diana",
+     "bad": true,
+     "why": "It becomes “DiAnna”."
+    },
+    {
+     "text": "Last name: Santana",
+     "bad": true,
+     "why": "It becomes “SantAnna”."
+    },
+    {
+     "text": "City: Austin",
+     "bad": false,
+     "why": "There’s no “ana” in it."
+    },
+    {
+     "text": "Email: ana.ruiz@example.com",
+     "bad": true,
+     "why": "Her address would stop working."
+    },
+    {
+     "text": "Notes: asked about her analysis",
+     "bad": true,
+     "why": "It becomes “Annalysis”."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "The letter from yesterday",
+   "prompt": "You wiped part of a shared Google Doc yesterday, and you’ve just found out. Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Stop, and don’t type anything new in it",
+    "Open File › Version history",
+    "Choose the last good version, and restore it",
+    "Check it against the email it came from",
+    "Tell the owner what happened, and when you fixed it"
+   ],
+   "why": "Stop, go back, restore, check, tell."
   }
  ],
  "lesson": "keyboard-shortcuts",

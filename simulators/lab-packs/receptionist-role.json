@@ -1,7 +1,7 @@
 {
  "title": "The Front Desk Shift",
  "skill": "Triage, routing, authorization, messages and transfers",
- "minutes": 20,
+ "minutes": 25,
  "brief": "You're the receptionist at Lone Star Injury Law in Dallas, Texas (Central time). Attorneys: Chen and Morales. Paralegal: Kim. You answer every call and log it in the CRM.",
  "tasks": [
   {
@@ -241,6 +241,34 @@
       "read back",
       "chen"
      ]
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Somebody’s in danger",
+   "prompt": "You’re working from Manila. A client in Dallas says, “I can’t breathe. I think I’m going to pass out,” and she can’t hang up and dial. What do you do?",
+   "points": 14,
+   "options": [
+    {
+     "text": "Keep her talking, get her address, and have your contact in the US call 911",
+     "best": true,
+     "feedback": "The address is what the ambulance needs, and somebody in the US can reach the right 911."
+    },
+    {
+     "text": "Dial 911 from your own phone in Manila",
+     "best": false,
+     "feedback": "That won’t reach the emergency services in Dallas."
+    },
+    {
+     "text": "Take a message for the attorney, and mark it urgent",
+     "best": false,
+     "feedback": "She doesn’t need a lawyer right now. She needs an ambulance."
+    },
+    {
+     "text": "Tell her to rest, and to call again when she feels better",
+     "best": false,
+     "feedback": "Never. You can’t judge that, and minutes matter."
     }
    ]
   }

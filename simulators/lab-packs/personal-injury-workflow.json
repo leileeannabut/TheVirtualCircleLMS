@@ -1,8 +1,8 @@
 {
  "title": "Move a Case Through the Firm",
  "skill": "PI case stages, roles, policy limits and settlement",
- "minutes": 15,
- "brief": "You're a VA at a personal injury firm in Los Angeles. Your client, Maria Lopez, was rear-ended at a red light. Follow her case from the first call to the closing statement.",
+ "minutes": 25,
+ "brief": "You're a VA at a personal injury firm in Texas. Your client, Maria Lopez, was rear-ended at a red light. Follow her case from the first call to the closing statement.",
  "tasks": [
   {
    "type": "order",
@@ -179,6 +179,91 @@
      "feedback": "Never. Pass every offer to the attorney."
     }
    ]
+  },
+  {
+   "type": "spot",
+   "title": "Who’s got the ball?",
+   "prompt": "It’s Wednesday, July 16. Mark every case that’s stuck.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Brooks: records requested July 14. Next: call on July 24, Leo.",
+     "bad": false,
+     "why": "A next step, a date and a name."
+    },
+    {
+     "text": "Park: records requested June 10. Next: (empty).",
+     "bad": true,
+     "why": "Five weeks, and no next step."
+    },
+    {
+     "text": "Ruiz: demand sent June 20. Answer due July 21, Grace.",
+     "bad": false,
+     "why": "It’s quiet, and somebody’s watching the date."
+    },
+    {
+     "text": "Hill: confirm the letter by July 15, “team”.",
+     "bad": true,
+     "why": "The date has passed, and “team” isn’t a person."
+    },
+    {
+     "text": "Okafor: offer came July 11. “Waiting.”",
+     "bad": true,
+     "why": "Who’s waiting? Does the client know?"
+    },
+    {
+     "text": "Diaz: in treatment. Next: check-in on July 18, Mia.",
+     "bad": false,
+     "why": "A next step, a date and a name."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Hand it over",
+   "prompt": "Ellen Brooks finished therapy on Thursday, July 10. Four places treated her: the ER, Dr. Cole, the therapist and Lakeside Imaging. Hand it over to Leo, on the records team. The signed authorization is in folder 2.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "One name, and the case",
+     "points": 5,
+     "keywords": [
+      "leo",
+      "brooks"
+     ]
+    },
+    {
+     "criterion": "What ended, and when",
+     "points": 5,
+     "keywords": [
+      "therapy",
+      "treatment",
+      "july 10"
+     ]
+    },
+    {
+     "criterion": "Exactly what’s needed: records and bills, from all four",
+     "points": 5,
+     "keywords": [
+      "records",
+      "bills",
+      "cole",
+      "lakeside",
+      "four"
+     ]
+    },
+    {
+     "criterion": "A date, where the form is, and a check",
+     "points": 5,
+     "keywords": [
+      "by",
+      "folder 2",
+      "got it",
+      "check"
+     ]
+    }
+   ],
+   "model": "Hi Leo, Ellen Brooks’s treatment ended on July 10. Her therapist confirmed it. Please request records and itemized bills from all four: the ER, Dr. Cole, the therapist and Lakeside Imaging, by Monday, July 14. The signed authorization is in folder 2. Can you reply “got it”? I’ll check on Tuesday."
   }
  ],
  "lesson": "personal-injury-workflow",

@@ -81,27 +81,6 @@
   },
   {
    "layout": "content",
-   "kicker": "Personal Injury",
-   "title": "Personal Injury Case Stages",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "1. Legal Intake & Consultation",
-      "2. Claims Set Up and Liability Determination",
-      "3. Treatment",
-      "4. Collecting Medical Bills and Records",
-      "5. Demand",
-      "6. Negotiating Settlement and Disbursement",
-      "7. Litigation"
-     ]
-    }
-   ],
-   "notes": "These are the key stages in a Personal Injury case:\n\nLegal Intake & Consultation – Gather client details and evaluate the case.\nClaims Setup & Liability Determination – Open the claim and investigate who's at fault.\nTreatment – Client receives medical care for injuries.\nCollecting Medical Bills & Records – Document all treatment and expenses.\nDemand – Submit a formal request for compensation to the insurance company.\nLitigation – If no settlement is reached, the case may go to court.\nNegotiating Settlement & Disbursement – Finalize the amount and distribute funds."
-  },
-  {
-   "layout": "content",
-   "kicker": "Personal Injury",
    "title": "An Injury Case, Start to Finish",
    "blocks": [
     {
@@ -110,38 +89,45 @@
      "items": [
       {
        "icon": "phone",
-       "title": "Intake"
+       "title": "Intake",
+       "text": ""
       },
       {
        "icon": "file-plus",
-       "title": "Claims and liability"
+       "title": "Claims and fault",
+       "text": ""
       },
       {
        "icon": "stethoscope",
-       "title": "Treatment"
+       "title": "Treatment",
+       "text": ""
       },
       {
        "icon": "files",
-       "title": "Bills and records"
+       "title": "Bills and records",
+       "text": ""
       },
       {
        "icon": "send",
-       "title": "Demand"
+       "title": "Demand",
+       "text": ""
       },
       {
        "icon": "handshake",
-       "title": "Settlement"
+       "title": "Settlement and payout",
+       "text": ""
       },
       {
        "icon": "gavel",
        "title": "Litigation",
-       "text": "If it doesn't settle"
+       "text": "If it doesn’t settle"
       }
      ],
      "caption": "Not every case reaches the last box. Every case starts at the first."
     }
    ],
-   "notes": "Picture it as a line of boxes. First: Intake. Claims and liability. Treatment. Bills and records. Demand. Settlement. Last: Litigation: If it doesn't settle. Not every case reaches the last box. Every case starts at the first."
+   "notes": "Here's the whole road on one line. Somebody calls, and that's intake. Then the firm opens the claims, and everybody argues about whose fault it was. Then there's the long part, and that's the treatment, and it can take months. When she's finished, somebody collects the bills and the records. Then all of that goes into a demand, and that's the letter that says, this is what happened, and this is what it's worth. And then there's an offer, and another one, and if the client says yes, it's a settlement, and everybody gets paid. And the last box is the courtroom, and most cases never get there. So look at the arrows, and not only at the boxes. Every box belongs to somebody. Who do the arrows belong to? Keep that question. We'll need it later.",
+   "kicker": "Personal Injury"
   },
   {
    "layout": "scene",
@@ -172,164 +158,213 @@
   },
   {
    "layout": "content",
-   "kicker": "Personal Injury",
-   "title": "Introduction",
+   "title": "What the Firm Has to Show",
    "blocks": [
     {
      "type": "p",
-     "text": "Every personal injury claim is unique, shaped by the specific facts and circumstances surrounding each incident. While no two cases are the same, they all follow a legal framework that determines how and where a claim may be pursued."
-    },
-    {
-     "type": "p",
-     "text": "A personal injury claim may be filed in either state or federal court, depending on jurisdiction and the nature of the case. The injured party bringing the claim is known as the plaintiff, while the individuals, companies, or entities alleged to be responsible are referred to as the defendants."
-    }
-   ],
-   "notes": "Every personal injury case is unique, shaped by the specific facts and circumstances surrounding each incident. While patterns may exist across cases, the differences in how an injury occurred, who was involved, and which laws apply can significantly influence the legal approach and outcome. In legal terms: • The injured person is called the plaintiff. • The person, company, or entity alleged to be responsible is the defendant. Personal injury law deals with disputes that arise when one person suffers harm from an accident or injury, and another party may be legally responsible. The plaintiff may file a claim in state or federal court, depending on the case's specifics. Personal Injury Law defines: • When you can file a case • Who you can sue • What proof is required to support your claim • What compensation or damages you may receive if successful Why every case is different: two customers slip and fall in two different grocery stores. In the first, a customer slips on a wet floor without a warning sign. In the second, a customer trips over a loose floor tile that had been reported previously but was not fixed. While both are slip-and-fall cases, the facts vary, such as whether the store was aware of the hazard or had a chance to prevent it. These details affect the legal argument, evidence needed, and the potential compensation. That's why careful review of each case's facts is critical."
-  },
-  {
-   "layout": "content",
-   "kicker": "Personal Injury",
-   "title": "Introduction (continued)",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Personal injury laws define the foundation of these claims: establishing what situations give rise to legal liability, who may be held accountable, what elements must be proven to succeed, and the types of damages that may be recovered if the claim is successful."
-    }
-   ],
-   "notes": "The strength of a personal injury claim and the outcome rely on how well the unique details are documented and legally supported."
-  },
-  {
-   "layout": "content",
-   "kicker": "Personal Injury",
-   "title": "Follow One Case: Maria's Rear-End Crash",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Maria Lopez is rear-ended at a red light on March 3. Here's how her case moves through the firm:"
+     "text": "Every injury case stands on the same four legs. Take one away, and it falls over."
     },
     {
      "type": "cards",
      "items": [
       {
-       "title": "Intake",
-       "text": "Maria calls; the intake specialist takes the facts and books a consultation"
+       "title": "1. Somebody had to be careful",
+       "text": "A driver has to stop at a red light. A store has to keep its floor safe"
       },
       {
-       "title": "Claims set-up",
-       "text": "The firm opens claims with the other driver's insurer and Maria's own carrier"
+       "title": "2. They weren’t",
+       "text": "He hit her from behind. The store knew about the loose tile, and left it"
       },
       {
-       "title": "Treatment",
-       "text": "Maria sees her doctor and a physical therapist for 4 months"
+       "title": "3. That’s what hurt her",
+       "text": "Her neck was fine on Monday morning"
+      },
+      {
+       "title": "4. It cost her something",
+       "text": "Bills, lost pay, and a grandson she couldn’t lift"
       }
      ]
+    },
+    {
+     "type": "callout",
+     "text": "Two people fall in two stores. In one, the juice was spilled a minute ago. In the other, three people had complained about it. Same bruise. Very different case."
     }
    ],
-   "notes": "Let's follow one case from start to finish. Maria Lopez is rear-ended at a red light on March third. She calls the firm, and the intake specialist takes the facts and books a consultation. Once she signs, the firm opens claims with the other driver's insurer and her own carrier. Maria treats with her doctor and a physical therapist for four months."
+   "notes": "Before we walk any further, here's what all that work is for. To win an injury case, the firm has to show four things. Somebody was supposed to be careful. They weren't. That's what hurt her. And it cost her something. If one of those is missing, it isn't a case, however sad it is. So think about two people who fall down in two stores. In the first one, somebody dropped a bottle of juice a minute ago, and nobody knew. In the second, three customers had already complained about that floor. It's the same bruise, and it's a completely different case. And that's why everybody at the firm keeps asking for so many little pieces of paper. Each piece of paper holds up one of the legs. And when you don't know why you've been asked for something, ask yourself, which leg is it for?",
+   "check": {
+    "q": "A store’s e-mail says, “Customers keep slipping here.” Which leg does it help most?",
+    "options": [
+     "They weren’t careful",
+     "It cost her something",
+     "That’s what hurt her"
+    ],
+    "answer": 0,
+    "why": "It shows that they knew about it, and didn’t fix it."
+   },
+   "kicker": "Personal Injury"
   },
   {
    "layout": "content",
-   "kicker": "Personal Injury",
-   "title": "Follow One Case: Maria's Rear-End Crash (continued)",
+   "title": "Maria’s First Week",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "MON, MARCH 3: hit from behind at a red light on Fifth\nTUE, MARCH 4, 6:40 AM: leaves a voicemail. Mia calls back. Facts taken, other driver’s name checked against the client list (conflict check), meeting booked\nWED, MARCH 5, 10:00: meets Dana. Signs the fee agreement and the medical authorization\nTHU, MARCH 6: letter to the store on Fifth: “Please keep your video”\nFRI, MARCH 7: police report ordered. First deadline on the calendar, confirmed by Dana"
+    },
+    {
+     "type": "p",
+     "text": "Five days, five dates, and a name beside every one of them."
+    }
+   ],
+   "notes": "Here's what Mia sees on page one. On Monday evening, somebody drives into Maria. On Tuesday, very early, there's a voicemail. And before lunch, there's a phone call, and the questions, and somebody checks that the other driver isn't already a client of the firm. That's called a conflict check. On Wednesday she meets Dana, and she signs two things. One of them hires the firm, and the other one lets the firm ask for her records. And then look at Thursday. They've been her lawyers for one day, and there's already a letter going to the store on the corner. Because its camera saw everything, and the store will record over it, maybe in a week or two. And on Friday, there's the police report, and the red circle on the calendar. Five days, and five dates. This is what a case looks like when somebody's pushing it.",
+   "check": {
+    "q": "Why did the letter to the store go out on Thursday, and not after her treatment?",
+    "options": [
+     "The video may be recorded over in days or weeks",
+     "Stores are only open on Thursdays",
+     "The store will pay for her treatment"
+    ],
+    "answer": 0,
+    "why": "Treatment can take months. Video often doesn’t last that long."
+   },
+   "kicker": "Personal Injury"
+  },
+  {
+   "layout": "content",
+   "title": "Intake: Three Jobs in One Call",
    "blocks": [
     {
      "type": "cards",
      "items": [
       {
-       "title": "Records and bills",
-       "text": "The firm requests records and bills from each provider when treatment ends"
+       "title": "Get the facts",
+       "text": "Who, when, where, what hurts, who saw it, whose insurance. Her words, not yours"
       },
       {
-       "title": "Demand",
-       "text": "The demand package goes to the at-fault insurer"
+       "title": "Check two things before you go on",
+       "text": "Do we already represent the other side? And how long ago was it? An old date goes to the attorney now"
       },
       {
-       "title": "Settlement",
-       "text": "The adjuster offers; the firm negotiates; Maria decides"
-      },
-      {
-       "title": "Disbursement",
-       "text": "Fees, costs and medical bills are paid from the settlement; Maria gets the rest"
+       "title": "Book the meeting",
+       "text": "A day, a time, a time zone, and what she should bring"
       }
      ]
     },
     {
      "type": "callout",
-     "text": "Every role in the firm touches Maria's case at a different stage."
+     "text": "What moves on to the next person: a filled-in form, the other driver’s name, the date of the crash, and every photo she’s sent."
+    },
+    {
+     "type": "p",
+     "text": "What intake never says: “You’ve got a great case.”"
     }
    ],
-   "notes": "When treatment ends, the firm requests records and bills from each provider. The demand package goes to the at-fault insurer. The adjuster makes an offer, the firm negotiates, and Maria decides. Finally, fees, costs and medical bills are paid from the settlement, and Maria receives the rest. Keep Maria in mind as we go through each stage; every role in the firm touches her case at a different point."
+   "notes": "The first box is intake, and it has its own lesson later, so here's only what the rest of the firm needs from it. It's three jobs in one phone call. You get the facts, in her words. You check two things, and both of them can stop everything. Do we already represent the man who hit her? And when did it happen? Because if she says, oh, nearly two years ago, you don't book her for next week. You go and find the attorney. And then you make the appointment. Now look at the blue box. This is what gets handed on. And when one of those is missing, somebody in the claims team has to phone her again next week, and she says, but I already told the lady! And you never tell her that she's got a great case. You don't know that yet. And she'll remember it.",
+   "check": {
+    "q": "The caller says it happened 23 months ago. What do you do?",
+    "options": [
+     "Tell the attorney right now",
+     "Book the first free meeting, in two weeks",
+     "Tell her it’s probably too late"
+    ],
+    "answer": 0,
+    "why": "The deadline could be days away, and only the attorney can say."
+   },
+   "kicker": "1. Legal Intake & Consultation"
   },
   {
    "layout": "content",
-   "kicker": "1. Legal Intake & Consultation",
-   "title": "Legal Intake",
-   "subtitle": "Role: Intake Specialist",
+   "title": "The Consultation",
    "blocks": [
     {
      "type": "p",
-     "text": "The process of converting contacts into clients is one of the most critical functions in a law firm. It serves as the foundation of every case and directly impacts the firm's ability to evaluate, accept, and successfully handle legal matters."
-    }
-   ],
-   "notes": "The legal intake process is one of the most critical steps in any law firm. It involves converting contacts (leads) into actual clients and sets the tone for how the case will proceed."
-  },
-  {
-   "layout": "content",
-   "kicker": "1. Legal Intake & Consultation",
-   "title": "Legal Intake (continued)",
-   "subtitle": "Role: Intake Specialist",
-   "blocks": [
+     "text": "Dana asks. Maria talks. You make sure that nobody has to look for anything."
+    },
     {
-     "type": "p",
-     "text": "The information collected during this stage is used to open and assess potential legal cases, which is why thoroughly gathering and understanding case details is essential. Asking the right questions early helps ensure accuracy, efficiency, and proper case evaluation."
+     "type": "cards",
+     "items": [
+      {
+       "title": "Before",
+       "text": "The form, the photos and the police report number are in the file. Maria has had a reminder, in HER time"
+      },
+      {
+       "title": "During",
+       "text": "What happened? Who was there? What hurts? Who’s treated you? What do you still need?"
+      },
+      {
+       "title": "After",
+       "text": "Did she sign? What did Dana promise? Who does it, and by when?"
+      }
+     ]
     },
     {
      "type": "callout",
-     "text": "This intake process directly influences the quality of the initial consultation, with the ultimate goal of determining case viability and scheduling an appointment with the appropriate legal professional."
+     "text": "Dana says, “We’ll get that video.” Who’s “we”? Write one name next to it before the day’s over."
     }
    ],
-   "notes": "Done right, it lays a strong foundation for successful client representation and ensures that cases are handled effectively from the very beginning. Why legal intake matters: during intake, we collect valuable information from potential clients, details that are essential for: • Opening legal cases • Determining next steps in the legal process • Preparing for an effective and productive consultation The quality of information gathered during intake directly influences how well we can assess the claim and guide the client through their case. A thorough intake can make all the difference in legal outcomes, client satisfaction, and firm efficiency. As an Intake Specialist, your role is absolutely vital. You are the first point of contact for potential clients, and how you handle that initial interaction often determines whether or not they choose to retain the firm. Your responsibilities include: • Asking the right questions • Collecting detailed and accurate information • Understanding the client's situation thoroughly • Scheduling consultations or follow-up steps • Setting the tone for trust and professionalism Your goal is to dig deep: get to the heart of what happened and gather everything needed for the legal team to evaluate the case properly. Remember: the quality of your intake directly impacts the strength of the case and the firm's ability to help the client. A strong intake leads to: • More productive consultations • Better-prepared attorneys • Smoother case handling • Stronger attorney-client relationships • Improved case outcomes When combined with an understanding of personal injury law and a structured workflow, the legal intake process becomes the starting line for client success."
+   "notes": "Now the attorney meets the client. It's the attorney's meeting, and not yours. She asks the questions, and she gives the advice. But whether it goes well is up to you, and most of that happens before. Is the form in the file? Are the photos there? Does Maria know what time it is, in her own time zone? And then there's afterwards, and that's where it usually goes wrong. Because in a meeting, everybody's very warm, and people promise things. Dana says, don't worry, we'll get that video. And who's we? It's a lovely word, and it isn't anybody. So you read the notes the same day, and next to every promise you write one name, and one date. You might feel a little bit annoying. Do it. It's the most useful thing that you'll do all week.",
+   "check": {
+    "q": "The notes say, “We’ll call her employer.” What’s missing?",
+    "options": [
+     "One name and a date",
+     "The employer’s address in full",
+     "A longer description"
+    ],
+    "answer": 0,
+    "why": "“We” won’t do it. A person will."
+   },
+   "kicker": "1. Legal Intake & Consultation"
   },
   {
    "layout": "content",
-   "kicker": "1. Legal Intake & Consultation",
-   "title": "Consultation",
-   "subtitle": "Role: Intake Specialist",
+   "title": "Investigation: What Disappears First",
    "blocks": [
     {
-     "type": "p",
-     "text": "During the initial consultation, the attorney meets with the client to discuss the circumstances surrounding the personal injury claim and to address any questions or concerns the client may have. This meeting allows the attorney to evaluate the claim, gather essential facts, and provide guidance on next steps. Typically, the consultation will cover the following topics:"
+     "type": "cards",
+     "items": [
+      {
+       "title": "In days",
+       "text": "Store video, skid marks, the phone number of a witness who was “just passing”"
+      },
+      {
+       "title": "In weeks",
+       "text": "The damaged car: it’s repaired, or it’s sold for parts. The bruises"
+      },
+      {
+       "title": "In months",
+       "text": "What everybody remembers"
+      },
+      {
+       "title": "It waits for you",
+       "text": "The police report, the hospital’s records. Ask soon, but they won’t vanish"
+      }
+     ]
     },
     {
      "type": "list",
      "items": [
-      "How the incident occurred.",
-      "Who was involved in the incident.",
-      "Who may be liable for causing the incident.",
-      "What injuries were sustained as a result of the incident.",
-      "What treatment you have received for any injuries sustained.",
-      "What future treatment you may need to treat those injuries."
+      "You send the requests that the attorney approves, and you log each one",
+      "You ask again when nobody answers",
+      "You don’t question witnesses yourself unless the attorney’s told you to, and how"
      ]
-    }
-   ],
-   "notes": "During the initial consultation, the attorney meets with the client to discuss the details of their personal injury claim and address any concerns they may have. This is a vital step in understanding the case and planning the next actions.\n\nTypically, the topics discussed include:\n• How the incident occurred: understanding the specifics of the event.\n• Who was involved in the incident: identifying all parties related to the case.\n• Who may be liable for causing the incident: determining potential responsibility.\n• What injuries were sustained: documenting the injuries resulting from the incident.\n• What treatment you have received: reviewing any medical care already provided.\n• What future treatment you may need: planning for ongoing medical needs related to the injuries.\n\nThe intake specialist ensures that the client is well-prepared for this consultation by gathering and organizing all necessary information beforehand."
-  },
-  {
-   "layout": "content",
-   "kicker": "1. Legal Intake & Consultation",
-   "title": "Investigation",
-   "subtitle": "Role: Intake Specialist",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Many personal injury lawyers work on a contingency fee basis, meaning they are paid a percentage of the settlement or verdict only if the case is successful. If there is no recovery, the client does not owe attorney's fees, although the client may still be responsible for certain costs and case-related expenses."
     },
     {
-     "type": "p",
-     "text": "Once retained, the personal injury lawyer or law firm should promptly begin a thorough investigation into the facts and circumstances surrounding the client's personal injury claim. This early investigation is critical to preserving evidence, identifying liable parties, and building a strong foundation for the case."
+     "type": "callout",
+     "text": "How it’s paid for: most injury firms work for a contingency fee. It’s a percentage, and only if there’s money. Costs are in her agreement."
     }
    ],
-   "notes": "Now comes the investigation. Most PI lawyers work on a contingency fee basis. This means they only receive payment if the client wins the case and receives a settlement. If the client doesn't win, they typically don't charge legal fees, although the client may still be responsible for certain costs and expenses.\n\nThe personal injury lawyer or firm should promptly initiate a thorough investigation into the facts and circumstances of the claim. This investigation is crucial for gathering evidence, identifying liable parties, and building a strong case on the client's behalf.\n\nDuring this stage, the legal team, including attorneys and support staff, plays a vital role in conducting the investigation. They gather evidence, interview witnesses, review medical records, and assess the overall merit of the case. By conducting a comprehensive investigation, the legal team can better understand the circumstances surrounding the injury and develop a strategic approach for pursuing compensation.\n\nUnderstanding the importance of the investigation stage and the role of the legal team is essential for laying the groundwork for a successful personal injury claim."
+   "notes": "Once she's signed, the firm starts to collect the proof. And it's a race, so you have to know what runs away first. The video from the store might be gone in a week. The marks on the road go with the next rain. And then there's the car. Somebody's going to repair that bumper, and when they do, a piece of evidence goes into the bin. So take photos first. The police report can wait a little. It isn't going anywhere. You'll send the letters that Dana approves, and you'll write down each one, and you'll ask again. And who pays for all this? In most injury firms, it's a contingency fee. That means a percentage, and only if the case brings in money. But there can be costs as well, like the fee for the records, and who pays those if the case is lost is written in her own agreement.",
+   "check": {
+    "q": "Four things to ask for. Which one goes out first?",
+    "options": [
+     "The gas station’s video",
+     "The hospital’s records",
+     "The police report"
+    ],
+    "answer": 0,
+    "why": "The other two will still be there next month."
+   },
+   "kicker": "1. Legal Intake & Consultation"
   },
   {
    "layout": "choose",
@@ -385,82 +420,169 @@
   },
   {
    "layout": "content",
-   "kicker": "2. Claims Set Up & Liability",
-   "title": "Opening Claims",
-   "subtitle": "Role: Claims Specialist",
+   "title": "Opening the Claims",
    "blocks": [
     {
      "type": "p",
-     "text": "After an accident or injury occurs, one of the first steps the firm will typically take is to contact the relevant insurance company. Insurance companies play a critical role in personal injury claims, particularly in car accidents, as they handle claims, assess damages, and often negotiate settlements."
+     "text": "A claim is a file at an insurance company, with a number on it. Maria has two."
     },
     {
-     "type": "p",
-     "text": "If the client is determined to be at fault, their insurance company may be responsible for covering the other party's medical expenses and damages. Conversely, if the other party is at fault, their insurance company may be responsible for compensating the client for injuries, medical costs, and other losses."
-    }
-   ],
-   "notes": "One of the first critical steps after a personal injury is contacting the insurance company. As a Claims Specialist, your initial move after learning about an accident is usually to reach out to the relevant insurance carrier.\n\nInsurance companies are key players in personal injury cases. They handle claims, assess who's at fault, and are often the ones negotiating settlements. This is especially true in cases like car accidents, where insurance coverage and liability often determine how compensation will be handled.\n\nDepending on the circumstances of the accident, the insurance company's responsibility changes:\n• If our client is at fault, their insurance company may be responsible for paying the other party's damages.\n• If the other party is at fault, their insurance company becomes responsible for compensating our client for things like medical bills, lost wages, and other related damages.\n\nAs a Claims Specialist, you need to act fast and professionally. Your job involves:\n• Making that first call to open or follow up on a claim\n• Verifying all necessary claim information and coverage details\n• Helping to build the foundation for our legal team to establish liability\n\nHow you handle this initial contact matters, because this is where the tone of the entire claim process is set. You'll be speaking directly with adjusters, exchanging documentation, and making sure nothing falls through the cracks. Fault determines everything here, and by staying sharp, communicating clearly, and documenting everything thoroughly, you're helping ensure the best possible outcome for the client."
-  },
-  {
-   "layout": "content",
-   "kicker": "2. Claims Set Up & Liability",
-   "title": "Determining Liability",
-   "subtitle": "Role: Claims Specialist",
-   "blocks": [
-    {
-     "type": "list",
+     "type": "cards",
      "items": [
-      "The firm must collect all relevant evidence, including medical records, accident reports, and witness statements, to support the client's claims.",
-      "Next, the firm should identify all liable parties and promptly notify their insurers to protect the client's rights.",
-      "Once claims are opened, the firm will evaluate liability to determine whether the case is viable and whether to proceed with legal action."
+      {
+       "title": "The other driver’s insurance (3P)",
+       "text": "He hit her, so it should pay. It wants to hear as little as possible that helps her"
+      },
+      {
+       "title": "Maria’s own insurance (1P)",
+       "text": "It may pay medical bills now, and more later if his runs out. Her policy usually says that she has to tell them"
+      }
      ]
-    },
-    {
-     "type": "callout",
-     "text": "The ultimate goal is for the insurance carriers to accept liability and provide fair compensation to the client for their injuries, damages, and losses."
-    }
-   ],
-   "notes": "One of your main goals is to gather all documents and information necessary to open claims. This includes police reports, incident details, insurance policy information, medical records, and anything else that can help establish the facts of the case. But it doesn't stop there.\n\nThe firm must also identify all potentially responsible parties: any individual, company, or entity who may have contributed to the injury. Once these parties are identified, it's your job to initiate claims with each of their respective insurance carriers. You're not just opening a claim with one company. If there are multiple parties at fault, each one may have their own insurance, and a claim needs to be opened with each one.\n\nOnce claims are successfully opened, the next critical step is to determine liability, because liability determines whether we can move forward with the case. The ultimate goal is to have the insurance carriers accept liability for the incident. When that happens, the insurer acknowledges their insured is at fault and agrees to engage in the claims process, potentially leading to a settlement.\n\nThis process is essential not only for organizing the case but also for strengthening our position when negotiating or preparing for litigation. Every detail you capture early on lays the groundwork for what follows."
-  },
-  {
-   "layout": "content",
-   "kicker": "2. Claims Set Up & Liability",
-   "title": "Policy Limits and Coverages",
-   "subtitle": "Role: Claims Specialist",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "The firm must request all documents related to both the plaintiff's and the defendant's insurance policies. This includes policy declarations, coverage details, and any endorsements that may affect the claim."
-    },
-    {
-     "type": "p",
-     "text": "Once the policy documents are obtained, the firm will review them to determine coverage limits and available benefits. Understanding these limits allows the firm to advise the client on appropriate medical treatments, strategize the case effectively, and plan for potential compensation."
-    }
-   ],
-   "notes": "Once a claim is opened and liability is being assessed, the next vital step is to initiate requests for insurance policy documents, not just for the defendant, but also for our client, the plaintiff. When we receive these documents, we thoroughly examine them to confirm the extent of coverage, determine policy limits, and assess whether the case is financially viable.\n\nPolicy limits serve as our working budget for the case. Even if liability is accepted by the insurance company, available coverage dictates how much compensation the client can realistically expect and what kind of medical treatments they can pursue. There's no sense recommending procedures that exceed what can be recovered from the at-fault party's insurance. Understanding policy limits allows us to manage expectations from the start, both with clients and with providers.\n\nIn many cases, especially auto accidents, we obtain policy limits by sending a Letter of Representation (LOR) to the insurance company, requesting a copy of the Declaration Page, which outlines coverage details. Not all insurance carriers are cooperative. Sometimes third-party (3P) insurers refuse to release policy limit information. When that happens and it's crucial to the case, we may need to hire a third-party investigator to uncover those limits. This is costly, and that's why having a strong, professional relationship with insurance carriers matters.\n\nAlways remember, available coverage affects everything, from the client's treatment plan to the ultimate value of the case."
-  },
-  {
-   "layout": "content",
-   "kicker": "Personal Injury",
-   "title": "Why Policy Limits Shape the Case",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Example: the at-fault driver has a $25,000 bodily injury limit. Maria's medical bills are already $31,000."
     },
     {
      "type": "list",
      "items": [
-      "The at-fault insurer usually won't pay more than its policy limit",
-      "The firm checks for other coverage: Maria's own underinsured motorist (UIM) coverage, medical payments coverage, or other liable parties",
-      "Bills close to the limit are flagged early, so the attorney can plan"
+      "Send each of them a letter of representation: “She’s our client. Please talk to us”",
+      "Write down the claim number, the adjuster’s name, and the day",
+      "Give the date, the place and the cars. Don’t give opinions, and don’t let them record a statement"
      ]
     },
     {
      "type": "callout",
-     "text": "As a VA, flag it to your attorney when medical bills approach a known policy limit."
+     "text": "Finished means: two claim numbers in the file, and two letters confirmed as received."
     }
    ],
-   "notes": "Here's why policy limits matter so much. Say the at-fault driver has a twenty-five-thousand-dollar bodily injury limit, and Maria's medical bills are already thirty-one thousand. The at-fault insurer usually won't pay more than its limit. So the firm looks for other coverage: Maria's own underinsured motorist coverage, medical payments coverage, or other liable parties. That's why bills close to a limit are flagged early. As a VA updating bills and records, if you see the medical total approaching a known policy limit, tell your attorney."
+   "notes": "Now the insurance companies. A claim is only a file with a number on it, in somebody else's office. And Maria's got two of them. One's at the other driver's insurance company. We call that one the third party, and it's the one that should pay. And one's at her own. That upsets people, so explain it nicely. It isn't because she's done something wrong. Her policy may help with the medical bills now. And if his insurance runs out, hers might have to do the rest. So each of them gets a letter that says, she's our client, please talk to us. And when you're on the phone with them, you give the facts, and you stop. They'll be friendly. They'll ask if they can record it. The answer's no, and the attorney will get back to them. And look at the last line. It isn't finished when you've sent a letter. It's finished when they say that they've got it.",
+   "check": {
+    "q": "You’ve sent both letters. Is the task finished?",
+    "options": [
+     "Not until both companies confirm that they have them",
+     "Yes, they’ve been sent",
+     "Yes, if you’ve kept a copy"
+    ],
+    "answer": 0,
+    "why": "A letter that nobody has read doesn’t stop anybody from phoning Maria."
+   },
+   "kicker": "2. Claims Set Up & Liability"
+  },
+  {
+   "layout": "content",
+   "title": "Who Was at Fault?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The insurance company gives one of four answers. Each one starts a different task."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "“We accept.”",
+       "text": "Get it in writing. Put it in the file"
+      },
+      {
+       "title": "“We accept 80%.”",
+       "text": "They say that part of it was HER fault. In some states that lowers what she gets. In others it can end the case. To the attorney today"
+      },
+      {
+       "title": "“We’re still investigating.”",
+       "text": "Ask: “What are you missing, and when will you decide?” Write the date down"
+      },
+      {
+       "title": "“We deny it.”",
+       "text": "Get the reason, in writing. To the attorney today"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The fourth answer isn’t the worst. The third one is, when nobody asks again."
+    }
+   ],
+   "notes": "Then somebody at the insurance company has to decide whose fault it was. And there are only four answers that you'll ever hear. We accept, and that's wonderful, and you get it in writing, because people on the phone forget. Or they accept eighty percent. That sounds good, doesn't it? But they're saying that twenty percent of it was Maria's fault, and depending on the state, that can take money off, or in some states it can finish the case completely. So it's for the attorney, today. Or they say no. Then you ask why, and you ask for that in writing. And then there's the third answer, and it's the sneaky one. We're still looking into it. Nobody's said no. So everybody feels fine, and it stays like that for three months. Ask them what they're missing, and ask them when. And then write that date down, and call them on that date.",
+   "check": {
+    "q": "The adjuster says, “We’re still investigating.” What’s the best reply?",
+    "options": [
+     "“What are you missing, and when will you decide?”",
+     "“Thank you, please call us when you know”",
+     "“You have to accept it, he hit her”"
+    ],
+    "answer": 0,
+    "why": "Now there’s something to send, and a day to call."
+   },
+   "kicker": "2. Claims Set Up & Liability"
+  },
+  {
+   "layout": "content",
+   "title": "How Much Is There?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The declarations page (“dec page”) is the first page of a policy. It shows who’s covered, for which dates, and up to how much."
+    },
+    {
+     "type": "callout",
+     "text": "HIS POLICY: Bodily injury: $25,000 per person / $50,000 per accident\n→ The most that it pays for Maria’s injuries: $25,000. The $50,000 is for everybody in the crash together."
+    },
+    {
+     "type": "callout",
+     "text": "HER POLICY: Medical payments: $5,000 · Underinsured motorist: $50,000 per person\n→ It may help now, and it may help when his runs out. The attorney decides how, and in what order."
+    },
+    {
+     "type": "p",
+     "text": "Won’t they tell you the limit? Some states make them, and some don’t. Log the answer, and tell the attorney."
+    }
+   ],
+   "notes": "So how much money is there? That isn't the same question as, how much does she need. And it's written on one piece of paper. It's called the declarations page, and everybody says dec page. Look at his. There are two numbers, and people always read the wrong one. Twenty-five thousand is for each person. Fifty thousand is for everybody in the accident together. So for Maria, it's twenty-five thousand. And that's the wall. Now look at hers. Her own policy's got two things in it. Medical payments, and that can help with bills now, whoever's fault it was. And underinsured motorist, and that's for exactly this. The other driver had some insurance, and it isn't enough. How those two fit together is the attorney's puzzle, and not yours. Your job is that both of those pages are in the file. And if they won't tell you the limit, write down who said that, and when.",
+   "check": {
+    "q": "The page says $25,000 / $50,000. What’s the most it pays for Maria’s own injuries?",
+    "options": [
+     "$25,000",
+     "$50,000",
+     "$75,000"
+    ],
+    "answer": 0,
+    "why": "The first number is for one person."
+   },
+   "kicker": "2. Claims Set Up & Liability"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Bills Against the Limit",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Another client, Ellen Brooks. His limit: $25,000 for one person."
+    },
+    {
+     "type": "callout",
+     "text": "April 30: $9,200 → 37% of the limit\nMay 31: $18,900 → 76% → FLAG\nJune 30: $26,350 → 105% → over"
+    },
+    {
+     "type": "callout",
+     "text": "✗ JULY 1, in the file: “Bills updated.”"
+    },
+    {
+     "type": "callout",
+     "text": "✓ JUNE 2, to Dana: “Brooks’s bills are at $18,900. The limit’s $25,000, and therapy goes on until July. Her own policy has $50,000 underinsured motorist. Nobody’s told her insurer yet. Should I open that claim today?”"
+    },
+    {
+     "type": "p",
+     "text": "Same numbers. One of them came a month earlier, with a question in it."
+    }
+   ],
+   "notes": "Here's why a little sum at the end of every month is worth doing. This is Ellen, and there's twenty-five thousand on the other driver's policy. At the end of April, her bills are nine thousand two hundred. That's thirty-seven percent, and nobody has to worry. At the end of May, they're at seventy-six percent, and she's still going to therapy. So they're going to hit that wall, and you can see it coming. Now look at the two messages. The first one's from July, and it says, bills updated. And that's true, and it doesn't help anybody. The second one's from the second of June. It's got the number, and the limit. It says what's coming. It says what other insurance there is, and it ends with a question. Dana can say yes in one second. Ask your firm when they want that warning. Three quarters of the limit is a good place to start.",
+   "check": {
+    "q": "The limit’s $50,000 and the bills are at $38,000. How much of the limit is that?",
+    "options": [
+     "76%",
+     "38%",
+     "90%"
+    ],
+    "answer": 0,
+    "why": "38,000 ÷ 50,000 = 0.76. Time to tell the attorney."
+   },
+   "kicker": "Personal Injury"
   },
   {
    "layout": "choose",
@@ -517,45 +639,86 @@
   },
   {
    "layout": "content",
-   "kicker": "3. Treatment",
-   "title": "Treatment",
-   "subtitle": "Role: Client Communication Specialist",
+   "title": "While She Heals: The Check-In Call",
    "blocks": [
     {
      "type": "p",
-     "text": "After a car accident, the client should seek prompt medical care. Timely treatment ensures proper diagnosis and generates medical records that support the case."
+     "text": "Every two weeks or so, one short call. Five questions, and you write down the answers."
     },
-    {
-     "type": "p",
-     "text": "The severity of the client's injuries, documented by healthcare providers, helps determine the claim's value and supports compensation for expenses, pain, and suffering."
-    },
-    {
-     "type": "callout",
-     "text": "Clients should keep a journal of medical visits, expenses, and missed work during recovery. This record allows the attorney to account for all damages and strengthens the case for maximum recovery."
-    }
-   ],
-   "notes": "As a Client Communication Specialist, remind clients to seek prompt medical care after a car accident. Timely treatment aids recovery, ensures proper diagnosis, and generates medical records that serve as essential evidence for their case.\n\nThe severity of injuries, documented by the firm's healthcare providers, directly impacts the claim's value. Guide clients to keep a detailed journal of medical visits, out-of-pocket expenses, and missed work.\n\nThis documentation allows the attorney to account for all damages, strengthen the case, and ensure nothing is overlooked. Your role is to help clients understand the importance of timely treatment and accurate record-keeping throughout their recovery."
-  },
-  {
-   "layout": "content",
-   "kicker": "4. Medical Bills & Records",
-   "title": "Collecting Medical Bills and Records",
-   "subtitle": "Role: Medical Records Specialist",
-   "blocks": [
     {
      "type": "list",
      "items": [
-      "The firm requests the client's medical records and bills 4–8 weeks after the loss or once treatment ends.",
-      "The firm sends letters of representation and necessary authorizations to healthcare providers to obtain all relevant medical records and bills.",
-      "It is now the firm's responsibility to coordinate with the providers to make sure that all charges are accounted for and that the advised treatment plan is being followed."
+      "“How are you feeling?” Then wait",
+      "“Which appointments have you been to since we spoke? Did you miss any?”",
+      "“Is there anybody new? A scan, a specialist, a pharmacy?”",
+      "“Have you missed work? Have you paid for anything yourself?”",
+      "“When does your doctor want to see you again?”"
      ]
     },
     {
      "type": "callout",
-     "text": "Continuous treatment is essential, as gaps can affect the case. The firm coordinates with providers for regular updates on medical bills to monitor expenses, especially near policy limits."
+     "text": "✗ “Checked in. She’s fine.”\n✓ “May 13: went to PT May 2 and 6. Missed May 9, no ride. New: MRI on May 20 at Lakeside Imaging. Missed 2 days of work. Told Grace about the missed visit.”"
+    },
+    {
+     "type": "p",
+     "text": "The good note found a new provider. In two months, that’s a bill you’d have missed."
     }
    ],
-   "notes": "As a Medical Records Specialist, initiate requests for the client's medical records and bills 4–8 weeks after the loss, once treatment concludes. Send letters of representation and any required documents to healthcare providers to secure the necessary files.\n\nCoordinate with providers to manage documentation, ensure all authorizations are executed, and obtain complete medical records efficiently. Maintain a consistent treatment timeline, as gaps can weaken the case.\n\nRegularly track medical bills to monitor expenditures, especially when costs approach policy limits, ensuring all charges are accurately recorded to support a strong demand package. Once records and bills are collected and verified, the case moves to Demand Drafting."
+   "notes": "The long part is when she's getting better, and it's easy to forget her. So you call, every two weeks or so. And the first question's the most important one. How are you? And then be quiet, and listen. She's a person who got hurt. After that, which appointments did you go to, and did you miss any? Because if there's a hole in her treatment, the insurance company will say that she wasn't really hurt. And then, is there anybody new? Everybody forgets that one. Look at the two notes. The first one says, she's fine. The second one's got dates in it. She missed one, because she didn't have a ride, and somebody can help her with that. And she's having a scan, in a place that nobody had heard of. That's a new bill, and a new record, and you've just found it, eight weeks early.",
+   "check": {
+    "q": "She says, “I had a scan last week.” What do you write down?",
+    "options": [
+     "Where, the date, and who sent her",
+     "“Scan done”",
+     "Nothing. The hospital will tell you"
+    ],
+    "answer": 0,
+    "why": "That’s one more place to ask for records and a bill."
+   },
+   "kicker": "3. Treatment"
+  },
+  {
+   "layout": "content",
+   "title": "When the Requests Go Out",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "While she’s still being treated",
+       "text": "Ask for the bills now and then, to watch the limit. Get the emergency room’s records early: that visit’s over"
+      },
+      {
+       "title": "When treatment ends",
+       "text": "Ask EVERY provider, for everything: records and itemized bills, from the first visit to the last"
+      },
+      {
+       "title": "Before the demand",
+       "text": "Check: is there a last visit, and a final bill, from each of them?"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "It needs a signed authorization, the right dates, and someone to ask again. It often takes two to six weeks, so every day that it starts late is a day at the end."
+    },
+    {
+     "type": "p",
+     "text": "What starts it? “She’s finished.” And who says so, to whom?"
+    }
+   ],
+   "notes": "So when do you ask for the records? There isn't one answer. The emergency room was one night in March, and it's over, so you can ask for that early. And the bills, you ask for now and then, because of the wall. But the big request goes out when she's finished. Everybody who treated her, records and bills, from the first day to the last. And why not earlier? Because if you ask in May, you won't get June, and then you'll have to ask them all again. And it's slow. A hospital can easily take a month. So that's why the day when she finishes is so important. If the requests go out two weeks late, then everything after them is two weeks late too. Nobody can make that up again. So read the last line again. Somebody has to say, she's finished. But who? And who do they say it to?",
+   "check": {
+    "q": "Therapy ends on June 27, and the records take four weeks. They’re requested on July 16. How much later do they arrive?",
+    "options": [
+     "19 days later than they could have",
+     "4 weeks later",
+     "Not at all, if somebody hurries"
+    ],
+    "answer": 0,
+    "why": "The delay at the start moves the whole chain."
+   },
+   "kicker": "4. Medical Bills & Records"
   },
   {
    "layout": "choose",
@@ -640,112 +803,131 @@
   },
   {
    "layout": "content",
-   "kicker": "5. Demands",
-   "title": "Demands",
-   "subtitle": "Role: Demand Drafter",
+   "title": "The Demand: What’s in the Envelope",
    "blocks": [
     {
      "type": "p",
-     "text": "A Personal Injury Settlement Demand package is a comprehensive document that presents the client's case, details the injuries sustained, and specifies the compensation being sought."
+     "text": "It’s one letter with the proof behind it. The attorney signs it. Somebody has to collect it."
     },
     {
-     "type": "p",
-     "text": "The primary goal of the settlement demand is to demonstrate three key points:"
-    },
-    {
-     "type": "list",
+     "type": "cards",
      "items": [
-      "The client was injured.",
-      "The defendant's actions caused those injuries.",
-      "The client is entitled to a specific amount of damages."
+      {
+       "title": "What happened",
+       "text": "The police report, photos, the video"
+      },
+      {
+       "title": "How she was hurt",
+       "text": "Records from every provider, first visit to last"
+      },
+      {
+       "title": "What it cost",
+       "text": "Every itemized bill, lost pay, what she paid herself"
+      },
+      {
+       "title": "What we’re asking for",
+       "text": "An amount, and a date to answer by. Only the attorney sets those"
+      }
      ]
+    },
+    {
+     "type": "callout",
+     "text": "Before you say “it’s ready”: does the total in the letter match the bills behind it? Add them up again. 3,190 + 4,800 + 1,260 = 9,250."
+    },
+    {
+     "type": "p",
+     "text": "It usually goes out after treatment ends, when the total is known."
     }
    ],
-   "notes": "As a Demand Drafter, the Personal Injury Settlement Demand Package is a critical document in the case. It serves as a formal request to the insurance company, presenting a detailed narrative of the client's experience and the justification for compensation.\n\nThe demand package should:\n1. Clearly outline what happened to the client, including how the accident occurred.\n2. Detail the injuries sustained and the medical treatment received.\n3. Demonstrate the defendant's responsibility for those injuries.\n4. Show what it cost the client: physically, emotionally, and financially.\n5. Request a specific compensation amount supported by the evidence.\n\nThe primary goal is to present a compelling, well-documented case that proves the client was injured due to the defendant's actions and is entitled to the damages being sought. This includes incorporating all relevant facts, medical records, bills, out-of-pocket expenses, and any supporting evidence that strengthens the claim."
+   "notes": "Then everything goes into one envelope, and it's called the demand. It sounds angry, and it isn't. It's a letter that says what happened, and how she was hurt, and what it cost her, and here's what we're asking for. And behind it there's the proof, for every sentence. Somebody has to collect all of that, and somebody has to check it, and very often that's a VA. So here's the check that matters most. The letter says a total. Get out the bills, and add them up yourself. Because if it says nine thousand two hundred and fifty, and the bills come to nine thousand, the adjuster will find it. And then they'll wonder what else isn't right. And two things are never yours. How much she's asking for, and the date by which they've got to answer. The attorney sets both of those.",
+   "check": {
+    "q": "The letter says $9,250. The bills behind it add up to $8,750. What do you do?",
+    "options": [
+     "Stop, find the $500, and tell the drafter",
+     "Send it. It’s close enough",
+     "Change the letter to $8,750 yourself"
+    ],
+    "answer": 0,
+    "why": "Maybe a bill’s missing. Maybe a number’s wrong. Find out which, before the adjuster does."
+   },
+   "kicker": "5. Demands"
   },
   {
    "layout": "content",
-   "kicker": "5. Demands",
-   "title": "Sending the Demand Letter",
-   "subtitle": "Role: Demand Drafter",
+   "title": "After It’s Sent: Don’t Just Wait",
    "blocks": [
     {
-     "type": "p",
-     "text": "Once the firm has gathered all relevant information, including medical bills, police reports, and evidence of fault, they will send a demand letter to the at-fault party's insurance company."
+     "type": "callout",
+     "text": "DAY 1: sent. Save the proof: how, to whom, at what time\nDAY 3: call. “Do you have it? Who’s looking at it?” Log the name\nHALFWAY: “Is anything missing?” Send it the same day\nONE WEEK BEFORE THE DATE: remind them, and remind the attorney\nTHE DATE: no answer? To the attorney that morning"
     },
     {
      "type": "p",
-     "text": "This letter outlines key aspects of the claim, including:"
+     "text": "The “days” here count from the day when it was sent. The answer-by date comes from the letter."
     },
     {
-     "type": "list",
+     "type": "callout",
+     "text": "Then it usually goes like this: a low offer, our answer, a better offer. Every offer goes to the attorney the same day, in writing, with the exact words."
+    }
+   ],
+   "notes": "The demand's gone, and everybody breathes out. And this is another place where cases go to sleep. So there's a little timetable. On the first day, you save the proof that it was sent. A few days later, you call, and you ask whether they've got it, and who's reading it. You'd be surprised how often it's in the wrong office. Halfway, you ask if anything's missing. They'll never call you to tell you that. They'll just put it back in the pile. And a week before the date, you remind them, and you remind Dana. Then there's an offer, and it'll be low, and that's normal. It's the first move in a game. And you don't react to it. You don't laugh, and you don't say, that's terrible. You write down exactly what they said, and you send it to the attorney the same day.",
+   "check": {
+    "q": "The adjuster phones with an offer and asks, “Does that sound fair?” What do you say?",
+    "options": [
+     "“I’ll give it to the attorney today. Could you e-mail it as well?”",
+     "“That’s a bit low”",
+     "“I think she’ll take it”"
+    ],
+    "answer": 0,
+    "why": "Even one word from you tells them something."
+   },
+   "kicker": "5. Demands"
+  },
+  {
+   "layout": "content",
+   "title": "Who Does What With an Offer",
+   "blocks": [
+    {
+     "type": "cards",
      "items": [
-      "The extent and nature of the client's injuries",
-      "Medical expenses incurred as a result of the injuries",
-      "Lost wages and any other damages the client has suffered"
+      {
+       "title": "The adjuster",
+       "text": "makes it"
+      },
+      {
+       "title": "You",
+       "text": "write down the amount, the conditions and the date it ends, and pass it on the same day"
+      },
+      {
+       "title": "The attorney",
+       "text": "explains it: what’s left after fees, costs and medical bills, and what a trial might bring"
+      },
+      {
+       "title": "The client",
+       "text": "says yes, no, or “ask for more”"
+      },
+      {
+       "title": "The lien team",
+       "text": "asks hospitals and health plans to take less, so more is left for her"
+      }
      ]
-    }
-   ],
-   "notes": "As a Demand Drafter, once all relevant information has been gathered, such as medical bills, police reports, photographs, and other supporting evidence, you will prepare and send a demand letter to the at-fault party's insurance company.\n\nThe demand letter should include:\n1. A clear description of the extent of the client's injuries\n2. The total cost of medical treatment incurred\n3. Any lost wages and income\n4. Other damages, such as pain and suffering or out-of-pocket expenses\n\nThis demand letter is the foundation of the negotiation process. It tells the client's story, outlines their losses, and makes a case for why the requested compensation is fair and justified. Once submitted, the insurance company will review the demand, and the firm will begin negotiating toward a satisfactory settlement on the client's behalf."
-  },
-  {
-   "layout": "content",
-   "kicker": "5. Demands",
-   "title": "After the Demand Is Submitted",
-   "subtitle": "Role: Demand Drafter",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "After the demand letter is submitted, the insurer reviews the claim, and the firm begins settlement negotiations."
-    },
-    {
-     "type": "p",
-     "text": "A settlement demand package can be submitted anytime but is typically sent after the client completes treatment and before trial."
     },
     {
      "type": "callout",
-     "text": "The package serves as the main reference in negotiations, summarizing injuries, expenses, lost wages, and other damages."
+     "text": "A settlement is an agreement. Once she signs the release, it’s over. If her neck hurts again next year, she can’t ask for more."
     }
    ],
-   "notes": "As a Demand Drafter, after submitting the Personal Injury Settlement Demand Package, the insurance company will review the contents and typically respond with an initial offer. The firm will then begin negotiations with the goal of reaching a fair settlement.\n\nWhile a demand can technically be submitted at any stage of the case, it is most commonly sent once the client's treatment has concluded. This ensures that the full scope of injuries, medical costs, and other damages is known and can be accurately presented.\n\nThe demand package serves as the primary reference document during settlement negotiations, outlining the client's story, injuries, financial losses, and justification for the compensation requested. It plays a crucial role in resolving the case before trial."
-  },
-  {
-   "layout": "content",
-   "kicker": "6. Settlement & Disbursement",
-   "title": "Settlement",
-   "subtitle": "Role: Lien Negotiator",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Once the Demand Packet has been reviewed by the insurance carrier, they will normally respond with an offer for settlement."
-    },
-    {
-     "type": "p",
-     "text": "A Settlement is a voluntary agreement between two parties that ends a dispute and results in the dismissal of any litigation."
-    },
-    {
-     "type": "callout",
-     "text": "A Settlement can be beneficial because it speeds up the process and thereby avoids ongoing legal fees."
-    }
-   ],
-   "notes": "As a Lien Negotiator, once the insurance carrier reviews the Demand Packet, they will typically respond with a settlement offer. While the attorney handles negotiating the settlement itself, your responsibility begins once a settlement is reached.\n\nA settlement is a voluntary agreement between both parties to resolve the case without going to court. It's generally faster, less costly, and less stressful than litigation.\n\nYour role as a Lien Negotiator is to work on reducing the client's outstanding medical bills and liens. This involves contacting healthcare providers, negotiating for reductions, and ensuring that all liens are properly resolved so the client can receive the maximum net compensation from their settlement. Managing this process efficiently is essential to protect the client's financial recovery."
-  },
-  {
-   "layout": "content",
-   "kicker": "6. Settlement & Disbursement",
-   "title": "Negotiations",
-   "subtitle": "Role: Lien Negotiator",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "The law firm will promptly notify the client upon receiving a settlement offer and discuss the available options based on the firm's experience handling numerous personal injury claims. This guidance helps the client understand the potential outcomes and make an informed decision."
-    },
-    {
-     "type": "callout",
-     "text": "Ultimately, the decision rests with the client. Whether to accept the offer, make a counter-demand, or proceed with filing a lawsuit is entirely up to the client. After all, it is their case, and they are in charge of how it proceeds."
-    }
-   ],
-   "notes": "As a Lien Negotiator, once a settlement offer is received, the law firm will promptly inform the client. While the attorney discusses the legal implications of the offer, your role may involve providing insights into how the settlement could impact the client's final recovery, especially after resolving outstanding medical bills and liens.\n\nIt's important to remember: the client is ultimately in charge. We offer guidance based on experience and present all available options, but the final decision to accept, counter, or reject the offer lies with the client. If they decline, the case may proceed with a counteroffer or escalate to litigation. Respecting the client's autonomy in this process is essential, as it's their case and their future.\n\nIf a settlement is reached, we proceed to the next stage, Disbursement, where the agreed-upon compensation is allocated to the injured party."
+   "notes": "An offer is a small thing, and five people touch it. The adjuster makes it. You write it down, and you write all of it. The amount, and the conditions, and the day when it runs out. Then the attorney explains it to Maria. And the good question isn't, is it a lot of money? It's, how much of it will be mine? Because there's the fee, and the costs, and the hospital wants its part. So there are people at the firm who phone the hospital, and ask, would you take a bit less? And sometimes they say yes, and all of that goes to the client. And then it's Maria's turn. It's her neck, so it's her decision. Not Dana's, and not yours. And be careful with that blue box. If she signs, it's finished for good. That's why nobody ever hurries her.",
+   "check": {
+    "q": "The offer says, “Open until Friday, 5 PM.” What’s the most important thing to pass on?",
+    "options": [
+     "The amount AND the date it ends",
+     "Only the amount",
+     "That they sounded friendly"
+    ],
+    "answer": 0,
+    "why": "If nobody mentions Friday, the offer could be gone on Saturday."
+   },
+   "kicker": "6. Settlement & Disbursement"
   },
   {
    "layout": "choose",
@@ -773,20 +955,40 @@
   },
   {
    "layout": "content",
-   "kicker": "6. Settlement & Disbursement",
-   "title": "Disbursement",
-   "subtitle": "Role: Lien Negotiator",
+   "title": "From “Yes” to the Check",
    "blocks": [
     {
-     "type": "p",
-     "text": "In the event the firm is able to negotiate a settlement with the insurance that completely and adequately compensates the client for their personal injuries, the firm will prepare a settlement agreement outlining the terms of the settlement."
+     "type": "list",
+     "items": [
+      "1. The insurance company sends a RELEASE. The attorney reads it, and explains it. Then the client signs",
+      "2. The check arrives, and it goes into the firm’s TRUST ACCOUNT. It isn’t the firm’s money",
+      "3. The final amounts come in from the hospital and the health plan, in writing",
+      "4. The attorney makes the CLOSING STATEMENT: who gets what",
+      "5. The client checks it and signs",
+      "6. Everybody’s paid. Save the proof of each payment"
+     ]
     },
     {
      "type": "callout",
-     "text": "Prior to executing the Settlement Agreement, the attorney should prepare a Closing Statement and Settlement Release for the client's review that shows how the proceeds of the settlement will be disbursed."
+     "text": "Yours: chasing the signature, the letters with the final amounts, and the file. Not yours: explaining the release, or telling her when the money’s coming."
+    },
+    {
+     "type": "p",
+     "text": "Medicare, Medicaid, or a hospital lien in the file? Say so early. They’ve got to be paid, and they’re slow."
     }
    ],
-   "notes": "As a Lien Negotiator, once a satisfactory settlement is reached, the firm will prepare a Settlement Agreement. Before this is finalized, the attorney drafts a Closing Statement and a Settlement Release for the client's review. These documents ensure transparency and provide a clear breakdown of how the settlement funds will be distributed.\n\nThe Closing Statement includes:\n• Attorney's fees\n• Litigation expenses\n• Reimbursements to medical providers\n• The net amount the client will receive\n\nThe Settlement Release Form is typically sent by the insurance company and must be reviewed and signed by the client. It is the responsibility of the VA to ensure this is obtained and completed.\n\nYour role as a Lien Negotiator is to ensure that all outstanding liens and medical balances are accounted for and negotiated when possible. You also help ensure the client fully understands the financial implications of the settlement before signing any documents."
+   "notes": "She said yes! So she gets her money tomorrow? No. And you've got to know why, because she'll ask you. First there's the release, and that's the paper that ends her case. The attorney explains it, and not you, and then she signs. Then a check comes, and it goes into a special account. It's called a trust account, and that money doesn't belong to the firm. Nobody's allowed to touch it, until it's clear who gets what. So then somebody has to get the last numbers, from the hospital, and from her health insurance, and in writing. And if there's Medicare in the file, tell people early, because that one takes its time. And then there's one page, called the closing statement, and it shows every dollar. She checks it, and she signs it. And only then does everybody get paid.",
+   "check": {
+    "q": "Maria asks you, “When do I get my money?” What do you say?",
+    "options": [
+     "“I’ll find out exactly which step we’re on, and call you by four”",
+     "“In about a week”",
+     "“As soon as you’ve signed”"
+    ],
+    "answer": 0,
+    "why": "Never guess a date for money. Tell her when you’ll know more."
+   },
+   "kicker": "6. Settlement & Disbursement"
   },
   {
    "layout": "content",
@@ -837,14 +1039,14 @@
    "blocks": [
     {
      "type": "p",
-     "text": "While many personal injury claims are successfully resolved through negotiation, there are times when a lawsuit becomes necessary. This typically occurs when insurance companies fail to recognize the full value of the client's injuries."
+     "text": "Sometimes they don’t agree. Then the attorney and the client may decide to file a lawsuit. That happens, too, when the filing deadline comes close, even if everybody’s still talking."
     },
     {
      "type": "p",
-     "text": "If negotiations stall and a settlement cannot be reached, the next step is usually to file a lawsuit. The firm will present the client's case to the court, seeking a verdict against the parties responsible for the injuries. This ensures the client has the opportunity to pursue full compensation through the judicial process."
+     "text": "What changes for you: court dates, and strict ones. Papers that have to be answered within a set number of days. Files that have to be complete, because the other side gets to see them. And many of these cases still settle before the trial."
     }
    ],
-   "notes": "As part of the Litigation process, if settlement negotiations fail and the insurance company doesn't offer adequate compensation, the next step is to file a lawsuit. This allows the firm to present the client's case in court, seeking a jury verdict to hold the responsible party accountable for the injuries. Litigation becomes necessary when the insurance carrier does not recognize the full value of the client's injuries.\n\nThe Litigation Assistant plays a vital support role during this stage. Their responsibilities include:\n• Assisting with document preparation\n• Organizing and gathering evidence\n• Coordinating communication between the legal team, clients, and other involved parties\n• Helping schedule and track litigation milestones\n\nIt's crucial to ensure that all legal documents and supporting evidence are prepared thoroughly to present the case effectively in court.",
+   "notes": "And what if they can't agree? Then there might be a lawsuit. The attorney recommends it, and the client decides. And there's a second reason, and people forget it. The filing deadline. The insurance company can be as friendly as it likes, and still be talking to you, and that red circle doesn't move one day for it. So if it's getting close, and there isn't a signed settlement, you make sure that Dana knows. Now, what does it change for you? There are court dates, and you can't move those with a nice email. There are papers that have to be answered in a certain number of days. And the other side will ask to see what's in the file, so it has to be complete, and it has to be tidy. And here's something that surprises people. Even then, most cases settle before anybody stands up in a courtroom.",
    "clue": 4
   },
   {
@@ -881,52 +1083,45 @@
   },
   {
    "layout": "content",
-   "kicker": "Support Roles",
-   "title": "Receptionist",
+   "title": "Two Jobs That Touch Every Box",
    "blocks": [
-    {
-     "type": "h",
-     "text": "Job Scope"
-    },
-    {
-     "type": "p",
-     "text": "Receptionists serve as the first point of contact for the firm. They will encounter different types of callers such as insurance adjusters, lawyers from opposing counsel, staff from health providers, and clients, so maintaining professionalism and a smile throughout the shift is a must."
-    },
-    {
-     "type": "h",
-     "text": "Role in the Process"
-    },
-    {
-     "type": "p",
-     "text": "This role acts as an in-betweener in the whole process. Since the receptionist needs to answer general inquiries from different callers and transfer calls to the departments concerned, this role requires knowing all the departments' general responsibilities and functions."
-    }
-   ],
-   "notes": "The receptionist role is crucial in maintaining the flow of communication within the firm. Receptionists serve as the first point of contact, often being the first voice or face a caller interacts with. They handle inquiries from a wide range of individuals, including clients, insurance adjusters, opposing counsel, and healthcare providers' staff. Maintaining professionalism, a friendly demeanor, and clear communication throughout their shift is essential.\n\nReceptionists also play an in-betweener role, acting as a bridge between external contacts and the firm's internal departments. They must answer general inquiries and quickly assess which department is best equipped to handle a particular issue. To do this effectively, a solid understanding of the firm's overall structure and the general responsibilities of each department is crucial."
-  },
-  {
-   "layout": "content",
-   "kicker": "Support Roles",
-   "title": "Calendar Management",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Deadlines can have severe consequences, including dismissal of the case or forfeiture of rights. Calendar management ensures that all important dates are noted and acted upon promptly."
-    },
     {
      "type": "cards",
      "items": [
       {
-       "title": "Appointment Setter",
-       "text": "The role of an Appointment Setter in the Personal Injury Claim process is crucial for the smooth functioning of the law firm and effective client management."
+       "title": "The phone",
+       "text": "The receptionist hears it first: “I finished therapy on Friday!” Is that small talk? No. It starts the next stage"
       },
       {
-       "title": "Scheduler",
-       "text": "Scheduling is an important part of operating a successful law practice. Organized scheduling practices enable attorneys to make appointments, engage with clients, and complete crucial tasks on time."
+       "title": "The calendar",
+       "text": "The scheduler sees what’s coming: “There’s nothing on this case after June 27.” An empty calendar is a warning"
       }
      ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Heard something that changes a stage? Tell the person who owns the NEXT one, today",
+      "No next date on a case? Ask who’s got it, today"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Listen for: “I finished”, “I’m having surgery”, “I got a letter”, “I’ve moved”, “I went back to work”, “I’ve hired somebody else”"
     }
    ],
-   "notes": "In law, missed deadlines can lead to case dismissal or lost rights, making effective calendar management essential. This involves tracking court dates, filing deadlines, treatment follow-ups, and other case events to ensure nothing is overlooked.\n\nAppointment Setters coordinate meetings between clients, attorneys, and other parties. They schedule consultations, follow-ups, and critical deadlines, minimize delays, prevent client frustration, and ensure no important case milestones are missed.\n\nScheduling is a critical part of operating a successful law practice. While both Scheduler and Appointment Setter focus on time management, the Scheduler primarily maintains the overall calendar and ensures organizational efficiency, whereas the Appointment Setter focuses on coordinating client-specific meetings, follow-ups, and deadlines. Together, they ensure the firm runs smoothly and clients receive timely attention."
+   "notes": "Two jobs don't belong to one box. They touch all of them. The first one's the phone. Maria rings up about something else, a parking question, and she says, oh, and I finished my therapy on Friday! And if you say, oh, how lovely, and you hang up, then something very important has just gone past you. So there's a list down there, and these are sentences that move a case. I'm having surgery. I got a letter. I've moved house. When you hear one of them, somebody else needs to know today. And the other job's the calendar. The person who keeps it can see something that nobody else can. There's a case, and there's nothing on it. No call, and no date, and nothing next week. That looks peaceful. It isn't. It usually means that somebody thinks that somebody else has got it.",
+   "check": {
+    "q": "A client mentions, “I go back to work on Monday.” Who needs to know?",
+    "options": [
+     "The case manager, today: her lost pay stops there",
+     "Nobody. It’s good news",
+     "The insurance company"
+    ],
+    "answer": 0,
+    "why": "It changes the lost pay, and maybe the treatment, too."
+   },
+   "kicker": "Support Roles"
   },
   {
    "layout": "content",
@@ -994,6 +1189,113 @@
    "clue": 5
   },
   {
+   "layout": "content",
+   "title": "Worked Example: Two Handovers",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "✗ “Hi team! Brooks’s all done on my side 🎉 Let me know if you need anything!”"
+    },
+    {
+     "type": "callout",
+     "text": "✓ “Hi Leo. BROOKS: treatment ended Thursday, July 10 (therapist confirmed it by phone).\nNEXT: records and itemized bills from all 4: ER, Dr. Cole, PT, Lakeside Imaging.\nBY: requests out by Monday, July 14.\nYOU’LL NEED: authorization, signed March 20, in folder 2.\nWATCH OUT: Dr. Cole only takes faxes.\nCan you reply “got it”? I’ll look on Tuesday.”"
+    },
+    {
+     "type": "p",
+     "text": "The first one is friendly. It has no task, no name and no date in it, so nobody did anything wrong by ignoring it."
+    }
+   ],
+   "notes": "Here are two handovers for the same case. The first one's so nice! It's even got a little party in it. And it'll stop this case for three weeks. Who's it for? The team. What should they do? Let me know if you need anything. So four people read it, and four people think, oh good, she's finished. Now read the second. It starts with a name, and it's one name. It says what's ended, and how she knows. She didn't guess. The therapist told her. Then there's what comes next, and it lists all four of them, so nobody has to look for them. There's a date. There's where to find the form. And there's the little thing that only she knows, about the fax, and that one line will save Leo a week. And then she asks for two words back. Got it. And she'll look on Tuesday, because got it isn't the same as did it.",
+   "check": {
+    "q": "Why does she ask Leo to reply “got it”?",
+    "options": [
+     "Until he says so, the task is still hers",
+     "It’s polite",
+     "So she can prove that it was his fault"
+    ],
+    "answer": 0,
+    "why": "A handover has two halves. You give it, and somebody takes it."
+   },
+   "kicker": "Personal Injury"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Who’s Got the Ball?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Wednesday, July 16. Six quiet cases. Which ones are stuck?"
+    },
+    {
+     "type": "callout",
+     "text": "BROOKS: records asked for July 14 · next: call July 24, Leo\nPARK: records asked for June 10 · next: (empty)\nRUIZ: demand sent June 20 · answer due July 21, Grace\nHILL: letter sent July 8 · next: confirm it, July 15, “team”\nOKAFOR: offer came July 11 · “waiting”\nDIAZ: in treatment · next: check-in July 18, Mia"
+    },
+    {
+     "type": "callout",
+     "text": "FINE: Brooks, Ruiz, Diaz. Each has a next step, a date that hasn’t passed, and one name.\nSTUCK: Park (no next step for 5 weeks) · Hill (“team” isn’t a person, and it’s a day late) · OKAFOR FIRST (an offer, 5 days old. Does the client know?)"
+    }
+   ],
+   "notes": "Here's something that you can do for a firm in your very first week, and they'll love you for it. You take the cases that are quiet, and you ask three questions. Is there a next step? Is there a date, and hasn't it passed? And is there one name? Brooks's got all three, so she's fine. So are Ruiz and Diaz. Quiet isn't the same as stuck. Now look at Park. Somebody asked for the records on June the tenth, and then there's nothing. It's been five weeks. And Hill's got a date, but it was yesterday, and it says team, and you know about team by now. But which one do you take to Grace first? It's Okafor. There's been an offer since Friday, and it says, waiting. Who's waiting? Does Mr. Okafor even know? And when does that offer run out? So that's the one that you pick up the phone for.",
+   "check": {
+    "q": "A case says, “Next: follow up, July 30, team.” What’s wrong with it?",
+    "options": [
+     "There’s no name",
+     "There’s no date",
+     "The date’s too early"
+    ],
+    "answer": 0,
+    "why": "If it’s everybody’s, it’s nobody’s. Ask who, and change it to one name."
+   },
+   "kicker": "Personal Injury"
+  },
+  {
+   "layout": "content",
+   "title": "The Case That Goes Backwards",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It isn’t always one step forward. What do you do when this happens?"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Treatment “ended”, and then she books a surgeon",
+       "text": "STOP the demand. Tell the case manager and the attorney the same day. It’s back to treatment"
+      },
+      {
+       "title": "The demand’s out, and a new bill turns up",
+       "text": "Attorney, now. Don’t send it to the adjuster yourself"
+      },
+      {
+       "title": "The clinic says, “She was never a patient here”",
+       "text": "Check the spelling, the birthday and the dates. Then ask her. No answer? Ask for a letter that says so"
+      },
+      {
+       "title": "She hires another law firm",
+       "text": "Attorney, today. Don’t try to change her mind. The file and the deadlines still have to be safe"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Each time: who has an OLD task that’s wrong now? Tell them, too."
+    }
+   ],
+   "notes": "In the drawing, all of the arrows point to the right. In real life, they don't. So here are four that you'll meet. Maria finishes her therapy, and everybody's collecting records, and then her neck gets worse, and she's going to see a surgeon. If that demand goes out tomorrow, it's got the wrong number in it, and it might be tens of thousands too low. So you stop it, and you tell people the same day. Or there's a new bill, and the demand's already gone. That's Dana's, and you don't just forward it. Or the clinic's never heard of her. Nine times out of ten, it's a spelling. And then there's the last line, and it's easy to forget. When a case goes backwards, somebody's still doing the old thing. Somebody's writing that demand right now. So you tell the next person what to do, and you tell the other one to stop.",
+   "check": {
+    "q": "Treatment starts again. Who do you have to tell, besides the attorney?",
+    "options": [
+     "Whoever’s already working on the demand",
+     "The insurance company",
+     "Nobody, it’s in the file"
+    ],
+    "answer": 0,
+    "why": "They’re working with a total that isn’t right anymore."
+   },
+   "kicker": "Personal Injury"
+  },
+  {
    "layout": "write",
    "kicker": "Your turn",
    "title": "Start Maria’s Case Again",
@@ -1058,6 +1360,152 @@
   },
   {
    "layout": "content",
+   "title": "Template: The Handover Note",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "TO: ___ (one name) | CASE: ___\nFINISHED: ___ on ___ | How I know: ___\nNEXT: ___ (start with a verb: request, call, draft)\nBY: ___ (day and date)\nYOU’LL NEED: ___ (where it is)\nWATCH OUT: ___\nReply “got it”, please. I’ll check on ___."
+    },
+    {
+     "type": "callout",
+     "text": "IN THE FILE, under the green check mark:\nTold ___ on ___. Got it: ___ (date). Started: ___ (date)."
+    },
+    {
+     "type": "p",
+     "text": "No answer by tomorrow? Ask once more. Still nothing? Tell whoever runs the team. It’s still yours until somebody takes it."
+    }
+   ],
+   "notes": "So here's the note, and you can use it tomorrow. One name. Which case. What's finished, and how you know that. Then what's next, and start it with a verb, because records isn't a task. Request the records is a task. Then a day, and where to find things, and the one thing that they should watch out for. And then you ask for got it, and you say when you'll look. And under that, there's the second line for the file, and that's the one that Grace and Mia made. Told who, on what day. And there are two more little dates, for when they took it, and for when they started. And what if nobody answers? Then it isn't handed over. You've thrown a ball, and there's nobody there. So you ask once more, and then you tell the person who runs the team. That isn't telling tales. It's Maria's case.",
+   "check": {
+    "q": "Which “next” is a real task?",
+    "options": [
+     "Request the itemized bill from Lakeside by July 14",
+     "Records",
+     "Follow up as needed"
+    ],
+    "answer": 0,
+    "why": "It has a verb, a thing, a place and a date."
+   },
+   "kicker": "Personal Injury"
+  },
+  {
+   "layout": "content",
+   "title": "Your First Month on Real Cases",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Your first day",
+       "text": "Ask: “What are your stages called, and who owns each one?” Write down six names"
+      },
+      {
+       "title": "Your first week",
+       "text": "Take ten cases. For each one: which stage, what’s next, who, by when? Send the list of the stuck ones, and say what you’d suggest"
+      },
+      {
+       "title": "Your first month",
+       "text": "Nothing leaves your desk without a handover note. On Fridays, a five-minute look: any case with no next date?"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "WHAT TO SEND ON FRIDAY: “10 cases. 7 moving. 3 stuck: Park (records, 5 weeks; I’ll call Monday), Hill (no owner; can Leo take it?), Okafor (offer, needs you today).”"
+    }
+   ],
+   "notes": "So what do you do with this, when you start with a real client? On the first day, ask one question. What do you call your stages, and who looks after each of them? Because every firm has different words. Then write down six names, and keep that by your screen. In the first week, ask if you can look at ten cases. Not fix them. Just look. What stage are they at, and what's next, and who, and by when? And you'll find two or three that are asleep. Everybody does. And then you send that list, with a suggestion for each of them. And after that, it's only a habit. There's a note with everything that leaves your desk. And there are five minutes on a Friday. Look at the message at the bottom. It took her an hour to find that out, and it took Dana ten seconds to read it.",
+   "check": {
+    "q": "You’ve found three stuck cases in your first week. What do you send?",
+    "options": [
+     "The three, why they’re stuck, and what you suggest",
+     "A message that says the team is disorganized",
+     "Nothing until you’ve been there for a month"
+    ],
+    "answer": 0,
+    "why": "You’re bringing them an answer, and nobody feels blamed."
+   },
+   "kicker": "Personal Injury"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "“Done!”",
+       "text": "“Done, and told Leo on July 14. He’s got it”"
+      },
+      {
+       "title": "Handing it to “the team”",
+       "text": "One name"
+      },
+      {
+       "title": "“They’re still investigating”",
+       "text": "“What’s missing, and when?” And a date"
+      },
+      {
+       "title": "Asking for records while she’s still in therapy, and thinking that it’s finished",
+       "text": "Ask again for the last visits when she’s done"
+      },
+      {
+       "title": "Filing a bill without looking at the limit",
+       "text": "Add it up. Three quarters? Tell the attorney"
+      },
+      {
+       "title": "Thinking that a quiet case is a healthy one",
+       "text": "Next step, date, name. All three?"
+      }
+     ]
+    }
+   ],
+   "notes": "Six mistakes, and really, it's the same one six times. Somebody stopped one step too early. Done isn't the end. Done, and I've told Leo, that's the end. The team isn't a person, and it's never once answered an email. They're still investigating isn't an answer, unless there's a date behind it. Then there's asking for the records in May. That can be fine! But then you've got to remember that May isn't June. And when you file a bill, take ten seconds and add it up, and look at the limit. And then the last one, and it's the one that got Maria. The file was so quiet, and so green, and everybody thought, that one's going well. So when a case is quiet, be a little bit suspicious. Ask it three questions. And if it can't answer one of them, you've found something.",
+   "check": {
+    "q": "Which of these is really finished?",
+    "options": [
+     "“Requests sent. Told Leo, he’s got it. Calling Thursday”",
+     "“All green!”",
+     "“Sent to the team”"
+    ],
+    "answer": 0,
+    "why": "There’s a name, he’s accepted it, and there’s a next date."
+   },
+   "kicker": "Personal Injury"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "45 minutes. Google Sheets and Docs, free. Every case is made up."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Make a sheet: client, stage, last thing done (date), next step, who, by when, limit, bills so far",
+      "Invent 10 cases, at least one in every stage. Leave 3 of them stuck in different ways",
+      "Add a column: bills ÷ limit. Color it red from 75%",
+      "Color every row with an empty “next step”, “who” or “by when”",
+      "Write a handover note for one case, and a Friday message of five lines about all ten"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "You’ll have: a case tracker that finds the sleeping ones by itself, and two messages."
+    },
+    {
+     "type": "p",
+     "text": "Check: show a friend for one minute. Can they say which case you’d call about first, and why?"
+    }
+   ],
+   "notes": "Now make something that you can show to a law firm. It's a tracker, and it's a small one. Ten cases, and you invent all of them. Put at least one in every stage. And then break three of them, on purpose, in three different ways. One with no name. One with a date that's gone by. One where the bills have run past the limit. Then make the sheet find them for you. One column divides the bills by the limit, and it turns red at seventy-five percent. And the empty boxes light up as well. Then write the two messages, the handover, and the one for Friday. And then the test. Give it to a friend for one minute, and ask, which one would you call about first? If they point at the right row, it works. And when somebody asks in an interview how you keep track of things, you share your screen.",
+   "kicker": "Personal Injury"
+  },
+  {
+   "layout": "content",
    "kicker": "Before You Practice",
    "title": "Key Takeaways",
    "blocks": [
@@ -1066,13 +1514,13 @@
      "items": [
       "A case moves from intake to claims, treatment, records, demand, settlement and, if needed, litigation",
       "Investigate early, before evidence and memories fade",
-      "The policy declarations show the coverage available",
+      "The limit shapes the case. At three quarters of it, tell the attorney",
       "Gaps in treatment can weaken a case, so check in with the client",
-      "Most cases settle. Litigation starts when a fair settlement can't be reached"
+      "Finished means: I’ve told one person, they’ve got it, and there’s a date"
      ]
     }
    ],
-   "notes": "Before you practice, here's the whole path in five lines. Before you practice, here are the points to remember. A case moves from intake to claims, treatment, records, demand, settlement and, if needed, litigation. Investigate early, before evidence and memories fade. The policy declarations show the coverage available. Gaps in treatment can weaken a case, so check in with the client. Most cases settle. Litigation starts when a fair settlement can't be reached."
+   "notes": "Before you practice, here's the whole path in five lines. A case goes from intake to the claims, and then treatment, and records, and the demand, and the settlement, and sometimes to court. Look for the proof early, because some of it's gone in a week. Know how much insurance there is, and when the bills get to three quarters of it, say so. Holes in the treatment hurt a case, so call her, and ask. And then the last one, and it's the one that Maria's case was missing. Finished means that you've told one person, and they've said, I've got it, and there's a date. If you only remember one thing from this lesson, take that one."
   },
   {
    "layout": "practice",
@@ -1081,23 +1529,25 @@
     "tool": "lab",
     "pack": "personal-injury-workflow",
     "title": "Move a Case Through the Firm",
-    "note": "6 tasks · about 15 minutes"
+    "note": "8 tasks · about 25 minutes"
    },
    "title": "Practical: Move a Case Through the Firm",
    "blocks": [
     {
      "type": "p",
-     "text": "In the Skills Lab you'll follow a personal injury case from the first call to the closing statement:"
+     "text": "In the Skills Lab you’ll work through these tasks:"
     },
     {
      "type": "list",
      "items": [
-      "Put the case stages in order",
-      "Match each task to the stage it belongs to",
-      "Route callers to the right team",
-      "Spot a policy-limit problem",
-      "Read a closing statement",
-      "Decide what the client controls"
+      "The case stages",
+      "Which stage?",
+      "Route the caller",
+      "Near the limit",
+      "The closing statement",
+      "Whose decision?",
+      "Who’s got the ball?",
+      "Hand it over"
      ]
     }
    ],

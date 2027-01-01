@@ -80,44 +80,40 @@
   },
   {
    "layout": "content",
-   "kicker": "Cross Examination",
-   "title": "Mechanics",
+   "title": "How the Puzzle Works",
    "blocks": [
+    {
+     "type": "p",
+     "text": "Each hole is one line from a real conversation. The number of letters is your best hint. (Spaces don’t count.)"
+    },
     {
      "type": "cards",
      "items": [
       {
-       "title": "01",
-       "text": "Each clue is a snippet of dialogue between an attorney, client, paralegal, or receptionist."
+       "title": "ACROSS",
+       "text": "2 (20 letters) · 4 (9) · 5 (6) · 10 (8) · 12 (6) · 14 (13) · 15 (6)"
       },
       {
-       "title": "02",
-       "text": "The missing word or phrase is always a common legal term or process."
-      },
-      {
-       "title": "03",
-       "text": "Use the number of spaces provided and the Across/Down labels to guide you."
-      },
-      {
-       "title": "04",
-       "text": "You must figure out the correct legal term from the conversation."
+       "title": "DOWN",
+       "text": "1 (9) · 3 (5) · 6 (10) · 7 (12) · 8 (14) · 9 (4) · 11 (11) · 13 (9)"
       }
      ]
-    }
-   ],
-   "notes": "This is a puzzle, so here's how it works. Every hole is a real conversation from the firm. Here is how the game works. Each clue is a short piece of dialogue between an attorney, a client, a paralegal or a receptionist. The missing word or phrase is always a common legal term or process. Use the number of spaces and the Across or Down label to guide you, and figure out the term from the conversation."
-  },
-  {
-   "layout": "content",
-   "kicker": "Cross Examination",
-   "title": "The Puzzle",
-   "blocks": [
+    },
     {
-     "type": "p",
-     "text": "The empty crossword grid with 15 numbered entries, Across and Down. Each entry is solved from one dialogue clue."
+     "type": "list",
+     "items": [
+      "1. Who’s speaking? A client, a doctor, an insurance company?",
+      "2. What are they trying to do?",
+      "3. Now count the letters, and say the word out loud"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Take a sheet of paper, and write 1 to 15 down the side. Fill it in as you go."
     }
    ],
-   "notes": "And here's the whole thing on one page, the way that Grace drew it. She does crosswords at lunch. This is the empty puzzle. There are fifteen numbered entries, some across and some down. We will go through them one clue at a time. Count the boxes for each number before you answer, because the length is a strong hint."
+   "notes": "It's a crossword, so here's how it works. Every hole is one line from a real conversation. Somebody's asking for something, and somebody answers, and there's a word missing. Grace has counted the letters for you, and that's your best hint. Look at number two across. Twenty letters! We'll leave that one for the end. So for each of them, do three things. First, who's talking? A client doesn't use the same words as an insurance company. Then, what are they trying to do? Are they starting something, or paying for something, or asking for permission? And then count, and say your word out loud. Say it, even if there's somebody else in the room. And take a sheet of paper, and write one to fifteen down the side. At the end of this lesson, it'll be the first page of your own word list.",
+   "kicker": "Cross Examination"
   },
   {
    "layout": "scene",
@@ -242,8 +238,59 @@
      ]
     }
    ],
-   "notes": "Three holes are filled. Here they are in plain English, with one more that you'll meet in a moment.  Let's put today's answers in plain English, starting with the firm. Reception is the first point of contact, answering and routing every call and visitor. Intake is screening a new potential client: getting the facts, running a conflict check and booking a consultation. The retainer agreement is the contract that officially hires the firm, including how the fee works. A paralegal supports the attorney with drafting, records, discovery and other case tasks. And calendaring means entering every deadline, hearing and appointment, with reminders, so nothing is missed.",
+   "notes": "Three holes are filled. Here they are again, in plain English, and there are two more that you'll meet in a little while. Reception is the first voice. It answers every call, and it sends each one to the right place. Intake is what happens next, with somebody new. What happened, and when, and do we already know the other side? And then a meeting with the attorney. The retainer agreement is the paper that says, you're my lawyer now, and it says how the lawyer gets paid. So before it's signed, she's a caller, and after it, she's a client. A paralegal's somebody like Grace. She drafts, and she collects, and she knows where everything is. And calendaring only means putting every date where nobody can miss it. Remember that one. It sounds boring, and it isn't.",
    "clue": 1
+  },
+  {
+   "layout": "content",
+   "title": "What They Say, and What You Write",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Callers don’t know these words. You translate, and you keep their own words, too."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "“The guy who hit me”",
+       "text": "Defendant (or “the other driver”, until there’s a lawsuit)"
+      },
+      {
+       "title": "“I want to sue!”",
+       "text": "New caller. Wants to talk to an attorney about a claim"
+      },
+      {
+       "title": "“I signed up with you last week”",
+       "text": "Signed the retainer on ___. Check the file"
+      },
+      {
+       "title": "“The hospital wants its money”",
+       "text": "Bill, or maybe a lien. Ask: a bill, or a letter about your case?"
+      },
+      {
+       "title": "“They said that I’ve got 30 days”",
+       "text": "WHO said it? Get the letter. Tell the attorney today"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "In the note: Caller says, “I got a letter that says 30 days.” Not: “Deadline in 30 days.”"
+    }
+   ],
+   "notes": "You've got to know the words, but don't expect the callers to know them. Nobody phones and says, good morning, I'd like to speak to you about the defendant. They say, the guy who hit me. So you're a translator. You hear one thing, and you write another. But be careful, because sometimes you don't know yet. Somebody says that the hospital wants its money. Is that an ordinary bill? Or is it a letter that says, we'll take it out of your settlement? That's a lien, and it's a different thing. So you ask. And then look at the last one, because it could be serious. They said that I've got thirty days. Who said it? About what? You don't write, deadline in thirty days, because you don't know that. You write exactly what she said, with quotation marks around it. And you get the letter, and the attorney sees it today.",
+   "check": {
+    "q": "A caller says, “I got a paper from the court.” What’s the best thing to write?",
+    "options": [
+     "Caller says she got “a paper from the court”. Asked her to send a photo today",
+     "Caller has been sued",
+     "Caller has a complaint"
+    ],
+    "answer": 0,
+    "why": "You don’t know what it is until you’ve seen it."
+   },
+   "kicker": "Cross Examination"
   },
   {
    "layout": "scene",
@@ -342,6 +389,49 @@
    "blocks": [],
    "notes": "The insurance adjuster says, please send us proof of the treatment and billing. And the paralegal says, I'll forward the something, right away. Twelve letters.",
    "clue": 2
+  },
+  {
+   "layout": "content",
+   "title": "One Visit, Two Kinds of Paper",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Maria went to the emergency room once. Look at how many papers come out of it."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "RECORDS: what happened",
+       "text": "The nurse’s notes, 9:40 PM: “pain 7 out of 10” · The doctor’s notes: “neck sprain” · The X-ray report: “no fracture”"
+      },
+      {
+       "title": "BILLS: what it cost",
+       "text": "The hospital: $2,340 · The emergency doctor, separately: $640 · The X-ray doctor, separately: $210 · Total: $3,190"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Three bills from one evening, from three offices. If you only ask “the hospital”, you’ll miss $850."
+    },
+    {
+     "type": "p",
+     "text": "An itemized bill lists every charge, with a code. “Balance due: $2,340” isn’t enough."
+    }
+   ],
+   "notes": "Holes five and six look nearly the same, so here's the difference, with one evening in it. Maria went to the emergency room. The records tell you what happened. At nine forty, a nurse wrote, pain, seven out of ten. The doctor wrote, neck sprain. And somebody looked at the X-ray, and wrote, no fracture. That's the story. Then there are the bills, and they tell you the price. And here's what surprises everybody. There isn't one bill. The hospital sends one. The doctor who saw her isn't paid by the hospital, so he sends another one. And so does the doctor who read the X-ray, and Maria never even met him! So that's three offices, for one evening. If you only ask the hospital, you'll miss eight hundred and fifty dollars. And it's Maria who'd miss it. And ask for an itemized bill, with every charge on its own line.",
+   "check": {
+    "q": "You’ve got the hospital’s bill for the ER. What else do you ask about?",
+    "options": [
+     "The ER doctor’s bill, and the X-ray doctor’s",
+     "Nothing. That’s the whole bill",
+     "The ambulance driver’s license"
+    ],
+    "answer": 0,
+    "why": "They often bill separately. And if there was an ambulance, that’s one more."
+   },
+   "kicker": "Cross Examination"
   },
   {
    "layout": "scene",
@@ -489,8 +579,42 @@
      ]
     }
    ],
-   "notes": "Four words, and they're all about the money. Here they are again, in plain English. And the terms about how cases resolve. The policy is the insurance contract that sets what's covered and the limits. The claims adjuster is the insurance company's representative who evaluates the claim and makes offers. A settlement is an agreement that resolves the case without a trial. A lien is someone's right to be paid from the settlement, like a hospital or a health insurer, and the firm often negotiates it down. And an expert witness is a specialist, like a doctor, who gives opinion testimony at trial.",
+   "notes": "Four words, and they're all about money, so here they are in plain English. The policy's the contract with the insurance company. It says what's covered, and it says how much, and that number's called the limit. The claims adjuster works for the insurance company. They look at the papers, and they make the offers. They might be lovely, and they're still not on Maria's side. A settlement's when both sides agree, and then there isn't a trial. A lien's somebody's right to be paid first, out of that money. A hospital might have one, or her health plan. And very often, the firm can talk to them, and get it down. And then there's one more that's coming soon. An expert witness knows something that the jury doesn't. A doctor, for example, who can explain what happened to her neck.",
    "clue": 3
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Fix the Transcript",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The phone system wrote this down by itself. It spells perfectly, and it’s wrong five times."
+    },
+    {
+     "type": "callout",
+     "text": "THE COMPUTER: “Client signed the CONTAINER agreement. She sent the HIPPO form to the clinic. The hospital has a LEAN of $4,900. The CLEANS adjuster, Mr. Boss, will call about the POLICE limit.”"
+    },
+    {
+     "type": "callout",
+     "text": "MIA: “Client signed the RETAINER agreement. She sent the HIPAA form to the clinic. The hospital has a LIEN of $4,900. The CLAIMS adjuster, Mr. Voss, will call about the POLICY limit.”\n[Checked against the audio, 1:12 AM. Name spelled from the claim letter.]"
+    },
+    {
+     "type": "p",
+     "text": "No spell checker will find these. Every wrong word is a real word."
+    }
+   ],
+   "notes": "This is a real job, and you'll do it a lot, because almost every phone system writes things down by itself now. So read the first one. She signed the container agreement. She sent a hippo to the clinic. It's funny, until it's in a file. Because look at the spelling. It's perfect! There isn't a single red line under any of it. The computer heard something, and it chose a word that it knew. So only a person who knows the real word can catch it, and that's you now. Lean, L E A N, is what you do against a wall. Lien, L I E N, is four thousand nine hundred dollars. And there are two more things here. The adjuster's name's wrong, too, and she didn't guess. She found it on a letter. And at the end, she wrote down that she'd listened to it. So the next person knows that it's been checked.",
+   "check": {
+    "q": "The transcript says, “We need to file before the statue runs out.” What should it say?",
+    "options": [
+     "Statute",
+     "Statutory",
+     "Status"
+    ],
+    "answer": 0,
+    "why": "A statue stands in a park. A statute is a law."
+   },
+   "kicker": "Cross Examination"
   },
   {
    "layout": "scene",
@@ -563,6 +687,57 @@
    "notes": "The attorney says, we'll need a doctor to testify about your injuries at trial. And the client says, so, you're bringing in an, something? Thirteen letters."
   },
   {
+   "layout": "content",
+   "title": "Pairs That People Mix Up",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Claim / complaint",
+       "text": "A claim goes to the insurance company. A complaint goes to the court"
+      },
+      {
+       "title": "Demand / offer",
+       "text": "We send the demand. They make the offer"
+      },
+      {
+       "title": "Release / authorization",
+       "text": "A release ends her claim. An authorization lets somebody share her records"
+      },
+      {
+       "title": "Damages / injuries",
+       "text": "Injuries are in her neck. Damages are in dollars"
+      },
+      {
+       "title": "Settlement / verdict",
+       "text": "They agreed, or somebody decided"
+      },
+      {
+       "title": "Adjuster / attorney",
+       "text": "One works for the insurance company. One works for the client"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The dangerous one: “Just sign the release.” Which release? Stop, and ask the attorney."
+    }
+   ],
+   "notes": "Some of these words travel in pairs, and if you take the wrong one, you've said something completely different. Take claim, and complaint. Maria's got a claim already. It's at the insurance company, and nobody's gone to court. A complaint starts a lawsuit. So if you write, we filed the complaint, when you mean the claim, Dana will fall off her chair. Then demand and offer. We ask, and they offer. And then there's a dangerous pair. People say release for two different things. There's a medical release, and that lets the clinic send her records, and it's fine. And then there's a release of claims. If she signs that one, it's over. She can never ask for another dollar. They've got the same name, and they might even look the same. So if anybody ever says, just sign the release, you stop, and you ask the attorney which one it is.",
+   "check": {
+    "q": "An adjuster emails Maria “a release, so that we can pay you quickly”. What do you do?",
+    "options": [
+     "Get it to the attorney before she signs anything",
+     "Ask her to sign it, so she’s paid",
+     "File it under medical records"
+    ],
+    "answer": 0,
+    "why": "That one probably ends her whole claim."
+   },
+   "kicker": "Cross Examination"
+  },
+  {
    "layout": "choose",
    "kicker": "Fill the hole",
    "title": "Hole 13",
@@ -584,6 +759,71 @@
    ],
    "blocks": [],
    "notes": "The paralegal says, I'll add the deadline, the hearing, and the mediation date to our system. And the attorney says, good. Make sure that the something is up to date. Eleven letters."
+  },
+  {
+   "layout": "content",
+   "title": "The Short Forms",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "About the person",
+       "text": "DOB date of birth · DOL date of loss, the day it happened · MVA a car crash (motor vehicle accident)"
+      },
+      {
+       "title": "About the insurance",
+       "text": "BI bodily injury · PD property damage · UM / UIM the other driver has no insurance, or not enough · 1P our client’s own insurance · 3P the other side’s"
+      },
+      {
+       "title": "About the case",
+       "text": "LOR letter of representation · SOL statute of limitations · POC plan of care, or point of contact. Ask! · OC the other side’s lawyer"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Never use SOL or 3P with a client. In a note for Dana, they’re fine. In a message to Maria, write the words."
+    }
+   ],
+   "notes": "Law firms are in a hurry, so nobody writes the whole word. And in your first week, it'll look like alphabet soup. So here are the ones that you'll see every day. D O B is a birthday. D O L isn't a dollar. It's the date of loss, and that's just the day when it happened. Then there's the insurance. B I is for people, and P D is for things. So her neck is B I, and her bumper's P D. And then there's one P and three P, and that's first party, and third party. Our client's own insurance is the first party. The other side's is the third. And then there are some that mean two different things, in two different firms. So when you aren't sure, ask. It's a five-second question. And never send these to a client. Imagine that you're Maria, and somebody writes to you that they're watching your S O L.",
+   "check": {
+    "q": "Dana writes, “What’s the DOL on Weston?” What does she want?",
+    "options": [
+     "The date of the accident",
+     "How many dollars",
+     "The deadline to file"
+    ],
+    "answer": 0,
+    "why": "DOL is the date of loss. The deadline is counted from it, by the attorney."
+   },
+   "kicker": "Cross Examination"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Dana’s Message, Turned Into a List",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "DANA, 7:10 AM: “Retainer’s back on Weston! LOR to her 1P and the 3P today pls. SOL to me to confirm, DOL was 2/18. HIPAA’s signed so chase recs and bills, ER + PT. Any lien letters to Grace.”"
+    },
+    {
+     "type": "callout",
+     "text": "MIA’S LIST:\n1. Weston, retainer: save the signed copy. Today\n2. Letter of representation: her own insurer, and the other driver’s. Today, for Dana to sign\n3. Ask Dana for the filing deadline (crash: February 18). Today → calendar\n4. Records AND bills: the emergency room, and physical therapy. Four requests. By Thursday\n5. Lien letters → Grace\nQUESTION: who’s her insurer? It isn’t in the file."
+    }
+   ],
+   "notes": "Here's what a real message from an attorney looks like. She wrote it walking into court, with one thumb. Read it once. A month ago, you'd have cried. Now look at what Mia does. She doesn't answer, OK. She turns it into a list, and she puts a date on every line. And look at number four. It says records and bills, the E R, and P T. That's physical therapy. So how many requests is that? It's four. Records from two places, and bills from two places. If she'd read that quickly, she'd have sent two. Then there's number three. She doesn't work out the deadline. She asks for it, and she puts the date of the crash in, because Dana will need that. And then at the bottom, there's a question, and it's a good one. She couldn't do number two without it. So she found that out at seven fifteen, and not at five o'clock.",
+   "check": {
+    "q": "“Chase recs and bills, ER + PT.” How many requests is that?",
+    "options": [
+     "Four",
+     "Two",
+     "One"
+    ],
+    "answer": 0,
+    "why": "Records and bills are two things, and there are two places."
+   },
+   "kicker": "Cross Examination"
   },
   {
    "layout": "content",
@@ -727,6 +967,53 @@
   },
   {
    "layout": "content",
+   "title": "Why It’s Never “Two Years, I Think”",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "How long somebody has depends on all of these. Only the attorney puts them together."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The state where it happened",
+       "text": "For an injury: one year in Tennessee, two in Texas and California, three in New York. And laws change"
+      },
+      {
+       "title": "What kind of case",
+       "text": "A doctor’s mistake, a death, or a bad product can have other rules"
+      },
+      {
+       "title": "Who’s on the other side",
+       "text": "A city bus? A public hospital? You may have to give notice in MONTHS, and sometimes in weeks"
+      },
+      {
+       "title": "Who was hurt",
+       "text": "A child, or somebody who couldn’t have known yet, may have longer"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Your job: get the DATE, the PLACE and WHO, right away. Say “city bus” out loud to the attorney."
+    }
+   ],
+   "notes": "So why can't you just look it up, and tell her? Because it isn't one rule. It's about fifty rules, and then there are the exceptions. It depends on the state where it happened. In Tennessee, it's one year. In Texas, two. In New York, it's three. And those can change. Louisiana changed theirs not long ago. Then it depends on the kind of case. And then there's the one that catches even lawyers. Who's on the other side? If it was a city bus, or a hole in a public road, or a school, then there's often a second deadline, and it's much, much shorter. You have to tell them in writing, and it might be six months, or ninety days, or less. So if a caller says, it was a city bus, that isn't a detail. You walk straight to the attorney with it. And then, for a child, it may be longer. You don't add it up. You get the date, and the place, and who, and you get them today.",
+   "check": {
+    "q": "Which caller do you take to the attorney FIRST?",
+    "options": [
+     "“A city bus hit me in May”",
+     "“A neighbor’s dog bit me last week”",
+     "“I fell in a store on Friday”"
+    ],
+    "answer": 0,
+    "why": "A city may have to be told within months. That clock started in May."
+   },
+   "kicker": "Cross Examination"
+  },
+  {
+   "layout": "content",
    "kicker": "Cross Examination",
    "title": "The Terms in Plain English: The Case",
    "blocks": [
@@ -757,10 +1044,10 @@
     },
     {
      "type": "callout",
-     "text": "The statute of limitations varies by state and by type of case. The attorney confirms it for every case."
+     "text": "Only the attorney gives the date. You ask for it in the first week, and you write it where nobody can miss it."
     }
    ],
-   "notes": "Here are the words of the case itself, in plain English. Read the first one twice. Now the case terms. The statute of limitations is the legal deadline to file a lawsuit. Miss it, and the claim is usually lost for good, which is why it's one of the first dates calendared on any case. The length varies by state and type of case, and the attorney confirms it. A complaint is the first document filed in court that starts the lawsuit. HIPAA is the U.S. law protecting health information, and providers need the client's written authorization to release records. Medical records are the doctor's notes, imaging and charts. Medical bills are the charges for that treatment.",
+   "notes": "Here are the words of the case itself, in plain English. And read the first one twice. The statute of limitations is the last day when you can file a lawsuit. Miss it, and the claim's usually lost for good, so it's one of the first dates that goes on the calendar. And only the attorney says what it is. The complaint's the paper that starts the lawsuit. HIPAA's the law that protects what your doctor writes about you, and it's spelled with one P, and two As. The records tell you what was done, and the bills tell you what it cost. That's fifteen words. And if you can say each of them to your grandmother, and she understands you, then you really know it. That's the best test that there is.",
    "clue": 5
   },
   {
@@ -827,28 +1114,155 @@
    "mood": "win"
   },
   {
+   "layout": "content",
+   "title": "Template: The Deadline Entry",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "⛔ LAST DAY TO FILE: ___ (client) · ___ (date)\nCrash: ___ (date, city, state) | Case type: ___ | City, state or school involved? yes / no\nConfirmed by: ___ (attorney), on ___ | Second check by: ___\nReminders: 180 days · 90 · 60 · 30 · 7. At 90: is the complaint drafted?"
+    },
+    {
+     "type": "callout",
+     "text": "FILLED IN:\n⛔ LAST DAY TO FILE: Lopez, Maria · Wednesday, March 3, 2027\nCrash: March 3, 2025, Texas | car crash | city involved? no\nConfirmed by: D. Reyes, March 2025 | Second check: Grace\nReminders: Sept 4, 2026 · Dec 3 · Jan 2, 2027 · Feb 1 · Feb 24"
+    },
+    {
+     "type": "p",
+     "text": "On the attorney’s calendar and the paralegal’s. Never only on yours."
+    }
+   ],
+   "notes": "And this is Grace's red circle, so you can make one, too. The top one's empty, for you to copy. Look at the second line. It's got the date of the crash, and the place, and it asks that question about the city. The third line's the important one. Who confirmed it, and on what day? If there isn't an attorney's name there, it's only a guess with a nice color. And somebody else has checked it. Then there are five reminders. And at ninety days, there's a question. Is it drafted? Because a reminder that says, deadline soon, doesn't help anybody. It has to ask for something. And then there's the filled-in one, for Maria. And look at the last line. It goes on Dana's calendar, and on Grace's. Because if it's only on yours, and you're on holiday, or you've got the flu, then there isn't a red circle.",
+   "check": {
+    "q": "Which line turns a guess into a deadline?",
+    "options": [
+     "Confirmed by: the attorney’s name, and the day",
+     "Case type",
+     "The red color"
+    ],
+    "answer": 0,
+    "why": "Without that line, nobody should trust the date."
+   },
+   "kicker": "Cross Examination"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Answering “How long do I have?”",
+       "text": "“Ms. Reyes will confirm it. I’m asking her now”"
+      },
+      {
+       "title": "Writing “complaint” when you mean “claim”",
+       "text": "Insurance: claim. Court: complaint"
+      },
+      {
+       "title": "“HIPPA”",
+       "text": "HIPAA. One P, two As"
+      },
+      {
+       "title": "Asking for records, and forgetting the bills",
+       "text": "Ask for both, from every office"
+      },
+      {
+       "title": "Trusting the transcript",
+       "text": "Listen again to names, numbers and dates"
+      },
+      {
+       "title": "Nodding at a word that you don’t know",
+       "text": "Write it as you heard it, with a “?”. Ask once"
+      }
+     ]
+    }
+   ],
+   "notes": "Here are six mistakes, and you can stop making them tonight. The first one's the kind answer. Somebody's worried, so you say, oh, you've got plenty of time. And you don't know that. Then claim and complaint, and you know the difference now. Then the spelling of HIPAA. It's a small thing, but the people in a clinic see that word forty times a day. If it's wrong in your letter, they'll wonder about the rest of it. Then there's asking for the records, and forgetting the bills, and you lose two weeks. Then the transcript. It looks so neat, and it's got a hippo in it. And then the last one. Somebody says a word, and you nod. Don't! Everybody in that office had to learn these, and nobody was born knowing what a lien is. Write it down, with a question mark, and ask.",
+   "check": {
+    "q": "Which of these can’t be repaired later?",
+    "options": [
+     "Telling a client that she has plenty of time",
+     "Spelling HIPAA wrong",
+     "Asking what a word means"
+    ],
+    "answer": 0,
+    "why": "If she believes you, and the day goes by, nobody can open that door again."
+   },
+   "kicker": "Before You Practice"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "45 minutes. Google Docs and Sheets, free. Everything’s made up."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Make a sheet: word, what it means IN YOUR WORDS, a sentence that a client would say, who uses it. Put in all 15",
+      "Add 10 more: the short forms, and two that you’ve found yourself",
+      "Turn on voice typing in a Google Doc (Tools › Voice typing). Read a made-up call out loud, with 8 legal words in it",
+      "Correct what it typed, in another color. Count its mistakes",
+      "Write one deadline entry with the template. Leave “confirmed by” empty, and write the message that asks the attorney"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "You’ll have: a 25-word glossary, a corrected transcript, and a deadline entry."
+    },
+    {
+     "type": "p",
+     "text": "Check: read five of your meanings to somebody who isn’t a VA. Did they understand?"
+    }
+   ],
+   "notes": "Now make something that'll stay open on your desk for a year. It's your own word list. And there's one rule. You don't copy a definition. You write what it means in your own words, and then a sentence that a real caller would say. Put in the fifteen, and then ten more. Then do something fun. Google Docs can type what you say. So turn on voice typing, and read out a phone call that you've made up, with eight legal words in it. And then see what it heard. Correct it, in another color, and count. That's a before and after that you can show to a client. And then write one deadline entry, and leave the attorney's line empty, because you aren't the attorney. Write her the message. And then the test. Read five of your meanings to your sister. Did she get it? If she didn't, you've copied something.",
+   "kicker": "Before You Practice"
+  },
+  {
+   "layout": "content",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Intake, then the retainer: a caller becomes a client when it’s signed",
+      "Records say what happened. Bills say what it cost. Ask for both",
+      "A claim goes to the insurance company. A complaint goes to the court",
+      "Write what the caller said, in their words, until you’ve seen the paper",
+      "Only the attorney gives the filing deadline. Ask in the first week"
+     ]
+    }
+   ],
+   "notes": "Before you practice, here's the whole lesson in five lines. Somebody calls, and that's intake, and when she signs the retainer, she's a client. The records say what happened to her, and the bills say what it cost, and you ask for both. A claim goes to the insurance company, and a complaint goes to the court, and they're months apart. When a caller tells you something, write down their words, until you've seen the paper yourself. And the filing deadline comes from the attorney, and from nobody else. But you're the one who asks for it, in the first week, and you're the one who makes sure that it's written down.",
+   "kicker": "Before You Practice"
+  },
+  {
    "layout": "practice",
    "kicker": "🧪 Practical",
    "practice": {
     "tool": "lab",
     "pack": "legal-terms-day-1",
     "title": "Legal Terms on the Job",
-    "note": "5 tasks · about 15 minutes"
+    "note": "7 tasks · about 20 minutes"
    },
    "title": "Practical: Legal Terms on the Job",
    "blocks": [
     {
      "type": "p",
-     "text": "In the Skills Lab you'll use today's terms the way you'll hear them at a firm:"
+     "text": "In the Skills Lab you’ll work through these tasks:"
     },
     {
      "type": "list",
      "items": [
-      "Match each term to its meaning",
-      "Fill in the missing term in each conversation",
-      "Sort who handles each task",
-      "Choose the right term for a situation",
-      "Put a case's key steps in order"
+      "Match the term",
+      "Finish the conversation",
+      "Who handles it?",
+      "The most urgent date",
+      "From call to resolution",
+      "The computer wrote it down",
+      "“So how long do I have?”"
      ]
     }
    ],
