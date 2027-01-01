@@ -1,14 +1,14 @@
 {
  "title": "The Business Law Desk",
  "skill": "Formation, renewals, contracts, intake and calendaring",
- "minutes": 15,
- "brief": "You're a legal assistant at a Florida business law firm using Lawmatics and Clio.",
+ "minutes": 25,
+ "brief": "You’re the assistant at Duarte Law, a business law firm in Florida. Everybody here is made up. The attorney gives the advice.",
  "tasks": [
   {
    "type": "match",
    "title": "Practice areas",
    "prompt": "Match each request to the service.",
-   "points": 18,
+   "points": 12,
    "pairs": [
     {
      "left": "\"We want to start an LLC.\"",
@@ -35,62 +35,89 @@
   },
   {
    "type": "fields",
-   "title": "Annual report reminders",
-   "prompt": "Florida annual reports are due by May 1. Enter each date for 2027 (YYYY-MM-DD).",
-   "points": 18,
+   "title": "The annual report file",
+   "prompt": "Fill it in from the notes. Use Florida’s figures from the lesson. Dates: YYYY-MM-DD.",
+   "points": 16,
+   "source": {
+    "title": "La Paloma Bakery LLC",
+    "text": "Type: LLC, Florida\nLast report filed: 2025\nClosed by the state: September 25, 2026\nReinstatement fee: $100.00\nAnnual report, on time: $138.75\nLate after May 1: $400.00 more\nPlan for 2027: our own day is 30 days before May 1"
+   },
    "fields": [
     {
-     "label": "Last day to file without a late fee",
+     "label": "What does it cost to bring it back in November 2026, with the 2026 report?",
+     "kind": "money",
+     "accept": [
+      "238.75",
+      "$238.75"
+     ],
+     "why": "100.00 + 138.75."
+    },
+    {
+     "label": "What would the 2026 report have cost in June?",
+     "kind": "money",
+     "accept": [
+      "538.75",
+      "$538.75"
+     ],
+     "why": "138.75 + 400."
+    },
+    {
+     "label": "Last day to file in 2027 without the late fee",
      "kind": "date",
      "accept": [
       "2027-05-01"
      ],
-     "why": "May 1."
+     "why": "May 1. It’s a Saturday, so plan for Friday."
     },
     {
-     "label": "Reminder 30 days before the deadline",
+     "label": "Our own day in 2027",
      "kind": "date",
      "accept": [
       "2027-04-01"
      ],
-     "why": "April 1."
+     "why": "30 days before May 1."
     }
    ]
   },
   {
    "type": "sort",
    "title": "Conflict check names",
-   "prompt": "Which names go into the conflict check for a contract dispute?",
-   "points": 18,
+   "prompt": "Oscar’s in a fight with a flour supplier. Which names go in the conflict check?",
+   "points": 12,
    "buckets": [
     "Check it",
     "Not needed"
    ],
    "items": [
     {
-     "text": "The client's business",
+     "text": "La Paloma Bakery LLC",
      "bucket": 0,
-     "why": "Always."
+     "why": "The client."
     },
     {
-     "text": "The other company in the dispute",
+     "text": "Golden Mill Supply Inc., the supplier",
      "bucket": 0,
-     "why": "Adverse party."
+     "why": "The other side."
     },
     {
-     "text": "The other company's owner",
+     "text": "Ray Golden, who owns Golden Mill",
      "bucket": 0,
-     "why": "Related party."
+     "why": "The person behind the other side."
     },
     {
-     "text": "The client's favorite restaurant",
+     "text": "Ernesto “Tito” Peña, who left last spring",
+     "bucket": 0,
+     "why": "He may have signed the contract."
+    },
+    {
+     "text": "The café where Oscar has his lunch",
      "bucket": 1,
-     "why": "Not a party."
+     "why": "It isn’t in the story."
     },
     {
-     "text": "The client's business partner",
+     "text": "The supplier’s lawyer",
      "bucket": 0,
-     "why": "Related party."
+     "why": "The attorney may know them, or share a case."
     }
    ]
   },
@@ -98,7 +125,7 @@
    "type": "order",
    "title": "New client flow",
    "prompt": "Put the steps in order.",
-   "points": 20,
+   "points": 12,
    "steps": [
     "Potential new client contacts the firm",
     "Intake call and conflict check",
@@ -113,10 +140,10 @@
    "type": "choose",
    "title": "Legal advice",
    "prompt": "A caller asks: \"Should I form an LLC or an S corp?\"",
-   "points": 26,
+   "points": 10,
    "options": [
     {
-     "text": "\"That's a great question for the attorney. I can book you a formation consultation.\"",
+     "text": "\"That’s a great question for the attorney. I can book you a formation consultation.\"",
      "best": true,
      "feedback": "Stay in scope; book the right appointment."
     },
@@ -131,11 +158,87 @@
      "feedback": "Unhelpful."
     },
     {
-     "text": "\"Whatever's cheaper.\"",
+     "text": "\"Whatever’s cheaper.\"",
      "best": false,
      "feedback": "Still advice."
     }
    ]
+  },
+  {
+   "type": "spot",
+   "title": "Somebody else’s agreement",
+   "prompt": "It’s the fee agreement for La Paloma Bakery LLC, in Orlando. Mark everything that’s wrong.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Client: La Paloma Bakery LLC",
+     "bad": false,
+     "why": "That’s right."
+    },
+    {
+     "text": "Address: 41 Moonlight Ave, Tampa",
+     "bad": true,
+     "why": "That’s the spa’s address."
+    },
+    {
+     "text": "Signed by: Oscar Peña, Manager",
+     "bad": false,
+     "why": "He signs for the company, with his role."
+    },
+    {
+     "text": "Fee: $[amount]",
+     "bad": true,
+     "why": "Nobody filled it in."
+    },
+    {
+     "text": "Work: review of the shop lease, and the company’s state record",
+     "bad": false,
+     "why": "That’s his work."
+    },
+    {
+     "text": "Work: Medical Director Agreement",
+     "bad": true,
+     "why": "He bakes."
+    },
+    {
+     "text": "This agreement ends after 90 days",
+     "bad": false,
+     "why": "That’s the usual line here."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Tell the attorney",
+   "prompt": "You’ve looked up Sunny Side Kayaks LLC. Status: INACTIVE. Last annual report: 2024. The registered agent died in the spring. The owner, Bea Cole, sells the business on Thursday. Write to Ms. Duarte.",
+   "points": 24,
+   "rubric": [
+    {
+     "criterion": "What the record says",
+     "points": 8,
+     "keywords": [
+      "inactive",
+      "2024",
+      "report"
+     ]
+    },
+    {
+     "criterion": "The problem with the agent",
+     "points": 8,
+     "keywords": [
+      "agent"
+     ]
+    },
+    {
+     "criterion": "The hurry, and a question for her",
+     "points": 8,
+     "keywords": [
+      "thursday",
+      "could you"
+     ]
+    }
+   ],
+   "model": "Hi Ms. Duarte, I’ve looked up Sunny Side Kayaks LLC. It’s inactive, and the last annual report was for 2024. The registered agent died in the spring, so the letters may not have been opened. Bea Cole sells the business on Thursday. Could you look at it today, and tell me what we should prepare?"
   }
  ],
  "lesson": "business-law-training-material",

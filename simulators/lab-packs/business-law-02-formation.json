@@ -1,0 +1,249 @@
+{
+ "title": "Open the Pickle Company’s File",
+ "skill": "Names, articles, owners, fees, deadlines and other states",
+ "minutes": 30,
+ "brief": "You’re the assistant at Duarte Law in Florida. Two sisters are starting a pickle company. And there’s an older client, Salt Flat Studios LLC, that you’ve never looked at. Everybody here is made up. Use the figures in each task.",
+ "tasks": [
+  {
+   "type": "spot",
+   "title": "Check the birth papers",
+   "prompt": "These are the sisters' draft articles for Florida. Mark everything that’s wrong.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Name: Dilly & Olive’s Pickle Company",
+     "bad": true,
+     "why": "It needs LLC, L.L.C. or Limited Liability Company."
+    },
+    {
+     "text": "Main address: 7 Brine St, Ocala, FL 34470",
+     "bad": false,
+     "why": "That’s a street address."
+    },
+    {
+     "text": "Mailing address: P.O. Box 118, Ocala",
+     "bad": false,
+     "why": "A box is fine for mail."
+    },
+    {
+     "text": "Registered agent: Dilly & Olive’s Pickle Company",
+     "bad": true,
+     "why": "A company can’t be its own agent in Florida."
+    },
+    {
+     "text": "Agent’s address: P.O. Box 118, Ocala",
+     "bad": true,
+     "why": "The agent needs a street address in Florida."
+    },
+    {
+     "text": "Email: hello@dillyandolive.example",
+     "bad": false,
+     "why": "The sisters read it."
+    },
+    {
+     "text": "Agent’s signature: typed by Mia",
+     "bad": true,
+     "why": "The agent signs for the agent."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Fees, shares and a clock",
+   "prompt": "Work it out from the notes. Dates: YYYY-MM-DD.",
+   "points": 16,
+   "source": {
+    "title": "From the sisters' file",
+    "text": "Articles: $100.00\nRegistered agent: $25.00\nCertificate of status: $5.00\nDilly put in $15,000. Olive put in $9,000. Uncle Norm put in $6,000. They share profit the same way.\nThe tax year starts on March 1, 2027.\nS election: 2 months and 15 days from the start."
+   },
+   "fields": [
+    {
+     "label": "What do they pay the state, with one certificate of status?",
+     "kind": "money",
+     "accept": [
+      "130",
+      "$130",
+      "130.00",
+      "$130.00"
+     ],
+     "why": "100 + 25 + 5."
+    },
+    {
+     "label": "What percent does Olive own?",
+     "kind": "number",
+     "accept": [
+      "30",
+      "30%"
+     ],
+     "why": "9,000 ÷ 30,000."
+    },
+    {
+     "label": "The first profit’s $4,500. How much is Norm’s?",
+     "kind": "money",
+     "accept": [
+      "900",
+      "$900",
+      "900.00"
+     ],
+     "why": "Norm owns 20%. 4,500 × 0.20."
+    },
+    {
+     "label": "What’s the last day for the S election?",
+     "kind": "date",
+     "accept": [
+      "2027-05-15"
+     ],
+     "why": "Two months take you to April 30. Then 15 more days."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Born in the right order",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Search the name, in pieces",
+    "The attorney looks at the articles, and the sisters sign",
+    "The state files the articles",
+    "Apply for the EIN at irs.gov, with a signed OK",
+    "Take the packet to the bank",
+    "Put the yearly dates in the calendar"
+   ],
+   "why": "Each step asks to see the one before it."
+  },
+  {
+   "type": "sort",
+   "title": "Who needs to know?",
+   "prompt": "Olive’s taken over from Dilly as the manager and the responsible party. The address hasn’t changed. Who has to hear?",
+   "points": 14,
+   "buckets": [
+    "Tell them",
+    "No need"
+   ],
+   "items": [
+    {
+     "text": "The state",
+     "bucket": 0,
+     "why": "The managers are on its record."
+    },
+    {
+     "text": "The IRS, within 60 days",
+     "bucket": 0,
+     "why": "There’s a new responsible party."
+    },
+    {
+     "text": "The bank",
+     "bucket": 0,
+     "why": "There’s a new signer."
+    },
+    {
+     "text": "The jar supplier, for orders over Olive’s limit",
+     "bucket": 0,
+     "why": "They need to know who can sign."
+    },
+    {
+     "text": "The U.S. Treasury, with an owner report",
+     "bucket": 1,
+     "why": "Companies formed in the U.S. don’t send one now."
+    },
+    {
+     "text": "The post office",
+     "bucket": 1,
+     "why": "The address hasn’t changed."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The gap",
+   "prompt": "Salt Flat Studios LLC. Born: Utah. Registered in: Utah. Office: Salt Lake City. Works in: Utah, and a studio in Nevada with six people, since 2024. What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Nothing. The office is in Utah",
+     "best": false,
+     "feedback": "Six people have been working in Nevada for years."
+    },
+    {
+     "text": "Register it in Nevada tonight",
+     "best": false,
+     "feedback": "The attorney decides if, how and when."
+    },
+    {
+     "text": "Send the attorney the facts about Nevada today: what, where, since when, how many people",
+     "best": true,
+     "feedback": "You found it. She decides what it means."
+    },
+    {
+     "text": "Tell the client that they’ve broken the law",
+     "best": false,
+     "feedback": "That’s advice, and it may not be true."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "What does it do?",
+   "prompt": "Match each paper to its job.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Articles of organization",
+     "right": "The state files it, and the company’s born"
+    },
+    {
+     "left": "Operating agreement",
+     "right": "The owners' own rules"
+    },
+    {
+     "left": "EIN letter",
+     "right": "The tax number, good in every state"
+    },
+    {
+     "left": "Certificate of authority",
+     "right": "Lets a company from another state work here"
+    },
+    {
+     "left": "Fictitious name registration",
+     "right": "Lets the shop use another name"
+    }
+   ],
+   "why": "The bank will ask for three of these on the first day."
+  },
+  {
+   "type": "write",
+   "title": "Tell the attorney about Salt Flat",
+   "prompt": "Write to Ms. Duarte. Salt Flat Studios LLC was formed in Utah. It’s had a studio in Nevada since 2024, with six people. There’s nothing in the file for Nevada. On March 1, it wants to sue a customer there.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Where it was formed, and where it works",
+     "points": 8,
+     "keywords": [
+      "utah",
+      "nevada"
+     ]
+    },
+    {
+     "criterion": "What’s missing from the file",
+     "points": 6,
+     "keywords": [
+      "register"
+     ]
+    },
+    {
+     "criterion": "The hurry, and a question",
+     "points": 6,
+     "keywords": [
+      "march",
+      "could you"
+     ]
+    }
+   ],
+   "model": "Hi Ms. Duarte, I’ve been through the file for Salt Flat Studios LLC. It was formed in Utah, and it’s had a studio in Nevada since 2024, with six people. I can’t find that it’s registered in Nevada. It wants to sue a customer there on March 1. Could you look at it this week, and tell me what we should prepare?"
+  }
+ ],
+ "lesson": "business-law-02-formation",
+ "pass": 80
+}

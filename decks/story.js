@@ -78,6 +78,20 @@
         pam: { name: 'Pam', skin: '#edc6a5', shade: '#d2a684', hair: '#b9783f', top: '#3f8f8a', long: 0, glasses: 1, day: 1 },
         walt: { name: 'Walt', skin: '#efcaab', shade: '#d3ac8b', hair: '#e6e7ec', top: '#7a5a3c', long: 0, blazer: 1, day: 1 },
         drsosa: { name: 'Dr. Sosa', skin: '#b87b50', shade: '#9b623b', hair: '#2a1a14', top: '#f4f6fa', long: 1, blazer: 1, day: 1 },
+        // Lien Negotiator 3: Maude, and the man with the ruler
+        maude: { name: 'Maude', skin: '#8d5b3c', shade: '#744830', hair: '#cfd1d8', top: '#c2497a', long: 0, glasses: 1, day: 1 },
+        grady: { name: 'Mr. Grady', skin: '#efc7a6', shade: '#d4a886', hair: '#a8a5a0', top: '#3e5c76', long: 0, crop: 1, glasses: 1, day: 1 },
+        // Settlement Negotiation 2 and 3
+        clyde: { name: 'Clyde', skin: '#d9a27a', shade: '#bd865f', hair: '#8b8a8f', top: '#a8452f', long: 0, crop: 1, day: 1 },
+        bev: { name: 'Bev', skin: '#f0caae', shade: '#d6ab8c', hair: '#a3482e', top: '#2f7f86', long: 0, day: 1 },
+        penny: { name: 'Penny', skin: '#c98d62', shade: '#ad724a', hair: '#2c1c14', top: '#e9b93f', long: 1, day: 1 },
+        faye: { name: 'Faye', skin: '#c3875d', shade: '#a66c46', hair: '#33211a', top: '#55739c', long: 1, day: 1 },
+        judgemoon: { name: 'Judge Moon', skin: '#f2d2b8', shade: '#d8b295', hair: '#dfe1e6', top: '#1f2430', long: 0, glasses: 1, day: 1 },
+        // Business Law parts 2 and 3
+        hazel: { name: 'Hazel', skin: '#c58a5f', shade: '#a86f47', hair: '#6b3a22', top: '#5c8a4a', long: 1, day: 1 },
+        grubb: { name: 'Mr. Grubb', skin: '#f0c8a9', shade: '#d4a888', hair: '#b9bcc4', top: '#7d5a8c', long: 0, blazer: 1, day: 1 },
+        cosmo: { name: 'Cosmo', skin: '#e0ac84', shade: '#c38e68', hair: '#1f1a1c', top: '#e88fa8', long: 0, glasses: 1, day: 1 },
+        slade: { name: 'Mr. Slade', skin: '#8a5a3d', shade: '#6f452d', hair: '#17110f', top: '#2f5f8f', long: 0, crop: 1, blazer: 1, day: 1 },
         // Property Damage
         sol: { name: 'Sol', skin: '#6f4630', shade: '#583523', hair: '#17110f', top: '#4f7fc0', long: 0, crop: 1, day: 1 },
         joyb: { name: 'Joy', skin: '#d9a47e', shade: '#bd8762', hair: '#231712', top: '#e0a23c', long: 1, day: 1 },

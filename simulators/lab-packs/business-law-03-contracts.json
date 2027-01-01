@@ -1,0 +1,261 @@
+{
+ "title": "Gloria’s File",
+ "skill": "Contract sheets, versions, signatures, demand sums and evidence",
+ "minutes": 30,
+ "brief": "You’re the assistant at Duarte Law in Florida. There’s a linen contract to check, a late invoice, and a letter that’s aimed at a client. Everybody here is made up. Use the words in each source.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "The linen contract",
+   "prompt": "Fill in the cover sheet. Dates: YYYY-MM-DD.",
+   "points": 16,
+   "source": {
+    "title": "Linen service agreement, pieces of it",
+    "text": "Between Cloud Nine Linens Inc. and La Paloma Bakery LLC.\n§2 Two years from September 1, 2025. Price: $310 a month.\n§5 Renews for one year at a time, unless either side gives written notice, by certified mail, at least 90 days before the end.\n§6 Late amounts: 1% a month, no interest on interest.\nOur rule: our own day is 14 days before the last day."
+   },
+   "fields": [
+    {
+     "label": "What’s the last day of the two years?",
+     "kind": "date",
+     "accept": [
+      "2027-08-31"
+     ],
+     "why": "Two years from September 1, 2025 ends on August 31, 2027."
+    },
+    {
+     "label": "What’s the last day to tell them?",
+     "kind": "date",
+     "accept": [
+      "2027-06-02"
+     ],
+     "why": "August 31 minus 90 days."
+    },
+    {
+     "label": "What’s our own day?",
+     "kind": "date",
+     "accept": [
+      "2027-05-19"
+     ],
+     "why": "June 2 minus 14 days."
+    },
+    {
+     "label": "What does it cost for the two years?",
+     "kind": "money",
+     "accept": [
+      "7440",
+      "7,440",
+      "$7,440"
+     ],
+     "why": "24 × 310."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "The signature page",
+   "prompt": "It’s for High Hopes Treehouses LLC, and Hazel’s the manager. The other side is Marsh & Son Inc. Mark every line that needs fixing.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "HIGH HOPES TREEHOUSES LLC, a Florida limited liability company",
+     "bad": false,
+     "why": "Exact name, and the state."
+    },
+    {
+     "text": "By: (signature) Hazel Castillo",
+     "bad": false,
+     "why": "Her hand, for the company."
+    },
+    {
+     "text": "Title: (empty)",
+     "bad": true,
+     "why": "Manager. It’s why she’s allowed to sign."
+    },
+    {
+     "text": "Date: March 4, 2027",
+     "bad": false,
+     "why": "Good."
+    },
+    {
+     "text": "MARSH & SON",
+     "bad": true,
+     "why": "Marsh & Son Inc. Which one? Use the exact name."
+    },
+    {
+     "text": "By: (signature) J.",
+     "bad": true,
+     "why": "Who’s J.? The name has to be printed."
+    },
+    {
+     "text": "Exhibit A: to follow",
+     "bad": true,
+     "why": "Nobody signs until it’s attached."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Find the page",
+   "prompt": "Match the client’s question to the part of the contract.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "“When does it end?”",
+     "right": "Term and renewal"
+    },
+    {
+     "left": "“How do I get out early?”",
+     "right": "Termination"
+    },
+    {
+     "left": "“Where do I send the letter?”",
+     "right": "Notices"
+    },
+    {
+     "left": "“Which state’s judge?”",
+     "right": "Governing law and venue"
+    },
+    {
+     "left": "“Do I have to pay if the shop can’t?”",
+     "right": "Guarantee"
+    }
+   ],
+   "why": "You find the page. The attorney says what it means."
+  },
+  {
+   "type": "fields",
+   "title": "What does the hotel owe?",
+   "prompt": "Do the sums. Late fees come from the contract.",
+   "points": 14,
+   "source": {
+    "title": "Invoice 2310",
+    "text": "La Paloma Bakery LLC to Grand Flamingo Hotel Inc.\nInvoice: $3,200.00, due January 10, 2027\nContract: 1.5% a month on late amounts. No interest on interest.\nToday: March 10, 2027\nThe attorney says: payments go to fees first, and then to the invoice.\nThe hotel pays $1,096.00 today."
+   },
+   "fields": [
+    {
+     "label": "How much is one month’s late fee?",
+     "kind": "money",
+     "accept": [
+      "48",
+      "$48",
+      "48.00",
+      "$48.00"
+     ],
+     "why": "3,200 × 0.015."
+    },
+    {
+     "label": "What’s owed today, before the payment?",
+     "kind": "money",
+     "accept": [
+      "3296",
+      "3,296",
+      "$3,296",
+      "3296.00",
+      "$3,296.00"
+     ],
+     "why": "3,200 + 48 + 48."
+    },
+    {
+     "label": "How much of the payment comes off the invoice?",
+     "kind": "money",
+     "accept": [
+      "1000",
+      "1,000",
+      "$1,000",
+      "1000.00"
+     ],
+     "why": "1,096 − 96."
+    },
+    {
+     "label": "What’s left on the invoice?",
+     "kind": "money",
+     "accept": [
+      "2200",
+      "2,200",
+      "$2,200",
+      "2200.00"
+     ],
+     "why": "3,200 − 1,000."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "A letter’s come for your client",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Save the letter and the envelope, with today’s date",
+    "Tell the attorney today, with the last day in it",
+    "Put the last day in the calendar, and our own day before it",
+    "Tell the client: don’t call them, and keep everything",
+    "Collect the papers, and put them in a table by date",
+    "The attorney writes the reply"
+   ],
+   "why": "The attorney hears first. The reply comes last, and it isn’t yours."
+  },
+  {
+   "type": "choose",
+   "title": "Which one’s the contract?",
+   "prompt": "There are four files. The attorney needs the deal that was made. Which one do you send?",
+   "points": 12,
+   "options": [
+    {
+     "text": "2026-03-01_Lease_v3_from-them.docx",
+     "best": false,
+     "feedback": "Nobody signed that one."
+    },
+    {
+     "text": "Lease_FINAL.docx",
+     "best": false,
+     "feedback": "Everything’s called final."
+    },
+    {
+     "text": "2026-03-03_Lease_SIGNED.pdf, and a note that the last page has no company name on it",
+     "best": true,
+     "feedback": "The right one, and the thing that she needs to see."
+    },
+    {
+     "text": "All four, with “FYI”",
+     "best": false,
+     "feedback": "Now she has to do your job."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Tell the attorney about Ray",
+   "prompt": "Write to Ms. Duarte. Ray Cole got a demand letter for $18,000, and it gives him until Friday, March 19. Page one of the lease says Blue Fin Diving LLC. On the last page, there’s only “Ray Cole”. The company made every payment.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "How it was signed",
+     "points": 7,
+     "keywords": [
+      "signed",
+      "title"
+     ]
+    },
+    {
+     "criterion": "What helps him: page one, and who paid",
+     "points": 7,
+     "keywords": [
+      "page one",
+      "company"
+     ]
+    },
+    {
+     "criterion": "The day, and a question",
+     "points": 6,
+     "keywords": [
+      "march 19",
+      "could you"
+     ]
+    }
+   ],
+   "model": "Hi Ms. Duarte, Ray Cole got a demand letter for $18,000. He signed the lease with only his own name, and there’s no company and no title on that line. But page one says Blue Fin Diving LLC, and the company made every payment. They’ve given him until Friday, March 19. Could you look at it this week, and tell me what you need?"
+  }
+ ],
+ "lesson": "business-law-03-contracts",
+ "pass": 80
+}
