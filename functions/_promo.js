@@ -24,31 +24,34 @@ const DEF_SLOTS = 50, DEF_DAYS = 5;
 let ok = false;
 export async function ensurePromoTables(db) {
     if (ok) return;
-    for (const q of [
+    const made = [
         `CREATE TABLE IF NOT EXISTS promo_claims (username TEXT PRIMARY KEY, item TEXT NOT NULL, claimed_at TEXT DEFAULT (datetime('now')))`,
         `CREATE TABLE IF NOT EXISTS referral_codes (username TEXT PRIMARY KEY, code TEXT NOT NULL UNIQUE, created_at TEXT DEFAULT (datetime('now')))`,
         `CREATE TABLE IF NOT EXISTS referrals (referred TEXT PRIMARY KEY, referrer TEXT NOT NULL, joined_at TEXT DEFAULT (datetime('now')), paid_at TEXT, payment_id INTEGER)`,
         `CREATE INDEX IF NOT EXISTS referrals_by ON referrals (referrer)`,
         `CREATE TABLE IF NOT EXISTS referral_rewards (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL, kind TEXT NOT NULL, reason TEXT NOT NULL,
             earned_at TEXT DEFAULT (datetime('now')), used_at TEXT, used_payment_id INTEGER, used_item TEXT, UNIQUE (username, reason))`
-    ]) await db.prepare(q).run();
+    ];
+    if (typeof db.batch === 'function') await db.batch(made.map((q) => db.prepare(q)));   // (one trip, not one each)
+    else for (const q of made) await db.prepare(q).run();
     for (const [t, c] of [['payments', 'promo'], ['paymongo_checkouts', 'promo']]) {
         try { await db.prepare(`ALTER TABLE ${t} ADD COLUMN ${c} TEXT`).run(); } catch (e) { /* already there, or the table isn't made yet */ }
     }
     ok = true;
 }
 
-const setting = async (db, key) => { const r = await db.prepare(`SELECT value FROM payment_settings WHERE key = ?`).bind(key).first(); return r ? r.value || '' : ''; };
 
 // 🚀 the launch window: on, when it ends, how many slots are left
 export async function launchState(db) {
-    const start = await setting(db, 'promo_start');
-    const slots = Math.max(0, parseInt(await setting(db, 'promo_slots'), 10) || DEF_SLOTS);
-    const days = Math.max(1, parseInt(await setting(db, 'promo_days'), 10) || DEF_DAYS);
+    // (the five settings in one question)
+    const kept = Object.fromEntries(((await db.prepare(`SELECT key, value FROM payment_settings WHERE key IN ('promo_start', 'promo_slots', 'promo_days', 'promo_ends', 'promo_item')`).all()).results || []).map((r) => [r.key, r.value || '']));
+    const start = kept.promo_start || '';
+    const slots = Math.max(0, parseInt((kept.promo_slots || ''), 10) || DEF_SLOTS);
+    const days = Math.max(1, parseInt((kept.promo_days || ''), 10) || DEF_DAYS);
     // (a launch window from the Growth page ends at its own minute: promo_ends)
-    const t = Date.parse(start), exact = Date.parse(await setting(db, 'promo_ends'));
+    const t = Date.parse(start), exact = Date.parse((kept.promo_ends || ''));
     const endsAt = Number.isFinite(t) ? new Date(exact > t ? exact : t + days * 86400000).toISOString() : null;
-    const picked = await setting(db, 'promo_item'), item = launchable(picked) ? picked : null;
+    const picked = (kept.promo_item || ''), item = launchable(picked) ? picked : null;
     const named = item ? await db.prepare(`SELECT name FROM topics WHERE key = ?`).bind(item.slice(6)).first().catch(() => null) : null;
     const c = await db.prepare(`SELECT COUNT(*) AS n FROM promo_claims WHERE item = ?`).bind(item || '').first();
     const claimed = (c && c.n) || 0, left = Math.max(0, slots - claimed);

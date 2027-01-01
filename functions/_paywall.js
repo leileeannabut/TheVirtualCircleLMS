@@ -20,11 +20,13 @@ const open = (row) => !!row && OPEN.includes(String(row.status || '').toLowerCas
 let tablesOk = false;
 export async function ensurePaywallTables(db) {
     if (tablesOk) return;
-    for (const q of [
+    const made = [
         `CREATE TABLE IF NOT EXISTS suite_access (trainee_username TEXT PRIMARY KEY, status TEXT, requested_at TEXT, decided_at TEXT, decided_by TEXT)`,
         `CREATE TABLE IF NOT EXISTS trainee_lesson_access (trainee_username TEXT, lesson_slug TEXT, status TEXT, requested_at TEXT, decided_at TEXT, decided_by TEXT, PRIMARY KEY (trainee_username, lesson_slug))`,
         `CREATE TABLE IF NOT EXISTS paywall_links (item TEXT PRIMARY KEY, payment_url TEXT, updated_by TEXT, updated_at TEXT)`
-    ]) await db.prepare(q).run();
+    ];
+    if (typeof db.batch === 'function') await db.batch(made.map((q) => db.prepare(q)));   // (one trip, not one each)
+    else for (const q of made) await db.prepare(q).run();
     tablesOk = true;
 }
 

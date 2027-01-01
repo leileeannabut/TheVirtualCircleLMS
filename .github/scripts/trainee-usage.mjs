@@ -196,6 +196,10 @@ check(/Signed up 5 days ago, never active/.test(html) && /pa-act old/.test(html)
 check(/Active 3 weeks ago/.test(html), 'someone away 20 days reads so');
 check(/4 lessons opened/.test(html) && /2 pieces of work handed in/.test(html) && /0 Knowledge Checks taken/.test(html) && /3 simulator runs/.test(html), 'the counts are shown');
 check(!/'GRANT'/.test(html) && />⏸ Suspend</.test(html) && />Revoke</.test(html) && />Mark completed</.test(html), 'an ordinary admin sees no way to grant; the rows keep Suspend, Revoke and Mark completed');
+check(!/Grant Access/.test(html), 'an ordinary admin sees no "Grant Access" button');
+{ const was = ctx.getSession; ctx.getSession = () => ({ username: 'MASTERLEI', userType: 'Admin' }); vm.runInContext('renderProgramAccess()', ctx);
+  const h = els['program-access-list'].innerHTML; check((h.match(/>Grant Access</g) || []).length === (h.match(/class="pa-first"/g) || []).length && /paOpenSuite\('ann'\)/.test(h), 'the Master Account sees one "Grant Access" button for each trainee');
+  ctx.getSession = was; vm.runInContext('renderProgramAccess()', ctx); }
 check(/Not active in 7\+ days \(2\)/.test(html), 'the filter says how many are not active in 7+ days');
 ctx.__view('show', 'idle7');
 html = els['program-access-list'].innerHTML;

@@ -3,9 +3,10 @@ import { FREE_TRACKS } from '../_paywall.js';
 import { PROGRAM_PREFIX, programBlock, programUnblock, programSweepClosed, ftSweep, autoSweep } from '../_ft-block.js';
 
 // Topic access. The platform is pay per view: a paid Suite opens when its payment is confirmed (paymongo.js by itself, or the Master
-// Account in Financials), and a free one the moment a trainee joins it (REQUEST_ACCESS). Nobody grants a Suite by hand here:
+// Account in Financials), and a free one the moment a trainee joins it (REQUEST_ACCESS). By hand:
 //   APPROVE  only answers a request that was already waiting before this rule
-//   GRANT    only undoes a revoke, and only the Master Account can
+//   GRANT    the Master Account opens a Suite for a trainee without a payment (or undoes a revoke). Financials lists it under "No payment
+//            behind it". No other admin can.
 
 // The programs that have their own site and open through /api/launch: the one list of programs (_programs.js, through
 // _ft-block.js's PROGRAM_PREFIX). The Training Directory (programs.html) reads it from here rather than keeping its own copy;
@@ -150,8 +151,9 @@ export async function onRequestPost({ request, env }) {
                 const row = await db.prepare(`SELECT status FROM trainee_topic_access WHERE trainee_username = ? AND topic_key = ?`).bind(traineeUsername, topicKey).first();
                 const cur = row ? String(row.status) : '';
                 if (action === 'APPROVE' && cur !== 'Pending') return json({ success: false, error: 'There is no request waiting for that Suite.' }, 409);
-                if (action === 'GRANT' && !isMaster(auth.session)) return json({ success: false, error: 'Only the Master Account can undo a revoke.' }, 403);
-                if (action === 'GRANT' && cur !== 'Denied') return json({ success: false, error: 'A Suite opens when it is paid for. For a payment made outside the site, use Finance → Record a payment.' }, 409);
+                if (action === 'GRANT' && !isMaster(auth.session)) return json({ success: false, error: 'Only the Master Account can open a Suite for a trainee.' }, 403);
+                if (action === 'GRANT' && /^(Approved|Passed)$/.test(cur)) return json({ success: false, error: 'That Suite is already open for them.' }, 409);
+                if (action === 'GRANT' && /^Suspended/.test(cur)) return json({ success: false, error: 'That Suite is suspended for them. Press Restore on their row to open it again.' }, 409);
             }
             const status = action === 'DENY' ? 'Denied' : 'Approved';
             await db.prepare(

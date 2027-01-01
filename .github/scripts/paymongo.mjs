@@ -507,9 +507,15 @@ check(r.status === 409 && /paused/.test(r.body.error), 'a suspended Suite cannot
 r = await call(topics, 'topics', boss, 'POST', { action: 'RESTORE', topicKey: 'CM TRAINING', traineeUsername: 'nan' });
 check(access('nan', 'CM TRAINING') === 'Approved', 'and Restore brings it back');
 r = await call(topics, 'topics', boss, 'POST', { action: 'GRANT', topicKey: 'LIT', traineeUsername: 'nan' });
-check(r.status === 403 && access('nan', 'LIT') !== 'Approved', 'an admin cannot grant a Suite by hand');
+check(r.status === 403 && access('nan', 'LIT') !== 'Approved', 'an ordinary admin cannot open a Suite by hand');
 r = await call(topics, 'topics', master, 'POST', { action: 'GRANT', topicKey: 'LIT', traineeUsername: 'nan' });
-check(r.status === 409 && access('nan', 'LIT') !== 'Approved', 'nor can the Master, unless it undoes a revoke: a Suite opens when it is paid for');
+check(r.status === 200 && access('nan', 'LIT') === 'Approved', 'the Master Account can: the Suite opens at once, without a payment');
+r = await call(topics, 'topics', master, 'POST', { action: 'GRANT', topicKey: 'LIT', traineeUsername: 'nan' });
+check(r.status === 409 && /already open/.test(r.body.error), 'opening it twice says it is already open');
+r = await call(topics, 'topics', boss, 'POST', { action: 'SUSPEND', topicKey: 'LIT', traineeUsername: 'nan' });
+r = await call(topics, 'topics', master, 'POST', { action: 'GRANT', topicKey: 'LIT', traineeUsername: 'nan' });
+check(r.status === 409 && /suspended/.test(r.body.error) && access('nan', 'LIT') === 'Suspended', 'a suspended Suite is restored, not opened again');
+sql.prepare(`DELETE FROM trainee_topic_access WHERE trainee_username = 'nan' AND topic_key = 'LIT'`).run();
 r = await call(pay, 'payments', master, 'POST', { action: 'REFUND', id: rowsOf('pat')[0].id, note: 'test' });
 h = await hookPaid(pat1);
 check(r.status === 200 && access('pat', 'CM TRAINING') === 'Denied' && h.body.recorded === false, 'the Master Account refunding an online payment locks the Suite, and it stays locked');

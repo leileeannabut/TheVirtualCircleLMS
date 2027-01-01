@@ -7,17 +7,26 @@
 //   blogIndexPage(ctx, articles)     /blog
 //   articlePage(ctx, article)        /blog/<slug>
 //   rewriteHead(ctx, res, page)      the landing page and the quiz (static files) with the SEO head added on the way out
-import { ensureGrowthTables, getSettings, baseUrl, programs, activeOffer, esc, peso } from './_growth.js';
+import { getSettings, baseUrl, programs, activeOffer, esc, peso } from './_growth.js';
 import { shell, headTags, funnelBody, LEAD_SCRIPT, orgLd, siteLd, coursesLd, faqLd, articleLd, articleBody, suiteAnchor, fmtDate, fullWas } from './_growth-render.js';
 import { KEY_FACTS, FAQS, SITE_NAME, TAGLINE } from './_growth-facts.js';
 import { suiteSlug } from './_growth-suites.js';
 
 export async function pageContext(env, request) {
     const db = env.TRAINING_DB;
-    await ensureGrowthTables(db);
-    const settings = await getSettings(db);
-    const [progs, offer] = await Promise.all([programs(db), activeOffer(db)]);
+    const [settings, progs, offer] = await Promise.all([getSettings(db), programs(db), activeOffer(db)]);
     return { base: baseUrl(settings, request), settings, programs: progs, offer, codes: new Set() };
+}
+
+// The same for the two busiest pages (/ and /start), which only need it for their <head>: kept in memory, so a visitor never waits for
+// the database when this copy of the site has answered before. Over a minute old, it is read again behind the visitor's back.
+let kept = null;
+export async function headContext({ request, env, waitUntil }) {
+    const db = env.TRAINING_DB, read = () => pageContext(env, null).then((ctx) => { kept = { db, at: Date.now(), ctx }; return ctx; });
+    let ctx = kept && kept.db === db && Date.now() - kept.at < 3600000 ? kept.ctx : null;
+    if (!ctx) ctx = await read();
+    else if (Date.now() - kept.at > 60000) { kept.at = Date.now(); const again = read().catch(() => {}); if (waitUntil) waitUntil(again); }
+    return { ...ctx, base: baseUrl(ctx.settings, request), codes: new Set() };
 }
 
 // the referral codes a funnel's promo blocks name, that still work (the code's owner is a paying member)

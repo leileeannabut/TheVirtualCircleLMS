@@ -2451,7 +2451,7 @@ function mcGo(tab) {
 }
 
 // ===== Program Access: who can open which program (functions/api/topics.js) =====
-// 💳 Pay per view: a Suite opens when it is paid for, never by a grant. 🙋 Access Requests shows only requests left from before that rule
+// 💳 Pay per view: a Suite opens when it is paid for, or when the Master Account opens it for someone (paOpenSuite, below). 🙋 Access Requests shows only requests left from before that rule
 // (the same queue Virtual Circle Training Hub shows an admin). Then each trainee's programs, with the ways an admin changes
 // one: Mark completed, Revoke (close it; only the Master Account can undo that), ⏸ Suspend (pause it)
 // and ▶ Restore (give back what they had, Completed included).
@@ -2622,7 +2622,7 @@ function renderProgramAccess() {
         ? btn('btn-primary', '▶ Restore', u, key, 'RESTORE') + btn('btn-ghost btn-danger-ghost', 'Revoke', u, key, 'DENY')
         : st === 'Pending'
         ? btn('btn-primary', 'Approve', u, key, 'APPROVE') + btn('btn-ghost btn-danger-ghost', 'Deny', u, key, 'DENY')
-        : isBoss ? btn('btn-ghost', '↩ Undo revoke', u, key, 'GRANT') : '';   // (no Grant: a Suite opens when it is paid for. Only the Master Account can undo a revoke.)
+        : isBoss ? btn('btn-ghost', '↩ Undo revoke', u, key, 'GRANT') : '';   // (only the Master Account can undo a revoke)
     // a section opens the way it was left; with nothing recorded, the trainees' section is open;
     // while searching, every section with a match is open
     const isOpen = (key, dflt) => q ? true : (__paOpen.has(key) ? __paOpen.get(key) : dflt);
@@ -2631,10 +2631,11 @@ function renderProgramAccess() {
     const traineeRows = (u) => {
         const PA_FREE = ['VA FOUNDATIONS', 'FREE UPSKILL PROGRAMS'];   // free Suites: open to every registered trainee, so they show as "Free" even with no access row
         const owned = topics.map(t => ({ t, st: status(u, t.key) || (PA_FREE.includes(t.key) ? 'Free' : '') })).filter(x => x.st);
-        // (no Grant picker here: a paid Suite unlocks by itself. In its place, whether they are using the platform and what they are on.)
+        // the Master Account's "Grant Access": one button a trainee, on their first row; the Suites come up in a pop-up
+        const open = isBoss && u.status !== 'Suspended' ? `<button type="button" class="btn-ghost pa-open-suite" style="display:block;margin:0 0 8px auto" onclick="paOpenSuite('${escapeHtml(u.username)}')">Grant Access</button>` : '';
         const who = `<td class="pa-who" rowspan="${Math.max(owned.length, 1)}"><div class="pa-name">${escapeHtml(u.fullName)}</div><div class="pa-user">${escapeHtml(u.username)}${u.status === 'Suspended' ? ' <span class="mc-pill suspended">account suspended</span>' : ''}</div>${paUsageHtml(u)}</td>`;
-        if (!owned.length) return `<tr class="pa-first">${who}<td colspan="3" class="pa-none">No program access yet.</td></tr>`;
-        return owned.map((x, i) => `<tr class="${i === 0 ? 'pa-first' : ''}">${i === 0 ? who : ''}<td class="pa-prog">${escapeHtml(paName(x.t.key))}</td><td><span class="mc-pill ${paPillClass(x.st)}">${escapeHtml(paPillText(x.st))}</span>${paBy(u, x.t.key)}</td><td class="mc-actions">${actionsFor(u, x.t.key, x.st)}</td></tr>`).join('');
+        if (!owned.length) return `<tr class="pa-first">${who}<td colspan="${open ? 2 : 3}" class="pa-none">No program access yet.</td>${open ? `<td class="mc-actions">${open}</td>` : ''}</tr>`;
+        return owned.map((x, i) => `<tr class="${i === 0 ? 'pa-first' : ''}">${i === 0 ? who : ''}<td class="pa-prog">${escapeHtml(paName(x.t.key))}</td><td><span class="mc-pill ${paPillClass(x.st)}">${escapeHtml(paPillText(x.st))}</span>${paBy(u, x.t.key)}</td><td class="mc-actions">${i === 0 ? open : ''}${actionsFor(u, x.t.key, x.st)}</td></tr>`).join('');
     };
     const batchSection = (g, i) => {
         const rows = g.users.flatMap(u => topics.map(t => status(u, t.key)).filter(Boolean));
@@ -2702,9 +2703,49 @@ async function usersRevokedSweep() {
     if (btn) btn.disabled = false;
 }
 window.usersRevokedSweep = usersRevokedSweep;
+// "Grant Access" (the Master Account only; functions/api/topics.js GRANT): a pop-up with every paid Suite, to tick and open without a payment
+function paOpenSuite(username) {
+    const u = (__usersCache || []).find(x => x.username === username) || { fullName: username };
+    const had = new Map(__paAccess.filter(a => a.trainee_username === username).map(a => [a.topic_key, a.status]));
+    const list = __paTopics.filter(t => !PA_HIDDEN.includes(t.key) && !['VA FOUNDATIONS', 'FREE UPSKILL PROGRAMS'].includes(t.key))
+        .map(t => ({ key: t.key, name: paName(t.key), st: had.get(t.key) || '' })).sort((a, b) => a.name.localeCompare(b.name));
+    const old = document.getElementById('pa-open-dlg'); if (old) old.remove();
+    const d = document.createElement('dialog'); d.id = 'pa-open-dlg'; d.setAttribute('aria-labelledby', 'pa-open-title');
+    d.innerHTML = `<style>#pa-open-dlg{width:min(480px,calc(100vw - 24px));max-height:min(640px,calc(100dvh - 24px));margin:auto;padding:0;border:0;border-radius:18px;background:#fff;color:#0f1b4d;box-shadow:0 24px 60px rgba(15,27,77,.35)}
+        #pa-open-dlg::backdrop{background:rgba(15,27,77,.5)} #pa-open-dlg form{display:flex;flex-direction:column;max-height:inherit;padding:20px;box-sizing:border-box;gap:12px}
+        #pa-open-dlg h3{margin:0;font-size:20px;font-weight:800} #pa-open-dlg p{margin:0;font-size:14px;font-weight:600;color:#334155;line-height:1.5}
+        #pa-open-dlg input[type=search]{width:100%;box-sizing:border-box;padding:11px 13px;border:1.5px solid #94a3b8;border-radius:10px;font-size:16px;font-weight:600;color:#0f1b4d}
+        .pa-open-list{flex:1 1 auto;min-height:0;overflow:auto;border:1px solid #cbd5e1;border-radius:12px} .pa-open-list label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px;border-bottom:1px solid #e2e8f0;font-size:15px;font-weight:700;cursor:pointer}
+        .pa-open-list label:last-child{border-bottom:0} .pa-open-list label[hidden]{display:none} .pa-open-list label.off{color:#64748b;cursor:default} .pa-open-list input{width:18px;height:18px;flex:none;margin:0} .pa-open-list small{margin-left:auto;font-size:12.5px;font-weight:700;white-space:nowrap}
+        .pa-open-foot{display:flex;justify-content:flex-end;gap:10px} .pa-open-foot button{width:auto;margin:0;padding:11px 20px;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer} .pa-open-foot button:disabled{opacity:.5;cursor:default}</style>
+        <form method="dialog"><h3 id="pa-open-title">Grant Access: ${escapeHtml(u.fullName)}</h3><p>Tick the Suites to give them. They open at once, without a payment.</p>
+        <input type="search" placeholder="Search Suites" aria-label="Search Suites">
+        <div class="pa-open-list">${list.map(s => { const off = paIsSuspended(s.st) ? 'Suspended' : s.st === 'Approved' || s.st === 'Passed' ? 'Already open' : '';
+            return `<label${off ? ' class="off"' : ''}><input type="checkbox" value="${escapeHtml(s.key)}"${off ? ' disabled' : ''}><span>${escapeHtml(s.name)}</span>${off || s.st === 'Denied' ? `<small>${off || 'Revoked before'}</small>` : ''}</label>`; }).join('')}</div>
+        <div class="pa-open-foot"><button type="button" class="btn-ghost" data-close>Cancel</button><button type="submit" class="btn-primary" disabled>Grant Access</button></div></form>`;
+    document.body.appendChild(d);
+    const go = d.querySelector('[type=submit]'), ticked = () => [...d.querySelectorAll('.pa-open-list input:checked')];
+    d.querySelector('[type=search]').oninput = (e) => { const q = e.target.value.trim().toLowerCase(); d.querySelectorAll('.pa-open-list label').forEach(l => { l.hidden = !!q && !l.textContent.toLowerCase().includes(q); }); };
+    d.querySelector('[type=search]').onkeydown = (e) => { if (e.key === 'Enter') e.preventDefault(); };   // (Enter in the search never opens anything)
+    d.onchange = () => { const n = ticked().length; go.disabled = !n; go.textContent = n > 1 ? `Grant ${n} Suites` : 'Grant Access'; };
+    d.querySelector('[data-close]').onclick = () => d.close();
+    d.onclick = (e) => { if (e.target === d) d.close(); };
+    d.onclose = () => d.remove();
+    d.querySelector('form').onsubmit = async (e) => {
+        e.preventDefault(); const picks = ticked(); if (!picks.length || go.disabled) return;
+        go.disabled = true; go.textContent = 'Granting…';
+        const opened = [];
+        try { for (const p of picks) { await postJson('/api/topics', { action: 'GRANT', topicKey: p.value, traineeUsername: username }); opened.push(paName(p.value)); } }
+        catch (err) { showToast(err.message, 'error'); }
+        if (opened.length) showToast(`Access granted to ${u.fullName}: ${opened.join(', ')}.`, 'success');
+        d.close(); loadProgramAccess();
+    };
+    d.showModal();
+}
+window.paOpenSuite = paOpenSuite;
 async function paSet(username, topicKey, action) {
     const name = paName(topicKey);
-    if (action === 'DENY' && !confirm(`Revoke or deny ${username}'s access to ${name}?\n\nA revoked Suite opens again only with a new payment, or if the Master Account undoes it.`)) return;
+    if (action === 'DENY' && !confirm(`Revoke or deny ${username}'s access to ${name}?\n\nA revoked Suite opens again only with a new payment, or if the Master Account opens it.`)) return;
     if (action === 'SUSPEND' && !confirm(`Suspend ${username}'s access to ${name}?\n\nThey can't open it (or ask for it again) until you restore it. Nothing of theirs is removed.`)) return;
     try {
         const r = await postJson('/api/topics', { action, topicKey, traineeUsername: username });

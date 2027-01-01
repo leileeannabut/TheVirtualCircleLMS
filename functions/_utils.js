@@ -60,6 +60,8 @@ export async function hardenSessionSecret(env) {
     const base = env && env.SESSION_SECRET;
     if (!base || !env.DB || env.__sessionSecretHardened) return;
     if (!hardenedSecret || hardenedSecret.base !== base) {
+        const kept = await env.DB.prepare(`SELECT value FROM system_keys WHERE name = 'session_key'`).first().catch(() => null);   // (nearly always there)
+        if (kept && kept.value) { hardenedSecret = { base, value: base + '|' + kept.value }; env.SESSION_SECRET = hardenedSecret.value; env.__sessionSecretHardened = true; return; }
         await env.DB.prepare(`CREATE TABLE IF NOT EXISTS system_keys (name TEXT PRIMARY KEY, value TEXT NOT NULL, created_at TEXT DEFAULT (datetime('now')))`).run();
         const fresh = Array.from(crypto.getRandomValues(new Uint8Array(32)), (b) => b.toString(16).padStart(2, '0')).join('');
         // first writer wins (D1 is one database), so every request everywhere ends up with the same key
@@ -329,12 +331,15 @@ export async function requireSession(request, env, { adminOnly = false } = {}) {
     // site-state.js's UNLOCK action can clear this, and it bypasses
     // requireSession entirely (see that file) since a locked-out admin has
     // no valid session left to check.
-    const state = await getSiteState(env.DB);
+    // (the four questions are asked together, one trip's wait instead of four; each answer is still weighed in this order)
+    const asked = [getSiteState(env.DB), isSessionHeartbeatAlive(env.DB, payload.username), sessionEnded(env.DB, payload),
+        payload.username === MASTER_USERNAME ? null : env.DB.prepare(`SELECT status FROM users WHERE username = ?`).bind(payload.username).first()];
+    asked.forEach((p) => p && p.catch(() => {}));   // (one that fails is thrown where it is weighed, below)
+    const state = await asked[0];
     if (state.locked) {
         return { ok: false, response: json({ success: false, error: 'This page has been locked by an administrator.', code: 'SITE_LOCKED' }, 423) };
     }
-    const alive = await isSessionHeartbeatAlive(env.DB, payload.username);
-    if (!alive || await sessionEnded(env.DB, payload)) {
+    if (!(await asked[1]) || await asked[2]) {
         return { ok: false, response: json({ success: false, error: 'Session expired.', code: 'SESSION_EXPIRED' }, 401) };
     }
     // The Master Account logs in normally (login.js) but has no users row by
@@ -342,7 +347,7 @@ export async function requireSession(request, env, { adminOnly = false } = {}) {
     // — and with it site-state.js's LOCK, which only a Master session may
     // reach. Skip it for Master, as me.js and _middleware.js already do.
     if (payload.username !== MASTER_USERNAME) {
-        const liveUser = await env.DB.prepare(`SELECT status FROM users WHERE username = ?`).bind(payload.username).first();
+        const liveUser = await asked[3];
         if (!liveUser || liveUser.status !== 'Approved') {
             return { ok: false, response: json({ success: false, error: 'Your access has been revoked.', code: 'ACCESS_REVOKED' }, 401) };
         }
@@ -351,6 +356,14 @@ export async function requireSession(request, env, { adminOnly = false } = {}) {
         return { ok: false, response: json({ success: false, error: 'Admin access required.' }, 403) };
     }
     return { ok: true, session: payload };
+}
+
+// Several statements that need no answer (a feature's CREATE TABLE IF NOT EXISTS list), in ONE trip to the database: each trip can
+// take a fifth of a second, so a list run one by one holds up the page.
+export async function runAll(db, list) {
+    if (!list.length) return;
+    if (typeof db.batch === 'function') await db.batch(list.map((q) => db.prepare(q)));
+    else for (const q of list) await db.prepare(q).run();
 }
 
 export async function getSiteState(db) {

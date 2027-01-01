@@ -17,6 +17,7 @@
 //   growth_tick      (id 1, last_run, lock_until, last_by)               the tick's lock (_growth-tick.js)
 // Secrets this suite makes itself (the IndexNow key, the unsubscribe signing key) are generated on first use and kept in
 // COURSE_KV (growth:*), or in growth_settings when there is no KV. They are never in the repository.
+import { runAll } from './_utils.js';
 import { offers } from './api/funnel.js';
 import { noteFor, featuredFirst, SITE_NAME, DEFAULT_DESCRIPTION, DEFAULT_KEYWORDS } from './_growth-facts.js';
 import { launchState } from './_promo.js';
@@ -32,7 +33,7 @@ export const cleanSlug = (v) => { const s = String(v || '').toLowerCase(); retur
 let ok = false;
 export async function ensureGrowthTables(db) {
     if (ok) return;
-    for (const q of [
+    await runAll(db, [
         `CREATE TABLE IF NOT EXISTS growth_settings (key TEXT PRIMARY KEY, value TEXT, updated_at TEXT DEFAULT (datetime('now')))`,
         `CREATE TABLE IF NOT EXISTS growth_funnels (id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT NOT NULL UNIQUE, title TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'draft',
             blocks TEXT NOT NULL DEFAULT '[]', seo_title TEXT, seo_desc TEXT, created_at TEXT DEFAULT (datetime('now')), updated_at TEXT, published_at TEXT)`,
@@ -49,7 +50,7 @@ export async function ensureGrowthTables(db) {
         `CREATE TABLE IF NOT EXISTS growth_windows (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, code TEXT, label TEXT, starts_at TEXT NOT NULL, ends_at TEXT NOT NULL,
             slots INTEGER, state TEXT NOT NULL DEFAULT 'scheduled', created_at TEXT DEFAULT (datetime('now')))`,
         `CREATE TABLE IF NOT EXISTS growth_sends (day TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0)`
-    ]) await db.prepare(q).run();
+    ]);
     // (added later: who the lead is, va or client; the page they signed up on; what a client wrote; when the owner got in touch)
     try { await db.prepare(`SELECT kind, page, note, contacted_at FROM growth_leads LIMIT 1`).all(); }
     catch (e) { for (const c of [`kind TEXT NOT NULL DEFAULT 'va'`, 'page TEXT', 'note TEXT', 'contacted_at TEXT']) { try { await db.prepare(`ALTER TABLE growth_leads ADD COLUMN ${c}`).run(); } catch (e2) { /* there */ } } }
@@ -275,10 +276,12 @@ export async function pingIndexNow(env, settings, base, paths) {
 
 /* ------------------------------------------------------------------ the active offer (posts, emails and funnel banners) */
 // The launch promo while it is on, else a referral window that is active now. → { kind, text, code?, endsAt } | null
+let promoOk = false;
 export async function activeOffer(db) {
     try {
-        await db.prepare(`CREATE TABLE IF NOT EXISTS payment_settings (key TEXT PRIMARY KEY, value TEXT, updated_by TEXT, updated_at TEXT)`).run();
-        await db.prepare(`CREATE TABLE IF NOT EXISTS promo_claims (username TEXT PRIMARY KEY, item TEXT NOT NULL, claimed_at TEXT DEFAULT (datetime('now')))`).run();
+        if (!promoOk) await runAll(db, [`CREATE TABLE IF NOT EXISTS payment_settings (key TEXT PRIMARY KEY, value TEXT, updated_by TEXT, updated_at TEXT)`,
+            `CREATE TABLE IF NOT EXISTS promo_claims (username TEXT PRIMARY KEY, item TEXT NOT NULL, claimed_at TEXT DEFAULT (datetime('now')))`]);
+        promoOk = true;
         const l = await launchState(db);
         if (l.on) return { kind: 'launch', endsAt: l.endsAt, left: l.left, text: `Launch promo: the ${l.name} is free for the first ${l.slots} trainees (${l.left} slot${l.left === 1 ? '' : 's'} left).` };
     } catch (e) { /* no promo tables yet */ }

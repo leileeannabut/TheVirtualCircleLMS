@@ -3,12 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+    // ⏱ The Suites and the lessons are asked for now, while the page is still being read (loadTrainingIndex uses them, once).
+    window.EARLY = { topics: fetch('/api/topics', { credentials: 'include' }), decks: fetch('/decks/data/index.json', { credentials: 'include' }) };
+    Object.values(EARLY).forEach((p) => p.catch(() => {}));
+    window.early = (k, again) => { const p = EARLY[k]; EARLY[k] = null; return p ? p.catch(again) : again(); };
+</script>
 <title>Virtual Circle Training Hub — The Virtual Circle VA Bootcamp</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
 <style>
     :root {
@@ -494,6 +500,7 @@
 <meta name="theme-color" content="#0f1b4d">
 <link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png">
 <script src="/pwa.js" defer></script>
+<link rel="stylesheet" href="/tailwind.css">
 </head>
 <body>
 <script>
@@ -896,7 +903,7 @@
     let TRACK_DECKS = {};
     async function loadTrackDecks() {
         try {
-            const r = await fetch('/decks/data/index.json', { credentials: 'include', cache: 'no-store' });
+            const r = await early('decks', () => fetch('/decks/data/index.json', { credentials: 'include', cache: 'no-store' }));
             if (!r.ok) return;
             const list = await r.json();
             TRACK_DECKS = {};
@@ -1038,18 +1045,21 @@
         }
 
         try {
-            const res = await fetch('/api/topics', { credentials: 'include' });
+            // (a trainee's own unlocks are asked for at the same time, not after)
+            const unlocks = session.userType === 'Trainee' ? loadUnlocks(session) : null, decks = session.userType !== 'Public' ? loadTrackDecks() : null;
+            const res = await early('topics', () => fetch('/api/topics', { credentials: 'include' }));
             const data = await res.json().catch(() => ({}));
             if (!data.success) throw new Error(data.error || 'The programs did not load. Please try again in a minute.');
             __topicsCache = (data.topics || []).map(t => PROGRAM_NAMES[t.key] ? { ...t, name: PROGRAM_NAMES[t.key] } : t);
             EXTRA_PROGRAMS.forEach(x => { if (!__topicsCache.some(t => t.key === x.key)) __topicsCache.push({ ...x }); });
             __accessCache = data.access || [];
             SSO_PROGRAMS = Array.isArray(data.programs) ? data.programs : [];
-            if (session.userType !== 'Public') await loadTrackDecks();
+            await decks;
+            if (unlocks) unlocks.then(buyNow);   // (?unlock=1 needs the Suites too)
             if (!asTrainee) renderQueue(session);
             // a trainee's own prices, unlocks and progress first, so no button changes under their finger
             window.__pickSession = session;
-            if (session.userType === 'Trainee') await atMost(Promise.all([loadUnlocks(session), __pathReady]), 4000);
+            if (session.userType === 'Trainee') await atMost(Promise.all([unlocks, __pathReady]), 4000);
             showHub();
             renderTopics(session);
             startLiveAccess(session);

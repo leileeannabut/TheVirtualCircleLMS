@@ -7,7 +7,7 @@
 //   • Admins delete, OK, pin, and mute (a day, a week or for good).
 // Tables (TRAINING_DB, made on first use): room_members (one a person), room_messages (rev goes up at every change, so a page asks
 // only for what changed since), room_reports.
-import { MASTER_USERNAME, buildFullName, logActivity } from './_utils.js';
+import { MASTER_USERNAME, buildFullName, logActivity, runAll } from './_utils.js';
 import { sendTransactionalEmail } from './_email.js';
 import { notifyAddress } from './_payment-notify.js';
 
@@ -16,14 +16,14 @@ export const MUTES = { day: 1, week: 7, always: 36500 };
 let made = false;
 export async function ensureRoom(db) {
     if (made) return;
-    for (const q of [
+    await runAll(db, [
         `CREATE TABLE IF NOT EXISTS room_members (username TEXT PRIMARY KEY, nick TEXT NOT NULL, nick_key TEXT NOT NULL UNIQUE, nick_at TEXT NOT NULL, joined_at TEXT NOT NULL, muted_until TEXT, seen INTEGER NOT NULL DEFAULT 0)`,
         `CREATE TABLE IF NOT EXISTS room_messages (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL, staff INTEGER NOT NULL DEFAULT 0, text TEXT NOT NULL, reply_to INTEGER, status TEXT NOT NULL DEFAULT 'shown', why TEXT, pinned INTEGER NOT NULL DEFAULT 0, rev INTEGER NOT NULL, created_at TEXT NOT NULL)`,
         `CREATE INDEX IF NOT EXISTS room_messages_rev ON room_messages (rev)`,
         `CREATE INDEX IF NOT EXISTS room_messages_user ON room_messages (username, created_at)`,
         `CREATE TABLE IF NOT EXISTS room_reports (message_id INTEGER NOT NULL, username TEXT NOT NULL, created_at TEXT NOT NULL, PRIMARY KEY (message_id, username))`,
         `CREATE TABLE IF NOT EXISTS room_state (k TEXT PRIMARY KEY, v TEXT)`
-    ]) await db.prepare(q).run();
+    ]);
     made = true;
 }
 const now = () => new Date().toISOString(), ago = (minutes) => new Date(Date.now() - minutes * 60000).toISOString();

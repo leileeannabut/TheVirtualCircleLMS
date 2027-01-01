@@ -46,6 +46,7 @@ const DENIED_HTML = `<!DOCTYPE html>
     a { display: inline-block; background: #f5b915; color: #0f1b4d; font-weight: 800; font-size: 13px;
         padding: 11px 24px; border-radius: 999px; text-decoration: none; }
 </style>
+<link rel="stylesheet" href="/tailwind.css">
 </head>
 <body>
     <div class="box">
@@ -67,7 +68,7 @@ const PAGE_HTML = `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/theme.css">
 <style>

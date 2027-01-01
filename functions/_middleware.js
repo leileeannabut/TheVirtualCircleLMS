@@ -36,11 +36,10 @@ async function signedInPerson(request, env) {
     if (!session) return null;
     // (🔐 a session from before the @example.com Google rule, or without it: the sign-in page, to sign in with Google)
     if (!sessionGoogleOk(env, session)) return null;
-    if ((await getSiteState(env.DB)).locked || await sessionEnded(env.DB, session)) return null;
-    if (session.username !== 'MASTERLEI') {
-        const u = await env.DB.prepare(`SELECT status FROM users WHERE username = ?`).bind(session.username).first();
-        if (!u || u.status !== 'Approved') return null;
-    }
+    // (asked together: one trip's wait, not three)
+    const [state, ended, u] = await Promise.all([getSiteState(env.DB), sessionEnded(env.DB, session),
+        session.username === 'MASTERLEI' ? { status: 'Approved' } : env.DB.prepare(`SELECT status FROM users WHERE username = ?`).bind(session.username).first()]);
+    if (state.locked || ended || !u || u.status !== 'Approved') return null;
     await upsertSessionHeartbeat(env.DB, { username: session.username, fullName: session.fullName || session.username, batchId: session.batchId, userType: session.userType });
     return session;
 }

@@ -1,5 +1,5 @@
 import { salesOf, withSales } from '../_sales.js';
-import { json, requireSession, logActivity, isMaster, buildFullName } from '../_utils.js';
+import { json, requireSession, logActivity, isMaster, buildFullName, runAll } from '../_utils.js';
 import { ensurePaywallTables, cleanPaymentUrl } from '../_paywall.js';
 import { ensurePromoTables, personalPrices, offerFor, launchState, promoTag, applyPct, onPaid, onRefund } from '../_promo.js';
 import { notifyOwnerOfPayment, notifyOwnerOfAttempt, money as fmtMoney } from '../_payment-notify.js';
@@ -76,7 +76,7 @@ let tablesOk = false;
 export async function ensureTables(db) {
     await ensurePaywallTables(db);
     if (tablesOk) return;
-    for (const q of [
+    await runAll(db, [
         `CREATE TABLE IF NOT EXISTS payments (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL, item TEXT NOT NULL, item_label TEXT, currency TEXT NOT NULL, amount INTEGER NOT NULL, method TEXT, reference TEXT, payer_name TEXT, status TEXT NOT NULL DEFAULT 'Submitted', note TEXT, submitted_at TEXT DEFAULT (datetime('now')), decided_at TEXT, decided_by TEXT)`,
         `CREATE INDEX IF NOT EXISTS payments_ref ON payments (reference)`,
         `CREATE TABLE IF NOT EXISTS prices (item TEXT PRIMARY KEY, php INTEGER, usd INTEGER, php_was INTEGER, usd_was INTEGER, updated_by TEXT, updated_at TEXT)`,
@@ -87,7 +87,7 @@ export async function ensureTables(db) {
         `CREATE TABLE IF NOT EXISTS payment_receipts (payment_id INTEGER PRIMARY KEY, data TEXT NOT NULL, sha TEXT NOT NULL, created_at TEXT DEFAULT (datetime('now')))`,
         `CREATE INDEX IF NOT EXISTS payment_receipts_sha ON payment_receipts (sha)`,
         `CREATE TABLE IF NOT EXISTS payment_flags (username TEXT PRIMARY KEY, rejections INTEGER NOT NULL DEFAULT 0, blocked INTEGER NOT NULL DEFAULT 0, last_reason TEXT, updated_at TEXT, cleared_by TEXT)`
-    ]) await db.prepare(q).run();
+    ]);
     for (const c of ['intent_code TEXT', 'sender_account TEXT', 'receipt_sha TEXT']) { try { await db.prepare(`ALTER TABLE payments ADD COLUMN ${c}`).run(); } catch (e) { /* already there */ } }
     // (a prices table from before the original-price columns)
     for (const c of ['php_was', 'usd_was']) { try { await db.prepare(`ALTER TABLE prices ADD COLUMN ${c} INTEGER`).run(); } catch (e) { /* already there */ } }
