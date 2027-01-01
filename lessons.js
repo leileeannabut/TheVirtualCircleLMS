@@ -87,6 +87,8 @@
 
     // A Suite opened from somewhere else on the page (follow-through.js): its card, dropped open, at the lesson asked for
     async function open(trackKey, title, slugs, slug) {
+        // one lesson asked for by name ("Start your free lesson"): straight into it, no second click
+        if (!slug && Array.isArray(slugs) && slugs.length === 1 && /^[a-z0-9][a-z0-9-]*$/i.test(slugs[0])) { location.href = deck(slugs[0]); return; }
         if (typeof window.pickTraining !== 'function') return;
         window.pickTraining(trackKey);
         const want = slug || (Array.isArray(slugs) && slugs[0]);
