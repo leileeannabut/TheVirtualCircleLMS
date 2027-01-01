@@ -48,7 +48,7 @@ TEACH = [
     # the Litigation Suite: one story, one lawsuit
     ['day-1-litigation-overview', 'day-3-drafting-pleadings', 'day-8-calendaring-cmp-and-cmc'],
     # the Lien Negotiator Suite: one story, two clients who want to be paid
-    ['lien-negotiator-role-part-1', 'lien-negotiator-role-part-2'],
+    ['lien-negotiator-role-part-1', 'lien-negotiator-role-part-2', 'lien-negotiator-role-part-3'],
     # the Lien Verification Suite: one story, one client and her piano
     ['lien-balance-verification-day-1', 'medical-lien-balance-verification-day-2', 'lien-balance-verification-day-3'],
     # the Case Management Suite: one story, three clients

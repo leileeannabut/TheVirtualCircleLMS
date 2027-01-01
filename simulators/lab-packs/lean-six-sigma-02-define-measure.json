@@ -1,0 +1,272 @@
+{
+ "title": "Put a Number on It",
+ "skill": "Problem statements, clear rules, baselines, yield and defects per million",
+ "minutes": 25,
+ "brief": "Halfway Home Movers also rents out storage rooms. Frankie says, “I’ve got a feeling it’s not going well.” You’re going to turn the feeling into a number. You can use a calculator. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Problem, cause or answer?",
+   "prompt": "Somebody’s written five sentences about storage. What is each one?",
+   "points": 12,
+   "buckets": [
+    "A problem",
+    "A cause (a guess)",
+    "An answer (too early)"
+   ],
+   "items": [
+    {
+     "text": "“In May, 12 of 100 customers couldn’t get into their room on the first day.”",
+     "bucket": 0,
+     "why": "What, when, and how big."
+    },
+    {
+     "text": "“It’s because Edith’s too busy.”",
+     "bucket": 1,
+     "why": "Maybe. Nobody’s checked."
+    },
+    {
+     "text": "“We should buy digital locks.”",
+     "bucket": 2,
+     "why": "That’s an answer, and you don’t know the cause yet."
+    },
+    {
+     "text": "“In May, 5 of 100 bills had the wrong amount.”",
+     "bucket": 0,
+     "why": "You can count it."
+    },
+    {
+     "text": "“The customers don’t read the email.”",
+     "bucket": 1,
+     "why": "It’s a guess about why."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Do the sums",
+   "prompt": "Read the numbers for May. Work them out.",
+   "points": 16,
+   "source": {
+    "title": "Storage in May",
+    "text": "100 new customers\n4 things have to go right for each one: the room, the key code, the bill, the welcome email\nDefects in May: room 4, key code 12, bill 5, email 3\n80 customers had nothing go wrong at all"
+   },
+   "fields": [
+    {
+     "label": "How many defects altogether?",
+     "kind": "number",
+     "accept": [
+      "24"
+     ],
+     "why": "4 + 12 + 5 + 3."
+    },
+    {
+     "label": "How many chances were there?",
+     "kind": "number",
+     "accept": [
+      "400"
+     ],
+     "why": "100 customers × 4."
+    },
+    {
+     "label": "Defects per million (DPMO)",
+     "kind": "number",
+     "accept": [
+      "60000",
+      "60,000"
+     ],
+     "why": "24 ÷ 400 = 0.06, and × 1,000,000."
+    },
+    {
+     "label": "What percent of customers had a perfect start?",
+     "kind": "number",
+     "accept": [
+      "80",
+      "80%"
+     ],
+     "why": "80 of 100."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Two counts",
+   "prompt": "Moses counts 4 dirty rooms. Edith counts 11. They looked at the same rooms. What do you do?",
+   "points": 9,
+   "options": [
+    {
+     "text": "Use 4. Moses knows about rooms.",
+     "best": false,
+     "feedback": "You don’t know what he was counting."
+    },
+    {
+     "text": "Use the average, 7 or 8.",
+     "best": false,
+     "feedback": "It’s the middle of two different questions."
+    },
+    {
+     "text": "Ask what each of them called dirty, write one rule, and count the same rooms again.",
+     "best": true,
+     "feedback": "When they match, you’ve got a number."
+    },
+    {
+     "text": "Count them yourself, and don’t tell anybody.",
+     "best": false,
+     "feedback": "Then there’d be three numbers."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Is the rule good enough?",
+   "prompt": "Two people use your new rule on the same 20 rooms. They get the same answer on 15. What do you do?",
+   "points": 13,
+   "options": [
+    {
+     "text": "Start the count. 15’s most of them.",
+     "best": false,
+     "feedback": "It’s 75%. One room in four would depend on who looked."
+    },
+    {
+     "text": "Look at the 5 they didn’t agree on, mend the rule, and try 20 new rooms.",
+     "best": true,
+     "feedback": "The five tell you where the hole is."
+    },
+    {
+     "text": "Ask the more careful one to do all of it.",
+     "best": false,
+     "feedback": "Then the number only works while that person’s here."
+    },
+    {
+     "text": "Leave those 5 rooms out.",
+     "best": false,
+     "feedback": "The hard ones are the ones that you need a rule for."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "The customer’s words, as a number",
+   "prompt": "Match what the customer says to something that you could count.",
+   "points": 9,
+   "pairs": [
+    {
+     "left": "“I couldn’t get in”",
+     "right": "Key codes that work on the first try"
+    },
+    {
+     "left": "“Nobody told me”",
+     "right": "Customers told about damage on the same day"
+    },
+    {
+     "left": "“You charged me twice”",
+     "right": "Bills with the right amount"
+    },
+    {
+     "left": "“I waited for ages”",
+     "right": "Trucks there within 15 minutes of the time"
+    },
+    {
+     "left": "“I had to ask three times”",
+     "right": "Questions answered in the first reply"
+    }
+   ],
+   "why": "That’s what “critical to quality” means."
+  },
+  {
+   "type": "order",
+   "title": "From a feeling to a number",
+   "prompt": "Put the steps in order.",
+   "points": 9,
+   "steps": [
+    "Ask customers what matters to them",
+    "Choose what to count",
+    "Write the rule for what’s wrong",
+    "Have two people count the same 20, and compare",
+    "Count a whole normal month",
+    "Write the problem, with the number in it"
+   ],
+   "why": "If the rule comes after the counting, you’ll count twice."
+  },
+  {
+   "type": "spot",
+   "title": "Check the charter",
+   "prompt": "Mark every line that doesn’t belong in a charter, or that’s too vague to use.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "Problem: in May, 20 of 100 new storage customers had something go wrong on the first day.",
+     "bad": false,
+     "why": "Clear."
+    },
+    {
+     "text": "Problem: Edith isn’t careful with the codes.",
+     "bad": true,
+     "why": "Blame, and a guess."
+    },
+    {
+     "text": "Goal: make things better.",
+     "bad": true,
+     "why": "From what, to what, by when?"
+    },
+    {
+     "text": "Goal: from 20 in 100 to 10 in 100, by September 30.",
+     "bad": false,
+     "why": "Three numbers."
+    },
+    {
+     "text": "In: the first day in storage. Out: moving day.",
+     "bad": false,
+     "why": "Everybody knows where it stops."
+    },
+    {
+     "text": "Answer: buy digital locks.",
+     "bad": true,
+     "why": "Nobody knows the cause yet."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write the problem",
+   "prompt": "Write a short problem statement for Frankie about storage. In May, 20 of 100 new customers had something go wrong on the first day. Half of the 24 defects were key codes that didn’t work. People have asked for refunds. Give a goal with a date. Don’t say why it happens, and don’t blame anybody.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says how many, and when",
+     "points": 7,
+     "keywords": [
+      "20",
+      "100",
+      "may",
+      "20%"
+     ]
+    },
+    {
+     "criterion": "Says what it costs, or what stands out",
+     "points": 6,
+     "keywords": [
+      "refund",
+      "key code",
+      "codes"
+     ]
+    },
+    {
+     "criterion": "Gives a goal with a date",
+     "points": 7,
+     "keywords": [
+      "10 of 100",
+      "10 in 100",
+      "10 out of 100",
+      "half",
+      "september",
+      "by the end"
+     ]
+    }
+   ],
+   "model": "Hi Frankie, in May, 20 of our 100 new storage customers had something go wrong on their first day. Half of the 24 problems were key codes that didn’t work, and people are asking for refunds. I’d like us to get from 20 in 100 to 10 in 100 by September 30. I don’t know why it happens yet, so I’ll look into that next. Mia"
+  }
+ ],
+ "lesson": "lean-six-sigma-02-define-measure",
+ "pass": 80
+}

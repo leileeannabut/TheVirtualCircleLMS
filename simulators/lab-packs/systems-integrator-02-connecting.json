@@ -1,0 +1,264 @@
+{
+ "title": "Connect Bookings to Accounts",
+ "skill": "Ways to connect, field maps, loops, safe access, and matching by ID",
+ "minutes": 20,
+ "brief": "You’re the systems integrator for Bramble Event Rentals. New bookings should make an invoice by themselves. In bookings, “Amount” is the whole price. In accounts, “Amount due” is what’s still to pay. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Who do you talk to?",
+   "prompt": "The link’s log has five messages. Decide what each one needs.",
+   "points": 12,
+   "buckets": [
+    "Check the key or its access",
+    "Check the fields we sent",
+    "Wait, and try again"
+   ],
+   "items": [
+    {
+     "text": "401 Unauthorized, since Hattie changed a password",
+     "bucket": 0,
+     "why": "It doesn’t know you any more."
+    },
+    {
+     "text": "422: “due_date” is required",
+     "bucket": 1,
+     "why": "A must-have box was empty."
+    },
+    {
+     "text": "503 Service unavailable",
+     "bucket": 2,
+     "why": "Their side’s down. Try again, then send what was missed."
+    },
+    {
+     "text": "403: this user can’t create invoices",
+     "bucket": 0,
+     "why": "It knows you, but you aren’t allowed."
+    },
+    {
+     "text": "429 Too many requests",
+     "bucket": 2,
+     "why": "You went too fast. Wait, and send fewer at a time."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Which way in?",
+   "prompt": "Accounts has a page called Connections, and bookings is on the list. It makes an invoice from each booking, and that’s what Hattie needs. What do you suggest?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Ask a developer to write something with the API.",
+     "best": false,
+     "feedback": "It would work. And somebody would have to look after it, for something that’s already there."
+    },
+    {
+     "text": "Use the built-in connection, and test it with five bookings.",
+     "best": true,
+     "feedback": "It’s the simplest one that does the job."
+    },
+    {
+     "text": "Hire somebody to type the invoices.",
+     "best": false,
+     "feedback": "That’s what we’re trying to stop."
+    },
+    {
+     "text": "Wait until there’s a better tool.",
+     "best": false,
+     "feedback": "The one that they’ve got can do it today."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Make the field map",
+   "prompt": "Read the booking, and work out what should go to accounts.",
+   "points": 16,
+   "source": {
+    "title": "Booking B-318",
+    "text": "Customer: Lakeview Golf Club\nCustomer number: C-2207\nEvent date: Saturday, August 29\nTotal: $1,400\nDeposit paid: $400\nNotes: He shouts. Be nice.\n\nRULES\nInvoice is due 7 days before the event.\nNotes never leave bookings."
+   },
+   "fields": [
+    {
+     "label": "What does the link match on?",
+     "kind": "text",
+     "accept": [
+      "C-2207",
+      "C2207",
+      "C 2207",
+      "customer number",
+      "2207"
+     ],
+     "why": "The number. Not the name."
+    },
+    {
+     "label": "Amount due",
+     "kind": "money",
+     "accept": [
+      "1000",
+      "$1,000",
+      "1,000"
+     ],
+     "why": "The total, less the deposit: 1,400 − 400."
+    },
+    {
+     "label": "Due date",
+     "kind": "text",
+     "accept": [
+      "August 22",
+      "Aug 22",
+      "8/22",
+      "08/22",
+      "Saturday, August 22",
+      "August 22nd"
+     ],
+     "why": "Seven days before August 29."
+    },
+    {
+     "label": "What goes in the invoice’s notes? (type: nothing, or the text)",
+     "kind": "text",
+     "accept": [
+      "nothing",
+      "none",
+      "empty",
+      "blank"
+     ],
+     "why": "“He shouts” should never leave the building."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Is it safe to switch on?",
+   "prompt": "Here’s the plan for the connection. Mark every line that you’d change first.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "The link has its own login, and it can only make invoices.",
+     "bad": false,
+     "why": "A small key, and it’s its own."
+    },
+    {
+     "text": "Customers are matched by name.",
+     "bad": true,
+     "why": "Two customers can have the same name."
+    },
+    {
+     "text": "If two matches are found, use the first one.",
+     "bad": true,
+     "why": "It should stop, and ask a person."
+    },
+    {
+     "text": "It’s been tested with five made-up bookings.",
+     "bad": false,
+     "why": "Good. And open the first five real ones, too."
+    },
+    {
+     "text": "Hattie’s password is saved in the project notes.",
+     "bad": true,
+     "why": "Never. Take it out, and ask her to change it."
+    },
+    {
+     "text": "It goes one way: from bookings to accounts.",
+     "bad": false,
+     "why": "One way is enough here."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "One way, or two?",
+   "prompt": "For each job, choose the way that information should go.",
+   "points": 14,
+   "buckets": [
+    "One way",
+    "Two ways, with a rule",
+    "Don’t connect"
+   ],
+   "items": [
+    {
+     "text": "New bookings should show on the driver’s calendar. The driver only looks.",
+     "bucket": 0,
+     "why": "The home tells the copy."
+    },
+    {
+     "text": "Website orders should lower the stock count.",
+     "bucket": 0,
+     "why": "The order tells the stock. The stock doesn’t make orders."
+    },
+    {
+     "text": "Two offices both change the same customer’s address, every day.",
+     "bucket": 1,
+     "why": "Both change it, so decide who wins."
+    },
+    {
+     "text": "Odalys’s private notes about customers should show on invoices.",
+     "bucket": 2,
+     "why": "They’re private. Leave them where they are."
+    },
+    {
+     "text": "Paid invoices should show as paid in bookings.",
+     "bucket": 0,
+     "why": "Accounts is the home for payments."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Switch it on",
+   "prompt": "Put the steps of a safe connection in order.",
+   "points": 12,
+   "steps": [
+    "Get a yes in writing: what connects, and what it sees",
+    "Make the field map, with ten real records open",
+    "Make the link’s own login, with the smallest access",
+    "Test it with made-up bookings, and two customers with the same name",
+    "Switch it on, and open the first five in both systems",
+    "Count every week: bookings in, invoices out"
+   ],
+   "why": "First permission, then the map, then the key, then the test."
+  },
+  {
+   "type": "write",
+   "title": "Explain it to Hattie",
+   "prompt": "Write a short message to Hattie. Say what the connection does, how it knows which customer’s which (the customer number), what happens if it isn’t sure (it stops, and sends a message), and what you’ll check each week. Use plain words.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says what it does",
+     "points": 6,
+     "keywords": [
+      "booking",
+      "invoice",
+      "bill"
+     ]
+    },
+    {
+     "criterion": "Says how it finds the right customer, and what it does if it isn’t sure",
+     "points": 8,
+     "keywords": [
+      "customer number",
+      "number",
+      "stops",
+      "asks",
+      "message"
+     ]
+    },
+    {
+     "criterion": "Says what you’ll check",
+     "points": 6,
+     "keywords": [
+      "every week",
+      "each week",
+      "count",
+      "check"
+     ]
+    }
+   ],
+   "model": "Hello Hattie, from today, each new booking makes its own invoice, so nobody has to type it again. It finds the customer by their customer number, and not by their name. If it isn’t sure, it stops and sends me a message, and I’ll look at it the same day. It has its own login, and it can only make invoices. Every week, I’ll count the bookings and the invoices, and I’ll check that they match. Mia"
+  }
+ ],
+ "lesson": "systems-integrator-02-connecting",
+ "pass": 80
+}

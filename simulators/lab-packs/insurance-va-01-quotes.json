@@ -1,0 +1,240 @@
+{
+ "title": "Prepare a Quote at Sunny Umbrella",
+ "skill": "Policy words, quote requests, comparing quotes and clean applications",
+ "minutes": 20,
+ "brief": "You work for Sunny Umbrella Insurance, a small agency in Ohio. Delphine’s the licensed agent, and Ferris is the account manager. You aren’t licensed. Everybody here is made up, and the prices are only for practice.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Read the dec page",
+   "prompt": "A new client, Hal Dunn, sent his policy. Today’s January 14, 2027. Fill in what you need.",
+   "points": 16,
+   "source": {
+    "title": "Declarations page",
+    "text": "Policy: PA 771-0093\nNamed insured: Hal Dunn\nPeriod: August 3, 2026 to February 3, 2027\nLiability: 100/300/50\nCollision deductible: $500\nComprehensive deductible: $250\nPremium: $684 for 6 months"
+   },
+   "fields": [
+    {
+     "label": "How many days are left?",
+     "kind": "number",
+     "accept": [
+      "20"
+     ],
+     "why": "January 14 to February 3."
+    },
+    {
+     "label": "A deer hits the car. Which deductible is on that line?",
+     "kind": "money",
+     "accept": [
+      "250",
+      "$250",
+      "250.00"
+     ],
+     "why": "A deer’s comprehensive."
+    },
+    {
+     "label": "What would 12 months cost, at the same price?",
+     "kind": "money",
+     "accept": [
+      "1368",
+      "1,368",
+      "$1,368",
+      "$1368"
+     ],
+     "why": "It’s a six-month price. Double it before you compare."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Yours, or Delphine’s?",
+   "prompt": "Who should do each one?",
+   "points": 14,
+   "buckets": [
+    "You can do it",
+    "Needs the licensed agent"
+   ],
+   "items": [
+    {
+     "text": "Write down the facts for a quote",
+     "bucket": 0,
+     "why": "You collect them, and she uses them."
+    },
+    {
+     "text": "Say which of two policies is better",
+     "bucket": 1,
+     "why": "That’s advice."
+    },
+    {
+     "text": "Book a call for Thursday",
+     "bucket": 0,
+     "why": "Always with a name and a time."
+    },
+    {
+     "text": "Tell a man that his new truck’s covered from now",
+     "bucket": 1,
+     "why": "That’s binding, and only she can say it."
+    },
+    {
+     "text": "Explain what “water backup” would do for a client",
+     "bucket": 1,
+     "why": "That’s explaining coverage."
+    },
+    {
+     "text": "Read out the deductible from the record",
+     "bucket": 0,
+     "why": "You can say what it says."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Words and meanings",
+   "prompt": "Match each word to what it means.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Limit",
+     "right": "The most that it pays"
+    },
+    {
+     "left": "Deductible",
+     "right": "The client’s part of a claim"
+    },
+    {
+     "left": "Exclusion",
+     "right": "What it doesn’t cover"
+    },
+    {
+     "left": "Endorsement",
+     "right": "A change to the policy"
+    },
+    {
+     "left": "Binder",
+     "right": "Short proof, until the policy comes"
+    }
+   ],
+   "why": "Five words that you’ll hear before lunch."
+  },
+  {
+   "type": "spot",
+   "title": "Check the application",
+   "prompt": "Mark every line that has to be fixed before it goes to Delphine.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Name: as on the driver’s license",
+     "bad": false,
+     "why": "Letter by letter."
+    },
+    {
+     "text": "VIN: 1HGCM82633A00435 (16 characters)",
+     "bad": true,
+     "why": "There are always 17. One’s missing."
+    },
+    {
+     "text": "Others in the home: “a son, 19, doesn’t count”",
+     "bad": true,
+     "why": "He counts. Ask about him."
+    },
+    {
+     "text": "Old policy ends February 3. New one starts February 5",
+     "bad": true,
+     "why": "That’s two days with no insurance."
+    },
+    {
+     "text": "Flood offered, and declined, January 14",
+     "bad": false,
+     "why": "Lovely. It’s written down, with a date."
+    },
+    {
+     "text": "Roof year: “didn’t know, will send the receipt”",
+     "bad": false,
+     "why": "That’s honest, and somebody’s going to do something about it."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "From price to policy",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Collect every answer on the quote request",
+    "Put the quotes side by side, and mark what’s different",
+    "The agent explains them, and the client chooses",
+    "The client checks and signs the application",
+    "The agent confirms in writing that it’s bound",
+    "The client ends the old policy"
+   ],
+   "why": "The old one goes last."
+  },
+  {
+   "type": "choose",
+   "title": "He’s in the parking lot",
+   "prompt": "“I’ve got the keys! I’m covered, aren’t I?” Delphine’s on another call. What’s best?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“Congratulations! Please wait there. I’ll take the details, and I’ll get Delphine for you now.” And then interrupt her.",
+     "best": true,
+     "feedback": "It’s urgent, and it’s hers. So go and get her."
+    },
+    {
+     "text": "“Yes, you’ve got 30 days, everybody has.”",
+     "best": false,
+     "feedback": "Some policies do give a few days for a new car. But it depends on the policy, and it isn’t yours to say."
+    },
+    {
+     "text": "“Send us an email, and we’ll answer in two days.”",
+     "best": false,
+     "feedback": "He’ll be home by then. We hope."
+    },
+    {
+     "text": "“Probably!”",
+     "best": false,
+     "feedback": "Ferris? Is that you?"
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Send the two quotes",
+   "prompt": "Write to Hal Dunn. His two car quotes are ready. A costs $1,310 for 12 months, and B costs $1,190. B’s collision deductible is $1,000, and A’s is $500. Show the difference, don’t say which one’s better, offer a call with Delphine, and tell him not to cancel anything yet.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Gives both prices, and the difference in the deductible",
+     "points": 8,
+     "keywords": [
+      "1,310",
+      "1,190",
+      "deductible"
+     ]
+    },
+    {
+     "criterion": "Offers a call with Delphine, and doesn’t give advice",
+     "points": 6,
+     "keywords": [
+      "delphine",
+      "call",
+      "go through"
+     ]
+    },
+    {
+     "criterion": "Tells him to keep the old policy for now",
+     "points": 6,
+     "keywords": [
+      "don’t cancel",
+      "keep your",
+      "until",
+      "in writing"
+     ]
+    }
+   ],
+   "model": "Hi Hal, your two quotes are ready, and they’re attached side by side. A is $1,310 for 12 months, and B is $1,190. Most of the lines are the same. One’s different: the collision deductible is $500 with A, and $1,000 with B. I’ve marked it in yellow. Delphine can go through them with you. Would Friday at 10:00 or 3:00 suit you for a call? Please keep your old policy until Delphine confirms the new one in writing. Mia, for Delphine Ross, licensed agent"
+  }
+ ],
+ "lesson": "insurance-va-01-quotes",
+ "pass": 80
+}

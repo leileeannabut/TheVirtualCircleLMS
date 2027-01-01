@@ -229,6 +229,34 @@
    ]
   },
   {
+   "type": "choose",
+   "title": "The half-automation",
+   "prompt": "Priya wants complaints answered faster, but each one’s different. Which plan is best?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Send every complaint a polite automatic answer, and close it.",
+     "best": false,
+     "feedback": "They’ll complain about that, too."
+    },
+    {
+     "text": "Collect the lesson, the dates and the last emails. Draft a reply. Stop, and tell Priya.",
+     "best": true,
+     "feedback": "The ten boring minutes are gone, and a person still decides."
+    },
+    {
+     "text": "Leave it. It can’t be automated.",
+     "best": false,
+     "feedback": "The deciding can’t. The collecting can."
+    },
+    {
+     "text": "Let it choose: a refund for angry ones, and a discount for the others.",
+     "best": false,
+     "feedback": "That’s money and judgment. Keep both with a person."
+    }
+   ]
+  },
+  {
    "type": "write",
    "title": "The proposal",
    "prompt": "Write to Priya. Propose the welcome email automation. It saves 90 minutes a week. It connects to the form, the list and her email. The free plan is enough.",

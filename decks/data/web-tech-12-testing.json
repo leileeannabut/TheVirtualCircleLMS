@@ -1,0 +1,1250 @@
+{
+ "title": "Web & Tech Tools 12: Testing & Bug Reports",
+ "course": "Web & Tech Tools",
+ "source": "tvc-original",
+ "track": "WEB TECH TOOLS",
+ "story": {
+  "question": "Coco says that the order page is broken. Four people have tried it, and it works. They’re all telling the truth. How?",
+  "clues": [
+   "“It’s broken” isn’t a report. What did you do, and what did you see?",
+   "Same page, different phone. Write down which one.",
+   "The page often knows what went wrong. Look in the console.",
+   "How bad it is isn’t the same as how loud it is.",
+   "“Fixed” isn’t fixed. Do the same steps again, in the same way."
+  ]
+ },
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Web & Tech Tools Suite · Lesson 12",
+   "title": "It Works for Me",
+   "art": {
+    "who": "coco",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "subtitle": "Testing and bug reports: one person can break it, and nobody else can",
+   "blocks": [],
+   "part": "Two words from Coco",
+   "notes": "Welcome back. So the order page is beautiful now. It's fast, it's tidy, and everybody's proud of it. And then Coco writes two words. It's broken. And Sveta tries it, and it works. And Mia tries it, and it works. Bram tries it, with flour on his thumb, and it works. And the next night, Coco writes again. It's broken. So is she imagining it? She isn't. And this is the day when you learn one of the most useful things that a V A can do for a developer. You don't fix the bug. You catch it. By the end of this lesson, you'll know how to test a page before the customers do. You'll know how to write a bug report that a developer loves. And you'll know how four people can be right, and Coco can be right, too."
+  },
+  {
+   "layout": "content",
+   "title": "Nobody Can Break It",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "it-works-for-me",
+     "title": "Who’s right?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you who's right, stop and take a guess.",
+   "kicker": "The mystery"
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Who’s Right?",
+   "ask": "Coco says it’s broken. Sveta, Bram, Mia and Mr. Lund all say that it works. They’re using the same page.",
+   "options": [
+    {
+     "text": "Coco’s pressing the wrong thing",
+     "say": "Hold on to that. But she’s run that shop for six years."
+    },
+    {
+     "text": "It’s her phone",
+     "say": "Hold on to that. It’s a good idea. So somebody should borrow it."
+    },
+    {
+     "text": "Something’s different when she tries it",
+     "say": "Hold on to that. So what’s different?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So who's right? Is Coco pressing the wrong thing? Is it her phone? Or is something different when she tries it? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It’s Wednesday. Coco’s told Sveta three times. Sveta’s looked three times. They’re both being very polite."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. What did she do, and what did she see?",
+      "2. What was she using?",
+      "3. What did the page say?",
+      "4. How bad is it?",
+      "5. When is it really fixed?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. It's Wednesday. Coco's told Sveta three times, and Sveta's looked three times. And they're both being very, very polite, and that's how you know that it's serious. There are five clues. What did she do, and what did she see? What was she using? What did the page say? How bad is it? And when is it really fixed?",
+   "kicker": "Web & Tech Tools, Lesson 12"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 12",
+   "title": "“It’s Broken”",
+   "place": "Minnesota · Wednesday, October 20, 9:20 AM",
+   "art": {
+    "who": "coco",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“It’s broken,” says Coco. “I told her. I told her THREE times.”"
+    },
+    {
+     "type": "p",
+     "text": "“What did you press?” asks Mia. “What did you see?” Coco stops. “Nobody’s asked me that,” she says."
+    }
+   ],
+   "notes": "So it's Wednesday morning, and the shop smells of cardamom, and Coco's cross. And she says, it's broken. I've told Sveta three times. And Mia says, what did you press? And Coco stops, with a tray in her hand. And she says, nobody's asked me that. And she thinks about it. She says, I opened the order page. I chose the almond cake. I opened the calendar. And tomorrow was grey. You couldn't touch it. So I couldn't order a cake for the next day. And Mia says, and can you do it now? And Coco tries. And tomorrow isn't grey. It's fine. And Coco looks at the phone, as if it had bitten her. And she says, well, it was broken last night.",
+   "say": [
+    {
+     "who": "coco",
+     "text": "I told her THREE times."
+    }
+   ],
+   "part": "Clue 1: What did she do, and what did she see?"
+  },
+  {
+   "layout": "content",
+   "title": "What You’ll Be Able to Do",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson, you can:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Write steps that make a bug happen again",
+      "Write and run a test plan, for the right phones and browsers",
+      "Take a clean screenshot, and read the console",
+      "Say how bad a bug is, with a number",
+      "Hunt down the one thing that’s different",
+      "Retest a fix, and check what’s next door"
+     ]
+    }
+   ],
+   "notes": "By the end of this lesson, you'll be able to do the following. Write steps that make a bug happen again. Write a test plan and run it, for the right phones and browsers. Take a clean screenshot, and read the console. Say how bad a bug is, with a number. Hunt down the one thing that's different. And test a fix again, and check what's next door.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Steps to Repeat",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "globe",
+       "title": "Where you start",
+       "text": "The exact page address"
+      },
+      {
+       "icon": "list-ordered",
+       "title": "What you do",
+       "text": "One step on each line"
+      },
+      {
+       "icon": "keyboard",
+       "title": "What you type",
+       "text": "The real words, if they’re safe"
+      },
+      {
+       "icon": "triangle-alert",
+       "title": "What happens",
+       "text": "Then stop"
+      }
+     ],
+     "caption": "If somebody else can do it, somebody can fix it."
+    },
+    {
+     "type": "callout",
+     "text": "A bug that you can repeat is half fixed. A bug that you can’t is a ghost."
+    }
+   ],
+   "notes": "So the first thing's called steps to repeat. Developers often say, steps to reproduce. And it's a recipe. You start with the exact page. Then it's one step on each line, and you say what you pressed, and what you typed. And then you say what happened, and you stop. And here's how you know that it's good. Give it to somebody who's never seen the page. Can they make it break? If they can, Sveta can. And if Sveta can see it, she can fix it. A bug that you can repeat is half fixed. And a bug that you can't is just a ghost.",
+   "check": {
+    "q": "Which one’s a good step?",
+    "options": [
+     "Open the order page, and choose “Almond cake”",
+     "Use the website as normal",
+     "Do what Coco did"
+    ],
+    "answer": 0,
+    "why": "It says just where to go and what to press."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Expected and Actual",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "check",
+       "title": "Expected",
+       "text": "On Tuesday evening, I can choose Wednesday"
+      },
+      {
+       "icon": "x",
+       "title": "Actual",
+       "text": "Wednesday’s grey. The first day that I can choose is Thursday"
+      }
+     ],
+     "caption": "The bug lives in the gap between these two."
+    },
+    {
+     "type": "p",
+     "text": "Say both, even when it’s obvious. Sometimes it’s meant to do that, and nobody’s told you."
+    }
+   ],
+   "notes": "And then there are two lines that change everything. What did you expect? And what did you actually get? Coco expected to choose Wednesday. And what she got was a grey Wednesday, and the first day that worked was Thursday. And now we know what broken means. It's the gap between those two lines. And you write both, even when it's obvious. Because sometimes Sveta says, oh, it's supposed to do that, we're closed on Mondays. And then it isn't a bug at all. It's a page that forgot to explain itself. And that's worth knowing, too.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: One Bug, Two Reports",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "✗ Before\nSubject: Problem!!!\nThe gift box thing isn’t working again. Please fix ASAP."
+    },
+    {
+     "type": "callout",
+     "text": "✓ After\nTitle: Gift box: note disappears after “Add to cart”\n1. Open nightowl.example/gift-box\n2. Type “Happy birthday Zoë” in the note box\n3. Press “Add to cart”, then open the cart\nExpected: the note’s under the box in the cart\nActual: the box is there. There’s no note\nRepeats: 3 out of 3. Without the ë, it works"
+    }
+   ],
+   "notes": "Here's one bug, written twice. The first one says, problem, with three exclamation marks. The gift box thing isn't working again. And Sveta reads it, and she's got to write back, and ask five questions, and wait for the answers. That's a day gone. Now look at the second one. The title says what happens, and when. There are three steps, and there's a real page, and the real words that were typed. There's what we expected, and what we got. And then there are two lines that are worth gold. It happened three times out of three. And without the two dots on the E, it works. So now Sveta knows what to look at before she's opened the page. It took Mia six minutes to write. And it saved a day.",
+   "check": {
+    "q": "What’s the most useful line for the developer?",
+    "options": [
+     "“Without the ë, it works”",
+     "“Please fix ASAP”",
+     "“Problem!!!”"
+    ],
+    "answer": 0,
+    "why": "It points straight at the cause."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Three Reports",
+   "ask": "Three messages arrive for Sveta. Which one can she start on?",
+   "options": [
+    {
+     "text": "“The calendar’s being weird again!!”",
+     "say": "She’s sorry to hear it. And she’s got nothing to look at."
+    },
+    {
+     "text": "“Order page, almond cake, open the calendar. I expected to choose Wednesday. It was grey.”",
+     "say": "Where, what, expected and actual. That’s four gifts in one line.",
+     "ok": true
+    },
+    {
+     "text": "“URGENT. Please call me”",
+     "say": "So now it’s a phone call. And the phone call starts with, what did you press?"
+    }
+   ],
+   "blocks": [],
+   "notes": "Three messages arrive for Sveta. Which one can she start on?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 12",
+   "title": "Everybody’s Phone",
+   "place": "Minnesota · Wednesday, October 20, 10:05 AM",
+   "art": {
+    "who": "bram",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia makes a list of everybody who’s tried it. Bram’s phone is from 2019, and it has a crack shaped like Norway."
+    },
+    {
+     "type": "p",
+     "text": "It works on his. It works on all of them. But nobody wrote anything down."
+    }
+   ],
+   "notes": "So Mia says, who's tried it? And it turns out that everybody has. Sveta tried it on her laptop. Bram tried it on his phone, and it's from twenty nineteen, and it's got a crack in it that's shaped like Norway. Mister Lund tried it on a tablet, at the counter, with a coffee. And it worked for all of them. And Mia says, which browser was it? And nobody knows. And what time was it? And nobody knows that, either. And Mia makes a little table. There's who, and what they used, and when, and did it work. And there's a gap in every row. And Bram says, is this testing? And Mia says, no. This is everybody having a look. Testing's when you write it down.",
+   "say": [
+    {
+     "who": "bram",
+     "text": "It works on MINE. And mine’s got Norway on it."
+    }
+   ],
+   "part": "Clue 2: What was she using?"
+  },
+  {
+   "layout": "content",
+   "title": "A Small Test Plan",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "grid",
+     "items": [
+      {
+       "icon": "list-checks",
+       "title": "What",
+       "text": "The jobs that matter: choose, order, pay"
+      },
+      {
+       "icon": "smartphone",
+       "title": "Where",
+       "text": "The phones and browsers that customers use"
+      },
+      {
+       "icon": "user",
+       "title": "Who",
+       "text": "A name on each line"
+      },
+      {
+       "icon": "scroll-text",
+       "title": "Result",
+       "text": "Pass or fail, the date and the time"
+      }
+     ],
+     "caption": "Write it before you start. Ten lines is plenty."
+    },
+    {
+     "type": "callout",
+     "text": "Start with the thing that makes the money."
+    }
+   ],
+   "notes": "So what's a test plan? It sounds very grand, and it's ten lines on a sheet. What are you going to test? Start with the jobs that matter. Can somebody choose a cake, and order it, and pay? Where are you going to test it? Who's going to do it? And what happened, did it pass, or did it fail? And put the date, and put the time. And you write it before you start. Because if you don't, you'll test the bits that you like, and you'll stop when you get bored. And begin with the thing that makes the money. Nobody's ever gone hungry because the about page was wonky.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: The Gift Box Plan",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "#   Test   →   Should happen   |   Result\n1   Order one box   →   thank-you page, email   |   PASS\n2   Order 0 boxes   →   kind message   |   FAIL: $0 order\n3   Note with “Zoë”   →   note’s in the cart   |   FAIL\n4   Empty email   →   “Please add your email”   |   PASS\n5   Press Pay twice   →   one order only   |   PASS\n6   Text at 200%   →   Pay button’s visible   |   PASS"
+    },
+    {
+     "type": "p",
+     "text": "Run on an Android phone, Chrome, Oct 12, 10:30 AM, by Mia. Then the same six on an iPhone, in Safari."
+    },
+    {
+     "type": "callout",
+     "text": "“Should happen” is written first. Then you can’t talk yourself into a pass."
+    }
+   ],
+   "notes": "Here's a real plan, for the new gift box page. There are six lines. Order one box, and you should get a thank-you page, and an email. It passed. Order nought boxes, and there should be a kind message. And it failed, because the page happily took an order for nothing, for nothing. Put a note in with a Zoë, and the note should be in the cart. It wasn't. Leave the email empty. Press pay twice, and there should only be one order. And make the text twice as big, and the pay button should still be there. And look at the middle part. What should happen gets written first, before you touch the page. Because if you decide afterwards, everything looks fine. And then you run the same six on the other phone.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Phones and Browsers",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Two kinds of phone",
+       "text": "One iPhone and one Android"
+      },
+      {
+       "title": "The big browsers",
+       "text": "Chrome, Safari, Edge and Firefox"
+      },
+      {
+       "title": "Sizes",
+       "text": "Narrow, wide, and turned on its side"
+      },
+      {
+       "title": "A private window",
+       "text": "No old files, and nobody’s logged in"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Can’t try them all? Look in your analytics, and take the top three that customers really use."
+    },
+    {
+     "type": "callout",
+     "text": "A computer can pretend to be a phone. It’s a good start. Then try a real one."
+    }
+   ],
+   "notes": "And where do you test it? You can't try every phone in the world. So try two kinds, an iPhone and an Android. Try the big browsers. And if you can't do them all, look in your analytics, and see what the customers really use, and take the top three. Turn the phone on its side. And use a private window, so you're seeing it like a stranger. There are no old files, and nobody's logged in. Your laptop can pretend to be a phone, too. It's in the developer tools, and it's a good start. But it's pretending. It hasn't got a real thumb. So use a real one before you say that it's done.",
+   "check": {
+    "q": "Why open a private window?",
+    "options": [
+     "You see the page like a new visitor",
+     "It makes the site faster",
+     "It hides the bug from the client"
+    ],
+    "answer": 0,
+    "why": "No old files, and no login that’s still there."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "No Mouse, Big Letters",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Some customers can’t use a mouse, or can’t see small words. Five checks, five minutes:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Tab key only: can you reach every button, and see where you are?",
+      "Enter or Space: does the button work?",
+      "Zoom to 200%: does anything hide, or fall off the side?",
+      "Pictures: do they have words (alt text)?",
+      "Errors: do they say what to do, and not only turn red?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "This is called accessibility. It’s the right thing to do, and in many places it’s the law."
+    }
+   ],
+   "notes": "And not everybody uses a page like you do. Some people can't use a mouse. Some people can't see small words. So here are five checks, and they take five minutes. Put the mouse away, and use the tab key. Can you get to every button? And can you see which one you're on? Press enter. Does it work? Then zoom in, until it's twice as big. Does anything hide behind something else? Have the pictures got words, for the people who listen to the page? And when there's a mistake, does it tell you what to do? Or does a box just go red? Because if you can't see red, nothing happened. It's called accessibility. It's the right thing to do. And in many places, it's the law, as well.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Try to Be Difficult",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Leave something empty. Press the button anyway",
+      "Type a very long name, or one like Zoë or O’Brien",
+      "Order 0. Then −1. Then 999. Then “two”",
+      "Try the edges: if 50 gets a discount, try 49, 50 and 51",
+      "Go back in the middle. Then go forward",
+      "Try the last day of the month, and late at night"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The happy path’s the one where everybody behaves. Customers don’t."
+    }
+   ],
+   "notes": "Now, most people test the happy path. That's when everybody does the right thing, in the right order. And it nearly always works, because that's what the developer tried. So you've got to be difficult. Leave something empty, and press the button. Type a very long name, or a name with a dot or a mark in it. Order nought. Order minus one. Order nine hundred and ninety nine. Try the edges. If you get a discount at fifty, then try forty nine, and fifty, and fifty one, because that's where the mistakes live. Go back in the middle. And try it on the last day of the month, and try it late at night. People don't only buy bread when you're at your desk.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "What Would You Try?",
+   "ask": "The new gift box page is ready. You’ve got 20 minutes before it goes live. What do you test first?",
+   "options": [
+    {
+     "text": "Every page on the site, quickly",
+     "say": "That’s a lovely walk. And the gift box still hasn’t been ordered."
+    },
+    {
+     "text": "One whole order, on a real phone, to the thank-you page and the email",
+     "say": "That’s the one that makes the money. And then do it on the other kind of phone.",
+     "ok": true
+    },
+    {
+     "text": "The color of the button",
+     "say": "It’s a very nice green. Does it do anything?"
+    }
+   ],
+   "blocks": [],
+   "notes": "The new gift box page is ready. And you've got twenty minutes before it goes live. So what do you test first?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 12",
+   "title": "The Page Was Talking",
+   "place": "Minnesota · Wednesday, October 20, 11:30 AM",
+   "art": {
+    "who": "sveta"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“The page talks to you,” says Sveta. “You’ve just never heard it.” She opens the console on a shared screen."
+    },
+    {
+     "type": "p",
+     "text": "One line’s always there. “earliest pickup: 2027-10-21.” Mia writes it down. It looks fine."
+    }
+   ],
+   "notes": "At half past eleven, Sveta shares her screen. She's got the baby on one arm. And she says, the page talks to you, you know. You've just never heard it. And she presses a key, and a panel opens, and it's full of little lines. And most of them are boring. There's one in red, about a missing picture, and Sveta sighs at it. And there's one that she put there herself, months ago. It says, earliest pickup, and then a date. Twenty twenty seven, ten, twenty one. And today's the twentieth, so that's tomorrow. And that's right. It looks completely fine. And Mia writes it down anyway. And she says, Coco, tonight, if it breaks, could you tell me what that line says?",
+   "say": [
+    {
+     "who": "sveta",
+     "text": "The page TALKS. You’ve just never heard it."
+    }
+   ],
+   "part": "Clue 3: What did the page say?"
+  },
+  {
+   "layout": "content",
+   "title": "A Good Screenshot",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The whole window",
+       "text": "With the address at the top"
+      },
+      {
+       "title": "The time",
+       "text": "The clock in the corner helps more than you’d think"
+      },
+      {
+       "title": "One arrow",
+       "text": "Point to the thing"
+      },
+      {
+       "title": "A short video",
+       "text": "When it happens, and then it’s gone"
+      },
+      {
+       "title": "Nothing private",
+       "text": "Cover names, emails, cards and keys"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Send the words of the error as text, too. Nobody can copy from a picture."
+    }
+   ],
+   "notes": "So let's take a good screenshot. Take the whole window, and not just the sad little corner. You want the address at the top. And you want the clock, because it'll tell you things that you forgot to write down. Put one arrow on it. If it happens and then it's gone, take a short video. And then look at what else is in the picture. Is there a customer's name? Is there an email address, or a card? Cover it up, before you send it. And when there's an error, send the words as well, as text. Because Sveta wants to search for them, and she can't copy them out of a picture.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Open the Console",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "monitor",
+       "title": "Open the page",
+       "text": "On a computer"
+      },
+      {
+       "icon": "wrench",
+       "title": "Developer tools",
+       "text": "F12 on many computers, or in the menu"
+      },
+      {
+       "icon": "message-circle",
+       "title": "Console",
+       "text": "Red lines are errors"
+      },
+      {
+       "icon": "refresh-cw",
+       "title": "Do it again",
+       "text": "Repeat the steps, and watch"
+      }
+     ],
+     "caption": "It’s in the browser’s developer tools. Looking can’t break anything."
+    },
+    {
+     "type": "p",
+     "text": "The Network tab’s next door. It lists everything that the page asked for, and what came back."
+    }
+   ],
+   "notes": "And this is the console. It's in every big browser, and it's in a place called developer tools. On lots of computers, you press F twelve. If that doesn't work, look in the menu. And then you choose console. And now do your steps again, and watch. The red lines are errors. And next door, there's a tab that says network. That's a list of everything that the page asked for, and what came back. So if a button does nothing, look there. Did it ask for something, and get a five hundred? Then it's the other end that's broken. Did it ask for nothing at all? Then it's the button. And you can't break anything by looking.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Reading Three Errors",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "1  Uncaught TypeError: Cannot read properties of null\n   (reading 'value')   order.js:42\n2  GET /img/almond.jpg   404\n3  POST /api/orders   500"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1: the code wanted a box that isn’t on the page. It’s in order.js, line 42. Send it all",
+      "2: a picture’s missing. It’s ugly, but you can still order",
+      "3: the order reached the server, and the server failed. Call now. Nobody can order"
+     ]
+    }
+   ],
+   "notes": "Let's read three of them. The first one looks terrifying. It says, cannot read properties of null. And it only means that the code looked for a box on the page, and the box wasn't there. And at the end there's order dot J S, and forty two. That's the file, and the line. For Sveta, that's a street address. So you send the whole thing. The second one says G E T, and a picture's name, and four oh four. You know that one. The picture's missing. It's ugly, and that's all it is. And the third one says post, and orders, and five hundred. Post means that we sent something. So somebody's order got to the server, and the server fell over. And that one isn't a ticket. That's a phone call. So three red lines, and only one of them's a fire.",
+   "check": {
+    "q": "The button does nothing, and the network tab says “POST /api/orders 500”. What do you say?",
+    "options": [
+     "The server fails when an order’s sent",
+     "The button’s the wrong color",
+     "The customer’s internet is down"
+    ],
+    "answer": 0,
+    "why": "The request arrived, and the server answered with an error."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Don’t Paste What a Stranger Tells You To",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The console isn’t only for reading. Code that you paste there can do things as you, while you’re logged in."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Read it, and copy from it: fine",
+      "Paste something from a stranger: never",
+      "Paste something from your own developer: ask what it does"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If someone online says “paste this to fix it”, close the window."
+    }
+   ],
+   "notes": "And there's one thing that you need to know about the console. It isn't only for reading. You can type in it, too. And what you type runs on the page, and it runs as you. So if you're logged in to the shop, it's logged in to the shop. And there's an old trick. Somebody online says, just paste this in, and it'll fix it. And it doesn't fix it. It sends them your account. So you can read the console all day long, and you can copy from it. But you don't paste into it, unless it's from your own developer, and they've told you what it does.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "A Good Picture",
+   "ask": "The gift box page shows an error. You take a screenshot. The customer’s name and email are on the screen, too. What do you send?",
+   "options": [
+    {
+     "text": "The whole picture, quickly",
+     "say": "And now her email’s in a chat, in a ticket, and on two phones."
+    },
+    {
+     "text": "The picture with her details covered, and the error as text",
+     "say": "Sveta gets what she needs. And the customer keeps her name.",
+     "ok": true
+    },
+    {
+     "text": "Just the word “error”",
+     "say": "There are quite a few of those in the world."
+    }
+   ],
+   "blocks": [],
+   "notes": "The gift box page shows an error. And you take a screenshot. And the customer's name and email are on the screen, too. So what do you send?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 12",
+   "title": "It’s Not a Big Thing",
+   "place": "Minnesota · Wednesday, October 20, 2:15 PM",
+   "art": {
+    "who": "bram",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“It’s only the calendar,” says Bram. “They can choose the day after.” Then Mia shows him last month’s orders, and this month’s."
+    },
+    {
+     "type": "p",
+     "text": "Last month, about nine people ordered every evening, for the next day. Since October 4, nobody has."
+    }
+   ],
+   "notes": "At a quarter past two, Bram wakes up, and he says, is it a big thing? It's only the calendar. They can choose the day after. And Mia's been looking at the orders. And she shows him two lists, from last month and from this month. Last month, there were about nine orders every evening, for the next day. People have dinner, and they wash up, and they think, we haven't got any bread. And this month, since the fourth, there haven't been any. Not one. And only Coco's complained. Because when a page says no to people, they don't write to you. They go to the supermarket. And Bram sits down on a bag of flour. And he says, nine a night? And Mia writes down, the fourth. What happened on the fourth?",
+   "say": [
+    {
+     "who": "bram",
+     "text": "Nine a NIGHT? They went to the supermarket?"
+    }
+   ],
+   "part": "Clue 4: How bad is it?"
+  },
+  {
+   "layout": "content",
+   "title": "How Bad Is It?",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "stack",
+     "items": [
+      {
+       "icon": "siren",
+       "title": "Critical",
+       "text": "Nobody can order or pay, or private data’s showing"
+      },
+      {
+       "icon": "triangle-alert",
+       "title": "High",
+       "text": "A big job fails for some people"
+      },
+      {
+       "icon": "flag",
+       "title": "Medium",
+       "text": "It’s annoying, but there’s a way around it"
+      },
+      {
+       "icon": "pen-line",
+       "title": "Low",
+       "text": "A spelling mistake, or a wonky line"
+      }
+     ],
+     "caption": "Judge it by what it stops, not by who’s shouting."
+    },
+    {
+     "type": "p",
+     "text": "Priority is different. It’s how soon to fix it, and the owner decides."
+    }
+   ],
+   "notes": "So how do you say how bad it is? There's a word for it, and it's severity. Critical means that nobody can order, or nobody can pay, or somebody's private details are showing. You don't write a ticket for that. You call. High means that a big job fails for some people. Medium means that it's annoying, but there's a way around it. And low's a spelling mistake. And you judge it by what people can't do. Coco's calendar looked like a medium, and it was stopping nine orders a night. So it's a high. And then there's priority. That's how soon we fix it. They're often the same. But if the spelling mistake's in Bram's own name, and the newspaper's coming at noon, then you fix it at ten. You say how bad it is. And the owner says what's first.",
+   "check": {
+    "q": "The logo’s a bit blurry on one phone. What’s the severity?",
+    "options": [
+     "Low",
+     "High",
+     "Critical"
+    ],
+    "answer": 0,
+    "why": "It looks bad, but everybody can still order."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "What Changed?",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "When was the last good day? It’s October 3",
+      "What changed just after? A new version, a plugin, a setting",
+      "Look in the history: GitHub, WordPress updates, the change list",
+      "Then change one thing at a time: same phone, different hour"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The new version of the calendar went live on October 4."
+    }
+   ],
+   "notes": "And this is how you hunt. First, when did it start? Don't only ask for the first bad day. Ask for the last good one. Then look at what changed in between. There may be a new version, or a plugin, or somebody's moved a setting. And it's all written down somewhere. It's in GitHub, with the date, and it's in your change list, if you've kept one. And then change one thing at a time. Use the same phone, and a different browser. Use the same browser, and a different hour. Because if you change three things, and it works, you don't know which one it was. And on the fourth of October, something did change. The new version went live.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Finding the One Thing",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“The code OWL10 doesn’t work,” says a customer. It works for Mia. So she changes one thing at a time."
+    },
+    {
+     "type": "callout",
+     "text": "1. iPhone, 1 cake, OWL10: works\n2. ANDROID, 1 cake, OWL10: works. So it isn’t the phone\n3. iPhone, GIFT BOX, OWL10: works. So it isn’t the basket\n4. iPhone, 1 cake, owl10: FAILS. Small letters\n5. iPhone, 1 cake, “OWL10 ”: FAILS. There’s a space at the end"
+    },
+    {
+     "type": "p",
+     "text": "Report: the code fails with small letters, or a space after it. People copy it from the newsletter, and the space comes, too."
+    }
+   ],
+   "notes": "Here's a small hunt, from start to finish. A customer says, the code doesn't work. And it works for Mia. So something's different. She makes a table, and she changes one thing at a time. She tries another phone, and it works. So it isn't the phone. She tries another basket, and it works. So it isn't the basket. Then she types it in small letters. And it fails! And she doesn't stop there. She tries it with a space at the end, and that fails, as well. And now she understands. People copy the code out of the newsletter, and the space comes with it. They can't even see it. So the report's one line long, and Sveta can fix it in five minutes. And that's what a tester does. You don't guess. You cross things off.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "When It Won’t Happen Again",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Some bugs come and go. Don’t close them. Make them easier to catch."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Write down every time: date, hour, place, phone, login, what was in the cart",
+      "Ask the person for a screen recording next time",
+      "Look for a pattern after three or four",
+      "Ask the developer to add a log line, so that the page writes down what it saw",
+      "Say how often: “2 times in 20”"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Usual suspects: time of day, slow internet, an old saved copy, being logged in, two people at once."
+    }
+   ],
+   "notes": "And then there's the harder kind. It happened, and now it won't. So what do you do? You don't close it, and you don't say that she imagined it. You make it easier to catch. Every time that it happens, write down everything. The date, and the hour, and the place. The phone. Were they logged in? What was in the cart? And after three or four of them, you lay them side by side, and you look for what's the same. Ask the developer to add a log line, so that the page writes down what it saw. And say how often, two times in twenty. And there are some usual suspects. There's the time of day. There's slow internet. There's an old copy that's been saved. There's being logged in. And there's two people doing it at once.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "How Bad?",
+   "ask": "On one kind of phone, the “Pay” button’s hidden behind the cookie notice. People can’t close the notice. How bad is it?",
+   "options": [
+    {
+     "text": "Low. It’s only one kind of phone",
+     "say": "It’s the phone that a third of them have."
+    },
+    {
+     "text": "High. Some people can’t pay at all",
+     "say": "What can’t they do? They can’t give us money.",
+     "ok": true
+    },
+    {
+     "text": "It depends how angry they are",
+     "say": "The angry ones write. The others just go."
+    }
+   ],
+   "blocks": [],
+   "notes": "On one kind of phone, the pay button's hidden behind the cookie notice. And people can't close it. So how bad is it?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 12",
+   "title": "Fixed!",
+   "place": "Minnesota · Wednesday, October 20, 4:10 PM",
+   "art": {
+    "who": "sveta",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“I’ve changed something in the calendar,” writes Sveta. “It works now. Can we close it?”"
+    },
+    {
+     "type": "p",
+     "text": "Mia tries it. It works. But it’s ten past four. “It always works at ten past four,” she says."
+    }
+   ],
+   "notes": "At ten past four, there's a message from Sveta. And it's got a little party hat on it. She says, I found something odd in the calendar, and I've changed it. It works now. Can we close it? And Mia tries it, and it works. And she nearly presses the button. She's got her finger on it. And then she stops. And she says, it worked before. It always works at ten past four. It's worked for everybody, all day long, on every phone that we've got. So how do we know that it's fixed? And Sveta says, oh. And Mia looks at her table, and there's one column that she hasn't filled in properly. And it's the one that says, when.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "But it ALWAYS works at ten past four."
+    }
+   ],
+   "part": "Clue 5: When is it really fixed?"
+  },
+  {
+   "layout": "content",
+   "title": "Test It Again",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "cycle",
+     "items": [
+      {
+       "icon": "triangle-alert",
+       "title": "Break it",
+       "text": "See it fail, before the fix"
+      },
+      {
+       "icon": "wrench",
+       "title": "Fix",
+       "text": "The developer changes it"
+      },
+      {
+       "icon": "refresh-cw",
+       "title": "Retest",
+       "text": "The same steps, just as before"
+      },
+      {
+       "icon": "check",
+       "title": "Close it",
+       "text": "Write who, when and on what"
+      }
+     ],
+     "caption": "The same steps, the same phone, the same time."
+    },
+    {
+     "type": "callout",
+     "text": "If you never saw it fail, you can’t know that it’s fixed."
+    }
+   ],
+   "notes": "So when is it fixed? It's fixed when the person who could break it can't break it any more. So you use the same steps. And it's the same phone, and the same browser, and the same kind of moment. That's called a retest. And look at the first box. You have to see it fail first. Because if it never failed for you, and now it doesn't fail, you've learned nothing. And then you write it down. Tested by Coco, on her own phone, at this time, and it passed. And then you close it. And it's best if it isn't the developer who closes it. It's whoever found it.",
+   "check": {
+    "q": "Sveta says that it’s fixed. Who should retest it?",
+    "options": [
+     "The person who could make it break",
+     "Only Sveta",
+     "Nobody, if it’s a small one"
+    ],
+    "answer": 0,
+    "why": "Same steps, same phone, same moment."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Did We Break Anything Else?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A fix is a change. And a change can break something next door."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Test the thing that was fixed",
+      "Test what’s beside it: the cart, the email, the kitchen’s list",
+      "Do one whole order, from start to finish",
+      "Keep those steps. Use them after every change"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Developers call this regression testing. You can call it “a quick look next door”."
+    }
+   ],
+   "notes": "And there's one more thing. A fix is a change. And what do changes do? They break things. So you look next door. If Sveta changed the calendar, look at the cart. Look at the email that goes to the customer. Look at the list that goes to the kitchen, because that's got a date on it as well. And then do one whole order, from the start to the finish. And keep those steps in a file, because you'll want them again. Every time something changes, you do the same ten minutes. It's called regression testing. And it's the dullest ten minutes of the week, and it's saved a lot of weekends.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The Bug List",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "inbox",
+       "title": "New",
+       "text": "Somebody’s found it"
+      },
+      {
+       "icon": "circle-check",
+       "title": "Confirmed",
+       "text": "It can be repeated"
+      },
+      {
+       "icon": "wrench",
+       "title": "Being fixed",
+       "text": "It has one name on it"
+      },
+      {
+       "icon": "refresh-cw",
+       "title": "Retest",
+       "text": "Back to whoever found it"
+      },
+      {
+       "icon": "archive",
+       "title": "Closed",
+       "text": "Passed, with a date"
+      }
+     ],
+     "caption": "One sheet, or one board. Everybody looks at the same one."
+    },
+    {
+     "type": "callout",
+     "text": "“Not a bug” and “won’t fix” are fair answers. Write down why."
+    }
+   ],
+   "notes": "So where do they all go? Into one list. It can be a sheet, or a board, or the issues page in GitHub. And every bug has a number, and it moves along. It's new, when somebody's found it. It's confirmed, when somebody can repeat it. It's being fixed, and there's one name on it. Not two. Then it's waiting for a retest, and it goes back to whoever found it. And then it's closed, with a date. And sometimes, the answer's, that isn't a bug. Or the answer is, it's real, and we aren't going to fix it, because it'd take a week, and it's happened once. And that's fair. But write down why, or somebody'll find it again in March.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: The Bug Report",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "BUG #___     Title: [what happens] when [what you do]\nPage: ____\nSteps:  1. ____   2. ____   3. ____\nExpected: ____\nActual: ____\nWhere: [phone or computer, browser, logged in or not]\nWhen: [date, time, place]     How often: __ out of __\nLast time it worked: ____\nHow bad: critical / high / medium / low, because ____\nProof: [screenshot, details covered]   Error text: ____\nRetested by: ____   on: ____   Result: ____"
+    },
+    {
+     "type": "callout",
+     "text": "One bug in each report. Say what happened. Don’t say whose fault it is."
+    }
+   ],
+   "notes": "And here's the whole form, and you can use it tomorrow. There's a title, and it's got a shape. What happens, when you do what. There's the page, and the steps. There's expected, and there's actual. There's where, and that's the phone and the browser, and if you were logged in. There's when, and that's the date, and the time, and the place. And how often? Three out of three. Then there's the last time that it worked. And how bad it is, and because. That because is important. Then your picture, with the private things covered. And the last line's for later, when it's been fixed. It's one bug on each form. If you put in three, one gets fixed, and two get lost. And be kind. Somebody was very proud of that calendar.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Can We Close It?",
+   "ask": "A customer couldn’t pay with an old tablet. The developer’s fixed it. You try it on your new laptop, and it works. Do you close it?",
+   "options": [
+    {
+     "text": "Yes, it works",
+     "say": "It worked on your laptop before, too."
+    },
+    {
+     "text": "Not yet. Try it on a tablet like theirs, with the same steps",
+     "say": "Same steps, same kind of thing. And now you know.",
+     "ok": true
+    },
+    {
+     "text": "Ask the customer to keep trying",
+     "say": "They’ve tried. They’ve got a cake from somebody else now."
+    }
+   ],
+   "blocks": [],
+   "notes": "A customer couldn't pay with an old tablet. And the developer's fixed it. You try it on your new laptop, and it works. So do you close it?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "What Mia did, and your turn",
+   "title": "Write the Bug Report",
+   "ask": "It happened last night at 7:40. Write to Sveta. Give her the steps: OPEN the order page, choose the almond cake, open the calendar. Say what Coco EXPECTED: to choose tomorrow. Say what she got: tomorrow was GREY. And say where and when: Coco’s iPhone, in Safari, at 7:40 PM in Minnesota. Turn all four lights green.",
+   "to": "Sveta",
+   "start": "Hi Sveta, ",
+   "checks": [
+    {
+     "label": "The steps",
+     "any": "(open|go to|choose|tap|click)[\\s\\S]*(calendar|order page|cake)"
+    },
+    {
+     "label": "What she expected",
+     "any": "(expect|should|wanted to|supposed)"
+    },
+    {
+     "label": "What she got",
+     "any": "(grey|gray|actual|couldn.?t (choose|pick|tap|select))"
+    },
+    {
+     "label": "Where and when",
+     "any": "((7:40|evening|last night)[\\s\\S]*(phone|safari)|(phone|safari)[\\s\\S]*(7:40|evening|last night))"
+    }
+   ],
+   "model": "Calendar: tomorrow’s grey in the evening. Steps: 1. Open the order page. 2. Choose the almond cake. 3. Open the calendar. Expected: on Tuesday evening, Coco can choose Wednesday. Actual: Wednesday’s grey, and the first day that she can choose is Thursday. Where and when: her iPhone, in Safari, on Tuesday, October 19, at 7:40 PM in Minnesota. At 9:20 the next morning, it worked on the same phone. Last good day: October 3. How bad: high, because we’ve lost about nine evening orders a night. There’s a screenshot with this. Thank you! The new page is lovely.",
+   "blocks": [],
+   "notes": "Now it's your turn. Write the bug report. Give Sveta the steps, one by one. Say what Coco expected, and say what she got. And say what phone it was, and what time, and where. And look at that time again, while you're writing it. Nothing that you type here is sent or saved."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 12",
+   "title": "The Answer",
+   "place": "Minnesota · Wednesday, October 20, 7:05 PM",
+   "art": {
+    "who": "coco",
+    "mood": "happy",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In October, 7 PM in Minnesota is midnight in UTC, the clock that computers share. For the page, it’s already tomorrow. So it turns tomorrow grey."
+    },
+    {
+     "type": "p",
+     "text": "Everybody tested it in the daytime. Coco orders after work."
+    }
+   ],
+   "notes": "So here's the answer. They're all right. It only breaks in the evening. The page asks, what's the date? And the new version asked for it in U T C. That's the clock that computers share, all over the world. And in October, when it's seven in the evening in Minnesota, it's midnight on that clock. So for the page, it's already tomorrow. And you can't pick up a cake on the same day. So it turns tomorrow grey. And at breakfast, it's fine again. And when Coco wrote, on Tuesday night, Mia looked straight away. And Wednesday was grey, and she thought, well, of course it is. Because in Manila, it was Wednesday. So at five past seven, they're all on the phone. And Coco opens the calendar. And she says, it's broken! And everybody cheers.",
+   "say": [
+    {
+     "who": "coco",
+     "text": "It’s BROKEN! Look! It’s broken!"
+    }
+   ]
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: The Line That Did It",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It’s 7:40 PM in Minnesota, on October 19. The page asks for the date."
+    },
+    {
+     "type": "callout",
+     "text": "✗ new Date().toISOString().slice(0, 10)\n→ 2027-10-20   (the date in UTC)"
+    },
+    {
+     "type": "callout",
+     "text": "✓ new Date().toLocaleDateString('en-CA',\n      { timeZone: 'America/Chicago' })\n→ 2027-10-19   (the bakery’s date)"
+    },
+    {
+     "type": "p",
+     "text": "Retest: Coco, her iPhone, October 20, 7:30 PM: pass. Then the cart, the email and the kitchen’s list: pass. Closed."
+    }
+   ],
+   "notes": "And here's the line that did it. You don't have to write this. But look at it. The old one says, give me the date, and it gives you the date in U T C. So at twenty to eight on the nineteenth, it says, the twentieth. And the new one asks for the date in America, Chicago. That's the name of the time zone that Minnesota's in. And it says, the nineteenth. So at half past seven, Coco tries again, on her own phone. And it passes. And then they look next door, at the cart, and the email, and the kitchen's list. And then they close it. So if something only breaks in the evening, or at the end of the month, or for people far away, ask one question. Which time zone is it using?",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "“It’s broken!!”",
+       "text": "Steps, expected, actual"
+      },
+      {
+       "title": "Testing only on your own laptop",
+       "text": "Two real phones, and a private window"
+      },
+      {
+       "title": "Three bugs in one message",
+       "text": "One report each"
+      },
+      {
+       "title": "Changing three things at once",
+       "text": "One at a time, and cross it off"
+      },
+      {
+       "title": "Testing with a real card, or real customers",
+       "text": "Use the shop’s test mode, and made-up names"
+      },
+      {
+       "title": "Closing it because the developer said so",
+       "text": "Same steps, same phone, same hour"
+      }
+     ]
+    }
+   ],
+   "notes": "These are the mistakes that people really make. They write, it's broken. So give the steps, and what you expected, and what you got. They test on their own laptop, and nowhere else. So use two real phones, and a private window. They put three bugs in one message, and one gets fixed. So write one report for each. They change three things at once, and then they don't know which one it was. They test with a real card, and then there's a real cake, and a real bill. So ask for the test mode, and use names that you've made up. And they close it, because the developer said that it's fixed. And she believes it, too. But you do the same steps, on the same phone, at the same hour.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "45 minutes, free. Choose a small shop or café website. Don’t order, don’t log in, and don’t send forms."
+    },
+    {
+     "type": "list",
+     "items": [
+      "In a sheet, write 10 tests: menu, search, phone number, map, the labels on the contact form, 200% zoom, Tab key",
+      "Fill in “Should happen” for all ten first",
+      "Run them on a phone, then on a computer. Write pass or fail, and the time",
+      "Open the console. Copy any red lines",
+      "Choose your two best finds. Write each on the bug report form, with a screenshot"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check yourself: give a report to a friend. Can they see the bug in two minutes, without asking you anything?"
+    }
+   ],
+   "notes": "Now do it with a real one. It takes about three quarters of an hour. Choose a small shop or a café. You're only a visitor, so you don't order, and you don't log in, and you don't send their forms. Write ten tests in a sheet, and fill in what should happen before you start. Then run them on your phone, and then on a computer. Write pass or fail, and the time. Open the console, and copy any red lines. And then choose your two best finds, and write them up on the form, with a picture. And here's how you check yourself. Give one to a friend, and say nothing. Can they see it, in two minutes? If they can, it's good. Take the shop's name off, and that's something to show a client.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "“It’s broken” isn’t a report. Steps, expected and actual are",
+      "Write down the phone, the browser, the time and the place",
+      "Test the thing that makes the money first. Then be difficult",
+      "Copy the red line from the console, and cover private details",
+      "Severity’s how much it hurts. Give a number, and let the owner choose what’s first",
+      "Retest with the same steps, on the same phone, at the same hour. Then look next door",
+      "It only breaks at night? Ask which time zone it’s using"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. “It’s broken” isn’t a report. Steps, expected and actual are. Write down the phone, the browser, the time and the place. Test the thing that makes the money first. Then be difficult. Copy the red line from the console, and cover private details. Severity’s how much it hurts. Give a number, and let the owner choose what’s first. Retest with the same steps, on the same phone, at the same hour. Then look next door. It only breaks at night? Ask which time zone it’s using.",
+   "kicker": "Wrap-Up"
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "web-tech-12-testing",
+    "title": "Catch the Bug at Night Owl",
+    "note": "7 graded tasks"
+   },
+   "title": "Practical: Catch the Bug at Night Owl",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At Night Owl Bakery, a practice company, you’ll do 7 graded tasks:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Turn a worried message into a report",
+      "Read error lines, and decide how bad each bug is",
+      "Hunt for the one thing that’s different, and retest a fix"
+     ]
+    }
+   ],
+   "notes": "Your turn. In the Skills Lab, you're testing for Night Owl Bakery. You'll turn a worried message into a proper report. You'll read some error lines, and decide how bad things are. You'll hunt for the one thing that's different, and you'll write to Sveta. Everything in there is made up, so you can break it as much as you like.",
+   "part": "Practicals and Knowledge Check"
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for Web & Tech Tools 12: Testing & Bug Reports. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 12",
+   "title": "Twice as Many!",
+   "place": "Minnesota · Tuesday, November 9, 7:10 AM",
+   "art": {
+    "who": "bram",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The evening orders come back. Nine a night, and then eleven. Coco frames the bug report."
+    },
+    {
+     "type": "p",
+     "text": "And one Tuesday in November, Bram’s dancing. “Eighty-four orders! It’s DOUBLED!” Coco looks at the till. It says 42."
+    }
+   ],
+   "notes": "Well done. So the evening orders come back. That night there are nine, and on Friday there are eleven. And Coco's printed out the bug report, and she's put it in a frame, next to the coffee machine. And then it's November. And Mia calls on a Tuesday morning, and there's music, and it's Bram. And he's dancing. He's got the report open on the laptop, and there's a line on it that goes straight up. And he says, eighty four orders, yesterday! It's doubled! In one night! I've ordered more flour! And Coco's standing at the till, and she isn't dancing. She says, Bram. We made forty two. And they both look at the screen. So where are the other forty two? That's the next lesson.",
+   "say": [
+    {
+     "who": "bram",
+     "text": "Eighty-four! It’s DOUBLED! I’ve ordered more flour!"
+    }
+   ]
+  }
+ ]
+}

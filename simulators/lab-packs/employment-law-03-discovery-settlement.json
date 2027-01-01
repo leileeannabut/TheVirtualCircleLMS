@@ -1,0 +1,262 @@
+{
+ "title": "Frosty Loop’s Box",
+ "skill": "Document logs, 30-day clocks, privilege logs, deposition folders, and settlement sums",
+ "minutes": 30,
+ "brief": "It’s October 2028. Emmett Dray’s case against Frosty Loop is in federal court. The company’s sent its papers, numbered FROST-000001 to 000640. Mediation’s next week. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "spot",
+   "title": "Log the box",
+   "prompt": "Look at the log. Mark every line that needs a question.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "FROST-000001 to 000210: time records, 2025 to 2027",
+     "bad": false,
+     "why": "Complete. Lovely."
+    },
+    {
+     "text": "FROST-000211 to 000219: missing. It jumps to 000220",
+     "bad": true,
+     "why": "A gap of nine pages. Ask, in writing."
+    },
+    {
+     "text": "FROST-000301: email, Loomis to dispatch, “See attached list”. No attachment",
+     "bad": true,
+     "why": "Half of a family."
+    },
+    {
+     "text": "FROST-000410: freezer door log, June 2025 to June 2027",
+     "bad": false,
+     "why": "Tag it. It shows who was there at 5 AM."
+    },
+    {
+     "text": "FROST-000555: email, “Re: the old man.” It starts: “Agreed. Do it Friday.”",
+     "bad": true,
+     "why": "Agreed to WHAT? The first email’s missing."
+    },
+    {
+     "text": "FROST-000600: a flyer for pistachio week",
+     "bad": false,
+     "why": "Delicious, and not important."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Count the 30 days",
+   "prompt": "These came for Emmett. Use month and day, like August 5.",
+   "points": 14,
+   "source": {
+    "title": "Served on September 25, 2028",
+    "text": "1) Interrogatories (18)\n2) Requests for admission (12)\n3) Requests for documents (9)\n\nEach is due 30 days after it’s served.\nSeptember has 30 days."
+   },
+   "fields": [
+    {
+     "label": "When are they all due?",
+     "kind": "text",
+     "accept": [
+      "October 25",
+      "10/25",
+      "Oct 25",
+      "October 25, 2028"
+     ],
+     "why": "September 26 is day 1."
+    },
+    {
+     "label": "Which one counts as “yes” if nobody answers? (its number, 1, 2 or 3)",
+     "kind": "number",
+     "accept": [
+      "2"
+     ],
+     "why": "Requests for admission. They go first."
+    },
+    {
+     "label": "How many questions in the interrogatories?",
+     "kind": "number",
+     "accept": [
+      "18"
+     ],
+     "why": "The usual limit’s 25."
+    },
+    {
+     "label": "Who swears that the answers are true? (first name)",
+     "kind": "text",
+     "accept": [
+      "Emmett",
+      "Emmett Dray"
+     ],
+     "why": "Not you, and not the attorney."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Read what they won’t show you",
+   "prompt": "Here’s their privilege log. Mark the lines that the attorney should question.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "No. 1: June 14, Loomis to P. Hargrove, lawyer: asks for advice",
+     "bad": false,
+     "why": "A client, a lawyer, and advice."
+    },
+    {
+     "text": "No. 2: June 9, Loomis to the dispatcher: “Re: the old man”",
+     "bad": true,
+     "why": "No lawyer. And it’s two days before he was fired."
+    },
+    {
+     "text": "No. 3: June 16, P. Hargrove to Loomis: advice",
+     "bad": false,
+     "why": "That’s what privilege is for."
+    },
+    {
+     "text": "No. 4: no date, “Memo, confidential”",
+     "bad": true,
+     "why": "No date, no names, and “confidential” isn’t a reason."
+    },
+    {
+     "text": "No. 5: July 1, P. Hargrove’s notes for the case",
+     "bad": false,
+     "why": "A lawyer’s own notes are usually protected."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "The folder for Mr. Loomis",
+   "prompt": "His deposition’s on Thursday. Put the work in order.",
+   "points": 12,
+   "steps": [
+    "List the topics that the attorney wants to cover",
+    "Find the paper for each topic, and its page number",
+    "The attorney writes the questions, and picks the exhibits",
+    "Make four copies, and test the screen",
+    "Confirm the reporter, the room and the time, again",
+    "Afterwards: page, line and his words, on one page"
+   ],
+   "why": "Topics first. Then the paper follows."
+  },
+  {
+   "type": "fields",
+   "title": "Emmett’s sum",
+   "prompt": "Work it out, and take off what you should.",
+   "points": 16,
+   "source": {
+    "title": "What the papers show",
+    "text": "Unpaid overtime, 2 years: $11,250. The law can add the same again.\nLost pay: 60 weeks × $800.\nNew job: 30 weeks × $500."
+   },
+   "fields": [
+    {
+     "label": "Overtime, doubled",
+     "kind": "money",
+     "accept": [
+      "22500",
+      "$22,500",
+      "22,500"
+     ],
+     "why": "11,250 × 2."
+    },
+    {
+     "label": "Lost pay, before you take off the new job",
+     "kind": "money",
+     "accept": [
+      "48000",
+      "$48,000",
+      "48,000"
+     ],
+     "why": "60 × 800."
+    },
+    {
+     "label": "The new job’s pay",
+     "kind": "money",
+     "accept": [
+      "15000",
+      "$15,000",
+      "15,000"
+     ],
+     "why": "It comes off."
+    },
+    {
+     "label": "The total",
+     "kind": "money",
+     "accept": [
+      "55500",
+      "$55,500",
+      "55,500"
+     ],
+     "why": "22,500 + 48,000 − 15,000."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The paper to sign",
+   "prompt": "Emmett’s 59. Before there was any case, Frosty Loop’s first severance paper asked him to give up his age claims, and gave him 10 days. What do you tell the attorney?",
+   "points": 12,
+   "options": [
+    {
+     "text": "That $2,000 was a mean offer.",
+     "best": false,
+     "feedback": "It may be. That isn’t the thing to flag."
+    },
+    {
+     "text": "That he’s over 40, it gave up age claims, and it gave him 10 days, and not 21.",
+     "best": true,
+     "feedback": "And was there a 7-day right to change his mind? Look for that line too."
+    },
+    {
+     "text": "Nothing, as he didn’t sign it.",
+     "best": false,
+     "feedback": "It’s still part of the story. It goes on the timeline."
+    },
+    {
+     "text": "That the paper’s illegal, so he’s won.",
+     "best": false,
+     "feedback": "You flag the fact. The attorney says what it means."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "One page for the morning",
+   "prompt": "Write to Ms. Lockhart for the mediation. Say what’s missing: the first email to FROST-000555, and that number 2 on their log may be it, with no lawyer on it. Give the total, $55,500, and say that the new job’s been taken off. Say what Emmett wants. And say what’s due on October 25.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "The missing email, with its numbers",
+     "points": 8,
+     "keywords": [
+      "555",
+      "number 2",
+      "lawyer",
+      "log"
+     ]
+    },
+    {
+     "criterion": "The total, with the new job taken off",
+     "points": 6,
+     "keywords": [
+      "55,500",
+      "new job",
+      "15,000"
+     ]
+    },
+    {
+     "criterion": "What he wants, and the next deadline",
+     "points": 6,
+     "keywords": [
+      "wants",
+      "october 25",
+      "reference",
+      "admission"
+     ]
+    }
+   ],
+   "model": "Hi Ms. Lockhart, for the mediation. 1) FROST-000555 says, “Agreed. Do it Friday,” and the email that it answers isn’t in the box. Number 2 on their privilege log may be it: June 9, Loomis to the dispatcher, and there’s no lawyer on it. Could you ask for it before Tuesday? 2) The papers show $55,500: $22,500 for overtime, and $33,000 in lost pay, with $15,000 from his new job taken off. 3) Emmett wants a good reference, and he’d like the other drivers to be paid for loading. 4) Our answers are due on October 25. The admissions come first, and he’s coming in on Thursday to do them with me. Mia"
+  }
+ ],
+ "lesson": "employment-law-03-discovery-settlement",
+ "pass": 80
+}

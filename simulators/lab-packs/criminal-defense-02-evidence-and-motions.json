@@ -1,0 +1,239 @@
+{
+ "title": "The Box of Evidence",
+ "skill": "Discovery logs, timelines, deadlines and requests",
+ "minutes": 20,
+ "brief": "You’re the assistant at Thorne Defense. The client is Lucas, and it’s about some headphones from a shop. Everything here is made up. Ms. Thorne signs and sends. You don’t.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Read the dispatch page",
+   "prompt": "What does it tell you?",
+   "points": 16,
+   "source": {
+    "title": "Dispatch log",
+    "text": "Feb 18, 2028    Call 0218-207\n20:31  Call received. Shop manager, Park Street\n20:33  Sent: Unit 3 (Dunn #350)\n20:40  Unit 3 arrives\n20:44  Unit 11 arrives (Hart #377)\n20:59  Unit 11 leaves\n21:15  Unit 3: one person to jail"
+   },
+   "fields": [
+    {
+     "label": "How many officers went to the shop?",
+     "kind": "number",
+     "accept": [
+      "2",
+      "two"
+     ],
+     "why": "Dunn, and then Hart."
+    },
+    {
+     "label": "The police report only names Officer Dunn. Which officer is missing from it?",
+     "kind": "text",
+     "accept": [
+      "hart",
+      "officer hart",
+      "#377",
+      "377"
+     ],
+     "why": "Hart was there for 15 minutes."
+    },
+    {
+     "label": "How many minutes was Unit 11 there?",
+     "kind": "number",
+     "accept": [
+      "15"
+     ],
+     "why": "From 20:44 to 20:59."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Which motion?",
+   "prompt": "What’s each motion for?",
+   "points": 14,
+   "buckets": [
+    "Compel",
+    "Suppress",
+    "Continue"
+   ],
+   "items": [
+    {
+     "text": "They still haven’t sent the shop’s video",
+     "bucket": 0,
+     "why": "Make them hand it over."
+    },
+    {
+     "text": "He asked for an attorney, and they kept asking questions",
+     "bucket": 1,
+     "why": "Don’t let them use what he said."
+    },
+    {
+     "text": "Our only witness is having a baby that week",
+     "bucket": 2,
+     "why": "We need a later date."
+    },
+    {
+     "text": "They opened his bag, and there wasn’t a warrant",
+     "bucket": 1,
+     "why": "The attorney will look at how they got it."
+    },
+    {
+     "text": "We asked twice for page 6",
+     "bucket": 0,
+     "why": "You’ve got proof that you asked."
+    },
+    {
+     "text": "The lab needs three more weeks",
+     "bucket": 2,
+     "why": "The results won’t be ready."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "What’s it for?",
+   "prompt": "Match each thing to its job.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Discovery log",
+     "right": "One row and one number for each thing"
+    },
+    {
+     "left": "Timeline",
+     "right": "Every source on one clock"
+    },
+    {
+     "left": "Certificate of service",
+     "right": "Who got a copy, how, and when"
+    },
+    {
+     "left": "Protective order",
+     "right": "The judge says who may see what"
+    },
+    {
+     "left": "Docket",
+     "right": "The court’s list of what’s happened"
+    }
+   ],
+   "why": "You’ll use all five in every case."
+  },
+  {
+   "type": "order",
+   "title": "Something’s missing",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Log what came",
+    "List what should be there, and isn’t",
+    "Draft a numbered request for the attorney",
+    "Diary the date, and send a polite reminder",
+    "Help with a motion to compel, with proof of both"
+   ],
+   "why": "Each step needs proof of the one before."
+  },
+  {
+   "type": "spot",
+   "title": "What’s wrong with these notes?",
+   "prompt": "Mark the lines that need to be fixed.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "“03:12 Man in gray coat picks up box”",
+     "bad": false,
+     "why": "It’s what you can see, and when."
+    },
+    {
+     "text": "“04:00 Lucas looks guilty”",
+     "bad": true,
+     "why": "That’s an opinion."
+    },
+    {
+     "text": "“05:20 Voice: ‘is this [can’t hear]?’”",
+     "bad": false,
+     "why": "You didn’t guess."
+    },
+    {
+     "text": "“He obviously meant to pay”",
+     "bad": true,
+     "why": "You don’t know that. And there’s no time."
+    },
+    {
+     "text": "“06:45 Sound stops for 9 seconds”",
+     "bad": false,
+     "why": "That’s very useful."
+    },
+    {
+     "text": "“Somewhere near the end, the officer’s rude”",
+     "bad": true,
+     "why": "Where? And what did he say?"
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "It’s in the wrong inbox",
+   "prompt": "By mistake, the prosecutor’s office has sent you a page marked “Privileged: for prosecutors only”. What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Stop reading, and tell Ms. Thorne straight away",
+     "best": true,
+     "feedback": "There are rules about this, and she’ll know what to do."
+    },
+    {
+     "text": "Read it quickly, and then tell her",
+     "best": false,
+     "feedback": "Now you’ve read it, and that can cause real trouble."
+    },
+    {
+     "text": "Delete it, and say nothing",
+     "best": false,
+     "feedback": "She has to know that it came."
+    },
+    {
+     "text": "Log it with the rest",
+     "best": false,
+     "feedback": "It isn’t evidence. It’s a mistake."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Ask for what’s missing",
+   "prompt": "Draft the request to the prosecutor, for Ms. Thorne to sign. You’ve logged Nos. 001–014. You can’t find page 6 of the manager’s statement, or Officer Hart’s body video from February 18. Ask for an answer by March 24, even if the answer’s that they don’t exist.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says what you have, and what’s missing",
+     "points": 8,
+     "keywords": [
+      "001",
+      "page 6",
+      "hart",
+      "video"
+     ]
+    },
+    {
+     "criterion": "Gives the date, and the day of the event",
+     "points": 6,
+     "keywords": [
+      "march 24",
+      "february 18"
+     ]
+    },
+    {
+     "criterion": "Asks for an answer either way, politely",
+     "points": 6,
+     "keywords": [
+      "exist",
+      "could you",
+      "please",
+      "thank"
+     ]
+    }
+   ],
+   "model": "Re: State v. Becker. Thank you for your discovery. We’ve logged Nos. 001–014. We can’t find two things. 1. Page 6 of the manager’s statement. 2. The body video from Officer Hart, #377, who was at the shop on February 18 from 8:44 to 8:59 PM. Could you please send these by March 24, or tell us in writing that they don’t exist? Thank you. Draft for Ms. Thorne’s signature."
+  }
+ ],
+ "lesson": "criminal-defense-02-evidence-and-motions",
+ "pass": 80
+}

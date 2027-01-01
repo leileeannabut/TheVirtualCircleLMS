@@ -1,0 +1,240 @@
+{
+ "title": "The First Weekend",
+ "skill": "First calls, booking pages, bail folders and private talks",
+ "minutes": 20,
+ "brief": "You’re the assistant at Thorne Defense, in Fairmont County. Ms. Thorne’s the attorney, and Ruben’s the investigator. Everything here is made up. You don’t give legal advice.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Read the booking page",
+   "prompt": "Pull out what the attorney needs.",
+   "points": 16,
+   "source": {
+    "title": "County jail, public page",
+    "text": "Name: BECKER, LUCAS J.   DOB: 09/30/1999\nBooking no.: 28-00532   Booked: 02/18/2028 21:15\nAgency: County Sheriff\nCharge: Theft under $500 (M)   Bond: see judge\nNext court: 02/22/2028 08:30, Dept. 2, Arraignment"
+   },
+   "fields": [
+    {
+     "label": "What’s the booking number?",
+     "kind": "text",
+     "accept": [
+      "28-00532",
+      "2800532"
+     ],
+     "why": "Every call to the jail starts with it."
+    },
+    {
+     "label": "Is it a felony or a misdemeanor?",
+     "kind": "text",
+     "accept": [
+      "misdemeanor",
+      "a misdemeanor",
+      "M"
+     ],
+     "why": "The (M) tells you."
+    },
+    {
+     "label": "Which department is the hearing in?",
+     "kind": "number",
+     "accept": [
+      "2"
+     ],
+     "why": "And check it again that morning."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Ask, or don’t ask?",
+   "prompt": "His sister’s on the phone. Put each question in the right place.",
+   "points": 14,
+   "buckets": [
+    "Ask it",
+    "Leave it for the attorney"
+   ],
+   "items": [
+    {
+     "text": "“What’s his full name and date of birth?”",
+     "bucket": 0,
+     "why": "You need it to find him."
+    },
+    {
+     "text": "“What happened at the shop?”",
+     "bucket": 1,
+     "why": "Her answer may not be private."
+    },
+    {
+     "text": "“Does he need any medicine?”",
+     "bucket": 0,
+     "why": "That can’t wait."
+    },
+    {
+     "text": "“Did he tell you that he did it?”",
+     "bucket": 1,
+     "why": "Never. And she could be a witness."
+    },
+    {
+     "text": "“Which police force took him, and where?”",
+     "bucket": 0,
+     "why": "It tells you which jail to call."
+    },
+    {
+     "text": "“Who else was with him?”",
+     "bucket": 1,
+     "why": "That’s about the facts of the case."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Words in the room",
+   "prompt": "Match each word to its meaning.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Booking",
+     "right": "Photo, fingerprints, and a number"
+    },
+    {
+     "left": "Arraignment",
+     "right": "He hears the charge, and a plea’s entered"
+    },
+    {
+     "left": "Own recognizance",
+     "right": "A promise to come back, with no money"
+    },
+    {
+     "left": "Docket",
+     "right": "The court’s list of everything in the case"
+    },
+    {
+     "left": "Conditions",
+     "right": "Rules that he has to follow while he’s out"
+    }
+   ],
+   "why": "The names can be different in your state."
+  },
+  {
+   "type": "order",
+   "title": "The first weekend",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Fill in the first call sheet, and tell the attorney",
+    "Find him, and copy the booking number",
+    "Tell the jail nurse about his medicine",
+    "Book a confidential legal visit",
+    "Check the hearing again that morning, and then note the result"
+   ],
+   "why": "Each step makes the next one possible."
+  },
+  {
+   "type": "spot",
+   "title": "Private, or not?",
+   "prompt": "Mark every line that a prosecutor might be able to hear or read.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "A call from jail to his girlfriend",
+     "bad": true,
+     "why": "Recorded, nearly everywhere."
+    },
+    {
+     "text": "A talk with Ms. Thorne, alone in the legal room",
+     "bad": false,
+     "why": "That’s what the room’s for."
+    },
+    {
+     "text": "A message on the jail’s tablet: “hide my phone”",
+     "bad": true,
+     "why": "It can be read. And it’s asking for something terrible."
+    },
+    {
+     "text": "A letter from the firm, marked Legal Mail",
+     "bad": false,
+     "why": "They can check it for objects, in front of him."
+    },
+    {
+     "text": "A three-way call with his attorney and his cousin",
+     "bad": true,
+     "why": "There’s a third person, and maybe a recording."
+    },
+    {
+     "text": "His post: “they’ve got nothing on me lol”",
+     "bad": true,
+     "why": "Anybody can read it. So will they."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Which letter helps?",
+   "prompt": "Four people have written for the bail folder. Which letter’s the strongest?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“I’ve been his manager for three years. I know about the charge. He’s been late once. His job’s waiting. 555-0127.”",
+     "best": true,
+     "feedback": "Who, how long, what she’s seen herself, and a number."
+    },
+    {
+     "text": "“He didn’t do it, and the police should be ashamed.”",
+     "best": false,
+     "feedback": "It’s about the case, and the writer wasn’t there."
+    },
+    {
+     "text": "“Dario is amazing!!! Free him!!!”",
+     "best": false,
+     "feedback": "It’s kind. It doesn’t tell the judge anything."
+    },
+    {
+     "text": "“I don’t know why he’s in trouble, but he’s always polite.”",
+     "best": false,
+     "feedback": "The writer doesn’t know about the charge, so it’s weak."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write to his sister",
+   "prompt": "Lucas is in jail. His sister Jo is calling him tonight. Write to her. Give her the hearing: Tuesday at 8:30, Department 2. Tell her that calls are recorded, and not to talk about what happened. Tell her what she can say, and when you’ll call her next.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Gives the hearing and your next call",
+     "points": 7,
+     "keywords": [
+      "tuesday",
+      "8:30",
+      "department 2",
+      "i’ll call",
+      "i'll call"
+     ]
+    },
+    {
+     "criterion": "Warns her about the recorded calls",
+     "points": 7,
+     "keywords": [
+      "record",
+      "what happened",
+      "don’t talk",
+      "don't talk",
+      "case"
+     ]
+    },
+    {
+     "criterion": "Says what she can talk about, kindly",
+     "points": 6,
+     "keywords": [
+      "love",
+      "eating",
+      "safe"
+     ]
+    }
+   ],
+   "model": "Hi Jo, Lucas is safe, and we know where he is. His hearing is on Tuesday at 8:30, in Department 2. When he calls tonight, please remember that the calls are recorded. So please don’t talk about what happened, or about the case at all. But do talk to him. Tell him that you love him, and ask if he’s eating. Ms. Thorne’s seeing him tomorrow, in private, and he can tell her everything then. I’ll call you tomorrow at 5:00, even if there’s no news. Mia"
+  }
+ ],
+ "lesson": "criminal-defense-01-first-call",
+ "pass": 80
+}

@@ -1,0 +1,292 @@
+{
+ "title": "Look After the Sponsor",
+ "skill": "Numbers, clips, ads, codes and reports",
+ "minutes": 25,
+ "brief": "You manage “Give Me a Minute”, a podcast from a clock shop in Vermont. The new sponsor’s Ridge & Co., and they make wool socks. Everything here is made up.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Read the numbers",
+   "prompt": "Here are the first 7 days of five episodes. Fill in what they say.",
+   "points": 12,
+   "source": {
+    "title": "First 7 days",
+    "text": "Ep 20: 1,600\nEp 21: 1,660\nEp 22: 2,300 (guest: a weatherman from TV)\nEp 23: 1,720\nEp 24: 1,780\nStill listening at the end: 81%"
+   },
+   "fields": [
+    {
+     "label": "Which episode’s the spike?",
+     "kind": "number",
+     "accept": [
+      "22"
+     ],
+     "why": "He told everybody, on TV."
+    },
+    {
+     "label": "Without the spike, how many more downloads are there each time?",
+     "kind": "number",
+     "accept": [
+      "60"
+     ],
+     "why": "1,600, 1,660, 1,720, 1,780."
+    },
+    {
+     "label": "Is the show growing? (yes or no)",
+     "kind": "text",
+     "accept": [
+      "yes",
+      "Yes",
+      "y"
+     ],
+     "why": "Slowly, and every week. That’s the good kind."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Choose the clip",
+   "prompt": "Four moments from the weatherman’s episode. Which one do you post?",
+   "points": 10,
+   "options": [
+    {
+     "text": "“I told the whole state that it’d be sunny. And it was my daughter’s wedding.”",
+     "best": true,
+     "feedback": "And then what?"
+    },
+    {
+     "text": "“Hello, and welcome back to ‘Give Me a Minute’”",
+     "best": false,
+     "feedback": "It’s the door."
+    },
+    {
+     "text": "“I studied weather for four years, and then I did two more”",
+     "best": false,
+     "feedback": "It’s true. And nobody shares it."
+    },
+    {
+     "text": "“So, as I was saying before, about the other thing”",
+     "best": false,
+     "feedback": "What other thing?"
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "What’s it worth?",
+   "prompt": "Work out the ad for the socks. The prices are made up.",
+   "points": 14,
+   "source": {
+    "title": "Ad order: Ridge & Co.",
+    "text": "Episodes: 4\nDownloads for each, in 30 days: 2,500\nPrice for each thousand (CPM): $24\nSocks: $20 a pair\nCode: 15% off"
+   },
+   "fields": [
+    {
+     "label": "How much is one ad, in dollars?",
+     "kind": "number",
+     "accept": [
+      "60"
+     ],
+     "why": "2.5 × $24."
+    },
+    {
+     "label": "How much are all four?",
+     "kind": "number",
+     "accept": [
+      "240"
+     ],
+     "why": "4 × $60."
+    },
+    {
+     "label": "How many dollars does a customer save on one pair?",
+     "kind": "number",
+     "accept": [
+      "3"
+     ],
+     "why": "15% of $20."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the ad",
+   "prompt": "Here’s the ad that the sponsor’s sent. Mark every line that needs fixing.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "“This is an ad, and it’s for Ridge socks.”",
+     "bad": false,
+     "why": "Clear, and first."
+    },
+    {
+     "text": "“I’ve worn them every day for ten years.”",
+     "bad": true,
+     "why": "She got them on Thursday."
+    },
+    {
+     "text": "“Our cellar’s very cold. And on Friday, I had warm feet.”",
+     "bad": false,
+     "why": "It’s small, and it’s true."
+    },
+    {
+     "text": "“They cure bad knees.”",
+     "bad": true,
+     "why": "That’s a promise about health. They need proof, and the attorney."
+    },
+    {
+     "text": "“Use the code W4RM15.”",
+     "bad": true,
+     "why": "How would you spell that, in a car?"
+    },
+    {
+     "text": "“It’s in the show notes, too.”",
+     "bad": false,
+     "why": "Good."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Would ears spell it?",
+   "prompt": "Somebody hears each code once, in a car. What happens?",
+   "points": 12,
+   "buckets": [
+    "They’ll get it right",
+    "They’ll get it wrong"
+   ],
+   "items": [
+    {
+     "text": "WOOL",
+     "bucket": 0,
+     "why": "One word. Everybody spells it the same."
+    },
+    {
+     "text": "2WARM",
+     "bucket": 1,
+     "why": "To? Too? Two?"
+    },
+    {
+     "text": "SHEEP",
+     "bucket": 0,
+     "why": "Good. And they’ll smile."
+    },
+    {
+     "text": "KOZY",
+     "bucket": 1,
+     "why": "They’ll type COZY."
+    },
+    {
+     "text": "SAVE15",
+     "bucket": 1,
+     "why": "Fifteen, in letters?"
+    },
+    {
+     "text": "WINTER",
+     "bucket": 0,
+     "why": "Good."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Before the first ad",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "The ad order’s signed",
+    "The socks arrive, and Augusta wears them",
+    "The words are written, and the sponsor checks them",
+    "A stranger hears the code, and types it",
+    "Augusta records the ad",
+    "The ad goes out, and you look at the numbers after a week"
+   ],
+   "why": "She wears them before she says so. And the stranger comes before the recording."
+  },
+  {
+   "type": "fields",
+   "title": "Find the real result",
+   "prompt": "The first report says, “WOOL used 52 times.” But there’s more. Read all of it.",
+   "points": 14,
+   "source": {
+    "title": "From the sponsor’s shop",
+    "text": "Code WOOL: used 52 times\nCode WOOLS: tried 9 times, not valid\nCode WOOL15: tried 14 times, not valid\nAll of those customers bought one pair anyway\nPairs sold in the 4 weeks: 190\nPairs usually sold in 4 weeks: 110"
+   },
+   "fields": [
+    {
+     "label": "How many customers tried our code, or nearly did?",
+     "kind": "number",
+     "accept": [
+      "75"
+     ],
+     "why": "52 + 9 + 14."
+    },
+    {
+     "label": "How many more pairs than usual were sold?",
+     "kind": "number",
+     "accept": [
+      "80"
+     ],
+     "why": "190 − 110."
+    },
+    {
+     "label": "Are the two numbers close? (yes or no)",
+     "kind": "text",
+     "accept": [
+      "yes",
+      "Yes",
+      "y"
+     ],
+     "why": "75 and 80. Two ways of counting, and nearly the same answer."
+    },
+    {
+     "label": "How many customers should still get their discount?",
+     "kind": "number",
+     "accept": [
+      "23"
+     ],
+     "why": "9 + 14. They did what we asked."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write the report",
+   "prompt": "Write to Ridge & Co. Say how many customers came from the show. Say what went wrong. Say what you’d like them to change. And ask if they’d like to go on in the fall.",
+   "points": 12,
+   "rubric": [
+    {
+     "criterion": "Says how many",
+     "points": 3,
+     "keywords": [
+      "75"
+     ]
+    },
+    {
+     "criterion": "Says what went wrong",
+     "points": 3,
+     "keywords": [
+      "valid",
+      "wools"
+     ]
+    },
+    {
+     "criterion": "Says what to change",
+     "points": 3,
+     "keywords": [
+      "wool15",
+      "work"
+     ]
+    },
+    {
+     "criterion": "Asks about the fall",
+     "points": 3,
+     "keywords": [
+      "fall"
+     ]
+    }
+   ],
+   "model": "Hi, here’s how the four ads did. 75 of your customers came from the show: 52 used the code WOOL, and 23 more typed WOOLS or WOOL15. Your shop told them that it wasn’t valid, and they bought the socks anyway. Could you make WOOLS and WOOL15 work, too, and send those 23 people their 15%? You sold 80 more pairs than usual, so the two numbers fit. Would you like to go on in the fall? The cellar’s even colder then. Mia, for Augusta Tuttle"
+  }
+ ],
+ "lesson": "podcast-management-03-growth-sponsors-reports",
+ "pass": 80
+}

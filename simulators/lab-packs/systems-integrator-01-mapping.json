@@ -1,0 +1,243 @@
+{
+ "title": "Draw Bramble’s Map",
+ "skill": "Listing tools, mapping an order, finding gaps, and choosing a source of truth",
+ "minutes": 20,
+ "brief": "You’re the systems integrator for Bramble Event Rentals in Vermont. Hattie’s the owner, Odalys does sales and bookings, and Viggo runs the warehouse. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "What kind of tool is it?",
+   "prompt": "Hattie, Odalys and Viggo have told you what they use. Put each one where it belongs.",
+   "points": 14,
+   "buckets": [
+    "Customers and bookings",
+    "Stock and trucks",
+    "Money"
+   ],
+   "items": [
+    {
+     "text": "The booking calendar, with names and dates",
+     "bucket": 0,
+     "why": "Who wants what, and when."
+    },
+    {
+     "text": "Viggo’s sheet of tents, tables and chairs",
+     "bucket": 1,
+     "why": "It’s what they’ve got, and where it is."
+    },
+    {
+     "text": "The whiteboard with the truck routes",
+     "bucket": 1,
+     "why": "It’s a system. Without it, nobody knows where the trucks go."
+    },
+    {
+     "text": "The program that makes invoices",
+     "bucket": 2,
+     "why": "It’s what’s owed, and what’s been paid."
+    },
+    {
+     "text": "Odalys’s list of people who’ve asked for a price",
+     "bucket": 0,
+     "why": "They’re customers. They just haven’t booked yet."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Follow the order",
+   "prompt": "Odalys tells you about one order for 40 chairs. Put it in the order that it happened.",
+   "points": 12,
+   "steps": [
+    "The customer calls, and Odalys writes a sticky note",
+    "Odalys types it into bookings, and emails Viggo",
+    "Viggo types it into the warehouse sheet",
+    "Viggo writes the truck on the whiteboard",
+    "The chairs are delivered",
+    "Hattie types the invoice into accounts"
+   ],
+   "why": "Ask, “And then what?” until it’s paid."
+  },
+  {
+   "type": "fields",
+   "title": "Count the typing",
+   "prompt": "Read your notes, and work out what the typing costs.",
+   "points": 16,
+   "source": {
+    "title": "Your notes, Wednesday",
+    "text": "New orders in a week: 30\nEach order is typed in: bookings, warehouse sheet, whiteboard, accounts\nTime for each typing: about 6 minutes\nPhone number in the warehouse sheet: copied from last year’s sheet"
+   },
+   "fields": [
+    {
+     "label": "How many times is each order typed?",
+     "kind": "number",
+     "accept": [
+      "4"
+     ],
+     "why": "Bookings, sheet, whiteboard, accounts."
+    },
+    {
+     "label": "Minutes of typing for one order",
+     "kind": "number",
+     "accept": [
+      "24"
+     ],
+     "why": "4 × 6."
+    },
+    {
+     "label": "Hours of typing in a week",
+     "kind": "number",
+     "accept": [
+      "12"
+     ],
+     "why": "24 × 30 is 720 minutes, and that’s 12 hours."
+    },
+    {
+     "label": "Where does the warehouse’s phone number come from?",
+     "kind": "text",
+     "accept": [
+      "last year's sheet",
+      "last year’s sheet",
+      "last year",
+      "last years sheet",
+      "the sheet from last year"
+     ],
+     "why": "It isn’t from bookings. That’s a gap."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Find the gaps",
+   "prompt": "Here’s what people told you. Mark every line that shows a gap.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "“The customer’s booking goes into the calendar while they’re on the phone.”",
+     "bad": false,
+     "why": "Typed once, at the start. That’s good."
+    },
+    {
+     "text": "“I just take the phone number from last year. It’s quicker.”",
+     "bad": true,
+     "why": "There’s the word “just”. It’s an old copy."
+    },
+    {
+     "text": "“If you want to know about the big tent, ask Viggo. It’s in his head.”",
+     "bad": true,
+     "why": "One person knows. What if he’s away?"
+    },
+    {
+     "text": "“I print the email, and then I type it in again.”",
+     "bad": true,
+     "why": "The same thing, typed twice."
+    },
+    {
+     "text": "“When an invoice is paid, the program marks it by itself.”",
+     "bad": false,
+     "why": "Nobody has to type it."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "An app with little trucks",
+   "prompt": "Hattie says, “I want an app with little trucks that move.” You ask what it would do for her. She says, “I’d know that Viggo’s got every order.” What do you write down?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Needs: an app with moving trucks",
+     "best": false,
+     "feedback": "That’s one answer. It isn’t the need."
+    },
+    {
+     "text": "Needs: better communication",
+     "best": false,
+     "feedback": "How would you test that?"
+    },
+    {
+     "text": "Needs: every order reaches the warehouse list within 5 minutes, and Hattie can see it",
+     "best": true,
+     "feedback": "It’s what hurts, and you can test it."
+    },
+    {
+     "text": "Needs: to trust Viggo more",
+     "best": false,
+     "feedback": "It isn’t about Viggo. It’s about an email that can get lost."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Give it a home",
+   "prompt": "Match each fact to the system that should be its home at Bramble.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "A customer’s phone number",
+     "right": "Bookings"
+    },
+    {
+     "left": "How many chairs are broken",
+     "right": "The warehouse sheet"
+    },
+    {
+     "left": "If the bill’s been paid",
+     "right": "Accounts"
+    },
+    {
+     "left": "The signed contract",
+     "right": "The files folder"
+    },
+    {
+     "left": "Which truck goes where today",
+     "right": "The delivery plan"
+    }
+   ],
+   "why": "Each fact has one home. The home’s where the person who knows it works."
+  },
+  {
+   "type": "write",
+   "title": "Tell Hattie what you found",
+   "prompt": "Write a short note to Hattie. Say what you found (each order’s typed 4 times, about 12 hours a week), what caused the problem on June 19 (three phone numbers, and no one home for them), and what you suggest first (phone numbers live in bookings). Don’t blame anybody.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says what you found, with a number",
+     "points": 7,
+     "keywords": [
+      "4 times",
+      "four times",
+      "12 hours",
+      "twelve hours"
+     ]
+    },
+    {
+     "criterion": "Says what caused it, without blame",
+     "points": 6,
+     "keywords": [
+      "three",
+      "phone number",
+      "no one home",
+      "one home",
+      "nobody decided",
+      "decided"
+     ]
+    },
+    {
+     "criterion": "Says what to do first",
+     "points": 7,
+     "keywords": [
+      "bookings",
+      "first",
+      "suggest",
+      "change it",
+      "live in"
+     ]
+    }
+   ],
+   "model": "Hello Hattie, I’ve followed some of your orders from the first call to the payment. Each one’s typed four times, and that’s about 12 hours a week. On June 19, we had three phone numbers for one customer. Everybody had typed carefully, but nobody had decided where a phone number lives. So here’s what I suggest first: phone numbers live in bookings, and if one changes, we change it there. It costs nothing, and we can start today. After that, I’d like to connect bookings to the warehouse list. Mia"
+  }
+ ],
+ "lesson": "systems-integrator-01-mapping",
+ "pass": 80
+}

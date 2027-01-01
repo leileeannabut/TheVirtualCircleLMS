@@ -1,0 +1,235 @@
+{
+ "title": "Look After Night Owl’s Front Desk",
+ "skill": "Cloudflare DNS, encryption modes, access, cache and purging",
+ "minutes": 20,
+ "brief": "You look after Cloudflare for Night Owl Bakery, in Minnesota. Bram owns the account, and Sveta’s the developer. Everything here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Orange or gray?",
+   "prompt": "Choose the right cloud for each line.",
+   "points": 14,
+   "buckets": [
+    "Orange (proxied)",
+    "Gray (DNS only)"
+   ],
+   "items": [
+    {
+     "text": "nightowl.example: the website",
+     "bucket": 0,
+     "why": "It’s a web page, and it wants the speed and the protection."
+    },
+    {
+     "text": "www: the same website",
+     "bucket": 0,
+     "why": "The same as the one above."
+    },
+    {
+     "text": "mail: the address that the mail server uses",
+     "bucket": 1,
+     "why": "The front desk doesn’t take mail."
+    },
+    {
+     "text": "shop: the shop company says, “DNS only, please”",
+     "bucket": 1,
+     "why": "They asked for it. Write down why."
+    },
+    {
+     "text": "recipes: a small website of our own",
+     "bucket": 0,
+     "why": "It’s a web page, and it’s ours."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Move to Cloudflare",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Save a copy of the old DNS list, and count the lines",
+    "Add the site to Cloudflare, and compare the two lists",
+    "Add the lines that it missed, and check the clouds",
+    "The owner changes the name servers at the registrar",
+    "Wait for “active”, then test the site, the shop and the mail"
+   ],
+   "why": "Count first. Switch second. Then test the mail, too."
+  },
+  {
+   "type": "fields",
+   "title": "Read the notes",
+   "prompt": "A customer sees the old opening hours. You open the page in a private window. Read what came with it.",
+   "points": 16,
+   "source": {
+    "title": "Headers for nightowl.example/hours",
+    "text": "status: 200\ncontent-type: text/html\ncf-cache-status: HIT\nage: 10800\n\nPage saved in WordPress: today, 2:00 PM\nYou’re looking at it: today, 4:00 PM"
+   },
+   "fields": [
+    {
+     "label": "Did you get a copy, or the real page? (copy or real)",
+     "kind": "text",
+     "accept": [
+      "copy",
+      "a copy",
+      "Copy"
+     ],
+     "why": "HIT means that it came from Cloudflare’s copy."
+    },
+    {
+     "label": "How many hours old is it?",
+     "kind": "number",
+     "accept": [
+      "3",
+      "three"
+     ],
+     "why": "10,800 seconds. There are 3,600 in an hour."
+    },
+    {
+     "label": "Was it made before or after you saved the new hours?",
+     "kind": "text",
+     "accept": [
+      "before",
+      "Before"
+     ],
+     "why": "It’s from 1:00 PM. You saved at 2:00. So purge that page."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "What’s the fix?",
+   "prompt": "Match each problem to the best first step.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "“Too many redirects”, and the mode’s Flexible",
+     "right": "Check the certificate, then use Full (strict)"
+    },
+    {
+     "left": "One price is old for strangers",
+     "right": "Purge the pages that show it"
+    },
+    {
+     "left": "A photo’s old on one customer’s phone",
+     "right": "Upload it with a new file name"
+    },
+    {
+     "left": "One nice customer’s blocked",
+     "right": "Look up the ID in the security events"
+    },
+    {
+     "left": "A token’s been pasted in the team chat",
+     "right": "Delete it, and make a new one"
+    }
+   ],
+   "why": "Five problems, five small fixes. Nobody had to turn anything off."
+  },
+  {
+   "type": "spot",
+   "title": "Check the account",
+   "prompt": "Mark every line that needs fixing.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Bram: Super Administrator, two-step on",
+     "bad": false,
+     "why": "It’s his."
+    },
+    {
+     "text": "Coco’s cousin: Administrator, added in June “for one day”",
+     "bad": true,
+     "why": "His day’s over."
+    },
+    {
+     "text": "Encryption mode: Full (strict)",
+     "bad": false,
+     "why": "Both roads are locked."
+    },
+    {
+     "text": "Cache rule: keep all pages for a day, and that includes /checkout",
+     "bad": true,
+     "why": "Never keep a copy of a checkout."
+    },
+    {
+     "text": "Under Attack mode: on, since April 2",
+     "bad": true,
+     "why": "Every customer has been waiting at the door."
+    },
+    {
+     "text": "Mia: Cache Domain Purge role, this website only",
+     "bad": false,
+     "why": "A small key."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Which purge?",
+   "prompt": "You’ve changed the price of rye. It shows on /rye and on the home page. It’s Saturday, 8:15 AM, and it’s the busiest hour. What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Purge /rye and the home page, then check both in a private window.",
+     "best": true,
+     "feedback": "Two small purges, and a stranger’s eyes."
+    },
+    {
+     "text": "Purge everything.",
+     "best": false,
+     "feedback": "It’d work. And the whole site’s slow, in the busiest hour of the week."
+    },
+    {
+     "text": "Wait a day. The copy will run out by itself.",
+     "best": false,
+     "feedback": "And the till and the page won’t agree, all Saturday."
+    },
+    {
+     "text": "Change the price back, and try again.",
+     "best": false,
+     "feedback": "The price is fine. It’s the copy that’s old."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write to a customer",
+   "prompt": "Anna saw $18 on the page, and the checkout asked for $21. She’s cross. Write to her. Say sorry, and say in plain words what happened. Say that she’ll pay $18. And say what to do if she still sees an old page.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says sorry, and explains it in plain words",
+     "points": 7,
+     "keywords": [
+      "sorry",
+      "old copy",
+      "old version",
+      "copy of the page"
+     ]
+    },
+    {
+     "criterion": "Gives her the price that she saw",
+     "points": 7,
+     "keywords": [
+      "$18",
+      "18",
+      "old price",
+      "difference"
+     ]
+    },
+    {
+     "criterion": "Says what to do if the page is still old",
+     "points": 6,
+     "keywords": [
+      "refresh",
+      "reload",
+      "close",
+      "open it again"
+     ]
+    }
+   ],
+   "model": "Hi Anna, I’m sorry about that. The price went up on Tuesday, and for a few hours, our website was still showing some people an old copy of the page. That was our mistake, and not yours. So you’ll pay $18, the price that you saw. I’ve sent you back the other $3, and it should arrive in a few days. If you still see an old page, just close it, and open it again. Enjoy the rolls! Mia"
+  }
+ ],
+ "lesson": "web-tech-04-cloudflare",
+ "pass": 80
+}

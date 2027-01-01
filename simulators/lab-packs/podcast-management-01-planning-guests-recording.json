@@ -1,0 +1,284 @@
+{
+ "title": "Get the Mayor Ready",
+ "skill": "Planning, guests, recording checks and finding a noise",
+ "minutes": 25,
+ "brief": "You manage “Give Me a Minute”, a podcast from a clock shop in Vermont. Mayor Mabel Finch is the next guest. Everything here is made up.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Read the plan",
+   "prompt": "Read the email, and fill in the facts for the booking.",
+   "points": 12,
+   "source": {
+    "title": "Email from the mayor’s office",
+    "text": "The mayor can do Thursday, March 4. She’ll be at a meeting in Denver, Colorado.\nShe’s free at 3 PM, Denver time, for one hour. Denver’s two hours behind Vermont.\nPlease say her name “FINCH, like the bird”.\nShe’d like to talk about the town hall clock. She’d rather not talk about the election."
+   },
+   "fields": [
+    {
+     "label": "What time is it in Vermont?",
+     "kind": "text",
+     "accept": [
+      "5 PM",
+      "5:00 PM",
+      "5pm",
+      "5 pm",
+      "17:00"
+     ],
+     "why": "3 PM, plus two hours."
+    },
+    {
+     "label": "How many minutes has she got?",
+     "kind": "number",
+     "accept": [
+      "60"
+     ],
+     "why": "One hour. So plan for 30, with time for the checks."
+    },
+    {
+     "label": "What won’t you ask about?",
+     "kind": "text",
+     "accept": [
+      "the election",
+      "election",
+      "The election"
+     ],
+     "why": "She asked nicely. So you leave it out."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Is it a good question?",
+   "prompt": "Sort the questions for the mayor.",
+   "points": 12,
+   "buckets": [
+    "Ask it",
+    "Don’t ask it"
+   ],
+   "items": [
+    {
+     "text": "“What happened on the day that the clock stopped?”",
+     "bucket": 0,
+     "why": "It’s a story."
+    },
+    {
+     "text": "“Is the clock old?”",
+     "bucket": 1,
+     "why": "She’ll say yes. And that’s all."
+    },
+    {
+     "text": "“Who did you have to call, and what did you say?”",
+     "bucket": 0,
+     "why": "Now there’s a conversation."
+    },
+    {
+     "text": "“Will you win the election?”",
+     "bucket": 1,
+     "why": "She asked us not to."
+    },
+    {
+     "text": "“If I gave you one more minute, what would you do with it?”",
+     "bucket": 0,
+     "why": "It’s the last question, every week."
+    },
+    {
+     "text": "“So you were born in 1970, went to school here, became a teacher, and then mayor?”",
+     "bucket": 1,
+     "why": "That isn’t a question. It’s her resume."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Fix the guest sheet",
+   "prompt": "Somebody’s written the mayor’s guest sheet. Mark every line that needs fixing.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "“Thursday, March 4, 3 PM”",
+     "bad": true,
+     "why": "Whose 3 PM? Put both times."
+    },
+    {
+     "text": "“It takes about 45 minutes, and it isn’t live.”",
+     "bad": false,
+     "why": "Now she can relax."
+    },
+    {
+     "text": "“Headphones are optional.”",
+     "bad": true,
+     "why": "They aren’t. Any kind, but she needs some."
+    },
+    {
+     "text": "“If something goes wrong, call this number: 802-555-0142.”",
+     "bad": false,
+     "why": "Good."
+    },
+    {
+     "text": "“Sit in a big, empty meeting room, so it’s quiet.”",
+     "bad": true,
+     "why": "It’ll ring. Small and soft is better."
+    },
+    {
+     "text": "“Please send a photo, and tell us how to say your name.”",
+     "bad": false,
+     "why": "Good."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "What goes wrong?",
+   "prompt": "Match each thing that you hear to the reason.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "The voice rings",
+     "right": "A hard, empty room"
+    },
+    {
+     "left": "P and B go “pop”",
+     "right": "The mic’s right in front of her mouth"
+    },
+    {
+     "left": "The voice is far away, and you can hear typing",
+     "right": "It’s using the laptop’s mic"
+    },
+    {
+     "left": "The host’s voice, quietly, half a second late",
+     "right": "The guest has no headphones"
+    },
+    {
+     "left": "It stops ten minutes before the end",
+     "right": "She closed the page before it got to 100%"
+    }
+   ],
+   "why": "Each sound has its own reason. And its own fix."
+  },
+  {
+   "type": "order",
+   "title": "Before you press record",
+   "prompt": "Put these in order.",
+   "points": 12,
+   "steps": [
+    "Send the guest sheet, two days before",
+    "Headphones on, and the right microphone’s chosen",
+    "“What did you have for breakfast?” Check the level",
+    "Start the recording, and the spare",
+    "“We’re recording. Is that okay?”",
+    "Three, two, one, clap"
+   ],
+   "why": "The yes has to be on the recording. So you press record, and then you ask."
+  },
+  {
+   "type": "fields",
+   "title": "Find the noise",
+   "prompt": "There’s a strange noise on the recording. You’ve turned the tracks off, one at a time. Read the notes, and fill in what you’ve found.",
+   "points": 12,
+   "source": {
+    "title": "Test notes",
+    "text": "All three tracks on: a buzz, all the way through\nAugusta off: still a buzz\nMayor Finch off: still a buzz\nClive off: no buzz\nOnly Clive on: a buzz\nNote: Clive’s laptop was plugged in next to a lamp"
+   },
+   "fields": [
+    {
+     "label": "Whose track is the buzz on?",
+     "kind": "text",
+     "accept": [
+      "Clive",
+      "Clive’s",
+      "Clive's",
+      "clive"
+     ],
+     "why": "When his is off, it stops."
+    },
+    {
+     "label": "How many of the three tracks are clean?",
+     "kind": "number",
+     "accept": [
+      "2"
+     ],
+     "why": "Augusta’s, and the mayor’s."
+    },
+    {
+     "label": "Do you need to record the mayor again? (yes or no)",
+     "kind": "text",
+     "accept": [
+      "no",
+      "No",
+      "n"
+     ],
+     "why": "Hers is clean. Only Clive has to say his bit again."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The best part’s got a truck in it",
+   "prompt": "The mayor’s telling the story, and at the best line, a truck goes past. You’re listening. What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Wait for the truck, and ask her to tell you that part again",
+     "best": true,
+     "feedback": "Twenty seconds now. Or never."
+    },
+    {
+     "text": "Write down the time, and fix it later",
+     "best": false,
+     "feedback": "You can’t take a truck out of a voice."
+    },
+    {
+     "text": "Stop, and book another day",
+     "best": false,
+     "feedback": "She’s the mayor. And it’s one line."
+    },
+    {
+     "text": "Say nothing, and tell Augusta afterward",
+     "best": false,
+     "feedback": "By then, she’s in a car."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write to the mayor",
+   "prompt": "Write the message that goes with the guest sheet. Give her both times. Tell her what it’s about. Ask her to wear headphones. And tell her that she’ll hear it before it’s out.",
+   "points": 14,
+   "rubric": [
+    {
+     "criterion": "Gives both times",
+     "points": 4,
+     "keywords": [
+      "3 PM",
+      "5 PM"
+     ]
+    },
+    {
+     "criterion": "Says what it’s about",
+     "points": 3,
+     "keywords": [
+      "clock"
+     ]
+    },
+    {
+     "criterion": "Asks for headphones",
+     "points": 4,
+     "keywords": [
+      "headphones"
+     ]
+    },
+    {
+     "criterion": "She’ll hear it first",
+     "points": 3,
+     "keywords": [
+      "hear it",
+      "before"
+     ]
+    }
+   ],
+   "model": "Dear Mayor Finch, thank you for coming on “Give Me a Minute”. We’ll record on Thursday, March 4, at 3 PM in Denver. That’s 5 PM in Vermont. We’d love to hear about the day that the town hall clock stopped. It takes about 45 minutes, and it isn’t live. Please wear headphones, and any kind is fine. You’ll hear it before it goes out. If anything goes wrong, my number’s on the sheet. Mia, for Augusta Tuttle"
+  }
+ ],
+ "lesson": "podcast-management-01-planning-guests-recording",
+ "pass": 80
+}

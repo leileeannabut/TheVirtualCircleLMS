@@ -1,0 +1,1199 @@
+{
+ "title": "Web & Tech Tools 14: Building Small Tools with AI",
+ "course": "Web & Tech Tools",
+ "source": "tvc-original",
+ "track": "WEB TECH TOOLS",
+ "story": {
+  "question": "The calculator’s right for 41 customers, and wrong for one. The code’s perfect. So what’s wrong?",
+  "clues": [
+   "It builds what you said. So what did you leave out?",
+   "Small steps. Read what it made, before you trust it.",
+   "Made-up numbers find the mistakes that you thought of.",
+   "Real names, passwords and keys never go in the box.",
+   "A tool needs an owner, a note, and somebody who knows the rules."
+  ]
+ },
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Web & Tech Tools Suite · Lesson 14",
+   "title": "Right for Forty-One",
+   "art": {
+    "who": "mia",
+    "mood": "happy"
+   },
+   "subtitle": "Building small tools with AI: it’s right every time, until Mr. Lund",
+   "blocks": [],
+   "part": "The little owl calculator",
+   "notes": "Welcome back, to the last one. Mia's made something. It's the first program that she's ever made, and she made it in one evening, with an A I helper. You put in how many rolls, and it tells you the price. And it's tested, and it's tidy, and it's got an owl on it. And Coco's trying it out, next to her flour bag, where she's worked out all the prices by hand. And it's right. And it's right. It's right for forty one customers. And then there's Mister Lund, and it's wrong. And Sveta reads the code, and there's nothing wrong with the code. By the end of this lesson, you'll know how to build a small tool with an A I helper, and how to check it. You'll know what you should never give it, and when you should call a developer. And you'll know what nobody told it about Mister Lund."
+  },
+  {
+   "layout": "content",
+   "title": "Right, Right, Right… Wrong",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "right-forty-one-times",
+     "title": "Why’s it wrong for Mr. Lund?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you why, stop and take a guess.",
+   "kicker": "The mystery"
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Why Mr. Lund?",
+   "ask": "Forty rolls, at $2.50. The calculator says $100. Coco’s flour bag says $90. Every other customer matches.",
+   "options": [
+    {
+     "text": "The AI made a mistake in the code",
+     "say": "Hold on to that. Sveta’s read it, twice. It does just what it was asked to do."
+    },
+    {
+     "text": "Coco’s added it up wrong",
+     "say": "Hold on to that. But she’s written $90 for him every Christmas."
+    },
+    {
+     "text": "There’s something that the calculator doesn’t know",
+     "say": "Hold on to that. So who knows it?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So why's it wrong for Mister Lund? Did the A I make a mistake in the code? Did Coco add it up wrong? Or is there something that the calculator doesn't know? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It’s Monday. The Christmas price letters go out on Wednesday, to all 42 customers."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. What did she ask for?",
+      "2. What did it make?",
+      "3. How was it tested?",
+      "4. What did they give it?",
+      "5. Who knows all the rules?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. It's Monday. And the Christmas price letters go out on Wednesday, to all forty two customers. So if it's wrong for one, is it wrong for anybody else? There are five clues. What did she ask for? What did it make? How was it tested? What did they give it? And who knows all the rules?",
+   "kicker": "Web & Tech Tools, Lesson 14"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 14",
+   "title": "“That’s All of Them”",
+   "place": "Minnesota · Monday, December 6, 8:45 AM",
+   "art": {
+    "who": "coco"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Tell me again,” says Mia. “What are the rules?”"
+    },
+    {
+     "type": "p",
+     "text": "“Rolls are $2.50,” says Coco. “Fifty or more, 10% off. That’s it. That’s all of them.” She sounds very sure."
+    }
+   ],
+   "notes": "So Mia says, tell me again. Just like you told me on Thursday. What are the rules? And Coco counts them, on her fingers, and they're a bit sticky. A roll's two dollars fifty. If you take fifty or more, it's ten percent off. And you can't have half a roll. And that's it, she says. That's all of them. And she sounds very sure. And Mia's written down just the same thing. And that's what she told the helper. And the helper made just that. And Mia says, and then how do you do Mister Lund? And Coco looks at the flour bag. And she says, I don't know. I just write ninety. I've always written ninety. And Mia puts a little star, next to always.",
+   "say": [
+    {
+     "who": "coco",
+     "text": "That’s it. That’s ALL of them."
+    }
+   ],
+   "part": "Clue 1: What did she ask for?"
+  },
+  {
+   "layout": "content",
+   "title": "What You’ll Be Able to Do",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson, you can:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Decide if a small tool’s a good idea, and when to call a developer",
+      "Write a brief that an AI helper can build from",
+      "Build in small steps, and read what it made",
+      "Test the edges, and fix what’s wrong",
+      "Keep private data and keys out, and know who owns the result",
+      "Hand it over with a note, so it still works next year"
+     ]
+    }
+   ],
+   "notes": "By the end of this lesson, you'll be able to do the following. Decide if a small tool's a good idea, and when to call a developer. Write a brief that an A I helper can build from. Build in small steps, and read what it made. Test the edges, and fix what's wrong. Keep private things and keys out of it, and know who owns the result. And hand it over with a note, so that it still works next year.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Is It a Small Tool?",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "check",
+       "title": "Build it with a helper",
+       "text": "A price calculator / Tidying a list / A formula in a sheet / A page that only the team uses"
+      },
+      {
+       "icon": "phone",
+       "title": "Call a developer",
+       "text": "Logins and passwords / Taking payments / Customers’ private data / Anything that deletes or sends by itself"
+      }
+     ],
+     "caption": "If it goes wrong, who gets hurt? That’s the whole test."
+    },
+    {
+     "type": "p",
+     "text": "Is there an app for it already? Or would a spreadsheet do? Then you don’t need to build anything."
+    }
+   ],
+   "notes": "So first, should you build it at all? If there's an app that does it, use the app. If a spreadsheet can do it, use the spreadsheet. And then ask one question. If it goes wrong, who gets hurt? If a calculator's wrong, you see it, and you laugh, and you fix it. So that's a good one to build. A list that needs tidying, a formula, a little page for the team. But if it's got logins, or it takes money, or it keeps people's addresses, then call a developer. Or if it deletes things, or sends things, all by itself, at night. It may be easy to make. It may even work. But you won't know what's wrong with it, and that's the trouble. And you can still help. You can write the brief.",
+   "check": {
+    "q": "A client wants a page where customers log in and see their invoices. What do you do?",
+    "options": [
+     "Write a good brief, and bring in a developer",
+     "Build it tonight with a helper",
+     "Put the invoices on a public page"
+    ],
+    "answer": 0,
+    "why": "Logins and private data need somebody who knows how they get broken into."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Two Ways to Ask",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "✗ “Make me a price calculator for a bakery.”"
+    },
+    {
+     "type": "callout",
+     "text": "✓ “Make one web page, in one file. It’s for one person,\nCoco, on a tablet, at a noisy counter.\nShe types a whole number of rolls, and sees the price.\nRules: 1 roll is $2.50. For 50 or more, 10% off everything.\nExamples: 12 → $30.00.  49 → $122.50.  50 → $112.50.\nIf it’s empty, 0 or not whole, say ‘Type a whole number’.\nNo login. Don’t save anything. Explain each part to me.”"
+    },
+    {
+     "type": "p",
+     "text": "The first one gets you a beautiful guess: sizes, taxes, and a loyalty card that nobody asked for."
+    }
+   ],
+   "notes": "Here are two ways to ask. The first one's eight words long, and it does work. You'll get something, and it'll be pretty. And it'll be a guess. It'll have sizes, and taxes, and a loyalty card, because nobody said that there isn't one. Now look at the second. It says who it's for, and where she's standing. It says what she types, and what she sees. And there are the rules, in numbers. And then there are three examples, and she's worked them out by hand. That's the best line in it. Because now there's a right answer, and you can both check. It says what happens when something's wrong. And it says what it doesn't need. And then it says, explain it to me. And that took four minutes to write.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: The Build Brief",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "BUILD BRIEF     Tool: ____     Asked by: ____\nWho uses it, where, on what: ____\nThey put in: ____     They get: ____\nRules, in numbers:  1. ____   2. ____   3. ____\nWHO GETS SOMETHING DIFFERENT, AND WHY: ____\nExamples, done by hand:  ____ → ____   (at least 5)\nAt the edge:  just under ____   exactly ____   just over ____\nIf it’s empty or wrong, say: ____\nIt must not: [save, send, delete, need a login]\nWho’s checked these rules: ____     on: ____"
+    },
+    {
+     "type": "callout",
+     "text": "The line in capitals wasn’t in Mia’s first brief. You’ll see why it’s there now."
+    }
+   ],
+   "notes": "And here's the brief, and it's yours. You can use it for an A I helper, and you can use it for a real developer, too. They'll hug you. Who uses it, and where, and on what? What do they put in, and what do they get? Then the rules, in numbers. Not, big orders are cheaper. How big, and how much? Then there's a line in capitals. Who gets something different, and why? It wasn't in Mia's first brief, and you'll see why it's there now. Then there are examples, done by hand, and at least five of them. And then the edges. If something happens at fifty, what happens at forty nine? Then, what does it say when it's wrong? What must it never do? And the last line's who checked the rules. And that should be the person who's had them in their head for nine years.",
+   "check": {
+    "q": "Why put worked examples in the brief?",
+    "options": [
+     "You can check the tool against a right answer",
+     "They make it longer",
+     "The helper needs company"
+    ],
+    "answer": 0,
+    "why": "If 50 should be $112.50, you’ll see at once when it isn’t."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "A Better Brief",
+   "ask": "You’re asking a helper for a tool that works out delivery prices. Which line helps most?",
+   "options": [
+    {
+     "text": "“Make it modern, and easy to use”",
+     "say": "It’ll have round corners. And the wrong price."
+    },
+    {
+     "text": "“Up to 5 miles is $6. Over 5 is $10. Over 15, say ‘Please call us’. Example: 5 miles → $6”",
+     "say": "Numbers, an edge, and a right answer to check.",
+     "ok": true
+    },
+    {
+     "text": "“You’re the best programmer in the world”",
+     "say": "That’s kind. It still doesn’t know what five miles costs."
+    }
+   ],
+   "blocks": [],
+   "notes": "You're asking a helper for a tool that works out delivery prices. So which line helps most?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 14",
+   "title": "Nothing Wrong with It",
+   "place": "Minnesota · Monday, December 6, 10:00 AM",
+   "art": {
+    "who": "sveta"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Sveta reads the code, out loud, line by line. “Fifty or more, ten percent off. Otherwise, full price. It’s good, Mia.”"
+    },
+    {
+     "type": "p",
+     "text": "“So why’s it wrong?” asks Mia. “It isn’t,” says Sveta. “It’s doing what you said.”"
+    }
+   ],
+   "notes": "So at ten, Sveta has a look. The baby's not a baby any more, she's walking, and she's got a wooden spoon. And Sveta reads the code out loud, one line at a time. If it isn't a whole number, say so. Take the number, and times it by two fifty. If it's fifty or more, take off ten percent. And otherwise, it's the full price. And she says, this is good, Mia. I'd have done the same. And Mia goes a bit pink. And then she says, so why's it wrong? And Sveta says, it isn't wrong. It's doing just what you said. And she says it kindly. And they both look at forty, and a hundred dollars. And Mister Lund's order is under fifty. So it's the full price. That's the rule. So whose rule is it that he pays ninety?",
+   "say": [
+    {
+     "who": "sveta",
+     "text": "It isn’t wrong. It’s doing what you SAID."
+    }
+   ],
+   "part": "Clue 2: What did it make?"
+  },
+  {
+   "layout": "content",
+   "title": "Small Steps",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "cycle",
+     "items": [
+      {
+       "icon": "message-circle",
+       "title": "Ask",
+       "text": "For one thing"
+      },
+      {
+       "icon": "monitor",
+       "title": "Run it",
+       "text": "Does it open? Does it work?"
+      },
+      {
+       "icon": "eye",
+       "title": "Read it",
+       "text": "What did it change?"
+      },
+      {
+       "icon": "save",
+       "title": "Save a copy",
+       "text": "With a name: works-1, works-2"
+      }
+     ],
+     "caption": "One small thing at a time. And keep the last one that worked."
+    },
+    {
+     "type": "p",
+     "text": "Step 1: it multiplies. Step 2: the discount. Step 3: the message when it’s empty. Step 4: the owl."
+    }
+   ],
+   "notes": "So how do you build it? You don't ask for the whole thing at once. You ask for one small thing, and you run it. Does it open? Does it work? Then you read what it's changed. And then you save a copy, and give it a name, like works one. And then you ask for the next thing. So first, it just multiplies. And then there's the discount. And then there's the message when it's empty. And the owl comes last. And if you know GitHub, from the earlier lesson, then that's the best place to save it. Because on some evening, you'll ask for one tiny thing, and it'll change six others. And then you don't have to argue with it. You just open works three.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Read It Like a Recipe",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "function price(n) {\n  if (!Number.isInteger(n) || n < 1) return null;\n  const cents = n * 250;\n  const off = n >= 50;\n  return off ? Math.round(cents * 0.9) : cents;\n}"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Line 2: not a whole number, or under 1? Then there’s no price",
+      "Line 3: it counts in cents, so there are no odd fractions",
+      "Line 4: is it 50 or more? >= means “the same, or more”",
+      "Line 5: if it is, 90% of the price. If it isn’t, all of it"
+     ]
+    }
+   ],
+   "notes": "This is the heart of it, and it's six lines. And you can read it. It's a recipe. The first line's the name. It's called price, and you give it a number, and they call it N. The second line's the doorman. If it isn't a whole number, or it's less than one, then there's no price. The third line times it by two hundred and fifty. And why isn't it two fifty? Because it's counting in cents. Computers get a bit silly with fractions, so for money, you count in cents. The next one asks, is it fifty or more? That little arrow with the equals sign means the same, or more. And then, if it is, you pay ninety percent. And if it isn't, you pay all of it. And that's all there is. You've just read a program.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: The First Version Was Worse",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "✗ What the helper made the first time\nlet total = qty * 2.50;\nif (qty > 50) total = total * 0.9;"
+    },
+    {
+     "type": "callout",
+     "text": "Exactly 50 rolls:    $125.00    ✗ should be $112.50\nEmpty box:           $0.00      ✗ free rolls!\n“forty”:             $NaN       ✗ nobody knows what that means"
+    },
+    {
+     "type": "p",
+     "text": "It looked right. It even said, “This is fully tested.” One missing “=” costs a customer $12.50."
+    },
+    {
+     "type": "callout",
+     "text": "A helper can sound just as sure when it’s wrong. Don’t ask it if it’s right. Try it."
+    }
+   ],
+   "notes": "But it wasn't always that good. Here's what the helper made the first time. And it looks fine. It's even shorter. But look at the arrow. There's no equals sign. So it's more than fifty, and not fifty or more. And if you take just fifty, you don't get your ten percent. That's twelve dollars and fifty cents, and one tiny mark. And when the box was empty, it said nought dollars. Free rolls! And if you typed the word forty, it said N a N. That means, not a number, and it isn't something that you want Coco to read out to a customer. And underneath, the helper had written, this is fully tested. And it believed it. So don't ask it if it's right. It'll say yes. Try it.",
+   "check": {
+    "q": "The rule says “50 or more”. The code says qty > 50. What goes wrong?",
+    "options": [
+     "Exactly 50 doesn’t get the discount",
+     "Nobody gets the discount",
+     "51 doesn’t get the discount"
+    ],
+    "answer": 0,
+    "why": "> means more than. >= means the same, or more."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "When It Gets Stuck",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Give it the exact error, and what you did, like a bug report",
+      "Say what you expected, and what you got",
+      "Change one thing. “Only fix the discount. Don’t touch anything else”",
+      "Three tries, and it’s getting worse? Go back to the last good copy. Start a new chat, with the brief",
+      "Ask it to explain before it changes: “What do you think is wrong, and why?”",
+      "Still stuck after an hour? Ask a person"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "It may suggest a library or a website that doesn’t exist. Look it up before you install anything."
+    }
+   ],
+   "notes": "And it'll get stuck. So treat it like Sveta. Give it a proper bug report. The exact error, and what you did, and what you expected, and what you got. Ask for one thing, and say, don't touch anything else. And before it changes anything, ask it what it thinks is wrong. Because sometimes, when it explains, you can both see it. And if it's tried three times, and it's getting worse, stop. Go back to the last good copy, and start a new chat, and give it the brief again. And here's something to watch for. It can suggest something to install that doesn't exist. Or somebody's made a nasty one, with just that name, and they're waiting. So look it up first. And after an hour, ask a person. There's one on most teams.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "It Changed Six Things",
+   "ask": "You asked for a bigger button. Now the button’s bigger, and the price is wrong. What do you do?",
+   "options": [
+    {
+     "text": "Tell it that the price is wrong, and keep going",
+     "say": "You may be there until Thursday. And there’ll be a loyalty card."
+    },
+    {
+     "text": "Go back to the last copy that worked. Ask again: only the button",
+     "say": "One minute. That’s what the copies are for.",
+     "ok": true
+    },
+    {
+     "text": "Fix the price by hand each time",
+     "say": "You’ve built a calculator that needs a calculator."
+    }
+   ],
+   "blocks": [],
+   "notes": "You asked for a bigger button. And now the button's bigger, and the price is wrong. So what do you do?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 14",
+   "title": "Eleven Passes",
+   "place": "Manila · Tuesday, December 7, 12:30 AM",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia tested it properly. There’s a sheet, with eleven lines. Zero rolls. An empty box. Forty-nine, fifty, fifty-one. All green."
+    },
+    {
+     "type": "p",
+     "text": "Every customer in it is made up. “Nobody in here’s like Mr. Lund,” she says."
+    }
+   ],
+   "notes": "It's half past midnight in Manila, and Mia's got her test sheet open. And it's a good one. She did it just like lesson twelve. There are eleven lines. There's nought, and there's an empty box. There's forty nine, and fifty, and fifty one. There's two and a half rolls. And it's all green. And the customers in it are made up, because you don't test with real people. There's Test Café, and there's Big Hotel, and there's Aunt Somebody. And she looks at it for a long time. And she says, I tested every rule that I knew. And I made up the customers. So they only do the things that I thought of. And nobody in here's like Mister Lund. And it's a very quiet thing to find out, at half past midnight.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "I only tested the rules that I KNEW."
+    }
+   ],
+   "part": "Clue 3: How was it tested?"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: The Test Sheet",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Type    →   Should say   |   First try   |   Now\n12      →   $30.00            |   pass   |   pass\n49      →   $122.50          |   pass   |   pass\n50      →   $112.50          |   FAIL    |   pass\n51      →   $114.75          |   pass   |   pass\n0         →   a kind message   |   FAIL    |   pass\nempty   →   a kind message   |   FAIL    |   pass\n2.5     →   a kind message   |   FAIL    |   pass"
+    },
+    {
+     "type": "p",
+     "text": "Look again: 49 rolls cost more than 50. The code’s right. The rule’s funny. So Coco tells people: “Take one more, and it’s $10 less.”"
+    }
+   ],
+   "notes": "Here's the sheet. Well, here are seven of the eleven. On the left, there's what you type. And then there's what it should say, and Mia worked that out by hand, before she tried it. The first try failed on four of them. And now they all pass. But look at forty nine, and then look at fifty. Forty nine rolls are a hundred and twenty two dollars fifty. And fifty rolls are a hundred and twelve fifty. So one more roll, and it's ten dollars less. And the code isn't wrong! That's what the rule really does, and nobody had noticed, in six years. So now when somebody asks for forty nine, Coco says, take one more. And that's what testing can do. It doesn't only find mistakes in the tool. It finds funny things in the business.",
+   "check": {
+    "q": "The tests show that 49 rolls cost more than 50. What do you do?",
+    "options": [
+     "Show the owner. It’s the rule that’s odd, not the code",
+     "Change the code so that 49 is cheaper",
+     "Delete the test"
+    ],
+    "answer": 0,
+    "why": "You don’t change a price rule by yourself. You show what it does."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Then Try It Next to the Old Way",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "check",
+       "title": "Your tests",
+       "text": "Made-up numbers, every edge"
+      },
+      {
+       "icon": "users",
+       "title": "Real cases",
+       "text": "Run them by hand, next to the old way"
+      },
+      {
+       "icon": "search",
+       "title": "Every difference",
+       "text": "Is the tool wrong? Or is there a rule that we didn’t know?"
+      },
+      {
+       "icon": "thumbs-up",
+       "title": "Switch",
+       "text": "Only when each difference has a reason"
+      }
+     ],
+     "caption": "This is called running in parallel. It’s what found Mr. Lund."
+    },
+    {
+     "type": "callout",
+     "text": "Don’t call a difference “a mistake” until somebody’s told you why it’s there."
+    }
+   ],
+   "notes": "And when your own tests pass, you're only halfway. Because you made them up. So then you put the tool next to the old way, and you run them both, for a week, or for every customer. Coco's flour bag was the old way. You type in a number, here, on your own computer, and you look at the bag. Do they agree? And when they don't, you don't say, that's a mistake. You say, that's interesting. Because there are two reasons. The tool may be wrong. Or the tool may be right, about the rules that you know, and there's another rule, and nobody's told you. And you don't switch until every difference has got a reason. And that's how they found Mister Lund. It wasn't a clever test. It was a flour bag.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Six Questions Before You Trust It",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Does it run?",
+       "text": "On Coco’s tablet, and not only on yours"
+      },
+      {
+       "title": "Are the edges right?",
+       "text": "Just under, exactly, just over"
+      },
+      {
+       "title": "Does it say no kindly?",
+       "text": "Empty, zero, words, half a roll"
+      },
+      {
+       "title": "Does it agree with the old way?",
+       "text": "Case by case"
+      },
+      {
+       "title": "Where does the data go?",
+       "text": "Nowhere? Good. Somewhere? Ask where"
+      },
+      {
+       "title": "Can you explain it?",
+       "text": "Out loud, to somebody else"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If you can’t explain what it does, you can’t promise that it’s right."
+    }
+   ],
+   "notes": "So here are six questions, before anybody uses it. Does it run, on Coco's tablet, and not only on yours? Are the edges right? Just under, and exactly, and just over. Does it say no kindly, if the box is empty, or if somebody types a word? Does it agree with the old way, one case at a time? Where does the data go? If it goes nowhere, that's lovely. If it goes somewhere, ask where, and who reads it. And the last one's the hardest. Can you explain it? Out loud, to somebody else? You don't have to know every word of the code. But you should be able to say, it does this, and then it does this. Because if you can't explain it, you can't promise that it's right. You're only hoping.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "One Doesn’t Match",
+   "ask": "You run the new tool next to the old sheet. 29 customers match, and one doesn’t. What do you do?",
+   "options": [
+    {
+     "text": "29 out of 30 is good. Go live",
+     "say": "And the thirtieth gets a letter with the wrong price. He’s been with them for nine years."
+    },
+    {
+     "text": "Ask why that one’s different, before you change anything",
+     "say": "It may be the tool. Or it may be a rule that lives in somebody’s head.",
+     "ok": true
+    },
+    {
+     "text": "Change the old sheet to match",
+     "say": "Now you’ve got one answer. And it may be the wrong one."
+    }
+   ],
+   "blocks": [],
+   "notes": "You run the new tool next to the old sheet. And twenty nine customers match, and one doesn't. So what do you do?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 14",
+   "title": "Just Paste It In",
+   "place": "Minnesota · Monday, December 6, 12:10 PM",
+   "art": {
+    "who": "coco",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“I’ll ask it myself,” says Coco. “I’ll give it the whole customer list. Names, addresses, everything. Then it’ll know!”"
+    },
+    {
+     "type": "p",
+     "text": "“Please don’t,” says Mia. “It wouldn’t know anyway. It isn’t in the list.”"
+    }
+   ],
+   "notes": "At ten past twelve, Coco has an idea. She says, I'll ask it myself. I'll paste in the whole customer list, with the names, and the addresses, and what they owe us. And then it'll know why Mister Lund's different! And she's got it copied. Her thumb's right there. And Mia says, please don't. And Coco says, why not? It's only a computer. And Mia says, it's somebody else's computer. And those people gave their addresses to you, for the buns. They didn't give them to anybody else. And Coco puts the phone down. And Mia says, and it wouldn't know, anyway. Look in the list. There's nothing next to his name. So if it isn't in the list, and it isn't in the rules, and it isn't in the code, then where is it?",
+   "say": [
+    {
+     "who": "coco",
+     "text": "I’ll give it EVERYTHING. Then it’ll know!"
+    }
+   ],
+   "part": "Clue 4: What did they give it?"
+  },
+  {
+   "layout": "content",
+   "title": "What Never Goes in the Box",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Keys and passwords",
+       "text": "Not even “just to test”. If one goes in, change it today"
+      },
+      {
+       "title": "Customers’ details",
+       "text": "Names, emails, phones, addresses, orders"
+      },
+      {
+       "title": "Money and health",
+       "text": "Cards, bank details, wages, anything medical"
+      },
+      {
+       "title": "The client’s secrets",
+       "text": "Recipes, contracts, prices that aren’t public"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Ask the client which AI tools they allow. Get it in writing",
+      "Check the settings: does the company keep your chats, or learn from them?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "In the code, a key’s written like this: EXAMPLE-KEY-NOT-REAL. The real one goes in a safe place, by hand."
+    }
+   ],
+   "notes": "So here's what never goes in the box. Keys and passwords. Not for one minute, and not just to test. And if one goes in by mistake, you don't feel bad for an hour. You change it, today. You know how, from the lesson about keys. Then there are customers' details. Names, and emails, and addresses, and what they bought. Then money, and health. And then there are the client's own secrets. It may be a recipe, or a contract. And before you start, ask the client which A I tools they're happy with. Some have a list, and some say none, and you get the answer in writing. And look at the settings. Does the company keep what you type? Does it learn from it? It's different for each one, and it can change. So you look.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Make It Safe to Share",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "✗ Real\nAnna Berg, anna@bergcafe.example, 555-0142, 60 rolls, owes $135\nLars Lund, 9 Lake Street, 40 rolls, owes $90"
+    },
+    {
+     "type": "callout",
+     "text": "✓ Made up, with the same shape\nCustomer A, a@test.example, 555-0100, 60 rolls, owes $135\nCustomer B, 1 Test Street, 40 rolls, owes $90"
+    },
+    {
+     "type": "p",
+     "text": "The helper needs to know what the list looks like. It doesn’t need to know who’s in it."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Keep the columns, and the strange cases: a missing phone, a name with a mark, like Zoë",
+      "Five rows are enough. Run the real list on your own computer"
+     ]
+    }
+   ],
+   "notes": "But what if the helper has to see the list, so that it can make a tool that tidies it? Then you make a pretend one, with the same shape. Look at the top one. There's a real name, and a real email, and a real phone number. And look at the one underneath. It's the same columns, and the same kind of numbers, and there's nobody in it. Because the helper needs to know what the list looks like. It doesn't need to know who's in it. So you keep the columns. And you keep the strange cases, too, because those are what break things. There's a missing phone number. There's a name with two dots on it. Five rows are enough. And when the tool's made, and you've read it, you run the real list on your own computer. And it never goes anywhere.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Who Owns It?",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Read the helper’s terms. What may you do with what it makes? Can a business use it?",
+      "Copyright’s not simple. In the US, the Copyright Office says that asking alone doesn’t make you the author. Other countries differ",
+      "Borrowed parts have licenses. If it uses a library, write down its name and license, and keep its notice",
+      "Tell the client that you used AI. And write in the contract who gets the tool"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "It’s a small calculator? This takes five minutes. It’s something that they’ll sell? They need a lawyer first."
+    }
+   ],
+   "notes": "And then there's a question that everybody forgets, until somebody's cross. Who owns it? First, read the terms of the helper. Most of them let you use what it makes, but you check. Then there's copyright, and that isn't simple. In America, the Copyright Office has said that asking for something isn't enough to make you its author. If a person's really shaped it, that can be different. And in other countries, it's different again. Then there are borrowed parts. If your tool uses somebody's library, it's got a license, and some of those have rules. So write down the name. And then, just tell the client. I made this with an A I helper, and I've tested it, and here's how. Nobody minds. They only mind when they find out later.",
+   "check": {
+    "q": "The client wants to sell the tool that you made with a helper. What do you say?",
+    "options": [
+     "“Let’s ask a lawyer who can own it first”",
+     "“It’s yours, nobody can copy it”",
+     "“AI tools can’t be sold”"
+    ],
+    "answer": 0,
+    "why": "It may be fine. But it isn’t a question to guess at."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "The Key",
+   "ask": "The helper says, “Paste your mail company’s API key here, and I’ll connect it for you.” What do you do?",
+   "options": [
+    {
+     "text": "Paste it. It’s only for a test",
+     "say": "And now it’s in a chat, on somebody else’s computer, and it can send mail as Bram."
+    },
+    {
+     "text": "Write EXAMPLE-KEY-NOT-REAL. Then put the real one in a safe place, by hand",
+     "say": "It can write the code without ever seeing the key.",
+     "ok": true
+    },
+    {
+     "text": "Paste half of it",
+     "say": "So it’s half as good, and just as worrying."
+    }
+   ],
+   "blocks": [],
+   "notes": "The helper says, paste your mail company's key here, and I'll connect it for you. So what do you do?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 14",
+   "title": "Who Knows?",
+   "place": "Minnesota · Monday, December 6, 1:15 PM",
+   "art": {
+    "who": "sveta"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“If you go on holiday,” says Sveta, “and a roll goes up to $2.75, who changes it?” Nobody says anything."
+    },
+    {
+     "type": "p",
+     "text": "“And who knows ALL the rules?” Coco points at the ceiling. Upstairs, somebody’s snoring."
+    }
+   ],
+   "notes": "At a quarter past one, Sveta's still on the phone. And she says, it's a lovely little tool. Can I ask you something? And it's the question that she asks everybody. If you go on holiday, Mia, and a roll goes up to two seventy five, who changes it? And nobody says anything. And she says, and if it breaks on Christmas Eve, who do they call? And Mia starts writing. And then Sveta says, and who knows all the rules? And Mia says, Coco does. And Coco says, no. I only know the ones that I was told. And then she looks up, at the ceiling. And you can hear it, if you listen. Upstairs, somebody's been up all night, making bread. And he's snoring.",
+   "say": [
+    {
+     "who": "sveta",
+     "text": "And who knows ALL the rules?"
+    }
+   ],
+   "part": "Clue 5: Who knows all the rules?"
+  },
+  {
+   "layout": "content",
+   "title": "The Tool Needs a Home",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "grid",
+     "items": [
+      {
+       "icon": "user",
+       "title": "An owner",
+       "text": "One name. They say yes to changes"
+      },
+      {
+       "icon": "folder",
+       "title": "A place",
+       "text": "In the client’s account, not on your laptop"
+      },
+      {
+       "icon": "scroll-text",
+       "title": "A note",
+       "text": "What it does, and how to change it"
+      },
+      {
+       "icon": "calendar",
+       "title": "A date",
+       "text": "Look at it every six months"
+      }
+     ],
+     "caption": "A tool with no owner is a mystery for the next person."
+    },
+    {
+     "type": "callout",
+     "text": "You made it. They keep it. Just like the domain."
+    }
+   ],
+   "notes": "So you've made a tool. Now it needs a home. First, it needs an owner, and that's one name. It's Coco, and she says yes or no to changes. Then it needs a place. And that's in the bakery's account, and it isn't on your laptop, in a folder that's called new folder two. Then it needs a note. And it needs a date. Put it in the calendar, every six months. Is it still right? Does anybody still use it? Because prices change, and browsers change, and people change. And a little tool that nobody looks at is how you get a big problem. You made it. But they keep it. And you've heard that before. It was about a domain, and a man called Pete.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: The Handover Note",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "OWL CALCULATOR: what it is, and how to change it\nOwner: Coco.     Made by: Mia, with an AI helper, Dec 2027\nLives in: Night Owl’s shared drive > Tools > owl.html\nWhat it does: number of rolls → Christmas price\nRules: $2.50 each. 50 or more: 10% off.\nTo change the price: open the file. Find “250”. It’s in cents.\nThen try 12, 49, 50, 51 and an empty box. Save a copy first.\nIt doesn’t: save, send, or know any customers.\nBroken? Use the paper list. Then call Sveta.\nLast checked: Dec 8, 2027.     Next: June 2028"
+    },
+    {
+     "type": "p",
+     "text": "Half a page. Somebody who’s never met Mia could look after it."
+    }
+   ],
+   "notes": "Here's the note, and it's half a page. It says who owns it, and who made it, and it says that there was an A I helper. It says where it lives. It says what it does, in one line, and then it says the rules. And then there's the most useful part. How do you change the price? You open the file, and you look for two hundred and fifty, because it's in cents. And then you try these five numbers. Then it says what it doesn't do, so that nobody worries. And it says what to do when it's broken. You use the paper list. There's always a paper list. And then you call Sveta. And there's a date, and the next date. So somebody who's never met Mia could look after this. And there's still one rule missing. Did you see?",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "When It Starts to Grow",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "funnel",
+     "items": [
+      {
+       "icon": "calculator",
+       "title": "Only Coco uses it",
+       "text": "You and the helper"
+      },
+      {
+       "icon": "users",
+       "title": "The whole team uses it",
+       "text": "Ask a developer to read it"
+      },
+      {
+       "icon": "globe",
+       "title": "Customers use it",
+       "text": "A developer checks it first"
+      },
+      {
+       "icon": "lock",
+       "title": "It keeps data, or takes money",
+       "text": "A developer builds it"
+      }
+     ],
+     "caption": "Each step’s a bigger promise. Stop, and ask, before you take the next one."
+    },
+    {
+     "type": "callout",
+     "text": "“Could it just also…” is how a calculator turns into a bank."
+    }
+   ],
+   "notes": "And then something happens, because it's good. Somebody says, could it just also? Could it just also save the orders? Could it just also send an email? Could the customers use it? And every one of those is a small sentence, and it's a big promise. If only Coco uses it, and it's wrong, she laughs. If the whole team uses it, ask a developer to read it. It takes them half an hour. If customers are going to use it, then a developer checks it first, before it goes out. And if it keeps people's details, or it takes money, then a developer builds it. And it doesn't mean that you've failed. It means that your little tool was so good that it's got a job now. So you write the brief, and you've already got the tests.",
+   "check": {
+    "q": "“Could it just also take the payments?” asks the client. What do you say?",
+    "options": [
+     "“That’s a job for a developer. I’ll write the brief”",
+     "“Sure, give me an hour”",
+     "“No, never”"
+    ],
+    "answer": 0,
+    "why": "Taking money is a big promise. And your brief and tests will save the developer days."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "On Holiday",
+   "ask": "You’re away for two weeks from Friday. Coco uses your tool every day. What do you leave her?",
+   "options": [
+    {
+     "text": "Your phone number",
+     "say": "It’ll ring. It’ll be Christmas Eve, and you’ll be on a beach."
+    },
+    {
+     "text": "A half-page note, where it lives, how to change the price, and the paper way",
+     "say": "And then you can switch your phone off. Really off.",
+     "ok": true
+    },
+    {
+     "text": "Nothing. It works",
+     "say": "It does. Until somebody puts the butter price up."
+    }
+   ],
+   "blocks": [],
+   "notes": "You're away for two weeks, from Friday. And Coco uses your tool every day. So what do you leave her?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "What Mia did, and your turn",
+   "title": "Ask the Man Who Knows",
+   "ask": "Bram’s awake at four. Write to him. Say what you’ve made: a small CALCULATOR for the Christmas prices. Say what doesn’t match: MR. LUND’s 40 rolls are $100 in the tool, and $90 on Coco’s list. Ask WHY. And ask if ANYBODY ELSE gets a special price. Turn all four lights green.",
+   "to": "Bram",
+   "start": "Hi Bram, ",
+   "checks": [
+    {
+     "label": "What you’ve made",
+     "any": "(calculator|tool)"
+    },
+    {
+     "label": "What doesn’t match",
+     "any": "lund[\\s\\S]*(90|ninety|100|hundred)|(90|ninety|100|hundred)[\\s\\S]*lund"
+    },
+    {
+     "label": "Ask why",
+     "any": "(why|reason|how come|what.?s the rule)"
+    },
+    {
+     "label": "Is there anybody else?",
+     "any": "(anybody|anyone|any other|other customers|somebody else|someone else|who else)"
+    }
+   ],
+   "model": "I’ve made a small calculator for the Christmas prices, so that Coco doesn’t have to do them on a flour bag. It matches her list for 41 customers. There’s only one that’s different. Mr. Lund’s 40 rolls are $100 in the calculator, and $90 on Coco’s list. She says that it’s always been $90, and she doesn’t know why. Do you know the reason? And is there anybody else who gets a special price? I don’t want to change anything until I’ve heard from you. The letters go out on Wednesday. Thank you!",
+   "blocks": [],
+   "notes": "Now it's your turn. Write to Bram. Tell him what you've made, in one line. Tell him what doesn't match, and give him both numbers. Then ask him why. And don't say that it's a mistake, because you don't know that it is. And ask if there's anybody else, because if there's one rule that nobody wrote down, there may be two. Nothing that you type here is sent or saved."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 14",
+   "title": "The Answer",
+   "place": "Minnesota · Monday, December 6, 4:10 PM",
+   "art": {
+    "who": "bram"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Our first Christmas, the oven died,” says Bram. “Mr. Lund gave us his café kitchen. For nine nights. He wouldn’t take a cent.”"
+    },
+    {
+     "type": "p",
+     "text": "“So he gets ten percent off. For ever. Didn’t I ever say?”"
+    }
+   ],
+   "notes": "So here's the answer. There was a rule, and nobody had told it, because nobody knew that it was a rule. At ten past four, Bram comes down, with a pillow mark on his face. And he reads the message. And he sits down. And he says, it was our first Christmas with the shop. And on the ninth of December, the oven died. We had three hundred orders. And there was a man with a café by the lake, and I'd met him twice. And he gave me his keys. He said, I close at six. Use it until morning. And I baked there for nine nights. And he wouldn't take a cent. So he gets ten percent off, for ever. And it's quiet. And he says, didn't I ever say? And Coco says, no, Bram. You didn't ever say. And she's crying, a bit, on the flour bag. So the A I didn't know. And how could it? We didn't know, either.",
+   "say": [
+    {
+     "who": "bram",
+     "text": "He gave me his KEYS. Didn’t I ever say?"
+    }
+   ]
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Adding the Kind Rule",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "✗ if (name === 'Lund') …"
+    },
+    {
+     "type": "callout",
+     "text": "✓ const off = friend || n >= 50;"
+    },
+    {
+     "type": "p",
+     "text": "“friend” is a box that Coco can tick. || means “or”. So nobody’s name’s in the code, and there’s room for the next friend."
+    },
+    {
+     "type": "callout",
+     "text": "40, friend    →    $90.00    pass\n40, not a friend    →    $100.00    pass\n60, friend    →    $135.00    pass    (10%, not 20%)"
+    },
+    {
+     "type": "p",
+     "text": "The last one was a question for Bram: “Does he get both?” “No,” said Bram. “Ten. He’d be embarrassed by twenty.”"
+    }
+   ],
+   "notes": "So how do you add a kind rule? The first way's to put his name in the code. If it's Lund, take ten off. And it works, and it's a bad idea. Because his name's in there for ever, and nobody knows why, and what about the next friend? So here's the good way. There's a little box that Coco can tick, and it says, friend price. And the line says, take ten off if they're a friend, or if it's fifty or more. Those two little lines in the middle mean, or. And then they test it. Forty, with the tick, is ninety dollars. Forty, without it, is a hundred. And sixty, with the tick? Does he get ten, or does he get twenty? And the helper can't answer that. It's a question for Bram. And he says, ten. He'd be embarrassed by twenty.",
+   "check": {
+    "q": "Should a friend who orders 60 get 10% or 20%? Who decides?",
+    "options": [
+     "The owner",
+     "The AI helper",
+     "Whoever’s writing the code"
+    ],
+    "answer": 0,
+    "why": "It’s a business rule. Ask the person whose business it is."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The Rules That Nobody Wrote Down",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Every business has some. Before you build anything, ask these out loud:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "“Who gets something different? Why?”",
+      "“What do you do by hand, without thinking about it?”",
+      "“When did you last break the rule? Who for?”",
+      "“What would a new person get wrong in the first week?”",
+      "“Who else should I ask?”"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "An AI helper can only know what’s written down. Finding what isn’t is your job. And it’s the part that people pay for."
+    }
+   ],
+   "notes": "And this is the last thing that I want to give you. Every business has rules that nobody's written down. They're in somebody's head, or they're in their hands. And an A I helper can write the code faster than anybody, and it'll get better every year. And it can't know about a cold night, and a bunch of keys. So that's your job. You ask. Who gets something different? And why? What do you do, without thinking about it? When did you last break the rule, and who was it for? What would a new person get wrong? And who else should I ask? And then you wait. Because people say, no, that's all of them. And then they look at the ceiling. And what comes next is the part that they pay you for.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Which Lesson Was That?",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The site and the mail stop together",
+       "text": "Look at the name"
+      },
+      {
+       "title": "It looks wrong on a phone",
+       "text": "Look at the page, then the style"
+      },
+      {
+       "title": "You see old, they see new",
+       "text": "Somebody’s remembering. Clear the cache"
+      },
+      {
+       "title": "“Who changed this?”",
+       "text": "The history knows"
+      },
+      {
+       "title": "A machine needs to get in",
+       "text": "Its own key, that can do only one job"
+      },
+      {
+       "title": "It only breaks at night",
+       "text": "Time zones"
+      },
+      {
+       "title": "Exactly double",
+       "text": "Two senders"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "You don’t have to fix them all. You have to know where to look, and who to call."
+    }
+   ],
+   "notes": "So before you go, here's the whole Suite on one page. If the website and the mail stop together, look at the name. If it's wrong on a phone, look at the page, and then the style. If you see the old one, and they see the new one, then something's remembering. If somebody says, who changed this, the history knows. If a machine needs to get in, it gets its own key, and the key does only one job. If it only breaks at night, ask about time zones. And if it's exactly double, somebody clicked something on Sunday. You can't fix all of these. Nobody can. But you know where to look. You know what not to touch. And you know what to say to the person who can. And that's what you didn't have, on that first morning, at five past six.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "“Make me an app”",
+       "text": "Who, what goes in, what comes out, and five examples"
+      },
+      {
+       "title": "Asking for everything at once",
+       "text": "One step, run it, save a copy"
+      },
+      {
+       "title": "Believing “fully tested”",
+       "text": "Try the edges yourself"
+      },
+      {
+       "title": "Pasting the real customer list",
+       "text": "Five made-up rows, with the same shape"
+      },
+      {
+       "title": "Calling a difference a mistake",
+       "text": "Ask why first. It may be a kind rule"
+      },
+      {
+       "title": "Keeping it on your own laptop",
+       "text": "The client’s account, a note and an owner"
+      }
+     ]
+    }
+   ],
+   "notes": "These are the mistakes that people really make. They say, make me an app, and they get a guess. So say who it's for, and what goes in, and what comes out, and give it five examples. They ask for everything at once, and then they can't tell what broke. So take one step, and run it, and save a copy. They believe it when it says, fully tested. Try the edges yourself. They paste in the real customer list. So make up five rows, with the same shape. They see one that doesn't match, and they fix it. And it was a kind rule, and it was nine years old. So ask why. And they keep it on their own laptop. And then they go to Norway.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "60 minutes, free. Build the owl calculator with any free AI helper. Use only made-up data."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Fill in the Build Brief: $2.50 each, 10% off for 50 or more, or for a friend. Work out five answers by hand",
+      "Ask for it in one HTML file. Build in four steps. Save a copy after each one",
+      "Save it as owl.html, and open it in your browser",
+      "Test 12, 49, 50, 51, 0, empty, 2.5, and a friend with 40. Write down pass or fail",
+      "Ask it to explain each line. Write the half-page note"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check yourself: 50 is $112.50, and a friend’s 40 is $90.00. Could a friend change the price with only your note?"
+    }
+   ],
+   "notes": "Now you build it. It takes about an hour, and you can use any free A I helper. And there's nothing real in it. Fill in the brief, with the same rules as Night Owl. Work out five answers by hand, before you start. Then ask for it in one file, and build it in four steps, and save a copy after each. Save it as owl dot H T M L, and open it in your browser. And it's there! You made that. Then test it, with these eight, and write down what happened. Ask it to explain each line to you. And write the note. And here's how you check yourself. Fifty should be a hundred and twelve fifty. And a friend with forty should be ninety. And then give a friend the file and the note, and say nothing. Can they change the price? The brief, the tests, the tool and the note are four things to show a client.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "If it goes wrong, who gets hurt? That decides who builds it",
+      "A good brief has rules in numbers, edges, and examples done by hand",
+      "One small step, run it, read it, save a copy",
+      "It sounds sure when it’s wrong, too. Test the edges yourself",
+      "Never paste keys, passwords or real customers. Make up five rows",
+      "Give it an owner, a home in the client’s account, and half a page",
+      "Ask who gets something different, and why. Then write it down"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. If it goes wrong, who gets hurt? That decides who builds it. A good brief has rules in numbers, edges, and examples done by hand. One small step, run it, read it, save a copy. It sounds sure when it’s wrong, too. Test the edges yourself. Never paste keys, passwords or real customers. Make up five rows. Give it an owner, a home in the client’s account, and half a page. Ask who gets something different, and why. Then write it down.",
+   "kicker": "Wrap-Up"
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "web-tech-14-ai-coding",
+    "title": "Build It for Mr. Lund",
+    "note": "7 graded tasks"
+   },
+   "title": "Practical: Build It for Mr. Lund",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At Night Owl Bakery, a practice company, you’ll do 7 graded tasks:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Fix a brief, and read a few lines of code",
+      "Test the edges, and find the one that fails",
+      "Make data safe to share, and write a handover note"
+     ]
+    }
+   ],
+   "notes": "Your turn, for the last time. In the Skills Lab, you're building a small tool for Night Owl Bakery. You'll fix a brief. You'll read a few lines of code, and you'll find the one that's wrong. You'll make a list safe to share. And you'll write a note, so that somebody else can look after it. Everything in there is made up. But the kind rules are real. Every business has one.",
+   "part": "Practicals and Knowledge Check"
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for Web & Tech Tools 14: Building Small Tools with AI. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 14",
+   "title": "Five Past Six",
+   "place": "Minnesota · Wednesday, March 1, 2028, 6:05 AM",
+   "art": {
+    "who": "bram",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A year to the day. They’re all up for it. Bram, Coco, Sveta, Mia. They open the website at five past six, and they wait."
+    },
+    {
+     "type": "p",
+     "text": "Nothing happens. It’s the best nothing that they’ve ever seen."
+    }
+   ],
+   "notes": "Well done. You've finished the Suite. So come and stand in the bakery for a minute, because it's the first of March, and it's a year to the day. And it's ten below outside. And they've all got up for it. Coco's made the coffee. Sveta's on the screen, with a little girl, and a wooden spoon. And Mia's there, and it's five past eight at night in Manila. And at five past six, Bram opens the website. And they all hold their breath. And nothing happens. It's just there. The name's good until twenty thirty. The mail works. Nobody's holding Pete's keys, and there's a postcard from him, on the wall, with a fjord. And then the door opens, and there's snow, and it's Mister Lund. And he's got his hat in his hand. And he says, am I early? I'd like forty, please. And everybody says it together. Of I M G, four four seven one! And Coco gets the box, and she writes ninety on it. And this time, she knows why. And so do you. Well done.",
+   "say": [
+    {
+     "who": "mrlund",
+     "text": "Am I early? I’d like FORTY, please."
+    }
+   ]
+  }
+ ]
+}

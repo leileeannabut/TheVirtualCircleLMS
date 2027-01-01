@@ -1,0 +1,1355 @@
+{
+ "title": "Web & Tech Tools 13: Analytics, Tags & Consent",
+ "course": "Web & Tech Tools",
+ "source": "tvc-original",
+ "track": "WEB TECH TOOLS",
+ "story": {
+  "question": "The report says 84 orders on Monday. The till says 42. Nobody’s lying. Where are the other 42?",
+  "clues": [
+   "People, visits, views and events are four different things.",
+   "Every number’s sent by something. Find out what’s sending it.",
+   "A link with a label tells you where they came from.",
+   "Ask first. If they say no, don’t count them.",
+   "Do one test order, and watch. Then ask the till."
+  ]
+ },
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Web & Tech Tools Suite · Lesson 13",
+   "title": "Where Are the Other 42?",
+   "art": {
+    "who": "bram",
+    "mood": "happy"
+   },
+   "subtitle": "Analytics, tags and consent: the orders doubled overnight, and the till says no",
+   "blocks": [],
+   "part": "Dancing before breakfast",
+   "notes": "Welcome back. There's music in the bakery this morning, and Bram's dancing. He's got the report open, and the line goes straight up. Eighty four orders, on Monday! It was forty, the week before! And Coco's standing at the till, and she's counted it twice. And it's forty two. So there are forty two orders that are in the report, and they're nowhere else. Nobody paid for them. Nobody collected them. And there's a lot of flour on its way. By the end of this lesson, you'll know how a website counts people. You'll know what a tag is, and who put it there, and how to label a link. You'll know how to ask before you count. And you'll know how to find out, in three minutes, if a number's telling you the truth."
+  },
+  {
+   "layout": "content",
+   "title": "It’s Doubled!",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "doubled-overnight",
+     "title": "Where are the other 42?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you what happened, stop and take a guess.",
+   "kicker": "The mystery"
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Where Are the Other 42?",
+   "ask": "Monday’s report says 84 orders. The till says 42. The week before, they agreed, give or take one.",
+   "options": [
+    {
+     "text": "42 people ordered, and didn’t pay",
+     "say": "Hold on to that. But the page only counts an order after it’s paid."
+    },
+    {
+     "text": "The till’s missed some",
+     "say": "Hold on to that. Coco’s counted it twice. Would you like to tell her?"
+    },
+    {
+     "text": "Something’s counted wrong",
+     "say": "Hold on to that. So what’s doing the counting?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So where are the other forty two? Did people order, and not pay? Has the till missed some? Or has something counted wrong? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It’s Tuesday. The flour’s coming on Thursday, and it’s twice as much as they’ve ever had."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. What’s it counting?",
+      "2. What’s sending the numbers?",
+      "3. Where did they come from?",
+      "4. Did they say yes?",
+      "5. Does it match the till?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. It's Tuesday. And Bram's ordered more flour, and it's coming on Thursday, and it's twice as much as they've ever had. So you've got two days. There are five clues. What's it counting? What's sending the numbers? Where did the people come from? Did they say yes? And does it match the till?",
+   "kicker": "Web & Tech Tools, Lesson 13"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 13",
+   "title": "The Same People",
+   "place": "Minnesota · Tuesday, November 9, 7:20 AM",
+   "art": {
+    "who": "bram",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Look at it!” says Bram. “Twice as many orders! Twice as many pages!”"
+    },
+    {
+     "type": "p",
+     "text": "Mia looks at one more line. “And how many people?” Bram looks. It’s 655. Last Monday, it was 640."
+    }
+   ],
+   "notes": "So Bram's turned the laptop round, so that Mia can see. And he says, look! Twice as many orders! And twice as many pages! And it's true. Last Monday, people looked at about one thousand nine hundred pages. And this Monday, it's nearly four thousand. And Mia says, that's wonderful. And how many people was it? And Bram says, lots. And Mia says, which line says people? And he runs his finger down. And it's six hundred and fifty five. And last Monday, it was six hundred and forty. And it goes quiet. So they're the same people, says Mia. Nearly. And they've all done exactly twice as much? And Bram says, they were hungry. And Mia writes it down. The same people. Twice the everything.",
+   "say": [
+    {
+     "who": "bram",
+     "text": "Maybe they were HUNGRY!"
+    }
+   ],
+   "part": "Clue 1: What’s it counting?"
+  },
+  {
+   "layout": "content",
+   "title": "What You’ll Be Able to Do",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson, you can:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Read a Google Analytics 4 report, and say what each number means",
+      "Explain tags, Tag Manager and pixels, and keep a list of them",
+      "Build links that say where people came from",
+      "Explain cookies and consent, and check what happens after a “no”",
+      "Test the counting yourself, and fix a count that’s double",
+      "Write a short weekly report that helps somebody decide"
+     ]
+    }
+   ],
+   "notes": "By the end of this lesson, you'll be able to do the following. Read a Google Analytics report, and say what each number means. Explain tags, and Tag Manager, and pixels, and keep a list of them. Build links that say where people came from. Explain cookies and consent, and check what happens when somebody says no. Test the counting yourself, and find a count that's double. And write a short weekly report that helps somebody decide.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Four Words for Counting",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "stack",
+     "items": [
+      {
+       "icon": "users",
+       "title": "Users",
+       "text": "People. Well, browsers, really"
+      },
+      {
+       "icon": "log-in",
+       "title": "Sessions",
+       "text": "Visits"
+      },
+      {
+       "icon": "activity",
+       "title": "Events",
+       "text": "Anything that happens: a page, a scroll, a click"
+      },
+      {
+       "icon": "star",
+       "title": "Key events",
+       "text": "The few that matter to the business, like an order"
+      }
+     ],
+     "caption": "One person can come twice, and look at six pages. So these are never the same number."
+    }
+   ],
+   "notes": "So there are four words, and people mix them up all day long. Users are people. Well, really, they're browsers. If you look on your phone, and then on your laptop, you're usually two. A session's a visit. So one person can have three. An event is anything that happens. Somebody opened a page, or scrolled down, or clicked. In Google Analytics, nearly everything's an event. And a key event's one that you've marked with a star, because it matters to the business. An order is. Somebody filling in the wedding form is. A scroll isn't. So when a client says, we had four thousand, you say, that's lovely. Four thousand what?",
+   "check": {
+    "q": "Mr. Lund looks on his tablet at breakfast, and on his phone at lunch. How many users will that often be?",
+    "options": [
+     "2",
+     "1",
+     "0"
+    ],
+    "answer": 0,
+    "why": "It counts browsers, and it doesn’t know that they’re both him."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The Names of the Events",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Counted for you",
+       "text": "page_view, session_start, first_visit"
+      },
+      {
+       "title": "Switched on with one setting",
+       "text": "scroll, outbound click, file_download"
+      },
+      {
+       "title": "Google’s own names for shops",
+       "text": "view_item, add_to_cart, begin_checkout, purchase"
+      },
+      {
+       "title": "Yours",
+       "text": "wedding_form_sent"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "A purchase carries details: the order number, the total and the currency. They’re called parameters."
+    },
+    {
+     "type": "callout",
+     "text": "Use Google’s name when there is one. Then the ready-made reports can fill themselves in."
+    }
+   ],
+   "notes": "And every event's got a name. Some of them are counted for you, like page view. Some of them come with one setting, like a scroll, or a click that takes you to another site, or somebody downloading the menu. Then there's a set of names for shops, and they're in the order that people do things. They view an item. They add it to the cart. They begin the checkout. And then there's a purchase. If you use those names, just like that, the ready-made reports fill themselves in. And you can make your own, too. And an event can carry some details with it. A purchase has the order number, and the total, and the currency. Remember the order number. It's going to be important.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Two Mondays",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Nov 1 → Nov 8\nUsers: 640 → 655   (+2%)\nViews: 1,920 → 3,930   (+105%)\nOrders in the report: 40 → 84   (+110%)\nOrders at the till: 40 → 42   (+5%)"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Views for each person: 1,920 ÷ 640 = 3. Then 3,930 ÷ 655 = 6. Exactly double",
+      "People don’t all change on the same night. Machines do"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Bad: “Orders are up 110%!” Good: “Orders look doubled, but people aren’t up, and the till says 42. I’m checking it.”"
+    }
+   ],
+   "notes": "So let's read them properly. Here are two Mondays. The people went from six forty to six fifty five. That's two percent. The pages went up by a hundred and five percent. The orders went from forty to eighty four. And the till went from forty to forty two. Now do one small sum. Divide the pages by the people. On the first Monday, it's three pages each. And on the second Monday, it's six. Not five and a half. Six. And when something's exactly double, you stop dancing. Because people don't all change on the same night. Machines do. So look at the bottom. The bad report says, orders are up a hundred and ten percent. And the good one says, they look doubled, and the till doesn't agree, and I'm checking.",
+   "check": {
+    "q": "Users are flat, and everything else is exactly double. What’s most likely?",
+    "options": [
+     "Each thing’s being counted twice",
+     "Everybody’s twice as hungry",
+     "The website’s twice as fast"
+    ],
+    "answer": 0,
+    "why": "The people are the same. It’s the counting that’s changed."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Is It Good News?",
+   "ask": "A client’s report says that page views went up 100% last week. Users stayed the same. What do you say first?",
+   "options": [
+    {
+     "text": "“Congratulations!”",
+     "say": "She’ll put it in the newsletter. And then you’ll have to ring her."
+    },
+    {
+     "text": "“Let me check how it’s counted, before we celebrate”",
+     "say": "It takes ten minutes. And cake keeps.",
+     "ok": true
+    },
+    {
+     "text": "“Page views don’t matter”",
+     "say": "They do. They’re telling you that something happened."
+    }
+   ],
+   "blocks": [],
+   "notes": "A client's report says that page views went up by a hundred percent last week. And the users stayed the same. So what do you say first?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 13",
+   "title": "Who Put That There?",
+   "place": "Minnesota · Tuesday, November 9, 9:00 AM",
+   "art": {
+    "who": "sveta"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“There’s one tag,” says Sveta. “I put it there. It’s in Tag Manager. I’d know if there were two.”"
+    },
+    {
+     "type": "p",
+     "text": "“Has anybody else touched anything?” asks Mia. Everybody says no. Bram says it a bit quickly."
+    }
+   ],
+   "notes": "At nine o'clock, they call Sveta. And Mia says, what sends the numbers? And Sveta says, a tag. It's a little bit of code, and it sits on every page, and it says to Google, somebody's here. And there's one of them. I put it there. It's in Tag Manager, and that's like a drawer, where all the tags live. And she opens the drawer, and there's one, and it's neat, and it's got her name on it, and the date. And Mia says, and has anybody else touched anything? And Coco says no. And Sveta says no. And Bram says no. And he says it a bit quickly. And he goes to look at an oven that doesn't need looking at. And Mia writes down, Sunday. What did he do on Sunday?",
+   "say": [
+    {
+     "who": "sveta",
+     "text": "ONE tag. I’d know if there were two."
+    }
+   ],
+   "part": "Clue 2: What’s sending the numbers?"
+  },
+  {
+   "layout": "content",
+   "title": "How a Number Gets There",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "user",
+       "title": "Somebody comes",
+       "text": "They open a page"
+      },
+      {
+       "icon": "tag",
+       "title": "A tag runs",
+       "text": "A small piece of code on the page"
+      },
+      {
+       "icon": "send",
+       "title": "It sends an event",
+       "text": "“page_view”, to your measurement ID"
+      },
+      {
+       "icon": "chart-column",
+       "title": "The report",
+       "text": "Adds them up, often a day later"
+      }
+     ],
+     "caption": "If there’s no tag, there’s no number. If there are two tags, there are two numbers."
+    }
+   ],
+   "notes": "So how does a number get into the report? Somebody opens a page. And on the page, there's a tag. It's a small piece of code, and you can't see it. And it sends a message, and the message says, page view. And it goes to an address, and that's called the measurement I D. It starts with a G, and then a dash. That's how Google knows whose it is. And then the report adds them all up. And it can take a day or two before they're all in. So don't judge today by today. And it's very simple, really. If there's no tag, there's no number. And if there are two tags, there are two.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Tag Manager Is a Drawer",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Tag",
+       "text": "What to send: a page view, an order"
+      },
+      {
+       "title": "Trigger",
+       "text": "When to send it: on every page, or on the thank-you page"
+      },
+      {
+       "title": "Variable",
+       "text": "The details: the order number, the total"
+      },
+      {
+       "title": "Preview",
+       "text": "Try it, and see which tags ran. Nobody else is changed"
+      },
+      {
+       "title": "Version",
+       "text": "Publish with a name. You can go back to an old one"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "One drawer, one list of what’s in it, and a name on every version."
+    }
+   ],
+   "notes": "And this is Google Tag Manager. Without it, every time that somebody wants a new tag, you have to open the code. And with it, there's one piece of code on the website, and that's the drawer. And all the tags go in the drawer. There are three words. A tag's what to send. A trigger's when to send it. So, when somebody reaches the thank-you page. And a variable's the details, like the order number. And there are two things that'll save you. There's preview. You can try it, and see which tags ran, and nobody else sees anything. And then you publish, and you give it a name, like, added wedding form, Mia, November ninth. So if it goes wrong, you go back to the one before.",
+   "check": {
+    "q": "You want to count an order only when the thank-you page opens. Which part says “when”?",
+    "options": [
+     "The trigger",
+     "The tag",
+     "The variable"
+    ],
+    "answer": 0,
+    "why": "The tag’s what. The trigger’s when."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Pixels, and Other Passengers",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A pixel’s the same idea, for an ad company: Meta, TikTok, Pinterest. It tells them, “The person who saw your ad just bought a cake.”"
+    },
+    {
+     "type": "list",
+     "items": [
+      "It helps them to measure ads, and to choose who sees them",
+      "It sends information about your visitors to somebody else",
+      "Every one makes the page a little slower",
+      "Old ones stay for years. Nobody remembers who asked for them"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "For each one, ask: who reads it? If nobody does, ask the owner if it can go."
+    }
+   ],
+   "notes": "And then there are pixels. It's the same idea, but it's for an ad company. So when somebody sees an ad for Night Owl, and then they buy a cake, the pixel tells the ad company. And that's useful, if you're paying for ads. But look at what it does. It sends something about your visitor to somebody else. So you need a reason, and often, you need to ask. We'll come to that. And every one of them makes the page a bit slower. And they're like old coats. They stay for years, and nobody remembers whose they are. So for each one, ask, who reads this? And if nobody does, ask the owner if it can go. Don't just throw it out. It may be somebody's only coat.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: The Tracking List",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "TRACKING LIST     Site: ____     Checked on: ____\nAnalytics property: ____     Measurement ID: G-____\nTag Manager container: GTM-____\n\nFor each tag or pixel:\nName: ____     Sends to: ____\nRuns when: ____     Sends: ____, ____, ____\nLives in: Tag Manager / page code / plugin / shop setting\nNeeds consent first? yes / no\nWho asked for it: ____     Who reads it: ____\nAdded by: ____   on: ____     Last tested: ____"
+    },
+    {
+     "type": "callout",
+     "text": "Look in all four places that it can live. Two with the same ID? You’ve found a double."
+    }
+   ],
+   "notes": "So here's your first job with a new client, and it's a list. At the top, there's the property, and the measurement I D. And then there's one block for each tag. What's it called, and where does it send things? When does it run, and what does it send? And then look at the next line, because that's the one that catches people. Where does it live? It can be in Tag Manager. It can be in the code of the page. It can be in a plugin. Or it can be a box in the settings of the shop. So you look in all four. And if you find the same I D in two of them, you've found a double. And then, who asked for it? Who reads it? And when did you last test it?",
+   "check": {
+    "q": "Where can a tag be hiding?",
+    "options": [
+     "In Tag Manager, the code, a plugin or a shop setting",
+     "Only in Tag Manager",
+     "Only in the code"
+    ],
+    "answer": 0,
+    "why": "Look in all four before you say that there’s only one."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "A New Form",
+   "ask": "The wedding cake form is finished. Bram wants to know how many people send it. What do you do?",
+   "options": [
+    {
+     "text": "Paste a new analytics tag onto the form’s page",
+     "say": "And now that page has two. Everybody who opens it gets counted twice."
+    },
+    {
+     "text": "Add one event in Tag Manager, for when the form’s sent. Preview it, then publish",
+     "say": "One drawer, one new tag, and a name on the version.",
+     "ok": true
+    },
+    {
+     "text": "Count the emails",
+     "say": "You can, for a week. And then there are three inboxes."
+    }
+   ],
+   "blocks": [],
+   "notes": "The wedding cake form is finished. And Bram wants to know how many people send it. So what do you do?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 13",
+   "title": "It’s the Radio!",
+   "place": "Minnesota · Tuesday, November 9, 10:30 AM",
+   "art": {
+    "who": "coco"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“I was on the radio on Saturday,” says Coco. “Maybe it’s me!” She’d said the web address twice, slowly."
+    },
+    {
+     "type": "p",
+     "text": "Mia looks at where the visitors came from. There’s the newsletter, Google and Mr. Lund’s café. There’s nobody new."
+    }
+   ],
+   "notes": "At half past ten, Coco has an idea. She was on the radio on Saturday. It was the local one, and it was four minutes, and it was mostly about butter. And she'd said the web address, twice, slowly. So maybe it's her! And everybody likes that. So Mia looks at where the visitors came from. There's Google. There's the newsletter. There's Mister Lund's café, because he's got a link on his menu. And there's a line that says direct, and that means, we don't know. And none of them's any bigger than last week. And Mia says, if the radio had sent people, where would we see it? And Coco thinks about it. And she says, we wouldn't, would we? Because I only said the name. And nobody can put a label on a voice.",
+   "say": [
+    {
+     "who": "coco",
+     "text": "Nobody can put a label on a VOICE."
+    }
+   ],
+   "part": "Clue 3: Where did they come from?"
+  },
+  {
+   "layout": "content",
+   "title": "Put a Label on the Link",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A UTM is a label at the end of a link. It doesn’t change the page. It tells the report where the visitor came from."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "utm_source",
+       "text": "Where it is: newsletter, instagram, lund-cafe"
+      },
+      {
+       "title": "utm_medium",
+       "text": "What kind: email, social, qr"
+      },
+      {
+       "title": "utm_campaign",
+       "text": "Why: thanksgiving-2027"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Small letters, no spaces, and the same words every time. “Email” and “email” are counted as two places."
+    }
+   ],
+   "notes": "So here's how you put a label on a link. It's called a U T M, and you can forget what it stands for. It goes at the end of the link, after a question mark. And it doesn't change the page. It only tells the report where the person came from. There are three that you'll use all the time. The source is where it was. It's the newsletter, or it's Instagram. The medium is what kind of thing it is. So it's email, or it's social. And the campaign is why. It's Thanksgiving. And you use small letters, and no spaces, and the same words, every time. Because to the report, email with a big E is a different place.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: The Newsletter Link",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "✗ nightowl.example/pies?utm_source=Newsletter\n    &utm_medium=Email&utm_campaign=Our Big Sale!!"
+    },
+    {
+     "type": "callout",
+     "text": "✓ nightowl.example/pies?utm_source=newsletter\n    &utm_medium=email&utm_campaign=thanksgiving-2027"
+    },
+    {
+     "type": "p",
+     "text": "They’d used both. So the report split one newsletter in two:"
+    },
+    {
+     "type": "callout",
+     "text": "newsletter / email:   120 visits, 14 orders\nNewsletter / Email:    31 visits,   3 orders"
+    },
+    {
+     "type": "p",
+     "text": "Really: 151 visits and 17 orders. 17 ÷ 151 = 11% of visits ended in an order."
+    }
+   ],
+   "notes": "Here's the real one, from the Thanksgiving newsletter. At the top, there's the bad one. There's a big N, and a big E, and there are spaces in it, and two exclamation marks. And under it, there's the good one. It's the same link, and it's all in small letters, with a dash. And what happened was this. Coco made one of them, and Bram made the other. So the report says that there were two newsletters. One sent a hundred and twenty visits, and the other one sent thirty one. And there weren't two. So you add them up, and it's a hundred and fifty one visits, and seventeen orders. And seventeen divided by a hundred and fifty one is eleven percent. That's very good. And nobody could see it, because of a capital letter.",
+   "check": {
+    "q": "You find “facebook / social” and “Facebook / Social” in the report. What do you do?",
+    "options": [
+     "Add them together, and agree on one spelling",
+     "Delete the smaller one",
+     "Report only the bigger one"
+    ],
+    "answer": 0,
+    "why": "It’s one place with two spellings."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Direct Means “We Don’t Know”",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "grid",
+     "items": [
+      {
+       "icon": "keyboard",
+       "title": "They typed it",
+       "text": "Or used a bookmark"
+      },
+      {
+       "icon": "message-circle",
+       "title": "A message",
+       "text": "A link in a chat or an app often arrives with no label"
+      },
+      {
+       "icon": "file-text",
+       "title": "A PDF, or paper",
+       "text": "The menu, a flyer, the van"
+      },
+      {
+       "icon": "volume-2",
+       "title": "A voice",
+       "text": "The radio, or a friend"
+      }
+     ],
+     "caption": "It isn’t only people who typed the name."
+    },
+    {
+     "type": "p",
+     "text": "For paper, make a QR code from a labeled link. For radio, use a short address that’s only for the radio: nightowl.example/radio"
+    }
+   ],
+   "notes": "And then there's direct. And clients love it. They say, look, two hundred people typed our name! And some of them did. But direct really means, we don't know. It's somebody who clicked a link in a chat. It's somebody who opened the menu, and it was a P D F. It's somebody who read it on the side of the van. So you can't put a label on a voice. But you can get close. For paper, you make a Q R code, and you put a labeled link inside it. And for the radio, you make up a short address, like nightowl, slash, radio, and you only say it on the radio. And then, if anybody comes in by that door, you know who sent them.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Where Not to Use One",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Never on links inside your own site. They wipe out where the person really came from",
+      "Never put a name or an email in it. utm_content=mia@… sends private data to Google, and that’s against its rules",
+      "Test it once. Click it. Does the page still open?",
+      "Keep a list, so that everybody uses the same words"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Lost count of them? A sheet with four columns is enough: link, source, medium, campaign."
+    }
+   ],
+   "notes": "And there are some places where they don't belong. Don't put them on links inside your own site. It looks clever. You think, I'll see who clicks the banner. But it wipes out where they really came from. So somebody who came from the newsletter looks as if she came from your own front page. And don't ever put a person in it. Not a name, and not an email address. Because then you're sending private things to Google, and that's against its rules, and it's in your report for everybody to see. So click on it once, before you send it to two thousand people. And keep a list, so that you all use the same words. Four columns are enough.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "The Flyer",
+   "ask": "Bram’s printing 500 flyers for the Christmas market. He wants to know if they work. What goes on them?",
+   "options": [
+    {
+     "text": "The normal address, in big letters",
+     "say": "It’s lovely. And they’ll all arrive as “direct”."
+    },
+    {
+     "text": "A QR code with a labeled link, and a short address that’s only for the flyer",
+     "say": "Two doors, and both of them have a label.",
+     "ok": true
+    },
+    {
+     "text": "A box that says, “Where did you hear about us?”",
+     "say": "People will say, “I can’t remember.” And they’ll be right."
+    }
+   ],
+   "blocks": [],
+   "notes": "Bram's printing five hundred flyers for the Christmas market. And he wants to know if they work. So what goes on them?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 13",
+   "title": "A Letter from Denmark",
+   "place": "Minnesota · Tuesday, November 9, 11:45 AM",
+   "art": {
+    "who": "coco",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A lady in Denmark has sent her sister in Minnesota a cake. She has one question. “What does your website know about me?”"
+    },
+    {
+     "type": "p",
+     "text": "Nobody knows. “She’s very polite,” says Coco. “That makes it worse.”"
+    }
+   ],
+   "notes": "At a quarter to twelve, there's an email. It's from a lady in Denmark. She's ordered a cake for her sister, who lives by the lake. And she says, thank you, it was very good. And I've got one small question. What does your website know about me? Because where I live, people usually ask first. And Coco reads it out, and nobody knows. And Coco says, she's very polite. That makes it worse. And Mia opens the website in a private window. And it just starts counting. It doesn't ask. And she says, Bram, have we got a banner? And he says, no, I don't like them. They get in the way of the buns. And Mia says, I know. But it's her kitchen window that we're looking in.",
+   "say": [
+    {
+     "who": "coco",
+     "text": "She’s very POLITE. That makes it worse."
+    }
+   ],
+   "part": "Clue 4: Did they say yes?"
+  },
+  {
+   "layout": "content",
+   "title": "What’s a Cookie?",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "lock",
+       "title": "Needed",
+       "text": "Keeps your cart / Keeps you logged in / Usually doesn’t need a yes"
+      },
+      {
+       "icon": "chart-column",
+       "title": "Analytics",
+       "text": "“You’ve been here before” / Counts people / Often needs a yes"
+      },
+      {
+       "icon": "target",
+       "title": "Advertising",
+       "text": "Follows you to other sites / Shared with ad companies / Needs the most care"
+      }
+     ],
+     "caption": "Without the first kind, the cart’s empty every time that you turn around."
+    },
+    {
+     "type": "p",
+     "text": "A cookie’s a small note that a website leaves in your browser, and reads next time."
+    }
+   ],
+   "notes": "So what's a cookie? It's a small note. A website leaves it in your browser, and it reads it the next time that you come. And some of them are needed. One of them remembers what's in your cart. Without it, you'd put in a cake, and turn around, and it'd be gone. And then there's the counting kind. It says, you've been here before. That's how analytics knows that you're one person, and not ten. And then there's the kind for ads, and that one can follow you around to other websites, and it tells other companies. So they're not all the same. And when you ask somebody, can we use cookies, you should be able to say which ones, and what for. Because we use cookies to improve your experience doesn't really tell anybody anything.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Ask First",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "hand",
+       "title": "The banner asks",
+       "text": "Before anything’s counted"
+      },
+      {
+       "icon": "user-check",
+       "title": "They choose",
+       "text": "Yes, no, or only some"
+      },
+      {
+       "icon": "sliders-horizontal",
+       "title": "The tags listen",
+       "text": "No yes? No analytics cookie"
+      },
+      {
+       "icon": "undo-2",
+       "title": "They can change it",
+       "text": "A link at the bottom of every page"
+      }
+     ],
+     "caption": "“No” has to be as easy as “Yes”."
+    },
+    {
+     "type": "callout",
+     "text": "The rules are different in each country, and in some US states. Visitors count by where they live, not only where the shop is. Ask the owner to check with a lawyer."
+    }
+   ],
+   "notes": "So what does asking look like? The banner comes first, before anything's counted. And there's a yes, and there's a no, and the no's just as easy to find. It isn't hidden in grey, behind three more pages. And then the tags listen. And that's the part that people forget. A banner's only a picture, unless the tags are waiting for the answer. In Google's tools, that's called consent mode. And people can change their mind, later. And what does the law say? It depends. It's different in Europe, and in Britain, and in some of the states in America. And it can depend on where the visitor lives, and not only on where the bakery is. So you don't guess. You tell the owner that it needs checking, and a lawyer says what's right.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Does the Banner Really Work?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Open a private window, and the browser’s developer tools. Look at the list of cookies. Analytics cookies start with _ga."
+    },
+    {
+     "type": "callout",
+     "text": "1. Page opens, banner showing:    no _ga   ✓\n2. Press “No”, open two pages:    no _ga   ✓\n3. New private window, press “Yes”:    _ga appears   ✓\n4. Change it to “No” at the bottom:    counting stops   ✓"
+    },
+    {
+     "type": "callout",
+     "text": "✗ A bad one\n1. Page opens, banner showing:    _ga is already there"
+    },
+    {
+     "type": "p",
+     "text": "That’s a banner for decoration. Write it up as a high bug. You know how."
+    }
+   ],
+   "notes": "And here's how you check it. It takes three minutes. You open a private window, and you open the developer tools, like in the last lesson, and you find the list of cookies. The ones from Google Analytics start with an underscore, and then G A. So the page opens, and the banner's there, and you haven't pressed anything yet. There shouldn't be one. You press no, and you open two more pages. There still shouldn't be one. Then you open a fresh window, and you press yes, and there it is. And then you change your mind, and it stops. And now look at the bad one. The banner's still asking, and the cookie's already there. So it isn't asking. It's decoration. And you know how to write that up.",
+   "check": {
+    "q": "The banner’s showing, nobody’s pressed anything, and there’s already a _ga cookie. What does that mean?",
+    "options": [
+     "It’s counting before it’s asked",
+     "The banner works",
+     "The visitor pressed yes last year"
+    ],
+    "answer": 0,
+    "why": "In a fresh private window, there’s no old answer. So it didn’t wait."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "After the Banner, the Numbers Fall",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "When you start to ask, some people say no. So the report goes down. The bakery doesn’t."
+    },
+    {
+     "type": "callout",
+     "text": "Week before → week after\nUsers: 640 → 410\nOrders in the report: 40 → 27\nOrders at the till: 40 → 41"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Write the date on the chart: “Banner added”",
+      "Don’t compare the week before with the week after",
+      "Use the till for orders. Use analytics for patterns"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Tell the owner before it happens. It’s a very different phone call afterwards."
+    }
+   ],
+   "notes": "And here's something that you have to say out loud, before you switch it on. When you ask people, some of them say no. So the numbers go down. Look at this. The users go from six forty to four hundred and ten. The orders in the report go from forty to twenty seven. And the orders at the till? Forty one. Nobody's gone anywhere. They've only stopped being counted. So write it on the chart, with the date. Banner added. And don't compare the week before with the week after, because they're two different ways of counting. And tell the owner first. If you say, this'll drop on Thursday, and here's why, you're an expert. If you say it on Friday, you're making excuses.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Make the “No” Smaller",
+   "ask": "Bram says, “Can we make the ‘No’ button very small, and grey?” What do you say?",
+   "options": [
+    {
+     "text": "“Sure, lots of people do that”",
+     "say": "They do. And some of them have had letters about it."
+    },
+    {
+     "text": "“Let’s keep them the same size. And let’s use the till for the orders”",
+     "say": "He gets his number, and she gets her choice.",
+     "ok": true
+    },
+    {
+     "text": "“Let’s only have a ‘Yes’ button”",
+     "say": "Then it isn’t a question, is it?"
+    }
+   ],
+   "blocks": [],
+   "notes": "Bram says, can we make the no button very small, and grey? So what do you say?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 13",
+   "title": "One Cinnamon Roll",
+   "place": "Minnesota · Tuesday, November 9, 1:30 PM",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia orders one cinnamon roll, in the shop’s test mode. She watches the live report."
+    },
+    {
+     "type": "p",
+     "text": "“purchase,” it says. And then, one second later, “purchase.” “I bought ONE,” says Mia."
+    }
+   ],
+   "notes": "At half past one, Mia says, let's stop talking about it, and watch. So she puts the shop in test mode, and she orders one cinnamon roll. And she's got the live report open, next to it. That's the one that shows you what's happening right now. And everybody's leaning in. And she presses the button. And there's a little line. Page view. And then there's another one. Page view. And she pays, with the pretend card. And it says, purchase. And Coco says, there it is! And one second later, it says, purchase. And nobody says anything. And Mia says, I bought one. And she opens the two of them, side by side. And they've got the same cinnamon roll, and they've got the same price. And there's only one thing that's different. It's a tiny little mark, in front of the number.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "I bought ONE."
+    }
+   ],
+   "part": "Clue 5: Does it match the till?"
+  },
+  {
+   "layout": "content",
+   "title": "Watch It Happen",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "eye",
+       "title": "Open the live view",
+       "text": "Realtime, or DebugView"
+      },
+      {
+       "icon": "store",
+       "title": "Do one thing",
+       "text": "In test mode"
+      },
+      {
+       "icon": "list-ordered",
+       "title": "Count the lines",
+       "text": "One thing should make one line"
+      },
+      {
+       "icon": "receipt",
+       "title": "Look inside",
+       "text": "Order number, total, currency"
+      },
+      {
+       "icon": "check",
+       "title": "Write it down",
+       "text": "Date, and who tested"
+      }
+     ],
+     "caption": "Three minutes. Do it after every change."
+    },
+    {
+     "type": "callout",
+     "text": "Tag Manager’s Preview also shows which tags ran, and which didn’t."
+    }
+   ],
+   "notes": "So this is the best test in the whole lesson. You don't read about it, you watch. There's a view that's called real time, and it shows you the last half an hour. And there's another one, called debug view, and that one shows each event from your own test, one by one, when you've switched on the testing mode. So you open it. You do one thing. And then you count the lines. If you did one thing, there should be one line. If there are two, something's sending it twice. If there aren't any, something's not sending it at all. And then you open the line, and you look inside. Is the order number there? Is the total right? And you do that after every change. It takes three minutes. And it's cheaper than flour.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: One Roll, Two Lines",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "13:31:04   purchase\n   transaction_id: 1042     value: 4.50     currency: USD\n13:31:05   purchase\n   transaction_id: #1042   value: 4.50     currency: USD"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Google Analytics can drop a repeat if the order number’s the same",
+      "“1042” and “#1042” aren’t the same. So it keeps both",
+      "Two styles of number means two senders"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Just as bad: if the order number’s sent, but it’s always empty, different orders can look the same, and real ones get dropped."
+    }
+   ],
+   "notes": "Let's look at those two lines. They're one second apart. They're both four dollars and fifty cents. Now look at the order number. They call it a transaction I D. One of them's ten forty two. And the other one's ten forty two, with a little hash in front of it. And this is the clever bit. Google Analytics tries to help. If the same order number comes in twice, from the same browser, it can drop the second one. But these two aren't the same. To a computer, a hash is a whole different number. So it keeps them both. And it tells you something else. One machine doesn't write a number in two ways. So there are two machines. And there's an opposite problem, too. If the number's always sent empty, then different orders look the same, and real ones disappear.",
+   "check": {
+    "q": "Two purchase lines, one second apart: “1042” and “#1042”. What does that tell you?",
+    "options": [
+     "Two different things are sending the order",
+     "The customer bought two",
+     "The price is wrong"
+    ],
+    "answer": 0,
+    "why": "One sender would write the number in one way."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "When Numbers Go Wrong",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Everything’s double",
+       "text": "Two tags with the same ID"
+      },
+      {
+       "title": "It fell to zero",
+       "text": "The tag’s gone. New theme? New page? Or the banner?"
+      },
+      {
+       "title": "Orders, but all $0",
+       "text": "The total isn’t being sent"
+      },
+      {
+       "title": "A strange country, at 3 AM",
+       "text": "Robots. Look for visits of 0 seconds"
+      },
+      {
+       "title": "Your own team’s visits",
+       "text": "Filter out the office’s internet address"
+      },
+      {
+       "title": "Everybody comes from the payment site",
+       "text": "Add it to the list of referrals to ignore"
+      }
+     ]
+    }
+   ],
+   "notes": "So here's a list to keep. When everything's double, you look for two tags. When it falls to nothing, the tag's gone. Somebody's changed the theme, or there's a new page without it, or the new banner's blocking everything. When there are orders, and they're all nought dollars, then the total isn't being sent. When there are four hundred visitors from a country that you've never sold to, at three in the morning, and they stay for nought seconds, they're robots. When it's your own team, looking at the site all day long, you can filter them out. And when it says that all your best customers came from the payment company, they didn't. They only went there to pay, and they came back. So you tell the report to ignore that door.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "What the Numbers Can’t Say",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "chart-column",
+       "title": "They can tell you",
+       "text": "Which page people leave / Which link sends buyers / What’s changed since last week"
+      },
+      {
+       "icon": "circle-question-mark",
+       "title": "They can’t tell you",
+       "text": "Why she left / Who said no / What the radio did / If the cake was good"
+      }
+     ],
+     "caption": "So ask the numbers what. Then ask the people why."
+    },
+    {
+     "type": "p",
+     "text": "The till’s always right about money. Analytics is right about patterns. If they disagree about orders, believe the till."
+    }
+   ],
+   "notes": "And then there's the honest bit. What can't it tell you? It can tell you that people leave on the delivery page. It can't tell you why. Maybe it's the price. Maybe the baby woke up. It can't count the people who said no, or the ones whose browser blocks it. So it's always a bit low, in real life. It can't tell you what the radio did. And it can't tell you if the cake was good. So you ask the numbers what happened. And then you ask a person why. Ask three customers. They'll tell you in two minutes. And when it's about money, you believe the till. The till's always right about money. And analytics is right about patterns.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Monday’s Report to Bram",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "✗ “Users 655, sessions 802, views 1,965, engagement rate\n61%, purchases 42, scrolls 1,240…”"
+    },
+    {
+     "type": "callout",
+     "text": "✓ “Hi Bram. Last Monday: 42 orders at the till, up 2.\n1. What worked: the newsletter. 17 orders from 151 visits.\n2. What didn’t: 38 people left on the delivery page.\n3. I think: they’re surprised by the delivery price.\n4. Shall I put the price on the cake page? 20 minutes.”"
+    },
+    {
+     "type": "p",
+     "text": "The first has more numbers. The second has a decision."
+    }
+   ],
+   "notes": "Here are two reports, for the same week. The first one's got all the numbers. Users, sessions, views, and something about engagement. And Bram reads it, standing up, with a tray, and he says, is that good? And the second one's got five lines. There were forty two orders, and that's from the till. Here's what worked, and it's the newsletter. Here's what didn't. Thirty eight people left when they got to the delivery page. And then it says, I think. It doesn't say, I know. I think that they're surprised by the price. And then it asks a question, and he can say yes to it. So the first one's got more numbers. And the second one's got a decision. And that's what you're paid for.",
+   "check": {
+    "q": "What makes the second report better?",
+    "options": [
+     "It ends with something that Bram can decide",
+     "It has more numbers",
+     "It’s longer"
+    ],
+    "answer": 0,
+    "why": "A report’s for deciding, and not for counting."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "It Doesn’t Match",
+   "ask": "The report says 39 orders. The till says 42. There’s a consent banner. What do you tell the client?",
+   "options": [
+    {
+     "text": "“It’s broken. I’ll put in another tag”",
+     "say": "And tomorrow it’ll say 78."
+    },
+    {
+     "text": "“That’s normal. Some people said no. We’ll use the till for orders”",
+     "say": "A little bit low is healthy. Exactly double isn’t.",
+     "ok": true
+    },
+    {
+     "text": "“The till’s wrong”",
+     "say": "The till’s got the money in it."
+    }
+   ],
+   "blocks": [],
+   "notes": "The report says thirty nine orders. And the till says forty two. And there's a consent banner. So what do you tell the client?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "What Mia did, and your turn",
+   "title": "Tell Bram, Gently",
+   "ask": "Write to Bram. Say what happened: each order was counted TWICE. Say the real number: 42, up 2 from last Monday. Say what you’ll do: TURN OFF the second connection, and test it. And say what to do about the FLOUR: call today, and ask for the usual amount. Turn all four lights green.",
+   "to": "Bram",
+   "start": "Hi Bram, ",
+   "checks": [
+    {
+     "label": "What happened",
+     "any": "(twice|double|two (tags|times|connections|senders))"
+    },
+    {
+     "label": "The real number",
+     "any": "(42|forty.?two)"
+    },
+    {
+     "label": "What you’ll do",
+     "any": "(turn(ed|ing)? (it |that |the )?[\\s\\S]{0,40}off|disconnect|remov|switch(ed|ing)? [\\s\\S]{0,40}off)"
+    },
+    {
+     "label": "The flour",
+     "any": "flour"
+    }
+   ],
+   "model": "I’ve found the other 42, and I’m sorry, they aren’t real. Since Sunday, each order’s been counted twice, because there are two connections to Analytics. The real number for Monday’s 42, and that’s up 2 from last week. So it was a good Monday! I’ll turn off the second connection today, and then I’ll do a test order to check it. Please could you call about the flour before they load it, and ask for the usual amount? I’ve put a note on the report for November 7 to 9, so that nobody compares with those days. And the newsletter did really well. I’ll show you.",
+   "blocks": [],
+   "notes": "Now it's your turn. Write to Bram. Tell him what happened, without any long words. Tell him the real number, and it's a good one, so say so. Tell him what you'll do. And tell him about the flour, because that's the part that can't wait. And be gentle. He was dancing. Nothing that you type here is sent or saved."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 13",
+   "title": "The Answer",
+   "place": "Minnesota · Tuesday, November 9, 2:15 PM",
+   "art": {
+    "who": "bram",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“There was an email,” says Bram. “It said, ‘Connect Analytics in one click.’ So I clicked. I wanted to help.”"
+    },
+    {
+     "type": "p",
+     "text": "Now the shop’s own setting sends every order. And so does Sveta’s tag. One bun, two lines."
+    }
+   ],
+   "notes": "So here's the answer. They were never there. Each order's been counted twice. And at a quarter past two, Bram comes back from his oven. And he says, there was an email. It was on Sunday night. It came from the shop company, and it was very friendly. It said, connect Google Analytics, in one click! And there was a box, and I put the number in, the one with the G. And it said, well done. And I thought, I've done something on the computer, all by myself. So from Sunday night, there were two senders. Sveta's tag, in the drawer, and the shop's own setting, that nobody had looked at. And one says ten forty two, and the other one says hash ten forty two. So nobody lied. They both told the truth. They just both told it. And Coco gives him a bun. And she says, well, we counted it twice, so you'd better have two.",
+   "say": [
+    {
+     "who": "bram",
+     "text": "It said ONE CLICK. I wanted to help."
+    }
+   ]
+  },
+  {
+   "layout": "content",
+   "title": "Turn One Off, Then Prove It",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "clipboard-list",
+       "title": "List both",
+       "text": "Which one sends more? Which one waits for consent?"
+      },
+      {
+       "icon": "circle-stop",
+       "title": "Turn off one",
+       "text": "The shop’s setting. Note the time"
+      },
+      {
+       "icon": "receipt",
+       "title": "One test order",
+       "text": "Count the lines: one"
+      },
+      {
+       "icon": "calendar",
+       "title": "Tomorrow",
+       "text": "Does the report match the till?"
+      },
+      {
+       "icon": "pen-line",
+       "title": "Write on the chart",
+       "text": "“Nov 7 to 9: counted twice”"
+      }
+     ],
+     "caption": "A number’s only fixed when you’ve watched it."
+    },
+    {
+     "type": "p",
+     "text": "Old numbers don’t repair themselves. That’s why the note matters."
+    }
+   ],
+   "notes": "So how do they fix it? They don't just delete the first one that they see. They put both of them on the list. Which one sends more? Which one will listen to the new banner? It's Sveta's. So they turn off the other one, in the shop's settings, and they write down the time. And then Mia buys another pretend cinnamon roll. And there's one line. Only one. And the next morning, they look at the report, and they look at the till. And then there's one more thing. The old numbers don't mend themselves. Those three days will look wonderful, for ever. So you write a note on the chart. Because next November, somebody's going to say, what on earth did we do last year? And it was Bram, and he was only trying to help.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Your First Month with the Numbers",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "time",
+     "items": [
+      {
+       "icon": "key-round",
+       "title": "Day one",
+       "text": "Your own access. Viewer’s enough to look"
+      },
+      {
+       "icon": "clipboard-list",
+       "title": "Week one",
+       "text": "The tracking list, one test order, and the consent check"
+      },
+      {
+       "icon": "tag",
+       "title": "Week two",
+       "text": "One list of link labels"
+      },
+      {
+       "icon": "mail",
+       "title": "Every week",
+       "text": "A five-line report"
+      },
+      {
+       "icon": "calendar-check",
+       "title": "Month one",
+       "text": "Compare with the till, and tidy old tags"
+      }
+     ],
+     "caption": "Ask for your own way in. Nobody needs to share a password."
+    }
+   ],
+   "notes": "So what do you do, if a client gives you this job? On day one, you ask for your own access. You don't need to be the boss of it. Viewer's enough, if you only want to look. And if you need to change things, you ask for more, and the owner stays the owner. In the first week, you make the tracking list, and you do one test order, and you check the banner. In the second week, you make one list of labels for links, and everybody uses it. Every week, you send five lines. And at the end of the month, you put the report next to the till. And you look at the old tags, and you ask who reads them. And by then, you'll know more about that website than anybody else does.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "A second tag “to be safe”",
+       "text": "Look in all four places first. One sender"
+      },
+      {
+       "title": "Celebrating before checking",
+       "text": "Compare with the till. Exactly double? Stop"
+      },
+      {
+       "title": "Judging today’s numbers today",
+       "text": "Wait a day or two until they’re all in"
+      },
+      {
+       "title": "“Email” and “email”",
+       "text": "Small letters, and one shared list"
+      },
+      {
+       "title": "A banner that doesn’t wait",
+       "text": "Test the “No” in a private window"
+      },
+      {
+       "title": "A report with 30 numbers",
+       "text": "Five lines, and one question to decide"
+      }
+     ]
+    }
+   ],
+   "notes": "These are the mistakes that people really make. They put in a second tag, to be safe. And it isn't safe, it's double. So look in all four places first. They celebrate before they've checked. So look at the till, and if it's exactly double, stop. They look at today's numbers, today, and they panic. Wait a day or two. They write email with a big E, and then with a small one. So use small letters, and share one list. They buy a beautiful banner, and it doesn't wait for the answer. So press no, and see what happens. And they send a report with thirty numbers in it. And nobody reads it. So send five lines, and one question.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "45 to 60 minutes, free. Google has a demo account with a real shop’s numbers. Search “Google Analytics demo account”. You can look, and you can’t break it."
+    },
+    {
+     "type": "list",
+     "items": [
+      "For last week and the week before, write down users, views and purchases",
+      "Work out the % change, and views for each user",
+      "Find the top three places that buyers came from",
+      "Make five labeled links for Night Owl’s Christmas week, in a sheet",
+      "Write a five-line report to the owner. End with one question"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check yourself: do the sums again. Are all your labels in small letters? Could the owner answer with just “yes”?"
+    }
+   ],
+   "notes": "Now do it with real numbers. It takes about an hour. Google's got a demo account, and it's a real shop, and anybody with a Google account can look. You can't break it. So write down the users, and the views, and the purchases, for last week, and for the week before. Work out the change. Divide the views by the users. Does anything look double? Then find out where the buyers came from. Then make five links for Night Owl's Christmas week. There's the newsletter, and Instagram, and the flyer, and two that you choose. And then write five lines to the owner, and finish with one question. And check yourself. Do the sums again. Look for a capital letter. And could she just answer, yes? That sheet and those five lines are something to show a client.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Users, sessions, events and key events are four different numbers",
+      "No tag, no number. Two tags, two numbers. Keep a list of every sender",
+      "Label links in small letters, and never with a person’s name",
+      "Ask before you count. And test that “No” really means no",
+      "One test order should make one line in the live view",
+      "A little below the till is normal. Exactly double isn’t",
+      "Report five lines and one decision. The till’s right about money"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. Users, sessions, events and key events are four different numbers. No tag, no number. Two tags, two numbers. Keep a list of every sender. Label links in small letters, and never with a person’s name. Ask before you count. And test that “No” really means no. One test order should make one line in the live view. A little below the till is normal. Exactly double isn’t. Report five lines and one decision. The till’s right about money.",
+   "kicker": "Wrap-Up"
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "web-tech-13-analytics",
+    "title": "Find the Other 42",
+    "note": "7 graded tasks"
+   },
+   "title": "Practical: Find the Other 42",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At Night Owl Bakery, a practice company, you’ll do 7 graded tasks:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Read a report next to the till, and find the double",
+      "Fix link labels, and check a consent banner",
+      "Write a report that helps Bram decide"
+     ]
+    }
+   ],
+   "notes": "Your turn. In the Skills Lab, you're looking after the numbers for Night Owl Bakery. You'll read a report, and put it next to the till. You'll find what's counting twice. You'll fix some link labels, and you'll test a banner. And you'll write to Bram. Everything in there is made up, so nobody's going to order any flour.",
+   "part": "Practicals and Knowledge Check"
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for Web & Tech Tools 13: Analytics, Tags & Consent. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 13",
+   "title": "Forty-One, and One",
+   "place": "Minnesota · Monday, December 6, 8:30 AM",
+   "art": {
+    "who": "coco",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The flour man laughs, and brings the usual. The lady in Denmark gets a proper answer."
+    },
+    {
+     "type": "p",
+     "text": "In December, Mia makes Coco a little calculator for the Christmas prices. It’s right for 41 customers. And it’s wrong for one."
+    }
+   ],
+   "notes": "Well done. So Bram calls the flour man, and he laughs, and he brings the usual. And the lady in Denmark gets a proper answer, and she orders another cake. And then it's December. And Coco's doing the Christmas prices for the regular customers, on the back of a flour bag, with a pencil. There are forty two of them. So Mia makes her something. She's never made a program before. She asks an A I helper, and it takes one evening, and it's beautiful. You put in how many, and it tells you the price. And Coco tries it, one by one, next to her flour bag. And it's right. And it's right. It's right forty one times. And then she gets to Mister Lund. And it's wrong. So how can it be right for everybody, and wrong for one man? That's the last lesson.",
+   "say": [
+    {
+     "who": "coco",
+     "text": "It’s right FORTY-ONE times. And then there’s Mr. Lund."
+    }
+   ]
+  }
+ ]
+}

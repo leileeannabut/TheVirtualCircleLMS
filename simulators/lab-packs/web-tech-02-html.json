@@ -1,0 +1,234 @@
+{
+ "title": "Fix the Order Page",
+ "skill": "Reading HTML, links, headings, alt text and safe changes",
+ "minutes": 20,
+ "brief": "You look after the web pages for Night Owl Bakery, in Minnesota. Coco runs the shop, and Sveta’s the developer. Mr. Lund orders with a screen reader. Everything here is made up.",
+ "tasks": [
+  {
+   "type": "match",
+   "title": "What does it do?",
+   "prompt": "Match each piece of code to what it does.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "<h2>Rolls</h2>",
+     "right": "A title for one part of the page"
+    },
+    {
+     "left": "href=\"tel:+16515550142\"",
+     "right": "Calls when you tap it on a phone"
+    },
+    {
+     "left": "href=\"#\"",
+     "right": "Goes nowhere"
+    },
+    {
+     "left": "alt=\"\"",
+     "right": "Tells a screen reader to skip the picture"
+    },
+    {
+     "left": ".product { padding: 16px; }",
+     "right": "Leaves space inside every product box"
+    }
+   ],
+   "why": "You don’t have to learn them by heart. You have to read them."
+  },
+  {
+   "type": "spot",
+   "title": "Read the code",
+   "prompt": "This is the top of the Sunday page. Mark every line that has a mistake.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "<h1>Sunday Brunch</h1>",
+     "bad": false,
+     "why": "One h1, and it’s closed."
+    },
+    {
+     "text": "<p>Everything’s <strong>fresh<strong> today.</p>",
+     "bad": true,
+     "why": "The second tag should be </strong>."
+    },
+    {
+     "text": "<a href=\"#\">Book a table</a>",
+     "bad": true,
+     "why": "It goes nowhere."
+    },
+    {
+     "text": "<img src=\"IMG_5120.jpg\">",
+     "bad": true,
+     "why": "There’s no alt, so it may read the file name."
+    },
+    {
+     "text": "<h2>Opening Hours</h2>",
+     "bad": false,
+     "why": "A real heading."
+    },
+    {
+     "text": "<a href=\"/menu\">See the brunch menu</a>",
+     "bad": false,
+     "why": "It goes somewhere, and the words say where."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Look behind the button",
+   "prompt": "Read the code, and fill in what you find.",
+   "points": 16,
+   "source": {
+    "title": "From the gift box page",
+    "text": "<h1>Gift Boxes</h1>\n<h2>Box of 12</h2>\n<p>$34. Contains nuts.</p>\n<img src=\"IMG_4480.jpg\" alt=\"\">\n<a href=\"/order/gift-6\">Order a box of 12</a>"
+   },
+   "fields": [
+    {
+     "label": "What’s the price?",
+     "kind": "money",
+     "accept": [
+      "34",
+      "$34",
+      "34.00"
+     ],
+     "why": "It’s real text, so everybody can get it."
+    },
+    {
+     "label": "The button should go to gift-12. Where does it go now?",
+     "kind": "text",
+     "accept": [
+      "/order/gift-6",
+      "gift-6",
+      "order/gift-6"
+     ],
+     "why": "The words say 12, and the href says 6. That’s a box of six for $34."
+    },
+    {
+     "label": "What’s the file name of the photo?",
+     "kind": "text",
+     "accept": [
+      "IMG_4480.jpg",
+      "IMG_4480",
+      "img_4480.jpg"
+     ],
+     "why": "And its alt is empty. But this one isn’t just pretty. It needs words."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "You or Sveta?",
+   "prompt": "Who should do each change?",
+   "points": 14,
+   "buckets": [
+    "Mia can do it",
+    "Ask Sveta first"
+   ],
+   "items": [
+    {
+     "text": "Fix a spelling mistake in a paragraph",
+     "bucket": 0,
+     "why": "Words are yours."
+    },
+    {
+     "text": "Delete a long <script> that you don’t know",
+     "bucket": 1,
+     "why": "It may take the payments."
+    },
+    {
+     "text": "Write alt text for six photos",
+     "bucket": 0,
+     "why": "That’s a good job for today."
+    },
+    {
+     "text": "Change the CSS for every heading on the site",
+     "bucket": 1,
+     "why": "It changes every page at once."
+    },
+    {
+     "text": "Add a label to a box in the order <form>",
+     "bucket": 1,
+     "why": "You find it. She changes it, because that’s where the orders come from."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Build a product",
+   "prompt": "Put the lines in order, so that every tag closes in the right place.",
+   "points": 12,
+   "steps": [
+    "<div class=\"product\">",
+    "<h3>Rye bread</h3>",
+    "<p>One loaf for <strong>$9</strong></p>",
+    "<p><a href=\"/order/rye\">Order rye bread</a></p>",
+    "</div>"
+   ],
+   "why": "The box opens first, and closes last. The heading says what it is before the price does."
+  },
+  {
+   "type": "choose",
+   "title": "Which alt?",
+   "prompt": "The photo shows a loaf of rye bread, cut open. It’s next to the words “Rye, $9”. If you press the photo, you can order it. Which alt is best?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Order a loaf of rye bread",
+     "best": true,
+     "feedback": "It says what happens when you press it."
+    },
+    {
+     "text": "IMG_4490.jpg",
+     "best": false,
+     "feedback": "That’s how all of this started."
+    },
+    {
+     "text": "Picture of some really lovely bread",
+     "best": false,
+     "feedback": "It’s said “image” already. What kind of bread? And what does it do?"
+    },
+    {
+     "text": "Leave it empty, because it’s pretty",
+     "best": false,
+     "feedback": "It’s a link. If it’s empty, people don’t know where it goes."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Report the gift box",
+   "prompt": "The gift box button says 12, and it goes to the box of six. The photo’s alt is empty. Write to Sveta. Say which page it’s on, what’s wrong, what it should be, and what you’ve done yourself.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says which page, and what the button does wrong",
+     "points": 7,
+     "keywords": [
+      "gift box page",
+      "gift-6",
+      "box of six"
+     ]
+    },
+    {
+     "criterion": "Says what it should be",
+     "points": 7,
+     "keywords": [
+      "gift-12",
+      "should go",
+      "should be"
+     ]
+    },
+    {
+     "criterion": "Says what you’ve done, or will do, about the photo",
+     "points": 6,
+     "keywords": [
+      "alt",
+      "photo",
+      "picture"
+     ]
+    }
+   ],
+   "model": "Hi Sveta, I’ve found a mistake on the gift box page. The button says “Order a box of 12”, but it goes to /order/gift-6. It should go to /order/gift-12. Could you check it today, please? Two people may have ordered the wrong box. I’ve kept a copy of the old code. I’ve also added alt text to the photo: “Gift box with 12 rolls.” Thank you! Mia"
+  }
+ ],
+ "lesson": "web-tech-02-html",
+ "pass": 80
+}

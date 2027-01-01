@@ -1,0 +1,239 @@
+{
+ "title": "The Whole List",
+ "skill": "First calls, debts, papers and the six questions",
+ "minutes": 20,
+ "brief": "You’re the assistant at Larkin Bankruptcy Law, in Pinefield. Ms. Larkin’s the attorney. Everything here is made up. You don’t give legal advice.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Read the letter",
+   "prompt": "Mr. Abbey hasn’t opened this one. He’s asked you to.",
+   "points": 16,
+   "source": {
+    "title": "Letter, dated March 20, 2028",
+    "text": "NORTHGATE COUNTY COURT\nDalton’s Stores v. Peter Abbey, Case 28-SC-1193\nAmount claimed: $2,847.16\nYou must file a written answer by April 11, 2028. If you do not, judgment may be entered against you."
+   },
+   "fields": [
+    {
+     "label": "How much are they claiming?",
+     "kind": "money",
+     "accept": [
+      "2847.16",
+      "2,847.16"
+     ],
+     "why": "Copy it exactly, with the cents."
+    },
+    {
+     "label": "What’s the last day to answer?",
+     "kind": "text",
+     "accept": [
+      "april 11, 2028",
+      "april 11",
+      "4/11/2028",
+      "4/11"
+     ],
+     "why": "It goes to Ms. Larkin today."
+    },
+    {
+     "label": "What’s the case number?",
+     "kind": "text",
+     "accept": [
+      "28-sc-1193"
+     ],
+     "why": "She’ll need it to find the case."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "How fast?",
+   "prompt": "Put each call in the right place.",
+   "points": 14,
+   "buckets": [
+    "Call the attorney now",
+    "Book the next meeting"
+   ],
+   "items": [
+    {
+     "text": "“They’re selling the house on Thursday”",
+     "bucket": 0,
+     "why": "There’s a date, and it’s this week."
+    },
+    {
+     "text": "“I’ve got three cards, and I’m a month behind”",
+     "bucket": 1,
+     "why": "It matters, and it can wait for a proper meeting."
+    },
+    {
+     "text": "“My car wasn’t there this morning”",
+     "bucket": 0,
+     "why": "It may have been repossessed. Time matters."
+    },
+    {
+     "text": "“I’d like to know what it costs”",
+     "bucket": 1,
+     "why": "Ms. Larkin’s office has a sheet for that."
+    },
+    {
+     "text": "“They’ve started taking a quarter of my pay”",
+     "bucket": 0,
+     "why": "Every payday counts."
+    },
+    {
+     "text": "“My cousin did it. I’m just asking”",
+     "bucket": 1,
+     "why": "Be kind, and book it."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Words for the first week",
+   "prompt": "Match each word to its meaning.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Secured debt",
+     "right": "There’s a car or a house behind it"
+    },
+    {
+     "left": "Exempt",
+     "right": "Protected, so she keeps it"
+    },
+    {
+     "left": "Automatic stay",
+     "right": "Most collecting has to stop"
+    },
+    {
+     "left": "Discharge",
+     "right": "The order that wipes out debts"
+    },
+    {
+     "left": "Trustee",
+     "right": "Looks after the process, for the case"
+    }
+   ],
+   "why": "The list of what’s exempt is different in each state."
+  },
+  {
+   "type": "order",
+   "title": "From the first call to the meeting",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Ask if anything’s happening this week",
+    "Send the short list of papers, with a safe link",
+    "Check what came, page by page",
+    "Compare the client’s list with all three reports",
+    "Give Ms. Larkin the full list, with your questions marked"
+   ],
+   "why": "Urgent things first. Then the papers. Then the checking."
+  },
+  {
+   "type": "spot",
+   "title": "What’s missing?",
+   "prompt": "You’re checking what Mr. Abbey sent. Mark the lines that need a follow-up.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Tax return: 9 pages of 9, signed",
+     "bad": false,
+     "why": "That’s complete."
+    },
+    {
+     "text": "Bank, February: page 1 of 3",
+     "bad": true,
+     "why": "Ask for pages 2 and 3."
+    },
+    {
+     "text": "License: Peter J. Abbey",
+     "bad": false,
+     "why": "It matches his card."
+    },
+    {
+     "text": "Report B: a loan that he hasn’t mentioned",
+     "bad": true,
+     "why": "Ask him, kindly. It’s how Teddy’s car was found."
+    },
+    {
+     "text": "Statement: “$350, every month, to L. Abbey”",
+     "bad": true,
+     "why": "Who’s L. Abbey? It may be a loan from family."
+    },
+    {
+     "text": "Pay stubs: all of the last 60 days",
+     "bad": false,
+     "why": "That’s what’s required."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Which question finds it?",
+   "prompt": "You think that Mr. Abbey may have forgotten a debt. Which question’s best?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“I ask everybody this: have you ever signed for somebody else’s loan?”",
+     "best": true,
+     "feedback": "It’s exact, and it’s friendly, and nobody feels accused."
+    },
+    {
+     "text": "“Are you sure that you’ve told me everything?”",
+     "best": false,
+     "feedback": "He’s sure. So was Josephine."
+    },
+    {
+     "text": "“Is there something that you’re hiding?”",
+     "best": false,
+     "feedback": "Now he’ll stop talking."
+    },
+    {
+     "text": "“Any other debts?”",
+     "best": false,
+     "feedback": "He’ll say no, because he doesn’t think that it’s his."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Ask for the papers",
+   "prompt": "Write to Mr. Abbey. Ask for pages 2 and 3 of his February bank statement, and his pay stubs for the last six months. Give him a date: Wednesday, March 29. Tell him to use the safe link, and not email. And tell him what to do if he can’t find something.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says exactly what’s needed",
+     "points": 8,
+     "keywords": [
+      "pages 2 and 3",
+      "february",
+      "pay stubs",
+      "six months"
+     ]
+    },
+    {
+     "criterion": "Gives the date and the safe link",
+     "points": 7,
+     "keywords": [
+      "march 29",
+      "link",
+      "not by email"
+     ]
+    },
+    {
+     "criterion": "Is kind, and leaves the door open",
+     "points": 5,
+     "keywords": [
+      "can’t find",
+      "can't find",
+      "just tell me",
+      "thank"
+     ]
+    }
+   ],
+   "model": "Hi Mr. Abbey, thank you for sending everything so quickly. There are just two things left. 1. Pages 2 and 3 of your February bank statement. 2. Your pay stubs for the last six months. Could you send them by Wednesday, March 29? Please use the safe link below, and not by email, because they’ve got private numbers on them. If you can’t find one, just tell me, and we’ll find another way. Mia"
+  }
+ ],
+ "lesson": "bankruptcy-01-intake-and-documents",
+ "pass": 80
+}

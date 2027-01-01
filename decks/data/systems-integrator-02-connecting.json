@@ -1,0 +1,1404 @@
+{
+ "title": "Systems Integrator 2: Connecting Systems Without a Mess",
+ "course": "Systems Integrator",
+ "source": "tvc-original",
+ "track": "SYSTEMS INTEGRATION",
+ "story": {
+  "question": "Every light’s green, and there isn’t one error. So why’s a school for five-year-olds got a bill for a chocolate fountain?",
+  "clues": [
+   "Built-in first. Then a connecting tool. Code comes last.",
+   "The same word can mean two things. Check what’s in the box.",
+   "One way, unless there’s a good reason for two.",
+   "Its own login, the smallest that works. Never in a message.",
+   "A name isn’t an ID. Match by the number."
+  ]
+ },
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Business Systems Integrator Suite · Lesson 2",
+   "title": "The Chocolate Fountain",
+   "art": {
+    "who": "odalys",
+    "mood": "worried"
+   },
+   "subtitle": "Connecting systems: every light’s green, and the bill’s gone to the wrong place",
+   "blocks": [],
+   "part": "The green light",
+   "notes": "Welcome back to Bramble Event Rentals. So there's a school, and it's called St. Mary's. And the children are five. And they've had a bill, for a dance floor, and two hundred glasses, and a chocolate fountain. And Mia built the thing that sent it. And when she looks, every light's green. There isn't one error. The machine thinks that it did a lovely job. By the end of this lesson, you'll know the three ways to connect two systems, and which one to try first. You'll know how to match up the boxes. You'll know which way things should go. You'll know how to look after the keys. And you'll know how a school gets a bill for a party."
+  },
+  {
+   "layout": "content",
+   "title": "Not One Error",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "the-chocolate-fountain",
+     "title": "Why did the school get the bill?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you why the school got the bill, stop and take a guess.",
+   "kicker": "The mystery"
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Why Did the School Get It?",
+   "ask": "Bookings talks to accounts. The order’s right. The price is right. And the bill’s gone to a school.",
+   "options": [
+    {
+     "text": "Odalys booked it for the wrong customer",
+     "say": "Hold on to that. But the booking’s perfect. It says St. Mary’s."
+    },
+    {
+     "text": "The connection broke",
+     "say": "Hold on to that. Then where’s the error?"
+    },
+    {
+     "text": "It did just what it was told",
+     "say": "Hold on to that. So who told it to send a bill to a school?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So why did the school get the bill? Did Odalys book it for the wrong customer? Did the connection break? Or did it do just what it was told? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "When two people make a mistake, one of them may notice. When two systems do, they’re both very happy."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. What connects them?",
+      "2. What goes in each box?",
+      "3. Which way does it go?",
+      "4. Whose key is it?",
+      "5. How does it know who’s who?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. When two people make a mistake, one of them may notice. When two systems do, they're both very happy. There are five clues. What connects them? What goes in each box? Which way does it go? Whose key is it? And how does it know who's who?",
+   "kicker": "Systems Integrator, Lesson 2"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Systems Integrator, Lesson 2",
+   "title": "The Man With the Code",
+   "place": "Vermont · Monday, July 6, 9:30 AM",
+   "art": {
+    "who": "hattie",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“My cousin knows a man,” says Hattie. “He writes code. He says that it’ll take six weeks.”"
+    },
+    {
+     "type": "p",
+     "text": "Mia opens the settings in bookings. There’s a page called Connections. She’s never seen anybody click on it."
+    }
+   ],
+   "notes": "So let's go back two weeks. It's the sixth of July, and they've decided. Bookings is going to talk to accounts. And Hattie says, my cousin knows a man. He writes code. And he says that it'll take six weeks, and he'll need a room. And Mia says, can I have ten minutes first? And she opens bookings, and she goes to the settings. And there's a page, and it's called Connections. It's been there for three years. And there's a list. And number four on the list is their accounts program. And there's a button, and it says, connect. And Hattie looks at it for a long time. And she says, is that it? And Mia says, well, no. That's the easy bit. And she's right. But it isn't six weeks.",
+   "say": [
+    {
+     "who": "hattie",
+     "text": "Is that IT?"
+    }
+   ],
+   "part": "Clue 1: What connects them?"
+  },
+  {
+   "layout": "content",
+   "title": "What You'll Be Able to Do",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson, you can:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Choose between a built-in link, a connecting tool and an API",
+      "Match the fields of two systems, and check what’s in them",
+      "Decide which way information goes, and stop a loop",
+      "Ask for access safely, and keep it small",
+      "Match records by an ID, so that the right one’s found"
+     ]
+    }
+   ],
+   "notes": "By the end of this lesson, you'll be able to do the following. Choose between a built-in link, a connecting tool and an A P I. Match the fields of two systems, and check what's in them. Decide which way information goes, and stop a loop. Ask for access safely, and keep it small. And match records by an I D, so that the right one's found.",
+   "kicker": "Systems Integration for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Three Ways to Connect",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "stack",
+     "items": [
+      {
+       "icon": "link",
+       "title": "1. Built in",
+       "text": "A Connections page inside the tool. Somebody else looks after it"
+      },
+      {
+       "icon": "zap",
+       "title": "2. A connecting tool",
+       "text": "Like Zapier or Make. When this happens, do that"
+      },
+      {
+       "icon": "settings",
+       "title": "3. Custom code",
+       "text": "A developer uses the API. It can do anything, and somebody has to care for it"
+      }
+     ],
+     "caption": "Try them in this order."
+    },
+    {
+     "type": "callout",
+     "text": "Choose the simplest one that does the job."
+    }
+   ],
+   "notes": "There are three ways to connect two systems, and you try them in this order. First, built in. Look in the settings, for a word like connections, or integrations, or apps. If it's there, somebody else built it, and they'll look after it. Second, a connecting tool. It sits in the middle, and it says, when this happens here, do that there. And third, there's custom code. A developer can make it do anything. But somebody's got to look after it, for ever. So you choose the simplest one that really does the job.",
+   "kicker": "Systems Integration for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Does the Built-In One Really Do It?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It’s first in line. But ask it these before you say yes:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Direction",
+       "text": "One way, or both? Which way?"
+      },
+      {
+       "title": "Fields",
+       "text": "Which boxes does it send? Is yours on the list?"
+      },
+      {
+       "title": "When",
+       "text": "Right away, or every few minutes?"
+      },
+      {
+       "title": "Changes",
+       "text": "If an order’s edited or canceled, does it follow?"
+      },
+      {
+       "title": "Matching",
+       "text": "What does it match on? Name, email or number?"
+      },
+      {
+       "title": "Failing",
+       "text": "If it stops, who gets told?"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Find the answers in the help pages. Then test the two that matter most."
+    }
+   ],
+   "notes": "You found a connect button. Lovely. But don't press it yet, because built-in doesn't always mean that it does your job. So ask it six questions. Which way does it go? Which boxes does it send, and is yours on the list? Does it go right away, or every few minutes? If an order's changed, or it's canceled, does the other side hear about it? A lot of them only send new ones. What does it match on? Keep that question, you'll need it at the end of this lesson. And if it stops, who gets told? You'll find most of the answers in the tool's help pages. And the two that matter most, you test yourself. If it fails on something that you must have, then you go to number two, a connecting tool. And now you can tell the client why.",
+   "check": {
+    "q": "The built-in link sends new orders, but not cancellations. Bramble gets six cancellations a month. What now?",
+    "options": [
+     "Test if a connecting tool can handle them, or agree who does those six by hand",
+     "Use it, and don’t mention it",
+     "Ask customers not to cancel"
+    ],
+    "answer": 0,
+    "why": "Six a month by hand may be fine, if it’s written down and somebody owns it."
+   },
+   "kicker": "Systems Integration for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "API, Webhook: The Plain Words",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "API",
+       "text": "A door that’s made for programs. It says what you can ask for, and how"
+      },
+      {
+       "title": "Webhook",
+       "text": "A doorbell. It rings when something happens"
+      },
+      {
+       "title": "Checking on a timer",
+       "text": "No doorbell. It goes and looks, every few minutes"
+      },
+      {
+       "title": "Field",
+       "text": "One box in a form, like Phone or Date"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "So if something’s “late”, ask: is there a doorbell, or does it go and look?"
+    }
+   ],
+   "notes": "You'll hear these words, so let's make them small. An A P I is a door, and it's made for programs. People come in at the front, with buttons. Programs use this one. A webhook's a doorbell. Something happens, and it rings, right away. And if there isn't a doorbell, the tool has to go and look. It goes every few minutes, and it asks, anything new? So when somebody says, it's broken, it hasn't arrived, it may just be walking there. And a field's one box. That's all. Now you can sit in a meeting with the man with the code.",
+   "check": {
+    "q": "An order shows up 10 minutes late, every time, and never with an error. What’s the likely reason?",
+    "options": [
+     "The tool checks on a timer",
+     "Somebody has stolen the password",
+     "The order was typed too slowly"
+    ],
+    "answer": 0,
+    "why": "There’s no doorbell. It goes and looks every few minutes."
+   },
+   "kicker": "Systems Integration for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Reading What a Webhook Sends",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Bookings rings the doorbell, and leaves this on the step:"
+    },
+    {
+     "type": "callout",
+     "text": "{\n  \"event\": \"booking.created\",\n  \"booking_id\": \"B-204\",\n  \"customer_id\": \"C-1017\",\n  \"customer_name\": \"Pine Hill Farm\",\n  \"event_date\": \"2026-07-18\",\n  \"total\": 900,\n  \"deposit\": 300,\n  \"email\": null\n}"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Left: the name of the box. Right: what’s in it",
+      "“booking.created”: only new ones. Not changes",
+      "“null”: empty. Will accounts accept that?"
+     ]
+    }
+   ],
+   "notes": "Don't be frightened by this. It's called JSON, and it's only a form, without the lines. This is what a webhook leaves on the step. On the left, there's the name of the box. On the right, there's what's in it. So read it with me. The event's booking dot created, so something's new. The booking's number is B two oh four. The customer's number is C one thousand and seventeen. The name's Pine Hill Farm. The date's the eighteenth of July, with the year first. The total's nine hundred, and the deposit's three hundred. And the email is null. That means that it's empty. And now you can ask two very good questions. If a booking changes, do we get another one of these? And if the email's empty, what will accounts do? You didn't write any code. You read it, and you found two problems before lunch.",
+   "check": {
+    "q": "Accounts must have an email. This booking says \"email\": null. What will probably happen?",
+    "options": [
+     "Accounts refuses it, or saves a customer with no email",
+     "It sends the bill to somebody called Null",
+     "Nothing. Null means that it’s fine"
+    ],
+    "answer": 0,
+    "why": "Null is empty. So decide what should happen when a must-have box is empty."
+   },
+   "kicker": "Systems Integration for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Where Do You Start?",
+   "ask": "A client wants her form to put new customers in her CRM. What do you do first?",
+   "options": [
+    {
+     "text": "Ask a developer for a price",
+     "say": "You may need one. But you haven’t looked behind the sofa yet."
+    },
+    {
+     "text": "Look for a built-in connection in the form’s settings",
+     "say": "Ten minutes. And it may be free, and done.",
+     "ok": true
+    },
+    {
+     "text": "Offer to type them in yourself, every night",
+     "say": "You’re very kind. And you’ll be doing it in 2031."
+    }
+   ],
+   "blocks": [],
+   "notes": "A client wants her form to put new customers in her C R M. So what do you do first?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Systems Integrator, Lesson 2",
+   "title": "The Same Word",
+   "place": "Manila · Tuesday, July 7, 9:45 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "There’s a box in bookings called Amount. There’s a box in accounts called Amount. It’s perfect."
+    },
+    {
+     "type": "p",
+     "text": "Mia tests it with one order. The customer’s paid a $300 deposit. And the bill asks her for the whole $900."
+    }
+   ],
+   "notes": "On Tuesday, Mia's matching the boxes. And there's a box in bookings, and it's called amount. And there's a box in accounts, and it's called amount. And she draws a line between them, and she thinks, this is easy! And then she tests it. It's only a test. It's an old order, for nine hundred dollars, and the lady had paid three hundred already. And the bill comes out. And it says, nine hundred. And Mia looks at it. And she looks again. And in bookings, amount means the whole price. And in accounts, amount means what you still owe. It's the same word. And they mean two different things. And if she hadn't tested it, every customer with a deposit would've paid it twice.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "It’s the same WORD."
+    }
+   ],
+   "part": "Clue 2: What goes in each box?"
+  },
+  {
+   "layout": "content",
+   "title": "The Field Map",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "One line for every box, before you connect anything."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Customer",
+       "text": "Bookings: Customer name → Accounts: Client"
+      },
+      {
+       "title": "Amount",
+       "text": "Bookings: Total, less Deposit → Accounts: Amount due"
+      },
+      {
+       "title": "Date",
+       "text": "Bookings: Event date → Accounts: Due date, 7 days before"
+      },
+      {
+       "title": "Notes",
+       "text": "Bookings: Notes → nowhere. They’re private"
+      }
+     ]
+    }
+   ],
+   "notes": "This is called a field map. And you make it before you connect anything. There's one line for every box. Where does it come from? Where does it go? And does it have to change on the way? Look at amount. It isn't just a line any more. It's the total, less the deposit. And look at the last one. Notes go nowhere. Somebody had written, her sister's not invited. You don't want that on a bill. So the map says what you're sending, and it says what you aren't.",
+   "check": {
+    "q": "What should a field map show?",
+    "options": [
+     "Where each field comes from, where it goes, and how it changes",
+     "The passwords of both systems",
+     "Only the fields that have the same name"
+    ],
+    "answer": 0,
+    "why": "The same name can mean two different things."
+   },
+   "kicker": "Systems Integration for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: One Booking, Two Maps",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Booking B-204: total $900, deposit $300, event July 18, note “sister’s not invited”."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad: straight lines",
+       "text": "Amount → Amount"
+      },
+      {
+       "title": "The bill says",
+       "text": "$900, due July 18. “Sister’s not invited”"
+      },
+      {
+       "title": "Good: with rules",
+       "text": "Amount due = total − deposit. Due = event − 7 days. Notes: not sent"
+      },
+      {
+       "title": "The bill says",
+       "text": "$600, due July 11. No note"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Same booking. Write the answer that you expect BEFORE you test. Then compare."
+    }
+   ],
+   "notes": "Let's put one booking through two maps. It's nine hundred dollars, and three hundred's been paid, and the party's on the eighteenth of July. And there's a private note about somebody's sister. Here's the bad map. It just draws straight lines. So the bill says nine hundred dollars, and it's due on the day of the party. And it tells the whole family about the sister. Now the good map. Amount due is the total, less the deposit. Nine hundred minus three hundred is six hundred. The due date's the event, less seven days, so that's the eleventh of July. And the note isn't sent. And here's a habit that'll make you good at this. Write down the answer that you expect, before you press the button. If you look first, you'll say, yes, that looks about right. It always looks about right.",
+   "kicker": "Systems Integration for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: The Field Map",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Copy this into a sheet. One row for each box. Here are three rows filled in:"
+    },
+    {
+     "type": "callout",
+     "text": "FROM | TO | RULE | IF IT’S EMPTY | EXAMPLE\nCustomer no. | Client ID | Same. Match on this | Stop, tell Mia | C-1042\nTotal, Deposit | Amount due | Total − deposit | Deposit empty = 0 | 900, 300 → 600\nEvent date | Due date | 7 days before | Stop, tell Mia | 07/18 → 07/11\nNotes | (not sent) | Private | – | –\n\nDirection: bookings → accounts, one way\nRuns when: a booking is confirmed\nMatches on: customer number\nTested by / date:\nApproved by / date:"
+    }
+   ],
+   "notes": "And here's the one to keep. Put it in a sheet, with one row for each box. Where's it from, and where does it go? What's the rule? What happens if it's empty? And one example, with real-looking numbers. Look at the third column of words, if it's empty. Most people leave that out, and it's where most connections break. If there's no deposit, it's zero, and that's fine. But if there's no customer number, we stop, and we tell Mia. We don't guess. And then the bottom part. Which way does it go? When does it run? What does it match on? Who tested it, and who approved it? When a client asks, in six months, why does the bill say six hundred, you open this, and you point. It's half the handover, and you've already written it.",
+   "kicker": "Systems Integration for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Look Inside the Box",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The meaning",
+       "text": "Total, or still to pay?"
+      },
+      {
+       "title": "The format",
+       "text": "08/07: is that August, or July?"
+      },
+      {
+       "title": "The list",
+       "text": "“Paid”, “PAID” and “Yes”"
+      },
+      {
+       "title": "Empty",
+       "text": "What if there’s no email?"
+      },
+      {
+       "title": "Must have",
+       "text": "Which boxes can’t be empty over there?"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Look at ten real records. Not at the names of the boxes."
+    }
+   ],
+   "notes": "Names lie. So look inside. Open ten real records, and read what's in there. What does it mean? What does it look like? If it says, oh eight, oh seven, is that August, or is it July? It depends on who typed it. Is there a list, and do both sides use the same words? What happens if it's empty? And is there a box on the other side that can't be empty? Ten records, and a cup of coffee. And you'll find nearly everything that would've gone wrong.",
+   "kicker": "Systems Integration for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Status, and Status",
+   "ask": "Both systems have a box called Status. In bookings, it says “Confirmed”. In accounts, it says “Open” or “Paid”. What do you do?",
+   "options": [
+    {
+     "text": "Connect them. They’ve got the same name",
+     "say": "And accounts gets “Confirmed”, and it’s never heard of it."
+    },
+    {
+     "text": "Find out what each one means, and write down if they match at all",
+     "say": "One’s about the party. One’s about the money. They may have nothing to say to each other.",
+     "ok": true
+    },
+    {
+     "text": "Change accounts, so that it says “Confirmed”",
+     "say": "And now Hattie can’t see who’s paid."
+    }
+   ],
+   "blocks": [],
+   "notes": "Both systems have a box called status. In bookings, it says, confirmed. And in accounts, it says, open, or paid. So what do you do?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Systems Integrator, Lesson 2",
+   "title": "Two Hundred and Fourteen Tents",
+   "place": "Vermont · Wednesday, July 8, 11:15 AM",
+   "art": {
+    "who": "viggo",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Mia?” says Viggo. “How many big tents have we got?”"
+    },
+    {
+     "type": "p",
+     "text": "“Two,” says Mia. “That’s what I thought,” says Viggo. “I’ve got 214.”"
+    }
+   ],
+   "notes": "On Wednesday, Mia gets brave. She connects bookings to the truck calendar. And she thinks, wouldn't it be nice if it went both ways? So if Viggo moves something, it moves in bookings, too. So she switches it on. And four minutes later, the phone rings. Mia, says Viggo? How many big tents have we got? And she says, two. And he says, that's what I thought. I've got two hundred and fourteen. And it's going up. And she knows right away. Bookings made one in the calendar. And the calendar said, ooh, a new one! And it made one in bookings. And bookings said, ooh, a new one! And they'd been doing that for four minutes. They were having a lovely time. And Mia switches it off. And it's only a test calendar. Thank goodness.",
+   "say": [
+    {
+     "who": "viggo",
+     "text": "I’ve got TWO HUNDRED and fourteen."
+    }
+   ],
+   "part": "Clue 3: Which way does it go?"
+  },
+  {
+   "layout": "content",
+   "title": "One Way, or Two?",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "arrow-right",
+       "title": "One way",
+       "text": "The home tells the copy. The copy never answers back"
+      },
+      {
+       "icon": "arrow-left-right",
+       "title": "Two ways",
+       "text": "Both can change it. So who wins, if they both do?"
+      }
+     ],
+     "caption": "Start with one way. Most jobs only need that."
+    },
+    {
+     "type": "callout",
+     "text": "If you can’t say who wins, you aren’t ready for two ways."
+    }
+   ],
+   "notes": "There are two kinds. There's one way. The home tells the copy, and the copy doesn't answer back. And there's two ways, and both sides can change it. And two ways sounds better. It sounds fair! But what if Odalys changes the time to four, and Viggo changes it to five, in the same minute? Who wins? If you can't say who wins, you aren't ready. And remember lesson one. Every fact's got one home. So nearly always, one way's enough.",
+   "kicker": "Systems Integration for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "How to Stop a Loop",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "file-plus",
+       "title": "A new one",
+       "text": "In bookings"
+      },
+      {
+       "icon": "arrow-right",
+       "title": "Makes a copy",
+       "text": "In the calendar"
+      },
+      {
+       "icon": "circle-question-mark",
+       "title": "Who made it?",
+       "text": "Look at the mark"
+      },
+      {
+       "icon": "circle-stop",
+       "title": "The link did",
+       "text": "So stop here"
+      }
+     ],
+     "caption": "A makes B. B makes A. And nobody ever gets tired."
+    }
+   ],
+   "notes": "This is a loop. A makes B, and B makes A, and nobody ever gets tired. And there are two good ways to stop it. The best one's to go one way, and then there isn't a loop. And if you really need two, then the link leaves a little mark on everything that it makes. It says, I made this. And before it makes anything, it looks for the mark. And if it's there, it stops. And there's one more rule, and I learned it from two hundred and fourteen tents. Always try it on a test copy first.",
+   "check": {
+    "q": "A new contact in the CRM makes a contact in the email tool, and that makes a contact in the CRM. What is it?",
+    "options": [
+     "A loop",
+     "A webhook",
+     "A source of truth"
+    ],
+    "answer": 0,
+    "why": "Go one way, or have the link check for its own mark."
+   },
+   "kicker": "Systems Integration for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "New, Changed, Canceled",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Most links are built for new orders. Then real life starts."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "New",
+       "text": "Make a bill for B-204"
+      },
+      {
+       "title": "Changed",
+       "text": "40 chairs → 60. Find B-204’s bill, and change it. Don’t make another"
+      },
+      {
+       "title": "Changed, and paid",
+       "text": "Stop. Ask Hattie. She may need a second bill for the rest"
+      },
+      {
+       "title": "Canceled",
+       "text": "Mark it void. Never delete it. Tell Hattie about the deposit"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "For each one, write what should happen. “By hand, by Hattie” is a good answer."
+    }
+   ],
+   "notes": "Here's the harder case. Everybody builds the link for new orders. And it works, and there's cake. And then a real customer does something. They want sixty chairs, and not forty. If your link only knows how to make a bill, now there are two. So it has to find the bill for B two oh four, and change that one. But what if they've already paid it? You shouldn't change a bill that's been paid. So it stops, and it asks Hattie, because she may want to send a second one, for the extra twenty. And what if it's canceled? You mark it void, and you don't delete it, because the accountant will want to see what happened. And somebody has to think about the deposit. You don't have to automate all four. By hand, by Hattie, is a good answer. But nobody knows, isn't.",
+   "check": {
+    "q": "An order grows from 40 to 60 chairs, and the first bill’s been paid. What should the link do?",
+    "options": [
+     "Stop, and ask the person who looks after the bills",
+     "Change the paid bill",
+     "Make a new bill for all 60"
+    ],
+    "answer": 0,
+    "why": "A paid bill is a record. A person decides how to bill the rest."
+   },
+   "kicker": "Systems Integration for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "When It Fails Halfway",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "send",
+       "title": "Link sends B-204",
+       "text": "Make a bill"
+      },
+      {
+       "icon": "circle-check",
+       "title": "Accounts makes it",
+       "text": "Bill 1"
+      },
+      {
+       "icon": "circle-x",
+       "title": "The answer’s lost",
+       "text": "The internet blinked"
+      },
+      {
+       "icon": "refresh-cw",
+       "title": "Link tries again",
+       "text": "It’s being helpful"
+      },
+      {
+       "icon": "files",
+       "title": "Bill 2",
+       "text": "Same order, twice"
+      }
+     ],
+     "caption": "Always ask “Did I already make this one?” before you make it."
+    }
+   ],
+   "notes": "And this one's sneaky. The link says, please make a bill for B two oh four. And accounts makes it. And accounts says, done! But the internet blinks, and the answer gets lost. So the link thinks that it failed. And it's helpful, so it tries again. And now there are two bills. Nobody did anything wrong, and there's no loop. So here's the cure, and it's one little question. Before you make a bill, look. Is there already one for B two oh four? If there is, stop. If there isn't, make it. So the booking number has to be written on the bill, or you can't look for it. Programmers have a very long word for this. It's idempotent. It only means, if you ask me twice, I'll still only do it once. Say it in a meeting, and watch the man with the code sit up.",
+   "check": {
+    "q": "How does a link avoid making a second bill for the same booking?",
+    "options": [
+     "It looks for the booking number in accounts first",
+     "It waits an hour between bills",
+     "It sends every bill twice, to be sure"
+    ],
+    "answer": 0,
+    "why": "Search first, then create. That’s why the booking number goes on the bill."
+   },
+   "kicker": "Systems Integration for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Both Ways, Please",
+   "ask": "Odalys changes event times. Viggo only needs to see them. Hattie says, “Make it go both ways, just in case.” What do you say?",
+   "options": [
+    {
+     "text": "“Of course! Both ways”",
+     "say": "And one day, Viggo drags something by accident, and a wedding moves to Sunday."
+    },
+    {
+     "text": "“One way’s enough. Odalys changes it, and Viggo sees it in a minute”",
+     "say": "Everybody’s got what they need. And nobody can move a wedding with their elbow.",
+     "ok": true
+    },
+    {
+     "text": "“It can’t go both ways”",
+     "say": "It can. You’ve seen it. There were 214 of them."
+    }
+   ],
+   "blocks": [],
+   "notes": "Odalys changes event times. And Viggo only needs to see them. And Hattie says, make it go both ways, just in case. So what do you say?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Systems Integrator, Lesson 2",
+   "title": "It’s My Dog’s Name",
+   "place": "Vermont · Thursday, July 9, 9:05 AM",
+   "art": {
+    "who": "hattie",
+    "mood": "happy",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“I’ll text you my password,” says Hattie. “It’s my dog’s name. And a one.”"
+    },
+    {
+     "type": "p",
+     "text": "“Please don’t,” says Mia. “I shouldn’t have your key. The link should have its own.”"
+    }
+   ],
+   "notes": "On Thursday, they're ready for the real thing. And the tool says, please sign in to accounts. And Hattie says, oh, I'll text you my password! It's my dog's name. And a one. And Mia says, please don't. And Hattie says, but I trust you! And Mia says, I know. But it'll be in your phone, and in my phone, for ever. And if you change it in March, everything stops, and nobody'll know why. And if I leave, I've still got the key to your money. And Hattie thinks about that. So they make a new user, and they call it, Bramble link. And it can make invoices. And that's all that it can do. It can't pay anybody. It can't see the bank. And Hattie types the password herself. And it isn't the dog.",
+   "say": [
+    {
+     "who": "hattie",
+     "text": "It’s my DOG’S name. And a one."
+    }
+   ],
+   "part": "Clue 4: Whose key is it?"
+  },
+  {
+   "layout": "content",
+   "title": "The Keys",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "grid",
+     "items": [
+      {
+       "icon": "user-check",
+       "title": "Its own login",
+       "text": "Not the owner’s, and not yours"
+      },
+      {
+       "icon": "lock",
+       "title": "Only what it needs",
+       "text": "Make invoices. Not pay them"
+      },
+      {
+       "icon": "key-round",
+       "title": "Typed by the owner",
+       "text": "Or shared in a password manager"
+      },
+      {
+       "icon": "file-check",
+       "title": "Yes, in writing",
+       "text": "What connects, and what it sees"
+      }
+     ],
+     "caption": "Ask for the smallest key that opens the right door."
+    },
+    {
+     "type": "callout",
+     "text": "An API key’s a password. Treat it like one."
+    }
+   ],
+   "notes": "Here are the rules for keys. The link gets its own login. It isn't the owner's, and it isn't yours. It can only do what it needs. If it makes invoices, it doesn't have to pay them. The owner types the password in, or shares it in a password manager. It never goes in an email, or a text, or a chat. And you get a yes, in writing. What's connecting to what, and what will it see? And if somebody gives you something called an A P I key, that's a password too. It's just uglier.",
+   "check": {
+    "q": "The owner emails you an API key. What do you do?",
+    "options": [
+     "Ask for a new key, shared safely, and for the old one to be switched off",
+     "Save the email, so you don't lose it",
+     "Put it in the team chat for backup"
+    ],
+    "answer": 0,
+    "why": "Once it’s been in an email, treat it as seen."
+   },
+   "kicker": "Systems Integration for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Asking for Access",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Bad: “Hi! Can you send me your accounts login so I can set it up? Thanks!”"
+    },
+    {
+     "type": "callout",
+     "text": "Hello Hattie,\nTo connect bookings to accounts, I need one new user in accounts.\nName: Bramble Link\nIt can: see customers, and make invoices\nIt can’t: see the bank, pay anybody, or delete\nPlease set the password yourself, and share it through the password manager. Please don’t send it by email or text.\nIt will see: customer name, number, email, and what they owe.\nIf you’re happy with this, please reply “Yes, go ahead”. You can switch it off at any time, under Users.\nMia"
+    },
+    {
+     "type": "p",
+     "text": "It names the access, the limits, what it sees, and how to stop it."
+    }
+   ],
+   "notes": "Here's the message that gets you in, done badly and well. The bad one says, can you send me your login? And now there's a password in an email, and it opens everything, and nobody's written down why. Now read the good one. It asks for one new user, and it gives it a name, so that in a year, Hattie knows what it is. It says what it can do. It says what it can't do, and that's the part that lets her sleep. She sets the password herself, and she shares it the safe way. It says which information it's going to see. It asks for a yes, in writing. And it tells her how to switch it off. Some tools can't make a login that small. Then you say that, too, and you let her decide. Copy this one. It works for nearly everything.",
+   "kicker": "Systems Integration for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Whose Information Is It?",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Send only the fields that the other side needs",
+      "Leave out health, family and payment details, unless it’s been agreed",
+      "Use made-up people when you test",
+      "Write down what goes where, and who said yes"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "When you leave, your access leaves too. Put it on the handover list."
+    }
+   ],
+   "notes": "And it isn't only the keys. You're moving people's information about, and it belongs to them. So send only what the other side needs. The truck driver needs the address. He doesn't need to know what she paid. When you test, use people who don't exist. And write down what goes where, and who said yes. And when your job's finished, your own access finishes too. Put that on the list yourself. It's a lovely thing for a client to see. You're the only person they've ever met who gave the key back.",
+   "kicker": "Systems Integration for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Just Use Mine",
+   "ask": "Hattie says, “Just use my login. It’s easier.” What do you say?",
+   "options": [
+    {
+     "text": "“Great, thanks!”",
+     "say": "And in March she changes it. And the invoices stop. And it takes you two days to work out why."
+    },
+    {
+     "text": "“Let’s make one for the link, and it can only make invoices. You type in the password”",
+     "say": "It’s five minutes more. And it’s five minutes once.",
+     "ok": true
+    },
+    {
+     "text": "“Use my login, then”",
+     "say": "And on the day that you leave, so does the billing."
+    }
+   ],
+   "blocks": [],
+   "notes": "Hattie says, just use my login, it's easier. So what do you say?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Systems Integrator, Lesson 2",
+   "title": "Found One!",
+   "place": "Vermont · Tuesday, July 21, 10:20 AM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia looks at the booking. Customer: St. Mary’s. She looks at accounts. Client: St. Mary’s."
+    },
+    {
+     "type": "p",
+     "text": "It’s the same. It’s exactly the same. And then she scrolls down."
+    }
+   ],
+   "notes": "And so here we are. It's the twenty-first of July, and there's a school on the phone. And Mia opens the booking. And it says, St. Mary's. And she opens accounts. And it says, St. Mary's. And it's the same. The link had looked for a customer with that name. And it had found one. And it had been very pleased, and it had sent the bill. And Mia thinks, well, that's right, isn't it? And then she scrolls down. And under St. Mary's, there's another one. And it says, St. Mary's. And Mia says, oh no. And so she asks Odalys a very small question. How many St. Mary'ses do we have?",
+   "say": [
+    {
+     "who": "mia",
+     "text": "How many St. Mary’ses do we HAVE?"
+    }
+   ],
+   "part": "Clue 5: How does it know who’s who?"
+  },
+  {
+   "layout": "content",
+   "title": "A Name Isn’t an ID",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "A name",
+       "text": "Two people can have it. One person can change it"
+      },
+      {
+       "title": "An email",
+       "text": "Better. But families share one, and people get a new one"
+      },
+      {
+       "title": "A customer number",
+       "text": "Given once. Never changed, and never used again"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "The same customer gets the same number in every system: C-1042."
+    },
+    {
+     "type": "callout",
+     "text": "That number’s called a unique ID. It’s how systems shake hands."
+    }
+   ],
+   "notes": "How do you know who somebody is? You know by their face. A system hasn't got that. So people use the name. But two people can have the same name, and one person can change theirs. An email's better. But families share one, and people get a new job. So you give everybody a number. It's given once, and it never changes, and nobody else ever gets it. We call that a unique I D. And you put the same number in both systems. And then the link doesn't ask, have you got a St. Mary's? It asks, have you got one thousand and forty-two?",
+   "kicker": "Systems Integration for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Find, or Make, or Stop",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "search",
+       "title": "Look for the ID",
+       "text": "C-1042"
+      },
+      {
+       "icon": "circle-check",
+       "title": "Found one",
+       "text": "Use it"
+      },
+      {
+       "icon": "file-plus",
+       "title": "Found none",
+       "text": "Make a new one"
+      },
+      {
+       "icon": "circle-pause",
+       "title": "Found two",
+       "text": "Stop. Ask a person"
+      }
+     ],
+     "caption": "“I don’t know” is a good answer. Teach it to your link."
+    }
+   ],
+   "notes": "So here's what a good link does. It looks for the I D. If it finds one, it uses it. If it finds none, it makes a new one, and it gives it the number. And if it finds two, it stops. It doesn't choose. It doesn't take the top one, because it's nearest. It sends somebody a message, and it says, I found two, and I don't know. That's the best thing that you can teach a machine. To say, I don't know. Lots of people can't do it, either.",
+   "check": {
+    "q": "The link looks for a customer and finds two. What should it do?",
+    "options": [
+     "Stop, and ask a person",
+     "Use the first one",
+     "Send the bill to both"
+    ],
+    "answer": 0,
+    "why": "Guessing with a green light is the worst kind of mistake."
+   },
+   "kicker": "Systems Integration for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Giving Out the Numbers",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Four rows in accounts. How many customers are they?"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "St. Mary’s · office@stmarys-school.example",
+       "text": "→ C-1041, St. Mary’s School"
+      },
+      {
+       "title": "St. Mary’s · hall@stmarys-church.example",
+       "text": "→ C-1042, St. Mary’s Church"
+      },
+      {
+       "title": "J. Abbott · jo@abbott.example",
+       "text": "→ C-1043, Jo Abbott. Keep this one"
+      },
+      {
+       "title": "Abbott, Jo · jo@abbott.example",
+       "text": "→ Also C-1043. Move her bills, then close it"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Same name, different people: split. Different name, same person: join. Never join on a name alone."
+    }
+   ],
+   "notes": "Before you switch it on, every customer needs a number, and you'll find some surprises. Here are four rows. The first two have the same name. But look at the emails. One's a school, and one's a church. So that's two customers, and two numbers. And give them better names, while you're there. Now the last two. They look different. There's J. Abbott, and there's Abbott, comma, Jo. But it's the same email. Is that enough? Nearly. Families share an email. So you check one more thing, like the phone or the address, and then you ask Odalys. And yes, it's the same lady. So they share one number. You move her old bills to the row that you're keeping, and then you close the other one. You don't delete it first! Same name, different people, so you split. Different name, same person, so you join. And save a copy before you start, because joining's very hard to undo.",
+   "check": {
+    "q": "Two rows: “Ana Cruz”, same name, different email and different phone. What do you do?",
+    "options": [
+     "Keep them apart, and ask somebody who knows them",
+     "Join them, because the name’s the same",
+     "Delete the older one"
+    ],
+    "answer": 0,
+    "why": "The name’s the weakest clue. Two things differ, so don’t join them."
+   },
+   "kicker": "Systems Integration for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Six Tests Before You Switch On",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Made-up bookings. The expected answer was written first."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "1. A normal one",
+       "text": "$900, $300 paid. Expect $600. Got $600 ✓"
+      },
+      {
+       "title": "2. No deposit",
+       "text": "$500. Expect $500. Got an error ✗ Fixed: empty = 0"
+      },
+      {
+       "title": "3. Two with one name",
+       "text": "Expect the church. Got the church ✓"
+      },
+      {
+       "title": "4. A new customer",
+       "text": "Expect one new client. Got one ✓"
+      },
+      {
+       "title": "5. The same one, sent twice",
+       "text": "Expect 1 bill. Got 2 ✗ Fixed: look first"
+      },
+      {
+       "title": "6. Canceled",
+       "text": "Expect void, and a message. Got both ✓"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Then run all six again. A fix can break the one that worked."
+    }
+   ],
+   "notes": "This is the test that Mia should've done in July, and it takes half an hour. There are six bookings, and they're all made up. And she wrote down what she expected, before she started. One, a normal one. Six hundred expected, and six hundred came out. Two, no deposit. It should be five hundred, and it gave an error, because it can't subtract nothing. So now, empty means zero. Three, two customers with the same name. It found the church. Four, somebody new, and it made one new client. Five, the same booking, sent twice. And there were two bills! So now it looks first. And six, a canceled one. It's void, and Hattie got a message. Two of the six failed. That isn't bad. That's what you're paid for. And when you've fixed them, you run all six again, because a fix can break the one that worked.",
+   "kicker": "Systems Integration for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "What Do You Match On?",
+   "ask": "You’re connecting a form to a client list. Some people will already be on the list. How should the link find them?",
+   "options": [
+    {
+     "text": "By first name and last name",
+     "say": "There are two Maria Cruzes. There are always two Maria Cruzes."
+    },
+    {
+     "text": "By customer number. And if there isn’t one yet, by email, and stop if it finds two",
+     "say": "It’s the best one first, and then the next best. And it knows when to ask.",
+     "ok": true
+    },
+    {
+     "text": "Don’t look. Just add everybody",
+     "say": "And by Friday, everybody’s on it three times."
+    }
+   ],
+   "blocks": [],
+   "notes": "You're connecting a form to a client list. And some people will already be on the list. So how should the link find them?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "What Mia did, and your turn",
+   "title": "Write to the School",
+   "ask": "Write to Ms. Reed, at St. Mary’s School. The bill was our mistake. It’s canceled, and the school owes nothing. Say what we’ve changed: every customer now has their own number. And tell her who to call. Don’t say whose party it was. Turn all four lights green.",
+   "to": "Ms. Reed",
+   "start": "Hello Ms. Reed, ",
+   "checks": [
+    {
+     "label": "It was our mistake",
+     "any": "(our (mistake|fault|error)|my (mistake|fault|error)|(we|i) sent (it|this|you))"
+    },
+    {
+     "label": "They owe nothing",
+     "any": "(cancel|owe nothing|don.t owe|do not owe|nothing to pay|don.t (have|need) to pay)"
+    },
+    {
+     "label": "What we’ve changed",
+     "any": "(number|unique|\\bid\\b)"
+    },
+    {
+     "label": "Who to call",
+     "any": "(call|phone|reach|reply|contact)"
+    }
+   ],
+   "model": "Thank you for calling us about the bill. It was our mistake, and I’m sorry. We’ve canceled it, and the school owes nothing. Our system found another customer with a similar name and sent the bill to you. So from today, every customer has their own number, and a bill can only go to that number. If anything else from us looks strange, please call me and I’ll fix it the same day.",
+   "blocks": [],
+   "notes": "Now it's your turn. Write to the school. Say that it was our mistake. Tell them that the bill's canceled, and that they owe nothing. Say what we've changed, so that it can't happen again. Tell them who to call. And don't say whose party it was, because that isn't yours to tell. Nothing that you type here is sent or saved."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Systems Integrator, Lesson 2",
+   "title": "The Answer",
+   "place": "Vermont · Wednesday, July 22, 9:10 AM",
+   "art": {
+    "who": "odalys",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Bramble’s got two customers called St. Mary’s. One’s a school. And one’s a church, and it’s having a summer dance."
+    },
+    {
+     "type": "p",
+     "text": "The link was told to look for the name. It found the school first."
+    }
+   ],
+   "notes": "So here's the answer. It did just what it was told. There are two St. Mary'ses. There's the school, and there's a church, on the other side of town. And the church is having a summer dance. And Odalys had booked it perfectly. She knew who it was. She'd been on the phone with the priest for an hour, about the strawberries. But the link doesn't know about strawberries. Mia had told it, find the customer with this name. And it found the school, because the school's older, and it was at the top. And it sent the bill, and it turned on its little green light. Green doesn't mean that it's right. Green means that it's finished. So now everybody's got a number. And if it finds two, it asks. And the school said, it's fine. But could they come and see the fountain?",
+   "say": [
+    {
+     "who": "odalys",
+     "text": "The PRIEST ordered the fountain."
+    }
+   ]
+  },
+  {
+   "layout": "content",
+   "title": "Green Means Finished",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Green light",
+       "text": "Every step ran"
+      },
+      {
+       "title": "Right",
+       "text": "The right thing went to the right place"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "After you switch it on, open the first five, in both systems",
+      "Ask: right person? Right amount? Right date?",
+      "Then count: 30 bookings in, 30 bills out",
+      "Then look at it every week"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The machine checks that it’s done. You check that it’s true."
+    }
+   ],
+   "notes": "So this is the last thing. A green light means that every step ran. It doesn't mean that it's right. Only a person can tell you that. So when you switch something on, you open the first five, in both systems, side by side. Is it the right person? Is it the right amount? Is it the right date? And then you count. Thirty bookings went in. Did thirty bills come out? And then you look again, every week. The machine checks that it's done. And you check that it's true. That's why they still need you.",
+   "kicker": "Systems Integration for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "When a Light Turns Red",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The error has a number. It tells you who to talk to."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "401 or 403",
+       "text": "“I don’t know you” or “you can’t do that.” Check the key and its access"
+      },
+      {
+       "title": "404",
+       "text": "“It isn’t there.” Was it deleted or moved?"
+      },
+      {
+       "title": "400 or 422",
+       "text": "“I don’t like what you sent.” Look at the fields"
+      },
+      {
+       "title": "429",
+       "text": "“Too fast!” Wait, then send fewer at a time"
+      },
+      {
+       "title": "500 or 503",
+       "text": "“It’s me, not you.” Their side’s down. Wait, and try again"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Write down: when, which booking, what it said. Fix it, then find what was missed."
+    }
+   ],
+   "notes": "And one day, a light turns red. Don't panic. Read the number. It's the same in nearly every tool. Four oh one means, I don't know you, and four oh three means, I know you, but you can't do that. So look at the key. Has somebody changed the password? Four oh four means, it isn't there. Four hundred, or four twenty-two, means, I don't like what you sent. So look at the fields, and it's usually an empty one. Four twenty-nine means, you're going too fast. And anything that starts with a five means, it's me, it isn't you. So you wait, and you try again. Then there's the part that people forget. It was broken from nine until eleven. So which bookings came in between nine and eleven? You have to send those again. Fixing the link doesn't fix what it missed.",
+   "check": {
+    "q": "The link’s failed with a 401 since this morning. What do you check first?",
+    "options": [
+     "If its password or key was changed or switched off",
+     "If the customer typed a wrong date",
+     "If their server is down"
+    ],
+    "answer": 0,
+    "why": "401 is about who you are. A changed password is the usual reason."
+   },
+   "kicker": "Systems Integration for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Matching on a name",
+       "text": "Match on an ID. If it finds two, it stops"
+      },
+      {
+       "title": "Trusting the box’s title",
+       "text": "Open ten real records, and read them"
+      },
+      {
+       "title": "Two ways, “just in case”",
+       "text": "One way, until somebody can say who wins"
+      },
+      {
+       "title": "Using the owner’s login",
+       "text": "A login for the link, as small as you can get"
+      },
+      {
+       "title": "Testing only the normal one",
+       "text": "Test empty, twice, changed and canceled"
+      },
+      {
+       "title": "Nobody gets the errors",
+       "text": "One named person, and a weekly count"
+      }
+     ]
+    }
+   ],
+   "notes": "Here are the ones that I see the most. They match on a name. You know about that one now. They trust the title of the box, and they don't look inside. They go both ways, just in case, and then there are two hundred and fourteen tents. They use the owner's login, because it's quicker. They only test the normal order, and it's the empty one that breaks. And the last one's the worst. The errors go to an address that nobody reads. So it's been broken since Tuesday, and there's a folder with sixty messages in it, and every one of them's very polite. So give the errors to one person, with a name. And count every week.",
+   "kicker": "Systems Integration for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "60 minutes. One free Google Sheet, with made-up people. Build the St. Mary’s mistake, and then fix it."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Tab Customers: A number, B name, C email. 8 rows. Make two the same name",
+      "Tab Bookings: booking no., customer no., name, total, deposit. 6 rows. Book one for the SECOND twin",
+      "Tab Bills, by NAME: =XLOOKUP(Bookings!C2, Customers!B:B, Customers!C:C, \"STOP\")",
+      "Next column, by NUMBER: =XLOOKUP(Bookings!B2, Customers!A:A, Customers!C:C, \"STOP\")",
+      "Count doubles: =COUNTIF(Customers!B:B, Bookings!C2)",
+      "Amount due: =Bookings!D2-Bookings!E2",
+      "Add your field map and six tests"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check it: the name column sends one bill to the wrong place. The number column never does."
+    }
+   ],
+   "notes": "Now do it for real. It takes an hour, and it needs one free Google Sheet. You're going to build the mistake, and then you're going to fix it. Make a tab for customers, with a number, a name, and an email. Eight rows, all made up. And give two of them the same name. Make a tab for bookings, with six rows, and book something for the second one. Now make the bills. First, look up the email by name. That's what X lookup does. It finds the first match, and it stops looking. Then do it again, in the next column, by number. And put the two side by side. One bill's gone to the wrong place, and there isn't one error. That's the chocolate fountain, and you made it. Then count the doubles. If it says two, a person has to look. Work out the amount due. And add your field map, and your six tests. Take a picture of the two columns. When a client asks why you need customer numbers, show them that.",
+   "kicker": "Systems Integration for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Look for a built-in link first, then a connecting tool, and then code",
+      "Make a field map, and look inside ten real records",
+      "One way’s enough for most jobs. Two ways need a rule for who wins",
+      "Stop loops with one direction, or a mark that says, “I made this”",
+      "Give the link its own small login, typed in by the owner",
+      "Match by a unique ID, never by a name. If it finds two, it stops",
+      "Green means finished. You check that it’s right"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. Look for a built-in link first, then a connecting tool, and then code. Make a field map, and look inside ten real records. One way’s enough for most jobs. Two ways need a rule for who wins. Stop loops with one direction, or a mark that says, “I made this”. Give the link its own small login, typed in by the owner. Match by a unique ID, never by a name. If it finds two, it stops. Green means finished. You check that it’s right.",
+   "kicker": "Wrap-Up"
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "systems-integrator-02-connecting",
+    "title": "Connect Bookings to Accounts",
+    "note": "7 graded tasks"
+   },
+   "title": "Practical: Connect Bookings to Accounts",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At Bramble Event Rentals, a practice company, you’ll do 7 graded tasks:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Choose the way to connect, and make the field map",
+      "Find the loop, and set the smallest key",
+      "Test it with real-looking records, and explain it to the owner"
+     ]
+    }
+   ],
+   "notes": "Your turn. In the Skills Lab, you'll connect bookings to accounts. You'll choose the way in. You'll match the boxes, and you'll find the one that means two things. You'll stop a loop. And then you'll explain it all to the owner, with no long words. Everybody in there is made up.",
+   "part": "Practicals and Knowledge Check"
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for Systems Integrator 2: Connecting Systems Without a Mess. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Systems Integrator, Lesson 2",
+   "title": "Sixty Chairs",
+   "place": "Vermont · Saturday, September 5, 1:30 PM",
+   "art": {
+    "who": "hattie",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In September, Viggo gets a real stock system. The move’s on a Thursday, and it’s perfect."
+    },
+    {
+     "type": "p",
+     "text": "And on Saturday, 60 white chairs are standing in a field. There isn’t a wedding."
+    }
+   ],
+   "notes": "Well done. And by the end of the summer, there's only one big thing left. It's Viggo's sheet. It's eleven years old, and it's got nine thousand rows, and it's going into a real stock system. And they plan it for weeks. And on Thursday, the third of September, they switch over. And it's perfect. Every chair's there. Viggo cries a little bit. And then it's Saturday. And Hattie's phone rings, and it's a farmer. And he says, there are sixty white chairs in my field. They look very nice. But there isn't a wedding. It was called off on Friday. And Hattie looks at the new system. And it knows. It says, canceled. So who sent the chairs? That's the last lesson.",
+   "say": [
+    {
+     "who": "hattie",
+     "text": "So who SENT them?"
+    }
+   ]
+  }
+ ]
+}

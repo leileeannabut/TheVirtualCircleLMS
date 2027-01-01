@@ -1,0 +1,281 @@
+{
+ "title": "Mend the Wheel Video",
+ "skill": "Logging, story, cutting, sound, captions and testing",
+ "minutes": 25,
+ "brief": "You edit for Second Wind, a bicycle shop in Wisconsin. Marnie’s on camera, Hollis films, and Gideon owns it. The new video shows how to change brake pads. Everything here is made up.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Read the shot log",
+   "prompt": "Here’s the log for the brake film. Fill in what you need.",
+   "points": 14,
+   "source": {
+    "title": "Shot log: 2027-05-03_brakes_camA_01",
+    "text": "00:00 to 00:40  Hollis tests the light\n00:40 to 01:15  “Your brakes squeal, and your mom’s worried.” GOOD\n01:15 to 02:30  Takes off the old pads. Close. GOOD\n02:30 to 02:42  Hands on the cable. No talking. ?\n02:42 to 04:00  Puts on the new pads. Use the second try, from 03:20\n04:00 to 05:10  Squeezes the lever. It stops. GOOD"
+   },
+   "fields": [
+    {
+     "label": "At what time does the best opening line start? (mm:ss)",
+     "kind": "text",
+     "accept": [
+      "00:40",
+      "0:40"
+     ],
+     "why": "It’s the viewer’s problem, in their words."
+    },
+    {
+     "label": "Which time has a question that you have to ask Marnie? (mm:ss, the start)",
+     "kind": "text",
+     "accept": [
+      "02:30",
+      "2:30"
+     ],
+     "why": "Her hands are doing something, and nobody says what."
+    },
+    {
+     "label": "How many seconds long is that part?",
+     "kind": "number",
+     "accept": [
+      "12"
+     ],
+     "why": "02:30 to 02:42."
+    },
+    {
+     "label": "Where does the good try of the new pads start? (mm:ss)",
+     "kind": "text",
+     "accept": [
+      "03:20",
+      "3:20"
+     ],
+     "why": "The log says to use the second try."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Put the story in order",
+   "prompt": "Put the parts of the brake video in order.",
+   "points": 12,
+   "steps": [
+    "“Your brakes squeal, and your mom’s worried”",
+    "“You need one tool, and ten minutes”",
+    "Take off the old pads",
+    "Loosen the cable, and put on the new pads",
+    "The hard bit: make the pads touch the rim, not the tire",
+    "Squeeze. It stops. “Now ride around the block”"
+   ],
+   "why": "Problem, promise, steps, the hard bit, the end."
+  },
+  {
+   "type": "sort",
+   "title": "Keep it, cut it or ask?",
+   "prompt": "Put each piece of film in the right place.",
+   "points": 12,
+   "buckets": [
+    "Keep",
+    "Cut",
+    "Ask first"
+   ],
+   "items": [
+    {
+     "text": "She says “um, so, um” before she starts",
+     "bucket": 1,
+     "why": "Start at the first real word."
+    },
+    {
+     "text": "Her hands turn a small screw, and nobody talks",
+     "bucket": 2,
+     "why": "It might be a step."
+    },
+    {
+     "text": "She shows the pad touching the tire, and says, “Not like this”",
+     "bucket": 0,
+     "why": "That’s where people go wrong."
+    },
+    {
+     "text": "The same sentence, for the third time",
+     "bucket": 1,
+     "why": "Use the best one."
+    },
+    {
+     "text": "She winces, and shakes her hand",
+     "bucket": 2,
+     "why": "Is she hurt? Is it funny? Ask if she wants it in."
+    },
+    {
+     "text": "The wheel stops, and she grins",
+     "bucket": 0,
+     "why": "That’s the end of the story."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The sound",
+   "prompt": "The voice peaks at −9 dB. Which music level do you use under it?",
+   "points": 12,
+   "options": [
+    {
+     "text": "About −27 dB",
+     "best": true,
+     "feedback": "It’s 18 dB quieter, so the words are easy to hear."
+    },
+    {
+     "text": "About −10 dB",
+     "best": false,
+     "feedback": "Now they’re both talking."
+    },
+    {
+     "text": "0 dB, because it’s a great song",
+     "best": false,
+     "feedback": "It breaks up, and there’s no voice."
+    },
+    {
+     "text": "About −60 dB",
+     "best": false,
+     "feedback": "Then there isn’t any music. You may as well leave it out."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Mend the captions",
+   "prompt": "Read the captions for the brake video. Mark every one that needs fixing.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "00:40  “Your brakes squeal, and your mom’s worried.”",
+     "bad": false,
+     "why": "One thought, and it’s right."
+    },
+    {
+     "text": "01:15  “Take off the old pads.”",
+     "bad": false,
+     "why": "Good."
+    },
+    {
+     "text": "01:40  “Put the break pad in the vice.”",
+     "bad": true,
+     "why": "It’s “brake”, and in the US, it’s “vise”."
+    },
+    {
+     "text": "02:42  “It has to touch the / rim not the tire” (up for half a second)",
+     "bad": true,
+     "why": "Nobody can read that in half a second. And break it where you’d breathe."
+    },
+    {
+     "text": "04:10  [brakes squeal]",
+     "bad": false,
+     "why": "The sound matters, so it’s written."
+    },
+    {
+     "text": "05:00  “Thanks for watching. I’m Barney.”",
+     "bad": true,
+     "why": "She’s called Marnie."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "What does it do?",
+   "prompt": "Match each thing to its job.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Shot log",
+     "right": "A list of what’s where, with times"
+    },
+    {
+     "left": "B-roll",
+     "right": "Shows what they’re talking about"
+    },
+    {
+     "left": "Room tone",
+     "right": "Fills the hole after a cut"
+    },
+    {
+     "left": "J-cut",
+     "right": "The next voice starts before we see it"
+    },
+    {
+     "left": "SRT file",
+     "right": "Captions that can be turned on and off"
+    }
+   ],
+   "why": "Five things that you’ll use on every job."
+  },
+  {
+   "type": "choose",
+   "title": "The silent bits",
+   "prompt": "The tool’s found 31 silent parts in the brake video. It would save 2 minutes to cut them all. What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Ask it to mark them, look at all 31, and keep the ones where her hands are doing something",
+     "best": true,
+     "feedback": "Five minutes of looking. And it’s brakes."
+    },
+    {
+     "text": "Cut them all, and put B-roll on the jumps",
+     "best": false,
+     "feedback": "That’s how the dog got in."
+    },
+    {
+     "text": "Cut the long ones, and keep the short ones",
+     "best": false,
+     "feedback": "The long ones are where she’s working."
+    },
+    {
+     "text": "Don’t cut any of them",
+     "best": false,
+     "feedback": "Some of them really are just silence. She drinks a lot of tea."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Ask the right question",
+   "prompt": "Write a short message to Marnie, with the rough cut. Say that it’s only the order, and it isn’t finished. Ask what her hands are doing at 2:30. Ask if any step’s missing. And say when you need the answer.",
+   "points": 12,
+   "rubric": [
+    {
+     "criterion": "Says that it’s a rough cut",
+     "points": 3,
+     "keywords": [
+      "rough",
+      "only the order",
+      "not finished"
+     ]
+    },
+    {
+     "criterion": "Asks about 2:30",
+     "points": 4,
+     "keywords": [
+      "2:30",
+      "02:30"
+     ]
+    },
+    {
+     "criterion": "Asks if a step’s missing",
+     "points": 3,
+     "keywords": [
+      "missing",
+      "step"
+     ]
+    },
+    {
+     "criterion": "Says when",
+     "points": 2,
+     "keywords": [
+      "by ",
+      "thursday",
+      "tomorrow"
+     ]
+    }
+   ],
+   "model": "Hi Marnie, here’s the rough cut of the brake video. It’s only the order, so please don’t worry about the sound or the color. At 2:30, your hands do something with the cable, and you don’t say what it is. Is it a step? And could you watch it once with a bike in front of you, and tell me if anything’s missing? If I hear from you by Thursday at noon, it can go out on Friday. Mia"
+  }
+ ],
+ "lesson": "video-editing-01-cutting-sound-captions",
+ "pass": 80
+}

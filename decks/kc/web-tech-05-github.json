@@ -1,0 +1,149 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "id": "q1",
+   "q": "A commit shows “− Wednesday: closed” and “+ Wednesday: 7 to 3”. What did it do?",
+   "options": [
+    "It put in “closed”, and it took out the old hours from seven to three",
+    "Nothing yet",
+    "It took out “closed”, and put in “7 to 3”",
+    "It saved both lines, and the page now shows one under the other to customers"
+   ],
+   "answer": 2,
+   "why": "A minus went out, and a plus came in."
+  },
+  {
+   "id": "q2",
+   "q": "The client says, “Just use the shop’s GitHub login.” What do you ask for?",
+   "options": [
+    "An invitation for your own account, for that one repo",
+    "The shop’s login, with a promise that you’ll only ever use it in the daytime",
+    "Admin for everything",
+    "A new shared account for you, the developer and the three people in the shop"
+   ],
+   "answer": 0,
+   "why": "The history has to say who did what, and you only need one repo."
+  },
+  {
+   "id": "q3",
+   "q": "Which commit message is the most useful?",
+   "options": [
+    "Updated some of the things on the page that we talked about in the meeting last week",
+    "Fix",
+    "Final version, really the last one, please don’t use any of the others",
+    "Close on Wednesdays from June 30 (Bram’s email)"
+   ],
+   "answer": 3,
+   "why": "It says what, when, and who asked."
+  },
+  {
+   "id": "q4",
+   "q": "You want to try a new layout without changing the live page. What do you use?",
+   "options": [
+    "A second website with a different name, paid for by the month",
+    "A branch",
+    "Main",
+    "A copy on your desktop, which you’ll upload when it looks right"
+   ],
+   "answer": 1,
+   "why": "Main doesn’t move until the branch is merged."
+  },
+  {
+   "id": "q5",
+   "q": "You’ve merged a fix, but there’s a red cross next to it. What do you tell the client?",
+   "options": [
+    "It’s finished, because merging is the last step and the rest is only robots",
+    "Nothing’s live yet, and the developer has the message",
+    "It’s broken for good",
+    "Everything’s fine, and they should empty their phone if they can’t see the new page"
+   ],
+   "answer": 1,
+   "why": "Merged isn’t live. Check the page, and send on the error."
+  },
+  {
+   "id": "q6",
+   "q": "A pull request called “New bun price” also changes the opening hours. What do you do?",
+   "options": [
+    "Approve it, because the person who wrote it knows the page better than you do",
+    "Ignore it",
+    "Close it, and make the change yourself without telling anybody about it",
+    "Ask if the hours were meant to change"
+   ],
+   "answer": 3,
+   "why": "A line that you didn’t expect is worth one kind question."
+  },
+  {
+   "id": "q7",
+   "q": "GitHub says there’s a merge conflict. What does it mean?",
+   "options": [
+    "Two changes touch the same lines, and someone must choose",
+    "The website’s been attacked, and every password has to be changed tonight",
+    "It’s full",
+    "One of the two people isn’t allowed to work in this repository any longer"
+   ],
+   "answer": 0,
+   "why": "Ask the people which one’s right, and keep that."
+  },
+  {
+   "id": "q8",
+   "q": "Someone uploads a whole page from an old copy. What can happen?",
+   "options": [
+    "GitHub always notices that the copy’s old, and it refuses to take the file",
+    "Nothing at all",
+    "Other people’s newer changes disappear from the page",
+    "Both pages are shown to customers, one after the other, until somebody chooses"
+   ],
+   "answer": 2,
+   "why": "The whole file replaces the one that was there."
+  },
+  {
+   "id": "q9",
+   "q": "You undo a commit with a revert. What happens to the history?",
+   "options": [
+    "The old commit is wiped out, so that nobody can ever see that it happened",
+    "It’s emptied",
+    "Everything that was done after that commit is thrown away at the same time",
+    "It gets a new step, and the old one stays"
+   ],
+   "answer": 3,
+   "why": "Nothing’s lost. You could even undo the undo."
+  },
+  {
+   "id": "q10",
+   "q": "You find a password in a repository. What do you do?",
+   "options": [
+    "Tell the owner now, so it can be changed",
+    "Delete the line quietly, and then nobody needs to know that it was there",
+    "Leave it there",
+    "Move it to another file with a name that nobody would think of opening"
+   ],
+   "answer": 0,
+   "why": "It’s still in the history, so the password itself has to change."
+  },
+  {
+   "id": "q11",
+   "q": "What should never go into a repository, even a private one?",
+   "options": [
+    "A README file that explains what the project is and who looks after it",
+    "Photos of cakes",
+    "Customers' details and keys",
+    "An issue that says something on the page is wrong and has to be fixed"
+   ],
+   "answer": 2,
+   "why": "Copies spread, and the history remembers."
+  },
+  {
+   "id": "q12",
+   "q": "What belongs in a good issue?",
+   "options": [
+    "Your opinion of the person who made the mistake, and how often they’ve done it",
+    "What’s wrong, how you know, and who has it",
+    "One word",
+    "The passwords that the developer will need to log in and have a look at it"
+   ],
+   "answer": 1,
+   "why": "A clear issue saves somebody an hour."
+  }
+ ]
+}

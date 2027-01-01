@@ -1,0 +1,266 @@
+{
+ "title": "The Woman Who Made Roses",
+ "skill": "SSDI or SSI, the five steps, doctor lists, function answers, and form checks",
+ "minutes": 30,
+ "brief": "Lettie Crumb is 44. She made sugar roses for wedding cakes for 15 years, until her hands swelled up. She last worked on March 26, 2027, and she’s got $1,100 in the bank. It’s Monday, July 12, 2027. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Which step is it?",
+   "prompt": "Each thing in Lettie’s file helps with one step. Put it in its place.",
+   "points": 14,
+   "buckets": [
+    "Steps 1 and 2",
+    "Step 4: the old job",
+    "Step 5: any other job"
+   ],
+   "items": [
+    {
+     "text": "Her last pay stub, March 26",
+     "bucket": 0,
+     "why": "Step 1. Is she working?"
+    },
+    {
+     "text": "The rheumatologist’s diagnosis, and how long it’ll last",
+     "bucket": 0,
+     "why": "Step 2. Severe, and for 12 months."
+    },
+    {
+     "text": "“I piped for 6 hours a day, on my feet”",
+     "bucket": 1,
+     "why": "What the old job really took."
+    },
+    {
+     "text": "“I drop a pen after about five minutes”",
+     "bucket": 2,
+     "why": "Hands matter for nearly every desk job."
+    },
+    {
+     "text": "She finished high school",
+     "bucket": 2,
+     "why": "Age, school and skills."
+    },
+    {
+     "text": "“I carried 30 lb cakes to the van”",
+     "bucket": 1,
+     "why": "Pounds. Lovely."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "What do you tell her?",
+   "prompt": "Lettie says, “I’ve worked for 15 years, but I’ve only got $1,100. So which one do I ask for?”",
+   "points": 12,
+   "options": [
+    {
+     "text": "“SSI. You haven’t got much money.”",
+     "best": false,
+     "feedback": "She’s paid in for 15 years. That may be worth a lot more."
+    },
+    {
+     "text": "“I’ll take both lists: your work, and your money. It may be both, and Ms. Merriweather will tell you.”",
+     "best": true,
+     "feedback": "Nobody’s sent down the wrong road."
+    },
+    {
+     "text": "“SSDI. You can’t have both.”",
+     "best": false,
+     "feedback": "You can. It’s called concurrent."
+    },
+    {
+     "text": "“Wait until you’ve got under $1,000.”",
+     "best": false,
+     "feedback": "There’s no such rule, and waiting costs money."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Find the doctors",
+   "prompt": "Read the call. Then fill in the list.",
+   "points": 16,
+   "source": {
+    "title": "The call",
+    "text": "“I’ve just got the one doctor, Dr. Adeyemi. Well, she sent me to the hand man, Dr. Bloom, in April. And there’s the blood people, every month. Oh, and the night that I couldn’t open the door, I went to the emergency room. That was May 2. And I’m on two pills. One of them makes me sick until about 11.”"
+   },
+   "fields": [
+    {
+     "label": "How many places have got records?",
+     "kind": "number",
+     "accept": [
+      "4"
+     ],
+     "why": "Dr. Adeyemi, Dr. Bloom, the lab, and the emergency room."
+    },
+    {
+     "label": "Who’s the hand doctor? (last name)",
+     "kind": "text",
+     "accept": [
+      "Bloom",
+      "Dr. Bloom",
+      "Dr Bloom"
+     ],
+     "why": "Ask for the first name and the address."
+    },
+    {
+     "label": "What date was the emergency visit? (month and day)",
+     "kind": "text",
+     "accept": [
+      "May 2",
+      "5/2"
+     ],
+     "why": "Ask for that one by name and date."
+    },
+    {
+     "label": "Until what hour does the pill make her sick?",
+     "kind": "number",
+     "accept": [
+      "11"
+     ],
+     "why": "A side effect’s a limit. It goes in."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "A few numbers",
+   "prompt": "Use the rules from the lesson.",
+   "points": 12,
+   "source": {
+    "title": "The 2027 numbers",
+    "text": "Limit for “working”: $1,770 a month.\nOne work credit: $1,970. At most 4 a year.\nSSDI waits for 5 full months after the month that it started."
+   },
+   "fields": [
+    {
+     "label": "She helps at a shop, and earns $420 in June. Is it over the limit? (yes or no)",
+     "kind": "text",
+     "accept": [
+      "no"
+     ],
+     "why": "It’s under. She still has to report it."
+    },
+    {
+     "label": "She earned $6,100 in early 2027. How many credits is that?",
+     "kind": "number",
+     "accept": [
+      "3"
+     ],
+     "why": "6,100 ÷ 1,970 = 3.09. So three."
+    },
+    {
+     "label": "She says that it started on March 26. Count 5 full months, from April. Which month’s the first to be paid?",
+     "kind": "text",
+     "accept": [
+      "September",
+      "Sept",
+      "Sep"
+     ],
+     "why": "April, May, June, July, August. Then September."
+    },
+    {
+     "label": "How many years of jobs does the work form ask about?",
+     "kind": "number",
+     "accept": [
+      "5"
+     ],
+     "why": "Not 15. It changed in 2024."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Read her form",
+   "prompt": "Here’s Lettie’s function report. Mark every answer that you’d call her about.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "“How do you get dressed?” “I’ve changed to slip-on shoes, and my sister does buttons.”",
+     "bad": false,
+     "why": "Small, true, and clear."
+    },
+    {
+     "text": "“What do you cook?” “Two cats.”",
+     "bad": true,
+     "why": "That’s the next question’s answer. Check if more have moved."
+    },
+    {
+     "text": "“Do you have pets?” (empty)",
+     "bad": true,
+     "why": "And there are the cats."
+    },
+    {
+     "text": "“How long can you hold a pen?” “About five minutes. Then it falls.”",
+     "bad": false,
+     "why": "Perfect. Minutes, and what happens."
+    },
+    {
+     "text": "“What are your hobbies?” “I can do NOTHING, EVER.”",
+     "bad": true,
+     "why": "Ask small. What did she do last Sunday?"
+    },
+    {
+     "text": "“When did you stop work?” “March 2026.”",
+     "bad": true,
+     "why": "Her pay stub says March 2027. It has to match everywhere."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "The first week",
+   "prompt": "Put the work in order.",
+   "points": 12,
+   "steps": [
+    "Get the SSA-1696 and the fee agreement signed",
+    "Find the last insured date, and ask about savings",
+    "File the application, so that the date’s safe",
+    "List every doctor, and get the release signed",
+    "Go through the work and function forms by phone",
+    "Read it all aloud, send it, and save the proof"
+   ],
+   "why": "Sign, check, file, list, talk, and then send."
+  },
+  {
+   "type": "write",
+   "title": "The note to the attorney",
+   "prompt": "Write a short note to Ms. Merriweather about Lettie. Say that it may be both programs, and why. Give her hands in numbers: about five minutes with a pen. Say what’s odd on the form: the cats are one box up, and the year’s wrong. And say what you’ll do next, and when.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Both programs, and why",
+     "points": 6,
+     "keywords": [
+      "SSI",
+      "SSDI",
+      "15 years",
+      "1,100"
+     ]
+    },
+    {
+     "criterion": "Her limits, in numbers",
+     "points": 7,
+     "keywords": [
+      "five minutes",
+      "pen",
+      "11",
+      "falls"
+     ]
+    },
+    {
+     "criterion": "What’s odd, and what happens next",
+     "points": 7,
+     "keywords": [
+      "cats",
+      "2027",
+      "call",
+      "tomorrow"
+     ]
+    }
+   ],
+   "model": "Hi Ms. Merriweather, Lettie Crumb may fit both programs: she’s worked for 15 years, so there’s SSDI, and she’s only got $1,100, so there may be SSI too. Her hands are the case. She can hold a pen for about five minutes, and then it falls. One pill makes her sick until 11. Two things are odd on her form. The cats are one box up, under cooking, so some answers may have moved. And it says that she stopped in March 2026, but her pay stub says March 2027. I haven’t changed anything. I’ll call her tomorrow at 10 and read each question aloud, and I’ll ask for records from all four places today. Mia"
+  }
+ ],
+ "lesson": "social-security-disability-01-application-five-steps",
+ "pass": 80
+}

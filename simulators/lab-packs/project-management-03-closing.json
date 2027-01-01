@@ -1,0 +1,251 @@
+{
+ "title": "Close It Properly",
+ "skill": "Change control, budget forecasts, recovery options, handover and lessons learned",
+ "minutes": 20,
+ "brief": "You’re at Tiny Windmill Mini Golf. The roof at the Harbor Hotel is nearly finished: nine holes, open July 9, $48,000. Ms. Brandt’s the hotel manager, and she decides. Saskia runs it, Mungo builds. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Cost a change",
+   "prompt": "Ms. Brandt’s phoned. Write it up, so that she can decide.",
+   "points": 12,
+   "source": {
+    "title": "Your notes, June 28",
+    "text": "Ms. Brandt would like the whale to spout water.\nMungo: pump and pipe $310. 6 hours at $45.\nIt needs a water tap. The cleaner has to empty the tank every night.\nIt takes one day. The opening doesn’t move."
+   },
+   "fields": [
+    {
+     "label": "What do Mungo’s hours cost?",
+     "kind": "money",
+     "accept": [
+      "270",
+      "$270",
+      "270.00"
+     ],
+     "why": "6 × $45."
+    },
+    {
+     "label": "What does the whole change cost?",
+     "kind": "money",
+     "accept": [
+      "580",
+      "$580",
+      "580.00"
+     ],
+     "why": "$310 + $270."
+    },
+    {
+     "label": "Who else does it change a job for?",
+     "kind": "text",
+     "accept": [
+      "the cleaner",
+      "cleaner",
+      "cleaners",
+      "the cleaners"
+     ],
+     "why": "Every night. So somebody has to ask them, and show them."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Where will it end?",
+   "prompt": "It’s July 1. Work out the budget.",
+   "points": 16,
+   "source": {
+    "title": "Budget",
+    "text": "Planned: $48,000\nSpent: $39,500\nOrdered, not billed yet: $4,200\nStill to do: $3,100"
+   },
+   "fields": [
+    {
+     "label": "Where will it end?",
+     "kind": "money",
+     "accept": [
+      "46800",
+      "46,800",
+      "$46,800",
+      "46800.00"
+     ],
+     "why": "39,500 + 4,200 + 3,100."
+    },
+    {
+     "label": "How much is that under the plan?",
+     "kind": "money",
+     "accept": [
+      "1200",
+      "1,200",
+      "$1,200",
+      "1200.00"
+     ],
+     "why": "$48,000 − $46,800."
+    },
+    {
+     "label": "The lights were planned at $5,000, and they’ll end at $5,800. How many percent over?",
+     "kind": "number",
+     "accept": [
+      "16",
+      "16%"
+     ],
+     "why": "$800 ÷ $5,000. More than 10%, so ask why."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Three days late",
+   "prompt": "The wind’s cost you three days. The opening’s on July 9. What do you send to Ms. Brandt?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“A. Open July 14, all done. B. Open July 9 with 7 holes, two more by July 16. C. All 9 on July 9, two extra people for 3 days, $2,160. We suggest B. Please choose by noon tomorrow.”",
+     "best": true,
+     "feedback": "Three real choices, with costs, a suggestion and a time."
+    },
+    {
+     "text": "“We’re a little behind, but we’ll catch up!”",
+     "best": false,
+     "feedback": "Nobody’s ever caught up."
+    },
+    {
+     "text": "“It was the wind.”",
+     "best": false,
+     "feedback": "It was. And what should she do now?"
+    },
+    {
+     "text": "“We’ve cut the safety check, so we’re back on time!”",
+     "best": false,
+     "feedback": "On a ROOF?"
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Done, cut, or not yet?",
+   "prompt": "Be honest with the board. Where does each card go?",
+   "points": 14,
+   "buckets": [
+    "Done",
+    "Cut, and say who decided",
+    "Not done yet"
+   ],
+   "items": [
+    {
+     "text": "“Nine holes built.” Ms. Brandt’s walked round them",
+     "bucket": 0,
+     "why": "She’s seen it."
+    },
+    {
+     "text": "“Show the night staff how to cover the holes.” Mungo’s sent them an email",
+     "bucket": 2,
+     "why": "An email isn’t a handover. Have they done it?"
+    },
+    {
+     "text": "“Flags on holes 8 and 9.” Saskia said that we can live without them",
+     "bucket": 1,
+     "why": "Somebody decided. Good. Write it down."
+    },
+    {
+     "text": "“Last invoice.” It’s in Saskia’s drafts",
+     "bucket": 2,
+     "why": "It has to be sent. And then paid."
+    },
+    {
+     "text": "“The town’s safety check.” The paper’s in the file",
+     "bucket": 0,
+     "why": "Done, with proof."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Close it",
+   "prompt": "Put the ending in order.",
+   "points": 12,
+   "steps": [
+    "Close the small fixes list",
+    "Show the hotel’s person, and watch them do it alone",
+    "Ms. Brandt replies “accepted”",
+    "Send the last invoice",
+    "Tell the team that the hours stop",
+    "Hold the lessons-learned meeting, and say thank you"
+   ],
+   "why": "Fix it, hand it over, get the yes, get paid, stop, learn."
+  },
+  {
+   "type": "spot",
+   "title": "Lessons, or just words?",
+   "prompt": "Saskia’s written the lessons. Mark every line that won’t change anything.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Saskia checks the wind forecast every Monday, from August 2",
+     "bad": false,
+     "why": "Who, what, when."
+    },
+    {
+     "text": "Communicate better",
+     "bad": true,
+     "why": "How? Who? From when?"
+    },
+    {
+     "text": "Mungo should pay more attention",
+     "bad": true,
+     "why": "That’s blame. What was the gap?"
+    },
+    {
+     "text": "Mia adds “Cut” to every board, by July 30",
+     "bad": false,
+     "why": "You can go and look."
+    },
+    {
+     "text": "Try to start earlier next time",
+     "bad": true,
+     "why": "Try? By how much? What would we do?"
+    },
+    {
+     "text": "No project closes until the client’s person has done it alone. Saskia owns this",
+     "bad": false,
+     "why": "A rule, with an owner."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Hand it over",
+   "prompt": "Write to Ms. Brandt. The project closes on July 23. Omar, on the night desk, covers the holes at 10:00 PM. He’s been shown, and he did it alone on July 20. There’s a guide by the door. Say who to call, on 555-0133, and ask her to reply “accepted”.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says when it closes, and who runs it now",
+     "points": 7,
+     "keywords": [
+      "july 23",
+      "omar"
+     ]
+    },
+    {
+     "criterion": "Says that he’s done it alone, and where the guide is",
+     "points": 7,
+     "keywords": [
+      "alone",
+      "on his own",
+      "guide",
+      "door"
+     ]
+    },
+    {
+     "criterion": "Says who to call, and asks for “accepted”",
+     "points": 6,
+     "keywords": [
+      "555-0133",
+      "call",
+      "accepted"
+     ]
+    }
+   ],
+   "model": "Hi Ms. Brandt, the roof’s finished, and the project closes on July 23. From then on, Omar on the night desk covers the holes at 10:00 PM. Mungo’s shown him, and he did it alone on July 20. There’s a one-page guide by the roof door. If anything goes wrong, please call us on 555-0133. If you’re happy with everything, could you please reply “accepted”, so that I can close the file? And thank you. It was a pleasure, even in the wind. Mia"
+  }
+ ],
+ "lesson": "project-management-03-closing",
+ "pass": 80
+}

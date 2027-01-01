@@ -85,7 +85,7 @@
         clyde: { name: 'Clyde', skin: '#d9a27a', shade: '#bd865f', hair: '#8b8a8f', top: '#a8452f', long: 0, crop: 1, day: 1 },
         bev: { name: 'Bev', skin: '#f0caae', shade: '#d6ab8c', hair: '#a3482e', top: '#2f7f86', long: 0, day: 1 },
         penny: { name: 'Penny', skin: '#c98d62', shade: '#ad724a', hair: '#2c1c14', top: '#e9b93f', long: 1, day: 1 },
-        faye: { name: 'Faye', skin: '#c3875d', shade: '#a66c46', hair: '#33211a', top: '#55739c', long: 1, day: 1 },
+        fayeh: { name: 'Faye', skin: '#c3875d', shade: '#a66c46', hair: '#33211a', top: '#55739c', long: 1, day: 1 },
         judgemoon: { name: 'Judge Moon', skin: '#f2d2b8', shade: '#d8b295', hair: '#dfe1e6', top: '#1f2430', long: 0, glasses: 1, day: 1 },
         // Business Law parts 2 and 3
         hazel: { name: 'Hazel', skin: '#c58a5f', shade: '#a86f47', hair: '#6b3a22', top: '#5c8a4a', long: 1, day: 1 },
@@ -95,7 +95,91 @@
         // Estate Planning part 3
         greta: { name: 'Greta', skin: '#f1cfb2', shade: '#d6af90', hair: '#c9ccd6', top: '#4d6b8f', long: 1, glasses: 1, day: 1 },
         curtis: { name: 'Curtis', skin: '#d9a681', shade: '#bb8662', hair: '#4a3426', top: '#3f6f5a', long: 0, crop: 1, day: 1 },
-        pilar: { name: 'Pilar', skin: '#b97f56', shade: '#9b6542', hair: '#1f1512', top: '#d9813f', long: 1, day: 1 },
+        pilarg: { name: 'Pilar', skin: '#b97f56', shade: '#9b6542', hair: '#1f1512', top: '#d9813f', long: 1, day: 1 },
+        // Lean Six Sigma: Halfway Home Movers
+        frankie: { name: 'Frankie', skin: '#e2b08a', shade: '#c69069', hair: '#8f3f22', top: '#e0752f', long: 0, crop: 1, day: 1 },
+        moses: { name: 'Moses', skin: '#7a4c32', shade: '#613a24', hair: '#1a1310', top: '#3f78b5', long: 0, crop: 1, day: 1 },
+        edith: { name: 'Edith', skin: '#f1cfb4', shade: '#d7b092', hair: '#dcdee5', top: '#7f9a4f', long: 0, glasses: 1, day: 1 },
+        yara: { name: 'Yara', skin: '#c48c62', shade: '#a7714a', hair: '#241610', top: '#c24d7e', long: 1, day: 1 },
+        // Systems Integrator: Bramble Event Rentals
+        hattie: { name: 'Hattie', skin: '#8f5d3f', shade: '#754930', hair: '#1c1310', top: '#d9a032', long: 0, blazer: 1, day: 1 },
+        viggo: { name: 'Viggo', skin: '#f2d0b6', shade: '#d8b093', hair: '#d9b46a', top: '#4a6c8c', long: 0, day: 1 },
+        odalys: { name: 'Odalys', skin: '#d8a47d', shade: '#bb8660', hair: '#35201a', top: '#3f9a86', long: 1, glasses: 1, day: 1 },
+        // Zapier: Muddy Paws, a dog-grooming shop
+        clem: { name: 'Clem', skin: '#ecc19c', shade: '#d0a27c', hair: '#a8572e', top: '#5b8f4e', long: 0, crop: 1, day: 1 },
+        rhea: { name: 'Rhea', skin: '#a66e48', shade: '#895636', hair: '#16100e', top: '#8d5bb8', long: 1, day: 1 },
+        ngo: { name: 'Mr. Ngo', skin: '#efcda6', shade: '#d3ad84', hair: '#a5a8b2', top: '#4f7d9a', long: 0, glasses: 1, day: 1 },
+        // Funnels, SEO and GEO: Slow River Pottery
+        ingrid: { name: 'Ingrid', skin: '#f3d4bd', shade: '#d9b59c', hair: '#e3c27a', top: '#3f7f92', long: 1, day: 1 },
+        tobias: { name: 'Tobias', skin: '#84543a', shade: '#6b402a', hair: '#1b1411', top: '#c96f3a', long: 0, glasses: 1, day: 1 },
+        faye: { name: 'Faye', skin: '#e6b591', shade: '#ca9771', hair: '#5f3322', top: '#b5446b', long: 0, day: 1 },
+        // Web & Tech Tools: Night Owl Bakery
+        bram: { name: 'Bram', skin: '#eac09b', shade: '#cda07b', hair: '#7b4a2a', top: '#c9503f', long: 0, crop: 1, day: 1 },
+        sveta: { name: 'Sveta', skin: '#f3d6c1', shade: '#d9b8a0', hair: '#2a2f45', top: '#5b6fd0', long: 1, glasses: 1, day: 1 },
+        coco: { name: 'Coco', skin: '#7a4b31', shade: '#623923', hair: '#1a1110', top: '#f0b93a', long: 0, day: 1 },
+        mrlund: { name: 'Mr. Lund', skin: '#f0cfb6', shade: '#d4b094', hair: '#c9ccd6', top: '#4f7f6b', long: 0, blazer: 1, day: 1 },
+        // Real Estate VA: Quill & Bray Homes
+        colette: { name: 'Colette', skin: '#8a563a', shade: '#704229', hair: '#1c1311', top: '#b45309', long: 1, blazer: 1, day: 1 },
+        devan: { name: 'Dev', skin: '#b9805a', shade: '#9c6644', hair: '#17110f', top: '#3c6e8f', long: 0, glasses: 1, day: 1 },
+        marisaq: { name: 'Marisa', skin: '#e6b895', shade: '#c9976f', hair: '#6a2f1e', top: '#5d7a4a', long: 1, day: 1 },
+        philippa: { name: 'Philippa', skin: '#f2d0b6', shade: '#d6af91', hair: '#e4e4ea', top: '#b04a6e', long: 0, day: 1 },
+        nasser: { name: 'Ms. Nasser', skin: '#c9926a', shade: '#ab754f', hair: '#211613', top: '#7d5fb8', long: 0, day: 1 },
+        // Graphic Design: Wormhole Mini Golf
+        gwen: { name: 'Gwen', skin: '#8a583b', shade: '#70452c', hair: '#1a1210', top: '#7ed957', long: 1, day: 1 },
+        barnaby: { name: 'Barnaby', skin: '#eec3a2', shade: '#d2a482', hair: '#b04a24', top: '#5b4b9a', long: 0, crop: 1, day: 1 },
+        dolores: { name: 'Dolores', skin: '#d5a077', shade: '#b8835b', hair: '#d5d7df', top: '#3c4454', long: 0, glasses: 1, day: 1 },
+        perry: { name: 'Perry', skin: '#f0cbae', shade: '#d6ac8c', hair: '#7d5a3a', top: '#2f6fa0', long: 0, crop: 1, day: 1 },
+        // Workers’ Compensation: Vega Law, and a pier
+        vega: { name: 'Ms. Vega', skin: '#b07a52', shade: '#935f3c', hair: '#221713', top: '#27506b', long: 1, blazer: 1, day: 1 },
+        ziggy: { name: 'Ziggy', skin: '#eec3a0', shade: '#d2a27e', hair: '#c9743a', top: '#e8b23a', long: 0, crop: 1, day: 1 },
+        gwenda: { name: 'Gwenda', skin: '#f0cdb0', shade: '#d6ad8c', hair: '#dcdce2', top: '#2f8f8a', long: 0, glasses: 1, day: 1 },
+        pettibone: { name: 'Mr. Pettibone', skin: '#8b5b3e', shade: '#6f452d', hair: '#3a3a40', top: '#6b6f86', long: 0, crop: 1, blazer: 1, glasses: 1, day: 1 },
+        // Insurance VA: Sunny Umbrella Insurance
+        delphine: { name: 'Delphine', skin: '#9c6644', shade: '#805033', hair: '#231712', top: '#e9b23c', long: 1, blazer: 1, day: 1 },
+        ferris: { name: 'Ferris', skin: '#f1cdb3', shade: '#d6ae92', hair: '#c56a35', top: '#4f86a8', long: 0, glasses: 1, day: 1 },
+        augie: { name: 'Augie', skin: '#dba680', shade: '#be8963', hair: '#3b2a20', top: '#5d9150', long: 0, crop: 1, day: 1 },
+        pettigrew: { name: 'Mrs. Pettigrew', skin: '#f2d3be', shade: '#d8b49d', hair: '#e4e0ee', top: '#b06aa8', long: 0, glasses: 1, day: 1 },
+        // Criminal Defense: Thorne Defense
+        thorne: { name: 'Ms. Thorne', skin: '#8a5a3c', shade: '#70462d', hair: '#2a1c18', top: '#3b3f63', long: 0, blazer: 1, glasses: 1, day: 1 },
+        dario: { name: 'Dario', skin: '#cf9a70', shade: '#b27e56', hair: '#1f1613', top: '#4f6f9a', long: 0, crop: 1, day: 1 },
+        pilar: { name: 'Pilar', skin: '#d3a077', shade: '#b6825b', hair: '#5a3a2c', top: '#b0506a', long: 1, day: 1 },
+        ruben: { name: 'Ruben', skin: '#a86f4a', shade: '#8b5838', hair: '#8f9098', top: '#5f7a52', long: 0, crop: 1, day: 1 },
+        tully: { name: 'Mr. Tully', skin: '#eec7a6', shade: '#d2a683', hair: '#dadbe0', top: '#6b5a48', long: 0, crop: 1, glasses: 1, day: 1 },
+        // Property & Airbnb Management: Porchlight Stays & Rentals
+        vonda: { name: 'Vonda', skin: '#d9a07a', shade: '#bb815c', hair: '#b8481f', top: '#1f7a6d', long: 1, glasses: 1, day: 1 },
+        opal: { name: 'Opal', skin: '#6f432c', shade: '#573320', hair: '#2a1a14', top: '#e0a526', long: 0, day: 1 },
+        mack: { name: 'Mack', skin: '#f0c8a8', shade: '#d2a682', hair: '#c9a35a', top: '#7a3b2e', long: 0, day: 1 },
+        mrfitch: { name: 'Mr. Fitch', skin: '#f3d6bf', shade: '#d8b598', hair: '#9a9a9f', top: '#2f4a7a', long: 0, glasses: 1, blazer: 1, day: 1 },
+        eustace: { name: 'Eustace', skin: '#a66e48', shade: '#895637', hair: '#dedbd3', top: '#8a2f4d', long: 0, day: 1 },
+        // Project Management: Tiny Windmill Mini Golf
+        saskia: { name: 'Saskia', skin: '#e3b594', shade: '#c7977a', hair: '#8a4b2a', top: '#3e8e7e', long: 1, day: 1 },
+        mungo: { name: 'Mungo', skin: '#eac4a6', shade: '#cfa587', hair: '#b9a48c', top: '#c9542f', long: 0, crop: 1, day: 1 },
+        zora: { name: 'Zora', skin: '#7d4f35', shade: '#643d28', hair: '#1a1210', top: '#f0c33c', long: 0, glasses: 1, day: 1 },
+        tolliver: { name: 'Mr. Tolliver', skin: '#f0cfb8', shade: '#d6b097', hair: '#dad8d4', top: '#35558c', long: 0, crop: 1, glasses: 1, blazer: 1, day: 1 },
+        // Video Editing: Second Wind, a bicycle repair shop
+        marnie: { name: 'Marnie', skin: '#b67a51', shade: '#99603a', hair: '#2a1a14', top: '#e0592f', long: 0, crop: 1, day: 1 },
+        hollis: { name: 'Hollis', skin: '#6f4630', shade: '#573422', hair: '#17110f', top: '#4aa6a0', long: 0, glasses: 1, day: 1 },
+        birdie: { name: 'Birdie', skin: '#f2d0b5', shade: '#d8b193', hair: '#e9eaf0', top: '#d94f86', long: 0, glasses: 1, day: 1 },
+        gideon: { name: 'Gideon', skin: '#e4b48e', shade: '#c79570', hair: '#4a3222', top: '#4b5f8c', long: 0, blazer: 1, day: 1 },
+        // Podcast Management: Tuttle and Daughter, clock repairs
+        augusta: { name: 'Augusta', skin: '#7a4c33', shade: '#613a25', hair: '#cdd0d8', top: '#a63f4f', long: 0, blazer: 1, glasses: 1, day: 1 },
+        clive: { name: 'Clive', skin: '#f1ceb3', shade: '#d6af91', hair: '#c9a064', top: '#5f8a63', long: 0, glasses: 1, day: 1 },
+        lorna: { name: 'Lorna', skin: '#d9a67f', shade: '#bc8862', hair: '#3a231a', top: '#3f74b0', long: 1, day: 1 },
+        // Employment Law: Lockhart Law, and Warmly Cards
+        lockhart: { name: 'Ms. Lockhart', skin: '#7d4f34', shade: '#643d27', hair: '#1b1412', top: '#7a2f4f', long: 0, blazer: 1, glasses: 1, day: 1 },
+        cordelia: { name: 'Cordelia', skin: '#f1cfb3', shade: '#d7af92', hair: '#b9bac2', top: '#8a6bb0', long: 1, day: 1 },
+        chipperfield: { name: 'Mr. Chipperfield', skin: '#efc4a2', shade: '#d3a380', hair: '#a8652f', top: '#e0785a', long: 0, crop: 1, day: 1 },
+        tamsin: { name: 'Tamsin', skin: '#c08a61', shade: '#a2704b', hair: '#3a2218', top: '#3f8f86', long: 1, glasses: 1, day: 1 },
+        // Social Security Disability: Merriweather Law, and Osgood the piano mover
+        merriweather: { name: 'Ms. Merriweather', skin: '#e9bd98', shade: '#cc9b74', hair: '#8a3b22', top: '#2f6f6a', long: 1, blazer: 1, glasses: 1, day: 1 },
+        osgood: { name: 'Osgood', skin: '#8a5a3c', shade: '#6f462d', hair: '#6d6a68', top: '#c98a2b', long: 0, crop: 1, day: 1 },
+        clementine: { name: 'Clementine', skin: '#9b6846', shade: '#7e5236', hair: '#241815', top: '#e06f8b', long: 1, day: 1 },
+        galloway: { name: 'Dr. Galloway', skin: '#f2cdb0', shade: '#d8ab8b', hair: '#c9c4bb', top: '#e8eef2', long: 0, crop: 1, blazer: 1, glasses: 1, day: 1 },
+        // Bankruptcy: Larkin Bankruptcy Law
+        larkin: { name: 'Ms. Larkin', skin: '#eec6a4', shade: '#d2a581', hair: '#7d3f28', top: '#2f6672', long: 1, blazer: 1, day: 1 },
+        winnie: { name: 'Winnie', skin: '#7e5036', shade: '#653e28', hair: '#1c1411', top: '#5f9ea0', long: 0, day: 1 },
+        cyrus: { name: 'Cyrus', skin: '#c9956b', shade: '#ac7951', hair: '#77787f', top: '#a8623a', long: 0, crop: 1, day: 1 },
+        josephine: { name: 'Josephine', skin: '#f0ceb0', shade: '#d5ae8d', hair: '#c8cad2', top: '#7b5f9e', long: 0, glasses: 1, day: 1 },
         // Property Damage
         sol: { name: 'Sol', skin: '#6f4630', shade: '#583523', hair: '#17110f', top: '#4f7fc0', long: 0, crop: 1, day: 1 },
         joyb: { name: 'Joy', skin: '#d9a47e', shade: '#bd8762', hair: '#231712', top: '#e0a23c', long: 1, day: 1 },
@@ -243,7 +327,7 @@
     function writeBody(s, w) {
         w = w || {}; const got = test(s, w.text || ''), all = got.every(Boolean);
         return `<div class="st-write"><p class="st-ask">${esc(s.ask)}</p><div class="st-desk"><div class="st-phone"><small>To: ${esc(nameOf(s.to || 'dana'))}</small>
-            <textarea data-act="1" data-st-text="1" maxlength="600" aria-label="Your message" placeholder="${esc(s.start || 'Type your message')}">${esc(w.text || '')}</textarea></div>
+            <textarea data-act="1" data-st-text="1" maxlength="900" aria-label="Your message" placeholder="${esc(s.start || 'Type your message')}">${esc(w.text || '')}</textarea></div>
             <div class="st-checks"><ul>${(s.checks || []).map((c, k) => `<li class="${got[k] ? 'ok' : ''}">${esc(c.label)}</li>`).join('')}</ul>
             <p class="st-done" role="status">${all ? esc(s.done || 'Your client can go back to work. That is the whole job of this message.') : ''}</p>
             <button type="button" class="st-model" data-act="1" data-st="model">${w.model ? 'Hide' : 'See'} the one Mia ${s.verb || 'sent'}</button>${w.model ? `<p class="st-sent">${esc(s.model)}</p>` : ''}</div></div></div>`;

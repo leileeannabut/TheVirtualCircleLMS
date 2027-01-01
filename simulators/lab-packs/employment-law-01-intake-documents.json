@@ -1,0 +1,239 @@
+{
+ "title": "The Day After Payday",
+ "skill": "Conflict checks, intake notes, evidence handling, timelines and comparing reasons",
+ "minutes": 25,
+ "brief": "You’re the VA at Lockhart Law in Chicago. The new caller’s Emmett Dray, 58. He drove an ice cream truck for Frosty Loop for nine years. He was fired on June 11, 2027. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "The first call",
+   "prompt": "Emmett’s on the phone, and he’s upset. Put the call in order.",
+   "points": 12,
+   "steps": [
+    "Say who you are, and that you’re not a lawyer",
+    "Take the names: his, the company’s, and the boss’s",
+    "Check for conflicts, and note the result",
+    "“Tell me what happened,” and listen",
+    "Go back for dates, exact words, and who was there",
+    "Ask about papers to sign, and say when the attorney will call"
+   ],
+   "why": "Names before the story. And never forget the paper to sign."
+  },
+  {
+   "type": "fields",
+   "title": "Pick out the facts",
+   "prompt": "Read what Emmett said, and fill in the sheet.",
+   "points": 16,
+   "source": {
+    "title": "The call, June 15",
+    "text": "“It was Friday the 11th of June. Mr. Loomis says I was late. I’ve been late twice in nine years! On June 3rd I wrote to him, because we load the trucks for an hour before we clock in, and we don’t get paid for it. He said, ‘You’re getting expensive, old man.’ That was Monday the 7th, by the freezer. Priscilla was there. They want me to sign something by June 25. They’ve got about 24 people.”"
+   },
+   "fields": [
+    {
+     "label": "The date that he was fired (month and day)",
+     "kind": "text",
+     "accept": [
+      "June 11",
+      "6/11",
+      "Jun 11",
+      "June 11, 2027"
+     ],
+     "why": "The last bad thing. The clocks may start here."
+    },
+    {
+     "label": "The date that he complained about pay",
+     "kind": "text",
+     "accept": [
+      "June 3",
+      "6/3",
+      "Jun 3",
+      "June 3, 2027"
+     ],
+     "why": "In writing. So ask for a copy."
+    },
+    {
+     "label": "Who heard “old man”?",
+     "kind": "text",
+     "accept": [
+      "Priscilla"
+     ],
+     "why": "A witness. The attorney decides who talks to her."
+    },
+    {
+     "label": "When’s the paper due?",
+     "kind": "text",
+     "accept": [
+      "June 25",
+      "6/25",
+      "Jun 25",
+      "June 25, 2027"
+     ],
+     "why": "It goes to the attorney today."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Save, ask for, or leave alone?",
+   "prompt": "Sort what Emmett tells you about.",
+   "points": 14,
+   "buckets": [
+    "Save it: it’s his",
+    "Ask for it properly",
+    "Leave it alone"
+   ],
+   "items": [
+    {
+     "text": "His own texts with Mr. Loomis",
+     "bucket": 0,
+     "why": "Keep them all, in order."
+    },
+    {
+     "text": "His pay stubs",
+     "bucket": 0,
+     "why": "Both sides."
+    },
+    {
+     "text": "His personnel file",
+     "bucket": 1,
+     "why": "In writing. In Illinois, there’s a law for that."
+    },
+    {
+     "text": "The company’s customer list, on his old tablet",
+     "bucket": 2,
+     "why": "It’s theirs. Ask the attorney how to give the tablet back."
+    },
+    {
+     "text": "The truck’s GPS records for June",
+     "bucket": 1,
+     "why": "The attorney asks them to keep those."
+    },
+    {
+     "text": "The dispatcher’s email, which he can still open",
+     "bucket": 2,
+     "why": "Don’t log in."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Put the story in order",
+   "prompt": "Emmett told it backwards. Put the timeline in order.",
+   "points": 10,
+   "steps": [
+    "January: a bonus, and “our best driver”",
+    "June 3: he writes about the unpaid hour",
+    "June 7: “You’re getting expensive, old man”",
+    "June 9: his route’s given to a new driver",
+    "June 11, morning: he’s eight minutes late",
+    "June 11, afternoon: he’s fired"
+   ],
+   "why": "Now count: eight days from the email to the firing."
+  },
+  {
+   "type": "spot",
+   "title": "Check your own notes",
+   "prompt": "These are in the intake note. Mark the ones that have to be fixed.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "“Client says Mr. Loomis told him, ‘You’re getting expensive, old man,’ June 7”",
+     "bad": false,
+     "why": "Words, date, and who says so."
+    },
+    {
+     "text": "“Mr. Loomis is obviously a bully”",
+     "bad": true,
+     "why": "It’s an opinion. Write what he did."
+    },
+    {
+     "text": "“Fired because of his age”",
+     "bad": true,
+     "why": "That’s for a judge. Write what was said, and when."
+    },
+    {
+     "text": "“24 employees, client’s guess”",
+     "bad": false,
+     "why": "It says that it’s a guess. Lovely."
+    },
+    {
+     "text": "“Complained in the summer”",
+     "bad": true,
+     "why": "There’s a date: June 3. And what was it about?"
+    },
+    {
+     "text": "“Late twice in nine years, client says. Records asked for”",
+     "bad": false,
+     "why": "Honest, and there’s a next step."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Their reason",
+   "prompt": "The letter says: “You were fired for lateness. We treat all drivers the same.” Which fact’s the most useful to put next to it?",
+   "points": 14,
+   "options": [
+    {
+     "text": "Emmett’s very popular with children.",
+     "best": false,
+     "feedback": "It’s lovely. It doesn’t answer the letter."
+    },
+    {
+     "text": "A driver of 26 was 40 minutes late on June 8, and got a text with a thumbs-up.",
+     "best": true,
+     "feedback": "Same rule, same boss, same week, and a different result."
+    },
+    {
+     "text": "Mr. Loomis was late himself once.",
+     "best": false,
+     "feedback": "He isn’t a driver. It’s not the same rule."
+    },
+    {
+     "text": "Emmett thinks that the letter’s unfair.",
+     "best": false,
+     "feedback": "He may be right. But it’s a feeling."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write to the attorney",
+   "prompt": "Write a short note to Ms. Lockhart about Emmett. Say that the conflict check’s clear. Give the complaint and the firing, with dates. Give one fact that hurts him. And put the urgent thing first: the paper that’s due on June 25.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "The paper, and its date, up front",
+     "points": 8,
+     "keywords": [
+      "June 25",
+      "sign",
+      "severance",
+      "paper"
+     ]
+    },
+    {
+     "criterion": "The two dates side by side",
+     "points": 6,
+     "keywords": [
+      "June 3",
+      "June 11"
+     ]
+    },
+    {
+     "criterion": "One bad fact, and the conflict check",
+     "points": 6,
+     "keywords": [
+      "late",
+      "conflict",
+      "clear",
+      "twice"
+     ]
+    }
+   ],
+   "model": "Hi Ms. Lockhart, one urgent thing about Emmett Dray: the company’s given him a paper to sign by June 25. He hasn’t signed it. A photo’s in the file. The conflict check’s clear (Frosty Loop, Mr. Loomis, June 15). He complained in writing about unpaid loading time on June 3, and he was fired on June 11. Client says that Mr. Loomis called him “expensive, old man” on June 7, and Priscilla heard it. Against him: he was late that day, by eight minutes, and he’s been late twice in nine years. He’d like a call before Friday. Mia"
+  }
+ ],
+ "lesson": "employment-law-01-intake-documents",
+ "pass": 80
+}

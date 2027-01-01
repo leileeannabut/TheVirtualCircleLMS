@@ -1,0 +1,237 @@
+{
+ "title": "Sort Out Night Owl’s WordPress",
+ "skill": "WordPress parts, revisions, roles, plugins and staging",
+ "minutes": 20,
+ "brief": "You look after the WordPress site for Night Owl Bakery, in Minnesota. Bram owns it, Sveta’s the developer, and Coco runs the shop. There’s an online shop on it. Everything here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Where does it go?",
+   "prompt": "Coco’s got five jobs. What should each one be?",
+   "points": 14,
+   "buckets": [
+    "A page",
+    "A post",
+    "A synced pattern"
+   ],
+   "items": [
+    {
+     "text": "How to find us",
+     "bucket": 0,
+     "why": "It doesn’t get old."
+    },
+    {
+     "text": "“We’ve won Best Rye 2027!”",
+     "bucket": 1,
+     "why": "It’s news, with a date."
+    },
+    {
+     "text": "The opening hours, at the bottom of eight pages",
+     "bucket": 2,
+     "why": "Change it once."
+    },
+    {
+     "text": "Our story",
+     "bucket": 0,
+     "why": "It’ll be the same next year."
+    },
+    {
+     "text": "Recipe of the month",
+     "bucket": 1,
+     "why": "A new one each month, newest first."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Read the history",
+   "prompt": "The Sunday page went wrong. Read the revisions, and fill in what you find.",
+   "points": 16,
+   "source": {
+    "title": "Revisions of “Sunday Brunch”",
+    "text": "Fri 2:15 PM   coco    + Book by phone: 651-555-0142\nFri 4:40 PM   mia     + Brunch is 9 to 1\nSat 8:05 AM   bram    + Eggs: sold out   − Brunch is 9 to 1\nSat 8:30 AM   coco    + Sunny day! Sit outside"
+   },
+   "fields": [
+    {
+     "label": "Whose save took away “Brunch is 9 to 1”?",
+     "kind": "text",
+     "accept": [
+      "bram",
+      "Bram"
+     ],
+     "why": "Probably an old window. He only wanted to change the eggs."
+    },
+    {
+     "label": "What time was the last save that had the brunch hours in it?",
+     "kind": "text",
+     "accept": [
+      "4:40 PM",
+      "4:40",
+      "fri 4:40 pm",
+      "friday 4:40 pm",
+      "4:40pm"
+     ],
+     "why": "That was Mia’s."
+    },
+    {
+     "label": "If you restore that one, how many later saves’ words do you have to add again?",
+     "kind": "number",
+     "accept": [
+      "2",
+      "two"
+     ],
+     "why": "The eggs, and the sunny day. So it’s easier to type one line back in."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Give out the keys",
+   "prompt": "Match each person to the smallest role that lets them do their job.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "The owner, who adds plugins and people",
+     "right": "Administrator"
+    },
+    {
+     "left": "Changes everybody’s pages",
+     "right": "Editor"
+    },
+    {
+     "left": "Writes and publishes their own posts",
+     "right": "Author"
+    },
+    {
+     "left": "Writes, and somebody else publishes",
+     "right": "Contributor"
+    },
+    {
+     "left": "Looks after the orders and products",
+     "right": "Shop Manager"
+    }
+   ],
+   "why": "Ask what they have to do on Tuesday."
+  },
+  {
+   "type": "spot",
+   "title": "The plugin list",
+   "prompt": "Mark every line that you’d ask Sveta about.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Shop. Updated last week. Used for all orders",
+     "bad": false,
+     "why": "We need that one."
+    },
+    {
+     "text": "Winter Snow. Not updated for five years",
+     "bad": true,
+     "why": "Nobody’s fixing the holes in it. And it’s May."
+    },
+    {
+     "text": "Forms A. Used on the contact page",
+     "bad": false,
+     "why": "One form plugin, and it’s got a job."
+    },
+    {
+     "text": "Forms B. Nobody knows where it’s used",
+     "bad": true,
+     "why": "Two that do the same job, and one with no job."
+    },
+    {
+     "text": "Shop Extra PRO, from free-premium-plugins.example",
+     "bad": true,
+     "why": "A free copy of a paid plugin. That one’s urgent."
+    },
+    {
+     "text": "Backups. Runs every night, and was tested in May",
+     "bad": false,
+     "why": "Lovely."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Find the plugin",
+   "prompt": "The form’s stopped working. Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Make a fresh staging copy",
+    "Copy the red message from the console",
+    "Turn off all the plugins except the form’s",
+    "Turn them back on, half at a time, until it breaks",
+    "Turn off only that one on the live site, and test the form"
+   ],
+   "why": "You break the copy, so you don’t break the shop."
+  },
+  {
+   "type": "choose",
+   "title": "Push to live",
+   "prompt": "The new theme’s ready on staging. It was copied on Monday. It’s Wednesday, and there are 38 new orders on the live site. Which plan’s best?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Back up live at a quiet hour, move only the theme and its settings, then test an order.",
+     "best": true,
+     "feedback": "The orders stay, and there’s a way back."
+    },
+    {
+     "text": "Push files and database, because it’s quicker.",
+     "best": false,
+     "feedback": "Goodbye, 38 orders."
+    },
+    {
+     "text": "Turn on the theme on live, and see what happens.",
+     "best": false,
+     "feedback": "You’ve already done the work on staging. Use what you learned."
+    },
+    {
+     "text": "Copy the live site to staging again.",
+     "best": false,
+     "feedback": "That covers your new theme, and you start again."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Ask for your own login",
+   "prompt": "You’ve started with a new client. She’s sent you the shared “admin” password in an email. Write back. Thank her, say why you’d like your own login, say which role you need to change pages, and suggest what to do with the shared one.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Asks for her own login, and says why",
+     "points": 8,
+     "keywords": [
+      "own login",
+      "my own",
+      "own account",
+      "who changed",
+      "history"
+     ]
+    },
+    {
+     "criterion": "Names a small role that fits",
+     "points": 6,
+     "keywords": [
+      "editor"
+     ]
+    },
+    {
+     "criterion": "Says what to do with the shared password",
+     "points": 6,
+     "keywords": [
+      "change the password",
+      "change that password",
+      "shared",
+      "two-step",
+      "each person"
+     ]
+    }
+   ],
+   "model": "Hi Dee, thank you, and welcome! Could you make me my own login, please, instead of the shared one? Then the history shows who changed what, and WordPress can warn us if we’re both on the same page. The Editor role is all I need to change your pages. I haven’t used the shared password, and I’ve deleted the email. I’d suggest that you change that password, and that each person gets their own login, with two-step turned on. I can help you to set it up on Thursday. Mia"
+  }
+ ],
+ "lesson": "web-tech-03-wordpress",
+ "pass": 80
+}

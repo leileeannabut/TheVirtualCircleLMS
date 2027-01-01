@@ -1,0 +1,288 @@
+{
+ "title": "Put Out the Baker",
+ "skill": "Editing choices, notes, publishing and feeds",
+ "minutes": 25,
+ "brief": "You manage “Give Me a Minute”, a podcast from a clock shop in Vermont. This is the episode with Walter Pratt, the baker. Everything here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Cut it or keep it?",
+   "prompt": "Here are some moments from Walter’s interview.",
+   "points": 12,
+   "buckets": [
+    "Cut it",
+    "Keep it",
+    "Ask the guest first"
+   ],
+   "items": [
+    {
+     "text": "“Is this on? Hello? Hello?”",
+     "bucket": 0,
+     "why": "Nobody needs that."
+    },
+    {
+     "text": "A silence of 5 seconds, and then, “I miss her at four in the morning.”",
+     "bucket": 1,
+     "why": "Don’t touch it."
+    },
+    {
+     "text": "He tells the flour story for the second time",
+     "bucket": 0,
+     "why": "Once is lovely."
+    },
+    {
+     "text": "“My neighbor’s been sick. I probably shouldn’t say that.”",
+     "bucket": 2,
+     "why": "It’s about somebody else’s health. And he wasn’t sure."
+    },
+    {
+     "text": "He laughs so much that he can’t finish",
+     "bucket": 1,
+     "why": "Ruth’s laughing, too."
+    },
+    {
+     "text": "A cough, on his track only",
+     "bucket": 0,
+     "why": "One person, one track. Out it comes."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Which cut’s fair?",
+   "prompt": "Walter said, “I hated the nights at first, but after a year, I couldn’t sleep without them.” Which cut can you use?",
+   "points": 10,
+   "options": [
+    {
+     "text": "“I hated the nights at first, but after a year, I couldn’t sleep without them.”",
+     "best": true,
+     "feedback": "It’s short already. And it’s what he said."
+    },
+    {
+     "text": "“I hated the nights.”",
+     "best": false,
+     "feedback": "He didn’t. Not after a year."
+    },
+    {
+     "text": "“I couldn’t sleep.”",
+     "best": false,
+     "feedback": "That’s a different man."
+    },
+    {
+     "text": "“I hated the nights. I couldn’t sleep.”",
+     "best": false,
+     "feedback": "It’s every word that he said, nearly. And it’s the opposite."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "The sums",
+   "prompt": "Work out the numbers for the export.",
+   "points": 16,
+   "source": {
+    "title": "Export: episode 12",
+    "text": "Raw recording: 64 minutes\nFinal edit: 28 minutes (that’s 1,680 seconds)\nMP3: mono, 80 kilobits a second\nSum: kilobits × seconds ÷ 8 ÷ 1,000 = MB\nLoudness now: −21 LUFS\nTarget in mono: −19 LUFS"
+   },
+   "fields": [
+    {
+     "label": "How many minutes did you take out?",
+     "kind": "number",
+     "accept": [
+      "36"
+     ],
+     "why": "64 − 28."
+    },
+    {
+     "label": "How big will the MP3 be, in MB? One decimal place",
+     "kind": "number",
+     "accept": [
+      "16.8"
+     ],
+     "why": "80 × 1,680 ÷ 8 ÷ 1,000."
+    },
+    {
+     "label": "Does it need to be louder, or quieter?",
+     "kind": "text",
+     "accept": [
+      "louder",
+      "Louder"
+     ],
+     "why": "−21 is quieter than −19."
+    },
+    {
+     "label": "By how many?",
+     "kind": "number",
+     "accept": [
+      "2"
+     ],
+     "why": "From −21 to −19."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the show notes",
+   "prompt": "Here are the notes for the episode. Mark every line that needs fixing.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "Title: “Episode 12: Interview with Walter Pratt”",
+     "bad": true,
+     "why": "The number has its own box. And why would Ruth press it?"
+    },
+    {
+     "text": "First line: “Walter hasn’t had breakfast at breakfast time for 53 years.”",
+     "bad": false,
+     "why": "Now you want to know."
+    },
+    {
+     "text": "Times: 00:50, 08:20, 19:40",
+     "bad": false,
+     "why": "People can jump."
+    },
+    {
+     "text": "Link: “His bakery: www.(add later)”",
+     "bad": true,
+     "why": "Nobody added it later."
+    },
+    {
+     "text": "Transcript: “Augusta: I’ve been baking since 1974.”",
+     "bad": true,
+     "why": "That’s Walter. Fix who’s talking."
+    },
+    {
+     "text": "Music: “Slow Hands”, licensed, file saved",
+     "bad": false,
+     "why": "Good."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "From final edit to out",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Listen to the whole MP3, on a phone",
+    "Upload it to the host, as a draft",
+    "Write the title and the notes, and have somebody read them",
+    "Schedule it: Tuesday, 6 AM, Eastern",
+    "Play the start and the end, on a real phone",
+    "Write to Walter: “You’re out!”"
+   ],
+   "why": "The last check’s on a real phone, after it’s out."
+  },
+  {
+   "type": "fields",
+   "title": "Compare the two lists",
+   "prompt": "Here are two feeds: before the move, and after. Read them, and find what’s changed.",
+   "points": 14,
+   "source": {
+    "title": "Old feed and new feed",
+    "text": "OLD  ep 7 | The Lighthouse Cat | Mar 23 | guid 7f3a-07\nNEW  ep 7 | The Lighthouse Cat | Mar 23 | guid c91e-07\n\nOLD  ep 8 | Two Left Boots | Mar 30 | guid 7f3a-08\nNEW  ep 8 | Two Left Boots | Mar 30 | guid 7f3a-08\n\nOLD  ep 9 | My Brother’s Clock | Apr 6 | guid 7f3a-09\nNEW  ep 9 | My Brother’s Clock | Apr 6 | guid c91e-09"
+   },
+   "fields": [
+    {
+     "label": "Which of these will look new to a phone? Type both numbers",
+     "kind": "text",
+     "accept": [
+      "7 and 9",
+      "7, 9",
+      "7 & 9",
+      "7,9",
+      "7 9",
+      "ep 7 and ep 9"
+     ],
+     "why": "Their tags have changed."
+    },
+    {
+     "label": "Which one’s safe?",
+     "kind": "number",
+     "accept": [
+      "8"
+     ],
+     "why": "It’s got the same tag in both lists."
+    },
+    {
+     "label": "What’s the tag called?",
+     "kind": "text",
+     "accept": [
+      "guid",
+      "GUID"
+     ],
+     "why": "It’s in the feed, and you never see it in the app."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Moving the show",
+   "prompt": "Match each step to the reason for it.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Save the old feed",
+     "right": "So that you can see what the tags used to be"
+    },
+    {
+     "left": "Import from the feed",
+     "right": "So that the tags come, too"
+    },
+    {
+     "left": "Set up a 301 redirect",
+     "right": "So that the apps find the new address by themselves"
+    },
+    {
+     "left": "Keep the old account for a month or more",
+     "right": "So that slow apps still see the redirect"
+    },
+    {
+     "left": "Put the owner’s email in the feed",
+     "right": "So that the client can prove that it’s hers"
+    }
+   ],
+   "why": "Five steps, and Ruth never notices."
+  },
+  {
+   "type": "write",
+   "title": "Write to the new host",
+   "prompt": "Write to the new host’s support team. Say what’s happened. Ask for the old GUIDs to go back on episodes 1 to 11. Say that you’re sending the old feed. And ask them to tell you before they change anything.",
+   "points": 12,
+   "rubric": [
+    {
+     "criterion": "Says what happened",
+     "points": 3,
+     "keywords": [
+      "moved",
+      "new"
+     ]
+    },
+    {
+     "criterion": "Asks for the old GUIDs",
+     "points": 3,
+     "keywords": [
+      "guid"
+     ]
+    },
+    {
+     "criterion": "Sends the old feed",
+     "points": 3,
+     "keywords": [
+      "old feed"
+     ]
+    },
+    {
+     "criterion": "Asks to hear first",
+     "points": 3,
+     "keywords": [
+      "before you"
+     ]
+    }
+   ],
+   "model": "Hello, we moved “Give Me a Minute” to you on Sunday, April 25. The first 11 episodes were added by hand, so they’ve got new GUIDs, and our listeners’ apps show them as new. Could you put the old GUIDs back on episodes 1 to 11? I’ve attached a copy of the old feed. We haven’t deleted anything. Please tell me before you change anything, so that I can let the owner know. Thank you. Mia, for Augusta Tuttle"
+  }
+ ],
+ "lesson": "podcast-management-02-editing-notes-feeds",
+ "pass": 80
+}

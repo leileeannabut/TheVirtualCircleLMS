@@ -1,0 +1,149 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "id": "q1",
+   "q": "Which of these should go to a developer?",
+   "options": [
+    "A calculator that Coco uses at the counter to work out a price",
+    "A tidy list",
+    "A page where customers log in",
+    "A formula in a sheet that adds up how many rolls were sold"
+   ],
+   "answer": 2,
+   "why": "Logins and private data hurt people when they go wrong."
+  },
+  {
+   "id": "q2",
+   "q": "Which line makes a brief better?",
+   "options": [
+    "“50 rolls → $112.50. 49 rolls → $122.50”",
+    "“Please make it look modern, simple and easy for anybody to use”",
+    "“Be creative”",
+    "“You’re an expert programmer, so you’ll know what we need”"
+   ],
+   "answer": 0,
+   "why": "An example with a right answer gives you both something to check."
+  },
+  {
+   "id": "q3",
+   "q": "The rule’s “20 or more”. The code says “n > 20”. What goes wrong?",
+   "options": [
+    "Everybody who orders fewer than 20 gets the discount as well",
+    "Nothing",
+    "Nobody gets the discount, however many of them they order",
+    "Exactly 20 misses out"
+   ],
+   "answer": 3,
+   "why": "“More than” isn’t the same as “the same, or more”. That’s >=."
+  },
+  {
+   "id": "q4",
+   "q": "The helper says, “This is fully tested.” What do you do?",
+   "options": [
+    "Ask it if it’s quite sure, and go live if it says yes again",
+    "Test the edges yourself",
+    "Thank it",
+    "Ask for a list of its tests, and put that in the handover note"
+   ],
+   "answer": 1,
+   "why": "It can sound just as sure when it’s wrong."
+  },
+  {
+   "id": "q5",
+   "q": "You asked for one small change, and now three other things are broken. What’s the best move?",
+   "options": [
+    "Ask it to fix the three things, one after another, in this chat",
+    "Go back to the last good copy",
+    "Start the whole tool again",
+    "Leave them, because the change that you asked for is working"
+   ],
+   "answer": 1,
+   "why": "Then ask again, for only that one thing."
+  },
+  {
+   "id": "q6",
+   "q": "The helper needs to see your customer list, so it can write a tool to tidy it. What do you give it?",
+   "options": [
+    "The real list, with a note that says that it’s confidential",
+    "Nothing at all",
+    "The real list, but without the customers who’ve complained",
+    "Five made-up rows, the same shape"
+   ],
+   "answer": 3,
+   "why": "It needs the shape of the list, and not the people."
+  },
+  {
+   "id": "q7",
+   "q": "You pasted a real API key into the chat by mistake. What do you do?",
+   "options": [
+    "Change the key today",
+    "Delete the chat, because then nobody will be able to see it",
+    "Nothing",
+    "Ask the helper to forget it, and to promise not to use it"
+   ],
+   "answer": 0,
+   "why": "Once it’s been somewhere else, treat it as lost."
+  },
+  {
+   "id": "q8",
+   "q": "The tool matches the old sheet for 29 customers, and not for one. What do you do?",
+   "options": [
+    "Go live, because 29 out of 30 is good enough for most things",
+    "Delete that customer",
+    "Ask why that one’s different",
+    "Change the old price, so that everybody’s treated the same way"
+   ],
+   "answer": 2,
+   "why": "It may be a fault, or it may be a rule that nobody wrote down."
+  },
+  {
+   "id": "q9",
+   "q": "The tests show that 49 rolls cost more than 50. The code follows the rule. What do you do?",
+   "options": [
+    "Change the code, so that 49 rolls are always the cheaper ones",
+    "Hide the price",
+    "Take out that test, because it makes the tool look like it’s broken",
+    "Show the owner what the rule does"
+   ],
+   "answer": 3,
+   "why": "It’s a business rule, so it’s the owner’s choice."
+  },
+  {
+   "id": "q10",
+   "q": "A client wants to sell a tool that you made with an AI helper. What do you say?",
+   "options": [
+    "“Let’s ask a lawyer who can own it”",
+    "“It’s all yours, because you were the one who paid for the work”",
+    "“That’s illegal”",
+    "“It belongs to the AI company, so they’re the ones who can sell it”"
+   ],
+   "answer": 0,
+   "why": "Terms, licenses and copyright all matter, and the rules differ by country."
+  },
+  {
+   "id": "q11",
+   "q": "Where should the finished tool live?",
+   "options": [
+    "On your laptop, so that you can fix it quickly when it breaks",
+    "In the chat",
+    "In the client’s account, with a note",
+    "In your own cloud folder, with a link that the client can open"
+   ],
+   "answer": 2,
+   "why": "You made it, and they keep it."
+  },
+  {
+   "id": "q12",
+   "q": "“Could it just also take payments?” What’s the best answer?",
+   "options": [
+    "“Yes, the helper can add that this evening, and we’ll try it tomorrow”",
+    "“A developer should. I’ll write the brief”",
+    "“No”",
+    "“Yes, if customers promise to tell us when something goes wrong”"
+   ],
+   "answer": 1,
+   "why": "Your brief and your tests will save the developer time."
+  }
+ ]
+}

@@ -1,0 +1,238 @@
+{
+ "title": "Says Who?",
+ "skill": "Schedules, the stay, e-filing and the means test",
+ "minutes": 20,
+ "brief": "You’re the assistant at Larkin Bankruptcy Law. Your client’s Dennis, who drives a truck. Everything here is made up, and so is the median. Ms. Larkin checks and decides.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Six months of income",
+   "prompt": "Dennis wants to file in August. Use the six full months before.",
+   "points": 16,
+   "source": {
+    "title": "Dennis’s gross pay, 2028",
+    "text": "January: $4,600\nFebruary: $4,600\nMarch: $4,600\nApril: $4,600\nMay: $4,600\nJune: $4,600 + $3,000 bonus\nJuly: $4,600\nAugust: not finished\nPractice median, household of 1: $58,000"
+   },
+   "fields": [
+    {
+     "label": "What’s the total for the six months?",
+     "kind": "money",
+     "accept": [
+      "30600",
+      "30,600"
+     ],
+     "why": "February to July: 6 × $4,600 + $3,000."
+    },
+    {
+     "label": "What’s the monthly average?",
+     "kind": "money",
+     "accept": [
+      "5100",
+      "5,100"
+     ],
+     "why": "$30,600 ÷ 6."
+    },
+    {
+     "label": "What’s that for a year?",
+     "kind": "money",
+     "accept": [
+      "61200",
+      "61,200"
+     ],
+     "why": "$5,100 × 12. It’s above $58,000, so tell Ms. Larkin about the bonus."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Which form?",
+   "prompt": "Where does each one go?",
+   "points": 14,
+   "buckets": [
+    "What he owns (A/B)",
+    "What he owes (D, E/F)",
+    "His month (I, J)"
+   ],
+   "items": [
+    {
+     "text": "A 2019 motorbike",
+     "bucket": 0,
+     "why": "It’s a thing that he owns."
+    },
+    {
+     "text": "$6,200 on a store card",
+     "bucket": 1,
+     "why": "It’s a debt."
+    },
+    {
+     "text": "$420 a month for food",
+     "bucket": 2,
+     "why": "It goes out every month."
+    },
+    {
+     "text": "$310 in the bank",
+     "bucket": 0,
+     "why": "Money’s a thing that he owns, too."
+    },
+    {
+     "text": "$2,000 from his uncle, not paid back",
+     "bucket": 1,
+     "why": "Family counts."
+    },
+    {
+     "text": "$4,600 a month from driving",
+     "bucket": 2,
+     "why": "It comes in every month."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "What’s it for?",
+   "prompt": "Match each thing to its job.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Source sheet",
+     "right": "Shows the paper behind each number"
+    },
+    {
+     "left": "Creditor list",
+     "right": "Tells the court where to send letters"
+    },
+    {
+     "left": "Receipt from the court",
+     "right": "Proves the time that it was filed"
+    },
+    {
+     "left": "Redaction",
+     "right": "Takes private numbers out"
+    },
+    {
+     "left": "Median",
+     "right": "The middle income, to compare with"
+    }
+   ],
+   "why": "All five can save a case."
+  },
+  {
+   "type": "order",
+   "title": "Filing day",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "The client reads it, and signs it",
+    "Redact it, and test the redaction",
+    "The attorney gives the final OK",
+    "Upload it, and choose the right event",
+    "Save the receipt, and calendar the dates"
+   ],
+   "why": "Nobody presses the button before the attorney’s said yes."
+  },
+  {
+   "type": "spot",
+   "title": "What doesn’t agree?",
+   "prompt": "You’re holding Dennis’s forms up against each other. Mark the problems.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "J: motorbike insurance, $60. A/B: motorbike",
+     "bad": false,
+     "why": "They match."
+    },
+    {
+     "text": "J: boat mooring, $75. A/B: no boat",
+     "bad": true,
+     "why": "So where’s the boat?"
+    },
+    {
+     "text": "Bank: $200 a month to “S. Dunn”. E/F: no S. Dunn",
+     "bad": true,
+     "why": "It may be a loan. Ask him."
+    },
+    {
+     "text": "D: truck loan. A/B: the same truck",
+     "bad": false,
+     "why": "They match."
+    },
+    {
+     "text": "I: $4,600. Pay stubs: $4,600 gross",
+     "bad": false,
+     "why": "That’s right."
+    },
+    {
+     "text": "J: food, $0",
+     "bad": true,
+     "why": "He eats. Look at the bank."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "His brother’s advice",
+   "prompt": "Dennis says, “My brother told me to put the motorbike in his name before we file.” What do you say?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“Please don’t move anything. I’ll tell Ms. Larkin that you asked, and she’ll call you today”",
+     "best": true,
+     "feedback": "It could be a crime, and it could cost him the case."
+    },
+    {
+     "text": "“Good idea. Do it before Friday”",
+     "best": false,
+     "feedback": "You’d be helping him to hide it."
+    },
+    {
+     "text": "“I didn’t hear that”",
+     "best": false,
+     "feedback": "You did. And he’ll do it."
+    },
+    {
+     "text": "“Sell it to him for a dollar instead”",
+     "best": false,
+     "feedback": "It’s the same thing, with a dollar."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "They’ve taken it",
+   "prompt": "Dennis filed on August 8, 2028, at 3:47 PM, case 28-11920. On August 9, at 7:30 AM, a lender called Fastlane took his motorbike. Write the message for Ms. Larkin to approve. Give both times, and the case number. Attach the notice. Ask them to call Ms. Larkin on 555-0188 by noon.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Gives the filing, with the time and number",
+     "points": 8,
+     "keywords": [
+      "august 8",
+      "3:47",
+      "28-11920"
+     ]
+    },
+    {
+     "criterion": "Says what was taken, and when",
+     "points": 6,
+     "keywords": [
+      "motorbike",
+      "august 9",
+      "7:30"
+     ]
+    },
+    {
+     "criterion": "One clear request, with the notice attached",
+     "points": 6,
+     "keywords": [
+      "attached",
+      "call",
+      "555-0188",
+      "noon"
+     ]
+    }
+   ],
+   "model": "To Fastlane, Bankruptcy Department. Dennis Abbott filed a bankruptcy case on August 8, 2028, at 3:47 PM. The case number is 28-11920, and the court’s notice is attached. On August 9, at about 7:30 AM, your agent took his motorbike. Please call Ms. Larkin on 555-0188 by noon today about returning it. Thank you. Draft for Ms. Larkin’s approval."
+  }
+ ],
+ "lesson": "bankruptcy-02-petition-and-stay",
+ "pass": 80
+}

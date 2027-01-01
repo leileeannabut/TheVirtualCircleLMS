@@ -1,0 +1,240 @@
+{
+ "title": "A Weekend at Heron Cabin",
+ "skill": "Honest listings, fair booking answers, guest messages and reviews",
+ "minutes": 25,
+ "brief": "You’re the VA for Porchlight Stays & Rentals in Tennessee. Vonda runs it, Opal cleans, and Mack fixes things. Heron Cabin sleeps 6. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Friday night",
+   "prompt": "Five messages arrive at the same time. How fast does each one need you?",
+   "points": 14,
+   "buckets": [
+    "Danger: now",
+    "Within the hour",
+    "Today or tomorrow"
+   ],
+   "items": [
+    {
+     "text": "“Sorry to bother you, there’s a little smoke by the plug”",
+     "bucket": 0,
+     "why": "Smoke means that they get out, and call 911. And then you call Vonda."
+    },
+    {
+     "text": "“The front door won’t lock”",
+     "bucket": 1,
+     "why": "They can’t sleep like that."
+    },
+    {
+     "text": "“THE TV REMOTE IS MISSING!!!”",
+     "bucket": 2,
+     "why": "It’s loud, and it can wait for the morning."
+    },
+    {
+     "text": "“There’s no water at all”",
+     "bucket": 1,
+     "why": "Nobody can stay without water."
+    },
+    {
+     "text": "“Could we check out at noon on Sunday?”",
+     "bucket": 2,
+     "why": "It’s a wish. Check the calendar, and answer today."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Is the page true?",
+   "prompt": "Here’s the listing, and here’s what Opal found today. Answer the questions.",
+   "points": 16,
+   "source": {
+    "title": "Heron Cabin",
+    "text": "THE LISTING\nSleeps 8 · Hot tub · Lake 9 minutes on foot\nPrice: $190 a night (+ $110 cleaning at checkout)\nFirst photo: taken January 14\n\nOPAL, TODAY (June 1)\n2 double beds, 1 sofa bed for 2\nHot tub: cover locked, waiting for a part until June 12\nLake: I walked it. 9 minutes. Steep!\nFrom the porch: leaves"
+   },
+   "fields": [
+    {
+     "label": "How many people can really sleep in beds and on the sofa bed?",
+     "kind": "number",
+     "accept": [
+      "6",
+      "six"
+     ],
+     "why": "2 + 2 + 2."
+    },
+    {
+     "label": "Which amenity has to come off the page until June 12?",
+     "kind": "text",
+     "accept": [
+      "hot tub",
+      "the hot tub"
+     ],
+     "why": "It doesn’t work today."
+    },
+    {
+     "label": "What’s the whole price for 3 nights, with the cleaning?",
+     "kind": "money",
+     "accept": [
+      "680",
+      "$680"
+     ],
+     "why": "3 × 190 = 570, and 110 for the cleaning."
+    },
+    {
+     "label": "In which month was the first photo taken?",
+     "kind": "text",
+     "accept": [
+      "January",
+      "Jan",
+      "January 14"
+     ],
+     "why": "That’s four leaves ago."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "From booking to goodbye",
+   "prompt": "Put the messages in order.",
+   "points": 12,
+   "steps": [
+    "Thank you for booking, with two key facts",
+    "How to get there, three days before",
+    "The address, the door and the code",
+    "“Is everything as you expected?”",
+    "Checkout: three small things",
+    "Thank you, and would you write a few lines?"
+   ],
+   "why": "Each one has one job, and it comes when they need it."
+  },
+  {
+   "type": "choose",
+   "title": "One weekend, four requests",
+   "prompt": "Heron Cabin’s free. Four people ask for it. Who do you turn down?",
+   "points": 12,
+   "options": [
+    {
+     "text": "A couple with a guide dog.",
+     "best": false,
+     "feedback": "The dog isn’t a pet. Welcome them."
+    },
+    {
+     "text": "A family with three small children.",
+     "best": false,
+     "feedback": "That’s five people, and it sleeps six."
+    },
+    {
+     "text": "A man whose profile has no photo.",
+     "best": false,
+     "feedback": "Ask him the same four questions as everybody."
+    },
+    {
+     "text": "A group of ten who’ll “sleep anywhere”.",
+     "best": true,
+     "feedback": "The limit’s six. It’s a fact, and it’s the same for everybody. Offer them something bigger."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the house rules",
+   "prompt": "Vonda’s old rules need some work. Mark every line that has to change.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Up to 6 people, day and night",
+     "bad": false,
+     "why": "It’s clear, and it has a number."
+    },
+    {
+     "text": "No children. They’re noisy",
+     "bad": true,
+     "why": "Don’t shut out families. Ask for quiet hours from everybody."
+    },
+    {
+     "text": "Quiet outside from 10:00 PM. It echoes!",
+     "bad": false,
+     "why": "It’s got a time, and a reason."
+    },
+    {
+     "text": "There’s a camera in the living room for your safety",
+     "bad": true,
+     "why": "Many sites ban indoor cameras, even if they’re switched off."
+    },
+    {
+     "text": "Guide dogs: $75 fee",
+     "bad": true,
+     "why": "A guide dog isn’t a pet."
+    },
+    {
+     "text": "Trash goes in the brown box. The bears are real",
+     "bad": false,
+     "why": "Short, useful, and very true."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "What do they really want to know?",
+   "prompt": "Match each question to the one behind it.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "“Is there Wi-Fi?”",
+     "right": "Can I do a work call on Monday?"
+    },
+    {
+     "left": "“Is it far from the road?”",
+     "right": "Will we find it in the dark?"
+    },
+    {
+     "left": "“Are there stairs?”",
+     "right": "Can my mother get in?"
+    },
+    {
+     "left": "“What time’s check-in?”",
+     "right": "We land at noon. Can we come early?"
+    },
+    {
+     "left": "“Is it quiet?”",
+     "right": "The baby’s finally sleeping"
+    }
+   ],
+   "why": "Answer the one behind it, and you’ll get a thank-you and a star."
+  },
+  {
+   "type": "write",
+   "title": "Shampoo",
+   "prompt": "A guest in Heron Cabin writes, “There’s no hot water, and it’s freezing!” There’s a red switch in the hall closet. If that doesn’t work, Mack can be there by 1:00 PM. Write the reply.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "One short sorry",
+     "points": 5,
+     "keywords": [
+      "sorry"
+     ]
+    },
+    {
+     "criterion": "Something to try now",
+     "points": 8,
+     "keywords": [
+      "switch",
+      "closet"
+     ]
+    },
+    {
+     "criterion": "A time, and who’s coming",
+     "points": 7,
+     "keywords": [
+      "1:00",
+      "mack",
+      "1 pm"
+     ]
+    }
+   ],
+   "model": "I’m sorry about that, Dan. Please look in the hall closet. There’s a red switch on the left, and I’m sending you a photo of it. Turn it off, and then on again. It should be warm in 20 minutes. If it isn’t, Mack will be there by 1:00 PM. I’ll check with you at 12:15. Mia, Porchlight Stays"
+  }
+ ],
+ "lesson": "property-management-01-listings-guests",
+ "pass": 80
+}

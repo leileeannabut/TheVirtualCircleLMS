@@ -1,4 +1,4 @@
-const {T,C,N,Y,P,G,R}=require('./kit.js');const p=(w)=>(m,x={})=>({who:w,mood:m,...x}),M=p('mia'),O=p('penny'),F=p('faye'),J=p('judgemoon'),E=p('grace');
+const {T,C,N,Y,P,G,R}=require('./kit.js');const p=(w)=>(m,x={})=>({who:w,mood:m,...x}),M=p('mia'),O=p('penny'),F=p('fayeh'),J=p('judgemoon'),E=p('grace');
 module.exports={
 h1:T.who(C.blue,O('happy'),[['This is Penny','This is',92],['She’s 11',"She's eleven",92,Y],['Her bus was hit','Her school',72]]),
 h2:T.cards(C.deep,'$60,000 for Penny',[['who','Her mother','','Her mother','Yes','','Her mother says'],['form','The insurer','','The insurance','Yes','','The insurance says'],['law','Everybody else','','Everybody','Yes','','Everybody says']]),

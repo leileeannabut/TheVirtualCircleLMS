@@ -1,0 +1,250 @@
+{
+ "title": "Get Slow River Found",
+ "skill": "Search words, intent, Search Console numbers, and honest SEO",
+ "minutes": 20,
+ "brief": "You look after search for Slow River Pottery, in Larch Falls, Vermont. Ingrid’s starting Friday couples’ nights and children’s parties. You’ve got the keys to Search Console. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "What do they want?",
+   "prompt": "Five searches. What does each person want right now?",
+   "points": 14,
+   "buckets": [
+    "To learn something",
+    "To book or buy",
+    "To find Slow River"
+   ],
+   "items": [
+    {
+     "text": "“why did my clay bowl crack”",
+     "bucket": 0,
+     "why": "Give a helpful answer."
+    },
+    {
+     "text": "“book couples pottery night larch falls”",
+     "bucket": 1,
+     "why": "Show the dates and the button."
+    },
+    {
+     "text": "“slow river pottery opening hours”",
+     "bucket": 2,
+     "why": "They know you already."
+    },
+    {
+     "text": "“kids pottery party price saturday”",
+     "bucket": 1,
+     "why": "They’re ready. Give ages, price and dates."
+    },
+    {
+     "text": "“is pottery hard for beginners”",
+     "bucket": 0,
+     "why": "Answer honestly, and then mention the class."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Read the table",
+   "prompt": "Here’s last month in Search Console. Do the sums, and choose the best job.",
+   "points": 16,
+   "source": {
+    "title": "Search Console, last month",
+    "text": "Search                        Impressions   Clicks   Position\ntactile clay journey          10            8        1.0\nkids pottery party            400           8        5.2\npottery class larch falls     700           42       6.1\ncouples pottery night         300           3        19.4"
+   },
+   "fields": [
+    {
+     "label": "CTR for “pottery class larch falls”, in %",
+     "kind": "number",
+     "accept": [
+      "6",
+      "6%"
+     ],
+     "why": "42 ÷ 700."
+    },
+    {
+     "label": "CTR for “kids pottery party”, in %",
+     "kind": "number",
+     "accept": [
+      "2",
+      "2%"
+     ],
+     "why": "8 ÷ 400. It’s near the top, and few people choose it."
+    },
+    {
+     "label": "Which search needs a better title and description?",
+     "kind": "text",
+     "accept": [
+      "kids pottery party",
+      "kids",
+      "kids party",
+      "kids' pottery party"
+     ],
+     "why": "It’s seen a lot, on page one, and not clicked."
+    },
+    {
+     "label": "Which search is on about page two, and needs a better page?",
+     "kind": "text",
+     "accept": [
+      "couples pottery night",
+      "couples",
+      "couples night"
+     ],
+     "why": "Position 19. People want it, and the page isn’t good enough yet."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "It isn’t there",
+   "prompt": "The couples’ night page has been up for five weeks. URL Inspection says it isn’t on Google: “Excluded by ‘noindex’ tag”. What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Write a second page about couples’ night.",
+     "best": false,
+     "feedback": "The first one’s locked. Now you’d have two."
+    },
+    {
+     "text": "Show the developer, have the noindex taken off, write down the change, and ask Google to crawl it again.",
+     "best": true,
+     "feedback": "You read the reason, and you mended that."
+    },
+    {
+     "text": "Wait another month.",
+     "best": false,
+     "feedback": "The page is asking to be kept out. It’ll stay out."
+    },
+    {
+     "text": "Put the word “couples” on it ten more times.",
+     "best": false,
+     "feedback": "Google isn’t allowed to keep it. Words won’t help."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Which of these do we refuse?",
+   "prompt": "An “SEO expert” has sent Ingrid a plan. Mark everything that you’d say no to.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Put the class dates on the page as real text",
+     "bad": false,
+     "why": "Good for people, and for Google."
+    },
+    {
+     "text": "60 pages: “Pottery class in…”, one for every town, all the same",
+     "bad": true,
+     "why": "Scaled content abuse. It’s spam."
+    },
+    {
+     "text": "Buy 500 links for $49",
+     "bad": true,
+     "why": "Bought links break Google’s rules."
+    },
+    {
+     "text": "Ask the town’s events page to list the classes",
+     "bad": false,
+     "why": "A real link from a real place."
+    },
+    {
+     "text": "Guaranteed number one in 30 days",
+     "bad": true,
+     "why": "Nobody can promise that."
+    },
+    {
+     "text": "White text on a white background, with extra keywords",
+     "bad": true,
+     "why": "Hidden text. It’s against the rules."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "A new page, from the start",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Ask real people what they’d type",
+    "Decide what they want, and choose one question for the page",
+    "Write it in real words, with what only Tobias knows",
+    "Write the title and the description",
+    "Publish it, link to it, and inspect it in Search Console",
+    "Look at the four numbers after a few weeks"
+   ],
+   "why": "Start with people. Finish with numbers."
+  },
+  {
+   "type": "match",
+   "title": "The clicks have dropped",
+   "prompt": "Match what you see in Search Console to the best first step.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Seen less, same position, same as last year",
+     "right": "Tell the client that it’s the season"
+    },
+    {
+     "left": "Same position, fewer clicks",
+     "right": "Look at the results page, and the title"
+    },
+    {
+     "left": "Position fell after we changed the page",
+     "right": "Read the change diary, and compare the two versions"
+    },
+    {
+     "left": "One page fell to nothing",
+     "right": "Inspect that address"
+    },
+    {
+     "left": "The whole site fell overnight",
+     "right": "Call the developer today"
+    }
+   ],
+   "why": "Which number moved tells you where to look."
+  },
+  {
+   "type": "write",
+   "title": "The top of the page",
+   "prompt": "Write the title and the first few lines for the children’s party page. It’s in Larch Falls, for ages 6 to 12, on Sunday afternoons, $240 for up to 10 children, with clay, aprons and firing included. Use a parent’s words, and answer the first thing that a parent would ask.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says what it is and where, in a parent’s words",
+     "points": 7,
+     "keywords": [
+      "party",
+      "kids",
+      "children",
+      "pottery",
+      "larch falls"
+     ]
+    },
+    {
+     "criterion": "Gives the ages, the day and the price",
+     "points": 7,
+     "keywords": [
+      "6",
+      "12",
+      "sunday",
+      "240"
+     ]
+    },
+    {
+     "criterion": "Says what’s included, or answers a worry",
+     "points": 6,
+     "keywords": [
+      "included",
+      "apron",
+      "mess",
+      "clay",
+      "firing"
+     ]
+    }
+   ],
+   "model": "Kids’ Pottery Parties in Larch Falls | Slow River Pottery. Ten children, one big table, and we clean up the mess. Our pottery parties are for ages 6 to 12, on Sunday afternoons. It’s $240 for up to 10 children, with clay, aprons and firing included. Every child makes a bowl, and you can pick them up, painted and fired, two weeks later. You bring the cake."
+  }
+ ],
+ "lesson": "funnels-seo-geo-02-seo",
+ "pass": 80
+}

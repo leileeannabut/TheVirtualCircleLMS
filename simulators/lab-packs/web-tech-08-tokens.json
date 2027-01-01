@@ -1,0 +1,256 @@
+{
+ "title": "The Day of the Free Cake",
+ "skill": "Passwords, keys, scopes, leaks and offboarding",
+ "minutes": 20,
+ "brief": "You’re the VA for Night Owl Bakery. It’s Thursday morning, and somebody’s sending emails as the bakery. Bram’s the owner, and Sveta’s the developer. Every key and every person here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Where can it go?",
+   "prompt": "Five things that somebody wants to send or save.",
+   "points": 14,
+   "buckets": [
+    "It’s safe to share like this",
+    "Stop. Use the password manager or a secrets box"
+   ],
+   "items": [
+    {
+     "text": "The name of a key, and the date that it ends, in the Key List",
+     "bucket": 0,
+     "why": "The list’s about the keys. It hasn’t got the keys in it."
+    },
+    {
+     "text": "An API key, in the team chat, “just for a minute”",
+     "bucket": 1,
+     "why": "A chat keeps it for years."
+    },
+    {
+     "text": "A cut-out picture of an error, with nothing else on it",
+     "bucket": 0,
+     "why": "They can help you, and there’s nothing to steal."
+    },
+    {
+     "text": "The shop’s password, in an email to the new helper",
+     "bucket": 1,
+     "why": "Share it through the manager, and you can take it back."
+    },
+    {
+     "text": "The backup codes, in a photo on your phone",
+     "bucket": 1,
+     "why": "If you lose the phone, you lose both."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Read the key list",
+   "prompt": "Here are the bakery’s keys. Find the problem.",
+   "points": 16,
+   "source": {
+    "title": "Keys in the newsletter tool",
+    "text": "Name: test\n  Can do: everything\n  Ends: never\n  Used by: website, and ?\n\nName: signup-form\n  Can do: add contacts\n  Ends: September 30\n  Used by: the sign-up form\n\nName: monday-report\n  Can do: read numbers\n  Ends: August 31\n  Used by: Bram’s script"
+   },
+   "fields": [
+    {
+     "label": "Which key could have sent the free cake emails?",
+     "kind": "text",
+     "accept": [
+      "test",
+      "“test”",
+      "\"test\"",
+      "the test key"
+     ],
+     "why": "It’s the only one that can send. It can do everything."
+    },
+    {
+     "label": "How many keys have an end date?",
+     "kind": "number",
+     "accept": [
+      "2",
+      "two"
+     ],
+     "why": "signup-form, and monday-report."
+    },
+    {
+     "label": "You switch off monday-report. What stops?",
+     "kind": "text",
+     "accept": [
+      "Bram's script",
+      "the script",
+      "Bram’s script",
+      "the report",
+      "monday report",
+      "the monday report",
+      "brams script"
+     ],
+     "why": "That’s the only thing that uses it."
+    },
+    {
+     "label": "What should the new website key be able to do? (one word)",
+     "kind": "text",
+     "accept": [
+      "send",
+      "sending",
+      "send emails",
+      "send email",
+      "emails"
+     ],
+     "why": "The website sends order emails. It doesn’t need to read or delete the list."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "The first ten minutes",
+   "prompt": "A live key is in a public picture, and emails are going out. Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Call the owner and the developer",
+    "Switch off the key",
+    "Look at the log, and write down the times",
+    "Make a new key that can only send",
+    "Put it in, and test one order email",
+    "Take down the picture"
+   ],
+   "why": "The key’s first. The picture can wait, because somebody’s already seen it."
+  },
+  {
+   "type": "choose",
+   "title": "It’s two in the morning",
+   "prompt": "You find a live key in a public repo. You can’t switch it off yourself. Bram’s asleep. Sveta’s awake. What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Delete the line, and write to everybody in the morning.",
+     "best": false,
+     "feedback": "It’s still in the history, and it still works all night."
+    },
+    {
+     "text": "Call Sveta now. Tell her which key it is, where it is, and what it can do. Don’t paste the key in the message.",
+     "best": true,
+     "feedback": "She can switch it off in a minute. And you haven’t made another copy."
+    },
+    {
+     "text": "Send Sveta the whole key in the chat, so that she’s sure which one it is.",
+     "best": false,
+     "feedback": "Now it’s in two places. The name’s enough."
+    },
+    {
+     "text": "Try the key yourself, to see if it works.",
+     "best": false,
+     "feedback": "Don’t. And then your name’s in the log, too."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the last day",
+   "prompt": "A helper called Nils left on Friday. Here’s what was done. Mark every line that isn’t finished.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Taken out of the password manager, Friday, 4:00 PM",
+     "bad": false,
+     "why": "Good. It’s first on the list."
+    },
+    {
+     "text": "The shop’s shared password: “He’s nice, so we’ve left it”",
+     "bad": true,
+     "why": "Change it. It isn’t about how nice he is."
+    },
+    {
+     "text": "An API key that he made in March: still on",
+     "bad": true,
+     "why": "Make a new one, put it in, and switch this one off."
+    },
+    {
+     "text": "His phone and laptop: signed out",
+     "bad": false,
+     "why": "Done."
+    },
+    {
+     "text": "A rule that sends a copy of every order to his own email",
+     "bad": true,
+     "why": "Take it off today. People forget this one."
+    },
+    {
+     "text": "Files moved to Coco",
+     "bad": false,
+     "why": "Good. Somebody owns them now."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Say it in plain words",
+   "prompt": "Match each word to what it means.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Scope",
+     "right": "What a key is allowed to do"
+    },
+    {
+     "left": "Revoke",
+     "right": "Switch it off, for good"
+    },
+    {
+     "left": "Rotate",
+     "right": "Change the old one for a new one"
+    },
+    {
+     "left": "OAuth",
+     "right": "“Allow this app?” A pass, and not your password"
+    },
+    {
+     "left": "Passkey",
+     "right": "Your device proves that it’s you"
+    }
+   ],
+   "why": "You’ll hear these in every tool that connects to another."
+  },
+  {
+   "type": "write",
+   "title": "Tell Bram what happened",
+   "prompt": "It’s 9:15 AM at the bakery. Write to Bram. The key was in the picture that he posted last week. It was switched off at 8:41 AM. A new key’s in, and it can only send. You don’t know yet if the customer list was copied, and Sveta’s checking the log. Be kind.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says how it happened, kindly",
+     "points": 6,
+     "keywords": [
+      "picture",
+      "key",
+      "easy to miss",
+      "not your fault",
+      "thank you"
+     ]
+    },
+    {
+     "criterion": "Says what’s been done, and when",
+     "points": 7,
+     "keywords": [
+      "8:41",
+      "switched off",
+      "new key",
+      "send"
+     ]
+    },
+    {
+     "criterion": "Says what you don’t know yet, and who’s checking",
+     "points": 7,
+     "keywords": [
+      "don't know",
+      "yet",
+      "sveta",
+      "log",
+      "list"
+     ]
+    }
+   ],
+   "model": "Hello Bram, it’s stopped. The key for the newsletter tool was in the picture that you posted last week, just above the error. It’s very easy to miss, and thank you for telling us so quickly. Sveta switched off the key at 8:41 AM, and there haven’t been any emails since. There’s a new key now, and it can only send. We don’t know yet if somebody copied the customer list. Sveta’s checking the log, and I’ll write to you by noon with what she finds. I’ve got a message ready for the customers, if you say yes. Mia"
+  }
+ ],
+ "lesson": "web-tech-08-tokens",
+ "pass": 80
+}

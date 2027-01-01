@@ -1,0 +1,149 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "id": "q1",
+   "q": "You’ve got 70 minutes of interview for a 30-minute show. What comes first?",
+   "options": [
+    "Take out every um and every cough, from the start to the end",
+    "Add music",
+    "Choose the story, and cut whole pieces",
+    "Set the loudness, so that it’s comfortable to work on for hours"
+   ],
+   "answer": 2,
+   "why": "Small fixes on a piece that you’ll cut later are wasted."
+  },
+  {
+   "id": "q2",
+   "q": "A guest says, “I’d do it again, but only with help.” Which cut’s wrong?",
+   "options": [
+    "“I’d do it again.”",
+    "“I’d do it again, but only with help”, with the cough taken out",
+    "None of them",
+    "“Um, I’d do it again, but only with help”, with the um taken out"
+   ],
+   "answer": 0,
+   "why": "Taking out the “but” changes what she meant."
+  },
+  {
+   "id": "q3",
+   "q": "The guest’s quiet, and the host’s loud. What do you fix?",
+   "options": [
+    "The whole episode, by turning all of it up until she’s clear",
+    "Nothing",
+    "The music, because it’s probably hiding the guest’s voice there",
+    "The guest’s own track, and then even out both"
+   ],
+   "answer": 3,
+   "why": "Separate tracks mean that you can change one person at a time."
+  },
+  {
+   "id": "q4",
+   "q": "What does −16 LUFS tell you?",
+   "options": [
+    "How many people can listen to the episode at the same moment",
+    "How loud the whole episode feels",
+    "Its length",
+    "How high the loudest spike goes in the middle of the episode"
+   ],
+   "answer": 1,
+   "why": "It’s a measure of how loud it feels over time, and not of one spike."
+  },
+  {
+   "id": "q5",
+   "q": "A 25-minute episode is exported at 64 kilobits a second. About how big is it?",
+   "options": [
+    "About 96 MB, because there are 1,500 seconds in 25 minutes",
+    "About 12 MB",
+    "About 1.6 MB",
+    "About 64 MB, because that’s the number that you chose for it"
+   ],
+   "answer": 1,
+   "why": "64 × 1,500 = 96,000 kilobits, and ÷ 8 = 12,000 KB, so 12 MB."
+  },
+  {
+   "id": "q6",
+   "q": "Which title would make a stranger press play?",
+   "options": [
+    "“Episode 31: A Conversation with Janet About Her Work and Life”",
+    "“Janet”",
+    "“Another Fascinating and Inspiring Chat with a Special Guest”",
+    "“She Mailed a Piano”"
+   ],
+   "answer": 3,
+   "why": "It’s short, it’s true, and you want to know."
+  },
+  {
+   "id": "q7",
+   "q": "Which part of the show notes do people see before they press play?",
+   "options": [
+    "The first line",
+    "The list of links, because the app always puts those at the top",
+    "The license",
+    "The transcript, because it’s the longest part of all the notes"
+   ],
+   "answer": 0,
+   "why": "Phones cut the rest off, so the reason to listen goes first."
+  },
+  {
+   "id": "q8",
+   "q": "The tool’s made a transcript. What do you check first?",
+   "options": [
+    "The commas, because people who read them notice them the most",
+    "Nothing",
+    "Names, numbers, and who’s talking",
+    "The length, because it should be the same as for other episodes"
+   ],
+   "answer": 2,
+   "why": "Those are what it gets wrong, and they’re what matters."
+  },
+  {
+   "id": "q9",
+   "q": "How does a new episode get to all the different apps?",
+   "options": [
+    "You upload the sound file to each of the apps, one after another",
+    "By email",
+    "Listeners send it to each other, and then the apps pick it up",
+    "The apps read the feed from the host"
+   ],
+   "answer": 3,
+   "why": "You put it in one place, and every app reads the same list."
+  },
+  {
+   "id": "q10",
+   "q": "There’s a mistake in an episode that’s already out. What do you do?",
+   "options": [
+    "Replace the file inside the same episode",
+    "Delete the episode, and then publish it again with a new title",
+    "Ignore it",
+    "Publish a second episode next to it, and call it “fixed version”"
+   ],
+   "answer": 0,
+   "why": "The tag stays the same, so it doesn’t look like a new episode."
+  },
+  {
+   "id": "q11",
+   "q": "Everybody’s phone shows the old episodes as new after a move. What’s the likely reason?",
+   "options": [
+    "The titles were a little bit too long for the new host’s forms",
+    "Bad weather",
+    "The GUIDs changed",
+    "The sound files were smaller than they were on the old host"
+   ],
+   "answer": 2,
+   "why": "Apps use the GUID to decide if they’ve seen an episode before."
+  },
+  {
+   "id": "q12",
+   "q": "You’re moving a show to a new host. What do you set on the old one?",
+   "options": [
+    "A message in each title that asks people to go and look for you",
+    "A 301 redirect to the new feed",
+    "A password",
+    "A last episode, where the host reads the new address out loud"
+   ],
+   "answer": 1,
+   "why": "The apps follow it by themselves, and nobody has to do anything."
+  }
+ ]
+}

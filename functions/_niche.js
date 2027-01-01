@@ -13,7 +13,7 @@ let made = false;
 export async function ensureNiche(db) { if (!made) { await db.prepare(NICHE_SQL).run(); made = true; } }
 
 // The practice system of a Suite and the task to try first (the one its first lesson points to, where it names one): page, the
-// simulator's name as its scores are saved, the task's number and title. Four Suites have no matching system.
+// simulator's name as its scores are saved, the task's number and title. Some Suites have no matching system.
 const T = (page, sim, id, title) => ({ page, sim, id, title });
 export const TASKS = {
     'STANDARD TRAINING': T('lead-circle', 'Lead Circle', 1, 'Log a new phone lead'), 'CM TRAINING': T('lien-circle', 'Lien Circle', 1, 'Request records and bills'),

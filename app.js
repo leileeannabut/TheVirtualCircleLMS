@@ -544,7 +544,7 @@ function activityLogEvent(row, d) {
     switch (row.action) {
         case 'ACTIVITY_SUBMITTED': return E('📤', 'Submitted an activity', 'ok', d.activityTitle || '');
         case 'GRADE_RELEASED': return E('🏅', 'Released a grade', 'info', [d.score != null ? 'Score ' + d.score : '', d.submissionId != null ? 'submission #' + d.submissionId : ''].filter(Boolean).join(' · '));
-        case 'ACTIVITY_ADDED': return E('➕', 'Added an activity', 'info', [d.title, d.dayLabel].filter(Boolean).join(' · '));
+        case 'ACTIVITY_ADDED': return E('➕', 'Added an activity', 'info', [d.title, partLabel(d.dayLabel)].filter(Boolean).join(' · '));
         case 'LECTURE_ADDED': return E('📚', 'Added a lecture', 'info', d.title || '');
     }
     const words = String(row.action || 'Unknown').replace(/[_-]+/g, ' ').toLowerCase().replace(/^\w/, ch => ch.toUpperCase());
@@ -1185,6 +1185,9 @@ async function openGradeModal(submissionId) {
     document.getElementById('modal-grade-submission').classList.add('open');
 }
 
+// The activities are stored under 'Day N'; the course is self-paced, so everybody reads 'Part N'.
+function partLabel(t) { return String(t || '').replace(/^Day(?= \d)/, 'Part'); }
+
 // ACTIVITIES & LESSON DECKS (backed by /api/activities)
 async function loadActivitiesData() {
     const adminContainer = document.getElementById('admin-days-accordion');
@@ -1212,7 +1215,7 @@ function renderAdminActivities(activities) {
         return;
     }
 
-    // Group by day_label, preserving the order the API returned (already sorted by day_label, created_at)
+    // Group by day_label (shown as a Part: trainees go at their own pace), preserving the order the API returned (already sorted by day_label, created_at)
     const groups = new Map();
     activities.forEach(a => {
         if (!groups.has(a.day_label)) groups.set(a.day_label, []);
@@ -1220,7 +1223,8 @@ function renderAdminActivities(activities) {
     });
 
     let html = '';
-    for (const [day, items] of groups) {
+    for (const [label, items] of groups) {
+        const day = partLabel(label);
         html += `
             <div class="pdf-card border-l-4 border-navy">
                 <div class="section-head">${escapeHtml(day)}</div>
@@ -1799,7 +1803,7 @@ function openActivityDetail(activityId) {
     statusBadge.textContent = activity.status;
     statusBadge.className = 'status-pill status-' + String(activity.status).toLowerCase();
 
-    document.getElementById('ad-day-label').textContent = activity.day_label;
+    document.getElementById('ad-day-label').textContent = partLabel(activity.day_label);
     document.getElementById('ad-lock-notice').classList.toggle('hidden', editable);
 
     const instructionsInput = document.getElementById('ad-instructions-input');
@@ -2089,7 +2093,7 @@ async function loadArchiveData() {
         body.innerHTML = data.archive.map(a => `
             <tr>
                 <td class="font-bold">${escapeHtml(a.title)}</td>
-                <td>${escapeHtml(a.day_label)}</td>
+                <td>${escapeHtml(partLabel(a.day_label))}</td>
                 <td><span class="status-pill status-${String(a.status).toLowerCase()}">${escapeHtml(a.status)}</span></td>
                 <td>${escapeHtml(a.archived_by)}</td>
                 <td>${formatDate(a.archived_at)}</td>
@@ -2475,7 +2479,7 @@ async function loadProgramAccess() {
 }
 const PA_HIDDEN = ['REVISED CM TRAINING', 'REVISED EA PA TRAINING', 'CALENDAR MANAGEMENT TRAINING'];   // keep in step with ARCHIVED_TOPICS in programs.html (same list; a different name because programs.html loads app.js into the same global scope)
 // the programs' names as Virtual Circle Training Hub shows them (PROGRAM_NAMES in programs.html)
-const PA_NAMES = { 'LEMON LAW': 'Lemon Law Suite', 'CUSTOMER SUPPORT': 'Customer Support Suite', 'ECOMMERCE': 'E-commerce Suite', 'MEDICAL VA': 'Medical VA Suite', 'RECRUITMENT AND HR': 'Recruitment & HR Suite', 'AGENTIC AI': 'Agentic AI Suite', 'STANDARD TRAINING': 'Legal VA Foundational Suite', 'CM TRAINING': 'Case Management Suite', 'REVISED CM TRAINING': 'Revised Case Management Suite', 'PROPERTY DAMAGE': 'Property Damage Claims Suite', 'MEDSUM AND DEMAND': 'Medsum & Demand Suite', 'LIEN NEGOTIATION': 'Lien Negotiator Suite', 'SETTLEMENTS CLOSING': 'Closing Specialist Suite', 'HEALTH SUBRO': 'Health Subro Suite', 'LIEN VERIFICATION': 'Lien Verification Suite', 'IMMIGRATION LAW': 'Immigration Law Suite', 'EA  PA TRAINING-OUTSOURCED MANP': 'Executive/Personal Assistant Suite', 'REAL ESTATE LAW': 'Real Estate Law Suite', 'CLIENT INTERVIEW PREP': 'Client Matching Essentials Suite', 'SOCIAL MEDIA MANAGEMENT': 'Social Media Management Suite', 'BOOKKEEPING': 'Bookkeeping Suite', 'WEBSITE MANAGEMENT': 'Website Management Suite', 'LEAD GENERATION OUTREACH': 'Lead Generation & Outreach Suite', 'AUTOMATION UPSKILL': 'Automation Upskill Suite' };
+const PA_NAMES = { 'LEMON LAW': 'Lemon Law Suite', 'CUSTOMER SUPPORT': 'Customer Support Suite', 'ECOMMERCE': 'E-commerce Suite', 'MEDICAL VA': 'Medical VA Suite', 'RECRUITMENT AND HR': 'Recruitment & HR Suite', 'WEB TECH TOOLS': 'Web & Tech Tools Suite', 'REAL ESTATE VA': 'Real Estate VA Suite', 'GRAPHIC DESIGN': 'Graphic Design with Canva Suite', 'WORKERS COMPENSATION': 'Workers’ Compensation Suite', 'INSURANCE VA': 'Insurance VA Suite', 'CRIMINAL DEFENSE': 'Criminal Defense Suite', 'PROPERTY MANAGEMENT': 'Property & Airbnb Management Suite', 'PROJECT MANAGEMENT': 'Project Management Suite', 'VIDEO EDITING': 'Video Editing Suite', 'PODCAST MANAGEMENT': 'Podcast Management Suite', 'EMPLOYMENT LAW': 'Employment Law Suite', 'SOCIAL SECURITY DISABILITY': 'Social Security Disability Suite', 'BANKRUPTCY': 'Bankruptcy Law Suite', 'LEAN SIX SIGMA': 'Lean Six Sigma Suite', 'SYSTEMS INTEGRATION': 'Business Systems Integrator Suite', 'FUNNELS SEO GEO': 'Funnels, SEO & GEO Suite', 'AGENTIC AI': 'Agentic AI Suite', 'STANDARD TRAINING': 'Legal VA Foundational Suite', 'CM TRAINING': 'Case Management Suite', 'REVISED CM TRAINING': 'Revised Case Management Suite', 'PROPERTY DAMAGE': 'Property Damage Claims Suite', 'MEDSUM AND DEMAND': 'Medsum & Demand Suite', 'LIEN NEGOTIATION': 'Lien Negotiator Suite', 'SETTLEMENTS CLOSING': 'Closing Specialist Suite', 'HEALTH SUBRO': 'Health Subro Suite', 'LIEN VERIFICATION': 'Lien Verification Suite', 'IMMIGRATION LAW': 'Immigration Law Suite', 'EA  PA TRAINING-OUTSOURCED MANP': 'Executive/Personal Assistant Suite', 'REAL ESTATE LAW': 'Real Estate Law Suite', 'CLIENT INTERVIEW PREP': 'Client Matching Essentials Suite', 'SOCIAL MEDIA MANAGEMENT': 'Social Media Management Suite', 'BOOKKEEPING': 'Bookkeeping Suite', 'WEBSITE MANAGEMENT': 'Website Management Suite', 'LEAD GENERATION OUTREACH': 'Lead Generation & Outreach Suite', 'AUTOMATION UPSKILL': 'Zapier & Automation Suite' };
 const paName = (key) => PA_NAMES[key] || ((__paTopics.find(t => t.key === key) || {}).name) || key;
 const paIsSuspended = (st) => String(st || '').startsWith('Suspended');
 const paPillClass = (st) => paIsSuspended(st) ? 'suspended' : st === 'Free' ? 'approved' : String(st || '').toLowerCase();

@@ -1,0 +1,291 @@
+{
+ "title": "Find the Wait",
+ "skill": "Value, the eight wastes, process maps, and work time against total time",
+ "minutes": 25,
+ "brief": "You’re the VA at Halfway Home Movers. When a customer’s owed a refund, it takes 12 working days. You’ve been asked to find out why. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Would they pay for it?",
+   "prompt": "Sort each step of the refund. Ask: does the customer want it, do we have to do it, or does nobody need it?",
+   "points": 12,
+   "buckets": [
+    "The customer wants it",
+    "We have to",
+    "Waste"
+   ],
+   "items": [
+    {
+     "text": "Work out how much they’re owed",
+     "bucket": 0,
+     "why": "It’s what they asked for."
+    },
+    {
+     "text": "Send the money to the right account",
+     "bucket": 0,
+     "why": "That’s the whole point."
+    },
+    {
+     "text": "Keep a record for the tax accountant",
+     "bucket": 1,
+     "why": "The customer doesn’t care, but the company needs it."
+    },
+    {
+     "text": "Print the email, and scan it back in",
+     "bucket": 2,
+     "why": "Nobody needs the paper."
+    },
+    {
+     "text": "Type the same amount into a second sheet that nobody opens",
+     "bucket": 2,
+     "why": "Extra work."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Two clocks",
+   "prompt": "Read Mia’s notes. Work out the two clocks.",
+   "points": 16,
+   "source": {
+    "title": "One refund, followed from start to end",
+    "text": "Customer asks: day 0\nEdith reads it and finds the job: 6 minutes\nWaits for the Friday meeting: 4 days\nFrankie says yes: 1 minute\nWaits for the bank day: 6 days\nEdith sends the money: 5 minutes\nWaits for the letter to be typed and mailed: 2 days"
+   },
+   "fields": [
+    {
+     "label": "Total work time, in minutes",
+     "kind": "number",
+     "accept": [
+      "12"
+     ],
+     "why": "6 + 1 + 5."
+    },
+    {
+     "label": "Total waiting, in days",
+     "kind": "number",
+     "accept": [
+      "12"
+     ],
+     "why": "4 + 6 + 2."
+    },
+    {
+     "label": "Which wait is the longest? (one or two words)",
+     "kind": "text",
+     "accept": [
+      "bank day",
+      "bank",
+      "the bank day",
+      "waiting for the bank day"
+     ],
+     "why": "Six days."
+    },
+    {
+     "label": "Minutes in 12 working days of 480 minutes",
+     "kind": "number",
+     "accept": [
+      "5760",
+      "5,760"
+     ],
+     "why": "12 × 480."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "The pile",
+   "prompt": "Use the pile to work out how long a refund will take. Then check if it’s too much work.",
+   "points": 13,
+   "source": {
+    "title": "Refunds, this morning",
+    "text": "Refunds started, and not paid: 48\nRefunds paid each day: 4\nNew refunds each day: 4\nWork on each one: 12 minutes\nEdith’s useful time each day: 300 minutes"
+   },
+   "fields": [
+    {
+     "label": "How many days will a new one take?",
+     "kind": "number",
+     "accept": [
+      "12"
+     ],
+     "why": "48 ÷ 4."
+    },
+    {
+     "label": "Minutes of refund work that come in each day",
+     "kind": "number",
+     "accept": [
+      "48"
+     ],
+     "why": "4 × 12."
+    },
+    {
+     "label": "What percent of Edith’s day is that?",
+     "kind": "number",
+     "accept": [
+      "16",
+      "16%"
+     ],
+     "why": "48 ÷ 300 = 0.16. So it isn’t too much work."
+    },
+    {
+     "label": "To get to 5 days, how many can be in the pile?",
+     "kind": "number",
+     "accept": [
+      "20"
+     ],
+     "why": "5 × 4."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Name the waste",
+   "prompt": "Match what you see in the office to the kind of waste.",
+   "points": 9,
+   "pairs": [
+    {
+     "left": "Nobody can find the newest price list",
+     "right": "Motion"
+    },
+    {
+     "left": "48 refund requests in one pile",
+     "right": "Inventory"
+    },
+    {
+     "left": "“I can’t send it until Friday’s meeting”",
+     "right": "Waiting"
+    },
+    {
+     "left": "The amount was wrong, so it’s done again",
+     "right": "Defects"
+    },
+    {
+     "left": "Edith knows a quicker way, and nobody’s asked her",
+     "right": "Not using talent"
+    }
+   ],
+   "why": "DOWNTIME: defects, overproduction, waiting, not using talent, transport, inventory, motion, extra work."
+  },
+  {
+   "type": "order",
+   "title": "How to look",
+   "prompt": "Put the steps in order.",
+   "points": 9,
+   "steps": [
+    "Draw the edges: where it starts, and where it stops",
+    "Pick real refunds, and follow them",
+    "Draw a box for each step, with a name",
+    "Write the waiting time on each arrow",
+    "Ask what the longest wait is for",
+    "Suggest one small test"
+   ],
+   "why": "Look first. Suggest last."
+  },
+  {
+   "type": "choose",
+   "title": "The bank day",
+   "prompt": "Refunds are only paid on the 15th and the 30th. Edith says, “That’s the bank day.” What do you ask?",
+   "points": 9,
+   "options": [
+    {
+     "text": "“Why do you do it like that?”",
+     "best": false,
+     "feedback": "It sounds like blame, and she didn’t choose it."
+    },
+    {
+     "text": "“What’s the bank day for? Does the bank still need it?”",
+     "best": true,
+     "feedback": "It asks what the step’s for, and if it still is. In 2015, the bank charged for each payment. Now it doesn’t."
+    },
+    {
+     "text": "“Can you type faster?”",
+     "best": false,
+     "feedback": "The typing’s five minutes. The wait’s six days."
+    },
+    {
+     "text": "“Can we stop giving refunds?”",
+     "best": false,
+     "feedback": "That isn’t a fix for a slow refund."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the write-up",
+   "prompt": "A friend wrote this report. Mark every line that blames somebody, or that isn’t a fact.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "“A refund takes 12 working days from request to payment.”",
+     "bad": false,
+     "why": "A fact, and you can check it."
+    },
+    {
+     "text": "“Edith is too slow.”",
+     "bad": true,
+     "why": "That’s blame. Her part’s 11 minutes."
+    },
+    {
+     "text": "“The longest wait is six days, for the bank day.”",
+     "bad": false,
+     "why": "Clear, and it’s about the step."
+    },
+    {
+     "text": "“Everybody knows the meeting’s pointless.”",
+     "bad": true,
+     "why": "It’s an opinion. Say how often the meeting’s changed anything."
+    },
+    {
+     "text": "“In the last 60 refunds, the meeting changed none.”",
+     "bad": false,
+     "why": "A number. Much better."
+    },
+    {
+     "text": "“It’ll be fixed by Monday if people try harder.”",
+     "bad": true,
+     "why": "Nobody can promise that, and trying harder isn’t a fix."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write it up",
+   "prompt": "Write a short note to Frankie about refunds. They take 12 days, and 12 minutes of that is work. The longest wait is 6 days, for the bank day. The bank stopped charging for each payment years ago. Suggest a small test. Don’t blame anybody.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Gives both clocks",
+     "points": 7,
+     "keywords": [
+      "12 minutes",
+      "working days",
+      "12 days",
+      "work"
+     ]
+    },
+    {
+     "criterion": "Says where it waits, and why that’s no longer needed",
+     "points": 7,
+     "keywords": [
+      "bank day",
+      "six days",
+      "6 days",
+      "charge"
+     ]
+    },
+    {
+     "criterion": "Suggests a small test, with an end",
+     "points": 6,
+     "keywords": [
+      "try",
+      "test",
+      "two weeks",
+      "2 weeks",
+      "month"
+     ]
+    }
+   ],
+   "model": "Hi Frankie, I followed ten refunds. A refund takes 12 working days, and 12 minutes of that is work. The longest wait is 6 days, for the bank day. It was a good idea in 2015, when the bank had a charge for each payment, but it doesn’t charge now. Could we try paying refunds on the day you say yes, as a test for two weeks? I’ll keep a list, and we’ll look at it together. Mia"
+  }
+ ],
+ "lesson": "lean-six-sigma-01-waste",
+ "pass": 80
+}

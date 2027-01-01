@@ -1,4 +1,4 @@
-const {T,C,N,Y,P,G,R}=require('./kit.js');const M=(m,x={})=>({who:'mia',mood:m,...x}),A=(m,x={})=>({who:'greta',mood:m,...x}),U=(m,x={})=>({who:'curtis',mood:m,...x}),L=(m,x={})=>({who:'pilar',mood:m,...x});
+const {T,C,N,Y,P,G,R}=require('./kit.js');const M=(m,x={})=>({who:'mia',mood:m,...x}),A=(m,x={})=>({who:'greta',mood:m,...x}),U=(m,x={})=>({who:'curtis',mood:m,...x}),L=(m,x={})=>({who:'pilarg',mood:m,...x});
 module.exports={
 h1:T.who(C.blue,L('happy'),[['OTTO’S mini golf','Otto had',100],['One WINDMILL','And it had',88,Y,'pop'],['In December, he died','And in December',76,R]]),
 h2:T.who(C.blue,U('calm'),[['He left a WILL','He left',104],['5 pages',"It's five",96,Y],['His NEPHEW went to look','And his nephew',74]]),

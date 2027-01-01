@@ -1,0 +1,278 @@
+{
+ "title": "Keep the Claim Moving",
+ "skill": "Medical logs, benefit checks, treatment denials, evaluations, and evidence timelines",
+ "minutes": 25,
+ "brief": "Rosalind Okafor’s claim has been accepted: left hand and wrist. Her rate’s $540 a week, for two jobs. It’s Monday, September 20, 2027. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Check the payments",
+   "prompt": "Look at the payments, and work out what’s wrong.",
+   "points": 16,
+   "source": {
+    "title": "Payment history, rate $540 a week",
+    "text": "Aug 9 to Aug 22     paid $1,080\nAug 23 to Sept 5    paid $880\nSept 6 to Sept 19   nothing yet\n\nEach check is for 2 weeks.\nA payment that’s late may earn 10% more."
+   },
+   "fields": [
+    {
+     "label": "What should one check be?",
+     "kind": "money",
+     "accept": [
+      "1080",
+      "$1,080",
+      "1,080"
+     ],
+     "why": "540 × 2."
+    },
+    {
+     "label": "How much was Aug 23 to Sept 5 short?",
+     "kind": "money",
+     "accept": [
+      "200",
+      "$200"
+     ],
+     "why": "1,080 − 880. Is it the second job?"
+    },
+    {
+     "label": "How much is missing in all, without any 10%?",
+     "kind": "money",
+     "accept": [
+      "1280",
+      "$1,280",
+      "1,280"
+     ],
+     "why": "200 + 1,080."
+    },
+    {
+     "label": "10% of the missing Sept 6 to 19 check",
+     "kind": "money",
+     "accept": [
+      "108",
+      "$108",
+      "108.00"
+     ],
+     "why": "10% of 1,080. The attorney decides if we ask."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Read the “no”",
+   "prompt": "Find what matters in the letter.",
+   "points": 12,
+   "source": {
+    "title": "Letter dated September 15, 2027",
+    "text": "Your doctor, Dr. Hale-Brown, asked for: 12 visits of hand therapy.\nDecision: 4 visits approved. 8 visits not approved.\nReason: “No record of progress after the first 6 visits.”\nYou may ask for an independent medical review within 30 days of this letter. The form is attached.\n\n(September has 30 days.)"
+   },
+   "fields": [
+    {
+     "label": "How many visits were refused?",
+     "kind": "number",
+     "accept": [
+      "8"
+     ],
+     "why": "12 − 4. It’s half a yes."
+    },
+    {
+     "label": "The last day to send the form (month and day)",
+     "kind": "text",
+     "accept": [
+      "October 15",
+      "10/15",
+      "Oct 15",
+      "October 15, 2027"
+     ],
+     "why": "September 16 is day 1."
+    },
+    {
+     "label": "What’s missing, in their words? (one or two words)",
+     "kind": "text",
+     "accept": [
+      "progress",
+      "record of progress",
+      "progress record",
+      "no record of progress",
+      "progress notes",
+      "record"
+     ],
+     "why": "So ask the clinic for the therapy notes."
+    },
+    {
+     "label": "How many visits can she book today?",
+     "kind": "number",
+     "accept": [
+      "4"
+     ],
+     "why": "Don’t wait for the rest."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "The medical log",
+   "prompt": "Mark every line that needs you to do something today.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Aug 30, Dr. Hale-Brown: off work to Oct 11",
+     "bad": false,
+     "why": "It’s covered for now."
+    },
+    {
+     "text": "Sept 8, hand surgeon visit. No report in the file",
+     "bad": true,
+     "why": "Ask for it. Nobody else will."
+    },
+    {
+     "text": "Sept 10: “Return to light work, be careful.” No numbers",
+     "bad": true,
+     "why": "Ask for pounds, hours and reaching, in writing."
+    },
+    {
+     "text": "Sept 13, therapy visit 6. Note saved, page 41",
+     "bad": false,
+     "why": "Lovely."
+    },
+    {
+     "text": "Sept 14: bill from the hospital, $312, sent to Rosalind",
+     "bad": true,
+     "why": "She shouldn’t pay it. It goes to the attorney."
+    },
+    {
+     "text": "Next treating visit: Oct 8",
+     "bad": false,
+     "why": "It’s three days before the work status ends. Good."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "When it’s a no",
+   "prompt": "The therapy’s been refused. Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Write down the day that the letter came, and the deadline",
+    "Tell the attorney, with the reason in their words",
+    "Book the visits that were approved",
+    "Ask the clinic for the notes that were missing",
+    "Rosalind signs the form, and the full records go with it",
+    "Check that it arrived, and save the proof"
+   ],
+   "why": "The clock first, and then the care, and then the papers."
+  },
+  {
+   "type": "sort",
+   "title": "The photo",
+   "prompt": "There’s a photo of Rosalind holding a tray of glasses in her left hand. Which facts are strong, and which are weak?",
+   "points": 14,
+   "buckets": [
+    "Strong: there’s a record",
+    "Weak: somebody says so",
+    "Needs checking"
+   ],
+   "items": [
+    {
+     "text": "The photo’s file says June 2025",
+     "bucket": 0,
+     "why": "It’s from two years before the burn."
+    },
+    {
+     "text": "Her brother says that it’s from his wedding",
+     "bucket": 1,
+     "why": "It may be true. Find the invitation."
+    },
+    {
+     "text": "Wedding invitation: June 14, 2025",
+     "bucket": 0,
+     "why": "On paper, with a date."
+    },
+    {
+     "text": "A comment under it: “Great to see you back!”",
+     "bucket": 2,
+     "why": "Who wrote it, and when?"
+    },
+    {
+     "text": "Clinic note, Sept 10, 2027: left grip very weak",
+     "bucket": 0,
+     "why": "A doctor’s note, with a date."
+    },
+    {
+     "text": "She thinks that she wasn’t working that day",
+     "bucket": 1,
+     "why": "Look for the schedule."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Before the evaluation",
+   "prompt": "Rosalind sees the neutral doctor on Thursday. She asks, “Can you come in, and explain it for me?” What’s best?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Say yes, and bring the file.",
+     "best": false,
+     "feedback": "You’d be speaking for her to the neutral doctor. That’s not allowed."
+    },
+    {
+     "text": "Explain how the day works, check what help she needs, like an interpreter, and ask the attorney what’s allowed.",
+     "best": true,
+     "feedback": "She’s ready, and nobody’s broken a rule."
+    },
+    {
+     "text": "Tell her which answers will help the most.",
+     "best": false,
+     "feedback": "That’s coaching. It can sink the case."
+    },
+    {
+     "text": "Tell her that it’s only a check-up.",
+     "best": false,
+     "feedback": "It may be the most important day in the claim."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "A note in the elevator",
+   "prompt": "Write a short note to Ms. Vega. Say that $1,280 is missing, and from when. Say that 8 therapy visits were refused, and the last day to challenge it. Say that the photo’s from June 2025, and how we know. And say what you need from her.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "The money, with the dates",
+     "points": 6,
+     "keywords": [
+      "1,280",
+      "1280",
+      "Sept",
+      "Aug"
+     ]
+    },
+    {
+     "criterion": "The refused visits, and October 15",
+     "points": 8,
+     "keywords": [
+      "8 ",
+      "october 15",
+      "oct 15",
+      "therapy"
+     ]
+    },
+    {
+     "criterion": "The photo’s date, with proof, and one clear ask",
+     "points": 6,
+     "keywords": [
+      "2025",
+      "invitation",
+      "file",
+      "could you",
+      "please",
+      "may i"
+     ]
+    }
+   ],
+   "model": "Hi Ms. Vega, three things about Rosalind. 1) Money: $1,280 is missing. Aug 23 to Sept 5 was $200 short, and Sept 6 to 19 hasn’t come. 2) Therapy: 8 of 12 visits were refused. The IMR form has to go in by October 15. I’ve asked the clinic for the progress notes, and she’s booked the 4. 3) The photo’s from June 14, 2025. The file date and the wedding invitation both say so. Could you tell me by tomorrow if I may send Mr. Pettibone the payment table? Mia"
+  }
+ ],
+ "lesson": "workers-compensation-02-benefits-treatment",
+ "pass": 80
+}

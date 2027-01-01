@@ -1,0 +1,245 @@
+{
+ "title": "Find Out What AI Says",
+ "skill": "Checking AI answers, tracing sources, clear facts, and honest reporting",
+ "minutes": 20,
+ "brief": "You look after search and AI answers for Slow River Pottery: 9 Ferry Road, Larch Falls, Vermont. Beginners’ classes are on Saturdays, at $95. The school moved from Mill Lane in June 2023. It isn’t open on Sundays. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "What kind of wrong?",
+   "prompt": "Five AI answers about Slow River. What’s wrong with each one?",
+   "points": 14,
+   "buckets": [
+    "Old",
+    "Mixed up with somebody else",
+    "Missing facts"
+   ],
+   "items": [
+    {
+     "text": "“It’s at 14 Mill Lane.”",
+     "bucket": 0,
+     "why": "It was, until 2023."
+    },
+    {
+     "text": "“It’s run by Dennis, in Oregon.”",
+     "bucket": 1,
+     "why": "Another Slow River. Say your town every time."
+    },
+    {
+     "text": "“I couldn’t find out if children can come.”",
+     "bucket": 2,
+     "why": "You never said it. Publish it."
+    },
+    {
+     "text": "“Classes cost $70.”",
+     "bucket": 0,
+     "why": "That was the price in 2021."
+    },
+    {
+     "text": "“I don’t know if clay’s included.”",
+     "bucket": 2,
+     "why": "One clear sentence will mend that."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Count the log",
+   "prompt": "Here’s this month’s log. Ten questions, two tools, two times each. Do the sums.",
+   "points": 16,
+   "source": {
+    "title": "AI answer log, March",
+    "text": "Answers in all: 40\nMentioned Slow River: 20\n  Right: 16\n  Wrong: 4\n\nThe wrong ones, and their sources:\n- “Closed”: townlist.example/mill-lane\n- “Closed”: townlist.example/mill-lane\n- “Closed”: townlist.example/mill-lane\n- “Open on Sundays”: no source given"
+   },
+   "fields": [
+    {
+     "label": "How often was Slow River mentioned, in %?",
+     "kind": "number",
+     "accept": [
+      "50",
+      "50%"
+     ],
+     "why": "20 ÷ 40."
+    },
+    {
+     "label": "When it was mentioned, how often was it right, in %?",
+     "kind": "number",
+     "accept": [
+      "80",
+      "80%"
+     ],
+     "why": "16 ÷ 20."
+    },
+    {
+     "label": "How many wrong answers came from the town list?",
+     "kind": "number",
+     "accept": [
+      "3",
+      "three"
+     ],
+     "why": "Mend one page, and you may mend three answers."
+    },
+    {
+     "label": "Which wrong answer has no source?",
+     "kind": "text",
+     "accept": [
+      "open on sundays",
+      "sundays",
+      "open on sunday",
+      "sunday"
+     ],
+     "why": "Report it in the tool, and publish your real days."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "It said sorry",
+   "prompt": "Ingrid told the AI that it was wrong, and it said, “You’re right, I apologize.” She thinks that it’s mended. What do you say?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“Great, I’ll take it off the list.”",
+     "best": false,
+     "feedback": "The next person will still hear that you’ve closed."
+    },
+    {
+     "text": "“That’s only this chat. I’ll ask in a new one, and I’ll mend the page that it read.”",
+     "best": true,
+     "feedback": "A new chat, and then the source."
+    },
+    {
+     "text": "“Tell it ten more times.”",
+     "best": false,
+     "feedback": "It’ll be sorry ten more times."
+    },
+    {
+     "text": "“Let’s block every robot.”",
+     "best": false,
+     "feedback": "Then nothing can find out that you’re open."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the facts page",
+   "prompt": "Ingrid’s written a new facts page. Mark every line that you’d mend.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "“Slow River Pottery is at 9 Ferry Road, Larch Falls, Vermont.”",
+     "bad": false,
+     "why": "It’s whole, and it’s clear."
+    },
+    {
+     "text": "“Prices: see poster”",
+     "bad": true,
+     "why": "Put the price in real words."
+    },
+    {
+     "text": "“We’ve taught over 10,000 people!” (The real number’s about 1,900)",
+     "bad": true,
+     "why": "Never make up a number."
+    },
+    {
+     "text": "“We moved from Mill Lane in June 2023.”",
+     "bad": false,
+     "why": "It says what’s changed, and when."
+    },
+    {
+     "text": "“Our hours are the same as usual.”",
+     "bad": true,
+     "why": "Nobody knows what usual is. Say the days and the times."
+    },
+    {
+     "text": "“Updated March 2027 by Ingrid, the owner.”",
+     "bad": false,
+     "why": "It’s fresh, and it’s signed."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "From a wrong answer to a right one",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Ask the same question in a new chat, and write down what it says",
+    "Open the source",
+    "Find out if it’s old, mixed up, missing or made up",
+    "Mend your own website",
+    "Write kindly to the owner of the other page",
+    "Ask again next month, and log it"
+   ],
+   "why": "Look first. Then mend your own house. Then ask the neighbors."
+  },
+  {
+   "type": "match",
+   "title": "Read the robots.txt",
+   "prompt": "Match each line, or pair of lines, to what it asks for. The names are as the companies described them in January 2027.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "OAI-SearchBot · Allow: /",
+     "right": "ChatGPT’s search may read the site"
+    },
+    {
+     "left": "GPTBot · Disallow: /",
+     "right": "Please don’t collect our pages for training OpenAI’s models"
+    },
+    {
+     "left": "PerplexityBot · Disallow: /",
+     "right": "Please keep us out of Perplexity’s results"
+    },
+    {
+     "left": "* · Disallow: /",
+     "right": "Every robot, stay out of everything"
+    },
+    {
+     "left": "No robots.txt at all",
+     "right": "Nobody’s been asked to stay out"
+    }
+   ],
+   "why": "The client decides, and the developer types it. Check the names again first."
+  },
+  {
+   "type": "write",
+   "title": "The honest report",
+   "prompt": "Write to Ingrid about March. Slow River was mentioned in 20 of 40 answers, and 16 of those were right. Three of the wrong ones came from the town list, and you’ve asked Gerald to change it. Say what’s next, and be honest about what you can’t promise.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Gives the numbers in plain words",
+     "points": 7,
+     "keywords": [
+      "20",
+      "40",
+      "16"
+     ]
+    },
+    {
+     "criterion": "Says what’s wrong and what’s being done",
+     "points": 7,
+     "keywords": [
+      "town",
+      "gerald",
+      "list",
+      "closed"
+     ]
+    },
+    {
+     "criterion": "Is honest about what can’t be promised",
+     "points": 6,
+     "keywords": [
+      "promise",
+      "change",
+      "guarantee"
+     ]
+    }
+   ],
+   "model": "Hi Ingrid, here’s March. We asked 40 times, and Slow River came up in 20 of the answers. 16 of those were right. Four were wrong, and three of them said “closed”, all from the old entry on the town list. I’ve asked Gerald to add Ferry Road. The other one says that you’re open on Sundays, and I’ve reported it. I’ll ask the same questions again in April. I can’t promise what it’ll say, because the answers change. But we know where the mistakes come from now, and there are fewer of them. Mia"
+  }
+ ],
+ "lesson": "funnels-seo-geo-03-geo",
+ "pass": 80
+}

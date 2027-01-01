@@ -1,0 +1,281 @@
+{
+ "title": "Keep It Fixed",
+ "skill": "Run charts, control limits, when to act, control plans and honest savings",
+ "minutes": 25,
+ "brief": "Mia’s away, and you’ve got the chart. This one’s for wrong bills at Halfway Home Movers. The rule: for counts, the lines are the average plus and minus 3 × the square root of the average. Go and look when a dot’s outside the lines, or when 8 in a row are on one side. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Work out the lines",
+   "prompt": "Here are ten weeks of wrong bills. Find the average and the lines.",
+   "points": 16,
+   "source": {
+    "title": "Wrong bills, each week",
+    "text": "9, 12, 7, 10, 6, 11, 8, 9, 10, 8"
+   },
+   "fields": [
+    {
+     "label": "How many in all?",
+     "kind": "number",
+     "accept": [
+      "90"
+     ],
+     "why": "Add all ten."
+    },
+    {
+     "label": "Average for each week",
+     "kind": "number",
+     "accept": [
+      "9"
+     ],
+     "why": "90 ÷ 10."
+    },
+    {
+     "label": "Top line",
+     "kind": "number",
+     "accept": [
+      "18"
+     ],
+     "why": "9 + 3 × √9 = 9 + 9."
+    },
+    {
+     "label": "Bottom line",
+     "kind": "number",
+     "accept": [
+      "0"
+     ],
+     "why": "9 − 9."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Act, or leave it?",
+   "prompt": "The average’s 9. The lines are 0 and 18. What do you do with each one?",
+   "points": 12,
+   "buckets": [
+    "Leave it alone",
+    "Go and look"
+   ],
+   "items": [
+    {
+     "text": "This week, it’s 14. Last week, it was 8.",
+     "bucket": 0,
+     "why": "Inside the lines. It’s a Tuesday."
+    },
+    {
+     "text": "This week, it’s 21.",
+     "bucket": 1,
+     "why": "It’s outside the top line."
+    },
+    {
+     "text": "For eight weeks in a row, it’s been 4 to 7.",
+     "bucket": 1,
+     "why": "Eight on one side: something’s changed. Find out what, and keep it."
+    },
+    {
+     "text": "It’s been 11, 7, 10, 6 and 12.",
+     "bucket": 0,
+     "why": "Up and down, and inside."
+    },
+    {
+     "text": "For eight weeks in a row, it’s been 10 to 13.",
+     "bucket": 1,
+     "why": "None of them’s outside, but they’re all above the average."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "It’s 21",
+   "prompt": "It’s 21 wrong bills this week. The top line’s 18. What do you say at the Monday meeting?",
+   "points": 9,
+   "options": [
+    {
+     "text": "“Who typed these?”",
+     "best": false,
+     "feedback": "Next time, nobody’ll tell you."
+    },
+    {
+     "text": "“It’s over the line, so something happened. What was different last week?”",
+     "best": true,
+     "feedback": "Edith says, “The price list changed on Tuesday, and nobody told me.” Now you can fix it."
+    },
+    {
+     "text": "“Everybody has to double-check from now on.”",
+     "best": false,
+     "feedback": "It’s a new step for everybody, and you don’t know the cause."
+    },
+    {
+     "text": "“It’ll come down by itself.”",
+     "best": false,
+     "feedback": "It may. But the price list will still be wrong."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the control plan",
+   "prompt": "Mark every line that won’t work when you’re on holiday.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "What: wrong bills, each week.",
+     "bad": false,
+     "why": "Clear."
+    },
+    {
+     "text": "Who: everybody keeps an eye on it.",
+     "bad": true,
+     "why": "There’s no name, so nobody does it."
+    },
+    {
+     "text": "When: Mondays at 8:30, before the meeting.",
+     "bad": false,
+     "why": "A day and a time."
+    },
+    {
+     "text": "If it’s over 18: do something.",
+     "bad": true,
+     "why": "Do WHAT? Say it."
+    },
+    {
+     "text": "If it’s over 18: ask “What was different?”, and tell Frankie by 10:00.",
+     "bad": false,
+     "why": "Anybody could do that."
+    },
+    {
+     "text": "How we count: you’ll know it when you see it.",
+     "bad": true,
+     "why": "Write the rule down, or two people will count differently."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "New lines",
+   "prompt": "The price list’s been fixed, and wrong bills have dropped. Here are the eight weeks since. Draw new lines.",
+   "points": 13,
+   "source": {
+    "title": "Wrong bills since the fix",
+    "text": "Old average: 9. Old top line: 18\nEight new weeks: 5, 3, 4, 5, 2, 6, 4, 3"
+   },
+   "fields": [
+    {
+     "label": "How many in all?",
+     "kind": "number",
+     "accept": [
+      "32"
+     ],
+     "why": "Add all eight."
+    },
+    {
+     "label": "New average",
+     "kind": "number",
+     "accept": [
+      "4"
+     ],
+     "why": "32 ÷ 8."
+    },
+    {
+     "label": "New top line",
+     "kind": "number",
+     "accept": [
+      "10"
+     ],
+     "why": "4 + 3 × √4."
+    },
+    {
+     "label": "How many fewer each week than before?",
+     "kind": "number",
+     "accept": [
+      "5"
+     ],
+     "why": "9 − 4."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Hand it over",
+   "prompt": "Put the steps in order.",
+   "points": 9,
+   "steps": [
+    "Write it on one page",
+    "They watch you do it",
+    "You watch them do it",
+    "They do it alone, and you’re there to ask",
+    "Their name goes on it"
+   ],
+   "why": "If it only works while you’re there, it isn’t fixed yet."
+  },
+  {
+   "type": "match",
+   "title": "Which chart?",
+   "prompt": "Match what you’re counting to the right way to work out the lines.",
+   "points": 9,
+   "pairs": [
+    {
+     "left": "Mistakes each week, about the same work each week",
+     "right": "3 × the square root of the average"
+    },
+    {
+     "left": "Mistakes each week, and some weeks have ten times more orders",
+     "right": "The share of orders, with its own lines"
+    },
+    {
+     "left": "Hours to answer each customer",
+     "right": "2.66 × the average jump"
+    },
+    {
+     "left": "A week with a reason that you’ve fixed",
+     "right": "Leave it out of the average, and note it"
+    },
+    {
+     "left": "Eight weeks in a row, better, and you know why",
+     "right": "Draw new lines from there"
+    }
+   ],
+   "why": "The lines only help if they fit what you’re counting."
+  },
+  {
+   "type": "write",
+   "title": "An honest saving",
+   "prompt": "Write to Frankie. Wrong bills went from 36 a month to 12 a month. Each one costs about $30 to put right. So that’s 24 fewer, and $720 a month. The new check takes 8 hours a month, at $25. That’s $200. So the honest saving is $520 a month. Add one thing that isn’t money. And say who’s watching it now.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says what it was, and what it is now",
+     "points": 6,
+     "keywords": [
+      "36",
+      "12"
+     ]
+    },
+    {
+     "criterion": "Gives the saving, with the cost taken off",
+     "points": 8,
+     "keywords": [
+      "$520",
+      "520",
+      "$200"
+     ]
+    },
+    {
+     "criterion": "Adds something that isn’t money, or who’s watching it",
+     "points": 6,
+     "keywords": [
+      "edith",
+      "customers",
+      "watch",
+      "monday",
+      "sorry"
+     ]
+    }
+   ],
+   "model": "Hi Frankie, wrong bills have gone from 36 a month to 12. That’s 24 fewer, and each one costs about $30 to put right, so it’s $720 a month. The new check takes 8 hours, and that’s $200, so the honest saving is $520 a month. And 24 customers a month don’t have to call us to complain. Edith’s watching it now, every Monday at 8:30, and she knows what to do if it goes over the line. Mia"
+  }
+ ],
+ "lesson": "lean-six-sigma-05-control",
+ "pass": 80
+}

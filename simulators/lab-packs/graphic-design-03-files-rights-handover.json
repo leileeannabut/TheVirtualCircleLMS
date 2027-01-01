@@ -1,0 +1,279 @@
+{
+ "title": "Finish the Job for Wormhole",
+ "skill": "Feedback, file types, print, rights and handover",
+ "minutes": 25,
+ "brief": "Wormhole Mini Golf has a new worm, and he’s going on everything. You’re finishing the job. Everything here is made up. You don’t give legal advice: you find the questions, and they go to the attorney.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "What do they mean?",
+   "prompt": "Here are six comments on the new menu. Put each one in the right place.",
+   "points": 12,
+   "buckets": [
+    "Change it",
+    "Ask what they mean",
+    "No change: say thank you, or explain"
+   ],
+   "items": [
+    {
+     "text": "“The pizza’s $8 now, not $7.”",
+     "bucket": 0,
+     "why": "It’s a fact. Check it, and change it."
+    },
+    {
+     "text": "“Make it pop!”",
+     "bucket": 1,
+     "why": "What should they see first?"
+    },
+    {
+     "text": "“It’s great. Is there cake?”",
+     "bucket": 2,
+     "why": "Nice. It isn’t about the design."
+    },
+    {
+     "text": "“It’s a bit… much.”",
+     "bucket": 1,
+     "why": "Ask what they’d take away first."
+    },
+    {
+     "text": "“Friday’s spelled Firday.”",
+     "bucket": 0,
+     "why": "Good eyes."
+    },
+    {
+     "text": "“It looks yellow on my old phone.”",
+     "bucket": 2,
+     "why": "Show them the code. Their screen’s different."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Who gets which file?",
+   "prompt": "Match each person to the file that they need.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "The sign maker",
+     "right": "SVG, with the ink numbers"
+    },
+    {
+     "left": "Dolores, for 500 flyers",
+     "right": "PDF for print, with bleed and crop marks"
+    },
+    {
+     "left": "Barnaby, for a post",
+     "right": "PNG, 1080 × 1350 px"
+    },
+    {
+     "left": "The website person, for a photo",
+     "right": "JPG, made small enough to load fast"
+    },
+    {
+     "left": "Gwen, for an email to the school",
+     "right": "PDF for screen"
+    }
+   ],
+   "why": "The place decides the file, too."
+  },
+  {
+   "type": "fields",
+   "title": "The print sums",
+   "prompt": "Wormhole wants table cards that are 5 × 7 inches when they’re cut. The bleed’s 0.125 in on every side. The photo should be 300 dots for each inch.",
+   "points": 14,
+   "source": {
+    "title": "The job sheet",
+    "text": "Cut size: 5 × 7 in\nBleed: 0.125 in on every side\nPrice: 0.06 in from the edge\nSafe: words at least 0.125 in inside\nPhoto across the whole width, with the bleed: needs 300 dots for each inch\nPhoto that we have: 1,200 px wide"
+   },
+   "fields": [
+    {
+     "label": "How wide is the file, with bleed, in inches?",
+     "kind": "number",
+     "accept": [
+      "5.25"
+     ],
+     "why": "5 + 0.125 + 0.125."
+    },
+    {
+     "label": "How high is it, with bleed, in inches?",
+     "kind": "number",
+     "accept": [
+      "7.25"
+     ],
+     "why": "7 + 0.25."
+    },
+    {
+     "label": "Is the price safe? (yes or no)",
+     "kind": "text",
+     "accept": [
+      "no",
+      "No",
+      "n"
+     ],
+     "why": "0.06 is less than 0.125."
+    },
+    {
+     "label": "How many px wide should the photo be?",
+     "kind": "number",
+     "accept": [
+      "1575"
+     ],
+     "why": "5.25 × 300 = 1,575. The one that we have is too small."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "From yes to paper",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Gwen says yes to v3, in writing",
+    "Download the PDF for print, with bleed",
+    "Dolores makes one printed proof",
+    "Gwen checks the words and the color, and says yes",
+    "Dolores prints 500",
+    "Put the print file in the handover folder"
+   ],
+   "why": "The proof comes after the file, and before the box."
+  },
+  {
+   "type": "spot",
+   "title": "Where’s it from?",
+   "prompt": "This is the list of pictures in the new menu. Mark every line that’s a problem.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "New worm: drawn for Wormhole. Agreement signed March 10",
+     "bad": false,
+     "why": "It’s theirs, and it’s in writing."
+    },
+    {
+     "text": "Photo of pizza: from an image search. We’ve put the photographer’s name",
+     "bad": true,
+     "why": "Credit isn’t permission."
+    },
+    {
+     "text": "Stars in the background: free library, link saved, fine for business use",
+     "bad": false,
+     "why": "Others can use them, and for stars, that’s fine."
+    },
+    {
+     "text": "Photo of two kids at a birthday: from a customer’s page",
+     "bad": true,
+     "why": "They’re real children, and it isn’t your photo. Ask the family."
+    },
+    {
+     "text": "Cartoon mouse from a film, in the corner",
+     "bad": true,
+     "why": "You’d need permission from the company."
+    },
+    {
+     "text": "Font for the headings: license checked for print",
+     "bad": false,
+     "why": "Good."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "A logo for hole nineteen",
+   "prompt": "Gwen’s opening a snack bar, called Hole Nineteen. She wants a logo by Friday. What do you suggest?",
+   "points": 12,
+   "options": [
+    {
+     "text": "A simple one with just the name, in the brand’s font, if its license is fine for logos. And a drawn one later, with a written agreement",
+     "best": true,
+     "feedback": "It’s quick, it’s theirs, and it matches."
+    },
+    {
+     "text": "The first donut in the free library",
+     "best": false,
+     "feedback": "There’s a bait shop that sells donuts, too."
+    },
+    {
+     "text": "A famous coffee logo, with the words changed",
+     "best": false,
+     "feedback": "That’s a letter from an attorney."
+    },
+    {
+     "text": "An AI donut. And don’t mention it",
+     "best": false,
+     "feedback": "Tell her. And it may not be something that she can protect."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The new comment",
+   "prompt": "v3’s approved, and it’s at the printer. Uncle Ray writes, “Shouldn’t the worm be blue?” What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Thank him, and tell Gwen. Nothing changes unless she says so",
+     "best": true,
+     "feedback": "One person says yes. And she’s said it."
+    },
+    {
+     "text": "Call Dolores, and stop the job",
+     "best": false,
+     "feedback": "For Uncle Ray?"
+    },
+    {
+     "text": "Make a blue one, in case",
+     "best": false,
+     "feedback": "Now there are two worms again."
+    },
+    {
+     "text": "Explain color theory to Uncle Ray",
+     "best": false,
+     "feedback": "He only came for dinner."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write the handover",
+   "prompt": "The job’s finished. Write a short handover note to Gwen. Say where everything is. Say which file goes to Dolores to print more. Say where the stars in the background came from. And ask if you can show it in your portfolio.",
+   "points": 12,
+   "rubric": [
+    {
+     "criterion": "Says where everything is",
+     "points": 3,
+     "keywords": [
+      "folder",
+      "everything’s in",
+      "link"
+     ]
+    },
+    {
+     "criterion": "Says which file goes to Dolores",
+     "points": 3,
+     "keywords": [
+      "pdf",
+      "print"
+     ]
+    },
+    {
+     "criterion": "Says where the stars came from",
+     "points": 3,
+     "keywords": [
+      "library",
+      "license",
+      "stock"
+     ]
+    },
+    {
+     "criterion": "Asks about the portfolio",
+     "points": 3,
+     "keywords": [
+      "portfolio"
+     ]
+    }
+   ],
+   "model": "Hi Gwen, the menu’s finished! Everything’s in one folder, in your account: “Wormhole Menu 2027”. To change the words, open the Canva link. To print more, send the file called menu_5x7_v3_PRINT.pdf to Dolores. The stars are from a free library. The link and the license are in the Rights file. The worm’s all yours, and the agreement’s in there, too. May I show the menu in my portfolio? I’ll keep a copy until June, and any small fix before then is free. Mia"
+  }
+ ],
+ "lesson": "graphic-design-03-files-rights-handover",
+ "pass": 80
+}

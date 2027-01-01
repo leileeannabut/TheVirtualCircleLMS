@@ -1,0 +1,1175 @@
+{
+ "title": "Web & Tech Tools 4: Cloudflare Without Fear",
+ "course": "Web & Tech Tools",
+ "source": "tvc-original",
+ "track": "WEB TECH TOOLS",
+ "story": {
+  "question": "Mia says it’s $21. Bram says it’s $18. It’s the same page, in the same minute, and they’re both right. How?",
+  "clues": [
+   "Visitors don’t go straight to the website. They meet somebody in front of it.",
+   "Orange goes through Cloudflare. Gray goes straight there. Mail’s always gray.",
+   "There are two roads, and both need a lock.",
+   "Nobody shares a login. You’re invited, with a small key.",
+   "A cache is a copy. If you’ve changed the page, throw the old copy away."
+  ]
+ },
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Web & Tech Tools Suite · Lesson 4",
+   "title": "Both Right",
+   "art": {
+    "who": "bram",
+    "mood": "calm"
+   },
+   "subtitle": "Cloudflare: one page, one minute and two prices",
+   "blocks": [],
+   "part": "Two prices",
+   "notes": "Welcome back to Night Owl. It's June, and flour's gone up. So six cinnamon rolls were eighteen dollars, and now they're twenty-one. Mia's changed it. She's looking at it, and it says twenty-one. And Bram's looking at it, and it says eighteen. It's the same page. It's the same minute. And they're both right. This lesson's about Cloudflare. It stands in front of a great many websites, and makes them quick, and keeps the bad people out. And when something's strange, it's often the first place to look. And most people are afraid to open it. By the end of this lesson, you won't be. You'll know what it does, and which switches not to touch. You'll know how to get in without anybody's password. And you'll know how two people can both be right."
+  },
+  {
+   "layout": "content",
+   "title": "Eighteen or Twenty-One?",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "both-right",
+     "title": "How can they both be right?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you how, stop and take a guess.",
+   "kicker": "The mystery"
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "How Can They Both Be Right?",
+   "ask": "Coco says $21. Mr. Lund’s phone says $18. Mia’s saved it, and she’s checked it twice.",
+   "options": [
+    {
+     "text": "Bram’s looking at the wrong page",
+     "say": "Hold on to that. But he’s read her the address, letter by letter."
+    },
+    {
+     "text": "It hasn’t saved properly",
+     "say": "Hold on to that. But then why do Mia and Coco see the new one?"
+    },
+    {
+     "text": "There are two of them",
+     "say": "Hold on to that. Two what?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So Coco says twenty-one, and Mister Lund's phone says eighteen. How can they both be right? Is Bram on the wrong page? Hasn't it saved? Or are there two of them? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It’s Tuesday, June 15. The page says $18 to some people. And then the till asks them for $21. Nobody likes that."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Who’s standing in front?",
+      "2. What goes through it?",
+      "3. Is the door locked?",
+      "4. Who’s got the keys?",
+      "5. Where’s the other one?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. It's Tuesday. And it isn't only funny. Because the page says eighteen to some people, and they put it in the basket, and then it asks them for twenty-one. And they think that the bakery's cheating. There are five clues. Who's standing in front? What goes through it? Is the door locked? Who's got the keys? And where's the other one?",
+   "kicker": "Web & Tech Tools, Lesson 4"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 4",
+   "title": "The Front Desk",
+   "place": "Manila · Tuesday, June 15, 10:30 PM",
+   "art": {
+    "who": "sveta",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“When you open the page, who gives it to you?” asks Sveta. “The website,” says Mia."
+    },
+    {
+     "type": "p",
+     "text": "“Not since February,” says Sveta. “You’ve never met the website. You’ve only met the front desk.”"
+    }
+   ],
+   "notes": "So Mia calls Sveta. And Sveta asks her a funny question. She says, when you open the page, who gives it to you? And Mia says, well, the website. And Sveta says, no. Not since February. You've never met the website. You've only met the front desk. And Mia says, what front desk? And Sveta says, do you remember when they were on television? There was a man with a microphone, and he ate a cardamom roll, and he cried. And eleven thousand people came to the website in an hour. And it fell over. So Sveta put somebody in front of it. It's called Cloudflare. And since then, everybody who comes talks to Cloudflare first. And most of them never get any further.",
+   "say": [
+    {
+     "who": "sveta",
+     "text": "You’ve never MET the website."
+    }
+   ],
+   "part": "Clue 1: Who’s standing in front?"
+  },
+  {
+   "layout": "content",
+   "title": "What You’ll Be Able to Do",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson, you can:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Say what Cloudflare does, and what it doesn’t do",
+      "Read the orange and gray clouds, and keep the mail safe",
+      "Choose the right encryption mode, and fix a redirect loop",
+      "Get your own access, with the smallest role",
+      "Find an old copy, prove it, and purge just that page"
+     ]
+    }
+   ],
+   "notes": "By the end of this lesson, you'll be able to do the following. Say what Cloudflare does, and what it doesn't do. Read the orange and the gray clouds, and keep the mail safe. Choose the right encryption mode, and fix a page that goes round and round. Get your own access, with the smallest role. And find an old copy, and prove it, and throw away just that one.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Somebody in the Middle",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "user",
+       "title": "Visitor",
+       "text": "“Rolls, please”"
+      },
+      {
+       "icon": "shield",
+       "title": "Cloudflare",
+       "text": "Answers, checks, or asks"
+      },
+      {
+       "icon": "hard-drive",
+       "title": "The website",
+       "text": "Its real home: the origin"
+      }
+     ],
+     "caption": "The visitor only ever meets the middle one."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "It does",
+       "text": "DNS, speed, the lock, protection"
+      },
+      {
+       "title": "It doesn’t",
+       "text": "Hold your WordPress, your photos or your mailbox"
+      }
+     ]
+    }
+   ],
+   "notes": "So this is what it looks like. There's a visitor, and there's the website. And the real home of the website's called the origin. And Cloudflare's standing in the middle. It's got computers in hundreds of cities, so there's one near most people. And when somebody comes, it does one of three things. It gives them the answer itself, if it's got it. It checks them, if they look odd. Or it goes to the website, and asks. And it does four jobs. It keeps the list, the D N S. It makes things quick. It does the lock. And it keeps the bad people out. But the WordPress isn't in there. And the mailbox isn't in there. If you close the hosting account, because you've got Cloudflare now, you haven't got a website.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "It Starts With the Name Servers",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "files",
+       "title": "Copy",
+       "text": "Every DNS line comes across"
+      },
+      {
+       "icon": "list-checks",
+       "title": "Compare",
+       "text": "Count them, old and new"
+      },
+      {
+       "icon": "route",
+       "title": "Switch",
+       "text": "New name servers, at the registrar"
+      },
+      {
+       "icon": "clock",
+       "title": "Wait",
+       "text": "Until it says “active”"
+      },
+      {
+       "icon": "globe",
+       "title": "Check",
+       "text": "Site, shop and mail"
+      }
+     ],
+     "caption": "Remember lesson 1? The registrar says who keeps the list."
+    },
+    {
+     "type": "p",
+     "text": "Cloudflare looks for your old lines by itself, and it can miss some. So you count them. And if DNSSEC is on at the registrar, ask the developer first. If it’s left on, the site can vanish."
+    }
+   ],
+   "notes": "And how does it get to be in front? It's lesson one again. The registrar says who keeps the list. So first, you bring all of the lines across. Cloudflare looks for them, and it finds most of them. But it can miss some. So you put the two lists next to each other, and you count. If there were eleven, there have to be eleven. And then the owner goes to the registrar, and changes the name servers to the two that Cloudflare gave them. And then you wait, until it says active. And then you check everything. The website, and the shop, and the mail. And there's one word that you should know, and it's D N S sec. It's a kind of seal on the list. If it's on, somebody has to turn it off before you move, and then turn it on again after. Or the whole name can vanish. So you ask Sveta.",
+   "check": {
+    "q": "Cloudflare found 9 DNS lines. The old list has 11. What do you do before you switch?",
+    "options": [
+     "Find the missing two, and add them",
+     "Switch, and see what happens",
+     "Delete two from the old list"
+    ],
+    "answer": 0,
+    "why": "One of them may be the mail."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "“Cancel the Hosting?”",
+   "ask": "“We’ve got Cloudflare now,” says Bram. “So can I stop paying for the hosting?” What do you say?",
+   "options": [
+    {
+     "text": "“Yes! That’s $20 a month”",
+     "say": "And tomorrow, there’s a lovely quick front desk, and there’s nothing behind it."
+    },
+    {
+     "text": "“No. Cloudflare’s in front. The website still lives at the host”",
+     "say": "The front desk isn’t the building.",
+     "ok": true
+    },
+    {
+     "text": "“Cancel the domain, and keep the hosting”",
+     "say": "That was March. We don’t want to do March again."
+    }
+   ],
+   "blocks": [],
+   "notes": "We've got Cloudflare now, says Bram. So can I stop paying for the hosting? So what do you say?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 4",
+   "title": "Orange and Gray",
+   "place": "Manila · Tuesday, June 15, 10:50 PM",
+   "art": {
+    "who": "mia",
+    "mood": "calm"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "There are eleven lines in the list. And every line’s got a little cloud. Some are orange, and some are gray."
+    },
+    {
+     "type": "p",
+     "text": "“The mail’s gray,” says Mia. “Shall I make it orange? So it matches?” Sveta makes a noise like a kettle."
+    }
+   ],
+   "notes": "So Sveta shares her screen, and there's the list. There are eleven lines. They're old friends. There's the A record, and the shop, and the mail. But now there's a little cloud next to some of them. And some of them are orange, and some of them are gray. And Mia looks at it. And she's a tidy person. And she says, the mail's gray. Shall I make it orange? So that it matches? And Sveta makes a noise like a kettle. And she says, please don't. It's gray because it's mail. And the front desk doesn't take mail. And so Mia writes down which ones are orange. The website. The w w w. And the page with the rolls is on the website. So it's orange. So it comes from the front desk.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Shall I make it orange? So it MATCHES?"
+    }
+   ],
+   "part": "Clue 2: What goes through it?"
+  },
+  {
+   "layout": "content",
+   "title": "Proxied or DNS Only",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "shield",
+       "title": "Orange: proxied",
+       "text": "Through Cloudflare. Quick, checked, and it hides the real address"
+      },
+      {
+       "icon": "route",
+       "title": "Gray: DNS only",
+       "text": "Straight there. Cloudflare only gives the address"
+      }
+     ],
+     "caption": "The cloud says which road the visitor takes."
+    },
+    {
+     "type": "p",
+     "text": "Only web traffic goes through the front desk. So mail lines (MX), and the address that your mail server uses, stay gray. TXT lines don’t have a cloud at all."
+    }
+   ],
+   "notes": "Orange means proxied. That's the word that they use. So the visitor goes through Cloudflare. It's quick, and it's checked, and nobody can see where the real website lives. Gray means D N S only. So Cloudflare just says, it's over there, and the visitor goes straight to it. And then there's no help, and no copy, and no checking. And normally, only web pages can go through the front desk. So the mail has to be gray. And it isn't only the M X line. It's also the line that it points to. If there's one that's called mail, leave it gray. And some other companies, like the one with the shop, will tell you, please keep us gray. So you read what they say. And you don't make it orange because it matches.",
+   "check": {
+    "q": "A line called “mail” is used by the mail server. Someone’s made it orange. What may happen?",
+    "options": [
+     "Mail stops working",
+     "It gets faster",
+     "Nothing at all"
+    ],
+    "answer": 0,
+    "why": "The front desk’s for web pages. Put it back to gray."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: A Client’s Clouds",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "✗ After a “tidy-up”\nA    larkcakes.example    gray\nA    mail    orange"
+    },
+    {
+     "type": "callout",
+     "text": "✓ Right\nA    larkcakes.example    orange\nCNAME    www    orange\nCNAME    shop    gray   (the shop company asked for it)\nA    mail    gray\nMX    @ → mail.larkcakes.example    (never orange)"
+    },
+    {
+     "type": "p",
+     "text": "With the website gray, there’s no protection and its real address shows. With the mail orange, no mail arrives."
+    }
+   ],
+   "notes": "So here's another client, Lark Cakes, and they've got their own mail server. And somebody's tidied the list. The website's gray, and the mail's orange. And it's just the wrong way round. The website's still there, and it looks fine. So nobody notices. But it's got no protection now. And anybody can look up the real address of the computer. And the mail doesn't come. And underneath, that's how it should be. The website's orange, and so's the w w w. The shop's gray, because it lives at another company, and they asked for it. And then there's the mail. Look, there are two lines. There's the A record that's called mail, and it's gray. And there's the M X, and that points to it, and it can't be orange at all. So when you read a list, you don't ask, does it match? You ask, is it a web page? And what did the other company say?",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Two More Words: Pages and Workers",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Pages",
+       "text": "Puts up a simple website, straight from files. No WordPress, and no separate host"
+      },
+      {
+       "title": "Workers",
+       "text": "Small programs that run at the front desk. “If they come from Canada, show this”"
+      },
+      {
+       "title": "What you do",
+       "text": "Know which one the client’s using, and who wrote it"
+      },
+      {
+       "title": "What you don’t do",
+       "text": "Delete one because nobody knows its name"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Cloudflare’s moving new projects to Workers, and Pages still works. So you’ll meet both."
+    }
+   ],
+   "notes": "And there are two more words in that menu. Pages is a way to put up a website, straight from files. So there isn't any WordPress, and there isn't another hosting company. The little menu page that you made in lesson two could live there. And Workers are small programs, and they run at the front desk. So a worker could say, if they're from Canada, show them this. Or it can be a whole website, with everything. Cloudflare wants new projects to use Workers now, and Pages still works, so you'll meet both. And what do you do with them? You know that they're there. You know who wrote each one, and what it's for. And you don't delete one, because nobody knows its name. Remember the script, in lesson two? It was the checkout.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "The Booking Tool",
+   "ask": "A booking tool says, “Add a CNAME called book, and keep it DNS only.” Your other lines are all orange. What do you do?",
+   "options": [
+    {
+     "text": "Make it orange. It’s safer",
+     "say": "And the booking tool can’t prove that it’s you, and the page doesn’t open."
+    },
+    {
+     "text": "Make it gray, and write down why",
+     "say": "They asked for it. And next year, somebody tidy will read your note.",
+     "ok": true
+    },
+    {
+     "text": "Make all of them gray, so they match",
+     "say": "And everybody can see where you live."
+    }
+   ],
+   "blocks": [],
+   "notes": "A booking tool says, add a C name that's called book, and keep it D N S only. And your other lines are all orange. So what do you do?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 4",
+   "title": "Round and Round",
+   "place": "Minnesota · Monday, June 14, 4:00 PM",
+   "art": {
+    "who": "coco",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The day before, the site had stopped for an hour. “It said ‘too many redirects’,” says Coco. “What’s a redirect?”"
+    },
+    {
+     "type": "p",
+     "text": "“Who changed something?” asks Sveta. Nobody says anything. “My cousin made it safer,” says Coco."
+    }
+   ],
+   "notes": "And there was another thing, and it was only the day before. The website stopped, for an hour. And it didn't say that it was broken. It said, too many redirects. And Coco says, what's a redirect? And Sveta says, it's when a door says, please use the other door. And this time, the other door said, please use the first one. So people were going round, and round, and round. And Sveta says, so who changed something? And nobody says anything. And then Coco says, well, my cousin made it safer. And Sveta says, how did he get in? And Mia writes that down, because it's a very good question. And she writes down the other thing, too. There are two doors. There's one at the front desk, and there's one at the back.",
+   "say": [
+    {
+     "who": "coco",
+     "text": "My cousin made it SAFER."
+    }
+   ],
+   "part": "Clue 3: Is the door locked?"
+  },
+  {
+   "layout": "content",
+   "title": "Two Roads, Two Locks",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "stack",
+     "items": [
+      {
+       "icon": "lock",
+       "title": "Full (strict)",
+       "text": "Both locked, and it checks who’s at the website’s door"
+      },
+      {
+       "icon": "shield",
+       "title": "Full",
+       "text": "Both locked. Nobody checks the name on the door"
+      },
+      {
+       "icon": "triangle-alert",
+       "title": "Flexible",
+       "text": "First road locked. The second one’s open"
+      }
+     ],
+     "caption": "The little padlock only shows you the first road."
+    },
+    {
+     "type": "p",
+     "text": "Road one: visitor to Cloudflare. Road two: Cloudflare to the website. Aim for Full (strict). The website needs its own valid certificate for it."
+    }
+   ],
+   "notes": "So there are two roads. There's one from the visitor to the front desk, and there's one from the front desk to the website. And both of them need a lock. And the browser only shows you a padlock for the first one. So look at the bottom one, Flexible. The first road's locked, and the visitor sees a padlock, and they feel safe. And the second road's wide open. So that isn't good for a shop, where people type in their address. Then there's Full. They're both locked, but nobody checks who's at the other end. And at the top, there's Full strict. They're both locked, and Cloudflare checks that it's really your website. That's the one that you want. And for that, the website needs a certificate of its own. The hosting company can usually do it, and Cloudflare can make one, too.",
+   "check": {
+    "q": "The padlock shows, and the mode’s Flexible. Is the customer’s address safe all the way?",
+    "options": [
+     "No, the second road isn’t locked",
+     "Yes, there’s a padlock",
+     "Only on a phone"
+    ],
+    "answer": 0,
+    "why": "The padlock only tells you about the road to the front desk."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Too Many Redirects",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "✗ Mode: Flexible\nVisitor → Cloudflare: https ✓\nCloudflare → website: http\nWebsite: “Please use https!” → back to the start\n… and again, and again"
+    },
+    {
+     "type": "callout",
+     "text": "✓ Mode: Full (strict)\nVisitor → Cloudflare: https ✓\nCloudflare → website: https ✓\nWebsite: “Come in.” → 200 OK"
+    },
+    {
+     "type": "p",
+     "text": "The fix: check that the website has a valid certificate, set Full (strict), then test in a private window."
+    }
+   ],
+   "notes": "So here's what the cousin did. He saw a switch, and he put it on Flexible, because it sounds nice. It sounds like yoga. And now look. The visitor comes in with a lock on. And then Cloudflare goes to the website without one. And the website's been told, never talk to anybody without a lock. So it says, please use the other door. And that goes all the way back to the visitor. And the visitor comes in again, with a lock on. And Cloudflare goes without one. And round they go. So the mistake isn't in the website. And it isn't in the browser. It's on the second road. And Sveta checks that the website's certificate is good. And she puts it on Full, strict. And then she looks in a private window. And the website says, come in.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Keeping the Wrong People Out",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Firewall rules (WAF)",
+       "text": "Stops requests that look like an attack"
+      },
+      {
+       "title": "Bot checks",
+       "text": "Is it a person? A small test"
+      },
+      {
+       "title": "Rate limiting",
+       "text": "“Not 500 tries a minute, thank you”"
+      },
+      {
+       "title": "Under Attack mode",
+       "text": "Checks everybody. Only for a real attack, then turn it off"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "“I’m blocked!” Ask for a screenshot, the time and the ID at the bottom of the page",
+      "Look for that ID in the security events. Which rule was it?",
+      "Show the developer. Let in that one thing. Don’t turn off all the protection"
+     ]
+    }
+   ],
+   "notes": "And then there's the safety. There's a firewall, and it stops things that look like an attack. There are checks, to see if you're a person. There's a limit, so that nobody can try five hundred passwords in a minute. And there's one that's called under attack mode. It checks everybody who comes, and it makes them wait. So that's for a real attack, and then you turn it off again. And sometimes, it stops a nice person. Mister Lund was blocked once, because his café shares its internet with a caravan park. So you ask him for a picture, and the time, and there's an I D at the bottom of the page. And you look for that I D, in the list of events. And it tells you which rule it was. So then you show Sveta, and you let in that one thing. You don't turn off the whole alarm because the cat set it off.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "It’s Going Round",
+   "ask": "“Too many redirects,” says the browser. It started after somebody changed the encryption mode to Flexible. What do you check first?",
+   "options": [
+    {
+     "text": "The price of the rolls",
+     "say": "We’ll get there. It’s the next clue but one."
+    },
+    {
+     "text": "The second road: does the website have a certificate, so the mode can go to Full (strict)?",
+     "say": "That’s where it’s going round.",
+     "ok": true
+    },
+    {
+     "text": "Everybody’s computer",
+     "say": "It isn’t the computers. They’re just dizzy."
+    }
+   ],
+   "blocks": [],
+   "notes": "The browser says, too many redirects. And it started after somebody changed the encryption mode to Flexible. So what do you check first?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 4",
+   "title": "The Blue Note",
+   "place": "Minnesota · Tuesday, June 15, 11:15 AM",
+   "art": {
+    "who": "bram",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“I gave him the login,” says Bram. “It was on the note.” There’s a new note. It’s blue."
+    },
+    {
+     "type": "p",
+     "text": "“Could you send it to me, too?” he asks Mia. “No, thank you,” says Mia. “Could you INVITE me?”"
+    }
+   ],
+   "notes": "So how did the cousin get in? Bram says, well, I gave him the login. It was on the note. And Mia says, we threw the note away! And he says, this is a new note. It's blue. And then he says, shall I read it to you? So that you can fix the price? And Mia says, no, thank you. And he's a bit surprised. And she says, could you invite me? It's the same as before. I get my own name, and you choose what I can touch. And if I leave, you take me off, and you don't have to change the note. And he thinks about it. And he says, so I don't need the note? And there's the sound of somebody putting something in the bin. And the lid closing.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Could you INVITE me?"
+    }
+   ],
+   "part": "Clue 4: Who’s got the keys?"
+  },
+  {
+   "layout": "content",
+   "title": "Ask to Be Invited",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "user-check",
+       "title": "Owner adds you",
+       "text": "As a member, by email"
+      },
+      {
+       "icon": "globe",
+       "title": "Only this website",
+       "text": "Not every one they have"
+      },
+      {
+       "icon": "key-round",
+       "title": "Small role",
+       "text": "Just what your job needs"
+      },
+      {
+       "icon": "shield-check",
+       "title": "Two-step",
+       "text": "On, before you start"
+      },
+      {
+       "icon": "log-out",
+       "title": "Finished?",
+       "text": "They take you off"
+      }
+     ],
+     "caption": "The owner does this part. You never see their password."
+    }
+   ],
+   "notes": "So you don't ask for a login. You ask to be invited. The owner goes into their account, and adds you as a member, with your email. And then they choose two things. Which website? Because some clients have got six, and you only need the one. And which role? So you tell them what you do, and they give you the smallest one that does it. Then you make your own password, and you turn on two-step login, and you do it before you touch anything. And when the job's finished, they take you off, and it's one click. And look at what never happened. Nobody told anybody a password.",
+   "check": {
+    "q": "A client wants to send you their Cloudflare password. What do you ask for?",
+    "options": [
+     "To be added as a member, with a small role",
+     "The password, but in two separate emails",
+     "A photo of the note"
+    ],
+    "answer": 0,
+    "why": "Your own name, your own two-step, and easy to take away."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Who Gets Which Role",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "✗ Before: 1 login on a blue note. 3 people. Role: everything"
+    },
+    {
+     "type": "callout",
+     "text": "✓ After\nBram     Super Administrator   owner, two-step on\nSveta    Administrator   DNS, encryption, rules\nMia      Cache Domain Purge   old copies, this site only\nCousin   not a member\nNew password for the old login. Blue note: in the bin"
+    },
+    {
+     "type": "p",
+     "text": "Mia asked for less than Bram offered. If she needs to change DNS in July, he can add that role then. The audit log shows who changed what, and when."
+    }
+   ],
+   "notes": "So here's who gets what. Bram's the super administrator. It's his account, and he can do everything, and his two-step's on. Sveta's an administrator, because she looks after the list, and the locks, and the rules. And Mia gets one that's called cache domain purge. It's only for this website. She can throw away old copies, and she can't break the mail. And Bram said, are you sure? You can have the big one. And she said, no, thank you. And that isn't being shy. It's because if something goes wrong with the mail, at three in the morning, it wasn't her. And if she needs more in July, he can give it to her in July. And the old password's changed, because it's been on a note. And the role names can change a little over the years. So read what each one does, before you choose it. And there's a log, and it shows who changed what.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Keys for Programs",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Plugins and tools want a way in, too. They don’t get a login. They get a token."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "A good token",
+       "text": "One job, one website, and an end date. Named: “WP cache, June 2027”"
+      },
+      {
+       "title": "A bad one",
+       "text": "The global key. It can do everything that you can"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Put it straight into the tool. Never in an email, a chat or a page’s code",
+      "Did somebody see it? Delete it, make a new one, and put that in"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "You’ll meet tokens again in lesson 8. They’re keys, and they don’t ask who’s holding them."
+    }
+   ],
+   "notes": "And people aren't the only ones who need a key. There's a WordPress plugin that clears the copy for you, every time you save. And it has to get in. So you give it a token. That's a key for a program. And you make it small. It can do one job, on one website, and it ends on a date. And you give it a name, so that in a year, somebody knows what it's for. And there's another one, and it's called the global key. And that can do everything. So you don't give that to a plugin. And where do you put a token? Straight into the tool. It isn't for emails, and it isn't for the chat. And if somebody's seen it, you don't hope. You delete it, and you make a new one. It takes two minutes. A token doesn't ask who's holding it.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Just for the Weekend",
+   "ask": "Sveta’s away. Her friend will help on Saturday. “Send him my login,” she says. What do you suggest?",
+   "options": [
+    {
+     "text": "“I’ll text it to him”",
+     "say": "And it’s in his phone for ever. And in yours."
+    },
+    {
+     "text": "“Bram can invite him, for this one website, and take him off on Monday”",
+     "say": "His own name, a small key, and an end. It’s May all over again.",
+     "ok": true
+    },
+    {
+     "text": "“Let’s give him the blue note”",
+     "say": "It’s in the bin. And it’s got yolk on it."
+    }
+   ],
+   "blocks": [],
+   "notes": "Sveta's away, and her friend's going to help on Saturday. Send him my login, she says. So what do you suggest?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 4",
+   "title": "In a Private Window",
+   "place": "Manila · Wednesday, June 16, 12:20 AM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia’s logged in to WordPress. So’s Coco. They both see $21. Bram and Mr. Lund aren’t logged in."
+    },
+    {
+     "type": "p",
+     "text": "Mia opens a private window. Nobody knows her in there. She loads the page. And it says $18."
+    }
+   ],
+   "notes": "And it's after midnight for Mia, and she's making a list. Who sees twenty-one? Mia does. Coco does. And who sees eighteen? There's Bram, on his phone. And there's Mister Lund. And it isn't where they live, because Bram and Coco are in the same kitchen. So what's different? And she looks at the top of her own screen. There's a little black bar, and it says, hello, Mia. She's logged in. And so's Coco, all day long. And Bram's phone isn't. So she opens a private window, and it doesn't know who she is. And she loads the page, like a stranger. And it says eighteen. And she looks at one window, and she looks at the other. She's got both of them now. It's the same page, and the same minute, and the same person. And she's right twice.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Now I’VE got both of them."
+    }
+   ],
+   "part": "Clue 5: Where’s the other one?"
+  },
+  {
+   "layout": "content",
+   "title": "A Cache Is a Copy",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "cycle",
+     "items": [
+      {
+       "icon": "user",
+       "title": "First visitor",
+       "text": "Asks for a page"
+      },
+      {
+       "icon": "hard-drive",
+       "title": "The website",
+       "text": "Makes it, slowly"
+      },
+      {
+       "icon": "save",
+       "title": "Cloudflare",
+       "text": "Keeps a copy, for a set time"
+      },
+      {
+       "icon": "zap",
+       "title": "Next visitor",
+       "text": "Gets the copy, at once"
+      }
+     ],
+     "caption": "The next time, it doesn’t have to ask."
+    },
+    {
+     "type": "p",
+     "text": "By default, Cloudflare keeps things like pictures and styles, and not the page itself. To keep pages, somebody has to make a cache rule."
+    }
+   ],
+   "notes": "So here's how the front desk is so quick. Somebody asks for a page. And it goes and gets it from the website, and that's slow. And before it gives it to them, it makes a copy. And the next person gets the copy, and it's there at once. The website doesn't even know that they came. That copy's called a cache. And it keeps it for a set time. An hour, or a day. And normally, it only does that with pictures, and styles, and things like that. It doesn't keep the page itself, unless somebody tells it to. And somebody did. When they were on television, Sveta made a rule. Keep the pages for a day. But if they're logged in, let them through to the real one.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Never Keep a Copy of These",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Basket and checkout",
+       "text": "Everybody’s is different"
+      },
+      {
+       "title": "My account",
+       "text": "You don’t want to see Mr. Lund’s address"
+      },
+      {
+       "title": "Anything after a login",
+       "text": "It’s only for that person"
+      },
+      {
+       "title": "The WordPress admin",
+       "text": "You’d be changing an old page. We’ve done that"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Somebody sees somebody else’s name or order? That’s urgent. Tell the developer now, stop that cache rule, purge, and write down the time."
+    }
+   ],
+   "notes": "And there are some pages that you must never keep. The basket's one, because everybody's is different. And the checkout. And my account. Because imagine it. Mister Lund looks at his account, and the front desk makes a copy. And the next person says, my account, please. And they get Mister Lund's. His address, and his orders, and all those rolls. That really does happen, when somebody makes a rule that's too big. So if a customer ever says, I can see somebody else's name, you stop what you're doing. That's the most urgent sentence in this lesson. You call Sveta. She turns that rule off, and purges the copies. And you write down when it was, because Bram may have to tell people.",
+   "check": {
+    "q": "A customer says, “It says ‘Hello, Anna’. I’m not Anna.” How urgent is it?",
+    "options": [
+     "Very. Call the developer now",
+     "It’s funny. Tell her next week",
+     "Ask her to log in as Anna"
+    ],
+    "answer": 0,
+    "why": "Private pages are being kept and shared."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Prove It, Then Purge It",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "9:00 AM   Price saved. Logged in: $21 ✓\n11:20 AM   Private window: $18 ✗\n        cf-cache-status: HIT     age: 54000\n        → a copy, 15 hours old"
+    },
+    {
+     "type": "callout",
+     "text": "11:25   Purge by URL: nightowl.example/rolls\n11:26   Private window: $21 ✓   cf-cache-status: MISS\n11:27   Again: $21 ✓   HIT"
+    },
+    {
+     "type": "list",
+     "items": [
+      "HIT: you got a copy. MISS: it had to ask. DYNAMIC: it doesn’t keep that one",
+      "Inspect → Network → click the page → Headers"
+     ]
+    }
+   ],
+   "notes": "So first, you prove it. And then you fix it. She opens inspect, and she goes to network, and she clicks on the page, and there's a list of notes that came with it. They're called headers. And one of them says, cache status, hit. And hit means, you got a copy. And there's another one, and it's the age, in seconds. It's fifty-four thousand. So that's fifteen hours. It was made last night, before she'd touched the price, and the rule says, keep it for a whole day. So she doesn't change the price again. There's nothing wrong with the price. She purges that one page. That means, throw the copy away. And then she looks again. Twenty-one. And it says miss, because there wasn't a copy, so it had to go and ask. And then she looks once more, and it says hit. It's got a new copy, and it's the right one. And it took her two minutes.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Purge Small",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "One page",
+       "text": "Purge by URL. Your normal choice"
+      },
+      {
+       "title": "Everything",
+       "text": "The whole site’s slow until it’s all been copied again. Not at the busy time"
+      },
+      {
+       "title": "And the browser?",
+       "text": "It keeps copies, too. A purge can’t reach into a customer’s phone"
+      },
+      {
+       "title": "A picture or style that won’t change",
+       "text": "Give the new file a new name: roll-june.jpg"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Changed the price? Purge the product page, the home page and any list that shows it",
+      "Every week? Ask for a plugin that purges on save"
+     ]
+    }
+   ],
+   "notes": "And when you purge, purge small. You can do one page, by its address. That's your normal choice. And there's a big button, and it says, purge everything. And it works. But then every copy's gone, and everybody has to wait for the real website, all at the same time. So don't do it at eight in the morning, with a queue outside. And think about where else the price shows. It's on the page with the rolls. It's on the home page, too. So that's two pages. And there's one more copy, and it's sneaky. Your browser keeps things as well. And you can't purge Mister Lund's phone. So if a picture won't change, you give the new one a new name. Then it isn't the old one any more, and everybody has to ask for it. And if you do this every week, get the plugin to do it.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: After Every Change",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "CHANGE CHECK        Page: ____    Date, time: ____\nWhat changed:  OLD ____   NEW ____\nWhere else does it show? ____, ____, ____\n[ ] Saved, and right when I’m logged in\n[ ] Private window: right?   Cache: HIT / MISS / DYNAMIC\n[ ] Purged, only these addresses: ____\n[ ] Private window again, and on a phone\n[ ] At checkout, the price is the same\nTold: ____    Note: “Old page? Close it, and open it again.”"
+    },
+    {
+     "type": "callout",
+     "text": "The second tick’s the one that matters. Look as a stranger, every time."
+    }
+   ],
+   "notes": "And here's one to use tomorrow. It's for every change that a customer can see. What was it, and what is it now? Where else does it show? You learned that one in lesson three. Then you look at it, logged in. And then you look at it as a stranger, in a private window. And that's the line that matters most. Because you're the only person in the world who sees the website the way that you do. Everybody else is a stranger. Then you purge, and you write down which pages. And you look again, and on a phone. And for a price, you go all the way to the checkout, and you see if it's the same. And then you tell somebody, and you put in a little line for the customers. If you see the old page, close it, and open it again.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "It’s Still the Old Photo",
+   "ask": "You’ve changed the photo of the rolls, and purged the page. A customer still sees the old photo. The new file’s got the same name. What’s the best fix?",
+   "options": [
+    {
+     "text": "Purge everything, five times",
+     "say": "You can’t purge her phone. It’s in her bag."
+    },
+    {
+     "text": "Upload it again with a new name, and use that one on the page",
+     "say": "Her phone hasn’t got that one. So it has to ask.",
+     "ok": true
+    },
+    {
+     "text": "Ask her to buy a new phone",
+     "say": "She only wanted a roll."
+    }
+   ],
+   "blocks": [],
+   "notes": "You've changed the photo, and you've purged the page. And a customer still sees the old one. And the new file's got the same name as the old one. So what's the best fix?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "What Mia did, and your turn",
+   "title": "Tell Them They’re Both Right",
+   "ask": "It’s fixed. Write to Bram. Say why: visitors were getting a saved COPY of the page, with the old price, and people who were logged in saw the real one. Say what you did: you cleared that one page. Say what to do for the people who saw $18: suggest that you keep that price for anyone who ordered before it was fixed. And say how you’ll check next time: in a PRIVATE window. Turn all four lights green.",
+   "to": "Bram",
+   "start": "Hi Bram, ",
+   "checks": [
+    {
+     "label": "Why there were two prices",
+     "any": "(copy|cache|saved version)"
+    },
+    {
+     "label": "What you did",
+     "any": "(clear|purge|threw away|thrown away|delet|remov)"
+    },
+    {
+     "label": "What to do for people who saw $18",
+     "any": "(\\$? ?18|old price|eighteen)[\\s\\S]*(honou?r|keep|refund|give|difference|charge|order)|(honou?r|keep|refund|give|difference)[\\s\\S]*(\\$? ?18|old price|eighteen)"
+    },
+    {
+     "label": "How you’ll check next time",
+     "any": "(private|incognito|logged out|log out|stranger)"
+    }
+   ],
+   "model": "We were both right. Cloudflare keeps a copy of our pages, so they’re quick. Coco and I were logged in, so we saw the real page, with $21. You and Mr. Lund got the copy from before the change, with $18. I’ve cleared that page and the home page, and everybody sees $21 now. Seven people ordered while it said $18. I’d suggest that we keep the old price for them, and give back the difference. Is that OK? From now on, I’ll check every price in a private window, like a customer, before I tell you that it’s done.",
+   "blocks": [],
+   "notes": "Now it's your turn. Write to Bram. Tell him why there were two prices, in plain words. Tell him what you did. And then there are the people who saw eighteen, and were asked for twenty-one. What would be fair? And tell him how you'll check, next time. Nothing that you type here is sent or saved."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 4",
+   "title": "The Answer",
+   "place": "Minnesota · Tuesday, June 15, 11:30 AM",
+   "art": {
+    "who": "coco",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "There were two pages. One was the real one, at the website. And one was a copy, at the front desk. It was made before the price changed."
+    },
+    {
+     "type": "p",
+     "text": "If you were logged in, you got the real one. If you weren’t, you got the copy. So everybody was right."
+    }
+   ],
+   "notes": "So here's the answer. There were two of them. There was the real page, at the website, and it said twenty-one. And there was a copy, at the front desk, and it was from before. And Sveta's rule said, if they're logged in, take them to the real one. And if they aren't, give them the copy. So Mia and Coco got the real one. And Bram and Mister Lund got the copy. And all four of them told the truth. And Mia purged it, and Bram pressed the button again, on his phone, and it said twenty-one. And he said, so who was right? And she said, you were. And he said, good. And she said, and so was I. And seven people had seen eighteen. So Bram gave them all eighteen. And one of them wrote back, and she said, I didn't even notice. But thank you. I'll be back on Saturday.",
+   "say": [
+    {
+     "who": "coco",
+     "text": "So EVERYBODY was right?"
+    }
+   ]
+  },
+  {
+   "layout": "content",
+   "title": "Strange? Check in This Order",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "stack",
+     "items": [
+      {
+       "icon": "user",
+       "title": "Who sees it?",
+       "text": "Logged in, or a stranger?"
+      },
+      {
+       "icon": "save",
+       "title": "Is it a copy?",
+       "text": "HIT, age, private window"
+      },
+      {
+       "icon": "route",
+       "title": "Which road?",
+       "text": "Orange or gray? Which mode?"
+      },
+      {
+       "icon": "wrench",
+       "title": "Then the page",
+       "text": "Only now do you change anything"
+      }
+     ],
+     "caption": "Ask “Who sees it?” before you ask “What’s broken?”"
+    }
+   ],
+   "notes": "So this is the last thing. When a website's strange, don't start by changing it. Ask, who sees it? Is it everybody, or is it only some of them? Are they logged in, or are they strangers? And then, is it a copy? Look at the note, and it'll tell you. And then, which road did it take? Was it orange, or gray? Is the lock right? And only then do you touch the page. Because if Mia had gone back and changed the price again, it would've been right again. And it would still have said eighteen. And when two people tell you two different things, don't ask which one's wrong. Ask how they could both be right. It works with websites. And it works with nearly everybody.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Checking only when you’re logged in",
+       "text": "Use a private window, like a customer"
+      },
+      {
+       "title": "“Purge everything” for one price",
+       "text": "Purge the two pages that show it"
+      },
+      {
+       "title": "Making every cloud orange",
+       "text": "Mail and some other tools stay gray"
+      },
+      {
+       "title": "Flexible, because it’s easy",
+       "text": "Full (strict), with a real certificate"
+      },
+      {
+       "title": "Turning off the firewall for one person",
+       "text": "Find the rule, and let in that one thing"
+      },
+      {
+       "title": "Leaving Under Attack or Development mode on",
+       "text": "Put a time in your calendar to check it"
+      }
+     ]
+    }
+   ],
+   "notes": "These are the mistakes that people really make. They check it when they're logged in, and it's lovely, and they tell the client that it's done. So look as a stranger. They purge everything, for one price. They make all of the clouds orange, and the mail stops. They choose Flexible, because then the red warning goes away. And the warning was right. They turn off the whole firewall, because one person couldn't get in. And they leave a switch on. There's one called development mode, and it skips the copies for a few hours, while you work. And there's under attack mode, and that one stays on until you turn it off. And every customer has to wait at the door, for weeks. And nobody tells you. They just go and buy their bread somewhere else.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "45 to 60 minutes, free. Part A needs no account. Part B needs a free Cloudflare account. No card, and no domain."
+    },
+    {
+     "type": "list",
+     "items": [
+      "A. Open three sites that you know. Inspect, Network, reload. Find cf-cache-status on a page and a picture. Not there? Then they may not use Cloudflare",
+      "Make a small table: site, file, status, age, what it means",
+      "B. Rename your lesson 2 page to index.html. Upload its folder as a static site (Workers or Pages)",
+      "Open the link on your phone. Change a price, upload it again, and check in a private window",
+      "Turn on two-step login. Look at the list of member roles, but don’t add anybody"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check yourself: a live link, a table with a HIT and a MISS or DYNAMIC, and one filled-in Change Check."
+    }
+   ],
+   "notes": "Now do it for real. There are two parts. The first one doesn't need an account. Open three websites that you know, and look at the notes that come with the page. Find the cache status. Is it a hit? Is it dynamic? And how old is it? If there isn't one, then they may not use Cloudflare, and that's an answer, too. Put it all in a little table. And then there's the second part, and that one's fun. Take the menu that you made in lesson two, and call it index dot H T M L, and put it in a folder. Then make a free Cloudflare account, and upload the folder, as a simple static website. And it gives you a link. And it's live. It's on the real internet. So send it to your mother. Then change a price, and upload it again, and look at it like a stranger. And fill in one change check. So now you've got a link that works, and a table, and a check. And you can show all three to a client.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Cloudflare stands in front. The website still lives at its host",
+      "Before you switch name servers, count the DNS lines, old and new",
+      "Orange goes through Cloudflare. Mail stays gray",
+      "Use Full (strict). “Too many redirects” often means Flexible",
+      "Ask to be invited, with a small role. Programs get a small token",
+      "Two people see two things? Look for a copy: private window, HIT, age",
+      "Purge the pages that changed, and check them like a stranger"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. Cloudflare stands in front. The website still lives at its host. Before you switch name servers, count the DNS lines, old and new. Orange goes through Cloudflare. Mail stays gray. Use Full (strict). “Too many redirects” often means Flexible. Ask to be invited, with a small role. Programs get a small token. Two people see two things? Look for a copy: private window, HIT, age. Purge the pages that changed, and check them like a stranger.",
+   "kicker": "Wrap-Up"
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "web-tech-04-cloudflare",
+    "title": "Look After Night Owl’s Front Desk",
+    "note": "7 graded tasks"
+   },
+   "title": "Practical: Look After Night Owl’s Front Desk",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At Night Owl Bakery, a practice company, you’ll do 7 graded tasks:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Set the clouds, the lock and the keys",
+      "Find an old copy, and prove it",
+      "Purge the right pages, and tell the customers"
+     ]
+    }
+   ],
+   "notes": "Your turn. In the Skills Lab, you're looking after Cloudflare for Night Owl. You'll set the clouds. You'll stop a page that's going round and round. You'll read the notes, and find an old copy. And you'll write to a customer. It's all made up, so nobody's mail will stop.",
+   "part": "Practicals and Knowledge Check"
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for Web & Tech Tools 4: Cloudflare Without Fear. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 4",
+   "title": "Final-REALLY",
+   "place": "Manila · Monday, June 28, 9:00 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Bram wants one small change on the website. So Mia opens the folder with the website’s files."
+    },
+    {
+     "type": "p",
+     "text": "There’s a “final”. There’s a “final2”. And there’s a “final-REALLY”. And nobody knows which one’s live."
+    }
+   ],
+   "notes": "Well done. And so the price is right, and the lock's right, and there aren't any notes by the till. And two weeks later, Bram's decided something. They're going to close on Wednesdays. Everybody needs to sleep. So it's one small change. And Mia opens the folder with the website's files in it, and she's going to find the right one. And there's one that's called home, final. And there's one that's called home, final two. And there's home, final, really. And she says, Bram? Which one's live? And he says, the last one. And she says, the last one that somebody made, or the last one in the list? And there's a long silence. And something beeps. And Coco says, I've got one on my computer, if that helps. So which one's the real one? And how do you make sure that there's only ever one? That's GitHub. And that's the next lesson.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Which one’s LIVE?"
+    }
+   ]
+  }
+ ]
+}

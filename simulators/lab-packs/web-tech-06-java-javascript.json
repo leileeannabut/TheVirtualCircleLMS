@@ -1,0 +1,244 @@
+{
+ "title": "The Button That Can’t Add",
+ "skill": "Telling Java from JavaScript, reading code, testing, and reporting bugs",
+ "minutes": 20,
+ "brief": "You’re the VA for Night Owl Bakery. There’s a new button on the order page, and Mr. Lund has 21 cakes. Sveta’s the developer. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Java or JavaScript?",
+   "prompt": "Five things from five clients. Which language is it?",
+   "points": 14,
+   "buckets": [
+    "JavaScript",
+    "Java"
+   ],
+   "items": [
+    {
+     "text": "A file called checkout.js",
+     "bucket": 0,
+     "why": "The name ends in .js."
+    },
+    {
+     "text": "A line that says System.out.println(\"Hello\");",
+     "bucket": 1,
+     "why": "That’s how Java prints."
+    },
+    {
+     "text": "The code that opens a menu on a web page",
+     "bucket": 0,
+     "why": "It runs in the browser."
+    },
+    {
+     "text": "A file that starts with “public class Invoice”",
+     "bucket": 1,
+     "why": "That’s a Java file."
+    },
+    {
+     "text": "A line that says console.log(total);",
+     "bucket": 0,
+     "why": "It writes to the browser’s console."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "What does it give?",
+   "prompt": "Read the code, and work out each answer. Type just the answer.",
+   "points": 16,
+   "source": {
+    "title": "order.js",
+    "text": "function total(price, count) {\n  return price * count;\n}\n\nA:  total(5, 4)\nB:  \"2\" + 1\nC:  Number(\"2\") + 1\nD:  Number(\"two\") + 1"
+   },
+   "fields": [
+    {
+     "label": "A gives…",
+     "kind": "number",
+     "accept": [
+      "20"
+     ],
+     "why": "5 times 4."
+    },
+    {
+     "label": "B gives…",
+     "kind": "text",
+     "accept": [
+      "21",
+      "\"21\"",
+      "“21”"
+     ],
+     "why": "The 2 is in quotes, so the 1’s stuck on the end."
+    },
+    {
+     "label": "C gives…",
+     "kind": "number",
+     "accept": [
+      "3",
+      "three"
+     ],
+     "why": "Number() reads the 2 as a number."
+    },
+    {
+     "label": "D gives…",
+     "kind": "text",
+     "accept": [
+      "NaN",
+      "nan",
+      "not a number"
+     ],
+     "why": "“two” can’t be read as a number."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Find the bug",
+   "prompt": "A customer says that the button’s wrong. Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Ask exactly what the customer did",
+    "Do the same steps yourself",
+    "Open the console, and do them again",
+    "Write down what you expected, and what you got",
+    "Send the report to the developer",
+    "Test it again after the fix, with strange cases too"
+   ],
+   "why": "Their steps first. And your test is the last thing, and not the developer’s word."
+  },
+  {
+   "type": "choose",
+   "title": "The best test plan",
+   "prompt": "Sveta’s fixed the button. You’ve got ten minutes. What do you test?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Press it from an empty box, ten times.",
+     "best": false,
+     "feedback": "That’s how it was missed the first time."
+    },
+    {
+     "text": "Empty, then 2, then 9, then 12 and 13, then the word “two”, and once on a phone. Write what you expect first.",
+     "best": true,
+     "feedback": "It has the old bug, the edges and some nonsense."
+    },
+    {
+     "text": "Ask Sveta if it works.",
+     "best": false,
+     "feedback": "She’ll say yes. She said yes last time."
+    },
+    {
+     "text": "Order 21 cakes, to be sure.",
+     "best": false,
+     "feedback": "Coco’s got a rolling pin."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check this bug report",
+   "prompt": "Coco wrote a report. Mark every line that needs to be better.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Title: “It’s broken”",
+     "bad": true,
+     "why": "Say what’s wrong, and where."
+    },
+    {
+     "text": "Page: the full address of the order page",
+     "bad": false,
+     "why": "She can open it in one click."
+    },
+    {
+     "text": "Steps: “I did the usual thing”",
+     "bad": true,
+     "why": "Write each step, from an empty page."
+    },
+    {
+     "text": "Expected 3, got 21",
+     "bad": false,
+     "why": "That’s the bug, in four words."
+    },
+    {
+     "text": "Picture: shows a customer’s name, address and phone number",
+     "bad": true,
+     "why": "Hide private details, or use a made-up order."
+    },
+    {
+     "text": "Console: nothing red",
+     "bad": false,
+     "why": "It’s useful, even when it’s nothing."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Say it in plain words",
+   "prompt": "Match each word to what it means.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Variable",
+     "right": "A jar with a label"
+    },
+    {
+     "left": "Function",
+     "right": "A recipe with a name"
+    },
+    {
+     "left": "Event",
+     "right": "Something happens, like a click"
+    },
+    {
+     "left": "Console",
+     "right": "The place where the page complains"
+    },
+    {
+     "left": "null",
+     "right": "“I looked, and there’s nothing there”"
+    }
+   ],
+   "why": "You can read most small pieces of code with these five."
+  },
+  {
+   "type": "write",
+   "title": "Report the cart",
+   "prompt": "On the cart page, you had 4 loaves. You pressed “+1”, and it said 41. There’s nothing red in the console. Write the report to Sveta: the steps, what you expected and got, what the console said, and how bad it is.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Gives the steps",
+     "points": 6,
+     "keywords": [
+      "cart",
+      "4",
+      "press",
+      "+1"
+     ]
+    },
+    {
+     "criterion": "Says what you expected, and what you got",
+     "points": 8,
+     "keywords": [
+      "expected",
+      "5",
+      "41"
+     ]
+    },
+    {
+     "criterion": "Says what the console showed, and how bad it is",
+     "points": 6,
+     "keywords": [
+      "console",
+      "customer",
+      "wrong order",
+      "nothing red"
+     ]
+    }
+   ],
+   "model": "Hello Sveta, there’s a problem on the cart page. I had 4 loaves in the cart, and I pressed “+1”. I expected 5, and I got 41. It happened five times out of five, in Chrome and on my phone. There’s nothing red in the console. It’s quite bad, because a customer could send a wrong order and not see it. I think that the 4 is being read as text. Could you look at it today? Mia"
+  }
+ ],
+ "lesson": "web-tech-06-java-javascript",
+ "pass": 80
+}

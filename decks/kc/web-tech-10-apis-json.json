@@ -1,0 +1,149 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "id": "q1",
+   "q": "An answer says 200 OK. Inside, it says \"status\": \"rejected\". What happened?",
+   "options": [
+    "It worked, because 200 always means that the job’s been done",
+    "The key was wrong",
+    "It arrived, and the answer’s no",
+    "Their server broke while it was reading the letter"
+   ],
+   "answer": 2,
+   "why": "The code’s about the letter. The body has the real answer."
+  },
+  {
+   "id": "q2",
+   "q": "In { \"items\": [ {\"name\": \"Rye\"}, {\"name\": \"Roll\"} ] }, what’s items[1].name?",
+   "options": [
+    "Roll",
+    "Rye",
+    "items",
+    "There’s nothing there, because the list only has one thing"
+   ],
+   "answer": 0,
+   "why": "Lists start at 0, so [1] is the second one."
+  },
+  {
+   "id": "q3",
+   "q": "You get 401. Yesterday, the same request worked. What do you check first?",
+   "options": [
+    "The address, because something has moved to another place",
+    "If the key’s allowed to do this",
+    "If there are too many requests in each minute",
+    "The key: is it still good, and copied whole?"
+   ],
+   "answer": 3,
+   "why": "401 means that they don’t know who you are."
+  },
+  {
+   "id": "q4",
+   "q": "A key can read orders, but it gets 403 when it tries to refund one. What do you do?",
+   "options": [
+    "Make a new key with the same access, and try again",
+    "Ask the owner if this tool should be able to refund",
+    "Send it again, every few seconds, until it goes through",
+    "Use the owner’s own login, because that can do everything"
+   ],
+   "answer": 1,
+   "why": "403: we know you, and you’re not allowed. Somebody decided that."
+  },
+  {
+   "id": "q5",
+   "q": "You POST a new invoice, and the screen freezes. What’s safest?",
+   "options": [
+    "POST it again, because the first one clearly didn’t work",
+    "GET the invoices, and see if it’s there",
+    "DELETE the last invoice, and start again",
+    "Wait for a day, and see if the customer gets one or two"
+   ],
+   "answer": 1,
+   "why": "It may have worked. Only the answer was lost."
+  },
+  {
+   "id": "q6",
+   "q": "Every report you pull shows exactly 100 orders. What’s most likely?",
+   "options": [
+    "The shop really does sell 100 things every month",
+    "The key’s only allowed to see a hundred customers",
+    "The API’s broken, and it should be giving you a 500",
+    "You’re only getting the first page"
+   ],
+   "answer": 3,
+   "why": "Look for a total, or a next page, and keep asking."
+  },
+  {
+   "id": "q7",
+   "q": "The limit’s 60 requests a minute. You need to send 300. What’s a good plan?",
+   "options": [
+    "Send them over six minutes, and note the last one",
+    "Send all 300 at once, and then send the failed ones again",
+    "Use five keys at the same time, so that it goes faster",
+    "Send 60, and tell the client that it’s all been done"
+   ],
+   "answer": 0,
+   "why": "300 ÷ 60 is 5 minutes at least. A bit slower is safer."
+  },
+  {
+   "id": "q8",
+   "q": "Which one’s JSON that a computer can read?",
+   "options": [
+    "{ 'boxes': 2, 'gift': false }",
+    "{ \"boxes\": 2, \"gift\": false, }",
+    "{ \"boxes\": 2, \"gift\": false }",
+    "{ boxes = 2; gift = false; and \"note\" }"
+   ],
+   "answer": 2,
+   "why": "Double quotes, colons, and no comma at the end."
+  },
+  {
+   "id": "q9",
+   "q": "The docs say \"zip\" is text. You send \"zip\": 02134, with no quotes. What’s wrong?",
+   "options": [
+    "Nothing, because a zip code is always a number",
+    "The name should be written with a capital letter",
+    "It should be sent in the address, and not in the body",
+    "It needs quotes, or the 0 at the front breaks it"
+   ],
+   "answer": 3,
+   "why": "A zip code’s a label, and not a sum. JSON numbers can’t start with a 0."
+  },
+  {
+   "id": "q10",
+   "q": "The same webhook arrives twice, with the same event_id. What should happen?",
+   "options": [
+    "It’s only dealt with once",
+    "Both are dealt with, because both of them are real",
+    "The second one should get a 500, so they stop sending it",
+    "Somebody should delete the first one, and keep the second"
+   ],
+   "answer": 0,
+   "why": "Webhooks can repeat. Keep a list of the IDs that you’ve seen."
+  },
+  {
+   "id": "q11",
+   "q": "Coco wants to rename the “email” box on a form. What do you ask first?",
+   "options": [
+    "“Can we make it shorter than that?”",
+    "“Will it still look nice on a phone?”",
+    "“Who else reads that box?”",
+    "“Can you do it at night, when nobody’s looking at the website?”"
+   ],
+   "answer": 2,
+   "why": "Programs look for the exact name. Change what people see, and keep the field."
+  },
+  {
+   "id": "q12",
+   "q": "Which line’s the most useful in a note to API support?",
+   "options": [
+    "“It’s very urgent, and our customers are all upset”",
+    "A booking that worked, and one that didn’t",
+    "A photo of the screen, with the key in the corner",
+    "“It’s been broken for a while, and we’ve tried everything”"
+   ],
+   "answer": 1,
+   "why": "They can put the two side by side. Take the key out first."
+  }
+ ]
+}

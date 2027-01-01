@@ -1,0 +1,254 @@
+{
+ "title": "Forty-Five Days on Millrace Road",
+ "skill": "Files, trackers, chasing, changes, and the last week before closing",
+ "minutes": 25,
+ "brief": "You’re the transaction coordinator for Quill & Bray Homes in Kentucky. Marisa’s the agent for the buyer, Ms. Nasser. The house is 7 Millrace Road, and it closes on Friday, June 18. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Where does it go?",
+   "prompt": "Five papers have come in. Which folder does each one go in?",
+   "points": 14,
+   "buckets": [
+    "01 Contract and addenda",
+    "03 Inspection and repairs",
+    "04 Loan and appraisal"
+   ],
+   "items": [
+    {
+     "text": "A signed page that says that the seller stays for two more days",
+     "bucket": 0,
+     "why": "It changes the contract, so it lives with the contract."
+    },
+    {
+     "text": "The report about the raccoon",
+     "bucket": 1,
+     "why": "It’s what the inspector found."
+    },
+    {
+     "text": "The appraiser’s value: $366,000",
+     "bucket": 2,
+     "why": "The lender needs it for the loan."
+    },
+    {
+     "text": "The receipt for the repaired outlet",
+     "bucket": 1,
+     "why": "It proves that the repair was done."
+    },
+    {
+     "text": "A signed page that moves the closing date",
+     "bucket": 0,
+     "why": "It’s an addendum. And it touches nearly every row."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "A boring page",
+   "prompt": "Read the addendum, and answer the questions.",
+   "points": 16,
+   "source": {
+    "title": "Addendum 3 · 7 Millrace Road",
+    "text": "Dated June 8. Signed by all parties.\n1. Closing is moved from June 18 to Tuesday, June 22.\n2. Seller may remain in possession until 12:00 noon on the second day after closing.\n3. Seller gives buyer an additional credit of $600. This is added to the $2,400 credit in Addendum 1.\n4. The washing machine doesn’t stay."
+   },
+   "fields": [
+    {
+     "label": "What’s the new closing date?",
+     "kind": "text",
+     "accept": [
+      "June 22",
+      "Tuesday, June 22",
+      "Tuesday June 22",
+      "6/22"
+     ],
+     "why": "It’s four days later than before."
+    },
+    {
+     "label": "On which date does the seller have to be out?",
+     "kind": "text",
+     "accept": [
+      "June 24",
+      "Thursday, June 24",
+      "Thursday June 24",
+      "6/24",
+      "June 24, noon",
+      "June 24 at noon",
+      "Thursday, June 24, noon"
+     ],
+     "why": "The 23rd’s the first day after, and the 24th’s the second."
+    },
+    {
+     "label": "What’s the total credit now?",
+     "kind": "money",
+     "accept": [
+      "3000",
+      "3,000",
+      "$3,000"
+     ],
+     "why": "2,400 + 600."
+    },
+    {
+     "label": "What does the buyer need to buy?",
+     "kind": "text",
+     "accept": [
+      "washing machine",
+      "a washing machine",
+      "washer",
+      "a washer",
+      "new washing machine"
+     ],
+     "why": "Tell her in plain words, and she’s got two weeks to find one."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Something’s changed",
+   "prompt": "An addendum arrives at 9:00 AM. Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Check that everybody’s signed every page",
+    "Read it, and write one plain sentence about it",
+    "Save it in folder 01, with its number and date",
+    "Change every row of the tracker that it touches",
+    "Tell the lender, the title company and the client what it means",
+    "Put a note in the Friday update: what’s changed"
+   ],
+   "why": "If you can’t write the sentence, you haven’t read it yet."
+  },
+  {
+   "type": "choose",
+   "title": "Who do you call?",
+   "prompt": "The lender says, “We can’t approve it without the insurance.” The insurance company says, “We need the year of the roof.” The inspector’s report says, “Roof: 2016.” What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Call the lender, and ask for more time.",
+     "best": false,
+     "feedback": "You don’t need it. You’ve got the answer."
+    },
+    {
+     "text": "Write “waiting for insurance” on the tracker.",
+     "best": false,
+     "feedback": "It’s true, and nothing moves."
+    },
+    {
+     "text": "Send the insurance company that page of the report now, if Ms. Nasser’s okay with it, and ask when the policy will be ready.",
+     "best": true,
+     "feedback": "You found who’s stuck, and you gave them what they need."
+    },
+    {
+     "text": "Ask Ms. Nasser to find another insurance company.",
+     "best": false,
+     "feedback": "This one only needs a year."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the tracker",
+   "prompt": "It’s Monday, June 14. Closing’s on Friday. Mark every line that’s a problem.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Loan approval: done May 25, letter in folder 04",
+     "bad": false,
+     "why": "It’s finished, and you can prove it."
+    },
+    {
+     "text": "Insurance: in progress",
+     "bad": true,
+     "why": "Who’s got it, and what do they need? It’s four days."
+    },
+    {
+     "text": "Keys: closing day",
+     "bad": true,
+     "why": "The addendum says that the seller stays until Sunday."
+    },
+    {
+     "text": "Walk-through: Thursday, 4:00 PM, Marisa",
+     "bad": false,
+     "why": "It’s got a day, a time and a name."
+    },
+    {
+     "text": "Repair credit $2,400: on the final figures? Not checked",
+     "bad": true,
+     "why": "Check it before she signs."
+    },
+    {
+     "text": "Movers: Monday, June 21, 8:00 AM",
+     "bad": false,
+     "why": "That’s after he’s gone. Good."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Say it in plain words",
+   "prompt": "Match each word to what it means.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Addendum",
+     "right": "A signed page that changes the contract"
+    },
+    {
+     "left": "Appraisal",
+     "right": "What the house is worth, for the lender"
+    },
+    {
+     "left": "Title company",
+     "right": "They check who owns it, and run the closing in many states"
+    },
+    {
+     "left": "Walk-through",
+     "right": "One last look, just before the closing"
+    },
+    {
+     "left": "Rent-back",
+     "right": "The seller stays for a while after selling"
+    }
+   ],
+   "why": "And now you know who’s in the bath."
+  },
+  {
+   "type": "write",
+   "title": "Before moving day",
+   "prompt": "Use Addendum 3 from above. Write to Ms. Nasser. Closing’s moved to Tuesday, June 22. The seller leaves on Thursday, June 24, at noon. The washing machine isn’t staying. Marisa can answer questions.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "The new closing date",
+     "points": 6,
+     "keywords": [
+      "june 22",
+      "tuesday"
+     ]
+    },
+    {
+     "criterion": "When the seller leaves, and what it means for her",
+     "points": 8,
+     "keywords": [
+      "june 24",
+      "thursday",
+      "noon",
+      "movers",
+      "keys"
+     ]
+    },
+    {
+     "criterion": "The washing machine, and who to ask",
+     "points": 6,
+     "keywords": [
+      "washing machine",
+      "washer",
+      "marisa"
+     ]
+    }
+   ],
+   "model": "Hello Ms. Nasser, three things have changed, and you signed them on June 8. Your closing is now on Tuesday, June 22. The seller will stay in the house until Thursday, June 24, at noon, so you’ll get your keys that afternoon. Please book your movers for after that. And the washing machine isn’t staying, so you’ll need one. You’ll also get another $600 credit at closing. If you’ve got any questions, Marisa can call you today. Mia, for Marisa Quill"
+  }
+ ],
+ "lesson": "real-estate-va-03-contract-to-close",
+ "pass": 80
+}

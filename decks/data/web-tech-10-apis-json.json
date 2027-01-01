@@ -1,0 +1,1283 @@
+{
+ "title": "Web & Tech Tools 10: APIs and JSON, Hands On",
+ "course": "Web & Tech Tools",
+ "source": "tvc-original",
+ "track": "WEB TECH TOOLS",
+ "story": {
+  "question": "The computer says 200 OK, five times. And there are five cakes still sitting in the window. What did it say OK to?",
+  "clues": [
+   "JSON’s a list of names and values. Read it like a form.",
+   "What did we ask? Look at the request first.",
+   "The code’s on the envelope. It isn’t the letter.",
+   "Open the letter. The real answer’s in the body.",
+   "The docs have the last word. Every name must match."
+  ]
+ },
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Web & Tech Tools Suite · Lesson 10",
+   "title": "It Said OK",
+   "art": {
+    "who": "coco",
+    "mood": "worried"
+   },
+   "subtitle": "APIs and JSON: five green lights, five cakes, and no driver",
+   "blocks": [],
+   "part": "The five green lights",
+   "notes": "Welcome back to Night Owl Bakery. It's Friday, and it's a quarter to five. And there are five cakes in the window, and they should have gone out an hour ago. One of them says, happy birthday, Nana. And Mia looks at the screen, and every one of them says OK. Two hundred. OK. OK. OK. OK. OK. And nobody's come. Now, you've met an A P I before. It's a door that's made for programs. Today, we're going through the door. By the end of this lesson, you'll be able to read what comes back, even when it looks like somebody sat on the keyboard. You'll know what the numbers mean, and who has to fix it. You'll send a request of your own, with a free tool. You'll know how to read the instructions. And you'll know what the computer said OK to."
+  },
+  {
+   "layout": "content",
+   "title": "Five Cakes, Five OKs",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "it-said-ok",
+     "title": "What did it say OK to?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a quarter long. When it asks you what happened, stop and take a guess.",
+   "kicker": "The mystery"
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "So Where’s the Driver?",
+   "ask": "The website asked for five drivers. It got five answers, and they all say 200 OK.",
+   "options": [
+    {
+     "text": "The drivers are late",
+     "say": "Hold on to that. All five of them?"
+    },
+    {
+     "text": "The website never asked",
+     "say": "Hold on to that. But then who said OK?"
+    },
+    {
+     "text": "They answered, and nobody read the answer",
+     "say": "Hold on to that. But it says OK. What more is there?"
+    }
+   ],
+   "blocks": [],
+   "notes": "So where's the driver? Are they all late? Did the website never ask? Or did somebody answer, and nobody read it? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It’s Friday, 4:45 PM. The party’s at 6. The courier’s called Hopalong, and its office closes at 5."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. What does the answer look like?",
+      "2. What did we ask for?",
+      "3. What does the number mean?",
+      "4. What does it really say?",
+      "5. What changed?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. It's a quarter to five, and the party's at six. The delivery company's called Hopalong, and its office closes at five. So there are fifteen minutes. There are five clues. What does the answer look like? What did we ask for? What does the number mean? What does it really say? And what changed? Because it's worked for two weeks.",
+   "kicker": "Web & Tech Tools, Lesson 10"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 10",
+   "title": "Who Sat on the Keyboard?",
+   "place": "Minnesota · Friday, 4:46 PM",
+   "art": {
+    "who": "coco",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“I found the answer,” says Coco. “It’s all brackets. It looks like somebody sat on the keyboard.”"
+    },
+    {
+     "type": "p",
+     "text": "“Send me a photo,” says Mia. “It’s only a form. It’s just got no lines on it.”"
+    }
+   ],
+   "notes": "So Coco's found the page in the website where it keeps the answers. And she says, it's all brackets. There are curly ones, and square ones, and there are about a hundred little marks. It looks like somebody sat on the keyboard. And Mia says, send me a photo. And Coco sends it, and her thumb's in it. And Mia says, it's only a form, Coco. You read forms all day. There's a name on the left, and there's what somebody wrote on the right. It's just that nobody's drawn the lines. And Coco looks at it again. And she says, oh. That one says, customer. And that one's Nana's address.",
+   "say": [
+    {
+     "who": "coco",
+     "text": "It looks like somebody SAT on the keyboard."
+    }
+   ],
+   "part": "Clue 1: What does the answer look like?"
+  },
+  {
+   "layout": "content",
+   "title": "What You'll Be Able to Do",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson, you can:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Read JSON, and find one value inside it",
+      "Explain a request: method, address, headers, body",
+      "Say what 200, 400, 401, 403, 404, 429 and 500 mean, and who fixes each",
+      "Test an API with a free tool, and read its docs",
+      "Report a problem so that it’s fixed the first time"
+     ]
+    }
+   ],
+   "notes": "By the end of this lesson, you'll be able to do the following. Read JSON, and find one value inside it. Explain what's in a request. Say what the seven common numbers mean, and who has to fix each one. Test an A P I with a free tool, and read its instructions. And report a problem, so that somebody can fix it the first time. That's a lot, and we'll take it slowly.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "JSON’s a Form With No Lines",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "{\n  \"order_id\": \"NB-204\",\n  \"boxes\": 2,\n  \"fragile\": true,\n  \"note\": null\n}"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The name’s on the left. The value’s on the right. A colon’s in between",
+      "Curly brackets go around one thing: one order, one person",
+      "A comma goes between the lines, and not after the last one"
+     ]
+    }
+   ],
+   "notes": "This is called JSON, and you say it like the name Jason. It's just a way to write down facts, so that any program can read them. And look, it's a form. The name of the box is on the left, in double quotes. Then there's a colon. And then there's what somebody wrote in the box. So the order's N B, two oh four. There are two boxes. Is it fragile? True. And is there a note? Null. And that means, nothing. Nobody's filled it in. The curly brackets go around one thing. So everything in here's about one order. And there's a comma after each line, but not after the last one. And computers are very, very fussy about that.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The Kinds of Value",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "\"Cake\"",
+       "text": "Text. Always in double quotes"
+      },
+      {
+       "title": "2   or   19.50",
+       "text": "A number. No quotes, no $ sign"
+      },
+      {
+       "title": "true / false",
+       "text": "Yes or no. No quotes"
+      },
+      {
+       "title": "null",
+       "text": "Nothing’s been filled in. It isn’t zero"
+      },
+      {
+       "title": "[ … ]",
+       "text": "A list. Counting starts at 0"
+      },
+      {
+       "title": "{ … }",
+       "text": "Another form, inside this one"
+      }
+     ]
+    }
+   ],
+   "notes": "There are only six kinds of thing that you can write in a box. There's text, and it's in double quotes. There's a number, and it isn't. So there's no dollar sign, and no comma for the thousands. There's true and false. There's null, and that means nobody's filled it in. And it isn't the same as zero. Zero boxes means that there aren't any. Null boxes means that nobody knows. Then there are square brackets, and that's a list. And here's an odd thing. Lists start counting at nought. So the first one's number nought. And there are curly brackets, inside the curly brackets. That's a little form that's been clipped inside the big one. And look out for quotes. Two's a number. But two, with quotes around it, is a word. And some computers will refuse it, and they're right.",
+   "check": {
+    "q": "One answer has \"boxes\": 0. Another has \"boxes\": null. What’s the difference?",
+    "options": [
+     "0 means none. null means nobody’s said",
+     "They’re the same",
+     "null means that it’s an error"
+    ],
+    "answer": 0,
+    "why": "Don’t turn null into zero. Ask."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Find It in the Answer",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "{\n  \"order_id\": \"NB-204\",\n  \"customer\": { \"name\": \"Mr. Lund\", \"phone\": \"555-0134\" },\n  \"items\": [\n    { \"name\": \"Rye\", \"qty\": 2 },\n    { \"name\": \"Seed loaf\", \"qty\": 1 }\n  ]\n}"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "customer.name",
+       "text": "Mr. Lund"
+      },
+      {
+       "title": "items[0].name",
+       "text": "Rye"
+      },
+      {
+       "title": "items[1].qty",
+       "text": "1"
+      },
+      {
+       "title": "How many items?",
+       "text": "2 in the list"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "A dot means “inside”. [0] means “the first one in the list”."
+    }
+   ],
+   "notes": "Let's find some things. Who's the customer? So go to customer, and it opens a little form. And inside that, there's name. It's Mr. Lund. And when somebody writes that down, they put a dot. Customer, dot, name. What's the first thing that he bought? Items is a list. And the first one's number nought. So it's items, nought, dot, name. And that's rye. And how many seed loaves did he get? That's the second one in the list, so it's number one. And the quantity's one. You'll see these little addresses all over the place. They're in Zapier, and in the instructions, and in error messages. If it says that there's a problem with items, one, don't look at the first one. It's the second. I've lost an afternoon to that.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: One Comma Too Many",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "❌ A computer can’t read it",
+       "text": "{ 'boxes': 2, \"fragile\": true, }"
+      },
+      {
+       "title": "✓ It can read this",
+       "text": "{ \"boxes\": 2, \"fragile\": true }"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Single quotes. JSON only takes double ones",
+      "A comma after the last value. There’s nothing after it",
+      "Curly “smart” quotes, from a document. They look nice, and they break it"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Paste it in a free JSON checker. It tells you the line. Never paste real customers’ details or keys."
+    }
+   ],
+   "notes": "Now here's one that's broken. Can you see it? There are two things. Boxes is in single quotes, and JSON only takes double ones. And at the end, there's a comma, and then nothing. The computer's standing there, waiting for the next thing. And it never comes. So it refuses the whole form. Not just that line. All of it. And there's a third one that you can't see here. If you type it in a document, the quotes go curly. They look lovely, and nothing works. So write it in a plain note. And you don't have to find these with your eyes. There are free checkers. You paste it in, and it says, line four. But make up the names first. Don't paste a real customer into a website that you don't know.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Find the City",
+   "ask": "The answer says: \"customer\": { \"name\": \"Nana\", \"address\": { \"city\": \"Elm Falls\", \"zip\": null } }. Where’s the city?",
+   "options": [
+    {
+     "text": "customer.city",
+     "say": "Nearly. But it isn’t straight inside customer. There’s one more form to open."
+    },
+    {
+     "text": "customer.address.city",
+     "say": "Open customer, open address, and there it is. And nobody’s given us a zip.",
+     "ok": true
+    },
+    {
+     "text": "address[0].city",
+     "say": "The [0]’s for a list, with square brackets. There aren’t any here."
+    }
+   ],
+   "blocks": [],
+   "notes": "So here's Nana's answer. There's a customer, and inside that there's an address, and inside that there's a city. So how do you write down where it is?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 10",
+   "title": "What Did We Ask?",
+   "place": "Manila · Saturday, 5:49 AM",
+   "art": {
+    "who": "mia"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Before we shout at them,” says Mia, “let’s see what WE said.”"
+    },
+    {
+     "type": "p",
+     "text": "There’s a button called “View request”. She opens one from last week, and one from today."
+    }
+   ],
+   "notes": "So it's eleven minutes to five in Minnesota, and Mia's drinking coffee in tomorrow. And Coco says, shall I call them and shout? And Mia says, you can. But first, let's see what we said. And there's a button for it. And most people never press it, because they want to see the answer. So she opens the request. That's the letter that the website sent. And she opens two of them. She opens one from last Friday, when a driver came. And she opens one from today. And she puts them side by side. And they look the same. There's a name, and an address, and a number. And she says, hm. And Coco says, what's hm?",
+   "say": [
+    {
+     "who": "mia",
+     "text": "Before we shout… what did WE say?"
+    }
+   ],
+   "part": "Clue 2: What did we ask for?"
+  },
+  {
+   "layout": "content",
+   "title": "You Ask. It Answers.",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "send",
+       "title": "Request",
+       "text": "Your letter: “Please send a driver”"
+      },
+      {
+       "icon": "lock",
+       "title": "The door",
+       "text": "It checks your key"
+      },
+      {
+       "icon": "settings",
+       "title": "The work",
+       "text": "It reads it, and decides"
+      },
+      {
+       "icon": "inbox",
+       "title": "Response",
+       "text": "A number, and a letter back"
+      }
+     ],
+     "caption": "One question, one answer. Nothing happens in between."
+    },
+    {
+     "type": "p",
+     "text": "The program that asks is the client. The one that answers is the server. So “the client” here isn’t Bram!"
+    }
+   ],
+   "notes": "So this is all that it is. One program writes a letter, and that's the request. It goes to the door. The door checks your key. Then somebody inside reads it, and decides. And a letter comes back, and that's the response. And it's got a number on the front. That's it. One question, and one answer. And it forgets you right away. So if you want to know what's happened since then, you have to ask again. And a little warning about words. In here, the one that asks is called the client. And the one that answers is the server. So if a developer says, it's a client error, they don't mean Bram. They mean that the asking was wrong. And that's good news, because it's the part that we can fix.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Four Parts of a Request",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "POST https://api.hopalong.example/v1/deliveries\nAuthorization: Bearer EXAMPLE-KEY-NOT-REAL\nContent-Type: application/json\n\n{ \"name\": \"Nana\", \"phone\": \"555-0178\", \"boxes\": 1 }"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Method",
+       "text": "POST: what you want to do"
+      },
+      {
+       "title": "Address",
+       "text": "Where. It’s also called the endpoint"
+      },
+      {
+       "title": "Headers",
+       "text": "The notes on the envelope: who you are, what’s inside"
+      },
+      {
+       "title": "Body",
+       "text": "The letter itself"
+      }
+     ]
+    }
+   ],
+   "notes": "And every request has up to four parts. First, there's the method. That's what you want to do. Here it's post. Then there's the address, and developers call it the endpoint. That's which desk you're going to. Then there are the headers. Those are the notes on the envelope. One says, here's my key. And one says, what's inside is JSON. And then there's a gap, and there's the body. That's the letter. And when something's wrong, it's always in one of those four. It's the wrong method, or the wrong desk, or the wrong envelope, or the wrong letter. So you don't have to be clever. You just go down the list.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Which Method?",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "GET",
+       "text": "Just looking. It has no letter. Safe to repeat"
+      },
+      {
+       "title": "POST",
+       "text": "Make a new one. Repeat it, and you may get two"
+      },
+      {
+       "title": "PATCH / PUT",
+       "text": "Change one. PATCH changes some of it, PUT usually replaces it all"
+      },
+      {
+       "title": "DELETE",
+       "text": "Just what it says. Be careful"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "GET can take questions in the address: /deliveries?status=late&page=2"
+    }
+   ],
+   "notes": "There are five methods that you'll meet. Get is just looking. You can do it a hundred times, and nothing changes. When you open a web page, that's a get. Post makes a new one. And be careful, because if you press it twice, you may get two. Two drivers, or two invoices. Patch changes a bit of something. Put usually swaps the whole thing for what you've sent. So if you leave out the phone number, it's gone. And delete's delete. And look at the address at the bottom. There's a question mark, and then there are some questions. Status is late. Page is two. That's how you ask for only some of them. So when you start with a new A P I, start with get. You can't break anything by looking.",
+   "check": {
+    "q": "You want to see if a delivery’s already been booked. Which method?",
+    "options": [
+     "GET",
+     "POST",
+     "PATCH"
+    ],
+    "answer": 0,
+    "why": "It only looks. Ask as often as you’re allowed."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The Key’s on the Envelope",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "It goes in a header, and never in the address. Addresses end up in logs",
+      "Use the test key first. It books pretend drivers",
+      "Each tool gets its own key, with the smallest access that works",
+      "Never paste it in a chat, a screenshot or a shared workspace"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If a key’s been seen, don’t hide it. Have the owner make a new one, and switch off the old one."
+    }
+   ],
+   "notes": "So that line that says authorization is your key. It goes on the envelope, and not in the address. Because addresses get written down. They're in the browser's history, and they're in the logs. And most companies give you two keys. One's for testing, and it books pretend drivers, and nobody comes. Use that one first. And then check that you've swapped it, or nobody will come for real, either. Give each tool its own key. And be careful with screenshots. You take a picture of an error, and you send it to four people, and the key's in the corner. If that happens, don't just delete the picture. Tell the owner. They make a new one, and they switch the old one off. It takes five minutes, and nobody minds. They mind when they find out in June.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Press It Again?",
+   "ask": "You press Send on a POST that books a driver. The screen freezes, and there’s no answer. What do you do?",
+   "options": [
+    {
+     "text": "Press Send again, until it answers",
+     "say": "Three drivers arrive. They all want a cake. They’ve all got a bill."
+    },
+    {
+     "text": "Look first, with a GET: is there a booking for this order?",
+     "say": "It may have worked, and only the answer got lost. Now you’ll know.",
+     "ok": true
+    },
+    {
+     "text": "Change it to a PUT, and try that",
+     "say": "That’s a different question. And you still don’t know about the first one."
+    }
+   ],
+   "blocks": [],
+   "notes": "You press send, and it's a post, and it books a driver. And the screen freezes. There's no answer. So what do you do?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 10",
+   "title": "Two Hundred What?",
+   "place": "Minnesota · Friday, 4:51 PM",
+   "art": {
+    "who": "coco",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“It says two hundred,” says Coco. “Two hundred what? Dollars?”"
+    },
+    {
+     "type": "p",
+     "text": "“It’s a code,” says Mia. “It means that they got our letter, and nothing broke.” “That’s not the same as YES,” says Coco."
+    }
+   ],
+   "notes": "So it's nine minutes to five. And Coco says, it says two hundred. Two hundred what? And Mia laughs, and she says, it isn't two hundred of anything. It's a code. Every answer's got one. It's on the envelope, so you can see it before you open the letter. Two hundred means, we got it, and nothing broke. And Coco's quiet for a second. And then she says something, and Mia writes it on her wall. She says, that's not the same as yes. My sister gets my letters, says Coco. She reads all of them. It doesn't mean that she's coming for Christmas.",
+   "say": [
+    {
+     "who": "coco",
+     "text": "They GOT it. That’s not the same as yes."
+    }
+   ],
+   "part": "Clue 3: What does the number mean?"
+  },
+  {
+   "layout": "content",
+   "title": "The First Digit Tells You Who",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "circle-check",
+       "title": "2 _ _",
+       "text": "It arrived, and it was handled / 200 OK / 201 made a new one"
+      },
+      {
+       "icon": "user",
+       "title": "4 _ _",
+       "text": "The asking was wrong / It’s on OUR side / Change it, then send again"
+      },
+      {
+       "icon": "hard-drive",
+       "title": "5 _ _",
+       "text": "Their computer broke / It’s on THEIR side / Wait, and try later"
+      }
+     ],
+     "caption": "Read the first digit, and you know whose problem it is."
+    },
+    {
+     "type": "p",
+     "text": "And 3 _ _ means “it’s moved. Look over there.”"
+    }
+   ],
+   "notes": "There are about sixty of these codes, and you need to know three things. Look at the first digit. If it's a two, then it arrived, and they dealt with it. If it's a four, then there was something wrong with the asking. So it's on our side. And sending the same thing again won't help. It's like saying it louder. And if it's a five, then it's their computer that broke. So it isn't your fault, and you wait a bit, and try again. And if you see a three, it's moved, and it's telling you where to look. That's nearly all of it. When somebody sends you a code that you've never seen in your life, you can look at the first digit, and say, ah. That's ours. And people think that you're a genius.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The Seven That You’ll Meet",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "200 OK",
+       "text": "It was handled. Now read the letter"
+      },
+      {
+       "title": "400 Bad Request",
+       "text": "We’ve written it wrong"
+      },
+      {
+       "title": "401 Unauthorized",
+       "text": "We don’t know who you are: no key, or a bad one"
+      },
+      {
+       "title": "403 Forbidden",
+       "text": "We know you. You’re not allowed"
+      },
+      {
+       "title": "404 Not Found",
+       "text": "There’s nothing at that address"
+      },
+      {
+       "title": "429 Too Many Requests",
+       "text": "Slow down"
+      },
+      {
+       "title": "500 Internal Server Error",
+       "text": "Something broke on their side"
+      }
+     ]
+    }
+   ],
+   "notes": "Here are the seven. Two hundred. It was handled, so read the letter. Four hundred. We've written it wrong. There's a comma missing, or a box that we forgot. Four oh one. They don't know who you are. There's no key, or the key's old, or there's a space on the end of it. Four oh three. Oh, they know who you are. You're just not allowed in there. So a new key won't help, unless it can open more doors. Four oh four. There's nothing at that address. And some companies say that when it's there, and they don't want you to know. Four two nine. You're asking too fast. And five hundred. Something's broken, and it's theirs. And look at four oh one and four oh three again. People mix those up all day. One's, who are you? And the other's, not you.",
+   "check": {
+    "q": "You’ve got a good key. It reads orders, but it gets 403 when it tries to delete one. Why?",
+    "options": [
+     "The key isn’t allowed to delete",
+     "The key’s wrong",
+     "The order’s missing"
+    ],
+    "answer": 0,
+    "why": "403: we know you, and no."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Who Fixes It?",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "grid",
+     "items": [
+      {
+       "icon": "pen-line",
+       "title": "400, 404",
+       "text": "You. Check the spelling, the boxes and the address"
+      },
+      {
+       "icon": "key-round",
+       "title": "401, 403",
+       "text": "The account’s owner. Ask for the right key"
+      },
+      {
+       "icon": "clock",
+       "title": "429",
+       "text": "You. Wait as long as it says, then go slower"
+      },
+      {
+       "icon": "phone",
+       "title": "500, 503",
+       "text": "Them. Check their status page. Try later, then report it"
+      }
+     ],
+     "caption": "Two minutes of looking, and then the right person gets the message."
+    }
+   ],
+   "notes": "So here's who you call. If it's four hundred, or four oh four, it's you. Check the spelling, and check what's missing, and check the address. If it's four oh one, or four oh three, it's about the key. So it's the owner of the account who can help, and you ask them for what you need. And don't ask for the key that opens everything. If it's four two nine, it's you again. Wait, and then go slower. And there may be a note on the envelope that says, retry after thirty. That's seconds. And if it's a five hundred, it's them. Most companies have a status page, so look there before you write. And try again in a few minutes. But if it happens every time with one order, and never with the others, tell them that, too. It's very useful.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: From 401 to 201",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "1)  POST /v1/deliveries           → 401  {\"error\": \"Invalid key\"}\n    Fixed: there was a space at the end of the key\n\n2)  POST /v1/deliverys            → 404  {\"error\": \"Not found\"}\n    Fixed: the address. It’s “deliveries”\n\n3)  POST /v1/deliveries           → 400  {\"error\": \"boxes must be a number\"}\n    Fixed: \"boxes\": \"1\" became \"boxes\": 1\n\n4)  POST /v1/deliveries           → 201  {\"id\": \"D-5512\", \"test\": true}"
+    },
+    {
+     "type": "p",
+     "text": "One change each time. Each new error means that you’ve got further."
+    }
+   ],
+   "notes": "This is what the first hour looks like, for everybody. Mia's testing, with the test key. And the first one says, four oh one. Invalid key. And she looks, and there's a space on the end. You can't even see it. So she fixes that, and only that. And the next one's four oh four. And people think, oh no, it's worse! It isn't. It's better. They let her in, and now she's at the wrong desk. She's spelled deliveries wrong. So she fixes it. And then it's four hundred. Boxes must be a number. And she'd put quotes around the one. And then it's two oh one. That means, we've made a new one. And there's an I D. And it says, test, true. So nobody's coming, and that's right. Four tries, and four different answers. She changed one thing each time, and every error was a step.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Every Single One Failed",
+   "ask": "At 9:00, all the bookings start to fail with 500. Nobody at Night Owl has changed anything. What do you do?",
+   "options": [
+    {
+     "text": "Rewrite the request, and change the key",
+     "say": "It’s a five. It isn’t about your letter."
+    },
+    {
+     "text": "Check the courier’s status page, and try one again in a few minutes",
+     "say": "It’s their side. And have a list ready of the orders that didn’t go.",
+     "ok": true
+    },
+    {
+     "text": "Send them all again, as fast as you can",
+     "say": "Their computer’s on the floor. Please stop jumping on it."
+    }
+   ],
+   "blocks": [],
+   "notes": "It's nine o'clock, and all the bookings start to fail, and it's five hundred each time. And nobody's changed anything. So what do you do?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 10",
+   "title": "Open the Letter",
+   "place": "Minnesota · Friday, 4:54 PM",
+   "art": {
+    "who": "coco",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“So open it,” says Coco. “The letter. What does it SAY?”"
+    },
+    {
+     "type": "p",
+     "text": "Mia scrolls down, past the green light. She’s never looked down here before. Nobody has."
+    }
+   ],
+   "notes": "So it's six minutes to five. And Coco says, well, open it, then. And Mia says, open what? And Coco says, the letter! You said that's only the envelope. So what does the letter say? And Mia stops. Because in two weeks, she's looked at that screen every day, and there's a green light, and it says two hundred. And she's thought, lovely. And she's never once scrolled down. And nobody else has, either. So she scrolls down. And there are six lines. And she reads them. And then she says a word in Tagalog. And Coco says, is that a good word, or a bad word?",
+   "say": [
+    {
+     "who": "coco",
+     "text": "You’ve read the ENVELOPE. What does the letter say?"
+    }
+   ],
+   "part": "Clue 4: What does it really say?"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: The 200 That Said No",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "❌ What everybody looked at",
+       "text": "200 OK"
+      },
+      {
+       "title": "✓ What the letter says",
+       "text": "\"accepted\": false"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "HTTP/1.1 200 OK\nContent-Type: application/json\n\n{\n  \"accepted\": false,\n  \"delivery_id\": null,\n  \"errors\": [ { \"field\": \"phone\", \"message\": \"is required\" } ]\n}"
+    },
+    {
+     "type": "p",
+     "text": "A good API sends a 4__ for this. Many don’t. So always read both."
+    }
+   ],
+   "notes": "So here it is. On the envelope, it says, two hundred, OK. And in the letter, it says, accepted, false. They got it. They read it. And they said no. And look at the next line. Delivery I D, null. There isn't one. Nobody ever gave us a number for the driver. And then there's a list of errors, and there's one thing in it. Field, phone. Message, is required. And you can argue about this. Lots of people do. A good A P I would've put a four hundred on the front. And plenty of them don't. They say OK, we've had a nice look at your letter, and there's a no inside. So you read both. Every time. The code tells you about the post. The body tells you about the cake.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "What Does a Real Yes Look Like?",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "x",
+       "title": "Not enough",
+       "text": "The code’s 200 / There’s no red light / Nobody’s complained"
+      },
+      {
+       "icon": "check",
+       "title": "A real yes",
+       "text": "accepted is true / There’s a delivery_id / You can look it up, and it’s there"
+      }
+     ],
+     "caption": "Decide what “yes” means before you switch it on."
+    },
+    {
+     "type": "callout",
+     "text": "No ID? Then it stops, and a person gets a message. Count every day: orders out, IDs back."
+    }
+   ],
+   "notes": "So when you set something up, ask one question before you switch it on. What does a real yes look like? It isn't two hundred. It isn't, there's no red light. And it's certainly not, nobody's complained. For a driver, it's three things. Accepted is true. There's a delivery I D. And if you take that I D, and ask, they know about it. That's the best test there is. Ask them. And if there's no I D, the thing should stop, and somebody should get a message. Not a log that nobody opens. A message, to a person, with a name. And once a day, count. How many orders went out? How many I Ds came back? If it's five and nought, you know at lunchtime. You don't find out from Nana.",
+   "check": {
+    "q": "A booking tool answers 200, with \"id\": null and \"status\": \"rejected\". What should your automation do?",
+    "options": [
+     "Stop, and message a person",
+     "Carry on. It’s 200",
+     "Send it again, every minute"
+    ],
+    "answer": 0,
+    "why": "It’s a no. Sending the same thing again will be the same no."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "When They Write to You",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "{\n  \"event\": \"delivery.completed\",\n  \"event_id\": \"ev_8841\",\n  \"created_at\": \"2027-10-08T22:14:05Z\",\n  \"data\": { \"delivery_id\": \"D-5512\", \"signed_by\": \"Nana\" }\n}"
+    },
+    {
+     "type": "list",
+     "items": [
+      "It’s called a payload: what happened, its ID, when, and the details",
+      "Answer 200 quickly, and then do the slow work",
+      "It can come twice. Have I seen this event_id before?",
+      "Check the signature, so you know who it’s from"
+     ]
+    }
+   ],
+   "notes": "You know about webhooks. That's when they ring your doorbell. And what they hand you is called the payload. And now you can read it. What's happened? A delivery's been completed. It's got its own I D. It's got a time, and there's a Z on the end, and that means U T C. So it's five hours ahead of Bram in October. And then there's the data. And here are three rules. Say thank you quickly. Send back a two hundred, and do the slow work afterwards. Because if you don't answer, they think that you didn't get it, and they'll send it again. So it can come twice. So keep a list of the event I Ds, and if you've seen it, don't do it again. And anybody can ring a doorbell. So good ones are signed. There's a secret that only you two know, and you check it. Ask the developer if yours does.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: The API Problem Note",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "To: [support or developer]\nWHAT: [what should happen] / [what happened]\nSINCE: [date, time, time zone]. How many: [n of n]\nREQUEST: [method] [address]\nCODE: [number]   REQUEST ID: [if there is one]\nANSWER: [paste the body]\nONE THAT WORKED: [id, time]\nWHAT CHANGED: [on our side]\nSENT WITH THIS: request body, with the key and customer details taken out"
+    }
+   ],
+   "notes": "Here's the note to copy. And support people will love you for it. What should happen, and what happened? When did it start, and in which time zone? And is it all of them, or some of them? Then the request. That's the method and the address. Then the code. And many companies give each request its own number, and if you send that, they can find yours in a second. Then the answer. Don't describe it. Paste it. Then one that worked. And that's the most useful line of all, and nobody sends it. Because then somebody can put the two side by side. And what's changed, on our side? Be honest. And then you put in the body. But you take out the key, and you take out Nana's address. You just put the word hidden.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "The Green Column",
+   "ask": "You check a new automation. All 40 runs are green, and every code’s 200. Bram says, “So we’re done?” What do you say?",
+   "options": [
+    {
+     "text": "“Yes! It’s all green”",
+     "say": "So were the cakes."
+    },
+    {
+     "text": "“Nearly. I’ll open five answers, and check that each one has an ID”",
+     "say": "And then look up one of them, over there. Now you’re done.",
+     "ok": true
+    },
+    {
+     "text": "“No. We can never really know”",
+     "say": "You can. It takes about ten minutes."
+    }
+   ],
+   "blocks": [],
+   "notes": "You're checking a new automation. There are forty runs, and they're all green. And Bram says, so we're done? So what do you say?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 10",
+   "title": "It Sounded So Cold",
+   "place": "Minnesota · Friday, 4:56 PM",
+   "art": {
+    "who": "coco",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“It says that there’s no phone number,” says Mia. “But there IS. I can see it. It’s right there. Mobile.”"
+    },
+    {
+     "type": "p",
+     "text": "Coco goes red. “I changed that,” she says. “Yesterday. ‘Phone’ sounded so cold.”"
+    }
+   ],
+   "notes": "So it's four minutes to five. And Mia says, it says that there isn't a phone number. But there is! I'm looking at it. And she puts the two letters side by side, last Friday's, and today's. And last Friday's says, phone, and then the number. And today's says, mobile. And then the number. It's the same number. And Mia says, Coco. Has anybody changed the order form? And there's a pause. And Coco goes as red as a jam tart. And she says, I did. Yesterday. I was making it friendlier. Phone sounded so cold. So I changed the box to mobile. It's only a word! And Mia says, it is only a word. But it's the word that they were looking for.",
+   "say": [
+    {
+     "who": "coco",
+     "text": "“Phone” sounded so COLD."
+    }
+   ],
+   "part": "Clue 5: What changed?"
+  },
+  {
+   "layout": "content",
+   "title": "The Docs Have the Last Word",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Base address: where it lives, and which version (v1, v2)",
+      "Login: which header the key goes in",
+      "Each endpoint: its method, and what it’s for",
+      "Each field: its exact name, its type, and if it’s required",
+      "Examples: copy one that works, then change it",
+      "Errors, rate limits, and the changelog"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Don’t read it from top to bottom. Find the example, and run it."
+    }
+   ],
+   "notes": "The instructions are called the docs. And they're long, and nobody reads them like a book. You look for six things. Where does it live? Where does the key go? Which desk do I want? And then, for that desk, what are the boxes called? And I mean exactly. And what kind of thing goes in each one, and do I have to fill it in? Then look for an example. There's nearly always one. Copy it, and run it, and don't change anything. And when it works, change one thing. And then look at what it says about errors, and how fast you can go. And find the page that's called the changelog. That's where they tell you what they're going to change. If there's an email list for that, join it. It's the dullest email you'll ever be glad that you read.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Check It Against the Docs",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "DOCS: POST /v1/deliveries\nname     text     required\nphone    text     required\nboxes    number   required\nnotes    text     optional\n\nWE SENT:\n{ \"name\": \"Nana\", \"mobile\": \"555-0178\", \"boxes\": 1 }"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "name ✓   boxes ✓",
+       "text": "Same name, right type"
+      },
+      {
+       "title": "phone ❌",
+       "text": "Required, and it’s missing"
+      },
+      {
+       "title": "mobile ❌",
+       "text": "They’ve never heard of it, so they ignored it"
+      }
+     ]
+    }
+   ],
+   "notes": "So this is how you find it, and a child could do it. Put the docs on top, and what we sent underneath. And go down the list, with your finger. Name. Have we got a name? Yes. Phone. Have we got phone? No. And it says required. And then boxes, yes, and it's a number. And then look at the other way around. Is there anything that we sent, and they don't know? Mobile. And they didn't say, what's mobile? Most of them won't. They just ignore it, quietly. So you get one error, and it says that phone's missing. And you look, and you see a phone number, and you think that they're mad. They're not mad. They're looking for a box with that name on it. And a capital letter counts, too. Phone with a big P is a different box.",
+   "check": {
+    "q": "The docs say: pickup_date, text, required. We send \"pickupDate\". What’s likely?",
+    "options": [
+     "It says that pickup_date is missing",
+     "It works. It’s close enough",
+     "It asks us what we meant"
+    ],
+    "answer": 0,
+    "why": "The name has to match, letter by letter."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Try It Yourself, Safely",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "search",
+       "title": "Pick",
+       "text": "A GET first. Just looking"
+      },
+      {
+       "icon": "key-round",
+       "title": "Key",
+       "text": "The TEST one, in the header"
+      },
+      {
+       "icon": "send",
+       "title": "Send",
+       "text": "Read the code, then the body"
+      },
+      {
+       "icon": "pen-line",
+       "title": "Change one",
+       "text": "Break it on purpose, and see what it says"
+      }
+     ],
+     "caption": "A free tool, such as Postman, or the docs’ own “Try it” page."
+    },
+    {
+     "type": "callout",
+     "text": "Is this “Try it” page using the real account? Check first. Some of them do, and the drivers come."
+    }
+   ],
+   "notes": "You don't need to write any code to try one. There are free tools, and Postman's a famous one. You choose the method, and you paste in the address, and you press send. And some docs have got a page where you can try it right there. So start with a get. Use the test key. Look at the code, and then read the body. And then do something that feels wrong. Break it. Take out the phone number, and send it again, and see what it says. Because now you know what that error looks like, on a quiet Tuesday. And be careful. Some of those try it pages are connected to the real account. So you press it, and it's real, and there's a man outside with a van. And look at where the tool saves things. If it's a shared space, don't leave the client's key in it.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Only the First 25",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "GET /v1/deliveries?page=1&per_page=25\n\n{ \"data\": [ …25 deliveries… ],\n  \"total\": 62,\n  \"next_page\": 2 }"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Paging",
+       "text": "Lists come in pages. 62 ÷ 25 = 3 pages: 25, 25 and 12"
+      },
+      {
+       "title": "The trap",
+       "text": "It’s 200, and it looks complete. And 37 are missing"
+      },
+      {
+       "title": "The rule",
+       "text": "Keep asking until there’s no next page. Then count: is it 62?"
+      }
+     ]
+    }
+   ],
+   "notes": "Now here are two that catch good people. The first one's pages. You ask for all the deliveries, and it says two hundred, and there's a lovely list. And you count them, and there are twenty-five. And you think, we've done twenty-five deliveries. And you haven't. You've done sixty-two. They only gave you the first page. And it tells you, if you look at the bottom. Total, sixty-two. Next page, two. So you ask for page two, and page three, and then there's no next page, and you stop. And then you count. So if a report always says twenty-five, or fifty, or a hundred, exactly, be suspicious. Life isn't that round. Each company does it in its own way. Some of them give you a page number, and some give you a sort of bookmark. It's in the docs.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "You’re Going Too Fast",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "HTTP/1.1 429 Too Many Requests\nRetry-After: 30"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Docs say “60 requests a minute”? 300 orders need at least 5 minutes",
+      "Wait for as long as Retry-After says. If it doesn’t say, wait longer each time: 1, 2, 4, 8 seconds",
+      "Ask less: a webhook instead of looking every minute",
+      "Note where you stopped, so you don’t start again from the top"
+     ]
+    }
+   ],
+   "notes": "And the second one's speed. Every door has a limit. And it may say, sixty a minute. So if you've got three hundred orders, that's five minutes, at the very least. And if you push it all in at once, the first sixty go in. And the sixty-first gets four two nine. Slow down. And sometimes, there's a note on the envelope, and it says, retry after thirty. So you wait for thirty seconds. And if there's no note, wait one second, then two, then four, then eight. Don't just keep knocking. Some of them will lock you out for the day. And this is the important one. Write down where you stopped. Because if it dies at number sixty-one, and somebody starts it again from the top, sixty people get two cakes. And they don't send them back.",
+   "check": {
+    "q": "60 a minute is the limit, and you need to update 240 products. What’s the least time it takes?",
+    "options": [
+     "4 minutes",
+     "1 minute",
+     "240 minutes"
+    ],
+    "answer": 0,
+    "why": "240 ÷ 60 = 4. And go a little slower than the limit."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "“It’s 200, so it worked.” Read the body, and look for the ID",
+      "Sending a POST again when it’s slow. Look with a GET first",
+      "Changing three things at once. Change one, and then send",
+      "Testing with the live key. Use the test one, then check that you’ve swapped it",
+      "Renaming a box on a form that feeds something. Ask who uses it",
+      "Pasting an error with the key in it. Hide the key first"
+     ]
+    }
+   ],
+   "notes": "Here are the ones that everybody makes. It's two hundred, so it worked. You know about that one now. Sending a post again, because it's slow. Look first, with a get. Changing three things at once. And then it works, and you don't know why. And that's nearly as bad. Testing with the live key. And here's the other side of it. Going live with the test key, and everything's green, and nobody comes. Then there's Coco's. She renamed a box on a form, and something was hanging on that name. So before you tidy up, ask, who else uses this? And the last one. You paste an error in a chat, and the key's in it. Hide it first. Then send it.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Make It Friendly Again",
+   "ask": "Coco would still like the form to say “Mobile”. Hopalong still needs a field called phone. What do you suggest?",
+   "options": [
+    {
+     "text": "Ask Hopalong to change their API for us",
+     "say": "They’ve got 900 customers. You can ask. Bring a cake."
+    },
+    {
+     "text": "Change what people SEE to “Mobile”, and keep the field’s name as phone",
+     "say": "Customers see one thing, and the program reads another. Then test one order.",
+     "ok": true
+    },
+    {
+     "text": "Put the number in the notes as well",
+     "say": "Somebody might see it. Nobody has to."
+    }
+   ],
+   "blocks": [],
+   "notes": "Coco would still like the form to say mobile. And Hopalong still needs a box that's called phone. So what do you suggest?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "What Mia did, and your turn",
+   "title": "Three Minutes to Five",
+   "ask": "Hopalong’s office is still open. Write to them. Say what happened: 5 bookings today came back 200, but with \"accepted\": FALSE. Say why: our form sent “mobile”, and not PHONE. Say that it’s fixed, and a test booking WORKED. And ask for what you need: can they send a driver for the five orders TODAY? Turn all four lights green.",
+   "to": "Hopalong Couriers",
+   "start": "Hello, ",
+   "checks": [
+    {
+     "label": "What happened, with the real answer",
+     "any": "(accepted[\\s\\S]*false|false[\\s\\S]*accepted|not accepted|200)"
+    },
+    {
+     "label": "Why it happened",
+     "any": "(mobile[\\s\\S]*phone|phone[\\s\\S]*mobile|phone[\\s\\S]*(missing|field))"
+    },
+    {
+     "label": "It’s fixed, and tested",
+     "any": "(fixed|corrected|changed)[\\s\\S]*(test|worked|accepted|id)|(test|booking)[\\s\\S]*(worked|went through|fixed)"
+    },
+    {
+     "label": "What you need, and when",
+     "any": "(driver|collect|pick)[\\s\\S]*(today|tonight|6|5:|now)|(today|tonight)[\\s\\S]*(driver|collect|pick)"
+    }
+   ],
+   "model": "This is Mia from Night Owl Bakery. Five bookings today came back with 200, but inside it says \"accepted\": false, \"phone is required\". It was our mistake: since yesterday, our form’s been sending “mobile” and not “phone”. We’ve fixed it, and a test booking at 4:57 was accepted, with an ID. I’ve sent the five again just now, once each. Could a driver collect them today? One’s for a party at 6, and it’s four blocks away. Thank you. I’m on this number until they’ve gone.",
+   "blocks": [],
+   "notes": "Now it's your turn. It's three minutes to five, and there's a man called Gus at Hopalong, and he's got his coat on. Tell him what happened, with the real words from the answer. Tell him why, and if it's our fault, say so. People help you faster. Tell him that it's fixed, and how you know. And then ask for what you need. Nothing that you type here is sent or saved."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 10",
+   "title": "The Answer",
+   "place": "Minnesota · Friday, 5:25 PM",
+   "art": {
+    "who": "mia",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It said OK to the letter. It never said OK to the cake. “We got it, and we read it, and there’s no phone number.”"
+    },
+    {
+     "type": "p",
+     "text": "Gus comes himself, in his coat. Nana’s cake gets there at 5:40. She’s ninety. She’s still getting dressed."
+    }
+   ],
+   "notes": "So here's the answer. It said OK to the letter. We got it. We opened it. Nothing broke. Two hundred. And then, inside, it said no. And it said why, in four words. And it had said it five times since the morning, as clearly as it could, to a screen that nobody had scrolled down. And it all came from one word. Phone had turned into mobile, because phone sounded cold. And so Mia puts the name back, and she sends one test, and it says, accepted, true. And there's an I D. And then she sends the five. And Gus comes himself, in his coat, because he lives that way. And Nana's cake gets there at twenty to six. And she's ninety, and she's still getting dressed, and she says, am I late?",
+   "say": [
+    {
+     "who": "coco",
+     "text": "It said OK to the LETTER."
+    },
+    {
+     "who": "mia",
+     "text": "And no to the cake. We only read one of them."
+    }
+   ]
+  },
+  {
+   "layout": "content",
+   "title": "Who’s Hanging on That Name?",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "hub",
+     "items": [
+      {
+       "icon": "phone",
+       "title": "phone",
+       "text": "A box on the order form"
+      },
+      {
+       "icon": "car",
+       "title": "The courier",
+       "text": "No phone, no driver"
+      },
+      {
+       "icon": "mail",
+       "title": "The reminder text",
+       "text": "It goes to that number"
+      },
+      {
+       "icon": "table",
+       "title": "Bram’s sheet",
+       "text": "Column F"
+      },
+      {
+       "icon": "receipt",
+       "title": "The receipt",
+       "text": "It’s printed at the bottom"
+      }
+     ],
+     "caption": "One little box, and look at who’s reading it."
+    },
+    {
+     "type": "callout",
+     "text": "Before you rename anything: who reads this? Then change it, and send one real test the same day."
+    }
+   ],
+   "notes": "So this is the real lesson, and it isn't about A P Is. Every box on a form has got somebody hanging on it. You can't see them. The courier's reading that box. So's the reminder text. So's Bram's spreadsheet, in column F. And the name's all that they've got. And Coco didn't do anything silly. She made a form nicer, and she was right. It was nicer. She just didn't know who was listening. So make a list. For each form, write down who reads it. It's half a page. And when somebody wants to change a word, you look at the list. And then you change it, and you send one test, all the way through, the same day. All the way to the driver. And not just to the green light.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "About 45 minutes, free. Use Postman, or another free API tool, and a free practice API called JSONPlaceholder. Its data’s all made up."
+    },
+    {
+     "type": "list",
+     "items": [
+      "GET https://jsonplaceholder.typicode.com/users/1. Find the city, and the company’s name",
+      "GET …/todos/99999. What’s the code, and what’s in the body?",
+      "GET …/posts?userId=1. How many are in the list?",
+      "POST …/posts, with a JSON body: a title, a body, and a userId",
+      "Break the JSON on purpose, and see what happens",
+      "Write a problem note for number 2, with the template"
+     ]
+    }
+   ],
+   "notes": "Now do it for real. It's about forty-five minutes, and it's free. There's a practice A P I, and it's called JSONPlaceholder, and it doesn't need a key. Look up user one, and find the city, and the name of the company. Ask for a to-do that isn't there. Ask for the posts from one person, and count them. Then send a post. Choose body, and raw, and JSON, and write a title, a body and a user I D. And then break it. Take out a quote mark, and see what it says. And here's how you check your own work. The city's Gwenborough, and it's inside address. The company's Romaguera Crona. The missing one's four oh four, with an empty body. There are ten posts. And your new one's two oh one, with the I D a hundred and one. It doesn't really save it. It only pretends. Put your five answers and your note on one page. That's something that you can show a client.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "JSON’s a form: a name, a colon and a value. Lists start at 0",
+      "A request has a method, an address, headers and a body",
+      "2 means handled, 4 means the asking was wrong, 5 means their side broke",
+      "200 isn’t a yes. Read the body, and look for the ID",
+      "Look with GET before you send a POST again",
+      "Names must match the docs exactly. Ask who reads a box before you rename it",
+      "Full list? Check for a next page. 429? Slow down, and note where you stopped"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. JSON’s a form: a name, a colon and a value. Lists start at 0. A request has a method, an address, headers and a body. 2 means handled, 4 means the asking was wrong, 5 means their side broke. 200 isn’t a yes. Read the body, and look for the ID. Look with GET before you send a POST again. Names must match the docs exactly. Ask who reads a box before you rename it. Full list? Check for a next page. 429? Slow down, and note where you stopped.",
+   "kicker": "Wrap-Up"
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "web-tech-10-apis-json",
+    "title": "Find the Missing Drivers",
+    "note": "7 graded tasks"
+   },
+   "title": "Practical: Find the Missing Drivers",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At Night Owl Bakery, a practice company, you’ll do 7 graded tasks:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Read real-looking answers, and find the no",
+      "Match what was sent with the docs",
+      "Write a note that gets it fixed"
+     ]
+    }
+   ],
+   "notes": "Your turn. In the Skills Lab, it's another week at Night Owl, and there's another odd answer. You'll read the codes, and you'll say who has to fix each one. You'll find a value inside a letter. You'll check a request against the docs. And you'll write to the people who can help. The couriers in there are all made up. So's the cake, and I'm sorry about that.",
+   "part": "Practicals and Knowledge Check"
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for Web & Tech Tools 10: APIs and JSON, Hands On. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 10",
+   "title": "The Mugs",
+   "place": "Minnesota · Monday, 8:30 AM",
+   "art": {
+    "who": "bram",
+    "mood": "happy"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Night Owl’s ten years old, and Bram wants to give every customer a mug. Sveta’s report says that there are 212."
+    },
+    {
+     "type": "p",
+     "text": "So he buys 212 mugs. Every customer comes in. And there are 32 mugs left."
+    }
+   ],
+   "notes": "Well done. And now, every booking gets an I D, or Mia gets a message. And there's a list on the wall, of who's hanging on which box. And it's autumn, and Night Owl's ten years old. And Bram wants to do something nice. He wants to give every customer a mug. So he asks for a report. How many customers have we got? And it says, two hundred and twelve. So he buys two hundred and twelve mugs. They've got a little owl on them. And everybody comes! Every single customer on the list, and they're all ticked off. And at the end of the week, there are thirty-two mugs left. And nobody's missing. And Bram says, so who are these for?",
+   "say": [
+    {
+     "who": "bram",
+     "text": "Everybody came. So who are THESE for?"
+    }
+   ]
+  }
+ ]
+}

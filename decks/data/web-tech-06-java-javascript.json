@@ -1,0 +1,1086 @@
+{
+ "title": "Web & Tech Tools 6: Java, JavaScript, and Twenty-One Cakes",
+ "course": "Web & Tech Tools",
+ "source": "tvc-original",
+ "track": "WEB TECH TOOLS",
+ "story": {
+  "question": "Mr. Lund asked for two cakes, and then one more. So why did he get twenty-one?",
+  "clues": [
+   "Know which language it is before you call anybody.",
+   "A button runs a function. Find out which one.",
+   "No red in the console doesn’t mean that it’s right.",
+   "“2” in quotes is text. 2 is a number.",
+   "Try the strange cases, and not only yours."
+  ]
+ },
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Web & Tech Tools Suite · Lesson 6",
+   "title": "Twenty-One Cakes",
+   "art": {
+    "who": "mrlund",
+    "mood": "worried"
+   },
+   "subtitle": "Java and JavaScript: one polite customer, and a button that can’t add",
+   "blocks": [],
+   "part": "The button that can’t add",
+   "notes": "Welcome to lesson six. So Mr. Lund's got a café, and he buys his cakes from Bram. And on Thursday night, he ordered two. And then he thought, no, I'll have one more. And there's a new button for that. And two and one is three. And a van came, and there were twenty-one cakes in it. And the button works for everybody else. Sveta's tried it. By the end of this lesson, you'll know the difference between Java and JavaScript. You'll be able to read a little of both. You'll be able to open the browser's console, and report an error so that somebody can fix it. And you'll know how two and one make twenty-one."
+  },
+  {
+   "layout": "content",
+   "title": "Two and One",
+   "blocks": [
+    {
+     "type": "video",
+     "file": "twenty-one-cakes",
+     "title": "Why did he get twenty-one?"
+    }
+   ],
+   "notes": "Watch the story first. It's about a minute and a half long. When it asks you why he got twenty-one, stop and take a guess.",
+   "kicker": "The mystery"
+  },
+  {
+   "layout": "choose",
+   "kicker": "Take a guess",
+   "title": "Why Twenty-One?",
+   "ask": "Mr. Lund typed a 2. Then he pressed “Add one more”. The order says 21. It works for Sveta, and it works for Coco.",
+   "options": [
+    {
+     "text": "He typed it wrong",
+     "say": "Hold on to that. But he’s very careful. He irons his apron."
+    },
+    {
+     "text": "The bakery read it wrong",
+     "say": "Hold on to that. But the order does say 21. Coco’s kept the paper."
+    },
+    {
+     "text": "The button did something strange",
+     "say": "Hold on to that. But Sveta’s tested the button. She pressed it, and it said 1."
+    }
+   ],
+   "blocks": [],
+   "notes": "So why did he get twenty-one? Did he type it wrong? Did the bakery read it wrong? Or did the button do something strange? Choose one, and keep it in mind.",
+   "guess": true
+  },
+  {
+   "layout": "content",
+   "title": "Your Case File",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "When a page does something silly, and nobody knows why, there are five things to ask."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Which language is it?",
+      "2. What does the button do?",
+      "3. What does the console say?",
+      "4. Is it a number, or is it text?",
+      "5. Who tried the strange cases?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch the lights at the bottom of the slide. A red light turns green when you find a clue."
+    }
+   ],
+   "notes": "Here's your case file. When a page does something silly, and nobody knows why, there are five things to ask. Which language is it? What does the button do? What does the console say? Is it a number, or is it text? And who tried the strange cases? Watch the lights at the bottom of the slide.",
+   "kicker": "Web & Tech Tools, Lesson 6"
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 6",
+   "title": "It’s the Java",
+   "place": "Minnesota · Saturday, July 3, 8:00 AM",
+   "art": {
+    "who": "bram",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“My cousin says it’s the Java,” says Bram. “He says we have to update the Java. He’s sent me a link.”"
+    },
+    {
+     "type": "p",
+     "text": "“Don’t click it,” says Mia. “Which Java? The website hasn’t got any.”"
+    }
+   ],
+   "notes": "So it's Saturday morning, and there are eighteen extra cakes. And Bram's asked his cousin. And his cousin's good with computers. He set up a printer once. And he says, it's the Java. You've got to update the Java. And he's sent a link. And Mia says, don't click it. And Bram says, but he's my cousin. And Mia says, Bram, the website hasn't got any Java. It's got JavaScript. And Bram says, isn't that the same thing? And lots of people think so. And it's cost them whole afternoons. They've updated the wrong thing, and then they've restarted it, and then there were still twenty-one cakes.",
+   "say": [
+    {
+     "who": "bram",
+     "text": "We have to update the JAVA."
+    }
+   ],
+   "part": "Clue 1: Which language is it?"
+  },
+  {
+   "layout": "content",
+   "title": "What You’ll Be Able to Do",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson, you can:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Tell Java from JavaScript, and say what each one’s for",
+      "Read a little JavaScript: variables, functions, events and “if”",
+      "Open the console, and understand a red line",
+      "Write a bug report that gets fixed the same day",
+      "Test a button properly, and know what not to touch"
+     ]
+    }
+   ],
+   "notes": "By the end of this lesson, you'll be able to do the following. Tell Java from JavaScript, and say what each one's for. Read a little JavaScript. Open the console, and understand a red line. Write a bug report that gets fixed the same day. And test a button properly, and know what not to touch.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Two Languages, One Unlucky Name",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "split",
+     "items": [
+      {
+       "icon": "globe",
+       "title": "JavaScript",
+       "text": "Runs in your browser. Buttons, menus, forms, prices that change. Also in automation tools"
+      },
+      {
+       "icon": "building",
+       "title": "Java",
+       "text": "Runs on servers and in apps. Banks, airlines, big company systems, older Android apps"
+      }
+     ],
+     "caption": "Car and carpet. They start the same way."
+    }
+   ],
+   "notes": "So here it is. Java and JavaScript are two different languages. And somebody once said that they're as alike as a car and a carpet. JavaScript runs in your browser. It's what makes a page do things. You press a button, and a menu opens. That's JavaScript. And you'll meet it in automation tools, too, when there's a little box that says, add code. And Java's the other one. It runs on servers, and it runs in apps. Banks use it, and airlines, and big companies. So if your client's got a website, and a button's broken, it's nearly always JavaScript. And you don't have to install Java to look at a website. If a page tells you to, close it.",
+   "check": {
+    "q": "A menu on a client’s website doesn’t open. Which language is it probably?",
+    "options": [
+     "Java",
+     "JavaScript",
+     "Neither. Menus don’t use code"
+    ],
+    "answer": 1,
+    "why": "Things that move or open on a web page are usually JavaScript."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "How to Tell Them Apart",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "JavaScript",
+       "text": "let boxes = 2;  ·  console.log(boxes);  ·  a file called order.js  ·  sits between <script> tags"
+      },
+      {
+       "title": "Java",
+       "text": "int boxes = 2;  ·  System.out.println(boxes);  ·  a file called Order.java  ·  starts with public class"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Look at the end of the file’s name first",
+      "If a job post says “Java”, ask which one they mean. Half of them mean the other one"
+     ]
+    }
+   ],
+   "notes": "And you can tell which one it is in about five seconds. Look at the name of the file. Dot J S is JavaScript. And dot java is Java. And then look inside. If it says let, or const, or console dot log, it's JavaScript. And if it says public class, or int, or system out print line, it's Java. And both of them have curly brackets, and a semicolon at the end, so they do look like cousins. And here's a useful one. If a job post says, must know Java, ask which one they mean. They've got a website with a broken button, and they've written the wrong word. And you've just shown that you know the difference.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "My Cousin’s Link",
+   "ask": "A client says, “The order button’s broken. My cousin says to update Java. Here’s a link.” What do you say?",
+   "options": [
+    {
+     "text": "“I’ll update it now”",
+     "say": "The button’s still broken. And now you’ve installed something from a cousin."
+    },
+    {
+     "text": "“A web page uses JavaScript, and that’s a different thing. Let me look at the button first”",
+     "say": "You’ve saved an afternoon. And maybe a computer.",
+     "ok": true
+    },
+    {
+     "text": "“Your cousin’s wrong”",
+     "say": "He is. But they have to eat dinner together on Sunday."
+    }
+   ],
+   "blocks": [],
+   "notes": "The order button's broken, says a client. My cousin says to update Java. Here's a link. So what do you say?",
+   "clue": 1
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 6",
+   "title": "Fourteen Times",
+   "place": "Manila · Saturday, July 3, 9:30 PM",
+   "art": {
+    "who": "mia",
+    "mood": "calm"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mia opens the order page. The box is empty. She presses “Add one more”. It says 1."
+    },
+    {
+     "type": "p",
+     "text": "She closes it, and she does it again. 1. She does it fourteen times. “It works,” she says."
+    }
+   ],
+   "notes": "So that night, Mia opens the order page. And it's very simple. There's a box for how many cakes. And it's empty. And next to it, there's a button, and it says, add one more. It's new. Sveta put it in on Wednesday. And so Mia presses it, and the box says one. Good. And she closes the page, and she opens it again, and she presses it. One. And she does that fourteen times. And it says one, fourteen times. And she writes to Sveta, and she says, it works. And Sveta says, I know. I tested it. And they're both right. It does work. And there are still eighteen cakes that nobody wants. And Mia looks at the button for a long time.",
+   "say": [
+    {
+     "who": "mia",
+     "text": "It works. It WORKS. It works."
+    }
+   ],
+   "part": "Clue 2: What does the button do?"
+  },
+  {
+   "layout": "content",
+   "title": "A Page That Listens",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "hand",
+       "title": "Event",
+       "text": "Somebody clicks, types or scrolls"
+      },
+      {
+       "icon": "ear",
+       "title": "Listener",
+       "text": "“When that happens, do this”"
+      },
+      {
+       "icon": "list-ordered",
+       "title": "Function",
+       "text": "The steps, in order"
+      },
+      {
+       "icon": "eye",
+       "title": "Change",
+       "text": "Something on the page is different"
+      }
+     ],
+     "caption": "A page waits. Something happens. A small piece of code runs."
+    }
+   ],
+   "notes": "This is how a page works. It sits there, and it listens. And then something happens. Somebody clicks, or they type, or they scroll. And that's called an event. And there's a piece of code that's waiting for it. It says, when that happens, do this. And that's the listener. And then it runs some steps, and those steps are called a function. And then something on the page is different. That's all. And when a button's broken, it's always one of those four. Nobody clicked it. Or nobody was listening. Or the steps were wrong. Or it did change something, and you can't see it. So that's how you look for it. One, two, three, four.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "A Function Is a Recipe",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "function total(price, count) {\n  return price * count;\n}\n\ntotal(4, 6);   // gives 24"
+    },
+    {
+     "type": "list",
+     "items": [
+      "“total” is its name. The price and the count go in",
+      "“return” is what comes out",
+      "After // is a note for people. The computer skips it"
+     ]
+    }
+   ],
+   "notes": "And this is a function. Think of it as a recipe. It's got a name, and it's called total. And it needs two things. A price, and a count. And then there are the steps, and here there's only one. Multiply the price by the count. And return just means, here you are. That's what comes out. And then at the bottom, somebody uses it. Total, four, six. Four dollars each, and six buns. And it gives you twenty-four. And when there are two slashes, that's a note. It's for people, and the computer doesn't read it. So read the notes first. Somebody's usually left you one.",
+   "check": {
+    "q": "What does total(5, 3) give you?",
+    "options": [
+     "8",
+     "53",
+     "15"
+    ],
+    "answer": 2,
+    "why": "The step is price times count, and five times three is fifteen."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Reading the Order Button",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "const box = document.querySelector(\"#boxes\");\nconst more = document.querySelector(\"#more\");\n\nmore.addEventListener(\"click\", function () {\n  box.value = box.value + 1;\n});"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Lines 1 and 2: find the box and the button, by their names",
+      "Line 3: when somebody clicks the button, do this",
+      "Line 4: take what’s in the box, add 1, and put it back"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "It looks right. Sveta wrote it. You’d have said yes, too."
+    }
+   ],
+   "notes": "Now let's read the real one, one line at a time. The first line says, find the thing on the page that's called boxes, and call it box. And the second line finds the button, and calls it more. And const means, this name won't point at anything else. And then, add event listener, click. So when somebody clicks that button, do this. And there's only one step. Take what's in the box. And add one. And put it back in the box. And that looks right, doesn't it? I've read it four times, and it looks right. So Mia says it out loud. Take what's in the box. And what is in the box? And that's a really good question. Keep hold of it.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "It Works for Me",
+   "ask": "You press the button. It works. The customer says that it doesn’t. What do you do?",
+   "options": [
+    {
+     "text": "Ask exactly what the customer did, step by step, from an empty page",
+     "say": "“I typed a 2. Then I pressed it.” You didn’t type a 2. Nobody did.",
+     "ok": true
+    },
+    {
+     "text": "Tell them that it works",
+     "say": "It does. For you. They’ve still got 21 cakes."
+    },
+    {
+     "text": "Press it again",
+     "say": "Fourteen’s enough."
+    }
+   ],
+   "blocks": [],
+   "notes": "You press the button, and it works. And the customer says that it doesn't. So what do you do?",
+   "clue": 2
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 6",
+   "title": "Nothing Red",
+   "place": "Manila · Saturday, July 3, 10:15 PM",
+   "art": {
+    "who": "mia",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Sveta shows her the console. “If it’s broken, there’ll be something red in here.”"
+    },
+    {
+     "type": "p",
+     "text": "Mia types a 2, and she presses the button. It says 21. She looks at the console. There’s nothing. It’s perfectly happy."
+    }
+   ],
+   "notes": "And then Sveta shows her a secret room. It's in every browser, and it's called the console. And it's where the page complains. And Sveta says, if it's broken, there'll be something red in here. So Mia does it just like Mr. Lund did. She types a two. And she presses the button. And the box says twenty-one. And they both say, oh. And they look at the console. And it's empty. There isn't anything red. There isn't even anything yellow. The page is perfectly happy. It was asked to do something, and it did it, and it's got no idea that there's a van. And that's worse, isn't it? When it's wrong, and it's sure.",
+   "say": [
+    {
+     "who": "sveta",
+     "text": "Nothing red. It thinks that it’s RIGHT."
+    }
+   ],
+   "part": "Clue 3: What does the console say?"
+  },
+  {
+   "layout": "content",
+   "title": "Open the Console",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Right-click the page, and choose Inspect. Or press F12 on most Windows computers",
+      "Find the tab that says Console",
+      "Clear it. Load the page again. Do the thing that breaks",
+      "Red is an error. Yellow’s a warning, and it can often wait",
+      "Looking doesn’t change the website. It’s only your own screen"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Never paste in code that a stranger sends you. It can take over your account."
+    }
+   ],
+   "notes": "Here's how you get there. You click the page with the right button, and you choose, inspect. Or you press F twelve, on most Windows computers. And there's a tab that says console. And now clear it, and load the page again, and do the thing that breaks. And watch. Red's an error. And yellow's a warning, and there are always some of those, and they can often wait. And don't be scared of it. You can't break the website from here. It's only your own screen. But there's one rule, and it's a big one. Never paste in code that somebody's sent you. Not even if they say that it'll give you a free gift. It can use your login, and take your account.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Reading a Red Line",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Uncaught TypeError: Cannot read properties of null\n(reading 'addEventListener')     order.js:12"
+    },
+    {
+     "type": "list",
+     "items": [
+      "TypeError: it got the wrong kind of thing",
+      "null: “I looked for it, and there’s nothing there”",
+      "addEventListener: it wanted to listen for a click",
+      "order.js:12: the file is order.js, and the line is 12"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "In plain words: on line 12, it looked for a button, and it couldn’t find it. Did somebody rename the button?"
+    }
+   ],
+   "notes": "And this is a real one. It looks horrible, and it's very helpful. Let's go slowly. Type error. It got the wrong kind of thing. Cannot read properties of null. And null means, I looked, and there's nothing there. And then, add event listener. So it wanted to listen for a click. And at the end, order dot J S, twelve. And that's the best part. It's the file, and it's the line. So now say it in plain words. On line twelve, it looked for a button, and it couldn't find one. And so you ask, did anybody change the name of a button yesterday? And somebody always did. And you've found it, and you haven't written any code.",
+   "check": {
+    "q": "An error ends with “menu.js:48”. What does that tell you?",
+    "options": [
+     "There are 48 errors",
+     "The file is menu.js, and the line is 48",
+     "It’ll take 48 minutes to fix"
+    ],
+    "answer": 1,
+    "why": "The file and the line number tell the developer where to look."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: A Bug Report",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Title: (what’s wrong, where)\nPage: (full address)\nWhat I did:\n1. Opened the page. The box was empty\n2. Typed 2\n3. Pressed “Add one more”\nWhat I expected: 3\nWhat I got: 21\nEvery time? (yes, 5 out of 5)\nBrowser and device: (Chrome, Windows)\nConsole: (copy the red line, or “nothing red”)\nHow bad: (customers get the wrong order)\nPicture: (attached, no private details)"
+    }
+   ],
+   "notes": "And this is the one to keep. It's a bug report. What's wrong, and where? What did you do, one step at a time? And start from the beginning. The box was empty. And then, what did you expect? And what did you get? Three, and twenty-one. And those two lines are worth more than everything else. And does it happen every time? And which browser, and which device? And what did the console say? And if it said nothing, say that, because that's a clue, too. And how bad is it? And then a picture, without anybody's name or address in it. It takes five minutes. And the developer can fix it without asking you one question.",
+   "check": {
+    "q": "Which two lines help a developer the most?",
+    "options": [
+     "What you expected, and what you got",
+     "Your name, and your job",
+     "“Urgent”, and “please help”"
+    ],
+    "answer": 0,
+    "why": "The gap between those two is the bug."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "It Doesn’t Work",
+   "ask": "Coco writes to Sveta: “The button doesn’t work!!! Please fix!!!” Sveta writes back: “Which button?” How do you help?",
+   "options": [
+    {
+     "text": "Add two more exclamation marks",
+     "say": "Now it’s five. It still isn’t a button."
+    },
+    {
+     "text": "Tell Sveta that it’s urgent",
+     "say": "She knows. She doesn’t know what it is."
+    },
+    {
+     "text": "Send the page, the steps, “expected 3, got 21”, and “nothing red in the console”",
+     "say": "Sveta says, “Oh. OH. I know what that is.”",
+     "ok": true
+    }
+   ],
+   "blocks": [],
+   "notes": "The button doesn't work, writes Coco, with three exclamation marks. Please fix. And Sveta says, which button? So how do you help?",
+   "clue": 3
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 6",
+   "title": "What’s in the Box?",
+   "place": "Minnesota · Saturday, July 3, 9:40 AM",
+   "art": {
+    "who": "sveta",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Say it slowly,” says Mia. “I type a 2. And what’s in the box?” “A two,” says Sveta. “A number two?”"
+    },
+    {
+     "type": "p",
+     "text": "Sveta stops. “No,” she says. “It’s a box that you type in. It’s just what you typed.”"
+    }
+   ],
+   "notes": "So they've got the steps, and they've got the answer, and they've got nothing red. And Mia says, say it slowly. I type a two. And what's in the box? And Sveta says, a two. And Mia says, a number two? And it's a silly question. She nearly didn't ask it. And Sveta opens her mouth, and she stops. And she says, no. It's a box that you type in. People can type their name in there. They can type, hello. So it doesn't know that it's a number. It's just what you typed. And she's gone a bit pale. And Mia says, does that matter? And Sveta says, give me a minute. And you can hear her typing.",
+   "say": [
+    {
+     "who": "sveta",
+     "text": "It’s just what you TYPED."
+    }
+   ],
+   "part": "Clue 4: Is it a number, or is it text?"
+  },
+  {
+   "layout": "content",
+   "title": "A Variable Is a Jar with a Label",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "const shop = \"Night Owl\";   // text, in quotes\nlet boxes = 2;             // a number, no quotes\nlet open = true;           // yes or no\nboxes = boxes + 1;         // boxes is 3 now"
+    },
+    {
+     "type": "list",
+     "items": [
+      "const: this label stays where it is",
+      "let: this one can change",
+      "One = sign means “put this in the jar”. It isn’t a question"
+     ]
+    }
+   ],
+   "notes": "A variable's a jar with a label on it. So there's a jar called shop, and it's got some text in it. And you can see that it's text, because it's in quotes. And there's a jar called boxes, and it's got a number in it. There aren't any quotes. And there's one called open, and it's got true in it. That's a yes or a no. And then the last line. Boxes is boxes plus one. And if you remember that from school, it looks wrong. But the equal sign doesn't mean, is the same as. It means, put this in the jar. So take the two out, add one, and put it back. And it's three. And look. That one works.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Text or Number?",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "2 + 1        // 3\n\"2\" + 1      // \"21\"\n\"2\" + \"1\"    // \"21\"\nNumber(\"2\") + 1   // 3"
+    },
+    {
+     "type": "list",
+     "items": [
+      "With numbers, + means add",
+      "With text, + means stick together: “cake” + “s” is “cakes”",
+      "If one side’s text, JavaScript sticks"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Anything that somebody types into a box comes out as text."
+    }
+   ],
+   "notes": "And here it is. Look at the first line. Two plus one is three. Good. And now the second line. There are quotes round the two. So it isn't a number. It's text. And what does plus do with text? It sticks it together. Cake, and S, is cakes. And so two, and one, is two one. Twenty-one. And it only needs one side to be text, and it'll stick. And the last line's how you fix it. Number, and then what's in the brackets. It says, please read this as a number. And here's the rule to take home. If somebody typed it in a box, it comes out as text. Even if it looks like a two.",
+   "check": {
+    "q": "In JavaScript, what does \"5\" + 5 give you?",
+    "options": [
+     "“55”",
+     "10",
+     "An error"
+    ],
+    "answer": 0,
+    "why": "The quotes make it text, so the plus sticks the two together."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Fixing the Button",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad",
+       "text": "box.value = box.value + 1;"
+      },
+      {
+       "title": "Better",
+       "text": "box.value = Number(box.value) + 1;"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Empty box: bad gives 1, and better gives 1",
+      "Box with 2: bad gives 21, and better gives 3",
+      "Box with 9: bad gives 91, and better gives 10"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Look at the first line. From an empty box, the bad one’s right. That’s how Sveta tested it. And Mia. Fourteen times."
+    }
+   ],
+   "notes": "So let's put them next to each other. The bad one says, take what's in the box, and add one. And the better one says, take what's in the box, read it as a number, and then add one. And now try three things. The first one's an empty box. And the bad one gives you one. And the better one gives you one. They're the same. And then put a two in it. And the bad one gives you twenty-one, and the better one gives you three. And nine gives you ninety-one. And look at the first one again. If you start with an empty box, the bad one's right. And everybody who tested it started with an empty box. All fourteen times.",
+   "check": {
+    "q": "Why did Mia’s fourteen tests all pass?",
+    "options": [
+     "She was lucky",
+     "The button was fixed, and then it broke",
+     "She started from an empty box every time"
+    ],
+    "answer": 2,
+    "why": "Nothing, and then 1, looks just like 1. It’s the same test, fourteen times."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The Same Order, in Java",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "int boxes = 2;\nboxes = boxes + 1;\nSystem.out.println(\"Boxes: \" + boxes);\n// Boxes: 3"
+    },
+    {
+     "type": "list",
+     "items": [
+      "“int” means a whole number, and nothing else",
+      "Put text in an int, and Java won’t even start",
+      "But text + number still sticks: that’s how “Boxes: 3” is made"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Java asks what kind of thing it is, before it begins. JavaScript finds out on the way."
+    }
+   ],
+   "notes": "And what would Java have done? Well, here it is. Int boxes, and int means a whole number. And nothing else can go in that jar. So boxes is two, and then it's three. And then it prints it. Now if you try to put some text in there, Java says no. It won't even start. It wants to know what kind of thing it is, before it begins. And JavaScript's more relaxed. It finds out on the way. And so that's one real difference between them. But look at the third line. There's some text, and there's a plus, and there's a number. And it sticks them together, just the same. So nobody's perfect.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Three Loaves",
+   "ask": "On another page, a customer has 4 loaves in the cart. They press “+1”, and it says 41. What’s the best message to Sveta?",
+   "options": [
+    {
+     "text": "“The cart’s broken again”",
+     "say": "Which cart? What’s again?"
+    },
+    {
+     "text": "“Put Number() round everything”",
+     "say": "Some things are names. Bram isn’t a number."
+    },
+    {
+     "text": "“4, then +1, gives 41. I think the 4’s being read as text. Could you check?”",
+     "say": "It’s what you saw, and then what you think. She’s got it in a minute.",
+     "ok": true
+    }
+   ],
+   "blocks": [],
+   "notes": "On another page, somebody's got four loaves. And they press plus one, and it says forty-one. So what's the best message to Sveta?",
+   "clue": 4
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 6",
+   "title": "It’s What the Screen Said",
+   "place": "Minnesota · Saturday, July 3, 9:50 AM",
+   "art": {
+    "who": "coco",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Didn’t you think that it was a lot?” asks Mia. “I did,” says Coco. “I thought, good for him.”"
+    },
+    {
+     "type": "p",
+     "text": "“It’s what the screen said,” says Coco. “I baked until two in the morning.”"
+    }
+   ],
+   "notes": "And there's one more person to talk to. And Mia's been putting it off, because Coco's tired. Coco got that order. And Mr. Lund has three cakes, every single Friday. He's done it for two years. And this time, it said twenty-one. And Mia says, didn't you think that it was a lot? And Coco says, I did. I thought, good for him. He must be having a party. And then she says, it's what the screen said. And she baked until two in the morning. And nobody had told her that she could stop, and call. And nobody had told the page, either. It would've taken two thousand. So nobody asked. The page didn't ask, and Coco didn't.",
+   "say": [
+    {
+     "who": "coco",
+     "text": "I thought, good for HIM."
+    }
+   ],
+   "part": "Clue 5: Who tried the strange cases?"
+  },
+  {
+   "layout": "content",
+   "title": "“If”: A Page That Asks",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "if (boxes > 12) {\n  alert(\"That’s a lot of cake! Is it right?\");\n} else if (boxes < 1) {\n  alert(\"How many would you like?\");\n} else {\n  sendOrder();\n}"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Read it out loud: if… or else if… or else",
+      "Only one of the three happens",
+      "What about exactly 12? It’s sent. “>” means more than"
+     ]
+    }
+   ],
+   "notes": "So how does a page ask? It says, if. And you can read this out loud, and it's nearly English. If there are more than twelve boxes, say, that's a lot of cake. Is it right? Or else, if there are fewer than one, say, how many would you like? Or else, send the order. And it starts at the top, and it only ever does one of them. And now be careful. What happens if it's exactly twelve? Well, twelve isn't more than twelve. So it gets sent. And that's where the mistakes live. They're right on the edge. So when you test something like this, you try eleven, and twelve, and thirteen.",
+   "check": {
+    "q": "With this code, what happens if somebody orders 12?",
+    "options": [
+     "It asks, “Is it right?”",
+     "The order’s sent",
+     "Nothing at all"
+    ],
+    "answer": 1,
+    "why": "12 isn’t more than 12, and it isn’t less than 1, so it goes to the last part."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Test the Strange Cases",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Nothing",
+       "text": "Leave it empty, and press"
+      },
+      {
+       "title": "Something first",
+       "text": "Type a 2, and then press"
+      },
+      {
+       "title": "Twice",
+       "text": "Press it again, quickly"
+      },
+      {
+       "title": "The edges",
+       "text": "0, 1, 12, 13"
+      },
+      {
+       "title": "Nonsense",
+       "text": "“two”, or −3, or 2.5"
+      },
+      {
+       "title": "Somewhere else",
+       "text": "A phone, another browser, the Back button"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Write down what you expect BEFORE you press."
+    }
+   ],
+   "notes": "And here's how you test a button, so that nobody gets a van. Start with nothing. And then put something in first. That's the one that they missed. And press it twice, quickly, because people do. And try the edges. And then type some nonsense. Type the word two. With Sveta's fix, that gives you N a N, and that means, not a number. So you've found the next one. And then try it on a phone, and in another browser, and press back. And here's the secret. Write down what you expect, before you press. Because if you press it first, and it says twenty-one, a part of your brain says, oh yes, that's probably right.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "What a VA Can Touch",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Go ahead",
+       "text": "Look at the code and the console. Test. Write reports. Change words and prices where the tool gives you a box for it"
+      },
+      {
+       "title": "Ask first",
+       "text": "One line of code that the developer gave you, on a test copy, with a way back"
+      },
+      {
+       "title": "Leave it",
+       "text": "Payment pages, logins, code on the live site, and anything you can’t explain in one sentence"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If AI gives you a fix, send it to the developer as an idea. Don’t paste it in."
+    }
+   ],
+   "notes": "So what can you touch? Well, you can look at anything. Looking's free. You can test, and you can write it all down. And you can change the words, and the prices, if the tool's got a proper box for that. And then there are things that you ask about first. If Sveta sends you one line, and she says, put this in, you put it in on a test copy, and you know how to go back. And there are things that you leave. The payment page. The login. And anything on the live site that you can't explain in one sentence. And if an AI tool gives you a fix, it may be right. So send it to the developer, and say, could it be this? Don't paste it in.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "choose",
+   "kicker": "You decide",
+   "title": "Just Paste It In",
+   "ask": "You ask an AI tool about the button. It gives you ten lines of code, and it’s very sure of itself. Sveta’s asleep. What do you do?",
+   "options": [
+    {
+     "text": "Paste it into the live page",
+     "say": "It fixed the button. And it took out the part that sends the order."
+    },
+    {
+     "text": "Send it to Sveta, with your report, and turn the button off if Bram agrees",
+     "say": "People can still type a number. That’s always worked.",
+     "ok": true
+    },
+    {
+     "text": "Do nothing until Monday",
+     "say": "It’s the weekend. That’s when people order cake."
+    }
+   ],
+   "blocks": [],
+   "notes": "You ask an AI tool about the button. And it gives you ten lines of code. And Sveta's asleep. So what do you do?",
+   "clue": 5
+  },
+  {
+   "layout": "write",
+   "kicker": "What Mia did, and your turn",
+   "title": "The Report to Sveta",
+   "ask": "Write to Sveta. Say what you did (typed a 2, and pressed “Add one more”). Say what you expected (3) and what you got (21). Say that there’s nothing red in the console. And say what you think it is: the 2 is being read as text. Turn all four lights green.",
+   "to": "Sveta",
+   "start": "Hello Sveta, ",
+   "checks": [
+    {
+     "label": "What you did",
+     "any": "(typed?|put|entered|wrote) (in )?(a |the )?(number )?(2|two)|press"
+    },
+    {
+     "label": "Expected 3, got 21",
+     "any": "(3|three)[^.]*\\.?[^.]*(21|twenty)"
+    },
+    {
+     "label": "Nothing red in the console",
+     "any": "console"
+    },
+    {
+     "label": "What you think it is",
+     "any": "(as text|is text|not a number|text and not|number\\()"
+    }
+   ],
+   "model": "I’ve found how to make it happen. Open the order page, type a 2 in the box, and press “Add one more”. I expected 3, and I got 21. It happens every time, in Chrome and on my phone. If the box is empty, it’s fine, so that’s why our tests passed. There’s nothing red in the console. I think that the 2 is being read as text, so the page sticks the 1 on the end. Could you check that line? Bram says that we can hide the button until it’s fixed. Customers can still type a number.",
+   "blocks": [],
+   "notes": "Now it's your turn. Write to Sveta. Tell her what you did, and what you expected, and what you got. Tell her that there's nothing red in the console. And then tell her what you think it is. Nothing that you type here is sent or saved."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 6",
+   "title": "The Answer",
+   "place": "Minnesota · Saturday, July 3, 9:55 AM",
+   "art": {
+    "who": "sveta",
+    "mood": "worried",
+    "arm": "phone"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mr. Lund typed a 2. The box kept it as text. He pressed the button, and the page stuck a 1 on the end. 2, and 1. Twenty-one."
+    },
+    {
+     "type": "p",
+     "text": "Everybody else typed their number, or pressed once. He’s the only person who changed his mind."
+    }
+   ],
+   "notes": "So here's the answer. Mr. Lund typed a two. And a box keeps what you type as text. And then he pressed, add one more. And the page had some text, and it had a one, and it had a plus. And with text, plus means, stick it on the end. So it took a two, and it stuck on a one. And nobody saw it, because everybody else does it one way or the other. They type a number. Or they press the button, once, from an empty box. And he did both. He typed two, and then he thought, I'll have one more. Because it's his wife's birthday. And the page didn't add up. It was never adding up. It was writing.",
+   "say": [
+    {
+     "who": "sveta",
+     "text": "It wasn’t adding. It was WRITING."
+    }
+   ]
+  },
+  {
+   "layout": "content",
+   "title": "When It Isn’t a Number",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Number(\"3\")     // 3\nNumber(\"\")      // 0\nNumber(\"two\")   // NaN: Not a Number\n\"10\" < \"9\"      // true!"
+    },
+    {
+     "type": "list",
+     "items": [
+      "An empty box turns into 0, and not into an error",
+      "NaN spreads: NaN + 1 is NaN. You’ll see it on real pages, next to a dollar sign",
+      "As text, 10 comes before 9, just like “ab” comes before “b”. So lists sort in a strange order"
+     ]
+    }
+   ],
+   "notes": "And here's the harder part, for when you've got the easy one. What if there's nothing in the box? Then number gives you zero. It doesn't complain. And what if it says two, in letters? Then you get N a N. And that's short for not a number. And anything that touches it turns into it, too. So one day you'll see a page that says, total, dollar sign, N a N. And you'll smile, because you know what that is. And look at the last one. Is ten less than nine? If they're both text, yes. Because it looks at the first letter, and one comes before nine. So if a list goes one, ten, two, three, somebody's sorting text.",
+   "check": {
+    "q": "A price list is sorted 1, 10, 2, 25, 3. What’s probably wrong?",
+    "options": [
+     "The prices are being sorted as text",
+     "The prices are all wrong",
+     "Somebody sorted it by hand, in a hurry"
+    ],
+    "answer": 0,
+    "why": "Text is sorted letter by letter, so 10 comes before 2."
+   },
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "“It works for me”",
+       "text": "Do just what they did, from the start"
+      },
+      {
+       "title": "Testing the same way fourteen times",
+       "text": "Fourteen different ways"
+      },
+      {
+       "title": "“No error, so it’s fine”",
+       "text": "Check the answer, too"
+      },
+      {
+       "title": "Updating Java for a website",
+       "text": "Look at the JavaScript"
+      },
+      {
+       "title": "Pasting in code from a stranger or AI",
+       "text": "Test copy, developer, way back"
+      },
+      {
+       "title": "Fixing it on the live page",
+       "text": "Report it. Hide the button if the owner says yes"
+      }
+     ]
+    }
+   ],
+   "notes": "And these are the usual mistakes. You say, it works for me, and you haven't done what they did. You test it fourteen times, and it's the same test. You look for something red, and there isn't anything, so you say that it's fine. And it isn't fine, it's twenty-one. You update Java, and the website never had any. You paste in some code, because it was very sure of itself. And you fix it on the live page, at night, and now there are two things wrong. And there's one thing that's the opposite of all of them. Slow down, and write what you did, and what you expected, and what you got.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "A Page to Practice On",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "<input id=\"boxes\"> <button id=\"more\">Add one</button>\n<script>\nconst box = document.querySelector(\"#boxes\");\nconst more = document.querySelector(\"#more\");\nmore.addEventListener(\"click\", function () {\n  box.value = box.value + 1;\n});\n</script>"
+    },
+    {
+     "type": "p",
+     "text": "It’s the whole order page, with the mistake still in it. Save it as order.html, and open it in your browser. You’ll need it on the next slide."
+    }
+   ],
+   "notes": "And this is for you. It's the whole page, and it's only eight lines. And the mistake's still in it. So you copy it into a plain text editor. That's Notepad on Windows, or TextEdit on a Mac, in plain text. And you save it as order dot H T M L. And then you open it in your browser. And there's a box, and there's a button. And it's on your own computer. Nobody else can see it, and it can't send anybody a cake. And you can break it as much as you like. And on the next slide, that's just what you're going to do.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "45 minutes, with a browser and a text editor. Both are free."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Open your order.html. Press from empty. Then type 2, and press. Write down both answers",
+      "2. Fill in the bug report from the Template, with a picture",
+      "3. Change line 6 to box.value = Number(box.value) + 1; Save, and reload",
+      "4. Break it on purpose: rename #more on line 4 to #mroe. Reload, and copy the red line",
+      "5. Put it back. Test six strange cases, in a table: typed, expected, got",
+      "6. Harder: add an “if” that asks when there are more than 12"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check yourself: 2 gives 3, 9 gives 10, and your report makes sense to a friend."
+    }
+   ],
+   "notes": "And now do it for real. Open your page, and make twenty-one. And then write the bug report, with a picture. And then fix it. It's line six. And save it, and load it again, and two gives you three. And then break it on purpose. Change the name of the button, in line four, so that it's spelled wrong. And look in the console, and there's your red line. It's just like the one that we read. And put it back. And then test six strange cases, and put them in a table. And if you want the hard one, add an if. And what you've got at the end is a bug report, and a test table. And that's just what a client wants to see.",
+   "kicker": "Web & Tech Tools for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Java and JavaScript are different. Web pages use JavaScript",
+      "A click is an event, and it runs a function",
+      "The console shows errors. But no red doesn’t mean that it’s right",
+      "What you type in a box is text, until somebody makes it a number",
+      "Report the steps, what you expected, and what you got",
+      "Test the strange cases, and write what you expect first",
+      "Look at anything. Change code only with the developer"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. Java and JavaScript are different. Web pages use JavaScript. A click is an event, and it runs a function. The console shows errors. But no red doesn't mean that it's right. What you type in a box is text, until somebody makes it a number. Report the steps, what you expected, and what you got. Test the strange cases, and write what you expect first. Look at anything. Change code only with the developer.",
+   "kicker": "Wrap-Up"
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "practice": {
+    "tool": "lab",
+    "pack": "web-tech-06-java-javascript",
+    "title": "The Button That Can’t Add",
+    "note": "7 graded tasks"
+   },
+   "title": "Practical: The Button That Can’t Add",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At Night Owl Bakery, a practice company, you’ll do 7 graded tasks:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Tell Java from JavaScript, and read a few lines",
+      "Work out what a button really did, and test it",
+      "Write a bug report that Sveta can use"
+     ]
+    }
+   ],
+   "notes": "This is your Practical. In the Skills Lab, you'll help with the order page at Night Owl Bakery. You'll read a few lines. You'll work out what the button did. And you'll write the report. Nothing that you do there is real, and nobody gets any cake.",
+   "part": "Practicals and Knowledge Check"
+  },
+  {
+   "layout": "kc",
+   "kicker": "✅ Knowledge Check",
+   "title": "Knowledge Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 questions on everything in this lesson."
+    },
+    {
+     "type": "callout",
+     "text": "Pass mark 80%. Your score is saved to your record. You can retake it; your best score counts."
+    }
+   ],
+   "notes": "This is your Knowledge Check for Web & Tech Tools 6: Java, JavaScript, and Twenty-One Cakes. It has 12 questions, mostly short scenarios. The pass mark is eighty percent, and you can retake it."
+  },
+  {
+   "layout": "scene",
+   "kicker": "Web & Tech Tools, Lesson 6",
+   "title": "And Where’s Tuesday?",
+   "place": "Minnesota · Monday, July 12, 7:30 AM",
+   "art": {
+    "who": "bram",
+    "mood": "worried"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The button can add. Mr. Lund kept all twenty-one. He gave them to everybody on his street."
+    },
+    {
+     "type": "p",
+     "text": "“I’ve got a little program now,” says Bram. “It adds up my week. It says that we’ve had a terrible one.” Mia looks up. “But we’ve been so busy.”"
+    }
+   ],
+   "notes": "And so the button can add. And Mr. Lund didn't send them back. He kept three, and he gave eighteen to the people on his street. And four of them have ordered something since. So Bram says that it's the best mistake he's ever had. And then he says, oh, and I've got a little program now. It's in Python. It adds up my whole week. And it's very sad, because it says that we've had a terrible one. And Mia says, but we've been so busy. There was a wedding. And Bram says, I know. And it didn't show any errors. And Mia's learned something about that. So that's the next lesson.",
+   "say": [
+    {
+     "who": "bram",
+     "text": "It says we’ve had a TERRIBLE week."
+    }
+   ]
+  }
+ ]
+}

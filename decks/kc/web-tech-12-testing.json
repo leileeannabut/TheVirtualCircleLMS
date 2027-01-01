@@ -1,0 +1,149 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "id": "q1",
+   "q": "“The checkout’s weird on my phone.” What do you ask for first?",
+   "options": [
+    "How long they’ve been a customer, and how they found the shop",
+    "A photo of the phone",
+    "What they pressed, and what they saw",
+    "Whether the developer has changed anything that they shouldn’t have"
+   ],
+   "answer": 2,
+   "why": "Steps and results come first. Then you can try it yourself."
+  },
+  {
+   "id": "q2",
+   "q": "“I can’t choose Wednesday. It’s grey.” What’s missing?",
+   "options": [
+    "Steps, and where and when",
+    "The name of the person who should be blamed for the mistake",
+    "A nicer tone",
+    "An idea of how the developer ought to fix the calendar"
+   ],
+   "answer": 0,
+   "why": "It says what happened, but not how to make it happen again."
+  },
+  {
+   "id": "q3",
+   "q": "Orders of 20 or more get free delivery. Which amounts do you test?",
+   "options": [
+    "20, 40 and 60, because they all ought to give free delivery",
+    "Only 20",
+    "1 and 500, because they’re the smallest and the biggest orders",
+    "19, 20 and 21"
+   ],
+   "answer": 3,
+   "why": "Mistakes live at the edge, so test both sides of it."
+  },
+  {
+   "id": "q4",
+   "q": "You’ve only got 20 minutes to test a shop. What’s first?",
+   "options": [
+    "Every page on the site, for a few seconds each, in order",
+    "One whole order, on a phone",
+    "The About page",
+    "The pictures, because that’s what people notice first of all"
+   ],
+   "answer": 1,
+   "why": "Start with the job that makes the money."
+  },
+  {
+   "id": "q5",
+   "q": "A code works on your phone and not on a customer’s. What do you do next?",
+   "options": [
+    "Change the phone, the browser and the basket, all in one go",
+    "Change one thing at a time",
+    "Send a new code",
+    "Tell the customer that it works, and that they should try again"
+   ],
+   "answer": 1,
+   "why": "Then you know which difference matters."
+  },
+  {
+   "id": "q6",
+   "q": "The network tab says “POST /api/orders 500”. What does it tell you?",
+   "options": [
+    "A picture that belongs to order number 500 can’t be found",
+    "500 orders came in",
+    "The customer typed in a price that was more than 500 dollars",
+    "The server failed when an order was sent"
+   ],
+   "answer": 3,
+   "why": "It’s a server error on the most important job. Call somebody."
+  },
+  {
+   "id": "q7",
+   "q": "Somebody online says, “Paste this in your console to fix it.” What do you do?",
+   "options": [
+    "Don’t paste it",
+    "Paste it in a private window, because then it can’t do any harm",
+    "Paste half of it",
+    "Paste it, and change your password as soon as it has finished"
+   ],
+   "answer": 0,
+   "why": "Code in the console runs as you, in your account."
+  },
+  {
+   "id": "q8",
+   "q": "Some people can’t pay on one kind of phone. How bad is it?",
+   "options": [
+    "Low, because most of the people who visit have another phone",
+    "Not a bug",
+    "High",
+    "Medium, because nobody has written in to complain about it"
+   ],
+   "answer": 2,
+   "why": "A big job fails for some people. And most of them don’t complain."
+  },
+  {
+   "id": "q9",
+   "q": "A bug happened twice last week, and you can’t make it happen now. What do you do?",
+   "options": [
+    "Close it, because a bug that nobody can repeat isn’t a real one",
+    "Rebuild the page",
+    "Ask the customers to stop doing whatever it was that they did",
+    "Keep it open, and note every detail"
+   ],
+   "answer": 3,
+   "why": "After three or four times, a pattern often shows."
+  },
+  {
+   "id": "q10",
+   "q": "The developer says, “Fixed!” What do you do next?",
+   "options": [
+    "Do the same steps again, in the same way",
+    "Close it at once, so that the list of open bugs stays nice and short",
+    "Tell everybody",
+    "Try it on a different phone, because that’s a better test of the fix"
+   ],
+   "answer": 0,
+   "why": "It has to pass where it used to fail."
+  },
+  {
+   "id": "q11",
+   "q": "The calendar’s been fixed, and it passes. What do you check before you close it?",
+   "options": [
+    "That the developer’s written down how many hours it took them",
+    "Nothing more",
+    "The cart, the email and one whole order",
+    "That the calendar still has the same colors as it did before"
+   ],
+   "answer": 2,
+   "why": "A change can break something next door."
+  },
+  {
+   "id": "q12",
+   "q": "A page breaks only in the evening. What’s a good first question?",
+   "options": [
+    "Is everybody’s phone too tired by the end of a long day?",
+    "Which time zone is it using?",
+    "Who wrote it?",
+    "Can we ask the customers to order in the morning instead?"
+   ],
+   "answer": 1,
+   "why": "Late in the day, it may already be tomorrow on another clock."
+  }
+ ]
+}

@@ -1,0 +1,288 @@
+{
+ "title": "Build Wormhole’s Brand",
+ "skill": "Briefs, brand kits, layout, contrast and checking",
+ "minutes": 25,
+ "brief": "You design for Wormhole Mini Golf, in Ohio. Gwen owns it, Barnaby builds the holes, and Dolores prints the flyers. Everything here is made up.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Find the brief in the message",
+   "prompt": "Gwen’s left a long message. Fill in the brief.",
+   "points": 14,
+   "source": {
+    "title": "A message from Gwen",
+    "text": "“Hi!! So we’re doing Grandparents’ Night, isn’t that sweet? It’s Saturday, November 14, 2026, five to eight. Barnaby’s making a rocking chair that you putt under. It’s $9 each, and grandparents are free! No, wait. Grandparents are $5. Yes. $5. People have to book on the website. I’d love the flyers at the school by the 30th of October. My cousin says purple.”"
+   },
+   "fields": [
+    {
+     "label": "What should people do? (one word)",
+     "kind": "text",
+     "accept": [
+      "book",
+      "Book",
+      "book online"
+     ],
+     "why": "“People have to book on the website.”"
+    },
+    {
+     "label": "The price for a grandparent, in dollars",
+     "kind": "number",
+     "accept": [
+      "5"
+     ],
+     "why": "She changed her mind in the middle. Check it with her."
+    },
+    {
+     "label": "What time does it start? (number, PM)",
+     "kind": "number",
+     "accept": [
+      "5"
+     ],
+     "why": "Five to eight."
+    },
+    {
+     "label": "What date do the flyers have to be at the school?",
+     "kind": "text",
+     "accept": [
+      "October 30",
+      "Oct 30",
+      "30 October",
+      "the 30th of October",
+      "October 30, 2026",
+      "10/30",
+      "10/30/2026"
+     ],
+     "why": "So they have to be printed before that."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "In the kit, or not?",
+   "prompt": "Wormhole’s kit: Midnight, Glow Yellow, Worm Green, two fonts, and one worm. Sort each idea.",
+   "points": 12,
+   "buckets": [
+    "Use it",
+    "Don’t use it"
+   ],
+   "items": [
+    {
+     "text": "The title in Glow Yellow, on Midnight",
+     "bucket": 0,
+     "why": "12.4 to 1, and it’s the thing that matters most."
+    },
+    {
+     "text": "Small words in Worm Green, on white paper",
+     "bucket": 1,
+     "why": "1.8 to 1. Nobody can read it."
+    },
+    {
+     "text": "The worm with the hat, in November",
+     "bucket": 1,
+     "why": "There’s one worm, and he hasn’t got a hat."
+    },
+    {
+     "text": "Small words in Midnight, on white paper",
+     "bucket": 0,
+     "why": "16.1 to 1."
+    },
+    {
+     "text": "The address in Bouncy Castle",
+     "bucket": 1,
+     "why": "It lives on hole eleven."
+    },
+    {
+     "text": "A big Worm Green shape behind a Midnight title",
+     "bucket": 0,
+     "why": "9.2 to 1, and it’s a big shape."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Which rule’s broken?",
+   "prompt": "Match each problem to the rule that fixes it.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "The time’s at the top, and the date’s at the bottom",
+     "right": "Close together"
+    },
+    {
+     "left": "Each line starts in a different place",
+     "right": "Lined up"
+    },
+    {
+     "left": "Every heading’s a different size and color",
+     "right": "The same again"
+    },
+    {
+     "left": "The title’s only a tiny bit bigger than the rest",
+     "right": "Clearly different"
+    },
+    {
+     "left": "There’s a balloon in every empty corner",
+     "right": "Leave space"
+    }
+   ],
+   "why": "Five small moves, and most pages look twice as good."
+  },
+  {
+   "type": "order",
+   "title": "What do they read first?",
+   "prompt": "Put the parts of the flyer in order, from the biggest to the smallest.",
+   "points": 12,
+   "steps": [
+    "GRANDPARENTS’ NIGHT",
+    "Sat, Nov 14 · 5 to 8 PM · $9, grandparents $5",
+    "Book at wormhole.example/grand",
+    "40 Mill Street, next to the library",
+    "Bring socks. Please don’t sit in the rocking chair"
+   ],
+   "why": "What is it, can I come, how do I book, where is it, and then the small stuff."
+  },
+  {
+   "type": "fields",
+   "title": "Read the contrast report",
+   "prompt": "You’ve checked four pairs of colors. Small words need 4.5 to 1. Big words need 3 to 1.",
+   "points": 14,
+   "source": {
+    "title": "Contrast report",
+    "text": "Pair A: white on Midnight, 16.1 to 1\nPair B: pink #FF4FA3 on white, 3.0 to 1\nPair C: pink #FF4FA3 on Midnight, 5.3 to 1\nPair D: Glow Yellow on white, 1.3 to 1"
+   },
+   "fields": [
+    {
+     "label": "Which pair can’t be used for any words? (letter)",
+     "kind": "text",
+     "accept": [
+      "D",
+      "d",
+      "Pair D"
+     ],
+     "why": "1.3’s under 3 and under 4.5."
+    },
+    {
+     "label": "Which pair’s only good for big words? (letter)",
+     "kind": "text",
+     "accept": [
+      "B",
+      "b",
+      "Pair B"
+     ],
+     "why": "It’s 3.0, so it’s just enough for big ones."
+    },
+    {
+     "label": "How many pairs are good for small words?",
+     "kind": "number",
+     "accept": [
+      "2"
+     ],
+     "why": "A and C."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the flyer",
+   "prompt": "The flyer’s ready, and it’s for Grandparents’ Night. The brief says Saturday, November 14, 2026, 5 to 8 PM, $9, and $5 for grandparents. Mark every line that needs fixing.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "GRANDPARENTS’ NIGHT",
+     "bad": false,
+     "why": "Right, and it’s the biggest."
+    },
+    {
+     "text": "Friday, November 14, 5 to 8 PM",
+     "bad": true,
+     "why": "November 14, 2026 is a Saturday."
+    },
+    {
+     "text": "$9 each. Grandparents $5",
+     "bad": false,
+     "why": "It matches the brief."
+    },
+    {
+     "text": "The tickets in red have sold out",
+     "bad": true,
+     "why": "Don’t let color do it alone. Write “Sold out”."
+    },
+    {
+     "text": "Book at wormhole.example/grand",
+     "bad": false,
+     "why": "You’ve typed it in, and it works."
+    },
+    {
+     "text": "123 Anywhere Street",
+     "bad": true,
+     "why": "That’s the template’s address. It’s 40 Mill Street."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Three drafts",
+   "prompt": "Barnaby’s made three drafts of the top of the flyer. Which one do you send to Gwen?",
+   "points": 12,
+   "options": [
+    {
+     "text": "The title in yellow on midnight, very big. Date, time and price in one white line under it",
+     "best": true,
+     "feedback": "Big first, then the facts, all together. And everybody can read it."
+    },
+    {
+     "text": "The title, the date and the price all in yellow, all the same size",
+     "best": false,
+     "feedback": "If they’re all the same, nobody knows where to look."
+    },
+    {
+     "text": "A photo of three grandparents, with a thin white title across their shirts",
+     "best": false,
+     "feedback": "Sweet photo. The title falls into a shirt."
+    },
+    {
+     "text": "The title in red on green, because it’s nearly Christmas",
+     "best": false,
+     "feedback": "For Perry, that’s grass."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Say why, kindly",
+   "prompt": "Gwen wants the whole flyer in red and green, “because it’s festive”. Write to her. Say what the trouble is for some people, offer a festive way that works, and ask for one yes.",
+   "points": 10,
+   "rubric": [
+    {
+     "criterion": "Says that some people can’t read red on green",
+     "points": 4,
+     "keywords": [
+      "can’t see",
+      "disappear"
+     ]
+    },
+    {
+     "criterion": "Offers something that works",
+     "points": 4,
+     "keywords": [
+      "yellow",
+      "midnight",
+      "white",
+      "dark"
+     ]
+    },
+    {
+     "criterion": "Asks for her yes",
+     "points": 2,
+     "keywords": [
+      "your yes",
+      "is that ok"
+     ]
+    }
+   ],
+   "model": "Hi Gwen, I love a festive flyer! There’s one thing, though. About one man in twelve can’t see red on green well, so the words just disappear. Could we keep the title in yellow on midnight, and put a small red and green border of holly round the edge? Then it’s festive, and everybody can read it. Can I have your yes by Thursday, so that Dolores gets it in time? Mia"
+  }
+ ],
+ "lesson": "graphic-design-01-brand-layout",
+ "pass": 80
+}

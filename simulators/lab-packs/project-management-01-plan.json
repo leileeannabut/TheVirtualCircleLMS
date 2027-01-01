@@ -1,0 +1,240 @@
+{
+ "title": "Plan It at Tiny Windmill",
+ "skill": "Brief, scope, task list, estimates, the longest chain and sign-off",
+ "minutes": 20,
+ "brief": "You work for Tiny Windmill Mini Golf, a small builder in Maine. Saskia runs the projects, Mungo builds, and Zora draws. The new client’s the Harbor Hotel. They want nine small holes on the roof. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "In, out, or ask?",
+   "prompt": "The brief says: “9 holes on the roof, with lights, for hotel guests. Not included: lifts, stairs, staff.” Where does each one go?",
+   "points": 14,
+   "buckets": [
+    "In",
+    "Out",
+    "Ask first"
+   ],
+   "items": [
+    {
+     "text": "Lights for the holes",
+     "bucket": 0,
+     "why": "It’s in the brief."
+    },
+    {
+     "text": "A new lift to the roof",
+     "bucket": 1,
+     "why": "It’s on the “out” list."
+    },
+    {
+     "text": "“Something cozy for the evenings”",
+     "bucket": 2,
+     "why": "Cozy? You know about cozy."
+    },
+    {
+     "text": "Somebody to hand out the clubs",
+     "bucket": 1,
+     "why": "Staff are out."
+    },
+    {
+     "text": "“A bit of shade”",
+     "bucket": 2,
+     "why": "An umbrella, or a roof? And who pays?"
+    },
+    {
+     "text": "Hole 9",
+     "bucket": 0,
+     "why": "Nine holes. And no more."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Fix the task list",
+   "prompt": "Saskia’s written this on the back of a menu. Mark every line that has to be fixed.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Measure the roof. Mungo. 1 day. Due May 6. Done when: sizes are in the file",
+     "bad": false,
+     "why": "Perfect."
+    },
+    {
+     "text": "Grass",
+     "bad": true,
+     "why": "That’s a plant. It needs a verb, an owner and a day."
+    },
+    {
+     "text": "Ask the town what it needs for a roof. Saskia. Due May 7. Done when: list’s in the file",
+     "bad": false,
+     "why": "And it’s early. Good."
+    },
+    {
+     "text": "Tell the guests on the top floor. Owner: everybody",
+     "bad": true,
+     "why": "Then it’s nobody."
+    },
+    {
+     "text": "Build the holes. Mungo. 60 days",
+     "bad": true,
+     "why": "Too big. It’ll hide things. Cut it up."
+    },
+    {
+     "text": "Draw hole 1. Zora. 2 days. After: measure the roof. Due May 11. Done when: Mungo’s checked it",
+     "bad": false,
+     "why": "It says what it’s waiting for."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "How long?",
+   "prompt": "Mungo’s told you this. Work it out.",
+   "points": 16,
+   "source": {
+    "title": "Your notes",
+    "text": "Laying the roof floor: best 3 days, most likely 5, worst 13\nEstimate = (best + 4 × likely + worst) ÷ 6\n\nChain A: measure 1, draw 4, lay the floor (your estimate), build 12, check 2\nChain B: order lights 1, delivery 15, fit 2\nA and B start on the same day."
+   },
+   "fields": [
+    {
+     "label": "What’s the estimate for the floor, in days?",
+     "kind": "number",
+     "accept": [
+      "6"
+     ],
+     "why": "(3 + 20 + 13) ÷ 6 = 36 ÷ 6."
+    },
+    {
+     "label": "How long is chain A, with your estimate?",
+     "kind": "number",
+     "accept": [
+      "25"
+     ],
+     "why": "1 + 4 + 6 + 12 + 2."
+    },
+    {
+     "label": "How many days to spare does chain B have?",
+     "kind": "number",
+     "accept": [
+      "7"
+     ],
+     "why": "B’s 18. 25 − 18 = 7."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Put the start in order",
+   "prompt": "What comes first?",
+   "points": 12,
+   "steps": [
+    "Write why, and “done when”",
+    "Agree what’s in, and what’s out",
+    "Cut it into tasks, with one owner each",
+    "Estimate, and find the longest chain",
+    "Hold the kickoff, and ask the silly questions",
+    "Get a “yes” in writing"
+   ],
+   "why": "Why, what, who, when, together, agreed."
+  },
+  {
+   "type": "match",
+   "title": "Find the gap",
+   "prompt": "Match each vague line to the question that fixes it.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "“Ready by summer”",
+     "right": "“Which day, and ready for what?”"
+    },
+    {
+     "left": "“Make it modern”",
+     "right": "“More like this one, or this one?”"
+    },
+    {
+     "left": "“The team will do it”",
+     "right": "“Whose name goes here?”"
+    },
+    {
+     "left": "“It’ll be fine”",
+     "right": "“And if it goes badly, how many days?”"
+    },
+    {
+     "left": "“Everyone’s happy with it”",
+     "right": "“What are you still not sure about?”"
+    }
+   ],
+   "why": "Five sentences that sound like answers, and aren’t."
+  },
+  {
+   "type": "choose",
+   "title": "The manager nods",
+   "prompt": "At the kickoff, the hotel manager says, “And we’d like the last one to be family-friendly.” Everybody nods. What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“Could I check what that looks like? What would a family do there?” Then wait.",
+     "best": true,
+     "feedback": "His words, a small question, and a silence."
+    },
+    {
+     "text": "Nod. It’s only one word.",
+     "best": false,
+     "feedback": "That’s how volcanoes happen."
+    },
+    {
+     "text": "After the call, tell Zora to draw a teddy bear.",
+     "best": false,
+     "feedback": "It may be a changing table."
+    },
+    {
+     "text": "“What do you mean, FAMILY-friendly?”",
+     "best": false,
+     "feedback": "The right question. But he’ll feel silly."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Get the yes",
+   "prompt": "Write to the hotel manager, Ms. Brandt. In: 9 holes, lights, clubs. Out: lift, stairs, staff. Ready for the check on June 25, open on July 9, $48,000 all in. Ask for a “yes” by Friday, and make it easy to say what’s wrong.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says what’s in, and what’s out",
+     "points": 8,
+     "keywords": [
+      "9 holes",
+      "nine holes",
+      "lights",
+      "lift",
+      "stairs",
+      "staff"
+     ]
+    },
+    {
+     "criterion": "Gives the dates and the money",
+     "points": 6,
+     "keywords": [
+      "june 25",
+      "july 9",
+      "48,000"
+     ]
+    },
+    {
+     "criterion": "Asks for a yes by Friday, and for anything that’s wrong",
+     "points": 6,
+     "keywords": [
+      "friday",
+      "reply",
+      "yes",
+      "wrong",
+      "tell me"
+     ]
+    }
+   ],
+   "model": "Hi Ms. Brandt, here’s the plan that we went through today. In: 9 holes, lights and clubs. Out: the lift, the stairs and staff. We’ll be ready for the check on June 25, and you’ll open on July 9. It’s $48,000, all in. Is that right? If it is, please reply “yes” by Friday, and we’ll start. If anything’s wrong, or if there’s something that you were hoping we’d thought of, please tell me now. It’s only on paper. Mia"
+  }
+ ],
+ "lesson": "project-management-01-plan",
+ "pass": 80
+}

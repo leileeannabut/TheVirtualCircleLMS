@@ -1,0 +1,149 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "id": "q1",
+   "q": "What do you look for first, when two tools have to be connected?",
+   "options": [
+    "A developer who can write something special for the company in a few weeks",
+    "A cheaper tool",
+    "A built-in connection in their settings",
+    "A person who can copy everything across at the end of each day"
+   ],
+   "answer": 2,
+   "why": "Try the simplest way first."
+  },
+  {
+   "id": "q2",
+   "q": "A webhook sends \"event\": \"booking.created\" and nothing when a booking changes. What's the risk?",
+   "options": [
+    "Changed orders keep the old bill",
+    "The webhook will use up all of the company's internet before the end of the week",
+    "None at all",
+    "Every customer will get a new password each time that they make a booking"
+   ],
+   "answer": 0,
+   "why": "It only rings for new ones. So decide what happens to changes."
+  },
+  {
+   "id": "q3",
+   "q": "Two systems both have a box called \"Amount.\" What do you do?",
+   "options": [
+    "Connect them, because two boxes with the same name always hold the same thing",
+    "Rename one",
+    "Leave it out, and let the customer work out what they have to pay",
+    "Check what each one means with real records"
+   ],
+   "answer": 3,
+   "why": "One may be the total, and the other what's still owed."
+  },
+  {
+   "id": "q4",
+   "q": "Total is $750, deposit is $250, and the event is on June 20. The bill is due 7 days before. What should it say?",
+   "options": [
+    "$750, due June 20, because those are the two numbers in the booking",
+    "$500, due June 13",
+    "$1,000, due June 13",
+    "$500, due June 27, so that the customer has another week to pay"
+   ],
+   "answer": 1,
+   "why": "Total less deposit, and seven days before the event."
+  },
+  {
+   "id": "q5",
+   "q": "The booking notes say, \"Her sister's not invited.\" Should they go to the invoice?",
+   "options": [
+    "Yes. It's better to send every field, in case somebody needs it one day",
+    "No. Send only what the other side needs",
+    "Yes, but in small letters",
+    "Only if the person who wrote the note isn't working there any more"
+   ],
+   "answer": 1,
+   "why": "The map also says what you aren't sending."
+  },
+  {
+   "id": "q6",
+   "q": "Viggo only needs to see event times. Odalys changes them. Which way should it go?",
+   "options": [
+    "Both ways, so that either of them can change a time whenever they like",
+    "One way, from Viggo to Odalys",
+    "Neither. She should call him every time that something changes",
+    "One way, from Odalys to Viggo"
+   ],
+   "answer": 3,
+   "why": "One way is enough for most jobs."
+  },
+  {
+   "id": "q7",
+   "q": "The link times out, tries again, and now there are two bills for booking B-204. What's the best fix?",
+   "options": [
+    "Look for B-204 in accounts before making a bill",
+    "Ask Hattie to look through all of the bills every evening and delete any doubles",
+    "Turn off the link",
+    "Make the link wait for a whole day before it tries to send anything again"
+   ],
+   "answer": 0,
+   "why": "Search first, then create. Asked twice, it still makes only one."
+  },
+  {
+   "id": "q8",
+   "q": "Which login should a connection use?",
+   "options": [
+    "The owner's, because then it can do anything that might be needed later",
+    "Yours, so that you can fix it",
+    "Its own, with only the access it needs",
+    "The same one that everybody in the office already uses every day"
+   ],
+   "answer": 2,
+   "why": "It keeps working when people change passwords or leave."
+  },
+  {
+   "id": "q9",
+   "q": "The link has failed with a 401 error since Hattie changed a password at 9 AM. It's now 11. What do you do?",
+   "options": [
+    "Wait until tomorrow, because errors like this one nearly always go away by themselves",
+    "Make a new link",
+    "Fix the login, and tell everybody that the connection is working again now",
+    "Fix the login, then send what was missed since 9"
+   ],
+   "answer": 3,
+   "why": "401 is about the login. And fixing it doesn't send what it missed."
+  },
+  {
+   "id": "q10",
+   "q": "What's the best thing to match customers on?",
+   "options": [
+    "A customer number that never changes",
+    "The full name, typed in capital letters so that there aren't any mistakes",
+    "The first name",
+    "The name of the town that they live in, together with their first name"
+   ],
+   "answer": 0,
+   "why": "It's a unique ID. Two people can share a name."
+  },
+  {
+   "id": "q11",
+   "q": "The link looks for a customer, and finds two. What should it do?",
+   "options": [
+    "Use the one at the top, because it's probably the one that's used the most",
+    "Make a third one",
+    "Stop, and ask a person",
+    "Send it to both of them, and let them work it out together"
+   ],
+   "answer": 2,
+   "why": "\"I don't know\" is a good answer."
+  },
+  {
+   "id": "q12",
+   "q": "Every step has a green light. What does it mean?",
+   "options": [
+    "The right bill has gone to the right customer, and nobody has to check it",
+    "Every step ran",
+    "The customer is happy",
+    "The connection won't ever need anybody to look at it again"
+   ],
+   "answer": 1,
+   "why": "Green means finished. A person checks that it's right."
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "id": "q1",
+   "q": "A table called visits has one row for each time somebody comes in. COUNT(*) gives 900. What’s 900?",
+   "options": [
+    "The number of different people who’ve ever come in",
+    "The number of people who came in today",
+    "The number of visits",
+    "The number of customers on the whole list"
+   ],
+   "answer": 2,
+   "why": "One row’s one visit. The same person can be in there many times."
+  },
+  {
+   "id": "q2",
+   "q": "You need last month’s sales total from a client’s database. Which access do you ask for?",
+   "options": [
+    "A read-only login of your own",
+    "The admin password, in case something needs to be fixed",
+    "The owner’s own login, and only for this one day",
+    "A login that can read and change just the sales table"
+   ],
+   "answer": 0,
+   "why": "You only need to look. So ask for a door that only looks."
+  },
+  {
+   "id": "q3",
+   "q": "Which one finds the customers with no phone number saved?",
+   "options": [
+    "WHERE phone = NULL",
+    "WHERE phone = 0, because there’s nothing in the box",
+    "WHERE phone = 'none' OR phone = 'nothing'",
+    "WHERE phone IS NULL"
+   ],
+   "answer": 3,
+   "why": "= NULL never finds anybody, and it doesn’t show an error."
+  },
+  {
+   "id": "q4",
+   "q": "There are 50 orders. 5 have no price. What does AVG(price) divide by?",
+   "options": [
+    "50",
+    "45",
+    "5, because those are the ones that need attention",
+    "55"
+   ],
+   "answer": 1,
+   "why": "It skips the empty ones. So say that in your report."
+  },
+  {
+   "id": "q5",
+   "q": "Ada has three orders. After customers JOIN orders, how many rows have her name?",
+   "options": [
+    "One, because there’s only one Ada in the customers table",
+    "Three",
+    "None, until you use GROUP BY",
+    "Four, with one for her and three for what she ordered"
+   ],
+   "answer": 1,
+   "why": "One row for each match."
+  },
+  {
+   "id": "q6",
+   "q": "You want to know how many different people have ordered, after a JOIN. What do you count?",
+   "options": [
+    "COUNT(*), because that counts everything there is",
+    "COUNT(orders.id)",
+    "COUNT(DISTINCT customers.name), as names are easier to read",
+    "COUNT(DISTINCT customers.id)"
+   ],
+   "answer": 3,
+   "why": "Each ID once. Two people can have the same name."
+  },
+  {
+   "id": "q7",
+   "q": "“How much did we sell in each shop?” Which part makes one line for each shop?",
+   "options": [
+    "GROUP BY shop",
+    "ORDER BY shop",
+    "WHERE shop = 'each'",
+    "SELECT DISTINCT shop, with the total added up by hand"
+   ],
+   "answer": 0,
+   "why": "“Each” means piles. Then you add up every pile."
+  },
+  {
+   "id": "q8",
+   "q": "You need a list of members who’ve NEVER booked. An ordinary JOIN gives you nobody. Why?",
+   "options": [
+    "The members table must be empty, so somebody’s deleted it",
+    "You have to sort it first",
+    "It drops anybody with no match",
+    "It only shows the members who have booked in the last month"
+   ],
+   "answer": 2,
+   "why": "Use a LEFT JOIN, and keep the ones with no booking."
+  },
+  {
+   "id": "q9",
+   "q": "Somebody sends: UPDATE products SET price = 5; What would it do?",
+   "options": [
+    "Change only the products that have no price yet",
+    "Nothing, because it doesn’t say which product it means",
+    "Ask you which product you’d like to change first",
+    "Set every price to 5"
+   ],
+   "answer": 3,
+   "why": "No WHERE means all of them. And it won’t ask."
+  },
+  {
+   "id": "q10",
+   "q": "A developer has to delete 14 test orders from the live shop. What should happen first?",
+   "options": [
+    "A backup, and a SELECT that shows just those 14",
+    "The DELETE, and then a count to see how many are left",
+    "Somebody should turn off the website for a day",
+    "A message to all the customers, to say that something’s changing"
+   ],
+   "answer": 0,
+   "why": "See exactly what it’ll touch, and have a way back."
+  },
+  {
+   "id": "q11",
+   "q": "The whole list has 300 members. A report says that 340 members paid. What’s most likely?",
+   "options": [
+    "Forty new people joined while the report was running",
+    "Forty of them have no email",
+    "Some paid more than once, and were counted each time",
+    "The database is broken, and it needs to be put back from a backup"
+   ],
+   "answer": 2,
+   "why": "It isn’t possible, so look at what one row is."
+  },
+  {
+   "id": "q12",
+   "q": "Bram only wants to know how many customers live in each town. What do you pull?",
+   "options": [
+    "Everything about each customer, in case he asks for more",
+    "The town, and a count. No names",
+    "Names and phone numbers, so that he can check it",
+    "SELECT *, and then you hide the columns he doesn’t need"
+   ],
+   "answer": 1,
+   "why": "Take only what the question needs. They’re people."
+  }
+ ]
+}

@@ -22,12 +22,28 @@ INSERT INTO topics (key, name, sort_order) VALUES
 ('SOCIAL MEDIA MANAGEMENT', 'Social Media Management Suite', 0),
 ('BOOKKEEPING', 'Bookkeeping Suite', 0),
 ('LEAD GENERATION OUTREACH', 'Lead Generation & Outreach Suite', 0),
-('AUTOMATION UPSKILL', 'Automation Upskill Suite', 0),
+('AUTOMATION UPSKILL', 'Zapier & Automation Suite', 0),
 ('WEBSITE MANAGEMENT', 'Website Management Suite', 0),
 ('CUSTOMER SUPPORT', 'Customer Support Suite', 0),
 ('ECOMMERCE', 'E-commerce Suite', 0),
 ('MEDICAL VA', 'Medical VA Suite', 0),
 ('RECRUITMENT AND HR', 'Recruitment & HR Suite', 0),
+('WEB TECH TOOLS', 'Web & Tech Tools Suite', 0),
+('REAL ESTATE VA', 'Real Estate VA Suite', 0),
+('GRAPHIC DESIGN', 'Graphic Design with Canva Suite', 0),
+('WORKERS COMPENSATION', 'Workers’ Compensation Suite', 0),
+('INSURANCE VA', 'Insurance VA Suite', 0),
+('CRIMINAL DEFENSE', 'Criminal Defense Suite', 0),
+('PROPERTY MANAGEMENT', 'Property & Airbnb Management Suite', 0),
+('PROJECT MANAGEMENT', 'Project Management Suite', 0),
+('VIDEO EDITING', 'Video Editing Suite', 0),
+('PODCAST MANAGEMENT', 'Podcast Management Suite', 0),
+('EMPLOYMENT LAW', 'Employment Law Suite', 0),
+('SOCIAL SECURITY DISABILITY', 'Social Security Disability Suite', 0),
+('BANKRUPTCY', 'Bankruptcy Law Suite', 0),
+('LEAN SIX SIGMA', 'Lean Six Sigma Suite', 0),
+('SYSTEMS INTEGRATION', 'Business Systems Integrator Suite', 0),
+('FUNNELS SEO GEO', 'Funnels, SEO & GEO Suite', 0),
 ('FLASH CARDS', 'Flash Cards', 0),
 ('LITIGATION', 'Litigation Suite', 14),
 ('MASS TORT', 'Mass Tort Suite', 15),
@@ -38,6 +54,8 @@ INSERT INTO topics (key, name, sort_order) VALUES
 ('HANDOUTS', 'Handouts', 19),
 ('TRAINING TOOLS AND RESOURCES', 'Training Tools and Resources', 20),
 ('OTHER RESOURCES', 'Other Resources', 21);
+-- The Automation Suite's new name (only over its old one, so a name the Master Account gives it stays).
+UPDATE topics SET name = 'Zapier & Automation Suite' WHERE key = 'AUTOMATION UPSKILL' AND name = 'Automation Upskill Suite';
 -- The first prices (in centavos): ₱299 for every paid Suite that has lessons, ₱5,999 for the Full Suite. Set once: the marker below makes
 -- every later deploy skip this, so prices changed or cleared in Financials stay. A Suite with no lessons yet gets no price (it cannot be sold empty).
 INSERT INTO prices (item, php, updated_by, updated_at)
@@ -90,3 +108,42 @@ INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES ('seed_pri
 INSERT INTO prices (item, php, usd, updated_by, updated_at)
 SELECT 'topic:RECRUITMENT AND HR', 39900, 700, 'first prices', datetime('now') WHERE NOT EXISTS (SELECT 1 FROM site_settings WHERE key = 'seed_prices_5');
 INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES ('seed_prices_5', 'done', 'deploy', datetime('now'));
+-- Lean Six Sigma, Business Systems Integrator, and Funnels, SEO & GEO: ₱499 or $9 each, and Zapier & Automation goes from ₱399 to ₱499 with
+-- its three new lessons. All set once in the same way, so a later change in Financials stays.
+UPDATE prices SET php = 49900, updated_by = 'new lessons', updated_at = datetime('now') WHERE item = 'topic:AUTOMATION UPSKILL'
+AND NOT EXISTS (SELECT 1 FROM site_settings WHERE key = 'seed_prices_6');
+INSERT INTO prices (item, php, usd, updated_by, updated_at)
+SELECT column1, column2, column3, 'first prices', datetime('now') FROM (VALUES
+('topic:LEAN SIX SIGMA', 49900, 900),
+('topic:SYSTEMS INTEGRATION', 49900, 900),
+('topic:FUNNELS SEO GEO', 49900, 900)) WHERE NOT EXISTS (SELECT 1 FROM site_settings WHERE key = 'seed_prices_6');
+INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES ('seed_prices_6', 'done', 'deploy', datetime('now'));
+-- Web & Tech Tools Suite: ₱399 or $7, set once in the same way.
+INSERT INTO prices (item, php, usd, updated_by, updated_at)
+SELECT column1, column2, column3, 'first prices', datetime('now') FROM (VALUES
+('topic:WEB TECH TOOLS', 39900, 700)) WHERE NOT EXISTS (SELECT 1 FROM site_settings WHERE key = 'seed_prices_7');
+INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES ('seed_prices_7', 'done', 'deploy', datetime('now'));
+-- Real Estate VA Suite, Graphic Design with Canva Suite: ₱399 or $7, set once in the same way.
+INSERT INTO prices (item, php, usd, updated_by, updated_at)
+SELECT column1, column2, column3, 'first prices', datetime('now') FROM (VALUES
+('topic:REAL ESTATE VA', 39900, 700),
+('topic:GRAPHIC DESIGN', 39900, 700)) WHERE NOT EXISTS (SELECT 1 FROM site_settings WHERE key = 'seed_prices_8');
+INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES ('seed_prices_8', 'done', 'deploy', datetime('now'));
+-- Workers’ Compensation Suite, Insurance VA Suite, Criminal Defense Suite: ₱399 or $7, set once in the same way.
+INSERT INTO prices (item, php, usd, updated_by, updated_at)
+SELECT column1, column2, column3, 'first prices', datetime('now') FROM (VALUES
+('topic:WORKERS COMPENSATION', 39900, 700),
+('topic:INSURANCE VA', 39900, 700),
+('topic:CRIMINAL DEFENSE', 39900, 700)) WHERE NOT EXISTS (SELECT 1 FROM site_settings WHERE key = 'seed_prices_9');
+INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES ('seed_prices_9', 'done', 'deploy', datetime('now'));
+-- Property & Airbnb Management Suite, Project Management Suite, Video Editing Suite, Podcast Management Suite, Employment Law Suite, Social Security Disability Suite, Bankruptcy Law Suite: ₱399 or $7, set once in the same way.
+INSERT INTO prices (item, php, usd, updated_by, updated_at)
+SELECT column1, column2, column3, 'first prices', datetime('now') FROM (VALUES
+('topic:PROPERTY MANAGEMENT', 39900, 700),
+('topic:PROJECT MANAGEMENT', 39900, 700),
+('topic:VIDEO EDITING', 39900, 700),
+('topic:PODCAST MANAGEMENT', 39900, 700),
+('topic:EMPLOYMENT LAW', 39900, 700),
+('topic:SOCIAL SECURITY DISABILITY', 39900, 700),
+('topic:BANKRUPTCY', 39900, 700)) WHERE NOT EXISTS (SELECT 1 FROM site_settings WHERE key = 'seed_prices_10');
+INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES ('seed_prices_10', 'done', 'deploy', datetime('now'));

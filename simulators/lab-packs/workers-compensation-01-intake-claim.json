@@ -1,0 +1,276 @@
+{
+ "title": "Open a New Claim",
+ "skill": "Intake facts, claim forms, deadlines, weekly pay, matching papers, and what a VA can say",
+ "minutes": 25,
+ "brief": "You’re the VA at Vega Law in California. The new client’s Rosalind Okafor, a cook. On Thursday, July 8, 2027, hot oil burned her left hand and wrist. She signed her claim form and gave it to her boss on Monday, July 12. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Turn the call into facts",
+   "prompt": "Read what Rosalind said, and fill in the sheet.",
+   "points": 16,
+   "source": {
+    "title": "The call, July 12",
+    "text": "“It’s Rosalind Okafor, but everybody says Roz. I cook at the Blue Lantern. It was Thursday the 8th, about 7 in the evening. The fryer tipped, and the oil went on my left hand, and up to my wrist. I get $660 a week there. Oh, and I do Sunday brunch at the Anchor, that’s another $150. I had a burn on my RIGHT hand in 2021, but that’s fine now.”"
+   },
+   "fields": [
+    {
+     "label": "The name for the claim form",
+     "kind": "text",
+     "accept": [
+      "Rosalind Okafor",
+      "okafor, rosalind"
+     ],
+     "why": "As it is on the payroll. Roz goes under “also known as”."
+    },
+    {
+     "label": "Which side was hurt this time?",
+     "kind": "text",
+     "accept": [
+      "left",
+      "the left",
+      "left side",
+      "left hand"
+     ],
+     "why": "The right one’s from 2021. Write that down, too."
+    },
+    {
+     "label": "Weekly pay, all jobs",
+     "kind": "money",
+     "accept": [
+      "810",
+      "$810",
+      "810.00"
+     ],
+     "why": "660 + 150."
+    },
+    {
+     "label": "Two-thirds of that, a week",
+     "kind": "money",
+     "accept": [
+      "540",
+      "$540",
+      "540.00"
+     ],
+     "why": "810 × 2 ÷ 3."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Count the days",
+   "prompt": "The form was given back on Monday, July 12, 2027. The injury was on July 8, 2027. Use month and day, like August 5.",
+   "points": 12,
+   "source": {
+    "title": "The rules (California)",
+    "text": "Look for a first letter or check: 14 days after the form.\nInsurance has to decide: 90 days after the form.\nTime to open a case: usually 1 year from the injury.\n\nCount from the day AFTER.\nJuly has 31 days. August has 31. September has 30."
+   },
+   "fields": [
+    {
+     "label": "14 days after the form",
+     "kind": "text",
+     "accept": [
+      "July 26",
+      "7/26",
+      "Jul 26",
+      "July 26, 2027"
+     ],
+     "why": "July 13 is day 1."
+    },
+    {
+     "label": "90 days after the form",
+     "kind": "text",
+     "accept": [
+      "October 10",
+      "10/10",
+      "Oct 10",
+      "October 10, 2027"
+     ],
+     "why": "19 days left in July, 31, 30, and then 10. It’s a Sunday, so work from Friday."
+    },
+    {
+     "label": "One year from the injury: the year",
+     "kind": "number",
+     "accept": [
+      "2028"
+     ],
+     "why": "July 8, 2028."
+    },
+    {
+     "label": "Which date do you put in for the last one? (month and day)",
+     "kind": "text",
+     "accept": [
+      "July 8",
+      "7/8",
+      "Jul 8",
+      "July 8, 2028"
+     ],
+     "why": "From the injury, and not from the form."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Three papers, side by side",
+   "prompt": "These came in today. Mark every line that doesn’t match, or that needs the attorney.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Claim form: Rosalind Okafor, burned July 8, left hand and wrist",
+     "bad": false,
+     "why": "That’s right."
+    },
+    {
+     "text": "Clinic note: “Burn to RIGHT hand, July 8”",
+     "bad": true,
+     "why": "The wrong hand. The clinic should be asked to look again."
+    },
+    {
+     "text": "Employer’s report: “Roz O. had an accident on July 18”",
+     "bad": true,
+     "why": "A nickname, and the wrong day."
+    },
+    {
+     "text": "Pay stub: R. Okafor, Blue Lantern, $660",
+     "bad": false,
+     "why": "It matches what she said."
+    },
+    {
+     "text": "Letter from the insurance: “We accept: left hand”",
+     "bad": true,
+     "why": "Where’s the wrist?"
+    },
+    {
+     "text": "Her ID: Rosalind Okafor, born April 9, 1988",
+     "bad": false,
+     "why": "Keep it as the one to check against."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Who answers that?",
+   "prompt": "Rosalind asks a lot of questions. Who answers each one?",
+   "points": 14,
+   "buckets": [
+    "You",
+    "The attorney",
+    "The doctor"
+   ],
+   "items": [
+    {
+     "text": "“When do they have to decide by?”",
+     "bucket": 0,
+     "why": "It’s a date. Say it, and say that it’s in the calendar."
+    },
+    {
+     "text": "“Should I take their offer?”",
+     "bucket": 1,
+     "why": "That’s legal advice."
+    },
+    {
+     "text": "“Can I chop vegetables yet?”",
+     "bucket": 2,
+     "why": "Only the doctor sets what she can do."
+    },
+    {
+     "text": "“Did you get my pay stubs?”",
+     "bucket": 0,
+     "why": "Yes or no, and thank you."
+    },
+    {
+     "text": "“Can they fire me for this?”",
+     "bucket": 1,
+     "why": "It’s an important one. Pass it on today, with her exact words."
+    },
+    {
+     "text": "“Is this numbness normal?”",
+     "bucket": 2,
+     "why": "Tell her to call the doctor now, and let the attorney know."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "The first day",
+   "prompt": "Put the first day of a new claim in order.",
+   "points": 10,
+   "steps": [
+    "Listen to the whole story, and take the facts from head to feet",
+    "Check her name against a paycheck and an ID",
+    "Help her with her half of the form, and she signs it",
+    "The form goes to her boss, and she keeps a dated copy",
+    "Put every deadline in both calendars, with reminders",
+    "The attorney checks the first letter, and it goes to the insurance"
+   ],
+   "why": "Facts, name, form, proof, dates, letter."
+  },
+  {
+   "type": "choose",
+   "title": "Nobody gave her a form",
+   "prompt": "Another cook calls. He was burned nine days ago. He told his boss, and his boss said, “We’ll sort it out between us.” What’s the best thing to do?",
+   "points": 14,
+   "options": [
+    {
+     "text": "Tell him to wait, because his boss sounds kind.",
+     "best": false,
+     "feedback": "Kind isn’t a claim. And the days are going by."
+    },
+    {
+     "text": "Help him get the form today, and tell the attorney what the boss said.",
+     "best": true,
+     "feedback": "He can download it himself. And “between us” may mean that there’s no insurance."
+    },
+    {
+     "text": "Tell him that his boss is breaking the law, and he’ll win.",
+     "best": false,
+     "feedback": "The first bit may be true. The second’s advice, and it’s a guess."
+    },
+    {
+     "text": "Tell him that it’s too late.",
+     "best": false,
+     "feedback": "It isn’t. And it’s never you who says that."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write to the insurance",
+   "prompt": "Write a short letter to Harbor Crest Claims, for Ms. Vega to check. Say who the client is, with the date of the injury, and that the report’s “Roz O., July 18” is the same person, with the wrong day. Say that they’ve accepted her hand, and her wrist is missing. Ask for what you need, by a date.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Gives her full name and the right date, and clears up the mix-up",
+     "points": 8,
+     "keywords": [
+      "Rosalind Okafor",
+      "July 8",
+      "Roz",
+      "July 18"
+     ]
+    },
+    {
+     "criterion": "Points out the wrist",
+     "points": 6,
+     "keywords": [
+      "wrist",
+      "left hand"
+     ]
+    },
+    {
+     "criterion": "Asks for something clear, by a date",
+     "points": 6,
+     "keywords": [
+      "please",
+      "confirm",
+      "by July",
+      "in writing"
+     ]
+    }
+   ],
+   "model": "Dear Harbor Crest Claims, we speak for Rosalind Okafor, who was burned at the Blue Lantern on July 8, 2027. The employer’s report calls her “Roz O.” and says July 18. It’s the same person, and the date’s a mistake. Your letter accepts her left hand. Her claim form and the clinic both say hand and wrist. Please confirm in writing, by July 23, that the wrist’s included, and that the date in your file is July 8. Her ID and her claim form are attached. Thank you, Mia, for Ms. Vega"
+  }
+ ],
+ "lesson": "workers-compensation-01-intake-claim",
+ "pass": 80
+}

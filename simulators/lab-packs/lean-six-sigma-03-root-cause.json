@@ -1,0 +1,291 @@
+{
+ "title": "Who Did It? What Did It?",
+ "skill": "Pareto, fishbone, five whys, splitting the numbers, and testing a cause",
+ "minutes": 25,
+ "brief": "In June, 24 bills at Halfway Home Movers were wrong. Edith typed all of the bills. Frankie says, “So it’s Edith.” You’re going to find out. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "The biggest bar",
+   "prompt": "Read the count, and find where to start.",
+   "points": 16,
+   "source": {
+    "title": "24 wrong bills in June",
+    "text": "Extra stairs not charged: 14\nWrong number of hours: 6\nDiscount forgotten: 3\nWrong name: 1"
+   },
+   "fields": [
+    {
+     "label": "How many wrong bills in all?",
+     "kind": "number",
+     "accept": [
+      "24"
+     ],
+     "why": "14 + 6 + 3 + 1."
+    },
+    {
+     "label": "Where do you start? (one word)",
+     "kind": "text",
+     "accept": [
+      "stairs",
+      "extra stairs",
+      "stairs not charged",
+      "extra stairs not charged"
+     ],
+     "why": "It’s the biggest bar."
+    },
+    {
+     "label": "How many bills are in the top two bars?",
+     "kind": "number",
+     "accept": [
+      "20"
+     ],
+     "why": "14 + 6."
+    },
+    {
+     "label": "How many percent of 24 is 6?",
+     "kind": "number",
+     "accept": [
+      "25",
+      "25%"
+     ],
+     "why": "6 ÷ 24 = 0.25."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Which bone?",
+   "prompt": "Put each idea on a bone of the fish.",
+   "points": 12,
+   "buckets": [
+    "People",
+    "Method",
+    "Tools",
+    "Surroundings"
+   ],
+   "items": [
+    {
+     "text": "Nobody’s ever shown Edith the new price for stairs",
+     "bucket": 0,
+     "why": "Training’s about people, and it isn’t blame."
+    },
+    {
+     "text": "The crew calls in the hours, and nobody writes them down",
+     "bucket": 1,
+     "why": "It’s how the job’s done."
+    },
+    {
+     "text": "The bill form has no box for stairs",
+     "bucket": 2,
+     "why": "The form’s a tool."
+    },
+    {
+     "text": "The phone signal’s bad in the hills",
+     "bucket": 3,
+     "why": "It’s around them, not in how they work."
+    },
+    {
+     "text": "Bills are typed before the crew’s back",
+     "bucket": 1,
+     "why": "It’s the order that things happen in."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Ask why",
+   "prompt": "Put the questions and answers in order, from the problem down to the cause.",
+   "points": 9,
+   "steps": [
+    "The bill’s wrong. Why? The stairs weren’t charged",
+    "Why weren’t they charged? Edith didn’t know about them",
+    "Why didn’t she know? The crew told Frankie, not her",
+    "Why Frankie? The form has no box for stairs",
+    "Why’s there no box? It was made when they only moved ground-floor flats"
+   ],
+   "why": "You start with a person, and you end at a form."
+  },
+  {
+   "type": "choose",
+   "title": "Compared with what?",
+   "prompt": "“18 of the 24 wrong bills were for Moses’s crew!” says Frankie. What do you ask first?",
+   "points": 9,
+   "options": [
+    {
+     "text": "“Why’s Moses so careless?”",
+     "best": false,
+     "feedback": "That’s blame, and you haven’t looked yet."
+    },
+    {
+     "text": "“How many of ALL of the bills are for Moses’s crew?”",
+     "best": true,
+     "feedback": "Moses does most of the upstairs moves. You need to compare."
+    },
+    {
+     "text": "“Can Yara do his jobs?”",
+     "best": false,
+     "feedback": "It’d move the problem to Yara."
+    },
+    {
+     "text": "“Can we check Moses’s bills twice?”",
+     "best": false,
+     "feedback": "That’s a new step, and you don’t know the cause."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Work out the share",
+   "prompt": "Somebody’s made this pivot table. Work out the shares before you say anything about Moses.",
+   "points": 13,
+   "source": {
+    "title": "June’s 200 bills",
+    "text": "Crew: wrong bills, all bills\nMoses: 18, 120\nYara: 3, 40\nThird crew: 3, 40\n\nFloor: wrong bills, all bills\nGround floor: 2, 100\nUpstairs: 22, 100"
+   },
+   "fields": [
+    {
+     "label": "Moses’s share, in percent",
+     "kind": "number",
+     "accept": [
+      "15",
+      "15%"
+     ],
+     "why": "18 ÷ 120."
+    },
+    {
+     "label": "Yara’s share, in percent",
+     "kind": "number",
+     "accept": [
+      "7.5",
+      "7.5%"
+     ],
+     "why": "3 ÷ 40."
+    },
+    {
+     "label": "Upstairs share, in percent",
+     "kind": "number",
+     "accept": [
+      "22",
+      "22%"
+     ],
+     "why": "22 ÷ 100."
+    },
+    {
+     "label": "Ground floor share, in percent",
+     "kind": "number",
+     "accept": [
+      "2",
+      "2%"
+     ],
+     "why": "2 ÷ 100. So upstairs is 11 times worse. That’s the cut that matters, and Moses does most of the upstairs moves."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the thinking",
+   "prompt": "Mark every line that says more than the numbers do.",
+   "points": 12,
+   "segments": [
+    {
+     "text": "14 of 24 wrong bills had stairs missing.",
+     "bad": false,
+     "why": "It’s a count."
+    },
+    {
+     "text": "Edith typed every wrong bill, so Edith’s the cause.",
+     "bad": true,
+     "why": "She typed every right one, too."
+    },
+    {
+     "text": "All 14 were for jobs above the ground floor.",
+     "bad": false,
+     "why": "It’s a fact, and it’s useful."
+    },
+    {
+     "text": "Wrong bills and hot days both went up in June, so it’s the heat.",
+     "bad": true,
+     "why": "Together isn’t because."
+    },
+    {
+     "text": "If the form had a box for stairs, we’d expect fewer missing.",
+     "bad": false,
+     "why": "It’s a guess, and it’s said like one. You can test it."
+    },
+    {
+     "text": "We’re sure, so there’s no need to test it.",
+     "bad": true,
+     "why": "Test it. It’s cheap."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "How would you check it?",
+   "prompt": "Here are five ideas from the fish. Match each one to the best way to check it.",
+   "points": 9,
+   "pairs": [
+    {
+     "left": "“It’s only tall buildings”",
+     "right": "Compare the share of wrong bills by floor"
+    },
+    {
+     "left": "“It’s when Edith’s busy”",
+     "right": "Compare busy days with quiet days"
+    },
+    {
+     "left": "“The crews forget to say”",
+     "right": "Listen to ten calls from the crews"
+    },
+    {
+     "left": "“The price list’s out of date”",
+     "right": "Look at the date on it, and compare it with the new one"
+    },
+    {
+     "left": "“Customers change their minds”",
+     "right": "Count the bills where the customer changed something"
+    }
+   ],
+   "why": "An idea without a check is just an opinion."
+  },
+  {
+   "type": "write",
+   "title": "Plan the test",
+   "prompt": "Write to Frankie. You think that wrong bills happen because the form has no box for stairs. Suggest a test: add the box for two weeks, change nothing else, and count wrong bills in the same way. In June, 14 bills were missing stairs. Say what you expect. Don’t blame Edith.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Says the cause as an idea, about the form",
+     "points": 6,
+     "keywords": [
+      "form",
+      "box"
+     ]
+    },
+    {
+     "criterion": "Changes one thing, for a set time",
+     "points": 7,
+     "keywords": [
+      "two weeks",
+      "2 weeks",
+      "nothing else",
+      "one thing"
+     ]
+    },
+    {
+     "criterion": "Says what you expect, and how you’ll count",
+     "points": 7,
+     "keywords": [
+      "expect",
+      "count",
+      "same way",
+      "14"
+     ]
+    }
+   ],
+   "model": "Hi Frankie, I think the stairs are missing because the form has no box for them, so nobody tells Edith. I’d like to test it. We add a box for stairs for two weeks, and change nothing else. In June, 14 bills were missing stairs, so if I’m right, I expect nearly none. I’ll count them in the same way as before. If it doesn’t work, we take the box away. Mia"
+  }
+ ],
+ "lesson": "lean-six-sigma-03-root-cause",
+ "pass": 80
+}

@@ -1,0 +1,251 @@
+{
+ "title": "Bram’s Monday Report",
+ "skill": "Reading Python, checking totals, and using AI-written code with care",
+ "minutes": 20,
+ "brief": "You’re the VA for Night Owl Bakery. Bram’s little Python script makes a report every Monday. Coco types some orders in by hand. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Script, sheet, or by hand?",
+   "prompt": "Five jobs from five clients. Choose the smallest tool that does it well.",
+   "points": 14,
+   "buckets": [
+    "Python script",
+    "A formula in the sheet",
+    "By hand"
+   ],
+   "items": [
+    {
+     "text": "Every Monday, join 30 shops' order files, and list the odd rows",
+     "bucket": 0,
+     "why": "It’s the same dull job, many files, every week."
+    },
+    {
+     "text": "Add up one column in a sheet that’s already open",
+     "bucket": 1,
+     "why": "One SUM, and you’ve finished."
+    },
+    {
+     "text": "Write a kind reply to an upset customer",
+     "bucket": 2,
+     "why": "It needs a person."
+    },
+    {
+     "text": "Rename 600 photos to match their product codes, every month",
+     "bucket": 0,
+     "why": "It’s a rule, done 600 times."
+    },
+    {
+     "text": "Fix the spelling of one name",
+     "bucket": 2,
+     "why": "It takes four seconds."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "What did it leave out?",
+   "prompt": "Read the file, and the report. Work out what’s missing.",
+   "points": 16,
+   "source": {
+    "title": "orders-copy.csv, and what the script printed",
+    "text": "day,item,total\nMon,Rye bread,30\nTue,Cupcakes,45\nThu,Party cake,\"$1,100\"\nFri,Cookies,25\nSat,Gift card,\n\n--- report ---\nTotal: 100.0\nAdded: 3"
+   },
+   "fields": [
+    {
+     "label": "How many orders are in the file?",
+     "kind": "number",
+     "accept": [
+      "5",
+      "five"
+     ],
+     "why": "The first line’s the column names, so don’t count it."
+    },
+    {
+     "label": "How many orders did the script leave out?",
+     "kind": "number",
+     "accept": [
+      "2",
+      "two"
+     ],
+     "why": "5 in the file, and 3 added."
+    },
+    {
+     "label": "Which one’s been left out because of a dollar sign and a comma?",
+     "kind": "text",
+     "accept": [
+      "Party cake",
+      "the party cake",
+      "party cake, $1,100",
+      "$1,100",
+      "1,100",
+      "1100"
+     ],
+     "why": "“$1,100” is text, and not a number."
+    },
+    {
+     "label": "What’s the right total, if the gift card’s left out?",
+     "kind": "money",
+     "accept": [
+      "1200",
+      "1,200",
+      "$1,200",
+      "1200.00",
+      "1200.0"
+     ],
+     "why": "30 + 45 + 1,100 + 25."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Run a new script safely",
+   "prompt": "Somebody’s sent you a script for a client’s orders. Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Make a copy of the orders file",
+    "Read the script: does it delete, send or overwrite?",
+    "Write down your guess, and the number of rows",
+    "Run it on five rows, and check them by hand",
+    "Run it on the whole copy",
+    "Check that added + problems = rows, and then send it"
+   ],
+   "why": "Copy, read, guess, small, all, count."
+  },
+  {
+   "type": "choose",
+   "title": "The best thing to ask for",
+   "prompt": "Your script stops at a row where the total says “free”. What do you ask the AI for?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“Remove all the errors.”",
+     "best": false,
+     "feedback": "It’ll hide them. And you won’t know about the next one."
+    },
+    {
+     "text": "“If a total can’t be read, don’t add it. Put the row on a list, and print the list at the end with the counts.”",
+     "best": true,
+     "feedback": "The report finishes, and it tells you what it couldn’t do."
+    },
+    {
+     "text": "“Change every word to 0.”",
+     "best": false,
+     "feedback": "Then a typing mistake turns into a free cake, and nobody’s told."
+    },
+    {
+     "text": "“Delete the rows that don’t work.”",
+     "best": false,
+     "feedback": "That’s the client’s information."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check this script",
+   "prompt": "An AI wrote it for a client. Mark every line that you’d ask about.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "import csv",
+     "bad": false,
+     "why": "It gets the tool that reads the file."
+    },
+    {
+     "text": "with open(\"orders.csv\", \"w\") as f:   # the only copy, and “w” means write over it",
+     "bad": true,
+     "why": "“w” empties the file first. Never on the only copy."
+    },
+    {
+     "text": "total = 0",
+     "bad": false,
+     "why": "It starts from nothing."
+    },
+    {
+     "text": "except: pass",
+     "bad": true,
+     "why": "It hides every problem. Ask for a list."
+    },
+    {
+     "text": "send_email(everybody, total)",
+     "bad": true,
+     "why": "Nobody asked it to send anything."
+    },
+    {
+     "text": "print(\"Added:\", added)",
+     "bad": false,
+     "why": "Good. You can count with it."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Say it in plain words",
+   "prompt": "Match each piece of Python to what it means.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "for row in rows:",
+     "right": "Take them one at a time"
+    },
+    {
+     "left": "float(\"24\")",
+     "right": "Read this as a number"
+    },
+    {
+     "left": "len(orders)",
+     "right": "How many are there?"
+    },
+    {
+     "left": "def clean(text):",
+     "right": "Here’s a recipe called “clean”"
+    },
+    {
+     "left": "# check with Coco",
+     "right": "A note for people"
+    }
+   ],
+   "why": "Five pieces, and you can follow most small scripts."
+  },
+  {
+   "type": "write",
+   "title": "Send the Monday report",
+   "prompt": "This week, the script says: Total $1,820. Rows: 42. Added: 41. Problems: 1 (Gift card, no total). Write to Bram. Give the total, show how you checked it, and ask about the one that’s missing.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Gives the total",
+     "points": 6,
+     "keywords": [
+      "1,820",
+      "1820",
+      "total"
+     ]
+    },
+    {
+     "criterion": "Shows the count",
+     "points": 7,
+     "keywords": [
+      "42",
+      "41",
+      "added",
+      "rows"
+     ]
+    },
+    {
+     "criterion": "Names the problem, and asks for what you need",
+     "points": 7,
+     "keywords": [
+      "gift card",
+      "no total",
+      "how much",
+      "missing"
+     ]
+    }
+   ],
+   "model": "Hello Bram, this week’s total is $1,820. There are 42 rows in the file, and 41 were added. One is missing: a gift card from Saturday has no total, so it isn’t in the $1,820 yet. How much was it? When you tell me, I’ll put it in, and run the report again. Everything else was read correctly, and I checked the biggest three orders by hand. Mia"
+  }
+ ],
+ "lesson": "web-tech-07-python",
+ "pass": 80
+}

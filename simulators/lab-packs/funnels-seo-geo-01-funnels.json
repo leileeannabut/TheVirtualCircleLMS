@@ -1,0 +1,276 @@
+{
+ "title": "Mend the Slow River Funnel",
+ "skill": "Landing pages, conversion rates, forms, follow-up emails and testing",
+ "minutes": 20,
+ "brief": "You look after the funnel for Slow River Pottery in Vermont. This month, Ingrid’s selling a Saturday glazing class for $60. An ad sends people to one page, the page sends them to a form, and the form sends them to pay. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Keep it, or move it?",
+   "prompt": "The ad page has one job: book the glazing class. What do you do with each part?",
+   "points": 14,
+   "buckets": [
+    "Keep it on this page",
+    "Put it somewhere else"
+   ],
+   "items": [
+    {
+     "text": "“Glaze your own bowl on Saturday”",
+     "bucket": 0,
+     "why": "The promise, in plain words."
+    },
+    {
+     "text": "The date, the time, the place and the $60",
+     "bucket": 0,
+     "why": "The facts that people decide with."
+    },
+    {
+     "text": "The history of the barn, in six parts",
+     "bucket": 1,
+     "why": "Lovely. It belongs on the About page."
+    },
+    {
+     "text": "A real student’s photo and words, used with permission",
+     "bucket": 0,
+     "why": "Real proof."
+    },
+    {
+     "text": "A button to the mug shop",
+     "bucket": 1,
+     "why": "A second button sends people away."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Do the sums",
+   "prompt": "Read last month’s numbers. Work out each step, and find the leak.",
+   "points": 16,
+   "source": {
+    "title": "Last month",
+    "text": "Ad cost: $240\nVisited the page: 800\nOpened the form: 120\nFinished the form: 90\nPaid: 12\n\nA place costs $60."
+   },
+   "fields": [
+    {
+     "label": "Visited to opened the form, in %",
+     "kind": "number",
+     "accept": [
+      "15",
+      "15%"
+     ],
+     "why": "120 ÷ 800."
+    },
+    {
+     "label": "Opened to finished the form, in %",
+     "kind": "number",
+     "accept": [
+      "75",
+      "75%"
+     ],
+     "why": "90 ÷ 120. That’s a healthy form."
+    },
+    {
+     "label": "Finished the form to paid, in % (nearest whole number)",
+     "kind": "number",
+     "accept": [
+      "13",
+      "13%",
+      "13.3"
+     ],
+     "why": "12 ÷ 90 is 13.3%. Here’s the leak."
+    },
+    {
+     "label": "Ad cost for each person who paid",
+     "kind": "money",
+     "accept": [
+      "20",
+      "$20",
+      "20.00"
+     ],
+     "why": "$240 ÷ 12."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Two roads to one page",
+   "prompt": "Two places sent people to the same page. Work out what each booking cost, and decide.",
+   "points": 12,
+   "source": {
+    "title": "By utm_source",
+    "text": "Class price: $60. Materials for each student: $20.\n\ninstagram     $150 spent   500 visits   3 booked\ntown-news     $40 spent    80 visits    8 booked"
+   },
+   "fields": [
+    {
+     "label": "Cost per booking, instagram",
+     "kind": "money",
+     "accept": [
+      "50",
+      "$50",
+      "50.00"
+     ],
+     "why": "$150 ÷ 3."
+    },
+    {
+     "label": "Cost per booking, town-news",
+     "kind": "money",
+     "accept": [
+      "5",
+      "$5",
+      "5.00"
+     ],
+     "why": "$40 ÷ 8."
+    },
+    {
+     "label": "Left from one place after materials, before ads",
+     "kind": "money",
+     "accept": [
+      "40",
+      "$40",
+      "40.00"
+     ],
+     "why": "$60 − $20."
+    },
+    {
+     "label": "Which one loses money on each booking?",
+     "kind": "text",
+     "accept": [
+      "instagram"
+     ],
+     "why": "It costs $50, and there’s only $40 left."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the form",
+   "prompt": "Ingrid’s new form is going live. Mark everything that should come off, or change.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Name",
+     "bad": false,
+     "why": "You need it."
+    },
+    {
+     "text": "Email",
+     "bad": false,
+     "why": "You need it to confirm."
+    },
+    {
+     "text": "“Returning student number (required)”",
+     "bad": true,
+     "why": "New people haven’t got one. That’s the class code again."
+    },
+    {
+     "text": "Which Saturday?",
+     "bad": false,
+     "why": "You can’t book them without it."
+    },
+    {
+     "text": "A box that’s already ticked: “Send me offers every day”",
+     "bad": true,
+     "why": "They tick it themselves, or it isn’t a yes."
+    },
+    {
+     "text": "Date of birth (required)",
+     "bad": true,
+     "why": "The class doesn’t need it, and it’s private."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "After “Send me the guide”",
+   "prompt": "Somebody asks for the free glazing guide. Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "They tick the box that says “one email a week”",
+    "The guide arrives, straight away",
+    "A student’s story, two days later",
+    "An answer to “What if I ruin it?”",
+    "The next class dates",
+    "Nothing more about this class, if they book"
+   ],
+   "why": "Keep the promise first. Sell last. And stop when they say yes."
+  },
+  {
+   "type": "sort",
+   "title": "Good or bad email?",
+   "prompt": "These lines are from a follow-up email to people in the US and the EU who asked for the free guide. Keep each one, or change it?",
+   "points": 12,
+   "buckets": [
+    "Keep it",
+    "Change it"
+   ],
+   "items": [
+    {
+     "text": "Subject: “Your glazing guide is here”",
+     "bucket": 0,
+     "why": "It’s true, and it’s what they asked for."
+    },
+    {
+     "text": "“Log in and tell us why to unsubscribe”",
+     "bucket": 1,
+     "why": "Leaving has to be easy: one reply or one page, and no reasons."
+    },
+    {
+     "text": "“9 Ferry Road, Larch Falls, Vermont”",
+     "bucket": 0,
+     "why": "US law asks for a real postal address."
+    },
+    {
+     "text": "Subject: “Re: our phone call” (there wasn’t one)",
+     "bucket": 1,
+     "why": "The subject has to be true."
+    },
+    {
+     "text": "“We’ve added 300 addresses that we bought”",
+     "bucket": 1,
+     "why": "They never said yes."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write the first email",
+   "prompt": "Faye’s sister, Nell, has just asked for the free glazing guide. Write the email that goes out at once. Give her the guide, tell her one useful thing that’s in it, say how often you’ll write, and say how to stop. Don’t sell her anything.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Gives her the guide, and says hello like a person",
+     "points": 7,
+     "keywords": [
+      "nell",
+      "guide",
+      "here"
+     ]
+    },
+    {
+     "criterion": "Tells her one useful thing from it",
+     "points": 6,
+     "keywords": [
+      "glaze",
+      "bowl",
+      "tip",
+      "brush",
+      "surprise",
+      "number"
+     ]
+    },
+    {
+     "criterion": "Says how often, and how to stop",
+     "points": 7,
+     "keywords": [
+      "week",
+      "unsubscribe",
+      "stop"
+     ]
+    }
+   ],
+   "model": "Hi Nell, here’s your glazing guide. Number 2 is the one that surprises everybody: put on less glaze than you think, or your bowl will stick to the shelf. I’ll write once a week with a tip, and never more than that. If you’d like me to stop, just press Unsubscribe at the bottom. And if you’ve got a question, write back. I read them all. Ingrid, Slow River Pottery, 9 Ferry Road, Larch Falls, Vermont"
+  }
+ ],
+ "lesson": "funnels-seo-geo-01-funnels",
+ "pass": 80
+}

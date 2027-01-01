@@ -1,0 +1,238 @@
+{
+ "title": "Run the Service Desk",
+ "skill": "Changes, certificates, billing, notices and renewals",
+ "minutes": 20,
+ "brief": "You’re on the service desk at Sunny Umbrella Insurance, in Ohio. Delphine’s the licensed agent. You aren’t licensed. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Read the letter",
+   "prompt": "Nan’s Candle Shop got this today, April 14. Fill in what has to happen.",
+   "points": 16,
+   "source": {
+    "title": "Notice of cancellation",
+    "text": "Policy: BCK 81-0462\nInsured: Nan’s Candle Shop\nReason: nonpayment of premium\nCancels: April 24, 2027, 12:01 AM\nAmount due: $537.00\nPayment must be received before the cancellation date."
+   },
+   "fields": [
+    {
+     "label": "What’s the last safe date for the money to arrive?",
+     "kind": "text",
+     "accept": [
+      "April 23",
+      "apr 23",
+      "4/23",
+      "April 23, 2027",
+      "23 April"
+     ],
+     "why": "At 12:01 AM on the 24th, it’s over."
+    },
+    {
+     "label": "It’s three monthly payments. How much is each one?",
+     "kind": "money",
+     "accept": [
+      "179",
+      "$179",
+      "179.00"
+     ],
+     "why": "$537 divided by 3."
+    },
+    {
+     "label": "How many days are there from today to the 23rd?",
+     "kind": "number",
+     "accept": [
+      "9"
+     ],
+     "why": "April 14 to April 23. Call her now."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the certificate",
+   "prompt": "Ferris made this in a hurry for Augie. Today’s March 9, 2027. Mark every line that’s wrong.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Insured: Augie’s Tree Care",
+     "bad": false,
+     "why": "Right."
+    },
+    {
+     "text": "Insurer: Great Plains Mutual, GPM 2207",
+     "bad": true,
+     "why": "That’s last year’s. He’s with Buckeye now."
+    },
+    {
+     "text": "Policy period: Jan 1, 2026 to Dec 31, 2026",
+     "bad": true,
+     "why": "It’s ended. He copied the old one."
+    },
+    {
+     "text": "Each occurrence: $1,000,000",
+     "bad": false,
+     "why": "That’s what the policy says."
+    },
+    {
+     "text": "Description: “TOWN IS ADDITIONAL INSURED” (no endorsement in the file)",
+     "bad": true,
+     "why": "Get the endorsement first."
+    },
+    {
+     "text": "Certificate holder: Town of Bellwater, Parks Department, 1 Elm Street",
+     "bad": false,
+     "why": "The full name, and the address."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "What is it?",
+   "prompt": "Match each thing to what it does.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Endorsement",
+     "right": "Changes the policy"
+    },
+    {
+     "left": "Certificate",
+     "right": "Shows the policy, on one day"
+    },
+    {
+     "left": "Direct bill",
+     "right": "The carrier bills the client"
+    },
+    {
+     "left": "Nonrenewal",
+     "right": "Runs to the end, and isn’t offered again"
+    },
+    {
+     "left": "Additional insured",
+     "right": "Covered too, by an endorsement"
+    }
+   ],
+   "why": "The first one changes it. The second one only shows it."
+  },
+  {
+   "type": "order",
+   "title": "Add a truck",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Take the VIN, the driver, the lender and the date",
+    "The agent checks the request",
+    "Send it to the carrier, and put a chase date on your list",
+    "Get the endorsement, and check every line",
+    "Tell the client that it’s on, and send the ID card",
+    "Close it on the waiting list"
+   ],
+   "why": "It’s closed when it’s true, and not when it’s sent."
+  },
+  {
+   "type": "sort",
+   "title": "Do it, or stop?",
+   "prompt": "What do you do with each request?",
+   "points": 14,
+   "buckets": [
+    "Take it, and send it on",
+    "Stop, and get the agent"
+   ],
+   "items": [
+    {
+     "text": "“My email’s changed”",
+     "bucket": 0,
+     "why": "Check that it’s really them, and update the file."
+    },
+    {
+     "text": "“We’ve started renting out the house”",
+     "bucket": 1,
+     "why": "It may need a different policy."
+    },
+    {
+     "text": "“Could I have another ID card?”",
+     "bucket": 0,
+     "why": "Send the current one."
+    },
+    {
+     "text": "“Take my ex off the policy. Don’t tell her”",
+     "bucket": 1,
+     "why": "She may be a named insured, too. That one’s for Delphine."
+    },
+    {
+     "text": "“Put the town on, they need it by noon”",
+     "bucket": 1,
+     "why": "It needs an endorsement, and the agent asks for it."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "It’s still pending",
+   "prompt": "You sent a change four days ago. There’s no answer. What’s the best message to the carrier?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“BCK 70-3318, add truck from March 9, sent that day at 10:40. Is there anything that you need from me? I’ll call at 2:00 if it’s still open.”",
+     "best": true,
+     "feedback": "The number, the date, a question, and what’s next."
+    },
+    {
+     "text": "“Any update???”",
+     "best": false,
+     "feedback": "On what? They’ve got 400 emails."
+    },
+    {
+     "text": "Nothing. They’ll get to it.",
+     "best": false,
+     "feedback": "Ferris thought so, too."
+    },
+    {
+     "text": "“I’ll tell the client that it’s on, OK?”",
+     "best": false,
+     "feedback": "Not until you’ve seen the endorsement."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Four things are different",
+   "prompt": "Nan’s moving from Great Plains to Buckeye on May 1. Her new number’s BCK 81-0999, and it’s $172 a month. She pays $190 to Great Plains through her bank. Write to her. Say what’s new, what to stop, what to start, and when you’ll check.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Gives the new company, the number and the price",
+     "points": 7,
+     "keywords": [
+      "buckeye",
+      "81-0999",
+      "172"
+     ]
+    },
+    {
+     "criterion": "Says to stop the old bank payment",
+     "points": 7,
+     "keywords": [
+      "stop",
+      "cancel the",
+      "great plains",
+      "190"
+     ]
+    },
+    {
+     "criterion": "Says how to start the new one, and when you’ll check",
+     "points": 6,
+     "keywords": [
+      "autopay",
+      "set up",
+      "i’ll call",
+      "i will call",
+      "check"
+     ]
+    }
+   ],
+   "model": "Hi Nan, from May 1, four things are different. 1. Your new company’s Buckeye Mutual, and your policy number’s BCK 81-0999. 2. It’s $172 a month, due on the 1st. 3. Please stop your bank’s old payment of $190 to Great Plains, after April’s. Your bank won’t do that by itself. 4. Please set up the new one on Buckeye’s page, or turn on their autopay. Your new ID cards are attached. I’ll call you on May 4, to check that it’s all working. Mia"
+  }
+ ],
+ "lesson": "insurance-va-02-servicing",
+ "pass": 80
+}

@@ -1,0 +1,249 @@
+{
+ "title": "The Morning After the Storm",
+ "skill": "First notice of loss, claim follow-up, cancellations and safe words",
+ "minutes": 20,
+ "brief": "It’s the morning after a storm in Ohio, at Sunny Umbrella Insurance. You aren’t licensed. Delphine and Ferris are. Everybody here is made up, and the numbers are only for practice.",
+ "tasks": [
+  {
+   "type": "order",
+   "title": "Five calls, one of you",
+   "prompt": "Who do you call back first? Put them in order.",
+   "points": 12,
+   "steps": [
+    "Mr. Tull: a wire’s down, and it’s touching his porch",
+    "The Novak family: no roof over the kids’ room, and nowhere to sleep",
+    "Nan: water in the shop. It’s stopped, and she opens tomorrow",
+    "Mr. Ott: his fence is down, and the goats are at his brother’s",
+    "Hal: would like a copy of his ID card, for his glove box"
+   ],
+   "why": "Danger first, then people who can’t be at home, then the ones who can’t work."
+  },
+  {
+   "type": "spot",
+   "title": "Clean up the notice",
+   "prompt": "Ferris wrote this. Mark every line that isn’t a fact.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "First seen: June 11, 7:20 AM, by Mr. Novak",
+     "bad": false,
+     "why": "When, and who."
+    },
+    {
+     "text": "Cause: the roof was old",
+     "bad": true,
+     "why": "Who said so? Write “not known”."
+    },
+    {
+     "text": "He said, “It sounded like a train”",
+     "bad": false,
+     "why": "His own words. Perfect."
+    },
+    {
+     "text": "This one won’t be covered",
+     "bad": true,
+     "why": "That’s the adjuster’s to decide."
+    },
+    {
+     "text": "Two children, nobody’s hurt. They’re at a neighbor’s",
+     "bad": false,
+     "why": "The most important line on the page."
+    },
+    {
+     "text": "He’s probably making it sound worse than it is",
+     "bad": true,
+     "why": "One day, he may read that. And so may a judge."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Where did the money go?",
+   "prompt": "Nan’s got a letter, and she’s upset. Work it out, so that you can show her.",
+   "points": 16,
+   "source": {
+    "title": "Claim letter",
+    "text": "Claim 27-60455 · Nan’s Candle Shop\nReplacement cost of the floor: $6,800.00\nTaken off for age (can be claimed when the work’s done): $1,700.00\nDeductible: $1,000.00\nSend the final bill by: December 15, 2027"
+   },
+   "fields": [
+    {
+     "label": "What’s the first check?",
+     "kind": "money",
+     "accept": [
+      "4100",
+      "4,100",
+      "$4,100",
+      "4100.00",
+      "4,100.00"
+     ],
+     "why": "$6,800, less $1,700, less $1,000."
+    },
+    {
+     "label": "How much may still come, when the floor’s done?",
+     "kind": "money",
+     "accept": [
+      "1700",
+      "1,700",
+      "$1,700",
+      "1700.00",
+      "1,700.00"
+     ],
+     "why": "It was held back for age."
+    },
+    {
+     "label": "What’s the last day for the final bill?",
+     "kind": "text",
+     "accept": [
+      "December 15",
+      "Dec 15",
+      "12/15",
+      "December 15, 2027",
+      "15 December"
+     ],
+     "why": "Put it on your list. A lot of people forget."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Who answers it?",
+   "prompt": "Who should answer each question?",
+   "points": 14,
+   "buckets": [
+    "You",
+    "The licensed agent",
+    "The adjuster"
+   ],
+   "items": [
+    {
+     "text": "“What’s my claim number?”",
+     "bucket": 0,
+     "why": "Read it out, and send it as well."
+    },
+    {
+     "text": "“Should I raise my limit next year?”",
+     "bucket": 1,
+     "why": "That’s advice."
+    },
+    {
+     "text": "“Will they pay for the carpet?”",
+     "bucket": 2,
+     "why": "It’s their decision, in writing."
+    },
+    {
+     "text": "“When’s the visit?”",
+     "bucket": 0,
+     "why": "Friday, at 10:00."
+    },
+    {
+     "text": "“What does ‘water backup’ mean for me?”",
+     "bucket": 1,
+     "why": "That’s explaining the coverage."
+    },
+    {
+     "text": "“Why did you take off $1,700?”",
+     "bucket": 2,
+     "why": "You can show where it is. They say why."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Somebody in the office forgot",
+   "prompt": "“I asked you to add my shed in April,” says Mr. Ott. “And now it’s flat.” You look. Nobody sent it. What’s best?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“I’m sorry that this has happened. I’m getting Delphine for you right now.” Then you leave the notes as they are.",
+     "best": true,
+     "feedback": "Calm, honest, and the right person, at once."
+    },
+    {
+     "text": "“It’s our fault. We’ll pay for it.”",
+     "best": false,
+     "feedback": "That’s a promise about a lot of money. And it isn’t yours."
+    },
+    {
+     "text": "“I can’t see any request.” And say no more.",
+     "best": false,
+     "feedback": "You can. And it’ll come out."
+    },
+    {
+     "text": "Add a note, dated April, which says that it was sent.",
+     "best": false,
+     "feedback": "That’s the end of your job, and maybe more."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Say this instead",
+   "prompt": "Match each risky line to a safe one.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "“That’s covered”",
+     "right": "“The adjuster will tell you in writing”"
+    },
+    {
+     "left": "“They’ll pay by Friday”",
+     "right": "“They told me Friday. I’ll check at noon”"
+    },
+    {
+     "left": "“Don’t bother to claim”",
+     "right": "“Talk that through with Delphine at 3:00”"
+    },
+    {
+     "left": "“It was her fault”",
+     "right": "“Please tell the adjuster what you saw”"
+    },
+    {
+     "left": "“It’s canceled”",
+     "right": "“I’ve noted it. Nothing’s canceled yet”"
+    }
+   ],
+   "why": "Only say what you know, and who’s next."
+  },
+  {
+   "type": "write",
+   "title": "Cancel everything",
+   "prompt": "Mr. Ott writes, “The goats are safe, and the barn isn’t. What a waste of money. Cancel my house and my truck, today.” The truck has a loan. Answer him. Be kind. Say that nothing’s canceled yet. Give him a fact about the truck. Say that Delphine will call at 2:00, and what happens if he still wants to.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Kind, and says that nothing’s been canceled yet",
+     "points": 7,
+     "keywords": [
+      "sorry",
+      "nothing’s been canceled",
+      "not been canceled",
+      "nothing is canceled",
+      "yet"
+     ]
+    },
+    {
+     "criterion": "Gives the fact about the truck, without advice",
+     "points": 6,
+     "keywords": [
+      "loan",
+      "lender",
+      "truck"
+     ]
+    },
+    {
+     "criterion": "Delphine’s call at 2:00, and the form if he still wants to",
+     "points": 7,
+     "keywords": [
+      "delphine",
+      "2:00",
+      "form",
+      "sign"
+     ]
+    }
+   ],
+   "model": "Hi Mr. Ott, I’m so sorry about the barn, and I’m glad that the goats are safe. I’ve written down that you’d like to cancel the house and the truck. Nothing’s been canceled yet. One thing that you should know: there’s a loan on the truck, and the lender asks for insurance on it. Delphine will call you today at 2:00. If you still want to cancel after that, I’ll send you the form to sign, with the date that you choose. Mia"
+  }
+ ],
+ "lesson": "insurance-va-03-claims",
+ "pass": 80
+}

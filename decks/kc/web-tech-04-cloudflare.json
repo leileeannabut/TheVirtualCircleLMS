@@ -1,0 +1,149 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "id": "q1",
+   "q": "The client’s just got Cloudflare, and wants to cancel the hosting. What do you say?",
+   "options": [
+    "Cancel it, because Cloudflare now keeps the whole website",
+    "Cancel half",
+    "Keep it, the site lives there",
+    "Keep it for a week, and then cancel it if nothing’s broken"
+   ],
+   "answer": 2,
+   "why": "Cloudflare’s in front. It isn’t the house."
+  },
+  {
+   "id": "q2",
+   "q": "You’re moving the name servers to Cloudflare. The old list has 12 lines, and Cloudflare found 10. What now?",
+   "options": [
+    "Find the two, and add them first",
+    "Switch now, and add them if somebody complains about it",
+    "Delete the site",
+    "Switch now, because Cloudflare only leaves out the old ones"
+   ],
+   "answer": 0,
+   "why": "It can miss some. One of them may be the mail."
+  },
+  {
+   "id": "q3",
+   "q": "Which of these should be gray (DNS only)?",
+   "options": [
+    "The home page, so that customers can get to it more quickly",
+    "The website",
+    "The www line, because it’s the same as the one above it",
+    "The line that the mail server uses"
+   ],
+   "answer": 3,
+   "why": "Only web traffic goes through the front desk."
+  },
+  {
+   "id": "q4",
+   "q": "“Too many redirects” starts right after somebody chose Flexible. What’s going on?",
+   "options": [
+    "Too many people are visiting the website at the same time",
+    "The site keeps asking for https",
+    "It’s hacked",
+    "The website’s moved to another country without any warning"
+   ],
+   "answer": 1,
+   "why": "Cloudflare comes without a lock, and the site sends it back. Round and round."
+  },
+  {
+   "id": "q5",
+   "q": "Why isn’t the padlock enough to say that Flexible’s safe?",
+   "options": [
+    "Because the padlock’s only a picture, and it’s always there",
+    "It only shows the first road",
+    "It is enough",
+    "Because Flexible takes the padlock away on a mobile phone"
+   ],
+   "answer": 1,
+   "why": "The road from Cloudflare to the website isn’t locked."
+  },
+  {
+   "id": "q6",
+   "q": "A customer’s been blocked. What helps you to find out why?",
+   "options": [
+    "The customer’s password, so that you can log in and try it",
+    "Their age",
+    "The name of the browser that the developer likes the best",
+    "The ID on the block page"
+   ],
+   "answer": 3,
+   "why": "You look it up in the security events, and it names the rule."
+  },
+  {
+   "id": "q7",
+   "q": "You only clear old copies for a client. Which access do you ask for?",
+   "options": [
+    "A member role just for purging",
+    "The owner’s login, because it’s quicker for everybody",
+    "A photo of it",
+    "Super Administrator, in case you need something else later"
+   ],
+   "answer": 0,
+   "why": "The smallest role that does the job."
+  },
+  {
+   "id": "q8",
+   "q": "A plugin needs to clear Cloudflare’s cache. What do you give it?",
+   "options": [
+    "The global key, so that it never has to ask for anything",
+    "Your password",
+    "A token for that one job",
+    "Your own login, and the codes from your two-step app"
+   ],
+   "answer": 2,
+   "why": "One job, one website, and an end date."
+  },
+  {
+   "id": "q9",
+   "q": "You see the new price. Customers see the old one. What do you try first?",
+   "options": [
+    "Change the price again, and then save it two or three times",
+    "Call the bank",
+    "Restore last night’s backup of the whole website",
+    "Look in a private window"
+   ],
+   "answer": 3,
+   "why": "Now you’re a stranger, too. You may be getting the real page because you’re logged in."
+  },
+  {
+   "id": "q10",
+   "q": "The note says “cf-cache-status: HIT” and “age: 7200”. What did you get?",
+   "options": [
+    "A copy that’s two hours old",
+    "The real page, and it was made just for you this second",
+    "An error",
+    "A page that’s been visited 7,200 times since this morning"
+   ],
+   "answer": 0,
+   "why": "The age is in seconds. 7,200 is two hours."
+  },
+  {
+   "id": "q11",
+   "q": "The price shows on two pages. It’s 8:00 AM, and it’s busy. What do you purge?",
+   "options": [
+    "Everything, because then you can be sure that it’s all gone",
+    "Nothing",
+    "Those two pages",
+    "Only the home page, because that’s the one people like"
+   ],
+   "answer": 2,
+   "why": "Purging everything makes the whole site slow, at the worst time."
+  },
+  {
+   "id": "q12",
+   "q": "A customer says that her account page says “Hello, Anna”, and she isn’t Anna. What do you do?",
+   "options": [
+    "Tell her to refresh the page, and then close the ticket",
+    "Call the developer now",
+    "Change her name",
+    "Put it in the monthly report, under “small things to fix”"
+   ],
+   "answer": 1,
+   "why": "Private pages are being kept and shown to other people. That rule has to stop."
+  }
+ ]
+}

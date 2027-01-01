@@ -1,0 +1,269 @@
+{
+ "title": "The Hour Before Sunrise",
+ "skill": "Agencies, deadlines, overtime sums, records, and checking a charge",
+ "minutes": 30,
+ "brief": "Emmett Dray, 58, drove for Frosty Loop in Illinois, for $20 an hour. He was fired on June 11, 2027, eight days after he complained about unpaid loading time. It’s Monday, August 2, 2027. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Which door?",
+   "prompt": "Match each of Emmett’s problems to a door.",
+   "points": 14,
+   "buckets": [
+    "Rights agency (EEOC or state)",
+    "Labor: pay",
+    "Safety (OSHA)"
+   ],
+   "items": [
+    {
+     "text": "“You’re getting expensive, old man”",
+     "bucket": 0,
+     "why": "Age, 40 and over. The company has 24 people."
+    },
+    {
+     "text": "An unpaid hour, every morning",
+     "bucket": 1,
+     "why": "Overtime, if it’s more than 40 in the week."
+    },
+    {
+     "text": "The freezer door traps people, and he reported it",
+     "bucket": 2,
+     "why": "If he was punished for it, the clock can be 30 days. Tell the attorney today."
+    },
+    {
+     "text": "His last check’s missing 3 days of vacation",
+     "bucket": 1,
+     "why": "Often that’s the state’s labor department."
+    },
+    {
+     "text": "A younger driver was later, and got a thumbs-up",
+     "bucket": 0,
+     "why": "A comparison. It goes with the age claim."
+    },
+    {
+     "text": "He complained about pay, and was fired",
+     "bucket": 1,
+     "why": "Retaliation about pay goes with the pay claim."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Count the clocks",
+   "prompt": "He was fired on June 11, 2027, in Illinois. Use month and day, like August 5.",
+   "points": 12,
+   "source": {
+    "title": "The rules",
+    "text": "EEOC: 180 days, or 300 where a state agency covers it. Illinois has one.\nIllinois agency: 2 years.\nDays left in June after the 11th: 19.\nJuly 31, August 31, September 30, October 31, November 30, December 31."
+   },
+   "fields": [
+    {
+     "label": "180 days after June 11",
+     "kind": "text",
+     "accept": [
+      "December 8",
+      "12/8",
+      "Dec 8",
+      "December 8, 2027"
+     ],
+     "why": "It isn’t his, but you should know it."
+    },
+    {
+     "label": "How many days does the EEOC give him?",
+     "kind": "number",
+     "accept": [
+      "300"
+     ],
+     "why": "Illinois has an agency that covers age."
+    },
+    {
+     "label": "The year of the 300-day date",
+     "kind": "number",
+     "accept": [
+      "2028"
+     ],
+     "why": "April 6, 2028."
+    },
+    {
+     "label": "The year that the Illinois time runs out",
+     "kind": "number",
+     "accept": [
+      "2029"
+     ],
+     "why": "June 11, 2029. Aim for the shortest, and much sooner."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "What’s an hour worth?",
+   "prompt": "Work out one week, and then the two years.",
+   "points": 16,
+   "source": {
+    "title": "Emmett’s week",
+    "text": "Paid for: 40 hours at $20.\nLoading before clock-in: 1 hour a day, 5 days.\nTwo years back: 104 weeks. He was away for 9 of them, and the truck was parked for 20 winter weeks."
+   },
+   "fields": [
+    {
+     "label": "Unpaid hours in a week",
+     "kind": "number",
+     "accept": [
+      "5"
+     ],
+     "why": "They’re all over 40."
+    },
+    {
+     "label": "The overtime rate",
+     "kind": "money",
+     "accept": [
+      "30",
+      "$30",
+      "30.00"
+     ],
+     "why": "20 × 1.5."
+    },
+    {
+     "label": "One week’s overtime",
+     "kind": "money",
+     "accept": [
+      "150",
+      "$150",
+      "150.00"
+     ],
+     "why": "5 × 30."
+    },
+    {
+     "label": "Two years, for the weeks that he worked",
+     "kind": "money",
+     "accept": [
+      "11250",
+      "$11,250",
+      "11,250"
+     ],
+     "why": "104 − 9 − 20 = 75 weeks × $150."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the charge",
+   "prompt": "Here’s the draft. Mark every line that needs fixing before he signs.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "“I’m 58. I drove for Frosty Loop, Inc. from 2018.”",
+     "bad": false,
+     "why": "Who, and for how long."
+    },
+    {
+     "text": "Boxes ticked: Age. (Retaliation isn’t ticked)",
+     "bad": true,
+     "why": "Ask the attorney. Was the June 3 email only about pay, or about age too?"
+    },
+    {
+     "text": "“On June 7, 2027, Mr. Loomis said, ‘You’re getting expensive, old man.’”",
+     "bad": false,
+     "why": "Exact words, and a date."
+    },
+    {
+     "text": "“They’re a bunch of crooks, and everybody knows it.”",
+     "bad": true,
+     "why": "It’s signed like an oath. Facts only."
+    },
+    {
+     "text": "“I was fired on June 18, 2027.”",
+     "bad": true,
+     "why": "It was June 11. It starts all the clocks."
+    },
+    {
+     "text": "“The company has about 24 employees.”",
+     "bad": false,
+     "why": "For age, it has to be 20 or more."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Who remembers the morning?",
+   "prompt": "The time clock starts at 6:00. Emmett says that he loaded from 5:00. Which is the best record to ask for?",
+   "points": 14,
+   "options": [
+    {
+     "text": "A letter from his wife.",
+     "best": false,
+     "feedback": "She’s honest. She’s also his wife, and she was asleep."
+    },
+    {
+     "text": "The freezer’s door log, and the truck’s GPS, for the last two years.",
+     "best": true,
+     "feedback": "Two machines that don’t know each other. And the attorney asks them to keep both."
+    },
+    {
+     "text": "A photo of the sunrise.",
+     "best": false,
+     "feedback": "It’s lovely. It’s one morning."
+    },
+    {
+     "text": "The time clock, again.",
+     "best": false,
+     "feedback": "It only knows what it was told."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "The letter from the portal",
+   "prompt": "Months later, a right-to-sue notice lands. Put the steps in order.",
+   "points": 10,
+   "steps": [
+    "Open it, and save a copy",
+    "Write down the day that it arrived",
+    "Count 90 days, and set reminders well before",
+    "Tell the attorney and the calendar keeper",
+    "Call Emmett: “It’s come, and Ms. Lockhart will call you”"
+   ],
+   "why": "Save, date, count, tell, call."
+  },
+  {
+   "type": "write",
+   "title": "Brief the attorney",
+   "prompt": "Write a short note to Ms. Lockhart. Put the most urgent thing first: he reported the freezer door, and the safety clock can be 30 days, so it may have passed. Give the EEOC date. Give the estimate for overtime: $150 a week, $11,250 for two years. And ask for one thing.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "The safety issue first, with the 30 days",
+     "points": 8,
+     "keywords": [
+      "freezer",
+      "30",
+      "OSHA",
+      "safety"
+     ]
+    },
+    {
+     "criterion": "The EEOC date, and the pay estimate",
+     "points": 6,
+     "keywords": [
+      "April 6",
+      "300",
+      "150",
+      "11,250"
+     ]
+    },
+    {
+     "criterion": "Says that it’s an estimate, and asks for one thing",
+     "points": 6,
+     "keywords": [
+      "estimate",
+      "could you",
+      "keep",
+      "please"
+     ]
+    }
+   ],
+   "model": "Hi Ms. Lockhart, the urgent one first: Emmett says that he reported the freezer door as unsafe. If he was punished for that, the OSHA time limit can be 30 days, and he was fired on June 11, so it may have passed. Could you look at it today? For age, he’s got 300 days with the EEOC, to April 6, 2028. I’ve set our own target for August 31. My estimate for unpaid loading is $150 a week, and $11,250 for two years, without the winter. Each week that we wait costs him a week. Please may we ask them to keep the freezer log and the GPS records? Mia"
+  }
+ ],
+ "lesson": "employment-law-02-charges-wages",
+ "pass": 80
+}
