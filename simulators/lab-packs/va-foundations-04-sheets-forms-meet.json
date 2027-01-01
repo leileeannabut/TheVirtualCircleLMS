@@ -1,7 +1,7 @@
 {
  "title": "Build and Use a Lead Tracker",
  "skill": "Sheets design and formulas, Forms, Meet and follow-ups",
- "minutes": 25,
+ "minutes": 30,
  "brief": "You're the VA for Bright Path Coaching in Austin, Texas. The coach, Dana, collects leads with a Google Form and tracks them in a Sheet. Today is Tuesday, December 15, 2026.",
  "tasks": [
   {
@@ -134,30 +134,59 @@
    ]
   },
   {
-   "type": "match",
-   "title": "Which formula does the job?",
-   "prompt": "Match each job to the formula.",
+   "type": "fields",
+   "title": "Who can’t the sheet see?",
+   "prompt": "A new client gives you a tracker. Use the numbers to find out how many people are hiding, and what to tell the client.",
    "points": 10,
-   "pairs": [
+   "source": {
+    "title": "The Summary tab, and the month",
+    "text": "Rows with a date: 50\nNew 4 | Contacted 18 | Meeting Set 7 | Won 10 | Lost 8\n\nReferral: 20 callers, 7 of them Won\nWebsite: 30 callers, 3 of them Won"
+   },
+   "fields": [
     {
-     "left": "Find a product's price from another tab",
-     "right": "XLOOKUP"
+     "label": "What do the five statuses add up to?",
+     "kind": "number",
+     "accept": [
+      "47"
+     ],
+     "why": "4 + 18 + 7 + 10 + 8."
     },
     {
-     "left": "Count leads from Instagram",
-     "right": "COUNTIF"
+     "label": "How many rows can’t the sheet see?",
+     "kind": "number",
+     "accept": [
+      "3"
+     ],
+     "why": "50 − 47."
     },
     {
-     "left": "Add up this month's invoice amounts",
-     "right": "SUM"
+     "label": "What % of referral callers became clients?",
+     "kind": "number",
+     "accept": [
+      "35",
+      "35%"
+     ],
+     "why": "7 ÷ 20 = 0.35."
     },
     {
-     "left": "Join first and last name into one cell",
-     "right": "& (or TEXTJOIN)"
+     "label": "What % of website callers became clients?",
+     "kind": "number",
+     "accept": [
+      "10",
+      "10%"
+     ],
+     "why": "3 ÷ 30 = 0.10."
     },
     {
-     "left": "Show OVERDUE only when two conditions are true",
-     "right": "IF with AND"
+     "label": "Which function lists every different status that was typed?",
+     "kind": "text",
+     "accept": [
+      "UNIQUE",
+      "=UNIQUE",
+      "UNIQUE()",
+      "=UNIQUE(G2:G)"
+     ],
+     "why": "=UNIQUE(G2:G) shows each different word once."
     }
    ]
   },

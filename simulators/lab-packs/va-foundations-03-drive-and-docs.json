@@ -1,7 +1,7 @@
 {
  "title": "Organize and Share a Client's Drive",
  "skill": "Drive structure, naming, permissions and Docs collaboration",
- "minutes": 20,
+ "minutes": 25,
  "brief": "You support Rivera Realty, a two-agent real estate team in Florida. Their files are a mess and some are shared too widely. Get them organized and safe.",
  "tasks": [
   {
@@ -43,30 +43,50 @@
    ]
   },
   {
-   "type": "match",
-   "title": "What can each role do?",
-   "prompt": "Match each role to what it allows.",
+   "type": "fields",
+   "title": "The monthly door check",
+   "prompt": "It’s January 15, 2027. Read the list, and answer. Use the file names exactly as they’re written.",
    "points": 12,
-   "pairs": [
+   "source": {
+    "title": "Who can open what",
+    "text": "Rivera contracts | anyone with the link | Viewer | set in November “for the printer”\nListing photos | anyone with the link | Viewer | the same photos are on the website\nCommissions | Ana Rivera | Editor | the owner\nCommissions | Leo, bookkeeper | Editor | every week\nTemplates | Joan, assistant | Editor | left in May 2026\nRivera inspection | Ms. Lee, translator | Commenter | job ended December 20"
+   },
+   "fields": [
     {
-     "left": "Viewer",
-     "right": "Open and read only"
+     "label": "Which open link has to be closed today?",
+     "kind": "text",
+     "accept": [
+      "Rivera contracts",
+      "the Rivera contracts",
+      "contracts"
+     ],
+     "why": "Contracts are private, and anybody with the link can read them."
     },
     {
-     "left": "Commenter",
-     "right": "Read, comment and suggest, but not change the text directly"
+     "label": "Which open link may stay open?",
+     "kind": "text",
+     "accept": [
+      "Listing photos",
+      "the listing photos",
+      "photos"
+     ],
+     "why": "The same photos are already public, on the website."
     },
     {
-     "left": "Editor",
-     "right": "Change the file and, by default, share it"
+     "label": "How many people on the list have finished, and still have access?",
+     "kind": "number",
+     "accept": [
+      "2"
+     ],
+     "why": "Joan and Ms. Lee."
     },
     {
-     "left": "Shared drive Manager",
-     "right": "Manage members, settings and all content of the shared drive"
-    },
-    {
-     "left": "Shared drive Contributor",
-     "right": "Add and edit files, but not move or delete them"
+     "label": "Who left, and can still CHANGE files? First name only",
+     "kind": "text",
+     "accept": [
+      "Joan"
+     ],
+     "why": "She’s still an Editor on Templates."
     }
    ]
   },

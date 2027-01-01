@@ -3,15 +3,15 @@
  "questions": [
   {
    "id": "q1",
-   "q": "What's the basic rule of a good tracker?",
+   "q": "A tracker has 60 rows with a date. New, Contacted, Meeting Set, Won and Lost add up to 57. What does that tell you?",
    "options": [
-    "One row per item, one column per fact",
-    "One sheet per lead",
-    "Merge cells for headers",
-    "Totals in the middle, details around them"
+    "3 rows have a status that the sheet can’t recognize",
+    "3 people have been counted twice in the total",
+    "The COUNTIF formula is broken, so you should type 60 over it",
+    "Nothing, because a small difference is normal in a shared sheet"
    ],
    "answer": 0,
-   "why": "One row per item and one fact per column make sorting, filtering and counting work."
+   "why": "Somebody typed something that isn’t on the list. UNIQUE shows you the words, and then you fix the rows."
   },
   {
    "id": "q2",
@@ -123,15 +123,15 @@
   },
   {
    "id": "q11",
-   "q": "Which belongs at the top of a meeting recap?",
+   "q": "Website: 30 callers, 3 clients. Referrals: 10 callers, 4 clients. The client asks how the month went. What’s the most useful sentence?",
    "options": [
-    "The weather",
-    "The decisions made",
-    "A list of every word said",
-    "Your hours"
+    "“There were 40 callers this month, and I’ve put all of them into the sheet for you, with their dates.”",
+    "“Referrals said yes 4 times out of 10. For the website, it was 1 in 10.”",
+    "“The website did best, because it brought in three times as many callers as the referrals did.”",
+    "“Here’s the link to the sheet. All of the numbers that you need are on the Summary tab.”"
    ],
    "answer": 1,
-   "why": "Decisions first, then action items with owners and dates, then the next meeting and notes link."
+   "why": "Divide clients by callers. That tells the client where to spend the next hour, or the next dollar."
   },
   {
    "id": "q12",

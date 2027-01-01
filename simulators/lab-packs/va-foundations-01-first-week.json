@@ -2,7 +2,7 @@
  "title": "Your First Week as a VA",
  "skill": "Scope, roles, job posts, time zones and the professional mindset",
  "lesson": "va-foundations-01-welcome-to-the-va-world",
- "minutes": 25,
+ "minutes": 30,
  "pass": 80,
  "brief": "You have just been placed with Dana Reyes, a solo personal injury attorney in Houston, Texas (Central time). It is your first week. You will sort her task list, show you understand the different kinds of VA work, check a job post a friend forwarded you, keep your cool when things go wrong, and send Dana your first start-of-shift message. Take your time: each task is checked when you press Check.",
  "tasks": [
@@ -60,37 +60,48 @@
    ]
   },
   {
-   "type": "match",
-   "title": "Who does this work?",
-   "prompt": "Match each VA role to the work it typically does.",
+   "type": "fields",
+   "title": "Can it be done by Friday?",
+   "prompt": "Dana writes to you on Wednesday. Read the note and do the sum before you answer her.",
    "points": 12,
-   "pairs": [
+   "source": {
+    "title": "Dana’s message, and your week",
+    "text": "DANA: “Could you type these 240 old contacts into the sheet by Friday? Thank you!!”\n\nYOUR TEST: 10 contacts took 20 minutes.\nYOUR WEEK: 20 hours. You’ve used 11.\nSTILL TO DO THIS WEEK: inbox and bookings, 6 hours."
+   },
+   "fields": [
     {
-     "left": "Executive assistant",
-     "right": "Protects one leader's time: calendar, priorities, meeting prep, travel"
+     "label": "Minutes for one contact",
+     "kind": "number",
+     "accept": [
+      "2"
+     ],
+     "why": "20 minutes ÷ 10 contacts."
     },
     {
-     "left": "Legal VA",
-     "right": "Client intake, case files, records requests and deadlines for a law firm"
+     "label": "Hours for all 240",
+     "kind": "number",
+     "accept": [
+      "8"
+     ],
+     "why": "240 × 2 = 480 minutes, and that’s 8 hours."
     },
     {
-     "left": "Real estate VA",
-     "right": "Listings, CRM leads, showings and transaction paperwork for agents"
+     "label": "Hours that you’ve got free this week",
+     "kind": "number",
+     "accept": [
+      "3"
+     ],
+     "why": "20 − 11 = 9 left. Take off the 6 for inbox and bookings, and it’s 3."
     },
     {
-     "left": "E-commerce VA",
-     "right": "Products, prices, inventory, orders and returns for an online store"
-    },
-    {
-     "left": "Bookkeeping VA",
-     "right": "Records transactions, reconciles accounts, sends invoices and reminders"
-    },
-    {
-     "left": "Social media VA",
-     "right": "Schedules posts, writes captions, makes simple graphics, replies to comments"
+     "label": "How many contacts can you finish by Friday, with no extra hours?",
+     "kind": "number",
+     "accept": [
+      "90"
+     ],
+     "why": "3 hours is 180 minutes. 180 ÷ 2 = 90."
     }
-   ],
-   "why": "Every role shares the same foundations: clear writing, organization, reliability and confidentiality."
+   ]
   },
   {
    "type": "fields",

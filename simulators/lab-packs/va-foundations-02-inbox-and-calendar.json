@@ -1,7 +1,7 @@
 {
  "title": "Search, Filters and Scheduling",
  "skill": "Gmail search, labels, filters, time zones and calendar etiquette",
- "minutes": 20,
+ "minutes": 25,
  "brief": "You manage the inbox and calendar of Attorney Grace Chen, a solo attorney in New York (Eastern time). It is a Tuesday in October (daylight saving time is on). Work through each task; it's checked when you press Check.",
  "tasks": [
   {
@@ -212,19 +212,64 @@
    ]
   },
   {
-   "type": "order",
-   "title": "Set up a filter the safe way",
-   "prompt": "Put the steps in order.",
+   "type": "fields",
+   "title": "When the clocks change",
+   "prompt": "A client in Chicago (Central time) has a call every Monday at 10:00 AM with a partner in London. You’re in Manila (UTC+8, and it never changes). In 2027, U.S. clocks go forward on March 14, and British clocks on March 28. Write the times as h:mm AM/PM.",
    "points": 9,
-   "steps": [
-    "Run a search that finds exactly the emails you want",
-    "Check the results: only the right emails?",
-    "Open search options and click Create filter",
-    "Choose actions: label, star, never send to Spam",
-    "Tick 'Also apply to matching conversations' if the client wants old mail sorted",
-    "Create the filter and check the label"
-   ],
-   "why": "Search and check first, then create the filter."
+   "source": {
+    "title": "The UTC offsets",
+    "text": "Chicago: UTC−6 until March 13, and UTC−5 from March 14\nLondon: UTC+0 until March 27, and UTC+1 from March 28\nManila: UTC+8 all year"
+   },
+   "fields": [
+    {
+     "label": "Monday, March 8: what time is it in London?",
+     "kind": "text",
+     "accept": [
+      "4:00 PM",
+      "4 PM",
+      "4PM",
+      "4:00PM",
+      "16:00"
+     ],
+     "why": "10:00 AM at UTC−6 is 16:00 UTC. London is UTC+0."
+    },
+    {
+     "label": "Monday, March 15: what time is it in London?",
+     "kind": "text",
+     "accept": [
+      "3:00 PM",
+      "3 PM",
+      "3PM",
+      "3:00PM",
+      "15:00"
+     ],
+     "why": "Chicago has moved to UTC−5, so it’s 15:00 UTC. London hasn’t moved yet."
+    },
+    {
+     "label": "Monday, March 15: what time is it in Manila?",
+     "kind": "text",
+     "accept": [
+      "11:00 PM",
+      "11 PM",
+      "11PM",
+      "11:00PM",
+      "23:00"
+     ],
+     "why": "15:00 UTC + 8 hours."
+    },
+    {
+     "label": "Monday, March 29: what time is it in London?",
+     "kind": "text",
+     "accept": [
+      "4:00 PM",
+      "4 PM",
+      "4PM",
+      "4:00PM",
+      "16:00"
+     ],
+     "why": "15:00 UTC, and London is now UTC+1."
+    }
+   ]
   },
   {
    "type": "write",

@@ -130,29 +130,6 @@
   },
   {
    "layout": "content",
-   "kicker": "Google Drive Foundations",
-   "title": "Shared Drive Roles",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Manager: manages members, settings and all content",
-      "Content manager: adds, edits, moves and deletes files",
-      "Contributor: adds and edits files, cannot move or delete them",
-      "Commenter: can comment only",
-      "Viewer: can view only"
-     ]
-    },
-    {
-     "type": "callout",
-     "text": "A VA usually needs Content manager or Contributor. Manager is for the business owner."
-    }
-   ],
-   "notes": "Shared drives have their own set of roles, which apply to everything inside that drive. A Manager controls members and settings; this should normally be the business owner or their IT person. A Content manager can add, edit, move and delete files, which suits a VA who organizes the drive. A Contributor can add and edit but not move or delete, which is a safer choice for a new VA or a freelancer. Commenter and Viewer are for people who only need to review or read. Why does this matter to you? If you are asked to reorganize folders but you are only a Contributor, you will get errors when moving files. Ask the client for the right role instead of working around it. And never ask for Manager just because it is easier: least access is the professional standard."
-  },
-  {
-   "layout": "content",
-   "kicker": "Google Drive Foundations",
    "title": "More Power, Fewer People",
    "blocks": [
     {
@@ -162,33 +139,44 @@
       {
        "icon": "key-round",
        "title": "Manager",
-       "text": "Members and settings"
+       "text": "Who’s in, who’s out. That’s the owner"
       },
       {
        "icon": "folder",
        "title": "Content manager",
-       "text": "Moves and deletes"
+       "text": "Adds, edits, moves, deletes. A VA who tidies up"
       },
       {
        "icon": "pen-line",
        "title": "Contributor",
-       "text": "Adds and edits"
+       "text": "Adds and edits. Can’t move or delete"
       },
       {
        "icon": "message-circle",
        "title": "Commenter",
-       "text": "Comments"
+       "text": "Reads, and leaves notes"
       },
       {
        "icon": "eye",
        "title": "Viewer",
-       "text": "Looks"
+       "text": "Only looks"
       }
      ],
-     "caption": "Give the lowest one that still lets them do the job."
+     "caption": "On a Shared drive, give the lowest one that still lets them do the job."
     }
    ],
-   "notes": "Here it is from top to bottom. Manager: Members and settings. Content manager: Moves and deletes. Contributor: Adds and edits. Commenter: Comments. Viewer: Looks. Give the lowest one that still lets them do the job."
+   "notes": "A Shared drive has five steps, and here they are, from the top to the bottom. At the top is the manager, who decides who comes in and who goes out. That's the owner of the business, and it shouldn't be you. Then there's the content manager. They can add things, and move them, and delete them. If Dana asks you to tidy up, that's the one that you need. Then the contributor can add and change things, but can't move or delete them. That's a nice safe place for somebody new. Then commenter, who leaves notes, and viewer, who only looks. So if you try to move a folder, and it won't let you, now you know why. You aren't doing it wrong. You need the next step up, so ask for it. And don't ask for the top one because it's easier.",
+   "check": {
+    "q": "Dana wants you to reorganize the folders. Which role do you ask for?",
+    "options": [
+     "Content manager",
+     "Manager",
+     "Contributor"
+    ],
+    "answer": 0,
+    "why": "Moving and deleting needs Content manager. You don’t need to control who’s in."
+   },
+   "kicker": "Google Drive Foundations"
   },
   {
    "layout": "content",
@@ -263,6 +251,56 @@
    ],
    "blocks": [],
    "notes": "Mia has opened all eleven, and she's found the one with the signature. It was signed on December ninth. What should she call it, so that it still makes sense in a year?"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Which “Final” Is Final?",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "final.pdf    Dec 2    4 pages    no signature\nfinal2.pdf    Dec 4    5 pages    no signature, new price\nFinal NEW.pdf    Dec 9    5 pages    signed by Mr. Rivera only\nfinal (use this one).pdf    Dec 9    5 pages    signed by both, every page there ✓\nfinal (use this one) (1).pdf    Dec 10    the same file, downloaded twice\n    …and six more like these"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Open them. Don’t trust the name, and don’t trust the newest date",
+      "Check four things: the pages, the price, both signatures, the date next to them",
+      "Rename the right one. Move the other ten to an “Old versions” folder"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "✓ “Found it: signed by both on December 9, 5 pages. It’s first in the Rivera folder.\n    The other ten are in ‘Old versions’. I haven’t deleted anything.”"
+    }
+   ],
+   "notes": "So how did Mia find the right one out of eleven? She opened them. That sounds silly, but most people look at the names, and the names are lying. Or they take the newest one. And look, the newest one's from December tenth, and it's only a second copy of the same file. And the third one's a trap. It's signed! But only by Mr. Rivera. The other side hadn't signed yet. So check four things. Are all the pages there? Is it the right price? Are both signatures there? And what's the date next to them? Then she gives that one a proper name, and the other ten go in a folder called old versions. She doesn't delete them. In a law firm, you never throw away a paper because you think that it's old. And then she tells Dana, in two lines.",
+   "check": {
+    "q": "The newest file in the folder is called “final v9”. What does that tell you?",
+    "options": [
+     "Almost nothing. Open it, and check the signatures",
+     "It’s the right one, because it’s the newest",
+     "It’s the right one, because nine is the highest number"
+    ],
+    "answer": 0,
+    "why": "Names and dates are only hints. A contract is final when everybody’s signed it."
+   },
+   "kicker": "Drive, Docs & Slides"
+  },
+  {
+   "layout": "content",
+   "title": "Template: The Read Me for a Client’s Drive",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "READ ME FIRST · updated ____ by ____\nWHERE THINGS LIVE    01 Admin · 02 Clients · 03 ____ · 04 Finance · 99 Archive\nHOW WE NAME FILES    YYYY-MM-DD - Client - What it is - DRAFT / SENT / SIGNED\nTHE RULES    Files, not folders. By name, never “anyone with the link”\n    Don’t delete: move it to 99 Archive. Don’t copy: add a shortcut\nWHO CAN SEE WHAT\n    Folder ____ | Who ____ | Role ____ | Why ____ | Until ____\nQUESTIONS?    Ask ____"
+    },
+    {
+     "type": "callout",
+     "text": "One page, at the top of the Drive. It works when somebody new can find a file without asking you."
+    }
+   ],
+   "notes": "Here's something to make in your first week, and it's one page long. It sits at the top of the Drive, and it's called read me first. It says where things live, and how you name them. Then there are the rules, and there are only a few. Share files, and not folders. Share by name. Don't delete, and don't copy. And then there's the part at the bottom, and it's the best part. Who can see what, and why, and until when? Until when is the line that nobody writes. And then somebody who painted the office three years ago can still read your contracts. So fill in an end date, even if you have to guess. And then test it. Give it to somebody new, and ask them to find one file. If they have to ask you, then the page needs one more line.",
+   "kicker": "Drive, Docs & Slides"
   },
   {
    "layout": "content",
@@ -555,6 +593,39 @@
   },
   {
    "layout": "content",
+   "title": "Worked Example: The Monthly Door Check",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Rivera folder    | Ms. Lee, translator | Commenter | job ended Dec 20 | → Remove\nFinance folder | bookkeeper    | Editor    | does it every week | → Keep\nPrice list    | anyone with the link | Viewer | it’s on the website, too | → Keep\nClient list    | anyone with the link | Viewer | “for a mailing” | → Close it TODAY\nTemplates    | old assistant, left in May | Editor | no longer here | → Remove"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Do they still need it? Do they need that much?",
+      "Close what’s dangerous, and then tell the client"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "✓ “Monthly check: I’ve closed the client list. It was open to anyone.\n    Two people have finished: Ms. Lee and Joan. OK to remove them?”"
+    }
+   ],
+   "notes": "This is a job that hardly anybody does, and clients love it. Once a month, you walk around, and you check the doors. For each folder, who's in there? And there are two questions. Do they still need it? And do they need that much? So look at these five. The translator's finished, so she can go. The bookkeeper's there every week, so that stays. Then the price list is open to anybody with the link, and that's fine! It's on the website anyway. But the client list is open, too. Somebody needed it for a mailing, once. Names, and phone numbers, and anybody can read it. You close that one before you do anything else. And then there's an assistant who left in May, and can still change every template. You found all that in ten minutes. And then you tell the client what you've done, and you ask about the others.",
+   "check": {
+    "q": "Two links are open to “anyone”: a public price list, and a client list. What do you do?",
+    "options": [
+     "Close the client list now. The price list may stay open",
+     "Close both. Open links are always wrong",
+     "Leave both, and ask at the end of the month"
+    ],
+    "answer": 0,
+    "why": "Open is fine for things that are meant to be public. Names and phone numbers never are."
+   },
+   "kicker": "Sharing and Permissions"
+  },
+  {
+   "layout": "content",
    "kicker": "Sharing and Permissions",
    "title": "Transferring Ownership",
    "blocks": [
@@ -709,54 +780,77 @@
   },
   {
    "layout": "content",
-   "kicker": "Collaborating in Docs",
-   "title": "Worked Example: Editing a Client's Proposal",
+   "title": "Worked Example: Two Ways to Fix a Letter",
    "blocks": [
     {
-     "type": "cards",
-     "items": [
-      {
-       "title": "Typo or obvious error",
-       "text": "Suggest the fix; the client accepts it in one click"
-      },
-      {
-       "title": "A sentence that could be clearer",
-       "text": "Suggest a rewrite and add a comment: \"Shorter version, okay?\""
-      },
-      {
-       "title": "A missing price or date",
-       "text": "Comment and assign it to the client: you don't guess numbers"
-      },
-      {
-       "title": "Formatting",
-       "text": "Fix headings and spacing in Suggesting mode"
-      }
-     ]
+     "type": "callout",
+     "text": "DANA WROTE: “The hearing is on the day we discussed and our client,\n    who was driving, and was hit, he has been in pain since.”"
     },
     {
      "type": "callout",
-     "text": "In someone else's document, suggest and comment. Edit directly only when they ask you to."
-    }
-   ],
-   "notes": "Let's say your client asks you to review their proposal in Google Docs. Switch to Suggesting mode first, so every change shows in colour for them to accept or reject. A typo: suggest the fix. A sentence that could be clearer: suggest a rewrite and add a short comment, so they understand why. A missing price or date: don't guess. Add a comment and assign it to the client with an at-mention, so it shows up in their task list. Formatting like headings and spacing can be fixed in Suggesting mode too. The rule is simple: in someone else's document, suggest and comment; edit directly only when they've told you to."
-  },
-  {
-   "layout": "content",
-   "kicker": "Collaborating in Docs",
-   "title": "Version History in Docs",
-   "blocks": [
+     "text": "✗ You change it. She signs it. In court: “That isn’t what I wrote.”"
+    },
+    {
+     "type": "callout",
+     "text": "✓ SUGGESTING: “Mr. Rivera was driving when he was hit. He’s been in pain since then.”\nCOMMENT: “Shorter version. Same meaning? @dana”\nCOMMENT: “Which date shall I put here? The notice says January 21, 1:30 PM. @dana”"
+    },
     {
      "type": "list",
      "items": [
-      "File, Version history, See version history, or Ctrl+Alt+Shift+H",
-      "Changes are grouped by time and coloured by person",
-      "Name a version: three-dot menu next to it, Name this version",
-      "Restore this version brings back an older copy; the newer version stays in history",
-      "Make a copy of an older version to compare side by side"
+      "A typo: suggest it. A clumsy sentence: suggest it, and say why",
+      "A missing date, price or name: ask, and say where you looked"
      ]
     }
    ],
-   "notes": "Version history is your safety net in Docs. Open it from the File menu or with the keyboard shortcut. On the right you see a list of versions by date and time, and the changes made by each person are highlighted in their colour. You can name important versions, for example Approved by client, so you can find them quickly; there is also an option to show only named versions. If someone deletes a section by accident, open history, find the version before the mistake, and click Restore this version. Restoring does not erase the newer versions; they remain in the history, so you can always go back. You can also make a copy of an old version to compare. A common mistake is panicking and retyping lost work from memory, when version history could restore it exactly in seconds.",
+   "notes": "Here's that letter. And the sentence is a bit of a mess, isn't it? You know what it means, and you could fix it in ten seconds. And if you just fix it, she won't notice, and she'll sign it. And maybe your sentence says something a little bit different. In a letter to a court, that matters. So look at the other way. She turns on Suggesting, so the new words are in color, and the old ones are crossed out. Dana clicks once, and it's done. And there's a comment that says, same meaning? Then there's the missing date. And Mia doesn't write one in, even though she's nearly sure. She asks, and she says where she looked. The notice says January twenty-first. So Dana only has to say yes. In somebody else's document, you suggest, and you ask, and they decide.",
+   "check": {
+    "q": "There’s no price in the client’s proposal. You think that it’s $1,500. What do you do?",
+    "options": [
+     "Ask in a comment: “$1,500, as in the December 1 email?”",
+     "Type in $1,500. They can change it later",
+     "Leave it empty, and hope that they see it"
+    ],
+    "answer": 0,
+    "why": "You did the looking. They do the deciding. Never guess a number."
+   },
+   "kicker": "Collaborating in Docs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Half a Letter Is Gone",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "3:10 PM. Dana writes: “Half of my letter’s gone!! I have to send it at 3:30!!”"
+    },
+    {
+     "type": "callout",
+     "text": "✗ “Oh no! Can you remember what it said?”"
+    },
+    {
+     "type": "callout",
+     "text": "✓ 3:11    File, Version history, See version history\n    3:12    The list: 3:08 PM, Dana. 2:45 PM, Dana. 11:48 PM, Mia\n    3:13    Open 2:45. There it is: three paragraphs\n    3:14    Copy them, go back, and paste. Dana’s new first line stays\n    3:15    “It’s back. You’d selected it by mistake at 3:08. Nothing’s lost.”"
+    },
+    {
+     "type": "list",
+     "items": [
+      "“Restore this version” brings back ALL of the old one. So first look at what’s new since then",
+      "Before you send a big one, name the version: “Sent to the court, Jan 20”"
+     ]
+    }
+   ],
+   "notes": "It's ten past three, and half of Dana's letter has gone. She pressed something. We've all done it. So what does a good VA do? Not, can you remember what it said! Google Docs keeps every version, all by itself. You open the version history, and there's a list with the times and the names. At three oh eight, something happened. So you open the one before that, and there are the three paragraphs. Now be careful, because there's a big button that says restore this version. It works, but it brings back the whole old letter. And Dana wrote a new first line after that, and you'd lose it. So here, copying the piece is better. Five minutes, and you're a hero. And when you send something important, give that version a name, so that in six months you can say exactly what you sent.",
+   "check": {
+    "q": "Dana’s added a good new page since the version you need. What’s safest?",
+    "options": [
+     "Copy the lost part from the old version, and paste it in",
+     "Restore the old version, and type the new page again",
+     "Ask her to write the lost part again"
+    ],
+    "answer": 0,
+    "why": "Restoring brings back the whole old document. Copying brings back only what you need."
+   },
+   "kicker": "Collaborating in Docs",
    "clue": 4
   },
   {
@@ -796,7 +890,7 @@
      "text": "Bold text is not a heading. Only styled headings appear in the outline."
     }
    ],
-   "notes": "Headings are not just big bold text. When you apply a real heading style, from the style dropdown that usually says Normal text, Google Docs understands the structure of your document. Use Heading 1 for main sections, Heading 2 for subsections and Heading 3 below that. The document outline then lists every heading in a panel on the left, and clicking one jumps straight to that section. This turns a 20-page standard operating procedure into something your client can navigate in seconds. Headings also power the automatic table of contents, which you learned about in the Documents and Spreadsheets lesson. Long documents can also be split into tabs in the same left panel, each with its own headings. The common mistake is making text bold and larger by hand, so it looks like a heading but never appears in the outline."
+   "notes": "A heading isn't only big, bold text. When you choose Heading 1 from the style menu, you're telling the document that a new part starts here. And then lovely things happen. There's an outline on the left, and when you click a heading, you jump to it. So Dana can find the part about the medical bills in a twelve-page letter, while somebody's waiting on the phone. And you can make a table of contents with two clicks, and it keeps itself up to date. Heading 1 is for the big parts, and Heading 2 for the pieces inside them, and you'll hardly ever need a third. But if you make the letters bigger by hand, it looks the same, and none of that works. That's how you can tell who made a document. Click on the outline. If it's empty, somebody did it by hand."
   },
   {
    "layout": "content",
@@ -914,30 +1008,7 @@
      "text": "You prepare and send documents for signature. You never sign on anyone's behalf."
     }
    ],
-   "notes": "Electronic signatures are now normal for U.S. business documents such as service agreements, rental forms and engagement letters. On some Google Workspace plans, Google Docs and Drive include an eSignature feature: you add fields for signature, initials, name and date, enter the signers' email addresses, and send a request. When everyone has signed, a completed PDF is saved to Drive. Many businesses use a separate e-signature service instead, so always use the tool your client already uses, and learn it from their instructions. Your role as a VA is to prepare the document, place fields correctly, send it to the right people, track who has signed, follow up politely, and file the signed copy using your naming convention. The rule on this slide is firm: never sign anything on behalf of your client or anyone else, even if asked casually."
-  },
-  {
-   "layout": "content",
-   "kicker": "Structure and Speed in Docs",
-   "title": "Common Mistakes in Drive and Docs",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Keeping client files in your own My Drive",
-      "Sharing a whole folder when one file was needed",
-      "\"Anyone with the link\" for sensitive files",
-      "Downloading copies and editing them, so versions split",
-      "Deleting instead of moving, then the trash empties after 30 days",
-      "Sending an editable Doc when a PDF was needed"
-     ]
-    },
-    {
-     "type": "callout",
-     "text": "One file, in the client's Drive, shared with the fewest people, at the lowest role that works."
-    }
-   ],
-   "notes": "Here are the mistakes we see most. Keeping client files in your own My Drive: if you leave, the files leave with you. Keep them in the client's Shared drive or account. Sharing a whole folder when one file was needed. Using Anyone with the link for sensitive files. Downloading a copy, editing it and re-uploading it, so there are now two versions and nobody knows which is right. Deleting instead of moving: Google Drive empties the trash after thirty days. And sending an editable Doc when the client wanted a PDF the other side can't change. The rule that avoids all of these: one file, in the client's Drive, shared with the fewest people, at the lowest role that works.",
+   "notes": "Electronic signatures are now normal for U.S. business documents such as service agreements, rental forms and engagement letters. On some Google Workspace plans, Google Docs and Drive include an eSignature feature: you add fields for signature, initials, name and date, enter the signers' email addresses, and send a request. When everyone has signed, a completed PDF is saved to Drive. Many businesses use a separate e-signature service instead, so always use the tool your client already uses, and learn it from their instructions. Your role as a VA is to prepare the document, place fields correctly, send it to the right people, track who has signed, follow up politely, and file the signed copy using your naming convention. The rule on this slide is firm: never sign anything on behalf of your client or anyone else, even if asked casually.",
    "clue": 5
   },
   {
@@ -1052,6 +1123,36 @@
    "notes": "Here are the steps, in order. They work for any sharing mistake. Mistakes happen, so let's practise the recovery. You shared a folder with a vendor using Anyone with the link, then realize the folder also holds client contracts. First, right away, change General access to Restricted, which stops the link from working for anyone not added by name. Second, remove anyone who shouldn't be there. Third, open the folder's details and check the activity, so you know whether files were opened. Fourth, tell your client: what happened, what you fixed, and when. Keep it short and honest. Fifth, share only the file the vendor actually needs, by name. Hiding a sharing mistake does far more damage than the mistake itself; clients trust VAs who report and fix."
   },
   {
+   "layout": "content",
+   "title": "Worked Example: One Page for a Print Shop",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "✗ TUESDAY: the Rivera folder → Share → Anyone with the link → Copy\n    What they got: 11 agreements, medical bills, his home address\n    Who could open it: anyone, for ever"
+    },
+    {
+     "type": "callout",
+     "text": "✓ THE SAME JOB, DONE RIGHT\n    1. Make a PDF of page 3 only. Name it. Open it, and look\n    2. Share THAT FILE. General access: Restricted\n    3. Add orders@printshop.example, as Viewer\n    4. “Here’s page 3. Please print 2 copies. I’ll close this on Friday.”\n    5. On Friday: remove them. One line in the access log"
+    },
+    {
+     "type": "p",
+     "text": "It took a minute longer. Before you press Share, ask: if this goes to a stranger, what do they see?"
+    }
+   ],
+   "notes": "Let's go back to Tuesday, and do it again. The print shop needed one page. Mia was busy, so she shared the folder, and she copied a link. That took eight seconds. And look at what was inside. Eleven agreements, and his medical bills, and where he lives. And anybody could open it, for ever. Now here's the same job, done properly. She makes a PDF of the one page. She opens it and looks, because you'd be surprised how often it's the wrong page. She shares that file, and not the folder, with one email address, and they can only look. And she tells them when she's going to close it. And on Friday, she does. It takes one minute more. So before you press Share, ask yourself one question. If this goes to a stranger, what do they see?",
+   "check": {
+    "q": "A designer needs the firm’s logo. It’s in the Admin folder, next to the contracts. What do you share?",
+    "options": [
+     "Only the logo file, with their email address",
+     "The Admin folder, as Viewer",
+     "The Admin folder, with a link that you’ll close later"
+    ],
+    "answer": 0,
+    "why": "Files, not folders. Viewer stops changes, and it doesn’t stop reading."
+   },
+   "kicker": "Sharing and Permissions"
+  },
+  {
    "layout": "write",
    "kicker": "Your turn",
    "title": "The Hardest Message",
@@ -1119,44 +1220,101 @@
   },
   {
    "layout": "content",
-   "kicker": "Google Workspace Mastery",
-   "title": "Practice Activity",
+   "title": "Your First Month with a Client’s Files",
    "blocks": [
     {
-     "type": "p",
-     "text": "Use your own Google account. Set up Drive for a pretend U.S. online store."
-    },
-    {
-     "type": "list",
+     "type": "cards",
      "items": [
-      "Create five numbered top-level folders and a Read Me with your naming convention",
-      "Upload or create three files named with YYYY-MM-DD dates",
-      "Share one file with a second email as Commenter, General access Restricted"
-     ]
-    }
-   ],
-   "notes": "Now set up a Drive of your own. Now practise on your own. Use your personal Google account and a second email address of your own to act as the client. Imagine you are setting up Drive for a small U.S. online store that sells home goods. First, create five numbered top-level folders, such as Admin, Products, Suppliers, Orders and Marketing, and write a short Read Me document explaining your naming convention. Second, create or upload three files with year-first dates in their names. Third, share one file with your second email as Commenter and check General access is Restricted.",
-   "part": "Practice and Knowledge Check"
-  },
-  {
-   "layout": "content",
-   "kicker": "Google Workspace Mastery",
-   "title": "Practice Activity (continued)",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "Add a shortcut to one file in a second folder",
-      "In a Doc: use Heading 1 and 2, one assigned comment, two suggestions, and a named version",
-      "Make a 4-slide Slides deck with speaker notes; download it as PDF"
+      {
+       "title": "First day",
+       "text": "Get your own access. Ask where things live, and what’s private. Don’t move anything yet"
+      },
+      {
+       "title": "First week",
+       "text": "Fix one folder, and show them: “Shall I do the rest like this?” Write the Read Me"
+      },
+      {
+       "title": "First month",
+       "text": "They find a file without asking you. You’ve done your first door check"
+      },
+      {
+       "title": "Your last day",
+       "text": "Every file belongs to them. Your access is off, and the Read Me is up to date"
+      }
      ]
     },
     {
      "type": "callout",
-     "text": "Done when: someone else could find any file in under a minute, and nothing is set to Anyone with the link."
+     "text": "If you disappeared tomorrow, could they find everything? That’s the test."
     }
    ],
-   "notes": "Fourth, add a shortcut to a file in a second folder. Fifth, in a Doc, use proper headings, assign a comment, make suggestions, and name a version. Finally, build a short Slides deck with notes and download it as a PDF. You are done when the checklist on the slide is true."
+   "notes": "And what does a client expect from you with their files? On the first day, look, and don't touch. You'll see a mess, and you'll want to fix it. But it's their mess, and they know where things are in it. So ask. In the first week, take one folder, and only one, and make it beautiful. And then show them. Shall I do the rest like this? People say yes to something that they can see. By the end of the first month, something's different. They find a file, and they didn't ask you for it. That's your best review. And then think about the last day, even on the first one. Every file's in their Drive, and they own it, and your name's off the list. A professional leaves the keys on the table. So that's the test. If you disappeared tomorrow, could they find everything?",
+   "kicker": "Drive, Docs & Slides"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The client’s files are in YOUR Drive",
+       "text": "Work in theirs. If you leave, nothing leaves with you"
+      },
+      {
+       "title": "Sharing the folder, because it’s quicker",
+       "text": "One file, one person, by name"
+      },
+      {
+       "title": "“They can only view it, so it’s safe”",
+       "text": "Viewing IS the problem, if it’s private"
+      },
+      {
+       "title": "Download, change, upload again",
+       "text": "Now there are two. Change the one that’s there"
+      },
+      {
+       "title": "Changing their words without telling them",
+       "text": "Suggest it, and ask"
+      },
+      {
+       "title": "Hiding a mistake with a link",
+       "text": "Close it, then tell them, in the same few minutes"
+      }
+     ]
+    }
+   ],
+   "notes": "Here are the six that we see most. The first one's very kind, and very dangerous. You make everything in your own Drive, and you share it with them. Then one day you stop working together, and their business is in your account. The second one's Tuesday. You know all about that one. The third one sounds so sensible! They can't change it, so it's safe. But nobody wanted to change it. They wanted to read it. The fourth is how you get eleven finals. Every download is a new baby. The fifth is about trust. People can forgive a typo, but they don't forgive somebody who changes their words. And the last one's the biggest. Everybody makes a sharing mistake, one day. What people remember is how long it took you to say so.",
+   "kicker": "Drive, Docs & Slides"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "45 to 60 minutes, in your own free Google account. Set up a Drive for a made-up online shop that sells candles."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Make five numbered folders, and the Read Me from the template",
+      "2. Make six messy files (“final2”, “notes”). Rename them by the rule",
+      "3. Share ONE file with your second email: Commenter, Restricted. Open it there. What can you do?",
+      "4. In a Doc: two headings, two suggestions, one assigned comment, one named version",
+      "5. Delete a paragraph on purpose, and get it back",
+      "6. Make a PDF of one page only"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check yourself: ask a friend to find “the signed supplier agreement”. Under a minute? And is anything open to “anyone with the link”?"
+    }
+   ],
+   "notes": "Now build one. It's for a shop that sells candles, and it doesn't exist. Make the five folders, and put the read me at the top. Then make a mess on purpose. Six empty files with terrible names. And then fix them. It's surprisingly nice. Then share one file with your other email address, and go and open it there, as if you were the other person. Can you change it? Can you see the folder? That's the best way to understand it. Then, in a document, try the headings, and make two suggestions, and give yourself a job in a comment. Then do the scary one. Delete a paragraph, and get it back. Do it now, when it doesn't matter, and then you'll be calm on the day when it does. And then ask a friend to find a file. Time them. That's your mark.",
+   "kicker": "Google Workspace Mastery",
+   "part": "Practice and Knowledge Check"
   },
   {
    "layout": "content",
@@ -1166,17 +1324,17 @@
     {
      "type": "list",
      "items": [
-      "Keep business files in the client's Shared drive or account, not yours",
-      "Shallow numbered folders plus YYYY-MM-DD file names make everything findable",
-      "Share with the lowest role; keep confidential files Restricted",
-      "Shortcuts, not copies; version history, not retyping",
-      "Comment, assign and suggest instead of silently rewriting",
-      "Headings, templates and smart chips make Docs fast and navigable",
-      "Never sign on anyone's behalf"
+      "One file, one home, and a name with the date first",
+      "Open it and check. A name isn’t proof",
+      "Files, not folders. By name, not by link. The lowest role that works",
+      "Walk around once a month, and check who’s still inside",
+      "Their words: suggest, ask, and never guess a number",
+      "You prepare, you send, you track. You never sign",
+      "Made a mistake? Close it, and tell them, in the same few minutes"
      ]
     }
    ],
-   "notes": "Before you practise, here's the whole case in seven lines. Here is what to remember. Business files belong in the client's Shared drive or the client's own account, and you transfer ownership of anything you created before you leave. A shallow, numbered folder structure and year-first file names make finding things easy for the whole team. Sharing is a security decision: use the lowest role, keep anything confidential Restricted, and review access regularly. Use shortcuts instead of duplicate copies, and use version history instead of retyping lost work. In Docs, comments, assignments and suggesting mode keep the client in control of their words. Headings, templates and smart chips make you faster and your documents easier to use. And for e-signatures, you prepare and track, but you never sign for anyone. In VA Foundations 4 we finish the module with Sheets, Forms and Meet."
+   "notes": "Before you practise, here's the whole case in seven lines. Every file has one home, and its name starts with the date, with the year first. When it matters, open it and check, because a name isn't proof. Share files, and not folders, and share them with a person, and not with a link. And give the lowest role that still lets them do the job. Once a month, walk around, and see who's still inside. In somebody else's document, you suggest, and you ask, and you never guess a number. With signatures, you prepare it, and you send it, and you keep an eye on it, but you never sign for anybody. And if you've made a mistake, close the door, and then tell them, in the same few minutes. Next, in lesson four, Dana's spreadsheet says that nobody's waiting."
   },
   {
    "layout": "practice",
@@ -1185,24 +1343,24 @@
     "tool": "lab",
     "pack": "va-foundations-03-drive-and-docs",
     "title": "Organize and Share a Client's Drive",
-    "note": "7 tasks · about 20 minutes"
+    "note": "7 tasks · about 25 minutes"
    },
    "title": "Practical: Organize and Share a Client's Drive",
    "blocks": [
     {
      "type": "p",
-     "text": "In the Skills Lab you'll set up and protect a client's Drive:"
+     "text": "In the Skills Lab you’ll work through these tasks:"
     },
     {
      "type": "list",
      "items": [
-      "Rename files with the naming pattern",
-      "Match each sharing role to what it allows",
-      "Choose the right role for each person",
-      "Spot the unsafe sharing settings",
-      "Put an ownership transfer in order",
-      "Decide how to edit a client's document",
-      "Write a note that reports a sharing mistake"
+      "Rename the files",
+      "The monthly door check",
+      "Pick the right role",
+      "Unsafe sharing?",
+      "Hand a file over to the client",
+      "Editing the client's proposal",
+      "Report a sharing mistake"
      ]
     }
    ],

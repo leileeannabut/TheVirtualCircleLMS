@@ -146,31 +146,23 @@
   },
   {
    "layout": "content",
-   "kicker": "Designing a Tracker",
-   "title": "Example: A Lead Tracker",
+   "title": "Template: A Caller Tracker",
    "blocks": [
     {
-     "type": "p",
-     "text": "For a U.S. real estate agent or coaching business:"
-    },
-    {
-     "type": "list",
-     "items": [
-      "A: Date In",
-      "B: First Name   C: Last Name",
-      "D: Email   E: Phone",
-      "F: Source (dropdown: Website, Referral, Instagram, Open House)",
-      "G: Status (dropdown: New, Contacted, Meeting Set, Won, Lost)",
-      "H: Next Follow-Up (date)   I: Days Since In (formula)",
-      "J: Notes"
-     ]
+     "type": "callout",
+     "text": "A Date In | B First Name | C Last Name | D Email | E Phone\nF Source ▾ Website, Referral, Instagram, Other\nG Status ▾ New, Contacted, Meeting Set, Won, Lost\nH Next Follow-Up (date) | I Days Waiting | J Notes | K Flag"
     },
     {
      "type": "callout",
-     "text": "Every column answers a question the client actually asks."
+     "text": "I2: =IF(A2=\"\",\"\",TODAY()-A2)\nK2: =IF(AND(H2<>\"\",H2<TODAY(),G2<>\"Won\",G2<>\"Lost\"),\"OVERDUE\",\"\")\nCHECK: =COUNTA(A2:A)-COUNTIF(G2:G,\"New\")-COUNTIF(G2:G,\"Contacted\")\n    -COUNTIF(G2:G,\"Meeting Set\")-COUNTIF(G2:G,\"Won\")-COUNTIF(G2:G,\"Lost\")\n    It has to be 0. If it isn’t, somebody’s hiding"
+    },
+    {
+     "type": "callout",
+     "text": "Every column answers a question that the client really asks."
     }
    ],
-   "notes": "Here is a practical lead tracker you can build for many kinds of clients. Each new inquiry becomes one row. Date In records when the lead arrived. First and last name are in separate columns, so you can sort by last name and join them later with a formula. Email and phone make follow-up easy. Source tells the client which marketing is working, and Status shows where each lead stands. Next Follow-Up is the date you or the client should contact them again, and Days Since In is calculated automatically, so slow responses stand out. Notes holds anything else. Before adding a column, ask: will the client ever sort, filter or count by this? If not, it probably belongs in Notes. A common mistake is a single Name column with both names typed in different orders, which makes searching and sorting unreliable."
+   "notes": "Here's a tracker that you can build tomorrow, for a lawyer, or a house seller, or a coach. Each person gets one row. The first name and the last name have their own columns, so that you can sort them. The two with a little triangle are lists, so people choose, and they don't type. Then there's the date of your next call, and that's the column that makes money. And then there's some room for notes, because people will always want to write something, so give them a place for it. Don't worry about the formulas in the second box. You'll know what they mean in about ten minutes. One says how long somebody's waited. One says that they're late. And the one at the bottom is a check. It should be zero, and if it's anything else, then somebody's in your sheet, and nobody can see them.",
+   "kicker": "Designing a Tracker"
   },
   {
    "layout": "choose",
@@ -198,7 +190,7 @@
   {
    "layout": "content",
    "kicker": "Designing a Tracker",
-   "title": "Common Tracker Mistakes",
+   "title": "Five Things That Break a Tracker",
    "blocks": [
     {
      "type": "list",
@@ -559,7 +551,7 @@
      "text": "Example: type a product SKU in an Orders tab and pull its price from the Products tab automatically."
     }
    ],
-   "notes": "Two more formulas that clients love. Lookups pull information from another table. You met VLOOKUP in the Documents and Spreadsheets lesson: it searches the first column of a range and returns a value from the column number you give, with FALSE for an exact match. Google Sheets also has XLOOKUP, which many people find easier. You give it what to find, the column to search, and the column to return, and optionally the text to show if nothing is found. Because you point at the result column directly, inserting a new column does not break it, and it can look to the left, which VLOOKUP cannot. A practical example for an online store: the Orders tab lists SKU codes, and XLOOKUP pulls the product name and price from the Products tab. A common mistake is a lookup that fails because of an extra space in the data; TRIM, from the earlier lesson, fixes that."
+   "notes": "Here's one that looks like magic. You type a product number, and the price appears. That's a lookup. It goes to another list, and it finds your row, and it brings something back. The old one's called VLOOKUP. It starts at the left, and you have to count the columns. Three, please. And then somebody adds a column, and now three is something else, and you're sending the wrong prices. The new one's XLOOKUP, and it's kinder. You say, look for this, in that column, and give me what's in this one. And if it isn't there, say, not found. So if your client has XLOOKUP, use that. And if it says not found, and you can see it with your own eyes, there's probably a space after the word. Put TRIM around it, and the space goes away. Computers count spaces. People don't."
   },
   {
    "layout": "content",
@@ -580,7 +572,7 @@
      "text": "Joining text is great for building greeting lines, file names and labels for mail merges."
     }
    ],
-   "notes": "Concatenation means joining text together. The ampersand symbol is the simplest way: B2, ampersand, a space in quotes, ampersand, C2, joins first and last name with a space between them. Swap the order and add a comma to get Last, First, which is useful for sorting or for file names. You can mix fixed text and cell values to build a personalized line, and the TEXT function formats a date the way people read it, such as December 9, instead of a raw number. TEXTJOIN joins a whole range with a separator you choose, and TRUE tells it to skip empty cells, so you do not get double commas. CONCATENATE, from the earlier lesson, also works, but ampersand is quicker to type. A common mistake is forgetting the space in quotes, which gives MariaSantos. Always check the first result before copying the formula down."
+   "notes": "This one's small, and you'll use it every week. The and sign glues words together. So, first name, and a space, and last name, and there's Maria Santos in one cell. And look at that space in the middle. It's in quotes, because if you forget it, you get MariaSantos, and she won't like it. Now the third line, because that's the clever one. Hi, and her name, and then, following up on your message from, and then the date. So one formula writes forty friendly first lines, and every one of them has the right name and the right day. The word TEXT in there turns the date into something that a person would say. December ninth, and not forty-six thousand and something. Always read the first three before you copy it down. If there's a mistake in the first one, there are forty of them."
   },
   {
    "layout": "content",
@@ -629,6 +621,39 @@
    "notes": "Everything you learned about sharing in VA Foundations 3 applies here, with a few spreadsheet points. Share by name, keep General access Restricted, and use the lowest role. Many trackers contain customer names, emails and phone numbers, which are personal data the business must protect. Do not add things like full bank account numbers, government ID numbers or health details to a general tracker; keep those in the systems the client chooses for them. If several people edit, filter views prevent them from hiding rows from one another. If a total suddenly looks wrong, version history shows who changed what. And when a freelancer or employee finishes, remove their access. A common mistake is making a copy of a client's tracker to work on at home. That creates a second, uncontrolled copy of their customer data, and two versions that no longer match."
   },
   {
+   "layout": "content",
+   "title": "Your First Month with Somebody’s Numbers",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "First day",
+       "text": "Look, and don’t fix. Ask, “Which number do you look at most?” and “Who types in here?”"
+      },
+      {
+       "title": "First week",
+       "text": "Work on a copy of the sheet’s design, and get a yes. Add the lists and the check. Nothing’s lost"
+      },
+      {
+       "title": "First month",
+       "text": "The report goes out on the same day each month, in three sentences. They’ve stopped counting by hand"
+      },
+      {
+       "title": "The hard day",
+       "text": "Your number was wrong. “I said 31. It’s 27. Four were counted twice. It’s fixed, and here’s how”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If you aren’t sure about a number, say so before they use it. Not after."
+    }
+   ],
+   "notes": "And what does a client expect from you with their sheets? On the first day, don't fix anything. You'll want to! But ask which number they look at most, because that's the one that you must never break. And ask who types in it, because those people have habits. In the first week, show them a better design, and when they say yes, move things over, and then count the rows, before and after. By the end of the month, they're getting three sentences from you, always on the same day. And then there's the hard day. You told them thirty-one, and it was twenty-seven, and they've said it in a meeting. So tell them straight away, and say what happened, and say what's different now. People can live with a wrong number. They can't live with one that nobody mentioned.",
+   "kicker": "Protecting and Sharing a Tracker"
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "The Rows That Vanished",
@@ -650,31 +675,34 @@
    ],
    "blocks": [],
    "notes": "You filter the shared tracker, so that you only see your own calls. A minute later, Dana writes. Where did all my leads go? What happened?",
-   "from": "dana"
+   "from": "dana",
+   "clue": 4
   },
   {
    "layout": "content",
-   "kicker": "Protecting and Sharing a Tracker",
-   "title": "Walk-Through: A Weekly Task Tracker",
+   "title": "Worked Example: “So How Did We Do?”",
    "blocks": [
     {
-     "type": "list",
-     "items": [
-      "Columns: Task, Owner (dropdown), Priority (High, Medium, Low), Due Date, Status (Not started, In progress, Waiting, Done), Link, Notes",
-      "Freeze row 1 and column A",
-      "Dropdowns on Owner, Priority, Status",
-      "Row turns red: =AND($D2<TODAY(),$E2<>\"Done\")",
-      "Summary tab: =COUNTIF(Tasks!E2:E,\"Done\") and =COUNTIF(Tasks!E2:E,\"Waiting\")",
-      "Filter view: Due This Week"
-     ]
+     "type": "callout",
+     "text": "Referral:    12 callers, 5 became clients = 42%\nWebsite:    24 callers, 3 became clients = 13%\nInstagram: 10 callers, 1 became a client = 10%\nAll:    46 callers, 9 became clients = 20%\n=COUNTIFS(F2:F,\"Referral\",G2:G,\"Won\")/COUNTIF(F2:F,\"Referral\")"
     },
     {
      "type": "callout",
-     "text": "Link column: use a file smart chip or link to the related Drive file."
+     "text": "✗ “Here’s the sheet! 😊”\n✓ “46 people called, and 9 became clients. Friends of clients say yes most often:\n    5 out of 12. The website brings the most calls, but only 3 of 24 said yes.\n    Shall I write a thank-you note for clients who send us a friend?”"
     }
    ],
-   "notes": "Let's put Parts 1 to 3 together with a task tracker for an e-commerce client. The columns are Task, Owner, Priority, Due Date, Status, Link and Notes. Freeze the header row and the Task column. Add dropdowns for Owner, Priority and Status so the values stay consistent. Add a conditional formatting rule with a custom formula so any row past its due date and not marked Done turns light red. On a Summary tab, use COUNTIF to show how many tasks are Done and how many are Waiting. Create a filter view called Due This Week for your own planning. In the Link column, insert a link or smart chip to the related Drive file, so nobody has to search for it. Protect the header row and the Summary tab. This one tracker, kept current every shift, can replace dozens of status messages between you and your client.",
-   "clue": 4
+   "notes": "It's the end of the month, and Dana asks a nice, simple question. So how did we do? And you could send her the sheet. It's all in there! But she hasn't got time to look for it, and that's why she asked. So here's what you do. For each source, count the callers, and count how many became clients, and divide. The formula does it. And now look at what comes out. The website brings twice as many callers as friends do. So you'd think that the website's the best. But only three out of twenty-four said yes. And when a friend sends somebody, it's nearly half. And nobody in that office knew. So you write three sentences. How many, what's interesting, and what you'd do about it. That last one turns you from somebody who keeps a sheet into somebody that they ask.",
+   "check": {
+    "q": "24 website callers and 3 clients. 12 referrals and 5 clients. What’s the useful thing to tell Dana?",
+    "options": [
+     "Referrals say yes about three times as often",
+     "The website’s better, because it brings more callers",
+     "There were 36 callers"
+    ],
+    "answer": 0,
+    "why": "42% against 13%. The number of callers isn’t the number that pays the rent."
+   },
+   "kicker": "Protecting and Sharing a Tracker"
   },
   {
    "layout": "scene",
@@ -773,7 +801,7 @@
      "caption": "Good questions make tidy rows. Use choices, not free text."
     }
    ],
-   "notes": "Here it is as a picture. Follow it from left to right. First: Someone fills in the form. A new row appears. You're told. Last: You sort and act. Good questions make tidy rows. Use choices, not free text."
+   "notes": "Here's the whole road, from left to right. Somebody fills in the form, at midnight, in their pajamas. And a new row appears in the sheet, all by itself, and nobody typed it. Then you get a message, so that you know. And then you look at it, and you do something. That's four steps, and only the last one's work. But it only works if the questions are good. If you ask, tell us about yourself, you get a story, and you can't count a story. If you ask, how did you hear about us, and there are four choices, then you get a clean word, in the right column, every time. So do the thinking once, when you build the form. And then every row's tidy, for ever. Mrs. Cole would never have got lost."
   },
   {
    "layout": "choose",
@@ -915,25 +943,36 @@
   },
   {
    "layout": "content",
-   "kicker": "Google Meet",
-   "title": "Scheduling and Joining",
+   "title": "Worked Example: Who Can’t the Sheet See?",
    "blocks": [
+    {
+     "type": "callout",
+     "text": "1. How many rows have a date?    =COUNTA(A2:A)    → 46\n2. How many does the sheet know?\n    New 0 + Contacted 21 + Meeting Set 6 + Won 9 + Lost 6 = 42\n3. 46 − 42 = 4. So four people are in there, and nobody can see them\n4. Which words did people type?    =UNIQUE(G2:G)\n    New?? | new - pls call back asap | NEW!! | neww"
+    },
     {
      "type": "list",
      "items": [
-      "From Calendar: create an event, Add Google Meet video conferencing",
-      "From Gmail or meet.google.com: New meeting, then copy the link",
-      "Join: click the link or enter the meeting code; check camera and mic in the preview",
-      "Dial-in numbers may be available for phone joiners",
-      "Free accounts have time limits on group calls; business plans allow longer meetings"
+      "Use this on any sheet that somebody gives you, before you believe one number in it",
+      "Then choose from the list, row by row. And check again: 46 − 46 = 0"
      ]
     },
     {
      "type": "callout",
-     "text": "Always schedule through Calendar so the link, time zone and guests are in one place."
+     "text": "When two numbers ought to be the same, and they aren’t, don’t fix the number. Go and find the people."
     }
    ],
-   "notes": "The best way to schedule a Meet call is through Google Calendar, as you learned in VA Foundations 2. Create an event, add the guests, and click Add Google Meet video conferencing; the link is added to the invite automatically, and everyone sees the time in their own time zone. For an instant call, you can start a new meeting from meet.google.com or Gmail and share the link. To join, click the link or type the meeting code. Before entering, the preview screen lets you check your camera, microphone and speakers. Some meetings include dial-in numbers for people joining by phone. Free personal accounts have time limits on group calls, while business Workspace plans allow longer meetings, so check before scheduling a long workshop. A common mistake is sending a link in a chat message only, so the meeting never appears on the client's calendar."
+   "notes": "How did she know that there were four? She didn't read all the rows. She asked the sheet two questions. First, how many people are there? There are forty-six dates, so there are forty-six people. And second, how many do you know? So she adds up every status, and it's forty-two. And forty-six take away forty-two is four. So there are four people in that sheet that the sheet can't see. And that's the moment when it stops being about numbers. Then UNIQUE gives her a list of every different word that anybody typed in there, and there they are. Four ways to say new. So remember this one. When somebody gives you a sheet, do this before you believe anything in it. And when two numbers should match, and they don't, go and find out who's missing.",
+   "check": {
+    "q": "A sheet has 80 rows. The five statuses add up to 77. What do you do?",
+    "options": [
+     "Find the 3 rows with a status that isn’t on the list",
+     "Write 80 over it, so that it matches",
+     "Nothing. 77 is close"
+    ],
+    "answer": 0,
+    "why": "Three rows are somebody. UNIQUE shows you what was typed."
+   },
+   "kicker": "Sheets, Forms & Meet"
   },
   {
    "layout": "content",
@@ -1038,7 +1077,7 @@
      "text": "Have a backup: mobile data or a phone hotspot ready for power outages."
     }
    ],
-   "notes": "How you show up on a call says a lot about your professionalism. Join a few minutes early so you can fix audio problems before the meeting starts. Use a headset with a microphone to reduce echo and background noise, and choose a quiet spot; use background blur if your space is busy. Mute yourself when you are not speaking, especially if there are roosters, traffic or family nearby. Keep your camera on unless the client prefers otherwise, and look at the camera, not at your own image, when you talk. Use the raise hand feature or the chat in larger calls. When you mention times or deadlines, use the client's U.S. time zone. Finally, have a backup internet plan, such as mobile data, and if you drop out, rejoin quickly and send a short message. A common mistake is eating or multitasking visibly on camera."
+   "notes": "Here's how to look like you've done this a hundred times. Get there two minutes early, and say something, and see if the little light moves. Wear a headset, because your laptop can hear your fan, and the dogs, and the man who sells bread. When you aren't talking, press mute. And when you talk, look at the camera, and not at your own face. Everybody looks at their own face. If two people start at the same time, stop, and say, go ahead. And when you say a time, say it in theirs. And then there's the internet. It's going to fail one day, in the middle of your best sentence. So have your phone ready, and come back, and say, sorry, I'm back, and carry on. Nobody minds the first time. They mind if you didn't have a plan."
   },
   {
    "layout": "content",
@@ -1168,30 +1207,68 @@
   },
   {
    "layout": "content",
-   "kicker": "Google Workspace Mastery",
-   "title": "Practice Activity",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "It’s pretty, and it can’t be sorted",
+       "text": "No merged cells. One row, one person"
+      },
+      {
+       "title": "Letting people type the status",
+       "text": "A list. And a check that has to be 0"
+      },
+      {
+       "title": "Sorting one column",
+       "text": "Select it all. Then look at three rows"
+      },
+      {
+       "title": "A plain filter on a shared sheet",
+       "text": "A filter view. It’s only yours"
+      },
+      {
+       "title": "Sending the sheet when they asked a question",
+       "text": "Three sentences: how many, what’s interesting, what next"
+      },
+      {
+       "title": "A meeting with no recap",
+       "text": "Who, what, by when. The same day"
+      }
+     ]
+    }
+   ],
+   "notes": "Here are six to stay away from. The first one's the pretty sheet. Big titles, joined boxes, lots of colors, and you can't sort it. The second one is Mrs. Cole. People type whatever they like, and the sheet says zero. The third one's scary. You sort one column, and everybody's email now belongs to somebody else. If that happens, Control Z, right now, and don't touch anything else. Number four, you filter the shared sheet, and your client thinks that her clients have gone. Number five. They asked you a question, and you sent them a spreadsheet. That isn't an answer. That's homework. And number six is the meeting where everybody nodded, and nobody wrote it down. By Thursday, there are four different memories of it. So send the recap on the same day, with names on it.",
+   "kicker": "Sheets, Forms & Meet"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
    "blocks": [
     {
      "type": "p",
-     "text": "Build a lead system for a pretend U.S. coaching business, using your own Google account."
+     "text": "60 minutes, in your own free Google account. A made-up coach in Texas needs to stop losing callers."
     },
     {
      "type": "list",
      "items": [
-      "Create an intake form: 6 to 8 questions, at least 3 types, 3 required, one section jump",
-      "Link it to a new sheet and submit 5 test responses",
-      "Add Status and Next Follow-Up columns with dropdowns and dates",
-      "Freeze the header; add a red overdue rule with a custom formula",
-      "Summary tab: COUNTIF by status and one XLOOKUP",
-      "Protect the Summary tab; create a filter view; schedule a Meet call with yourself"
+      "1. Make a form with 6 questions. At least 3 are lists. Link it to a sheet",
+      "2. Send in 6 test answers. Be awkward: leave something out",
+      "3. Add Status (a list), Next Follow-Up and the Flag formula. Give one a date in the past",
+      "4. Make the late rows turn red",
+      "5. On a Summary tab: count each status, and add the check",
+      "6. Break it: type “neww” over one status. Does the check say 1?",
+      "7. Write the month in three sentences"
      ]
     },
     {
      "type": "callout",
-     "text": "Done when: a new form response appears in the sheet and overdue rows turn red on their own."
+     "text": "Check yourself: a new answer makes a new row, the late one’s red, and the check catches your “neww”. That’s one for the portfolio."
     }
    ],
-   "notes": "Now build one yourself. Time to build it yourself. Imagine a U.S. life coach wants a simple system for new inquiries. First, build a Google Form with six to eight questions, using at least three question types, at least three required questions and one section that appears only for certain answers. Second, link it to a new sheet and submit five test responses with different answers. Third, add your own Status and Next Follow-Up columns to the right, with a dropdown and dates; give one response a follow-up date in the past. Fourth, freeze the header and add a custom formula rule that turns overdue rows red. Fifth, create a Summary tab with COUNTIF by status and one XLOOKUP that finds a lead's email by name. Finally, protect the Summary tab, make a filter view and schedule a Meet call. You are done when a new test response appears automatically and the overdue row turns red.",
+   "notes": "This is the best one so far, so give it an hour. There's a coach in Texas, and she doesn't exist, and she keeps losing callers. First, make her a form. Six questions are plenty, and at least three should be lists. Link it to a sheet. Then pretend to be six different people, and be annoying about it. Real people are. Then add your own columns on the right, and put in the flag formula from the template. And give one person a date from last week, and make that row go red. Then make a second tab, and count everybody, and put in the check. And now comes the fun part. Break it. Type neww, with two double u's. Does the check say one? If it does, you've built something that Dana's office never had. And then write the month in three sentences, as if the coach had asked you.",
+   "kicker": "Google Workspace Mastery",
    "part": "Practice and Knowledge Check"
   },
   {
@@ -1202,17 +1279,17 @@
     {
      "type": "list",
      "items": [
-      "One row per item, one column per fact, no merged cells",
-      "Freeze headers, use dropdowns, flag exceptions with conditional formatting",
-      "Filter views on shared sheets; protect formulas and headers",
-      "COUNTIF, IF, TODAY and XLOOKUP cover most VA tracker needs",
-      "Forms feed sheets: add your columns to the right",
-      "Meet: schedule in Calendar, share one tab, get consent before recording",
-      "Recap every meeting with decisions and action items"
+      "One row, one person. One column, one fact",
+      "The sheet counts what was typed, not what was meant. So use lists",
+      "Build a check that has to be 0",
+      "Let it turn red. Then your day starts at the red rows",
+      "On a shared sheet: filter views, and protected formulas",
+      "They asked a question? Three sentences, and not a spreadsheet",
+      "Ask before you record, and send the recap the same day"
      ]
     }
    ],
-   "notes": "Before you practise, here's the whole case in seven lines. Let's review. A good tracker has one row per item and one column per fact, with no merged cells, so it can be sorted and filtered safely. Freeze the header, use dropdowns so values are consistent, and let conditional formatting flag what is late. On shared sheets, use filter views and protect the cells that should not change. A small set of formulas, COUNTIF, IF, TODAY and XLOOKUP, plus joining text, covers most of what clients need. Google Forms collect clean information and feed it straight into a sheet. In Meet, schedule through Calendar, share a single tab, and never record without consent. Finally, send a clear recap after every meeting. Congratulations: you have completed the Google Workspace Mastery module. These tools are the daily foundation of your work as a VA."
+   "notes": "Before you practise, here's the whole case in seven lines. One row is one person, and one column is one kind of fact. A sheet counts what was typed, and not what somebody meant, so give people a list to choose from. Then build a check that has to be zero, and look at it every morning. Let the late ones turn red, and start your day there. When you share a sheet, use filter views, and protect the formulas, so that nobody breaks it by accident. When your client asks how you did this month, give them three sentences, and not a spreadsheet. And on a call, ask before you record, and send the recap on the same day, with names and dates. That's Google Workspace done. In lesson five, something else writes the letters, and it's very good at it, and it lies."
   },
   {
    "layout": "practice",
@@ -1221,24 +1298,24 @@
     "tool": "lab",
     "pack": "va-foundations-04-sheets-forms-meet",
     "title": "Build and Use a Lead Tracker",
-    "note": "7 tasks · about 25 minutes"
+    "note": "7 tasks · about 30 minutes"
    },
    "title": "Practical: Build and Use a Lead Tracker",
    "blocks": [
     {
      "type": "p",
-     "text": "In the Skills Lab you'll work with a real lead tracker:"
+     "text": "In the Skills Lab you’ll work through these tasks:"
     },
     {
      "type": "list",
      "items": [
-      "Spot what's wrong with a tracker's design",
-      "Read the tracker and work out the numbers",
+      "What's wrong with this tracker?",
+      "Read the tracker",
       "Write the formulas",
-      "Match each formula to its job",
-      "Pick the right Form question types",
-      "Decide what to share in a meeting",
-      "Write the meeting recap"
+      "Who can’t the sheet see?",
+      "Pick the question type",
+      "Sharing your screen",
+      "Write the recap"
      ]
     }
    ],
