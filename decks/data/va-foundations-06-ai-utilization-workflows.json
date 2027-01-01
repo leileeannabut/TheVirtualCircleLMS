@@ -116,39 +116,6 @@
   {
    "layout": "content",
    "kicker": "AI Utilization Mastery",
-   "title": "The Loop, Step by Step",
-   "blocks": [
-    {
-     "type": "cards",
-     "items": [
-      {
-       "title": "1. Check",
-       "text": "Is AI allowed for this task and this data? (See the checklist later in this lesson.)"
-      },
-      {
-       "title": "2. Prepare",
-       "text": "Gather the facts. Remove or replace confidential details."
-      },
-      {
-       "title": "3. Prompt + Refine",
-       "text": "Use a template, then iterate with specific follow-ups."
-      },
-      {
-       "title": "4. Review + Finalize",
-       "text": "Verify facts, tone and promises. Add real details yourself. Save or send."
-      }
-     ]
-    },
-    {
-     "type": "callout",
-     "text": "AI only touches step 3. Steps 1, 2 and 4 are your professional judgment."
-    }
-   ],
-   "notes": "Every AI task follows the same loop. Step one, check: is AI allowed for this task and this kind of data, under your client's policy? Step two, prepare: gather the facts you need and remove or replace confidential details, such as names, account numbers or health information. Step three, prompt and refine: use a template from your library, then improve the result with specific follow-ups. Step four, review and finalize: verify every fact, check the tone and any promises, add the real names and details yourself outside the AI tool, then save or send.\n\nNotice that AI only touches step three. The other steps are your judgment. A common mistake is jumping straight to step three because it feels productive. Skipping step one or two is how private data ends up in the wrong place, and skipping step four is how errors reach clients."
-  },
-  {
-   "layout": "content",
-   "kicker": "AI Utilization Mastery",
    "title": "Five Steps, One Loop",
    "blocks": [
     {
@@ -182,7 +149,7 @@
      "caption": "Only one of the five is the tool. The rest is you."
     }
    ],
-   "notes": "Picture a loop. Check: Is it allowed? Prepare: Remove private details. Prompt and refine. Review: Facts and tone. Save what worked. Only one of the five is the tool. The rest is you."
+   "notes": "Here's what a careful VA does, and it's a circle, because you do it every time. First, you check. Is A I allowed for this job, and for this kind of information? If you don't know, you ask. Then you prepare. You get the facts together, and you take the person out. No names, and no numbers. Then comes the part that everybody knows. You write your prompt, and you make the answer better. That's the only step where the tool does anything. Then you review. Is it true, and does it sound right, and has it promised something? And you put the real name back in, yourself. And then, if the prompt was good, you save it, and next time it's quicker. So look at Liza. Paste, enter, copy, send. She did one step out of five, and she did it very fast."
   },
   {
    "layout": "content",
@@ -211,7 +178,7 @@
      "text": "When in doubt, do the task without AI or ask your client first."
     }
    ],
-   "notes": "Here is a quick map of where AI fits in your work. Good fit: first drafts, rewriting your own messages, summarizing material you are allowed to share, help with spreadsheet formulas, outlines and idea lists. These are low risk and easy to check.\n\nUse with extra care: research, because of hallucinations; anything with numbers; anything public, like social posts; and anything about your client's customers.\n\nNot a fit: confidential or sensitive data in a tool your client has not approved; any legal, medical or financial advice; final decisions such as approving a refund or hiring someone; and any task your client has said should not involve AI.\n\nWhen you are unsure, the safe choice is always to do the task yourself without AI, or to ask your client first. Asking never makes you look less skilled. It makes you look trustworthy."
+   "notes": "So where can you use it? On the left, go ahead. A first draft, a shorter sentence, ten ideas for a caption, a formula. If it gets that wrong, you'll see it, and nobody's hurt. In the middle, be slow. Research, because it makes things up. Numbers, because it's surprisingly bad at them. Anything that the public's going to read. And anything about your client's customers. And then on the right, no. Private information, in a tool that your client hasn't said yes to. Advice about law, or health, or money. And the last word on anything that matters, like who gets a refund, or who gets the job. That belongs to a person. And if you aren't sure which card you're on, ask. Nobody's ever lost a client because they asked. It makes you look careful, and you are."
   },
   {
    "layout": "choose",
@@ -432,36 +399,37 @@
   },
   {
    "layout": "content",
-   "kicker": "Research and Documentation",
-   "title": "Research Example",
+   "title": "Worked Example: One Wrong Price",
    "blocks": [
     {
-     "type": "cards",
-     "items": [
-      {
-       "title": "Task",
-       "text": "A real estate client wants 3 scheduling tools for property showings, compared on price, calendar sync and texting."
-      },
-      {
-       "title": "AI helps",
-       "text": "Suggest criteria, find candidates, draft a comparison table."
-      },
-      {
-       "title": "You check",
-       "text": "Each tool's official pricing and feature pages, current as of today."
-      },
-      {
-       "title": "You deliver",
-       "text": "A table with links, the date checked, and 'confirm before buying' notes."
-      }
-     ]
+     "type": "p",
+     "text": "A real estate client wants a tool for booking house visits. The AI made a table in ten seconds."
     },
     {
      "type": "callout",
-     "text": "Prices and features change often. Always write the date you checked."
+     "text": "                THE AI SAID    | THE TOOL’S OWN PAGE SAYS\nTool A    $19 a month    | $19 a person. They’re 4, so $76    ✗\nTool B    $25, sends texts    | $25, and texts cost extra    ✗\nTool C    $45 for the team    | $45 for up to 5 people, texts included    ✓"
+    },
+    {
+     "type": "callout",
+     "text": "✗ “Tool A is the cheapest!” (It’s the most expensive one.)"
+    },
+    {
+     "type": "callout",
+     "text": "✓ “For your team of 4, I’d take C: $45, with texts. A comes to $76. B is $25, and texts\n    are extra. Links below. I looked at all three pages today. Prices can change.”"
     }
    ],
-   "notes": "Let's walk through an example. Your real estate client asks for three scheduling tools for property showings, compared on price, calendar sync and text reminders.\n\nAI helps you get started: it suggests comparison criteria, finds candidate tools and drafts a comparison table. But AI may show old prices or features that changed or never existed.\n\nSo you check each tool's official pricing and feature pages yourself and correct the table. Then you deliver a clean table with links, the date you checked, and a note like please confirm the plan details before purchasing.\n\nWriting the date checked is a professional habit. Software prices and features change often, and a comparison from three months ago may already be outdated. A common mistake is copying the AI's price list directly, then the client signs up and finds the price is different. That damages trust quickly."
+   "notes": "Here's how research goes wrong. Your client has a team of four, and she wants something for booking visits. And the A I makes a beautiful table in ten seconds. Tool A, nineteen dollars. That's the cheapest, so that's the answer. But you open the page. And there are two little words next to the price. Per person. So it's nineteen, times four, and now the cheapest one's the most expensive. Then tool B sends text messages, and it does, but you pay for them. And tool C looked expensive, and it's the one that she should have. So if you'd sent that first table, she'd have got a bill for seventy-six dollars, and she'd have remembered who told her nineteen. So open every page. And then say what you'd take, and why, and when you looked. The names are made up here, but this happens every week.",
+   "check": {
+    "q": "The AI’s table says that a tool costs $12. What do you check on the tool’s own page?",
+    "options": [
+     "The price, who it’s for, and what costs extra",
+     "Only that the tool exists",
+     "Nothing, if the table has a link"
+    ],
+    "answer": 0,
+    "why": "“Per person” and “extra” are where prices change. And write down the day you looked."
+   },
+   "kicker": "Research and Documentation"
   },
   {
    "layout": "content",
@@ -572,56 +540,47 @@
   },
   {
    "layout": "content",
-   "kicker": "Built-in AI",
-   "title": "AI in Google Workspace",
+   "title": "The AI They’re Already Paying For",
    "blocks": [
     {
-     "type": "p",
-     "text": "Google builds its Gemini assistant into many Workspace apps. Depending on the client's plan and admin settings, you may see:"
-    },
-    {
-     "type": "list",
+     "type": "cards",
      "items": [
-      "Gmail: help writing replies and summarizing long threads",
-      "Docs: drafting, rewriting and summarizing",
-      "Sheets: help organizing data and building tables or formulas",
-      "Meet: note-taking and meeting summaries",
-      "Drive: questions about files you have access to"
+      {
+       "title": "Google Workspace: Gemini",
+       "text": "Writes in Gmail and Docs, helps in Sheets, takes notes in Meet"
+      },
+      {
+       "title": "Microsoft 365: Copilot",
+       "text": "Writes in Outlook and Word, helps in Excel, takes notes in Teams"
+      },
+      {
+       "title": "Why it may be safer",
+       "text": "It runs inside your client’s own account, with the rules that they’ve set"
+      },
+      {
+       "title": "What you ask",
+       "text": "“I can see Gemini in your Gmail. Would you like me to use it for your work?”"
+      }
      ]
     },
     {
      "type": "callout",
-     "text": "Availability depends on the client's account. Ask before using it on client work."
+     "text": "If you can see the button, that isn’t the same as being allowed to press it."
     }
    ],
-   "notes": "So far, Liza has used one free website for everything. Her client may already be paying for something safer. Google Workspace, which includes Gmail, Docs, Sheets, Drive and Meet, has Google's Gemini assistant built into many of its apps. Depending on your client's plan and their admin settings, you may see options to help write an email or summarize a thread in Gmail, draft or rewrite text in Docs, organize data in Sheets, take notes in Meet, and ask questions about files in Drive.\n\nFeature names and menus change often, so look for the Gemini icon or a help me write type option rather than memorizing exact paths.\n\nOne advantage is that this AI works inside the client's own account. A business account may come with different data protections than a personal chatbot account, depending on the client's setup. But that is the client's decision to confirm, not yours to assume. Ask your client whether they want you to use these features on their work.",
+   "notes": "So far, Liza's used one free website for everything. But her client may already be paying for something better. If they use Gmail, and Docs, and Sheets, that's Google Workspace, and there may be a helper in there called Gemini. If they use Outlook, and Word, and Excel, then it's Microsoft, and it's called Copilot. It can write, and make things shorter, and take notes in a meeting. It depends on what they pay for, so your client may have it or may not. And why's that better? Because it's inside their own account, and they decide on the rules. It isn't some website that you found. But here's the thing. If you can see the button, that doesn't mean that you may press it. So ask. It's one sentence. And whatever they say, never take their files out, and put them into your own account.",
+   "check": {
+    "q": "You can see an AI button in your client’s Gmail. May you use it for their work?",
+    "options": [
+     "Ask them first",
+     "Yes. It’s in their account",
+     "Yes, if it’s free"
+    ],
+    "answer": 0,
+    "why": "It’s their account, so they decide. One sentence, and you know."
+   },
+   "kicker": "Built-in AI",
    "part": "Clue 4: A person in the middle"
-  },
-  {
-   "layout": "content",
-   "kicker": "Built-in AI",
-   "title": "AI in Microsoft 365",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Microsoft builds Copilot into many Microsoft 365 apps. Depending on the client's license and settings, you may see:"
-    },
-    {
-     "type": "list",
-     "items": [
-      "Outlook: drafting emails and summarizing threads",
-      "Word: drafting, rewriting and summarizing documents",
-      "Excel: help analyzing data and writing formulas",
-      "Teams: meeting recaps and action items",
-      "PowerPoint: drafting slides from an outline"
-     ]
-    },
-    {
-     "type": "callout",
-     "text": "Use the client's account, not your personal one, when the client wants Copilot used on their work."
-    }
-   ],
-   "notes": "Microsoft 365, which includes Outlook, Word, Excel, Teams and PowerPoint, has Microsoft's Copilot built into many apps. Depending on the client's license and settings, you may see Copilot options to draft and summarize emails in Outlook, write and rewrite in Word, analyze data and suggest formulas in Excel, recap meetings and list action items in Teams, and draft slides from an outline in PowerPoint.\n\nLike Google, Microsoft updates these features often, and some need a specific business license, so your client may or may not have them.\n\nAn important point: when a client wants you to use Copilot on their work, use it inside the client's account, the one they gave you. Do not copy their files into your personal account to use a personal AI tool. Business tools are usually set up and managed by the client's administrator, which is exactly the control they want over their data."
   },
   {
    "layout": "content",
@@ -807,36 +766,70 @@
   },
   {
    "layout": "content",
-   "kicker": "Responsible Use",
+   "title": "Worked Example: Too Much, Too Little, Right",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "✗ TOO MUCH    “Maria Lopez, 512-555-0143, order #48213, her daughter got cut…”\n    A good reply, and now a stranger has her number"
+    },
+    {
+     "type": "callout",
+     "text": "✗ TOO LITTLE    “A customer has a problem. Write a reply.”\n    “We’re sorry that you aren’t happy! Here’s 10% off your next order!”"
+    },
+    {
+     "type": "callout",
+     "text": "✓ RIGHT    “[Customer] says her order arrived broken, and a family member had a small\n    injury from the glass. Short, kind reply. The owner will call today. No refund, no\n    blame, no advice.”\n    “Hi [Customer], I’m so sorry. I hope she’s feeling better. The owner will call you today.”"
+    },
+    {
+     "type": "p",
+     "text": "Then Liza put in “Ms. Lopez”, by hand, in her own email."
+    }
+   ],
+   "notes": "You can get this wrong in two ways. The first one's too much, and that's what was on Liza's screen. The reply would have been good. And a company that she's never met would have that woman's phone number. Then there's the other way, and careful people do this one. They take out so much that there's nothing left. A customer has a problem. And so it writes, sorry you aren't happy, here's ten percent off. To a woman whose little girl's been hurt! So taking the person out doesn't mean taking the story out. Look at the third one. What happened? Something was broken, and somebody was hurt a little. What should it say, and what shouldn't it say? It's all there. And you can't find her with it. And then the name goes back in at the end, and Liza types that herself. In her own email, and nowhere else.",
+   "check": {
+    "q": "Which one can you safely paste, and still get a good reply?",
+    "options": [
+     "“[Customer]’s order came broken, and someone had a small injury.”",
+     "“Maria’s order #48213 came broken.”",
+     "“A customer is unhappy.”"
+    ],
+    "answer": 0,
+    "why": "Keep what happened. Take out who it happened to."
+   },
+   "kicker": "Responsible Use"
+  },
+  {
+   "layout": "content",
    "title": "And the Last Line Was a Legal Question",
    "blocks": [
     {
      "type": "p",
-     "text": "A customer of your client's online store writes: \"Your product broke and I got hurt. Can I sue you? What are my rights?\""
+     "text": "The email ended: “Can I sue you? What are my rights?”"
     },
     {
      "type": "cards",
      "items": [
       {
-       "title": "Don't",
-       "text": "Ask AI for the answer, or explain rights or laws yourself"
+       "title": "Don’t",
+       "text": "Ask an AI for the answer, or explain anybody’s rights yourself. Only a licensed attorney may"
       },
       {
        "title": "Do",
-       "text": "Acknowledge, don't admit fault, and say the team will follow up"
+       "text": "Say you’re sorry to hear it, and that somebody will call. Don’t say whose fault it was"
       },
       {
        "title": "Then",
-       "text": "Escalate to your client right away, with the message and order details"
+       "text": "Send it to your client now, with the order and the photos"
       }
      ]
     },
     {
      "type": "callout",
-     "text": "Injury + \"sue\" = escalate the same day. Your job is to route it, not to answer it."
+     "text": "Somebody’s hurt + “sue” = your client hears about it the same day. It’s the same for medical, tax and money questions: pass them to the professional."
     }
    ],
-   "notes": "There's something else in that email. Look at the last line. Here's a situation where AI must stay out. A customer of your client's online store writes that a product broke, they were hurt, and asks whether they can sue and what their rights are. Don't ask an AI for an answer, and don't explain rights or laws yourself; that's legal advice. Reply briefly: thank them for telling you, say you're sorry to hear they were hurt, and that the team will follow up shortly. Don't admit fault and don't promise anything. Then escalate to your client the same day, with the message and the order details. Injury plus a mention of suing means escalate, every time."
+   "notes": "And there was something else in that email. Look at the last line. Can I sue you? What are my rights? Now, an A I will answer that. It'll answer it beautifully! It'll give her three rights, and a deadline. And it may all be wrong, and it came from your client's email address. In the U.S., only a licensed attorney may give legal advice. So you can't, and the chatbot can't, and the two of you together can't. So you write something short, and kind. I'm so sorry to hear that, and somebody's going to call you. You don't say that it's the store's fault, and you don't say that it isn't. And then you send it to your client, right now, with the order number and the photos. And it's the same if somebody asks you about medicine, or tax, or what to do with their money. It's a good question, and it isn't yours.",
+   "kicker": "Responsible Use"
   },
   {
    "layout": "choose",
@@ -863,27 +856,33 @@
   },
   {
    "layout": "content",
-   "kicker": "Responsible Use",
-   "title": "Never Use AI to Give Legal Advice",
+   "title": "Worked Example: You’ve Already Pasted It",
    "blocks": [
     {
      "type": "p",
-     "text": "Only licensed attorneys may give legal advice. VAs, even those supporting law firms, never give it, with or without AI."
-    },
-    {
-     "type": "list",
-     "items": [
-      "Don't ask AI legal questions and pass the answers to anyone",
-      "Don't let AI drafts tell customers what their rights are or what they should do legally",
-      "Redirect: 'I'll pass your question to the attorney.'"
-     ]
+     "text": "2:10 AM. You look at the chat, and there’s a customer’s full name, and her card number."
     },
     {
      "type": "callout",
-     "text": "The same goes for medical, tax and financial advice: refer it to the licensed professional."
+     "text": "✗ Delete the chat, say nothing, and hope"
+    },
+    {
+     "type": "callout",
+     "text": "✓ 2:11    Stop. Don’t type anything else into that chat\n    2:12    Write down what it was, which tool, which account, and when\n    2:14    Delete the chat. It helps, but it may not delete every copy\n    2:15    Tell your client: “At 2:10 I pasted a customer’s name and card number into\n                my own ChatGPT by mistake. I’ve deleted the chat. I haven’t told the customer.\n                What would you like me to do?”\n    After    Their rules decide what happens next. You change how you work"
     }
    ],
-   "notes": "This rule is short but absolute: never use AI to give legal advice. In the U.S., only licensed attorneys may give legal advice. Giving it without a license can be the unauthorized practice of law, which is a serious problem for you and for your client.\n\nThis applies to every VA, whether you support a law firm, a real estate agent or an online store. Do not ask a chatbot a legal question and pass the answer to a customer. Do not let an AI draft tell someone what their rights are, whether they have a case, or what they should sign. AI legal answers can also be outdated or simply invented.\n\nInstead, redirect politely: that's a great question; I'll pass it to the attorney. The same goes for medical, tax and financial advice. Your job is to route the question to the licensed professional, quickly and kindly."
+   "notes": "This one's hard, and it happens to good people. It's ten past two, and you're tired, and you look up. And there's a woman's name in that chat, and her card number. Your stomach drops. And the first thing that you want to do is delete it, and never think about it again. But if you do that, your client can't protect her. So do this. Stop typing. Write down what it was, and where, and when, because you'll need it. Then delete the chat, and know that it may not delete everything. And then tell your client, in four lines. What, and where, and what you've done, and what you haven't. Don't write to the customer yourself. There may be laws about that, and your client has to decide. It's a horrible message to send. And it's the message that makes somebody trust you for years.",
+   "check": {
+    "q": "You pasted private details into the wrong tool. Who decides if the customer is told?",
+    "options": [
+     "Your client",
+     "You do, straight away",
+     "Nobody, if the chat’s deleted"
+    ],
+    "answer": 0,
+    "why": "There may be rules about it. You tell your client fast, and they decide."
+   },
+   "kicker": "AI at Work"
   },
   {
    "layout": "content",
@@ -941,25 +940,19 @@
   },
   {
    "layout": "content",
-   "kicker": "Responsible Use",
-   "title": "Ask for the Client's AI Policy",
+   "title": "Template: Agree on AI with Your Client",
    "blocks": [
     {
-     "type": "list",
-     "items": [
-      "Do you allow AI tools for my work? Which ones, and which accounts?",
-      "What kinds of information may I use with them?",
-      "Should I tell you, or your customers, when AI helped?",
-      "Are there tasks where you never want AI used?",
-      "Do you have AI built into your Workspace or 365 that I should use?"
-     ]
+     "type": "callout",
+     "text": "“Hi ____, a quick question before I start. May I use AI for some of your work?\nHere’s what I’d suggest. Please change anything.\n    1. Tool and account: ____\n    2. OK for: first drafts, shorter versions, ideas, formulas\n    3. Never for: ____ (I’d say customers’ details, legal questions, final decisions)\n    4. I read and check everything before it goes out\n    5. Would you like to know when I’ve used it?    Always / Only for ____ / No need\nIf you’d like no AI at all, that’s fine, too.”"
     },
     {
      "type": "callout",
-     "text": "Get the answer in writing (email or a message) and save it."
+     "text": "Save the answer where you can find it. The next client may say something different."
     }
    ],
-   "notes": "Every client is different. Some encourage AI and give you a company account. Some allow it only for drafts with no client data. Some, such as certain law firms, medical practices or financial businesses, may not allow it at all, or have strict written policies.\n\nSo ask early, ideally during onboarding. Do you allow AI tools for my work, and which ones? What information may I use? Should I disclose when AI helped? Are there tasks where you never want AI used? Do you have AI built into Google Workspace or Microsoft 365 that I should use instead of an outside tool?\n\nGet the answer in writing, such as an email or a chat message, and save it in your notes. If the policy changes, update your notes. A common mistake is assuming that because a previous client allowed something, this client does too. Policies belong to each client."
+   "notes": "So how do you find out what's allowed? You send this. It's one message, and it goes out in your first week, before you've used it for anything. And look at how it works. You don't ask, what's your A I policy? Most small businesses haven't got one, and now you've given them homework. You suggest one. Here's the tool, and here's what I'd use it for, and here's what I'd never do. And they change a word or two, and they say yes. And then the last line matters a lot. If you'd like no A I at all, that's fine, too. Some lawyers and doctors will say exactly that. And now you know. Save the answer. And when you've got two clients, you may have two different answers, so don't mix them up. Liza's never sent this message. That's how she got here.",
+   "kicker": "Responsible Use"
   },
   {
    "layout": "content",
@@ -984,6 +977,39 @@
     }
    ],
    "notes": "Disclosure means being open about when AI helped with your work. Some clients want to know every time. Some only care that the final result is excellent. Some businesses must label AI-assisted content because of their industry or the platform they post on.\n\nThe basic rule is honesty. Disclose when your client's policy asks for it, when your client asks you directly, or when the work is presented as fully written by a person, such as an article under the client's name if the client expects it to be original.\n\nA good practice is telling your client during onboarding how you use AI: for example, I use AI to help draft and polish emails, and I review everything before sending. Most clients appreciate this. The worst situation is a client discovering later, on their own, that you used AI in a way they did not expect."
+  },
+  {
+   "layout": "content",
+   "title": "Your First Month, with AI",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "First day",
+       "text": "No AI yet. Send the agreement, and wait for a yes"
+      },
+      {
+       "title": "First week",
+       "text": "One small job, like shorter emails. Read every line. Show your client one before and after"
+      },
+      {
+       "title": "First month",
+       "text": "Three approved macros, one tested SOP, and your own list of what never goes in"
+      },
+      {
+       "title": "The hard day",
+       "text": "Your client says, “Just let it answer everybody.” You say what could go wrong, and suggest a safer way"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "They aren’t paying you to use AI. They’re paying you to be right, and quick."
+    }
+   ],
+   "notes": "So how do you start with this, when you've got a real client? On day one, you don't. You send the message, and you wait. Then in the first week, you choose one small thing. Maybe their emails are too long. So you make one shorter, and you show them both. People like to see it. By the end of the month, there are three answers that they've said yes to, and there's one job written down so well that somebody else could do it. And you've got your own list, next to your screen, of the things that never go in. And then one day, they'll read an article. And they'll say, can't it just answer everybody? So don't laugh, and don't say no. Tell them about the broken glass. And then say, I'll have it write them, and I'll read them, and it'll take me half an hour a day.",
+   "kicker": "Responsible Use"
   },
   {
    "layout": "content",
@@ -1101,29 +1127,67 @@
   },
   {
    "layout": "content",
-   "kicker": "Practice",
-   "title": "Practice Activity",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "“It’s only one email”",
+       "text": "One email can hold a name, a phone number and an injury"
+      },
+      {
+       "title": "Your own account, for their customers’ details",
+       "text": "Their tool, or take the person out first"
+      },
+      {
+       "title": "The draft says yes to a refund",
+       "text": "Out. Ask your client"
+      },
+      {
+       "title": "“The last client let me”",
+       "text": "Ask each one, and save the answer"
+      },
+      {
+       "title": "Letting it answer by itself",
+       "text": "It drafts, and a person presses Send"
+      },
+      {
+       "title": "Hoping that nobody asks if it was AI",
+       "text": "Say it first. “I draft with AI, and I check it all.”"
+      }
+     ]
+    }
+   ],
+   "notes": "Six mistakes, and none of them come from bad people. The first one's, it's only one email. Look at what was in Liza's one email. The second one's your own account. It's open, and it's right there, and their customer never agreed to it. Number three is the kind machine. It loves to say yes. Full refund! Free shipping! And it isn't paying. Number four is, my last client let me. That was the last client. Number five is letting it run on its own, because it was right forty times. Number forty-one is the broken glass. And number six is hoping that nobody asks. They'll ask. So say it on your first day, and say it simply. I use it for drafts, and I check everything. Most people will say, good, me too.",
+   "kicker": "AI at Work"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
    "blocks": [
     {
      "type": "p",
-     "text": "Using made-up business details only:"
+     "text": "60 minutes, with any free AI assistant. A made-up online shop sells plates and glasses."
     },
     {
      "type": "list",
      "items": [
-      "1. Rewrite the decision checklist in your own words; test it on 5 tasks",
-      "2. Anonymize the sample email from this lesson in your own words, then draft a reply with AI",
-      "3. Create 3 customer-service macros for an imaginary U.S. online store",
-      "4. Turn rough notes into a 6-10 step SOP; follow it to test it",
-      "5. Write 5 questions to ask a new client about their AI policy"
+      "1. Fill in the agreement for this shop. What would you never use AI for?",
+      "2. Write an angry customer email, full of details. Then take the person out",
+      "3. Get a reply. Did it promise anything?",
+      "4. Make 3 macros: where’s my order, returns, it arrived broken. First write the rules yourself",
+      "5. Turn rough notes for a job that you know into an SOP of 6 to 10 steps. Then follow it",
+      "6. Ask it to compare 3 tools. Open all 3 pages. What was wrong?"
      ]
     },
     {
      "type": "callout",
-     "text": "Done looks like: one document with your checklist decisions, the anonymized email and reply, 3 macros, a tested SOP and your 5 policy questions."
+     "text": "Check yourself: give your clean message to a friend. Could they find out who it is? The SOP and the macros go in your portfolio."
     }
    ],
-   "notes": "Now practise it yourself. Time to practice on your own. Use only made-up business details.\n\nFirst, write the decision checklist in your own words and run it on five tasks, such as replying to a vendor, summarizing a meeting, or answering a customer's refund question. Write your decision and why.\n\nSecond, anonymize the sample email from this lesson in your own words, then use AI to draft a caring reply. Check it with the verification checklist.\n\nThird, create three customer-service macros for an imaginary U.S. online store: where is my order, how do I return an item, and a damaged item.\n\nFourth, take any task you know well, write rough notes, turn them into a six to ten step SOP with AI, then follow the SOP yourself to test it and fix gaps.\n\nFifth, write five questions for a new client about their AI policy. You are done when all five pieces are in one document.",
+   "notes": "Now build the whole thing, for a shop that doesn't exist. They sell plates and glasses, so things break. First, the agreement. Be strict. Then write an email from an angry customer, and put everything in it. Her name, and her number, and something sad. And then take her out of it, and get a reply, and read it very carefully. Did it give her a refund? It probably did. Then make three macros. And write the rules first, by hand, before you open the A I. How many days for a return? You decide, because it's your shop. Then the SOP. Take something that you know how to do, like making rice, if you like. And then follow it, and do only what it says. You'll find the hole in it. And then the three tools, and go and look at their real pages. The SOP and the macros are good enough to show to a client.",
+   "kicker": "Practice",
    "part": "Practice and Knowledge Check"
   },
   {
@@ -1134,17 +1198,17 @@
     {
      "type": "list",
      "items": [
-      "Follow the loop: check, prepare, prompt and refine, review and finalize",
-      "AI speeds up emails, notes, macros, captions, research, formulas and SOPs",
-      "Built-in AI in Workspace and 365 runs in the client's account, if they allow it",
-      "Never paste confidential or personal data into unapproved tools; anonymize",
-      "Ask for the client's AI policy and disclose AI use when expected",
-      "Watch accuracy, bias and copyright; never give legal advice",
-      "Any 'no' or 'not sure' on the checklist means stop"
+      "Check, prepare, prompt, review, save. Only one of them is the tool",
+      "Take out who it happened to. Keep what happened",
+      "A free chatbot is an outside company. If you paste it, you’ve shared it",
+      "It never promises money, and it never gives advice",
+      "Open the real page: “per person” and “extra” are where prices hide",
+      "Agree on AI in your first week, in writing",
+      "“Not sure” means stop, and ask"
      ]
     }
    ],
-   "notes": "Before the Practical, here's the whole case in seven lines. Let's review. Every AI task follows the same loop: check, prepare, prompt and refine, review and finalize. Used this way, AI can speed up emails, meeting notes, customer-service macros, captions, research, formulas and SOPs.\n\nGoogle Workspace and Microsoft 365 have AI built in, and it runs inside the client's account, but only use it if your client wants you to.\n\nProtect client data: never paste confidential or personal information into tools your client has not approved, and anonymize whenever you use AI. Ask for each client's AI policy in writing, and disclose AI use when expected. Watch for accuracy problems, bias and copyright issues, and never use AI to give legal, medical or financial advice.\n\nMost importantly, run the decision checklist before every AI task. Any no or not sure means stop. Fast and careful is what makes you valuable."
+   "notes": "Before you practise, here's the whole case in seven lines. There are five steps, and the tool only does one of them. Before you paste, take out who it happened to, and keep what happened. Because a free chatbot is somebody else's company, and if you've pasted it, you've shared it. Don't let it promise money, and don't let it give advice about law, or health, or tax. When it does your research, open the real pages, and look for the small words next to the price. Agree on all of this with your client in the first week, and save what they said. And if you aren't sure, that's a no, until you've asked. Next, in lesson seven, Mia writes a perfect email, and nobody answers it."
   },
   {
    "layout": "practice",
@@ -1153,28 +1217,28 @@
     "tool": "lab",
     "pack": "va-foundations-06-ai-workflows",
     "title": "Use AI Responsibly at Work",
-    "note": "7 tasks · about 20 minutes"
+    "note": "7 tasks · about 25 minutes"
    },
    "title": "Practical: Use AI Responsibly at Work",
    "blocks": [
     {
      "type": "p",
-     "text": "In the Skills Lab you'll run real tasks through the AI workflow:"
+     "text": "In the Skills Lab you’ll work through these tasks:"
     },
     {
      "type": "list",
      "items": [
-      "Put the workflow loop in order",
-      "Decide: use AI, ask the client first, or don't use AI",
-      "Spot the details that must be anonymized",
-      "Match tasks to the right workflow",
-      "Choose how to handle a legal question",
-      "Choose when to disclose AI use",
-      "Anonymize a customer message and write the prompt"
+      "The workflow loop",
+      "Can I use AI for this?",
+      "What must be removed?",
+      "Check the AI’s price list",
+      "\"Can I sue you?\"",
+      "Disclosing AI use",
+      "Anonymize, then prompt"
      ]
     }
    ],
-   "notes": "Open the Skills Lab for this lesson's Practical. You'll put the AI workflow loop in order, decide for each task whether to use AI, ask the client first or not use AI at all, spot what must be anonymized, match tasks to workflows, handle a customer's legal question, decide when to disclose AI use, and anonymize a real-looking customer message before writing the prompt. Our AI coach scores the last one. Aim for eighty percent, then come back for the Knowledge Check."
+   "notes": "Now it's your turn. Press the button, and the Skills Lab opens in a new tab. You work for an online bakery in Ohio, and the owner's name is Jess. She lets you use A I, and she has rules about it. There are seven jobs. You'll put the steps in order, and then you'll decide, for each job, if it's yes, or ask Jess, or no. You'll take a person out of a message. You'll check a price list that the A I made, and it isn't right. Then somebody asks if they can sue. Jess asks if you wrote something yourself. And at the end, you'll write a clean prompt, and our AI coach gives it a score. Aim for eighty percent or more. You can do it again, and your best score counts. Then come back here for the Knowledge Check."
   },
   {
    "layout": "kc",

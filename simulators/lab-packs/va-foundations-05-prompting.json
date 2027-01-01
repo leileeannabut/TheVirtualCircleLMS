@@ -1,7 +1,7 @@
 {
  "title": "Prompt Like a Professional",
  "skill": "AI strengths and limits, the six prompt ingredients, privacy and verification",
- "minutes": 20,
+ "minutes": 25,
  "brief": "You're the VA for Coastal Home Team, a real estate team in Tampa, Florida. The team allows ChatGPT on the company's business account for drafting, with no client personal details. Use AI well, and keep the client safe.",
  "tasks": [
   {
@@ -52,34 +52,57 @@
    ]
   },
   {
-   "type": "match",
-   "title": "Name the ingredient",
-   "prompt": "Match each part of this prompt to the ingredient it is.",
+   "type": "fields",
+   "title": "Check it line by line",
+   "prompt": "An AI wrote this for a buyer. Compare it with the agent’s notes, and find what has to change.",
    "points": 12,
-   "pairs": [
+   "source": {
+    "title": "The draft, and the notes",
+    "text": "DRAFT: “Hi [Buyer], your showing is on Thursday at 3:30 PM Eastern, at 88 Palm Court. Bring your photo ID. The home has 3 bedrooms and a new roof.”\n\nAGENT’S NOTES: Thu 3:00 PM ET. 88 Palm Court. 3 bed, 2 bath. Buyer must bring photo ID. Lockbox, no key needed."
+   },
+   "fields": [
     {
-     "left": "\"You are an executive assistant to a busy U.S. real estate agent.\"",
-     "right": "Role"
+     "label": "What’s the right time? (h:mm)",
+     "kind": "text",
+     "accept": [
+      "3:00",
+      "3:00 PM",
+      "3 PM",
+      "3",
+      "3PM",
+      "3:00PM",
+      "3:00 PM ET",
+      "3:00 PM Eastern"
+     ],
+     "why": "The notes say 3:00. The draft says 3:30."
     },
     {
-     "left": "\"Draft a reply to the buyer's email below.\"",
-     "right": "Task"
+     "label": "Which thing in the last sentence did nobody tell the AI?",
+     "kind": "text",
+     "accept": [
+      "new roof",
+      "a new roof",
+      "the new roof",
+      "roof",
+      "the roof"
+     ],
+     "why": "The notes don’t say anything about a roof. For a buyer, that’s a promise."
     },
     {
-     "left": "\"The buyer is first-time, nervous about closing costs; the agent wants to reassure them.\"",
-     "right": "Context"
+     "label": "How many things in the draft have to be changed or taken out?",
+     "kind": "number",
+     "accept": [
+      "2"
+     ],
+     "why": "The time and the roof. Everything else matches the notes."
     },
     {
-     "left": "\"Three short paragraphs, then a bulleted list of next steps.\"",
-     "right": "Format"
-    },
-    {
-     "left": "\"Here's how the agent usually writes: [sample]. Match this style.\"",
-     "right": "Examples"
-    },
-    {
-     "left": "\"Under 150 words. Don't mention specific dollar amounts.\"",
-     "right": "Constraints"
+     "label": "Is the address right? (yes/no)",
+     "kind": "text",
+     "accept": [
+      "yes"
+     ],
+     "why": "88 Palm Court, in both."
     }
    ]
   },

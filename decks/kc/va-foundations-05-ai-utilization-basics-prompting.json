@@ -3,15 +3,15 @@
  "questions": [
   {
    "id": "q1",
-   "q": "What does \"generative\" mean in generative AI?",
+   "q": "You told an AI only this: “The meeting has moved to Friday.” Its draft says, “The meeting has moved to Friday at 2 PM in Room 4.” What do you do?",
    "options": [
-    "It searches the web for answers",
-    "It creates new text or images based on patterns it learned",
-    "It stores your files",
-    "It checks facts automatically"
+    "Keep them, because the AI must have found them in the calendar somewhere",
+    "Check the time and the room in the real invite, or take them out",
+    "Ask the AI if it’s sure about the time and the room, and keep them if it says yes",
+    "Change “Room 4” to “the usual room”, so that it can’t be wrong"
    ],
    "answer": 1,
-   "why": "Generative AI produces new content by predicting likely words, which is why it can sound right and still be wrong."
+   "why": "You didn’t give it a time or a room, so it may have made them up. Only the real invite can tell you."
   },
   {
    "id": "q2",
@@ -39,15 +39,15 @@
   },
   {
    "id": "q4",
-   "q": "What are the six ingredients of a good prompt?",
+   "q": "You typed, “Write an email about the delay.” The draft is polite, but it gives a reason that isn’t true. What was missing from your prompt?",
    "options": [
-    "Role, task, context, format, examples, constraints",
-    "Hello, please, thanks, sorry, urgent, now",
-    "Subject, body, signature, date, time, place",
-    "Question, answer, source, link, date and the author's name"
+    "The real reason, and “use only these facts”",
+    "The word “please”, and a friendlier tone",
+    "A longer word limit, so that it had space to explain",
+    "A second AI tool to compare it with"
    ],
    "answer": 0,
-   "why": "Role, task, context, format, examples and constraints. Not every prompt needs all six, but more clarity gives better drafts."
+   "why": "When you leave a gap, it fills the gap. Give it the facts, and tell it not to add any."
   },
   {
    "id": "q5",

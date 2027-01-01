@@ -39,15 +39,15 @@
   },
   {
    "id": "q4",
-   "q": "What does anonymizing a message mean?",
+   "q": "Which version of this message is safe to paste, and still gives the AI enough to write a good reply?",
    "options": [
-    "Translating it",
-    "Replacing names and removing contact, account and order details, keeping only what the task needs",
-    "Deleting the whole message",
-    "Making it shorter"
+    "“Ana Cruz’s glass table arrived cracked. She needs it by Saturday.”",
+    "“[Customer]’s glass table arrived cracked. She needs it by Saturday.”",
+    "“A customer has written to us about a problem with something, and isn’t happy.”",
+    "“Order #5512 arrived cracked. Reply to ana.c@mail.example.”"
    ],
    "answer": 1,
-   "why": "Replace names with roles, remove identifiers, then add real details back yourself."
+   "why": "Keep what happened, and take out who it happened to. A name, an order number or an email address all lead back to her."
   },
   {
    "id": "q5",
@@ -99,15 +99,15 @@
   },
   {
    "id": "q9",
-   "q": "What's a customer-service macro?",
+   "q": "You see that you’ve pasted a customer’s name and card number into your own chatbot account. What do you do?",
    "options": [
-    "A virus",
-    "A saved, reusable, approved reply for a common question",
-    "A spreadsheet formula",
-    "An AI chatbot that sends replies to customers without review"
+    "Delete the chat, and say nothing, because the information has gone now",
+    "Note what and when, delete the chat, and tell your client now",
+    "Write to the customer first, and say sorry, before you talk to your client",
+    "Change your chatbot password, and be more careful the next time that you use it"
    ],
    "answer": 1,
-   "why": "Macros are approved templates you personalize, for consistent and fast replies."
+   "why": "Deleting the chat may not remove every copy. Your client needs to know fast, and they decide what happens next."
   },
   {
    "id": "q10",

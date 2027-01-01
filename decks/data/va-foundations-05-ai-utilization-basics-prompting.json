@@ -130,7 +130,7 @@
      "text": "Think of it as a very fast, well-read intern: helpful for drafts, but it needs clear instructions and a supervisor."
     }
    ],
-   "notes": "A generative AI assistant is a program you can chat with in normal sentences. The word generative means it creates something new, like a draft email, a summary or a list of ideas, instead of only searching for existing pages.\n\nYou type a request, which we call a prompt. The assistant replies. Then you can reply again, for example: make it shorter, or use a friendlier tone. That back and forth is what makes these tools so useful.\n\nHere is a helpful picture: imagine a very fast intern who has read a huge amount of text. The intern writes quickly, but does not know your client, does not know today's facts unless given them, and sometimes guesses. You would never send an intern's work to a U.S. attorney without checking it. Treat AI output exactly the same way."
+   "notes": "So what is it? It's a program that you talk to in normal sentences. You type something, and that's called a prompt. It writes something back. And then you can say, shorter, please, or, a bit warmer. It's like a conversation, and that's why it's so easy to forget what it is. So think of an intern. They're very fast, and they've read more than anybody you know. But it's their first morning. They've never met Dana, and they don't know about Mrs. Cole, and nobody's told them what happened yesterday. And there's one more thing about this intern. When they don't know something, they don't always tell you. They write something that sounds right, and they hand it to you with a smile. You'd never send that to a lawyer without reading it. So don't do it here."
   },
   {
    "layout": "content",
@@ -343,52 +343,37 @@
      "text": "Hallucinations look exactly like correct answers. The only defense is checking."
     }
    ],
-   "notes": "Hallucination is the word people use when an AI confidently states something that is not true. It might invent a statistic, create a link that goes nowhere, give a wrong date, or describe a book or a court case that does not exist.\n\nWhy does this happen? Remember, the model predicts likely words. If it does not have the real answer, a realistic-sounding answer can still come out. There is usually no warning sign. The false sentence looks just as polished as the true ones around it.\n\nHere is a real-life style example. A VA asks an assistant for the business hours of a county clerk's office to include in a client email. The answer looks perfect, but the hours are wrong. The client's customer drives to the office and finds it closed. The fix is simple: always confirm facts on the official source before using them."
+   "notes": "There's a name for this. When an A I tells you something that isn't true, as if it were true, it's called a hallucination. And it doesn't look strange at all. That's the whole problem. The false sentence is just as polite, and just as well written, as the true one next to it. So let's say that you need the opening hours of a county office, for an email. You ask, and it says, eight to five, Monday to Friday. It looks perfect! And then somebody takes a morning off work, and drives there, and it closed at four. Nobody lied. It wrote the hours that an office usually has. So you can't see a hallucination by looking harder at the sentence. You have to go and look somewhere else. The office's own website takes you one minute."
   },
   {
    "layout": "content",
-   "kicker": "AI Utilization Mastery",
    "title": "Worked Example: Spot the Hallucination",
    "blocks": [
     {
      "type": "p",
-     "text": "You asked an AI to draft a client update. It wrote:"
+     "text": "You asked an AI to draft an update about a tax appeal. All that you told it was: “We’ve sent in the appeal.”"
     },
     {
      "type": "callout",
-     "text": "\"Your property tax appeal was filed on March 3. Under Florida Statute 194.011(9), the county must respond within 15 days. You can track it at www.flcountyappeals-portal.com.\""
-    }
-   ],
-   "notes": "Dana's letter isn't the only one. Try this one yourself, before you go on. Let's practise catching a hallucination. You asked an AI to draft an update to a client about a property tax appeal, and it wrote three confident sentences. Look at each fact."
-  },
-  {
-   "layout": "content",
-   "kicker": "AI Utilization Mastery",
-   "title": "Worked Example: Spot the Hallucination (continued)",
-   "blocks": [
-    {
-     "type": "cards",
-     "items": [
-      {
-       "title": "The date",
-       "text": "Did anyone tell the AI March 3? Check the file."
-      },
-      {
-       "title": "The statute and the 15 days",
-       "text": "AI invents law that sounds real. Never send legal rules you didn't verify from the official source."
-      },
-      {
-       "title": "The website",
-       "text": "Links are a classic invention. Open it; if it doesn't exist, it goes."
-      }
-     ]
+     "text": "“Your appeal was filed on March 3.”\n    ✗ Who said March 3? Look in the file. The stamp says March 5\n“Under county rule 12-B, they must answer within 15 days.”\n    ✗ Nobody gave it a rule. Out. Ask the attorney\n“You can follow it at county-appeals-portal.example.”\n    ✗ Open it. The page doesn’t exist. Out\n“We’ll let you know as soon as we hear back.”    ✓ True, and we can keep it"
     },
     {
      "type": "callout",
-     "text": "Fluent is not the same as correct. Every name, number, date, law and link gets checked at the source."
+     "text": "What’s safe to send: “We’ve sent in your appeal. We’ll let you know as soon as we hear back.”"
     }
    ],
-   "notes": "The filing date: did you give the AI that date? If not, it may have invented it. Check the file. The statute number and the fifteen-day rule: this is exactly the kind of thing AI makes up, a real-sounding law with a real-looking number. You never send a legal rule that you didn't verify from the official source, and in a law firm, that's the attorney's call. The website: invented links are very common. Open it; if it doesn't exist or isn't official, it comes out. The lesson: the more confident and specific a sentence sounds, the more carefully you check it."
+   "notes": "Dana's letter isn't the only one. Try this one. You told the A I one thing. We've sent in the appeal. And it gave you back four lovely sentences. So where did the other three come from? Go through them with your finger. March third. Who said March third? You look in the file, and the stamp says March fifth. It was close, and close is the worst kind of wrong. Then there's a rule, with a number and everything, and fifteen days. Nobody gave it a rule. That comes out, and if the client needs to know, the attorney can say it. Then there's a website, so open it. It isn't there. And then the last one's fine. We'll tell you when we hear. So what's left is two short sentences. It isn't as impressive, and every word of it is true. That's a good trade.",
+   "check": {
+    "q": "You gave the AI one fact, and it gave you four sentences. What do you check?",
+    "options": [
+     "Every fact that you didn’t give it",
+     "Only the grammar",
+     "Only the longest sentence"
+    ],
+    "answer": 0,
+    "why": "If it isn’t from you, ask where it came from. Then go to the source."
+   },
+   "kicker": "AI Utilization Mastery"
   },
   {
    "layout": "choose",
@@ -610,42 +595,7 @@
      "text": "You don't need all six every time, but more clarity almost always means a better draft."
     }
    ],
-   "notes": "Here are the six ingredients of a strong prompt: role, task, context, format, examples and constraints. Role tells the AI who to act as, like an experienced executive assistant. Task says exactly what you want: write a reply, summarize, make a table. Context gives the background the AI cannot guess: who the audience is, what happened, and what tone to use. Format describes the shape of the answer: three bullet points, a table, under 120 words. Examples show a sample you want it to copy. Constraints set the rules, such as do not promise a date, or use American English.\n\nYou do not need all six for a simple request. Fix the grammar in this sentence is fine on its own. But for anything that will go to a client, using four or more ingredients usually makes a big difference."
-  },
-  {
-   "layout": "content",
-   "kicker": "AI Utilization Mastery",
-   "title": "Building a Strong Prompt",
-   "blocks": [
-    {
-     "type": "figure",
-     "kind": "stack",
-     "items": [
-      {
-       "icon": "user",
-       "title": "Role and task",
-       "text": "Who, and do what"
-      },
-      {
-       "icon": "map-pin",
-       "title": "Context",
-       "text": "Who it's for, and why"
-      },
-      {
-       "icon": "file-text",
-       "title": "Format and examples",
-       "text": "What it should look like"
-      },
-      {
-       "icon": "shield",
-       "title": "Limits",
-       "text": "What to leave out"
-      }
-     ],
-     "caption": "A weak answer usually means one of these is missing."
-    }
-   ],
-   "notes": "Picture it in layers, from the top. Role and task: Who, and do what. Context: Who it's for, and why. Format and examples: What it should look like. Limits: What to leave out. A weak answer usually means one of these is missing."
+   "notes": "Here's what goes into a good prompt. There are six things, and they fit on four cards. First, the role and the task. Who should it be, and what should it make? You're an assistant to a lawyer. Write a letter. Then the context, and that's everything that it can't know. Who's going to read this, and why, and how should they feel at the end? Then the format. Is it three short paragraphs, or a table? And if you've got an example of what you like, show it. And then the limits. What should it leave out? Don't name any court cases. That's one short line, and it would have saved Mia a very bad night. You don't need all six when you're fixing a comma. But if somebody else is going to read it, use at least four. And if the answer's weak, look at this slide, and see which one you forgot."
   },
   {
    "layout": "content",
@@ -798,7 +748,7 @@
   {
    "layout": "content",
    "kicker": "AI Utilization Mastery",
-   "title": "Worked Example: Three Rounds to a Good Draft",
+   "title": "Worked Example: Three Rounds",
    "blocks": [
     {
      "type": "cards",
@@ -809,7 +759,7 @@
       },
       {
        "title": "Round 2",
-       "text": "Add context: \"3-bed home in Tampa, Saturday Dec 19, 1 to 4 PM, family-friendly, for Facebook, under 80 words.\" → much better, but too many emojis"
+       "text": "Add context: \"3-bed home in Tampa, this Saturday, 1 to 4 PM, family-friendly, for Facebook, under 80 words.\" → much better, but too many emojis"
       },
       {
        "title": "Round 3",
@@ -822,42 +772,37 @@
      "text": "Each follow-up fixes one thing. Then you check the facts and the client approves."
     }
    ],
-   "notes": "Here's iteration in action. Round one: write a post about our open house. You get something generic, with no date and the wrong tone, because the AI knows nothing about the house. Round two adds the context and format: a three-bedroom home in Tampa, Saturday December 19, one to four PM, family-friendly, for Facebook, under eighty words. Much better, but it's full of emojis. Round three: keep it, use at most two emojis, and end with a question to invite comments. Now it's close. Notice each follow-up fixes one thing. And the last step is always yours: check that the date, time and address are right, then send it to the client for approval."
+   "notes": "You don't have to get it right the first time. Look at this one. In round one, somebody typed, write a post about our open house. And they got a post about any house, anywhere, with no day in it. In round two, they gave it the facts. Three bedrooms, in Tampa, this Saturday, one to four, for families, on Facebook, under eighty words. That's much better. But now there are nine little houses and balloons in it. So in round three, they said, keep it, and use two emojis at most, and end with a question. And look at how they did that. They didn't say, make it better. Better how? Each time, they changed one thing, and they said which one. And then there's a round four that isn't on the slide. That's you, checking the day, and the time, and the address."
   },
   {
    "layout": "content",
-   "kicker": "AI Utilization Mastery",
-   "title": "Before and After: An Email Reply",
+   "title": "Worked Example: Mia’s Letter, Asked Twice",
    "blocks": [
     {
-     "type": "cards",
-     "items": [
-      {
-       "title": "Before",
-       "text": "\"Write an email saying the meeting is moved.\""
-      },
-      {
-       "title": "After",
-       "text": "\"You are an executive assistant to a U.S. business coach. Write a short, friendly email to a client moving our Tuesday 2 p.m. Eastern call to Thursday at the same time. Apologize briefly, ask them to confirm, keep it under 90 words, American English, no emojis. Use [Client Name] as a placeholder.\""
-      }
-     ]
+     "type": "callout",
+     "text": "✗ “Write a strong letter to an insurance company.”\nWHAT SHE GOT: “…as the court clearly held in a similar case…”\n    She asked for strong. Strong letters often name a case. So it made one"
     },
     {
      "type": "callout",
-     "text": "Same task, much better draft: the 'after' prompt answers every question the AI would otherwise guess."
+     "text": "✓ “You’re an assistant to a U.S. injury lawyer. Draft a short letter to an insurance\n    company. We sent the medical bills on [date], and nobody has answered. Ask for a\n    reply by [date]. Polite and firm, under 150 words. Use only these facts. Don’t name\n    any laws or court cases. Put [brackets] where something’s missing.”\nWHAT SHE GOT: “We sent the medical bills on [date], and we haven’t heard from you…”"
+    },
+    {
+     "type": "p",
+     "text": "It sounds less grand. And there’s nothing in it that Dana has to look for."
     }
    ],
-   "notes": "Let's compare two prompts for the same task. The before prompt says: write an email saying the meeting is moved. The AI has to guess everything: who is writing, to whom, what meeting, moved to when, and in what tone. You will get a generic, probably too long email with blanks or invented details.\n\nThe after prompt gives the role, an executive assistant to a U.S. business coach. It gives the task and context: moving the Tuesday two p.m. Eastern call to Thursday at the same time. It sets the tone: short, friendly, brief apology. It sets the format and constraints: under 90 words, American English, no emojis, and a placeholder for the client name.\n\nNotice that the time zone is stated. Because you may work in a different time zone, always write U.S. times with the zone, so neither you nor the AI mixes them up.",
+   "notes": "Let's do Mia's letter again. On Tuesday, she asked for a strong letter. And that's what she got! Strong letters often talk about a court case, so it put one in. It did exactly what she asked. Now look at the second one. It says who's writing, and who's reading. It says what happened. We sent the bills, and nobody's answered. It says what we want, and that's a reply, by a date. And then there are the three lines that matter most. Use only these facts. Don't name any laws or court cases. And if something's missing, put brackets. So now it has somewhere to put a gap, and it doesn't have to fill it. It takes a minute to write that. And then you can use it again, for the next letter, and the one after that. And there's nothing in it that Dana has to go and look for.",
    "check": {
-    "q": "What makes the second prompt work better?",
+    "q": "Which line would have stopped the invented court case?",
     "options": [
-     "It gives role, facts and limits",
-     "It uses more polite words",
-     "It is written in capitals"
+     "“Use only these facts. Don’t name any court cases.”",
+     "“Please be very professional.”",
+     "“Make it strong.”"
     ],
     "answer": 0,
-    "why": "Clear context and limits mean less fixing afterwards."
-   }
+    "why": "Tell it what to leave out, and give it a way to show a gap."
+   },
+   "kicker": "AI Utilization Mastery"
   },
   {
    "layout": "content",
@@ -939,6 +884,47 @@
     }
    ],
    "notes": "The summarize pattern turns long text into something your client can read in thirty seconds. Use it for long email threads, transcripts from a recorded call, industry articles, or a long vendor proposal.\n\nTell the AI who the summary is for, how long it should be, and what to put first. Starting with anything that needs action is a great habit, because busy clients care most about what they need to do.\n\nHere is the common mistake: trusting the summary without looking at the original. A summary can leave out the single sentence that matters, like a payment due tomorrow or a client who said she is unhappy. So always skim the original for numbers, dates, names and anything emotional. The summary saves time, but your quick review keeps it accurate. And as always, only use material your client allows in that tool."
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: The Missing Line",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A real email from a supplier, 300 words long. The AI’s summary had four points, and every one was true."
+    },
+    {
+     "type": "callout",
+     "text": "THE SUMMARY    • New prices start next month    • The blue mugs are back\n    • Orders ship on Mondays now    • They thank you for your business"
+    },
+    {
+     "type": "callout",
+     "text": "LINE 11 OF THE EMAIL    “As I said on the phone, we can’t send anything\n    more until the April invoice has been paid.”"
+    },
+    {
+     "type": "list",
+     "items": [
+      "✗ You pass on the summary. Two weeks later, there’s no stock",
+      "✓ You look through the original for money, dates, “but”, “unless”, “until”, and anything angry"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "✓ “One thing first: they’ve stopped shipping until April’s invoice is paid. OK to pay it?”"
+    }
+   ],
+   "notes": "This one's harder, because nothing in it is wrong. Somebody sent a long email, and the A I made it into four points. And they're all true. New prices, blue mugs, Mondays, thank you very much. So you check them, and they're fine, and you pass it on. And two weeks later, there are no mugs. Because on line eleven, in the middle of something else, it said, we can't send anything until you've paid. And the summary didn't mention it. So when you check a summary, don't only ask, is this true? Ask, what isn't here? And you don't have to read every word slowly. Look for money, and dates. Look for the little words, but, and unless, and until. That's where people hide bad news. And look for anybody who sounds angry. And then that goes at the top of your message, and the mugs can wait.",
+   "check": {
+    "q": "Every point in an AI summary is true. Is it a good summary?",
+    "options": [
+     "Not yet. Look for what it left out",
+     "Yes. True is enough",
+     "Yes, if it’s short"
+    ],
+    "answer": 0,
+    "why": "A summary can be true and still miss the one line that matters."
+   },
+   "kicker": "AI Utilization Mastery"
   },
   {
    "layout": "content",
@@ -1039,28 +1025,6 @@
    "notes": "The checklist pattern turns a goal or a process into clear, numbered steps. It is perfect for things you do repeatedly, like weekly calendar prep, onboarding a new customer, preparing for a client's travel, or end-of-day reporting.\n\nIn the example, the prompt asks for groups and short steps, which makes the checklist easy to follow. The AI will give you a solid generic starting point.\n\nThen comes the important part: adjust it to how your client actually works. Maybe your attorney wants court dates confirmed with the paralegal, or your e-commerce client wants inventory checked every Monday. Add those real steps and delete steps that do not apply.\n\nA polished checklist like this can later become a standard operating procedure, or SOP. In VA Foundations 6 you will see a complete workflow for writing SOPs with AI."
   },
   {
-   "layout": "content",
-   "kicker": "AI Utilization Mastery",
-   "title": "Common Prompting Mistakes",
-   "blocks": [
-    {
-     "type": "list",
-     "items": [
-      "One-line prompts with no context, then blaming the tool",
-      "Asking for facts the AI wasn't given (prices, laws, phone numbers)",
-      "Pasting confidential client details",
-      "Sending the output without reading it line by line",
-      "Keeping one endless chat for every task, so old details mix in"
-     ]
-    },
-    {
-     "type": "callout",
-     "text": "Give context, give the facts, protect the client, and read every word before it leaves your hands."
-    }
-   ],
-   "notes": "To wrap up the patterns, here are the mistakes to avoid. One-line prompts with no context, then blaming the tool for a generic answer. Asking the AI for facts it wasn't given, like prices, laws or phone numbers, and trusting what it invents. Pasting confidential client details. Sending the output without reading it line by line. And keeping one long chat for every task, so details from an old task leak into a new one; start a fresh chat for each task. Give context, give it the facts, protect the client, and read every word before it leaves your hands."
-  },
-  {
    "layout": "scene",
    "kicker": "AI Basics & Prompting",
    "title": "The Second Mistake",
@@ -1135,7 +1099,7 @@
      "caption": "The tool drafts. You're the one who's responsible."
     }
    ],
-   "notes": "Let's see the whole path at a glance. First: Facts: Names, dates, numbers. Tone: Does it sound like us? Privacy: Anything that shouldn't be there? Last: You: Your name is on it. The tool drafts. You're the one who's responsible."
+   "notes": "Here's the whole check in one picture, and it's in this order for a reason. Facts come first, because those do the damage. Every name, and date, and number. Where did it come from? Then read it again for the tone. Would your client really say that? If she's never written delighted in her life, take it out. Then privacy. Is there something in there about a person that the reader doesn't need to know? And then the last box is you. Your finger's on the button. So read it once, slowly, as if you were the person who's going to get it. After that, it isn't the A I's letter any more. It's yours. And that isn't meant to scare you. It's why they pay you, and not the chatbot."
   },
   {
    "layout": "choose",
@@ -1159,6 +1123,26 @@
    ],
    "blocks": [],
    "notes": "The draft says that a clinic opens at eight in the morning. How do you check?"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Check It Line by Line",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The draft says: “Hi [Client], your appointment with Dr. Ruiz is on Tuesday the 6th, at 9 AM. Parking is free. The visit costs $120.”"
+    },
+    {
+     "type": "callout",
+     "text": "IN THE DRAFT    | WHERE I LOOKED    | WHAT IT SAYS    | SO\nDr. Ruiz    | the clinic’s email    | Dr. Ruiz    | ✓\nTuesday the 6th    | the calendar    | Tuesday the 6th    | ✓\n9 AM    | the clinic’s email    | 9:30 AM    | ✗ change it\nParking is free    | nowhere    | nobody said so    | ✗ out\n$120    | the clinic’s price page    | $120, new patients | ✓ he’s new"
+    },
+    {
+     "type": "callout",
+     "text": "“I checked it” means that you can say where you looked."
+    }
+   ],
+   "notes": "What does it look like, when somebody really checks a draft? It looks like this. Take every fact in it, and there are five. For each one, where did you look? Not, do I think that it's right, but where did I look? The doctor's name is in the clinic's email. Good. The day's in the calendar. Good. The time was nine in the draft, and nine thirty in the email. So he'd have sat there for half an hour, and he'd have been a bit annoyed with you. And then parking. Parking is free. That's such a nice, helpful thing to say! And nobody said it. It's out. And then the price. It took three minutes, and it found two mistakes in two lines. And when your client asks, are you sure, you don't say, I think so. You say, yes, it's on the clinic's page, and I looked this morning.",
+   "kicker": "AI Utilization Mastery"
   },
   {
    "layout": "content",
@@ -1215,6 +1199,39 @@
     }
    ],
    "notes": "Checking is easier when the prompt is good every time. So keep the ones that work. Professional VAs do not type every prompt from scratch. They keep a prompt library: a simple document with their best prompts, each with a clear title like Email reply, friendly, or Thread summary for attorney.\n\nMark the parts that change with square brackets, such as client type, tone, or word limit. Then each time you use it, you just fill in the brackets and paste.\n\nAdd client-specific notes too. For example: Client B prefers Hi instead of Dear, never uses exclamation points, and signs as Best. If the library includes details about a specific client, store it where the client is comfortable, such as their shared drive, not a random personal notes app.\n\nWhenever you correct the same problem twice, update the template. Over a few weeks, your library becomes one of your most valuable work tools."
+  },
+  {
+   "layout": "content",
+   "title": "Your First Month with AI at Work",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "First day",
+       "text": "Ask: “May I use AI for your work? Which tool, and on which account?” Until they answer, you don’t"
+      },
+      {
+       "title": "First week",
+       "text": "Use it for your own sentences only: shorter, clearer, warmer. Check every line"
+      },
+      {
+       "title": "First month",
+       "text": "Five prompts in your library that you trust. You’re faster, and nobody’s found a mistake"
+      },
+      {
+       "title": "The hard day",
+       "text": "Something false went out. “The opening hours in my 9 AM email were wrong. The right ones are on their site. I’ve told the customer.”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Write down what you fix. After three weeks, you’ll know where your tool goes wrong."
+    }
+   ],
+   "notes": "And what does this look like with a real client? On the first day, you ask. May I use it, and which one? And if they haven't answered, then the answer's no. In the first week, keep it small. Use it on your own sentences. You wrote it, so you know what it's supposed to say, and if it changes something, you'll see it. By the end of the month, you've got four or five prompts that work every time. And then there'll be a hard day. You'll miss one. Everybody does. So look at that message. It says what was wrong, and what's right, and what you've done about it. It doesn't say, the A I did it. Your client doesn't care who did it. And keep a little list of the things that you fix. Soon you'll know exactly where to look.",
+   "kicker": "AI Utilization Mastery"
   },
   {
    "layout": "content",
@@ -1317,29 +1334,67 @@
   },
   {
    "layout": "content",
-   "kicker": "Practice",
-   "title": "Practice Activity",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "One short line, and then it’s the tool’s fault",
+       "text": "Say who, what, why, how, and what to leave out"
+      },
+      {
+       "title": "Asking it for a fact",
+       "text": "Give it the facts. Ask it for the words"
+      },
+      {
+       "title": "“Are you sure?”",
+       "text": "Open the real page, or the real email"
+      },
+      {
+       "title": "Real names, because it’s quicker",
+       "text": "[Client], and you put the name in at the end"
+      },
+      {
+       "title": "One chat for everything",
+       "text": "A new chat for each job, or old details get in"
+      },
+      {
+       "title": "Reading it once, and liking it",
+       "text": "Point at each fact. Where did I see that?"
+      }
+     ]
+    }
+   ],
+   "notes": "Here are six that we see all the time. The first one's the short prompt. You give it eight words, and it gives you something boring, and you say, this A I's no good. It was a boring question. Then there's asking it for facts. That's asking a poet for a phone number. Then, are you sure? It'll say, you're right, I'm sorry, even when it was right the first time. Number four is the real name. It saves you ten seconds, and it can lose you a client. Number five's sneaky. You've been in the same chat since Monday, and now Mr. Lee's date has turned up in Mrs. Cole's letter. Start a new one. And number six is what Mia did. She read it, and she liked it. Liking it isn't checking it. Put your finger on each fact.",
+   "kicker": "AI Utilization Mastery"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
    "blocks": [
     {
      "type": "p",
-     "text": "Using any AI assistant on a personal account, with made-up details only:"
+     "text": "45 to 60 minutes, with any free AI assistant. Everything’s made up: a dentist in Ohio, and a patient who wants to move an appointment."
     },
     {
      "type": "list",
      "items": [
-      "1. Write a weak prompt and a six-ingredient prompt for the same email reply; compare results",
-      "2. Use each of the six patterns once on your own practice text",
-      "3. Iterate one result at least three times with specific follow-ups",
-      "4. Save your 3 best prompts as templates with [brackets]",
-      "5. Verify one output with the checklist and note what you fixed"
+      "1. Ask with one short line. Save what you get",
+      "2. Ask again, with all six ingredients. Put the two next to each other",
+      "3. Improve the second one three times. Change one thing each time",
+      "4. Ask it about the dentist’s opening hours. What did it make up?",
+      "5. Check the draft line by line, with “where I looked” for each fact",
+      "6. Save three prompts with [brackets]. That’s your prompt library"
      ]
     },
     {
      "type": "callout",
-     "text": "Done looks like: a 'My Prompt Library' document with 3+ templates, a before/after comparison, and a short list of errors you caught."
+     "text": "Check yourself: could a friend use your prompt without asking you anything? Put the before and after in your portfolio."
     }
    ],
-   "notes": "Now practise it yourself. Now it is your turn. Use any AI chat assistant on your own personal account, and use only made-up practice details, never real client information.\n\nFirst, pick a scenario, such as a U.S. dental office customer asking to reschedule. Write a weak one-line prompt and a full six-ingredient prompt. Compare the two results side by side.\n\nSecond, try each of the six patterns once: rewrite, summarize, draft, extract into a table, brainstorm and checklist.\n\nThird, take one result and improve it with at least three specific follow-ups.\n\nFourth, save your three best prompts as templates with square-bracket placeholders.\n\nFifth, run one output through the verification checklist and write down what you fixed.\n\nYou are done when you have a My Prompt Library document with at least three templates, your before and after comparison, and a short list of the errors you caught.",
+   "notes": "Now do it yourself, and don't use anything real. There's a dentist in Ohio, and somebody wants to move an appointment. First, be lazy. Write one short line, and save what comes out. Then do it properly, with all six, and put the two next to each other. That picture goes in your portfolio, because it shows a client in five seconds what you can do. Then make the good one better, three times, and change one thing each time. And then try number four, because it's fun. Ask when the dentist's open. The dentist doesn't exist! So see what it says. It may tell you that it doesn't know, and that's a good tool. Or it may tell you, nine to five. Then check your draft, line by line. And then keep the three best prompts, and give one to a friend. If they can use it without asking you anything, it's a good one.",
+   "kicker": "Practice",
    "part": "Practice and Knowledge Check"
   },
   {
@@ -1350,17 +1405,17 @@
     {
      "type": "list",
      "items": [
-      "AI assistants draft fast, but fluent does not mean correct",
-      "Hallucinations are real; never trust unchecked facts, links or legal citations",
-      "Good prompts use role, task, context, format, examples and constraints",
-      "Iterate with specific follow-ups, then improve your templates",
-      "Six daily patterns: rewrite, summarize, draft, extract, brainstorm, checklist",
-      "Use client-approved tools and anonymized details",
-      "Verify every output. You own what you send."
+      "It writes what’s likely. It doesn’t look up what’s true",
+      "The more exact it sounds, the more carefully you check",
+      "[Client], and never the real name, unless your client’s tool and rules allow it",
+      "Say who, what, why and how, and what to leave out",
+      "You bring the facts, and it brings the words",
+      "Ask what’s wrong, and ask what’s missing",
+      "“I checked it” means that you can say where you looked"
      ]
     }
    ],
-   "notes": "Before the Practical, here's the whole case in seven lines. Let's wrap up. AI chat assistants are fast and helpful for drafting, rewriting, organizing and brainstorming. But remember that fluent does not mean correct. Hallucinations are real, so never trust an unchecked fact, link, number or legal citation.\n\nWrite prompts with the six ingredients, and improve results with specific follow-ups. Use the six daily patterns, and save your best prompts as templates so you get faster every week.\n\nAlways use tools your client approves and keep confidential details out. And verify every output, because you own everything you send.\n\nIn the next lesson, VA Foundations 6, you will apply these skills to real VA workflows and learn the responsible use rules in depth, including client confidentiality and when not to use AI at all."
+   "notes": "Before you practise, here's the whole case in seven lines. An A I writes what's likely to come next, and it doesn't look up what's true. So the more exact it sounds, the more carefully you check. Leave real names out, and put them in yourself at the end. When you ask, say who, and what, and why, and how, and say what to leave out. You bring the facts, and it brings the words. And when you check, ask two questions. What's wrong in here? And what's missing? And if you say that you've checked it, you can say where you looked. That's the difference between somebody who uses A I, and somebody that a client can trust with it. Next, in lesson six, Liza's about to press enter."
   },
   {
    "layout": "practice",
@@ -1369,28 +1424,28 @@
     "tool": "lab",
     "pack": "va-foundations-05-prompting",
     "title": "Prompt Like a Professional",
-    "note": "7 tasks · about 20 minutes"
+    "note": "7 tasks · about 25 minutes"
    },
    "title": "Practical: Prompt Like a Professional",
    "blocks": [
     {
      "type": "p",
-     "text": "In the Skills Lab you'll use AI the way a careful VA does:"
+     "text": "In the Skills Lab you’ll work through these tasks:"
     },
     {
      "type": "list",
      "items": [
-      "Sort tasks AI is good and bad at",
-      "Match the six prompt ingredients",
-      "Spot the hallucinations in an AI draft",
-      "Spot what must not go into an AI tool",
-      "Match daily tasks to prompt patterns",
-      "Choose what to do with a citation AI gave you",
-      "Write a full six-ingredient prompt"
+      "Good job for AI?",
+      "Check it line by line",
+      "Spot the hallucinations",
+      "Safe to paste?",
+      "Which pattern?",
+      "The citation",
+      "Write the prompt"
      ]
     }
    ],
-   "notes": "Open the Skills Lab for this lesson's Practical. You'll sort tasks that AI is good and bad at, identify the six ingredients in a prompt, spot hallucinations in an AI draft, spot what must never be pasted into an AI tool, match daily tasks to prompt patterns, decide what to do with a legal citation an AI gave you, and write a complete prompt that our AI coach scores. Aim for eighty percent, then come back for the Knowledge Check."
+   "notes": "Now it's your turn. Press the button, and the Skills Lab opens in a new tab. You work for a real estate team in Florida, and they let you use A I. There are seven jobs. You'll say which work it's good at, and you'll check a draft against the agent's notes, line by line. You'll find the sentences that it made up, and the things that you must never paste. You'll choose the right way to ask for each job. Then there's a court case that nobody's heard of, and you know about those now. And at the end, you'll write a whole prompt, and our AI coach gives it a score. Aim for eighty percent or more. You can do it again, and your best score counts. Then come back here for the Knowledge Check."
   },
   {
    "layout": "kc",

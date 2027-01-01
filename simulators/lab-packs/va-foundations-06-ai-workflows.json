@@ -1,7 +1,7 @@
 {
  "title": "Use AI Responsibly at Work",
  "skill": "The AI workflow loop, client AI policies, anonymizing and human review",
- "minutes": 20,
+ "minutes": 25,
  "brief": "You support Sweet Crumb Bakery, an online bakery in Ohio. Their AI policy: AI is allowed on the bakery's business ChatGPT account for drafts and captions, with no customer personal details; anything about refunds over $100, allergies or legal matters goes to the owner, Jess.",
  "tasks": [
   {
@@ -109,30 +109,49 @@
    ]
   },
   {
-   "type": "match",
-   "title": "Which workflow?",
-   "prompt": "Match each task to the workflow from this lesson.",
+   "type": "fields",
+   "title": "Check the AI’s price list",
+   "prompt": "Jess has a team of 3 and wants a tool for delivery bookings. The AI said that Tool A is the cheapest. Use the tools’ own pages to work out what she’d really pay each month.",
    "points": 10,
-   "pairs": [
+   "source": {
+    "title": "What the tools’ own pages say",
+    "text": "Tool A: $14 per person, per month. Text messages included.\nTool B: $30 per month for up to 5 people. Text messages: $8 per month extra.\nTool C: $49 per month, any number of people. Text messages included.\n\nJess needs: 3 people, with text messages."
+   },
+   "fields": [
     {
-     "left": "Jess's 45-minute supplier call needs short notes with action items",
-     "right": "Meeting notes and summary"
+     "label": "Tool A, for Jess, per month ($)",
+     "kind": "number",
+     "accept": [
+      "42",
+      "$42"
+     ],
+     "why": "14 × 3."
     },
     {
-     "left": "The same 'Where's my order?' question comes in 20 times a week",
-     "right": "Customer-service macro"
+     "label": "Tool B, with text messages, per month ($)",
+     "kind": "number",
+     "accept": [
+      "38",
+      "$38"
+     ],
+     "why": "30 + 8. Three people fit in “up to 5”."
     },
     {
-     "left": "Compare 3 delivery apps on price and coverage",
-     "right": "Research with source checking"
+     "label": "Which tool is the cheapest for her? (A, B or C)",
+     "kind": "text",
+     "accept": [
+      "B",
+      "Tool B"
+     ],
+     "why": "$38, against $42 and $49."
     },
     {
-     "left": "Count orders per flavor in the sales sheet",
-     "right": "Spreadsheet formula help"
-    },
-    {
-     "left": "New staff need steps for packing fragile cakes",
-     "right": "Writing an SOP"
+     "label": "Was the AI right? (yes/no)",
+     "kind": "text",
+     "accept": [
+      "no"
+     ],
+     "why": "$14 is the price for one person."
     }
    ]
   },

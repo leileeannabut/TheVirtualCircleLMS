@@ -1,7 +1,7 @@
 {
  "title": "Plan and Run a Shift",
  "skill": "Prioritizing, time-blocking, estimating, honest hours and early warnings",
- "minutes": 20,
+ "minutes": 25,
  "brief": "You're the VA for Lakeside Goods, an online home-goods store in Chicago (Central time). Your shift is 9:00 AM to 1:00 PM Central. Today is Tuesday.",
  "tasks": [
   {
@@ -54,19 +54,62 @@
    ]
   },
   {
-   "type": "order",
-   "title": "A time-blocked shift",
-   "prompt": "Put this shift's blocks in a sensible order.",
+   "type": "fields",
+   "title": "The plan breaks",
+   "prompt": "Your plan for Tuesday: 9:00 inbox, 9:30 product descriptions (90 min), 11:00 courier calls (45 min), 11:45 break (15 min), 12:00 order updates (45 min), 12:45 report. At 10:00 the checkout page stops working. It takes you until 10:50 to get it fixed.",
    "points": 12,
-   "steps": [
-    "9:00 Start-of-shift message and review the client's top three",
-    "9:15 Inbox and customer messages while the client is online",
-    "10:30 Deep work: product descriptions (notifications off)",
-    "11:45 Break",
-    "12:00 Batch: courier calls and order updates",
-    "12:45 Update trackers and send the end-of-day report"
-   ],
-   "why": "Live work while the client is online, deep work in a protected block, batching small tasks, and the report last."
+   "source": {
+    "title": "What has to happen today",
+    "text": "The descriptions are for next month.\nThe courier calls have to be done before 12:00 PM Central.\nThe order updates have to be in today’s report.\nYour shift ends at 1:00 PM Central."
+   },
+   "fields": [
+    {
+     "label": "How many minutes did the checkout problem take?",
+     "kind": "number",
+     "accept": [
+      "50"
+     ],
+     "why": "10:00 to 10:50."
+    },
+    {
+     "label": "How many minutes of the descriptions had you done when you stopped?",
+     "kind": "number",
+     "accept": [
+      "30"
+     ],
+     "why": "9:30 to 10:00."
+    },
+    {
+     "label": "So how many minutes of descriptions are left?",
+     "kind": "number",
+     "accept": [
+      "60"
+     ],
+     "why": "90 − 30."
+    },
+    {
+     "label": "Which task moves to tomorrow? (one word)",
+     "kind": "text",
+     "accept": [
+      "descriptions",
+      "the descriptions",
+      "product descriptions",
+      "description"
+     ],
+     "why": "They’re for next month. Nobody’s waiting for them today."
+    },
+    {
+     "label": "What time do the courier calls end, if they start at 11:00?",
+     "kind": "text",
+     "accept": [
+      "11:45",
+      "11:45 AM",
+      "11:45AM",
+      "11:45 AM CT"
+     ],
+     "why": "They still fit, before noon. So nothing else has to move."
+    }
+   ]
   },
   {
    "type": "fields",

@@ -90,34 +90,65 @@
    ]
   },
   {
-   "type": "match",
-   "title": "Say it naturally",
-   "prompt": "Match each phrase to the natural U.S. version.",
+   "type": "fields",
+   "title": "Find what’s buried",
+   "prompt": "Ana wrote this to Karen. Karen answered, “Sure!” Find out what was really in there.",
    "points": 12,
-   "pairs": [
+   "source": {
+    "title": "The email",
+    "text": "“Good day, Karen! I hope you’re well. I was updating the calendar and I saw that Mr. Diaz is at 2 PM on Thursday, and your dentist is at 2:30 PM, so I was wondering if I should move him? Also, would you like the workshop page to say 20 seats or 25? By the way, the printer needs the final flyer by Wednesday at noon Central, is version 3 OK? Thank you!”"
+   },
+   "fields": [
     {
-     "left": "Please advise",
-     "right": "What would you like me to do?"
+     "label": "How many questions are there?",
+     "kind": "number",
+     "accept": [
+      "3"
+     ],
+     "why": "Mr. Diaz, the seats, and the flyer. “Sure!” doesn’t answer the second one at all."
     },
     {
-     "left": "As of the moment",
-     "right": "Right now"
+     "label": "Which one has a real deadline? (one word)",
+     "kind": "text",
+     "accept": [
+      "flyer",
+      "the flyer",
+      "printer",
+      "final flyer"
+     ],
+     "why": "The printer needs it by Wednesday at noon."
     },
     {
-     "left": "I will be the one to send it",
-     "right": "I'll send it"
+     "label": "Write that deadline: day, time and zone",
+     "kind": "text",
+     "accept": [
+      "Wednesday 12 PM CT",
+      "Wednesday at noon Central",
+      "Wednesday noon Central",
+      "Wed noon CT",
+      "Wednesday, noon CT",
+      "Wed 12 PM CT",
+      "Wednesday 12:00 PM CT",
+      "Wednesday at noon CT",
+      "Wednesday, 12:00 PM CT",
+      "Wed, 12:00 PM CT",
+      "Wed 12:00 PM CT",
+      "Wednesday 12 PM Central",
+      "Wednesday at 12 PM CT",
+      "Wednesday at 12 PM Central"
+     ],
+     "why": "It belongs in the subject line."
     },
     {
-     "left": "Noted with thanks",
-     "right": "Got it, thanks!"
-    },
-    {
-     "left": "For your perusal",
-     "right": "Attached for your review"
-    },
-    {
-     "left": "Can I ask for the file?",
-     "right": "Could you send me the file?"
+     "label": "Which question can’t be answered with yes or no? (one word)",
+     "kind": "text",
+     "accept": [
+      "seats",
+      "the seats",
+      "workshop",
+      "20 or 25"
+     ],
+     "why": "20 or 25? Suggest one: “I’d say 20. OK?”"
     }
    ]
   },
