@@ -104,6 +104,8 @@ The safety rules (`planChange`):
 
 **The link rules** (`public/seed/links.json`, applied by `fixLinks` to every bundled page as it is added or updated, and to unedited imported pages no longer in a bundle): a link that moved gets its new address; a link that no longer works keeps its words, loses the link and says *(link no longer works)*; a link marked dead that was checked and works loses the mark; a link to a Tettra page (which needs a Tettra login) goes to that page in the library (`/#/go/<id>`) or, if it is not in the library, says *(an old page that is not in the library)*. To fix a link, add it to `links.json`; the next run applies it. Test: `node tests/bundled-sync.cjs`.
 
+**Pictures and files that are never shown** (`src/withheld.js`): the old wiki's pictures that carried a real firm's name, staff or clients' details, or were out of date. No page links to them, and the Worker answers 404 for them, also from an older version of a page. Look at every new picture before it goes in. The glossary (`public/seed/glossary.json`) is also brought up to date by the schedule when it changes; a term edited in the library is left alone.
+
 ## Bundled documents
 
 `public/seed/docs.json` holds the Demand Phase and Case Management handouts as Markdown (headings, lists, tables), made from the PDFs with `scripts/pdf_to_md.py`. Each one is published as a page of the library (by the schedule above), not as a PDF in a viewer, and the search is refreshed. A handout imported earlier as a PDF attachment is rewritten as a page (`legacy_ref` = `seed:<file name>`). The Worker answers 404 for `/seed/*` and handles every request first (`run_worker_first`), so the bundled data is only reachable through the library.

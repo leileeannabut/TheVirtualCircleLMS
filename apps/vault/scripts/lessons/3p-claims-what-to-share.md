@@ -4,7 +4,7 @@ When you open a bodily injury claim with the third party's (3P) insurance compan
 
 So the rule is simple: **give the insurer what it needs to find the accident and the claim, and nothing about the client beyond that.**
 
-This page covers what you may share, what you must never share, why, and how to handle the call when the adjuster asks for more.
+This is a cautious office practice, not a law. If your firm or the attorney has a different rule, follow that one. This page covers what you may share, what you don't share on this call, why, and how to handle the call when the adjuster asks for more.
 
 ## The rule at a glance
 
@@ -16,10 +16,10 @@ This page covers what you may share, what you must never share, why, and how to 
 | ✅ Share if they need it to find the claim | A **phone number: the law firm's**, never the client's | Every call about the claim goes through the firm. |
 | ❌ Never share | The client's **date of birth (DOB)** | It is a personal identifier, not a detail of the accident. |
 | ❌ Never share | The client's **email address** | It opens a direct line to a represented client. |
-| ❌ Never share | The client's **Social Security number (SSN)** | It is the most sensitive identifier there is, and it is never needed to open a claim. |
+| ❌ Never share | The client's **Social Security number (SSN)** | It is the most sensitive identifier there is, and it is not needed to open a claim. |
 | ❌ Never share | The **vehicle identification number (VIN)** | Give the plate instead: it is enough to find the vehicle in the claim. |
 
-**Why these and not others?** What you are allowed to share is the kind of information that is usually already on the police report, so the adjuster most likely has it anyway. You are confirming which accident and which claimant you mean, not handing over anything new.
+**Why these and not others?** What you are allowed to share is enough to find the claim, and it is usually already on the police report. The report may show a date of birth or a VIN too, but that is no reason to read them out. You are confirming which accident and which claimant you mean, not handing over anything new.
 
 ## Why it matters
 
@@ -56,6 +56,10 @@ Keep it short and polite. You don't need to explain or apologize: this is the fi
 
 **If the adjuster asks about the client's injuries, treatment, a recorded statement or anything about fault,** don't answer it yourself. Say that the attorney's office will follow up, and pass the request to the attorney or case manager on the file.
 
+## "Never share" means: not by you, not on this call
+
+Later in the case, the insurer may have a good reason to ask for some of these details. The main one is Medicare: liability insurers must report certain settlements to Medicare, and to check whether a person is a Medicare beneficiary they need the name, date of birth, sex, and a Medicare number or Social Security number (42 U.S.C. § 1395y(b)(8)). They may also need the VIN to inspect or value the vehicle. Don't refuse for good, and never say something untrue. Ask for the request in writing and pass it to the attorney, who decides what is sent and how.
+
 ## After the call
 
 Write it down in the case notes, the same day, following the firm's note format:
@@ -75,7 +79,7 @@ This list is for the **third party's** insurer. When you contact the client's **
 ## Quick reference
 
 - **Share:** first and last name · license plate · city and state · the firm's phone number.
-- **Never share:** date of birth · email address · Social Security number · VIN.
+- **Never share on this call:** date of birth · email address · Social Security number · VIN.
 - **Not yours to answer:** injuries, treatment, medical records, recorded statements, fault. Pass these to the attorney.
 - **Always:** note the claim number and the adjuster's details, then send the LOR.
 

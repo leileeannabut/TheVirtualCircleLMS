@@ -43,7 +43,7 @@ check(fx('[Guide](https://gone.example.com/b)') === 'Guide *(link no longer work
 check(fx('[Guide](https://gone.example.com/b) *(link no longer works)*') === 'Guide *(link no longer works)*', 'a dead link the converter already marked is marked once');
 check(fx('[Guide](https://fine.example.com/c) *(link no longer works)*') === '[Guide](https://fine.example.com/c)', 'a link marked dead that works after all loses the mark');
 check(fx('[Letter](https://app.tettra.co/teams/vault/pages/write-a-winning-demand-letter#header-x)') === '[Letter](/#/go/848185)', 'a Tettra link goes to that page in the library');
-check(fx('[Old](https://app.tettra.co/teams/vanlawfirm/pages/some-old-pageEdit)') === 'Old *(an old page that is not in the library)*', 'a Tettra link to a page not in the library says so');
+check(fx('[Old](https://app.tettra.co/teams/another-team/pages/some-old-pageEdit)') === 'Old *(an old page that is not in the library)*', 'a Tettra link to a page not in the library says so');
 check(fx('Go to https://old.example.com/a.') === 'Go to https://new.example.com/a.', 'a bare moved address gets its new address');
 check(fx('Go to https://gone.example.com/b now') === 'Go to gone.example.com/b *(link no longer works)* now', 'a bare dead address is no longer linked');
 check(fx('[Keep](https://other.example.com/x) and /#/doc/lesson-x') === '[Keep](https://other.example.com/x) and /#/doc/lesson-x', 'other links are untouched');
@@ -52,6 +52,15 @@ check(fixLinks('', rules) === '' && fixLinks('x', null) === 'x', 'empty text or 
 // the references a link may use
 check(['seed:lesson-common-insurance-providers', 'train:L6-T5', 'tettra:829736'].every(r => REF_RE.test(r)), 'docs, training topics and Tettra pages can be linked');
 check(!['seed:', 'train:6-5', 'tettra:abc', 'a:1', 'seed:../x'].some(r => REF_RE.test(r)), 'anything else is refused');
+
+// pictures and files that are never shown (src/withheld.js): no bundled page links to one, and no address of one is in the bundles
+const { withheld } = require('../src/withheld.js');
+const bundles = ['docs', 'tettra', 'training'].map(n => require('fs').readFileSync(require('path').join(__dirname, '../public/seed/' + n + '.json'), 'utf8')).join(' ');
+const hashes = [...new Set(bundles.match(/\b[0-9a-f]{16}\b/g) || [])];
+check(hashes.length > 0 && !hashes.some(withheld), 'no bundled page has a withheld picture or file');
+const listed = Object.keys(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../public/seed/tettra.json'), 'utf8')).images);
+check(listed.every(h => bundles.split(h).length > 2), 'every listed picture is used on a page');
+check(!/Bar No\.? ?\d{4}|\b(?!000|123|555|XXX)\d{3}-\d{2}-(?!0000|6789|5555)\d{4}\b/.test(bundles), 'no Social Security number in the bundles');
 
 console.log(failures.length ? `\n${failures.length} failed` : '\nAll passed');
 process.exit(failures.length ? 1 : 0);

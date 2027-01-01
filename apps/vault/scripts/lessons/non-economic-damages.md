@@ -57,7 +57,7 @@ For the support team, the job is **not** to put a value on the case. The job is 
 
 The medical bills (and sometimes lost wages as well) are multiplied by a number, often between about **1.5 and 5**. The multiplier is higher when the injury is more serious, permanent, supported by objective findings and the other side clearly caused the accident. It is lower when treatment was short, the injury healed, or there are problems with the evidence.
 
-**Example A: a neck and back injury that healed after four months.**
+**Example A: a neck and back injury treated for five months.**
 
 | Item | Amount |
 |---|---|
@@ -149,8 +149,8 @@ Two of these deserve a closer look.
 
 These vary a great deal by state. Check with the attorney on the rule that applies to the case.
 
-- **Comparative fault.** If the client is partly at fault, the total award, including non-economic damages, is reduced by the client's percentage. Some states bar recovery if the client is more than half at fault, and a few bar it if the client is even slightly at fault.
-- **No-fault thresholds.** In a no-fault state, the right to claim pain and suffering from the at-fault driver in a car accident is limited unless the injury meets a **threshold**. Florida is a common example: the injury generally has to be a permanent injury (or involve significant scarring or disfigurement, or death) before non-economic damages can be claimed from the at-fault driver. Other states use terms such as "serious injury" or "serious impairment". In these states, **a doctor's opinion on permanency is central to the case**.
+- **Comparative fault.** If the client is partly at fault, the total award, including non-economic damages, is reduced by the client's percentage. Some states bar recovery if the client is more than half at fault (in some, exactly half is enough), and a few bar it if the client is even slightly at fault.
+- **No-fault thresholds.** In a no-fault state, the right to claim pain and suffering from the at-fault driver in a car accident is limited unless the injury meets a **threshold**. Florida is a common example: the injury generally has to be permanent, or involve significant and permanent loss of an important bodily function, significant and permanent scarring or disfigurement, or death, before non-economic damages can be claimed from the at-fault driver (Fla. Stat. § 627.737(2)). Other states use terms such as "serious injury" or "serious impairment". In these states, **a doctor's opinion on permanency is central to the case**.
 - **Caps.** Some states cap non-economic damages in certain kinds of cases (medical malpractice and claims against the government are the most common), and a few have wider caps. Caps are state-specific, and some have been struck down by courts.
 - **Policy limits.** A claim can be worth more than the money available. Check the limits early.
 - **Liens and reductions.** What the client takes home is affected by liens and fees, but those do not change the value of the claim itself. Keep them separate when you write about damages.

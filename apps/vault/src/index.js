@@ -5,6 +5,7 @@ import { startUpload, putPart, finishUpload, abortUpload, saveFileText, serveFil
 import { syncCourseHandouts } from './sync.js';
 import { serveVideo } from './video.js';
 import { REF_RE, resolveRef, syncBundled, forgetRef, slugOf } from './bundled.js';
+import { withheld } from './withheld.js';
 
 // Whoever signs in last is who VAult sees: signing in as a trainee ends an admin's sign-in left on this browser, and the other
 // way round; signing out ends both.
@@ -123,6 +124,7 @@ export default {
         const db = env.TRAINING_DB;
         ctx.waitUntil(ensureSchema(db)
             .then(() => syncBundled(env, db)).then(r => console.log('bundled pages:', JSON.stringify(r)))
+            .then(() => syncGlossary(env, db).catch(e => console.error('glossary:', e)))
             .then(() => event.cron === HOURLY ? syncCourseHandouts(env, db).then(r => console.log('course handouts:', JSON.stringify(r))) : null)
             .catch(e => console.error('scheduled run:', e)));
     }
@@ -884,10 +886,26 @@ async function glossaryAction({ request, db, reader }) {
     return fail('Unknown action.');
 }
 // Adds the bundled terms; a term already there is left alone if someone edited it, otherwise brought up to date.
+// The schedule does it by itself when the bundled terms have changed (kb_settings 'glossary' remembers which were added last).
+async function syncGlossary(env, db) {
+    const res = await env.ASSETS.fetch(new Request('https://bundle.invalid/seed/glossary.json')); if (!res.ok) return;
+    const text = await res.text(), print = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))].map(b => b.toString(16).padStart(2, '0')).join('');
+    if (await getSetting(db, 'glossary') === print) return;
+    // only the terms that are new or differ: a run that stops early carries on with the rest next time
+    const KEYS = ['term', 'definition', 'example', 'category', 'source'];
+    const { results } = await db.prepare(`SELECT ref, edited, ${KEYS.join(', ')} FROM lib_terms WHERE ref IS NOT NULL`).all();
+    const have = new Map((results || []).map(t => [t.ref, t]));
+    await addTerms(db, JSON.parse(text).terms.filter(t => { const h = have.get(t.ref); return !h || (!h.edited && KEYS.some(k => (h[k] || '') !== (t[k] || ''))); }));
+    await setSetting(db, 'glossary', print);
+}
 async function importGlossary(request, env, db) {
     const res = await env.ASSETS.fetch(new Request(new URL(request.url).origin + '/seed/glossary.json'));
     if (!res.ok) return json({ success: true, imported: 0, remaining: 0, note: 'There are no glossary terms to import.' });
     const { terms } = await res.json();
+    await addTerms(db, terms);
+    return json({ success: true, imported: terms.length, remaining: 0 });
+}
+async function addTerms(db, terms) {
     const now = nowIso();
     const { results: gone } = await db.prepare(`SELECT ref FROM lib_term_gone`).all();
     const skip = new Set((gone || []).map(g => g.ref));
@@ -896,7 +914,6 @@ async function importGlossary(request, env, db) {
             ON CONFLICT(ref) DO UPDATE SET term = excluded.term, definition = excluded.definition, example = excluded.example, category = excluded.category, source = excluded.source, updated_at = excluded.updated_at
             WHERE lib_terms.edited = 0`).bind(t.term, t.definition, t.example || '', t.category, t.source || '', t.ref, now, now)));
     }
-    return json({ success: true, imported: terms.length, remaining: 0 });
 }
 
 // ---- Tettra (public/seed/tettra.json, made by scripts/tettra_convert.py) ----
@@ -931,6 +948,7 @@ const IMG_HOSTS = /^https:\/\/(tettra-production\.s3\.us-west-2\.amazonaws\.com|
 
 // Copies one imported image from where Tettra kept it into R2 (kb/img/<hash>). Returns the R2 object, or null when the original is gone.
 async function storeImage(env, db, hash) {
+    if (withheld(hash)) { await db.prepare(`UPDATE lib_images SET status = 'gone' WHERE hash = ? AND status <> 'gone'`).bind(hash).run(); return null; }
     const row = await db.prepare(`SELECT src, status FROM lib_images WHERE hash = ?`).bind(hash).first();
     if (!row) return null;
     const key = 'kb/img/' + hash;
@@ -949,7 +967,7 @@ async function storeImage(env, db, hash) {
 }
 
 async function serveImage({ env, db }, hash, attachment) {
-    if (!/^[0-9a-f]{16}$/.test(String(hash || '')) || !env.FILES) return fail('Not found.', 404);
+    if (!/^[0-9a-f]{16}$/.test(String(hash || '')) || withheld(hash) || !env.FILES) return fail('Not found.', 404);
     const obj = await storeImage(env, db, hash);
     if (!obj) return new Response('', { status: 404 });
     const headers = { 'Content-Type': obj.httpMetadata.contentType || 'image/png', 'Cache-Control': 'private, max-age=86400', 'X-Content-Type-Options': 'nosniff' };

@@ -7,7 +7,7 @@ In a personal injury claim, the money for the client usually comes from insuranc
 Three questions drive everything:
 
 1. **Who is responsible?** (liability: who was at fault, and who else may share responsibility)
-2. **What insurance applies?** (every policy that could pay: theirs, ours, the employer's, an umbrella)
+2. **What insurance applies?** (every policy that could pay: the at-fault party's, the client's, the employer's, an umbrella)
 3. **How much is available, and in what order?** (limits, deductibles, offsets and who pays first)
 
 ## 2. Insurance basics every case manager should know
@@ -28,7 +28,7 @@ Three questions drive everything:
 
 ### First-party and third-party claims (1P and 3P)
 
-- **First-party (1P):** a claim against *our own client's* insurance company, such as PIP, MedPay, UM/UIM or collision. The client has a contract with that insurer. Coverage and limits are usually easy to confirm and the adjuster will confirm them quickly.
+- **First-party (1P):** a claim against *the client's own* insurance company, such as PIP, MedPay, UM/UIM or collision. The client has a contract with that insurer. Coverage and limits are usually easy to confirm and the adjuster will often confirm them quickly.
 - **Third-party (3P):** a claim against *the at-fault person's* insurance company, such as bodily injury (BI) liability and property damage (PD). The client has no contract with that insurer. The adjuster often does not confirm coverage right away, asks for more information first and runs their own investigation.
 
 Knowing which kind of claim you are opening tells you who to contact, what to expect and what to ask for.
@@ -48,14 +48,14 @@ State minimums are often low. For example, Nevada's minimum is 25/50/20 (confirm
 
 ### 3.2 Uninsured and underinsured motorist coverage (UM/UIM)
 
-- **Uninsured motorist (UM)** protects our client's own policy when the at-fault driver has *no* insurance, or flees the scene (hit and run).
+- **Uninsured motorist (UM)** is coverage on the client's own policy for when the at-fault driver has *no* insurance, or flees the scene (hit and run).
 - **Underinsured motorist (UIM)** applies when the at-fault driver has insurance, but *not enough* to cover the client's damages.
 
 UM/UIM is bought on the client's *own* policy (and sometimes can be used under a household member's policy), so it is a first-party claim. Points to check:
 
 - **Limits and "stacking".** Some states allow combining UM/UIM limits from several vehicles or policies. Others do not.
-- **Offset or add-on.** In some states UIM pays only the difference between the damages and the at-fault driver's limits, up to the UIM limit. In others it is added on top of the at-fault driver's payment. The policy and state law decide.
-- **Notice and consent.** Many policies require notifying the UIM insurer *before* accepting the at-fault driver's limits, and getting its consent or waiver, so the UIM claim is not lost. Missing this step can forfeit the coverage. Ask the attorney before any limits settlement.
+- **Offset or add-on.** In some states the UIM limit is *reduced by* the at-fault driver's limits (for example, $100,000 of UIM less $25,000 of BI leaves up to $75,000). In others the full UIM limit is *added on top of* the at-fault driver's payment, up to the client's damages. The policy and state law decide.
+- **Notice and consent.** Many policies require notifying the UIM insurer *before* accepting the at-fault driver's limits, and getting its consent or waiver, so the UIM claim is not lost. In Florida, for example, the notice goes by certified or registered mail and the UIM insurer has 30 days to respond (Fla. Stat. § 627.727(6)). Missing this step can forfeit the coverage. Ask the attorney before any limits settlement.
 - **Hit and run.** Many states require a prompt police report, and sometimes physical contact with the other vehicle, to make a UM claim.
 - **Time limits.** UM/UIM claims can have their own contract deadlines, sometimes shorter than the statute of limitations. Calendar them.
 
@@ -69,7 +69,7 @@ In *no-fault* states, the client's own PIP coverage pays medical bills and often
 
 ### 3.5 Property coverages
 
-- **Collision** pays to repair or replace the client's own vehicle after a crash, whoever is at fault, less the deductible. It is mandatory if the car is financed or leased.
+- **Collision** pays to repair or replace the client's own vehicle after a crash, whoever is at fault, less the deductible. The law does not require it, but a lender or leasing company usually does.
 - **Comprehensive** pays for non-crash damage such as theft, vandalism, weather, fire or hitting an animal.
 - **Rental / loss of use** pays for a substitute vehicle while the car is repaired. If the other driver is at fault, loss of use can be claimed from their insurer.
 - **Total loss and diminished value.** If repair costs exceed a set share of the car's value, the car is a total loss and the insurer pays its value. A repaired car can still lose market value (diminished value), which can be claimed from the at-fault party's insurer in many states.
@@ -119,8 +119,8 @@ A client's medical bills and other damages are valued at $120,000. The at-fault 
 |---|---|---|
 | MedPay (client's policy) | $5,000 | Paid early; check for any reimbursement right. |
 | At-fault BI liability | $25,000 | The per-person limit is the most this policy pays. |
-| UIM (client's policy) | Up to the gap | Pays the difference between the damages and the at-fault limits, up to $100,000, under an offset-type policy. Prior notice and consent were needed before taking the $25,000. |
-| Remaining shortfall | Depends | If damages still exceed everything, ask whether an umbrella, an employer policy or other coverage exists. |
+| UIM (client's policy) | Up to $75,000 or $95,000 | Offset type: up to $75,000 ($100,000 less the $25,000 BI limit). Add-on type: up to the $95,000 gap between the damages and the BI limit. Prior notice and consent were needed before taking the $25,000. |
+| Remaining shortfall | Depends | With offset-type UIM the sources above reach $105,000 of the $120,000. If damages still exceed everything, ask whether an umbrella, an employer policy or other coverage exists. |
 
 The point of the example is the *process*: find every coverage, check the limits and the rules of each, and sequence the claims so no coverage is lost.
 
