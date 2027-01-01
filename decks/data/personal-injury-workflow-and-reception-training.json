@@ -80,19 +80,36 @@
   },
   {
    "layout": "content",
-   "kicker": "Zip It or Risk It",
-   "title": "Instructions",
+   "title": "Three Questions for Every Recording",
    "blocks": [
     {
-     "type": "list",
+     "type": "p",
+     "text": "You’ll hear real-sounding calls, one at a time. Before you choose, stop for three seconds and ask yourself:"
+    },
+    {
+     "type": "cards",
      "items": [
-      "1. You will be given a set of phone call scenarios.",
-      "2. Decide for yourself: ❌ what information should not be shared; ✅ why it should be kept private; ☎️ a professional way to respond to the caller.",
-      "3. Choose your answer, and see what happens."
+      {
+       "title": "What does he want?",
+       "text": "Not what he says first. The one small thing at the end of the sentence"
+      },
+      {
+       "title": "What could he do with it?",
+       "text": "If he isn’t who he says he is"
+      },
+      {
+       "title": "What can I offer instead?",
+       "text": "A “no” on its own is a wall. A “no” with a next step is good service"
+      }
      ]
+    },
+    {
+     "type": "callout",
+     "text": "Say your answer out loud before you look at ours. On the phone, you won’t have three choices on a screen."
     }
    ],
-   "notes": "In a classroom, this is a game that you play with a partner. Tonight, your partner is the telephone. Here is how the activity works. For each phone call scenario, write down what should not be shared, why it should stay private, and a professional way to respond. Then compare your answer with ours."
+   "notes": "In a classroom, this is a game that you play with a partner. Tonight, your partner is the telephone. You're going to hear some calls, and each time, there are three things to ask yourself. What does he want? And it's hardly ever the first thing that he says. He'll talk about his brother, and his taxes, and how busy everybody is, and then right at the end, there's one small thing. That's the one. And then, what could he do with it, if he isn't who he says he is? And the third question's the one that people forget. What can I offer him instead? Because if he's honest, he still needs some help. So say your answer out loud, before you look at ours. I mean it, really out loud. It feels silly when you're alone in a room. But it's your mouth that has to learn this, and not only your head.",
+   "kicker": "Zip It or Risk It"
   },
   {
    "layout": "scene",
@@ -127,40 +144,50 @@
   },
   {
    "layout": "content",
-   "kicker": "Zip It or Risk It",
-   "title": "What Callers Must Never Get by Phone",
+   "title": "What Never Goes Out by Phone",
    "blocks": [
     {
      "type": "cards",
      "items": [
       {
-       "title": "Identity",
-       "text": "Social Security number, date of birth, driver's license number"
+       "title": "Who she is",
+       "text": "Social Security number, date of birth, driver’s license number"
       },
       {
-       "title": "Contact",
-       "text": "Home address, personal phone number, email"
+       "title": "Where she is",
+       "text": "Home address, phone, e-mail, work, and when she’ll be at your office"
       },
       {
-       "title": "Financial",
-       "text": "Bank routing and account numbers, paystubs, W-2s"
+       "title": "Her money",
+       "text": "Bank details, paystubs, W-2s, what she’s been offered"
       },
       {
-       "title": "Case",
-       "text": "Whether someone is a client, and anything about their case"
+       "title": "Her case, and her health",
+       "text": "That she’s a client at all. Her injuries. Her treatment, and whether it’s over"
       }
      ]
     },
     {
      "type": "p",
-     "text": "A caller's story can sound reasonable: a relative, a rental company, a mortgage lender. The rule doesn't change."
+     "text": "A story can sound very reasonable: a brother, a rental company, a bank. The story doesn’t change the rule."
     },
     {
      "type": "callout",
-     "text": "You can't verify who's on the phone, so personal information never goes out by phone."
+     "text": "It isn’t because callers are bad people. It’s because you can’t see them."
     }
    ],
-   "notes": "Before the scenarios, here's the rule. Some information never goes out over the phone. Identity details: Social Security numbers, dates of birth, driver's license numbers. Contact details: home address, personal phone and email. Financial details: bank routing and account numbers, paystubs and W-2s. And anything about the case, including whether someone is a client at all. Callers often have a story that sounds reasonable: a relative helping out, a rental company, a mortgage lender. The rule doesn't change, because you can't verify who's on the other end of the phone."
+   "notes": "Before we listen, here's the rule, and it fits in four boxes. You don't say who she is, so that's the numbers, and the birthday. You don't say where she is. And people forget that one, because her appointment on Tuesday is also a place where she'll be. You don't talk about her money. And you don't talk about her case, or about how she feels, and that starts with the fact that she's got a lawyer. Now, most of the people who call you are honest. They've got a real brother, and a real car company, and they're really busy. And it doesn't make any difference. Because you can't see them. You've got a voice, and a story, and that's all that a thief has got, too. So you treat everybody the same way, and then nobody has to feel insulted. It's a rule, and it isn't about them.",
+   "check": {
+    "q": "“I only want to know if she’s coming in on Tuesday.” Is that private?",
+    "options": [
+     "Yes. It says that she’s a client, and where she’ll be",
+     "No, it’s only a day of the week",
+     "Only if he asks for the exact time"
+    ],
+    "answer": 0,
+    "why": "A day is a small thing. It’s also a place, and a time, and a “yes, she’s ours”."
+   },
+   "kicker": "Zip It or Risk It"
   },
   {
    "layout": "choose",
@@ -187,27 +214,37 @@
   },
   {
    "layout": "content",
-   "kicker": "Key Answers",
-   "title": "Key Answers: Scenarios 1 and 2",
+   "title": "The Brother: Word for Word",
    "blocks": [
     {
-     "type": "h",
-     "text": "Scenario 1"
+     "type": "callout",
+     "text": "✗ “Oh, I’m not allowed to read out his full Social, sorry! I can see it here, but it’s only for the attorney.”"
+    },
+    {
+     "type": "p",
+     "text": "It’s a no. And he’s learned three things: his “brother” is a client, the number is in the file, and who to ask for next time."
     },
     {
      "type": "callout",
-     "text": "Appropriate response: “I’m sorry, but I can’t release personal identification like a Social Security number over the phone. Your brother will need to contact us directly or authorize this request in writing.”"
+     "text": "✓ “I can’t give out personal information by phone, for anybody. The person can call us directly, or send us a written permission. May I take your name and number?”"
     },
     {
-     "type": "list",
-     "items": [
-      "A stolen SSN can be used to open fraudulent accounts, take out loans, or commit tax fraud in the person’s name.",
-      "If you share a client’s SSN with an unauthorized caller, even by mistake, it can expose the firm to liability for privacy breaches, including violations of federal privacy laws.",
-      "Law firms are held to high standards of data protection, so even a receptionist casually reading it aloud could be seen as negligence."
-     ]
+     "type": "p",
+     "text": "He’s learned nothing. And if he’s honest, he knows exactly what to do next."
     }
    ],
-   "notes": "For scenario one, never release a Social Security number over the phone; the brother must contact us directly or authorize in writing, because a stolen SSN enables fraud and exposes the firm to liability."
+   "notes": "So the brother wants a Social Security number. You'd never read it to him. But look at the first answer, because nice people say it every day. I'm not allowed to read out his full Social, sorry. I can see it here. And it sounds so careful! It's a no. But he's learned that there's a client, and that the number's in the file, and that there's an attorney with the key. He'll call back tomorrow, and he'll say, hi, Ms. Reyes asked me to call you for that number. And now look at the second one. It's just as polite. The little words in the middle are doing all the work. For anybody. It isn't about his brother, and it isn't about him. And the last part's for the honest people. There's a way to do this, and here it is. What about only the last four digits? No. Banks use exactly those four to check who you are.",
+   "check": {
+    "q": "“OK, only the last four digits, then?”",
+    "options": [
+     "No. Lots of companies use those four to check who you are",
+     "Yes, four digits are harmless",
+     "Yes, if he tells you the first five"
+    ],
+    "answer": 0,
+    "why": "Half a secret is still a secret. It’s often the half that opens the door."
+   },
+   "kicker": "Key Answers"
   },
   {
    "layout": "choose",
@@ -234,27 +271,54 @@
   },
   {
    "layout": "content",
-   "kicker": "Key Answers",
-   "title": "Key Answers: Scenarios 1 and 2 (continued)",
+   "title": "What Each Small Thing Opens",
    "blocks": [
     {
-     "type": "h",
-     "text": "Scenario 2"
+     "type": "cards",
+     "items": [
+      {
+       "title": "Social Security number",
+       "text": "A credit card, a loan, or a tax refund in her name"
+      },
+      {
+       "title": "Date of birth",
+       "text": "“For security, what’s your birthday?” It’s the question that every company asks"
+      },
+      {
+       "title": "Driver’s license number",
+       "text": "Somebody can pretend to be her: to rent a car, to open an account"
+      },
+      {
+       "title": "Address, or Tuesday at two",
+       "text": "Somebody can stand there, and wait. Or take photos"
+      },
+      {
+       "title": "Bank details",
+       "text": "Money goes out. Or the settlement goes in, to somebody else"
+      },
+      {
+       "title": "“Yes, she’s a client”",
+       "text": "Now they know which office to call again"
+      }
+     ]
     },
     {
      "type": "callout",
-     "text": "Appropriate response: “I'm sorry, I can’t confirm or release any client personal information. Please contact the attorney directly regarding such requests.”"
-    },
-    {
-     "type": "list",
-     "items": [
-      "Criminals can use DOBs to access bank records, hack accounts, or apply for credit.",
-      "Many online verification systems require DOB as a password reset step, making it a common target for social engineering.",
-      "If a receptionist casually confirms a DOB, it could enable unauthorized access to confidential files or be used as evidence of lax firm security."
-     ]
+     "text": "Nobody asks for all six. They ask for one, from you. And for the next one from somebody else."
     }
    ],
-   "notes": "For scenario two, do not confirm any client personal information such as date of birth, since it is commonly used for identity theft and password resets.",
+   "notes": "You might think, it's only a birthday. She puts it on Facebook. So here's what each of these small things is for. With the Social Security number, somebody can borrow money as her, and she'll find out in a year. The birthday's even better, because it's the question that every company asks you. For security, what's your date of birth? And with the license, somebody can be her for an afternoon. And then there's the address, and that one isn't about money. Some of our clients have got somebody in their life who mustn't find them. And look at the last box. Yes, she's a client. It's nothing at all, is it? But now he knows which door to knock on. And nobody's ever going to ring you up and ask for all six. That would be easy! He asks you for one of them. And tomorrow he'll ask somebody else.",
+   "check": {
+    "q": "Which one could put a client in physical danger?",
+    "options": [
+     "Her address, or the time of her appointment",
+     "Her claim number",
+     "The name of her insurance company"
+    ],
+    "answer": 0,
+    "why": "It tells somebody where she’ll be. For some clients, that’s the one that matters most."
+   },
+   "kicker": "Key Answers",
    "clue": 1
   },
   {
@@ -314,26 +378,37 @@
   },
   {
    "layout": "content",
-   "kicker": "Key Answers",
-   "title": "Key Answers: Scenarios 3 and 4",
+   "title": "He Asks Again. And Again",
    "blocks": [
     {
-     "type": "h",
-     "text": "Scenario 3"
+     "type": "p",
+     "text": "The first no is easy. It’s the third one that people lose."
     },
     {
      "type": "callout",
-     "text": "Correct response: “I’m not able to release or verify that type of personal identification. You’ll need to work through the attorney directly for any case-related matters.”"
+     "text": "HE: “Can you confirm her license number?”\nYOU: “I’m not able to share personal information by phone. May I take a message?”\n\nHE: “But she listed you!”\nYOU: “I understand. I still can’t share personal information by phone. What’s the best number for you?”\n\nHE: “You’re making this very difficult. What’s your name?”\nYOU: “It’s Mia. I know it’s frustrating. I can’t share it, and I’ll pass your message on today.”"
     },
     {
      "type": "list",
      "items": [
-      "If leaked, someone could falsely impersonate the client in rental agreements, DMV actions, or even in court.",
-      "A breach involving a license number may require mandatory reporting under data breach laws, and the firm could be held liable."
+      "The same answer, in the same voice. No new reasons",
+      "A new reason gives him something new to argue with",
+      "After the third time: “I’ve noted it. Have a good day,” and you may end the call"
      ]
     }
    ],
-   "notes": "For scenario three, a driver's license number can be used to impersonate the client, and a leak may trigger mandatory breach reporting."
+   "notes": "Everybody can say no once. But what happens after that? He says, but she listed you! And you feel that you have to explain. So you say, well, it's because our system doesn't let me. And he says, I can wait while you ask somebody! You gave him a reason, and he's found a way around it. So don't give him reasons. Look at the right answers. They're nearly the same, three times. She isn't getting louder, and she isn't getting colder. She's like a very friendly wall. And did you see what she does at the end of each answer? She asks for his number. An honest man gives it to you, a little bit annoyed. And the other kind says, never mind. You may tell him your first name. And after three times, you can say goodbye nicely, and put the phone down. You aren't being rude. You've answered him.",
+   "check": {
+    "q": "He asks a third time, and now he’s angry. What changes in your answer?",
+    "options": [
+     "Nothing. The same words, in the same calm voice",
+     "You explain the rule in detail",
+     "You give him something small, so that he goes away"
+    ],
+    "answer": 0,
+    "why": "Something small is exactly what he’s calling for."
+   },
+   "kicker": "Key Answers"
   },
   {
    "layout": "choose",
@@ -360,27 +435,50 @@
   },
   {
    "layout": "content",
-   "kicker": "Key Answers",
-   "title": "Key Answers: Scenarios 3 and 4 (continued)",
+   "title": "Say What’s True for Everybody",
    "blocks": [
     {
-     "type": "h",
-     "text": "Scenario 4"
+     "type": "p",
+     "text": "How can you say no without saying “she’s a client”? Use a sentence that you could say to anybody, about anybody."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "✗ “I can’t discuss her case.”",
+       "text": "✓ “We don’t confirm who our clients are.”"
+      },
+      {
+       "title": "✗ “She isn’t in until Tuesday.”",
+       "text": "✓ “I can take a message for the right person.”"
+      },
+      {
+       "title": "✗ “I can’t find anyone by that name.”",
+       "text": "✓ “I can’t say either way, for any name.”"
+      },
+      {
+       "title": "✗ “I’ll tell her that you called.”",
+       "text": "✓ “I’ll pass your message on to our team.”"
+      }
+     ]
     },
     {
      "type": "callout",
-     "text": "Appropriate response: “I’m not able to share anybody’s contact details. May I take your name and number, and pass it on?”"
-    },
-    {
-     "type": "list",
-     "items": [
-      "An opposing party, disgruntled individual, or scammer could use this info to harass, stalk, or intimidate your client.",
-      "Sharing a phone number can lead to unwanted direct contact, especially in family law or harassment-related cases.",
-      "Even if the caller claims to be a friend, witness, or employer, you have no way to confirm that without proper authorization."
-     ]
+     "text": "The test: could you say this sentence if you’d never heard of her? Then it’s safe."
     }
    ],
-   "notes": "For scenario four, never share a client's phone number or address; the caller could be an opposing party or someone intending harm, and we cannot verify who they are."
+   "notes": "Here's the trick that makes all of this easy. You don't need to be a brilliant liar. And please don't lie, by the way! You only need sentences that are true for everybody. We don't confirm who our clients are. I can say that about Maria, and I can say it about the president. It's always true, and it doesn't tell him anything. And look at the third one. I can't find anyone by that name. It sounds safe. But what if you say that about some names, and not about others? Then he only has to try two names, and he knows what it means. So it's the same answer, for every name, even if you've really never heard of them. And the last one's very sneaky. I'll tell her that you called. Her! So you know her. Say, our team. There's your test, in the blue box. Keep it on your desk.",
+   "check": {
+    "q": "He asks about somebody who has never been your client. What do you say?",
+    "options": [
+     "“We don’t confirm who our clients are”",
+     "“No, she isn’t one of ours”",
+     "“I’ve never heard of her”"
+    ],
+    "answer": 0,
+    "why": "If you say “no” for some names, then silence means “yes” for the others."
+   },
+   "kicker": "Key Answers"
   },
   {
    "layout": "choose",
@@ -407,65 +505,7 @@
   },
   {
    "layout": "content",
-   "kicker": "Key Answers",
-   "title": "Key Answers: Scenario 5",
-   "blocks": [
-    {
-     "type": "callout",
-     "text": "Correct response: “We’re not permitted to share financial or banking details over the phone. Please have the client or their representative contact us directly.”"
-    },
-    {
-     "type": "list",
-     "items": [
-      "Exposing this data may result in unauthorized fund transfers, wire fraud, or account takeovers.",
-      "Even releasing a paystub or W-2 form can create risk if sent to the wrong party.",
-      "Law firms that mishandle client financial info can face severe legal consequences, including data breach reporting, client lawsuits, and bar complaints."
-     ]
-    }
-   ],
-   "notes": "For scenario five, financial and banking details are never shared over the phone. Exposure can lead to wire fraud or account takeovers, and mishandling financial information can bring breach reporting, lawsuits and bar complaints for the firm."
-  },
-  {
-   "layout": "content",
-   "kicker": "Zip It or Risk It",
-   "title": "The Safe Response Formula",
-   "blocks": [
-    {
-     "type": "cards",
-     "items": [
-      {
-       "title": "1. Stay polite",
-       "text": "\"Thank you for calling.\""
-      },
-      {
-       "title": "2. Don't confirm or deny",
-       "text": "Never say whether the person is a client or what's on file"
-      },
-      {
-       "title": "3. Explain the limit",
-       "text": "\"We're not able to share personal information over the phone.\""
-      },
-      {
-       "title": "4. Offer a safe path",
-       "text": "\"The person can contact us directly, or send a written authorization.\""
-      },
-      {
-       "title": "5. Take a message",
-       "text": "Name, company, number and reason; pass it to the attorney or case manager"
-      }
-     ]
-    },
-    {
-     "type": "callout",
-     "text": "\"I'm not able to share that, but I'm happy to take a message\" works for almost every caller."
-    }
-   ],
-   "notes": "Every one of the five scenarios uses the same formula. Stay polite. Don't confirm or deny anything, including whether the person is a client. Explain the limit: we're not able to share personal information over the phone. Offer a safe path: the person can contact the firm directly, or send a written authorization. And take a message with the caller's name, company, number and reason, and pass it to the attorney or case manager. If you remember one sentence, make it this one: I'm not able to share that, but I'm happy to take a message."
-  },
-  {
-   "layout": "content",
-   "kicker": "Zip It or Risk It",
-   "title": "The Safe Response",
+   "title": "The Safe Answer, in Five Steps",
    "blocks": [
     {
      "type": "figure",
@@ -473,30 +513,53 @@
      "items": [
       {
        "icon": "smile",
-       "title": "Stay polite"
+       "title": "Thank them",
+       "text": "“Thanks for calling.”"
       },
       {
        "icon": "lock",
-       "title": "Don't confirm",
-       "text": "Or deny"
+       "title": "Don’t confirm",
+       "text": "Not “her”, not “the case”"
       },
       {
        "icon": "shield",
-       "title": "Explain the limit"
+       "title": "Say the rule",
+       "text": "“…not by phone, for anybody.”"
       },
       {
-       "icon": "route",
-       "title": "Offer a safe path"
+       "icon": "map-pin",
+       "title": "Show the way",
+       "text": "“They can call us, or write.”"
       },
       {
        "icon": "pen-line",
-       "title": "Take a message"
+       "title": "Take a message",
+       "text": "Name, company, number, why"
       }
      ],
-     "caption": "You can be kind and still say nothing."
+     "caption": "Kind, closed, and helpful"
+    },
+    {
+     "type": "callout",
+     "text": "“I’m not able to share that, but I’m happy to take a message.”"
+    },
+    {
+     "type": "p",
+     "text": "And then the message really goes to somebody, the same day. Some of these callers are real."
     }
    ],
-   "notes": "Here it is as a picture. Follow it from left to right. First: Stay polite. Don't confirm: Or deny. Explain the limit. Offer a safe path. Last: Take a message. You can be kind and still say nothing."
+   "notes": "So now we can put it together, and it's five small steps, from left to right. You thank them for calling. You don't confirm anything. You say the rule, and you say that it's for anybody. You show them the way that it can be done, because the person can call us, or can send us something in writing. And then you take a message. And if you're tired, and it's the end of your shift, and you can only remember one sentence, then remember the one in the blue box. I'm not able to share that, but I'm happy to take a message. It works for nearly everybody. But look at the last line too. You have to pass the message on. That mortgage company might be real. And if you take nineteen messages, and nobody ever gets them, then you haven't protected anybody. You've only been polite to them.",
+   "check": {
+    "q": "You’ve said no nicely, and you’ve got his name and number. Is it finished?",
+    "options": [
+     "Not until the message has gone to the right person",
+     "Yes, he’s gone",
+     "Yes, if it’s written on your notepad"
+    ],
+    "answer": 0,
+    "why": "The honest callers are in there too. Somebody has to look."
+   },
+   "kicker": "Zip It or Risk It"
   },
   {
    "layout": "content",
@@ -528,6 +591,40 @@
    ],
    "notes": "Here are four polite answers. All four of them say no. And all four of them give something away. Read each one, find the crumb, and then turn the card over.",
    "clue": 2
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: One Caller, Two Receptionists",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "✗ “Lone Star Injury Law. … Mrs. Rivera? Hmm, she isn’t here today. … No, I really can’t say what it’s about. But I can have her lawyer call you? … After her appointment, probably Thursday.”"
+    },
+    {
+     "type": "p",
+     "text": "Four crumbs: she comes here · she has a lawyer · it’s private, so there’s something · Thursday."
+    },
+    {
+     "type": "callout",
+     "text": "✓ “Lone Star Injury Law, this is Ana. … We don’t confirm who our clients are, but I’m happy to take a message. … Your name, and your company? … And what’s it about? … Thank you. I’ll pass it to our team today.”"
+    },
+    {
+     "type": "p",
+     "text": "No crumbs. And SHE has learned something: his name, his company, and what he wants."
+    }
+   ],
+   "notes": "Let's put two people side by side. It's the same caller, and it's the same question. Is Mrs. Rivera there? The first one's lovely. I'd like to have coffee with her. And she says no, really, she does. I can't say what it's about. But count with me. She isn't here today, so sometimes she is. Her lawyer, so she's got one. I can't say what it's about, so it's about something. And then there's Thursday. Nobody even asked about Thursday! It just fell out. Now the second one. It's shorter. And look at who's asking the questions. She is. What's your name? Which company? What's it about? By the end of it, he knows nothing about Mrs. Rivera, and we know quite a lot about him. That's what a good call looks like. You come out of it with more than you went in with.",
+   "check": {
+    "q": "Why is the second call better, apart from being safe?",
+    "options": [
+     "The firm knows who called, and why",
+     "It’s much longer",
+     "The caller will never ring again"
+    ],
+    "answer": 0,
+    "why": "Every fishing call tells you something, if you’re the one who asks."
+   },
+   "kicker": "Turn the cards over"
   },
   {
    "layout": "scene",
@@ -583,23 +680,60 @@
   },
   {
    "layout": "content",
-   "kicker": "Key Answers",
-   "title": "Key Answers: Scenario 6",
+   "title": "Jane, and Her New Phone",
    "blocks": [
     {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "circle-question-mark",
+       "title": "Ask for two details",
+       "text": "“What’s your date of birth, and the date of your accident?”"
+      },
+      {
+       "icon": "file-text",
+       "title": "Compare",
+       "text": "With the file. Say nothing if it’s wrong"
+      },
+      {
+       "icon": "phone",
+       "title": "Call back",
+       "text": "On the number that’s in the file"
+      },
+      {
+       "icon": "user-check",
+       "title": "Then help",
+       "text": "Her claim number, her next step"
+      }
+     ],
+     "caption": "She gives. You only listen"
+    },
+    {
      "type": "callout",
-     "text": "Appropriate response: “Happy to help, Jane. To protect your information, could you tell me your date of birth and the date of your accident? And because this is a new number, I'll call you back on the one we have on file, or have your case manager update it with you.”"
+     "text": "✓ “Happy to help, Jane. To protect you, I’ll ask two quick questions first.”"
     },
     {
      "type": "list",
      "items": [
-      "Ask the caller to give the details. Never read them out for a yes or no.",
-      "A new number is a reason to slow down, not to refuse.",
-      "Follow your firm's own steps for updating contact details."
+      "The old number’s dead? Use the e-mail in the file, or her next visit",
+      "Don’t type in the new number yet. Your case manager changes it, after a check",
+      "If one answer is wrong, don’t say which one"
      ]
     }
    ],
-   "notes": "She may well be the client, and you want to help her. So verify first. Follow your firm's process, which is often asking her to tell you two details you already have on file. Notice the direction. She tells you, you don't read them out for her to confirm. If anything feels wrong, or the number doesn't match, call back on the number already in the file. A real client will thank you for it."
+   "notes": "She may very well be Jane. And you'd like to help her, because she's standing in a body shop. So you check first, and you tell her why. To protect you, I'll ask two quick questions. Nobody's ever been offended by that. And she gives you the answers, and you look at the file. But what if one of them's wrong? Then you don't say which one. Because if you say, hmm, the birthday isn't right, he knows that the other one was, and he'll try again tomorrow. And then there's the new phone. This one's dangerous, and here's why. If you change the number in the file today, then from now on, everything that we send to Jane goes to whoever's on the line. So you don't change it. You call the old number, or you write to the email that we've got. And if it's really Jane, it takes her five minutes, and she's glad.",
+   "check": {
+    "q": "Why don’t you just type in her new number?",
+    "options": [
+     "If it isn’t her, all her messages will go to a stranger",
+     "The system allows only one number",
+     "New numbers stop working after a week"
+    ],
+    "answer": 0,
+    "why": "Changing the contact details is often what the thief really wants."
+   },
+   "kicker": "Key Answers"
   },
   {
    "layout": "choose",
@@ -626,23 +760,42 @@
   },
   {
    "layout": "content",
-   "kicker": "Key Answers",
-   "title": "Key Answers: Scenario 7",
+   "title": "When Home Isn’t Safe",
    "blocks": [
     {
-     "type": "callout",
-     "text": "Appropriate response: “Thank you for calling, Mark. I'm not able to share information about anyone's appointments, but I'm glad to take a message with your number.”"
+     "type": "p",
+     "text": "Mark’s probably a nice husband. But some clients are separated. And some are afraid."
     },
     {
      "type": "list",
      "items": [
-      "Family members need the client's written permission on file, just like anyone else.",
-      "Even an appointment time confirms that someone is a client.",
-      "Then call the client directly on the number in the file."
+      "Ask every new client: “Is it safe to leave you a voicemail? May we text you? Is there anybody we should NOT talk to?”",
+      "Write the answer where everybody can see it, at the top of the file",
+      "No note? Then act as if there’s a reason: take a message, and call HER",
+      "Never mention his call on her voicemail. He might be the one who plays it"
      ]
+    },
+    {
+     "type": "callout",
+     "text": "TOP OF THE FILE: “⚠ Safe contact: cell only, after 3 PM. No voicemail. Do not speak to: M. Rivera.”"
+    },
+    {
+     "type": "p",
+     "text": "In danger right now? She calls 911, and you tell your attorney."
     }
    ],
-   "notes": "Being married doesn't give someone a right to a client's information. Some couples are separated. Some clients haven't told their family about the case at all. Unless the file has the client's written permission to speak to Mark, you take a message and call Jane. You can be warm about it. Nobody is accusing him of anything."
+   "notes": "Being married doesn't give you a right to know. And Mark's very likely just a nice man, with a car. But you can't hear that. Some of our clients don't live with their husbands any more. And some of them haven't told anybody that they've got a lawyer. And a few of them are really frightened of somebody. And that somebody will call us, and he'll sound charming. So don't guess. Ask, and do it at the beginning, with every new client, in the same voice as when you ask for her email. Is it safe to leave a voicemail? Is there anybody that we shouldn't talk to? Most people laugh, and they say, no, it's fine. And once in a while, somebody goes very quiet, and then she tells you. And then you write it at the top of the file, in a place where nobody can miss it. That one line could be the most important thing that you type all year.",
+   "check": {
+    "q": "A client says, “Please don’t leave voicemails. He checks my phone.” What do you do?",
+    "options": [
+     "Put it at the top of the file, and tell the team today",
+     "Remember it",
+     "Leave only short voicemails"
+    ],
+    "answer": 0,
+    "why": "You’ll be asleep when somebody else calls her. The file has to say it."
+   },
+   "kicker": "Key Answers"
   },
   {
    "layout": "content",
@@ -683,6 +836,53 @@
   },
   {
    "layout": "content",
+   "title": "“Here, Talk to My Daughter”",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You’ve checked that it’s really your client. Then she says, “My English isn’t good. Here’s my daughter!” May you go on?"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "This call",
+       "text": "She’s here, and she’s just said that it’s OK. Ask her once more: “Do you want me to talk about your case with your daughter?”"
+      },
+      {
+       "title": "Write it down",
+       "text": "“Client asked me to speak with daughter Lucia on this call, 3:10 PM”"
+      },
+      {
+       "title": "The next call",
+       "text": "Lucia calls alone. Now you need it in writing"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Better for anything important: an interpreter. A daughter may soften the bad news, or answer for her mother."
+    },
+    {
+     "type": "p",
+     "text": "Your attorney’s rule comes first. Some firms want it in writing even for one call."
+    }
+   ],
+   "notes": "This one happens all the time, and it isn't in most handbooks. You've checked, and it's really her. And then she says, here, talk to my daughter! And now there's another voice. So is that allowed? For this call, usually yes, because your client's right there, and it's her decision. But ask her once more, clearly. Do you want me to talk about your case with your daughter? And then write it down, with the time. But then it's Friday, and the daughter calls by herself. Hi, it's Lucia, you know me! And you do know her. And it's still a no, until there's something in writing. Because on Tuesday, her mother was on the line. And one more thing. When it's about something important, like an offer, or a date in court, ask the attorney for an interpreter. Daughters are kind. They leave out the part that'll make their mother cry.",
+   "check": {
+    "q": "On Friday, Lucia calls alone and asks what the doctor wrote. What do you do?",
+    "options": [
+     "Take a message, and call her mother",
+     "Tell her. You spoke to her on Tuesday",
+     "Tell her only the good news"
+    ],
+    "answer": 0,
+    "why": "Tuesday’s yes was for Tuesday’s call."
+   },
+   "kicker": "Zip It or Risk It"
+  },
+  {
+   "layout": "content",
    "kicker": "Zip It or Risk It",
    "title": "Who May Get Information?",
    "blocks": [
@@ -714,6 +914,36 @@
    ],
    "notes": "Not every caller gets a no. A client who's been verified can hear about their own case, within your role. Someone with the client's written permission on file can get what that permission covers, and nothing more. Providers and insurers have real business with the firm, so they get routed to the case manager. Everyone else gets a message taken. When you aren't sure which one it is, take a message.",
    "clue": 3
+  },
+  {
+   "layout": "content",
+   "title": "Template: The Who-May-Know Card",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "One card for each client, at the top of the file. Fill it in at the first meeting."
+    },
+    {
+     "type": "callout",
+     "text": "CLIENT: [name] · CASE NO.: [number]\nCHECK WITH: [detail 1] + [detail 2]. Client says them, we don’t\nSAFE TO CALL: [number] · HOURS: [from–to, her time]\nVOICEMAIL: yes / no · TEXT: yes / no · E-MAIL: [address]\nMAY KNOW: [name, relation] · WHAT: [appointments only / everything] · IN WRITING ON: [date] · ENDS: [date or “until she changes it”]\nMUST NOT KNOW: [name]\nINTERPRETER: [language / no]\nLAST CHECKED WITH CLIENT: [date] · BY: [your initials]"
+    },
+    {
+     "type": "p",
+     "text": "“Appointments only” means appointments only. Her sister may know that it’s at two. She may not know what the doctor said."
+    }
+   ],
+   "notes": "So how do you know what you can say, and to whom, when the phone's ringing and you've got four seconds? You look at the card. It's one for each client, and it's at the top of the file. You can copy this one. It says how we check that it's her. It says where it's safe to call. And then there are the two lines that matter most, who may know, and who mustn't. And look at the word what. Her sister drives her, so the sister can know the appointments. That doesn't mean that the sister can hear about the money. People forget that. They see a name on the card, and they think that it's a friend of the family, and out it all comes. And then there's the last line. People get divorced. People fall out with their sisters. So every few months, you ask her, is this still right?",
+   "check": {
+    "q": "The card says: “May know: sister, appointments only.” She asks how the MRI was. And?",
+    "options": [
+     "You take a message. The card only covers appointments",
+     "You tell her. She’s on the card",
+     "You tell her if it was good news"
+    ],
+    "answer": 0,
+    "why": "A permission is exactly as wide as the words in it."
+   },
+   "kicker": "Zip It or Risk It"
   },
   {
    "layout": "scene",
@@ -792,40 +1022,88 @@
   },
   {
    "layout": "content",
-   "kicker": "Zip It or Risk It",
-   "title": "Spoofed Numbers and Emails",
+   "title": "The Boss Who Isn’t the Boss",
    "blocks": [
     {
-     "type": "cards",
-     "items": [
-      {
-       "title": "Caller ID",
-       "text": "Can show any name or number the caller wants"
-      },
-      {
-       "title": "Email name",
-       "text": "Can say \"Managing Attorney\". Look at the full address"
-      },
-      {
-       "title": "\"Our bank details have changed\"",
-       "text": "A common way to steal settlement money. Stop, and tell your supervisor"
-      }
-     ]
+     "type": "p",
+     "text": "The screen says “Dana Reyes”. It even sounds like her. “I’m in court. Send the Porter bank details to this number, quick!”"
     },
     {
      "type": "list",
      "items": [
-      "Hang up or close the message",
-      "Find the number you already have on file",
-      "Call back on that number and check"
+      "The name and number on a screen can be faked. So can the name on an e-mail: look at the whole address",
+      "Now even a voice can be copied, from a few seconds of a video",
+      "So you don’t check the voice. You check the WAY: hang up, and call her on the number that you already had"
      ]
     },
     {
      "type": "callout",
-     "text": "Money or bank details? Always confirm by calling a number you already had."
+     "text": "“Our bank details have changed” + “it’s urgent” + “don’t call me” = stop. Nobody at the firm should ever be angry because you checked."
+    },
+    {
+     "type": "p",
+     "text": "Ask for this on your first day: “If you ever need something like that, how will I know that it’s you?”"
     }
    ],
-   "notes": "The screen says it's the bank, or even your own managing attorney. It can still be fake, because caller ID and email names can be faked. The classic scam is an urgent message that says bank details have changed, please send the payment here. Never act on it. Hang up or close it, find the number you already have, and call back. Tell your supervisor even if it turns out to be nothing."
+   "notes": "And then one day, it's the boss. It's her name on the screen, and it's her voice. She's in court, and she's whispering, and she needs something right now. And everything in you wants to be helpful. So what do you do? A few years ago, I'd have said, listen carefully. But now a computer can copy a voice, if it's got a few seconds of somebody talking in a video. So you can't trust your ears any more. That's all right. You don't need to. You say, of course, I'll call you right back. And then you call the number that you've always had. If it was her, she'll pick up, and you've lost twenty seconds. And if it wasn't, you've just saved somebody's settlement. And ask her about it on day one. How will I know that it's you? Good attorneys love that question. Some of them will choose a secret word with you.",
+   "check": {
+    "q": "“I’m in a meeting, I can’t talk. Just send it!” writes the boss, from a new number. What do you do?",
+    "options": [
+     "Call her on the number you’ve always had",
+     "Send it, because she’s busy",
+     "Reply, and ask if it’s really her"
+    ],
+    "answer": 0,
+    "why": "If you ask the new number, the new number will say yes."
+   },
+   "kicker": "Zip It or Risk It"
+  },
+  {
+   "layout": "content",
+   "title": "But What If It Really Is the Court?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Some of the important voices are real. You don’t have to know which. You treat them both the same way."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "A court clerk",
+       "text": "Will tell YOU something: a case number, a date. Write it all down, read it back, and pass it on now"
+      },
+      {
+       "title": "The police",
+       "text": "“I’ll get your message to Ms. Reyes right away.” Name, badge number, department, a number to call"
+      },
+      {
+       "title": "Somebody with a subpoena",
+       "text": "A paper that orders somebody to hand things over. Don’t accept it, refuse it or answer it. Get the attorney"
+      },
+      {
+       "title": "A hospital or an insurer",
+       "text": "Has real business with us. Send them to the case manager"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Real officials are used to this. They’ll give you a number, and they’ll put it in writing. It’s the other ones who get angry."
+    }
+   ],
+   "notes": "So you're thinking, all right, but some of them are real. What if I send the court away? Well, don't send anybody away. Look at what a real clerk does. She doesn't ask you for things. She tells you something. There's a hearing, on this date, for this case. So you write it down, and you read it back, and you take it to the attorney immediately, because that's urgent. And if it's a police officer, you're helpful, and you get the name, and the badge number, and where he works. And you don't answer the question. The attorney does that. And then there's a subpoena. That's a paper that orders somebody to give up documents, or to come and talk. Don't say, we'll send those right over. And don't say, no, either. Go and get Dana. And notice this. The real ones are never insulted. They do this all day long.",
+   "check": {
+    "q": "“This is Officer Hale. Where does your client live? It’s urgent.” What do you do?",
+    "options": [
+     "Take his details, and get the attorney right away",
+     "Tell him. He’s the police",
+     "Hang up"
+    ],
+    "answer": 0,
+    "why": "If he’s real, the attorney will handle it in minutes. If he isn’t, you haven’t told him."
+   },
+   "kicker": "Zip It or Risk It"
   },
   {
    "layout": "content",
@@ -923,6 +1201,40 @@
    "notes": "It can happen to anyone on a busy day. You said yes, she's our client, before you caught yourself. The worst thing you can do is hide it. Tell your supervisor straight away: who called, what you said and when. The firm may be able to limit the harm, and it may have duties to act quickly. Don't call the person back to try to fix it on your own."
   },
   {
+   "layout": "content",
+   "title": "Worked Example: Two Ways to Report It",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "✗ “Hey! Just so you know, I may have said a bit too much to someone earlier? It was so busy, and he was really nice. Probably nothing! Sorry!! 🙈”"
+    },
+    {
+     "type": "p",
+     "text": "Who? Which client? What did you say? She has to ask six questions before she can do anything."
+    },
+    {
+     "type": "callout",
+     "text": "✓ “I need to report a slip.\nCLIENT: Jane Rivera\nWHEN: today, 2:15 PM\nCALLER: “Mark”, says he’s her husband, 555-0148\nWHAT I SAID: “Her appointment’s at two tomorrow”\nWHAT I DIDN’T SAY: where, or why\nSINCE THEN: nothing. I haven’t called him or Jane.”"
+    },
+    {
+     "type": "p",
+     "text": "Now she can call Jane, move the appointment, and warn the front desk. It’ll take ten minutes."
+    }
+   ],
+   "notes": "If it happens to you, and it will, then it isn't the slip that matters most. It's the next five minutes. Here are two ways to say it. The first one's embarrassed, so it hides. I may have said a bit too much, to someone, earlier. And then there's a monkey. Poor Grace doesn't know who, and she doesn't know when, and she doesn't know whose husband is now driving where. And look at the second one. It hasn't got any feelings in it at all. It's got the client, and the time, and who he said he was. And it's got your exact words, in quotes, even though they make you go red. And there's one line that most people never think of. It's what you didn't say. That's a gift, because now she knows how big the hole is. And she can move that appointment, before tomorrow at two.",
+   "check": {
+    "q": "Why do you write your exact words, and not “I shared some details”?",
+    "options": [
+     "So they know exactly what he knows now",
+     "So that it sounds worse",
+     "Because the form has space for it"
+    ],
+    "answer": 0,
+    "why": "“Some details” could be a time, or a bank account. They’d do very different things about it."
+   },
+   "kicker": "Zip It or Risk It"
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "It Was You",
@@ -1014,6 +1326,181 @@
   },
   {
    "layout": "content",
+   "title": "Worked Example: How He Built the Slice",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "stack",
+     "items": [
+      {
+       "icon": "message-circle",
+       "title": "“I can’t discuss her case.”",
+       "text": "So: there’s a case, and it’s here"
+      },
+      {
+       "icon": "phone",
+       "title": "“…but she’s doing much better!”",
+       "text": "So: she was hurt, and she’s improving"
+      },
+      {
+       "icon": "calendar",
+       "title": "“She finished today!”",
+       "text": "June 27. So: no more treatment"
+      },
+      {
+       "icon": "user",
+       "title": "“You’d have to ask Dana.”",
+       "text": "So: Dana’s her lawyer"
+      },
+      {
+       "icon": "clock",
+       "title": "“Not until Tuesday.”",
+       "text": "So: there’s a meeting, and it’s this week"
+      }
+     ],
+     "caption": "Five small answers, from five people who all said no"
+    },
+    {
+     "type": "p",
+     "text": "On its own, each one is nothing. Together: a client who’s better, who’s finished, and whose lawyer is about to decide something."
+    },
+    {
+     "type": "callout",
+     "text": "The other side can now guess that a demand is coming, and what to say: “She told your own staff that she’s fine.”"
+    }
+   ],
+   "notes": "Now you can see how he did it. Here are the five, one on top of the other. And if you'd shown me only one of them, I'd have said, that's nothing, don't worry. I can't discuss her case. That's practically a good answer! But now read them from the top to the bottom, like one sentence. Maria's a client here, she was hurt, she's better, she finished on June the twenty-seventh, her lawyer's called Dana, and something's happening on Tuesday. That's a little report. And he'll write it down, and he'll send it to somebody who's going to argue that she isn't really hurt. So that's why the small ones matter. You'll never see the whole slice. You only ever see your own crumb. And it always looks like nothing, from where you're sitting. That's why the rule has to do the thinking for you.",
+   "check": {
+    "q": "You’ve only said one small thing. How do you know if it matters?",
+    "options": [
+     "You can’t know. So you don’t say it, and you report it if you did",
+     "If it’s only one thing, it never matters",
+     "You ask the caller what he’ll do with it"
+    ],
+    "answer": 0,
+    "why": "You see one crumb. He’s the only one who can see all five."
+   },
+   "kicker": "Zip It or Risk It"
+  },
+  {
+   "layout": "content",
+   "title": "Your First Month at a New Firm",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Your first day",
+       "text": "Ask four things: Which two details do we check? What do we say about clients? Who do I report a slip to? How will I know that it’s really you?"
+      },
+      {
+       "title": "Your first week",
+       "text": "Listen to three of your own calls. Count the crumbs. Nobody gets zero the first time"
+      },
+      {
+       "title": "Your first month",
+       "text": "Look for clients who don’t have a card: “9 of 40 have no safe-contact note. I’ve asked 6, here’s the list”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "WHAT TO SEND: “I keep a list of fishing calls. This month: 7. Three asked about the same client. I’ve put a note on that file.”"
+    }
+   ],
+   "notes": "So what do you do with this, with a real client of your own? On your first day, you ask four questions, and they take two minutes. And the attorney looks at you, and thinks, oh good, somebody who knows. In your first week, if the calls are recorded, and the firm says it's all right, listen to three of yours. It's horrible. Everybody hates their own voice. And count the crumbs. I've never met anybody who got zero the first time. And then in the first month, go and look for the files that don't say who may know. You'll find some. And call those clients, and ask them, and write it in. And keep a little list of the people who were fishing. Because you might see something that nobody else can see. Three different voices, and they're all asking about the same woman. Somebody should know that.",
+   "check": {
+    "q": "Three strangers have asked about the same client this month. What do you do?",
+    "options": [
+     "Tell your supervisor, and put a note on the file",
+     "Nothing. You told them nothing",
+     "Ask the client why she’s so popular"
+    ],
+    "answer": 0,
+    "why": "One call is a call. Three are somebody’s plan."
+   },
+   "kicker": "Zip It or Risk It"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "You fill the silence",
+       "text": "Say your sentence, and then stop. Let it be quiet. It’s his turn"
+      },
+      {
+       "title": "“Let me check… no, I can’t say”",
+       "text": "Don’t look her up first. He can hear you typing"
+      },
+      {
+       "title": "You read the details out, and she says “yes”",
+       "text": "Ask. She tells you"
+      },
+      {
+       "title": "You say no, and forget the message",
+       "text": "Pass every one on. Some are real"
+      },
+      {
+       "title": "You talk to the sister about everything",
+       "text": "Read the card. Only what’s on it"
+      },
+      {
+       "title": "You report it at the end of your shift",
+       "text": "Now. In five minutes, it can still be fixed"
+      }
+     ]
+    }
+   ],
+   "notes": "Here's where it goes wrong, and it's never because somebody's careless. It's because they're nice. Number one is the silence. You've said no, and it's perfect, and then he doesn't say anything. And it's terrible, and you'd do anything to make it stop. Don't. It's his turn. Number two's very common. Let me check. And he hears the keyboard, and then you say that you can't tell him. Well, you've told him. You found something! And number four is for the people who've become very, very good at this lesson. They say no to everybody, beautifully, and they never pass anything on. You'll meet somebody like that in the next lesson. And the last one's about time. If you tell Grace now, she can move an appointment. If you tell her at six o'clock, he's already been there.",
+   "check": {
+    "q": "You’ve said your sentence, and he says nothing. What do you do?",
+    "options": [
+     "Wait",
+     "Explain why you can’t tell him",
+     "Tell him something harmless"
+    ],
+    "answer": 0,
+    "why": "Silence is a tool. He’s waiting for a kind person to fill it."
+   },
+   "kicker": "Zip It or Risk It"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "45 minutes. You need your phone’s voice recorder and a free document. Use the made-up client Nina Hart, hurt on May 6."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Write six one-line calls: a brother, a bank, a witness, a husband, a “court”, and Nina with a new phone",
+      "Record yourself: read each one out, and answer at once",
+      "Listen. Write down every crumb: “her”, “let me check”",
+      "Record the worst two again",
+      "Fill in a Who-May-Know Card. Her brother: appointments only. Her ex: nothing",
+      "Write a five-line slip report for your worst answer"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "You’ll have: two before-and-after recordings, a card and a report. Portfolio title: “How I protect your clients on the phone”."
+    },
+    {
+     "type": "p",
+     "text": "Check: play the good answers to a friend. Can they tell if Nina’s a client? They shouldn’t be able to."
+    }
+   ],
+   "notes": "Now do it properly, and it takes about forty-five minutes. We've made up a client for you, and she's called Nina Hart. You write six calls, and one sentence is enough for each of them. Then you turn on the recorder, and you read the call, and you answer it straight away. And you're not allowed to stop! It'll be messy, and that's the whole point. Then you listen, with a pencil. And every time that you hear a her, or a let me check, you write it down. Take the two worst ones, and do them again. And you'll hear the difference, even on the same evening. Then there's the card, and there's a slip report. And at the end, you play the good ones to somebody, and you ask them, so, is Nina a client? If they say, I've got no idea, you've won. And keep all of it. You can show a firm how you sound.",
+   "kicker": "Zip It or Risk It"
+  },
+  {
+   "layout": "content",
    "kicker": "Wrap-Up",
    "title": "Key Takeaways",
    "blocks": [
@@ -1038,22 +1525,26 @@
     "tool": "lab",
     "pack": "pi-reception-privacy",
     "title": "Zip It or Risk It",
-    "note": "5 tasks · about 15 minutes"
+    "note": "9 tasks · about 25 minutes"
    },
    "title": "Practical: Zip It or Risk It",
    "blocks": [
     {
      "type": "p",
-     "text": "In the Skills Lab you'll handle tricky callers:"
+     "text": "In the Skills Lab you’ll work through these tasks:"
     },
     {
      "type": "list",
      "items": [
-      "Sort what can and can't be shared by phone",
-      "Spot the risky parts of a receptionist's reply",
-      "Choose the best response to each caller",
-      "Name the pressure tactics",
-      "Write a safe response to a caller"
+      "Can you share it by phone?",
+      "Spot the slip",
+      "The mortgage company",
+      "Name the tactic",
+      "Your safe response",
+      "Who’s really calling?",
+      "Fill in the card",
+      "The boss, whispering",
+      "You’ve slipped"
      ]
     }
    ],

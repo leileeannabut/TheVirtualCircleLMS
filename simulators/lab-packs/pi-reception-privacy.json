@@ -1,7 +1,7 @@
 {
  "title": "Zip It or Risk It",
  "skill": "Protecting client information on the phone",
- "minutes": 15,
+ "minutes": 25,
  "brief": "You're the receptionist at a personal injury firm in Houston, Texas. Callers ask for client information. Protect it while staying polite and helpful.",
  "tasks": [
   {
@@ -54,38 +54,38 @@
   {
    "type": "spot",
    "title": "Spot the slip",
-   "prompt": "A caller says he's the client's brother. Mark every risky part of the receptionist's reply.",
+   "prompt": "A man says that he’s the client’s brother. Mark every part of the reply that gives something away.",
    "points": 14,
    "segments": [
     {
-     "text": "\"Thanks for calling Lone Star Injury Law.",
+     "text": "“Thanks for calling Lone Star Injury Law. This is Ana.",
      "bad": false,
-     "why": "Polite greeting."
+     "why": "A good greeting. It says nothing about anybody."
     },
     {
-     "text": "Oh yes, Ana's case is going well;",
+     "text": "Let me just pull her up…",
      "bad": true,
-     "why": "Confirms she's a client and discusses her case."
+     "why": "He hears that there’s something to pull up."
     },
     {
-     "text": "she's still seeing Dr. Reyes every week.",
+     "text": "I can’t read out her Social Security number,",
      "bad": true,
-     "why": "Treatment details are confidential."
+     "why": "It’s a no. But “her” number is in there, so she’s a client."
     },
     {
-     "text": "I can't read her Social Security number over the phone,",
+     "text": "and anyway, she’s with Dr. Cole until three.",
+     "bad": true,
+     "why": "Where she is, and that she’s being treated. Nobody asked."
+    },
+    {
+     "text": "She can call us directly, or send a written permission.",
      "bad": false,
-     "why": "Correct limit."
+     "why": "The safe way to do it."
     },
     {
-     "text": "but I can text it to your number instead.",
-     "bad": true,
-     "why": "Sharing it another way is still sharing it."
-    },
-    {
-     "text": "Can I take your name and number for her case manager?\"",
+     "text": "May I take your name and number?”",
      "bad": false,
-     "why": "Taking a message is the safe path."
+     "why": "Good. Now the firm learns something about him."
     }
    ]
   },
@@ -196,6 +196,141 @@
      ]
     }
    ]
+  },
+  {
+   "type": "order",
+   "title": "Who’s really calling?",
+   "prompt": "Jane Rivera calls from a new number, and wants her claim number. Put your steps in order.",
+   "points": 14,
+   "steps": [
+    "Thank her, and say that you’ll ask two quick questions to protect her",
+    "Ask for her date of birth and the date of the accident",
+    "Compare her answers with the file, without reading anything out",
+    "Call her back on the number that’s in the file",
+    "Give her the claim number, and write in the log how you checked",
+    "Ask the case manager to update the phone number"
+   ],
+   "why": "She gives, you compare, and you use a way to reach her that you already had. The number in the file only changes at the end."
+  },
+  {
+   "type": "fields",
+   "title": "Fill in the card",
+   "prompt": "Read the note from the first meeting. Fill in the Who-May-Know Card.",
+   "points": 18,
+   "source": {
+    "title": "Note from the meeting, June 3",
+    "text": "New client: Nina Hart, hurt on May 6. She says that calling her cell, 555-0163, is fine, but only after 3 PM, because her boss listens. No voicemail, please! Texts are OK. Her brother Theo drives her, so he can know about appointments, and nothing else. She signed a permission for him today. Her ex-husband, Carl, must not find out that she has a lawyer. No interpreter needed."
+   },
+   "fields": [
+    {
+     "label": "Safe to call from (time)",
+     "kind": "text",
+     "accept": [
+      "3 PM",
+      "3",
+      "3:00 PM",
+      "after 3 PM",
+      "3pm",
+      "after 3"
+     ],
+     "why": "Before that, her boss can hear."
+    },
+    {
+     "label": "Voicemail: yes or no?",
+     "kind": "text",
+     "accept": [
+      "no"
+     ],
+     "why": "She asked for none."
+    },
+    {
+     "label": "Who may know something?",
+     "kind": "text",
+     "accept": [
+      "Theo",
+      "brother Theo",
+      "Theo, her brother",
+      "her brother Theo",
+      "her brother"
+     ],
+     "why": "Theo drives her."
+    },
+    {
+     "label": "What may he know?",
+     "kind": "text",
+     "accept": [
+      "appointments",
+      "appointments only",
+      "only appointments"
+     ],
+     "why": "And nothing else."
+    },
+    {
+     "label": "Permission signed on",
+     "kind": "date",
+     "accept": [
+      "June 3",
+      "6/3",
+      "06/03"
+     ],
+     "why": "On the day of the meeting."
+    },
+    {
+     "label": "Who must not know?",
+     "kind": "text",
+     "accept": [
+      "Carl",
+      "ex-husband Carl",
+      "Carl, her ex-husband",
+      "her ex-husband Carl",
+      "her ex-husband",
+      "ex-husband"
+     ],
+     "why": "He mustn’t even learn that she has a lawyer."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The boss, whispering",
+   "prompt": "You get a voice message from a new number. It sounds exactly like your attorney. “I’m in court. Text me the client’s bank details on this number. Don’t call, I can’t talk.” What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Call your attorney on the number that you’ve always had, and tell your supervisor",
+     "best": true,
+     "feedback": "You check the way, not the voice. If it’s real, you’ve lost twenty seconds."
+    },
+    {
+     "text": "Text back: “Is this really you?”",
+     "best": false,
+     "feedback": "The new number will say yes."
+    },
+    {
+     "text": "Send them. You know her voice",
+     "best": false,
+     "feedback": "A voice can be copied. “Don’t call” is the warning sign."
+    },
+    {
+     "text": "Send only the last four digits",
+     "best": false,
+     "feedback": "It’s still a piece of the secret, and it tells him that you’ll play."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "You’ve slipped",
+   "prompt": "At 2:15, you told “Mark” when Jane’s appointment is. What do you do now, in order?",
+   "points": 12,
+   "steps": [
+    "End the call politely",
+    "Write down his name, his number, the time and your exact words",
+    "Tell your supervisor, straight away",
+    "Let the firm decide what to do: call Jane, move the appointment",
+    "Put a note on the file, so that the next person is warned"
+   ],
+   "why": "Nobody can fix what they don’t know about. You don’t call Mark back."
   }
  ],
  "lesson": "personal-injury-workflow-and-reception-training",

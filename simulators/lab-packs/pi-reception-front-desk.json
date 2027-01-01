@@ -1,7 +1,7 @@
 {
  "title": "The PI Front Desk",
  "skill": "Confidentiality with adjusters, media, employers and attorneys",
- "minutes": 15,
+ "minutes": 25,
  "brief": "You're the receptionist at Bayview Injury Law in San Diego. Callers try to learn about the firm's clients. Keep everything confidential and stay professional.",
  "tasks": [
   {
@@ -81,29 +81,29 @@
   },
   {
    "type": "choose",
-   "title": "Channel 7 is calling",
-   "prompt": "A reporter asks you to confirm a client's name and give a short statement about a pedestrian accident.",
+   "title": "He has our letter",
+   "prompt": "An adjuster calls. His claim number matches your file, and he has the firm’s letter that says that Jason Cruz is a client. “So, has he finished his physical therapy?” What do you say?",
    "points": 12,
    "options": [
     {
-     "text": "\"We don't comment on any matters. I can take your name and number for our attorney.\"",
+     "text": "“Thanks, I have your claim number. I can’t discuss his treatment, so I’ll get your question to his case manager today”",
      "best": true,
-     "feedback": "No confirmation, no statement, a message for the attorney."
+     "feedback": "You’re normal about what he already knows, and closed about the rest."
     },
     {
-     "text": "\"No comment on Ms. Ruiz's case.\"",
+     "text": "“I can’t confirm that we represent him”",
      "best": false,
-     "feedback": "Naming her confirms she's a client."
+     "feedback": "The firm told him so itself. You sound silly, and it doesn’t help."
     },
     {
-     "text": "\"Our client is recovering well.\"",
+     "text": "“Almost. Two more weeks”",
      "best": false,
-     "feedback": "Never give statements to media."
+     "feedback": "The letter told him who the lawyer is. It didn’t tell him how the client is."
     },
     {
-     "text": "\"Call back tomorrow when the attorney is in.\"",
+     "text": "“No, he’s still in a lot of pain”",
      "best": false,
-     "feedback": "Take a message instead of inviting a follow-up call."
+     "feedback": "Bad news is health information too."
     }
    ]
   },
@@ -223,6 +223,123 @@
       "name",
       "message"
      ]
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Asking, or giving?",
+   "prompt": "Six callers. Does this person want something from the firm, or have something for it?",
+   "points": 14,
+   "buckets": [
+    "Asking: say no, take a message",
+    "Giving: listen, and write it down"
+   ],
+   "items": [
+    {
+     "text": "“Has she finished her therapy yet?”",
+     "bucket": 0,
+     "why": "Health information. Nothing goes out."
+    },
+    {
+     "text": "“I was on the bus. I saw the whole thing.”",
+     "bucket": 1,
+     "why": "A witness. Get her number first."
+    },
+    {
+     "text": "“It settled for fifty thousand, didn’t it?”",
+     "bucket": 0,
+     "why": "A wrong number, so that you’ll correct it."
+    },
+    {
+     "text": "“Our camera recorded the parking lot that night.”",
+     "bucket": 1,
+     "why": "Video! Ask them to keep it, and tell the attorney now."
+    },
+    {
+     "text": "“When’s he coming back to work?”",
+     "bucket": 0,
+     "why": "He skipped a question: IF he’s hurt."
+    },
+    {
+     "text": "“There’s a hearing in your case on Thursday at nine.”",
+     "bucket": 1,
+     "why": "Write it down, read it back, and pass it on at once."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "The witness call sheet",
+   "prompt": "Read what the caller said. Fill in the sheet, in her words.",
+   "points": 18,
+   "source": {
+    "title": "Call at 10:40 AM PT, June 12",
+    "text": "“Hi, my name’s Lena Ortiz, O-R-T-I-Z. I saw that accident on Pine Street, on May 30. I was standing at the ATM. The light was still red when the truck came through. I took two pictures. Is the man OK? You can reach me at 619-555-0177, after four.”"
+   },
+   "fields": [
+    {
+     "label": "Caller’s last name",
+     "kind": "text",
+     "accept": [
+      "Ortiz",
+      "Lena Ortiz"
+     ],
+     "why": "She spelled it for you."
+    },
+    {
+     "label": "Phone",
+     "kind": "text",
+     "accept": [
+      "619-555-0177",
+      "6195550177",
+      "(619) 555-0177",
+      "619 555 0177"
+     ],
+     "why": "Read it back to her."
+    },
+    {
+     "label": "Date of the accident",
+     "kind": "date",
+     "accept": [
+      "May 30",
+      "5/30",
+      "05/30"
+     ],
+     "why": "Not the day of the call."
+    },
+    {
+     "label": "Where was she standing?",
+     "kind": "text",
+     "accept": [
+      "at the ATM",
+      "ATM",
+      "the ATM",
+      "by the ATM",
+      "next to the ATM"
+     ],
+     "why": "It matters what she could see from there."
+    },
+    {
+     "label": "What did she say about the light?",
+     "kind": "text",
+     "accept": [
+      "still red",
+      "red",
+      "the light was still red",
+      "it was still red",
+      "the light was still red when the truck came through"
+     ],
+     "why": "Her own words. You didn’t suggest it."
+    },
+    {
+     "label": "How many photos?",
+     "kind": "number",
+     "accept": [
+      "2",
+      "two"
+     ],
+     "why": "And you asked her to keep them."
     }
    ]
   }

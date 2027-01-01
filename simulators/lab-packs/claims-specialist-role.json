@@ -1,7 +1,7 @@
 {
  "title": "Work the Claims",
  "skill": "Coverages, claims, LORs, limits, rideshare and liability",
- "minutes": 20,
+ "minutes": 30,
  "brief": "You're a claims specialist at Lone Star Injury Law in Dallas, Texas. Your new client, Rosa Diaz, was rear-ended on 11/30/2026 by Kevin Tran.",
  "tasks": [
   {
@@ -111,43 +111,44 @@
   },
   {
    "type": "sort",
-   "title": "Liability vs. coverage",
-   "prompt": "Sort each adjuster's response.",
+   "title": "Which answer is it?",
+   "prompt": "Six answers from adjusters. What do you do with each one?",
    "points": 12,
    "buckets": [
-    "Good news: move toward demand",
-    "Problem: flag to the attorney"
+    "Good: confirm it in writing",
+    "Look for another wallet (coverage problem)",
+    "Collect evidence (fault problem)"
    ],
    "items": [
     {
-     "text": "\"We accept 100% liability\", confirmed in writing",
+     "text": "“It was our driver, 100%. I’ll e-mail you that”",
      "bucket": 0,
-     "why": "Liability accepted in writing."
+     "why": "Fault accepted. Ask about coverage in the same e-mail."
     },
     {
-     "text": "\"Our insured was at fault, but the policy had lapsed\"",
+     "text": "“It was him, but the policy ended in May”",
      "bucket": 1,
-     "why": "Liability accepted, coverage denied."
+     "why": "Nobody’s arguing about fault. Check UM, the owner, the employer."
     },
     {
-     "text": "\"We find your client 30% at fault\"",
+     "text": "“Our driver says that she backed into him”",
+     "bucket": 2,
+     "why": "Where’s the damage? Who saw it?"
+    },
+    {
+     "text": "“He was delivering food. We don’t cover that”",
      "bucket": 1,
-     "why": "Partial liability reduces recovery."
+     "why": "Then who was he delivering for? There may be another policy."
     },
     {
-     "text": "\"We deny liability\"",
-     "bucket": 1,
-     "why": "Request the denial in writing and gather evidence."
+     "text": "“We say that it’s 30% her fault”",
+     "bucket": 2,
+     "why": "Ask for the reasons in writing. In some states, a percentage can cost her everything."
     },
     {
-     "text": "LOR acknowledged, with the declarations page attached",
+     "text": "“Your letter’s received, and here’s the dec page”",
      "bucket": 0,
-     "why": "You have the limits."
-    },
-    {
-     "text": "\"The driver wasn't listed on the policy\"",
-     "bucket": 1,
-     "why": "A possible coverage issue."
+     "why": "Now read it: date, car, driver, limits."
     }
    ]
   },
@@ -216,6 +217,90 @@
      "why": "No injury details in the LOR at this stage."
     }
    ]
+  },
+  {
+   "type": "fields",
+   "title": "The page with a problem",
+   "prompt": "Read the page and the accident. What does the attorney have to know?",
+   "points": 16,
+   "source": {
+    "title": "Declarations page, and the accident",
+    "text": "Hillside Insurance · Policy HS-3390\nNamed insured: Dora Webb\nPolicy period: 01/15/2026 to 07/15/2026, 12:01 AM\nVehicle: 2018 Honda CR-V\nExcluded driver: Carl Webb\nBodily injury: $100,000 each person / $300,000 each accident\n\nTHE ACCIDENT: July 15, 2026, 7:40 AM. A 2018 Honda CR-V, driven by Carl Webb. One person was hurt. Her losses are $130,000."
+   },
+   "fields": [
+    {
+     "label": "Was the policy still active at 7:40 AM? (yes/no)",
+     "kind": "text",
+     "accept": [
+      "no"
+     ],
+     "why": "It ended at 12:01 AM on July 15, more than seven hours earlier. So ask about a renewal."
+    },
+    {
+     "label": "Which driver’s name is a second problem?",
+     "kind": "text",
+     "accept": [
+      "Carl Webb",
+      "Carl"
+     ],
+     "why": "He’s excluded."
+    },
+    {
+     "label": "If it WAS renewed, and Carl was covered: the most that one person could get ($)",
+     "kind": "money",
+     "accept": [
+      "100000"
+     ],
+     "why": "The first number is for one person. Her losses don’t change it."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Open the claim",
+   "prompt": "You’re calling the other driver’s insurer about Rosa Diaz. Kevin Tran hit her from behind on November 30, 2026, in Dallas, while she was stopped. Policy AM-55120-7. Write what you say, and what you ask for. Then they ask for her date of birth. What do you say?",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Who you are, and what you want",
+     "points": 5,
+     "keywords": [
+      "claim",
+      "bodily injury",
+      "lone star"
+     ]
+    },
+    {
+     "criterion": "The facts in one or two sentences, without opinions",
+     "points": 5,
+     "keywords": [
+      "november 30",
+      "stopped",
+      "behind",
+      "dallas"
+     ]
+    },
+    {
+     "criterion": "Claim number, adjuster, and how to send the letter",
+     "points": 5,
+     "keywords": [
+      "claim number",
+      "adjuster",
+      "e-mail",
+      "letter"
+     ]
+    },
+    {
+     "criterion": "A polite no to the date of birth",
+     "points": 5,
+     "keywords": [
+      "can’t give",
+      "at this stage",
+      "in writing"
+     ]
+    }
+   ],
+   "model": "Hi, this is Ana from Lone Star Injury Law. I’d like to open a bodily injury claim. Your insured is Kevin Tran, policy AM-55120-7. On November 30, 2026, in Dallas, our client Rosa Diaz was stopped, and was hit from behind by your insured. May I have the claim number, the adjuster’s name, direct line and e-mail, and the best way to send our letter? … I’m sorry, I can’t give out her date of birth at this stage. If you need it, please ask for it in writing."
   }
  ],
  "lesson": "the-claims-specialist-role",

@@ -1,7 +1,7 @@
 {
  "title": "Claims Desk Basics",
  "skill": "Claims terms, declarations pages, PI vs PD and dates of loss",
- "minutes": 15,
+ "minutes": 25,
  "brief": "You're a claims specialist VA at an injury firm in Atlanta, Georgia. Your client, Rosa Diaz, was hit by an Uber driver on 06/12/2026.",
  "tasks": [
   {
@@ -82,43 +82,43 @@
   },
   {
    "type": "sort",
-   "title": "PI or PD?",
-   "prompt": "Sort each item.",
+   "title": "People or things?",
+   "prompt": "Rosa kept everything. Which claim does each one belong to?",
    "points": 12,
    "buckets": [
-    "Personal injury",
-    "Property damage"
+    "The injury claim (BI)",
+    "The car claim (PD)"
    ],
    "items": [
     {
-     "text": "Repair estimate for Rosa's car",
-     "bucket": 1,
-     "why": "Vehicle damage."
-    },
-    {
-     "text": "Emergency room bill",
+     "text": "The ambulance bill",
      "bucket": 0,
-     "why": "Treatment for injuries."
+     "why": "It has wheels, but it’s medical."
     },
     {
-     "text": "Rental car while hers is repaired",
+     "text": "Rental car for nine days",
      "bucket": 1,
-     "why": "Part of the vehicle loss."
+     "why": "She needed it because her car was gone."
     },
     {
-     "text": "Physical therapy records",
+     "text": "Two weeks without pay, because of her back",
      "bucket": 0,
-     "why": "Treatment."
+     "why": "She couldn’t work because she was hurt."
     },
     {
-     "text": "Total loss valuation of the car",
+     "text": "A child seat that has to be replaced",
      "bucket": 1,
-     "why": "Vehicle loss."
+     "why": "It’s a thing. And it’s easy to forget."
     },
     {
-     "text": "Pain and suffering",
+     "text": "The yard’s bill for keeping the car",
+     "bucket": 1,
+     "why": "It belongs to the car. And it grows every day."
+    },
+    {
+     "text": "She can’t lift her daughter any more",
      "bucket": 0,
-     "why": "Injury damages."
+     "why": "That’s how the injury changed her life."
     }
    ]
   },
@@ -157,31 +157,154 @@
   },
   {
    "type": "choose",
-   "title": "The dropped case",
-   "prompt": "Rosa tells the firm she no longer wants to pursue her claim, and the attorney closes the case. What do you do with the open claims?",
+   "title": "Dropped, but not all of it",
+   "prompt": "The attorney writes: “Diaz: we’re dropping the injury case. She’s been told.” There are three open claims: injury (3P), her car (3P, not paid yet), and medical payments (1P, one bill still out). What do you do first?",
    "points": 12,
    "options": [
     {
-     "text": "Update the case system and send the carriers the firm's withdrawal notice the attorney approves",
+     "text": "Ask the attorney if we’re dropping all three, or only the injury",
      "best": true,
-     "feedback": "Carriers must know the firm no longer represents her."
+     "feedback": "Right. They’re separate claims, and the car money is still hers."
     },
     {
-     "text": "Leave the claims open in case she changes her mind",
+     "text": "Send the same goodbye letter to everybody today",
      "best": false,
-     "feedback": "Carriers would keep contacting the firm about a client it no longer represents."
+     "feedback": "Then the car claim just stops, and nobody’s told her who to call."
     },
     {
-     "text": "Call the adjuster and explain why she dropped it",
+     "text": "Close only the injury claim, and keep working on the others",
      "best": false,
-     "feedback": "Her reasons are confidential."
+     "feedback": "Maybe that’s right. But it’s the attorney’s decision, and you haven’t asked."
     },
     {
-     "text": "Delete the file",
+     "text": "Tell the adjuster why we’re dropping it, so he understands",
      "best": false,
-     "feedback": "Files are closed and kept, never deleted."
+     "feedback": "Never. “We no longer represent her on this claim” is enough."
     }
    ]
+  },
+  {
+   "type": "fields",
+   "title": "Two first pages",
+   "prompt": "Rosa’s accident was on June 12, 2026, at 9:30 PM. The insurer has sent two pages for the same policy. Which one counts?",
+   "points": 16,
+   "source": {
+    "title": "Two declarations pages",
+    "text": "PAGE A\nNamed insured: Gina Moss · Policy 71-3390\nPolicy period: 12/12/2025 to 06/12/2026, 12:01 AM\nVehicle: 2019 Kia Soul\nBodily injury: $25,000 each person / $50,000 each accident\n\nPAGE B\nNamed insured: Gina Moss · Policy 71-3390\nPolicy period: 06/12/2026, 12:01 AM, to 12/12/2026, 12:01 AM\nVehicle: 2019 Kia Soul\nBodily injury: $50,000 each person / $100,000 each accident"
+   },
+   "fields": [
+    {
+     "label": "Which page was alive at 9:30 PM on June 12? (A or B)",
+     "kind": "text",
+     "accept": [
+      "B",
+      "page B"
+     ],
+     "why": "Page A ended at 12:01 AM that morning. Page B had begun."
+    },
+    {
+     "label": "The most that one person can get ($)",
+     "kind": "money",
+     "accept": [
+      "50000"
+     ],
+     "why": "$50,000 each person, on page B."
+    },
+    {
+     "label": "How much would one person lose, if somebody used the wrong page? ($)",
+     "kind": "money",
+     "accept": [
+      "25000"
+     ],
+     "why": "$50,000 – $25,000 = $25,000."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "The date chain",
+   "prompt": "The accident was on Friday, June 12, 2026, at 11:45 PM. Mark every line with a mistake that somebody has to fix. Careful: not every different date is wrong.",
+   "points": 16,
+   "segments": [
+    {
+     "text": "Police report: accident June 12, 2026, 11:45 PM",
+     "bad": false,
+     "why": "That’s your source."
+    },
+    {
+     "text": "ER: arrived June 13, 2026, 12:40 AM",
+     "bad": false,
+     "why": "After midnight. She really did arrive on the 13th."
+    },
+    {
+     "text": "Insurer’s letter: “your client’s loss of June 12, 2025”",
+     "bad": true,
+     "why": "Wrong year. On that date, there may not have been a policy."
+    },
+    {
+     "text": "Our request for video: “June 11, 2026, 11:00 PM to midnight”",
+     "bad": true,
+     "why": "Wrong day. The store will look, and find nothing."
+    },
+    {
+     "text": "Agreement with the firm: signed June 18, 2026",
+     "bad": false,
+     "why": "That’s the date that she signed. It should be different."
+    },
+    {
+     "text": "Health plan: “accident on 12/06/2026”",
+     "bad": true,
+     "why": "Day and month are turned round. In the US, that’s December 6."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Say so, and fix it",
+   "prompt": "You asked a store for its video of June 11. They answered, “There’s nothing on that evening.” Now you see it: Rosa Diaz was hit on Friday, June 12, 2026, at about 11:45 PM, in front of their door on Peachtree Street. Write to them again.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "It was our mistake, in one sentence",
+     "points": 5,
+     "keywords": [
+      "our mistake",
+      "our error",
+      "wrong date",
+      "sorry"
+     ]
+    },
+    {
+     "criterion": "The right date, with the time and the place",
+     "points": 5,
+     "keywords": [
+      "june 12",
+      "11:45",
+      "peachtree"
+     ]
+    },
+    {
+     "criterion": "A window of time, so one digit can’t hurt you",
+     "points": 5,
+     "keywords": [
+      "from",
+      "to",
+      "june 13",
+      "a.m."
+     ]
+    },
+    {
+     "criterion": "Keep it, and confirm in writing",
+     "points": 5,
+     "keywords": [
+      "keep",
+      "save",
+      "confirm",
+      "writing"
+     ]
+    }
+   ],
+   "model": "Thank you for looking so quickly. We gave you the wrong date, and that was our mistake. The accident was on Friday, June 12, 2026, at about 11:45 PM, in front of your door on Peachtree Street. Could you please save the video from 11:00 PM on June 12 to 12:30 a.m. on June 13? Please keep it safe, and confirm in writing that you have it, and which date and time you looked at."
   }
  ],
  "lesson": "claims-specialist-training",

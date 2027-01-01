@@ -1,7 +1,7 @@
 {
  "title": "Take the Intake",
  "skill": "Intake forms, conflict checks, the intake packet and fees",
- "minutes": 20,
+ "minutes": 30,
  "brief": "You're the intake specialist at Lone Star Injury Law in Dallas, Texas (Central time). A new caller, Diego Morales, was hurt in a crash.",
  "tasks": [
   {
@@ -49,46 +49,18 @@
    ]
   },
   {
-   "type": "sort",
-   "title": "Minimum first",
-   "prompt": "Which details do you get in the first minute, in case the call drops?",
+   "type": "order",
+   "title": "The first two minutes",
+   "prompt": "Diego’s on the line. He’s upset, and he’s on a bus. Put your steps in order.",
    "points": 12,
-   "buckets": [
-    "Minimum: get first",
-    "Later in the call"
+   "steps": [
+    "“I’m so sorry. What’s your name, and the best number, in case we’re cut off?”",
+    "“And what date did it happen?”",
+    "“Are you hurt? Have you seen a doctor?”",
+    "“I have about fifteen minutes of questions. Is now a good time?”",
+    "“When can I call you, your time? I’ll call you then”"
    ],
-   "items": [
-    {
-     "text": "Caller's full name",
-     "bucket": 0,
-     "why": "So you know who to call back."
-    },
-    {
-     "text": "Best phone number",
-     "bucket": 0,
-     "why": "To reach them if the call drops."
-    },
-    {
-     "text": "Estimated date of loss",
-     "bucket": 0,
-     "why": "Checks timing and urgency."
-    },
-    {
-     "text": "Vehicle make and model",
-     "bucket": 1,
-     "why": "Useful, but it can wait."
-    },
-    {
-     "text": "Employer and job title",
-     "bucket": 1,
-     "why": "Needed for lost wages later."
-    },
-    {
-     "text": "Email address",
-     "bucket": 0,
-     "why": "For confirmations and the packet."
-    }
-   ]
+   "why": "First you make sure that you can’t lose him. Then the date, because it may be urgent. Then him. And only then do you ask for his time."
   },
   {
    "type": "fields",
@@ -258,6 +230,86 @@
       "555-0177",
       "reach"
      ]
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Whose words are these?",
+   "prompt": "An intake specialist wrote this summary. Diego said that he was going through on green, that the van came out of Elm and hit his door, and that he doesn’t know how fast it was. Mark every part that isn’t his.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "“I was going through on green.",
+     "bad": false,
+     "why": "His words, and a fact."
+    },
+    {
+     "text": "The negligent driver",
+     "bad": true,
+     "why": "“Negligent” is a legal opinion."
+    },
+    {
+     "text": "came out of Elm and hit my door",
+     "bad": false,
+     "why": "What he saw."
+    },
+    {
+     "text": "at high speed.",
+     "bad": true,
+     "why": "He said that he doesn’t know how fast it was."
+    },
+    {
+     "text": "He said, ‘I was looking at my next stop.’",
+     "bad": false,
+     "why": "The driver’s exact words, in quotes. Excellent."
+    },
+    {
+     "text": "He clearly admitted fault.”",
+     "bad": true,
+     "why": "That’s the writer’s opinion of the sentence. Leave the sentence, and take this out."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "What can’t wait?",
+   "prompt": "It’s the first morning of a new case. What goes first?",
+   "points": 14,
+   "buckets": [
+    "Today: it may be gone soon",
+    "This week: it’ll still be there"
+   ],
+   "items": [
+    {
+     "text": "The bakery’s camera on the corner",
+     "bucket": 0,
+     "why": "Many cameras record over themselves within days or weeks."
+    },
+    {
+     "text": "The ER’s itemized bill",
+     "bucket": 1,
+     "why": "A hospital doesn’t lose a bill."
+    },
+    {
+     "text": "The car in the tow yard",
+     "bucket": 0,
+     "why": "The yard charges by the day, and it could be repaired or scrapped."
+    },
+    {
+     "text": "His last three pay stubs",
+     "bucket": 1,
+     "why": "Needed, and not in danger."
+    },
+    {
+     "text": "A fall on a city sidewalk, five weeks ago",
+     "bucket": 0,
+     "why": "A city may have to get a written notice very soon. Attorney, today."
+    },
+    {
+     "text": "A caller whose accident was 23 months ago",
+     "bucket": 0,
+     "why": "The deadline to go to court may be days away."
     }
    ]
   }
