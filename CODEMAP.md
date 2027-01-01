@@ -54,7 +54,7 @@ The signed-in portal: Virtual Circle Training Hub, dashboard, progress, attendan
 | `admin-session.js` | 15 | Head of every admin page: a new tab asks /api/me who is signed in before the page's own check. |
 | `control-room.css` | 207 | The control-room design shared by the admin pages (core.html's Master Control, referrals.html, progress.html, /api/ai-usage, /api/admin-password-check): section pills, engineered cards, blue-gold framed panels, the admin bar wrapping on a phone. |
 | `mc-directory.js` | 224 | Master Control 🧭 Dashboard & Directory (core.html): every admin feature in one grouped table with live status, Open and ⓘ How to use pop-outs; adds the same How to use bar to every panel. |
-| `flashcards.html` | 150 | 🃏 Flash Cards Daily Digest (Beyond-Legal Skills card): one card a day from Rules, Trivia, Terminologies, Process and FAQs decks; signed-in only. |
+| `flashcards.html` | 150 | 🃏 Daily Flash Card page (Beyond-Legal Skills card): one card a day from Rules, Trivia, Terminologies, Process and FAQs decks; signed-in only. |
 | `portal-nav.js` | 166 | Shared nav: PortalNav.html/adminHtml top bars, trainee-view switch, logout, injected styles, floating Back-button safety net. |
 | `portal.js` | 835 | Public-portal runtime: registration/login, password validation, input filters, sound engine, full-screen alert, site lock/pause UI, pings, the small note for registrations still waiting (PendingNote), and the consolidated /api/live poller. |
 | `programs.html` | 682 | Virtual Circle Training Hub: grouped program cards with access request/approve flow, SSO launch wake-up, admin queue, client-side certificate PDF. |

@@ -83,7 +83,7 @@
        that divides the group evenly (see cols-3) rather than this being a
        one-off for that one section. */
     .topic-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 1.1vh, 15px) 15px; }
-    /* A group of nine (Beyond-Legal Skills): five across, then four, with 📬 Your Daily Digest taking the last row's two slots. */
+    /* A group of nine (Beyond-Legal Skills): five across, then four, with 📬 Your Daily Flash Card taking the last row's two slots. */
     @media (min-width: 1001px) { .topic-grid[style*="--cols:5"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
         .topic-grid[style*="--cols:5"] > .tool-card:nth-child(9):last-child { grid-column: span 2; } }
     .topic-group-head { display: flex; align-items: center; justify-content: center; text-align: center; gap: 14px; flex-wrap: nowrap; margin: 0 0 7px; }
@@ -95,7 +95,7 @@
     .topic-group-head::before { height: 3px; background: linear-gradient(90deg, rgba(201, 162, 39,0), #c9a227 18%, #c9a227); box-shadow: 0 0 10px rgba(201, 162, 39,.5); }
     .topic-group-head::after { height: 3px; background: linear-gradient(90deg, #c9a227, #c9a227 82%, rgba(201, 162, 39,0)); box-shadow: 0 0 10px rgba(201, 162, 39,.5); }
     /* A quiet signpost, so the track cards stay the main thing on the page: a pill in the Portal's navy (the same gradient
-       as the 📬 Daily Digest card), a thin muted orange edge, no glow, and slightly smaller capitals. */
+       as the 📬 Daily Flash Card card), a thin muted orange edge, no glow, and slightly smaller capitals. */
     .topic-group-head h2 { display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; font-size: 15px; line-height: 1.15; font-weight: 800; margin: 0; padding: 4px 18px; color: rgba(255,255,255,.92); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
         background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 55%, var(--navy-mid) 100%); border: 1px solid rgba(184, 165, 255,.45); border-radius: 999px;
         box-shadow: 0 6px 14px -10px rgba(0,0,0,.55); }
@@ -164,7 +164,7 @@
     /* a laptop-height window: Beyond-Legal's two-line names a little tighter, so the name, its line and the chips all fit */
     /* ✨ The card's outline, as on the Virtual Circle course cards: a thick rounded frame, navy along the top fading to gold at the bottom.
        Nothing inside the card changes. A Coming Soon card's frame is the same, softer. */   /* Enter Program: navy with gold words (the Index's accents are gold) */
-    /* 📬 Your Daily Digest: the Flash Cards card is one button that opens today's card in a popup (the popup's styles are below). */
+    /* 📬 Your Daily Flash Card: the Flash Cards card is one button that opens today's card in a popup (the popup's styles are below). */
     .tool-card { padding: clamp(6px, 1vh - 2px, 12px); }
     .tool-card .dd-open { grid-column: 1 / -1; grid-row: 1 / -1; align-self: stretch; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(4px, .8vh, 9px);
         border: 2px solid #ecc98a; border-radius: 10px; background: linear-gradient(135deg, #fffdf7 0%, #fdf2dc 45%, #f7dfb0 100%); color: var(--navy-deep); cursor: pointer; font: inherit; padding: 6px 10px; box-shadow: inset 5px 0 0 var(--orange); transition: transform .15s ease, box-shadow .15s ease; }
@@ -403,7 +403,7 @@
     .tool-card .dd-open .dd-t { font-family: var(--font-display); color: var(--tvc-navy); }
     .tool-card .dd-open .dd-c { background: var(--tvc-grad-gold); color: var(--tvc-ink); }
 
-    /* Daily Digest pop-up and the slides player in the new palette */
+    /* Daily Flash Card pop-up and the slides player in the new palette */
     #dd-pop .dd-box { border-radius: var(--r-xl); border: 0; box-shadow: 0 40px 80px -30px rgba(15, 27, 77, .7); background: #fff; }
     #dd-pop .dd-head { background: var(--tvc-grad-hero); border-bottom: 0; }
     #dd-pop .dd-head::after { left: 0; right: 0; height: 4px; bottom: -4px; background: var(--tvc-grad-rule); }
@@ -817,7 +817,7 @@
     // Portal pages anyone can open from a card, with no access request: they live on this site.
     // 🃏 Flash Cards: one flash card a day on its own card (decks in flashcards-data.js); flashcards.html has the full digest.
     const PORTAL_TOOLS = { 'FLASH CARDS': '/flashcards.html' };
-    // 📬 Your Daily Digest: a daily dose, not a stack. One card a day (flashcards-data.js one(): the same card for everyone
+    // 📬 Your Daily Flash Card: a daily dose, not a stack. One card a day (flashcards-data.js one(): the same card for everyone
     // today, from the next deck in turn: Rules, Trivia, Terminologies, Process, FAQs), so trainees get familiar with the
     // legal industry a little at a time without leaving their training. A Terminologies card asks what its term means;
     // the answer (a short paragraph: what to do, why, and a tip) shows with the question (no Reveal button).
@@ -834,7 +834,7 @@
         const when = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
         const { deck, i } = F.one(), [q, a] = deck.cards[i], next = F.one(F.day() + 1).deck;
         const ask = deck.id === 'terms' ? `What does “${q}” mean?` : q;
-        pop.innerHTML = `<div class="dd-box"><div class="dd-head"><h2 id="dd-title"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13.5 5.6 5.4A2 2 0 0 1 7.5 4h9a2 2 0 0 1 1.9 1.4L21 13.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 13.5h5l1.5 2.5h5l1.5-2.5h5"/></svg>Your Daily Digest</h2><button type="button" class="dd-x" aria-label="Close">✕</button>
+        pop.innerHTML = `<div class="dd-box"><div class="dd-head"><h2 id="dd-title"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13.5 5.6 5.4A2 2 0 0 1 7.5 4h9a2 2 0 0 1 1.9 1.4L21 13.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 13.5h5l1.5 2.5h5l1.5-2.5h5"/></svg>Your Daily Flash Card</h2><button type="button" class="dd-x" aria-label="Close">✕</button>
                 <p class="dd-sub">${escapeHtml(when)} · today's card, a minute of the legal industry</p></div>
             <div class="dd-body"><span class="dd-deck">${escapeHtml(deck.icon + ' ' + deck.label)}</span><p class="dd-q">${escapeHtml(ask)}</p>
                 <p class="dd-a">${escapeHtml(a)}</p></div>
@@ -1235,7 +1235,7 @@
                 <label class="tp-search"><span class="lc-sr">Find a Suite or lesson</span><input type="search" id="tp-find" placeholder="Find a Suite or lesson…" autocomplete="off" value="${escapeHtml(__find)}"></label></div>
             <div class="tp-side">${suiteCard(session)}
                 <button type="button" class="tp-digest dd-open" onclick="openDailyDigest()" aria-haspopup="dialog" title="Today's flash card: one a day, a few minutes of the legal industry">
-                    <span class="dd-t">Your Daily Digest<small>One flash card a day</small></span><span class="dd-c">Open</span></button></div>
+                    <span class="dd-t">Your Daily Flash Card<small>A new one every day</small></span><span class="dd-c">Open</span></button></div>
             <div id="tp-refer"></div>
             ${live.map(g => `<section class="sg"><h3 class="sg-h">${escapeHtml(g.title)}</h3><div class="sg-grid">${g.items.map(t => suiteTile(session, t)).join('')}</div></section>`).join('')}
             <p class="tp-none" id="tp-none" role="status" hidden>No Suite or lesson matches that. Try another word.</p>`;
@@ -1372,7 +1372,7 @@
           keys: ['LITIGATION', 'MASS TORT', 'BUSINESS LAW', 'ESTATE PLANNING', 'FAMILY LAW', 'IMMIGRATION LAW', 'INTELLECTUAL PROPERTY LAW', 'REAL ESTATE LAW', 'LEMON LAW'] },
         { title: 'Business, Tech & Healthcare Suites', note: '',
           keys: ['AGENTIC AI', 'EA  PA TRAINING-OUTSOURCED MANP', 'CLIENT INTERVIEW PREP',
-                 'FLASH CARDS', 'BOOKKEEPING', 'WEBSITE MANAGEMENT', 'SOCIAL MEDIA MANAGEMENT', 'LEAD GENERATION OUTREACH', 'AUTOMATION UPSKILL', 'CUSTOMER SUPPORT', 'ECOMMERCE', 'MEDICAL VA', 'RECRUITMENT AND HR'] }   // (📬 Your Daily Digest in Social Media Management's old place, the trainer's swap)
+                 'FLASH CARDS', 'BOOKKEEPING', 'WEBSITE MANAGEMENT', 'SOCIAL MEDIA MANAGEMENT', 'LEAD GENERATION OUTREACH', 'AUTOMATION UPSKILL', 'CUSTOMER SUPPORT', 'ECOMMERCE', 'MEDICAL VA', 'RECRUITMENT AND HR'] }   // (📬 Your Daily Flash Card in Social Media Management's old place, the trainer's swap)
     ];
 
     // Live access: while a trainee has a request or a payment being checked, the page asks for the latest every 12 seconds (only while the

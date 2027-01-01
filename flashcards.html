@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/simulators/sim.css">
-<!-- 🃏 Flash Cards: the Daily Digest. One card a day from each of five decks (Rules, Trivia, Terminologies, Process, FAQs),
+<!-- 🃏 Flash Cards: the Daily Flash Card. One card a day from each of five decks (Rules, Trivia, Terminologies, Process, FAQs),
      the same card for everyone on the same day, so everyone can talk about it. Opened from the Flash Cards card under
      Beyond-Legal Skills on the Virtual Circle Training Hub (programs.html); a deck link there lands on that deck (#rules, #trivia …).
      Signed-in people only (functions/_middleware.js MEMBER_PAGES). Nothing is saved on the server: "Got it" marks live
@@ -64,11 +64,11 @@
     <div class="sim-nav" id="fc-nav"></div>
 </div>
 <div class="sim-wrap fc-wrap">
-    <section class="fc-band"><h1><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="13.5" height="13.5" rx="2"/><path d="M7.5 3.5H19a2 2 0 0 1 2 2V17"/></svg>Daily Digest</h1><p id="fc-date">Five cards a day: Rules, Trivia, Terminologies, Process and FAQs. Click a card (or press Enter) to flip it.</p></section>
+    <section class="fc-band"><h1><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="13.5" height="13.5" rx="2"/><path d="M7.5 3.5H19a2 2 0 0 1 2 2V17"/></svg>Daily Flash Cards</h1><p id="fc-date">Five cards a day: Rules, Trivia, Terminologies, Process and FAQs. Click a card (or press Enter) to flip it.</p></section>
     <div class="fc-tabs" role="tablist" aria-label="Decks" id="fc-tabs"></div>
     <div class="fc-grid" id="fc-grid"></div>
     <div class="fc-bar">
-        <button type="button" class="main" id="fc-today"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Today’s digest</button>
+        <button type="button" class="main" id="fc-today"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Today’s cards</button>
         <button type="button" id="fc-more"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h3.5c4.5 0 6.5 10 11 10H21M3 17h3.5c1.6 0 2.8-1.3 3.8-3M13.7 10c1-1.7 2.2-3 3.8-3H21"/><path d="m18.5 4.5 2.5 2.5-2.5 2.5M18.5 14.5l2.5 2.5-2.5 2.5"/></svg>More from this deck</button>
         <button type="button" id="fc-got"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Mark the shown cards “Got it”</button>
     </div>
@@ -97,7 +97,7 @@
     document.getElementById('fc-date').textContent = new Date().toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) + ' · five cards a day: Rules, Trivia, Terminologies, Process and FAQs. Click a card (or press Enter) to flip it.';
 
     function picks() {
-        if (!deck) return DECKS.map((d, i) => ({ d, i: (DAY + i * 3) % d.cards.length }));   // today's digest: one from each deck
+        if (!deck) return DECKS.map((d, i) => ({ d, i: (DAY + i * 3) % d.cards.length }));   // today's cards: one from each deck
         const d = DECKS.find(x => x.id === deck), start = (DAY + DECKS.indexOf(d) * 3 + extra * 5) % d.cards.length;
         return Array.from({ length: Math.min(5, d.cards.length) }, (_, k) => ({ d, i: (start + k) % d.cards.length }));
     }
@@ -105,7 +105,7 @@
         // each deck's emoji drawn as the platform's line icon (portal-nav.js); the emoji only if that isn't loaded
         const FC_ICON = { '': 'calendar', rules: 'clipboard', trivia: 'sparkle', terms: 'book', process: 'refresh', faqs: 'message' };
         const ic = (d) => (typeof PortalNav !== 'undefined' && FC_ICON[d.id]) ? PortalNav.icon(FC_ICON[d.id]) : d.icon + ' ';
-        document.getElementById('fc-tabs').innerHTML = [{ id: '', label: 'Today’s digest', icon: '📅' }].concat(DECKS).map(d =>
+        document.getElementById('fc-tabs').innerHTML = [{ id: '', label: 'Today’s cards', icon: '📅' }].concat(DECKS).map(d =>
             `<button type="button" role="tab" class="fc-tab" aria-selected="${d.id === deck}" data-deck="${d.id}">${ic(d)}${esc(d.label)}</button>`).join('');
         document.getElementById('fc-grid').innerHTML = picks().map(({ d, i }) => {
             const [q, a] = d.cards[i], key = d.id + ':' + i;
