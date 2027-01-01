@@ -1,14 +1,14 @@
 {
  "title": "Immigration Basics",
- "skill": "Agencies, visa types, family and employment categories",
- "minutes": 15,
- "brief": "You're a legal assistant at a U.S. immigration firm.",
+ "skill": "Agencies, family and work groups, notices, dates and intake notes",
+ "minutes": 30,
+ "brief": "You’re a legal assistant at a U.S. immigration firm. Everybody here is made up. The attorney decides what the facts mean.",
  "tasks": [
   {
    "type": "match",
-   "title": "Agencies",
-   "prompt": "Match each agency.",
-   "points": 20,
+   "title": "Who does what?",
+   "prompt": "Match each agency to its job.",
+   "points": 12,
    "pairs": [
     {
      "left": "USCIS",
@@ -35,130 +35,219 @@
   },
   {
    "type": "sort",
-   "title": "Immigrant or nonimmigrant?",
-   "prompt": "Sort each visa.",
-   "points": 20,
+   "title": "Is there a line?",
+   "prompt": "Each person has a relative in the U.S. Is there a yearly limit, or not?",
+   "points": 14,
    "buckets": [
-    "Nonimmigrant (temporary)",
-    "Immigrant (permanent)"
+    "Immediate relative: no limit",
+    "Preference group: there’s a line"
    ],
    "items": [
     {
-     "text": "B-1/B-2 visitor",
-     "bucket": 0,
-     "why": "Temporary visit."
-    },
-    {
-     "text": "H-1B specialty worker",
-     "bucket": 0,
-     "why": "Temporary work."
-    },
-    {
-     "text": "CR-1/IR-1 spouse visa",
-     "bucket": 1,
-     "why": "Leads to permanent residence."
-    },
-    {
-     "text": "F-1 student",
-     "bucket": 0,
-     "why": "Temporary study."
-    },
-    {
-     "text": "Diversity visa",
-     "bucket": 1,
-     "why": "Permanent."
-    }
-   ]
-  },
-  {
-   "type": "match",
-   "title": "Family preference",
-   "prompt": "Match each category.",
-   "points": 20,
-   "pairs": [
-    {
-     "left": "F1",
-     "right": "Unmarried adult sons and daughters of U.S. citizens"
-    },
-    {
-     "left": "F2A",
-     "right": "Spouses and minor children of permanent residents"
-    },
-    {
-     "left": "F3",
-     "right": "Married sons and daughters of U.S. citizens"
-    },
-    {
-     "left": "F4",
-     "right": "Brothers and sisters of adult U.S. citizens"
-    }
-   ],
-   "why": "Preference categories have annual limits and waits."
-  },
-  {
-   "type": "sort",
-   "title": "Immediate relative?",
-   "prompt": "Sort each relative of a U.S. citizen.",
-   "points": 20,
-   "buckets": [
-    "Immediate relative",
-    "Preference category"
-   ],
-   "items": [
-    {
-     "text": "Spouse of a U.S. citizen",
+     "text": "A citizen’s wife",
      "bucket": 0,
      "why": "Immediate relative."
     },
     {
-     "text": "Unmarried child under 21 of a U.S. citizen",
-     "bucket": 0,
-     "why": "Immediate relative."
-    },
-    {
-     "text": "Parent of a U.S. citizen who is 21+",
-     "bucket": 0,
-     "why": "Immediate relative."
-    },
-    {
-     "text": "Sibling of a U.S. citizen",
+     "text": "A citizen’s brother",
      "bucket": 1,
      "why": "F4."
     },
     {
-     "text": "Married adult child of a U.S. citizen",
+     "text": "A resident’s wife",
+     "bucket": 1,
+     "why": "F2A. Her husband isn’t a citizen."
+    },
+    {
+     "text": "The mother of a citizen who’s 26",
+     "bucket": 0,
+     "why": "Immediate relative."
+    },
+    {
+     "text": "A citizen’s married son",
      "bucket": 1,
      "why": "F3."
+    },
+    {
+     "text": "A citizen’s unmarried daughter, 15",
+     "bucket": 0,
+     "why": "Immediate relative."
     }
    ]
   },
   {
-   "type": "choose",
-   "title": "Stay in scope",
-   "prompt": "A caller asks: \"Which visa should I apply for?\"",
-   "points": 20,
-   "options": [
+   "type": "fields",
+   "title": "Read the notice",
+   "prompt": "Log this notice. Copy each thing exactly.",
+   "points": 16,
+   "source": {
+    "title": "Form I-797C, Notice of Action",
+    "text": "Notice type: Receipt Notice\nReceipt number: IOE0912345678\nCase type: I130, Petition for Alien Relative\nReceived date: March 2, 2026\nNotice date: March 6, 2026\nPriority date: March 2, 2026\nPetitioner: RAMOS, JOEL\nBeneficiary: RAMOS, CELESTE"
+   },
+   "fields": [
     {
-     "text": "\"Our attorney will review your situation. Let me get your details and book a consultation.\"",
-     "best": true,
-     "feedback": "Advice on eligibility is the attorney's."
+     "label": "Receipt number",
+     "kind": "text",
+     "accept": [
+      "IOE0912345678"
+     ],
+     "why": "Three letters and ten numbers."
     },
     {
-     "text": "\"Apply for an H-1B.\"",
-     "best": false,
-     "feedback": "Unauthorized legal advice."
+     "label": "Priority date (YYYY-MM-DD)",
+     "kind": "date",
+     "accept": [
+      "2026-03-02"
+     ],
+     "why": "Not the notice date."
     },
     {
-     "text": "\"Try the diversity lottery.\"",
-     "best": false,
-     "feedback": "Still advice."
+     "label": "What kind of notice is it? (one word)",
+     "kind": "text",
+     "accept": [
+      "receipt",
+      "receipt notice"
+     ],
+     "why": "It isn’t an approval."
     },
     {
-     "text": "\"Ask a notario.\"",
-     "best": false,
-     "feedback": "Notarios aren't authorized to give immigration advice in the U.S."
+     "label": "Whose petition is it? (last name)",
+     "kind": "text",
+     "accept": [
+      "ramos",
+      "ramos, joel",
+      "joel ramos"
+     ],
+     "why": "Joel is asking for Celeste."
     }
    ]
+  },
+  {
+   "type": "spot",
+   "title": "Fix the intake note",
+   "prompt": "Mark every line that shouldn’t be in the note like this.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Danny Reyes, born April 2, 1996",
+     "bad": false,
+     "why": "A fact with a date."
+    },
+    {
+     "text": "Been here forever",
+     "bad": true,
+     "why": "Write the day he came in."
+    },
+    {
+     "text": "Came at age 9 with his mother, on an immigrant visa, by his own account",
+     "bad": false,
+     "why": "It says who told you."
+    },
+    {
+     "text": "He’ll definitely get citizenship",
+     "bad": true,
+     "why": "That’s a promise, and it’s legal advice."
+    },
+    {
+     "text": "Mother has had no green card for years. Why: not known, will ask",
+     "bad": false,
+     "why": "The best line in the note."
+    },
+    {
+     "text": "One arrest, but it was dropped, so I left it out",
+     "bad": true,
+     "why": "It goes in. The attorney has to know."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "A relative abroad",
+   "prompt": "Put the steps of a family case in order.",
+   "points": 12,
+   "steps": [
+    "The citizen files Form I-130",
+    "USCIS approves the petition",
+    "The priority date becomes current",
+    "NVC collects the fees, the DS-260 and the papers",
+    "Doctor, and interview at the consulate",
+    "CBP lets them in, and they’re a resident"
+   ],
+   "why": "Petition, line, papers, interview, entry."
+  },
+  {
+   "type": "choose",
+   "title": "“Which visa should I get?”",
+   "prompt": "A caller asks: “My cousin got an H-1B. Should I get one, too?”",
+   "points": 12,
+   "options": [
+    {
+     "text": "“The attorney will tell you what fits. Let me take your details, and find you a time this week.”",
+     "best": true,
+     "feedback": "It’s honest, and something happens next."
+    },
+    {
+     "text": "“Yes, they’re good if you’ve got a degree.”",
+     "best": false,
+     "feedback": "That’s legal advice."
+    },
+    {
+     "text": "“I don’t know. Look it up online.”",
+     "best": false,
+     "feedback": "Now he’s alone with it, and with the scammers."
+    },
+    {
+     "text": "“H-1B is closed. Try the lottery.”",
+     "best": false,
+     "feedback": "That’s advice, and it’s out of date."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Calm her down",
+   "prompt": "Tess writes: “My visa expired yesterday!! Do I have to leave TONIGHT? I’m packing!!” Write back in 50 to 90 words. Don’t give advice. Ask for what you need, and say what happens next.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Calm and kind, and it says you’ve got her message",
+     "points": 5,
+     "keywords": [
+      "thank",
+      "hear",
+      "worried",
+      "sorry"
+     ]
+    },
+    {
+     "criterion": "Asks for the I-94 (and a photo of the visa or the passport)",
+     "points": 6,
+     "keywords": [
+      "i-94",
+      "i94"
+     ]
+    },
+    {
+     "criterion": "Says that the attorney will look at it, and when",
+     "points": 5,
+     "keywords": [
+      "attorney",
+      "today",
+      "by "
+     ]
+    },
+    {
+     "criterion": "Doesn’t tell her to stay or to go",
+     "points": 4,
+     "keywords": [
+      "attorney",
+      "until",
+      "before",
+      "please don"
+     ]
+    }
+   ],
+   "model": "Hi Tess, thanks for writing right away. I can hear how worried you are. The date on a visa and the date you can stay until are often two different dates, so the attorney needs to see both. Please send me a photo of your visa page, and your I-94. You can find it on CBP’s I-94 website, with your passport number. I’ll put them in front of the attorney this morning, and I’ll call you by noon. Please don’t change any plans until you’ve heard from her."
   }
  ],
  "lesson": "us-immigration-law-day-1",

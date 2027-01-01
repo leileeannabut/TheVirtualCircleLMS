@@ -1,136 +1,252 @@
 {
  "title": "Immigration Case Management",
- "skill": "Deadlines, audits, confidentiality and ethics",
- "minutes": 15,
- "brief": "You manage immigration case files for an attorney.",
+ "skill": "Deadlines, audits, confidentiality, and where your job stops",
+ "minutes": 35,
+ "brief": "You look after immigration case files for an attorney. Everybody here is made up.",
  "tasks": [
   {
    "type": "spot",
    "title": "Audit the file",
-   "prompt": "Today is 03/01/2026. Mark every issue to report.",
-   "points": 24,
+   "prompt": "Today is March 1, 2027. Mark every line that has to go in your report.",
+   "points": 14,
    "segments": [
     {
-     "text": "RFE received 01/20; response due 04/15; not started",
+     "text": "RFE, must be received by March 30. Landlord’s letter not here yet",
      "bad": true,
-     "why": "High risk: start now."
+     "why": "High. It’s under 30 days, and a page is missing."
     },
     {
-     "text": "Biometrics appointment 03/28, client confirmed",
+     "text": "Biometrics on March 28. The client’s confirmed, in writing",
      "bad": false,
      "why": "On track."
     },
     {
-     "text": "Passport expires 07/2026",
+     "text": "Passport ends in July 2027",
      "bad": true,
-     "why": "Flag for renewal."
+     "why": "Medium. Ask the client to start the renewal."
     },
     {
-     "text": "Marriage certificate translation missing",
+     "text": "Client mentioned a wedding in Lima in May. No travel paper in the file",
      "bad": true,
-     "why": "Needed evidence."
+     "why": "High. To the attorney before she books."
     },
     {
-     "text": "Case status checked 02/28 and logged",
+     "text": "Status checked February 27, with a picture",
      "bad": false,
      "why": "Up to date."
-    }
-   ]
-  },
-  {
-   "type": "sort",
-   "title": "Can a legal assistant do it?",
-   "prompt": "Sort each task.",
-   "points": 20,
-   "buckets": [
-    "Yes",
-    "No: attorney only"
-   ],
-   "items": [
-    {
-     "text": "Track deadlines and status",
-     "bucket": 0,
-     "why": "Case management."
     },
     {
-     "text": "Tell a client which visa to choose",
-     "bucket": 1,
-     "why": "Legal advice."
-    },
-    {
-     "text": "Prepare forms for attorney review",
-     "bucket": 0,
-     "why": "Under supervision."
-    },
-    {
-     "text": "Represent a client at an interview",
-     "bucket": 1,
-     "why": "Requires authorization."
-    },
-    {
-     "text": "Translate client communications if qualified and approved",
-     "bucket": 0,
-     "why": "With firm approval."
-    }
-   ]
-  },
-  {
-   "type": "order",
-   "title": "RFE response",
-   "prompt": "Put the steps in order.",
-   "points": 18,
-   "steps": [
-    "Calendar the RFE deadline the day it arrives",
-    "Send the attorney the RFE and the file",
-    "Request the evidence from the client with a deadline",
-    "Assemble the response for attorney review",
-    "File before the deadline and save proof of delivery"
-   ],
-   "why": "Calendar, consult, collect, assemble, file."
-  },
-  {
-   "type": "choose",
-   "title": "Confidentiality",
-   "prompt": "A client's employer calls asking whether the client's green card case has been approved.",
-   "points": 18,
-   "options": [
-    {
-     "text": "Say you can't share any client information without the client's authorization",
-     "best": true,
-     "feedback": "Confidentiality applies to everyone."
-    },
-    {
-     "text": "Share the status",
-     "best": false,
-     "feedback": "Breach."
-    },
-    {
-     "text": "Say \"it's looking good\"",
-     "best": false,
-     "feedback": "Still a disclosure."
-    },
-    {
-     "text": "Give the receipt number",
-     "best": false,
-     "feedback": "Confidential."
+     "text": "Marriage certificate in Spanish. Translation has no signature",
+     "bad": true,
+     "why": "The translator has to sign."
     }
    ]
   },
   {
    "type": "fields",
-   "title": "Status tools",
-   "prompt": "Type the USCIS website domain where forms and case status are found.",
-   "points": 20,
+   "title": "Work backward",
+   "prompt": "Fill in the dates from this letter. Use YYYY-MM-DD.",
+   "points": 16,
+   "source": {
+    "title": "The RFE, and the office rules",
+    "text": "Request for Evidence\nNotice date: February 2, 2027\nYour response must be received by: April 27, 2027\n\nOffice rules:\nSend it by courier 10 days before the last day\nThe attorney gets the full draft 14 days before you send it\nThe client’s date is 30 days after the notice date"
+   },
    "fields": [
     {
-     "label": "Website",
+     "label": "The last day USCIS can receive it",
+     "kind": "date",
      "accept": [
-      "uscis.gov",
-      "www.uscis.gov"
+      "2027-04-27"
      ],
-     "why": "The official source."
+     "why": "Copy it from the letter."
+    },
+    {
+     "label": "The day you send it",
+     "kind": "date",
+     "accept": [
+      "2027-04-17"
+     ],
+     "why": "10 days before April 27."
+    },
+    {
+     "label": "The day the attorney gets the full draft",
+     "kind": "date",
+     "accept": [
+      "2027-04-03"
+     ],
+     "why": "14 days before April 17."
+    },
+    {
+     "label": "The client’s date",
+     "kind": "date",
+     "accept": [
+      "2027-03-04"
+     ],
+     "why": "30 days after February 2."
     }
    ]
+  },
+  {
+   "type": "order",
+   "title": "An RFE arrives",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Put the “received by” date on the calendar",
+    "Get the letter and the file to the attorney, the same day",
+    "Send the client a short list, with an early date",
+    "Chase what hasn’t come, by phone",
+    "Put the answer together for the attorney to check",
+    "Send it by courier, with the RFE letter on top",
+    "Save the proof of delivery"
+   ],
+   "why": "The date and the attorney come first. The proof comes last."
+  },
+  {
+   "type": "sort",
+   "title": "Yours, or the attorney’s?",
+   "prompt": "Who does each of these?",
+   "points": 12,
+   "buckets": [
+    "Yours",
+    "The attorney’s"
+   ],
+   "items": [
+    {
+     "text": "Log what the case status page says",
+     "bucket": 0,
+     "why": "With the date and a picture."
+    },
+    {
+     "text": "Say if a client can travel",
+     "bucket": 1,
+     "why": "Always. Even if you’re nearly sure."
+    },
+    {
+     "text": "Fill in a form from the passport and the certificates",
+     "bucket": 0,
+     "why": "Then the attorney checks it."
+    },
+    {
+     "text": "Tell a client that an old arrest doesn’t matter",
+     "bucket": 1,
+     "why": "That’s advice, and it’s risky."
+    },
+    {
+     "text": "Book the interpreter, and send the papers two days before",
+     "bucket": 0,
+     "why": "That’s how a real yes happens."
+    },
+    {
+     "text": "Decide what to say about a wrong date on an old form",
+     "bucket": 1,
+     "why": "You find it. The attorney decides."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "How fast?",
+   "prompt": "Match what’s happened to what you do.",
+   "points": 14,
+   "pairs": [
+    {
+     "left": "A client’s at the gate, with a pending I-485",
+     "right": "Call the attorney now, and keep calling"
+    },
+    {
+     "left": "A client says that she’s lost her job",
+     "right": "Tell the attorney before you log off"
+    },
+    {
+     "left": "A client has a new phone number",
+     "right": "Update the board, and your weekly list"
+    },
+    {
+     "left": "A caller says he’s an officer, and wants an address",
+     "right": "Take a name, office and number, and get the attorney"
+    },
+    {
+     "left": "You sent a passport to the wrong person",
+     "right": "Tell the attorney in the first five minutes"
+    }
+   ],
+   "why": "Think: can it be undone? If it can’t, it’s now."
+  },
+  {
+   "type": "choose",
+   "title": "The boss on line two",
+   "prompt": "“We’re sponsoring her. Has she been approved?” It was approved last week. What do you say?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“I can’t discuss whether anybody’s a client. May I take your name and number? The right person will call you.”",
+     "best": true,
+     "feedback": "It’s kind, it gives nothing away, and somebody calls back."
+    },
+    {
+     "text": "“Yes! Last week!”",
+     "best": false,
+     "feedback": "Maybe he’s allowed to know. You haven’t checked."
+    },
+    {
+     "text": "“I can’t talk about her case.”",
+     "best": false,
+     "feedback": "Now he knows that there is one."
+    },
+    {
+     "text": "“Ask her yourself.”",
+     "best": false,
+     "feedback": "It’s rude, and it tells him that there’s something to ask."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Can I go?",
+   "prompt": "Lena’s I-485 is pending. She writes: “Hi! Can I go on the 12th? It’s only for a week 😊” Write back in 40 to 80 words. You don’t know what she means, and it might be a trip.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Asks what she means: go where",
+     "points": 7,
+     "keywords": [
+      "where",
+      "which",
+      "what do you mean",
+      "a trip"
+     ]
+    },
+    {
+     "criterion": "Asks her not to book or leave yet",
+     "points": 5,
+     "keywords": [
+      "book",
+      "please don",
+      "yet",
+      "wait"
+     ]
+    },
+    {
+     "criterion": "Says that the attorney will answer, and when",
+     "points": 5,
+     "keywords": [
+      "attorney",
+      "today",
+      "by "
+     ]
+    },
+    {
+     "criterion": "Doesn’t say yes or no",
+     "points": 3,
+     "keywords": [
+      "attorney",
+      "question",
+      "hear from"
+     ]
+    }
+   ],
+   "model": "Hi Lena, thanks for asking first! So that I get this right, where would you be going on the 12th? If it’s a trip, please don’t book anything yet, and don’t leave, even for a week. That’s a question for the attorney, because your case is still open. Send me the place and the dates, and I’ll put it in front of her this morning. You’ll hear from us by 3:00 PM today."
   }
  ],
  "lesson": "us-immigration-law-day-5",

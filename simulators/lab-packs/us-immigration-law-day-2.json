@@ -1,14 +1,14 @@
 {
  "title": "Green Card Packet",
- "skill": "Visa types, adjustment of status, inadmissibility and the I-864",
- "minutes": 15,
- "brief": "You're an immigration legal assistant preparing a family-based adjustment packet. The attorney confirms every form and requirement.",
+ "skill": "Risky plans, packets, translations, the I-864 sum and the K-1 clock",
+ "minutes": 35,
+ "brief": "You’re an immigration legal assistant preparing family cases. Everybody here is made up. The attorney confirms every form and requirement.",
  "tasks": [
   {
    "type": "match",
-   "title": "Forms",
-   "prompt": "Match each form.",
-   "points": 22,
+   "title": "Which form is it?",
+   "prompt": "Match each form to its job in a family case.",
+   "points": 12,
    "pairs": [
     {
      "left": "I-130",
@@ -36,88 +36,148 @@
   {
    "type": "spot",
    "title": "Check the packet",
-   "prompt": "Mark every problem before the attorney's review.",
-   "points": 22,
+   "prompt": "Mark every problem before it goes to the attorney.",
+   "points": 14,
    "segments": [
     {
-     "text": "I-485 downloaded from a third-party website last year",
+     "text": "I-485 from a folder called “forms 2024”",
      "bad": true,
-     "why": "Use the current edition from uscis.gov."
+     "why": "Use the edition on uscis.gov today."
     },
     {
-     "text": "Marriage certificate copy included",
+     "text": "Marriage certificate, civil copy",
      "bad": false,
-     "why": "Required evidence."
+     "why": "Right."
     },
     {
-     "text": "I-864 with the sponsor's most recent tax return",
-     "bad": false,
-     "why": "Correct."
-    },
-    {
-     "text": "Birth certificate in Spanish, no translation",
+     "text": "Birth certificate in Spanish, with a note: “I can translate if needed”",
      "bad": true,
-     "why": "Foreign documents need a certified English translation."
+     "why": "It needs a full translation and a signed statement."
     },
     {
-     "text": "I-94 record printed",
+     "text": "I-94, printed from CBP’s site",
      "bad": false,
-     "why": "Shows lawful entry."
-    }
-   ]
-  },
-  {
-   "type": "sort",
-   "title": "Immigrant or nonimmigrant?",
-   "prompt": "Sort each visa.",
-   "points": 18,
-   "buckets": [
-    "Nonimmigrant",
-    "Immigrant"
-   ],
-   "items": [
-    {
-     "text": "J-1 exchange visitor",
-     "bucket": 0,
-     "why": "Temporary."
+     "why": "It shows how and when she came in."
     },
     {
-     "text": "L-1 intracompany transferee",
-     "bucket": 0,
-     "why": "Temporary."
+     "text": "I-693 envelope, opened and scanned",
+     "bad": true,
+     "why": "It has to stay sealed."
     },
     {
-     "text": "IR-1 spouse of a U.S. citizen",
-     "bucket": 1,
-     "why": "Permanent."
-    },
-    {
-     "text": "O-1 extraordinary ability",
-     "bucket": 0,
-     "why": "Temporary."
+     "text": "A personal check, clipped to the front",
+     "bad": true,
+     "why": "USCIS doesn’t take most checks now. Use the card or bank form."
     }
    ]
   },
   {
    "type": "order",
-   "title": "Packet assembly",
-   "prompt": "Put the steps in order.",
-   "points": 18,
+   "title": "Build it in order",
+   "prompt": "Put the packet steps in order.",
+   "points": 12,
    "steps": [
-    "Collect client documents and translations",
-    "Download current forms from uscis.gov",
-    "Prepare forms for attorney review",
-    "Assemble evidence with an exhibit index and cover letter",
-    "Attorney reviews; client signs",
-    "File and save the receipt notices"
+    "Ask for the certificates, and book the doctor",
+    "Get the current forms from uscis.gov",
+    "Fill them in from the papers, and not from memory",
+    "Put in tabs, and write the index",
+    "The attorney reviews it, and then the client signs",
+    "Check the fee, the edition and the address again on the day",
+    "Send it, and put the receipt date on the calendar"
    ],
-   "why": "Collect, prepare, review, file, track."
+   "why": "The slow papers come first. The last check is on the last day."
+  },
+  {
+   "type": "fields",
+   "title": "Is it enough?",
+   "prompt": "Use the 2026 line: $27,050 for 2 people, and $7,100 for each one more. Numbers only.",
+   "points": 16,
+   "source": {
+    "title": "The sponsor",
+    "text": "Tom is a citizen, in Texas.\nHe has two children at home.\nHe’s sponsoring his wife, Mei.\nHe earns $37,500 a year.\nNobody else in the house works."
+   },
+   "fields": [
+    {
+     "label": "How many people are in the household?",
+     "kind": "number",
+     "accept": [
+      "4"
+     ],
+     "why": "Tom, two children, and Mei."
+    },
+    {
+     "label": "What’s the line for them? ($)",
+     "kind": "money",
+     "accept": [
+      "41250"
+     ],
+     "why": "$27,050 + $7,100 + $7,100."
+    },
+    {
+     "label": "How much is he short? ($)",
+     "kind": "money",
+     "accept": [
+      "3750"
+     ],
+     "why": "$41,250 − $37,500."
+    },
+    {
+     "label": "Savings needed for a citizen’s wife, at three times ($)",
+     "kind": "money",
+     "accept": [
+      "11250"
+     ],
+     "why": "$3,750 × 3."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Everybody, or only some?",
+   "prompt": "Does this go in every I-485 packet of this kind, or only if it applies?",
+   "points": 14,
+   "buckets": [
+    "Always",
+    "Only if it applies"
+   ],
+   "items": [
+    {
+     "text": "Birth certificate, and its translation",
+     "bucket": 0,
+     "why": "Always."
+    },
+    {
+     "text": "Court papers for an arrest",
+     "bucket": 1,
+     "why": "Only if there was one. So ask."
+    },
+    {
+     "text": "Two photos",
+     "bucket": 0,
+     "why": "Always."
+    },
+    {
+     "text": "Proof about the two-year rule",
+     "bucket": 1,
+     "why": "Only for people who’ve had a J visa."
+    },
+    {
+     "text": "The I-94, or other proof of how they came in",
+     "bucket": 0,
+     "why": "Always, when there is one."
+    },
+    {
+     "text": "Form I-601",
+     "bucket": 1,
+     "why": "Only if something needs forgiving."
+    }
+   ]
   },
   {
    "type": "choose",
    "title": "A possible inadmissibility issue",
    "prompt": "During intake, the client mentions a past overstay and an arrest years ago.",
-   "points": 18,
+   "points": 12,
    "options": [
     {
      "text": "Record the facts accurately and flag them to the attorney right away",
@@ -140,6 +200,51 @@
      "feedback": "Also legal judgment."
     }
    ]
+  },
+  {
+   "type": "write",
+   "title": "The K-1 clock",
+   "prompt": "Her I-94 says: admitted March 1, 2027, until May 29, 2027. The wedding’s on Saturday, June 5. Write to the attorney in 50 to 90 words: the dates, the problem, the paper, and what you’re asking.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "The day she came in, and the last day",
+     "points": 6,
+     "keywords": [
+      "march 1",
+      "may 29"
+     ]
+    },
+    {
+     "criterion": "The wedding, and that it’s too late",
+     "points": 6,
+     "keywords": [
+      "june 5",
+      "after",
+      "late"
+     ]
+    },
+    {
+     "criterion": "Says where it comes from (the I-94)",
+     "points": 4,
+     "keywords": [
+      "i-94",
+      "i94",
+      "attached"
+     ]
+    },
+    {
+     "criterion": "Asks for one clear thing",
+     "points": 4,
+     "keywords": [
+      "could you",
+      "can you",
+      "call them",
+      "today"
+     ]
+    }
+   ],
+   "model": "Hi Ms. Amara, this one’s urgent. Dana’s I-94 says that she came in on March 1, 2027, on her K-1, and that she can stay until May 29. The wedding is booked for Saturday, June 5. That’s seven days after her last day. The I-94 is attached. I haven’t said anything to them about it yet. Could you call them today? They’re both free after 2:00 PM, Houston time. I’ve put May 29 on the calendar, with warnings."
   }
  ],
  "lesson": "us-immigration-law-day-2",
