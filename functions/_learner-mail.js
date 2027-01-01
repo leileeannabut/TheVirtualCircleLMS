@@ -355,9 +355,9 @@ ${(c.after || []).map(p).join('')}${p(sign)}
 // Sample data for the admin's test email (nothing is read from or written to anyone's record).
 export const SAMPLE = {
     welcome: { username: 'your_username' },
-    inactive: { step: 1, last: { title: 'Case Management Training Day 2', suite: 'Case Management Suite' } },
+    inactive: { step: 1, last: { title: 'Case Management Training Part 2: Checking the File', suite: 'Case Management Suite' } },
     weekly: { range: 'Dec 7 to Dec 13', lessons: 3, tools: 1, handedIn: 2, scores: [{ title: 'Client Intake Quiz', score: 90 }, { title: 'Case Notes Activity', score: 85 }],
-        certificates: [], next: { title: 'Case Management Training Day 3', suite: 'Case Management Suite' } },
+        certificates: [], next: { title: 'Case Management Training Part 3: Uninsured & Underinsured Claims', suite: 'Case Management Suite' } },
     milestone: { suites: [{ suite: 'Case Management Suite', code: 'TVC-ABCD-2345' }], grades: [{ title: 'Client Intake Quiz', score: 90 }, { title: 'Case Notes Activity', score: 85 }], certs: [] },
     announce: { text: 'New practice activities are now open in the Case Management Suite. Sign in to try them this week.' }
 };

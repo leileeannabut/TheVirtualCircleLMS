@@ -150,7 +150,7 @@ function traineeHTML() {
        ${D.rootUrl ? `<a class="drv-btn" href="${esc(D.rootUrl)}" target="_blank" rel="noopener noreferrer">Open in Drive ↗</a>` : ''}
        <button type="button" class="drv-btn" onclick="PortalDrive.disconnect()">Disconnect</button>`;
     return `<div class="drv-cardw">
-      <div class="drv-head"><div><div class="drv-eyebrow">Day 1 · File management</div><h3>📂 My Backup Drive</h3></div></div>
+      <div class="drv-head"><div><div class="drv-eyebrow">Part 1 · File management</div><h3>📂 My Backup Drive</h3></div></div>
       <div class="drv-body">${D && D.configured ? steps() : ''}${body}${err ? `<div class="drv-bad">${esc(err)}</div>` : ''}</div>
       ${foot ? `<div class="drv-foot">${foot}</div>` : ''}
     </div>`;

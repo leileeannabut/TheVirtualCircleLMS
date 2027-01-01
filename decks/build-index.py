@@ -32,7 +32,7 @@ TRACKS = {
 # 🆓 Whole Suites that are free: every lesson in them is free (open to every signed-in subscriber). Keep in step with
 # functions/_paywall.js FREE_TRACKS and programs.html FREE_TRACKS.
 FREE_TRACKS = ['VA FOUNDATIONS', 'FREE UPSKILL PROGRAMS']
-# 📚 The teaching order inside a Suite: by title (Day 2 before Day 10), except these, whose titles don't sort the way they are taught.
+# 📚 The teaching order inside a Suite: by title (Part 2 before Part 10), except these, whose titles don't sort the way they are taught.
 TEACH = [
     # the Legal VA Foundational Suite: one story, from the first night to the courthouse
     ['keyboard-shortcuts', 'virtual-assistant-essentials',

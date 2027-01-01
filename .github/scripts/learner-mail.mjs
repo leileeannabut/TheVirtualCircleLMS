@@ -154,7 +154,7 @@ check(n('newbie', 'followup-1') === 1 && got('shared1@example.com', 'followup-1'
 r = await run(at(0, 10));
 const ina1 = got(to('ina'), 'learner-inactive');
 check(r.status === 'ok' && ina1.length === 1 && n('ivy', 'learner-inactive') === 1 && got('shared2@example.com', 'learner-inactive').length === 1, 'a learner with no activity for 7 days gets "pick up where you left off"');
-check(/^Ina, pick up where you left off$/.test(ina1[0].Subject) && /Case Management Training Day 2/.test(ina1[0].TextBody) && /Case Management Suite/.test(ina1[0].TextBody) && /programs\.html/.test(ina1[0].TextBody),
+check(/^Ina, pick up where you left off$/.test(ina1[0].Subject) && /Case Management Training Part 2/.test(ina1[0].TextBody) && /Case Management Suite/.test(ina1[0].TextBody) && /programs\.html/.test(ina1[0].TextBody),
     'it names their last lesson and its Suite, with a button to the course menu');
 check(/api\/unsubscribe\?u=ina&(amp;)?k=inactive&(amp;)?t=/.test(ina1[0].HtmlBody) && /k=all/.test(ina1[0].HtmlBody) && ina1[0].Headers && /k=all/.test(ina1[0].Headers[0].Value), 'it carries an unsubscribe link for the kind and for all, and the one-click header');
 check(NEVER.every((x) => outbox.filter((m) => m.To === to(x) && /^learner/.test(m.Tag)).length === 0), 'never to an admin, a trainer, a suspended or pending account, one with no password of its own or no address');
@@ -263,7 +263,7 @@ check(n('wes', 'learner-weekly') === 0, 'not on Monday before 9 AM Manila');
 r = await run(at(W));
 const wesM = got(to('wes'), 'learner-weekly');
 check(wesM.length === 1 && /your week in training/.test(wesM[0].Subject) && /Lessons opened: 2/.test(wesM[0].TextBody) && /Work handed in: 1/.test(wesM[0].TextBody)
-    && /Scores released: 2 \(average 85%\)/.test(wesM[0].TextBody) && /Next up: Case Management Training Day 3 in the Case Management Suite/.test(wesM[0].TextBody),
+    && /Scores released: 2 \(average 85%\)/.test(wesM[0].TextBody) && /Next up: Case Management Training Part 3: Uninsured & Underinsured Claims in the Case Management Suite/.test(wesM[0].TextBody),
     'Monday 10 AM Manila: lessons opened, work handed in, scores released and the next lesson to open');
 check(n('una', 'learner-weekly') === 1, 'someone who turned only the reminder off still gets the summary');
 check(n('quiet') === 0 && n('ina', 'learner-weekly') === 0, 'nothing to report this week: no email');

@@ -561,7 +561,7 @@ function convention(t) {
 }
 const hintText = (t) => trainee()
     ? 'Reminder: ' + convention(t) + (t.dir === 'providers' ? ' · NPIM: the doctor\'s name after the provider' : '') + ' · your file name is graded (attention to detail)'
-    : (customName(t) ? 'Your own name · the model name is ' + fileName(t) : 'The model naming (18-Day guide) · type to change it');
+    : (customName(t) ? 'Your own name · the model name is ' + fileName(t) : 'The model naming · type to change it');
 // ✔ the name the trainee gave the file, against the convention: the dashes, spacing and letter case aside, and
 // today's date as mm.dd.yyyy or mm.dd.yy.
 function nameMatches(t, given) {

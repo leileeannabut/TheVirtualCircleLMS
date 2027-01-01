@@ -445,7 +445,7 @@ export async function onRequestPost({ request, env }) {
             // A filed document, kept in its folder on the backup drive too. The course's own folder id decides where.
             const folder = DRIVE_HOMES[String(b.docFolder || '')] || String(b.folder || '');
             if (!FOLDER_STANDARD.includes(folder)) return json({ error: `"${b.docFolder || b.folder}" has no folder in the firm's structure.` }, 400);
-            if (!rec.folders || !rec.folders[folder]) return json({ error: 'That folder isn\'t in your Drive yet. Run the Day 1 setup first.' }, 400);
+            if (!rec.folders || !rec.folders[folder]) return json({ error: 'That folder isn\'t in your Drive yet. Run the folder setup first.' }, 400);
             const name = String(b.name || '').slice(0, 200);
             if (!name || /[^A-Za-z0-9._-]/.test(name)) return json({ error: 'The file name may hold only letters, digits and - _ .' }, 400);
             let bytes;
