@@ -341,13 +341,18 @@ Domains & Routes → Add → Custom domain** (e.g. `bootcamp.yourdomain.com`). D
      ```bash
      TVC_APP_HOST=thevirtualcirclelms.YOUR-SUBDOMAIN.workers.dev \
      TVC_KEYSTORE=/path/tvc-upload.jks TVC_KEYSTORE_PASSWORD=… TVC_KEY_ALIAS=tvc TVC_KEY_PASSWORD=… \
-     gradle assembleRelease bundleRelease
+     gradle assembleTraineeRelease bundleTraineeRelease
      ```
-     The APK is in `app/build/outputs/apk/release/`, the Play bundle (`.aab`) in `app/build/outputs/bundle/release/`.
+     The APK is in `app/build/outputs/apk/trainee/release/`, the Play bundle (`.aab`) in `app/build/outputs/bundle/traineeRelease/`.
   4. Direct download: copy the APK to `downloads/VA-Bootcamp.apk`, commit, push. The site then offers it to Android visitors.
   5. Google Play: US$25 one-time developer account; upload the `.aab`; new personal accounts must run a closed test
      (12 testers, 14 days) first. After Play signs the app, copy Play Console → **App signing → SHA-256** into the Hub's
      variable `APP_SHA256` (otherwise the Play version shows a browser bar).
+- **The owner's app, VC Monitor (administrators only):** the same project builds a second app that opens `/monitor.html`.
+  It has its own signing key: put that key's SHA-256 in `assetlinks.json.js` → `MONITOR_KEY`, then build with
+  `gradle assembleOwnerRelease` and the same variables, pointing at that key. Send the APK to administrators yourself;
+  don't put it in `downloads/`. With `ADMIN_DOOR` set, open your door address in Chrome on the phone and sign in there
+  first: the app uses Chrome's sign-in.
 
 ---
 

@@ -4,12 +4,13 @@
 // The portal's host name is required at build time (no default, so an app is never built for the wrong site):
 //   TVC_APP_HOST=portal.example.com   (or: gradle -PappHost=portal.example.com ...)
 // Signing: pass the keystore through environment variables (never commit it):
-//   TVC_KEYSTORE=/path/tvc-upload.jks TVC_KEYSTORE_PASSWORD=... TVC_KEY_ALIAS=tvc TVC_KEY_PASSWORD=... gradle assembleRelease bundleRelease
+//   TVC_KEYSTORE=/path/tvc-upload.jks TVC_KEYSTORE_PASSWORD=... TVC_KEY_ALIAS=tvc TVC_KEY_PASSWORD=... gradle assembleTraineeRelease bundleTraineeRelease
+//   (the owner's Monitor app: gradle assembleOwnerRelease, signed with its own key)
 plugins { id 'com.android.application' }
 
 def host = (project.findProperty('appHost') ?: System.getenv('TVC_APP_HOST') ?: '').trim()
 if (!(host ==~ /^[a-z0-9.-]+\.[a-z]{2,}$/)) throw new GradleException('Set the portal host: TVC_APP_HOST=portal.example.com (or -PappHost=...)')
-def launchUrl = 'https://' + host + '/programs.html?source=app'
+def site = 'https://' + host
 
 android {
     namespace 'com.thevirtualcircle.vabootcamp'
@@ -20,11 +21,27 @@ android {
         targetSdk 35
         versionCode 1
         versionName '1.0.0'
-        manifestPlaceholders = [hostName: host, launchUrl: launchUrl]
-        resValue 'string', 'app_name', 'VA Bootcamp'
+        manifestPlaceholders = [hostName: host, launchUrl: site + '/programs.html?source=app']
         resValue 'color', 'brand', '#0F1B4D'
         resValue 'color', 'splash_bg', '#0A1124'
         resValue 'string', 'asset_statements', '[{ \\"relation\\": [\\"delegate_permission/common.handle_all_urls\\"], \\"target\\": { \\"namespace\\": \\"web\\", \\"site\\": \\"https://' + host + '\\" } }]'
+    }
+    // Two apps from one project: the trainees' app, and the owner's Monitor, which opens /monitor.html (administrators only).
+    flavorDimensions 'who'
+    productFlavors {
+        trainee {
+            dimension 'who'
+            resValue 'string', 'app_name', 'VA Bootcamp'
+        }
+        owner {
+            dimension 'who'
+            applicationId 'com.thevirtualcircle.monitor'
+            manifestPlaceholders = [launchUrl: site + '/monitor.html?source=app']
+            resValue 'string', 'app_name', 'VC Monitor'
+            resValue 'string', 'url_live', site + '/live.html?source=app'
+            resValue 'string', 'url_chat', site + '/chat-inbox.html?source=app'
+            resValue 'string', 'url_visitors', site + '/visitors.html?source=app'
+        }
     }
     signingConfigs {
         release {

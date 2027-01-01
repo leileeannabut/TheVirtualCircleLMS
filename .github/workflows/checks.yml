@@ -310,6 +310,10 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
         run: node --no-warnings .github/scripts/online-now.cjs
+      - name: Monitor page (the owner's Android app opens it)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node --no-warnings .github/scripts/monitor-page.cjs
       - name: Medical Records Requests (a produced request is a real records document and itemized bill, a PDF named the firm's way, filed into the case the trainee came from)
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules

@@ -9,7 +9,7 @@ import { ticketSession } from './api/ticket-login.js';
 // The admin pages: only a signed-in Admin gets them. Everyone else (a trainee, a visitor) receives none of the page: they are sent to
 // the admin sign-in, or, once ADMIN_DOOR is set and their browser has not come through the door, get the answer for a page that does
 // not exist (_utils.js). (handover: the internal handover notes, which name the Master Account and the admin sign-in.)
-const ADMIN_PAGES = [/^\/(core|live|facilitated|attendance|progress|referrals|chat-inbox|feedback-admin|system|growth|visitors|community-admin|handover)(\.html)?\/?$/i,   // (growth: the Growth suite, its APIs the Master Account's only)
+const ADMIN_PAGES = [/^\/(core|live|monitor|facilitated|attendance|progress|referrals|chat-inbox|feedback-admin|system|growth|visitors|community-admin|handover)(\.html)?\/?$/i,   // (growth: the Growth suite, its APIs the Master Account's only)
     // Trainer material (model answers, finished examples): trainers only. Trainees get only what they work from.
     /^\/simulators\/drafting\/trainers\//i,
     // The attendance Google Sheet's Apps Script (attendance.html's 📋 Copy the sheet script): for the trainers who set the sheet up.
@@ -180,7 +180,8 @@ async function gate(context) {
         }
         // (🚪 with the door set and no door cookie, an admin page looks like no page at all: it does not point at the sign-in)
         if (!(await doorOpen(request, env))) return missingPage(request, env);
-        return new Response(null, { status: 302, headers: { Location: '/admin-login.html', 'Cache-Control': 'no-store' } });
+        // (the owner's app opens on the Monitor: signing in goes back to it)
+        return new Response(null, { status: 302, headers: { Location: '/admin-login.html' + (/^\/monitor/i.test(path) ? '?next=/monitor.html' : ''), 'Cache-Control': 'no-store' } });
     }
     if (!PROTECTED.some((re) => re.test(path))) return next();
     // A course opened a simulator with a signed ticket (?ticket=, its js/tvc-tool-links.js): sign the trainee in from it (the same session

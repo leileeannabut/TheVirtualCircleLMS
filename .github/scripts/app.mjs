@@ -1,7 +1,7 @@
 // The installable app: manifest, icons, service worker, Android asset links, and every page wired to them.
 import { readFileSync, existsSync } from 'node:fs';
 import { execSync } from 'node:child_process';
-import { onRequestGet, fingerprints, PACKAGE, UPLOAD_KEY } from '../../functions/.well-known/assetlinks.json.js';
+import { onRequestGet, fingerprints, PACKAGE, UPLOAD_KEY, MONITOR, MONITOR_KEY } from '../../functions/.well-known/assetlinks.json.js';
 let bad = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) bad++; };
 
 const man = JSON.parse(readFileSync('manifest.webmanifest', 'utf8'));
@@ -24,6 +24,7 @@ const play = 'AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF:
 ok(fingerprints({ APP_SHA256: play.toLowerCase() + ', junk' }).join() === [UPLOAD_KEY, play].join(), 'APP_SHA256 adds the Play key and ignores junk');
 const gradle = readFileSync('apps/android/app/build.gradle', 'utf8');
 ok(gradle.includes("applicationId '" + PACKAGE + "'"), 'the Android app id matches assetlinks');
+ok(body[1].target.package_name === MONITOR && body[1].target.sha256_cert_fingerprints.join() === MONITOR_KEY && gradle.includes("applicationId '" + MONITOR + "'"), 'assetlinks names the owner\'s Monitor app too, with its own key');
 ok(!/storePassword\s+'/.test(gradle), 'no keystore password is written in the Android build');
 
 console.log(bad ? `\n${bad} failed` : '\nall passed'); process.exit(bad ? 1 : 0);

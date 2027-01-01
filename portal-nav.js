@@ -171,11 +171,12 @@ const PortalNav = {
     moreHtml(active) {
         const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
         const item = (id, href, icon, label, title) => `<a href="${href}"${active === id ? ' class="on" aria-current="page"' : ''} title="${esc(title)}">${PortalNav.icon(icon)}${label}</a>`;
-        const moreOn = active === 'decks' || active === 'referrals' || active === 'growth' || active === 'visitors' || active === 'chat' || active === 'live';
+        const moreOn = active === 'decks' || active === 'referrals' || active === 'growth' || active === 'visitors' || active === 'chat' || active === 'live' || active === 'monitor';
         const master = PortalNav.isMasterView();
         return `<button type="button" class="pn-pill pn-more${moreOn ? ' on' : ''}" aria-haspopup="true" aria-expanded="false" onclick="PortalNav.toggleMenu(this, event)" title="Members, Member Monitoring, Chat Inbox, Training Decks and more">More${PortalNav.icon('chevron-down', 'tvc-ico pn-caret')}</button>`
             + `<div class="pn-menu">`
             + item('access', '/core.html#members', 'users', 'Members', 'Log-ins, accounts, what each member can open, and grades')
+            + item('monitor', '/monitor.html', 'chart', 'Monitor', 'Today on one screen: who is online, chats, sign-ups and visitors')
             + item('live', '/live.html', 'eye', 'Member Monitoring', 'Who is online, and what each trainee did')
             + item('chat', '/chat-inbox.html', 'message', 'Chat Inbox', 'Trainees and visitors who asked for a person')
             + (master ? item('visitors', '/visitors.html', 'chart', 'Visitors & Leads', 'How many people open each page, and who left their email (Master Account)')
@@ -282,7 +283,7 @@ window.addEventListener('scroll', () => PortalNav.closeMenus(), true);
 // floating one is added. The Checks workflow also fails any page without one. The sign-in
 // and registration pages have their own "← Go to Main Portal" (.back-link), so they get none.
 (function () {
-    const PARENT = { '/core.html': '/programs.html', '/progress.html': '/core.html', '/live.html': '/core.html', '/registration.html': '/index.html?stay=1', '/blueprint.html': '/index.html?stay=1', '/orientation.html': '/index.html?stay=1', '/referrals.html': '/core.html', '/facilitated.html': '/core.html', '/attendance.html': '/core.html', '/growth.html': '/core.html' };
+    const PARENT = { '/core.html': '/programs.html', '/progress.html': '/core.html', '/live.html': '/core.html', '/monitor.html': '/core.html', '/registration.html': '/index.html?stay=1', '/blueprint.html': '/index.html?stay=1', '/orientation.html': '/index.html?stay=1', '/referrals.html': '/core.html', '/facilitated.html': '/core.html', '/attendance.html': '/core.html', '/growth.html': '/core.html' };
     function ensureBack() {
         // Cloudflare serves pages without ".html" too (/, /index, /programs): the main page never gets one.
         const path = location.pathname.replace(/\/$/, '/index.html').replace(/^(\/[^.]*[^/.])$/, '$1.html');
@@ -348,27 +349,4 @@ window.addEventListener('scroll', () => PortalNav.closeMenus(), true);
         document.body.appendChild(f);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addFooter); else addFooter();
-})();
-// The standard Virtual Circle logo leads each page's hero card instead of sitting in the top bar (theme.css .tvc-hero-logo).
-// The first hero on the page gets it: a simulator's or a Portal page's .sim-hero, or the Blueprint's .or-head. A
-// page with no hero card (Virtual Circle Training Hub, the dashboard) keeps the logo in its top bar. body.tvc-logo-in-hero tells
-// theme.css to take the logo out of the bar. Run again when a page draws its hero after load.
-(function () {
-    function heroLogo() { return;   // no logo on this platform
-
-        if (PortalNav.embedded()) return;
-        const hero = document.querySelector('.sim-hero, .or-head');
-        if (!hero || hero.querySelector(':scope > .tvc-hero-logo')) return;
-        const img = document.createElement('img');
-        img.className = 'tvc-hero-logo'; img.src = '/tvc-logo-dark.svg'; img.alt = 'The Virtual Circle'; img.width = 646; img.height = 397;   // the logo made for dark backgrounds: white outline and wordmark
-        hero.insertBefore(img, hero.firstChild);
-        hero.classList.add('has-tvc-logo');
-        document.body.classList.add('tvc-logo-in-hero');
-        // a narrow hero (a simulator's side panel, 264px): the logo above the text, not beside it squeezing the text to a sliver
-        const fit = () => hero.classList.toggle('tvc-logo-stack', hero.getBoundingClientRect().width < 560);
-        fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(hero); else window.addEventListener('resize', fit);
-    }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', heroLogo); else heroLogo();
-    window.addEventListener('load', heroLogo);
-    PortalNav.heroLogo = heroLogo;
 })();

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monitor — The Virtual Circle VA Bootcamp</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/simulators/sim.css">
+<!-- Admin: today on one phone screen, each number a press away from its full page. It is what the owner's Android app opens
+     (apps/android, the "owner" build). It only reads what the other admin pages read: /api/trainee-live, /api/chat?view=waiting,
+     /api/live?pending=1 and, for the Master Account, /api/visits and /api/journey. -->
+<style>
+    .mo-wrap { max-width: 860px; margin: 0 auto; padding: 14px 14px 40px; }
+    .mo-head { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; margin: 6px 2px 14px; }
+    .mo-head h1 { margin: 0; font-size: 30px; font-weight: 900; color: #0f1b4d; } .mo-head p { margin: 0; font-size: 15px; font-weight: 700; color: #334155; }
+    .mo-btn { font: inherit; font-size: 16px; font-weight: 800; min-height: 46px; padding: 8px 18px; border-radius: 12px; border: 0; background: #f5b81c; color: #0a1124; cursor: pointer; }
+    .mo-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .mo-tiles a { display: block; background: #fff; color: #1e293b; border-radius: 16px; padding: 14px 16px; text-decoration: none; font-size: 15px; font-weight: 800; line-height: 1.3; border: 3px solid transparent; }
+    .mo-tiles b { display: block; font-family: 'Outfit', sans-serif; font-size: 38px; font-weight: 900; line-height: 1.1; color: #0f1b4d; font-variant-numeric: tabular-nums; } .mo-tiles small { display: block; font-size: 14px; font-weight: 700; color: #475569; margin-top: 2px; }
+    .mo-tiles a.act { border-color: #f5b81c; background: #fffbeb; }
+    .mo-card { background: #fff; color: #1e293b; border-radius: 16px; padding: 16px; margin-bottom: 14px; } .mo-card h2 { margin: 0 0 8px; font-size: 21px; font-weight: 900; color: #0f1b4d; }
+    .mo-list { list-style: none; margin: 0; padding: 0; } .mo-list li { padding: 10px 0; border-top: 1px solid #e2e8f0; font-size: 16px; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; } .mo-list li:first-child { border-top: 0; } .mo-list b { font-weight: 800; color: #0f1b4d; } .mo-list span { display: block; color: #475569; font-size: 15px; }
+    .mo-card > a { display: inline-block; margin-top: 10px; font-size: 16px; font-weight: 800; color: #1d3fa8; padding: 8px 0; }
+</style>
+<script src="/admin-session.js"></script>
+<script src="/portal-nav.js"></script>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/control-room.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0f1b4d">
+<link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png">
+<script src="/pwa.js" defer></script>
+</head>
+<body class="cr-page">
+<script>
+    // Admins only (the API checks the session too). Anyone else goes to admin sign-in.
+    (function () {
+        try {
+            const raw = sessionStorage.getItem('TVC_SESSION_V1') || localStorage.getItem('TVC_SESSION_V1');
+            const s = raw && raw !== 'null' ? JSON.parse(raw) : null;
+            if (!s || s.userType !== 'Admin') window.location.replace('/admin-login.html?next=/monitor.html');
+        } catch (e) { window.location.replace('/admin-login.html?next=/monitor.html'); }
+    })();
+</script>
+<div class="sim-top">
+    <a class="sim-brand" href="/core.html"><span>The Virtual Circle VA Bootcamp<small>Monitor</small></span></a>
+    <div class="sim-nav">
+        <script>document.write(PortalNav.adminHtml('monitor', { back: '/core.html#master' }));</script>
+    </div>
+</div>
+<main class="mo-wrap">
+    <div class="mo-head"><div><h1>Today</h1><p id="mo-at" role="status">Loading…</p></div><button type="button" class="mo-btn" id="mo-go">Refresh</button></div>
+    <div class="mo-tiles" id="mo-tiles"></div>
+    <section class="mo-card"><h2>Online Now</h2><ul class="mo-list" id="mo-on"><li>Loading…</li></ul><a href="/live.html">Open Member Monitoring</a></section>
+    <section class="mo-card" id="mo-stop" hidden><h2>What Is Stopping Visitors</h2><ul class="mo-list" id="mo-why"></ul><a href="/visitors.html">Open Visitors &amp; Leads</a></section>
+    <section class="mo-card"><h2>Newest Trainees</h2><ul class="mo-list" id="mo-new"><li>Loading…</li></ul><a href="/core.html#members">Open Members</a></section>
+</main>
+<script src="/app.js"></script>
+<script src="/portal.js?v=20261218"></script>
+<script>
+(function () {
+const $ = (id) => document.getElementById(id), esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const master = PortalNav.isMasterView(), num = (n) => Number(n || 0).toLocaleString('en-US');
+const ago = (iso) => { const s = Math.max(0, (Date.now() - Date.parse(iso)) / 1000); return !iso ? 'never' : s < 60 ? 'just now' : s < 3600 ? Math.floor(s / 60) + ' min ago' : s < 86400 ? Math.floor(s / 3600) + ' h ago' : Math.floor(s / 86400) + ' days ago'; };
+let out = false, busy = false, why = null, whyAt = 0;
+// one part that fails says so in its own place; the rest still shows
+async function get(url, again) {
+    try {
+        const r = await fetch(url, { credentials: 'include', cache: 'no-store' });
+        if (r.status === 401 && !again) { await new Promise((w) => setTimeout(w, 800)); return get(url, true); }   // (one slip is not a sign-out)
+        if (r.status === 401) { out = true; return null; }
+        const d = await r.json(); return r.ok && d.success ? d : null;
+    } catch (e) { return null; }
+}
+async function load() {
+    if (busy || out) return; busy = true;
+    // what stops visitors changes slowly and is the heaviest to work out: every 10 minutes is enough
+    const old = master && Date.now() - whyAt > 6e5;
+    const [live, chat, wait, seen, j] = await Promise.all([get('/api/trainee-live'), get('/api/chat?view=waiting'), get('/api/live?pending=1'), master ? get('/api/visits?days=7') : null, old ? get('/api/journey?days=7') : null]);
+    busy = false;
+    if (out) { location.replace('/admin-login.html?next=/monitor.html'); return; }
+    if (j) { why = j.report.findings || []; whyAt = Date.now(); }
+    const on = live ? live.online.filter((x) => !x.admin && x.status === 'online') : null, pend = wait && wait.pending, chats = chat ? chat.waiting + chat.unread : null;
+    const day = live ? live.trainees.filter((x) => x.joined && Date.now() - Date.parse(x.joined) < 864e5).length : null;
+    const tile = (href, n, name, note, act) => `<a href="${href}"${act ? ' class="act"' : ''}><b>${n == null ? '–' : num(n)}</b>${name}<small>${esc(n == null ? 'Did not load' : note)}</small></a>`;
+    $('mo-tiles').innerHTML = tile('/live.html', on && on.length, 'Trainees Online', 'right now')
+        + tile('/chat-inbox.html', chats, 'Chats To Answer', chats ? 'Someone is waiting' : 'Nobody is waiting', chats > 0)
+        + tile('/core.html#members', day, 'New Sign-ups', 'in the last 24 hours')
+        + tile('/core.html#registrations', pend && pend.length, 'To Approve', pend && pend.length ? 'Waiting for you' : 'Nothing to approve', !!(pend && pend.length))
+        + (master ? tile('/visitors.html', seen && seen.today.visitors, 'Visitors Today', seen ? num(seen.yesterday.visitors) + ' yesterday' : '')
+            + tile('/visitors.html', seen && seen.period.leads, 'New Leads', 'in the last 7 days') : '');
+    $('mo-on').innerHTML = !on ? '<li>The list did not load. Press Refresh.</li>' : on.length ? on.map((x) => `<li><b>${esc(x.name)}</b><span>${esc(x.label || x.page)}${x.step ? ' · ' + esc(x.step) : ''}</span></li>`).join('') : '<li>No trainee is online right now.</li>';
+    $('mo-new').innerHTML = !live ? '<li>The list did not load. Press Refresh.</li>' : live.trainees.length ? live.trainees.slice(0, 5).map((x) => `<li><b>${esc(x.name)}</b><span>Signed up ${ago(x.joined)} · ${esc(live.stages[x.stage])}</span></li>`).join('') : '<li>No trainees yet.</li>';
+    $('mo-stop').hidden = !why;
+    if (why) $('mo-why').innerHTML = why.length ? why.slice(0, 3).map((f) => `<li><b>${esc(f.title)}</b><span>${esc(f.why)}</span></li>`).join('') : '<li>Not enough visits this week to say yet.</li>';
+    $('mo-at').textContent = live || chat || seen ? 'Updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : 'Could not connect. Press Refresh.';
+}
+$('mo-go').addEventListener('click', () => { whyAt = 0; load(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+setInterval(() => { if (!document.hidden) load(); }, 60000);
+load();
+})();
+</script>
+</body>
+</html>
