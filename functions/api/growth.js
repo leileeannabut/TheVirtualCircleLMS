@@ -12,8 +12,9 @@
 // POST { action: 'INDEXNOW' }                           ping IndexNow with the home page, the blog, every published page
 // POST { action: 'TICK_KEY' }                           make a new key for the outside cron (POST /api/growth/tick, X-Growth-Key):
 //                                                       → { key } shown this once (only its hash is kept); the old key stops working
+import { connected } from '../_growth-publish.js';
 import { json, requireSession, isMaster, logActivity } from '../_utils.js';
-import { ensureGrowthTables, getSettings, putSetting, cleanSettings, jobStates, baseUrl, JOBS, pingIndexNow, logRun, clip, indexNowKey, makeTickKey, tickKeySet } from '../_growth.js';
+import { ensureGrowthTables, getSettings, putSetting, cleanSettings, jobStates, baseUrl, JOBS, pingIndexNow, logRun, clip, indexNowKey, makeTickKey, tickKeySet, NETWORKS } from '../_growth.js';
 import { tickMinutes } from '../_growth-tick.js';
 import { runJob, aiAvailable } from '../_growth-jobs.js';
 import { marketingConfigured } from '../_email.js';
@@ -48,9 +49,9 @@ export async function onRequestGet({ request, env }) {
         try { keySet = !!(await indexNowKey(env)); tickKey = await tickKeySet(env); } catch (e) { /* shown as not set */ }
         const base = baseUrl(settings, request);
         return json({ success: true, settings, jobs, log: log.results || [], windows: windows.results || [],
-            status: { email: marketingConfigured(env), ai: aiAvailable(env), base, canonicalSet: !!settings.canonical_url, indexNowKey: keySet, lastTick: settings.last_tick || null, counts: counts || {},
+            status: { networks: connected(env, NETWORKS), email: marketingConfigured(env), ai: aiAvailable(env), base, canonicalSet: !!settings.canonical_url, indexNowKey: keySet, lastTick: settings.last_tick || null, counts: counts || {},
                 tick: { minutes: tickMinutes(env), keySet: tickKey, url: base + '/api/growth/tick' } },
-            links: { robots: base + '/robots.txt', sitemap: base + '/sitemap.xml', llms: base + '/llms.txt', llmsFull: base + '/llms-full.txt', blog: base + '/blog', about: base + '/about' } }, 200, noCache);
+            links: { robots: base + '/robots.txt', sitemap: base + '/sitemap.xml', llms: base + '/llms.txt', llmsFull: base + '/llms-full.txt', blog: base + '/blog', suites: base + '/suites', feed: base + '/feed.xml', about: base + '/about' } }, 200, noCache);
     } catch (e) { return json({ success: false, error: e.message }, 500, noCache); }
 }
 

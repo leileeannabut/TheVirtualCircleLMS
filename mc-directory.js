@@ -62,7 +62,7 @@
           steps: ['Open Visitors & Leads.', 'Choose the period. Where visitors stop shows each step from the first page to the first free lesson, and what is stopping them.', 'Under Visits, one by one, press a visit to see everything they did in order.', 'Under Leads, email someone, then mark them as contacted.'] },
         { g: 'growth', id: 'growth', icon: '📈', name: 'Growth Tools', go: { href: '/growth.html' }, stat: () => '',
           what: 'Funnels, SEO, the Auto Marketer and follow-up emails.',
-          steps: ['Open Growth Tools.', 'Choose a tab at the top: Funnels, SEO & AI Search, Auto Marketer, Follow-up Emails or Leads.', 'Nothing the Auto Marketer writes goes out until you approve it.'] },
+          steps: ['Open Growth Tools.', 'Choose a tab at the top: Funnels, SEO & AI Search, Auto Marketer, Follow-up Emails or Leads.', 'Articles publish by themselves, and posts go to the networks you connect. Choose Queue for my approval on the Blog tab to read them first.'] },
         { g: 'growth', id: 'referrals', icon: '🤝', name: 'Referrals', go: { href: '/referrals.html' }, stat: () => '',
           what: 'People referred with a CV before, kept here. The form is closed now: trainees share their own link instead (Finance, Promo).',
           steps: ['Open Referrals.', 'Read each referral and download the CV.', 'Follow up outside the portal, then mark it as handled.'] },

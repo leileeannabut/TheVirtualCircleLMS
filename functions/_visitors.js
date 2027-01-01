@@ -30,7 +30,7 @@ export const dayBefore = (day, n) => new Date(Date.parse(day + 'T00:00:00Z') - n
 // The pages counted, by their address without .html. Anything else (an admin page, a made-up address) is not.
 export const PAGES = {
     '/': 'Main page', '/start': 'Find your VA path (quiz)', '/bootcamp': 'Bootcamp', '/registration': 'Register', '/trainee-login': 'Trainee login',
-    '/community': 'The Circle', '/join-circle': 'Join The Circle', '/jobs': 'Verified jobs', '/red-flags': 'Red-Flag Radar', '/about': 'About & FAQ', '/blog': 'Blog',
+    '/community': 'The Circle', '/join-circle': 'Join The Circle', '/jobs': 'Verified jobs', '/red-flags': 'Red-Flag Radar', '/about': 'About & FAQ', '/blog': 'Blog', '/suites': 'Training Suites',
     '/employers': 'For employers', '/hire': 'Hire a VA', '/law-firms': 'For law firms',
     '/blueprint': 'Blueprint', '/certificate': 'Certificate page', '/programs': 'Training Hub (signed in)', '/simulators': 'Simulators menu (signed in)', '/community-chat': 'Community Chat (signed in)', '/flashcards': 'Flash cards (signed in)', '/decks': 'Lessons (signed in)', '/paid': 'Payment page',
     // the simulators (signed in): each by its page's own title
@@ -53,7 +53,7 @@ export function cleanPath(v) {
     if (Object.hasOwn(PAGES, p)) return p;
     return /^\/(go|blog)\/[a-z0-9][a-z0-9-]{0,59}$/.test(p) ? p : '';
 }
-export const pageName = (p) => PAGES[p] || (p.startsWith('/go/') ? 'Funnel: ' + p.slice(4) : p.startsWith('/blog/') ? 'Blog: ' + p.slice(6).replace(/-/g, ' ') : p);
+export const pageName = (p) => PAGES[p] || (p.startsWith('/go/') ? 'Funnel: ' + p.slice(4) : p.startsWith('/suites/') ? 'Suite: ' + p.slice(8).replace(/-/g, ' ') : p.startsWith('/blog/') ? 'Blog: ' + p.slice(6).replace(/-/g, ' ') : p);
 
 const all = async (q) => (await q.all()).results || [];
 const rate = (n, of) => of > 0 ? Math.round((n / of) * 1000) / 10 : null;

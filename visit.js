@@ -30,7 +30,7 @@
         const note = () => {   // (after load: some pages' footer is made by portal-nav.js)
             if (/^\/(programs|decks)\b/.test(location.pathname)) return;
             const all = document.querySelectorAll('footer'), foot = all[all.length - 1]; if (!foot) return;
-            const p = document.createElement('p'); p.style.cssText = 'flex:0 0 100%;margin:8px 0 0;font-size:13px;line-height:1.5;font-weight:500';
+            const p = document.createElement('p'); p.style.cssText = 'flex:0 0 100%;box-sizing:border-box;margin:8px 0 0;padding:0 20px;text-align:center;font-size:13px;line-height:1.5;font-weight:600';
             p.textContent = 'To improve this site we record, without your name, the pages and buttons people use here. Never what you type.'; if (innerWidth < 700) p.style.marginBottom = '64px';   /* (clear of the chat button) */ foot.style.flexWrap = 'wrap'; foot.appendChild(p);
         };
         if (document.readyState === 'complete') note(); else addEventListener('load', note);

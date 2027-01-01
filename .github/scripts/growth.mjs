@@ -35,6 +35,7 @@ const sitemap = await load('sitemap.xml.js');
 const llms = await load('llms.txt.js');
 const llmsFull = await load('llms-full.txt.js');
 const about = await load('about.js');
+const suitesIndex = await load('suites/index.js'), suiteOne = await load('suites/[slug].js'), feed = await load('feed.xml.js');
 
 const sql = new DatabaseSync(':memory:');
 sql.exec(`CREATE TABLE users (id TEXT, username TEXT, email TEXT, status TEXT, user_type TEXT);
@@ -219,9 +220,31 @@ delete env.POSTMARK_SERVER_TOKEN; delete env.EMAIL_FROM;
 out = await jobs.runJob(env, 'social', { manual: true });
 const posts = sql.prepare(`SELECT * FROM growth_posts`).all();
 check(out.status === 'ok' && posts.length >= 5 && posts.every((p) => p.status === 'draft') && posts.filter((p) => p.network === 'x').every((p) => p.text.replace(/https?:\/\/\S+/g, 'x'.repeat(23)).length <= 280), 'social: template posts for each network (X within 280, a link counting 23), as drafts, with no AI key');
+// 📣 a connected network is posted to by itself; one that fails stays a draft, and no secret reaches the log
+{ const real = globalThis.fetch, calls = []; globalThis.fetch = async (url, o) => { calls.push([String(url), JSON.parse(o.body), o.headers]); return new Response(JSON.stringify(/graph/.test(url) ? { id: '9' } : {}), { status: /hook/.test(url) && JSON.parse(o.body).network === 'x' ? 500 : 200 }); };
+  const e2 = { ...env, FACEBOOK_PAGE_ID: '77', FACEBOOK_PAGE_TOKEN: 'tok-secret', SOCIAL_WEBHOOK_URL: 'https://hook.example/abc-secret' }, last = sql.prepare(`SELECT MAX(id) AS n FROM growth_posts`).get().n;
+  const o2 = await jobs.runJob(e2, 'social', { manual: true }); globalThis.fetch = real;
+  const st = Object.fromEntries(sql.prepare(`SELECT network, status FROM growth_posts WHERE id > ?`).all(last).map((p) => [p.network, p.status]));
+  check(calls.length === 5 && calls.some((c) => c[0] === 'https://graph.facebook.com/v23.0/77/feed' && /utm_source=facebook/.test(c[1].link)) && st.facebook === 'posted' && st.linkedin === 'posted' && st.x === 'draft' && /Not posted: x/.test(o2.note) && !/secret/.test(JSON.stringify(sql.prepare(`SELECT note FROM growth_log`).all())), 'social: connected networks are posted to by themselves, a failed one stays a draft, no secret in the log');
+  sql.prepare(`DELETE FROM growth_posts WHERE id > ?`).run(last); }
+await call(apiGrowth, master, 'POST', '/api/growth', { action: 'SAVE_SETTINGS', settings: { blog_mode: 'draft' } });
 out = await jobs.runJob(env, 'blog', { manual: true });
 const art = sql.prepare(`SELECT * FROM growth_blog`).all();
 check(out.status === 'ok' && art.length === 1 && art[0].status === 'draft', 'the blog: a template article, a draft waiting for approval (draft mode)');
+
+// ---------- automatic publishing, the Suite pages and the feed ----------
+await call(apiGrowth, master, 'POST', '/api/growth', { action: 'SAVE_SETTINGS', settings: { blog_mode: 'publish' } });
+out = await jobs.runJob(env, 'blog'); check(sql.prepare(`SELECT status FROM growth_blog WHERE id = ?`).get(art[0].id).status === 'published' && /was waiting/.test(out.note), 'publish mode: the article that waited goes out first');
+await call(apiContent, master, 'POST', '/api/growth-content', { action: 'BLOG_UNPUBLISH', id: art[0].id });
+out = await jobs.runJob(env, 'blog'); check(sql.prepare(`SELECT status FROM growth_blog WHERE id = ?`).get(art[0].id).status === 'draft' && /^Published/.test(out.note), 'an article the admin took down stays down; the next one is written and published');
+r = await call(suitesIndex, null, 'GET', '/suites'); const hrefs = [...new Set([...r.text.matchAll(/href="(\/suites\/[a-z0-9-]+)"/g)].map((m) => m[1]))];
+check(r.status === 200 && hrefs.includes('/suites/case-management-va-training') && hrefs.length === 2, '/suites lists every Suite, each with its own page (' + hrefs.join(', ') + ')');
+env.ASSETS = { fetch: async () => new Response(fs.readFileSync(path.join(process.cwd(), 'decks/data/index.json'))) };
+r = await call(suiteOne, null, 'GET', '/suites/case-management-va-training', null, {}, { params: { slug: 'case-management-va-training' } }); delete env.ASSETS;
+check(r.status === 200 && r.text.includes(`/suites/case-management-va-training">`) && /The Lessons/.test(r.text) && (/₱\d/.test(r.text)) && r.text.includes('"Course"') && r.text.includes('"FAQPage"') && /index, follow/.test(r.text) && /href="\/registration\.html"/.test(r.text), 'a Suite\'s page: its lessons, its price, sign-up, and what search engines need');
+r = await call(suiteOne, null, 'GET', '/suites/nope', null, {}, { params: { slug: 'nope' } }); check(r.status === 302 && r.headers.get('Location') === '/suites', 'an unknown Suite address goes to the list');
+r = await call(sitemap, null, 'GET', '/sitemap.xml'); check(hrefs.every((h) => r.text.includes(`${h}</loc>`)), 'the sitemap has every Suite page');
+r = await call(feed, null, 'GET', '/feed.xml'); check(r.status === 200 && (r.text.match(/<item>/g) || []).length === 1 && /<pubDate>\w{3}, /.test(r.text) && !/Invalid/.test(r.text), '/feed.xml: the published articles, as RSS');
 
 // ---------- promo windows ----------
 const start = new Date(Date.now() - 60000).toISOString(), end = new Date(Date.now() + 3 * 86400000).toISOString();

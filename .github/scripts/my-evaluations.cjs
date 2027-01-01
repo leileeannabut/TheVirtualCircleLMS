@@ -47,7 +47,7 @@ const server = http.createServer((req, res) => {
     if (!/calendars in progress/i.test(t) || !/Draft saved/.test(t) || !/Continue my calendar/.test(t)) fail('the trainee does not see their saved draft: ' + t.slice(0, 200));
     const hrefs = await page.$$eval('.me-track a', a => a.map(x => x.getAttribute('href')));
     if (!hrefs.includes('/simulators/gcal.html?track=cm') || !hrefs.includes('/simulators/gcal.html') || !hrefs.includes('/simulators/gcal.html?track=ea')) fail('the way back into each simulator is missing: ' + JSON.stringify(hrefs));
-    if (!/My AI feedback/.test(t) || !/AI feedback ready/.test(t) || !/AI feedback being written/.test(t) || !/AI feedback couldn.t be written/.test(t) || !/New/.test(t)) fail('the calendars sent and their AI feedback status are not listed: ' + t.slice(0, 400));
+    if (!/My AI feedback/i.test(t) || !/AI feedback ready/i.test(t) || !/AI feedback being written/i.test(t) || !/AI feedback couldn.t be written/i.test(t) || !/New/.test(t)) fail('the calendars sent and their AI feedback status are not listed: ' + t.slice(0, 400));
     if (/Waiting for review|Final report sent|ubmitted for evaluation/.test(t)) fail('the page still speaks of a review step: ' + t.slice(0, 400));
     if (!/sent for AI feedback/.test(t)) fail('the simulator cards do not count the calendars sent for AI feedback');
     if (/Most appointments are right/.test(t)) fail('a report that is not opened shows its feedback in the list');
@@ -55,7 +55,7 @@ const server = http.createServer((req, res) => {
     if (!(await page.$('[data-a="open"][data-id="7"]')) || !/View feedback/.test(await page.textContent('[data-a="open"][data-id="7"]'))) fail('the ready AI feedback (not finalized by anyone) cannot be opened');
     if (!(await page.$('[data-a="redo"][data-id="9"]'))) fail('a calendar whose AI feedback could not be written has no Try again');
     await page.click('[data-a="open"]'); await page.waitForTimeout(300); t = await body(page);
-    if (!/AI feedback · /.test(t) || !/Most appointments are right/.test(t) || !/Add Google Meet/.test(t) || !/No reminder on the consult/.test(t) || !/automatic feedback/.test(t)) fail('the AI feedback is not showing: ' + t.slice(0, 300));
+    if (!/AI feedback · /i.test(t) || !/Most appointments are right/.test(t) || !/Add Google Meet/.test(t) || !/No reminder on the consult/.test(t) || !/automatic feedback/.test(t)) fail('the AI feedback is not showing: ' + t.slice(0, 300));
     if (/reviewer/i.test(t)) fail('the AI feedback report still has a reviewer section: ' + t.slice(0, 300));
     if (!/All my feedback/.test(t)) fail('no way back to all my feedback');
     if (!(await page.$('[data-a="pdf"]'))) fail('no PDF download on the AI feedback');

@@ -2,8 +2,8 @@
 // Auto Marketer), each with a "Run now" and a run log (growth_log):
 //
 //   social   once a day after social_hour (UTC): a post for each network (Facebook, Instagram, TikTok caption, LinkedIn, X) with
-//            hashtags and a tracked link (utm_source=<network>, utm_medium=social, the default funnel or /start). Kept as drafts to
-//            copy, edit and mark posted. Nothing is posted to a network: PUBLISHERS below is the hook for that once API keys exist.
+//            hashtags and a tracked link (utm_source=<network>, utm_medium=social, the default funnel or /start). Posted to the
+//            networks that are connected (_growth-publish.js); the others are kept as drafts to copy, edit and mark posted.
 //   nurture  every run: funnel leads (with consent) get the email sequence (nurture.days after they signed up, editable templates)
 //            through Postmark (_email.js). It stops when the lead registers, pays or unsubscribes; never more than nurture.cap a day.
 //            Without POSTMARK_SERVER_TOKEN / EMAIL_FROM it sends nothing and says so in the log (the leads wait for it).
@@ -16,7 +16,7 @@
 // an outside cron) calls runScheduled(env); the Growth page's "Run now" calls runJob. (The Worker's schedule starts the tick every 15 minutes: scripts/worker-entry.js.)
 // AI: the shared AI gateway (_ai-gateway.js, module 'portal'); with no key, or on any AI error, the template is used instead.
 import { ensureGrowthTables, getSettings, putSetting, jobStates, logRun, programs, activeOffer, syncLeadStatuses, pingIndexNow, unsubUrl,
-    slugify, clip, today, nowIso, esc, peso, NETWORKS } from './_growth.js';
+    slugify, clip, absUrl, today, nowIso, esc, peso, NETWORKS } from './_growth.js';
 import { KEY_FACTS, FAQS, BLOG_ANGLES, SITE_NAME, nicheOf, an, featuredFirst } from './_growth-facts.js';
 import { runAi, claudeOn, keyNames, workersAiOn } from './_ai-gateway.js';
 import { marketingConfigured, sendMarketingEmail, GMAIL_LIMIT_NOTE } from './_email.js';
@@ -25,6 +25,8 @@ import { runFollowThrough } from './_follow-through.js';
 import { runLearnerMail } from './_learner-mail.js';
 import { runVisitorDigest } from './_visitors.js';
 import { runOutreach } from './_outreach.js';
+import { publish } from './_growth-publish.js';
+import { suitePaths } from './_growth-suites.js';
 
 export const aiAvailable = (env) => claudeOn(env) || keyNames(env).length > 0 || !!env.AI_RELAY_SECRET || workersAiOn(env);
 const dayNo = (iso) => Math.floor(Date.parse(iso || today()) / 86400000);
@@ -50,9 +52,7 @@ const tracked = (base, settings, network, campaign) => {
 };
 
 /* ================================================================== a. daily social posts */
-// The hook for posting straight to a network later: { facebook: async (env, post) => ({ ok, id }) , … }. Empty: every post stays a
-// draft to copy. (A publisher would read its own token, e.g. env.FACEBOOK_PAGE_TOKEN, and return { ok: false } when it isn't set.)
-export const PUBLISHERS = {};
+// (a network its owner has connected is posted to straight away: _growth-publish.js; the others stay drafts to copy)
 
 const TAGS = ['#VirtualAssistant', '#VATraining', '#LegalVA', '#WorkFromHome', '#VirtualAssistantLife', '#RemoteWork', '#OnlineLearning', '#CareerGrowth'];
 const tagFor = (name) => '#' + nicheOf(name).replace(/[^A-Za-z0-9]+/g, '') + 'VA';
@@ -102,12 +102,14 @@ export async function runSocial(env, settings, base) {
     if (ai && typeof ai === 'object' && networks.every((x) => typeof ai[x] === 'string' && ai[x].length > 20 && ai[x].includes(link(x)))) {
         posts = networks.map((x) => ({ network: x, text: clip(ai[x], x === 'x' ? 280 : 2200) })); via = 'AI';
     }
+    const sent = [], failed = [];
     for (const p of posts) {
         const r = await db.prepare(`INSERT INTO growth_posts (day, network, angle, text, link, status) VALUES (?, ?, ?, ?, ?, 'draft')`).bind(day, p.network, angle, p.text, link(p.network)).run();
-        const pub = PUBLISHERS[p.network];
-        if (pub) { try { const out = await pub(env, { id: r.meta.last_row_id, ...p }); if (out && out.ok) await db.prepare(`UPDATE growth_posts SET status = 'posted', posted_at = datetime('now') WHERE id = ?`).bind(r.meta.last_row_id).run(); } catch (e) { /* stays a draft */ } }
+        const out = await publish(env, { ...p, day, link: link(p.network), image: absUrl(base, settings.share_image || '/img/share-card.jpg') });
+        if (out && out.ok) { sent.push(p.network); await db.prepare(`UPDATE growth_posts SET status = 'posted', posted_at = datetime('now') WHERE id = ?`).bind(r.meta.last_row_id).run(); }
+        else if (out) failed.push(`${p.network}: ${out.error}`);   // (stays a draft to copy)
     }
-    return { status: 'ok', note: `${posts.length} posts for ${day} (${angle}${suite ? ': ' + suite.name : ''}, ${via}).` };
+    return { status: failed.length ? 'error' : 'ok', note: `${posts.length} posts for ${day} (${angle}${suite ? ': ' + suite.name : ''}, ${via}).${sent.length ? ' Posted to ' + sent.join(', ') + '.' : ''}${failed.length ? ' Not posted: ' + failed.join('; ') : ''}` };
 }
 
 /* ================================================================== b. email nurture */
@@ -211,13 +213,23 @@ export async function publishArticle(env, settings, id, base) {
     const db = env.TRAINING_DB;
     await db.prepare(`UPDATE growth_blog SET status = 'published', published_at = COALESCE(published_at, datetime('now')), updated_at = datetime('now') WHERE id = ?`).bind(id).run();
     const a = await db.prepare(`SELECT slug FROM growth_blog WHERE id = ?`).bind(id).first();
-    if (a && base) await pingIndexNow(env, settings, base, ['/blog/' + a.slug, '/blog', '/llms.txt', '/llms-full.txt']);
+    if (a && base) await pingIndexNow(env, settings, base, ['/blog/' + a.slug, '/blog', '/llms.txt', '/llms-full.txt', ...suitePaths((await programs(db)).suites)]);
     return a;
 }
 
+// Publishing is automatic: an article the job wrote while approval was on goes out too, the oldest first, one a day. (Never one an
+// admin took down, wrote or edited: those have a published_at, or are theirs.)
+const WAITING = `status = 'draft' AND source IN ('ai', 'template') AND published_at IS NULL AND COALESCE(updated_at, created_at) = created_at`;
+export async function releaseWaiting(env, settings, base) {
+    const a = await env.TRAINING_DB.prepare(`SELECT id, title FROM growth_blog WHERE ${WAITING} ORDER BY id LIMIT 1`).first();
+    if (!a) return null;
+    await publishArticle(env, settings, a.id, base);
+    return { status: 'ok', note: `Published "${a.title}", which was waiting.` };
+}
 export async function runBlog(env, settings, base) {
     const db = env.TRAINING_DB;
     await ensureGrowthTables(db);
+    if (settings.blog_mode === 'publish') { const w = await releaseWaiting(env, settings, base); if (w) return w; }
     const progs = await programs(db);
     if (!progs.suites.length) return { status: 'skipped', note: 'No Suites in the topics table to write about.' };
     progs.suites = featuredFirst(progs.suites);
@@ -315,7 +327,8 @@ export async function runScheduled(env, now = new Date()) {
         if (s.job === 'blog') {
             const last = await db.prepare(`SELECT MAX(created_at) AS t FROM growth_blog`).first();
             const age = last && last.t ? (now.getTime() - Date.parse(last.t.replace(' ', 'T') + 'Z')) / 86400000 : Infinity;
-            due = hour >= settings.blog_hour && dayOf(s.lastRun) !== d && age >= settings.blog_every_days - 0.05;
+            const waiting = settings.blog_mode === 'publish' && await db.prepare(`SELECT 1 AS y FROM growth_blog WHERE ${WAITING} LIMIT 1`).first();
+            due = hour >= settings.blog_hour && dayOf(s.lastRun) !== d && (!!waiting || age >= settings.blog_every_days - 0.05);
         }
         if (due) out.push({ job: s.job, ...(await runJob(env, s.job)) });
     }

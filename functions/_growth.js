@@ -82,7 +82,7 @@ export const DEFAULTS = {
     social_hour: 1,             // UTC hour the daily posts are written (1 = 9 AM Manila)
     social_networks: ['facebook', 'instagram', 'tiktok', 'linkedin', 'x'],
     blog_every_days: 3,
-    blog_mode: 'draft',         // 'draft': queue for approval; 'publish': publish automatically
+    blog_mode: 'publish',       // 'publish': publish automatically; 'draft': queue for approval
     blog_hour: 2,
     nurture: NURTURE_DEFAULT,
     seen_origin: '',            // the last address the Growth page was opened on (the scheduler's fallback base URL)

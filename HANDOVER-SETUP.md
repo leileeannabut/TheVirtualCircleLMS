@@ -242,7 +242,7 @@ fallback.
 - Funnel pages live at `/go/<name>`; their views, sign-ups, registrations and payments show on the Funnels tab and in
   Financials → 📈 Funnel (source `funnel-<name>`).
 - **Auto Marketer jobs** (each can be switched off, and has **Run now**): social post drafts once a day, a blog article
-  every few days (saved as drafts for approval unless you choose "publish"), the nurture emails (checked on every run,
+  every few days (published by itself unless you choose "Queue for my approval"), the nurture emails (checked on every run,
   with a daily cap), and promo windows that switch the launch promo on and off on schedule.
 
 - **Sign-up follow-through** (one more Auto Marketer job, on by default): people who signed up, are allowed in and have
@@ -278,7 +278,13 @@ needed; if you want one as well:
   **HTML tag** method, paste the code into **Google verification**, save, then press Verify. Submit `sitemap.xml`.
 - **Bing Webmaster Tools** (bing.com/webmasters): the same with **Bing verification** (or import from Google). Submit
   `sitemap.xml`.
-- Social posts are drafts to copy and post (nothing is posted for you).
+- Every Suite has its own public page (`/suites/<name>`), made from the live Suites, prices and lessons, and listed in the sitemap.
+- **Posting to social networks by itself:** add one of these secrets in Cloudflare and the daily posts go out on their own; a network
+  that is not connected keeps its posts as drafts to copy.
+  - `FACEBOOK_PAGE_ID` + `FACEBOOK_PAGE_TOKEN`: your Facebook Page (a long-lived Page token with `pages_manage_posts`). Add
+    `INSTAGRAM_USER_ID` for the Instagram business account linked to it (`instagram_content_publish`).
+  - `SOCIAL_WEBHOOK_URL`: the address of a Make, Zapier or n8n webhook, for every other network. It gets `{ network, text, link, image, day }`.
+  - With no key at all: give Buffer, IFTTT or a similar tool the blog's feed, `/feed.xml`, and it posts each new article.
 
 ---
 

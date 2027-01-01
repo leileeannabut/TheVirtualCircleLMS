@@ -11,6 +11,7 @@
 // ctx = { base, settings, programs: { suites, full }, offer (activeOffer), preview }
 import { esc, absUrl, peso, clip } from './_growth.js';
 import { SITE_NAME, TAGLINE, FAQS } from './_growth-facts.js';
+import { suiteSlug } from './_growth-suites.js';
 
 const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
 
@@ -21,7 +22,7 @@ export const orgLd = (ctx) => ({ '@type': 'EducationalOrganization', '@id': ctx.
 export const siteLd = (ctx) => ({ '@type': 'WebSite', '@id': ctx.base + '/#website', name: ctx.settings.site_name || SITE_NAME, url: ctx.base + '/',
     description: ctx.settings.default_description, publisher: { '@id': ctx.base + '/#org' }, inLanguage: 'en' });
 export function courseLd(ctx, s) {
-    const c = { '@type': 'Course', name: s.name, description: s.about, url: ctx.base + '/about#' + suiteAnchor(s.key),
+    const c = { '@type': 'Course', name: s.name, description: s.about, url: ctx.base + '/suites/' + suiteSlug(s),
         provider: { '@type': 'EducationalOrganization', name: ctx.settings.site_name || SITE_NAME, sameAs: ctx.base + '/' },
         hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: 'Self-paced' }, inLanguage: 'en' };
     if (s.php) c.offers = { '@type': 'Offer', category: 'Paid', price: (s.php / 100).toFixed(2), priceCurrency: 'PHP', url: ctx.base + '/start' };
@@ -135,7 +136,7 @@ h3{font-size:19px;margin:0 0 6px}
 .g-draft{background:#fff0bf;color:#0f1b4d;text-align:center;padding:8px;font-weight:800;font-size:14px}
 `;
 export const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">`;
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">`;
 
 // page: as headTags, + scripts (extra HTML at the end of <body>), banner (HTML above the header)
 export function shell(ctx, page, body) {
@@ -147,23 +148,26 @@ export function shell(ctx, page, body) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 ${headTags(ctx, page)}
 <link rel="icon" type="image/png" href="/favicon.png">
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/feed.xml">
 ${FONTS}
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0f1b4d">
 <link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png">
-<style>${CSS}</style>
+<style>${CSS}
+/* titles and bold type, as on every page (theme.css) */
+body{font-weight:700}body :is(h1,h2,h3){text-transform:capitalize;font-weight:800}</style>
 </head>
 <body>
 ${ctx.preview ? '<div class="g-draft">Preview: this is how the page looks once published.</div>' : ''}${page.banner || ''}
 <header class="gh"><div class="gw">
 <a class="gh-brand" href="/" aria-label="${esc(s.site_name || SITE_NAME)}, main page"><img src="/img/virtual-circle-round.png" alt="" width="36" height="36"><span><small>The Virtual Circle</small><b>VA Bootcamp</b></span></a>
-<nav aria-label="Site"><a class="ghost hide-sm" href="/about">About</a><a class="ghost hide-sm" href="/blog">Blog</a><a class="gold" href="/registration.html" data-carry>Register</a></nav>
+<nav aria-label="Site"><a class="ghost hide-sm" href="/suites">Suites</a><a class="ghost hide-sm" href="/about">About</a><a class="ghost hide-sm" href="/blog">Blog</a><a class="gold" href="/registration.html" data-carry>Register</a></nav>
 </div></header>
 <main>
 ${body}
 </main>
 <footer class="g-foot"><div class="gw">
-<nav aria-label="More"><a href="/">Home</a><a href="/start">Find your VA path</a><a href="/about">About &amp; FAQ</a><a href="/blog">Blog</a><a href="/trainee-login.html">Log in</a></nav>
+<nav aria-label="More"><a href="/">Home</a><a href="/start">Find your VA path</a><a href="/suites">Training Suites</a><a href="/about">About &amp; FAQ</a><a href="/blog">Blog</a><a href="/trainee-login.html">Log in</a></nav>
 <p>${esc(s.site_name || SITE_NAME)}: ${esc(TAGLINE)}</p>
 </div></footer>
 <script src="/funnel.js"${page.step ? ` data-step="${esc(page.step)}"` : ''}${page.src ? ` data-src="${esc(page.src)}"` : ''}></script>

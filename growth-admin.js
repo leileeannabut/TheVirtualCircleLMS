@@ -65,7 +65,7 @@
         SEO_TEXT.forEach((k) => { $('s-' + k).value = s[k] || ''; });
         $('s-ai_crawlers').checked = !!s.ai_crawlers; $('s-indexnow').checked = !!s.indexnow;
         const L = S.links;
-        $('s-links').innerHTML = [['robots.txt', L.robots], ['Sitemap', L.sitemap], ['llms.txt', L.llms], ['llms-full.txt', L.llmsFull], ['About / FAQ page', L.about], ['Blog', L.blog]]
+        $('s-links').innerHTML = [['robots.txt', L.robots], ['Sitemap', L.sitemap], ['llms.txt', L.llms], ['llms-full.txt', L.llmsFull], ['About / FAQ page', L.about], ['Suite pages', L.suites], ['Blog', L.blog], ['Blog feed (RSS)', L.feed]]
             .map(([k, u]) => `<b>${esc(k)}</b><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`).join('')
             + `<b>Site address</b><span>${esc(S.status.base)}${S.status.canonicalSet ? '' : ' (not set: the address this page was opened on)'}</span>`
             + `<b>IndexNow key</b><span>${S.status.indexNowKey ? 'Made and kept by the platform (/indexnow-key.txt)' : 'Made on first use'}</span>`;
@@ -237,6 +237,8 @@
     function fillAuto() {
         const s = S.settings;
         $('a-social-hour').value = s.social_hour; $('a-blog-every').value = s.blog_every_days; $('a-blog-hour').value = s.blog_hour; $('a-blog-mode').value = s.blog_mode;
+        const N = S.status.networks || {}, on = Object.keys(N).filter((k) => N[k]);
+        $('a-net').textContent = on.length ? `Posting by itself to: ${on.join(', ')}. The others wait here to copy.` : 'No network is connected yet, so the posts wait here to copy.';
         $('a-cap').value = s.nurture.cap;
         $('a-email-note').innerHTML = S.status.email ? '' : '<div class="gr-note">Email is not set up yet (add the Gmail script in Cloudflare: GMAIL_SCRIPT_URL and GMAIL_SCRIPT_SECRET), so no email goes out. Leads are kept and get the sequence once it is.</div>';
         renderTemplates(s.nurture.days.map((d, i) => ({ day: d, subject: s.nurture.templates[i].subject, body: s.nurture.templates[i].body })));

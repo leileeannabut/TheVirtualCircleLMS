@@ -8,7 +8,8 @@
 //   llmsFullTxt(ctx, …) /llms-full.txt: the same with every FAQ answer and every article's text
 import { peso } from './_growth.js';
 import { KEY_FACTS, FAQS, SITE_NAME, TAGLINE } from './_growth-facts.js';
-import { plainText, suiteAnchor, fullWas } from './_growth-render.js';
+import { plainText, fullWas } from './_growth-render.js';
+import { suiteSlug, suitePaths } from './_growth-suites.js';
 
 // the pages a crawler has no business in (member and admin pages, sign-in, the API). The administrators' sign-in is NOT listed:
 // robots.txt is public, and naming it here would point at it. It is kept out of search by a noindex header instead (_middleware.js).
@@ -45,12 +46,13 @@ export function sitemapXml(ctx, funnels, articles) {
     const newest = articles.length ? isoDay(articles[0].published_at) : null;
     return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[
         ...PUBLIC_PAGES.map(([p, f, pr]) => u(p, p === '/blog' ? newest : null, f, pr)),
+        ...suitePaths(ctx.programs.suites).map((p) => u(p, null, 'weekly', '0.9')),
         ...funnels.map((f) => u('/go/' + f.slug, isoDay(f.updated_at || f.published_at), 'weekly', '0.8')),
         ...articles.map((a) => u('/blog/' + a.slug, isoDay(a.updated_at || a.published_at), 'monthly', '0.6'))].join('\n')}\n</urlset>\n`;
 }
 
 function programsList(ctx) {
-    return ctx.programs.suites.map((s) => `- [${s.name}](${ctx.base}/about#${suiteAnchor(s.key)}): ${s.about}${s.php ? ` Price: ${peso(s.php)} per Suite.` : ''}`).join('\n');
+    return ctx.programs.suites.map((s) => `- [${s.name}](${ctx.base}/suites/${suiteSlug(s)}): ${s.about}${s.php ? ` Price: ${peso(s.php)} per Suite.` : ''}`).join('\n');
 }
 export function llmsTxt(ctx, funnels, articles) {
     const name = ctx.settings.site_name || SITE_NAME, b = ctx.base;
@@ -68,4 +70,11 @@ export function llmsFullTxt(ctx, funnels, articles) {
     const suites = ctx.programs.suites.map((s) => `### ${s.name}\n\n${s.about}${s.learn && s.learn.length ? '\n\nWhat it teaches:\n' + s.learn.map((l) => `- ${l}`).join('\n') : ''}${s.php ? `\n\nPrice: ${peso(s.php)}${s.phpWas ? ` (was ${peso(s.phpWas)})` : ''}.` : ''}`).join('\n\n');
     return [head, '', '## Program details', '', suites, '', '## Frequently asked questions', '', ...FAQS.map((f) => `### ${f.q}\n\n${f.a}\n`),
         ...(articles.length ? ['## Articles', '', ...articles.map((a) => `### ${a.title}\n\nURL: ${ctx.base}/blog/${a.slug}\n\n${plainText(a.body)}\n`)] : []), ''].join('\n');
+}
+
+// /feed.xml: the newest 50 articles
+export function rssXml(ctx, articles) {
+    const name = xesc(ctx.settings.site_name || SITE_NAME), at = (t) => new Date(String(t || '').replace(' ', 'T') + (/[zZ]$/.test(String(t || '')) ? '' : 'Z')).toUTCString();
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${name}</title><link>${xesc(ctx.base)}/blog</link><description>${xesc(ctx.settings.default_description)}</description><language>en</language><atom:link href="${xesc(ctx.base)}/feed.xml" rel="self" type="application/rss+xml"/>\n${articles.slice(0, 50).map((a) =>
+        `<item><title>${xesc(a.title)}</title><link>${xesc(ctx.base)}/blog/${a.slug}</link><guid isPermaLink="true">${xesc(ctx.base)}/blog/${a.slug}</guid><description>${xesc(a.description || '')}</description><pubDate>${at(a.published_at)}</pubDate></item>`).join('\n')}\n</channel></rss>\n`;
 }
