@@ -379,6 +379,57 @@
    "kicker": "Medical Scheduling for VAs"
   },
   {
+   "layout": "content",
+   "title": "Worked Example: Five Reasons, Written Well",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "“I think it’s my thyroid again.”",
+       "text": "Write: Tired, 1 month. Patient thinks thyroid"
+      },
+      {
+       "title": "“It’s… personal.”",
+       "text": "Write: Private concern. Then: “That’s fine. Would you like to see a woman or a man?”"
+      },
+      {
+       "title": "“My knee, my back, and a form for work.”",
+       "text": "Write all three. Ask the office: is one visit enough?"
+      },
+      {
+       "title": "“The usual.”",
+       "text": "Ask: “What does Dr. Sosa see you for?” Write: blood pressure check"
+      },
+      {
+       "title": "“My chest feels tight.”",
+       "text": "Don’t write. Stop. The emergency steps"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Bad: “Thyroid”, “personal”, “various”, “usual”. The nurse has to call all four of them back."
+    },
+    {
+     "type": "callout",
+     "text": "Short, in their words, and since when. If it’s their own guess, write that it’s theirs."
+    }
+   ],
+   "notes": "Knee pain, two weeks, is an easy one. Here are the harder ones. I think that it's my thyroid. That's a guess, and it may be right. So write what they feel, tired, for a month, and then write that the patient thinks it's thyroid. Now nobody mixes up who said it. Then somebody says, it's personal. And they're embarrassed, so don't push. Private concern's enough. And ask if they'd like to see a woman or a man. Then there's the one with three things, and a form for work. Write them all, and ask the office if that fits in one visit, because it's how a fifteen-minute visit turns into forty. Then there's, the usual. And you don't know what the usual is, so ask. And the last one isn't a reason for a visit at all. A tight chest is on the emergency list. You stop booking, and you follow the steps.",
+   "check": {
+    "q": "A caller says, “I’ve got a cough, and I’m sure it’s bronchitis.” What do you write?",
+    "options": [
+     "Bronchitis",
+     "Cough. Patient thinks bronchitis",
+     "Cough, probably nothing serious"
+    ],
+    "answer": 1,
+    "why": "What they feel, and whose guess it is."
+   },
+   "kicker": "Medical Scheduling for VAs"
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "It’s Just a Quick Check",
@@ -535,6 +586,49 @@
   },
   {
    "layout": "content",
+   "title": "Worked Example: What You Say When It’s Full",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A new patient wants this week. The first 45-minute slot’s on August 27."
+    },
+    {
+     "type": "p",
+     "text": "Bad: “We’re full. The next one’s the 27th.” And then you wait."
+    },
+    {
+     "type": "callout",
+     "text": "“The first visit that’s long enough with Dr. Sosa is Thursday, August 27, at 9:00. Or her colleague, Dr. Reyes, can see you this Friday, the 7th, at 2:00. Would either of those work? I can also put you on our waitlist for Dr. Sosa. And if it gets worse before then, call us the same day.”"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Two real choices, and not one",
+      "Why it’s that day: “long enough”",
+      "The waitlist",
+      "What to do if it gets worse"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "“Can’t you just squeeze me in?” “I’d have to give you a 15-minute visit, and the doctor needs 45 to do it properly.”"
+    }
+   ],
+   "notes": "Sometimes there's nothing. And the bad way's very quick. We're full, the next one's the twenty-seventh. And then it's quiet, and the patient feels as if a door's been shut. So here's the other way. Give them two real choices. Dr. Sosa, on the twenty-seventh, or Dr. Reyes, this Friday. Say why it's that day. It's the first one that's long enough. Offer the waitlist. And then there's the line that people forget. If it gets worse, call us the same day, and don't wait for the visit. You aren't giving advice. You're telling them that they're allowed to call. And what about, can't you just squeeze me in? You don't say, no, it's our policy. You say, I'd have to give you fifteen minutes, and the doctor needs forty-five to do it properly. Most people are fine with that, because it's about them.",
+   "check": {
+    "q": "“Can’t you just squeeze me in?” asks a new patient. What’s the best answer?",
+    "options": [
+     "“It’s against our policy”",
+     "“OK, but please be quick”",
+     "“That’d be 15 minutes, and the doctor needs 45 to do it properly”"
+    ],
+    "answer": 2,
+    "why": "It’s true, and it’s about the patient’s care, and not about a rule."
+   },
+   "kicker": "Medical Scheduling for VAs"
+  },
+  {
+   "layout": "content",
    "kicker": "Medical Scheduling for VAs",
    "title": "Worked Example: Six Callers, One Morning",
    "blocks": [
@@ -668,6 +762,61 @@
     ],
     "answer": 0,
     "why": "Name and date of birth, said by the patient."
+   },
+   "kicker": "Medical Scheduling for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Looking for Mrs. Kowalski",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“It’s Ewa Kowalski. I’ve been coming for years.” You type it in. Nobody."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Try 1: the whole name",
+       "text": "Ewa Kowalski: 0 found"
+      },
+      {
+       "title": "Try 2: the date of birth",
+       "text": "“Can you tell me your date of birth, please?” 05/14/1981: 2 found"
+      },
+      {
+       "title": "Look",
+       "text": "One’s a man. The other’s “Eva Nowak”. Hm"
+      },
+      {
+       "title": "Ask, and don’t tell",
+       "text": "“Could we have you under another last name?” “Oh! Nowak. I got married.”"
+      },
+      {
+       "title": "One more check",
+       "text": "“And the address that we’ve got for you?” It’s the same"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Bad: “You aren’t here. I’ll add you.” Now there are two Ewas, and only one has the allergy."
+    },
+    {
+     "type": "callout",
+     "text": "Ask the office to change the name. Many want to see an ID first. You’ve saved a chart in 60 seconds."
+    }
+   ],
+   "notes": "She's been coming for years, and the computer says that she doesn't exist. And the button that says, add new patient, is right there. So, slowly. Names change, and people type them wrong. Birthdays don't change. So search by her date of birth, and she says it. And there are two. One's a man. And the other one's Eva with a v, and her last name's Nowak. Is it her? Maybe. But don't say, are you Eva Nowak? Because if she isn't, you've just told a stranger the name of another patient. So you ask. Could we have you under another last name? And she laughs, and she says, oh, I got married! And then one more check, the address, and she says it, and it matches. So now you're sure. And you ask the office to change the name, because many of them want to see an ID. That took a minute. And her allergy's still there.",
+   "check": {
+    "q": "You find a chart that may be hers, with a different last name. What do you say?",
+    "options": [
+     "“Are you Eva Nowak, by any chance?”",
+     "“Could we have you under another last name?”",
+     "“You aren’t here, so I’ll make a new one”"
+    ],
+    "answer": 1,
+    "why": "If you read it out, and it’s somebody else, you’ve given away another patient’s name."
    },
    "kicker": "Medical Scheduling for VAs"
   },
@@ -904,6 +1053,57 @@
   },
   {
    "layout": "content",
+   "title": "Worked Example: The Card That Looks Right",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A new patient says, “I’ve got Blue Ridge.” The office’s list says, “Blue Ridge: yes.” So, book it?"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Ask for the whole name",
+       "text": "“What does it say under the logo?” “Blue Ridge SELECT HMO.”"
+      },
+      {
+       "title": "Look at the list again",
+       "text": "“Blue Ridge PPO: yes. Blue Ridge Select HMO: NO.”"
+      },
+      {
+       "title": "What you say",
+       "text": "“I don’t see Select on our list, so you may pay more here. Would you like to call the number on your card and ask?”"
+      },
+      {
+       "title": "What you write",
+       "text": "Plan, member ID, what you told them, date, your name"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Bad: “Yes, we take Blue Ridge!” She finds out from a bill."
+    },
+    {
+     "type": "callout",
+     "text": "One company can have ten plans. Ask for a photo of the card, both sides, in the way that your office allows."
+    }
+   ],
+   "notes": "This is the one that catches good people. She says, I've got Blue Ridge, and it's on the list, and it says yes. And you're halfway through the booking. But one insurance company can have ten plans, and they've all got the same picture on the card. So ask what it says under the logo. And she reads, Select, H M O. And you look at the list again, and the office takes the P P O, and not that one. So you tell her now. And listen to how. You don't say, you'll have to pay. You don't know that. You say, you may pay more, and here's who can tell you. It's the number on the back of her card. And then you write down what you told her, and when. If you'd said yes, she'd have found out from a bill, in October. And Blue Ridge isn't a real company, by the way. But the problem's real, and it's every week.",
+   "check": {
+    "q": "“I’ve got Blue Ridge,” says a new patient. What do you ask next?",
+    "options": [
+     "“What’s the full plan name on the card?”",
+     "“Is it a good plan?”",
+     "Nothing. Blue Ridge is on the list"
+    ],
+    "answer": 0,
+    "why": "The company’s name isn’t enough. The plan’s name is what counts."
+   },
+   "kicker": "Medical Scheduling for VAs"
+  },
+  {
+   "layout": "content",
    "title": "Video Visits",
    "blocks": [
     {
@@ -1105,6 +1305,49 @@
    "kicker": "Medical Scheduling for VAs"
   },
   {
+   "layout": "content",
+   "title": "Worked Example: One Message, Three Ways",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad: says too little",
+       "text": "“Reminder: you have an appointment next Thursday at 10:30.” Where? Which Thursday? Who’s writing?"
+      },
+      {
+       "title": "Bad: says too much",
+       "text": "“Hi Devon! See you Thursday for your depression follow-up with Dr. Sosa 😊” Anybody can see that on a locked phone"
+      },
+      {
+       "title": "Good",
+       "text": "“Cedar Street Family Medicine: Devon, your visit is Thursday, August 20, at 10:30 AM, 12 Cedar Street. Please come at 10:15. To change it, call us by Wednesday noon.”"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "And you’re in Manila! In August, 10:30 AM in Ohio is 10:30 PM for you. Always write the office’s time."
+    },
+    {
+     "type": "callout",
+     "text": "Read it as if it’s on the kitchen table, and somebody else picks it up. Does it still say only what it should?"
+    }
+   ],
+   "notes": "The same visit, and three messages. The first one's short, and it's friendly enough. But next Thursday? Which one? And where? And who's this from? Devon's going to call you, so you've saved nothing. The second one's warm, and it's got a smile in it. And it says the word depression, on the front of a phone, on a table, with Devon's boss sitting there. That's not a small mistake. That's somebody's private life. Now the good one. It says who's writing. It's got the day, with the date, and the time, and the address, and when to come, and how to change it. And it doesn't say why. And one more thing, for you. You're twelve hours ahead, in August. So half past ten in the morning there is half past ten at night for you. Always write the office's time, and set your calendar to show both.",
+   "check": {
+    "q": "What’s wrong with: “Devon, don’t forget your diabetes check, Thursday, August 20, 10:30 AM, 12 Cedar Street”?",
+    "options": [
+     "The time’s missing",
+     "It says why Devon’s coming",
+     "It should say “next Thursday”"
+    ],
+    "answer": 1,
+    "why": "A message can be seen by anybody near the phone. Leave the reason out."
+   },
+   "kicker": "Medical Scheduling for VAs"
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "Goodbye!",
@@ -1239,6 +1482,65 @@
   },
   {
    "layout": "content",
+   "title": "Worked Example: Fix Next Week Before It Happens",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Three were the wrong size. So how many more are waiting? Mia looks at next week:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "1. Tell the office first",
+       "text": "“I booked some new patients as follow-ups. I’m checking next week. List by 2.”"
+      },
+      {
+       "title": "2. Filter",
+       "text": "22 follow-ups. For each: when was the last visit?"
+      },
+      {
+       "title": "3. The ones with no visit",
+       "text": "4 people"
+      },
+      {
+       "title": "4. Move them",
+       "text": "2 fit in open 45s. 1 sees Dr. Reyes. 1 waits a week"
+      },
+      {
+       "title": "5. Check",
+       "text": "22 − 4 = 18 left. All of them have been seen before"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "What she says: “I booked your visit too short, and that was my mistake. I’d like to give you the full 45 minutes.”"
+    },
+    {
+     "type": "p",
+     "text": "Bad: you fix the three from today, and you hope."
+    },
+    {
+     "type": "callout",
+     "text": "One mistake’s a mistake. Always ask, “Where else did I do that?”"
+    }
+   ],
+   "notes": "So now she knows. And it's tempting to say sorry, and go home. But if she did it three times on Monday, where else did she do it? So first she tells the office, before she's fixed anything, and she says when they'll hear from her again. Then she filters next week. There are twenty-two follow-ups, and for each one, she looks for the last visit. And four of them haven't got one. That's two hours of waiting rooms that hasn't happened yet! So she calls all four. And listen to what she says. I booked your visit too short, and that was my mistake, and I'd like to give you the full forty-five minutes. Nobody's ever cross about getting more time. Two go into open long slots. One sees Dr. Reyes. And one's happy to wait a week. Then she counts again. Twenty-two, take away four, is eighteen, and all of them have been seen before. That's what makes an office keep you.",
+   "check": {
+    "q": "You find out that you’ve booked one visit wrong. What do you do after you’ve fixed it?",
+    "options": [
+     "Look for others that you booked in the same way",
+     "Nothing. It’s fixed",
+     "Wait to see if anybody complains"
+    ],
+    "answer": 0,
+    "why": "The same habit makes the same mistake. Find the rest before the patients do."
+   },
+   "kicker": "Medical Scheduling for VAs"
+  },
+  {
+   "layout": "content",
    "kicker": "Medical Scheduling for VAs",
    "title": "Common Mistakes",
    "blocks": [
@@ -1336,7 +1638,7 @@
     "tool": "lab",
     "pack": "medical-va-04-scheduler-booking",
     "title": "Run the Cedar Street Schedule",
-    "note": "8 tasks · about 25 minutes"
+    "note": "8 tasks · about 30 minutes"
    },
    "title": "Practical: Run the Cedar Street Schedule",
    "blocks": [

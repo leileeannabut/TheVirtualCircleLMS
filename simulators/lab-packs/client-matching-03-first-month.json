@@ -6,30 +6,47 @@
  "tasks": [
   {
    "type": "fields",
-   "title": "Find the floor",
-   "prompt": "Joy can bill 120 hours a month.",
+   "title": "Two offers",
+   "prompt": "Joy’s floor is $7.50 an hour. Turn both offers into dollars for one hour. Use 4 weeks in a month, to keep it easy.",
    "points": 12,
    "source": {
-    "title": "Joy's numbers",
-    "text": "Needs: $700 a month\nCosts, taxes and savings: $200 a month\nHours she can bill: 120"
+    "title": "The two offers",
+    "text": "OFFER A: $9 an hour, 20 hours a week. Paid twice a month. They pay the fee.\n\nOFFER B: “$900 a month, full time!” Full time is 45 hours a week. Paid at month end. You pay the fee."
    },
    "fields": [
     {
-     "label": "Total needed each month",
+     "label": "A: how much in 4 weeks?",
      "kind": "money",
      "accept": [
-      "900"
+      "720"
      ],
-     "why": "700 + 200."
+     "why": "20 × 4 = 80 hours. 80 × $9 = $720."
     },
     {
-     "label": "Her floor per hour",
+     "label": "B: how many hours in 4 weeks?",
+     "kind": "number",
+     "accept": [
+      "180"
+     ],
+     "why": "45 × 4 = 180."
+    },
+    {
+     "label": "B: dollars for one hour",
      "kind": "money",
      "accept": [
-      "7.50",
-      "7.5"
+      "5",
+      "5.00"
      ],
-     "why": "900 / 120."
+     "why": "900 ÷ 180 = $5."
+    },
+    {
+     "label": "Which offer is over her floor? (A or B)",
+     "kind": "text",
+     "accept": [
+      "A",
+      "offer a"
+     ],
+     "why": "A is $9. B is $5, and that’s under $7.50."
     }
    ]
   },
@@ -174,38 +191,44 @@
   },
   {
    "type": "sort",
-   "title": "Decide alone, or ask?",
-   "prompt": "Dana said: \"You may book consultations in open slots. Ask me about anything with money, courts or a conflict.\"",
+   "title": "Do it, save it, or knock now?",
+   "prompt": "Ms. Hale’s in court until 4. She said: “You may book and move consultations in open slots. Ask me about money, conflicts and anything with a court.”",
    "points": 12,
    "buckets": [
-    "Decide alone",
-    "Ask Dana"
+    "Do it alone",
+    "Ask in tonight’s message",
+    "Reach her now"
    ],
    "items": [
     {
-     "text": "Book a new caller for Tuesday at 2, an open slot",
+     "text": "A new caller wants Tuesday at 2, an open slot",
      "bucket": 0,
-     "why": "It's in the rules."
+     "why": "She said that you may."
     },
     {
      "text": "A caller wants a discount on the fee",
      "bucket": 1,
-     "why": "Money."
+     "why": "It’s money, and it can wait."
     },
     {
-     "text": "The court has moved a hearing",
-     "bucket": 1,
-     "why": "Courts."
+     "text": "The clerk calls: today’s 3:00 hearing is now at 1:30",
+     "bucket": 2,
+     "why": "It isn’t yours to decide, and it can’t wait."
     },
     {
-     "text": "Move a consultation to another open slot",
+     "text": "Somebody wants to move a consultation to another open slot",
      "bucket": 0,
-     "why": "It's in the rules."
+     "why": "She said that you may."
     },
     {
-     "text": "The new caller is suing one of Dana's clients",
+     "text": "The new caller is suing one of her clients, and wants a call back this week",
      "bucket": 1,
-     "why": "It may be a conflict."
+     "why": "A conflict. Don’t book it, and don’t take the details. Ask her tonight."
+    },
+    {
+     "text": "A client says that he’s outside the courtroom, and can’t find her",
+     "bucket": 2,
+     "why": "It’s happening now."
     }
    ]
   },

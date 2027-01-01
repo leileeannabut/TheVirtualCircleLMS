@@ -1,7 +1,7 @@
 {
  "title": "Run the Cedar Street Schedule",
  "skill": "Visit types, templates, finding the right patient, and confirming a visit",
- "minutes": 25,
+ "minutes": 30,
  "brief": "You’re the medical scheduler for Cedar Street Family Medicine in Ohio. Dr. Sosa’s rules: new patients and annual visits get 45 minutes, follow-ups get 15, and sick visits go in the held same-day slots. Everybody here is made up.",
  "tasks": [
   {
@@ -210,33 +210,53 @@
    ]
   },
   {
-   "type": "match",
-   "title": "The right words",
-   "prompt": "Match each word to what it means.",
+   "type": "fields",
+   "title": "What the wrong size does",
+   "prompt": "Two new patients were put in 15-minute slots. They really need 45. Work out what happens. Everybody came on time, and the doctor takes no break.",
    "points": 12,
-   "pairs": [
+   "source": {
+    "title": "Thursday, as it was booked",
+    "text": "9:00 Lena: NEW (booked for 15, needs 45)\n9:15 Omar: follow-up (15)\n9:30 Ruth: NEW (booked for 15, needs 45)\n9:45 Carl: follow-up (15)"
+   },
+   "fields": [
     {
-     "left": "Template",
-     "right": "The doctor’s normal day, drawn in advance"
+     "label": "When does Omar really go in?",
+     "kind": "text",
+     "accept": [
+      "9:45",
+      "9:45 am"
+     ],
+     "why": "Lena’s 45 minutes end at 9:45."
     },
     {
-     "left": "Held slot",
-     "right": "Kept empty for people who get sick today"
+     "label": "When does Ruth really go in?",
+     "kind": "text",
+     "accept": [
+      "10:00",
+      "10:00 am",
+      "10",
+      "10 am"
+     ],
+     "why": "Omar takes 15 minutes, from 9:45."
     },
     {
-     "left": "In network",
-     "right": "The office has an agreement with the plan"
+     "label": "When does Carl really go in?",
+     "kind": "text",
+     "accept": [
+      "10:45",
+      "10:45 am"
+     ],
+     "why": "Ruth takes 45 minutes, from 10:00."
     },
     {
-     "left": "Duplicate chart",
-     "right": "One person with two records"
-    },
-    {
-     "left": "Follow-up",
-     "right": "A short visit for a known problem"
+     "label": "How many minutes has Carl waited?",
+     "kind": "number",
+     "accept": [
+      "60"
+     ],
+     "why": "He was booked for 9:45."
     }
-   ],
-   "why": "You’ll use these five every day."
+   ]
   },
   {
    "type": "write",

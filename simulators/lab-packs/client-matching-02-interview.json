@@ -18,30 +18,40 @@
    "why": "Situation, task, action, result."
   },
   {
-   "type": "choose",
-   "title": "Tell me about yourself",
-   "prompt": "Which answer should Joy give?",
+   "type": "spot",
+   "title": "Cut it to a minute",
+   "prompt": "Joy’s “about me” runs for three minutes. Mark the lines to cut.",
    "points": 10,
-   "options": [
+   "segments": [
     {
-     "text": "\"I'm hardworking, passionate and a fast learner.\"",
-     "best": false,
-     "feedback": "Words without proof."
+     "text": "“I’m a virtual assistant, and I’ve trained in legal intake.”",
+     "bad": false,
+     "why": "That’s “now”."
     },
     {
-     "text": "\"I'm a VA trained in legal intake. I spent five years on a hotel front desk, with about 60 calls a shift. You're missing calls, and that's what I do well.\"",
-     "best": true,
-     "feedback": "Now, before, why here."
+     "text": "“I was born in Batangas, and I’ve got two brothers.”",
+     "bad": true,
+     "why": "Nice, and no use to Ms. Hale."
     },
     {
-     "text": "\"It's all in my profile.\"",
-     "best": false,
-     "feedback": "It sounds as if you don't care."
+     "text": "“I ran a hotel front desk for five years, with about 60 calls a shift.”",
+     "bad": false,
+     "why": "That’s “before”, with a number."
     },
     {
-     "text": "\"I was born in a small town, and I have two brothers…\"",
-     "best": false,
-     "feedback": "It isn't a life story."
+     "text": "“I’m hardworking, passionate and a fast learner.”",
+     "bad": true,
+     "why": "Everybody says it. Nobody can check it."
+    },
+    {
+     "text": "“You wrote that you miss new callers when you’re in court.”",
+     "bad": false,
+     "why": "That’s “why here”."
+    },
+    {
+     "text": "“I left because my manager was impossible.”",
+     "bad": true,
+     "why": "She’ll wonder what you’d say about her."
     }
    ]
   },
