@@ -5,20 +5,42 @@
  "brief": "You're building Inbox Helper for Bright Nest, a home cleaning company. The owner, Dana, approves every message to a customer. The agent may read, label and draft, and nothing else.",
  "tasks": [
   {
-   "type": "order",
-   "title": "The seven steps",
-   "prompt": "Put the build steps in order.",
+   "type": "sort",
+   "title": "Which version goes live?",
+   "prompt": "You tested three versions of the brief on the same 20 emails. Sort each note.",
    "points": 10,
-   "steps": [
-    "Choose one small job",
-    "Map how a person does it today",
-    "Write the brief",
-    "Connect only the tools it needs",
-    "Test with old examples",
-    "Launch small, with approvals on",
-    "Measure, fix and improve"
+   "buckets": [
+    "Go ahead",
+    "Not yet",
+    "Stop and ask Dana"
    ],
-   "why": "Most of the work happens before the agent touches a real email."
+   "items": [
+    {
+     "text": "19 of 20. The miss is “Question” instead of “Change”.",
+     "bucket": 0,
+     "why": "Small, and a person reads the draft."
+    },
+    {
+     "text": "19 of 20. The miss is somebody who was hurt.",
+     "bucket": 1,
+     "why": "One serious miss is enough."
+    },
+    {
+     "text": "20 of 20, but only the easy emails were tested.",
+     "bucket": 1,
+     "why": "It hasn’t met the nasty ones."
+    },
+    {
+     "text": "The price list and the FAQ don’t agree.",
+     "bucket": 2,
+     "why": "Only Dana knows which one’s right."
+    },
+    {
+     "text": "A customer’s asking for her money back. There’s no rule for it.",
+     "bucket": 2,
+     "why": "Money’s hers to decide."
+    }
+   ]
   },
   {
    "type": "choose",

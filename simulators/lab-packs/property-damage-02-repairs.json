@@ -140,33 +140,42 @@
    ]
   },
   {
-   "type": "match",
-   "title": "Name it",
-   "prompt": "Match the word to its meaning.",
+   "type": "sort",
+   "title": "What do you do with this line?",
+   "prompt": "You’re reading the insurer’s estimate. Sort each line.",
    "points": 12,
-   "pairs": [
-    {
-     "left": "Supplement",
-     "right": "A request for the cost of extra damage"
-    },
-    {
-     "left": "Diminished value",
-     "right": "What the car lost because of its crash history"
-    },
-    {
-     "left": "Loss of use",
-     "right": "Not having your own car"
-    },
-    {
-     "left": "Aftermarket part",
-     "right": "Made by a company other than the car's maker"
-    },
-    {
-     "left": "Calibration",
-     "right": "Setting cameras and sensors again after a repair"
-    }
+   "buckets": [
+    "Fine, as it is",
+    "Ask the shop what it means",
+    "Show the attorney"
    ],
-   "why": "You'll use these every week."
+   "items": [
+    {
+     "text": "Paint: $610, the same as the shop’s",
+     "bucket": 0,
+     "why": "The same number on both."
+    },
+    {
+     "text": "“Open item: inner support”",
+     "bucket": 1,
+     "why": "They’ll know when they look inside. Ask what it could cost."
+    },
+    {
+     "text": "Betterment on a door: -$200",
+     "bucket": 2,
+     "why": "Doors don’t wear out."
+    },
+    {
+     "text": "Bumper: recycled",
+     "bucket": 2,
+     "why": "You spot the part type. She says if it’s acceptable."
+    },
+    {
+     "text": "“Blend, rear door”",
+     "bucket": 1,
+     "why": "It’s for the color match. Ask if it’s needed, and write down the answer."
+    }
+   ]
   },
   {
    "type": "spot",

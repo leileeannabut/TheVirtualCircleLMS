@@ -132,11 +132,32 @@
    "title": "Why a Timeline Wins",
    "blocks": [
     {
+     "type": "cards",
+     "items": [
+      {
+       "title": "For the attorney",
+       "text": "One page. She decides in five minutes, and not in an hour"
+      },
+      {
+       "title": "For the letter",
+       "text": "The demand’s written from it. A wrong day here is a wrong day there"
+      },
+      {
+       "title": "For the other side",
+       "text": "They’ll check every row. If all of them hold, they stop arguing about the facts"
+      },
+      {
+       "title": "For you",
+       "text": "You see the gaps: a quiet month, a page that isn’t there"
+      }
+     ]
+    },
+    {
      "type": "callout",
      "text": "One page. Every visit. In date order."
     }
    ],
-   "notes": "An attorney may have two hundred cases. Nobody can hold four crumpled pages in their head. A timeline puts the whole story on one page. When it started, how often it came back, how long she was without a car. The attorney uses it to decide. Later, it goes into the demand letter. So if your timeline is right, everything after it is right too.",
+   "notes": "An attorney may have two hundred cases. Nobody can hold four crumpled pages in their head. So a timeline puts the whole story on one page. When it started, how often it came back, and how long she was without a car. And four people need it. The attorney uses it to decide. The demand letter's written from it, so a wrong day here's a wrong day there. Then the other side reads it, and they check every row. And if all of them are right, they stop arguing about what happened. And it's for you, too. Because when it's all in a line, you can see what isn't there. A quiet month. A page that's missing. So if your timeline is right, everything after it is right, too.",
    "kicker": "Lemon Law for Legal VAs"
   },
   {
@@ -171,6 +192,49 @@
     "answer": 1,
     "why": "Every fact has to be easy to check."
    }
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: One Paper, One Row",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "RO 42118: “07/21/25 to 07/29/25. 6,930 mi. C/S engine lost power on freeway again. P0087. R&R fuel pressure sensor. W.”"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad row",
+       "text": "“July | Same problem as before | They changed a part | about a week”"
+      },
+      {
+       "title": "What’s wrong",
+       "text": "No number, no miles, “same problem” is your opinion, and it’s 9 days"
+      },
+      {
+       "title": "Good row",
+       "text": "“42118 | 21 Jul 2025 | 29 Jul 2025 | 9 | 6,930 | Loses power | ‘C/S engine lost power on freeway again’ | ‘P0087’ | ‘R&R fuel pressure sensor’ | RO-42118.pdf, p. 1”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Test it: could the attorney read this row aloud to somebody who wants it to be wrong?"
+    }
+   ],
+   "notes": "Here's a paper, and here are two rows. The first one says, July, same problem as before, they changed a part, about a week. And you know what it means. But the other side's attorney's going to say, what part? Which day? Says who? And it wasn't a week. It was nine days. So now the good one. The number. The day in, and the day out, with the month as a word. Nine. The miles. A short name. And then their words, in quotes. And look at that lovely word, again. And then the file, and the page. So when you've made a row, ask yourself something. Could Miss Calloway read this out, to somebody who wants it to be wrong?",
+   "check": {
+    "q": "Which cell is strongest?",
+    "options": [
+     "\"C/S engine lost power on freeway again\"",
+     "Same problem as before",
+     "It was bad"
+    ],
+    "answer": 0,
+    "why": "It's the dealer's own sentence, in quotes."
+   },
+   "kicker": "Lemon Law for Legal VAs"
   },
   {
    "layout": "content",
@@ -241,6 +305,116 @@
     "answer": 0,
     "why": "US dates are month, day, year."
    }
+  },
+  {
+   "layout": "content",
+   "title": "Template: The Repair Timeline",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In | out | days | miles | what they did | source. Nadia’s, for “loses power”."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "41207",
+       "text": "9 Jun | 11 Jun | 3 | 4,812 | CND, no repair | p. 1"
+      },
+      {
+       "title": "42118",
+       "text": "21 Jul | 29 Jul | 9 | 6,930 | New sensor | p. 1"
+      },
+      {
+       "title": "43590",
+       "text": "15 Sep | 2 Oct | 18 | 9,744 | New fuel pump | p. 1 of 3"
+      },
+      {
+       "title": "44871",
+       "text": "10 Nov | 14 Nov | 5 | 12,390 | New software | p. 1"
+      },
+      {
+       "title": "Totals",
+       "text": "4 visits, 3 repairs, 35 days, both ends counted"
+      },
+      {
+       "title": "At the bottom",
+       "text": "Missing: RO 42903. Made by: Mia, 9 Dec. Checked by: __"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "No “missing” line usually means that nobody’s looked."
+    }
+   ],
+   "notes": "And this is the whole thing, and you can copy it. In, and out, and the days. The miles, and what they did, and where you found it. And there are four rows. June, and there wasn't a repair. July, a sensor. September, and it says page one of three, so we haven't got all of it. And November. And then the totals. Four visits, three repairs, thirty-five days, and it says how you counted. And then the part that people leave off. What's missing? And who made it, and who checked it? And if there's nothing missing, good. But write that, too. Because there's nearly always something missing. Somebody just hasn't looked.",
+   "check": {
+    "q": "What goes at the bottom of every timeline?",
+    "options": [
+     "What's missing, who made it, and who checked it",
+     "Your opinion",
+     "A picture of the car"
+    ],
+    "answer": 0,
+    "why": "The gaps are part of the facts."
+   },
+   "kicker": "Lemon Law for Legal VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Let the Sheet Do the Counting",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Free, in Google Sheets. In’s in column B, out’s in column C."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Days, both ends",
+       "text": "=C2-B2+1"
+      },
+      {
+       "title": "Total days",
+       "text": "=SUM(D2:D9)"
+      },
+      {
+       "title": "Visits for one problem",
+       "text": "=COUNTIF(F2:F9,\"Loses power\")"
+      },
+      {
+       "title": "Days for one problem",
+       "text": "=SUMIF(F2:F9,\"Loses power\",D2:D9)"
+      },
+      {
+       "title": "Dates that can’t be right",
+       "text": "Format, Conditional formatting: C is before B, in red"
+      },
+      {
+       "title": "Put it in order",
+       "text": "Data, Sort range, by column B"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Spell the problem the same way every time. “Loses power” and “Lost power” are two problems to a computer. Then check one row by hand."
+    }
+   ],
+   "notes": "You don't have to count on your fingers. Put the day in, in column B, and the day out, in column C. And the days are C, minus B, and then plus one, because you're counting both ends. Everybody forgets the plus one. Then add them up. And this one's clever. Countif. It counts how many times it says, loses power. And sumif adds up only those days. So the black screen doesn't get mixed in. But you've got to spell it the same way, every time. To a computer, lost power's another problem. And let it turn red, if the day out's before the day in. And then check one row yourself. By hand. Because if the formula's wrong, it's wrong eleven times, and very neatly.",
+   "check": {
+    "q": "In: May 5. Out: May 12. What does =C2-B2 give, without the +1?",
+    "options": [
+     "7, and it should be 8",
+     "8",
+     "12"
+    ],
+    "answer": 0,
+    "why": "Add 1 to count both the first and the last day."
+   },
+   "kicker": "Lemon Law for Legal VAs"
   },
   {
    "layout": "choose",
@@ -545,6 +719,61 @@
    "kicker": "Lemon Law for Legal VAs"
   },
   {
+   "layout": "content",
+   "title": "Worked Example: Two Visits That Touch",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Oscar’s truck. Out on December 11. It failed on the way home, and it went straight back."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Visit 1",
+       "text": "4 to 11 December = 8 days"
+      },
+      {
+       "title": "Visit 2",
+       "text": "11 to 15 December = 5 days"
+      },
+      {
+       "title": "Bad",
+       "text": "8 + 5 = 13 days"
+      },
+      {
+       "title": "Good",
+       "text": "4 to 15 December = 12 days. The 11th is only one day"
+      },
+      {
+       "title": "And the visits?",
+       "text": "Still 2. Two ROs, two tries"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "In the notes: “11 Dec is in both visits, and counted once.”"
+    },
+    {
+     "type": "callout",
+     "text": "One day too many doesn’t win a case. It lets somebody say, “What else is wrong in here?” Especially when the line’s “more than 30”."
+    }
+   ],
+   "notes": "Here's a nasty one. Oscar got his truck back on the eleventh. And he got as far as the traffic lights. So it went straight back. So the first visit's eight days, and the second one's five. And eight and five's thirteen. And it's wrong! Because the eleventh is in both of them. And he only had one eleventh. So count it on the calendar. The fourth to the fifteenth is twelve. It's still two visits, and it's still two tries. It's only the days. And does one day matter? If the law says more than thirty, then yes, it does. And if it's wrong, somebody on the other side says, oh. So what else is wrong in here? So write it in the notes.",
+   "check": {
+    "q": "Out on the 11th, and back in on the 11th. How many times do you count that day?",
+    "options": [
+     "Once",
+     "Twice",
+     "Never"
+    ],
+    "answer": 0,
+    "why": "He had one day without the truck, not two."
+   },
+   "kicker": "Lemon Law for Legal VAs"
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "The Day in the Middle",
@@ -807,6 +1036,42 @@
    }
   },
   {
+   "layout": "content",
+   "title": "Four Checks Before You Send It",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. The miles only go up. 4,812, 6,930, 9,744, 12,390 ✓",
+      "2. No visit starts before the last one ended",
+      "3. Every row has a file and a page. Open three of them, at random",
+      "4. The totals: add them on paper, once",
+      "Then give it to somebody else, and say: “Find my mistake.” Don’t say, “Is it OK?”"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Bad: “I checked it, and it looks fine.” Good: “Checked against all 4 ROs. Miles go up. 3 + 9 + 18 + 5 = 35. Page 2 and 3 of RO 43590 missing. Second check: Tess, 10 Dec.”"
+    },
+    {
+     "type": "callout",
+     "text": "Ask people to find a mistake, and they’ll look. Ask if it’s OK, and they’ll be kind."
+    }
+   ],
+   "notes": "Before it goes to Miss Calloway, do four checks. Do the miles only go up? If they go down, something's wrong, or somebody's typed it wrong. Does one visit start before the last one finished? Has every row got a file, and a page? Open three, and look. And then the totals, on paper, with a pencil. Three, and nine, and eighteen, and five. And then give it to somebody else. And here's the trick. Don't say, is this all right? Because they'll say, yes, lovely! Say, find my mistake. And they'll find one. And you'll be annoyed for about a minute, and then you'll be so glad.",
+   "check": {
+    "q": "How do you ask for a second check?",
+    "options": [
+     "\"Find my mistake\"",
+     "\"Is it OK?\"",
+     "\"You don't need to look, do you?\""
+    ],
+    "answer": 0,
+    "why": "People look harder when there's something to find."
+   },
+   "kicker": "Lemon Law for Legal VAs"
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "Ask for It",
@@ -896,6 +1161,130 @@
   },
   {
    "layout": "content",
+   "title": "Worked Example: Adding the Fifth Visit",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "RO 42903. In 12 August, out 14 August. 8,205 miles. “Verified: engine lost power at 65.” No repair."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Visits",
+       "text": "4 + 1 = 5"
+      },
+      {
+       "title": "Visits with a repair",
+       "text": "Still 3. They saw it, and they changed nothing"
+      },
+      {
+       "title": "Days",
+       "text": "35 + 3 = 38, both ends counted"
+      },
+      {
+       "title": "The order",
+       "text": "8,205 is between 6,930 and 9,744 ✓"
+      },
+      {
+       "title": "Who brought it",
+       "text": "Her father. Write it"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Bad: typing over the old file. Good: “Timeline v2, 12 Dec 2025. Added RO 42903. Visits 4 to 5, days 35 to 38. Replaces v1.” And tell everybody who’s got v1."
+    },
+    {
+     "type": "callout",
+     "text": "Then look for the old numbers everywhere: the summary, the letter, the notes."
+    }
+   ],
+   "notes": "The page has come, and now everything moves. Five visits. But still three repairs, because in August, they saw it, and then they gave it back. And it's three more days, so it's thirty-eight. Check the miles. Eight thousand two hundred and five. Does it fit between July and September? It does. And write down who brought it in. Now, don't type over the old one. Save it as version two, and write what's changed, and when. And then tell everybody who's got version one. Because there's a summary that says four, and there's a draft letter that says thirty-five. And if the letter says four, and the table says five, guess which one the other side will talk about.",
+   "check": {
+    "q": "A new RO turns up. What do you update?",
+    "options": [
+     "The table, the totals, the summary, and everybody who has the old one",
+     "Only the table",
+     "Nothing. It's late"
+    ],
+    "answer": 0,
+    "why": "An old number in a letter makes all the numbers look wrong."
+   },
+   "kicker": "Lemon Law for Legal VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Starting a new problem for each new part",
+       "text": "Group by what goes WRONG, not by what they changed"
+      },
+      {
+       "title": "Adding the black screen to the total",
+       "text": "Its own list, its own count"
+      },
+      {
+       "title": "06/09 as the 6th of September",
+       "text": "Month first. Write the month as a word"
+      },
+      {
+       "title": "Forgetting the +1",
+       "text": "Say how you counted, and check it on a calendar"
+      },
+      {
+       "title": "Counting the same day twice",
+       "text": "Out and back in on one day is one day"
+      },
+      {
+       "title": "Typing over version 1",
+       "text": "Save v2, and write what changed"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "A timeline’s only as strong as its weakest row. And the other side will find that row first."
+    }
+   ],
+   "notes": "Six mistakes. Making a new problem every time that they change a new part. It's the same problem. It's only a different guess. Adding the black screen, because five sounds better than four. It gets its own list. Reading American dates the other way round. Six, nine, twenty-five is June. Forgetting the plus one. Counting the same day twice, when it comes out and goes back in. And typing over the old one, so that nobody knows what's changed. And somebody on the other side's going to read this, and they aren't reading it for fun. They're looking for one bad row. So find it first.",
+   "kicker": "Lemon Law for Legal VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "60 minutes. Google Sheets and Docs, free. Everything’s made up."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Make up a car and a delivery date. Write 6 visits on paper, in the wrong order",
+      "2. Hide in them: one second problem, one CND, two visits that touch, and one “see RO…” with no page",
+      "3. Build the timeline in a sheet: number, in, out, days, miles, problem, quotes, source",
+      "4. Use the formulas: days, COUNTIF, SUMIF, and red for bad dates",
+      "5. Write the five-line summary, and the request for the missing RO",
+      "6. “Find” the missing page. Save v2, and write what changed",
+      "7. Ask a friend to find your mistake"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check it: does the sheet’s total match your pencil? Did you count the touching day once?"
+    }
+   ],
+   "notes": "Make up a terrible car. Write six visits, on six bits of paper, and throw them on the floor. Hide some things in them. A second problem. One where they found nothing. Two that touch. And one that mentions a paper that you haven't got. Then build the table, and let the formulas do the counting. Write the summary. Write the request. And then pretend that the missing one's come, and make version two. And see how many places you have to change. It's always more than you think! And then give it to a friend, and say, find my mistake. That sheet's a real piece of work. It's what the job is. So keep it, and show it.",
+   "kicker": "Lemon Law for Legal VAs"
+  },
+  {
+   "layout": "content",
    "kicker": "Wrap-Up",
    "title": "Key Takeaways",
    "blocks": [
@@ -948,7 +1337,7 @@
     "tool": "lab",
     "pack": "lemon-law-04-ro-timeline",
     "title": "Put Nadia's Visits Together",
-    "note": "7 tasks · about 40 minutes"
+    "note": "8 tasks · about 40 minutes"
    },
    "title": "Practical: Put Nadia's Visits Together",
    "blocks": [
@@ -965,6 +1354,7 @@
       "The two numbers",
       "Check the timeline",
       "The line on the calendar",
+      "The fifth visit",
       "Ask for the missing visit"
      ]
     }

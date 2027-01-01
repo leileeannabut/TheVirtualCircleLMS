@@ -364,6 +364,61 @@
    "kicker": "Lemon Law for Legal VAs"
   },
   {
+   "layout": "content",
+   "title": "The Rest of the Page",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Opened, promised, closed",
+       "text": "Three dates. The car may have been there before “opened”. Ask"
+      },
+      {
+       "title": "Labor: “0.8 hrs”",
+       "text": "The time that they charged for. Not how long the car was there"
+      },
+      {
+       "title": "Part numbers",
+       "text": "The same number twice? They put in the same part again"
+      },
+      {
+       "title": "“Customer declined: $48”",
+       "text": "A job that she said no to. Was it about our problem?"
+      },
+      {
+       "title": "Loaner / rental",
+       "text": "Proof that she had no car"
+      },
+      {
+       "title": "The signature",
+       "text": "Who dropped it off? It isn’t always the client"
+      },
+      {
+       "title": "Tiny letters at the bottom",
+       "text": "Read them. All of them"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Read the page twice: once for the story, and once for the edges."
+    }
+   ],
+   "notes": "Everybody reads the middle of the page. So read the edges. There are three dates, and the car may have been there before they opened it. Ask her. The labor says nought point eight hours. That's what they charged for. It isn't how long the car was there, and people mix those up. Look at the part numbers. If you see the same one twice, they've put the same part in again. Customer declined. That's something that she said no to, and we need to know if it matters. A loaner car shows that she hadn't got hers. And look at the signature. Who took it in? It isn't always who you think. And then the tiny letters, at the bottom. I know. Read them.",
+   "check": {
+    "q": "The RO says \"Labor: 0.8 hrs.\" The car was there from Monday to Friday. How long was she without it?",
+    "options": [
+     "5 days",
+     "Less than an hour",
+     "One day"
+    ],
+    "answer": 0,
+    "why": "Labor time is what they charged. Count the days without the car."
+   },
+   "kicker": "Lemon Law for Legal VAs"
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "Zero Dollars",
@@ -497,6 +552,57 @@
     "answer": 1,
     "why": "The oil change is normal service."
    }
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Oscar's Page, Top to Bottom",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "RO 50822. In 12/04/25, 22,310 miles. Out 12/11/25, 22,317 miles. TOW IN."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Line A, W",
+       "text": "“C/S brake pedal goes to floor.” “Verified. Leak at master cylinder.” “R&R master cylinder, bled brakes”"
+      },
+      {
+       "title": "Line B, W",
+       "text": "“C/S rattle, left rear.” “NPF”"
+      },
+      {
+       "title": "Line C, C $48.00",
+       "text": "“Cabin filter, customer request”"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Bad entry: “Dec: fixed brakes and some other stuff, 7 days.”"
+    },
+    {
+     "type": "p",
+     "text": "Good entry, Line A: “RO 50822 | 4 to 11 Dec 2025, 8 days | 22,310 to 22,317 | W | ‘C/S brake pedal goes to floor’ | VERIFIED, leak at master cylinder | R&R | TOWED IN | Oscar-RO-50822.pdf, p. 1.”"
+    },
+    {
+     "type": "callout",
+     "text": "Three lines, three rows. And two words to underline: “verified” and “tow in”."
+    }
+   ],
+   "notes": "Let's read a whole page together. It's Oscar's truck. You start at the top. The number, the dates, the miles. And there are two words up there. Tow in. So it couldn't drive, and somebody paid for a truck. Then line A. The pedal goes to the floor. And then, verified. They saw it! That's the opposite of could not duplicate. There was a leak, and they changed the part. Line B's a rattle, and they found nothing. And line C's a filter, and he paid for that himself. Now, the bad entry says, fixed brakes, and some other stuff. Seven days. And it's eight. The good one's got everything in the same order, every time. And the file name, and the page. So three lines make three rows.",
+   "check": {
+    "q": "The RO says \"Verified.\" Why do you underline it?",
+    "options": [
+     "The dealer saw the problem themselves",
+     "It means that it's fixed",
+     "It means that he paid"
+    ],
+    "answer": 0,
+    "why": "It's the strongest word on the page."
+   },
+   "kicker": "Lemon Law for Legal VAs"
   },
   {
    "layout": "content",
@@ -722,6 +828,57 @@
   },
   {
    "layout": "content",
+   "title": "Electric and Modern Cars: More Short Words",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "HV battery, SOC",
+       "text": "The big battery, and how full it is"
+      },
+      {
+       "title": "BMS, ECU, PCM, TCM",
+       "text": "Small computers: battery, engine, gearbox"
+      },
+      {
+       "title": "OTA update",
+       "text": "New software over the internet, with no visit. Ask: “Did it update itself? When?”"
+      },
+      {
+       "title": "ADAS, CAL",
+       "text": "The cameras and sensors, and setting them straight"
+      },
+      {
+       "title": "“Cleared codes”",
+       "text": "They deleted the warning. Did they fix anything?"
+      },
+      {
+       "title": "“Operating as designed”",
+       "text": "“They all do that.” It’s still a visit"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Don’t guess at a code. Look it up, write “[meaning, source]”, and let the expert say what it means for the car."
+    }
+   ],
+   "notes": "Cars are computers now, so there are more words. H V's the big battery in an electric car, and S O C is how full it is. Then there are all the little computers, and they've each got three letters. O T A is over the air. It means that the car updated itself, at night, in the driveway, and nobody wrote a repair order! So ask her about that. Then the cameras. And then there are two sentences to watch for. Cleared codes. They've turned the light off. But did they fix anything? And operating as designed. That means, they all do that. And it's a very annoying thing to read. And it's still a visit, so it goes on the list.",
+   "check": {
+    "q": "The correction says only, \"Cleared codes, road tested OK.\" What was repaired?",
+    "options": [
+     "Nothing that the page shows. List the visit",
+     "The engine",
+     "The computer"
+    ],
+    "answer": 0,
+    "why": "The light's off. The page shows no repair."
+   },
+   "kicker": "Lemon Law for Legal VAs"
+  },
+  {
+   "layout": "content",
    "title": "\"Could Not Duplicate\" Still Counts as a Visit",
    "blocks": [
     {
@@ -837,6 +994,94 @@
   },
   {
    "layout": "content",
+   "title": "When the Date's Wrong",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Another client, Mr. Ito. He left the car on Friday night, and put the keys in a box. The RO says Monday."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "RO",
+       "text": "In: Mon, 12/08/25. Out: Wed, 12/10/25. That’s 3 days"
+      },
+      {
+       "title": "Mr. Ito",
+       "text": "“I left it on Friday the 5th, at 7 PM.” That’s 6 days"
+      },
+      {
+       "title": "Look for",
+       "text": "The ride home (a receipt, 7:22 PM), a text to the desk, the key-box envelope"
+      },
+      {
+       "title": "In the table",
+       "text": "“RO: 8 to 10 Dec, 3 days. Client: from 5 Dec, 6 days. Ride receipt, 5 Dec, 7:22 PM”"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Bad: changing the 8 to a 5, because you believe him."
+    },
+    {
+     "type": "callout",
+     "text": "You’re allowed to believe him. You show it with a second paper, and not with a pen."
+    }
+   ],
+   "notes": "Sometimes, the date's wrong, and it's nobody's fault. Mr Ito left his car on a Friday night. He put the keys through the little door. And on Monday morning, somebody came in, and opened the paper. So the paper says three days, and he says six. And both of them are telling the truth! So what do you do? You look for a second paper. How did he get home? He took a ride, and there's a receipt, at twenty-two minutes past seven on Friday. And now you put both in the table. What the paper says, and what he says, and what shows it. But you don't change the eight to a five. You're allowed to believe him. But you show it with a paper, and never with a pen.",
+   "kicker": "Lemon Law for Legal VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Asking Hugo for a Clean Copy",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad",
+       "text": "“Your repair order is wrong. Please correct it to say that the car stalled, and send it back today.”"
+      },
+      {
+       "title": "What he hears",
+       "text": "“Change your records.” He can’t, and he shouldn’t. And now he’s careful with you"
+      },
+      {
+       "title": "Good",
+       "text": "“Hi Hugo, could you send a clear copy of RO 41207, all pages, with the technician’s notes? VIN ends 04417. Page 1 is cut off on the right. By Friday would be lovely. Ms. Flores’s signed OK is attached. Thank you for your help on Wednesday”"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "It asks for a COPY, and never for a change",
+      "The number, the VIN, and what’s wrong with the one that we’ve got",
+      "Her signature is attached, so he can say yes"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Ask for the technician’s notes. They’re often on a separate page that nobody sends."
+    }
+   ],
+   "notes": "You need Hugo. And Hugo's a nice man with a difficult job. So look at the bad one. Your repair order's wrong, please correct it. And he can't! And if he did, it'd be worthless, because then it isn't what they wrote on the day. And now he's worried, and he'll send you nothing. The good one asks for a copy. It says which one, and which car, and why we need another one. The edge is cut off. And there's Nadia's signature, so he's allowed. And there's one clever thing in it. The technician's notes. The mechanic often writes more than the customer sees, and it's on another page, and nobody sends it, because nobody asks.",
+   "check": {
+    "q": "What do you ask the dealer for?",
+    "options": [
+     "A full, clear copy, with the technician's notes",
+     "A corrected version",
+     "An apology"
+    ],
+    "answer": 0,
+    "why": "Never ask for a change. Ask for everything that they wrote."
+   },
+   "kicker": "Lemon Law for Legal VAs"
+  },
+  {
+   "layout": "content",
    "title": "Four Things to Look Twice At",
    "blocks": [
     {
@@ -882,6 +1127,59 @@
     }
    ],
    "notes": "Here's the whole lesson on one slide. Seven facts at the top. Then the three Cs, for each line. The exact words, in quotes. Codes and T S B numbers underlined. And anything strange, flagged. With practice, it takes about five minutes a page. Put this next to your screen.",
+   "kicker": "Lemon Law for Legal VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: The RO Card",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "One card for each LINE. Same order, every time."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "RO no., line",
+       "text": "41207, line A"
+      },
+      {
+       "title": "In / out / days",
+       "text": "9 Jun 2025 / 11 Jun 2025 / 3, both counted"
+      },
+      {
+       "title": "Miles in / out",
+       "text": "4,812 / 4,815"
+      },
+      {
+       "title": "Who paid, who brought it",
+       "text": "W. Nadia"
+      },
+      {
+       "title": "Complaint, in quotes",
+       "text": "“C/S vehicle loses power on freeway, CEL on”"
+      },
+      {
+       "title": "Cause, in quotes",
+       "text": "“CND. No codes”"
+      },
+      {
+       "title": "Correction, in quotes",
+       "text": "“Returned to customer” [no repair made]"
+      },
+      {
+       "title": "Flags, and source",
+       "text": "TSB? Verified? Tow? | RO-41207.pdf, p. 1"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Quotes for their words. Square brackets for yours. Empty isn’t allowed: write “not on the page”."
+    }
+   ],
+   "notes": "Here's a card, and you can copy it. There's one for each line, and not one for each page. And this is June. The number, and the letter of the line. In, and out, and the days, and how you counted. The miles. Who paid, and who brought it in. And then the three Cs, in quotes. And when it's your own words, they go in square brackets. No repair made. That's you, and not them. And then the flags. Was there a T S B? Did they verify it? Was it towed? And the source. And if something isn't on the page, don't leave it empty. Write, not on the page. Because an empty box looks like you forgot.",
    "kicker": "Lemon Law for Legal VAs"
   },
   {
@@ -969,6 +1267,75 @@
   },
   {
    "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Reading a work order as the final copy",
+       "text": "No cause and no repair? Ask for the closed RO"
+      },
+      {
+       "title": "“$0.00, so nothing happened”",
+       "text": "Look at the letter. W means that the maker paid"
+      },
+      {
+       "title": "Making the words stronger",
+       "text": "Their words, in quotes. Yours, in brackets"
+      },
+      {
+       "title": "Leaving out a CND visit",
+       "text": "List it: “no repair made”"
+      },
+      {
+       "title": "Mixing labor hours and days",
+       "text": "“0.8 hrs” is the bill. Count the days without the car"
+      },
+      {
+       "title": "Not looking at the VIN",
+       "text": "First thing. Every page"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "You aren’t there to make the page better. You’re there so that nobody misses what’s on it."
+    }
+   ],
+   "notes": "Six mistakes. Reading the yellow one from the morning, and thinking that it's the end. Seeing nought dollars, and thinking that nothing happened. Look at the little letter. Making it stronger. It said hesitates, and you wrote, nearly killed her. And now the other side doesn't believe the rest of your page. Leaving out the visit where they found nothing. Mixing up the hours and the days. And not looking at the VIN, because you've done thirty of these today. It's the thirty-first that's somebody else's car. You aren't there to make it better. You're there so that nobody misses what it says.",
+   "kicker": "Lemon Law for Legal VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "45 minutes. Free: Google Docs and Sheets. Use a made-up repair order."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Search for “blank auto repair order template”. Print it, or copy it",
+      "2. Be the dealer: write one with 3 lines. Use W, C, “CND” and 6 short words",
+      "3. Hide two problems: a mileage that goes down, and “Page 1 of 2”",
+      "4. Now be the VA. Make an RO Card for each line",
+      "5. Write your flags: what’s strange, and what you’d ask for",
+      "6. Write the email to the dealer for a clean copy",
+      "7. Make your own list of 20 short words, with meanings"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check it: 3 lines = 3 cards? Are their words in quotes? Can a friend tell you what happened, from your cards alone?"
+    }
+   ],
+   "notes": "For this one, you're two people. First, you're the dealer. Find an empty repair order, and fill it in, and be as annoying as a real one. Use the short words. Hide two things in it. The miles go down, and there's a page missing. Then have a cup of tea, and come back, and be the V A. Make three cards. Write down what's strange. And write to the dealer, and that's you, so be polite. And then make your own list of twenty short words. You'll use it every day. And to check it, give the cards to somebody who's never seen one of these, and not the page. Can they tell you what happened? Then you've done it.",
+   "kicker": "Lemon Law for Legal VAs"
+  },
+  {
+   "layout": "content",
    "kicker": "Wrap-Up",
    "title": "Key Takeaways",
    "blocks": [
@@ -1038,7 +1405,7 @@
       "Count by line",
       "Check this RO summary",
       "Two different stories",
-      "Whose car?",
+      "Oscar’s page",
       "Explain it simply"
      ]
     }

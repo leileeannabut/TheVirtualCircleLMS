@@ -1,7 +1,7 @@
 {
  "title": "Meet the Agent",
  "skill": "What agents are, how they work, how they fail and how much freedom to give them",
- "minutes": 20,
+ "minutes": 25,
  "brief": "You support Bright Nest, a home cleaning company. The owner, Dana, wants to try an AI agent. She has one rule: a person approves every message to a customer.",
  "tasks": [
   {
@@ -186,6 +186,34 @@
      "text": "Check the log to see where it stopped, finish the 12, and note the cause",
      "best": true,
      "feedback": "You fix today's work and the reason behind it."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Write the goal",
+   "prompt": "Dana says, “Just keep the inbox tidy.” Which goal do you give the agent?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“Keep the inbox tidy every day.”",
+     "best": false,
+     "feedback": "The tidiest inbox is an empty one. You’ve seen that."
+    },
+    {
+     "text": "“Every new email has one label by the end of each hour. Nothing’s archived, sent or deleted. Tell Dana about any complaint.”",
+     "best": true,
+     "feedback": "You can count it, and the limits are there."
+    },
+    {
+     "text": "“Do what Dana would do.”",
+     "best": false,
+     "feedback": "It doesn’t know what Dana just knows."
+    },
+    {
+     "text": "“Label the emails, and be careful.”",
+     "best": false,
+     "feedback": "Careful about what? It needs a rule."
     }
    ]
   },

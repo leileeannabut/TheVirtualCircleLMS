@@ -228,30 +228,46 @@
    ]
   },
   {
-   "type": "choose",
-   "title": "Whose car?",
-   "prompt": "One page in the envelope has a VIN that ends in 88210. What do you do?",
+   "type": "fields",
+   "title": "Oscar’s page",
+   "prompt": "Read the page, and fill in the card for line A.",
    "points": 10,
-   "options": [
+   "source": {
+    "title": "RO 50822",
+    "text": "IN: 12/04/25  MILES: 22,310  TOW IN\nOUT: 12/11/25  MILES: 22,317\nA (W): C/S brake pedal goes to floor. Verified. Leak at master cylinder. R&R master cylinder. Labor 2.4 hrs\nB (W): C/S rattle, left rear. NPF\nC (C $48.00): Cabin filter"
+   },
+   "fields": [
     {
-     "text": "Add it, the more visits the better",
-     "best": false,
-     "feedback": "It would hurt the whole file."
+     "label": "Days without the truck, counting both ends",
+     "kind": "number",
+     "accept": [
+      "8"
+     ],
+     "why": "December 4 to 11. Labor hours aren’t days."
     },
     {
-     "text": "Keep it off the list, and tell the attorney that it isn't our car",
-     "best": true,
-     "feedback": "It may be a dealer mistake. And it's another person's private paper."
+     "label": "Who paid for line A: W, C or I?",
+     "kind": "text",
+     "accept": [
+      "W"
+     ],
+     "why": "Warranty: the maker."
     },
     {
-     "text": "Change the VIN",
-     "best": false,
-     "feedback": "Never."
+     "label": "Did the dealer see the brake problem? Yes or no",
+     "kind": "text",
+     "accept": [
+      "Yes"
+     ],
+     "why": "“Verified.”"
     },
     {
-     "text": "Throw it away and say nothing",
-     "best": false,
-     "feedback": "The attorney should know that it was there."
+     "label": "How many cards does this page need?",
+     "kind": "number",
+     "accept": [
+      "3"
+     ],
+     "why": "One for each line."
     }
    ]
   },

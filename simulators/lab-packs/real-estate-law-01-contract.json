@@ -216,6 +216,34 @@
    ]
   },
   {
+   "type": "choose",
+   "title": "More time",
+   "prompt": "It’s Thursday. The inspection period ends on Saturday at 5 PM. The plumber can’t come until Monday. What do you do?",
+   "points": 10,
+   "options": [
+    {
+     "text": "Tell Lena not to worry. Sam’s a nice man.",
+     "best": false,
+     "feedback": "Nice isn’t signed."
+    },
+    {
+     "text": "Email Sam’s agent on Saturday: “Can we have a few more days?”",
+     "best": false,
+     "feedback": "No date, no signature, and it’s too late."
+    },
+    {
+     "text": "Ask Ms. Webb today for an amendment with the new date and hour, signed by both by Friday. And tell her what happens if it isn’t.",
+     "best": true,
+     "feedback": "A date, two signatures, and a plan B."
+    },
+    {
+     "text": "Move the date in the calendar to Monday.",
+     "best": false,
+     "feedback": "Your calendar doesn’t change the contract."
+    }
+   ]
+  },
+  {
    "type": "write",
    "title": "The first message",
    "prompt": "Write to Lena. The file is open. The $5,000 deposit is due at Keystone Title by June 6. The inspection must happen before June 11, to leave time for the notice.",

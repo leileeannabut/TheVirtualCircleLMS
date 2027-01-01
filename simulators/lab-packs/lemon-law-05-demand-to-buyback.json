@@ -1,7 +1,7 @@
 {
  "title": "Check Nadia's Offer",
  "skill": "The packet, the dates, the deduction and the buyback day",
- "minutes": 30,
+ "minutes": 35,
  "brief": "The attorney has sent Nadia's notice, and Corvane Motors has answered. You're the legal VA, and the offer is on your desk.",
  "tasks": [
   {
@@ -188,6 +188,50 @@
      "text": "\"Please don't sign anything before the call.\"",
      "bad": false,
      "why": "If the attorney has asked you to say it, it protects her."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Check the whole offer",
+   "prompt": "Use the right numbers. Then find what’s missing.",
+   "points": 12,
+   "source": {
+    "title": "Nadia’s numbers, and the offer",
+    "text": "Paid so far: $11,382.00\nRight deduction: $1,539.84\nTow and rentals, with receipts: $597.00\n\nTHE OFFER\nPaid so far: $11,382.00\nDeduction: $4,545.60\nTo Ms. Flores: $6,836.40"
+   },
+   "fields": [
+    {
+     "label": "What should Nadia get?",
+     "kind": "money",
+     "accept": [
+      "10439.16"
+     ],
+     "why": "11,382.00 - 1,539.84 + 597.00."
+    },
+    {
+     "label": "The gap between that and the offer",
+     "kind": "money",
+     "accept": [
+      "3602.76"
+     ],
+     "why": "10,439.16 - 6,836.40."
+    },
+    {
+     "label": "How much of the gap is the wrong deduction?",
+     "kind": "money",
+     "accept": [
+      "3005.76"
+     ],
+     "why": "4,545.60 - 1,539.84."
+    },
+    {
+     "label": "What’s the rest?",
+     "kind": "money",
+     "accept": [
+      "597"
+     ],
+     "why": "The tow and the rentals. They aren’t on the offer at all."
     }
    ]
   },

@@ -5,19 +5,40 @@
  "brief": "It's the week of July 13. Lena Ortiz closes on July 15 on 18 Willow Lane. Keystone Title runs the closing. You prepare and check. The attorney decides.",
  "tasks": [
   {
-   "type": "order",
-   "title": "The countdown",
-   "prompt": "Put the week in order.",
+   "type": "fields",
+   "title": "Count back three business days",
+   "prompt": "The closing’s on Friday, September 11. Monday, September 7 is Labor Day, a federal holiday. For this rule, Saturdays count. Sundays and federal holidays don’t.",
    "points": 10,
-   "steps": [
-    "The title list is clear, and the insurance is in place",
-    "The lender sends the Closing Disclosure",
-    "You compare the numbers with the contract",
-    "Lena does the final walk-through",
-    "Everyone signs",
-    "The deed is recorded"
-   ],
-   "why": "Each step depends on the one before."
+   "source": {
+    "title": "The calendar",
+    "text": "Fri Sep 4 | Sat Sep 5 | Sun Sep 6 | Mon Sep 7 (Labor Day) | Tue Sep 8 | Wed Sep 9 | Thu Sep 10 | Fri Sep 11 (closing)\nAn emailed copy that nobody confirms is treated as received 3 business days after it’s sent."
+   },
+   "fields": [
+    {
+     "label": "The last day for the buyer to HAVE the Closing Disclosure: September…",
+     "kind": "number",
+     "accept": [
+      "8"
+     ],
+     "why": "Thursday 10 is 1, Wednesday 9 is 2, Tuesday 8 is 3."
+    },
+    {
+     "label": "The last day to email it, if nobody confirms it: September…",
+     "kind": "number",
+     "accept": [
+      "3"
+     ],
+     "why": "Three business days before the 8th: the 5th (Saturday), the 4th and the 3rd. Sunday and Labor Day don’t count."
+    },
+    {
+     "label": "Does a Saturday count? Yes or no",
+     "kind": "text",
+     "accept": [
+      "Yes"
+     ],
+     "why": "For this rule, it does."
+    }
+   ]
   },
   {
    "type": "fields",

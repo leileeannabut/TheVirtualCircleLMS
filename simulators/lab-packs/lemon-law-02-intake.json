@@ -159,19 +159,42 @@
    ]
   },
   {
-   "type": "order",
-   "title": "The call, in order",
-   "prompt": "Put the call in order.",
+   "type": "spot",
+   "title": "The new VA’s note",
+   "prompt": "A new VA wrote this after a call with Oscar. Mark what has to be changed.",
    "points": 12,
-   "steps": [
-    "Say who you are, and that you aren't an attorney",
-    "Take the names for the conflict check",
-    "Ask what's been happening, and listen",
-    "Ask about the car, the visits and the money",
-    "Say which papers to send",
-    "Say what happens next, and when"
-   ],
-   "why": "The person first, the names early, and a promise at the end."
+   "segments": [
+    {
+     "text": "“Client says the pedal went to the floor twice this week.”",
+     "bad": false,
+     "why": "Who said it, what happened, when."
+    },
+    {
+     "text": "“This truck is a death trap.”",
+     "bad": true,
+     "why": "An opinion. The facts are strong enough."
+    },
+    {
+     "text": "“First visit: June 1.” He said, “About the start of summer.”",
+     "bad": true,
+     "why": "Write what he said, and “check the repair order”."
+    },
+    {
+     "text": "“I told him that he’ll win.”",
+     "bad": true,
+     "why": "Nobody here can promise that."
+    },
+    {
+     "text": "“Attorney called at 9:31, and she spoke to him at 9:40.”",
+     "bad": false,
+     "why": "What was done, and when."
+    },
+    {
+     "text": "“Will follow up soon.”",
+     "bad": true,
+     "why": "Which day, and what time?"
+    }
+   ]
   },
   {
    "type": "choose",

@@ -216,6 +216,53 @@
    "notes": "Don't reach for an agent just because it's new. If a job is exactly the same every time, a simple rule is cheaper, faster, and it won't surprise you. Save every invoice attachment to a folder? That's a rule. Agents earn their place when the job needs some reading and some judgment, because every case is a little different. Recommending the simple option will make clients trust you more."
   },
   {
+   "layout": "content",
+   "title": "Worked Example: Three Jobs, Three Answers",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Dana’s list, on a Monday. Mia asks the same thing each time: could a rule do it?"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "“Send the booking confirmation”",
+       "text": "Same words every time. RULE. About 10 minutes to set up, and it never gets creative"
+      },
+      {
+       "title": "“Sort 60 mixed emails a day”",
+       "text": "Every one’s a little different, and a label’s easy to change. AGENT"
+      },
+      {
+       "title": "“Mrs. Gray’s vase got broken”",
+       "text": "Money, and feelings. PERSON. Today"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Bad answer: “Let’s use an agent for all three!” It’d cost more, it’d need checking, and it might tell Mrs. Gray that vases are replaceable."
+    },
+    {
+     "type": "callout",
+     "text": "The cleverest tool isn’t the best one. The simplest one that works is."
+    }
+   ],
+   "notes": "Let's do three jobs from Dana's list. The first one's a booking confirmation. It's the same words, every single time. So that's a rule. It takes ten minutes to set up, and it never gets creative. The second one's sixty emails a day, and they're all a bit different. A rule can't do that. But it's only a label, and you can change a label. So that's an agent. And the third one's Mrs Gray's vase. Somebody broke it. And that's money, and it's feelings, so it's a person, and it's today. And the bad answer is, let's use an agent for everything! Then you're checking confirmations that never needed checking, and a machine's telling Mrs Gray that it's only a vase.",
+   "check": {
+    "q": "Every Friday, the same report goes to the same three people. What is it?",
+    "options": [
+     "A rule",
+     "An agent",
+     "A person"
+    ],
+    "answer": 0,
+    "why": "Nothing changes, so there's nothing to decide."
+   },
+   "kicker": "Agentic AI Mastery"
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "Rule, Agent or Person?",
@@ -302,6 +349,100 @@
     }
    ],
    "notes": "Every agent has these five parts, whatever brand is on the box. The model is the brain that reads and decides. The instructions are its job description. The tools are its hands. The memory is what it can look back at. And the limits are the rules about what it must never do, and when it has to stop and ask. When an agent behaves badly, one of these five is usually the reason, so this list is also how you'll fix it."
+  },
+  {
+   "layout": "content",
+   "title": "How It Gets to Your Apps",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "A built-in connector",
+       "text": "You press “Connect Gmail”, sign in, and tick what it may do. Start here"
+      },
+      {
+       "title": "MCP",
+       "text": "A common plug, so that many AI tools can connect to many apps. You’ll see the letters in settings"
+      },
+      {
+       "title": "An automation tool",
+       "text": "Zapier, Make or n8n carries things between the two"
+      },
+      {
+       "title": "It uses the screen itself",
+       "text": "Some agents click around a browser like a person. Slower, and it can click the wrong thing"
+      },
+      {
+       "title": "A file that you give it",
+       "text": "The safest. It can’t touch what’s in the app"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "For each one, ask: what can it READ, what can it CHANGE, and how do I unplug it?"
+    }
+   ],
+   "notes": "How does it get into the email? There are a few ways. The easiest is a built-in connector. You press connect, and you sign in, and you tick what it may do. Then there's something called M C P. It's just a common plug. Like the plug on a lamp, so that any lamp fits any wall. You'll see those letters in the settings, and now you know. Or there's an automation tool, like Zapier, in the middle. Some agents use the screen, and they click around like a person. It's clever, and it's slow, and it can press the wrong button. And the safest is a file that you hand to it. And for every one, ask three things. What can it read? What can it change? And how do I unplug it?",
+   "check": {
+    "q": "Dana only wants a summary of one price list. What's the safest way?",
+    "options": [
+     "Give it that one file",
+     "Connect her whole drive",
+     "Let it use her browser"
+    ],
+    "answer": 0,
+    "why": "It can't touch anything else."
+   },
+   "kicker": "Agentic AI Mastery"
+  },
+  {
+   "layout": "content",
+   "title": "What It Remembers, and What It Forgets",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "It remembers",
+       "text": "This conversation. The files that you gave it. Notes, if the tool has saved memory"
+      },
+      {
+       "title": "It forgets",
+       "text": "Yesterday’s chat, in many tools. And the start of a very long job"
+      },
+      {
+       "title": "So you’ll see",
+       "text": "It asks again, or it goes back to an old habit halfway through"
+      },
+      {
+       "title": "Put the rules in its instructions",
+       "text": "Not in a chat message. Instructions are read every time"
+      },
+      {
+       "title": "Keep the facts in a file",
+       "text": "“Price List, updated May 4.” One file, and one date"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If you’ve told it three times, it doesn’t belong in the chat. It belongs in the instructions."
+    }
+   ],
+   "notes": "People say, but I told it that yesterday! And it's forgotten. So here's how the memory works. It remembers this conversation, and the files that you gave it. And some tools can save notes. But in many tools, a new chat starts with nothing. And on a very long job, it can lose the beginning. So you'll see it ask you again, or go back to something that you'd told it to stop. And there are two cures. Put the rules in its instructions, because it reads those every time. And keep the facts in one file, with a date on it. Price list, updated May the fourth. And if you've said something three times, it doesn't belong in the chat.",
+   "check": {
+    "q": "You told it on Monday to sign as \"Bright Nest.\" On Tuesday it forgot. Where should that rule be?",
+    "options": [
+     "In its instructions",
+     "In Tuesday's chat, in capitals",
+     "In an email to it"
+    ],
+    "answer": 0,
+    "why": "Instructions are read on every run."
+   },
+   "kicker": "Agentic AI Mastery"
   },
   {
    "layout": "content",
@@ -534,6 +675,53 @@
   },
   {
    "layout": "content",
+   "title": "Worked Example: One Question, Two Agents",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Priya asks: “How much is a deep clean for 3 bedrooms, and can you do Friday?” The price list stops at 2 bedrooms: $180."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad draft",
+       "text": "“Hi Priya! It’s $240 for 3 bedrooms, and Friday’s fine. See you then!”"
+      },
+      {
+       "title": "What’s wrong",
+       "text": "$240: invented. Friday: it never opened the calendar. “See you then” is a promise"
+      },
+      {
+       "title": "Good draft",
+       "text": "“Hi Priya! I’m checking the price for 3 bedrooms with Dana. Friday at 9 AM is free at the moment. Shall I hold it?”"
+      },
+      {
+       "title": "And its note",
+       "text": "“Price not in list: asked Dana. Friday 9 AM: calendar, checked 8:14 AM”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The good one’s less impressive. It’s also true. Trust drafts that show where each fact came from."
+    }
+   ],
+   "notes": "One question, and two agents. Priya wants a deep clean, for three bedrooms, on Friday. And the price list stops at two. Here's the first draft. Two hundred and forty dollars, and Friday's fine, and see you then! It's lovely. And there are three mistakes in it. It made up the price. It never opened the calendar. And see you then is a promise. Now the second one. I'm checking the price with Dana. Friday at nine is free at the moment, shall I hold it? And there's a little note. The price isn't in the list. The calendar was checked at fourteen minutes past eight. It isn't as exciting. But you can send it. And the first one costs you sixty dollars, or a customer.",
+   "check": {
+    "q": "A draft says, \"Friday's free.\" The log has no calendar step. What do you do?",
+    "options": [
+     "Check the calendar before you approve it",
+     "Approve it, because it sounds sure",
+     "Delete the agent"
+    ],
+    "answer": 0,
+    "why": "No step means that it didn't look."
+   },
+   "kicker": "Agentic AI Mastery"
+  },
+  {
+   "layout": "content",
    "kicker": "Agentic AI Mastery",
    "title": "Failure 3: Loops and Half-Finished Jobs",
    "blocks": [
@@ -691,6 +879,57 @@
     }
    ],
    "notes": "Start small, with something boring. The best first job happens often, follows a pattern, is easy to check, and does no real harm if it goes wrong. Sorting emails into labels is perfect. You can check it in a minute, and a wrong label hurts nobody. Paying suppliers is a terrible first job, even though the client may ask for it first."
+  },
+  {
+   "layout": "content",
+   "title": "What Does It Cost to Run?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Most tools charge by the month, by the run, or by how much the AI reads and writes. Look at the tool’s pricing page. These numbers are made up:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The plan",
+       "text": "$30 a month, with 1,000 runs"
+      },
+      {
+       "title": "Your job",
+       "text": "60 emails x 22 working days = 1,320 runs"
+      },
+      {
+       "title": "Too many",
+       "text": "320 more, at $0.03 = $9.60"
+      },
+      {
+       "title": "The month",
+       "text": "$30 + $9.60 = $39.60"
+      },
+      {
+       "title": "If it gets stuck in a loop",
+       "text": "500 runs before breakfast. $15, for nothing"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Before you switch it on: set a spending limit, and an alert at 80%. And the client’s card pays, not yours."
+    }
+   ],
+   "notes": "It isn't free. Most of these tools charge by the month, or by each run, or by how much the A I reads and writes. So here's a little sum, with made-up numbers. The plan's thirty dollars, and you get a thousand runs. But sixty emails a day, for twenty-two days, is one thousand three hundred and twenty. So that's three hundred and twenty too many, and they're three cents each. It's nine dollars sixty. So it's about forty dollars a month. And that's fine, if it saves hours. But if it gets stuck in a loop, it can use five hundred runs before breakfast. So before you switch it on, set a limit, and set an alert. And it's the client's card, and not yours.",
+   "check": {
+    "q": "A plan has 1,000 runs. The job's 40 emails a day, for 22 days. Is it enough?",
+    "options": [
+     "Yes: 880",
+     "No: 1,320",
+     "You can't know"
+    ],
+    "answer": 0,
+    "why": "40 x 22 = 880."
+   },
+   "kicker": "Agentic AI Mastery"
   },
   {
    "layout": "content",
@@ -901,6 +1140,69 @@
   },
   {
    "layout": "content",
+   "title": "Template: The Agent Job Card",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "One card for each job. Fill it in before you build anything. This is Mia’s."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The job, in one sentence",
+       "text": "Label every new email"
+      },
+      {
+       "title": "It starts when",
+       "text": "An email arrives in bookings@"
+      },
+      {
+       "title": "It’s finished when",
+       "text": "Every email has one label"
+      },
+      {
+       "title": "It may read",
+       "text": "The inbox, the price list"
+      },
+      {
+       "title": "It may change",
+       "text": "Labels. Nothing else"
+      },
+      {
+       "title": "It must never",
+       "text": "Send, delete, archive, promise"
+      },
+      {
+       "title": "It stops and asks when",
+       "text": "Someone’s upset, or it isn’t sure"
+      },
+      {
+       "title": "Level, and who’s in charge",
+       "text": "Level 3. Mia. Backup: Dana"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If you can’t fill in “It’s finished when”, the job isn’t ready. And neither are you."
+    }
+   ],
+   "notes": "Here's a card that you can copy. There's one for each job, and you fill it in before you build anything. What's the job, in one sentence? When does it start? And when is it finished? Then, what may it read, and what may it change? Look how short that second one is. Labels, and nothing else. Then, what must it never do? When does it stop, and ask? And then the level, and a name. A person's name. Who's in charge? And who's in charge when you're on holiday? And if there's a line that you can't fill in, that's good. You've found the problem on paper, and not in Mr Cole's driveway.",
+   "check": {
+    "q": "Which line is filled in best?",
+    "options": [
+     "\"Finished when: every email has one label\"",
+     "\"Finished when: the inbox looks nice\"",
+     "\"Finished when: it stops\""
+    ],
+    "answer": 0,
+    "why": "You can count it."
+   },
+   "kicker": "Agentic AI Mastery"
+  },
+  {
+   "layout": "content",
    "kicker": "Agentic AI Mastery",
    "title": "Agents You May Meet at Work",
    "blocks": [
@@ -1045,6 +1347,74 @@
   },
   {
    "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Using an agent because it’s new",
+       "text": "Ask first: could a rule do it?"
+      },
+      {
+       "title": "Giving it a wish: “sort it out”",
+       "text": "Say what’s true when it’s finished"
+      },
+      {
+       "title": "Believing “Done!”",
+       "text": "Count what went in, and what came out"
+      },
+      {
+       "title": "Never opening the log",
+       "text": "Read ten lines a day. It’s where the truth is"
+      },
+      {
+       "title": "Trusting it with everything, because it’s good at one thing",
+       "text": "Choose the level for each task"
+      },
+      {
+       "title": "Starting with the worst job",
+       "text": "Start with a boring one that you can undo"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "All six come from the same place: treating it like a colleague. It’s a tool, with a diary."
+    }
+   ],
+   "notes": "Six mistakes, and everybody makes at least two. Using an agent because it's new. Ask if a rule could do it. Giving it a wish. Sort it out, or clear the inbox. Say what's true when it's finished. Believing it when it says done. Count. Never opening the log. It's all in there, and it's ten lines a day. Trusting it with everything, because it's good at one thing. That's how it ends up answering complaints. And starting with the worst job that you've got. I know that you want to! But start with a boring one, and one that you can undo. And they all come from the same place. We talk to it like a person. And it's a tool, that keeps a diary.",
+   "kicker": "Agentic AI Mastery"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "45 minutes. A free AI chat tool, and a free spreadsheet. Made-up emails only."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Make up 12 short emails: 9 easy, 2 tricky, 1 angry. Number them",
+      "2. In a sheet, write YOUR label for each one first",
+      "3. Ask the AI: “Clear this inbox.” Save what it says",
+      "4. Fill in an Agent Job Card. Paste it in, and ask again, for one label and one reason each",
+      "5. Put its labels next to yours. Count: how many match?",
+      "6. Write three lines: what it got wrong, why, and which level you’d give it"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check it: 12 went in. Did 12 come out? Can you say why each miss happened? Keep both answers: “before” and “after” is a great thing to show a client."
+    }
+   ],
+   "notes": "Now try it. It's about forty-five minutes, and you only need a free chat tool, and a sheet. Make up twelve little emails. Nine easy ones, two tricky ones, and somebody who's furious. Then write your own labels first. That's important. Then ask it, clear this inbox, and that's all. And keep what it says, because it's usually funny. Then fill in a job card, and paste it in, and ask again. And put its answers next to yours, and count. Did twelve come out? How many match? And for the ones that don't, why? Was it the emails, or was it your card? And then keep both of them. The before, and the after. That's the best thing that you can show somebody who asks, so, what do you actually do?",
+   "kicker": "Agentic AI Mastery"
+  },
+  {
+   "layout": "content",
    "kicker": "Wrap-Up",
    "title": "Key Takeaways",
    "blocks": [
@@ -1092,7 +1462,7 @@
     "tool": "lab",
     "pack": "agentic-ai-01-basics",
     "title": "Meet the Agent",
-    "note": "7 tasks · about 20 minutes"
+    "note": "8 tasks · about 25 minutes"
    },
    "title": "Practical: Meet the Agent",
    "blocks": [
