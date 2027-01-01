@@ -309,7 +309,7 @@
     function writeBody(s, w) {
         w = w || {}; const got = test(s, w.text || ''), all = got.every(Boolean);
         return `<div class="st-write"><p class="st-ask">${esc(s.ask)}</p><div class="st-desk"><div class="st-phone"><small>To: ${esc(nameOf(s.to || 'dana'))}</small>
-            <textarea data-act="1" data-st-text="1" maxlength="600" aria-label="Your message" placeholder="${esc(s.start || 'Type your message')}">${esc(w.text || '')}</textarea></div>
+            <textarea data-act="1" data-st-text="1" maxlength="900" aria-label="Your message" placeholder="${esc(s.start || 'Type your message')}">${esc(w.text || '')}</textarea></div>
             <div class="st-checks"><ul>${(s.checks || []).map((c, k) => `<li class="${got[k] ? 'ok' : ''}">${esc(c.label)}</li>`).join('')}</ul>
             <p class="st-done" role="status">${all ? esc(s.done || 'Your client can go back to work. That is the whole job of this message.') : ''}</p>
             <button type="button" class="st-model" data-act="1" data-st="model">${w.model ? 'Hide' : 'See'} the one Mia ${s.verb || 'sent'}</button>${w.model ? `<p class="st-sent">${esc(s.model)}</p>` : ''}</div></div></div>`;
