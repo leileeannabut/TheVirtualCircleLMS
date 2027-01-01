@@ -166,6 +166,53 @@
    "kicker": "E-commerce for VAs"
   },
   {
+   "layout": "content",
+   "title": "Her Own Shop, or a Marketplace?",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Her own online shop",
+       "text": "Her look, her rules, her customers. But she has to bring people in"
+      },
+      {
+       "title": "A marketplace",
+       "text": "Millions of people are already there. But it’s their rules, and their fee on each sale"
+      },
+      {
+       "title": "Messages",
+       "text": "Only inside the marketplace. Don’t send people to her own shop"
+      },
+      {
+       "title": "Listings",
+       "text": "Some marketplaces have one shared page for each product. Don’t make a double"
+      },
+      {
+       "title": "Late or cancelled orders",
+       "text": "They count them. Too many, and they can close the account"
+      },
+      {
+       "title": "Your first questions",
+       "text": "“Where do we sell? Whose stock count is the real one?”"
+      }
+     ]
+    }
+   ],
+   "notes": "Before you touch anything, ask where they sell. Wren's got her own shop, online. It's her colors, and her rules, and the customers are hers. But nobody walks past it, so she's got to bring them in. And a lot of shops also sell in a marketplace. That's a big place, with millions of people, and thousands of sellers. And they take a bit of each sale, and it's their rules. So read them. You usually have to talk to the customer inside the marketplace, and you can't say, come to my own shop, it's cheaper. And on some of them, a product's only got one page, and everybody shares it. And they're always counting. How many were late? How many did you cancel? And if it's too many, they can close the door. So ask Wren, on the first day. Where do we sell? And which number's the real one?",
+   "check": {
+    "q": "A marketplace customer asks a question. Where do you answer?",
+    "options": [
+     "Inside the marketplace's own messages",
+     "On your own email",
+     "On her phone"
+    ],
+    "answer": 0,
+    "why": "Most marketplaces want it there, and then there's a record."
+   },
+   "kicker": "E-commerce for VAs"
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "Which Room?",
@@ -267,6 +314,43 @@
    "kicker": "E-commerce for VAs"
   },
   {
+   "layout": "content",
+   "title": "Changing Fifty at Once",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You can download all the products as a file, change them in a sheet, and upload it again. It’s fast. So is a mistake."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Download it first. Keep that copy. It’s your way back",
+      "2. Change ONE column. Leave the product codes alone",
+      "3. Look for zeros that have gone: 00417 can turn into 417",
+      "4. Don’t leave boxes empty. An empty box can wipe out what’s there",
+      "5. Upload 2 products. Look at them in the shop",
+      "6. Then do the rest. Check 5 of them"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Never upload a file that you can’t undo."
+    }
+   ],
+   "notes": "One day, Wren's going to say, could you put two dollars on everything? And there are fifty things. And you can do it one at a time, and go home on Thursday. Or you can download the whole list, change it in a sheet, and put it back. And it takes ten minutes. And you can ruin a whole shop in ten minutes, too. So here's how you do it. First, keep a copy of the old one, and don't touch it. Then only change the one column. Look at the codes, because a sheet loves to eat a zero from the front. And be careful with empty boxes, because in some shops, empty means, please delete this. Then upload just two of them, and go and look at them, in the real shop. And if they're right, do the rest. And then look at five more. And you sleep very well.",
+   "check": {
+    "q": "What do you do before you upload 50 new prices?",
+    "options": [
+     "Save a copy of the old file, and try 2 first",
+     "Upload all of them at night",
+     "Delete the old products"
+    ],
+    "answer": 0,
+    "why": "The copy's your way back, and two will show the mistake."
+   },
+   "kicker": "E-commerce for VAs"
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "A Strange Order",
@@ -362,6 +446,113 @@
   },
   {
    "layout": "content",
+   "title": "Template: The Listing Sheet",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Title",
+       "text": "[what it is] + [material] + [color or size]"
+      },
+      {
+       "title": "SKU and choices",
+       "text": "[code] for each color and size. Stock: [n] each. Counted by [Milo], [date]"
+      },
+      {
+       "title": "Price",
+       "text": "$[ ]. Yes from [Wren], [date]"
+      },
+      {
+       "title": "Three reasons",
+       "text": "[feature] → [why it helps] × 3"
+      },
+      {
+       "title": "The facts",
+       "text": "Material [ ] · Size in inches and cm [ ] · Weight, packed [ ] · Care [ ] · In the box [ ]"
+      },
+      {
+       "title": "Photos",
+       "text": "Front · in use · close-up · size next to a hand · label"
+      },
+      {
+       "title": "Still to ask",
+       "text": "[what nobody’s confirmed yet]"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "One sheet for each product. Nothing goes live with “Still to ask” full."
+    }
+   ],
+   "notes": "Here's the sheet, and there's one for each product. It starts with the title, and that's what it is, and what it's made of, and the color. Then there's the code, and how many there are, and who counted them. Then there's the price, and who said yes to it. Then three reasons to want it, and you've got to say why each one helps. Then there are the facts. And put the size in inches and in centimeters, because people will send back a tablecloth for that. And how heavy it is when it's packed, or the postage is going to be wrong. Then the photos. And look at the last box. It says, still to ask. And that's where organic goes, until somebody can show you the paper. And if there's anything in that box, the button stays where it is.",
+   "check": {
+    "q": "The supplier hasn't said if the paint's safe for food. Where does that go?",
+    "options": [
+     "In \"Still to ask\", and not on the page",
+     "On the page, as \"food safe\"",
+     "Nowhere"
+    ],
+    "answer": 0,
+    "why": "You write it down, and you don't publish it until it's proved."
+   },
+   "kicker": "E-commerce for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "One Apron, Six Codes",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "stack",
+     "items": [
+      {
+       "icon": "package",
+       "title": "Linen apron",
+       "text": "1 product, 1 page"
+      },
+      {
+       "icon": "palette",
+       "title": "3 colors",
+       "text": "Clay · Sage · Red"
+      },
+      {
+       "icon": "tag",
+       "title": "× 2 sizes",
+       "text": "Regular · Long"
+      },
+      {
+       "icon": "list-ordered",
+       "title": "= 6 codes",
+       "text": "APR-CLAY-R · APR-CLAY-L · APR-SAGE-R …"
+      }
+     ],
+     "caption": "Each one has its own code, its own count, and its own photo."
+    },
+    {
+     "type": "list",
+     "items": [
+      "The customer chooses on one page. Milo picks by the code",
+      "Don’t use a code again for something else. Old orders still point to it"
+     ]
+    }
+   ],
+   "notes": "Wren says, we've got an apron. And Mia says, how many? And there's one apron, and it comes in three colors, and there are two sizes. And three times two is six. So it's one page, and six codes. And these are called variants, and it only means, choices. And each one's got its own count. Because if you've got twelve aprons, and they're all red, then you haven't got a green one. And the code helps Milo. He doesn't read the lovely title. He reads, A P R, sage, R. So make the codes short, and make them all the same way. And when something's finished, don't give its old code to something new. Because next year, you'll look up an old order, and it'll tell you that Selma bought a teapot.",
+   "check": {
+    "q": "A mug comes in 4 colors and 2 sizes. How many codes do you need?",
+    "options": [
+     "8",
+     "1",
+     "6"
+    ],
+    "answer": 0,
+    "why": "4 times 2. Each exact item has its own."
+   },
+   "kicker": "E-commerce for VAs"
+  },
+  {
+   "layout": "content",
    "title": "Worked Example: The Linen Apron",
    "blocks": [
     {
@@ -374,6 +565,114 @@
     }
    ],
    "notes": "Wren gives you the facts. Stonewashed linen, two pockets, an adjustable neck strap, machine washable. Now write it for somebody who's cooking dinner. Notice what we did. The feature, and then why it helps. And notice what we didn't write. Not, the best apron in the world. Not eco-friendly, because nobody told us that.",
+   "kicker": "E-commerce for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Found, and Not Found",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Before, the title",
+       "text": "“Gorgeous must-have gift!!! Best quality”"
+      },
+      {
+       "title": "What’s wrong?",
+       "text": "Nobody types “gorgeous”. It doesn’t say what it is. And the photo’s from the supplier"
+      },
+      {
+       "title": "After, the title",
+       "text": "“Oak cutting board, 15 × 10 in, with handle”"
+      },
+      {
+       "title": "After, the facts filled in",
+       "text": "Material: oak. Length: 15 in (38 cm). Condition: new. Brand: Linden & Loom"
+      },
+      {
+       "title": "After, the first line",
+       "text": "“A board that’s big enough for a whole loaf. Hang it up by the handle.”"
+      },
+      {
+       "title": "Why it works",
+       "text": "Those are the words that people type. And shoppers filter by size and material"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Say it once, clearly. Don’t stuff in names of other brands."
+    }
+   ],
+   "notes": "Here's a page that nobody's ever found. It says, gorgeous must-have gift, best quality, with three exclamation marks. And what is it? You don't know! And think about what you'd type, if you wanted one. You'd type, oak cutting board. Nobody in the world has ever typed, gorgeous. So the new title says what it is, and how big it is, and that it's got a handle. And then there are the little boxes, for the material, and the size, and the condition. And people skip them, because they're boring. But that's how shoppers filter. If you click, oak, and the box is empty, then it isn't there. And then the first line says why you'd want it. It's big enough for a whole loaf. And don't put the names of famous brands in there, to get found. That's against the rules, and it isn't true.",
+   "check": {
+    "q": "Which title will the right shopper find?",
+    "options": [
+     "\"Oak cutting board, 15 × 10 in, with handle\"",
+     "\"Gorgeous must-have gift!!!\"",
+     "\"Board 7\""
+    ],
+    "answer": 0,
+    "why": "It uses the words that people really type."
+   },
+   "kicker": "E-commerce for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Photos That Answer Questions",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "grid",
+     "items": [
+      {
+       "icon": "camera",
+       "title": "The whole thing",
+       "text": "Plain background, good light"
+      },
+      {
+       "icon": "hand",
+       "title": "Next to a hand",
+       "text": "“How big is it really?”"
+      },
+      {
+       "icon": "smile",
+       "title": "In use",
+       "text": "“What’s it like at home?”"
+      },
+      {
+       "icon": "search",
+       "title": "Close up",
+       "text": "The weave, the stitches, the grain"
+      },
+      {
+       "icon": "package",
+       "title": "What’s in the box",
+       "text": "One apron. Not the bowl"
+      }
+     ],
+     "caption": "Five photos. Fewer returns."
+    },
+    {
+     "type": "list",
+     "items": [
+      "The real thing, in the real color. Ask Milo to check it next to the screen",
+      "Write alt text for each one. Keep the names tidy: APR-CLAY-R-1.jpg"
+     ]
+    }
+   ],
+   "notes": "People can't pick it up, so the photos have got to do that. First there's the whole thing, on a plain background. Then put it next to a hand, because nobody knows how big fifteen inches is. Then there's one where somebody's using it. Then go close, so you can nearly feel it. And then show what's really in the box. Because if there's a lovely bowl in the picture, somebody's going to write and say, where's my bowl? And the color's got to be right. Ask Milo to hold the real one next to the screen. If it's clay on the page, and it's pink in the box, it'll be back by Friday. And write a line for people who can't see it. And give the files sensible names. You don't want to be looking for, image, four thousand and twelve, final, final, two.",
+   "check": {
+    "q": "Lots of people send a board back. \"It's smaller than I thought.\" What do you add first?",
+    "options": [
+     "A photo next to a hand, and the size in the title",
+     "A discount",
+     "A nicer font"
+    ],
+    "answer": 0,
+    "why": "Answer the question before they buy."
+   },
    "kicker": "E-commerce for VAs"
   },
   {
@@ -532,6 +831,97 @@
   },
   {
    "layout": "content",
+   "title": "Worked Example: When Will It Come?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Ordered: Friday, December 4, at 3:00 PM. The shop says: order by 1:00 PM, 2 working days to pack, 3 to 5 working days on the road."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "1. After 1:00 PM?",
+       "text": "Yes. So it counts from Monday, December 7"
+      },
+      {
+       "title": "2. Pack: 2 working days",
+       "text": "Monday, Tuesday. It leaves on December 8"
+      },
+      {
+       "title": "3. Road: 3 days",
+       "text": "Wed, Thu, Fri. December 11"
+      },
+      {
+       "title": "3. Road: 5 days",
+       "text": "… Mon, Tue. December 15"
+      },
+      {
+       "title": "Don’t say",
+       "text": "“3 to 5 days!” She’ll count from Friday night, and wait by the door on Monday"
+      },
+      {
+       "title": "Say",
+       "text": "“Between Friday the 11th and Tuesday the 15th.”"
+      }
+     ]
+    }
+   ],
+   "notes": "Somebody buys a candle, on a Friday, at three in the afternoon. And the page says, three to five days. So she's counting. Saturday, Sunday, Monday! And on Monday, she writes to you, and she's cross. So let's count it like the shop does. It came after one o'clock, so it starts on Monday. Then Milo's got two working days to pack. That's Monday, and Tuesday. So it leaves on Tuesday, the eighth. And then it's three to five working days on the road. And you don't count the weekend. So it's Friday the eleventh, at the earliest. And it's Tuesday the fifteenth, at the latest. And that's eleven days after she bought it! So don't say, three to five days. Say the two dates. Then nobody's got to do any sums, and nobody's standing by the door.",
+   "check": {
+    "q": "Ordered Monday at 10:00 AM, before the cut-off. 1 working day to pack, 2 on the road. When does it come?",
+    "options": [
+     "Wednesday",
+     "Tuesday",
+     "Friday"
+    ],
+    "answer": 0,
+    "why": "Pack Monday, then Tuesday and Wednesday on the road."
+   },
+   "kicker": "E-commerce for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "If You Can’t Send It in Time",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The red linen’s late. Eleven people have paid for it."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Tell them the same day. Before they ask",
+      "2. Give the new date. Only a date that Milo believes",
+      "3. Let them choose: wait, or cancel, and get ALL their money back",
+      "4. No answer? Ask Wren and check the rule. Don’t just keep the money",
+      "5. Change the page today, so nobody else buys it"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "“Hi Nora, the red linen’s late. We can send yours on June 24. Would you like to wait, or shall I cancel it, and give you all of your $68 back?”"
+    },
+    {
+     "type": "callout",
+     "text": "In the US, it’s the law: ship when you said, or within 30 days if you didn’t say. If you’re late, they can cancel for a full refund."
+    }
+   ],
+   "notes": "The linen's late, and eleven people have paid for it. And it's so tempting to wait, and hope. But in the United States, there's a rule about this. You've got to send it when you said that you would. And if the page doesn't say, it's thirty days. And if you can't, you've got to tell them, and you've got to let them choose. They can wait for the new day, or they can cancel, and have all of their money back. And it's fast, and it isn't a voucher. So write to them today. Hi Nora, the red linen's late. We can send yours on June the twenty-fourth. Would you like to wait, or shall I cancel it? And then change the page, so that there isn't a number twelve. And what if she doesn't answer? Then ask Wren. It depends how late it is, and what you told her. Just don't sit on her money.",
+   "check": {
+    "q": "An order can't ship on the promised date. What do you offer?",
+    "options": [
+     "A new date, or cancel for a full refund",
+     "A voucher, and nothing else",
+     "Nothing, until she writes"
+    ],
+    "answer": 0,
+    "why": "She decides. In the US, that's the rule."
+   },
+   "kicker": "E-commerce for VAs"
+  },
+  {
+   "layout": "content",
    "title": "The Shipping Email",
    "blocks": [
     {
@@ -626,6 +1016,58 @@
     }
    ],
    "notes": "And if it's already gone? Then don't promise anything. Some carriers can redirect a parcel, sometimes for a fee, and sometimes they can't. Tell the customer the truth. Check with the carrier, and ask Wren who pays. And watch for one more thing. If somebody asks for a new address right after a big order, from an email you don't know, slow down. We'll talk about that in lesson three.",
+   "kicker": "E-commerce for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Late, Lost, or “Delivered”",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "choose",
+     "items": [
+      {
+       "icon": "circle-question-mark",
+       "title": "What does the tracking say?",
+       "text": ""
+      },
+      {
+       "icon": "clock",
+       "title": "Moving slowly",
+       "text": "Give the new date. Look again in 2 days"
+      },
+      {
+       "icon": "circle-pause",
+       "title": "No news for 5 working days",
+       "text": "Ask the carrier to look for it. Tell her"
+      },
+      {
+       "icon": "house",
+       "title": "“Delivered”, but she hasn’t got it",
+       "text": "Right address? Neighbor? Photo? Wait one day"
+      }
+     ],
+     "caption": "First look at the tracking. Then be kind."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Still gone? Give Wren the facts: send another, or give the money back? She decides",
+      "Claims for lost parcels have a last day. Put it in the calendar"
+     ]
+    }
+   ],
+   "notes": "Where's my parcel? It's the question that you'll hear most. So look at the tracking first. If it's moving, and it's only slow, tell her the new day, and look again in two days. If nobody's seen it for five working days, ask the carrier to look for it, and tell her that you've asked. And then there's the strange one. It says, delivered, and she says, it isn't here. And she's probably telling the truth. So check the address with her. Ask if a neighbor's got it. Look for a photo, because there's often a photo, and it's often somebody else's door. And give it a day, because sometimes they press the button early. And if it's really gone, give Wren the facts. Do we send another one, or give the money back? And you can often claim it from the carrier. But there's a last day for that, so write it down.",
+   "check": {
+    "q": "Tracking says \"Delivered\", but the customer hasn't got it. What's first?",
+    "options": [
+     "Check the address, the neighbors, and the delivery photo",
+     "Tell her that she's wrong",
+     "Send three new ones"
+    ],
+    "answer": 0,
+    "why": "Most of these are found within a day."
+   },
    "kicker": "E-commerce for VAs"
   },
   {
@@ -729,7 +1171,7 @@
      "text": "Two places: the order, and the customer."
     }
    ],
-   "notes": "First, has it shipped? If not, you can still save it. Stop the parcel: tell Milo right away, before he prints the label. Change the address on the order. Then change it on the customer's record too, or the next order goes to the old house. And write to Declan, with the new address in full, so he can catch a mistake.",
+   "notes": "First, has it shipped? If not, you can still save it. Stop the parcel: tell Milo right away, before he prints the label. Change the address on the order. Then change it on the customer's record too, or the next order goes to the old house. And write back to the customer, with the new address in full, so they can catch a mistake.",
    "check": {
     "q": "You changed the address on the order. What is still missing?",
     "options": [
@@ -740,6 +1182,70 @@
     "answer": 0,
     "why": "Or the next order goes to the old house."
    },
+   "kicker": "E-commerce for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Publishing without a second look",
+       "text": "Draft. Then the owner looks at the dot"
+      },
+      {
+       "title": "Copying the supplier’s words",
+       "text": "Hold the real one. Write what’s true"
+      },
+      {
+       "title": "One stock number for all colors",
+       "text": "One code and one count for each"
+      },
+      {
+       "title": "“Shipped” before it’s gone",
+       "text": "Mark it when the carrier has it"
+      },
+      {
+       "title": "The address in one place",
+       "text": "The order, the customer, and Milo"
+      },
+      {
+       "title": "Promising “tomorrow”",
+       "text": "Two dates, in working days"
+      }
+     ]
+    }
+   ],
+   "notes": "Here are six that cost real money. You press the green button, because it's pretty, and there's a dot in the wrong place. So save it, and let somebody look. You copy what the supplier wrote, and it says that it's waterproof, and it's a towel. So hold the real one. You've got one number for all the aprons, and it says twelve, and they're all red. So each color's got its own. You say that it's shipped, and there's a sandwich on it. You change the address in one place, and a tall man gets another apron. And somebody asks, when's it coming, and you want to be nice. So you say, tomorrow! And now it's your fault when it rains. So count the working days, and give them two dates. And then everybody's happy on the second one.",
+   "kicker": "E-commerce for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "About 60 minutes. Free: Google Docs, Google Sheets, and your phone. No shop needed."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Choose 2 real things from your kitchen. Pretend that they’re for sale",
+      "2. Fill in a Listing Sheet for each. Measure them",
+      "3. Take the 5 photos, by a window",
+      "4. Write the title, three reasons, and the first line",
+      "5. In Sheets, give one of them 3 colors and 2 sizes. Make the codes and counts",
+      "6. Order on Friday at 3:00 PM, pack 1 day, road 2 to 4 days. Work out the two dates. Write the shipping email"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check: 6 codes, all different. Packed Monday, so it comes between Wednesday and Friday. Nothing that you can’t prove."
+    }
+   ],
+   "notes": "Go to your kitchen, and choose two things. A mug's good, and so's a wooden spoon. Now sell them. Fill in a sheet for each one, and measure it, and don't guess. Take the five photos, by the window, and use your own hand. Then write the title. What would somebody type? And write the three reasons, and the first line. Then pretend that the mug comes in three colors, and two sizes, and make the codes. There should be six. And then do the dates. Somebody orders it on Friday, at three o'clock, and the cut-off's at one. So it starts on Monday, and it's packed on Monday. And then it's two to four working days, so it's Wednesday, at the earliest, and Friday, at the latest. Did you get that? Write the email. And put it all in one document, and write, sample, at the top. And now you've got two listings to show.",
    "kicker": "E-commerce for VAs"
   },
   {

@@ -105,29 +105,40 @@
    ]
   },
   {
-   "type": "match",
-   "title": "Which fix?",
-   "prompt": "Match the problem to where you look.",
+   "type": "fields",
+   "title": "What's in the pipe?",
+   "prompt": "Tom asks how much is coming. Last quarter, half of the people with a price said yes, and a third of the booked calls did.",
    "points": 12,
-   "pairs": [
+   "source": {
+    "title": "This week",
+    "text": "Price sent: Oak Studio $1,400 a month, Reed Hall $600 a month\nCall booked: Delta Print, about $900 a month\nReplied: 5 offices, no visit yet"
+   },
+   "fields": [
     {
-     "left": "Many emails bounce",
-     "right": "Check the addresses on the list"
+     "label": "Expected from the two prices, a month",
+     "kind": "money",
+     "accept": [
+      "1000"
+     ],
+     "why": "$2,000 × 50%."
     },
     {
-     "left": "Few people reply",
-     "right": "Improve the fit and the first line"
+     "label": "Expected from the booked call, a month",
+     "kind": "money",
+     "accept": [
+      "300"
+     ],
+     "why": "$900 ÷ 3."
     },
     {
-     "left": "Many reply, few book",
-     "right": "Answer faster, with a smaller ask"
-    },
-    {
-     "left": "Many calls, no customers",
-     "right": "Talk to Tom about price and fit"
+     "label": "Expected in all, a month",
+     "kind": "money",
+     "accept": [
+      "1300"
+     ],
+     "why": "$1,000 + $300. Replies don't count yet."
     }
-   ],
-   "why": "Fix the narrow place."
+   ]
   },
   {
    "type": "fields",

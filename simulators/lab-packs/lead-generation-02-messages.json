@@ -5,17 +5,49 @@
  "brief": "You write outreach for Clear Desk, in Tom's name. He's approved the texts. Maria Chen is the office manager at Harbor Design, which moved to Pine Street last month. Clear Desk already cleans four offices on that street.",
  "tasks": [
   {
-   "type": "order",
-   "title": "Four lines",
-   "prompt": "Put the message in order.",
+   "type": "fields",
+   "title": "Who gets what today?",
+   "prompt": "It's Tuesday, June 9. Message 2 goes 3 days after the first one, message 3 goes 8 days after, and message 4 goes 15 days after.",
    "points": 10,
-   "steps": [
-    "\"Hi Maria, congratulations on the new office on Pine Street.\"",
-    "\"After a move, cleaning often gets sorted in a rush.\"",
-    "\"We look after four offices on your street, in the evenings.\"",
-    "\"Would a price for your floor be useful?\""
-   ],
-   "why": "Why you, the problem, proof, a small ask."
+   "source": {
+    "title": "The sheet",
+    "text": "Maria: first sent June 1, second sent June 4. No reply\nIra: first sent June 6. Replied June 8: \"How much?\"\nLena: first sent June 6. No reply"
+   },
+   "fields": [
+    {
+     "label": "Who gets message 3 today?",
+     "kind": "text",
+     "accept": [
+      "Maria"
+     ],
+     "why": "June 1 + 8 is June 9."
+    },
+    {
+     "label": "Who gets message 2 today?",
+     "kind": "text",
+     "accept": [
+      "Lena"
+     ],
+     "why": "June 6 + 3 is June 9. Ira's the same date, but he replied."
+    },
+    {
+     "label": "Who gets a real answer, and no more planned messages?",
+     "kind": "text",
+     "accept": [
+      "Ira"
+     ],
+     "why": "A reply stops the rest."
+    },
+    {
+     "label": "What date in June is Maria's last message? (number only)",
+     "kind": "number",
+     "accept": [
+      "16",
+      "16th"
+     ],
+     "why": "June 1 + 15."
+    }
+   ]
   },
   {
    "type": "sort",
